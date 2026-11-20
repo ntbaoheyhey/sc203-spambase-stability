@@ -1,11 +1,10 @@
-# C4 wake reads
-1. REQUEST_C4_v32.md (authoritative request; only existing STOP or newer user instruction stops).
-2. STATE_C4.md, HANDOFF_C4.md, NEXT_ACTIONS.md.
-3. ~/Documents/ChatGPT/sc203-lanes/INBOX_C4.md; ACK or REJECT new addressed messages.
-4. Existing STOP_ALL, STOP_C4, and this worktree's STOP; disk; git push/reconcile own live refs.
-5. ACCOUNT_LEASES.json immediately before each mutation; never change other lanes.
-6. BASELINE_PLAN.md, EVAL_CONTRACT.md, DECISIONS.md before compute.
-7. A4 OUTBOX_A4.md; import actual files only; hash and independently verify three claims.
-All compute runs on Kaggle. Local operations are orchestration, metadata, hashing, AST and render.
-Do not read test60 or Method B scores before the required gates. No official test.
-Keep exactly one C4 dispatcher and automation sc203-c4-t-th-c.
+docs/lanes/c4/REQUEST_C4_v33.md
+
+1. Đọc STATE_C4.md, NEXT_ACTIONS.md, HANDOFF_C4.md.
+2. Đọc ~/Documents/ChatGPT/sc203-lanes/INBOX_C4.md và ACCOUNT_LEASES.json.
+3. Kiểm STOP tác nghiệp, đĩa, push, đối soát mọi job active qua API, đúng một dispatcher C4.
+4. Đọc BASELINE_PLAN_v33.md, DECISIONS.md và LEARNING_v33.md trước compute.
+5. Antigravity/A4 không khả dụng theo người dùng; tự tra cứu, không đứng chờ.
+6. C3 sở hữu harness sau C1 merge; C4 dùng pin. DFT0 dùng code C2 --no-x cùng ngân sách.
+7. Không đọc DEV_GATE trước FREEZE; không OFFICIAL/test60; không tải audio/latent/checkpoint về Mac.
+8. Giữ automation sc203-c4-t-th-c và prefix C4; luật dừng lịch sử trong handoff không còn hiệu lực.

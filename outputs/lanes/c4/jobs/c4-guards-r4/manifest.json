@@ -1,0 +1,188 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-guards-r4",
+  "code_commit": "51485f8ed144a6c54d107c1ce217ab3b60b78e4a",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "e6decba6bad5268dade81528822654bbcb78e2b983aec88ef02ba5ef67cc4733"
+    },
+    {
+      "ref": "scripts/lanes/c4/guard_worker.py",
+      "sha256": "a265539838a4938ca06d7c1735a250ba00456fba356757ebfe79bb314a780edb"
+    },
+    {
+      "ref": "scripts/lanes/c4/live_capacity_c4.py",
+      "sha256": "46205f919da6b133afaadb7ad37113c72c10d56d2e82997833a5733b80f10941"
+    },
+    {
+      "ref": "scripts/lanes/c4/kaggle_access.py",
+      "sha256": "7255aaf1bcb5651adf1e4d8923c91c271c6b9b842b39aa83ea0c60d9c2ce6830"
+    },
+    {
+      "ref": "scripts/lanes/c4/dispatch_io.py",
+      "sha256": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad"
+    },
+    {
+      "ref": "tests/lanes/c4/test_guards.py",
+      "sha256": "c16fec3a2a4ea5c301c4ab27733245a51f1fa7ae72fe40569a876c3a4d87becc"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_guards.py",
+      "sha256": "9b790523d92b695b8efe2bbaa72632b95ad24ec88b91c3fab05588cb24b51f21"
+    },
+    {
+      "ref": "docs/lanes/c4/EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c4/guards.py": "e6decba6bad5268dade81528822654bbcb78e2b983aec88ef02ba5ef67cc4733",
+    "scripts/lanes/c4/guard_worker.py": "a265539838a4938ca06d7c1735a250ba00456fba356757ebfe79bb314a780edb",
+    "scripts/lanes/c4/live_capacity_c4.py": "46205f919da6b133afaadb7ad37113c72c10d56d2e82997833a5733b80f10941",
+    "scripts/lanes/c4/kaggle_access.py": "7255aaf1bcb5651adf1e4d8923c91c271c6b9b842b39aa83ea0c60d9c2ce6830",
+    "scripts/lanes/c4/dispatch_io.py": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad",
+    "tests/lanes/c4/test_guards.py": "c16fec3a2a4ea5c301c4ab27733245a51f1fa7ae72fe40569a876c3a4d87becc"
+  },
+  "script_sha256": "ed2914d7237531d68b58e8d7e727c7737c555008ddafdbbb373ef886a35b4bb0",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-guards-r4/collected/c4-guards/result.json",
+      "bytes": 938,
+      "sha256": "7c629417a823c4ef5fd96324115c134f7922e72494f5f90efff7f6a8c5418e1e"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-guards-r4/collected/c4-guards/tests.log",
+      "bytes": 1266,
+      "sha256": "d05ba36324c50878276c3eb9fdf281dd159f9de037232bbd8d35d8976ea3d252"
+    }
+  ],
+  "start_utc": "2026-11-20T03:38:05.509163+00:00",
+  "end_utc": "2026-11-20T03:39:11.826932+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T03:32:48.138788+00:00",
+  "result_path": "c4-guards/result.json",
+  "collect_roots": [
+    "c4-guards",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "0ad1bac8c2a1d0b2408667b7f585895a7b7cb940d471c0632ad2c95a97d3c522"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "b361cf8dbe3bc1256bc1f38637f2c6098b86427fe030476183ed090c09eb30c4"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "fe94e97811ed7153b8b1f9493fdee30808fc2a2da21ae44ca9dc6d96ad06292a"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T03:37:06.864774+00:00",
+  "submission_commit": "c04a2095422e1cf2b6ec448a6205fdf1f9c8ad79",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:37:04.726227+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-source-records-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-source-records-p1-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:37:06.792305+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-guards-r4",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 20,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:38:05.508265+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 54,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-sep-bsr-smoke-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      },
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-source-records-p0-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-source-records-p1-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 2,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146115876,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:39:10.502799+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-guards-r4",
+    "bytes": 796,
+    "sha256": "89055b16c135a48a6105225f25df460b0937c99869f888f6f438a66f6a3edc6e",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.0002082462394445075
+}

@@ -27,7 +27,7 @@ def unpack(path):
 
 
 def package(name, account, files, spec, inputs, *, phase, result_root,
-            entrypoint, kernels=(), datasets=(), gpu=False, internet=False):
+            entrypoint, kernels=(), datasets=(), gpu=False, internet=False, authority=None):
     check_local(ROOT)
     assert name.startswith('c4-') and '/' not in name
     ref=account+'/sc203-'+name
@@ -65,7 +65,9 @@ def package(name, account, files, spec, inputs, *, phase, result_root,
         script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,status='PREPARED',
         failure_cause=None,timeout_s=43200,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),
         result_path=result_root+'/result.json',collect_roots=[result_root,'runtime-lock.json'],
-        study='C4',authority=dict(phase=phase,official_split='train'),new_test_compute=False)
+        study='C4',authority=dict(authority) if authority is not None else
+            dict(phase=phase,official_split='train'),new_test_compute=False)
+    assert manifest['authority']['phase'] == phase
     science_allowed(manifest)
     for name_,value in [('kernel-metadata.json',meta),('manifest.json',manifest)]:
         (folder/name_).write_text(json.dumps(value,indent=2)+'\n')

@@ -1,5 +1,7 @@
 """Kaggle-only tests of C4 authority, data boundary and live capacity guards."""
 import copy
+import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -8,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path.cwd()/'scripts/lanes/c4'))
-from guards import validate_lease, stop_guard, job_folder, science_allowed, check_local
+from guards import validate_lease, stop_guard, job_folder, science_allowed, check_local, PUBLIC_INTAKE_AUTHORITY
 
 
 def lease():
@@ -78,6 +80,69 @@ class AuthorityTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'Wrong branch'):check_local(Path.cwd())
             branch.return_value='lane/c4-baselines\n'
             check_local(Path.cwd())
+
+    def test_n_disposition_denies_even_complete_scientific_metadata(self):
+        for phase in ('dev', 'confirm'):
+            row = dict(new_test_compute=False, authority=dict(phase=phase, official_split='train',
+                cohort_locked=True, cohort_sha256='a'*64, harness_merged=True, harness_commit='b'*40,
+                c4_freeze='c'*40, c2_freeze='d'*40, confirm_once_receipt='present'))
+            with self.assertRaisesRegex(RuntimeError, 'N disposition'):
+                science_allowed(row)
+
+    def test_public_intake_is_exact_validation_and_inventory_only(self):
+        row = dict(new_test_compute=False, authority=copy.deepcopy(PUBLIC_INTAKE_AUTHORITY))
+        self.assertTrue(science_allowed(row))
+        changes = [('official_split','train'),('official_split','test'),('dataset_repo','other/data'),
+                   ('dataset_revision','0'*40),('archive','Test.zip'),('archive_bytes',1),
+                   ('archive_sha256','0'*64),('selection','best250'),('c2_dependent',True),
+                   ('model_calls',1),('metric_calls',1),('training_steps',1)]
+        for key,value in changes:
+            bad = copy.deepcopy(row); bad['authority'][key] = value
+            with self.subTest(key=key,value=value), self.assertRaises(RuntimeError):
+                science_allowed(bad)
+        bad = copy.deepcopy(row); bad['authority']['c2_cohort_sha256'] = 'a'*64
+        with self.assertRaises(RuntimeError): science_allowed(bad)
+
+    def test_public_validation_cannot_reopen_smoke_dev_confirm_or_test(self):
+        for phase in ['smoke','dev','confirm','public-reproduction-score']:
+            row = dict(new_test_compute=False, authority=copy.deepcopy(PUBLIC_INTAKE_AUTHORITY))
+            row['authority']['phase'] = phase
+            with self.subTest(phase=phase), self.assertRaises(RuntimeError): science_allowed(row)
+        row = dict(new_test_compute=True, authority=copy.deepcopy(PUBLIC_INTAKE_AUTHORITY))
+        with self.assertRaises(RuntimeError): science_allowed(row)
+
+    def test_public_intake_requires_current_verified_committed_guard_proof(self):
+        from guards import validate_public_intake_proof
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            names = ['scripts/lanes/c4/guards.py', 'tests/lanes/c4/test_guards.py']
+            hashes = {}
+            for name in names:
+                path = root/name; path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('pinned guard source')
+                hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+            proof_path = Path('outputs/lanes/c4/provenance/guard_verified.json')
+            (root/proof_path).parent.mkdir(parents=True)
+            proof = dict(all_pass=True, private_verified=True, phase='guard-test', source_hashes=hashes)
+            (root/proof_path).write_text(json.dumps(proof))
+            digest = hashlib.sha256((root/proof_path).read_bytes()).hexdigest()
+            row = dict(guard_proof=dict(path=str(proof_path),sha256=digest),
+                       inputs=[dict(ref=str(proof_path),sha256=digest)])
+            validate_public_intake_proof(root, row)
+            with self.assertRaises(RuntimeError): validate_public_intake_proof(root, {})
+            bad = copy.deepcopy(row); bad['inputs'] = []
+            with self.assertRaises(RuntimeError): validate_public_intake_proof(root, bad)
+            (root/names[0]).write_text('changed untested guard')
+            with self.assertRaises(RuntimeError): validate_public_intake_proof(root, row)
+            (root/names[0]).write_text('pinned guard source')
+            for field,value in [('all_pass',False),('private_verified',False),('phase','smoke')]:
+                altered = copy.deepcopy(proof); altered[field] = value
+                (root/proof_path).write_text(json.dumps(altered))
+                new_hash = hashlib.sha256((root/proof_path).read_bytes()).hexdigest()
+                bad = dict(guard_proof=dict(path=str(proof_path),sha256=new_hash),
+                           inputs=[dict(ref=str(proof_path),sha256=new_hash)])
+                with self.subTest(field=field), self.assertRaises(RuntimeError):
+                    validate_public_intake_proof(root, bad)
 
 
 class CapacityTests(unittest.TestCase):

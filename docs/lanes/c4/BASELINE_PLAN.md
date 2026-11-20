@@ -1,5 +1,5 @@
 # Paper B baseline plan — pre-outcome v0
-Status: design before C2 results; cohort and source/checkpoint pins pending. This is not FREEZE.
+Status: baseline design before C2 quality outcomes. Cohort/prereg metadata are locked, but C2's preregistered N disposition prohibits C2-dependent dev/confirm. Independent fixed-TRAIN feasibility and harness work continue; this is not FREEZE.
 ## Eligibility written before any cohort scores
 Directly relevant to music/vocal restoration; public source and downloadable weights; independently verified code and checkpoint permissions; author defaults; demonstrated execution on one T4 16 GB. Missing eligibility is recorded, never silently replaced after results.
 ## Candidate arms
@@ -29,3 +29,17 @@ Per-number receipt links; candidate/checkpoint/source versions; successful and f
 - Resemble: source8e978149bfe8abab3eb77d965d579a111afdb0ff is MIT, as is its pinned model card. Its speech domain limits music applicability. Keep as optional coverage, never substitute silently for a strong music baseline.
 - AudioSR: general bandwidth-restoration candidate only; weight card for pinned audiosr_basic says Apache-2.0. H3's prior T4 memory issue remains an explicit eligibility risk; no hidden precision/chunk tuning.
 License file readbacks: outputs/lanes/c4/provenance/baseline_code_licenses.json. These source decisions do not change the maximum3 published-config budget or unlock dev/confirm.
+
+## Fixed-TRAIN feasibility intake, 2026-11-20
+- BSR author configuration: privatev1 c4-bsrnn-smoke-r1 verified; both fixed30s TRAIN X inputs produce finite stereo vocal estimates on one visible T4. No quality metrics or whole-mixture restoration claim. Proof: outputs/lanes/c4/provenance/c4-bsrnn-smoke-r1_verified.json. The SEP_BSR pipeline still needs its own separator/input/residual binding and execution.
+- Apollo default full-file FP32: private c4-apollo-smoke-r1 fails with CUDA OOM on the first input; preserve failure. Register the exact same-commit README alternative6s/overlap1s/context1s/batch2 as configuration2 before its execution. See APOLLO_SMOKE_CONTRACT.md and DEVIATIONS.md DVT003. No quality-driven choice, precision search or hidden default replacement. This direct-X smoke does not yet validate a post-decoder adaptation.
+- Published-benchmark numerical reproduction remains NOT_VALIDATED for both systems. Neither smoke nor C2's N disposition permits a superiority claim or a replacement confirm study.
+
+## SonicMaster source/default/license intake
+Exact source/model-card and VAE-license hashes are now recorded in src/lanes/c4/baselines/sonicmaster_pins.json. SM0 sourceab32b2d456e461b6bbc188d666caf2eabefa2f31 and SM5 sourcecdf43061f2474e54ec91bd0b4903eb3e5d15a229 share the pinned config. Both CLIs publish Euler10/guidance1/seed0, mode-VAE, batch10 and enable both TF32 flags. They clamp decoded chunks and use soundfile's default WAV/FLAC subtype. SM0 uses30s/10s chunk/overlap and does not finally trim to original length; SM5 uses VAE-native geometry and final trimming. Inference padding is distinct from evaluated-support padding, which remains forbidden.
+
+SonicMaster and FLAN-T5 model cards state Apache-2.0 at their locked revisions. The exact VAE LICENSE.md was read from the existing private SC203 frozen-assets dataset and matches its locked SHA; section2 grants research/non-commercial use subject to the agreement. Its license is Stability AI Community License Agreement (July5 2024), not Apache-2.0. No model or audio was downloaded locally. Independent unchanged-CLI T4 execution and complete source/runtime binding remain NOT_VALIDATED; historical C1 H1 adapter execution is not silently renamed as CLI reproduction.
+
+Subsequent SM0 feasibility receipt: c4-sm0-cli-r1 privatev1 is VERIFIED on both fixed TRAIN inputs using the unchanged CLI/source/defaults and pinned offline assets. Both outputs are stereo PCM16 with2200920 frames; input1323000 frames. Preserve this length difference. Source/default-bound feasibility is established, while author-environment reproduction, adapter-waveform parity and published-score reproduction remain NOT_VALIDATED. Receipt: outputs/lanes/c4/provenance/c4-sm0-cli-r1_verified.json. No configuration budget or scientific gate changed.
+
+SM5 c4-sm5-cli-r1 is also VERIFIED with exact1323000-frame outputs; author-environment/score parity remain unvalidated. SEP_BSR r3 is VERIFIED as the independently named HTDemucs/vocal-BSR/residual adaptation; no full CUP claim. Public released-baseline reproduction is governed by PUBLIC_REPRODUCTION_PLAN.md and its explicit validation intake boundary, never relabeled TRAIN.

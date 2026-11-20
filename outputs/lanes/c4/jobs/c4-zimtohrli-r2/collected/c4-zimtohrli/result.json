@@ -1,0 +1,73 @@
+{
+  "status": "COMPLETE_C4_ZIMTOHRLI_TESTS",
+  "all_pass": true,
+  "tests": {
+    "self_zero": true,
+    "noise_larger": true,
+    "unchanged_default_call": true,
+    "deterministic": true,
+    "silence_explicit": true,
+    "bounds_explicit": true,
+    "mismatch_rejected": true
+  },
+  "observations": {
+    "self_reference": {
+      "metric": "zimtohrli_bca3c9cd_raw_mono",
+      "channel_policy": "arithmetic_mean",
+      "metric_sample_rate": 48000,
+      "challenge_era_parity": "NOT_VALIDATED",
+      "status": "VALID",
+      "value": 0.0,
+      "mos_mapping_applied": false,
+      "num_rotators": 128,
+      "configuration_policy": "Unmodified default C++ constructor at the pinned source commit",
+      "legacy_parameter_getters": "UNAVAILABLE_IN_PINNED_CPP_BINDING"
+    },
+    "noise": {
+      "metric": "zimtohrli_bca3c9cd_raw_mono",
+      "channel_policy": "arithmetic_mean",
+      "metric_sample_rate": 48000,
+      "challenge_era_parity": "NOT_VALIDATED",
+      "status": "VALID",
+      "value": 0.009319126605987549,
+      "mos_mapping_applied": false,
+      "num_rotators": 128,
+      "configuration_policy": "Unmodified default C++ constructor at the pinned source commit",
+      "legacy_parameter_getters": "UNAVAILABLE_IN_PINNED_CPP_BINDING"
+    }
+  },
+  "source_pin": {
+    "repo": "google/zimtohrli",
+    "commit": "bca3c9cdaa505b2c1c2c4ef083c514db9f5f1d94",
+    "git_tree": "bca3c9cdaa505b2c1c2c4ef083c514db9f5f1d94",
+    "submodules": [
+      {
+        "path": "third_party/highway",
+        "mode": "160000",
+        "type": "commit",
+        "sha": "7fff3c667fb62475cdfb2b6c441452c8223c1a67"
+      }
+    ],
+    "setup_sha256": "28a992e104378dab9235c52d55a9e1d60be0c12993508bf595ed3f2d35b07177",
+    "package_name": "pyohrli",
+    "source_declared_version": "0.2.1",
+    "pypi_version_status": "HTTP404_ON_2026_11_20_BUILD_FROM_PINNED_SOURCE",
+    "challenge_era_revision": "UNKNOWN"
+  },
+  "source_hashes": {
+    "src/lanes/c4/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c4/eval/zimtohrli.py": "a66923e06f696f57b171c2480d5aefc239b4fc134e1474033b90351a2700aa5d",
+    "src/lanes/c4/eval/zimtohrli_source_pin.json": "6a84975ca7a0c934476eabb74b17c23a93814748acce6472d2342075618dea48",
+    "scripts/lanes/c4/zimtohrli_worker.py": "0768fc46291621a672ba86d5a0069955680f2fd2be949ccb96d4a2b349b6d2d6"
+  },
+  "binary_sha256": "318007d07a77e44cee4289b6397587fe3b35c8f1a550593dab7af9db38019915",
+  "wrapper_sha256": "60e5b898692db1a81c3167b8f79fc83dd1493d71638571beec390f8d3cc57c27",
+  "package_version": "0.2.1",
+  "compiler_version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "wall_s": 52.699691590000384,
+  "gpu_h": 0,
+  "challenge_era_parity": "NOT_VALIDATED",
+  "metric_profile": "Current upstream raw distance; arithmetic-mean mono"
+}

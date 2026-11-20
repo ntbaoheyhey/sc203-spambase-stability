@@ -1,0 +1,173 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-guards-r6",
+  "code_commit": "34e0c9f6badc21943fa15650a3b42f2b8fcac446",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "ca6373e5b3ec4189688cbc75469d62ce3be63b603b0496cf0200d9bc40f455ac"
+    },
+    {
+      "ref": "scripts/lanes/c4/guard_worker.py",
+      "sha256": "317d9034121e61d086ad56df26fd166c295758d2a1d43df6ce8a940ebab1c977"
+    },
+    {
+      "ref": "scripts/lanes/c4/live_capacity_c4.py",
+      "sha256": "46205f919da6b133afaadb7ad37113c72c10d56d2e82997833a5733b80f10941"
+    },
+    {
+      "ref": "scripts/lanes/c4/kaggle_access.py",
+      "sha256": "7255aaf1bcb5651adf1e4d8923c91c271c6b9b842b39aa83ea0c60d9c2ce6830"
+    },
+    {
+      "ref": "scripts/lanes/c4/dispatch_io.py",
+      "sha256": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad"
+    },
+    {
+      "ref": "scripts/lanes/c4/public_baseline_guard.py",
+      "sha256": "24c4f7679db93cb8e4a26da9818aff2f9bf5273f7e7af430a75be1a4249fc930"
+    },
+    {
+      "ref": "tests/lanes/c4/test_guards.py",
+      "sha256": "78302c48b29c05c54188b98fbabe50c93fb530677b26563a2ac0dc4f670038fe"
+    },
+    {
+      "ref": "tests/lanes/c4/test_public_baseline_guard.py",
+      "sha256": "96dd54b18eb0daa66fbfd9f9cdc2fca2d1a7d6a5fe722655ae0c50b6c6487dec"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "b41da4eb285196b0703d2c0d708ab7a129087b4d6960bc702ed3ea91276e1f4c"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_guards.py",
+      "sha256": "d00b8aafde98fbdd11f1c83932e1e8791eb924b637e189a625215d4cf441c10c"
+    },
+    {
+      "ref": "docs/lanes/c4/EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c4/guards.py": "ca6373e5b3ec4189688cbc75469d62ce3be63b603b0496cf0200d9bc40f455ac",
+    "scripts/lanes/c4/guard_worker.py": "317d9034121e61d086ad56df26fd166c295758d2a1d43df6ce8a940ebab1c977",
+    "scripts/lanes/c4/live_capacity_c4.py": "46205f919da6b133afaadb7ad37113c72c10d56d2e82997833a5733b80f10941",
+    "scripts/lanes/c4/kaggle_access.py": "7255aaf1bcb5651adf1e4d8923c91c271c6b9b842b39aa83ea0c60d9c2ce6830",
+    "scripts/lanes/c4/dispatch_io.py": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad",
+    "scripts/lanes/c4/public_baseline_guard.py": "24c4f7679db93cb8e4a26da9818aff2f9bf5273f7e7af430a75be1a4249fc930",
+    "tests/lanes/c4/test_guards.py": "78302c48b29c05c54188b98fbabe50c93fb530677b26563a2ac0dc4f670038fe",
+    "tests/lanes/c4/test_public_baseline_guard.py": "96dd54b18eb0daa66fbfd9f9cdc2fca2d1a7d6a5fe722655ae0c50b6c6487dec"
+  },
+  "script_sha256": "0e03296ab3cf8c8d3187440ebb7cbe0f375f6d7a7f6700bcde57a5fd615a3cb6",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-guards-r6/collected/c4-guards/result.json",
+      "bytes": 1177,
+      "sha256": "30ef1918e91f3fea95e6fd4ebfd359158d4de7d743e233cbb1c8edfea8259833"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-guards-r6/collected/c4-guards/tests.log",
+      "bytes": 2829,
+      "sha256": "6e9342f68710dd6ed022647de8f62584dc826bcf854e40b3d423f4bd16aba861"
+    }
+  ],
+  "start_utc": "2026-11-20T04:37:33.201461+00:00",
+  "end_utc": "2026-11-20T07:37:35.618303+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T04:35:25.661334+00:00",
+  "result_path": "c4-guards/result.json",
+  "collect_roots": [
+    "c4-guards",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "b921508d77c94929ba9ecfe43635d5b34f2eae07c0c2e8be98e8541104e5ee4c"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "eaedc2ec1b44e7152e1084b843f56e206b3ac909a16546fcf08a3935b39e15e3"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "2821874d68bb1bd4d945e76dfa76f5fdf6f293a3d7d1dd4b142ed35421912aca"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T04:36:25.174813+00:00",
+  "submission_commit": "88f2e6676b463dab9777d838f3d3092556e40bd3",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:36:22.841502+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:36:25.047473+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-guards-r6",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 25,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:37:33.200594+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 69,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146124075,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T07:37:34.004962+00:00",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-guards-r6",
+    "bytes": 806,
+    "sha256": "d294dce77e12729c44f9608ad2269e059408ec54d62ab81dd706def1042c0865",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.00030830678222222395
+}

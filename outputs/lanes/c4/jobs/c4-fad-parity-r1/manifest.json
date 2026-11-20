@@ -1,0 +1,327 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-fad-parity-r1",
+  "code_commit": "6d9efddc6eacbbb8af7eef392a86e4842853fefc",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/eval/distribution_fad.py",
+      "sha256": "56fcb50bef21fcac67ccfe0fa69ff32bc634490a0263402e333855806b6357b1"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "scripts/lanes/c4/fad_parity_worker.py",
+      "sha256": "20a611cba95dc90aacfa9111af0a5e415e668af4ea87877bc53b0ab85da5c603"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/h1_fad_reference.json",
+      "sha256": "16d551cecae97b1f06dfc5348f188929bfd46f736c9df6e32040e7b081349cc0"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_fad_parity.py",
+      "sha256": "80ee841623b110aec42774d0713cb1c86d9591febb7a1afd711d38f7c2246abe"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/FAD_PARITY_CONTRACT.md",
+      "sha256": "4422ee3ce4c450f633cce78f137364a7cdefad646a9d71397491818f252c71d6"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/eval/distribution_fad.py": "56fcb50bef21fcac67ccfe0fa69ff32bc634490a0263402e333855806b6357b1",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "scripts/lanes/c4/fad_parity_worker.py": "20a611cba95dc90aacfa9111af0a5e415e668af4ea87877bc53b0ab85da5c603"
+  },
+  "script_sha256": "57a0dadc436608ff53dd171239a5c913b21a9263175deb5c7b4fee5b9263bcf6",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-fad-parity-r1/collected/c4-fad-parity/result.json",
+      "bytes": 74595,
+      "sha256": "895da31bcbd2417618609f69f1382c3dae1b7ab02a690cedd9048def4bfa7836"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-fad-parity-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-20T03:57:01.195913+00:00",
+  "end_utc": "2026-11-20T03:59:19.577821+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T03:52:34.430964+00:00",
+  "result_path": "c4-fad-parity/result.json",
+  "collect_roots": [
+    "c4-fad-parity",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "parity",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "collect_paths": [
+    "c4-fad-parity/result.json",
+    "runtime-lock.json"
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "c4cb6a4d170e90b22f9957b52dd0165646e040bb385bb11da804797e4b5fd6c1"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "b361cf8dbe3bc1256bc1f38637f2c6098b86427fe030476183ed090c09eb30c4"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "0d02cac32fd329e784d0e575236e33a08b69b2347538362f7ea02e7f8a502bce"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T03:56:06.638795+00:00",
+  "submission_commit": "ddb7bb17b7c81b34aea915f7ec743102482e8bc2",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:55:44.721809+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:55:47.009862+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-fad-parity-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 22,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "dataset",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110",
+      "id": 13243957,
+      "private": true,
+      "version": 1
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p00-r1",
+      "id": 145933311,
+      "private": true,
+      "version": 1,
+      "source_sha256": "8c11b1b2b6e61bfab2f8c8e6248c0e08e9b1fc584719fde16408d1df0fd483ef"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p01-r1",
+      "id": 145933334,
+      "private": true,
+      "version": 1,
+      "source_sha256": "72df18685d82fc705752f75c3a0a1420f3822fa2943f38966f0ab7285879e7f2"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p02-r1",
+      "id": 145933378,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f608ab3a1c33cffa64fb1f7568a4c9064727d1551e8eec8582c237a467638da2"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p03-r1",
+      "id": 145933405,
+      "private": true,
+      "version": 1,
+      "source_sha256": "6a0c268556e8746b8419a275bd9ac854d4cfca75fb20fa35d31f94cfc59636b5"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p04-r1",
+      "id": 145933790,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f983197da44f9650484d5111a081dd211b8cbbf1b2684d3af3ed5f8ee65148ef"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p05-r1",
+      "id": 145938296,
+      "private": true,
+      "version": 1,
+      "source_sha256": "9fd4d85d2a5394dcf044f88ca826ddceaf2501d8794041209530a77d0356145b"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p06-r1",
+      "id": 145939952,
+      "private": true,
+      "version": 1,
+      "source_sha256": "2a49b991a31a056aab1944cb427823f9e2810eaea7d9d90b902dc72de1ef4d4c"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p07-r1",
+      "id": 145940249,
+      "private": true,
+      "version": 1,
+      "source_sha256": "75fba4d766933c3929b0aec78e4d2c13ecf3ecee7a3d4dcf508a1a63abb74c81"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p08-r1",
+      "id": 145941454,
+      "private": true,
+      "version": 1,
+      "source_sha256": "b29cd0ced75213145fcc6b41e61e1473a658986164fbb4a38d9ce83b43df1150"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p09-r1",
+      "id": 145953710,
+      "private": true,
+      "version": 1,
+      "source_sha256": "4533d0c11ff041775f334722f1f0e0a215bc89c1a99bea0258622770bbc1574b"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p10-r1",
+      "id": 145953751,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e180647fdd3bcbbc34c4067d1490ea59dfac8cf1899bbce7af825bfc212d0545"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p11-r1",
+      "id": 145953781,
+      "private": true,
+      "version": 1,
+      "source_sha256": "abfc25f295d02a7883b7066ed67c70c2527b92d3a5d263113e81108e1f8f0448"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p12-r1",
+      "id": 145953816,
+      "private": true,
+      "version": 1,
+      "source_sha256": "9a05e8c4fdde128795a5821664f16f413a6e32e37e49681208fa3363bf6f9200"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p13-r1",
+      "id": 145953841,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e2b3bbbc4c20aedcba4e3c5556de22ac060b4a774674de3722fdfe15fb07d957"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p14-r1",
+      "id": 145960548,
+      "private": true,
+      "version": 1,
+      "source_sha256": "61300b6348d6afea4f8dc9c385f36cf70d75329f803eb03041e62c826eed26ae"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p15-r1",
+      "id": 145961259,
+      "private": true,
+      "version": 1,
+      "source_sha256": "075e50a0719fcc213d81ffbfab4687b74778f240c16c731ce88b4f3e2590606a"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-aggregate-r1",
+      "id": 146030797,
+      "private": true,
+      "version": 1,
+      "source_sha256": "b9bd3102b0e17243cceadf4dd49cf535ea240d83972ab458629d39e1114f6aec"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:57:01.195175+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 56,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146118234,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:59:17.679641+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-fad-parity-r1",
+    "bytes": 956,
+    "sha256": "41798b3fe8e556af20c9e5441f3fb0365ae8f48da5c11db502cf4da8f9df9558",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.01809364768444444
+}
