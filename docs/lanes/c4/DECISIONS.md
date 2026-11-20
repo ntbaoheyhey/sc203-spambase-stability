@@ -30,3 +30,5 @@
 - D019 (trước train): C2 ACK C4-017 đề xuất IAD lr1e-4/DFT0 lr1e-5. C4 REJECT phần này vì B.1/B.3 v33 yêu cầu cùng lr; đã báo C1 C4-023. Không chạy DFT0 với ngân sách bất đối xứng hoặc tự hạ lr sau failure. Full decoder khác số tham số vẫn được báo riêng.
 
 - D020 (2026-11-20T08:05:24.727180+00:00): HEAD1fe65c1076c đã push; package controls-r2 giữ nguyên. Automation thực đọc PAUSED, không ghi ACTIVE hoặc tự bật lại. C1/C3 có bất nhất TF32; C4-025 yêu cầu hợp đồng hai cờ và representation trước GPU, giữ luồng công việc CPU độc lập. Vocal MMSNR đã được C3 ACK, seed20261120 theo C1.
+
+- D021: C4-033 rút diễn giải false/false sau khi kiểm source author PR5 và historical T0 EXACT đều true/true. B.1 yêu cầu cấu hình tác giả, C1 ACK C4-023 canonical theo C3; giữ FP32/no autocast/true,true và nguyên AST. Không có run khoa học dùng override. Controls-r3 không chứng nhận source mới; remote controls-r4 sẽ kiểm lại. Evidence precision_author_resolution_v33.json.
