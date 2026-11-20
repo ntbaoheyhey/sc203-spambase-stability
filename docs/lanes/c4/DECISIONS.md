@@ -7,3 +7,6 @@
 - D006: A4 exists, so publish focused requests and keep researching independently. No claim accepted from a nonexistent delivery.
 
 - D007: Keep full-owner capacity fail-closed on HTTP404. Do not exclude unreadable non-SC203 entries; preserve r1 as pre-save admission block and use freshly verified gianghuongtruong for guard r2.
+
+- D008: Preserve originally committed TRAIN parity thresholds; treat C2-013 provisional absolute KL1e-8 as a separate additional admission check, never retroactively edit parity fixtures or pass criteria. C2-013 ACK sent before viewing parity outputs.
+- D009: Persist only structured admission stage, exception type, HTTP status and save-uncertainty flag. Never record raw API exception text, headers, signed URLs or credentials. A diagnostic does not authorize retry.

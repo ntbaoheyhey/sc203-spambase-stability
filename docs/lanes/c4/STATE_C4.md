@@ -1,15 +1,15 @@
-UTC: 2026-11-20T02:33:36.967875+00:00
+UTC: 2026-11-20T02:43:28.384557+00:00
 ROLE: C4 baseline and evaluation harness; paper B
 BRANCH: lane/c4-baselines
-HEAD_PUSHED: 4cafb3659d9213c9d7fedb67cffc99c37882cb8e
+HEAD_PUSHED: 17587ba28881f94af0cecc250cd9377b18772472
 AUTOMATION: sc203-c4-t-th-c ACTIVE every 15 minutes
-DISPATCHER: caffeinate7755; log .qa/c4/dispatch-20261120T022921Z.log
-KAGGLE: guard r2 VERIFIED PASS7; parity p0/p1 and MSR tests prepared; bootstrap parked admission
-LEASE: version2 four C4 accounts; fresh admission still required
-DISK: 54.2GB; small files only
-A4: single correction round closed; only individually verified facts accepted
-SCIENCE: no C2 scores, no test60 files, no official test
-E1: TRAIN parity next; MSR numerical contract/code pinned, runtime tests queued
-E2: initial plan; eligibility independently pinned
-NEXT: guard runtime; account bootstrap/mounts; two TRAIN parity jobs
+DISPATCHER: absent; previous pre-save admission exit; reconcile before restart
+KAGGLE: guard r2 VERIFIED PASS7; MSR r1 VERIFIED PASS5; parity p0 last RUNNING; p1/BSR PREPARED
+LEASE: version2 four C4 accounts; fresh full admission required
+DISK: 54233722880 bytes; small files only
+A4: single correction round closed; individually verified facts only
+SCIENCE: no C2 scores, no test60 result files, no official test; no FREEZE
+E1: scalar TRAIN parity pending; C2-013 requirements received; original tolerance unchanged
+E2: source/default eligibility pinned progressively; no dev admission
+NEXT: reconcile refs, fix safe admission diagnostics, collect parity, Zimtohrli and vocal smoke
 END_REASON: ACTIVE_WORK

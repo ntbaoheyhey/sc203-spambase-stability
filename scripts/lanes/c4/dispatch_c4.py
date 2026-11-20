@@ -31,6 +31,16 @@ def command(*args):
     except subprocess.TimeoutExpired:
         raise RuntimeError('Metadata collection exceeded 900s; no resubmission; inspect partial files') from None
     if result.returncode:
+        for line in result.stderr.splitlines():
+            try:
+                detail=json.loads(line)
+            except (ValueError,TypeError):
+                continue
+            if isinstance(detail,dict) and detail.get('event')=='C4_JOB_ERROR':
+                # Copy only the explicitly safe fields, never arbitrary subprocess text.
+                fields=['event','utc','stage','exception_type','http_status',
+                        'automatic_save_retry','kernel_ref','manifest_status','save_may_have_occurred']
+                print(json.dumps({k:detail[k] for k in fields if k in detail}),flush=True)
         raise RuntimeError('Metadata command failed: '+args[0]+'; inspect manifest/log')
 
 

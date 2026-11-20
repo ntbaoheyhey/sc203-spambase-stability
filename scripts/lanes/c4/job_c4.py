@@ -13,6 +13,12 @@ from dispatch_io import read_json,write_json,read_status,exact_ref_before_submit
 from kaggle_access import authenticate, quota, output_pages
 
 IMAGE = 'gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01'
+ADMISSION_STAGE = 'local_guard'
+
+
+def admission_stage(name):
+    global ADMISSION_STAGE
+    ADMISSION_STAGE = name
 
 
 def now():
@@ -33,6 +39,7 @@ def main():
     assert shutil.disk_usage(root).free >= 50_000_000_000
     api = authenticate(account)
     if args.action == 'submit':
+        admission_stage('package_and_science_guards')
         from account_pool_c4 import ensure_inputs
         c4_guard(account, manifest['kernel_ref'])
         pre_submit(root, folder, manifest)
@@ -172,6 +179,7 @@ def main():
         request.competition_data_sources = []
         # Reconcile the exact ref immediately before every save. A PREPARED
         # local manifest is never evidence that Kaggle has no existing version.
+        admission_stage('exact_ref_reconciliation')
         existing, absence_proof = exact_ref_before_submit(account, manifest['kernel_ref'])
         manifest['exact_ref_pre_submit'] = dict(observed_utc=now(),
             kernel_ref=manifest['kernel_ref'], **absence_proof,
@@ -194,22 +202,29 @@ def main():
                 kernel_ref=manifest['kernel_ref'], status=existing)), flush=True)
             return
         from live_capacity_c4 import live_capacity
+        admission_stage('full_live_capacity_initial')
         live = live_capacity(account, api)
         manifest['live_capacity_before'] = live
         assert live['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
+        admission_stage('input_access')
         manifest['input_access'] = ensure_inputs(account, kernels=metadata['kernel_sources'], datasets=metadata['dataset_sources'])
+        admission_stage('final_package_and_science_guards')
         pre_submit(root, folder, manifest)
+        admission_stage('full_live_capacity_final')
         manifest['live_capacity_before'] = live_capacity(account, api)
         assert manifest['live_capacity_before']['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
         if gpu:
+            admission_stage('fresh_gpu_quota')
             fresh = quota(api)
             assert fresh['available_hours'] > 0, 'No actual Kaggle quota available'
             manifest['quota_before'] = dict(observed_utc=now(), **fresh)
             request.session_timeout_seconds = min(request.session_timeout_seconds, int(fresh['available_hours']*3600))
             assert request.session_timeout_seconds > 0
+        admission_stage('fresh_lease')
         lease = c4_guard(account, manifest['kernel_ref'])
         manifest['account_lease_version'] = lease['version']
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
+        admission_stage('save_acceptance')
         try:
             with api.build_kaggle_client() as client:
                 saved = client.kernels.kernels_api_client.save_kernel(request)
@@ -223,6 +238,7 @@ def main():
                 acceptance='UNKNOWN',automatic_retry=False)
             write(path, manifest)
             raise RuntimeError('Save acceptance unknown; inspect manifest.submission_error') from None
+        admission_stage('save_response_and_readback')
         manifest['kernel_ref'] = (saved.ref or metadata['id']).removeprefix('/code/')
         manifest['version'] = saved.version_number; manifest['kernel_id'] = saved.kernel_id
         if saved.error or saved.invalid_kernel_sources or saved.invalid_dataset_sources:
@@ -328,4 +344,25 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception as error:
+        # Never persist exception text, URLs, headers, credentials or request bodies.
+        response = getattr(error, 'response', None)
+        detail = dict(event='C4_JOB_ERROR', utc=now(), stage=ADMISSION_STAGE,
+            exception_type=type(error).__name__, http_status=getattr(response, 'status_code', None),
+            automatic_save_retry=False)
+        if len(sys.argv)==3 and sys.argv[1]=='submit':
+            try:
+                folder=job_folder(Path(__file__).resolve().parents[3], Path(sys.argv[2]))
+                row=read_json(folder/'manifest.json')
+                detail.update(kernel_ref=row['kernel_ref'], manifest_status=row['status'],
+                    save_may_have_occurred=ADMISSION_STAGE in {'save_acceptance','save_response_and_readback'})
+                import fcntl
+                with (folder/'admission-errors.jsonl').open('a') as stream:
+                    fcntl.flock(stream,fcntl.LOCK_EX)
+                    stream.write(json.dumps(detail,sort_keys=True)+'\n');stream.flush()
+            except Exception:
+                pass
+        print(json.dumps(detail),file=sys.stderr,flush=True)
+        raise SystemExit(1) from None
