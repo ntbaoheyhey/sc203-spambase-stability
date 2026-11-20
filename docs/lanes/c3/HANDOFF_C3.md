@@ -1,6 +1,8 @@
 # Current handoff: C3-v33 P0
 
-Read REQUEST_C3_v33.md first. Antigravity is unavailable; C3 performs A3 research. The historical v32 task text below is archival and does not authorize new jobs. The existing automation keeps its ID and current paused status, with its resume prompt updated to v33.
+Read REQUEST_C3_v33.md first, then STATE_C3.md, NEXT_ACTIONS.md and the current shared inbox. Antigravity is unavailable; C3 performs A3 research. Current user continuation is active. The existing automation sc203-c3-t-th-c is ACTIVE every15min in chat01a1f7e0-23ed-70f3-bcb9-51133bda1910; verified2026-11-20T12:38UTC. The historical v32 task text below is archival and does not authorize new jobs or override current state.
+
+At12:39UTC, push172ed11241 is confirmed. Phone IR staging is COMPLETE/metadata-verified20/20; EXT-clean-r2 and full-reference-r3 remain active. TRAIN-r3 is prepared with original148 records preserved, awaiting C1 canonical stage-input lock. D3p002 requests at C4pinb896e907ee have been intaken/validated, lock requested in C3-065. C2 renderer private access was delivered in C3-064; immutable scoring request still pending. Next unused message ID is C3-066. STATE/NEXT_ACTIONS and immutable receipts govern subsequent changes.
 
 # C3 handoff
 
