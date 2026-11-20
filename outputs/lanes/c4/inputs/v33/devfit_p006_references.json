@@ -1,0 +1,3023 @@
+{
+  "schema": "sc203-c4-scoring-references-v1",
+  "split": "DEV_FIT",
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "kernel_sources": [
+    "vanthinhh/sc203-c3-v33-stage-fit-r3",
+    "cementtttt/sc203-c3-v33-latent-fit-p001-r2"
+  ],
+  "dataset_sources": [],
+  "items": [
+    {
+      "source_id": "1514378",
+      "row_id": "1514378_deg1",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 94,
+      "clip_end": 124,
+      "types": [
+        "big"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        true,
+        2
+      ],
+      "prompt": "Remove excess reverb and make it sound cleaner.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "big",
+          [
+            [
+              8.722605235283245,
+              17.081642817879363,
+              10.48604303127593
+            ],
+            [
+              1.7044415900665215,
+              5.4686929848761014,
+              4.89406016126487
+            ],
+            [
+              2.133313616534811,
+              10.522571519160534,
+              2.5680876304673803
+            ],
+            0.21667457435505377
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00709.json",
+      "row_ordinal_zero_based": 22,
+      "metadata_row_sha256": "05c4bfda5eb027c9f5dbd9a970ed16c3df8654ee85bbacce0545a1d108bbced9",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1514378_deg1/record.json",
+        "sha256": "f49840c4d1dba91c33effb27a0616782bef0de7be5768dcb11e8061d9df0b6fe"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1514378_deg1/C.flac",
+          "sha256": "e3c632dd36efb184c321992cde217660a4da578582f3db50d371c06717e702af",
+          "pcm_float32_sha256": "add2f18db3b78090bdbbdebe9eab8eee2a7b30a982991d0dbb1f346ece830d22",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1514378_deg1/X.flac",
+          "sha256": "4e0a77c6484ce1cd21366e10d9f76becf2311cf1248ef7b8f195ecfae7c94f09",
+          "pcm_float32_sha256": "3f9fb08642f6fd3b7363500a633bdd52fafff47685b3ff6a833722f4d0b36b86",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1514378_deg1/S.wav",
+          "sha256": "54bada47cd8609c21d50d18ed3f9beeadf01b144cbaa87516599e51950a8b905",
+          "pcm_float32_sha256": "01ba8c73877ff69f22d9380f723d69017156e167e5621f36a89d47c6c155709b",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1514378",
+      "row_id": "1514378_deg2",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 94,
+      "clip_end": 124,
+      "types": [
+        "xband"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please.",
+      "degradation_tracking": {
+        "EQ": [
+          "xband",
+          [
+            12,
+            [
+              -3,
+              1,
+              0,
+              -6,
+              -4,
+              -4,
+              6,
+              6,
+              0,
+              -4,
+              3,
+              -5
+            ]
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00709.json",
+      "row_ordinal_zero_based": 23,
+      "metadata_row_sha256": "3c8e1df708cf62373329f027beb0fc952984e12f0383e8ffa5fe139635ae3901",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1514378_deg2/record.json",
+        "sha256": "f836379094f1d009c37ce3abb3373954b57dd010c68a022733a2bb946a20aea0"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1514378_deg2/C.flac",
+          "sha256": "e3c632dd36efb184c321992cde217660a4da578582f3db50d371c06717e702af",
+          "pcm_float32_sha256": "add2f18db3b78090bdbbdebe9eab8eee2a7b30a982991d0dbb1f346ece830d22",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1514378_deg2/X.flac",
+          "sha256": "3a7b0fb478b56acd57f779659c77ba715e75cd049c6ae3429e7a2f6ae60d88ec",
+          "pcm_float32_sha256": "fee931a43e9048bee90b434f7acc42910ec6f1d7881b6d28c9723ed1d00f885e",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1514378_deg2/S.wav",
+          "sha256": "5a5fb068eade86accc9456fe986981f3c81dce21a283aa357c7aa8f1e77dc294",
+          "pcm_float32_sha256": "e22aa82a0f15b7d956b08d593a41909d57a0011e8e23f470b216fe3bbc73b2bc",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1514378",
+      "row_id": "1514378_deg3",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 94,
+      "clip_end": 124,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "This song has too much of reverb present, can you please reduce it?",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            2,
+            "1st_baptist_nashville_far_close"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00709.json",
+      "row_ordinal_zero_based": 24,
+      "metadata_row_sha256": "0a15026da9ec086ce2e963a8dec0764d19f05c59b29f6c1357e323819766b148",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1514378_deg3/record.json",
+        "sha256": "3c554193e019f7bcb18243e0f2f72ada0d90fbbbea94afa7fda7586d042ea8a0"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1514378_deg3/C.flac",
+          "sha256": "e3c632dd36efb184c321992cde217660a4da578582f3db50d371c06717e702af",
+          "pcm_float32_sha256": "add2f18db3b78090bdbbdebe9eab8eee2a7b30a982991d0dbb1f346ece830d22",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1514378_deg3/X.flac",
+          "sha256": "84d9ab95a6ea5651f8fa638d75442e5d23666cfce4c97c14027a17404a02f6ae",
+          "pcm_float32_sha256": "39ad02a21da49210c0266f5a77e627324aa5d700292e4cf19fd9d388af6aee8c",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1514378_deg3/S.wav",
+          "sha256": "020f4df354e1b126202146869ebaa36a7d5c5c8eab0ad9ae24999485da680218",
+          "pcm_float32_sha256": "552d3a83f91f486509f972bbf4deeb388c1c81b696a4456ec2013b77224d78d3",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1514378",
+      "row_id": "1514378_deg4",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 94,
+      "clip_end": 124,
+      "types": [
+        "volume"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Can you make this sound louder, please?",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "volume",
+          [
+            0.01
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00709.json",
+      "row_ordinal_zero_based": 25,
+      "metadata_row_sha256": "c1a9c7c4c5448a349f9e42680a544b3ac8ffe0ea2714b89deca16f84df8f4445",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1514378_deg4/record.json",
+        "sha256": "46744ef6beb78e879e72a18d4bebb62aca309c9c33965e1ac3956b008eebe403"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1514378_deg4/C.flac",
+          "sha256": "e3c632dd36efb184c321992cde217660a4da578582f3db50d371c06717e702af",
+          "pcm_float32_sha256": "add2f18db3b78090bdbbdebe9eab8eee2a7b30a982991d0dbb1f346ece830d22",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1514378_deg4/X.flac",
+          "sha256": "36bcffad03de07088737cd686b70550c7f7bc3d7b085e54b1f6fc4e1595a8194",
+          "pcm_float32_sha256": "50603331af330cd13dc6f3a1c8a9ee9742bd39d88718c5e4829c093251ca26a9",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1514378_deg4/S.wav",
+          "sha256": "3ae187baa5e9c8ecb843f33f83f78563a7090794ceb361bac4e81cdeb3e98188",
+          "pcm_float32_sha256": "ad5dc840b9d374b4d0a8cc7718524934a5d59520019ea14b2c7b98bb7d05cba2",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1514378",
+      "row_id": "1514378_deg5",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 94,
+      "clip_end": 124,
+      "types": [
+        "mic",
+        "real"
+      ],
+      "groups": [
+        "EQ",
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Improve the naturalness of the recording. Reduce the roominess or echo.",
+      "degradation_tracking": {
+        "EQ": [
+          "mic",
+          [
+            9,
+            "IR_realme_gt"
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            4,
+            "falkland_tennis_court_b_format"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00709.json",
+      "row_ordinal_zero_based": 26,
+      "metadata_row_sha256": "c9b3190dd5b6a126e093a43293f1d666ffdb3f064554bc78ca7a66794887688c",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1514378_deg5/record.json",
+        "sha256": "c83a9ee06a4b9330f97413f60aa98a9c3720b987637281d442d950dedc11204c"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1514378_deg5/C.flac",
+          "sha256": "e3c632dd36efb184c321992cde217660a4da578582f3db50d371c06717e702af",
+          "pcm_float32_sha256": "add2f18db3b78090bdbbdebe9eab8eee2a7b30a982991d0dbb1f346ece830d22",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1514378_deg5/X.flac",
+          "sha256": "f8ddfe1004b229400f03b3efb7ab5d422a4df3a71f277d5ac263ce19b0f5a731",
+          "pcm_float32_sha256": "68c35665c43d69f7da0d827a736770fe9e3d4542ce04e6c46511c54e51bed106",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1514378_deg5/S.wav",
+          "sha256": "1fd09683fc8366ff73da72da0701c64f41e6ae2b23f135c2bd261c4390686562",
+          "pcm_float32_sha256": "e60fc2966afe926a32008c512e1952a39ba1748110460fd2c61d0a3b3561480f",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1514378",
+      "row_id": "1514378_deg6",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 94,
+      "clip_end": 124,
+      "types": [
+        "mic",
+        "real"
+      ],
+      "groups": [
+        "EQ",
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        true,
+        5
+      ],
+      "prompt": "Remove the church effect, please, lol. This audio was recorded with a phone, can you fix that, please?",
+      "degradation_tracking": {
+        "EQ": [
+          "mic",
+          [
+            9,
+            "IR_realme_gt"
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            9,
+            "roncooke_tsfr"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00709.json",
+      "row_ordinal_zero_based": 27,
+      "metadata_row_sha256": "54f2d5a5953304179f0816d1edb200457040c35212e3ebabef1612b2ba9f6ccc",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1514378_deg6/record.json",
+        "sha256": "f632df75af41bb3525fab4531ad2321233168abc6a16523493753bb13f3f0e3a"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1514378_deg6/C.flac",
+          "sha256": "e3c632dd36efb184c321992cde217660a4da578582f3db50d371c06717e702af",
+          "pcm_float32_sha256": "add2f18db3b78090bdbbdebe9eab8eee2a7b30a982991d0dbb1f346ece830d22",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1514378_deg6/X.flac",
+          "sha256": "122c1169e01fe46c8c5e4900a00b2d933fff154ccf9442aa06f351f44509d17b",
+          "pcm_float32_sha256": "aba74db8645ba2826f2741761c01aba5275302ec25ea535b0eb0e88b9e17e65e",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1514378_deg6/S.wav",
+          "sha256": "01eb9e4052b234509bd74f166bd4d4686f18e882564cf5607937d4581e90573e",
+          "pcm_float32_sha256": "e7d89a933b646a169dad694b63e2503cd69d99f803c6e309f1aff4fbbf713a5d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1514378",
+      "row_id": "1514378_deg7",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 94,
+      "clip_end": 124,
+      "types": [
+        "xband",
+        "volume",
+        "comp"
+      ],
+      "groups": [
+        "EQ",
+        "Amplitude",
+        "Dynamics"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Remove the compression, please. Enhance the loudness without distorting the signal. Make the EQ curve smoother and more natural.",
+      "degradation_tracking": {
+        "EQ": [
+          "xband",
+          [
+            8,
+            [
+              4,
+              -6,
+              0,
+              3,
+              5,
+              0,
+              6,
+              0
+            ]
+          ]
+        ],
+        "Dynamics": [
+          "comp",
+          [
+            -41,
+            12.6,
+            119,
+            241,
+            16.2
+          ]
+        ],
+        "Reverb": [],
+        "Amplitude": [
+          "volume",
+          [
+            0.001
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00709.json",
+      "row_ordinal_zero_based": 28,
+      "metadata_row_sha256": "8aac2f35b90289d654608a473675f43ec0479330d6bea0712c907916a247c642",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1514378_deg7/record.json",
+        "sha256": "8f0f91ac274be894744ea9303cb47e1d85b8390d5c3c7e9264ef21363a82b2bc"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1514378_deg7/C.flac",
+          "sha256": "e3c632dd36efb184c321992cde217660a4da578582f3db50d371c06717e702af",
+          "pcm_float32_sha256": "add2f18db3b78090bdbbdebe9eab8eee2a7b30a982991d0dbb1f346ece830d22",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1514378_deg7/X.flac",
+          "sha256": "a316aa0bca52cce3ec81ace2866e951d616a5dcf1324d02cfba432c3ea312a8b",
+          "pcm_float32_sha256": "b7fa8051ed760572fedd55d14ee54499a2b057d228ca3ae11564a0141b506419",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1514378_deg7/S.wav",
+          "sha256": "d7ef996365043c2951307866ec4299db8dfa166b95a022a51650c3ec8f7c2b61",
+          "pcm_float32_sha256": "c884262ba2a60e4e9b9805276f733cab4245cd1a2262684c61753a63d4b763f2",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1559044",
+      "row_id": "1559044_deg1",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 90,
+      "clip_end": 120,
+      "types": [
+        "clip"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Make the audio smoother and less distorted.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            5
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00783.json",
+      "row_ordinal_zero_based": 65,
+      "metadata_row_sha256": "f0e7608bf0fee2fb5733e1250d91a51c44a87ddea9e90394848109e35606d3cc",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1559044_deg1/record.json",
+        "sha256": "b6871f60e87bf835db42e9c85d02217dda4af5c8a8c3a40292b13d3521ab4f6c"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1559044_deg1/C.flac",
+          "sha256": "1830b9493685ab659ba1bc71ba2f2fc04f3d63b2ff765c0979f8e074eceb1137",
+          "pcm_float32_sha256": "47e0a5cef25dce5dbc469adee461acc4039914aeecf1e7979db425ec7e9359ba",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1559044_deg1/X.flac",
+          "sha256": "9b1ca46de97db746ce59cebdbea9943f48f90e7d9557d86ada89795d38033c56",
+          "pcm_float32_sha256": "de8ec33b55b1d3156271866f73bc0d3c7b25d7feb75beb9e95a47a18b861f61e",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1559044_deg1/S.wav",
+          "sha256": "882d7be74fa225df933783bf252973826ded7e1d1e92ed21b726083ce73e26c9",
+          "pcm_float32_sha256": "f664096592457ccd410176fad88f38920cac886114342b0757fceb5c39eaefd5",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1559044",
+      "row_id": "1559044_deg2",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 90,
+      "clip_end": 120,
+      "types": [
+        "volume"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Increase the overall level.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "volume",
+          [
+            0.003
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00783.json",
+      "row_ordinal_zero_based": 66,
+      "metadata_row_sha256": "25e1cb5b7bbace9dc4333268d6b2f4f3bda321a23272214a888b67e51a1a4dfc",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1559044_deg2/record.json",
+        "sha256": "902694d5074395e03c676c2d2e1842b48259c07c715bad600435487c8542fe25"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1559044_deg2/C.flac",
+          "sha256": "1830b9493685ab659ba1bc71ba2f2fc04f3d63b2ff765c0979f8e074eceb1137",
+          "pcm_float32_sha256": "47e0a5cef25dce5dbc469adee461acc4039914aeecf1e7979db425ec7e9359ba",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1559044_deg2/X.flac",
+          "sha256": "c4937a6b43d6c70436c62a73ed97c2ffa12523d10dd06cdf1e9b4459654fc433",
+          "pcm_float32_sha256": "7a37d5d93b0d58211de1f787cb99c5e5148dc49e814e90e7f4b40fce8d8dfd00",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1559044_deg2/S.wav",
+          "sha256": "70fd0fae2eee3221c06e1f12613856ecbff26e9ca7acd6c6035f6b8e690f713b",
+          "pcm_float32_sha256": "04a209fdacb70e36cc93c7c2115eecb8a15a7c8a343078022a2ed1e496fc61ca",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1559044",
+      "row_id": "1559044_deg3",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 90,
+      "clip_end": 120,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Reduce the roominess or echo.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            9,
+            "roncooke_tsfr"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00783.json",
+      "row_ordinal_zero_based": 67,
+      "metadata_row_sha256": "9a08f8600702c304ccbf33c05828f7ed3f70504c3f2145038ac7fd6805340d07",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1559044_deg3/record.json",
+        "sha256": "383363bb501488aa7bc568c93de66648750e52cca8936a920039431cc445dcc7"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1559044_deg3/C.flac",
+          "sha256": "1830b9493685ab659ba1bc71ba2f2fc04f3d63b2ff765c0979f8e074eceb1137",
+          "pcm_float32_sha256": "47e0a5cef25dce5dbc469adee461acc4039914aeecf1e7979db425ec7e9359ba",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1559044_deg3/X.flac",
+          "sha256": "a69722d5e108ee9d4932da30d8e968af40c30fd07220a444a024372f1c1dcb8a",
+          "pcm_float32_sha256": "0891c3654b21136ec7ac33c4cfc9b782f60a77e1a39b452d6fdab198fad81d93",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1559044_deg3/S.wav",
+          "sha256": "8aa4e86ef3af0c0ba279e0d04bf866f533f3e28081665d928e3033732dd35e90",
+          "pcm_float32_sha256": "14141355793c62a8fead0c705ce2ccae37a2a89d3c88a4e79ad118b898a1fe26",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1559044",
+      "row_id": "1559044_deg4",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 90,
+      "clip_end": 120,
+      "types": [
+        "warm"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Increase the warmth, please.",
+      "degradation_tracking": {
+        "EQ": [
+          "warm",
+          [
+            13
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00783.json",
+      "row_ordinal_zero_based": 68,
+      "metadata_row_sha256": "9108ba5bcc5c7158675e047009dd2c54a050792b3108d8e71f0b86823bc87f94",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1559044_deg4/record.json",
+        "sha256": "7be1648f1abff28ae5688cd9019bb7f494927935961a1dcde2b38f421e7bf8bb"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1559044_deg4/C.flac",
+          "sha256": "1830b9493685ab659ba1bc71ba2f2fc04f3d63b2ff765c0979f8e074eceb1137",
+          "pcm_float32_sha256": "47e0a5cef25dce5dbc469adee461acc4039914aeecf1e7979db425ec7e9359ba",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1559044_deg4/X.flac",
+          "sha256": "ee186d00426077a772989a18423b1685e85fdf8d1467cb6052fb1fe32711fbb0",
+          "pcm_float32_sha256": "adff000c2c2e9618ef462bb460e065b52af3005992debf66cc2e5da5ca84a670",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1559044_deg4/S.wav",
+          "sha256": "9d8dcfeb500ffe20db26c43b6b399d4bba6825bee6f5feb40bbdeab2c769ba0c",
+          "pcm_float32_sha256": "656759e14f255865b773fc0545dc2950b0d7f97575ff6e2531678703cadbbab6",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1559044",
+      "row_id": "1559044_deg5",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 90,
+      "clip_end": 120,
+      "types": [
+        "clarity",
+        "big"
+      ],
+      "groups": [
+        "EQ",
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Clean this off any echoes! Increase the clarity!",
+      "degradation_tracking": {
+        "EQ": [
+          "clarity",
+          [
+            5
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [
+          "big",
+          [
+            [
+              14.134686832498137,
+              16.91269934230904,
+              8.597499407199873
+            ],
+            [
+              12.603097708460153,
+              7.988456115616241,
+              4.855381529376601
+            ],
+            [
+              12.49611712304513,
+              7.858472230789222,
+              2.578923095851814
+            ],
+            0.09793579576805432
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00783.json",
+      "row_ordinal_zero_based": 69,
+      "metadata_row_sha256": "26c1142a7bd9b17756c7580ad3f9271a7daeb050bf1950a3e03bb7ac8640116c",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1559044_deg5/record.json",
+        "sha256": "3da6db7e8654aa5887075d79bf249a3cec9cf9ff40297e5420a5f275a4ab44cf"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1559044_deg5/C.flac",
+          "sha256": "1830b9493685ab659ba1bc71ba2f2fc04f3d63b2ff765c0979f8e074eceb1137",
+          "pcm_float32_sha256": "47e0a5cef25dce5dbc469adee461acc4039914aeecf1e7979db425ec7e9359ba",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1559044_deg5/X.flac",
+          "sha256": "c2638a47830bff75a80fd7c8172e4cc1edaa7ef1dacd26e80c89f9a7384e883e",
+          "pcm_float32_sha256": "7941adc24ed10f6539dc567e4e0cc1abd3bd452b4e8adbdcbdd0843b657d6de7",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1559044_deg5/S.wav",
+          "sha256": "4fc46ae626aa32ef29cc7f116a9fec6e6a446b747c7ca6905bba29e357afed15",
+          "pcm_float32_sha256": "01adc9502b9ff15b86378d18d6bfdb69d97a2523ff6e15a8dc79d1e2305cf510",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1559044",
+      "row_id": "1559044_deg6",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 90,
+      "clip_end": 120,
+      "types": [
+        "clarity",
+        "stereo"
+      ],
+      "groups": [
+        "EQ",
+        "Stereo"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Widen the stereo image. Can you please make this song sound more clear?",
+      "degradation_tracking": {
+        "EQ": [
+          "clarity",
+          [
+            4
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": [
+          "stereo",
+          [
+            "combined channels"
+          ]
+        ]
+      },
+      "metadata_shard": "00783.json",
+      "row_ordinal_zero_based": 70,
+      "metadata_row_sha256": "86db284b4484111a47570a474d7ffedabe35d5978a85f3deea25858665eb5eb1",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1559044_deg6/record.json",
+        "sha256": "ecc5687dc64d0e3a2b287545f397c0eb3625e8976135e26396939c4d135ee7eb"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1559044_deg6/C.flac",
+          "sha256": "1830b9493685ab659ba1bc71ba2f2fc04f3d63b2ff765c0979f8e074eceb1137",
+          "pcm_float32_sha256": "47e0a5cef25dce5dbc469adee461acc4039914aeecf1e7979db425ec7e9359ba",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1559044_deg6/X.flac",
+          "sha256": "44f4089b4858dc30e10e2d916bd6319e96222e6aba2964d1d63e249003cdd75b",
+          "pcm_float32_sha256": "409f231a25f90b02367c482270a803c6b8f7a2f6a5c700c09c0d78e022fee3bf",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1559044_deg6/S.wav",
+          "sha256": "17068ba2b1094de569d68d83da2030aadf5c4a87feeb5a87fb65af20cc1abc1e",
+          "pcm_float32_sha256": "7be1374697fe501f543ad8421899e2f2d513a61f127e65ce58aa2df4c3739e03",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1559044",
+      "row_id": "1559044_deg7",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 90,
+      "clip_end": 120,
+      "types": [
+        "clarity",
+        "comp",
+        "big"
+      ],
+      "groups": [
+        "EQ",
+        "Dynamics",
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Make the audio sound more dry and direct. Tighten the articulation in the sound. Reduce the over-compression for a more natural feel.",
+      "degradation_tracking": {
+        "EQ": [
+          "clarity",
+          [
+            3
+          ]
+        ],
+        "Dynamics": [
+          "comp",
+          [
+            -38,
+            36.9,
+            73,
+            235,
+            18.2
+          ]
+        ],
+        "Reverb": [
+          "big",
+          [
+            [
+              13.141600558109438,
+              12.800048679350864,
+              12.101088409778635
+            ],
+            [
+              2.909804178355669,
+              6.118844005965148,
+              5.083922101982186
+            ],
+            [
+              3.985503762481379,
+              6.008262112975984,
+              3.3896735632108186
+            ],
+            0.05392517279614294
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00783.json",
+      "row_ordinal_zero_based": 71,
+      "metadata_row_sha256": "7a3cf7ffca7359b107d3b87b582c49fd14f79864b19973a602a0daf2040fa950",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1559044_deg7/record.json",
+        "sha256": "9a7d2b9d2ba64eaea8110d1c8bd532fc65df7a401b1e35b4491298087712d807"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1559044_deg7/C.flac",
+          "sha256": "1830b9493685ab659ba1bc71ba2f2fc04f3d63b2ff765c0979f8e074eceb1137",
+          "pcm_float32_sha256": "47e0a5cef25dce5dbc469adee461acc4039914aeecf1e7979db425ec7e9359ba",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1559044_deg7/X.flac",
+          "sha256": "5433df4929e4c77b67aa12dee81df284cd0c335a47483cde143afa79e80b76cc",
+          "pcm_float32_sha256": "712ff750db3b41830508637b8151870d284418975e4251b13c79ab709b2c0cf1",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1559044_deg7/S.wav",
+          "sha256": "31733c78286a04c4399b3c17300150ac2c012e3d1037209710b43ecd1a458874",
+          "pcm_float32_sha256": "75ce7b7750328ca8b7760c4fb17c2ed054c954eac5733316cdd82c7160569f10",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1614269",
+      "row_id": "1614269_deg1",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 166,
+      "clip_end": 196,
+      "types": [
+        "boom"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Increase the boominess, please!",
+      "degradation_tracking": {
+        "EQ": [
+          "boom",
+          [
+            11
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00861.json",
+      "row_ordinal_zero_based": 34,
+      "metadata_row_sha256": "17fa7ac965e85b5753966222367ff16b85c1f20fe9041ebfb595a308ba38285c",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1614269_deg1/record.json",
+        "sha256": "bc5a79f80e3bb0d9bcf761a67a66cc3e99e42d6845cf28d9422c8a4c6e657a5a"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1614269_deg1/C.flac",
+          "sha256": "ce39690b9638523f5b266c0bd53bb38df339e283681180df50a93e218b977891",
+          "pcm_float32_sha256": "3dd3f38e191a0643afd3a22dbdacad039208863682ca8b692b733febf3e35a04",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1614269_deg1/X.flac",
+          "sha256": "39151f0f457614ce60758b26076c9b0b2d7d5aa43f1f9d2c3706caee9cebc642",
+          "pcm_float32_sha256": "88fb95e1d11bc656a4447c7308819a991860deba54693b04d681994515e6afbd",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1614269_deg1/S.wav",
+          "sha256": "fda800e060fbc8c72030f77eff382a202f871dbd658037c957c2f53187f33161",
+          "pcm_float32_sha256": "522a7e71cd9638c54662c6dba9262772333fdfd9c2570e39580fdf154a59a346",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1614269",
+      "row_id": "1614269_deg2",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 166,
+      "clip_end": 196,
+      "types": [
+        "volume"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Can you make this sound louder, please?",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "volume",
+          [
+            0.003
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00861.json",
+      "row_ordinal_zero_based": 35,
+      "metadata_row_sha256": "8e8bdd66efceb8edaa90ecbb4023029d4883fbf7c57ce55408977e9911404031",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1614269_deg2/record.json",
+        "sha256": "7d3ce2448197e12a347c2d9398b9aa9ff24500708abdb547ae815bf843a11981"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1614269_deg2/C.flac",
+          "sha256": "ce39690b9638523f5b266c0bd53bb38df339e283681180df50a93e218b977891",
+          "pcm_float32_sha256": "3dd3f38e191a0643afd3a22dbdacad039208863682ca8b692b733febf3e35a04",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1614269_deg2/X.flac",
+          "sha256": "c40a8ed411bf67c7068cd011771bdba420286be8f56f2f8ad1a556f21cbf3223",
+          "pcm_float32_sha256": "8112aa4f77a66ede91b05840d403547b41f9572d4f511b6cecfa7e2dbfb6db01",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1614269_deg2/S.wav",
+          "sha256": "b1ac41f24e44b55c98582b6078371c13c66b92864b566b1c4e8d818089cfb046",
+          "pcm_float32_sha256": "1404e573ba1c4bbf5023d26987fa0b4491d988453a216c85c5cad2726ebcf714",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1614269",
+      "row_id": "1614269_deg3",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 166,
+      "clip_end": 196,
+      "types": [
+        "clarity"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Can you please make this song sound more clear?",
+      "degradation_tracking": {
+        "EQ": [
+          "clarity",
+          [
+            4
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00861.json",
+      "row_ordinal_zero_based": 36,
+      "metadata_row_sha256": "c787c82a416c84350a47a656835d75122f1e555395f0f881d3b416409aeeff54",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1614269_deg3/record.json",
+        "sha256": "890744d022c1e5606c188cd7ef3593d1c4a7236157df1960358ee65e9b05331f"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1614269_deg3/C.flac",
+          "sha256": "ce39690b9638523f5b266c0bd53bb38df339e283681180df50a93e218b977891",
+          "pcm_float32_sha256": "3dd3f38e191a0643afd3a22dbdacad039208863682ca8b692b733febf3e35a04",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1614269_deg3/X.flac",
+          "sha256": "9e7fe3995b8078955ac8580993f380e920cad9b206c5ef6f7b1493c744af280c",
+          "pcm_float32_sha256": "00da5eeaf52dc1807357ede34d760c7d7d760de88c612df72eff641a0a7af7e8",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1614269_deg3/S.wav",
+          "sha256": "7375a7af88bb3956d642f6993cdaaa8221f5f82877408673b6237e98fe653861",
+          "pcm_float32_sha256": "2ea6efc777559df3914bdf67f056623c6aea40a576027492c34026e37662bf75",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1614269",
+      "row_id": "1614269_deg4",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 166,
+      "clip_end": 196,
+      "types": [
+        "airy"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Increase the perceived airiness, please.",
+      "degradation_tracking": {
+        "EQ": [
+          "airy",
+          [
+            20
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00861.json",
+      "row_ordinal_zero_based": 37,
+      "metadata_row_sha256": "92c98a8023fe715421b72cf87d06250811ba3857b6d93c0d3e3f43a40ba2e298",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1614269_deg4/record.json",
+        "sha256": "23ce09c36e56ef507f72182a3468966d42dc4aaadca53722185d580132ffa18c"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1614269_deg4/C.flac",
+          "sha256": "ce39690b9638523f5b266c0bd53bb38df339e283681180df50a93e218b977891",
+          "pcm_float32_sha256": "3dd3f38e191a0643afd3a22dbdacad039208863682ca8b692b733febf3e35a04",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1614269_deg4/X.flac",
+          "sha256": "24272320563312ecbba8ae66a113a4fdd77444f88d0e13df433a1fbf630d191d",
+          "pcm_float32_sha256": "266beb87451095fb91e54ed73eb6569037695c2c638a90b975f3ea88d8242a19",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1614269_deg4/S.wav",
+          "sha256": "672a64efa835321a779b55b5d2f0af79d32d289b4ecf34b5dcbae320d0334a45",
+          "pcm_float32_sha256": "f53986762ee7c1dc79a03dc57bce72ff355ba6633cff2da72eb37b06d51bb1e4",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1614269",
+      "row_id": "1614269_deg5",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 166,
+      "clip_end": 196,
+      "types": [
+        "clip",
+        "small"
+      ],
+      "groups": [
+        "Amplitude",
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Bring the sound closer and more focused. Can you remove the loud hissing in this song?",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "small",
+          [
+            [
+              3.5019141257941895,
+              3.6766360637129734,
+              3.984321200589105
+            ],
+            [
+              2.0187120236823977,
+              0.43038008652222687,
+              1.6823210480338684
+            ],
+            [
+              2.8507833805545113,
+              0.46256210467013514,
+              1.232038371532064
+            ],
+            0.10654593300855637
+          ]
+        ],
+        "Amplitude": [
+          "clip",
+          [
+            2
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00861.json",
+      "row_ordinal_zero_based": 38,
+      "metadata_row_sha256": "dae9f573aedf06c8f4808a8c0cb517b2e6c9e96962059cfc20b17dee489ed2b2",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1614269_deg5/record.json",
+        "sha256": "db066e29fcbcad218c760cf2f07ab79623bf62d12bf6bc4b629dd78d6f085f1b"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1614269_deg5/C.flac",
+          "sha256": "ce39690b9638523f5b266c0bd53bb38df339e283681180df50a93e218b977891",
+          "pcm_float32_sha256": "3dd3f38e191a0643afd3a22dbdacad039208863682ca8b692b733febf3e35a04",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1614269_deg5/X.flac",
+          "sha256": "b9d77d1c1a98424adc976a3f90576daae7818ee87767d27d5f3ce69efc3dc38a",
+          "pcm_float32_sha256": "0659d116c62f6572141486922fa090c9237c66cb1c3200a2abac2ece0c1af4d2",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1614269_deg5/S.wav",
+          "sha256": "66207a610a15b2a998495fbb488e250dbf44ab94cf2d5478e4103806e3981694",
+          "pcm_float32_sha256": "120dd67c7bc11f3347c7ac2ed9cb454bf5213dfed0efe123a202624637090ca7",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1614269",
+      "row_id": "1614269_deg6",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 166,
+      "clip_end": 196,
+      "types": [
+        "clip",
+        "mix"
+      ],
+      "groups": [
+        "Amplitude",
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Clean up the harshness in the signal. Remove the echo!",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "mix",
+          [
+            [
+              5.805417021132338,
+              6.523989448686239,
+              2.8965375378044476
+            ],
+            [
+              1.5795636890763212,
+              5.029418975670838,
+              0.470169019661421
+            ],
+            [
+              1.7022301308705514,
+              4.991076142076924,
+              1.3958342065211164
+            ],
+            [
+              {
+                "wall": "east",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.11495862463534379,
+                  0.1389445132713713,
+                  0.09228974865094347,
+                  0.12216709882172833,
+                  0.10512356332397844,
+                  0.14697465072512808,
+                  0.14556625493441797,
+                  0.23325007732121236
+                ]
+              },
+              {
+                "wall": "west",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.1430398214324911,
+                  0.09907985526882407,
+                  0.1258961336715993,
+                  0.10039101508815951,
+                  0.1427736646250449,
+                  0.18624283778708778,
+                  0.22965509008354112,
+                  0.20650206951658048
+                ]
+              },
+              {
+                "wall": "north",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.37996812533710345,
+                  0.4645020414151213,
+                  0.18835721939226824,
+                  0.4428510165482933,
+                  0.3320182750495022,
+                  0.28853370063464767,
+                  0.458823770088433,
+                  0.8899786749313725
+                ]
+              },
+              {
+                "wall": "south",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.07662351633763373,
+                  0.08596103442456458,
+                  0.07036271498980251,
+                  0.10712445300482257,
+                  0.16506541775983086,
+                  0.13948477390440178,
+                  0.13982150189345924,
+                  0.2311292485615385
+                ]
+              },
+              {
+                "wall": "ceiling",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.0647698042657813,
+                  0.11101538754133117,
+                  0.11968712131824587,
+                  0.13267137109782062,
+                  0.13750283922690806,
+                  0.17056758633000207,
+                  0.1941575365988219,
+                  0.20870885606079956
+                ]
+              },
+              {
+                "wall": "floor",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.09193061055882223,
+                  0.07983665461567216,
+                  0.10800064681697098,
+                  0.1343041068668039,
+                  0.176463324510766,
+                  0.16877763944839927,
+                  0.21934109312766364,
+                  0.23010190073451106
+                ]
+              }
+            ]
+          ]
+        ],
+        "Amplitude": [
+          "clip",
+          [
+            5
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00861.json",
+      "row_ordinal_zero_based": 39,
+      "metadata_row_sha256": "a698bb76bdc78c33dddaa8100ad78d728fec2a1f4b8e2a893084a738609dcb69",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1614269_deg6/record.json",
+        "sha256": "fc916ed0917d586c605afc1005a64bd4045b05dfac229d0b27e9225b44831446"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1614269_deg6/C.flac",
+          "sha256": "ce39690b9638523f5b266c0bd53bb38df339e283681180df50a93e218b977891",
+          "pcm_float32_sha256": "3dd3f38e191a0643afd3a22dbdacad039208863682ca8b692b733febf3e35a04",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1614269_deg6/X.flac",
+          "sha256": "abec9bf027ef691e0390c914ff2b745300b3e537839bb8b91317f51b3834f8a9",
+          "pcm_float32_sha256": "6fda7545f52ee7e50d032b4c3f82055acc5529f2b02e0b4851f790a2b8e9700a",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1614269_deg6/S.wav",
+          "sha256": "8b501f57f22ccc7cb20b34de4183cc326a2d18f24663ad26d9319b8592dc97ea",
+          "pcm_float32_sha256": "35b56b4a96482e7fe73658fd502f1369ab1a3a901d662a21a6544e3073cc0b5f",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1614269",
+      "row_id": "1614269_deg7",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 166,
+      "clip_end": 196,
+      "types": [
+        "bright",
+        "mix",
+        "comp"
+      ],
+      "groups": [
+        "EQ",
+        "Reverb",
+        "Dynamics"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Clean this off any echoes! Bring back the contrast in volume. Add some brightness to the high end.",
+      "degradation_tracking": {
+        "EQ": [
+          "bright",
+          [
+            11
+          ]
+        ],
+        "Dynamics": [
+          "comp",
+          [
+            -43,
+            42.0,
+            113,
+            189,
+            19.1
+          ]
+        ],
+        "Reverb": [
+          "mix",
+          [
+            [
+              7.28368639899384,
+              6.9979651768059306,
+              3.1240347474705743
+            ],
+            [
+              6.3085016129384845,
+              1.0640278357589736,
+              2.0472547397740803
+            ],
+            [
+              4.465287265803292,
+              5.1795890891861855,
+              1.8114260593927096
+            ],
+            [
+              {
+                "wall": "east",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.09872170320568927,
+                  0.11263615686194638,
+                  0.14688368475942404,
+                  0.13519497893809185,
+                  0.1341836262860857,
+                  0.21013705182723308,
+                  0.16292032795659245,
+                  0.1610790602155842
+                ]
+              },
+              {
+                "wall": "west",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.18624046270714836,
+                  0.32051954376701386,
+                  0.3261413281106351,
+                  0.49012344883243664,
+                  0.5350734951056468,
+                  0.7057886612393143,
+                  0.7662306084558456,
+                  0.45630627946814584
+                ]
+              },
+              {
+                "wall": "north",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.08715863597737251,
+                  0.1085872603259459,
+                  0.08691468729144186,
+                  0.09824952087814316,
+                  0.1580062431821929,
+                  0.13469080062548663,
+                  0.13726445462750778,
+                  0.20012383694796265
+                ]
+              },
+              {
+                "wall": "south",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.13807023379211247,
+                  0.1179803634733413,
+                  0.14936950001766017,
+                  0.18857082125368846,
+                  0.18688803735281942,
+                  0.21607795199464455,
+                  0.1957224131349775,
+                  0.2249245632691359
+                ]
+              },
+              {
+                "wall": "ceiling",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.08007536664486184,
+                  0.08753420898566269,
+                  0.11116326340347918,
+                  0.11620437388093705,
+                  0.1769703307706066,
+                  0.2104043186345,
+                  0.17266550774324013,
+                  0.2254427940372642
+                ]
+              },
+              {
+                "wall": "floor",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.1489094781287695,
+                  0.10205431363564674,
+                  0.13513216340132442,
+                  0.10195328679776038,
+                  0.10018639717132109,
+                  0.1913881275568497,
+                  0.17338860943500492,
+                  0.1885609610551484
+                ]
+              }
+            ]
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00861.json",
+      "row_ordinal_zero_based": 40,
+      "metadata_row_sha256": "17ac9bb3db93b2f65a3533d79a9225708041065cd9e655fe31e2e306d2db99dd",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1614269_deg7/record.json",
+        "sha256": "4166a132f07b4f1522542d24344c92045e074f0a7373fe135b96ff447893be7a"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1614269_deg7/C.flac",
+          "sha256": "ce39690b9638523f5b266c0bd53bb38df339e283681180df50a93e218b977891",
+          "pcm_float32_sha256": "3dd3f38e191a0643afd3a22dbdacad039208863682ca8b692b733febf3e35a04",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1614269_deg7/X.flac",
+          "sha256": "b04506f290ac7562527b9ff23f9eb02656ce7f3cba353280e4edd54edbe2a055",
+          "pcm_float32_sha256": "a7aad631292bd70f47e46704ca242e20e2b6e034235c4c45359c8807f714d02a",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1614269_deg7/S.wav",
+          "sha256": "a6b396a7a0b457dd77535bb3aee6e94bf77a72038ace8b4ee12c2e3c92d90e5e",
+          "pcm_float32_sha256": "5e8bc7eb0c9ecbfb4e6bf02dd08f8d52e3e21e278aecc4690e159f4f525b8df4",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1649615",
+      "row_id": "1649615_deg1",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 43,
+      "clip_end": 73,
+      "types": [
+        "volume"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Enhance the loudness without distorting the signal.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "volume",
+          [
+            0.05
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00903.json",
+      "row_ordinal_zero_based": 59,
+      "metadata_row_sha256": "3d8aca26fa52494d6c0338aef3c269cfddb37b92560f85a7f0400dabe24d8be0",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1649615_deg1/record.json",
+        "sha256": "b703b8a57aa554982b82785fe42bc9edcc9964ef167083ddbc7ba480cd79f7ef"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1649615_deg1/C.flac",
+          "sha256": "d702c8b7ecd83e03a0a422910dd97e9fc495526553097a1e4a709e0d84bee1fd",
+          "pcm_float32_sha256": "3ba57cab2936ccbc5eb9f77f9240f5935792d7cdc19bdbae3be4b2d45aa5f29d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1649615_deg1/X.flac",
+          "sha256": "56248fc88e0a6454faa7647f6a7ea867fa1d7416b7032ddf27edcfacbe56e170",
+          "pcm_float32_sha256": "632dd9c38672ab45f5cf8dacb5e5aae667105914412223c2dc6c60589cb2d754",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1649615_deg1/S.wav",
+          "sha256": "4086b2a38faeb4b81d760010bdcc618f33c053a2a5ab74432e5af8f67f42bd7c",
+          "pcm_float32_sha256": "b40a48a89da035b5b305666c088291d60c31ef2889a1058029ab956aeff4b5ee",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1649615",
+      "row_id": "1649615_deg2",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 43,
+      "clip_end": 73,
+      "types": [
+        "stereo"
+      ],
+      "groups": [
+        "Stereo"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Widen the stereo image.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": [
+          "stereo",
+          [
+            "combined channels"
+          ]
+        ]
+      },
+      "metadata_shard": "00903.json",
+      "row_ordinal_zero_based": 60,
+      "metadata_row_sha256": "5760f60d9716474dff20797b5d273a153fe7007a374d086839db74248d285765",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1649615_deg2/record.json",
+        "sha256": "9b5c196d300dd4308f03fc9698e23f36f7da93c120c7a2f00a1154af5f74cded"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1649615_deg2/C.flac",
+          "sha256": "d702c8b7ecd83e03a0a422910dd97e9fc495526553097a1e4a709e0d84bee1fd",
+          "pcm_float32_sha256": "3ba57cab2936ccbc5eb9f77f9240f5935792d7cdc19bdbae3be4b2d45aa5f29d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1649615_deg2/X.flac",
+          "sha256": "d9d7d37e4cebb8162fc8ba78ce2f9a300946fc8c61911c11e8b9b1d692a3802e",
+          "pcm_float32_sha256": "d3b9b17fdb4f1955391cc72ba33199def9a8a25d6c3c172c7a3e75b0f8aef26c",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1649615_deg2/S.wav",
+          "sha256": "5c03c979ccc3686dee5f5dd773e83b34797ce2274bd9d676eeb212b9b52b809c",
+          "pcm_float32_sha256": "f534970956fc84261ec0f41bba4dd39c2a3c778e960eb0311d3cda3b88e0d5c6",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1649615",
+      "row_id": "1649615_deg3",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 43,
+      "clip_end": 73,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Reduce the roominess or echo.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            11,
+            "st_georges_medium"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00903.json",
+      "row_ordinal_zero_based": 61,
+      "metadata_row_sha256": "3f24fa21b97b37b7bc447ee3988188a9b294bb922db832db854417fe930d7cf5",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1649615_deg3/record.json",
+        "sha256": "c1b34d54fec1bb5e04fcde0caf35a4415a0c03ecf2e990e08e7b7b33803e5416"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1649615_deg3/C.flac",
+          "sha256": "d702c8b7ecd83e03a0a422910dd97e9fc495526553097a1e4a709e0d84bee1fd",
+          "pcm_float32_sha256": "3ba57cab2936ccbc5eb9f77f9240f5935792d7cdc19bdbae3be4b2d45aa5f29d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1649615_deg3/X.flac",
+          "sha256": "6782551b57a228110c005e165efb754840bc3c1360feb49056eeedbb75120428",
+          "pcm_float32_sha256": "2414f1be0151e461710330acb29b39c472c11891a6d2de20c84d55db5a0a149c",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1649615_deg3/S.wav",
+          "sha256": "8e4916fdd0a4d120f06283c59ff4a7adbe571395a8bddff539b03144224ca01e",
+          "pcm_float32_sha256": "59b28f18b5cadaae54f49e3f402306c5bb7791bc6304b482bc87a18c776bb717",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1649615",
+      "row_id": "1649615_deg4",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 43,
+      "clip_end": 73,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Reduce the roominess or echo.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            7,
+            "patrick_soundfield_s3r3"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00903.json",
+      "row_ordinal_zero_based": 62,
+      "metadata_row_sha256": "a6f889c73fc814bc6e0c52ee08da6c78ef1ef599aa91d3619cff227cf233f837",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1649615_deg4/record.json",
+        "sha256": "59119130935d2213a81628e7d951721849490be3152ce069603a2b69cdba9e40"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1649615_deg4/C.flac",
+          "sha256": "d702c8b7ecd83e03a0a422910dd97e9fc495526553097a1e4a709e0d84bee1fd",
+          "pcm_float32_sha256": "3ba57cab2936ccbc5eb9f77f9240f5935792d7cdc19bdbae3be4b2d45aa5f29d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1649615_deg4/X.flac",
+          "sha256": "9bfe1e2b1fae3cce52ad3e9a969aa1204b0dd8acbad67eba9ab78dc863671c84",
+          "pcm_float32_sha256": "af525d81cbe644f2bba5f28f847429393b0751ce2c1c95a9dcea1638e6653922",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1649615_deg4/S.wav",
+          "sha256": "069d0086bde46bcc1eff1f64ee3ff53c577e4e106d8084f0643059be5c930961",
+          "pcm_float32_sha256": "e9379b0996db21f78aea67f89d0a9de086528a354d960bd60f9f1fcd192cfb3a",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1649615",
+      "row_id": "1649615_deg5",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 43,
+      "clip_end": 73,
+      "types": [
+        "real",
+        "volume"
+      ],
+      "groups": [
+        "Reverb",
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Make the audio louder and more powerful. Remove the church effect, please, lol.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            11,
+            "st_georges_medium"
+          ]
+        ],
+        "Amplitude": [
+          "volume",
+          [
+            0.05
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00903.json",
+      "row_ordinal_zero_based": 63,
+      "metadata_row_sha256": "ec4f53f0e86270db3483440143539a53798d513f6d43aa89c3123c59ad43847d",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1649615_deg5/record.json",
+        "sha256": "77b64c72a8466c32efe59b54343a70db33682d68f0f4b78c6a343751acfbfb9b"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1649615_deg5/C.flac",
+          "sha256": "d702c8b7ecd83e03a0a422910dd97e9fc495526553097a1e4a709e0d84bee1fd",
+          "pcm_float32_sha256": "3ba57cab2936ccbc5eb9f77f9240f5935792d7cdc19bdbae3be4b2d45aa5f29d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1649615_deg5/X.flac",
+          "sha256": "e700ff2a857925403d7770bad8c8ff730eb36c5d79ce79f758d3b1448d63f5f7",
+          "pcm_float32_sha256": "5ae8d09908bef167db32c02f6d5e945fa3594a03959649fc1ee9f967b1536d3d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1649615_deg5/S.wav",
+          "sha256": "cdf19b41454be40f994089f0b9d2fb58a7bd385713eb9ba7bd17e6c3bd6cc3a2",
+          "pcm_float32_sha256": "4b11b130a9a7fa977dad35f20d18b81b220e304605097760e3259cef4895e31a",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1649615",
+      "row_id": "1649615_deg6",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 43,
+      "clip_end": 73,
+      "types": [
+        "stereo",
+        "vocal"
+      ],
+      "groups": [
+        "Stereo",
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Make the audio feel more spacious and open. Make the vocals stand out more.",
+      "degradation_tracking": {
+        "EQ": [
+          "vocal",
+          [
+            17
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": [
+          "stereo",
+          [
+            "combined channels"
+          ]
+        ]
+      },
+      "metadata_shard": "00903.json",
+      "row_ordinal_zero_based": 64,
+      "metadata_row_sha256": "fb32c0b99ee9f74a1e9a98daf8886d09275f2d94f4145ba9c558baafcaf89386",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1649615_deg6/record.json",
+        "sha256": "f2df598d795ed8757760fe96f52dfc5e683f1d0bb8323dca5f5c0aea35b7a6b1"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1649615_deg6/C.flac",
+          "sha256": "d702c8b7ecd83e03a0a422910dd97e9fc495526553097a1e4a709e0d84bee1fd",
+          "pcm_float32_sha256": "3ba57cab2936ccbc5eb9f77f9240f5935792d7cdc19bdbae3be4b2d45aa5f29d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1649615_deg6/X.flac",
+          "sha256": "7e9eee17e68c97e50816252ebbfc44afb588224cf66d816031f9f233af01f850",
+          "pcm_float32_sha256": "6f697d12d4d4204d94a8800ec1415da4c6a8f0db53fbe7f502f24cceefdc770d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1649615_deg6/S.wav",
+          "sha256": "5868124f6df860a7c643288c00b5950d35eac28eace2bdc26520aecb39d43277",
+          "pcm_float32_sha256": "ecc73f9037ab91c8bd2048c9da8a9c2a3d5ec174de79e97cb2849123871e51ec",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    },
+    {
+      "source_id": "1649615",
+      "row_id": "1649615_deg7",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 43,
+      "clip_end": 73,
+      "types": [
+        "mix",
+        "volume",
+        "mud"
+      ],
+      "groups": [
+        "Reverb",
+        "Amplitude",
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Clean up the muddiness in the low-mids. Increase the amplitude. Tighten the spatial feel of the audio.",
+      "degradation_tracking": {
+        "EQ": [
+          "mud",
+          [
+            10
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [
+          "mix",
+          [
+            [
+              4.107110814793165,
+              6.031826571457691,
+              2.5879181445086243
+            ],
+            [
+              3.117806277146682,
+              0.625037596898141,
+              1.2573782234550739
+            ],
+            [
+              2.187979818761393,
+              1.23000812927897,
+              0.8694831542875103
+            ],
+            [
+              {
+                "wall": "east",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.14542395625003124,
+                  0.10500624037495657,
+                  0.12745512689516,
+                  0.18502045273832063,
+                  0.18470849083548402,
+                  0.21843365526187983,
+                  0.19535853268987668,
+                  0.2471571263112074
+                ]
+              },
+              {
+                "wall": "west",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.12974926357415562,
+                  0.14703339402033747,
+                  0.07486761798373356,
+                  0.18213936778956086,
+                  0.16315394724105164,
+                  0.19022217250610246,
+                  0.16775658882664857,
+                  0.23339419250746898
+                ]
+              },
+              {
+                "wall": "north",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.4642970172407289,
+                  0.41283606899059144,
+                  0.2988578029949335,
+                  0.48206224858088553,
+                  0.3333000047286263,
+                  0.3534854620231139,
+                  0.3935516195649081,
+                  0.8230755537358581
+                ]
+              },
+              {
+                "wall": "south",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.13867644115936312,
+                  0.13407515519764093,
+                  0.10505621461336281,
+                  0.09952443285892026,
+                  0.11891746052799196,
+                  0.14908373417901521,
+                  0.15408650923736703,
+                  0.2315951276298881
+                ]
+              },
+              {
+                "wall": "ceiling",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.3037856950573738,
+                  0.25501212983324906,
+                  0.22648155031778183,
+                  0.3993797733329857,
+                  0.6139637552040029,
+                  0.7519300478872655,
+                  0.6786522479160193,
+                  0.483398085385337
+                ]
+              },
+              {
+                "wall": "floor",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.14950249654482806,
+                  0.14109494883544754,
+                  0.14759221616315052,
+                  0.13907559668891004,
+                  0.12354475792336196,
+                  0.121578750829239,
+                  0.20345181720089092,
+                  0.1602918484823365
+                ]
+              }
+            ]
+          ]
+        ],
+        "Amplitude": [
+          "volume",
+          [
+            0.01
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00903.json",
+      "row_ordinal_zero_based": 65,
+      "metadata_row_sha256": "f0ec29372f50c91095732749b90c7bac38ad553699021eee2ba60e187775bc60",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1649615_deg7/record.json",
+        "sha256": "48d5bf573850428d9410a6b9cb27547d4c4f90ff09e781455be7b09217165739"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-latents/items/1649615_deg7/C.flac",
+          "sha256": "d702c8b7ecd83e03a0a422910dd97e9fc495526553097a1e4a709e0d84bee1fd",
+          "pcm_float32_sha256": "3ba57cab2936ccbc5eb9f77f9240f5935792d7cdc19bdbae3be4b2d45aa5f29d",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1649615_deg7/X.flac",
+          "sha256": "8a862de502b55b84b5419d8dec8220b6cf83d909e4430c6d240eb4c3fbd3c67f",
+          "pcm_float32_sha256": "02ea359d89f8fe1db760d4c038da430ed54d5e5bc89a1290b871ec9953ca5b57",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1649615_deg7/S.wav",
+          "sha256": "4e075507a4487291bf437fc34ef0274bd595e003550e12c08df81f186a34234f",
+          "pcm_float32_sha256": "c198e5aa32325b2f96a88d65279e8e30c9331d054c251367300f4fc4aa787664",
+          "frames": 1323000,
+          "channels": 2,
+          "sample_rate": 44100,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16"
+        }
+      }
+    }
+  ]
+}

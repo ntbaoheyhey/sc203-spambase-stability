@@ -39,3 +39,6 @@ Cập nhật 2026-11-20T13:31:38.475932+00:00: C1-062 đã nâng lease v4 và ch
 
 
 Cập nhật 2026-11-20T13:36:55.625057+00:00: E3-r1 đã single-save/privatev1 từ80025a7883 và đọc lại RUNNING. Fresh inventory40/2pages/0active,quota6.1990297h,reserve8/20; không save lại. C3 paired E2 summary tại48f1445cd3 đã independently intake1600tables/3020source rows/168 original bindings; D3 fast hai shard tạif94b6271da đã intake42rows/14pairs/n2. Reports E3_TRAINING_v33.md, E2_PAIRED_FAST_RESULTS_v33.md, D3_FAST_RESULTS_v33.md. Chưa PQ/Pareto hoặc D3 verdict. C3-075 reference196 tại5540148c34 đã giao; consumer196 còn RUNNING theo delivery, chưa intake mới. Đang mở đường BLEND/M1 shards2–8.
+
+
+2026-11-20T13:41:45.820243+00:00: DEV_FIT196 consumer đã được C4 xác minh độc lập trực tiếp: COMPLETE/privatev1/PASS196/196/n28, result8efbce891dd413bcc03f3fb25a78cddadccf82efce5d973854ace202b59dd30d, sourcepin5540148c34. Đủ file/PCM/subtype/tensor/native geometry; staged C/X reference giữ nguyên từ C3-075. Đã tạo21input/delivery/ref files cho BLEND/M1 shards2–8, chưa baseline save. C1-066 đã merge d6b337a582; C4-097 sửa base/danh sách C4-096 thành34f05e1a64/exact24paths trên baseed6e09270e. E3 đang RUNNING, không save lại.
