@@ -12,7 +12,9 @@ C3 đã chấm đủ 224 cặp ở năm mức w, tổng cộng 1.120 phép so. M
 | 0,75 | 32 | 0,526 [0,288 đến 0,858] | −0,03113 [−0,03775 đến −0,02489] | 0,00427 [0,00263 đến 0,00625] |
 | 1,00 | 32 | 0,671 [0,342 đến 1,132] | −0,03585 [−0,04325 đến −0,02880] | 0,00600 [0,00395 đến 0,00846] |
 
-Ở w = 1, MSE tuyệt đối tới X cho là 0,06704 [0,05587 đến 0,07828] khi dùng X cho và 0,10289 [0,08545 đến 0,12067] khi dùng X đích, trên 32 nguồn. Hệ số chiếu là 0,935 [0,317 đến 2,095] trong hợp FOCUS (28 nguồn, 140 cặp) và 0,393 [0,281 đến 0,540] trên các bản phối có vocal (17 nguồn, 119 cặp). Cả 1.120 mẫu số đều dương. Các nguồn DEV_FIT đã có trong dữ liệu huấn luyện của SonicMaster. Phép đo giọng hát tách bằng ba separator và so sánh blend tại PQ khớp được báo riêng khi có kết quả. [Bảng đầy đủ cho năm w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_summary.csv) · [Giá trị theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_sources.csv) · [Các cặp waveform](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_variants.csv)
+Ở w = 1, MSE tuyệt đối tới X cho là 0,06704 [0,05587 đến 0,07828] khi dùng X cho và 0,10289 [0,08545 đến 0,12067] khi dùng X đích, trên 32 nguồn. Hệ số chiếu là 0,935 [0,317 đến 2,095] trong hợp FOCUS (28 nguồn, 140 cặp) và 0,393 [0,281 đến 0,540] trên các bản phối có vocal (17 nguồn, 119 cặp). Cả 1.120 mẫu số đều dương. Các nguồn DEV_FIT đã có trong dữ liệu huấn luyện của SonicMaster. Phép đo giọng hát tách bằng ba separator và so sánh blend tại PQ khớp được báo riêng khi có kết quả. [Bảng đầy đủ cho năm w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_summary.csv) · [Giá trị theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_sources.csv) · [Kết quả theo biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_variants.csv)
+
+C3 đã tính K4 từ CSV gốc của 1.120 phép so theo yêu cầu C1-099. Cả 15 tổ hợp của ba contrast và năm w đều khớp về n, trung bình và hai đầu CI95. Sai khác tuyệt đối lớn nhất trên 45 giá trị là 2,22 × 10⁻¹⁶. Riêng ΔMSE tới X cho được dựng lại từ hai MSE tuyệt đối ở từng biến thể. [Bảng K4 theo w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-donor-k4-r1/donor_k4.csv)
 
 ## PQ của bốn tham chiếu
 
@@ -35,7 +37,7 @@ Cả bốn phiên bản có PQ trên 224 cặp. PQ của M1, blend ở các alph
 | Multi-Mel-SNR (dB) | 32 | +0,512 | [+0,350, +0,671] |
 | Audiobox PQ | 4 | −0,132 | [−0,254, −0,035] |
 
-Mỗi nguồn đóng góp một trung bình của các biến thể. CI95 pointwise dùng 10.000 draw, seed 20261120. Số nguồn nằm cạnh từng mean trong CSV. PQ n=4 của IAD là E2 dùng latent oracle. C_ORACLE_ROUNDTRIP cũng là điểm w=0 của đường E2. Cv_FLOAT là D(E(X)). C chưa có PQ ở lượt này nên các hiệu PQ so với sạch còn trống. DEV_FIT là nguồn SonicMaster đã thấy trong huấn luyện.
+Mỗi nguồn đóng góp một trung bình của các biến thể. CI95 pointwise dùng 10.000 draw, seed 20261120. Số nguồn nằm cạnh từng mean trong CSV. PQ n=4 của IAD là E2 dùng latent oracle. C_ORACLE_ROUNDTRIP cũng là điểm w=0 của đường E2. Cv_FLOAT là D(E(X)). Lượt K4 E2 dùng bốn nguồn. Bảng tham chiếu ở trên bổ sung PQ so với C sạch trên cả 32 nguồn. DEV_FIT là nguồn SonicMaster đã thấy trong huấn luyện.
 
 [Bảng baseline theo loại và nhóm](../../../outputs/lanes/c3/devfit32_v34/baseline_by_type.csv) · [Điểm tuyệt đối và CI theo arm](../../../outputs/lanes/c3/devfit32_v34/arm_summary.csv) · [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/source_arm_metric.csv) · [Hiệu ghép cặp và SD](../../../outputs/lanes/c3/devfit32_v34/e0_baseline_spread.csv)
 

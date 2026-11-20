@@ -47,17 +47,29 @@ if __name__ == '__main__':
     parser.add_argument('name')
     parser.add_argument('--request', type=Path)
     parser.add_argument('--resume')
+    parser.add_argument('--k4-from',help='Recompute the paper contrasts from this original C3 donor run')
     args = parser.parse_args()
     if args.action == 'collect':
-        collect(args.owner, args.name, TABLES, 'shuffle_donor', OUT/'devfit32_v34'/args.name)
+        if args.k4_from:
+            collect(args.owner,args.name,{'donor_k4.csv'},'donor_k4',OUT/'devfit32_v34'/args.name)
+        else:
+            collect(args.owner, args.name, TABLES, 'shuffle_donor', OUT/'devfit32_v34'/args.name)
     else:
         if args.request is None:
             parser.error('--request is required for submission')
         spec, kernels, datasets = prepare(args.request)
-        if args.resume:
-            if not args.resume.startswith(args.owner + '/sc203-c3-v34-shuffle-donor-'):
-                parser.error('Expected an earlier C3 donor result on the same account')
-            spec['resume'] = args.resume
-            kernels.append(args.resume)
-        submit(args.owner, args.name, program(Path('src/lanes/c3/shuffle_donor_v34.py'), spec, 'shuffle_donor'),
-               kernels, datasets, timeout=5400)
+        if args.k4_from:
+            if args.resume or not args.k4_from.startswith(args.owner+'/sc203-c3-v34-shuffle-donor-'):
+                parser.error('K4 reads an original donor output on the same owner')
+            pairs = {k:[spec['members'][k]['source_id'], r['donor_id']] for k,r in spec['rows'].items()}
+            check = dict(lock=spec['lock'],request_sha256=spec['request_sha256'],original=args.k4_from,pairs=pairs)
+            submit(args.owner,args.name,program(Path('src/lanes/c3/donor_k4_v34.py'),check,'donor_k4'),
+                   [args.k4_from],timeout=900)
+        else:
+            if args.resume:
+                if not args.resume.startswith(args.owner + '/sc203-c3-v34-shuffle-donor-'):
+                    parser.error('Expected an earlier C3 donor result on the same account')
+                spec['resume'] = args.resume
+                kernels.append(args.resume)
+            submit(args.owner, args.name, program(Path('src/lanes/c3/shuffle_donor_v34.py'), spec, 'shuffle_donor'),
+                   kernels, datasets, timeout=5400)

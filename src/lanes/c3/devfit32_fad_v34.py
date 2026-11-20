@@ -1,8 +1,10 @@
 """Whole-functional FAD using the pinned feature-space cutoff and paired source draws."""
 import csv
+import hashlib
 
 import numpy as np
 
+BOOTSTRAP_DRAWS = 10000
 
 def centered(gram, weights):
     center = gram @ weights
@@ -73,16 +75,16 @@ class PairedFAD:
         return max(0., float((mx-my) @ (mx-my) + np.trace(a+b-2*cross)))
 
 
-def summarize(vecs, members, out, point):
+def summarize(vecs, members, out, point, expected_practical=()):
     from threadpoolctl import threadpool_limits
     from fad_cutoff_diagnostic import cutoff_root
-    selected = ('dark', 'xband', 'comp', 'volume')
-    focus = {k for k,r in members.items() if r['vocal_label']=='vocal' or
-             (len(r['types'])==1 and r['types'][0] in selected and not r['hidden_clipping'][0])}
+    from e0_focus_v34 import population
+    from e3_comparisons_v34 import practical_references
+    _, vocal, focus = population(members)
     output = []
-    for scope, keys in [('DEV_FIT32', set(members)), ('FOCUS_union', focus)]:
+    for scope, keys, target in [('DEV_FIT32', set(members), 32), ('FOCUS_union', focus, 28),
+                                ('vocal_panel', vocal, 17)]:
         sources = sorted({members[k]['source_id'] for k in keys})
-        target = 32 if scope=='DEV_FIT32' else 28
         assert len(sources)==target
         ids = [[k for k in sorted(keys) if members[k]['source_id']==s] for s in sources]
         clean = {}
@@ -92,39 +94,51 @@ def summarize(vecs, members, out, point):
             if not all(np.array_equal(vectors[0],v) for v in vectors):
                 raise ValueError('Clean embedding varies within a source at the same support')
             clean[sid] = vectors[0]
-        plan = np.random.default_rng(20261120).integers(target,size=(10000,target))
+        plan = np.random.default_rng(20261120).integers(target,size=(BOOTSTRAP_DRAWS,target))
         counts = np.array([np.bincount(row,minlength=target) for row in plan])
-        sampled, points = {}, {}
-        arms = sorted({a for k,a in vecs if k in keys}-{'C'})
+        sampled, points, support, identical = {}, {}, {}, {}
+        arms = sorted(({a for k,a in vecs if k in keys} | set(expected_practical))-{'C'}) or ['C']
+        size = {sid:len(group) for sid,group in zip(sources,ids)}
         with threadpool_limits(limits=1):
-            for arm in arms or ['C']:
-                valid = [group for sid,group in zip(sources,ids)
-                         if sid in clean and all((k,arm) in vecs for k in group)]
-                prefix = dict(scope=scope,arm=arm,n_sources=len(valid),n_pairs=sum(map(len,valid)),
-                              design='paired_variants_equal_source',seed=20261120)
-                if len(valid)<target:
-                    output.append(dict(prefix,reference='absolute',mean=None,lo=None,hi=None,
-                                       draws=0,status='INSUFFICIENT_COMPLETE_SOURCES'))
+            for arm in arms:
+                support[arm] = {sid for sid,group in zip(sources,ids)
+                                if sid in clean and all((k,arm) in vecs for k in group)}
+                if len(support[arm])<target:
                     continue
-                groups = [np.array([vecs[k,arm] for k in group]) for group in ids]
+                groups = [np.asarray([vecs[k,arm] for k in group],dtype=np.float64) for group in ids]
+                # Within one panel, row order, weights, clean vectors and draws are identical for every arm.
+                matrix = np.concatenate(groups)
+                digest = hashlib.sha256(matrix.tobytes()).digest()
+                if digest in identical:
+                    previous = identical[digest]
+                    points[arm], sampled[arm] = points[previous], sampled[previous]
+                    continue
                 c = np.array([clean[sid] for sid in sources])
                 estimator = PairedFAD(groups,c)
                 once = np.ones(target,dtype=int)
-                original = (point(np.concatenate(groups),np.repeat(c,7,axis=0))['value'] if scope=='DEV_FIT32'
+                original = (point(matrix,np.repeat(c,7,axis=0))['value'] if scope in ('DEV_FIT32','vocal_panel')
                             else estimator.dense(once,cutoff_root))
                 for count,expected in [(once,original),(counts[0],estimator.dense(counts[0],cutoff_root))]:
                     if not np.isclose(estimator.point(count),expected,atol=1e-8,rtol=1e-7):
                         raise ValueError('Weighted FAD differs from the dense pinned formula')
                 points[arm] = original
                 sampled[arm] = np.array([estimator.point(row) for row in counts])
-        for arm, arr in sampled.items():
-            for ref in ['absolute']+(['S'] if 'S' in sampled else []):
-                values = arr if ref=='absolute' else arr-sampled[ref]
+                identical[digest] = arm
+        for arm in arms:
+            practical = arm.startswith('IAD') and not arm.startswith('IAD_ORACLE')
+            references = practical_references(arm) if practical else (['S'] if 'S' in support else [])
+            for ref in ['absolute', *references]:
+                common = support[arm] if ref=='absolute' else support[arm] & support.get(ref,set())
+                prefix = dict(scope=scope,arm=arm,reference=ref,n_sources=len(common),target_sources=target,
+                              n_pairs=sum(size[s] for s in common),target_pairs=len(keys),
+                              design='paired_variants_equal_source',seed=20261120)
+                if len(common)<target:
+                    output.append(dict(prefix,mean=None,lo=None,hi=None,draws=0,status='INSUFFICIENT_COMPLETE_SOURCES'))
+                    continue
+                values = sampled[arm] if ref=='absolute' else sampled[arm]-sampled[ref]
                 estimate = points[arm] if ref=='absolute' else points[arm]-points[ref]
                 lo,hi = np.quantile(values,[.025,.975])
-                output.append(dict(scope=scope,arm=arm,n_sources=target,n_pairs=len(keys),
-                                   design='paired_variants_equal_source',seed=20261120,reference=ref,
-                                   mean=estimate,lo=lo,hi=hi,draws=10000,status='COMPLETE'))
+                output.append(dict(prefix,mean=estimate,lo=lo,hi=hi,draws=len(values),status='COMPLETE'))
     with (out/'fad32.csv').open('w',newline='') as stream:
         w=csv.DictWriter(stream,fieldnames=output[0]);w.writeheader();w.writerows(output)
     return output

@@ -191,3 +191,7 @@ Phép đo nguồn cho chạy trên cả hai kênh của 1.320.960 khung đầu. 
 Trong source v1 mà Kaggle đã nhận cho e3-visqol-clap32-r1 và reference32-complements-r1, hàm ghi tiến độ `checkpoint()` có 0 đối số. Cả hai worker gọi chính hàm đó với pin weight làm đối số trước lần suy luận CLAP đầu tiên. Đã xác định lỗi từ hai ref của C3 trong lúc ViSQOL còn chạy. Batch blend32-r1 dùng hàm nạp weight ở đúng phạm vi.
 
 C3 giữ toàn bộ ViSQOL trên hai ref gốc và gom CLAP của E3 với C, X, Cv_FLOAT, S vào một batch CPU. Trên 2.016 ô embedding, gói khôi phục yêu cầu 1.904 ô. Trong 112 ô còn lại, 84 vector X/Cv/S đã có trên bốn nguồn E2. Bốn vector C sạch áp cho 28 hàng vì digest file C khớp theo nguồn. Khi tính FAD trên vanthinhh, dùng `--prior-reference-clap` để đọc các vector trực tiếp từ hai output gốc. Mỗi lần xuất hiện của hàng sạch vẫn giữ trọng số tương ứng trong bootstrap.
+
+## So đúng X với IAD-S và FAD theo panel
+
+Theo thiết kế C2 dd9f0456d7, mỗi w của E3 đúng X đặt một PQ đích. C3 so với năm w của IAD-S theo đúng thứ tự, lấy fidelity cao nhất theo từng endpoint nếu nhiều đoạn giao và tính lại tất cả trong mỗi draw. Kết quả này dùng DEV_FIT32 và hợp FOCUS. Bảng ghi PQ đích, miền PQ của đối chứng, số draw có giao và số draw thiếu giao. Đối với FAD, C3 lấy hiệu hai functional trong cùng draw của nguồn cho toàn bộ cohort, hợp FOCUS và panel bản phối vocal. Arm có cùng mọi embedding trong một panel dùng lại cả 10.000 giá trị functional.
