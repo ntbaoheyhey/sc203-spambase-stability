@@ -139,3 +139,7 @@ C2 đã xác minh độc lập trên Kaggle và immutable C3 f966382c65: 140 hà
 ## 2026-11-20T13:33:58.949040+00:00 — Audit hợp nhất đạt và giữ ngân sách E2 cụ thể
 
 C2 đã kiểm độc lập privatev1/source/result của audit C3 f94b6271da. Cả265 tài sản dựng lại từ draft khớp hash/uniqueness/mount; đây không là numerical-runtime validation. Dự trù4GPU-giờ cho E2 full-vocal, ledger53/100 và render_eval5/10. Chưa cấp quyền save: cần final immutable diff rồi C2-086. Leasev4 chuyển vyonle sang C4; C2 cập nhật lựa chọn account.
+
+## 2026-11-20T13:40:06.382952+00:00 — Có bảng E2 theo nguồn, chưa chọn w
+
+C2 đã đọc độc lập summary C3 48f1445cd3, result453e7f5d, kiểm source/package/input hashes và toàn168 provenance. Đủ1600 ô thống kê/3020 hàng nguồn; chỉ định dạng lại số đã tính trên Kaggle. Tín hiệu Mel-SSIM dương đi kèm KL và proxy reverb/xband bất lợi ở một số đối chiếu. Giữ đủ bốn w, chưa efficacy/Pareto/G1 claim; E3 recipe không đổi. Báo cáo E2_PAIRED_FAST_v33.md trình bày đủ năm nhóm và missingness.
