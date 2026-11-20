@@ -89,3 +89,11 @@ C4-073 báo mọi account C4 dưới 4 giờ session. C2 đã audit chỉ đọc
 ## 2026-11-20T12:13:18.211020+00:00 — Full E2b đã có checkpoint hoàn chỉnh
 
 Verifier xác nhận đủ400 bước/64 nguồn và actual2T4, tất cả loss/gradient hữu hạn, n8 fixed probe giữ tọa độ và giảm. Không lấy TRAIN probe làm kết luận chất lượng. Giữ10/10 charge dù worker ngắn hơn timeout; không lặp save. Tiến hành render DEV_FIT4 sau khi commit/push kết quả, trước mọi lựa chọn w/quality. E3 không warm-start từ checkpoint E2.
+
+## 2026-11-20T12:26:17.744902+00:00 — Render E2 từ checkpoint đầy đủ và kiểm cap scorer
+
+Full E2b đã hook PASS, push/readback fc00886143612c8bbe60612423e33ff43e4449ed; C2-068 gửi C1/C4. Gói render 28 cặp × 5 w giữ PR5 geometry/common support, pin checkpoint và API v1.1, đã hook/push/readback daf8787474e2e5c669558e56eba2bad484a07b4d. Static admission và embedded AST/hash kiểm PASS, dự kiến thêm 1 GPU-giờ trong cap render/eval 10. Không suy chất lượng từ TRAIN probe.
+
+Lần gọi đầu bị lớp bọc ngoài giữ cùng v33_submission.lock mà job_c2 tự lấy ở entrypoint. Manifest vẫn PREPARED, không start/save intent, tiến trình con đứng ở flock trước main/authenticate. Đã kết thúc riêng tiến trình con đang chờ khóa, rồi gọi job_c2 trực tiếp để dùng khóa có sẵn; không bỏ guard hoặc repeat một save đã gửi. Không có GPU charge cho bước khóa cục bộ. Các lần submit sau không được bọc thêm chính khóa này.
+
+C2-069 gửi C3/C1 vì nhánh FOCUS cũ trong job_c3 có thể cấp tới 12 giờ cho full scoring, vượt cap IAD. Fast là CPU; full phải có hard server timeout và reservation trong tổng render/eval 10 trước save. Chưa đổi scorer math/pin hoặc tự cấp thêm ngân sách. DEV_FIT pilot đủ năm nhóm nhưng số nguồn theo nhóm là EQ4, Dynamics3, Reverb3, Amplitude4, Stereo2; metadata inventory devfit4_coverage_v33.json không dùng quality outcome và không đổi membership.
