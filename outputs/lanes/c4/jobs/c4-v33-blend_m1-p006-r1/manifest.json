@@ -1,6 +1,6 @@
 {
   "account": "vyonle",
-  "kernel_ref": "vyonle/sc203-c4-v33-blend_m1-p006-r1",
+  "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p006-r1",
   "code_commit": "b4b8852ed500bb490addbcb005c9d010f22f698e",
   "account_lease_version": 4,
   "inputs": [
@@ -74,10 +74,16 @@
     "scripts/lanes/c4/v33_fit_worker.py": "6456780f097164c97e8ee31016b57e1702182a3e63b5cfe7ec9c463bb0a07655"
   },
   "script_sha256": "c83c77c8a9d45acdba9b193744aaf5ed99031a61a65fcbe2a08e23c4c01cb8d8",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
-  "status": "PREPARED",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-blend_m1-p006-r1/collected/c4-v33-fit/result.json",
+      "bytes": 242426,
+      "sha256": "bec8d3ff954b153749325e3b93ddce6aa112d835856d0babcfefa509c2645aaa"
+    }
+  ],
+  "start_utc": "2026-11-20T13:48:45.174878+00:00",
+  "end_utc": "2026-11-20T13:54:23.887856+00:00",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -1589,5 +1595,147 @@
   ],
   "collect_paths": [
     "c4-v33-fit/result.json"
-  ]
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "770a75f1b74484397b3fbf07c02d56f560ed0a2c2e7f0ac7125eab4d1e01e151"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "349879abdffa04844d6e9f4b2f0a4f1eb5841dbe1ba661dd6b4d4d37cc3e4e4a"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T13:47:58.066057+00:00",
+  "submission_commit": "d0ec938039946a6ab5d25dc8c8382bc576057c1d",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T13:47:52.203855+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p002-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p003-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p004-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p005-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T13:47:54.447701+00:00",
+    "kernel_ref": "vyonle/sc203-c4-v33-blend_m1-p006-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vyonle",
+      "pages": 2,
+      "scoped_refs": 22,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "vyonle",
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit-r3",
+      "id": 146163152,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f061fcd10a03ce393415d4c76714eaea9d73ba36ad8d63f179d6f8865a5e3dd6"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "vyonle",
+      "ref": "cementtttt/sc203-c3-v33-latent-fit-p001-r2",
+      "id": 146189364,
+      "private": true,
+      "version": 1,
+      "source_sha256": "c67598d562de2bba4befe89b7d9117376d9e5bdf9718629b7ca0e9610a2b62dd"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T13:48:45.174753+00:00",
+    "account": "vyonle",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 45,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p002-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p003-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p004-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p005-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "vyonle/sc203-c4-v33-dft0-e3-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 4,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146209088,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T13:54:21.567835+00:00",
+  "remote_log": {
+    "kernel_ref": "vyonle/sc203-c4-v33-blend-m1-p006-r1",
+    "bytes": 810,
+    "sha256": "62f3ee3fe6c9f8214b01384bfc3484e3646237d55abcb113f217b956a2738d00",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.07972917690722224
 }
