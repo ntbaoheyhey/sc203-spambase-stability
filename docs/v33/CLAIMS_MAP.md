@@ -16,7 +16,7 @@ Mọi hàng D1 dưới đây là giả thuyết hoặc công việc chuẩn bị
 | B2: so baseline mạnh với ngân sách công bằng | Baseline phục hồi mạnh C4 chọn từ DEV_FIT, ghi thất bại | T2 Strong baseline; T4 | C4; C3 chấm | C4 đề xuất theo G0 và feasibility |
 | H-C1: prompt gate có ích | IAD đầy đủ trừ prompt; cùng training budget | T3 ablation prompt | C2; C3 chấm | Chưa có số |
 | H-C2: vocal features có ích | IAD đầy đủ trừ vocal; lỗi vocal và mixture | T3 ablation vocal | C2; C3 chấm | Chưa có số; separator không là ground truth |
-| A0: w=0 giữ baseline; không sao chép lỗi | Off-path identity, w sweep, wrong-prompt/input ablation trong thiết kế C2 | F1; T3 controls | C2; C3 kiểm | Chưa có số; scope ablation cần C2 FREEZE |
+| A0: w=0 giữ baseline; không sao chép lỗi | Off-path identity, w sweep, wrong-prompt/input ablation trong thiết kế C2 | F1; T3 controls | C2; C3 kiểm | Mechanics C2 pin 6c632823c0 đã merge: zero-init/w=0 max error 0 trên synthetic VAE; chưa chứng minh không sao chép lỗi, chưa quality/ablation |
 | G0: khác biệt với nghiên cứu gần nhất | >=30 thẻ 2024–2026, >=5 full text + StableSR nền | Related Work; G0_NOVELTY | C1 tự làm A1 | 32 cards, DIFFERENTIATE; FlashSR/BaME/DisCoder/AudioGAR đã đưa vào khung paper |
 | G1: GO/ITERATE/KILL có hành động | C2/C4 FREEZE → C3 DEV_GATE → luật C1 | T2 gate; GATE_LOG | C1 + C3 | DRAFT, chưa mở gate |
 | D3: tách–phục hồi đáng chi phí | Probe một tuần, mixture/identity controls, kill gate | T3 D3; T4 | C4; C3 chấm | Probe riêng, không mở lại N |

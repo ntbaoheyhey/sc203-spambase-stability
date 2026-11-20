@@ -11,3 +11,9 @@ Người dùng kích hoạt REQUEST_C1_v33 và báo Antigravity hiện không d�
 ## 2026-11-20T09:13:50.710673+00:00 — Khung D1 và precision thống kê
 
 Khung paper đã build/render PASS 6+1 trang với kết quả trống; giữ prior art trực tiếp và không nhận efficacy. C2-040 thay queue cũ bằng immutable 6c632823c0; mechanics chỉ chứng minh code/synthetic VAE. G1 chưa khóa vì thiếu E0 và event-level inference, không sửa bằng đổi tên trạng thái. Diagnostic matched-PQ chỉ một actual point/vòng, hai tổng trên DEV_FIT theo ACK đã có; main grid 11 alpha giữ nguyên.
+
+## 2026-11-20T09:35:20Z — Đối soát checkpoint và tiếp tục D1
+
+Session 82469 hoàn tất exit 0; C2 merge 64e59f6f8a và 98 file hashes khớp, remote readback đúng; paper đã push trước đó ở 24eef58bf0. PR4 title/body v33 khớp local, vẫn draft và base cũ. Đã đếm C1-049/C1-050, không append lại. C3-044 được cấp canonical lock bằng C1-051; không đổi IAM/admission từ C1.
+
+ACK phân biệt power của C3-040 được ghi vào G1_RULE/STATS_PLAN trước outcome: tăng n cho detect superiority không bảo đảm 80% joint GO ở true effect đúng ngưỡng mean. E0 phải báo joint sensitivity trên ngưỡng và assumptions NI/covariance, không hạ threshold sau gate. C2 smoke-r2 còn RUNNING theo C2-046; charge/reservation E2b 8/10 GPU-h giữ nguyên, chưa có số quality. Các HEAD INFO mới chỉ dùng review, không thay immutable MERGE_READY.

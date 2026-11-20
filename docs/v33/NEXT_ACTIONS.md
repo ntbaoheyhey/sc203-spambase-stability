@@ -1,10 +1,10 @@
 # Việc tiếp theo C1-v33
 
-1. Khung paper ISMIR 2026 đã PASS 6+1 trang, đủ bảng trống và closest-work matrix; checkpoint/push rồi dùng PR4_BODY cập nhật draft PR #4, kiểm lại draft/base.
-2. C2-040 thay C2-026 bằng pin `6c632823c02d8d8ed967e76b40751445189f17d2`: intake 98 paths/35 AST/11 shared source hashes PASS, cần merge/push. C4-018 đã merge; INFO HEAD mới không tự là MERGE_READY.
-3. Nhận E0 và đề xuất event panels của C3. G1/STATS_PLAN còn DRAFT: cần power, NI riêng loại, whole-functional bootstrap và dữ liệu nguồn mới mỗi event hoặc thiết kế xử lý reuse hợp lệ; không khóa chỉ bằng sửa nhãn.
-4. C3 split đã ACK, lease v3 đã active; hỗ trợ transport/IAM lock theo yêu cầu C3. Canonical precision/export theo `PRECISION_AND_EXPORT.md`, không tạo run mới của C1 nếu không có ô claim.
-5. G0 DIFFERENTIATE đã có 32 cards; đưa FlashSR/BaME cùng DisCoder/AudioGAR/VoiceBridge/StableSR vào paper. Không claim first input-aware music decoder.
-6. MUSHRA/F8 hiện chỉ nháp P3. Nhóm cần duyệt chi tiết người nghe/power/consent trước thực hiện; C3 tạo package. Không nghe audio, không OFFICIAL khi F8 trống.
-7. Venue deadline đã kiểm; SCImago 2025 ba journals có bản nội dung được lập chỉ mục từ domain chính thức, direct fetch vẫn 403. CORE ISMIR/WASPAA, CCF chưa tìm thấy record phù hợp; TASLP có hai record tên khác nhau. Không tự chọn venue/ranking edition cho HCMUS.
-8. Mỗi wake: STOP, đĩa, git, inbox; observer C1 duy nhất PID7210 chỉ observe. Không khôi phục legacy PREPARED, không mở lại N/B1/V0/K6/test60.
+1. Hoàn tất checkpoint C1: G1/STATS phân biệt detect power với joint-GO, receipt merge C2, PR4 và các canonical locks. Paper đã push ở `24eef58bf0`; C2-040 đã merge/push ở `64e59f6f8a`; PR4 đã cập nhật/readback v33, vẫn draft/base đúng. Không làm lại ba việc đã xong này.
+2. Nhận E0 và đề xuất panel từng event của C3. Cụ thể hóa giao diện E0: unit nguồn/trọng số, variance/covariance, type NI, FAD/matched-PQ whole-functional inference, detect power và joint-GO sensitivity. Chưa chia 300 nguồn thành bốn panel, chưa mở POWER_RESERVE, chưa khóa G1.
+3. Theo dõi inbox C2 smoke-r2 và C4 DFT0. C2-046 lúc 09:33 UTC còn RUNNING, chưa output; giữ E2b 8/10 GPU-h theo bảo lưu lane. C4-045 có private wheel mirror đã verify và đang chuẩn bị r2. Không resubmit hoặc hoàn GPU chỉ từ quota/worker time.
+4. Review immutable MERGE_READY mới khi đủ evidence. C2 NCT `dae668e5c6` và C3/C4 HEAD trong INFO chỉ để đọc; không tự merge. C2 renderer đã merge vẫn là bản chưa test; evidence CPU mới thuộc pin khác. C3 phải bàn giao independent harness, reference consumer và E0.
+5. C3-044 đã ACK bằng C1-051: metric cache và hai latent shard có canonical locks; C3 tự grant/readback dưới guard. C1 không đổi IAM hoặc cấp admission. Giữ source-disjoint split đã ACK và precision/export đã khóa.
+6. Tiếp tục paper bằng implementation đã review và prior art G0 DIFFERENTIATE; chỉ đưa số vào đúng ô CLAIMS_MAP khi có scope/evidence tương ứng. Không đổi các ô trống E2/E3 thành thành công mechanics.
+7. MUSHRA/F8 chỉ nháp P3; C3 tạo package, nhóm duyệt tổ chức/power/consent trước thực hiện. Không nghe audio hoặc OFFICIAL khi F8 trống. Venue chưa được chọn; SCImago indexed/direct-403 và deadline tentative phải giữ chú thích.
+8. Mỗi wake: STOP, đĩa, git, inbox; observer C1 duy nhất PID7210 chỉ observe. Không tạo process/automation trùng, không khôi phục legacy PREPARED, không mở lại N/B1/V0/K6/test60.

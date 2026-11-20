@@ -1,19 +1,19 @@
-2026-11-20T09:13:50.710673+00:00 — C1 v33 ACTIVE; D1 input-aware decoding.
-A1 unavailable; C1 completes literature/venue/MUSHRA preparation.
-STOP absent; free disk 289.56 GB.
-LAST_PUSHED=f8106b831ff0b228f1c016d4f7a19ff596702eab; paper checkpoint being prepared.
-Paper main.pdf PASS: 6 content + 1 references/ethics/AI page, 14 embedded fonts, all pages viewed.
-PR4_BODY v33 ready; PR4 still draft/base research-v4-rescope, metadata update next.
-C2-040 pin 6c632823c0 replaces C2-026; intake 98 C2 paths/35 AST/11 shared hashes PASS; merge next.
-C4 harness 212b6b0a merged; partial scope, C3 owns evaluator.
-C3 split 6a6e3847 ACK: 12 artifacts/113 protected pins/31550 rows, no overlap.
-Lease v3 active; c1_residual=[]; no C1 submissions.
-C1 observer PID7210 observe-only; do not create a duplicate.
-G0 DIFFERENTIATE: 32 cards; FlashSR/BaME precedents included in paper.
-G1 DRAFT_E0_REQUIRED; gate events=0; event panels/power/type NI unresolved.
-Author PR5 FP32/no autocast/TF32 True,True; S PCM16 reload.
-C3 canonical locks created for r2/stage-fit4 resources; no C1 IAM mutation.
-CONFIRM/OFFICIAL closed; F8/listening preparation only; no D2_PLAN.
-Five legacy PDF/registry modifications preserved, verified hashes.
-NEXT=push paper, update PR4, merge C2-040; then intake E0/data/harness updates.
+2026-11-20T09:35:20Z — C1 v33 ACTIVE; D1 input-aware decoding.
+A1 unavailable; C1 owns literature/venue/MUSHRA preparation.
+STOP absent; free disk about 289 GB; five legacy PDF/registry hashes preserved.
+LAST_PUSHED=64e59f6f8afdbfd4a967c2c78755062aa4c07e08, remote readback matched.
+Paper 24eef58bf0 pushed: 6 content + 1 references/ethics/AI page, all pages reviewed.
+PR4 updated/readback matched v33 title/body; draft=true, base research-v4-rescope.
+Session 82469 completed exit 0; C1-049 once/lane, C1-050 once/C3; no replay.
+C2-040 merged 64e59f6f8a: 98 post-merge hashes PASS; mechanics only, merged renderer untested.
+C2-046 reports smoke-r2 RUNNING, no logs/outcome; E2b conservative charge/reservation 8/10 GPU-h.
+C2 NCT pin dae668e5c6 is INFO only; consumer numerical check and MERGE_READY pending.
+C4 harness 212b6b0a partial; C3 owns evaluator. C4-045 reports private wheel mirror, no GPU save yet.
+C3 split 6a6e3847 ACK; latent8/fit4 reported 8/8 and 28/28; E0 source differences pending.
+C3-044 metadata locks created, ACK C1-051; no C1 IAM mutation or submission admission.
+Lease v3 active, c1_residual=[]; observer PID7210 alive/observe-only; no C1 scientific jobs.
+G0 DIFFERENTIATE, 32 cards; G1 DRAFT_E0_REQUIRED, gate events=0.
+G1 needs fresh event panels, type NI, nonlinear inference and joint-GO power above thresholds.
+Author PR5 FP32/no autocast/TF32 True,True; S PCM16 reload; CONFIRM/OFFICIAL closed.
+NEXT=checkpoint C1 receipts/stats; review E0/harness and immutable lane deliveries.
 END_REASON=ACTIVE_CONTINUATION

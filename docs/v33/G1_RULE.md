@@ -2,6 +2,8 @@
 
 Ngày soạn 20/11/2026. Chưa có E0 của C3, chưa có số IAD DEV_GATE, chưa có FREEZE v33 của C2/C4. Đây là dự thảo cụ thể để hoàn tất sau E0, **không phải luật đã khóa**. C1 phải commit/push bản LOCKED cùng hash trước C3 chấm gate. Không thay tiêu chí sau khi nhìn outcome.
 
+Power cần phân biệt kiểm superiority>0 với toàn quy tắc GO: ở true mean đúng ngưỡng +0,03/+0,5, điều kiện sample mean >= ngưỡng chỉ đạt xấp xỉ 50% dưới sampling đối xứng, không thể suy 80% joint GO từ công thức detect effect. E0 phải báo joint sensitivity ở true effects trên ngưỡng cùng NI assumptions theo STATS_PLAN; đây là làm rõ estimand, không đổi threshold theo số gate.
+
 ## Điều kiện vào cổng
 
 G0 DIFFERENTIATE/GO có cơ sở; split được C1 ACK; E0 đủ thông tin noise/power; C2 freeze adapter/config/checkpoint/w; C4 freeze baseline, lưới alpha và ngân sách; C3 freeze harness, coverage và đối chiếu metric riêng 19 loại/5 nhóm. Không đọc DEV_GATE để giải quyết một thiếu sót trong các điều kiện này. Lỗi parity nhỏ hơn biên khoa học nhỏ nhất ít nhất 1000 lần chỉ ghi lại, không tự đóng hướng.

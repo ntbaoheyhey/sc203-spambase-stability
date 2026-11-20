@@ -32,6 +32,8 @@ C3 cung cấp SD của paired source contrasts, covariance giữa endpoints, đ�
 
 Power cho MUSHRA phải dùng người nghe và đoạn làm hai nguồn biến thiên; không nhân ratings thành n độc lập. Kế hoạch P3 sẽ được khóa riêng trước tuyển người. Đủ power không bảo đảm gain cảm nhận; không dùng metric có training loss làm bằng chứng duy nhất.
 
+**Phân biệt detect power với power toàn GO (ACK C3-040, trước outcome):** công thức n ở trên ước tính khả năng bác bỏ delta=0 khi true effect bằng delta mục tiêu; nó không cho power 80% của quy tắc còn yêu cầu sample mean >= chính ngưỡng +0,03/+0,5. Nếu true mean nằm đúng biên đó và phân bố lấy mẫu xấp xỉ đối xứng, xác suất qua riêng điều kiện sample mean chỉ xấp xỉ 50%, dù n tăng. E0 phải báo riêng (i) detect>0 ở effect mục tiêu và (ii) joint-GO sensitivity trên lưới true effects được định trước, gồm các mức cao hơn ngưỡng, cùng PQ/type NI và covariance assumptions. Không hứa đạt 80% toàn AND tại biên, không hạ ngưỡng sau khi nhìn outcome.
+
 ## Đóng băng và báo cáo
 
 Trước event, pin dataset manifest, exclusions, C2/C4 FREEZE, scorer, rule, stats, configs, phiên bản metric và expected coverage. Ghi mọi lần release DEV_GATE vào GATE_LOG. Khi lỗi hạ tầng xảy ra trước outcome, sửa cùng cấu hình và lưu sự cố; nếu đã lộ một phần outcome thì tính một lần mở gate và không dùng nó để chỉnh ngưỡng. C1 không rerun test60/official cũ hoặc chọn D1 từ các số đó.
