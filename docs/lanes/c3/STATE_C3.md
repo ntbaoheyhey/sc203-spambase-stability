@@ -1,13 +1,12 @@
-Bảng baseline 32 nguồn và endpoint vocal đã tích hợp ở C1. C3 đang hoàn tất PQ, E0 và latent.
-UTC 2026-11-20T17:33:48.905797+00:00
-Dữ liệu 32 nguồn gồm 224 cặp, 17 nguồn vocal. FOCUS 0096927e26 có 28 nguồn. G1 DRAFT và 0 lần mở.
-Fast của X/S/BLEND/M1 có đủ 32 nguồn. PQ và hai codec n=4 ở lượt đầu. Số theo nguồn, arm và baseline ở outputs/lanes/c3/devfit32_v34/.
-K4 E2 cùng PQ n=4. w=1 Mel-SSIM +0,06221 [0,01442, 0,10074], MMSNR +4,8343 [2,7741, 7,3379] dB. Các w thấp hơn có draw ngoài miền.
-E0 FOCUS, covariance, repeat PQ và 4 biên NI đã giao C1. Mốc 90 nguồn chỉ là một kịch bản power cho riêng PQ. FAD n=4 đã khôi phục từ draw gốc.
-Batch CPU reference32 và blend32 đang chạy. Kaggle báo thiếu quyền năm mount C4 p002–006 trên vanthinhh. C3-v34-005 đã gửi, giữ sản phẩm đủ điều kiện.
-Job vocal-panel-r1 dùng 3 separator trên DEV_FIT. Endpoint chính cố định, contrast codec sạch phụ ghi sau C1-090.
-Gate-stage-p000 đã stage 196/196 cặp của 28 nguồn FOCUS với 0 model/metric. Stage 272 nguồn còn lại và latent p000 đang chạy, không chấm gate.
-EXT-r3 còn 58/100. License đã đối chiếu từng track. EXT-resume-r1 tiếp tục trên archive Zenodo công khai cùng MD5.
-C2 đã có viewer cho các đầu vào E3/đối chứng và Demucs. Đang chờ waveform đủ 32 nguồn từ lane tạo arm để chấm E3.
-Dispatcher 96845, caffeinate 96846. Automation sc203-c3-t-th-c ACTIVE/15 phút trên chat v34. Các lần thu v34 đối chiếu bằng ref cùng RUNS.csv.
+C3 giao matched_power, bảng IAD theo loại và vocal E2 theo C1-096. G1 vẫn ở DRAFT.
+UTC 2026-11-20T18:25:44.064694+00:00
+FOCUS 0096927e26, 28/32 nguồn cho hợp fidelity và 17 nguồn vocal. Fast baseline 32 nguồn, PQ đầy đủ ở bốn nguồn E2.
+K4 E2 oracle w=1 có Mel-SSIM +0,06221 [0,01442, 0,10074], MMSNR +4,8343 dB [2,7741, 7,3379] ở PQ khớp, n=4.
+E0 đã giao covariance, bốn biên NI và matched_power.csv. Kịch bản n=256 trên pilot bốn nguồn chỉ đạt 17,89% khi thêm PQ NI vào bốn kiểm fidelity.
+Sau FOCUS LOCKED đã thu iad_by_type_private.csv. Vocal r1 đã thu 258 khoảng cách, một nguồn đủ bảy biến thể, r2 đã được Kaggle nhận trên vanthinhh.
+DEV_GATE đã stage 2100 cặp/300 nguồn. Latent r1 có 93 cặp/14 nguồn, không chấm metric. R2 đã nhận trên cementtttt, bỏ 93 cặp trước.
+Reference32, blend32, blend32-recovery và EXT-resume cần đối chiếu API khi thức. P002–006 chỉ chạy bổ sung bên cementtttt với quyền đọc sẵn.
+C2 báo vanthinhh có viewer cho E3 và shuffle. Chỉ nộp lô E3 sau khi union request đủ 224 cặp. C4 chưa giao đủ DFT0/POST 32 nguồn.
+C1-094 đã cho biên joint-GO. C1-095 yêu cầu FAD trên hợp FOCUS chia đều trọng số từng nguồn cho các biến thể đủ điều kiện.
+Lease v4. Dispatcher 96845/caffeinate 96846 và automation sc203-c3-t-th-c ACTIVE/15 phút đúng chat.
 END_REASON=ACTIVE_WORK

@@ -22,8 +22,12 @@ if __name__=='__main__':
         result=json.loads(staged.read_text());pop=selected(args.offset,args.count)
         assert result['split_lock']==pop['split_lock'] and result['focus_pin']==pop['focus_pin']
         available={r['row_id'] for r in result['items']};done=set()
-        for file in args.previous:
-            earlier=json.loads(file.read_text());assert earlier['split_lock_sha256']==pop['split_lock'] and earlier['metrics_computed']==0
+        # Successful records remain in their producing private notebook. New slices
+        # skip them even after an interrupted chat or a changed per-session budget.
+        previous = set(args.previous) | set((OUT/'gate_v34').glob('sc203-c3-v34-gate-latent-*/result.json'))
+        for file in previous:
+            earlier=json.loads(file.read_text())
+            assert earlier['split_lock_sha256']==pop['split_lock'] and earlier['metrics_computed']==0
             done.update(r['row_id'] for r in earlier['items'])
         items=[r for r in pop['items'] if r['row_id'] in available-done]
         if not items:raise ValueError('No new staged gate inputs in this slice')
@@ -35,7 +39,7 @@ if __name__=='__main__':
                   contract_sha256=hashlib.sha256(Path('docs/lanes/c3/LATENT_CONTRACT_v33.md').read_bytes()).hexdigest(),
                   runtime_sha256='3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb',
                   offline_bootstrap=dict(bootstrap,account=args.owner),verify_author_first=False,
-                  checkpoint_deadline_s=args.seconds-450,max_artifact_bytes=15_000_000_000,
+                  checkpoint_deadline_s=args.seconds-min(450,max(120,args.seconds//5)),max_artifact_bytes=15_000_000_000,
                   source_hashes={k:hashlib.sha256(v.encode()).hexdigest() for k,v in files.items()},files=files,
                   stage_hash=hashlib.sha256(staged.read_bytes()).hexdigest())
         submit(args.owner,args.name,program(Path('src/lanes/c3/gate_latent_v34.py'),spec,'gate_latent'),

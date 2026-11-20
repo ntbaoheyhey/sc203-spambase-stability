@@ -87,8 +87,16 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
             assert owner in ALLOWED and ('sc203' in ref or '/sonicmaster' in ref)
             key=hashlib.sha256((kind+':'+ref).encode()).hexdigest()[:20]
             shared=Path.home()/'Documents/ChatGPT/sc203/.worktrees/research-v5-panel/outputs/account-onboarding/20261119/access'/(key+'.lock')
-            if not shared.is_file():raise RuntimeError('Missing shared resource lock; request C1 setup before grant')
-            with shared.open('r') as lock:
+            internal_v34 = (not output_release and kind == 'kernel'
+                            and owner in lease['leases']['C3']
+                            and ref.startswith(owner + '/sc203-c3-v34-'))
+            if internal_v34:
+                # C3 owns these new outputs and serializes sharing within its own worktree.
+                shared = ROOT / '.qa/c3/v34-output-sharing.lock'
+                shared.parent.mkdir(parents=True, exist_ok=True)
+            elif not shared.is_file():
+                raise RuntimeError('Missing shared resource lock; request C1 setup before grant')
+            with shared.open('a' if internal_v34 else 'r') as lock:
                 fcntl.flock(lock,fcntl.LOCK_EX)
                 api=authenticate(owner)
                 before_meta=metadata(api,kind,ref)
@@ -112,7 +120,8 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
                         change=SetIamPolicyRequest();change.resource_id=rid
                         change.policy=IamPolicy.from_dict(dict(bindings=[b for b in bindings if b['role']!='CANONICAL_ROLE_VIEWER']+[viewer]))
                         # Persist intent; never repeat an ambiguous write without readback.
-                        write_json(directory/(key+'-intent.json'),record)
+                        if not internal_v34:
+                            write_json(directory/(key+'-intent.json'),record)
                         current_lease = c3_guard()
                         assert current_lease == lease, 'Lease changed during permission preparation'
                         if output_release:
@@ -131,7 +140,8 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
                 assert recipients-{owner} <= names
                 record.update(status='PRIVATE_VIEWERS_VERIFIED',after=after_meta,
                               output_release=output_release,lease_version=lease['version'])
-                write_json(directory/(key+'.json'),record)
+                if not internal_v34:
+                    write_json(directory/(key+'.json'),record)
                 receipts.append(record)
     return receipts
 

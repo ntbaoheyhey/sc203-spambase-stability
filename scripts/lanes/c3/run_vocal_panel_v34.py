@@ -12,7 +12,7 @@ if __name__=='__main__':
     p.add_argument('--resume',action='append',default=[]);p.add_argument('--seconds',type=int,default=2100)
     args=p.parse_args()
     if args.action=='collect':
-        collect(args.owner,args.name,{'vocal_summary.csv','result.json'},'vocal_panel',OUT/'devfit32_v34'/args.name)
+        collect(args.owner,args.name,{'vocal_summary.csv','result.json','distances.jsonl'},'vocal_panel',OUT/'devfit32_v34'/args.name)
     else:
         lock,membership=cohort()
         pin=json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())
@@ -39,14 +39,21 @@ if __name__=='__main__':
                     item_pin=item['arms'][a]
                     new={f:item_pin[f] for f in ('path','sha256')}
                     assert rows[k]['arms'].setdefault(a,new)['sha256']==new['sha256']
+        resume_rows = []
         for ref in args.resume:
-            assert ref.startswith(args.owner+'/sc203-c3-v34-vocal');kernels.add(ref)
+            assert ref.startswith(args.owner+'/sc203-c3-v34-vocal')
+            previous = OUT/'devfit32_v34'/ref.split('/')[1]
+            body = json.loads((previous/'result.json').read_text())
+            assert body['status'] in ('PARTIAL', 'COMPLETE')
+            saved = [json.loads(line) for line in (previous/'distances.jsonl').read_text().splitlines()]
+            assert len(saved) == body['complete']
+            resume_rows.extend(saved)
         cal=json.loads(Path('outputs/v29/provenance/train_selection_residual_v29b.json').read_text())['calibration']
         sources=['src/lanes/c3/eval/extractors.py','src/lanes/c3/eval/c1_runtime.py']
         files={f:Path(f).read_text() for f in sources}
         files['localisation_metric_helpers.py']=Path('scripts/v29/localisation_metric_helpers.py').read_text()
         recipe=hashlib.sha256(json.dumps([pin,bundle['payload_sha256'],cal,files],sort_keys=True).encode()).hexdigest()
         spec=dict(pin=pin,bundle=bundle,files=files,calibration=cal,recipe=recipe,
-                  rows=list(rows.values()),resume=args.resume,worker_seconds=args.seconds-360)
+                  rows=list(rows.values()),resume_rows=resume_rows,worker_seconds=args.seconds-min(360,max(60,args.seconds//8)))
         submit(args.owner,args.name,program(Path('src/lanes/c3/vocal_panel_v34.py'),spec,'vocal_panel'),
                sorted(kernels),sorted(datasets),gpu=True,timeout=args.seconds)

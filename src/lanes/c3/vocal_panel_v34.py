@@ -61,7 +61,17 @@ def main(spec,out):
     import soundfile as sf
     import torch
     ngpu=torch.cuda.device_count();assert ngpu>=1
+    from concurrent.futures import ThreadPoolExecutor
+    devices = {m: i%ngpu for i,m in enumerate(models)}
     nets={m:ResidualExtractor(m,assets,Path.cwd(),device='cuda:'+str(i%ngpu)) for i,m in enumerate(models)}
+    pool = ThreadPoolExecutor(max_workers=ngpu)
+    def vocals(waveform, needed):
+        def on_device(device, names):
+            with torch.cuda.device(device):
+                return {name:nets[name](waveform)[0][0].copy() for name in names}
+        groups = {d:[m for m in needed if devices[m]==d] for d in set(devices.values())}
+        futures = [pool.submit(on_device,d,names) for d,names in groups.items() if names]
+        return {m:stem for future in futures for m,stem in future.result().items()}
     rows=spec['rows']; assert len(rows)==119 and len({r['source_id'] for r in rows})==17
     lookup={r['row_id']:r for r in rows}
     input_root=Path.cwd().parent/'input'
@@ -77,16 +87,17 @@ def main(spec,out):
         assert sr==44100 and y.shape in ((1320960,2),(1323000,2)) and np.isfinite(y).all()
         return np.ascontiguousarray(y[:1320960].T)
     records=[];seen=set();failures=[]
-    for ref in spec.get('resume',[]):
-        slug=ref.split('/')[1]
-        matches=[p for p in input_root.rglob('vocal_panel/distances.jsonl') if slug in p.parts]
-        assert len(matches)==1
-        with matches[0].open() as fp:
-            for line in fp:
-                rec=json.loads(line);k=rec['row_id'];a=rec['arm'];m=rec['model']
-                if k not in lookup or a not in lookup[k]['arms']:continue
-                if rec['recipe']!=spec['recipe'] or rec['clean_sha']!=lookup[k]['arms']['C']['sha256'] or rec['arm_sha']!=lookup[k]['arms'][a]['sha256']:continue
-                if (k,a,m) not in seen:records.append(rec);seen.add((k,a,m))
+    known_distances = {}
+    for rec in spec.get('resume_rows', []):
+        k, a, m = rec['row_id'], rec['arm'], rec['model']
+        if k not in lookup or a not in lookup[k]['arms']:
+            continue
+        if rec['recipe'] != spec['recipe'] or rec['clean_sha'] != lookup[k]['arms']['C']['sha256'] or rec['arm_sha'] != lookup[k]['arms'][a]['sha256']:
+            raise ValueError('Vocal checkpoint does not match the waveform or separation recipe')
+        if (k,a,m) not in seen:
+            records.append(rec)
+            seen.add((k,a,m))
+        known_distances[rec['clean_sha'],m,rec['arm_sha']] = rec['distance']
     expected={(r['row_id'],a,m) for r in rows for a in r['arms'] if a!='C' for m in models}
     last_clean=None
     with (out/'distances.jsonl').open('w',buffering=1) as fp:
@@ -97,30 +108,32 @@ def main(spec,out):
             if all((k,a,m) in seen for a in row['arms'] if a!='C' for m in models):continue
             if clean['sha256']!=last_clean:
                 y=wave(clean)
-                stems={m:nets[m](y)[0][0].copy() for m in models}
+                stems=vocals(y, models)
                 floors={}
                 for m in models:
                     cross=[distance(stems[m],stems[n]) for n in models if n!=m]
                     floors[m]=max(spec['calibration'][m],*cross) if None not in cross else None
                 last_clean=clean['sha256']
-                cached_distances={}
+                cached_distances={(m,arm_sha):d for (clean_sha,m,arm_sha),d in known_distances.items()
+                                  if clean_sha == clean['sha256']}
             for a,p in row['arms'].items():
                 if a=='C' or time.monotonic()-started>spec['worker_seconds']:continue
                 todo=[m for m in models if (k,a,m) not in seen]
                 if not todo:continue
                 try:
                     y=wave(p)
+                    uncached=[m for m in todo if (m,p['sha256']) not in cached_distances]
+                    for m,v in vocals(y,uncached).items():
+                        cached_distances[m,p['sha256']]=distance(v,stems[m])
                     for m in todo:
                         key=(m,p['sha256'])
-                        if key not in cached_distances:
-                            v=nets[m](y)[0][0]
-                            cached_distances[key]=distance(v,stems[m])
                         rec=dict(recipe=spec['recipe'],source_id=sid,row_id=k,model=m,arm=a,arm_sha=p['sha256'],
                                  clean_sha=clean['sha256'],distance=cached_distances[key],floor=floors[m])
                         fp.write(json.dumps(rec,allow_nan=False)+'\n');records.append(rec);seen.add((k,a,m))
                 except (ValueError,FileNotFoundError,RuntimeError) as exc:
                     failures.append(dict(row_id=k,arm=a,error=type(exc).__name__,detail=str(exc)[:160]))
             print('Vocal',k,len(seen),'of',len(expected),flush=True)
+    pool.shutdown()
     summarize(records,models,out)
     summarize(records,models,out,reference='C_ORACLE_ROUNDTRIP')
     result=dict(status='COMPLETE' if seen==expected else 'PARTIAL',expected=len(expected),complete=len(seen),

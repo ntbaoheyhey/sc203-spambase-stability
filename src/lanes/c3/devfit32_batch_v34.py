@@ -3,11 +3,13 @@ import hashlib
 import json
 import sys
 import tempfile
+import time
 from functools import lru_cache
 from pathlib import Path
 
 
 def main(spec, out):
+    started = time.monotonic()
     for name, text in spec['files'].items():
         path=Path(name)
         if not name.startswith('src/lanes/c3/') or '..' in path.parts:
@@ -26,18 +28,18 @@ def main(spec, out):
     if set(spec['components']) & {'pq','clap'}:
         stage_models(pins)
     input_root = Path.cwd().parent / 'input'
-    files = list(input_root.rglob('items'))
+    @lru_cache(None)
+    def roots(name):
+        return sorted(input_root.rglob(name))
+
     def locate(pin):
-        parts=Path(pin['path']).parts
-        if 'items' in parts:
-            prefix=parts.index('items')
-            hits=[f.joinpath(*parts[prefix+1:]) for f in files if tuple(f.parts[-prefix-1:])==parts[:prefix+1]]
-            hits=[p for p in hits if p.is_file()]
-        else:
-            hits=list(input_root.rglob(pin['path']))
-        for path in hits:
-            if hashlib.sha256(path.read_bytes()).hexdigest()==pin['sha256']:
-                return path
+        path=Path(pin['path'])
+        if path.is_absolute() or '..' in path.parts:
+            raise ValueError('Unexpected waveform path')
+        for folder in roots(path.parts[0]):
+            candidate=folder.joinpath(*path.parts[1:])
+            if candidate.is_file() and hashlib.sha256(candidate.read_bytes()).hexdigest()==pin['sha256']:
+                return candidate
         raise FileNotFoundError(pin['path'])
     @lru_cache(maxsize=48)
     def resolve(path,sha):
@@ -66,6 +68,15 @@ def main(spec, out):
     expected={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
     assert finished <= expected
     failures=[]
+    def checkpoint():
+        result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
+                    complete=len(finished),failures=failures,plan_id=spec['plan_id'],split_lock=spec['split_lock'],
+                    wall_s=time.monotonic()-started)
+        tmp=out/'result.tmp'
+        tmp.write_text(json.dumps(result,allow_nan=False))
+        tmp.replace(out/'result.json')
+        return result['status']
+    checkpoint()
     models=pins['metric_pins']
     def predictor(kind):
         return next(p for p in models if kind in p['repo'])
@@ -74,6 +85,7 @@ def main(spec, out):
         target=Path(tmp)/'candidate.wav'
         clean_target=Path(tmp)/'clean.wav'
         for component in ('pq','fast','visqol','clap'):
+            if time.monotonic()-started>=spec.get('worker_seconds',float('inf')):break
             work=[(key,arm) for key in rows for arm,pin in rows[key]['arms'].items()
                   if component in pin['components'] and (key,arm,component) not in finished]
             if not work: continue
@@ -85,9 +97,10 @@ def main(spec, out):
                 model=Extras(Scorer(pins,profile='fast').engine,pins)
             cache={}
             for key,arm in work:
+                if time.monotonic()-started>=spec.get('worker_seconds',float('inf')):break
                 item=rows[key];pin=item['arms'][arm]; ident=(pin['sha256'],component)
                 try:
-                    if component=='fast' or component=='visqol' or ident not in cache:
+                    if component in ('fast','visqol') or ident not in cache or arm=='C3_REPEAT_S':
                         wave=read(pin)
                         if component=='fast':
                             meta=dict(members[key],row_id=key,split='DEV_FIT',inner_split='train')
@@ -117,9 +130,7 @@ def main(spec, out):
                 except (FileNotFoundError,ValueError,RuntimeError,AssertionError) as e:
                     failures.append(dict(row_id=key,arm=arm,component=component,reason=type(e).__name__,detail=str(e)[:180]))
                 if (len(finished)+len(failures)) % 100 == 0:
+                    checkpoint()
                     print(component,len(finished),'rows',len(failures),'failures',flush=True)
             del model,cache
-    result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
-                complete=len(finished),failures=failures,plan_id=spec['plan_id'],split_lock=spec['split_lock'])
-    (out/'result.json').write_text(json.dumps(result,allow_nan=False))
-    print(result['status'],len(finished),len(failures),flush=True)
+    print(checkpoint(),len(finished),len(failures),flush=True)

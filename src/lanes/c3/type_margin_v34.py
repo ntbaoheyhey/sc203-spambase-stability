@@ -26,4 +26,22 @@ def main(spec,out):
             paired_sd=float(values.std(ddof=1)),ni_margin=.10*max(0.,lo),draws=10000,seed=20261120))
     with (out/'focus_type_margins.csv').open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+    # Precision of a one-sided bound for each subgroup, given an explicitly
+    # stated variance proxy. Source counts are metadata from the FOCUS lock.
+    from scipy.stats import t
+    available = {'dark':40, 'xband':84, 'comp':85, 'volume':54}
+    precision = []
+    for row in rows:
+        for total in (90, 128, 256):
+            n_type = max(2, round(total*available[row['type']]/256))
+            for ratio in (.10, .25, .50, 1.0):
+                sd = row['paired_sd']*ratio
+                radius = t.ppf(1-.0125, n_type-1)*sd/np.sqrt(n_type)
+                precision.append(dict(type=row['type'], n_fit=row['n_sources'],
+                    total_focus_sources=total, expected_type_sources=n_type, available_type_sources=available[row['type']],
+                    sd_proxy='fraction of paired SD err(X)-err(S)', assumed_sd_ratio=ratio,
+                    one_sided_alpha=.0125, allowed_margin=row['ni_margin'], projected_radius=radius,
+                    largest_observed_mean_to_pass=row['ni_margin']-radius))
+    with (out/'type_precision.csv').open('w',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=precision[0]);writer.writeheader();writer.writerows(precision)
     print('FOCUS margins',len(rows),flush=True)

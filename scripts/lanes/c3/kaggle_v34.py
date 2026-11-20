@@ -86,7 +86,7 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT):
             dest = paths.get(entry.file_name)
             if dest is None:
                 continue
-            if Path(dest).name != dest or not dest.endswith(('.csv','.json','.md')):
+            if Path(dest).name != dest or not (dest.endswith(('.csv','.json','.md')) or dest=='distances.jsonl'):
                 raise ValueError('Only named result tables may be collected')
             data = requests.get(entry.url, timeout=90)
             data.raise_for_status()

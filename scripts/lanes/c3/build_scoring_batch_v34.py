@@ -12,12 +12,17 @@ ASSETS = 'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'
 WHEELS = 'lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'
 
 
-def make_batch(mode, account, requests, components, resume=None):
+def make_batch(mode, account, requests, components, resume=None, repair_refs=(), seconds=21600, noise_controls=False):
     lock, membership = cohort()
     have = {(k,a):v for k,a,v in load_scores()['data']}
     kernels = {ASSETS}
     datasets = {WHEELS}
     candidates = {}
+    repair_refs = set(repair_refs)
+    if repair_refs and mode != 'blend':
+        raise ValueError('Targeted mount recovery is supported for the blend grid')
+    repair_rows = set()
+    identified_refs = set()
     def add(key, arm, pin, clean, x):
         value = {s: pin[s] for s in ('path','sha256')}
         row = candidates.setdefault(key, {'clean':clean, 'x':x, 'arms':{}})
@@ -48,8 +53,13 @@ def make_batch(mode, account, requests, components, resume=None):
         for p in requests:
             r = json.loads(p.read_text())
             assert r['split_lock_sha256'] == lock and r.get('split') == 'DEV_FIT'
-            kernels.update(r.get('kernel_sources',[]))
-            datasets.update(r.get('dataset_sources',[]))
+            mounts = set(r.get('kernel_sources', []))
+            eligible = not repair_refs or bool(mounts & repair_refs)
+            if eligible:
+                kernels.update(mounts)
+                datasets.update(r.get('dataset_sources', []))
+                identified_refs.update(mounts & repair_refs)
+                repair_rows.update(item['row_id'] for item in r['items'])
             for item in r['items']:
                 key=item['row_id']; assert key in membership and item['source_id']==membership[key]['source_id']
                 pins=item['arms']
@@ -57,14 +67,42 @@ def make_batch(mode, account, requests, components, resume=None):
                     if mode == 'blend' and arm in ('S','X'):
                         continue
                     add(key,arm,pins[arm],pins['C'],pins['X'])
+    if repair_refs != identified_refs:
+        raise ValueError('Unknown component source in recovery request')
     if set(candidates) != set(membership):
         raise ValueError('Merged render inputs must cover exactly 32 sources / 224 variants')
     if mode == 'requests':
         arm_set = {a for row in candidates.values() for a in row['arms']}
         if any(set(row['arms']) != arm_set for row in candidates.values()):
             raise ValueError('Every delivered arm needs the same 224 row IDs')
+    if noise_controls:
+        # One prespecified S waveform per source, measured in a separate run from
+        # the original reference batch. Keep these control rows out of the arm curve.
+        if mode != 'requests':
+            raise ValueError('Run repeat controls with a delivered independent arm batch')
+        first = {}
+        for key, info in membership.items():
+            first.setdefault(info['source_id'], key)
+        for job in ('latent-fit4-r1', 'latent-fit-p001-r2'):
+            folder = OUT / 'jobs' / ('c3-v33-' + job)
+            kernels.add(json.loads((folder / 'manifest.json').read_text())['kernel_ref'])
+            for key in first.values():
+                record = folder / 'collected/c3-v33-latents/items' / key / 'record.json'
+                if not record.is_file():
+                    continue
+                old = json.loads(record.read_text())
+                pin = next(x for x in old['files'] if x['name'] == 'S.wav')
+                candidates[key]['arms']['C3_REPEAT_S'] = {
+                    'path': f'c3-v33-latents/items/{key}/S.wav', 'sha256': pin['sha256']}
+        assert sum('C3_REPEAT_S' in r['arms'] for r in candidates.values()) == 32
     for key, item in candidates.items():
         for arm, pin in item['arms'].items():
+            if repair_refs and key not in repair_rows:
+                pin['components'] = []
+                continue
+            if arm == 'C3_REPEAT_S':
+                pin['components'] = [c for c in ('pq', 'fast') if c in components]
+                continue
             observed=have.get((key,arm),{})
             pin['components']=[c for c in components if c=='clap' or
                                (c=='fast' and any(m not in observed for m in FAST)) or
@@ -74,8 +112,9 @@ def make_batch(mode, account, requests, components, resume=None):
     files=['src/lanes/c3/eval/'+name for name in modules]
     files+=['src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py']
     spec=dict(account=account, split_lock=lock, membership=membership, rows=candidates,
-              asset_ref=ASSETS, components=components, files={p:Path(p).read_text() for p in files})
+              asset_ref=ASSETS, components=components, repair_refs=sorted(repair_refs), files={p:Path(p).read_text() for p in files})
     spec['plan_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
+    spec['worker_seconds'] = max(60, seconds - 300)
     if resume:
         if not resume.startswith(account+'/sc203-c3-v34-'):
             raise ValueError('Resume must refer to an earlier C3 run on this account')
@@ -92,8 +131,10 @@ if __name__ == '__main__':
     parser.add_argument('mode', choices=('reference','blend','requests'))
     parser.add_argument('--request',type=Path,action='append',default=[])
     parser.add_argument('--components',nargs='+',choices=('pq','fast','visqol','clap'),default=['pq','fast'])
+    parser.add_argument('--noise-controls',action='store_true')
     parser.add_argument('--resume')
+    parser.add_argument('--repair-ref',action='append',default=[])
     parser.add_argument('--seconds',type=int,default=21600)
     args=parser.parse_args()
-    source, kernels, datasets=make_batch(args.mode,args.owner,args.request,args.components,args.resume)
+    source, kernels, datasets=make_batch(args.mode,args.owner,args.request,args.components,args.resume,args.repair_ref,args.seconds,args.noise_controls)
     submit(args.owner,args.name,source,kernels,datasets,timeout=args.seconds)

@@ -24,3 +24,7 @@ C1 giữ 90% phần cải thiện có căn cứ của S so với X. Sai số l�
 | volume | 17 | 0.143477 | [0.0928376, 0.20099] | 0.00928376 |
 
 Mỗi biên bằng 0 khi cận dưới không dương. Để qua safeguard tương ứng cần cận trên một phía của err(IAD) − err(S) dưới biên ấy. [Bảng nguồn và độ phân tán](../../../outputs/lanes/c3/devfit32_v34/focus_type_margins.csv)
+
+## Power của các phép so chính
+
+Mốc 90 cho riêng PQ chưa đủ căn cứ để mở G1. Lấy bốn nguồn E2 làm phân phối thử trên đúng mask FOCUS và lấy lại nguồn cho mỗi thí nghiệm mô phỏng. Trong 10.000 lần, dựng lại mọi đoạn blend, ghép IAD với DFT0 và áp Holm cho bốn kiểm fidelity một phía ở alpha sự kiện 0,0125. Kịch bản w=1 giả định hiệu thật +0,03 Mel-SSIM và +0,5 dB trước cả hai đối chứng, cùng PQ thật bằng DFT0. Với n dự kiến 90/128/256, xác suất vượt bốn kiểm fidelity và có giao PQ là 26,89%/65,32%/99,05%. Khi thêm PQ NI so DFT0 với biên −0,05, xác suất còn 0,62%/5,40%/17,89%. MCSE ở n=256 khoảng 0,38 điểm phần trăm. Phương sai và quan hệ giữa endpoints đến từ bốn nguồn oracle. Chưa có ViSQOL, KL, FAD và bốn safeguard theo loại trong xác suất này. C3 đề nghị giữ nguyên 256 nguồn đủ điều kiện, chưa cấp n cho sự kiện G1 tới khi có PQ của E3 và baseline trên DEV_FIT32. [Bảng kịch bản, giả định và số draw ngoài support](../../../outputs/lanes/c3/devfit32_v34/matched_power.csv)
