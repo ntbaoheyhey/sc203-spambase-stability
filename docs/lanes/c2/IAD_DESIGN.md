@@ -32,7 +32,9 @@ Chọn feature VAE nhiều tầng vì có sẵn và giữ chi tiết trước bo
 
 --no-x mở toàn bộ decoder để E2a/DFT0 fine-tune, encoder vẫn đóng băng; loader và forward không đọc X. Không có adapter ở nhánh này. Đây là baseline full fine-tuning, không phải ablation đồng số tham số. Báo số tham số và GPU-giờ thực tế; C4 dùng cùng loader/loss/crop/checkpoint. w chỉ áp dụng IAD có base đóng băng; DFT0 sau train không có bảo đảm w=0.
 
---latent-source oracle tính E(C_window).mode(), chỉ là oracle. --latent-source sonic đọc z-hat .npy CT đã pin từ C3, không đổi solver/steps hay lấy latent từ C để giả làm E3.
+--latent-source oracle tính E(C_window).mode(), chỉ là oracle. --latent-source sonic yêu cầu contract hash C3 và đọc riêng z_hat từ NPZ dạng NCT [2,64,645]. Không flatten hai chunk chồng lấp và không đọc z_x. Loader giữ chunk_index, start mẫu và frame trong cả sampling lẫn fixed probe/resume. Renderer dùng từng latent chunk nguyên bản, không encode C để thay E3.
+
+Đơn vị lấy mẫu là nguồn; chọn biến thể đều trong nguồn, rồi chọn đều trên các cặp (chunk, cửa sổ) có đủ mẫu thật thuộc common support. Với crop96 có 550 cửa sổ của chunk0 và120 của chunk1. Overlap có hai biểu diễn latent theo ngữ cảnh chunk, được giữ riêng; không coi chunk là nguồn độc lập. Đây là policy vòng1 trước outcome E3, dùng giống nhau cho IAD/DFT0. Cửa sổ cuối chunk1 không được ăn padding hoặc vượt support1.320.960.
 
 ## 4. Crop, loss và train
 
@@ -52,7 +54,7 @@ Ngân sách P1 tối đa 100 GPU-giờ và hai vòng thiết kế. Phân bổ k�
 
 Tính GPU-giờ theo toàn session × số GPU được cấp, không chỉ kernel train. job_c2.py cần bỏ ngoại lệ v25 FOCUS đối với v33 để server timeout không vượt forecast. Submit phải qua lease/capacity gồm QUEUED/quota/exact-ref guards.
 
-Ledger ban đầu tính bảo thủ toàn bộ timeout × 2 T4 cho từng intent đã submit, kể cả failure/acceptance chưa rõ; chưa hoàn lại phần không dùng khi chưa có thời gian session chính xác. Policy ở outputs/lanes/c2/v33_budget.json. Wheel runtime dùng archive private đã pin; không phụ thuộc PyPI trong worker. Lần mechanics r1 lỗi DNS trước mọi test được giữ nguyên.
+Ledger tính bảo thủ toàn bộ timeout × 2 T4 cho từng intent đã submit, kể cả failure/acceptance chưa rõ; chưa hoàn lại phần không dùng khi chưa có thời gian session chính xác. Policy ở outputs/lanes/c2/v33_budget.json. Wheel runtime dùng archive private hoặc cùng năm wheel byte-identical sẵn trong K0, kiểm hash/size rồi cài offline. Mechanics r1 lỗi DNS trước test; smoke GPU r1 không thấy driver trước training. Hai lỗi không là scientific failure. Smoke r2 giữ nguyên recipe/code khoa học, đổi bootstrap/account và kiểm hai T4 sớm; hiện chưa có kết quả.
 
 ## 6. Đánh giá và rủi ro
 
@@ -64,4 +66,6 @@ Checkpoint SM đã thấy TRAIN: không claim unseen music. Yêu cầu C1 tóm t
 
 ## 7. Điều còn cần kiểm
 
-Cần parity trên model/weights thật, gradient/resume tests, smoke T4 200 bước/tám nguồn, C3 schema/harness integration và bảng E2. Tài liệu này không chứng nhận các mục chưa chạy. G0 phải phân biệt DisCoder, AudioGAR và VoiceBridge; không claim first input-aware audio decoder.
+Kaggle CPU đã qua7 mechanics tests cộng VAE pin thật; renderer synthetic nâng tổng lên9, w0 max error0. NCT trainer/probe/render đã qua consumer Kaggle CPU: 12/12 tests và byte/tensor/native-crop verification tám nguồn thật, result9830700d801353aa19006e895bf2bc8bc6ff2a857f04395b73c5328fd7e25440. Không model/quality call trên dữ liệu thật trong consumer. Smoke T4 200 bước/tám nguồn, resume GPU, rendering/scoring thật và bảng E2 vẫn chưa hoàn thành.
+
+G0 của C1 là DIFFERENTIATE: FlashSR đã đưa LR waveform feature nhiều tầng vào decoder để phục hồi audio/music; BaME dùng degraded phase và chọn theo quality. Không claim first input-aware/music decoder hoặc novelty của multilevel injection. Phân biệt cần chứng minh là frozen SonicMaster/Oobleck adapter, phục hồi đa lỗi và frontier ở cùng PQ kèm kiểm sao chép lỗi X; prompt/vocal chỉ sau GO. G1 chưa mở.

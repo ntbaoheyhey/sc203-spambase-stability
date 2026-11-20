@@ -19,6 +19,25 @@ import budget_c2 as budget
 
 
 class GuardTests(unittest.TestCase):
+    def test_k0_runtime_requires_explicit_hashed_bootstrap(self):
+        row=dict(runtime_transport='k0-individual-wheels',
+                 runtime_bootstrap_path='scripts/lanes/c2/k0_wheel_runtime.py',
+                 inputs=[{'ref':'scripts/lanes/c2/k0_wheel_runtime.py'},
+                         {'ref':'outputs/lanes/c2/v33_runtime.json'}])
+        authority.validate_iad_runtime(row,{'dataset_sources':[]})
+        with self.assertRaises(AssertionError):
+            authority.validate_iad_runtime(row,{'dataset_sources':['unrelated/data']})
+        row['inputs'].pop()
+        with self.assertRaises(AssertionError):
+            authority.validate_iad_runtime(row,{'dataset_sources':[]})
+
+    def test_unknown_runtime_and_changed_archive_rejected(self):
+        with self.assertRaises(AssertionError):
+            authority.validate_iad_runtime({'runtime_transport':'latest-pypi'},{})
+        with self.assertRaises(AssertionError):
+            authority.validate_iad_runtime({'offline_wheels_ref':'unknown/wheels'},
+                                           {'dataset_sources':['unknown/wheels']})
+
     def setUp(self):
         fixtures = ROOT/'outputs/lanes/c2/test-fixtures'
         fixtures.mkdir(parents=True, exist_ok=True)

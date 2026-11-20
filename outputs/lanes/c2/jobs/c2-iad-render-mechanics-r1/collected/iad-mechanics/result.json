@@ -1,0 +1,137 @@
+{
+  "status": "COMPLETE_IAD_MECHANICS",
+  "all_pass": true,
+  "tests": [
+    {
+      "test": "test_zero_and_off",
+      "pass": true,
+      "details": {
+        "zero_max_abs": 0.0,
+        "off_max_abs": 0.0
+      }
+    },
+    {
+      "test": "test_gradient_and_no_x",
+      "pass": true,
+      "details": {
+        "frozen_base": true,
+        "adapter_gradients": true,
+        "no_x_is_decoder_ft": true
+      }
+    },
+    {
+      "test": "test_checkpoint_parity",
+      "pass": true,
+      "details": {
+        "gradient_max_abs": 0.0
+      }
+    },
+    {
+      "test": "test_resume_and_loss",
+      "pass": true,
+      "details": {
+        "synthetic_loss_first": 0.632654070854187,
+        "synthetic_loss_last": 0.22124189138412476,
+        "resume_loss_abs_error": 0.0,
+        "not_train_smoke": true
+      }
+    },
+    {
+      "test": "test_loss_finite",
+      "pass": true,
+      "details": {
+        "identity_loss": 0.0,
+        "silence_gradients_finite": true
+      }
+    },
+    {
+      "test": "test_manifest_guards",
+      "pass": true,
+      "details": {
+        "no_x_loader_does_not_read_X": true,
+        "source_overlap_rejected": true,
+        "gate_rejected": true,
+        "stateless_sampling": true
+      }
+    },
+    {
+      "test": "test_c3_release_and_fixed_probe",
+      "pass": true,
+      "details": {
+        "c3_stage_schema": true,
+        "no_x_does_not_open_X": true,
+        "fixed_probe_repeatable": true,
+        "probe_preserves_weights_and_mode": true,
+        "split_and_pcm_hash_guards": true
+      }
+    },
+    {
+      "test": "test_oracle_render_and_export",
+      "pass": true,
+      "details": {
+        "w0_max_abs": 0.0,
+        "output_frames": 5177,
+        "float_roundtrip_exact": true,
+        "synthetic_only": true
+      }
+    },
+    {
+      "test": "test_native_support_and_no_x",
+      "pass": true,
+      "details": {
+        "native_frames": 1323000,
+        "score_support": [
+          0,
+          1320960
+        ],
+        "no_x_guards": true,
+        "synthetic_only": true
+      }
+    }
+  ],
+  "full_vae": {
+    "pass_": true,
+    "architecture": {
+      "no_x": false,
+      "width": 32,
+      "hop": 2048,
+      "channels": [
+        1024,
+        512,
+        256,
+        128,
+        128
+      ],
+      "trainable_parameters": 229856,
+      "encoder_frozen": true,
+      "decoder_frozen": true
+    },
+    "zero_max_abs": 0.0,
+    "w0_after_update_max_abs": 0.0,
+    "output_shape": [
+      1,
+      2,
+      8192
+    ],
+    "synthetic_inputs": true,
+    "config_sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9"
+  },
+  "runtime": {
+    "transport": "hash-verified offline wheels; no index",
+    "archive_sha256": "9d2fd976c0eb7c40f5117d591c295579a80a03c248237f1f917d6afd137ce352",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "soundfile": "0.14.0",
+      "safetensors": "0.8.0",
+      "diffusers": "0.35.1",
+      "huggingface-hub": "0.36.0"
+    }
+  },
+  "wall_s": 94.46944296999999,
+  "gpu_hours": 0,
+  "scientific_compute": false,
+  "real_train_sources": 0,
+  "train_200_step_smoke_complete": false,
+  "dev_fit_metrics": null
+}
