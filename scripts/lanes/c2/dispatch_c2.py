@@ -5,13 +5,14 @@ from datetime import datetime, timezone
 import fcntl
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'v24'))
-from dispatch_io_c2 import read_json, write_json, read_status
+from dispatch_io_c2 import read_json
 from kaggle_access import authenticate, quota
 from account_pool_c2 import c2_guard, lease_record
 from authority_c2 import admission
@@ -30,12 +31,18 @@ def check():
 
 
 def command(*args):
-    timeout = 900 if args[:2] == ('scripts/lanes/c2/job_c2.py', 'collect') else None
+    action = args[1] if args[:1] == ('scripts/lanes/c2/job_c2.py',) else None
+    timeout = {'collect': 900, 'status': 120}.get(action)
     try:
         result = subprocess.run([sys.executable, '-B', *args], capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
-        raise RuntimeError('Metadata collection exceeded 900s; no resubmission; inspect partial files') from None
+        raise RuntimeError('Metadata ' + str(action) + ' exceeded ' + str(timeout) +
+                           's; no resubmission; inspect manifest and partial files') from None
     if result.returncode:
+        # Never print SDK error bodies, URLs or credentials from child stderr.
+        types = re.findall(r'^([A-Za-z_][A-Za-z0-9_.]*(?:Error|Exception)):', result.stderr, re.M)
+        print(json.dumps(dict(event='C2_METADATA_COMMAND_ERROR', action=action,
+            returncode=result.returncode, exception_type=types[-1] if types else 'UNKNOWN')), flush=True)
         raise RuntimeError('Metadata command failed: '+args[0]+'; inspect C2 manifest/log')
 
 
@@ -46,6 +53,7 @@ def cycle(held_accounts=(), collect_only=False):
     targets = sorted(JOBS.glob('*/manifest.json'))
     counts = Counter()
     gpu_counts = Counter()
+    deferred_reads = []
     for path in targets:
         row = read_json(path)
         assert path.parent.name.startswith('c2-')
@@ -55,17 +63,31 @@ def cycle(held_accounts=(), collect_only=False):
         if row['status'] == 'SUBMITTING':
             held_accounts.add(row['account'])
         elif row['status'] in ACTIVE:
-            row['status'] = read_status(row['account'], row['kernel_ref'])
-            row['last_checked_utc'] = datetime.now(timezone.utc).isoformat()
-            write_json(path, row)
+            # Kaggle authentication uses process-global state. Isolate each
+            # owner poll and leave its last known manifest intact on failure.
+            try:
+                command('scripts/lanes/c2/job_c2.py', 'status', str(path.parent.relative_to(ROOT)))
+            except RuntimeError:
+                if not collect_only:
+                    raise
+                deferred_reads.append(dict(job=path.parent.name, action='status'))
+                continue
+            row = read_json(path)
         if row['status'] in ACTIVE:
             (gpu_counts if gpu else counts)[row['account']] += 1
         if row['status'] in TERMINAL and not row.get('end_utc'):
-            command('scripts/lanes/c2/job_c2.py', 'collect', str(path.parent.relative_to(ROOT)))
+            try:
+                command('scripts/lanes/c2/job_c2.py', 'collect', str(path.parent.relative_to(ROOT)))
+            except RuntimeError:
+                if not collect_only:
+                    raise
+                deferred_reads.append(dict(job=path.parent.name, action='collect'))
+                continue
             row = read_json(path)
             print(json.dumps(dict(event='C2_COLLECTED', job=path.parent.name, status=row['status'])), flush=True)
     if collect_only:
-        print(json.dumps(dict(event='C2_RECONCILED_NO_SUBMISSIONS', jobs=len(targets))), flush=True)
+        print(json.dumps(dict(event='C2_RECONCILED_NO_SUBMISSIONS',
+            utc=datetime.now(timezone.utc).isoformat(), jobs=len(targets), deferred_reads=deferred_reads)), flush=True)
         return True
     for path in targets:
         row = read_json(path)

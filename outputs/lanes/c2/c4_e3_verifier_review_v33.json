@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-20T14:53:06.684536+00:00",
+  "status": "STATIC_E3_RENDER_VERIFIER_GAP",
+  "c4_pin": "52d751e825536d4a381ccddfd573897ad2b687bf",
+  "path": "scripts/lanes/c4/verify_v33_dft0_render.py",
+  "sha256": "bf5e81a2e2e1f57217ab0a4ac8d73a511df59375629cf72f9fb2611a7062fe25",
+  "findings": [
+    {
+      "line": 60,
+      "text": "assert rendered['latent_source'] == 'oracle' and rendered['latent_manifest_sha256'] is None"
+    },
+    {
+      "line": 61,
+      "text": "assert rendered['checkpoint_step'] == 400 and rendered['n_sources'] == 4"
+    },
+    {
+      "line": 78,
+      "text": "assert request['candidate_arms'] == ['DFT0_ORACLE'] and request['profile'] == 'fast'"
+    },
+    {
+      "line": 80,
+      "text": "assert request['kernel_sources'] == [renderer['dev_source']['ref'], manifest['kernel_ref']]"
+    },
+    {
+      "line": 94,
+      "text": "assert row['input_x'] is None and row['latent'] is None"
+    }
+  ],
+  "effect": "Current E2-only verifier rejects a valid E3 Sonic render; C4-owned metadata adapter required before E3 intake.",
+  "scientific_source_change_required": false,
+  "remote_outcome_observed": false
+}

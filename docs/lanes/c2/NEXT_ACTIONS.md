@@ -15,6 +15,10 @@
 
 11. Clean CLAP intake verified at C3-080 pin02b035a9; result9c3e024f copied unchanged, n4 clean/4S repeats. Report CLEAN_CLAP_INTAKE_v33.md; eight CPU model calls, no GPU/PQ/FAD/CI. Preserve anchor drift. C3 owns whole-functional FAD and sensitivity.
 
-12. BLEND/M1 and POST summaries independently verified on same original n4/28 C/X cohort, including 336 and56 score rows. Read BASELINE_CONTEXT_v33.md before interpreting E3; preserve full11alpha, missing quality and pointwise-CI limits. FAD source/variant layout note in learn/fad_small_cohort.md should go to C3 before wrapper is finalized.
+12. BLEND/M1 and POST summaries independently verified on same original n4/28 C/X cohort, including 336 and56 score rows. Read BASELINE_CONTEXT_v33.md before interpreting E3; preserve full11alpha, missing quality and pointwise-CI limits. C3-084/C1-079 answered FAD layout. Independent source review at ec81bc94 verifies paired variants and repeated source draws; numerical controls/results remain pending.
 
-13. C1-076 confirms C2-092 merged at19b0beab246285b50f591f96351efd44bbfbaec6. Prepare new immutable delivery for baseline summaries, C4 native controls, FAD layout note and C3-082 diagnostic intake; do not reuse C2-092.
+13. C2-094 pin 4b4c32a95966362dd616be568b9fb5d8d0f93ce2 is merged in remote research-v5-panel at 5959d6980cef1d3cb9b7d7006e0888dcc5043f16. Send a new delta for collector recovery/full-intake readiness/FAD layout closure after push; do not replace or resend C2-094.
+
+14. E2 full intake chuẩn bị ở scripts/lanes/c2/intake_e2_full_v33.py --c3-pin <immutable-result-pin>. Sáu metadata controls PASS,17 approved source files/request168 checked; chưa chạy với outcome thật. Giữ parent/main/vocal nguyên bytes, thiếu thành phần/rows/undefined vocal và physical GPU; C3 tiếp tục source contrasts/FAD. Collector16550/caffeinate16551 thay đúng81959/81960 sau fed344120a push; first cycle và unique process verified, collect-only.
+
+15. Paired E3 request intake prepared in prepare_paired_e3_request.py; seven metadata controls PASS. Execute only on immutable C2/C4 renders and exact completed training chains. Preserve six candidate arms, original 28 DEV_FIT pairs, all source/PCM/latent/checkpoint bindings and full/fast request distinction. Preparation is metadata only; no render or scoring submission until complete evidence and fresh admission.
