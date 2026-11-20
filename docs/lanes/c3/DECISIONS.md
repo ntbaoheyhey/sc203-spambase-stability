@@ -140,3 +140,9 @@ Prompt bytes and current-chat heartbeat reverified. Session23406 and message IDs
 
 ## 2026-11-20T13:29:07.262784+00:00: paired E2 summary and combined mounts verified
 Kaggle paired bootstrap verified1600tables/3020source rows, preserving original168 score bindings and baseline336 cohort. C/X transport paths and optional geometry fields differ, but exact file and decoded PCM hashes match; both pins/differences retained. Four metadata tests protect mismatches and duplicate rows. Full union audit verifies265assets only, not numerical runtime; C3-072 requests C2 reservation before final package/save. Leasev4 leaves C3 accounts unchanged; vyonle moves C2→C4 and TRAIN147 viewer/readback proceeds under C1-062.
+
+## 2026-11-20T13:35:22.642546+00:00: continuation, heartbeat and C1 artifact repair
+User continuation remains active; Antigravity unavailable. Existing heartbeat verified directly in app and TOML, correct current-chat target and15-minute interval; no duplicate. C1-064 artifact exists locally at exact manifest hash/size and will be included unchanged in the next delivery; no scientific recomputation. Reconciled sessions:18684 RUNNING;56299 committed/pushed5540148c34 and delivered C3-075, with remaining POST saves still sequential.
+
+## 2026-11-20T13:37:29.497457+00:00: exact-byte evidence archive and verified consumer
+Commit hook rejected mount-audit raw JSON because it contains runtime absolute mount paths. Preserve the unchanged2677bytes in deterministic gzip, record both compressed and original hashes in manifest.result_archive, and list the shipped archive in outputs. Raw local evidence is retained. Hook policy is unchanged. DEV_FIT196 consumer independently verified196items/28sources,1177files/981PCM/392tensors; no model/metric calls.

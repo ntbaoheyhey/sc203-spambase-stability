@@ -2,12 +2,12 @@
   "job": "c3-v33-devfit196-consumer-r1",
   "account": "cementtttt",
   "kernel_ref": "cementtttt/sc203-c3-v33-devfit196-consumer-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "campaign": "v33",
   "task": "D.2",
   "created_utc": "2026-11-20T13:27:17.486210+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "3781f0dc2f6c461908c18794675f00874135609d2bc778be02cf380b3e0c1f7a",
   "clean_room_commit": "f94b6271da3b7ab42a4f30ca6531d584a09841d3",
   "bootstrap": false,
@@ -1042,5 +1042,77 @@
     "c3-v33-latent-consumer/items/1111265_deg5/record.json",
     "c3-v33-latent-consumer/items/1111265_deg6/record.json",
     "c3-v33-latent-consumer/items/1111265_deg7/record.json"
-  ]
+  ],
+  "submission_commit": "e37398c443991cd1dfd15fbca6c20d733d0c3f27",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T13:28:13.055516+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T13:28:16.407720+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-devfit196-consumer-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 90,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T13:29:45.597653+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 116,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-blend-m1-full-s1-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 4,
+  "start_utc": "2026-11-20T13:29:45.607110+00:00",
+  "version": 1,
+  "kernel_id": 146206312,
+  "last_checked_utc": "2026-11-20T13:34:41.420157+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-v33-devfit196-consumer-r1",
+    "bytes": 24907,
+    "sha256": "bf1bad20e1c07d2c8256101bb81a1e9bfa276f5b4e3550362e16f22fd6347d38",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 24907,
+    "sha256": "bf1bad20e1c07d2c8256101bb81a1e9bfa276f5b4e3550362e16f22fd6347d38",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-devfit196-consumer-r1/collected/c3-v33-latent-consumer/result.json",
+      "bytes": 645504,
+      "sha256": "8efbce891dd413bcc03f3fb25a78cddadccf82efce5d973854ace202b59dd30d"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T13:34:43.005685+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.06337861043305555,
+  "worker_status": "PASS",
+  "failure_cause": null
 }

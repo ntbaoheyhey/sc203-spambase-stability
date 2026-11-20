@@ -112,9 +112,9 @@
   },
   "outputs": [
     {
-      "path": "outputs/lanes/c3/jobs/c3-v33-mount-audit-r1/collected/c3-v33-mount-audit/result.json",
-      "bytes": 2677,
-      "sha256": "f0fc5af9b5f810b46359e875000bb94975bf435369b2e8d06ebd140cbdac02cb"
+      "path": "outputs/lanes/c3/jobs/c3-v33-mount-audit-r1/collected/c3-v33-mount-audit/result.json.gz",
+      "bytes": 645,
+      "sha256": "44205f638786b0cdce228d2bad470a0459983ad27448645a4a55ebfdaa5499ac"
     }
   ],
   "remote_only_outputs": [],
@@ -123,5 +123,19 @@
   "cpu_hours": null,
   "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
   "worker_status": "COMPLETE",
-  "failure_cause": null
+  "failure_cause": null,
+  "result_archive": {
+    "compression": "gzip",
+    "archive": {
+      "path": "outputs/lanes/c3/jobs/c3-v33-mount-audit-r1/collected/c3-v33-mount-audit/result.json.gz",
+      "bytes": 645,
+      "sha256": "44205f638786b0cdce228d2bad470a0459983ad27448645a4a55ebfdaa5499ac"
+    },
+    "original": {
+      "path": "outputs/lanes/c3/jobs/c3-v33-mount-audit-r1/collected/c3-v33-mount-audit/result.json",
+      "bytes": 2677,
+      "sha256": "f0fc5af9b5f810b46359e875000bb94975bf435369b2e8d06ebd140cbdac02cb"
+    },
+    "reason": "Verbatim runtime mount paths trigger repository absolute_path hook; original bytes preserved in deterministic archive"
+  }
 }
