@@ -1,0 +1,61 @@
+{
+  "job": "c3-v33-bootstrap-cement-r1",
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-c3-v33-bootstrap-cement-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T09:30:35.258490+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "6f36982f18ebcf6ab6528915a4cb1b3c496f7d64df60b9640d14f784b09d229b",
+  "clean_room_commit": "44ef7f48ab82f8c0cf759892322450ce3e0f0f40",
+  "bootstrap": true,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_bootstrap_v33.py",
+      "sha256": "a90cddfed8dd0e8a75d03fffeb1345010dc725a38e44b686286d68dfd8796619"
+    },
+    {
+      "ref": "src/lanes/c3/bootstrap_v33.py",
+      "sha256": "a29039af53c5fc873b80b5d0a81e9e21daca573ff25dd8506fc2887fd0448171"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/verify_bootstrap_archive.py",
+      "sha256": "38707b970cf105ae0bc9c24b970374795d01594ec38f644bd3234c6acd9f3160"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_bootstrap_v33.py": "a90cddfed8dd0e8a75d03fffeb1345010dc725a38e44b686286d68dfd8796619",
+    "src/lanes/c3/bootstrap_v33.py": "a29039af53c5fc873b80b5d0a81e9e21daca573ff25dd8506fc2887fd0448171",
+    "src/lanes/c3/latent/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/latent/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/verify_bootstrap_archive.py": "38707b970cf105ae0bc9c24b970374795d01594ec38f644bd3234c6acd9f3160"
+  },
+  "collect_roots": [
+    "c3-v33-bootstrap",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-bootstrap/result.json",
+  "collect_paths": [
+    "c3-v33-bootstrap/result.json",
+    "c3-v33-bootstrap/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json"
+  ]
+}

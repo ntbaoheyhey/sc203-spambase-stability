@@ -1,0 +1,5 @@
+# D.7 — Chấm arm có tên tùy ý
+
+Chọn cùng support raw và cùng runtime cho mọi arm, kiểm identity theo DEV_FIT trước đọc audio. Nguồn: [SonicMaster A.5](https://arxiv.org/html/2508.03448v3), [metric chính thức](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/evaluation/evaluate_control_multiple_degs_mass.py), [MSRKit](https://github.com/yongyizang/MSRKit/blob/70b715d9f543993d458a6f5fa1600c8b9b2b1c35/calculate_metrics.py). C1 runtime đã pin trong c1_sources.json; không sửa công thức để phù hợp arm mới.
+
+SourceScorer.stream cũ cố định C/X và nhiều separator nên không phù hợp renderer E2/E3. API mới chỉ mở rộng giao diện arm, giữ C/X xác thực bằng record staging; nhãn oracle clean khác codec X. Guard metadata chạy trên Mac; mọi audio/metric trên Kaggle. COMPLETE worker không có nghĩa FULL_CERTIFIED: fast/full coverage ghi riêng, separator thiếu phải hiện ra. FAD không có per-source scalar; bootstrap cohort là bước riêng. Không dùng fast score để gọi PQ NI.

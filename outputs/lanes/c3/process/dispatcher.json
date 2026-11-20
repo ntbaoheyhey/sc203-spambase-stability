@@ -1,9 +1,13 @@
 {
-  "utc": "2026-11-20T02:51:17.001481+00:00",
-  "launch_pid": 34759,
-  "command": "caffeinate -i PYTHON -B scripts/lanes/c3/dispatch_c3.py --watch",
-  "lease_version": 2,
-  "previous_python_pid": 16626,
-  "previous_caffeinate_pid": 16627,
-  "reason": "Exact refs reconciled; V4 r2 bounded admission retry succeeded; preserve all guards"
+  "utc": "2026-11-20T04:19:55.778005+00:00",
+  "launcher_pid": 28360,
+  "command": "caffeinate -i C1-readonly-python -B scripts/lanes/c3/dispatch_c3.py --watch --hold-account tietietie --hold-account tnpham1710",
+  "held_accounts": [
+    "tietietie",
+    "tnpham1710"
+  ],
+  "reason": "Live inventory pending/unreadable; verified accounts remain admitted",
+  "previous_dispatcher_pid": 74578,
+  "previous_dispatcher_exited": true,
+  "pushed_head": "edbb89c4743cc5e058514afa332ff18085704321"
 }

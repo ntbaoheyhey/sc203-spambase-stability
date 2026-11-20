@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":4.785693815,"data":"Processing ./c3-c4-independent/librosa-0.11.0-py3-none-any.whl\n"}
+,{"stream_name":"stderr","time":4.808089527,"data":"ERROR: scikit_image-0.25.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl is not a supported wheel on this platform.\n"}
+,{"stream_name":"stderr","time":4.88747111,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4.888626647,"data":"  File \"[KAGGLE]/src/script.py\", line 255, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4.888669789,"data":"    run_c4_scalar(json.loads(payload_bytes))\n"}
+,{"stream_name":"stderr","time":4.888680187,"data":"    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4.888685325,"data":"  File \"[KAGGLE]/src/script.py\", line 221, in run_c4_scalar\n"}
+,{"stream_name":"stderr","time":4.888694268,"data":"    command([sys.executable,'-m','pip','install','--no-deps','--no-index','--force-reinstall',*wheels])\n"}
+,{"stream_name":"stderr","time":4.888697848,"data":"    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4.888700827,"data":"  File \"[KAGGLE]/src/script.py\", line 37, in command\n"}
+,{"stream_name":"stderr","time":4.888703635,"data":"    subprocess.run([str(a) for a in args],cwd=cwd,check=True)\n"}
+,{"stream_name":"stderr","time":4.8887068209999995,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4.888709631,"data":"  File \"[USR]/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":4.888712551,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":4.888715251,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":4.88871852,"data":"subprocess.CalledProcessError: Command '['[USR]/bin/python3', '-m', 'pip', 'install', '--no-deps', '--no-index', '--force-reinstall', '[KAGGLE]/working/c3-c4-independent/librosa-0.11.0-py3-none-any.whl', '[KAGGLE]/working/c3-c4-independent/scikit_image-0.25.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":7.557743884,"data":"[USR]/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7.557776932,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7.971114014,"data":"[USR]/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7.971146321,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10.02427723,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11.401265449,"data":"[NbConvertApp] Writing 359515 bytes to __results__.html\n"}
+]

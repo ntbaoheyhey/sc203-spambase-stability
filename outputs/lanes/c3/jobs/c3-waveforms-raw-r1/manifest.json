@@ -1,0 +1,706 @@
+{
+  "job": "c3-waveforms-raw-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r1",
+  "status": "SUPERSEDED_PRE_SUBMISSION",
+  "created_utc": "2026-11-20T03:25:04.423657+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "47b94c1a61913d5944aa9075e85639a9a17b263282421697e572f4ee0c3f7370",
+  "private_verified": false,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/V3_CONTRACT.md",
+      "sha256": "5c3f3e478954c66a1cec5d6c33732ea5e3b81eb34c158380a879ebecee5e77bf"
+    },
+    {
+      "ref": "docs/lanes/c3/V3_SELECTION.md",
+      "sha256": "6569660f842c3cbab4b6b8f9fdf799278ce3116a36068df2930bd5e4f2cbc071"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v3-sample-r1/collected/c3-v3-sample/result.json",
+      "sha256": "1b4520a5685c45d314890e21d7a7b7dc4fa8d93289b0358c44a01c4244b9707a"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/v3_input_access.json",
+      "sha256": "01e21260844e6414ef786c32a8e5d98f60540caf89bf42ee39d565f0f6237874"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-inference-pilot-r1/collected/k1plus-inference/result.json",
+      "sha256": "2487338dac5119b6aa22fc4f2116ad9a353b6b41238a145949852cc240a071ae"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-inference-pilot-r1/manifest.json",
+      "sha256": "0f288c7097ca0d7fb313b88eb89cc762f45876a3bbd80b5b842aa172edc2f17e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-inference-scale-p0-r1/collected/k1plus-inference/result.json",
+      "sha256": "97afdeed910f51fde824c7d336ae9ff79d8e7ae0c621ac6836f4f04274307050"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-inference-scale-p0-r1/manifest.json",
+      "sha256": "d33dc905542f0b74fd283d6a66a3eee70a6b53f49c745486892a43fea3d55809"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-inference-scale-p1-r1/collected/k1plus-inference/result.json",
+      "sha256": "a054d2d218c48545b5372432070203f50355c75840b01d158e40107911dbb203"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-inference-scale-p2-r1/collected/k1plus-inference/result.json",
+      "sha256": "8ee7f2a2b4a502b6ffd47864fd5ec022e86826b0d02ea74182fb05b84487021e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-owner-aggregate-r1/collected/owner-aggregate/result.json",
+      "sha256": "9e16e6b83d0e63517d3a22c070a9970db1d564eb10b3dd6dcad14cdef63bb806"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-owner-aggregate-r1/manifest.json",
+      "sha256": "aebd805fff7441bfb2a74197938ef83f2d1261e56acf6a5f6a9e109e8ad74bc2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p0-r1/collected/paired-score/result.json",
+      "sha256": "0b614b371be5a714d6ccda72c858656024f5caf48b746c7f11c5259f85585a45"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/result.json",
+      "sha256": "c049690a32bfe2b3b15b2abfce9a0eab9974a75fe51d7b9387220dd8abcfebef"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1342380-C.jsonl",
+      "sha256": "30fc36953fd4c9e481ccd3078a5a7a2ebd6913b3f9d736ba121bd193e87eff1b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1342380-S_fix.jsonl",
+      "sha256": "89b56f751ddd2f2e3a2d39b0d22125c28765c4fc79b3c0f2a230d83693d85fa8"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1342380-S_off.jsonl",
+      "sha256": "f909734a79dbee0c3cb5aab8961c2d621c370a14167477b2b6a4c9519a67fce5"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1342380-S_on.jsonl",
+      "sha256": "9068393f29b2f7f1979eae68f67aa6af6b63c9b34f7adc879e31b03a28b41ec5"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1342380-X.jsonl",
+      "sha256": "220b0a179c3134c5975988d8f5d5e4b4f280b57a8866316a8bebec8d02db5a90"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1342380-chunk2.jsonl",
+      "sha256": "be3fefb5b6eb48ddad706c6800ff7ffb734d27cc34ed8ed24d9ebe1ab8655eab"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1355330-C.jsonl",
+      "sha256": "55187a11a2fd82b2f8357284a157316ca1da10a4f06527256e2881e33ab3fd80"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1355330-S_fix.jsonl",
+      "sha256": "332c7e622edc67817ee6e236157a2ba00259e2b9794f204f2d661a34557f2ddf"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1355330-S_off.jsonl",
+      "sha256": "8204e0c029086622960f68594b396468b20beb8af2de5f3efb387b8e36ecd38d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1355330-S_on.jsonl",
+      "sha256": "334c6cc6980956e72e4b49434214a1a0950cfad6176e7f5ff29c85c716f72698"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1355330-X.jsonl",
+      "sha256": "02623a1126702d9e08ee78ebc27201196a776394ebfd775bbec01121a42da74e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1355330-chunk2.jsonl",
+      "sha256": "f0c565ab323648e42a4cc8d907f676661209ea61c07851f65e2aeeb1060fd1a1"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1470877-C.jsonl",
+      "sha256": "56af69629e28b299c3b87b9101c7a0c3a6ca1bdbb864f01e9a5f42af51dd431f"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1470877-S_fix.jsonl",
+      "sha256": "3900fc90292034e4d6455d73d93d206c3e011985e0ad9d4e1a930b82a3a1103a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1470877-S_off.jsonl",
+      "sha256": "dd0eede7aac2954a2d38f4ada895d2cd122f0deef4a463e88966bd4b6d2ca512"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1470877-S_on.jsonl",
+      "sha256": "f31c4da9508537b276ac2488ba1b99911403debc35cf9452a688a891cc7e9575"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1470877-X.jsonl",
+      "sha256": "f4c324429297e0138bf703cd501d23194104409f7ef62f0d415e0478bd1751af"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1470877-chunk2.jsonl",
+      "sha256": "d1c6e2099ee7a49dff2eecea05ebc7f49de11759a1b0bf5f74abe24448389767"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1622914-C.jsonl",
+      "sha256": "a7cfefe5840810ffcc64aca2663fcdd4c17fd50f6a55f1bdd98471d0a27f7e34"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1622914-S_fix.jsonl",
+      "sha256": "49ec195e892b7ed7e9939ed1f118b093a5ea682d0ece0575faf8dbb30ed8e305"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1622914-S_off.jsonl",
+      "sha256": "5e10693ef9a7cb6327098c37e6a6e9b86fd3fcee949e8a8a71c196df8242af2a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1622914-S_on.jsonl",
+      "sha256": "8a225f92141f4ee8de6a259677d3670c36c19a6a282977f00babe56b117bf3a7"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1622914-X.jsonl",
+      "sha256": "0c0b1ca0de57347563dea59863376bc0ac123e06a20b9948876da170255e6246"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/rows/1622914-chunk2.jsonl",
+      "sha256": "45702bd59bafbf03276a059978691eeee874801ab445ce4c12e7231076de5fdf"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/result.json",
+      "sha256": "354528d9a336a92d26da869c71a4f104106652c79af89f0ba2ece6f439286eb1"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1341421-C.jsonl",
+      "sha256": "7f77dcd056d715be1466f8681f8536d29d06eb058ce5b7eea2d6a908e9cc45ab"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1341421-S_fix.jsonl",
+      "sha256": "63448846e54abf8fd715069555714b47cc80207b69124ec07923714c318b8d92"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1341421-S_off.jsonl",
+      "sha256": "9a3e5740ea05a736e20b6d17db2d410c5ebeac7a60210a12e7809183bfb02af6"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1341421-S_on.jsonl",
+      "sha256": "6a07c4034943a0b054a71d2495092b44f73fb606c769f7602ced7122f5549d26"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1341421-X.jsonl",
+      "sha256": "0a14a02489dfbc67c4c70aa9684ad24673eb57f0f5c101f74d820e611b2d5632"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1341421-chunk2.jsonl",
+      "sha256": "e19e309e36f281d8f729776ec7902f89cdc44b160ef500ac9795d676b7592e14"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1808120-C.jsonl",
+      "sha256": "c81199ad8c104899bcea89132473bcac341c9b4b120aa35992ad8f9bec77f0d1"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1808120-S_fix.jsonl",
+      "sha256": "c54b36339bdc55a9e083dc4f325a47d380b70d0df11d8a034edf32c5311d4bb6"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1808120-S_off.jsonl",
+      "sha256": "47c8fe2d765fef5a78a9ec242e3fb6567a0fe52ee6accaf5d2b2b0705c370959"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1808120-S_on.jsonl",
+      "sha256": "6c793dfaafe9fd2c859e1f96928f1d93e862fdc548bb5f80bff3e006b67a5729"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1808120-X.jsonl",
+      "sha256": "c51f131d54f5e4154406f6c3bdf4759feac84f4a7d6c176efb8312665611b3cc"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1808120-chunk2.jsonl",
+      "sha256": "f4485964d18ea950c03f7f3bb9501ae2fd6c55e8dec9ae5093e9dd9e6d90c368"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1919656-C.jsonl",
+      "sha256": "5f4b90ed04df088e77b415a7430bbfd934c73096df7714aa6b622fee14416a00"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1919656-S_fix.jsonl",
+      "sha256": "8c9ac193a5bafffc0f8ddaa1e738ee1b4a390c65aba3666424c5af1258161305"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1919656-S_off.jsonl",
+      "sha256": "58652bd885064706b801be7931694956afa2e1b61408e36ab0d3a995446c80da"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1919656-S_on.jsonl",
+      "sha256": "127507cd065e06c9ff205915b71cd5f7e8e0f95d04b13ef23b522b5d5ec6d144"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1919656-X.jsonl",
+      "sha256": "739110ee47e3afc5fe9c79b7685a363c3bf5a7569acfe1d635feba5ee37d202d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/1919656-chunk2.jsonl",
+      "sha256": "bc36f75259126ed287dd2ce53593842a2ee11f58e094ae50b253c8078a241d89"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/890569-C.jsonl",
+      "sha256": "d4b80fe942ccb3b75645f8d84168679eb0f5820c3f889ea255866fc388f7485c"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/890569-S_fix.jsonl",
+      "sha256": "14d843caf1a1e7bf65281e557b151c9d1ab0b728c159733f747db8e1f244d571"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/890569-S_off.jsonl",
+      "sha256": "9786a695a82148153f51bcb494b838ea27c5777b9156e698a67b4f6baf505be1"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/890569-S_on.jsonl",
+      "sha256": "909df9f56052ec383a709dea9c1a5afbe0f099f71896577082761cd703ff0e67"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/890569-X.jsonl",
+      "sha256": "1523e763934f9ef4c1b30f1b3732d7233723807d0c0f171b2761c9979aa0fb04"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/rows/890569-chunk2.jsonl",
+      "sha256": "ddad635621b0744cc3f354be1aee56bed8840e275d22fe0a5e62a245e5e5ce3b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-pilot-p3-r1/collected/paired-score/result.json",
+      "sha256": "2e9d6687f4617d51b3f66632709fff79e583a3dc543c940ffe25f6a18e28be2d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/result.json",
+      "sha256": "185b3a35d4092b95f82f02a623ca902455c5ecb93211e8183aec7a63b06f5328"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1360511-C.jsonl",
+      "sha256": "203a927d891855f1defb541c8dca451f07526f33a68f10822a3b04557f5f685c"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1360511-S_fix.jsonl",
+      "sha256": "c80bf1abf5b0cb0f7708f5c6bd2e39d6bc4dbf74a909562ae7a13af4a11f70aa"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1360511-S_off.jsonl",
+      "sha256": "decf5a47120b38b0276abe9af4100bdd120fbb17d8ac159990ff71ba81669412"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1360511-S_on.jsonl",
+      "sha256": "42efb2c3f18c3cee04145aa4069ff79a0cbf8a25730066158fdbf22e064b4b89"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1360511-X.jsonl",
+      "sha256": "0091735672e02b06ec13a598e39c0acbc2868a71a3fad92e5a9b6fa8c4dbec23"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1360511-chunk2.jsonl",
+      "sha256": "f1018ff2f3f7cb8ba89885911e671c40e33a619e18ccf555f3b9eaa2014f963e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1873277-C.jsonl",
+      "sha256": "bcc39400c448e0666205d0684c07ee88c7e60c59e50bd7867cdbb93f099ac537"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1873277-S_fix.jsonl",
+      "sha256": "61371ee12c249644aa4d089654fc61cc087fffff63719dbc75cecdf568147526"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1873277-S_off.jsonl",
+      "sha256": "baf344ed416f2f35957341e6886f8f4e5d86c48daf87cfc02a6fcfacbf21a8b4"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1873277-S_on.jsonl",
+      "sha256": "0325fc1c250c370fd1cca173207df8e665ef77e9ba7cbdbd5b91d80d1a44a895"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1873277-X.jsonl",
+      "sha256": "fb2562ffe56bb4348b47a925b28a87383575df6fdc4dd293c53f2c3a8e47a341"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/1873277-chunk2.jsonl",
+      "sha256": "c73c542a0e82484f3d03323a21c5e2d3cd1b978bae4a5ce61d337a452d156cfc"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/2018903-C.jsonl",
+      "sha256": "04d7d161d0ef0c246b0f0a3c8d2a7d3f7f5ac67c18d15f00ac96a03bec464309"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/2018903-S_fix.jsonl",
+      "sha256": "d2efea71252e5fff9a45772163002292dcdf332eba1aedf61b6827ccb0549cb7"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/2018903-S_off.jsonl",
+      "sha256": "b4d45d08a11f58ba55f57b6b1a848b169fd8b3a4254d33c1ddd0305f3648a37b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/2018903-S_on.jsonl",
+      "sha256": "bd70d168a268e601cad087aaea5d835246a83f08024e730e92b298d16fae57dc"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/2018903-X.jsonl",
+      "sha256": "99025f6cf2bf88af70d642887492a0060e85291bca72abdad1789cc51d9e62db"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/2018903-chunk2.jsonl",
+      "sha256": "75f3688f66085922dbf70a26b8a0a43bf33bd3c290e3de58e27d062a5577b1b1"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/900238-C.jsonl",
+      "sha256": "247e62f0dafd6056c7e9c701c4ad137a413c0eb130c56e681a9fefe42e0cf91d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/900238-S_fix.jsonl",
+      "sha256": "1d499cb77383192e53d141281c3e94334dd859b8b1c642731ba296f15f5ec88b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/900238-S_off.jsonl",
+      "sha256": "0f658bcf29d4aed82e435e3a0a893df7d5f609639e9d90ad8d9690e2525ad9db"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/900238-S_on.jsonl",
+      "sha256": "11925b2e899da23c1beac4075b810d8d64d19bebbfb888cd725d100bfb756120"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/900238-X.jsonl",
+      "sha256": "8d3286b2aff8f3228fc5b63be5f60a4ab40bb69669d357de5a61e27d936025d2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/rows/900238-chunk2.jsonl",
+      "sha256": "b7feb55c2405a0bf9f57e9bacee7b2fd0492cf07e64e9c5453c5876364d5cb1f"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/result.json",
+      "sha256": "fe23ee22f45f7bc6e284d51f2b6838aff94e345c00e0e722bd46eb6f8e98fac3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1222140-C.jsonl",
+      "sha256": "a824e9b1b49bb99ab66a3ceb3c64d98ec909d3a5a781ef11fd53446eee8211b5"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1222140-S_fix.jsonl",
+      "sha256": "c6db0793a4d7c282fb0345771b981c3894521da751061cf343ef0e0172676e2a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1222140-S_off.jsonl",
+      "sha256": "c60c3195a5729988cc2f70e1b4239ee0a9fdebc6ba08de4a2a4683d23546c2e3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1222140-S_on.jsonl",
+      "sha256": "985c5d8f43738de071e1d01ea0edbff50a449cd1e736f87eef959eb44eaec719"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1222140-X.jsonl",
+      "sha256": "1f22e8025661e966c31f909d6122a2d50dc61ce11eebe1a80386aaa872a47a12"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1222140-chunk2.jsonl",
+      "sha256": "1380be878da8753f1d707b1ad059f124c3394df2b1092935a33d1eee7baee4a2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1354142-C.jsonl",
+      "sha256": "160957b73fdaa04c933a8ee3eb497960f8b44ada3234fd21197cbf1f50347fd5"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1354142-S_fix.jsonl",
+      "sha256": "0bbecf2a5e68ef76a22f19ca68db3c65a97cc3af0c7091d8a3d728f6a2e93859"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1354142-S_off.jsonl",
+      "sha256": "aa33c7c8a03dd9d126b7c77fd5910a800f603ebe1e017da45a9a2208b430e103"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1354142-S_on.jsonl",
+      "sha256": "9893d82a3d15829fbbee4126685a24aacf3c5811253acade47c3ac6ec78f556e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1354142-X.jsonl",
+      "sha256": "19bebf221059ff1a26a21bcd9ace1c23e0cebd2cdc88cd8394e6b30afe453bd6"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1354142-chunk2.jsonl",
+      "sha256": "c84988216f9b5b83e83ae190f363136336ce921587251c25e78e05184b6ccc7d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1518890-C.jsonl",
+      "sha256": "11b1cd7995ab16143fa1e68c6cdf7e3d8307c5d9f1de202cf4800f97747c7d8f"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1518890-S_fix.jsonl",
+      "sha256": "301c1ff5504901af42f80bb796b29885315c5c8d18a22f7d706c77c581874904"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1518890-S_off.jsonl",
+      "sha256": "c6064be089386bd516a66aa0016421ea344da35ab63f362b147adacef552f94e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1518890-S_on.jsonl",
+      "sha256": "60763a8b2dbaea2001b2403700ed5b5b4625acedd36b4192ce208ebe88683761"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1518890-X.jsonl",
+      "sha256": "505b6552dc2e3f1887fb5870713cb39d85d4107e41af69dcc085cd857958cc64"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/1518890-chunk2.jsonl",
+      "sha256": "bb759b7f36f6d15d2f3fa4803d059b4453dacafd8fdf0da1826d8c9c47541701"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/2200642-C.jsonl",
+      "sha256": "3d91012a9a6aff7413ba62b01ba93a04fed452035a3d408d300fdd01db7bda10"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/2200642-S_fix.jsonl",
+      "sha256": "acaddc02eadec1d8e7ca18f43b0a166dfa559c763920d4c09af7b49c26b94ade"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/2200642-S_off.jsonl",
+      "sha256": "b49e3c21a5331b7121447609d9f0523748baaac3a5f106bb569b0efb96472036"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/2200642-S_on.jsonl",
+      "sha256": "315681e77982ee4db25ffc1599361a3664bcc95bf0397d1ecfb7dc92845f8f8f"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/2200642-X.jsonl",
+      "sha256": "a6bb5be524519bf32f7b264bb7757b67f692cc7cebaaab24f46ab23f9e23b15a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/rows/2200642-chunk2.jsonl",
+      "sha256": "d5fdbd2f65edbe3c96b6d407c5feec66b61a89878712569a76772d0b430bcab5"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/result.json",
+      "sha256": "f61302acbc359ebf8c9a326c8147aaa05dba78c9caab111c0fc3310a6c15956d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1359873-C.jsonl",
+      "sha256": "bfc0abe7bfb455add65ed5e3147254379c2581ccb6a619e560638e44cac8d457"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1359873-S_fix.jsonl",
+      "sha256": "842171c99e8bd38ba5c4ae8653b31ebcb22305d9ccf5e3164310fc6748973767"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1359873-S_off.jsonl",
+      "sha256": "9e3729a28c83aa94a06f06b43b9402f5fd0ca715b71b25d0c6197e1a570dfcb6"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1359873-S_on.jsonl",
+      "sha256": "ad3d4cd277a75b5c96d47519ddb749a83681d7c169cd915c1e5d38dde967b2ae"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1359873-X.jsonl",
+      "sha256": "2c9ec55201a3d596e4a03327db943a12e091b3401ab32243eb59bbc094ac62b2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1458750-C.jsonl",
+      "sha256": "5813a97369dc62d69952913178b3d137180fce4ceb14eb7c8933c3a524b05d31"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1458750-S_fix.jsonl",
+      "sha256": "d3aca490296d6472ee980f54359e70d69648fa1e07e769d2682303621ccddfc2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1458750-S_off.jsonl",
+      "sha256": "7b1e45938c854be9e4df85ec039bc2d3c046dc21cc5250de256dad554c6e730d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1458750-S_on.jsonl",
+      "sha256": "24484948f36799dd2056f7289dff848937d331bf5bfa6f54aa27fefddc99b2f0"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1458750-X.jsonl",
+      "sha256": "7cc717f8bf202b1ba6b105da59cb09131463e9a8e24785019beb67423bc52a03"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1940114-C.jsonl",
+      "sha256": "e3672cdad0ae50e7f4472d1e1cea0613d4d20775aaeabd29afd40e3740c12550"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1940114-S_fix.jsonl",
+      "sha256": "5a4f7dee6fdc6cfa4f05d81589bd788cc2375d0ccd5b380455ca379e924bc0b5"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1940114-S_off.jsonl",
+      "sha256": "ae15fe9c693b3ec47d4a023fb6ac41feecc0e334d4d2f4b89959ab07e676aaa9"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1940114-S_on.jsonl",
+      "sha256": "555223a3ba9038ab2f7789f581df02dbab9c0fd15954d76c58f097cb43d0b25f"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/1940114-X.jsonl",
+      "sha256": "613c5dc11ee4ffe0518a152040f46a5820dbcf21fcfeae1c41dd177f42b7abeb"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/2222151-C.jsonl",
+      "sha256": "300fd7529381bb990e1a1c8e4ecdf512ce9b33e1147d702a1d2f9a8d1da08a5a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/2222151-S_fix.jsonl",
+      "sha256": "d1ed902a3acf879010b60bf8e7a19d08d35103ce76fd72df189112bb1f8b097a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/2222151-S_off.jsonl",
+      "sha256": "81b16d3fbec835d0306a1809b5edeb98250825906c47edc6c3c5faeef4cbba46"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/2222151-S_on.jsonl",
+      "sha256": "0378621aaaafefe5725b574d99cbd20bdc15ab4dc99eae7cedb95bfc5eb494f7"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/rows/2222151-X.jsonl",
+      "sha256": "1fde5c893cbf2083e627b7c500f1c4e193a99019a2800304313d68f67f4e6660"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/result.json",
+      "sha256": "c5f73f91840711224864b18d57a46a3fbc87c392b1c9e08f2a129682b29791aa"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1331179-C.jsonl",
+      "sha256": "658b195ae6ddcd32e20a92d4ae720faf738247a4eae15097d3f008f829bf600a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1331179-S_fix.jsonl",
+      "sha256": "004c49d1e41a4ae949ef4a308b3be4ed19e0f58dcbf9fde187ebd3a54019170b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1331179-S_off.jsonl",
+      "sha256": "6bc7452273ef678449dbe1e373c26e3d731d2dadecee41a39571bba1d180d55e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1331179-S_on.jsonl",
+      "sha256": "11a50f76a75b0c0dd00f0eca8a155c9aaf0cb2d7260b071965baf4644b855a6a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1331179-X.jsonl",
+      "sha256": "2d802c436d68634fa24de34b4f660c7594d0d88c5987a6a07ef6cfe8ba471945"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1615734-C.jsonl",
+      "sha256": "51737d3d515e0e8d5c93c67a5ffcd4a02d9cba8b5f7fdce1977facbd1e7079d6"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1615734-S_fix.jsonl",
+      "sha256": "44a63657db166f364ef75d703c60717fdedd772cfa978f4c5a80fefb92bf5bc7"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1615734-S_off.jsonl",
+      "sha256": "a3adb4613280b8ae3048a9d1186e22278f7172bf7e9f1a90fe0ddba3cd2f5639"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1615734-S_on.jsonl",
+      "sha256": "d4b0447fb4f5e0d1cb31d60b819a146ad8357dccbbf6ac1673b631d17136daad"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/1615734-X.jsonl",
+      "sha256": "3f59c595e44a0c3d411ba29c5afc0ce6cc6d483ea0aef1a6ddce87cbe37cdc71"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/2135331-C.jsonl",
+      "sha256": "ca6ffd06d55e73305c8a32d76a6c464335ddcd164e88b9de37466b989d24f273"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/2135331-S_fix.jsonl",
+      "sha256": "a021dd47ea7aba42887a6ab7a5bd3262240416cd96a2c0d041fc9da117603510"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/2135331-S_off.jsonl",
+      "sha256": "9568c4b00dcbfebbb68b6edfd32b6046de4d66aeb5cd271acf02360d54c3c49a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/2135331-S_on.jsonl",
+      "sha256": "d6ec1b3bd286881bc84e50a3e271dbd9600a2c4e09874b43b866084f3e80e0e3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/2135331-X.jsonl",
+      "sha256": "59bfba464681de8673427bf00b6b3866e3f6a9aa1ed3ecf5470462d464759be5"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/93009-C.jsonl",
+      "sha256": "6a822437420c8343266ac956b674e8700543771c758b20d09c395bc3f3c457d3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/93009-S_fix.jsonl",
+      "sha256": "7760b06852575882c1b480d4d53d84cc98b0dc9686bdbc7612057a7dc123ae17"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/93009-S_off.jsonl",
+      "sha256": "4441d721416ccd926ea79168f8ff35094908f283f96abba8d7fb884078663534"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/93009-S_on.jsonl",
+      "sha256": "5521f6ddff07254d2610c2fbbf5ae373d7356cd436bb238dd46d87aeb0e02722"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/rows/93009-X.jsonl",
+      "sha256": "71e34f85fb7a99be5c44773813adbbdfd8820b263d4eb2a3028fffba3d37254f"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p0-r1/collected/paired-score/result.json",
+      "sha256": "e81c4feb51f4172bfe6f02c9978fa9ddfd65abe7eccbacd52530b6b9fe107673"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p1-r1/collected/paired-score/result.json",
+      "sha256": "f97cc0bce2873ee430bbc1cf0bfa03ec881865d9e0f63080d491e54cfdd2e734"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p2-r1/collected/paired-score/result.json",
+      "sha256": "ed6437f743a34cb51b2de6e41e7f5f6257b415b52f360a949a4f24413ddc0b98"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p3-r1/collected/paired-score/result.json",
+      "sha256": "277d1291d71d4c1a7997f7018909e6280e27ff42cc355ee9f67eba726780aaed"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p0-r1/collected/paired-score/result.json",
+      "sha256": "3e361e345fbf938947b6b8d3faa734f71e214dc739b8f75750718dead4ad8618"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p1-r1/collected/paired-score/result.json",
+      "sha256": "929940ac610a41c0d22bde416003c8bd8514d971ab7a58dbb5f648c5841be53d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p2-r1/collected/paired-score/result.json",
+      "sha256": "4c91f6088810474c67197350e58a753d7137e2bddade30e1b80581479a43e2e9"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p3-r1/collected/paired-score/result.json",
+      "sha256": "64a106ce77c246fe49c4432f13354b298cd6375773569cb7488fc56753c61e75"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-stage-pilot-r1/collected/fresh-stage/result.json",
+      "sha256": "62419e4b6d12da2385190c7247bbbdd05b6875a71892f170e7d0f9290ccaee2e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-stage-pilot-r1/manifest.json",
+      "sha256": "19be024025b3193088af0c1f026b3cb4852afe5dfb27a2eafa48a3a8dca3da7a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-stage-scale-p0-r1/collected/fresh-stage/result.json",
+      "sha256": "92b0ba70047a7c79c4cfd043dbea2da1b56149b4995492e44cb81501a38c45a7"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-stage-scale-p0-r1/manifest.json",
+      "sha256": "5761780d46cff656b209181c351184dae5c2d3f681919590ddcdfc3408f2b5a4"
+    },
+    {
+      "ref": "outputs/v25/provenance/pinned_scorer/spec.json",
+      "sha256": "9f713f496e08330cab159699b81a42576e1a87647227dbd9204fb7b960d22675"
+    },
+    {
+      "ref": "outputs/v25/provenance/pinned_scorer/wheels-expected.json",
+      "sha256": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/verify_waveforms.py": "f6209ce94c61df94b0a10f6dbe34f21181216bd54be5059b196474a611be0247",
+    "scripts/lanes/c3/prepare_waveforms.py": "f549ea1e5a7a2c3156c2fc008dbb094125b3c513b2e16b8d4c1824f4925a17f5"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 2,
+  "collect_roots": [
+    "c3-waveforms"
+  ],
+  "result_path": "c3-waveforms/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "superseded_by": "c3-waveforms-raw-r2",
+  "reason": "After independent source push, inspect documented pinned transport: soxr_hq and FLOAT file API. No scientific execution or changed tolerance."
+}

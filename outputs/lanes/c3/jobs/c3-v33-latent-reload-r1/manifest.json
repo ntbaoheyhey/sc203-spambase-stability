@@ -1,0 +1,236 @@
+{
+  "job": "c3-v33-latent-reload-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-latent-reload-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T08:56:52.362804+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "3cb7c93cf32c00c79ccfc2aeaa2c7c8ee94cb6bafb4e8709a865389629b534ac",
+  "clean_room_commit": "b82ff7a660534579274759bee6978e3dc88a8137",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-latent8-r2/collected/c3-v33-latents/result.json",
+      "sha256": "5d50bc223bfce5df7724ec406fe005be86fc8063d3cd101cd2cd72dc0418d7ff"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c3-v33-latent8-r2_verified.json",
+      "sha256": "7247b9147091ccf1f91333cf4f9a4c750dac898e8eb0dd8ba0cc9e34e227bb36"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_latent_reload_v33.py",
+      "sha256": "918ae3b6579fefab28506408f930318764bfe0eee844a37fd53ee26def84ea32"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/latent/reload_worker.py",
+      "sha256": "dc2ea390fcecab7ffde880bc8e41016cf3c973ce9d332a8ab39447fe10da157d"
+    },
+    {
+      "ref": "src/lanes/c3/latent/resume.py",
+      "sha256": "5f658351df196397ebc370a1cf4232932a18a668c44b6dcb5b5c605bb9bf7359"
+    },
+    {
+      "ref": "src/lanes/c3/latent/sonicmaster_pins.json",
+      "sha256": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/README.md",
+      "sha256": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml",
+      "sha256": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py",
+      "sha256": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/infer_single.py",
+      "sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/model.py",
+      "sha256": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt",
+      "sha256": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/utils.py",
+      "sha256": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_latent_reload_v33.py": "918ae3b6579fefab28506408f930318764bfe0eee844a37fd53ee26def84ea32",
+    "src/lanes/c3/latent/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/latent/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/latent/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/latent/reload_worker.py": "dc2ea390fcecab7ffde880bc8e41016cf3c973ce9d332a8ab39447fe10da157d",
+    "src/lanes/c3/latent/resume.py": "5f658351df196397ebc370a1cf4232932a18a668c44b6dcb5b5c605bb9bf7359",
+    "src/lanes/c3/latent/sonicmaster_pins.json": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/vendor/SM5/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "src/lanes/c3/latent/vendor/SM5/README.md": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912",
+    "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200",
+    "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb",
+    "src/lanes/c3/latent/vendor/SM5/infer_single.py": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+    "src/lanes/c3/latent/vendor/SM5/model.py": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde",
+    "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99",
+    "src/lanes/c3/latent/vendor/SM5/utils.py": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb",
+    "src/lanes/c3/latent/worker.py": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+  },
+  "collect_roots": [
+    "c3-v33-latent-reload",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-latent-reload/result.json",
+  "collect_paths": [
+    "c3-v33-latent-reload/result.json",
+    "c3-v33-latent-reload/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json"
+  ],
+  "submission_commit": "aa1b21ce3106d75e6d771af9cf671dc9d2008ecc",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T09:04:24.371790+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "C3 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T09:04:24.753425+00:00",
+    "used_hours": 24.56122178861111,
+    "reserved_hours": 0.0,
+    "available_hours": 5.438778211388889
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 19579,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T09:04:26.876315+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-latent-reload-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 61,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T09:06:37.470227+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 91,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-stage-fit-r3",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T09:06:37.488366+00:00",
+  "version": 1,
+  "kernel_id": 146164089,
+  "last_checked_utc": "2026-11-20T09:10:30.544689+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T09:10:30.545066+00:00",
+    "used_hours": 24.71538377,
+    "reserved_hours": 0.0,
+    "available_hours": 5.28461623
+  },
+  "account_quota_used_delta_hours": 0.1541619813888886,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-latent-reload-r1",
+    "bytes": 1627,
+    "sha256": "96aba4035bc78a4d2e7dd48ac499a7a7eda4eddf2e00e15cb6d1a2d5273d4dac",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 1627,
+    "sha256": "96aba4035bc78a4d2e7dd48ac499a7a7eda4eddf2e00e15cb6d1a2d5273d4dac",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-reload-r1/collected/c3-v33-latent-reload/result.json",
+      "bytes": 7642,
+      "sha256": "b92717e26bcec1fc50b402bf0467e2feac94f02db11b9312a2738482609e1a3e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-reload-r1/collected/offline-bootstrap/result.json",
+      "bytes": 1252,
+      "sha256": "6115bf809cb26beb5f2ba39b573893f30cb8e0617970fe12388e8a456e0fd045"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-reload-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T09:10:33.495815+00:00",
+  "gpu_hours": 0.08588514396944442,
+  "worker_status": "PASS",
+  "failure_cause": null
+}

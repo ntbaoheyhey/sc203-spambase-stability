@@ -1,0 +1,303 @@
+{
+  "job": "c3-v33-stage-fit4-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T08:48:18.154226+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366",
+  "clean_room_commit": "6057cae327f69a9d4e7f159884bb1515462f105a",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl",
+      "sha256": "5923f20c0a69337bc608b01d34556616fe7dce23ce3a96201c022a0744b0f582"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/DEV_FIT_rows.jsonl",
+      "sha256": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_latents_v33.py",
+      "sha256": "2bfce95db0110ffa93e5323b8b140ee06201e494881000d2c4255b6e867c7405"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_latents_v33.py": "2bfce95db0110ffa93e5323b8b140ee06201e494881000d2c4255b6e867c7405",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/worker.py": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+  },
+  "collect_roots": [
+    "c3-v33-waveforms",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-waveforms/result.json",
+  "collect_paths": [
+    "c3-v33-waveforms/result.json",
+    "c3-v33-waveforms/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-waveforms/items/1184762_deg1/record.json",
+    "c3-v33-waveforms/items/1184762_deg2/record.json",
+    "c3-v33-waveforms/items/1184762_deg3/record.json",
+    "c3-v33-waveforms/items/1184762_deg4/record.json",
+    "c3-v33-waveforms/items/1184762_deg5/record.json",
+    "c3-v33-waveforms/items/1184762_deg6/record.json",
+    "c3-v33-waveforms/items/1184762_deg7/record.json",
+    "c3-v33-waveforms/items/1290444_deg1/record.json",
+    "c3-v33-waveforms/items/1290444_deg2/record.json",
+    "c3-v33-waveforms/items/1290444_deg3/record.json",
+    "c3-v33-waveforms/items/1290444_deg4/record.json",
+    "c3-v33-waveforms/items/1290444_deg5/record.json",
+    "c3-v33-waveforms/items/1290444_deg6/record.json",
+    "c3-v33-waveforms/items/1290444_deg7/record.json",
+    "c3-v33-waveforms/items/1492585_deg1/record.json",
+    "c3-v33-waveforms/items/1492585_deg2/record.json",
+    "c3-v33-waveforms/items/1492585_deg3/record.json",
+    "c3-v33-waveforms/items/1492585_deg4/record.json",
+    "c3-v33-waveforms/items/1492585_deg5/record.json",
+    "c3-v33-waveforms/items/1492585_deg6/record.json",
+    "c3-v33-waveforms/items/1492585_deg7/record.json",
+    "c3-v33-waveforms/items/1683638_deg1/record.json",
+    "c3-v33-waveforms/items/1683638_deg2/record.json",
+    "c3-v33-waveforms/items/1683638_deg3/record.json",
+    "c3-v33-waveforms/items/1683638_deg4/record.json",
+    "c3-v33-waveforms/items/1683638_deg5/record.json",
+    "c3-v33-waveforms/items/1683638_deg6/record.json",
+    "c3-v33-waveforms/items/1683638_deg7/record.json"
+  ],
+  "submission_commit": "3c3ad8cd5cc55d831d53df132eef2793f7ae5cc5",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T08:49:13.895688+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T08:49:17.019194+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 57,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T08:50:05.892260+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 87,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-latent8-r2",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T08:50:05.898785+00:00",
+  "version": 1,
+  "kernel_id": 146161495,
+  "last_checked_utc": "2026-11-20T08:52:16.201336+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+    "bytes": 4819,
+    "sha256": "47a4a74a594e745599022ece30d0c87811ad9bd2a8c69d5bc7482f3b7a07dcac",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 4819,
+    "sha256": "47a4a74a594e745599022ece30d0c87811ad9bd2a8c69d5bc7482f3b7a07dcac",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1184762_deg1/record.json",
+      "bytes": 1587,
+      "sha256": "272de2d84ff7b5160c4e011985916469d299e25bbe75b1e69e22821bdd5faa08"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1184762_deg2/record.json",
+      "bytes": 1601,
+      "sha256": "f5b014a409a06b8cafc6fe05503a801a014ec870ee5e26d14b998328e14f2389"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1184762_deg3/record.json",
+      "bytes": 1690,
+      "sha256": "74b6440f33144d24389058eb028099e4b2a798a4d6b963518cedf5bb517b7759"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1184762_deg4/record.json",
+      "bytes": 1744,
+      "sha256": "762bfcaa618d5380bd1577d56858fad893f2711cb8f348c1f9c66407ccd2afd0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1184762_deg5/record.json",
+      "bytes": 1721,
+      "sha256": "004eba8d4768b4d728711d55dd73b6f1fdd3ee61e554f9f060d2a81a3d57292c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1184762_deg6/record.json",
+      "bytes": 1752,
+      "sha256": "167c3b15a1bcbcbb6e10ab45707e8cf58994145a3451b43388e49051119137bd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1184762_deg7/record.json",
+      "bytes": 1879,
+      "sha256": "5af2fcb449b7d2b18975be6c14da4a68deabbbaa567ec9135f5cf385f85ce917"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1290444_deg1/record.json",
+      "bytes": 1576,
+      "sha256": "96b7ccb19726e8d51f2dee29470b493fe5902b849684f6afeec1af56e778e140"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1290444_deg2/record.json",
+      "bytes": 1753,
+      "sha256": "c290ed236b0bcba99decd6a70559ff3d9c45db24b61acb2b87d49501f3c41f04"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1290444_deg3/record.json",
+      "bytes": 5622,
+      "sha256": "1bec3c6338d2154c060d8ca56a30056e13e730b0120b43851727f7f27fc4571d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1290444_deg4/record.json",
+      "bytes": 1599,
+      "sha256": "511f0501ec4cb8c68318d6067ca1ad00584b1021944ab9762a1040a97739cc4b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1290444_deg5/record.json",
+      "bytes": 2077,
+      "sha256": "c297cf81183aae6bfbb2b625a9b016160ee58c5e13754ed0e6543963240b3f9d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1290444_deg6/record.json",
+      "bytes": 5760,
+      "sha256": "2919e944fa54812aa05de5af4960127d87e1bb61e059f420dc7882645d7c4434"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1290444_deg7/record.json",
+      "bytes": 1951,
+      "sha256": "c2cdcaaf69a69aedea3d1705840a2df0fc1cedca317c7dd70537371aa57f7ad9"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1492585_deg1/record.json",
+      "bytes": 1654,
+      "sha256": "aa155842fa979c83ccaa9ad0ffd133eaa7db2b16173d118fc652870bb8f4e530"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1492585_deg2/record.json",
+      "bytes": 1574,
+      "sha256": "7ab172a3b46280dbe0bf6a64aba0b766f1ba6935fd2a5ec793278ed4cde8f615"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1492585_deg3/record.json",
+      "bytes": 1651,
+      "sha256": "35b122cda4b84b5ccb57b84874a73f9a38282e800fc4c3c73163d38c60bcaf57"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1492585_deg4/record.json",
+      "bytes": 1593,
+      "sha256": "209324bc0362f53ac6cffc387c867b4b18cc1eb7cb2db8020d8b75858e0f7da7"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1492585_deg5/record.json",
+      "bytes": 5697,
+      "sha256": "bf403f9d39bde6cc520a9df27951355e927523364453a682bc1b80dc987837c7"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1492585_deg6/record.json",
+      "bytes": 1806,
+      "sha256": "2c687bd63e05f93158ec1dd4f682432af57c48a4c649d30b422fea84ce751792"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1492585_deg7/record.json",
+      "bytes": 2166,
+      "sha256": "53217b127ef056a8b211d2cba796741828e28bf294ab79e39e844f2395e61480"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1683638_deg1/record.json",
+      "bytes": 1559,
+      "sha256": "d8d2f2716c2767aa6021ce664b7e82a2ac03fc4b686ad5ff36cee19a40d8bba6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1683638_deg2/record.json",
+      "bytes": 1655,
+      "sha256": "422f61f5e09c7e9a23c7559c64e27b8f6e7628c76f3f1d4775318732cf280666"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1683638_deg3/record.json",
+      "bytes": 1587,
+      "sha256": "7e96307b76fab7c16e750bb5e19c6a04f9b79c367d792184b38e42ae68787717"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1683638_deg4/record.json",
+      "bytes": 1590,
+      "sha256": "d8edd64da205a95b684bbf2bf19de7f2a3015300de3b9a1387f8d8eaa4cf4fc6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1683638_deg5/record.json",
+      "bytes": 1747,
+      "sha256": "79ad19602cfe90582708233119a2cb41193ac21d245535bc5f5030776f26ebbe"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1683638_deg6/record.json",
+      "bytes": 1755,
+      "sha256": "3b251a3e41178d76ba6ac8765086b1040ab82f081fe9d3e2dae4a079e1b40233"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/items/1683638_deg7/record.json",
+      "bytes": 1850,
+      "sha256": "d330cbe118f4c993ce2cacedd8b01bc5312a6d95fbf36437b3a6f0d60ed177be"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-fit4-r1/collected/c3-v33-waveforms/result.json",
+      "bytes": 70317,
+      "sha256": "e012491b3d9cc6fc2576689b3d9f3b312ddab2bff052763f5cd7577765680706"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T08:52:28.748757+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.015291625783333337,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
+}

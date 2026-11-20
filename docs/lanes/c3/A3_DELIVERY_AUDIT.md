@@ -26,3 +26,7 @@ Exactly three claims per each of five imported files were independently checked 
 A3R02 requests targeted corrections and exact source locators. Broad absence claims must be scoped to searched sources; self-reported PASS and17/17 reference MATCH are not C3 findings. Unresolved items stay unverified after this single round.
 
 This is an internal author-side literature audit. It is not an official ISMIR peer review.
+
+## Sole correction-round intake
+
+Imported A3R02_CORRECTIONS.md unchanged; hash and exact three checked claims are in outputs/lanes/c3/provenance/a3_correction_audit.json. ViSQOL gammatone/ERB/QoMEX and ISMIR2026 author AI-use exemptions are supported by reopened primary sources. MVP-04 is supported in substance, but its locators remain wrong: active-segment advice is SectionII-C pp3-4 and silence thresholds SectionIII-D p5 of arXiv2004.09584v1. This also corrects the earlier C3 table locator. No second correction round or blanket certification of other rows.

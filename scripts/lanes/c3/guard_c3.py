@@ -86,7 +86,16 @@ def validate_science_pin(pin, manifest, authority=None):
     return True
 
 
+def current_campaign_allowed(manifest):
+    """Retire prepared v32 submissions while retaining historical evidence."""
+    if (ROOT / 'docs/lanes/c3/REQUEST_C3_v33.md').is_file():
+        return manifest.get('campaign') == 'v33' and manifest.get('task') in {
+            'D.1', 'D.2', 'D.3', 'D.4', 'D.5', 'D.6', 'D.7', 'D.8'}
+    return True
+
+
 def validate_bundle(folder, manifest):
+    assert current_campaign_allowed(manifest), 'v33 supersedes new v32 submissions'
     folder=Path(folder)
     guard(manifest["account"],manifest["kernel_ref"],folder)
     for p in (folder/"run.py",folder/"manifest.json",folder/"kernel-metadata.json"):

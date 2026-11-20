@@ -48,18 +48,33 @@ def member_keys(policy):
     return {b['role']:{json.dumps(m,sort_keys=True) for m in b.get('members',[])}
         for b in data.get('bindings',[])}
 
-def grant_inputs(recipients, kernels=(), datasets=()):
+def validate_output_audience(record, kind, ref, recipients):
+    """Only current C2/C4 viewers may receive a C3 v33 output release."""
+    assert record['version'] >= 3 and record['authority'] == 'C1'
+    assert kind in {'kernel', 'dataset'}
+    owner, slug = ref.split('/')
+    assert owner in record['leases']['C3'], 'Output owner is not leased to C3'
+    assert slug.startswith('sc203-c3-v33-'), 'Not a C3 v33 output'
+    audience = set(record['leases']['C2']) | set(record['leases']['C4'])
+    assert recipients and set(recipients) <= audience, 'Output viewers must be current C2/C4 accounts'
+
+
+def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
     """Add only private viewer grants requested by the account-expansion user."""
     from kagglesdk.security.types.iam_service import GetIamPolicyRequest, SetIamPolicyRequest, IamPolicy
     from kagglesdk.security.types.security_types import KaggleResourceId, KaggleResourceType
     c3_guard()
     recipients=set(recipients)
-    assert recipients <= set(c3_guard()['leases']['C3'])
+    lease = c3_guard()
+    if not output_release:
+        assert recipients <= set(lease['leases']['C3'])
     directory=ROOT/'outputs/lanes/c3/access'
     directory.mkdir(parents=True,exist_ok=True)
     receipts=[]
     for kind, refs in [('dataset',datasets),('kernel',kernels)]:
         for ref in dict.fromkeys(refs):
+            if output_release:
+                validate_output_audience(lease, kind, ref, recipients)
             owner=ref.split('/')[0]
             assert owner in ALLOWED and ('sc203' in ref or '/sonicmaster' in ref)
             key=hashlib.sha256((kind+':'+ref).encode()).hexdigest()[:20]
@@ -90,7 +105,12 @@ def grant_inputs(recipients, kernels=(), datasets=()):
                         change.policy=IamPolicy.from_dict(dict(bindings=[b for b in bindings if b['role']!='CANONICAL_ROLE_VIEWER']+[viewer]))
                         # Persist intent; never repeat an ambiguous write without readback.
                         write_json(directory/(key+'-intent.json'),record)
-                        for recipient in recipients:c3_guard(recipient)
+                        current_lease = c3_guard()
+                        assert current_lease == lease, 'Lease changed during permission preparation'
+                        if output_release:
+                            validate_output_audience(current_lease, kind, ref, recipients)
+                        else:
+                            for recipient in recipients:c3_guard(recipient)
                         client.security.iam_client.set_iam_policy(change)
                     after=client.security.iam_client.get_iam_policy(get)
                 old_keys,new_keys=member_keys(before),member_keys(after)
@@ -101,10 +121,15 @@ def grant_inputs(recipients, kernels=(), datasets=()):
                     for b in after.to_dict().get('bindings',[]) if b['role']=='CANONICAL_ROLE_VIEWER'
                     for m in b.get('members',[])}
                 assert recipients-{owner} <= names
-                record.update(status='PRIVATE_VIEWERS_VERIFIED',after=after_meta)
+                record.update(status='PRIVATE_VIEWERS_VERIFIED',after=after_meta,
+                              output_release=output_release,lease_version=lease['version'])
                 write_json(directory/(key+'.json'),record)
                 receipts.append(record)
     return receipts
+
+
+def grant_outputs(recipients, *, kernels=(), datasets=()):
+    return grant_inputs(recipients, kernels, datasets, output_release=True)
 
 def ready_accounts(*, lane='C3'):
     assert lane == 'C3'

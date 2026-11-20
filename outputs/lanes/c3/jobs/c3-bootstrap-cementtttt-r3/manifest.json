@@ -1,0 +1,40 @@
+{
+  "job": "c3-bootstrap-cementtttt-r3",
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-c3-bootstrap-cementtttt-r3",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T04:36:11.395671+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "8012a91b6d8f2d299001b1bb51d2885fc6d255c0465841af543773ec7c40516e",
+  "private_verified": false,
+  "inputs": [
+    {
+      "ref": "outputs/v25/provenance/pinned_scorer/spec.json",
+      "sha256": "9f713f496e08330cab159699b81a42576e1a87647227dbd9204fb7b960d22675"
+    },
+    {
+      "ref": "outputs/v25/provenance/pinned_scorer/wheels-expected.json",
+      "sha256": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441"
+    },
+    {
+      "ref": "outputs/lanes/c3/accounts/cementtttt.json",
+      "sha256": "0006ab6755ab191e6741c684f8884b2f4a294e135d83f99c75bcd2335bd75c8c"
+    },
+    {
+      "ref": "docs/lanes/c3/BOOTSTRAP_ARCHIVE_REPAIR.md",
+      "sha256": "25ecec50f3290afa74c5352b833da101a770b2583e35d097f3a64fda2a280725"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/verify_bootstrap_archive.py": "38707b970cf105ae0bc9c24b970374795d01594ec38f644bd3234c6acd9f3160",
+    "scripts/lanes/c3/prepare_bootstrap.py": "500efadaf209b0152833e29037bdf1e2d47317e97d332dcfb1df79a0d9ccda29"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": true,
+  "priority": 0,
+  "collect_roots": [
+    "c3-bootstrap"
+  ],
+  "result_path": "c3-bootstrap/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only"
+}

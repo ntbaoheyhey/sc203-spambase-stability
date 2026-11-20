@@ -110,6 +110,9 @@ def main():
             manifest['project_quota_cap']=None
         else:
             runtime_limit=manifest['timeout_s']
+        if gpu and manifest.get('worker_checkpoint_deadline_s'):
+            assert runtime_limit >= manifest['worker_checkpoint_deadline_s'] + manifest['checkpoint_flush_grace_s'], \
+                'Available session quota cannot cover the committed checkpoint and flush margin'
         request.session_timeout_seconds = runtime_limit
         request.dataset_data_sources = metadata['dataset_sources']; request.kernel_data_sources = metadata['kernel_sources']
         request.competition_data_sources = []
@@ -232,6 +235,11 @@ def main():
             encoded_log = log.encode()
             manifest['remote_log'] = dict(kernel_ref=manifest['kernel_ref'],bytes=len(encoded_log),
                 sha256=hashlib.sha256(encoded_log).hexdigest(),normalization='URLs redacted; output-page logs joined by newline')
+            log = re.sub(r'/(?:Users|home|kaggle|private|tmp)/', '<runtime-root>/', log)
+            log = re.sub(r'(?:gh[pousr]_|github_pat_|hf_|KGAT_)[A-Za-z0-9_\-]{20,}', '<token-like-text-redacted>', log)
+            encoded_log = log.encode()
+            manifest['local_log'] = dict(bytes=len(encoded_log),sha256=hashlib.sha256(encoded_log).hexdigest(),
+                normalization='remote_log with absolute runtime roots and token-like text redacted; remote original retained')
             if len(encoded_log) < 5_000_000:
                 (folder/'kernel.log').write_text(log)
             else:
@@ -249,7 +257,9 @@ def main():
                     manifest['gpu_hours'] = 0
                 if wall_s is None:
                     manifest['runtime_missing_reason'] = 'Worker result does not report wall_s; runtime remains unknown'
-                manifest['failure_cause'] = None if result['status'].startswith('COMPLETE') else 'See worker JSON and kernel.log'
+                manifest['worker_status'] = result['status']
+                passed = result['status'].startswith(('COMPLETE', 'PASS'))
+                manifest['failure_cause'] = None if passed else 'See worker JSON and kernel.log'
             elif status in ['ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                 manifest['failure_cause'] = 'No worker result; inspect kernel.log before retry'
         write(path,manifest)

@@ -43,7 +43,17 @@ def digest(path):
 
 
 def check_file(ref,expected,commit=None):
-    p=safe(ref);actual=digest(p) if p.is_file() else None
+    if ALLOW_RELEASED_TEST60 and ref == 'outputs/v25/jobs/v29-test-aggregate-r1/run.py':
+        # The release authorizes metadata audit of its aggregate source, while
+        # the science-input allowlist deliberately excludes analysis code.
+        from guard_c3 import load_test60_authority
+        authority=load_test60_authority()
+        pinned=subprocess.check_output(['git','show',authority['source_commit']+':outputs/v25/jobs/v29-test-aggregate-r1/manifest.json'],cwd=ROOT)
+        assert json.loads(pinned)['script_sha256']==expected
+        p=ROOT/ref
+    else:
+        p=safe(ref)
+    actual=digest(p) if p.is_file() else None
     row={"path":ref,"expected_sha256":expected,"actual_sha256":actual,
          "status":"PROVENANCE_OK" if actual==expected else "HASH_MISMATCH" if actual else "MISSING_EVIDENCE"}
     if row["status"]!="PROVENANCE_OK" and commit:

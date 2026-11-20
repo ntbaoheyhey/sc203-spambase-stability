@@ -1,0 +1,7 @@
+# D.4 — power theo nguồn
+
+Đơn vị là nguồn; gộp variant trong nguồn trước SD, rồi resample cùng chỉ số nguồn cho mọi arm/endpoint. [SciPy bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) cung cấp paired-index resampling; [statsmodels TTestPower](https://www.statsmodels.org/stable/generated/statsmodels.stats.power.TTestPower.solve_power.html) dùng effect chuẩn hóa và kiểm một phía. [DeBruine & Barr 2021](https://journals.sagepub.com/doi/10.1177/2515245920965119) minh họa simulation với nhiều nguồn biến thiên, đặc biệt hữu ích cho listener/source của MUSHRA.
+
+Áp dụng seed20261120,10.000 draws và percentile CI95 theo STATS_PLAN C1; ghi hạn chế small-n/coverage, không đổi estimator sau gate. n xấp xỉ normal chỉ là bảng lập kế hoạch; xác nhận bằng noncentral-t và simulation toàn AND rule. PQ NI distance tới null là true_delta+0,05, không mặc định effect thực tế bằng ngưỡng NI. Báo giả định true_delta=0 và sensitivity, không chọn giả định thuận lợi từ outcome.
+
+Điểm cần phân biệt: detect superiority ở true effect0,03 không bảo đảm80% GO khi GO còn yêu cầu sample mean>=0,03. Ở biên đó, riêng điều kiện mean có xác suất khoảng50% dưới phân phối đối xứng; đã gửi C1 C3-040. Joint GO phải ghi các true effects vượt ngưỡng khi simulation. FAD/matched-PQ là functional, không được giả thành per-source metric. Chưa có dữ liệu E0 đủ ba endpoint nên không điền n giả, không chia reserve/panel gate.

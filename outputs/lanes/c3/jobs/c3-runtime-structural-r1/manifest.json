@@ -1,0 +1,97 @@
+{
+  "job": "c3-runtime-structural-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-runtime-structural-r1",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T04:24:28.828294+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "30e37859d656487289d59ce6184389eb3fea60a5bd1b0ef665bec1de32ffea5a",
+  "private_verified": false,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/CLEAN_ROOM.md",
+      "sha256": "7614b6a6cd024d2d081a8b76440b3c839306c98d95fd1e4eda9eec7082a3dc70"
+    },
+    {
+      "ref": "docs/lanes/c3/RUNTIME_STRUCTURAL_CONTRACT.md",
+      "sha256": "0d64b3d0374d6e080c8aa8523536cf6656e172182e157997680825f83852316a"
+    },
+    {
+      "ref": "docs/v30/prereg/H2.md",
+      "sha256": "a922df68918d41fd2e7840437b19cff221c6c148666c233617c85642b81104fa"
+    },
+    {
+      "ref": "docs/v30/prereg/H3.md",
+      "sha256": "f41dabf60b6a2b9c6691e298a710e89a27013e8422d5770532abad6796afccb2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-inference-pilot-r1/collected/k1plus-inference/result.json",
+      "sha256": "2487338dac5119b6aa22fc4f2116ad9a353b6b41238a145949852cc240a071ae"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h2-length-aggregate-r1/collected/h2-length-aggregate/result.json",
+      "sha256": "6d3292b4200b62bf7985a3c96579ce39ca179dbc5eca52a4f2e151aed0403472"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h2-length-aggregate-r1/manifest.json",
+      "sha256": "d2e85f1fb06e726f60332cf9fc7918caf266455c9b5b5fe4d970c9a63ee606e2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h2-length-infer-p0-r1/collected/h2-length-inference/result.json",
+      "sha256": "ab955faa8bb5306195adf34a05dfd561376db5f81c8433bcf22e9b34e1345e7a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h2-length-infer-p1-r1/collected/h2-length-inference/result.json",
+      "sha256": "f920a9d859f45213b215692cc08970d5841a6244bdd01a144fa615b0fd3c3c7a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-apollo-aggregate-r1/collected/h3-aggregate/result.json",
+      "sha256": "943ac9ebddba7dfb499cfc5b52232d70994ebfc7d224c584ef0c345d482f5c32"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-apollo-aggregate-r1/manifest.json",
+      "sha256": "633f9155027f5ab1d208f3bbf98c54db3a1737b3fb79b08089a25d7dbf7c9718"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-apollo-infer-r1/collected/h3-inference/result.json",
+      "sha256": "bd9717ca8e4fd0df5fab5a8549abaddf3c0f84f0a9c16a9d6f2b4fa308a4797c"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-audiosr-aggregate-r1/collected/h3-aggregate/result.json",
+      "sha256": "6747dcca489ac0c5ccc32fed2803ca7cab984de7c5da7226309b48fd161cb292"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-audiosr-aggregate-r1/manifest.json",
+      "sha256": "ac0624d970916b1d4f251b9f7f460ffcd5f4f16b7f8143b2b8d380e21584de07"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-audiosr-infer-r1/collected/h3-inference/result.json",
+      "sha256": "dc14c2a8e49f447cdfc2d9f99db310b973067c07610104d85a6e270ccd160320"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-resemble-aggregate-r1/collected/h3-aggregate/result.json",
+      "sha256": "89d754b43d09f7decb97b80fcfa28b06bcc1e3ad852a62585bbd9b1986bb5829"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-resemble-aggregate-r1/manifest.json",
+      "sha256": "117aaeca52f7ca06228257da2315a78fef6a5d941203628ff0779b5e9450d281"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h3-resemble-infer-r1/collected/h3-inference/result.json",
+      "sha256": "53564438a5b0a2d7724e299c0cb7f9d28616882e0fb00fd4e951679e4e019a73"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/independent_stats.py": "5adcc45a00e6756f22be03e3468dc64dc8070fb290c679e4f803081ae2f66fae",
+    "src/lanes/c3/verify_runtime_structural.py": "9688b345d36e5efda1f2fbde8e0256290b22093f777db719c78a91e5031da971",
+    "scripts/lanes/c3/prepare_runtime_structural.py": "c997a930e1624b779c82b7d18759dc7a591f600a09803f0a170b46d934cc33f0"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 4,
+  "collect_roots": [
+    "c3-runtime-structural"
+  ],
+  "result_path": "c3-runtime-structural/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only"
+}

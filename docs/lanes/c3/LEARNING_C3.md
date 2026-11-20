@@ -54,3 +54,8 @@ Consequence: V3 must pin source/package/checkpoint, build its own ViSQOL binary 
 
 ## Third FAD diagnostic
 Reopened [Mathiasen and Hvilshoj](https://arxiv.org/html/2009.14075v2) and [SciPy symmetric eigensolver documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eigh.html). A centered64-sample covariance has rank at most63. The third diagnostic evaluates the covariance formula on its positive sample support; discarded eigenvalues must fit the explicit machine-roundoff guard. This is an independent numerical diagnostic, not a change to statistical tolerance or C1 reference estimator.
+
+## C4 original scalar metric recipe
+Opened the original author repository SonicMaster-eval at7d0c654ef916649facc92c375a873b76503566bf (evaluation/extract_kl_ssim_mass.py and utils.py), librosa0.11 mel documentation and scikit-image SSIM documentation. Exact URLs/hashes: outputs/lanes/c3/provenance/c4_original_metric_sources/receipt.json.
+The recipe uses normalized dB-mel temporal means for KL, not power spectra; SSIM uses independent image normalization, explicit data_range1 and library defaults. The public loader is float32 mono and pads outer files to30s. C4 uses cropped regions, so initial independent code preserves those regions and explicitly discloses that transport difference. A4's torch/msssim claim is not authority.
+Consequence: retain native KL direction/units and separately audit transport. Identical metric names do not imply identical definitions or human validity.

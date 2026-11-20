@@ -1,0 +1,64 @@
+[{"stream_name":"stderr","time":106.273799173,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":106.273852685,"data":"I0000 00:00:1795163416.544601       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":185.59380291,"data":"{\"status\": \"PASS_OFFLINE_PINNED_BOOTSTRAP\", \"metric_calls\": 0, \"model_calls\": 0}\n"}
+,{"stream_name":"stderr","time":185.596047849,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":185.59723799,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/configuration_utils.py\", line 392, in load_config\n"}
+,{"stream_name":"stderr","time":185.597252413,"data":"    config_file = hf_hub_download(\n"}
+,{"stream_name":"stderr","time":185.597258477,"data":"        pretrained_model_name_or_path,\n"}
+,{"stream_name":"stderr","time":185.597263926,"data":"    ...\u003c10 lines\u003e...\n"}
+,{"stream_name":"stderr","time":185.597270018,"data":"        local_dir_use_symlinks=local_dir_use_symlinks,\n"}
+,{"stream_name":"stderr","time":185.59727527,"data":"    )\n"}
+,{"stream_name":"stderr","time":185.597282714,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n"}
+,{"stream_name":"stderr","time":185.597289045,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":185.597408237,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1007, in hf_hub_download\n"}
+,{"stream_name":"stderr","time":185.597420837,"data":"    return _<token-like-text-redacted>(\n"}
+,{"stream_name":"stderr","time":185.597426197,"data":"        # Destination\n"}
+,{"stream_name":"stderr","time":185.59743085,"data":"    ...\u003c14 lines\u003e...\n"}
+,{"stream_name":"stderr","time":185.597438187,"data":"        force_download=force_download,\n"}
+,{"stream_name":"stderr","time":185.597445052,"data":"    )\n"}
+,{"stream_name":"stderr","time":185.597450898,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1114, in _<token-like-text-redacted>\n"}
+,{"stream_name":"stderr","time":185.5974569,"data":"    _raise_on_head_call_error(head_call_error, force_download, local_files_only)\n"}
+,{"stream_name":"stderr","time":185.597462628,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":185.597469197,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1646, in _raise_on_head_call_error\n"}
+,{"stream_name":"stderr","time":185.597475652,"data":"    raise LocalEntryNotFoundError(\n"}
+,{"stream_name":"stderr","time":185.59748118,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":185.597486032,"data":"    )\n"}
+,{"stream_name":"stderr","time":185.597561809,"data":"huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\n"}
+,{"stream_name":"stderr","time":185.597868618,"data":"\n"}
+,{"stream_name":"stderr","time":185.597879141,"data":"During handling of the above exception, another exception occurred:\n"}
+,{"stream_name":"stderr","time":185.597885135,"data":"\n"}
+,{"stream_name":"stderr","time":185.598296254,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":185.599195238,"data":"  File \"<runtime-root>/src/script.py\", line 12, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":185.599206184,"data":"    main(data[\"spec\"])\n"}
+,{"stream_name":"stderr","time":185.599228374,"data":"    ~~~~^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":185.59928446,"data":"  File \"<runtime-root>/working/src/lanes/c3/latent/worker.py\", line 223, in main\n"}
+,{"stream_name":"stderr","time":185.599303064,"data":"    vae = AutoencoderOobleck.from_pretrained('stabilityai/stable-audio-open-1.0', subfolder='vae',\n"}
+,{"stream_name":"stderr","time":185.599308554,"data":"          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":185.59931661,"data":"                                           local_files_only=True).to('cuda').eval().requires_grad_(False)\n"}
+,{"stream_name":"stderr","time":185.599321574,"data":"                                           ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":185.599345822,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n"}
+,{"stream_name":"stderr","time":185.599354089,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":185.599494584,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/modeling_utils.py\", line 1054, in from_pretrained\n"}
+,{"stream_name":"stderr","time":185.599503233,"data":"    config, unused_kwargs, commit_hash = cls.load_config(\n"}
+,{"stream_name":"stderr","time":185.599507397,"data":"                                         ~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":185.599511831,"data":"        config_path,\n"}
+,{"stream_name":"stderr","time":185.599515477,"data":"        ^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":185.599519137,"data":"    ...\u003c11 lines\u003e...\n"}
+,{"stream_name":"stderr","time":185.599523227,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":185.599526892,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":185.599530614,"data":"    )\n"}
+,{"stream_name":"stderr","time":185.599534221,"data":"    ^\n"}
+,{"stream_name":"stderr","time":185.599537919,"data":"  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n"}
+,{"stream_name":"stderr","time":185.599542185,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":185.599548963,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/configuration_utils.py\", line 419, in load_config\n"}
+,{"stream_name":"stderr","time":185.599552914,"data":"    raise EnvironmentError(\n"}
+,{"stream_name":"stderr","time":185.599556579,"data":"        f\"{pretrained_model_name_or_path} does not appear to have a file named {cls.config_name}.\"\n"}
+,{"stream_name":"stderr","time":185.599560492,"data":"    )\n"}
+,{"stream_name":"stderr","time":185.599620309,"data":"OSError: stabilityai/stable-audio-open-1.0 does not appear to have a file named config.json.\n"}
+,{"stream_name":"stderr","time":190.342475544,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":190.342503669,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":190.57896674,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":190.578994571,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":191.451325986,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":191.956413497,"data":"[NbConvertApp] Writing 366828 bytes to __results__.html\n"}
+]

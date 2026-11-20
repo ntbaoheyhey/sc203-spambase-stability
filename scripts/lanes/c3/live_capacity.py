@@ -1,6 +1,22 @@
 """Read live owned kernel states before admission; never submit or cancel here."""
 from datetime import datetime, timezone
+import time
 from kaggle_access import authenticate
+
+
+def read_only_retry(call, *, sleep=time.sleep):
+    """Retry transient reads only; unreadable/ambiguous refs remain fatal."""
+    from requests.exceptions import ConnectionError, Timeout, HTTPError
+    for attempt in range(4):
+        try:
+            return call()
+        except (ConnectionError, Timeout, HTTPError) as error:
+            status=getattr(getattr(error, 'response', None), 'status_code', None)
+            if isinstance(error, HTTPError) and status not in {408,429,500,502,503,504}:
+                raise
+            if attempt==3:
+                raise
+            sleep([5,15,30][attempt])
 
 
 def live_capacity(account, api=None):
@@ -8,7 +24,7 @@ def live_capacity(account, api=None):
     api = api or authenticate(account)
     refs = set()
     for page in range(1, 101):
-        rows = api.kernels_list(mine=True, user=account, page=page, page_size=100) or []
+        rows = read_only_retry(lambda: api.kernels_list(mine=True, user=account, page=page, page_size=100)) or []
         refs.update(row.ref for row in rows if (row.ref or '').startswith(account+'/'))
         if not rows:
             break
@@ -17,7 +33,7 @@ def live_capacity(account, api=None):
     active = []; outside_active = 0
     for ref in sorted(refs):
         # Ambiguous/draft/status failures fail closed instead of undercounting.
-        status = api.kernels_status(ref).status.name
+        status = read_only_retry(lambda: api.kernels_status(ref)).status.name
         if status in {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}:
             continue
         if not ref.startswith(account+'/sc203-'):
@@ -26,7 +42,7 @@ def live_capacity(account, api=None):
         request = ApiGetKernelRequest()
         request.user_name, request.kernel_slug = ref.split('/')
         with api.build_kaggle_client() as client:
-            metadata = client.kernels.kernels_api_client.get_kernel(request).metadata
+            metadata = read_only_retry(lambda: client.kernels.kernels_api_client.get_kernel(request)).metadata
         active.append(dict(kernel_ref=ref, status=status,
             enable_gpu=bool(metadata.enable_gpu or metadata.enable_tpu)))
     return dict(observed_utc=datetime.now(timezone.utc).isoformat(), account=account,

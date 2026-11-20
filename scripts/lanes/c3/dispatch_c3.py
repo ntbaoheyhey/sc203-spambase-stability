@@ -15,7 +15,7 @@ import time
 
 from dispatch_io import read_json,write_json,read_status
 from kaggle_access import ALLOWED, authenticate, quota
-from guard_c3 import guard
+from guard_c3 import guard, current_campaign_allowed
 from account_pool_c3 import ready_accounts
 
 ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
@@ -54,6 +54,8 @@ def candidate(path):
 
 def launch_allowed(path):
     row=read_json(path)
+    if not current_campaign_allowed(row):
+        return False
     guard(row['account'],row['kernel_ref'],path.parent)
     return row.get('bootstrap') is True or row['account'] in ready_accounts()
 

@@ -1,0 +1,48 @@
+testname: SC203 music quality study — DRAFT
+# Replace placeholders only after C1's P3 freeze and authorized CONFIRM release.
+testId: sc203_p3_DRAFT_DO_NOT_RUN
+bufferSize: 4096
+stopOnErrors: true
+showButtonPreviousPage: false
+remoteService: service/write.php
+pages:
+  - type: generic
+    id: instructions
+    name: Instructions / Hướng dẫn
+    content: "REPLACE_WITH_REVIEWED_INSTRUCTIONS_EN_OR_VI"
+  - type: consent
+    id: consent
+    name: Consent / Đồng ý tham gia
+    mustConsent: true
+    content: "REPLACE_WITH_APPROVED_CONSENT_AND_WITHDRAWAL_DETAILS"
+  - type: volume
+    id: volume
+    name: Comfortable volume / Âm lượng thoải mái
+    stimulus: configs/sc203_p3/assets/REPLACE_TRAINING_REFERENCE.wav
+    defaultVolume: 0.5
+    content: "Set a comfortable volume, then keep it fixed. Chỉnh âm lượng thoải mái và giữ nguyên."
+  - - random
+    - type: mushra
+      id: REPLACE_ITEM_ID
+      name: Audio quality / Chất lượng âm thanh
+      content: "Compare every version with the reference. So sánh từng phiên bản với bản tham chiếu."
+      showWaveform: false
+      enableLooping: true
+      strict: true
+      reference: configs/sc203_p3/assets/REPLACE_C.wav
+      createAnchor35: true
+      createAnchor70: true
+      randomize: true
+      showConditionNames: false
+      switchBack: false
+      stimuli:
+        condition_a: configs/sc203_p3/assets/REPLACE_X.wav
+        condition_b: configs/sc203_p3/assets/REPLACE_S.wav
+        condition_c: configs/sc203_p3/assets/REPLACE_BASELINE.wav
+        condition_d: configs/sc203_p3/assets/REPLACE_IAD.wav
+  - type: finish
+    id: finish
+    name: Finished / Hoàn tất
+    content: "Thank you. Cảm ơn bạn."
+    showResults: false
+    writeResults: true
