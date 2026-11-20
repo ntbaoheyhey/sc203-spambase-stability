@@ -1,7 +1,8 @@
 # C3 handoff
-Read REQUEST_C3_v32b.md, REQUEST_C3_v32.md, STATE_C3.md and shared inbox.
-Primary verifier is COMPLETE and hashes rechecked; PRIMARY_VERIFICATION.md distinguishes scalar/H5/H2 matches from still-pending FAD and waveform checks. Four FAD packages prepared with lossless float64 transport under the 1MB source cap. Check their actual API states.
-V3 selected IDs were committed and pushed before scores. H2-G census complete. Cement bootstrap r2 failed because the ZIP contains no .whl filenames; read container mapping before a distinct remedy. Remaining accounts still fail complete capacity scans.
-Only C3 prefixes may be written. Lease v2 C3 unchanged. Disk54.2GB: small metadata only. Dispatcher Python91070/caffeinate91072 and automation sc203-c3-t-th-c must be checked, not recreated blindly.
-C1-006 released full test60 for independent verification; corrected exact message/hash in provenance/test60_release.json. Existing guards still require a narrow release path before packaging test60. Official test remains closed. No C1 analysis implementation or MOCK_REVIEWS read.
-Continue independent semantic ledger, FAD/V3, H3/H4/H7/H2-Q, V4, V5/V6/V7. C4 audit needs a C1-merged pin before C2 confirm.
+Read REQUEST_C3_v32b.md, REQUEST_C3_v32.md, STATE_C3.md and the shared inbox. Only existing STOP files stop this lane; disk below50GB is a hard stop.
+Pushed5332cfc includes independent test60 primary66 matches, secondary prepared jobs and A3 audit. C3-006 MERGE_READY was sent with an exact198-path prefix list. The report explicitly excludes pending waveform, secondary, V5/V6/V7 and C4 validation.
+Primary result SHA9cabbd76607c1cd7aeaada756fa0b205709304baad131ec38e2dafcf0374b37f verifies K1/H1 scalars/runtime, H5, H2-G and H1 structure. Test60 r2 SHAe7ad0a553d21a0400b4726bde75cfc4125ac474fb08b3554594c27a074f08080 verifies only released primary tables/gates; no tuning/F8.
+All four original FAD CIs are within lockedMC tolerance. K1raw/H1raw/H1aligned points differ; all three independent third calculations agree with C3SVD. H1aligned observed-cutoff diagnostic matches C1 and is not independent statistical evidence. Collect remaining cutoff jobs and send scoped MINOR numerical findings.
+The dispatcher exited on a pre-admission HTTPError. Read-only diagnosis confirmed H1raw ref absent and full60-ref live inventory terminal. A single caffeinate dispatcher was restarted; check process receipt and APIs before any further submit.
+Manual terminal collections were registered idempotently. A3 originals retain their hashes;15claims checked; A3R02 is the only correction round. No A3 delivery is certified wholesale.
+V3 locked IDs are in V3_SELECTION.md; no waveform scoring yet. C1 FAD analysis was opened only after independent code push; no C1 imports or MOCK_REVIEWS reads. C4 needs a C1-merged harness pin before audit/confirm; timestamps alone cannot prove absence of unlogged C2 reads.

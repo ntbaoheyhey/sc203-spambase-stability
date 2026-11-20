@@ -15,6 +15,13 @@ H1 covers P5 minus S_off only. Outside-tolerance points require the third calcul
 
 h1/raw: third point -0.0013536188535460125; matches C3 SVD=True; matches C1 point=False; absolute C1 difference=4.6716826024306712e-07.
 h1/aligned: third point -0.00058406752424611241; matches C3 SVD=True; matches C1 point=False; absolute C1 difference=7.6947731375565098e-07.
+k1/raw: third point -0.0052191615632040111; matches C3 SVD=True; matches C1 point=False; absolute C1 difference=1.2690195977382857e-06.
+
+## Observed numerical-cutoff diagnosis
+
+These jobs reproduce the observed C1 cutoff after the independent code was pushed. They are not independent statistical evidence.
+h1/raw: pending.
+h1/aligned: observed-cutoff point -0.00058329804693385556; matches C1=True; absolute difference=1.4988010832439613e-15.
 k1/raw: pending.
 
 The original C1 FAD estimator applies an eigenvalue cutoff. Mathematical-formula agreement and reproduction of that pinned numerical cutoff are separate checks. No original verdict has been changed.
@@ -27,3 +34,5 @@ The original C1 FAD estimator applies an eigenvalue cutoff. Mathematical-formula
 - outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/collected/c3-fad/result.json; SHA256 0eff3ba9cc5842bb4e945c708aa554a8c7dd8d32482d331676942724e621787e; source commit b4815782254b4bc0f667b719122b1174da41bec3.
 - outputs/lanes/c3/jobs/c3-fad-third-h1-raw-r1/collected/c3-fad-third/result.json; SHA256 323548c3379d41493253499461f7c9cd3643e64a1983b145dd8d0d6bb35ce226; source commit 4915f20007060d639290dca419b8b28df0008580.
 - outputs/lanes/c3/jobs/c3-fad-third-h1-aligned-r1/collected/c3-fad-third/result.json; SHA256 f172131a7084f085da86f864f144c93881a22c6ba3bdb4622946f0ad7d88f002; source commit 4915f20007060d639290dca419b8b28df0008580.
+- outputs/lanes/c3/jobs/c3-fad-third-k1-raw-r1/collected/c3-fad-third/result.json; SHA256 48ea28aa412bfb9e59fc66e80b68a678a9fbbd71912f0d5acf9b6c31ac6414da; source commit 64e0c66e20dd42d81e11e727d841583bdb2958fc.
+- outputs/lanes/c3/jobs/c3-fad-cutoff-h1-aligned-r1/collected/c3-fad-cutoff/result.json; SHA256 7d6e43e0f458808a2ac52f1cf7defe946d1f3a1a3650c1b026d8cad2f7630c20; source commit 64e0c66e20dd42d81e11e727d841583bdb2958fc.

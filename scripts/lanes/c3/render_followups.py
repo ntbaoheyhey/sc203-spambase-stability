@@ -46,6 +46,16 @@ def main():
         r,receipt=got;receipts.append(receipt)
         for c in r['comparisons']:
             report.append(f"{study}/{mode}: third point {c['third_mean']:.17g}; matches C3 SVD={c['third_matches_c3']}; matches C1 point={c['third_matches_c1']}; absolute C1 difference={c['absolute_delta_from_c1']:.17g}.")
+    report+=['','## Observed numerical-cutoff diagnosis','',
+        'These jobs reproduce the observed C1 cutoff after the independent code was pushed. They are not independent statistical evidence.']
+    for study,mode in [('h1','raw'),('h1','aligned'),('k1','raw')]:
+        got=verified('c3-fad-cutoff-'+study+'-'+mode+'-r1')
+        if got is None:
+            report.append(study+'/'+mode+': pending.');continue
+        r,receipt=got;receipts.append(receipt)
+        assert r['independent_statistical_evidence'] is False
+        for c in r['comparisons']:
+            report.append(f"{study}/{mode}: observed-cutoff point {c['cutoff_delta']:.17g}; matches C1={c['cutoff_matches_c1']}; absolute difference={c['absolute_delta_from_c1']:.17g}.")
     report+=['','The original C1 FAD estimator applies an eigenvalue cutoff. Mathematical-formula agreement and reproduction of that pinned numerical cutoff are separate checks. No original verdict has been changed.','', '## Hash-verified evidence','']
     report += [f"- {x['result_path']}; SHA256 {x['result_sha256']}; source commit {x['submission_commit']}." for x in receipts]
     (ROOT/'docs/lanes/c3/FAD_VERIFICATION.md').write_text('\n'.join(report)+'\n')

@@ -1,9 +1,9 @@
 # C3 next actions
-1. Push primary collection and FAD packages; reconcile actual FAD refs, collect and independently assess every comparison.
-2. Map specific report rows to semantic independent proofs; keep unreviewed ledger occurrences pending.
-3. Build narrow test60 authorization from exact C1-006 proof, retain F8 ban, then independent V4 on Kaggle.
-4. V3 install PQ/ViSQOL from original pinned sources and rescore the committed8-source sample remotely.
-5. Independently recompute H3/H4/H7/H2-Q, then V5 cluster/influence/power and V6 manuscript audit.
-6. V7 reproduce a table from a clean Kaggle checkout.
-7. Diagnose cement archive mapping and remaining capacity API failures with distinct bounded remedies; park after3.
-8. V8 verify C4 metrics on fixed files from a C1-merged pin before C2 confirm; audit FREEZE, read log and one-shot confirm.
+1. Collect cutoff/secondary jobs through exact-ref API; verify output hashes and unchanged tolerances; send scoped findings and update semantic ledger.
+2. Expand V1 to explicitly released test60; retain unverified occurrences and report coverage honestly.
+3. V3 build pinned independent PQ/ViSQOL environment on Kaggle and rescore the committed8-source sample.
+4. V5 audit source/song/artist dependence; run post-hoc influence/power sensitivity on Kaggle; never change frozen verdicts.
+5. V6 author-side manuscript audit without opening MOCK_REVIEWS; V7 clean remote reproduction and missing instructions.
+6. Audit C4 only from C1-merged pin; require metric parity, FREEZE/read log/cohort and one-shot-confirm evidence.
+7. Inspect one A3R02 correction response if delivered; continue other work meanwhile.
+8. Keep shared STATUS current; push after verification/collection; refresh exact MERGE_READY path output before next delivery.
