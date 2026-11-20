@@ -35,3 +35,7 @@ C1-055 gửi E0_INTAKE; C1-056/057/059 thông báo merge; C1-058 tạo hai canon
 ## 2026-11-20T13:29:08.929225+00:00 — Reminder delivery và lease E3
 
 Đã thấy tám heartbeat thực vào đúng chat C1, xác nhận nhịp15phút. Giữ nguyên automation ID. C1 tạo10 canonical zero-byte locks theo yêu cầu lane; không đổi IAM. Chuyển vyonle C2→C4 trong leasev4 theo C2-066/C4-074, sau fresh inventory40kernels/2pages/0active và quota6.199h lúc13:26UTC, không C2 pending intent. Đây chỉ phân bổ account; C4 phải guarded input/readback và fresh admission, không thay matched E3 recipe/budget hoặc chứng nhận GPU. Receipt lease_transfer_vyonle_v33.json.
+
+## 2026-11-20T13:46:59.025393+00:00 — C1 tiếp tục sau bàn giao
+
+Theo yêu cầu tiếp tục hiện tại, không áp dòng dừng lịch sử trong handoff. Đã tích hợp C4-097 với exact24paths; E2_REVIEW giữ cả lưới w và kết quả bất lợi, chưa chọn cấu hình hoặc mở G1. C3-077 sửa mount-audit bằng gzip sẽ thay các pin cũ trong review. Lịch15phút đúng chat; lỗi model capacity được ghi riêng với việc scheduler đã gọi.

@@ -1,6 +1,6 @@
 # G1 — DRAFT_E0_REQUIRED, chưa được phép mở DEV_GATE
 
-Ngày soạn 20/11/2026. Chưa có E0 của C3, chưa có số IAD DEV_GATE, chưa có FREEZE v33 của C2/C4. Đây là dự thảo cụ thể để hoàn tất sau E0, **không phải luật đã khóa**. C1 phải commit/push bản LOCKED cùng hash trước C3 chấm gate. Không thay tiêu chí sau khi nhìn outcome.
+Ngày soạn 20/11/2026. Đã nhận E0 baseline thăm dò trên bốn nguồn và PQ reference; C1 review tại [E0_REVIEW](E0_REVIEW.md). Chưa đủ joint-GO, type NI, matched-PQ/FAD hoặc panel để khóa luật; chưa có số IAD DEV_GATE và FREEZE v33 của C2/C4. Đây là dự thảo cụ thể để hoàn tất sau E0, **không phải luật đã khóa**. C1 phải commit/push bản LOCKED cùng hash trước C3 chấm gate. Không thay tiêu chí sau khi nhìn outcome.
 
 Power cần phân biệt kiểm superiority>0 với toàn quy tắc GO: ở true mean đúng ngưỡng +0,03/+0,5, điều kiện sample mean >= ngưỡng chỉ đạt xấp xỉ 50% dưới sampling đối xứng, không thể suy 80% joint GO từ công thức detect effect. E0 phải báo joint sensitivity ở true effects trên ngưỡng cùng NI assumptions theo STATS_PLAN; đây là làm rõ estimand, không đổi threshold theo số gate.
 
