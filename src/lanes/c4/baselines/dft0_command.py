@@ -7,9 +7,10 @@ VALUE_OPTIONS = {
     '--latent-source', '--steps', '--frames', '--halo-frames', '--width', '--accumulation', '--lr',
     '--seed', '--precision', '--save-every', '--session-seconds', '--run-gpu-hours',
     '--resume', '--resume-sha256', '--require-sources', '--probe-sources',
+    '--latent-contract-sha256',
 }
 FLAG_OPTIONS = {'--no-x', '--gradient-checkpointing', '--disable-cudnn'}
-REQUIRED = VALUE_OPTIONS - {'--resume', '--resume-sha256', '--require-sources'}
+REQUIRED = VALUE_OPTIONS - {'--resume', '--resume-sha256', '--require-sources', '--latent-contract-sha256'}
 
 
 def parse_options(tokens):

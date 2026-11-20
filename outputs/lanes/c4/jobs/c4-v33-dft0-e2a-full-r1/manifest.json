@@ -1,0 +1,450 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-dft0-e2a-full-r1",
+  "code_commit": "887a5f46d39c1418b16e83fd61e996dda7648651",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/baselines/v33_training.py",
+      "sha256": "819c3d37dcc913851012065d347affd38f04e9a6139720061272969aa0a735b9"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_contract.py",
+      "sha256": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_precision.py",
+      "sha256": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/dft0_command.py",
+      "sha256": "4eca5d66272479b6012ab8dc56e57e1a5592cdc0efb65e658c2f911c93e17976"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_dft0_delivery.py",
+      "sha256": "78917042ac530a48d88894b9dcb7a96519ce4038b903691bd159cb7b87c3664c"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_resume.py",
+      "sha256": "e63f3a7a37b7c5127f6d9791fa4fc0835aa4dcae93b775e882a833a29c97bda4"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_dft0_full_worker.py",
+      "sha256": "cf05ff3f11177223fbeb2e83ceafab8535eab75fdbc684bc95d1f5e8262163fb"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_pool_verify_worker.py",
+      "sha256": "4bcd2338c7d3d64192e8cd41d9d09c924169749cae32b62b9cd9f162068ef57d"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/dft0_full_e2_delivery.json",
+      "sha256": "5f36faffb59bc596a45c634122a0b98061b8d110373829743e8224af9ac5e92c"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/c4-v33-training-controls-r2_verified.json",
+      "sha256": "2ca19f8521719c2673357bba8a641c2b403549f078630cbbeccb64e25efbaf4c"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/c4-v33-resume-controls-r1_verified.json",
+      "sha256": "23192dfe64d259152fc1c72287f4f369fcb5bab0c48a4aa78a430cf3678d3fcc"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_full_dft0.py",
+      "sha256": "8c3cc7f7bc3871bb95b848e41747d5b29867c84d8fa95988b754130598d84114"
+    },
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "3c4d574d2e277c68e3627fec73daf1fdc6f170a901e66b027300a9babc784c64"
+    },
+    {
+      "ref": "scripts/lanes/c4/job_c4.py",
+      "sha256": "cba4d779f1630513414809a0548f77e1a76a302052a8615e65141844b184f0fb"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "86467ff58613f4d568caf3659d4abc6a89e79a24d486421cdd1a1993f61cc80a"
+    },
+    {
+      "ref": "docs/lanes/c4/DFT0_EXECUTION_v33.md",
+      "sha256": "49c3da9d4acbbb0ad1b70a2b4514f38d1dd91bfb1f60e77e95366ed897df827a"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_training.py": "819c3d37dcc913851012065d347affd38f04e9a6139720061272969aa0a735b9",
+    "src/lanes/c4/baselines/v33_contract.py": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9",
+    "src/lanes/c4/baselines/v33_precision.py": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa",
+    "src/lanes/c4/baselines/dft0_command.py": "4eca5d66272479b6012ab8dc56e57e1a5592cdc0efb65e658c2f911c93e17976",
+    "src/lanes/c4/baselines/v33_dft0_delivery.py": "78917042ac530a48d88894b9dcb7a96519ce4038b903691bd159cb7b87c3664c",
+    "src/lanes/c4/baselines/v33_resume.py": "e63f3a7a37b7c5127f6d9791fa4fc0835aa4dcae93b775e882a833a29c97bda4",
+    "scripts/lanes/c4/v33_dft0_full_worker.py": "cf05ff3f11177223fbeb2e83ceafab8535eab75fdbc684bc95d1f5e8262163fb",
+    "scripts/lanes/c4/v33_pool_verify_worker.py": "4bcd2338c7d3d64192e8cd41d9d09c924169749cae32b62b9cd9f162068ef57d",
+    "outputs/lanes/c4/inputs/v33/dft0_full_e2_delivery.json": "5f36faffb59bc596a45c634122a0b98061b8d110373829743e8224af9ac5e92c"
+  },
+  "script_sha256": "ecd45da2b562027bb3ae23f888cd2d7761cca6bfe396bb0356a7e1fca96a7859",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/accelerator.json",
+      "bytes": 294,
+      "sha256": "afd7239f56ceb3c8c1d40cb0301ff92fda87f75b893fa0aa9fc5173d551740cf"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/c2-worker-result.json",
+      "bytes": 5555,
+      "sha256": "9115599dc565c64aa51f4fa4c60813d4717fed6662ad53962b72ed72e0f856a8"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/mechanics.json",
+      "bytes": 2076,
+      "sha256": "2d66c4b23338cceaa784de583be3db0c0031063793de140fb2a29e45ec053573"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/pool-verify.json",
+      "bytes": 53937,
+      "sha256": "a94eaf88644199a0137f69f7e9bbf5704d3c07d43b2175dd43222fa68fe07180"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/probe_after.json",
+      "bytes": 2034,
+      "sha256": "9ac22f6366389b350d4433823642134f699c6f7d64fb1ec516c0ce0ccb92cea7"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/probe_before.json",
+      "bytes": 2027,
+      "sha256": "b31a8966f528b0e5246f8beac453f75adbcd75f4f9f45e2984f920cb8cbc2f2b"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/recipe.json",
+      "bytes": 1292,
+      "sha256": "b1aed10abcc0801f128b3dd3f4667d5beca8d15dc1e0cbe64084e435a2300d82"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/result.json",
+      "bytes": 11182,
+      "sha256": "4c112b508f119cee3b93ea68d27a1ce8f5390ac8cb45766d3393530a3fc01eac"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/runtime.json",
+      "bytes": 334,
+      "sha256": "50a126acb6b35ac51d70ab0bb57cea5a926207e40ec685cfc8086467837231da"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e2a-full-r1/collected/c4-v33-dft0-e2a-full/train.jsonl",
+      "bytes": 227868,
+      "sha256": "12c7b0fdb5e862f04da7a69547c0d107dad7fa6053070b138d3fea8c9d4243fb"
+    }
+  ],
+  "start_utc": "2026-11-20T11:40:50.328659+00:00",
+  "end_utc": "2026-11-20T12:23:47.472901+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-20T11:38:20.970039+00:00",
+  "result_path": "c4-v33-dft0-e2a-full/result.json",
+  "collect_roots": [
+    "c4-v33-dft0-e2a-full",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "v33-pool-train",
+    "study": "v33",
+    "split": "POOL_TRAIN",
+    "official_split": "train",
+    "arm": "DFT0",
+    "bucket": "E2a",
+    "training_contract_sha256": "442baf8e87aebb292ebe71010ae8eab7b61f225065ccded91979728255badc18"
+  },
+  "new_test_compute": false,
+  "training_contract": {
+    "schema": "sc203-c4-training-v1",
+    "study": "v33",
+    "split": "POOL_TRAIN",
+    "official_split": "train",
+    "bucket": "E2a",
+    "allocated_gpus": 2,
+    "c2_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+    "c3_commit": "6a6e3847683fc79997ffba6d55fc38b2d407f97d",
+    "manifest_sha256": "4826f1529c1fc4565b68046d8632eb856c0d8eb6cc3ff66592a06b56f4e13808",
+    "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+    "mechanics_result_sha256": "7d6da3effb22746cdaa7a9d2a3291c79c5ba89f661a28e964a6f30694fa266ec",
+    "c2_ack_message": "C2-052/C2-054; C4-056 feasibility ACK",
+    "c2_file_hashes": {
+      "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+      "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+      "src/lanes/c2/iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+      "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+      "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+      "src/lanes/c2/iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50"
+    },
+    "iad_argv": [
+      "--manifest",
+      "C3_MANIFEST_BY_SHA256",
+      "--manifest-sha256",
+      "4826f1529c1fc4565b68046d8632eb856c0d8eb6cc3ff66592a06b56f4e13808",
+      "--split-lock-sha256",
+      "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "--data-root",
+      "C3_MANIFEST_PARENT",
+      "--vae-dir",
+      "PINNED_VAE_DIRECTORY",
+      "--output",
+      "iad-train",
+      "--code-commit",
+      "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+      "--latent-source",
+      "oracle",
+      "--steps",
+      "400",
+      "--frames",
+      "96",
+      "--halo-frames",
+      "16",
+      "--width",
+      "32",
+      "--accumulation",
+      "4",
+      "--lr",
+      "0.0001",
+      "--seed",
+      "20333",
+      "--precision",
+      "fp32",
+      "--save-every",
+      "50",
+      "--session-seconds",
+      "3420",
+      "--run-gpu-hours",
+      "10",
+      "--require-sources",
+      "64",
+      "--probe-sources",
+      "8",
+      "--gradient-checkpointing"
+    ],
+    "dft0_argv": [
+      "--manifest",
+      "C3_MANIFEST_BY_SHA256",
+      "--manifest-sha256",
+      "4826f1529c1fc4565b68046d8632eb856c0d8eb6cc3ff66592a06b56f4e13808",
+      "--split-lock-sha256",
+      "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "--data-root",
+      "C3_MANIFEST_PARENT",
+      "--vae-dir",
+      "PINNED_VAE_DIRECTORY",
+      "--output",
+      "c4-v33-dft0-e2a-full",
+      "--code-commit",
+      "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+      "--latent-source",
+      "oracle",
+      "--steps",
+      "400",
+      "--frames",
+      "96",
+      "--halo-frames",
+      "16",
+      "--width",
+      "32",
+      "--accumulation",
+      "4",
+      "--lr",
+      "0.0001",
+      "--seed",
+      "20333",
+      "--precision",
+      "fp32",
+      "--save-every",
+      "50",
+      "--session-seconds",
+      "3420",
+      "--run-gpu-hours",
+      "10",
+      "--require-sources",
+      "64",
+      "--probe-sources",
+      "8",
+      "--gradient-checkpointing",
+      "--no-x"
+    ],
+    "server_timeout_s": 3600,
+    "setup_allowance_s": 180
+  },
+  "delivery_path": "outputs/lanes/c4/inputs/v33/dft0_full_e2_delivery.json",
+  "training_guard_proof": {
+    "path": "outputs/lanes/c4/provenance/c4-v33-training-controls-r2_verified.json",
+    "sha256": "2ca19f8521719c2673357bba8a641c2b403549f078630cbbeccb64e25efbaf4c"
+  },
+  "resume_guard_proof": {
+    "path": "outputs/lanes/c4/provenance/c4-v33-resume-controls-r1_verified.json",
+    "sha256": "23192dfe64d259152fc1c72287f4f369fcb5bab0c48a4aa78a430cf3678d3fcc"
+  },
+  "resume_plan": null,
+  "kernel_source_pins": [
+    {
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "id": 145180069,
+      "private": true,
+      "version": 1,
+      "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage64-r1",
+      "id": 146166397,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f38d09a405831303a50be332b3deede7f1cf09a2dbbbc61bf1394f40aa2ed07c"
+    }
+  ],
+  "collect_paths": [
+    "c4-v33-dft0-e2a-full/result.json",
+    "c4-v33-dft0-e2a-full/c2-worker-result.json",
+    "c4-v33-dft0-e2a-full/recipe.json",
+    "c4-v33-dft0-e2a-full/probe_before.json",
+    "c4-v33-dft0-e2a-full/probe_after.json",
+    "c4-v33-dft0-e2a-full/mechanics.json",
+    "c4-v33-dft0-e2a-full/runtime.json",
+    "c4-v33-dft0-e2a-full/train.jsonl",
+    "c4-v33-dft0-e2a-full/failure.json",
+    "c4-v33-dft0-e2a-full/accelerator.json",
+    "c4-v33-dft0-e2a-full/pool-verify.json",
+    "c4-v33-dft0-e2a-full/resume.json"
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "89ee7d433b65ecd51eaf8c1a0ccb927c1d47dc70aafb2c9d1505ae9b3034d265"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "75597581a03cf382fa1e6feec5f87cde86ac64b71c964c77983e8288f5c66d68"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T11:39:33.018302+00:00",
+  "submission_commit": "5adb605eacc8abedc1a97ce9533caa07e6766482",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:39:28.168856+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T11:40:50.316800+00:00",
+    "used_hours": 27.084208055555557,
+    "reserved_hours": 0.0,
+    "available_hours": 2.9157919444444445
+  },
+  "forecast_quota_hours": 1.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 3600,
+  "session_limit_basis": "v33 matched recipe; full requested duration times both allocated T4s",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:39:30.730894+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-dft0-e2a-full-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 37,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "dataset",
+      "recipient": "hoangan269",
+      "ref": "hoangan269/sc203-c4-v33-wheels-r1",
+      "id": 13511158,
+      "private": true,
+      "version": 1
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "id": 145180069,
+      "private": true,
+      "version": 1,
+      "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-stage64-r1",
+      "id": 146166397,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f38d09a405831303a50be332b3deede7f1cf09a2dbbbc61bf1394f40aa2ed07c"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:40:49.844858+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 81,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "training_reservation": {
+    "utc": "2026-11-20T11:40:50.328659+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-dft0-e2a-full-r1",
+    "bucket": "E2a",
+    "server_timeout_s": 3600,
+    "allocated_gpus": 2,
+    "gpu_hours": 2.0,
+    "basis": "full_requested_session_times_allocated_gpus",
+    "prior_reserved_gpu_hours": {
+      "E2a": 4.0,
+      "E3_DFT0_R1": 0.0
+    },
+    "failures_and_unknown_acceptance_charged": true
+  },
+  "version": 1,
+  "kernel_id": 146190121,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T12:23:40.196042+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T12:23:40.196302+00:00",
+    "used_hours": 28.12037801888889,
+    "reserved_hours": 0.0,
+    "available_hours": 1.8796219811111112
+  },
+  "account_quota_used_delta_hours": 1.0361699633333323,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-dft0-e2a-full-r1",
+    "bytes": 10935,
+    "sha256": "b35f1d687ce2e28def4066cc50a8738ae36a4ee9e251b1b34ca39392d4cc2722",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
+}

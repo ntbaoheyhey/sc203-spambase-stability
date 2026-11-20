@@ -18,7 +18,8 @@ def argv_from_spec(spec):
     """Canonical explicit argv; three mount paths are resolved by unchanged C2 code."""
     require(spec.get('mode') == 'train', 'A C2 training package is required')
     recipe = spec['recipe']
-    require(set(recipe) == set(VALUES+FLAGS+('resume', 'resume_sha256')),
+    values = VALUES + (('latent_contract_sha256',) if recipe.get('latent_source') == 'sonic' else ())
+    require(set(recipe) == set(values+FLAGS+('resume', 'resume_sha256')),
             'C2 recipe fields changed; review prospectively')
     require(recipe['resume'] is None and recipe['resume_sha256'] is None,
             'Fresh paired recipe required; never import an IAD checkpoint')
@@ -28,7 +29,7 @@ def argv_from_spec(spec):
               '--split-lock-sha256', data['split_lock_sha256'], '--data-root', 'C3_MANIFEST_PARENT',
               '--vae-dir', 'PINNED_VAE_DIRECTORY', '--output', spec['output_name'],
               '--code-commit', spec['code_commit']]
-    for field in VALUES:
+    for field in values:
         if recipe[field] is not None:
             tokens += ['--'+field.replace('_','-'), str(recipe[field])]
     for field in FLAGS:
@@ -51,6 +52,9 @@ def derive_spec(original, output):
 
 
 def validate_delivery(delivery):
+    if delivery.get('schema') == 'sc203-c4-dft0-e3-v1':
+        from src.lanes.c4.baselines.v33_e3_delivery import validate_e3_delivery
+        return validate_e3_delivery(delivery)
     contract = validate_training(delivery['training_contract'])
     original, derived = delivery['c2_spec'], delivery['dft0_spec']
     require(derive_spec(original, derived['output_name']) == derived,

@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-20T12:24:20.942858+00:00",
+  "c3_commit": "71551e21e2c2bda6c34bf3c35198a647b239cd80",
+  "private_source": {
+    "ref": "vanthinhh/sc203-c3-v33-blend-m1-summary-fast-r1",
+    "id": 146194316,
+    "private": true,
+    "version": 1,
+    "source_sha256": "d694c269385297d10257e8fa2a4ccd059b61a8f95e4fa227592d54a2210d4f06"
+  },
+  "result_path": "outputs/lanes/c3/jobs/c3-v33-blend-m1-summary-fast-r1/collected/c3-v33-score-summary/result.json",
+  "result_sha256": "0fb737f4430b3fa8012cc01b62a22f204bdc6e02682181ea9b82bf89b712e4b4",
+  "result_bytes": 2710447,
+  "score_result": {
+    "job": "c3-v33-blend-m1-fast-r1",
+    "path": "c3-v33-devfit-scores/result.json",
+    "sha256": "17385e3efe62466c27a9ee781b84ee2a7d95fb0e005d2afd809e8b60dda0b7e5"
+  },
+  "input_rows_sha256": "851cdbe10cf93e03b379e5a6a5a17a2795a80edbb6a1b71d1640bf6cd3c58c7c",
+  "source_hashes": {
+    "src/lanes/c3/aggregate_scores_v33.py": "6a618ed2a5641c93e4b790495123ff5025f4cfbd3540e89296bb606265939dcd"
+  },
+  "arms": {
+    "S": 0.0,
+    "BLEND_01": 0.1,
+    "BLEND_02": 0.2,
+    "BLEND_03": 0.3,
+    "BLEND_04": 0.4,
+    "BLEND_05": 0.5,
+    "BLEND_06": 0.6,
+    "BLEND_07": 0.7,
+    "BLEND_08": 0.8,
+    "BLEND_09": 0.9,
+    "X": 1.0,
+    "M1": null
+  },
+  "n_sources": 4,
+  "n_pairs": 28,
+  "tables": 1920,
+  "source_rows": 3624,
+  "seed": 20261120,
+  "bootstrap_draws": 10000,
+  "controls": {
+    "source_balance": true,
+    "baseline_self_difference": true,
+    "undefined_draws_not_discarded": true
+  },
+  "missing_full_endpoints": [
+    "PQ",
+    "CE",
+    "CU",
+    "PC",
+    "ViSQOL",
+    "vocal supplement",
+    "whole-functional FAD"
+  ],
+  "files": {
+    "overall.json": "8053c067ba8e0e59980d6455070de3671b2cf078482027d61ec5c49c570f77cf",
+    "tables.csv": "153df1bde6c098f5af22d8f1aad8284c7bb6280ddc5089428b7dc809d6a597c4",
+    "source_rows.csv": "159210284de64468c69566913b31f3de46ca89a9ca6a2639074d6ae27cbe3966"
+  },
+  "numerical_aggregation_performed": false,
+  "local_audio_reads": 0,
+  "gate_eligible": false,
+  "pareto_claim": false,
+  "interval_scope": "C3 paired source percentile CI by endpoint/stratum; no simultaneous Pareto band",
+  "scope": "Statistics copied from independently verified C3 output; n4 exploratory"
+}

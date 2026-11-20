@@ -1,10 +1,14 @@
-# C4 v33 — hành động tiếp
+# C4-v33: bước tiếp theo
 
-1. Push BLEND/M1 VERIFIED336 outputs/28pairs/4sources và fast/full requests; gửi C3 immutable commit/SHA. C1-053 canonical lock đã có; C3 tự grant/readback leased scorer bằng guard C3. Chưa có quality scores.
-2. POST p001 source1184762/all7/config2 PREPARED. Sau commit, kiểm STOP/exact-ref/live inventory gồm QUEUED/quota/private mounts trước submit; tối đa hai GPU sessions/account.
-3. Theo dõi DFT0-r2, không submit lặp. Phân biệt COMPLETE session với actual CUDA2T4/200steps/checkpoint/result. Reserve4GPU-h giữ cả failure/unknown. r1 PREPARED/lifecycle PARKED_BEFORE_SUBMISSION, chưa submit.
-4. C2-052 đề xuất full E2 fresh400steps/64sources/server3600s/trainer3420s; xem throughput DFT0 trước ACK. Smoke code c2e18eb14b không đổi; NCT prospective E3.
-5. Hoàn thiện resume checkpoint chính DFT0 có hash/optimizer/RNG/recipe/fixed-probes trước longer run; không dùng checkpoint IAD.
-6. D3 p001 source1492585/all7 cần gắn C3-047 metric pin a5979fffed rồi package. Generator shifts1/seed0; metric shifts0/seed20261118/segment7.8/TF32FalseFalse. Full inference trước crop; đúng hai variants, chưa verdict.
-7. Gửi C1 MERGE_READY immutable kèm diff mới origin/research-v5-panel...HEAD. Giữ mọi failure; không merge lane hoặc mở PR.
-8. Nhận các shard tiếp khi C3 có S/Cv/hash; C/X metadata không chứng minh S/Cv ngoài28pairs. FREEZE trước DEV_GATE. Automation giữ trạng thái hiện hành; một dispatcher collect-only, không chờ Antigravity.
+1. Đọc REQUEST/WAKE/STATE, INBOX_C4 và lease hiện hành. Kiểm STOP, đĩa, remote HEAD và đúng một dispatcher. Toàn bộ job C4 hiện terminal; không có PREPARED chưa park. Mac chỉ giữ source/metadata/bảng.
+2. C3 fast DFT0 28 và IAD 140 tại f966382c65 đã independently intake, cùng 28 cặp/bốn nguồn với baseline. Tiếp nhận source-bootstrap summary sáu arm/paired deltas khi C3 giao; chưa PQ/full. C4 đã chạy lại paired renderer verifier C2-079; request draft e307a4c7 nguyên bytes, submission_authorized=false. C3 phải giao package main+vocal cụ thể trong 7200 giây/T4×2; C2 mới cấp authorization/reservation theo stage4/tổng10 GPU-giờ.
+3. POST đã đủ bốn shard và giao toàn bộ fast/full request qua C4-083/085 ở d5d92a6daa. C1 cần tạo các POST r2 locks c82fe09089713bcb3173, d05008f232428c772e39, 969ef0e7bbae5fc7c56b. C3 tiếp tục guarded viewer/readback rồi chấm; không tạo lại outputs hoặc save.
+4. Tiếp nhận BLEND/M1 full, POST, DFT0 và D3 scores tại pin bất biến. Reference full 84 rows và E0 PQ bổ sung 81 bảng/27 covariance/159 source rows đã intake; E0 cũ 324 bảng giữ riêng. Chưa đủ vocal/FAD/Pareto, không chọn alpha/w hoặc panel cổng từ số này.
+5. D3 đã đủ hai biến thể/hai nguồn vocal; locks C1-061 đã kiểm. Giữ GO khi vocal CI95 lower>0 và mean mix deltaPQ>=-0.05, bootstrap 10000/seed20261120, hạn một tuần. Chỉ áp luật sau C3 giao scores/CI; không thêm biến thể hoặc sửa luật theo số.
+6. E3 giữ nguyên recipe a571502d, fresh2000/147/server14400/trainer14220. Consumer/source và 30 controls đã verified. Sau quyết định lease C1: C3 viewer/readback đúng recipient, fresh paginated inventory/quota và prepare_v33_e3.py --account ... --guard-proof outputs/lanes/c4/provenance/c4-v33-e3-controls-r1_verified.json; commit/push trước admission. Không rút phiên, đổi recipe hoặc dùng vyonle khi lease còn v3.
+7. C4-091 giao MERGE_READY dc762c772a với exact243paths theo base b723a79bc8. Giao intake mới kèm exact diff trước khi kết thúc milestone; C1 là người duy nhất merge. Push sau kết quả và tối đa 60 phút có thay đổi.
+8. Giữ lịch sc203-c4-t-th-c ACTIVE mỗi 15 phút, target 01a1f7e0-59e7-74b2-bd99-afd50a1b6d87; heartbeat đã được ghi nhận đến chat lúc 13:01:44Z. Không tạo lịch trùng. Antigravity vắng, C4 tự làm. FREEZE trước DEV_GATE; CONFIRM một lần; OFFICIAL cần F8; không test60 selection.
+
+Quota đọc lại lúc 13:12:02Z qua bốn process tách biệt: khanhvyk 3.739806h, gianghuongtruong 2.297098h, mnhcutephoomaique 3.266693h, hoangan269 1.641609h; reserved đều 0. Cả bốn vẫn không đủ phiên E3 14400 giây đã khóa. Evidence `outputs/lanes/c4/provenance/e3_quota_refresh_20261120T131202Z.json`; chưa full inventory mới hoặc save. Hai intake khoa học mới đã push/readback tại `4fc6c3b75b3b1c25a0d3dd283fab8252682d4ac0`.
+
+9. DEV_FIT196 C3-070 tại184597a761 đã metadata intake: đúng canonical offset28,28nguồn, đủ BLEND/M1 shards2–8. C4-090 xin C3 consumer receipts file/PCM/S-Cv hashes/tensor trước khi tạo input/package. Sau receipt, tiếp tục bảy shard theo thứ tự đã khóa; nhóm4nguồn E2 giữ riêng. Xem DEVFIT196_INTAKE_v33.md và provenance/devfit196_release_intake_v33.json.

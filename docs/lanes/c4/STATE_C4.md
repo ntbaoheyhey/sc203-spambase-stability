@@ -1,19 +1,19 @@
-UTC: 2026-11-20T11:18:20.899664+00:00
+UTC: 2026-11-20T13:22:56.145793+00:00
 PHASE: v33 P0
-ROLE: baseline D1/probe D3; Antigravity không khả dụng, C4 tự nghiên cứu
-BRANCH: lane/c4-baselines
-HEAD_PUSHED_AT_READ: 11661ca69481b9a512c2068d55b8578f25a905c0
-STOP: không có STOP tác nghiệp; disk 289657528320 bytes
-AUTOMATION: sc203-c4-t-th-c ACTIVE mỗi15phút; current chat01a1f7e0-59e7-74b2-bd99-afd50a1b6d87 readback
-DISPATCHER: collect-only đã dừng vì ConnectionError; mạng hồi phục; khởi động lại sau admission
-CONTROLS: author24/24; training-r2 11/11; stage8-r2 16/16 VERIFIED
-DFT0: r2 VERIFIED actual2T4/200steps/8sources;checkpoint e9bd9a3fce61;reserve4GPU-h giữ
-C2: full E2 400steps/64sources khả thi theo throughput; cần immutable delivery/resume packaging
-BLEND_M1: VERIFIED336 outputs/28pairs/4sources; CPU207.8101s; metric_calls0
-SCORING: fast/full requests pushed11661ca694; C4-053 gửi C3; C3-051 viewer verified
-ACCESS: C1-053 canonical BLEND lock đã tạo; C3 grant scorer bằng guard C3
-POST: p001 PREPARED7pairs/source1184762/config2; chưa submit
-D3: C3-047 metric pin đã gắn delivery; commit rồi package p001; chưa run
-PRECISION: FP32/no autocast/TF32 true,true; S PCM16 reload
-NEXT: push DFT0 proof; C1 MERGE_READY; POST/D3; full E2 intake/resume
+ROLE: baseline D1 và D3; Antigravity vắng, C4 tiếp tục độc lập
+HEAD_AT_READ: dc762c772a184eabf8bd2221e3a47a5333260690
+STOP: không có STOP tác nghiệp; đĩa 287079829504 bytes
+AUTOMATION: cùng ID ACTIVE15phút; app/TOML/thread đúng chat; delivery13:01:44Z verified
+DISPATCHER: PID34507 / caffeinate34508, collect-only; không C4 active/PREPARED chưa park
+DFT0: full E2 VERIFIED400/64; paired1600crop/order; E2a reservation6/10
+E2_FAST: C3 f966382c65 IAD140+DFT028 đã intake; cùng baseline n4/28, chưa source-summary/PQ
+POST: bốn shard VERIFIED28outputs/28cặp/n4; mọi fast/full đã giao tại d5d92a6daa
+BLEND_M1: fast1920bảng/3624source rows; n4; full do C3 chấm, chưa Pareto
+REFERENCE_E0: full84rows; E0 PQ81bảng/27cov/159source rows; vocal/FAD/joint-GO chưa xong
+DEVFIT196: metadata/source/record/order PASS, BLEND shards2–8; C4-090 xin consumer trước use
+D3: VERIFIED28outputs/14cặp/n2; locks đã có, chưa scores/verdict
+E3: recipea571502d/2000bước/147nguồn; controls30/30; chưa C4 GPU package/save
+LEASE: v3; quota13:12Z khanh3.7398/giang2.2971/mnh3.2667/hoangan1.6416h; vyonle vẫn C2
+MERGE: C4-091 MERGE_READY dc762c772a, exact243paths; chưa ACK mới
+NEXT: push E2 scores/DEVFIT196; C3 summary/consumer; C1 lease/POST locks
 END_REASON=ACTIVE_WORK

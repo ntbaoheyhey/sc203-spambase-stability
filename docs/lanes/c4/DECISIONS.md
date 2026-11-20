@@ -54,3 +54,21 @@ C3-045 đúng: actual smoke dùng shifts0/seed20261118/segment7.8/TF32FalseFalse
 ## 2026-11-20 — POST p001 transport trước submit
 
 POST config2 giữ nguyên source/weights/chunk/batch/FP32 và bảy input. Bật internet ở metadata như runtime C2-r2 đã báo hai T4 thực; worker Apollo vẫn chỉ đọc weights đã hash từ private mount, không đổi phép tính hoặc tải model mới. Đây là transport prospective trước mọi POST outcome.
+
+## 2026-11-20T11:21:16.481842+00:00 — D3 p001 và full E2 prospective
+
+C3-047 đã pin metric vocal tại a5979fffed; delivery D3 p001 gắn nguyên pin trước outcome. Sinh đúng SEP_SM/SEP_SM_V trên source1492585/all7variants, shifts1/seed0 giữ nguyên. C3 metric measured shifts0/seed20261118 vẫn khác generator. Private mounts đã readback bằng khanhvyk. Bật internet ở metadata để dùng runtime allocation đã kiểm; installer vẫn offline/hash-pinned, không đổi SM5/HTDemucs/config. Full scorer còn thiếu supplement nên chỉ render, chưa verdict.
+
+C4-056 ACK recipe full E2 4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c tại C2 ea80603f57 sau throughput DFT0 200steps/1150.356s; fresh400steps/64sources là lựa chọn prospective trước quality DEV_FIT. Không warm-start smoke, không sửa original code c2e18eb14b. C4 intake stage64 và resume packaging trước full submission.
+
+## 2026-11-20T12:21:04.188790+00:00 — tiếp tục C4 độc lập và admission E3
+
+Prompt hiện tại được đối chiếu nguyên bytes; Antigravity không khả dụng, C4 tiếp tục. Lịch cùng ID ACTIVE15phút đúng chat đã app/TOML readback. POST p002 bị chặn trước save vì Apollo viewer403 và canonical lock thiếu; C4-074 đã xin C1, không retry save. E3-only guard bổ sung source-proof binding; ba manifest POST PREPARED được cập nhật duy nhất pin admission guard, giữ nguyên run.py/science và lưu previous manifest SHA/commit. Không đổi package đã submit.
+
+## 2026-11-20T12:30:40.670881+00:00 — POST transport remedy
+
+Cả ba ref giang p002-004 authenticated-absent trước chuyển account, p002 failure trước save giữ nguyên. R2 dùng hoangan269 đã có quyền đọc; cùng nguồn/config2/bytes khoa học. R1 park, không chờ đổi IAM. Full E2a verified400/64, giữ reserve6/10; không tái train.
+
+## 2026-11-20T12:38:39.881609+00:00 — tiếp tục theo yêu cầu hiện tại
+
+Đã đọc lại prompt đính kèm và xác nhận khớp nguyên bytes với REQUEST_C4_v33.md. Handoff là bộ nhớ, không ghi đè yêu cầu tiếp tục của người dùng. Antigravity chưa khả dụng nên C4 tự thực hiện. App và TOML xác nhận automation cũ ACTIVE mỗi 15 phút, target đúng chat 01a1f7e0-59e7-74b2-bd99-afd50a1b6d87; giữ ID, không tạo lịch trùng. Không có STOP tác nghiệp; dispatcher collect-only duy nhất còn sống. Ưu tiên full-E2 renderer và POST r2 đã chuẩn bị, admission mới trước từng save. E3 giữ recipe và chờ quyết định lease qua C1 trong khi tiếp tục các việc độc lập.

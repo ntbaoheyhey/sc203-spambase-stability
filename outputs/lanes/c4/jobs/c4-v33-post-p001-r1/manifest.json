@@ -119,10 +119,16 @@
     "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91"
   },
   "script_sha256": "3cba0262e4678b646e18ee2bf15853ce57a54bc793f6c06563f2684f04cffee1",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
-  "status": "PREPARED",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-post-p001-r1/collected/c4-v33-post/result.json",
+      "bytes": 10215,
+      "sha256": "738fe49c196c76b31c8547a1f488f10542cf7f996bf03f9405a2c8f4da119fd5"
+    }
+  ],
+  "start_utc": "2026-11-20T11:18:45.958136+00:00",
+  "end_utc": "2026-11-20T11:21:33.283765+00:00",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -558,5 +564,129 @@
   ],
   "collect_paths": [
     "c4-v33-post/result.json"
-  ]
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "c162cdcd242c93777603cfe1cae9fdb4bc58331e2e19fc3ee9d0e1a9afebc578"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "c309c50e16d44a56acd48909fb851f6d49eceec498815373f12fe5be4c676c88"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T11:17:24.581395+00:00",
+  "submission_commit": "11661ca69481b9a512c2068d55b8578f25a905c0",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:17:18.039929+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T11:18:45.957751+00:00",
+    "used_hours": 27.04235305555556,
+    "reserved_hours": 0.0,
+    "available_hours": 2.9576469444444444
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 10647,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:17:21.312456+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-post-p001-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 35,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+      "id": 146161495,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "id": 146163737,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "hoangan269/sc203-c4-apollo-smoke-r2",
+      "id": 146113260,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f458b8ac7ec28b5de36c2bd530db1e6ea50f552eddc09c67f65686bece5b868d"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:18:45.460491+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 79,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146186831,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T11:21:30.886766+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T11:21:30.887654+00:00",
+    "used_hours": 27.084208055555557,
+    "reserved_hours": 0.0,
+    "available_hours": 2.9157919444444445
+  },
+  "account_quota_used_delta_hours": 0.0418549999999982,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-post-p001-r1",
+    "bytes": 1122,
+    "sha256": "25adb520a1edb48a3264d1cb326929c5c2feace1f8686b25494a9d9c63909f7b",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
 }

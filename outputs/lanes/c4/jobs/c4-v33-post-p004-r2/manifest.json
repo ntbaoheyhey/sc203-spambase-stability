@@ -1,0 +1,720 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-post-p004-r2",
+  "code_commit": "2d47a2087e078e76864f2484f7293d403901848c",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/baselines/v33_contract.py",
+      "sha256": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_precision.py",
+      "sha256": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_transforms.py",
+      "sha256": "2bf47746217ee7b5ca567702ea7515a078d9d0b6bc11f93178f011b40bdc75c7"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/m1_v33_pin.json",
+      "sha256": "25116d4b14f0b51ffba68c926b7a947417dedaddf40170d4c4856ca2844bbde0"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/sc203/m1.py",
+      "sha256": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_post_worker.py",
+      "sha256": "532d9f05930eb872a5a42a34d3447898f5ea69a4308cc15953362827b0832ec4"
+    },
+    {
+      "ref": "scripts/lanes/c4/sonicmaster_cli_worker.py",
+      "sha256": "775aeee4ca9522ca97693ee71a69c7d5519e912fbdc3d4bf4dc791e992ef6e5d"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/apollo_pins.json",
+      "sha256": "b38e3e585709f65547da05543152baaf884a9280ab3ae1a97094e55b14c2001f"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/LICENSE",
+      "sha256": "eb8364a4474d5b6e207f3800c75b04070dde1f4ea9c210c38cd836f7a3f24203"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/README.md",
+      "sha256": "2d84169543dbfccbee5c563f18097635256ede59620c3e1b061a0128676bdc99"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/inference.py",
+      "sha256": "6410cae56d31fe0e802f0995c14ce390b4256bf5207311cf67db4fbac3bab8c7"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py",
+      "sha256": "e34d96c2f0320f34f1297023652b741b7e5e1028fe12a946cbf9faf95f442e89"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/__init__.py",
+      "sha256": "c78eaabe6c0bba559596118d61fbe96289fd8f279f056533a53f9bfc568d157e"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/base_model.py",
+      "sha256": "8fc90f5af762ae1d0d26cc51ec03ef4a2f956483d63d72e0d39b040f90e7c598"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml",
+      "sha256": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/devfit_post_p004.json",
+      "sha256": "d5c260eed187d125fd39e9326d2466f84753cd9ad5c432553155bc81e2137cbf"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/devfit_post_p004_delivery.json",
+      "sha256": "7442526e06c52442c09eb05278fd7bbb8b9adaba460939f31cf6792617b875bd"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/dev_fit_shards_v33.json",
+      "sha256": "87bfecfaf8375737e62350708218fe9a15abcd63879b0ad82c974f6b4f5560e0"
+    },
+    {
+      "ref": "scripts/lanes/c4/plan_v33_shards.py",
+      "sha256": "0a15c0f06b367f86ae8e5be1d1ff3fa084e7c3f738d921def0be696602316d48"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_c3_delivery.py",
+      "sha256": "e73afef9a47a7b36105ddbc420f04596004c906b37a48753e4cc8ae88e887b95"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_baseline.py",
+      "sha256": "4d8c734aed4c01acb3dde473fd967ca805e087193a01a55e242234860690be0a"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "86467ff58613f4d568caf3659d4abc6a89e79a24d486421cdd1a1993f61cc80a"
+    },
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "2229771afb94641d76fa2b150894bd0dbbbd017381767382c285d25b614460b6"
+    },
+    {
+      "ref": "docs/lanes/c4/BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_contract.py": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9",
+    "src/lanes/c4/baselines/v33_precision.py": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa",
+    "src/lanes/c4/baselines/v33_transforms.py": "2bf47746217ee7b5ca567702ea7515a078d9d0b6bc11f93178f011b40bdc75c7",
+    "src/lanes/c4/baselines/m1_v33_pin.json": "25116d4b14f0b51ffba68c926b7a947417dedaddf40170d4c4856ca2844bbde0",
+    "src/lanes/c4/baselines/vendor/sc203/m1.py": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5",
+    "scripts/lanes/c4/v33_post_worker.py": "532d9f05930eb872a5a42a34d3447898f5ea69a4308cc15953362827b0832ec4",
+    "scripts/lanes/c4/sonicmaster_cli_worker.py": "775aeee4ca9522ca97693ee71a69c7d5519e912fbdc3d4bf4dc791e992ef6e5d",
+    "src/lanes/c4/baselines/apollo_pins.json": "b38e3e585709f65547da05543152baaf884a9280ab3ae1a97094e55b14c2001f",
+    "src/lanes/c4/baselines/vendor/apollo/LICENSE": "eb8364a4474d5b6e207f3800c75b04070dde1f4ea9c210c38cd836f7a3f24203",
+    "src/lanes/c4/baselines/vendor/apollo/README.md": "2d84169543dbfccbee5c563f18097635256ede59620c3e1b061a0128676bdc99",
+    "src/lanes/c4/baselines/vendor/apollo/inference.py": "6410cae56d31fe0e802f0995c14ce390b4256bf5207311cf67db4fbac3bab8c7",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py": "e34d96c2f0320f34f1297023652b741b7e5e1028fe12a946cbf9faf95f442e89",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/__init__.py": "c78eaabe6c0bba559596118d61fbe96289fd8f279f056533a53f9bfc568d157e",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/base_model.py": "8fc90f5af762ae1d0d26cc51ec03ef4a2f956483d63d72e0d39b040f90e7c598",
+    "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91"
+  },
+  "script_sha256": "1a6277003d763dfd013369ef76d2d5270a27e469ce411ad2b16b3d0fe5335471",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-post-p004-r2/collected/c4-v33-post/result.json",
+      "bytes": 10214,
+      "sha256": "ad81c6386ab78ab4df59c482aef4eed5667d8414e028479c80f953510f2e4d75"
+    }
+  ],
+  "start_utc": "2026-11-20T12:50:04.818136+00:00",
+  "end_utc": "2026-11-20T12:52:31.010451+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T12:27:33.557382+00:00",
+  "result_path": "c4-v33-post/result.json",
+  "collect_roots": [
+    "c4-v33-post",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "v33-dev-fit",
+    "study": "v33",
+    "split": "DEV_FIT",
+    "official_split": "train",
+    "arm": "POST",
+    "input_manifest_sha256": "26ca03ffad0229c4be0cf13508cea0c6d36bd07325649e6d085b3fdb84ac6541"
+  },
+  "new_test_compute": false,
+  "v33_input_manifest": {
+    "schema": "sc203-c4-fit-input-v1",
+    "study": "v33",
+    "data_owner": "C3",
+    "split": "DEV_FIT",
+    "official_split": "train",
+    "c3_contract_sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81",
+    "cohort_sha256": "0ecb7c724e050f32d61b739dbef2d1fcf7f843b743cb2d2691a9751f536411fd",
+    "c3_commit": "67fdfef62d7f4e5a3962e794bcfedcdb2e0527d7",
+    "harness_commit": "aa1b21ce3106d75e6d771af9cf671dc9d2008ecc",
+    "sm5_commit": "cdf43061f2474e54ec91bd0b4903eb3e5d15a229",
+    "sm5_precision": {
+      "dtype": "float32",
+      "autocast": false,
+      "matmul_allow_tf32": true,
+      "cudnn_allow_tf32": true,
+      "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+      "c3_ack_message": "C3-027/032"
+    },
+    "waveform": {
+      "sample_rate": 44100,
+      "channels": 2,
+      "frames": 1320960,
+      "input_frames": 1323000,
+      "export": "FLOAT",
+      "confirmed_by": "C3"
+    },
+    "rows": [
+      {
+        "pair_id": "1683638_deg1",
+        "source_id": "1683638",
+        "degradations": [
+          "mud"
+        ],
+        "prompt": "Decrease the muddiness!",
+        "seed": 0,
+        "vocal_panel": true,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1683638_deg1/X.flac",
+            "sha256": "9c335e3b232a34b01547ea390e10f02c47c294d25ff1d3af833c12fef20283a2",
+            "pcm_float32_sha256": "5901f9b3f1bcd0a6fa1f34b444ad722dc1f9114789e762b3f0b1a2ece690cec6",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1683638_deg1/S.wav",
+            "sha256": "f006c865a13343e0c96232be11e7c9d542ebb26f1345503e67d696dabbc73dcc",
+            "pcm_float32_sha256": "6a9dbda83271aea517a876f93bc1844f64f32fbcc8c73b4b12cf7265d86790d0",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1683638_deg1/Cv_FLOAT.wav",
+            "sha256": "546a10c7907f4586a3603b1680db836e00e40dcf4122e68bca96da369e14fef2",
+            "pcm_float32_sha256": "2ce4a0f13901089e9ccbda435d9cddf7085a0e1c129425fd13c9cf170fd9802b",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1683638_deg2",
+        "source_id": "1683638",
+        "degradations": [
+          "punch"
+        ],
+        "prompt": "Bring back the snap and attack of transients.",
+        "seed": 0,
+        "vocal_panel": true,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1683638_deg2/X.flac",
+            "sha256": "1a0d99439c5a6e883fc327725891a4c1792bbb2438555ee26c9901b0ec482390",
+            "pcm_float32_sha256": "267167b6405cd8284e0521fa2cafc4fa6d1a9b276f01f49c31d1bcb8dc2af2af",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1683638_deg2/S.wav",
+            "sha256": "f7291322514657233d5f43f311cfe895e1c3e1d571056aaee20e2dd760250325",
+            "pcm_float32_sha256": "99f769b080556f236a84dea8e803f770b4780cb19b8a38059651e699ea51b2c7",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1683638_deg2/Cv_FLOAT.wav",
+            "sha256": "0b888d33ae06d0fd4813c09796fb3146d09b0aa58e682ddeefbd07ea2670d86c",
+            "pcm_float32_sha256": "709375a0c624af9a031608d51c313b4ee1eb734eb02c88e030f55a76105a6f6c",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1683638_deg3",
+        "source_id": "1683638",
+        "degradations": [
+          "clip"
+        ],
+        "prompt": "Make the audio smoother and less distorted.",
+        "seed": 0,
+        "vocal_panel": true,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1683638_deg3/X.flac",
+            "sha256": "c9b2061c01f93f8c57ff73db676e530a867def5c8ba9a23707bab33b02c7968b",
+            "pcm_float32_sha256": "9759886612629a755e3d91f34c81bbdfa866a4ff9ef079d88d3b79194b108588",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1683638_deg3/S.wav",
+            "sha256": "f9777ee2deef590031d7bfaf561cf36dc217cfe7e94c8642af48c9f16985348c",
+            "pcm_float32_sha256": "5c62f5915de7647b18f53cbb54079a6e4c2b7642d536de0c503a6470696d897a",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1683638_deg3/Cv_FLOAT.wav",
+            "sha256": "c200022d82734be1363093da0a6f1b8010f42b9b71b8c156470622d9847b846b",
+            "pcm_float32_sha256": "c640184875f294de94799962eee98ad5e20ce5534132c5c1ecc8c6c0607d6d46",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1683638_deg4",
+        "source_id": "1683638",
+        "degradations": [
+          "volume"
+        ],
+        "prompt": "Can you make this sound louder, please?",
+        "seed": 0,
+        "vocal_panel": true,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1683638_deg4/X.flac",
+            "sha256": "4858a0564617dc0158439c99edc5dddd01743c708705ed0fe29a479761c93628",
+            "pcm_float32_sha256": "55a4152e238cc8e7a8b2822285cabafd7853a18a36e3ca721add6e5c6163bdc2",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1683638_deg4/S.wav",
+            "sha256": "f1765724e4c3480e539b03867053cbfe7d60381bfe39f012eb5392db911c1bc9",
+            "pcm_float32_sha256": "11d7c1b776c587cfd1a391a86b4fba741f96925213ee3d826fc1e3c7cd82b31d",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1683638_deg4/Cv_FLOAT.wav",
+            "sha256": "22148d35ba7cb75ad1e67f8b76eafe18cc2926c33fb2871fe1f208025ed32a09",
+            "pcm_float32_sha256": "494a82443ee574295fa543d9c1b86a430df79f28e73b2b365e1e4408d0c39c78",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1683638_deg5",
+        "source_id": "1683638",
+        "degradations": [
+          "comp",
+          "clip"
+        ],
+        "prompt": "Can you remove the loud hissing in this song? Decompress the audio, please.",
+        "seed": 0,
+        "vocal_panel": true,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1683638_deg5/X.flac",
+            "sha256": "de6cc914808fcf44acd7fed6ad8ed9f503d8cb03014f88225f038cb660ab55bf",
+            "pcm_float32_sha256": "bec46441dc98bdde4346d3fb77cd35aea7ec97049db0ad442b21be3d27e49786",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1683638_deg5/S.wav",
+            "sha256": "86de45deb3929062ebd8b2e976c625833f787cad1ac5d0d2351d66648c17489e",
+            "pcm_float32_sha256": "4013843bbdb6dc834a095605ffd84eb51f8482c83388286f79d5b24057a0dc2e",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1683638_deg5/Cv_FLOAT.wav",
+            "sha256": "2c745f5779a0a5b3a10bcd84abc7e3301c19fdca2be595aff17439573aac6b58",
+            "pcm_float32_sha256": "ca31151ee58eaa5f423639b43b88811d17f1dc83fa6bc30049073204bf43a1cd",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1683638_deg6",
+        "source_id": "1683638",
+        "degradations": [
+          "stereo",
+          "real"
+        ],
+        "prompt": "Add depth and separation between left and right. Remove excess reverb and make it sound cleaner.",
+        "seed": 0,
+        "vocal_panel": true,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1683638_deg6/X.flac",
+            "sha256": "4682110e36c9897b3f8e7dd4d69fb9f17f86f05ccfd106addb12812de44e6b33",
+            "pcm_float32_sha256": "3f64f2ee6fea61bb7c68874ebe97bbadde718e10175b6b94a05fc7c84b7402e1",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1683638_deg6/S.wav",
+            "sha256": "a2e0e19e857b0f09b24a533a3e570c95a9eb4cf090ef1a5b9b924daae60fe1ee",
+            "pcm_float32_sha256": "f9eed1c85b52ccd83c9c2500496e878f6d10ec2a3527babf3eb58e4e6475227e",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1683638_deg6/Cv_FLOAT.wav",
+            "sha256": "9e1ca6e0f4476857442c4d2231d93fa01aabeca61957d61e3af6676a6ea3f0c7",
+            "pcm_float32_sha256": "b84376168a1e607cc0e976dec222364d0b1943f77e135695407b46991982c5d2",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1683638_deg7",
+        "source_id": "1683638",
+        "degradations": [
+          "stereo",
+          "vocal",
+          "volume"
+        ],
+        "prompt": "Bring a sense of space and dimension in the mix. Can you amplify the vocals, please? Enhance the loudness without distorting the signal.",
+        "seed": 0,
+        "vocal_panel": true,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1683638_deg7/X.flac",
+            "sha256": "04b87880136d18f501b7c635332179b1c2e8dca6b98dabf47a285e1179fa8dbc",
+            "pcm_float32_sha256": "3acfb7e5da8c8f2f979c198e922d85c8d8941e31fde7fde797fb7b4f64f3393c",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1683638_deg7/S.wav",
+            "sha256": "4095d7cc5410bb242617403ccfeddf91881daec73fd7666dc0f93f835fca6d8f",
+            "pcm_float32_sha256": "c30567033db59ad8b180110c05d1b59a8bb69851c5c6e10eef16c87337eae67b",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1683638_deg7/Cv_FLOAT.wav",
+            "sha256": "6d0596aa91688c766ec492261b17a6a4445a10c855af804c0efffbbffd238600",
+            "pcm_float32_sha256": "d064607fc62ebc14367c959300b67dbc3e32794d13d1571b5eae8f308cb6c52e",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      }
+    ]
+  },
+  "kernel_source_pins": [
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+      "id": 146161495,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "id": 146163737,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+    }
+  ],
+  "collect_paths": [
+    "c4-v33-post/result.json"
+  ],
+  "source_identity_normalization": {
+    "utc": "2026-11-20T12:32:43.613678+00:00",
+    "previous_observations": [
+      {
+        "kind": "kernel",
+        "recipient": "gianghuongtruong",
+        "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+        "id": 146161495,
+        "private": true,
+        "version": 1,
+        "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+      },
+      {
+        "kind": "kernel",
+        "recipient": "gianghuongtruong",
+        "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+        "id": 146163737,
+        "private": true,
+        "version": 1,
+        "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+      }
+    ],
+    "reason": "Recipient is access context, not immutable source identity; owner/version/private/id/source unchanged"
+  },
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "22fc413e0a637a3241bd0e6ff676d066a99430b51292ee2c04887ab7599c7c22"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "f926cada17cc457136d322fe7e8152475338fab52d804e196512c42ba3ba6dde"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T12:48:38.566816+00:00",
+  "submission_commit": "191abfe5a802d1bc9ed53a8fc9ddbf3a7edffdd0",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T12:48:32.829008+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "hoangan269/sc203-c4-v33-post-p003-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T12:50:04.817200+00:00",
+    "used_hours": 28.31404549888889,
+    "reserved_hours": 0.0,
+    "available_hours": 1.685954501111111
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 6160,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T12:48:35.591540+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-post-p004-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 46,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+      "id": 146161495,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "id": 146163737,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "hoangan269/sc203-c4-apollo-smoke-r2",
+      "id": 146113260,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f458b8ac7ec28b5de36c2bd530db1e6ea50f552eddc09c67f65686bece5b868d"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T12:50:04.394814+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 90,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [
+      {
+        "kernel_ref": "hoangan269/sc203-c4-v33-post-p003-r2",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146200051,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T12:52:28.797085+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T12:52:28.797172+00:00",
+    "used_hours": 28.35839055555556,
+    "reserved_hours": 0.0,
+    "available_hours": 1.6416094444444445
+  },
+  "account_quota_used_delta_hours": 0.04434505666666766,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-post-p004-r2",
+    "bytes": 1121,
+    "sha256": "7c8d4ba2dc4a97c04e82e72246ba25e78a83cc99846ec40547f4fb0bfa67a1a3",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
+}
