@@ -60,11 +60,22 @@
     "scripts/lanes/c4/msr_clap_worker.py": "d0b7449b17fe3cd1cd725480b50ea03952da1d322d9b0e60aded4eabc2e1a6de"
   },
   "script_sha256": "9d6bdc23ad641ff3a3c2891ef05d2d8c11c8675d48f7a1e760a5e1a4151f1bf5",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-msr-clap-r1/collected/c4-msr-clap/embeddings.json",
+      "bytes": 93474,
+      "sha256": "3ff4758b5534d3f7b2d07e741441fb44947063365e3112b7ed1239f0c4ab5cc1"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-msr-clap-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
   "start_utc": "2026-11-20T03:08:12.019339+00:00",
-  "end_utc": null,
-  "status": "SUBMITTED",
-  "failure_cause": null,
+  "end_utc": "2026-11-20T03:11:36.842566+00:00",
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 43200,
   "attempt": 1,
   "created_utc": "2026-11-20T02:51:44.483693+00:00",
@@ -171,5 +182,13 @@
   },
   "version": 1,
   "kernel_id": 146112130,
-  "private_verified": true
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:11:34.820221+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-msr-clap-r1",
+    "bytes": 4476,
+    "sha256": "9d3be063a9f8c56254e1d2b7189300f0bc5cf92a354d147ab93c908cefb49b4d",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

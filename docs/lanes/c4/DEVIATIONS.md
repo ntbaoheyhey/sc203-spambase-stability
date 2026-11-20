@@ -17,3 +17,6 @@ Candidate2 uses the exact pinned README example6s/overlap1s/context1s/batch2, pr
 
 ## DVT004 — incidental K0 identity metadata
 While inspecting C1 k0-stage-aajayagh-r1/result.json for runtime model hashes, its four historical official-test item identity/prompt/hash records were also printed. No score, test60 result, audio or model output was opened or used. Retain only the runtime asset pins for C4; existing fixed TRAIN fixtures/cohort and budgets remain unchanged. Future runtime intake selects assets metadata without displaying item records.
+
+## DVT005 — CLAP receipt serialization, 2026-11-20
+Private c4-msr-clap-r1 reached receipt serialization after writing embeddings.json, then failed because the finite-cohort control held a NumPy boolean. No PASS/result receipt exists. Keep embeddings, logs and manifest. R2 converts this single control to builtin bool and verifies all control types before serialization; model/revision, crop seeds, original-function parity, support, FAD computation and tolerances are unchanged. No quality-based change or published-challenge claim.

@@ -66,7 +66,7 @@ def main(spec):
                 observations['max_official_embedding_absolute_error']=error
     self_fad=cohort_fad(reference,reference);between=cohort_fad(reference,candidate)
     tests['self_fad_noise_floor']=self_fad['status']=='VALID' and abs(self_fad['value'])<=1e-4
-    tests['paired_cohort_finite']=between['status']=='VALID' and np.isfinite(between['value'])
+    tests['paired_cohort_finite']=between['status']=='VALID' and bool(np.isfinite(between['value']))
     tests['single_stereo_clip_excluded']=cohort_fad(reference[:2],reference[:2])['status']=='INSUFFICIENT_COHORT'
     for name,ref,pred in [('missing_channel',reference,candidate[:-1]),
                           ('duplicate_channel',reference+[reference[0]],candidate+[candidate[0]])]:
@@ -74,6 +74,7 @@ def main(spec):
         except ValueError:tests[name+'_rejected']=True
         else:tests[name+'_rejected']=False
     passed=all(tests.values())
+    assert all(type(value) is bool for value in tests.values()), 'Controls must serialize as JSON booleans'
     (out/'embeddings.json').write_text(json.dumps(dict(reference=reference,candidate=candidate))+'\n')
     receipt=dict(status='COMPLETE_C4_MSR_CLAP' if passed else 'FAIL_C4_MSR_CLAP',all_pass=passed,
         tests=tests,observations=observations,self_fad=self_fad,train_diagnostic_fad=between,
