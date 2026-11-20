@@ -102,8 +102,10 @@ alone would not establish that distinction under predicted latents.
 \section{Input-Aware Decoding}
 \subsection{Frozen System and Information Paths}
 Write $E$ and $D$ for the original codec encoder and decoder, and $R$
-for the latent restorer. The clean-codec reconstruction is
-$C_v=D(E(C))$; the practical latent is $\hat z=R(X,p)$ for prompt $p$.
+for the latent restorer. Define $X_v=D(E(X))$ and the clean oracle
+$C_{\mathrm{orc}}=D(E(C))$. The transport name \texttt{Cv\_FLOAT}
+denotes $X_v$, not the clean oracle. The practical latent is
+$\hat z=R(X,p)$ for prompt $p$.
 The method output is
 \begin{equation}
 Y_w=D_\theta(\hat z;E_{\mathrm{feat}}(X),w),\qquad w\in[0,1].
@@ -136,7 +138,7 @@ $E(C)$ for $\hat z$; it is labeled separately from practical restoration.}
 \end{figure}
 
 \subsection{Residual Adapter}
-At decoder level $\ell$, the draft intervention is
+At decoder level $\ell$, the implemented intervention is
 \begin{equation}
 h'_\ell=h_\ell+wA_{\theta,\ell}(e_\ell(X),h_\ell).
 \end{equation}
@@ -144,40 +146,43 @@ Each adapter projects the input and decoder features to width 32,
 concatenates them, applies a three-tap convolution and SiLU, then
 projects back to the decoder width. The final projection is initialized
 to zero. Five adapters follow the five upsampling blocks, at waveform
-strides 256, 32, 8, 2, and 1. The anticipated adapter count is 229,856
-parameters; the delivered checkpoint must report the runtime count.
+strides 256, 32, 8, 2, and 1. The mechanics runtime counted 229,856
+trainable parameters; a trained checkpoint must retain this binding.
 The frozen Oobleck latent has 64 channels and a hop of 2,048 samples.
 
-The $w=0$ implementation bypasses the input path and invokes the original
-decoder. Identity must be checked on the same latent and numerical
-path. The released baseline $S$ includes the author's PCM16 export
-and reload; a FLOAT-rendered $Y_0$ is not automatically byte-identical
-to that file. Raw-decoder identity and export effects are reported
-separately. No interpolation of input features may conceal a temporal
-support mismatch.
+At $w=0$, the implementation bypasses $X$ and calls the original
+decoder. Identity checks use the same latent and numerical path.
+The released $S$ includes PCM16 export/reload, whereas $Y_0$ is FLOAT;
+raw-decoder identity does not imply exported-byte identity.
+Feature interpolation must not conceal a support mismatch.
 
 \subsection{Oracle and Practical Training}
-E2 uses the clean latent $E(C)$ to test the potential of decoder-side
-information. E3 uses the frozen restorer's predicted $\hat z$. Training
-examples for both come only from \splitname{Pool\_Train}; development
-choices use \splitname{Dev\_Fit}. Oracle and practical results are
-never pooled, since their latent distributions and boundary contexts
-differ.
+E2 encodes clean training windows; E3 uses saved predicted latents
+from author SM5 PR5 (Euler 10 steps, guidance 1, seed 0).
+Both train only on \splitname{Pool\_Train}; choices use
+\splitname{Dev\_Fit}. Oracle window context differs from E3 context,
+so the two results are never pooled.
+
+For a 30-second stereo clip, the native latent shape is
+$2\!\times\!64\!\times\!645$, with sample starts 0 and 880,640,
+and valid lengths 1,320,960 and 442,360. Sampling is uniform over
+sources, then variants, then eligible chunk/window pairs. Overlap
+retains the original chunk index; it is not flattened or padded.
 
 The initial crop is 96 latent frames (196,608 waveform samples), with
 a 16-frame halo at either side and a loss on the central 131,072
-samples. Crop origins align to the latent hop. The draft loss is
+samples. Crop origins align to the latent hop. The implemented loss is
 waveform L1 plus averaged multiresolution STFT spectral-convergence
 and log-magnitude L1 terms, using FFT sizes 512, 1,024, and 2,048.
-No reference-fitted gain or shift is used. Loss and crop definitions
-are shared with the no-input comparison.
+Hann windows use hop FFT/4 and no centering. No reference-fitted
+gain or shift is used; both methods share the loss and crop.
 
 The initial optimizer is AdamW at $10^{-4}$, zero weight decay,
 batch size one with four-step accumulation, and seed 20333.
-Both methods must use the same step budget, data order, crop, loss,
-and precision. The 200-step, eight-source smoke test is a mechanics
-check, not a final training budget or quality result. The full
-recipe is frozen before its scientific run.
+Step budget, data order, crop, loss, and precision are shared.
+The 200-step/eight-source smoke is not a final quality experiment.
+Full budgets remain unfrozen; checkpoint/probe/RNG state is saved
+for resume. Synthetic and transport checks do not establish efficacy.
 
 \subsection{No-Input Baseline and Later Extensions}
 DFT0 uses the same code path with input access disabled, training the
@@ -323,17 +328,18 @@ for all 19 degradations are required to detect corruption copied
 from $X$. Raw alignment is primary; any aligned analysis is a
 separately specified sensitivity check.
 
-The transferred evaluator is partial: scalar fixtures,
-saved-vector FAD, and MMSNR/SI-SNR controls are available.
-Independent PQ/ViSQOL, embedding bootstrap, vocal validation,
-and complete degradation coverage are not yet certified.
+The C3 evaluator remains partial: scalar fixtures, saved-vector
+FAD, MMSNR/SI-SNR and 19-type implementation controls are available.
+Reference checks cover 28 items from four sources and eight fast
+full/prefix comparisons. Independent PQ/ViSQOL, embedding bootstrap,
+vocal validity, and full metric certification remain open.
 Technical fixture tests are not scientific restoration results.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
 \subsection{Baselines and Operating Points}
-The baseline set contains the degraded input $X$, codec reconstruction
-$C_v$, frozen restoration $S$, the SM5 implementation comparator,
+The baseline set contains degraded input $X$, input-codec reconstruction
+$X_v$, frozen restoration $S$, the SM5 implementation comparator,
 DSP projection M1, a post-filter, DFT0, and an applicable strong
 restoration baseline. Their implementation, development budget,
 and failure cases must be specified before gate evaluation.
@@ -357,7 +363,7 @@ frozen before a gate. The entire measured curve is retained.
 Arm & $n$ & $\Delta$Mel & $\Delta$MMSNR & $\Delta$PQ\\
 \midrule
 $X$ & \pending & \pending & \pending & \pending\\
-$C_v$ & \pending & \pending & \pending & \pending\\
+$X_v$ & \pending & \pending & \pending & \pending\\
 $S$ & \pending & \pending & \pending & \pending\\
 SM5 & \pending & \pending & \pending & \pending\\
 Blend & \pending & \pending & \pending & \pending\\
@@ -431,6 +437,10 @@ matched-quality blend, and quality/type-specific safeguards.
 These values are \textbf{not locked}: E0 power, type margins,
 nonlinear inference, and event panels are still required.
 Four superiority claims use Holm adjustment.
+Detecting a positive effect is distinct from passing the whole rule:
+at a true mean equal to a mean threshold, that condition alone passes
+about half the time under symmetric sampling. E0 must assess joint
+GO sensitivity above the thresholds as well as detection power.
 
 At most four gate events are permitted project-wide, with at most
 two method-design rounds for G1. An allocation of 0.0125 per event

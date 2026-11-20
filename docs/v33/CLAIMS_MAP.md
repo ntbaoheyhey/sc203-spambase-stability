@@ -5,8 +5,8 @@ Mọi hàng D1 dưới đây là giả thuyết hoặc công việc chuẩn bị
 | ID / claim hoặc điều kiện | Thí nghiệm / dữ liệu | Ô bảng/hình | Lane chịu trách nhiệm | Trạng thái |
 |---|---|---|---|---|
 | C0: codec làm mất fidelity trong phép phân rã cụ thể | Phase R, codec comparison đã chốt; audit chunk/định vị chỉ tóm tắt | T1, phần Analysis | C1 | Có bằng chứng lịch sử; không là trần toán học |
-| E0: độ nhiễu/scale/power đủ để đặt cổng | DEV_FIT; deterministic repeat, source bootstrap, chất lượng theo loại lỗi | T0 protocol, phụ liệu E0 | C3 | Đã yêu cầu E0; chưa có số |
-| D0: tập và evaluator độc lập theo nguồn | Split/hash/exclusions, latent C/X/zhat, harness parity | T0, F1 | C3; C1 ACK | Split C1 ACK 6ad25f1c; C4 harness merge 212b6b0a, C3 tiếp quản |
+| E0: độ nhiễu/scale/power đủ để đặt cổng | DEV_FIT; deterministic repeat, source bootstrap, chất lượng theo loại lỗi | T0 protocol, phụ liệu E0 | C3 | E0_INTAKE đã viết; chưa có đủ paired endpoints/power |
+| D0: tập và evaluator độc lập theo nguồn | Split/hash/exclusions, latent C/X/zhat, harness parity | T0, F1 | C3; C1 ACK | C3 partial API/reference merge 0c6518c428; 28-item consumer/8 prefix checks; full certification mở |
 | H0: no-X chỉ cải thiện một phần | DFT0 đúng code --no-x, công bố trainable weights và cùng ngân sách | T2 DFT0 | C4; C2 cung cấp code | Chưa có số |
 | C1a: input hữu ích với latent oracle | E2: decoder nhận latent C, oracle có/không X | T2 Oracle, T3 Oracle-vs-real | C2 tạo; C3 chấm | Chưa có số; không thay E3 |
 | C1b: input hữu ích với latent dự đoán | E3 IAD trên zhat của SonicMaster đóng băng | T2 IAD; F2 đường w | C2 tạo; C3 chấm | Chưa có số |
@@ -16,7 +16,7 @@ Mọi hàng D1 dưới đây là giả thuyết hoặc công việc chuẩn bị
 | B2: so baseline mạnh với ngân sách công bằng | Baseline phục hồi mạnh C4 chọn từ DEV_FIT, ghi thất bại | T2 Strong baseline; T4 | C4; C3 chấm | C4 đề xuất theo G0 và feasibility |
 | H-C1: prompt gate có ích | IAD đầy đủ trừ prompt; cùng training budget | T3 ablation prompt | C2; C3 chấm | Chưa có số |
 | H-C2: vocal features có ích | IAD đầy đủ trừ vocal; lỗi vocal và mixture | T3 ablation vocal | C2; C3 chấm | Chưa có số; separator không là ground truth |
-| A0: w=0 giữ baseline; không sao chép lỗi | Off-path identity, w sweep, wrong-prompt/input ablation trong thiết kế C2 | F1; T3 controls | C2; C3 kiểm | Mechanics C2 pin 6c632823c0 đã merge: zero-init/w=0 max error 0 trên synthetic VAE; chưa chứng minh không sao chép lỗi, chưa quality/ablation |
+| A0: w=0 giữ baseline; không sao chép lỗi | Off-path identity, w sweep, wrong-prompt/input ablation trong thiết kế C2 | F1; T3 controls | C2; C3 kiểm | NCT merge5df807c109: synthetic render/consumer12 controls và8 TRAIN nguồn; chưa real-data render quality hoặc không sao chép lỗi |
 | G0: khác biệt với nghiên cứu gần nhất | >=30 thẻ 2024–2026, >=5 full text + StableSR nền | Related Work; G0_NOVELTY | C1 tự làm A1 | 32 cards, DIFFERENTIATE; FlashSR/BaME/DisCoder/AudioGAR đã đưa vào khung paper |
 | G1: GO/ITERATE/KILL có hành động | C2/C4 FREEZE → C3 DEV_GATE → luật C1 | T2 gate; GATE_LOG | C1 + C3 | DRAFT, chưa mở gate |
 | D3: tách–phục hồi đáng chi phí | Probe một tuần, mixture/identity controls, kill gate | T3 D3; T4 | C4; C3 chấm | Probe riêng, không mở lại N |

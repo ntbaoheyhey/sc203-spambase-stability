@@ -7,3 +7,5 @@ Ghi GPU model, PyTorch/CUDA/cuDNN và hai boolean vào từng manifest. Không s
 Endpoint **S là output author PCM16 được reload**. Blend/M1/POST/D3 lấy chính S đó làm input và xuất FLOAT theo contract; không thay S_FLOAT vào alpha=0 của blend rồi gọi đồng nhất với S. `S_FLOAT` chỉ dùng internal zero-adapter diagnostics, có tên riêng. X/C giữ FLAC gốc. Cv FLOAT và mọi arm dùng cùng support đã pin, không chọn export theo score. Scoring mặc định `[0,1320960)`; full waveform vẫn giữ 1.323.000 frame. Báo representational/export difference và kiểm zero/identity theo đúng domain.
 
 Latent8 là smoke runtime/transport trên POOL_TRAIN; bulk scientific release phải giữ recipe trên. Quyền split ACK không mở DEV_GATE, CONFIRM, POWER_RESERVE hoặc OFFICIAL.
+
+Tên arm phải chỉ rõ input của codec: C3 `Cv_FLOAT` là `D(E(X))`, trong paper ký hiệu `X_v`. Reconstruction từ clean là `C_ORACLE_ROUNDTRIP = D(E(C))`, ký hiệu `C_orc`, chỉ là oracle diagnostic; không đặt vào nhóm baseline thực tế dưới cùng tên Cv. Chốt ký hiệu từ API C3 v1.1 và Method C2 trước khi có quality outcome.

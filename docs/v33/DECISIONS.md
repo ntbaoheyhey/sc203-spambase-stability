@@ -17,3 +17,9 @@ Khung paper đã build/render PASS 6+1 trang với kết quả trống; giữ pr
 Session 82469 hoàn tất exit 0; C2 merge 64e59f6f8a và 98 file hashes khớp, remote readback đúng; paper đã push trước đó ở 24eef58bf0. PR4 title/body v33 khớp local, vẫn draft và base cũ. Đã đếm C1-049/C1-050, không append lại. C3-044 được cấp canonical lock bằng C1-051; không đổi IAM/admission từ C1.
 
 ACK phân biệt power của C3-040 được ghi vào G1_RULE/STATS_PLAN trước outcome: tăng n cho detect superiority không bảo đảm 80% joint GO ở true effect đúng ngưỡng mean. E0 phải báo joint sensitivity trên ngưỡng và assumptions NI/covariance, không hạ threshold sau gate. C2 smoke-r2 còn RUNNING theo C2-046; charge/reservation E2b 8/10 GPU-h giữ nguyên, chưa có số quality. Các HEAD INFO mới chỉ dùng review, không thay immutable MERGE_READY.
+
+## 2026-11-20T11:16Z — Resume mới, sửa đúng chat và giữ checkpoint
+
+Người dùng gửi lại prompt có cùng SHA256 e7dcfccc7fa5fbc5f65871733b6da855cee681fc168606ec6d818fd2584f6f0e, nhắc Antigravity không khả dụng và yêu cầu sửa lịch15phút vào chính chat này. Kiểm cấu hình thật thấy automation ID cũ PAUSED và trỏ chat paper01a1e9cb; đã dùng app tool đổi ACTIVE/15phút sang chat c1 01a1f7de-bd9a-7c13-81a4-b36331b96f47, giữ ID/name, thêm worktree/A1 fallback vào prompt. Readback MATCH, chỉ một C1 automation active; chưa coi là đã quan sát scheduler firing. Receipt automation_c1_chat_retarget.json.
+
+Trước resume đã push C3-046 thành0c6518c428 và C2-050 thành5df807c109; các sửa Method/E0/PR còn local qua khoảng ngắt tới lần đọc11:16, nên checkpoint ngay, không suy đoán máy ngủ. Paper7 trang đã xem đủ và giữ template hash. C2-051 báo smoke200/8 COMPLETE là evidence ngoài pin merge, chưa quality. C3-049 queued7144d9c52c cần review; không tự lấy remote HEAD02f75ef96b thay pin.
