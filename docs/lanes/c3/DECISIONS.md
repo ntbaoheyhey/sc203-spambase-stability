@@ -13,3 +13,6 @@ Only protocol inbox messages are authorized, append-only with fcntl.flock. Autom
 
 ## Fetch tracking correction
 The repository only configures remote.origin.fetch for main. A plain fetch of research-v5-panel updated FETCH_HEAD but left origin/research-v5-panel stale. Used explicit non-force remote-tracking refspec then merged on C3. No C1 working branch changed.
+
+## 2026-11-20: resume and V3 selection
+Current STOP files absent;58.1GB free. C1-004 ACK received for shared canonical IAM locks; new resource locks must be requested from C1. Exact API reconciliation confirms H2-G active; V3 selection is terminal/collected. Corrected process receipt: Python70739, caffeinate70741. Commit and push selected IDs before selected per-source score inspection.
