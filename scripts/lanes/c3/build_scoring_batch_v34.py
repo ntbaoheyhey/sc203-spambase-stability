@@ -18,6 +18,7 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
     kernels = {ASSETS}
     datasets = {WHEELS}
     candidates = {}
+    pcm_aliases = {}
     repair_refs = set(repair_refs)
     if repair_refs and mode != 'blend':
         raise ValueError('Targeted mount recovery is supported for the blend grid')
@@ -67,6 +68,12 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
                     if mode == 'blend' and arm in ('S','X'):
                         continue
                     add(key,arm,pins[arm],pins['C'],pins['X'])
+                    matched = item.get('paired_correct_x', {}).get(arm)
+                    candidate_pcm = pins[arm].get('pcm_float32_sha256')
+                    if matched and candidate_pcm and candidate_pcm == matched.get('pcm_float32_sha256'):
+                        original = r['requested_comparisons']['reference']['per_strength'][arm]
+                        assert original.startswith('IAD_SONIC_w') and original != arm
+                        pcm_aliases[key,arm] = original
     if repair_refs != identified_refs:
         raise ValueError('Unknown component source in recovery request')
     if set(candidates) != set(membership):
@@ -97,7 +104,7 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
         assert sum('C3_REPEAT_S' in r['arms'] for r in candidates.values()) == 32
     for key, item in candidates.items():
         for arm, pin in item['arms'].items():
-            if repair_refs and key not in repair_rows:
+            if (repair_refs and key not in repair_rows) or (key,arm) in pcm_aliases:
                 pin['components'] = []
                 continue
             if arm == 'C3_REPEAT_S':
@@ -113,6 +120,8 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
     files+=['src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py']
     spec=dict(account=account, split_lock=lock, membership=membership, rows=candidates,
               asset_ref=ASSETS, components=components, repair_refs=sorted(repair_refs), files={p:Path(p).read_text() for p in files})
+    if pcm_aliases:
+        spec['pcm_aliases'] = sorted([key, arm, original] for (key, arm), original in pcm_aliases.items())
     spec['plan_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
     spec['worker_seconds'] = max(60, seconds - 300)
     if resume:

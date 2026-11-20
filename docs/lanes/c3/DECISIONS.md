@@ -179,3 +179,9 @@ Khi có score, C3 lấy hiệu ghép cặp E3 so S, M1 và DFT0 khi đủ, đồ
 ## 2026-11-20T19:05:28.102104+00:00 · Khôi phục khởi tạo E3
 
 Trong e3-pq-fast32-r1, hàm ghi tiến độ cục bộ đã trùng tên với hàm nạp checkpoint của model. Job dừng trước hàng điểm đầu tiên. C3 đã tách hai hàm. Kiểm thử chạy xuyên suốt bằng tín hiệu tổng hợp thực hiện đủ bốn thành phần, nạp đúng weights PQ/CLAP và chỉ khởi tạo scorer nhanh một lần. R2 giữ nguyên input và metric. e3-visqol-clap32-r1 đã được nhận v1, cần thu ViSQOL đã sinh và chỉ bù thành phần thiếu khi biết checkpoint cuối.
+
+## Đối chứng IAD-shuffle trên DEV_FIT32, 20/11/2026
+
+C2-105 giao 224 cặp ở năm mức w, cùng checkpoint với E3 đúng X. Mỗi nguồn đích giữ cùng nguồn cho theo hoán vị seed 20333. C3 so shuffle trừ E3 đúng X ở từng w, rồi tính trung bình trong nguồn trên các biến thể chung. Báo riêng toàn bộ 32 nguồn, hợp FOCUS, panel vocal, từng loại lỗi và bốn loại đơn đã khóa. Các điểm tuyệt đối và hiệu so X, Cv_FLOAT, S, M1, DFT0 dùng cùng nguyên tắc ghép. Ở w=0, 224 cặp có cùng digest PCM float32 giải mã. Bộ tổng hợp chỉ dùng lại điểm và embedding khi arm đúng X đã có thành phần tương ứng.
+
+Phép đo nguồn cho chạy trên cả hai kênh của 1.320.960 khung đầu. Tử số là tích vô hướng của thay đổi output với X nguồn cho trừ X đích. Mẫu số là tổng bình phương của chính hiệu X này. C3 giữ dấu hệ số và ghi thiếu nếu mẫu số bằng 0. Hai cột MSE tuyệt đối cho biết khoảng cách từ từng output tới X nguồn cho. Hai hiệu MSE shuffle trừ đúng X lần lượt dùng X nguồn cho và C đích. Hiệu âm nghĩa là gần reference tương ứng hơn. Mỗi kết quả có số nguồn đủ biến thể và CI95 bootstrap theo nguồn qua 10.000 draw, seed 20261120. Suy luận có điều kiện trên cách ghép nguồn đã dùng. DEV_FIT gồm nguồn SonicMaster đã thấy khi huấn luyện.

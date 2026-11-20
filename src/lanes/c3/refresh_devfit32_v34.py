@@ -5,6 +5,17 @@ import sys
 from pathlib import Path
 
 
+def apply_pcm_aliases(aliases, scores, embeddings):
+    for (key, arm), original in aliases.items():
+        source = scores.get((key, original), {})
+        if source:
+            destination = scores.setdefault((key, arm), {})
+            for metric, value in source.items():
+                destination.setdefault(metric, value)
+        if (key, original) in embeddings:
+            embeddings.setdefault((key, arm), embeddings[key, original])
+
+
 def main(spec,out):
     source_root=Path.cwd()/'c3_analysis'
     source_root.mkdir(exist_ok=True);sys.path.insert(0,str(source_root))
@@ -17,7 +28,7 @@ def main(spec,out):
     from fad_cutoff_diagnostic import point
     from matched_power_v34 import main as power
     from type_margin_v34 import main as margins
-    repeat_values = {}
+    repeat_values, aliases = {}, {}
     members=spec['rows'];scores={(k,a):v for k,a,v in spec['data']};embeddings={}
     for ref in spec['batches']:
         slug=ref.split('/')[1]
@@ -29,6 +40,10 @@ def main(spec,out):
         seen=set()
         if status:
             assert status['split_lock']==spec['lock'] and status['status'] in ('COMPLETE','PARTIAL')
+            for key,arm,original in status.get('pcm_aliases', []):
+                assert key in members and arm != original and original.startswith('IAD_SONIC_w')
+                if aliases.setdefault((key,arm),original) != original:
+                    raise ValueError('Conflicting identical-PCM reference for '+key+' '+arm)
         plan_id=status.get('plan_id')
         with matches[0].open() as f:
             for line in f:
@@ -51,7 +66,16 @@ def main(spec,out):
             assert len(seen)==status['complete']==status['requested']
         else:
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
+    apply_pcm_aliases(aliases, scores, embeddings)
     spec['data']=[[k,a,v] for (k,a),v in scores.items()]
+    if spec.get('run_e3'):
+        families = {'IAD_SONIC'}
+        for _, arm in scores.keys() | aliases.keys():
+            family, marker, strength = arm.rpartition('_w')
+            if arm.startswith('IAD') and not arm.startswith('IAD_ORACLE') and marker and strength.isdigit():
+                families.add(family)
+        grid = [f'{family}_w{w:04d}' for family in sorted(families) for w in (0,250,500,750,1000)]
+        spec['expected'] = list(dict.fromkeys([*spec['expected'], *grid]))
     tables(spec,out)
     e0(spec,out)
     power(spec,out)

@@ -4,26 +4,43 @@ from collections import Counter
 import numpy as np
 
 from devfit32_tables_v34 import draws
-from e0_focus_v34 import paired_matrix, population, write
+from e0_focus_v34 import TYPES, paired_matrix, population, write
 from matched_power_v34 import GRID, METRICS, matched_fidelity
+
+
+def correct_input_arm(arm):
+    family, separator, strength = arm.rpartition('_w')
+    if separator and strength.isdigit() and family != 'IAD_SONIC':
+        return 'IAD_SONIC_w' + strength
+    return None
 
 
 def summarize(spec, out):
     members = spec['rows']
     scores = {(key, arm): values for key, arm, values in spec['data']}
-    arms = sorted({arm for _,arm in scores if arm.startswith('IAD') and not arm.startswith('IAD_ORACLE')})
+    declared = set(spec.get('expected', ())) | {arm for _,arm in scores}
+    arms = sorted(arm for arm in declared if arm.startswith('IAD') and not arm.startswith('IAD_ORACLE'))
     singles, vocal, focus = population(members)
-    scopes = [('DEV_FIT32', set(members)), ('FOCUS_union', focus), ('vocal_panel', vocal)]
+    scopes = [('DEV_FIT32', '', set(members)), ('FOCUS_union', '', focus), ('vocal_panel', '', vocal)]
+    focus_locked = spec.get('focus_pin') == '0096927e2665a03bf21786d93b3a0c1c21c72ce6'
+    if focus_locked:
+        labels = sorted({label for row in members.values() for label in row['types']})
+        scopes.extend(('type', label, {k for k,r in members.items() if label in r['types']}) for label in labels)
+        scopes.extend(('locked_single', label, {k for k in singles if members[k]['types']==[label]}) for label in TYPES)
     rows = []
-    for scope, ids in scopes:
+    for scope, label, ids in scopes:
         count_by_source = Counter(members[key]['source_id'] for key in ids)
         for arm in arms:
             def coverage(sources):
                 coverage_status = 'FULL' if len(sources)==len(count_by_source) else ('PARTIAL' if sources else 'MISSING')
-                return dict(scope=scope, arm=arm, coverage=coverage_status, n_sources=len(sources), target_sources=len(count_by_source),
+                return dict(scope=scope, label=label, arm=arm, coverage=coverage_status, n_sources=len(sources), target_sources=len(count_by_source),
                             n_pairs=sum(count_by_source[s] for s in sources), target_pairs=len(ids))
 
-            for reference in ('S', 'M1', 'DFT0_SONIC'):
+            references = ['S', 'X', 'Cv_FLOAT', 'M1', 'DFT0_SONIC']
+            correct = correct_input_arm(arm)
+            if correct:
+                references.append(correct)
+            for reference in references:
                 for metric in ('mel_ssim','mmsnr','lsd','kl','pq','visqol'):
                     data, sources = paired_matrix(members,scores,ids,[arm,reference],[metric],return_sources=True)
                     diff = data[:,0,0] - data[:,1,0]
@@ -31,7 +48,7 @@ def summarize(spec, out):
                     point = float(diff.mean()) if n else None
                     ci = np.quantile(diff[draws(n)].mean(axis=1), [.025,.975]) if n>1 else (None,None)
                     rows.append(dict(coverage(sources), reference=reference, metric=metric, mean_delta=point,
-                                     lo=ci[0], hi=ci[1], draws=10000 if n>1 else 0,
+                                     lo=ci[0], hi=ci[1], draws=10000 if n>1 else 0, seed=20261120,
                                      status='FULL' if n==len(count_by_source) else ('PARTIAL' if n else 'MISSING')))
 
             data, sources = paired_matrix(members,scores,ids,[arm]+GRID,METRICS,return_sources=True)
@@ -60,7 +77,7 @@ def summarize(spec, out):
                                  status='SUPPORTED' if supported else ('OUTSIDE_SUPPORT' if n else 'MISSING')))
     write(out/'e3_paired.csv',rows or [dict(status='NO_PRACTICAL_ARM_SCORES_YET')])
 
-    if spec.get('focus_pin') != '0096927e2665a03bf21786d93b3a0c1c21c72ce6':
+    if not focus_locked:
         return
     attributes = sorted({m for v in scores.values() for m in v if m.startswith('attr.')})
     by_type = []
@@ -70,11 +87,16 @@ def summarize(spec, out):
                            ('locked_single', {k for k in singles if members[k]['types']==[label]})]:
             target = len({members[k]['source_id'] for k in ids})
             for arm in arms:
-                data, sources = paired_matrix(members,scores,ids,[arm,'S'],[metric],return_sources=True)
-                n = len(sources)
-                values = data[:,0,0]-data[:,1,0]
-                ci = np.quantile(values[draws(n)].mean(axis=1),[.025,.975]) if n>1 else (None,None)
-                by_type.append(dict(scope=scope,label=label,arm=arm,reference='S',metric=metric,n_sources=n,
-                                    target_sources=target,delta_error=float(values.mean()) if n else None,
-                                    lo=ci[0],hi=ci[1],draws=10000 if n>1 else 0,seed=20261120))
+                references = ['S']
+                correct = correct_input_arm(arm)
+                if correct:
+                    references.append(correct)
+                for reference in references:
+                    data, sources = paired_matrix(members,scores,ids,[arm,reference],[metric],return_sources=True)
+                    n = len(sources)
+                    values = data[:,0,0]-data[:,1,0]
+                    ci = np.quantile(values[draws(n)].mean(axis=1),[.025,.975]) if n>1 else (None,None)
+                    by_type.append(dict(scope=scope,label=label,arm=arm,reference=reference,metric=metric,n_sources=n,
+                                        target_sources=target,delta_error=float(values.mean()) if n else None,
+                                        lo=ci[0],hi=ci[1],draws=10000 if n>1 else 0,seed=20261120))
     write(out/'e3_type_errors.csv',by_type or [dict(status='NO_PRACTICAL_ARM_SCORES_YET')])

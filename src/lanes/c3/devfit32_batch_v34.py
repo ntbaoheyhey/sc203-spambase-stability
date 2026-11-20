@@ -15,6 +15,33 @@ def load_quality_model(component, pins):
     return factory(resolve_weights(pin))
 
 
+def waveform_reader(input_root, rate, frames):
+    """Read raw stereo audio on the scoring support, resolving each declared file by digest."""
+    import numpy as np
+    import soundfile as sf
+    @lru_cache(None)
+    def roots(name):
+        return sorted(input_root.rglob(name))
+
+    def locate(pin):
+        path=Path(pin['path'])
+        if path.is_absolute() or '..' in path.parts:
+            raise ValueError('Unexpected waveform path')
+        for folder in roots(path.parts[0]):
+            candidate=folder.joinpath(*path.parts[1:])
+            if candidate.is_file() and hashlib.sha256(candidate.read_bytes()).hexdigest()==pin['sha256']:
+                return candidate
+        raise FileNotFoundError(pin['path'])
+    @lru_cache(maxsize=48)
+    def resolve(path,sha):
+        return locate(dict(path=path,sha256=sha))
+    def read(pin):
+        wave, actual_rate=sf.read(resolve(pin['path'],pin['sha256']), dtype='float32', always_2d=True)
+        assert actual_rate==rate and wave.shape in ((frames,2),(1323000,2)) and np.isfinite(wave).all()
+        return wave[:frames]
+    return read
+
+
 def main(spec, out):
     started = time.monotonic()
     for name, text in spec['files'].items():
@@ -34,26 +61,7 @@ def main(spec, out):
     if set(spec['components']) & {'pq','clap'}:
         stage_models(pins)
     input_root = Path.cwd().parent / 'input'
-    @lru_cache(None)
-    def roots(name):
-        return sorted(input_root.rglob(name))
-
-    def locate(pin):
-        path=Path(pin['path'])
-        if path.is_absolute() or '..' in path.parts:
-            raise ValueError('Unexpected waveform path')
-        for folder in roots(path.parts[0]):
-            candidate=folder.joinpath(*path.parts[1:])
-            if candidate.is_file() and hashlib.sha256(candidate.read_bytes()).hexdigest()==pin['sha256']:
-                return candidate
-        raise FileNotFoundError(pin['path'])
-    @lru_cache(maxsize=48)
-    def resolve(path,sha):
-        return locate(dict(path=path,sha256=sha))
-    def read(pin):
-        wave, rate=sf.read(resolve(pin['path'],pin['sha256']), dtype='float32', always_2d=True)
-        assert rate==RATE and wave.shape in ((FRAMES,2),(1323000,2)) and np.isfinite(wave).all()
-        return wave[:FRAMES]
+    read = waveform_reader(input_root, RATE, FRAMES)
 
     out.mkdir(exist_ok=True)
     rows_path=out/'scores.jsonl'
@@ -78,6 +86,8 @@ def main(spec, out):
         result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
                     complete=len(finished),failures=failures,plan_id=spec['plan_id'],split_lock=spec['split_lock'],
                     wall_s=time.monotonic()-started)
+        if spec.get('pcm_aliases'):
+            result['pcm_aliases'] = spec['pcm_aliases']
         tmp=out/'result.tmp'
         tmp.write_text(json.dumps(result,allow_nan=False))
         tmp.replace(out/'result.json')
@@ -116,7 +126,7 @@ def main(spec, out):
                             raw=model.score(read(item['clean']),read(item['x']),wave,item=meta)
                             vals=dict(mel_ssim=raw['mel_ssim'],kl=raw['kl'],lsd=raw['lsd']['value'],mmsnr=raw['mmsnr']['value'])
                             for kind,res in raw['attributes']['metrics'].items():
-                                for field,val in res['values'].items():
+                                for field,val in (res['values'] or {}).items():
                                     if field.endswith('abs_error_after'):
                                         vals[f'attr.{kind}.{field}']=val
                         elif component=='clap':

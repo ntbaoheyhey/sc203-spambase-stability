@@ -70,14 +70,15 @@ def submit(owner, name, source, kernels=(), datasets=(), gpu=False, timeout=1800
         print('Submitted', out.ref, 'version', out.version_number, flush=True)
 
 
-def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT):
+def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, include_failed=False):
     import requests
     ref = owner + '/' + name
     guard(owner, ref)
     api = authenticate(owner)
     state = api.kernels_status(ref).status.name
     print(ref,state,flush=True)
-    if state != 'COMPLETE':
+    terminal = {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'} if include_failed else {'COMPLETE'}
+    if state not in terminal:
         return
     paths = {f'{root}/{f}':f for f in files}
     fetched = set()
@@ -95,6 +96,8 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT):
             tmp.write_bytes(data.content)
             tmp.replace(target / dest)
             fetched.add(dest)
+        if fetched == set(files):
+            break
     if fetched != set(files):
         raise RuntimeError('Missing output tables: ' + str(set(files) - fetched))
     print('Collected', sorted(fetched), flush=True)
@@ -102,11 +105,13 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=('submit','collect'))
+    parser.add_argument('action', choices=('submit','collect','collect-batch'))
     parser.add_argument('owner')
     parser.add_argument('name')
     args = parser.parse_args()
-    if args.action == 'collect':
+    if args.action == 'collect-batch':
+        collect(args.owner, args.name, {'result.json'}, 'batch_v34', OUTPUT/args.name, include_failed=True)
+    elif args.action == 'collect':
         collect(args.owner, args.name)
     else:
         from devfit32_inputs_v34 import load_scores
