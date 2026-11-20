@@ -1,18 +1,10 @@
-PHASE: v33 P0
-UTC: 2026-11-20T14:29:38.321673+00:00
-TASK: C3 trực tiếp; Antigravity không khả dụng
-STOP: clear; disk_free=286476390400
-GIT: pushed 3ee41977fc60b7264a7e92bf95da55cc3572bffa; FAD source checkpoint in progress
-DISPATCHER: sole65266/caffeinate65267 collect-only; heartbeat current-chat ACTIVE15min
-D.1: split ACKed; protected/reserve/gate data closed
-D.2: consumer196 VERIFIED; TRAIN-r3 PREPARED148+52; E3 frozen147
-D.3/D.4: cleanCLAP verified; FAD cached-vector worker written, AST only, CPU package next
-D.7: E2 full-vocal privatev1 RUNNING; exact4GPUh mirrored, no retry
-D.7: POST verified320tables/n4 and diagnostic350tables/140bindings published; C3-081/082 sent
-D.7: p002–006 accepted privatev1; inherited94581/65955 resolved
-D.7: p007/008 intake and two-account private readback verified; pipeline75763 owns new admissions
-D.6: EXT-r3 prepared with11 transport tests; pipeline75763 owns admission; R2 retains58/zero new
-D.8: C1-077 accepts corrected12unique+2repeat draft; P3/power/consent/audio remain open
-C1: C3-077 merged a85f45b395; C1-077 requests cumulative new exact scope
-NEXT: FAD CPU; collect seven fast shards and aggregate separately; collect E2 full/EXT
+Đã giao bảng baseline DEV_FIT32 cho C1 tại outputs/lanes/c3/devfit32_v34/baseline_by_type.csv.
+UTC 2026-11-20T17:05:28.290888+00:00
+Fast BLEND/M1, X, S có 32 nguồn. PQ baseline và IAD oracle có bốn nguồn. Bảng absolute và bảng theo nguồn nằm cùng thư mục.
+FOCUS LOCKED tại 0096927e26. Quần thể fidelity/PQ hợp 28/32 nguồn và 256/300 nguồn DEV_GATE đủ điều kiện theo C1. Chưa có G1_RULE LOCKED.
+Đã khóa endpoint vocal tại 0628b458db trên 17 nguồn vocal. E2 HTDemucs MMSNR là metric phụ.
+Đối soát ban đầu đủ 99 ref ở năm account. CPU tổng hợp bảng r1 COMPLETE. Hai batch tham chiếu và blend đang qua bước kiểm session trước submit.
+Dispatcher 96845 / caffeinate 96846. Automation sc203-c3-t-th-c ACTIVE mỗi 15 phút trong chat này.
+Đã cấp viewer đúng 3 ref DEV_FIT cho hai account đối chứng C2. Đã gửi ba yêu cầu vào AG_QUEUE.
+Tiếp theo xử lý E0/FOCUS, chấm bổ sung PQ và ba separator, chuẩn bị latent DEV_GATE, sửa FAD và EXT.
 END_REASON=ACTIVE_WORK

@@ -1,0 +1,5 @@
+# So sánh các arm trên DEV_FIT32
+
+Biến thể cùng nguồn chia sẻ C và không độc lập. C3 lấy mẫu nguồn cho CI, cân đều nguồn và ghép cùng biến thể trước khi lấy hiệu. FAD dùng phân phối embedding trong từng draw. Audiobox PQ cần đo cả C. Multi-Mel-SNR khi so C với chính nó phụ thuộc mức tín hiệu và epsilon của cài đặt. C3 dùng điểm C đo được cho các hiệu, ghi thiếu khi chưa đo. [Bài SonicMaster](https://arxiv.org/abs/2508.03448) · [Cài đặt evaluator](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/evaluation/evaluate_control_multiple_degs_mass.py) · [MSRKit](https://github.com/yongyizang/MSRKit/blob/70b715d9f543993d458a6f5fa1600c8b9b2b1c35/calculate_metrics.py)
+
+HTDemucs ước lượng các stem qua cùng mixture. C3 chấm mỗi separator riêng, dùng clean tách chéo để định lượng sàn và báo độ nhạy theo model. Các cặp đã tách bằng riêng HTDemucs chỉ cung cấp metric phụ của model đó. [Hybrid Transformers for Music Source Separation](https://arxiv.org/abs/2211.08553) · [Demucs v4.0.1](https://github.com/facebookresearch/demucs/blob/v4.0.1/demucs/separate.py) · [Cài đặt sàn trên clean](../../../../scripts/v29/localisation_core_worker.py)

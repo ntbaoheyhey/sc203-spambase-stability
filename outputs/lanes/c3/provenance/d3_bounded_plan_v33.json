@@ -1,0 +1,165 @@
+{
+  "status": "PROSPECTIVE_PLAN_NOT_AUTHORIZED",
+  "created_utc": "2026-11-20T14:44:53.685540+00:00",
+  "c4_request_commit": "2704a6f11551e9f09f0fb8b7883fbd83aef6317b",
+  "request_path": "outputs/lanes/c3/requests/d3_paired_full_vocal_plan_v33.json",
+  "request_sha256": "9d5be2ceefd054eb135039a5b4cc1b02ec3785b2c531af6250ea100f5fed1d63",
+  "original_requests": [
+    {
+      "c4_commit": "2704a6f11551e9f09f0fb8b7883fbd83aef6317b",
+      "c4_request_path": "outputs/lanes/c4/requests/v33_d3_p001_full.json",
+      "c4_request_sha256": "4fc56b7309667be7db5c04db8e8f89bf63293b980f2e882a5b084ab287288444",
+      "c3_request_path": "outputs/lanes/c3/requests/v33_d3_p001_full_runtime_r2.json",
+      "c3_request_sha256": "b8da7317949dab4296fda40821321988c5727fd30e7e5784818bd1bd57698f6e",
+      "renderer": {
+        "kernel_ref": "hoangan269/sc203-c4-v33-d3-p001-r2",
+        "version": 1,
+        "private": true,
+        "submission_commit": "5adb605eacc8abedc1a97ce9533caa07e6766482",
+        "source_sha256": "87d699ac2eee4753efb76267d6697afafdb034c8781f6070ebd2220ee71d3909",
+        "result_sha256": "c7566be7b9316a1af2b7d29be781d8960b6f3e2b4457ac895340d56672613c14",
+        "proof_sha256": "bf9e0d4678f02ef8c936745e00c4174bf88fc3dceac328a4f2b1b3d2ed0f0e31",
+        "reference_bundle_sha256": "6586610518153624da232e71bd3086d7c00e93ccd1ba2be93b259a65949dcdb1",
+        "endpoint_aliases": {}
+      },
+      "ordered_row_ids": [
+        "1492585_deg1",
+        "1492585_deg2",
+        "1492585_deg3",
+        "1492585_deg4",
+        "1492585_deg5",
+        "1492585_deg6",
+        "1492585_deg7"
+      ],
+      "source_ids": [
+        "1492585"
+      ]
+    },
+    {
+      "c4_commit": "2704a6f11551e9f09f0fb8b7883fbd83aef6317b",
+      "c4_request_path": "outputs/lanes/c4/requests/v33_d3_p002_full.json",
+      "c4_request_sha256": "c34e1b9cbbe8b20a69d799c79adc26fe0e7452416b62f5b1411ff9139a31e12a",
+      "c3_request_path": "outputs/lanes/c3/requests/v33_d3_p002_full_runtime_r2.json",
+      "c3_request_sha256": "ce4da4865583185636dfd4ffbc2c3ea79301a08eb69f26b36a847ca1a5322da1",
+      "renderer": {
+        "kernel_ref": "hoangan269/sc203-c4-v33-d3-p002-r1",
+        "version": 1,
+        "private": true,
+        "submission_commit": "059e07522a179b4143f49f991299e68be2fc4ff4",
+        "source_sha256": "8e641aab507b89dea399a8c594690c16258bff2e111af222697aa90e843ac1d9",
+        "result_sha256": "5dbe6cc59f38aaf255f195148d421d9f76ce3ced34011b40ccea67416d4b0c66",
+        "proof_sha256": "b2d4815b5261e985e9ea2c822e381acbb66fe56137a97d51562786262a014609",
+        "reference_bundle_sha256": "e2e6c6e539768e8a0e03c5fb190592f1ffed18bdb5d1278620a0a722d030185d",
+        "endpoint_aliases": {}
+      },
+      "ordered_row_ids": [
+        "1683638_deg1",
+        "1683638_deg2",
+        "1683638_deg3",
+        "1683638_deg4",
+        "1683638_deg5",
+        "1683638_deg6",
+        "1683638_deg7"
+      ],
+      "source_ids": [
+        "1683638"
+      ]
+    }
+  ],
+  "account": "vanthinhh",
+  "proposed_kernel_ref": "vanthinhh/sc203-c3-v33-d3-full-vocal-r1",
+  "n_sources": 2,
+  "n_pairs": 14,
+  "main_rows": 42,
+  "vocal_rows": 42,
+  "candidate_arms": [
+    "S",
+    "SEP_SM",
+    "SEP_SM_V"
+  ],
+  "main_harness_commit": "aa1b21ce3106d75e6d771af9cf671dc9d2008ecc",
+  "vocal_extractor_commit": "a5979fffeda2cf7b2325fcaada62939c477e7c0f",
+  "vocal_extractor_sha256": "0953fdb366a1234b1a42a06d914ad08acce3e2f4e35a2e0925e2db0eb26c97ea",
+  "component_timeout_seconds": {
+    "main": 2700,
+    "vocal": 600
+  },
+  "worker_deadline_seconds": 3300,
+  "server_timeout_seconds": 3600,
+  "minimum_session_seconds": 3600,
+  "allocated_gpu_count": 2,
+  "proposed_reserved_gpu_hours": 2,
+  "dedicated_reservation_observed": false,
+  "submission_authorized": false,
+  "borrow_c2_reservation": false,
+  "approved_remaining_d3_gpu_hours": null,
+  "remaining_budget_note": "No dedicated D3 scoring reservation identified; C1/C4 must allocate before final GPU package/save",
+  "failure_refund_allowed": false,
+  "automatic_retry": false,
+  "measured_worker_timings": [
+    {
+      "job": "c3-v33-reference28-full-r3",
+      "result_path": "outputs/lanes/c3/jobs/c3-v33-reference28-full-r3/collected/c3-v33-devfit-scores/result.json",
+      "result_sha256": "eb5a058571c903109227de027f3d902540fe09bb4478292dabfe4908881ca628",
+      "worker_wall_seconds": 2609.121170059,
+      "rows": 84,
+      "interpretation": "Remote measured worker time, not session billed GPU-hours"
+    },
+    {
+      "job": "c3-v33-blend-m1-full-s0-r1",
+      "result_path": "outputs/lanes/c3/jobs/c3-v33-blend-m1-full-s0-r1/collected/c3-v33-devfit-scores/result.json",
+      "result_sha256": "39cae80993ddbcb499f4433e81b678762077c3fa787ea8e1f9214830ed3bab02",
+      "worker_wall_seconds": 2874.3520911240003,
+      "rows": 84,
+      "interpretation": "Remote measured worker time, not session billed GPU-hours"
+    },
+    {
+      "job": "c3-v33-reference28-vocal-r2",
+      "result_path": "outputs/lanes/c3/jobs/c3-v33-reference28-vocal-r2/collected/c3-v33-vocal/result.json",
+      "result_sha256": "53f7e8833c965bed5c1b1f1c5cf25eecc9835701baed409267cbf1d7252bc072",
+      "worker_wall_seconds": 280.82409709599995,
+      "rows": 84,
+      "interpretation": "Remote measured worker time, not session billed GPU-hours"
+    }
+  ],
+  "cpu_union_audit": {
+    "job": "c3-v33-d3-full-mount-audit-r1",
+    "status": "PREPARED_NOT_SUBMITTED",
+    "model_calls": 0,
+    "metric_calls": 0,
+    "audio_decodes": 0,
+    "script_sha256": "f26551c8908a6b8a8668acf84adf2c90e0b7cb069840ea4ad38875cedd78f6b2",
+    "assets": 97,
+    "kernel_sources": [
+      "hoangan269/sc203-c4-v33-d3-p001-r2",
+      "hoangan269/sc203-c4-v33-d3-p002-r1",
+      "lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110",
+      "lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1",
+      "lquangnhtt/sc203-v25-t6-vocals-train198-r1",
+      "lquangnhtt/sc203-v29-train-stage-r1",
+      "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "vanthinhh/sc203-c3-v33-stage-fit4-r1"
+    ],
+    "dataset_sources": [
+      "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110",
+      "lquangnhtt/sc203-v25-analysis-wheels"
+    ]
+  },
+  "baseline_S_not_skipped": true,
+  "alignment_or_gain_fit": false,
+  "local_statistical_execution": false,
+  "summary": {
+    "unit": "source",
+    "draws": 10000,
+    "seed": 20261120,
+    "contrasts": [
+      "SEP_SM minus S",
+      "SEP_SM_V minus S"
+    ],
+    "vocal_primary": "msrkit_mmsnr_48k",
+    "mix_quality": "PQ",
+    "go_rule": "lower CI95 vocal delta > 0 AND mean mix PQ delta >= -0.05",
+    "missingness": "Do not infer scientific KILL from incomplete data",
+    "pointwise": true
+  }
+}

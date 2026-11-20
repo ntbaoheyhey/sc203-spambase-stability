@@ -1,0 +1,99 @@
+"""Batch missing DEV_FIT32 scores using the existing raw-support metric recipes."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from devfit32_inputs_v34 import FAST, OUT, cohort, load_scores
+from kaggle_v34 import program, submit
+
+KINDS = {'C': 'C.flac', 'X': 'X.flac', 'S': 'S.wav', 'Cv_FLOAT': 'Cv_FLOAT.wav'}
+ASSETS = 'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'
+WHEELS = 'lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'
+
+
+def make_batch(mode, account, requests, components, resume=None):
+    lock, membership = cohort()
+    have = {(k,a):v for k,a,v in load_scores()['data']}
+    kernels = {ASSETS}
+    datasets = {WHEELS}
+    candidates = {}
+    def add(key, arm, pin, clean, x):
+        value = {s: pin[s] for s in ('path','sha256')}
+        row = candidates.setdefault(key, {'clean':clean, 'x':x, 'arms':{}})
+        old = row['arms'].setdefault(arm,value)
+        if old['sha256'] != value['sha256'] or row['clean']['sha256'] != clean['sha256']:
+            raise ValueError(f'Different waveforms named {arm} for {key}')
+
+    if mode == 'reference':
+        for job in ('latent-fit4-r1','latent-fit-p001-r2'):
+            folder = OUT/'jobs'/('c3-v33-'+job)
+            kernels.add(json.loads((folder/'manifest.json').read_text())['kernel_ref'])
+            for p in folder.glob('collected/c3-v33-latents/items/*/record.json'):
+                r = json.loads(p.read_text())
+                key = r['row_id']
+                if key not in membership:
+                    continue
+                assert r['split'] == 'DEV_FIT' and r['split_lock_sha256'] == lock
+                files = {f['name']:f for f in r['files']}
+                pins = {arm:dict(path=f'c3-v33-latents/items/{key}/{name}',sha256=files[name]['sha256'])
+                        for arm,name in KINDS.items()}
+                for arm, pin in pins.items():
+                    add(key,arm,pin,pins['C'],pins['X'])
+    else:
+        if mode == 'blend':
+            base = OUT/'requests'
+            requests = [base/'v33_blend_m1_p001_fast.json', *sorted(base.glob('c4_v33_blend_m1_p00[2-8]_fast.json'))]
+            assert len(requests)==8
+        for p in requests:
+            r = json.loads(p.read_text())
+            assert r['split_lock_sha256'] == lock and r.get('split') == 'DEV_FIT'
+            kernels.update(r.get('kernel_sources',[]))
+            datasets.update(r.get('dataset_sources',[]))
+            for item in r['items']:
+                key=item['row_id']; assert key in membership and item['source_id']==membership[key]['source_id']
+                pins=item['arms']
+                for arm in r['candidate_arms']:
+                    if mode == 'blend' and arm in ('S','X'):
+                        continue
+                    add(key,arm,pins[arm],pins['C'],pins['X'])
+    if set(candidates) != set(membership):
+        raise ValueError('Merged render inputs must cover exactly 32 sources / 224 variants')
+    if mode == 'requests':
+        arm_set = {a for row in candidates.values() for a in row['arms']}
+        if any(set(row['arms']) != arm_set for row in candidates.values()):
+            raise ValueError('Every delivered arm needs the same 224 row IDs')
+    for key, item in candidates.items():
+        for arm, pin in item['arms'].items():
+            observed=have.get((key,arm),{})
+            pin['components']=[c for c in components if c=='clap' or
+                               (c=='fast' and any(m not in observed for m in FAST)) or
+                               (c in ('pq','visqol') and c not in observed)]
+    modules=['scorer_v33.py','manifest_v33.py','c1_runtime.py','c1_sources.json','c1_metric_pins.json',
+             'msr.py','lsd.py','sonicmaster_types.py','vendor/msrkit/calculate_metrics.py']
+    files=['src/lanes/c3/eval/'+name for name in modules]
+    files+=['src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py']
+    spec=dict(account=account, split_lock=lock, membership=membership, rows=candidates,
+              asset_ref=ASSETS, components=components, files={p:Path(p).read_text() for p in files})
+    spec['plan_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
+    if resume:
+        if not resume.startswith(account+'/sc203-c3-v34-'):
+            raise ValueError('Resume must refer to an earlier C3 run on this account')
+        spec['resume']=resume
+        kernels.add(resume)
+    source=program(Path('src/lanes/c3/devfit32_batch_v34.py'),spec,'batch_v34')
+    return source,sorted(kernels),sorted(datasets)
+
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('owner')
+    parser.add_argument('name')
+    parser.add_argument('mode', choices=('reference','blend','requests'))
+    parser.add_argument('--request',type=Path,action='append',default=[])
+    parser.add_argument('--components',nargs='+',choices=('pq','fast','visqol','clap'),default=['pq','fast'])
+    parser.add_argument('--resume')
+    parser.add_argument('--seconds',type=int,default=21600)
+    args=parser.parse_args()
+    source, kernels, datasets=make_batch(args.mode,args.owner,args.request,args.components,args.resume)
+    submit(args.owner,args.name,source,kernels,datasets,timeout=args.seconds)

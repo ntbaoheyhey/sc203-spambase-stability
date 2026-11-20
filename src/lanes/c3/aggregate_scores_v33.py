@@ -17,9 +17,15 @@ def main(spec):
     started = time.monotonic()
     for path, digest in spec['source_hashes'].items():
         assert sha(path) == digest
-    hits = [p for p in inputs.rglob(spec['score_result']['path']) if sha(p) == spec['score_result']['sha256']]
-    assert len(hits) == 1
-    scored = json.loads(hits[0].read_text())
+    cohort = 'score_results' in spec
+    origins = None
+    if cohort:
+        from src.lanes.c3.score_cohort_v33 import load_cohort
+        scored, origins = load_cohort(spec, inputs)
+    else:
+        hits = [p for p in inputs.rglob(spec['score_result']['path']) if sha(p) == spec['score_result']['sha256']]
+        assert len(hits) == 1
+        scored = json.loads(hits[0].read_text())
     assert scored['status'] == 'COMPLETE' and not scored['failures'] and scored['gate_eligible'] is False
     assert scored['split_lock_sha256'] == spec['split_lock_sha256']
     rows = scored['rows']
@@ -132,7 +138,7 @@ def main(spec):
                 summaries.append(entry)
     output = Path('c3-v33-score-summary'); output.mkdir(exist_ok=False)
     result = dict(status='COMPLETE', campaign='v33', task='D.7', profile=scored['profile'],
-                  score_result=spec['score_result'], input_rows_sha256=scored['rows_sha256'],
+                  score_result=spec.get('score_result'), input_rows_sha256=scored['rows_sha256'],
                   split_lock_sha256=spec['split_lock_sha256'], source_hashes=spec['source_hashes'],
                   requested_harness_commit=spec['requested_harness_commit'], arms=spec['arms'],
                   metric_definitions=metric_defs, tables=summaries, source_rows=source_rows,
@@ -146,5 +152,15 @@ def main(spec):
                   controls=dict(source_balance=True, baseline_self_difference=True, undefined_draws_not_discarded=True),
                   missing_full_endpoints=['PQ', 'CE', 'CU', 'PC', 'ViSQOL', 'vocal supplement', 'whole-functional FAD'],
                   wall_s=time.monotonic() - started)
+    if cohort:
+        from src.lanes.c3.score_cohort_v33 import write_partitions
+        result.update(score_results=spec['score_results'], cohort='DEV_FIT196_offset28',
+                      n_sources=28, n_pairs=196, bound_score_rows=2352,
+                      numerical_source_hashes=spec['numerical_source_hashes'],
+                      small_n_warning='Pointwise exploratory source bootstrap; strata can have few sources',
+                      source_draw_plans=[dict(source_ids=list(key), draws=spec['bootstrap_draws'],
+                                              indices_i64_sha256=hashlib.sha256(value.astype('<i8').tobytes()).hexdigest())
+                                         for key, value in draw_cache.items()])
+        write_partitions(output, result, origins)
     (output / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
     print(json.dumps(dict(status='COMPLETE', tables=len(summaries), source_rows=len(source_rows))), flush=True)

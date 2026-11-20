@@ -24,7 +24,7 @@ class Guards(unittest.TestCase):
         call=Mock(side_effect=[HTTPError(response=response),'terminal'])
         sleeps=[]
         self.assertEqual(read_only_retry(call,sleep=sleeps.append),'terminal')
-        self.assertEqual(sleeps,[5]);self.assertEqual(call.call_count,2)
+        self.assertEqual(sleeps,[15]);self.assertEqual(call.call_count,2)
     def test_unreadable_ref_fails_closed(self):
         from requests import Response
         from requests.exceptions import HTTPError
@@ -40,7 +40,23 @@ class Guards(unittest.TestCase):
         response=Response();response.status_code=429
         call=Mock(side_effect=HTTPError(response=response));sleeps=[]
         with self.assertRaises(HTTPError):read_only_retry(call,sleep=sleeps.append)
-        self.assertEqual(call.call_count,4);self.assertEqual(sleeps,[5,15,30])
+        self.assertEqual(call.call_count,4);self.assertEqual(sleeps,[15,30,60])
+    def test_server_retry_after_is_respected_in_bounded_waits(self):
+        from requests import Response
+        from requests.exceptions import HTTPError
+        from unittest.mock import Mock
+        response=Response();response.status_code=429;response.headers['Retry-After']='75'
+        call=Mock(side_effect=[HTTPError(response=response),'terminal']);sleeps=[]
+        self.assertEqual(read_only_retry(call,sleep=sleeps.append),'terminal')
+        self.assertEqual(sleeps,[60,15])
+    def test_long_server_cooldown_defers_without_another_read(self):
+        from requests import Response
+        from requests.exceptions import HTTPError
+        from unittest.mock import Mock
+        response=Response();response.status_code=429;response.headers['Retry-After']='600'
+        call=Mock(side_effect=HTTPError(response=response));sleeps=[]
+        with self.assertRaises(RuntimeError):read_only_retry(call,sleep=sleeps.append)
+        self.assertEqual(call.call_count,1);self.assertEqual(sleeps,[])
     def test_test60_requires_exact_release_and_scope(self):
         pin={"ref":"outputs/v29/cohorts/test60.json","sha256":"abc"}
         authority={"authorization_sha256":"released","allowed_inputs":{pin["ref"]:"abc"}}

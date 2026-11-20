@@ -1,0 +1,114 @@
+"""Submit one private C3 exploration or collect its named tabular outputs."""
+import argparse
+import ast
+import base64
+import fcntl
+import json
+import re
+import zlib
+from pathlib import Path
+
+from dispatch_io import exact_ref_before_submit
+from guard_c3 import guard
+from job_c3 import IMAGE
+from kaggle_access import authenticate, output_pages, quota
+from live_capacity import live_capacity
+
+OUTPUT = Path('outputs/lanes/c3/devfit32_v34')
+TABLES = {'baseline_by_type.csv', 'source_arm_metric.csv', 'arm_summary.csv', 'e0_baseline_spread.csv'}
+
+
+def program(worker, spec, destination='devfit32'):
+    encoded = base64.b64encode(zlib.compress(json.dumps(spec, separators=(',', ':'), allow_nan=False).encode(), 9)).decode()
+    code = worker.read_text() + (
+        "\nif __name__ == '__main__':\n"
+        "    import base64,json,zlib\n"
+        "    from pathlib import Path\n"
+        "    assert (Path.cwd().parent / 'input').is_dir()\n"
+        f"    spec=json.loads(zlib.decompress(base64.b64decode({encoded!r})))\n"
+        f"    main(spec, Path({destination!r}))\n")
+    ast.parse(code)
+    if len(code.encode()) > 1_000_000:
+        raise ValueError('Kernel source exceeds 1 MB')
+    return code
+
+
+def submit(owner, name, source, kernels=(), datasets=(), gpu=False, timeout=1800, internet=False):
+    from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest
+    if not re.fullmatch(r'sc203-c3-v34-[a-z0-9-]+', name):
+        raise ValueError('Unexpected C3 exploration ref')
+    ref = owner + '/' + name
+    guard(owner, ref)
+    api = authenticate(owner)
+    with Path('.qa/c3/submit-v34-' + owner + '.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state, _ = exact_ref_before_submit(owner, ref)
+        if state is not None:
+            print('Existing ref', ref, state, flush=True)
+            return
+        cap = live_capacity(owner, api)
+        hours = quota(api)['available_hours']
+        print('Live capacity', cap['cpu'], 'CPU', cap['gpu'], 'GPU', hours, 'quota hours', flush=True)
+        if cap['gpu' if gpu else 'cpu'] >= (2 if gpu else 5) or (gpu and hours < timeout / 3600):
+            raise RuntimeError('Insufficient current capacity')
+        guard(owner, ref)
+        req = ApiSaveKernelRequest()
+        req.slug, req.new_title, req.text = ref, name.replace('-', ' '), source
+        req.language, req.kernel_type = 'python', 'script'
+        req.is_private, req.enable_gpu, req.enable_tpu = True, gpu, False
+        req.enable_internet = internet
+        req.session_timeout_seconds = timeout
+        req.kernel_data_sources, req.dataset_data_sources = list(kernels), list(datasets)
+        req.competition_data_sources = []
+        req.docker_image, req.docker_image_pinning_type = IMAGE, 'original'
+        if gpu:
+            req.machine_shape = 'NvidiaTeslaT4'
+        with api.build_kaggle_client() as client:
+            out = client.kernels.kernels_api_client.save_kernel(req)
+        if out.error or out.invalid_kernel_sources or out.invalid_dataset_sources:
+            raise RuntimeError(f'Save rejected: {out.error} {out.invalid_kernel_sources} {out.invalid_dataset_sources}')
+        print('Submitted', out.ref, 'version', out.version_number, flush=True)
+
+
+def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT):
+    import requests
+    ref = owner + '/' + name
+    guard(owner, ref)
+    api = authenticate(owner)
+    state = api.kernels_status(ref).status.name
+    print(ref,state,flush=True)
+    if state != 'COMPLETE':
+        return
+    paths = {f'{root}/{f}':f for f in files}
+    fetched = set()
+    for page in output_pages(api,ref):
+        for entry in page.files:
+            dest = paths.get(entry.file_name)
+            if dest is None:
+                continue
+            if Path(dest).name != dest or not dest.endswith(('.csv','.json','.md')):
+                raise ValueError('Only named result tables may be collected')
+            data = requests.get(entry.url, timeout=90)
+            data.raise_for_status()
+            target.mkdir(parents=True,exist_ok=True)
+            tmp = target / ('.' + dest + '.tmp')
+            tmp.write_bytes(data.content)
+            tmp.replace(target / dest)
+            fetched.add(dest)
+    if fetched != set(files):
+        raise RuntimeError('Missing output tables: ' + str(set(files) - fetched))
+    print('Collected', sorted(fetched), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('action', choices=('submit','collect'))
+    parser.add_argument('owner')
+    parser.add_argument('name')
+    args = parser.parse_args()
+    if args.action == 'collect':
+        collect(args.owner, args.name)
+    else:
+        from devfit32_inputs_v34 import load_scores
+        source = program(Path('src/lanes/c3/devfit32_tables_v34.py'), load_scores())
+        submit(args.owner,args.name,source)

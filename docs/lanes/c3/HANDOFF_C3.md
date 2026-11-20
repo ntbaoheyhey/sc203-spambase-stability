@@ -1,8 +1,12 @@
 # Current handoff: C3-v33 P0
 
-Active at 2026-11-20T14:29:38.321673+00:00; Antigravity unavailable. Prompt and current-chat heartbeat checked, same ID ACTIVE15min; no new delivery observed. STATE/NEXT_ACTIONS govern. Exact pushed HEAD before this checkpoint 3ee41977fc60b7264a7e92bf95da55cc3572bffa.
+Active at 2026-11-20T15:02:18.423668+00:00. Current user continuation governs. Antigravity is unavailable; C3 works directly. Existing current-chat heartbeat is ACTIVE every15 minutes; no new delivery observed. Latest pushed559cd1a1f8850e22906ff37c36344979bc6f2414; new p007 checkpoint follows.
 
-Inherited sessions94581/65955 resolved. POST and EXT-r2 delivered C3-081, diagnostics and final intake C3-082. Five fast CPU jobs accepted privatev1. Pipeline75763 owns p007/p008/EXT-r3 admissions; do not repeat saves. Collector65266/caffeinate65267 sole. FAD source worker AST-checked, numerical controls/analysis must run on Kaggle after commit/package. C1-077 accepted corrected MUSHRA draft; C1-078 authorizes seven-shard source bootstrap after complete verified scores. C3-077 merged at a85f45b395; next cumulative MERGE_READY pending.
+p002–007 are independently VERIFIED:2016 rows/168 pairs/24 new sources. p008 was last RUNNING. Cohort28 source is committed; package requires all seven verified, committed outputs. No cohort statistics are computed locally.
+
+Admission75763 completed EXT-r3 private v1; no repeat. Session66928 owns FAD admission, and session25750/PID30397 waits for verified FAD acceptance before the D3 CPU audit. Session2656 owns TRAIN next200 CPU admission after explicit fetch repaired the stale tracking-ref guard. Collector65266/caffeinate65267 remains sole and collect-only.
+
+E2 full-vocal and BLEND full-s1 remain RUNNING; no retries or extra charges. D3 plan has42+42 rows/n2 and proposed2GPU-hours, but no dedicated reservation. TRAIN148+52 preserved and E3 frozen147. C3-083 is merged; C3-086 next unused message ID. Historical dirty v32/access/process/raw audit evidence remains untouched.
 
 Archival history below is not an active stop or task instruction.
 

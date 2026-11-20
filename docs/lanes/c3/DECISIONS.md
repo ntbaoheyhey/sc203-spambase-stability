@@ -149,3 +149,15 @@ Commit hook rejected mount-audit raw JSON because it contains runtime absolute m
 
 ## 2026-11-20T14:01:18.166739+00:00: read throttling and collector recovery
 Kaggle live status returned HTTP429/Retry-After10. Prior collector82817 exited after read-only failure; it was already absent before replacement. Three infrastructure tests verify separate owner processes, no inferred state after an unreadable job, continued independent collect-only reads, and fail-closed admission. New collector65266/caffeinate65267 uses pushed75b972039aef167e921b1d7bb7c67442c2789db8; no remote cancellation/save in recovery. E2 admission C3-079 was delivered at e96b0b6a0f. Existing session91939 still owns the POST admission; never repeat save.
+
+## 2026-11-20T14:41:32.931428+00:00: continuation, cohort bindings and FAD layout
+
+Prompt bytes and current-chat heartbeat reverified. Historical handoff boundary is context, current continuation remains active. Preserve ongoing admission75763; p008 still preflight and no repeat save. p002/p003 scores are verified against committed sources and exact request/result/audio bindings. Seven-shard adapter retains original row objects/requests, rejects overlapping sources and writes bounded metadata partitions; eight metadata controls PASS and the statistical aggregation block is byte-identical. C2-093 FAD note read at4b4c32a959: primary is28clean/28candidate with whole-source repeated draws; no deduplication or source averaging in primary. Separately named sensitivities explicitly change covariance/estimand.
+
+## 2026-11-20T15:01:45.673821+00:00: continuation and tracking-ref repair
+
+Current attachment remains byte-identical to REQUEST_C3_v33. Existing heartbeat is ACTIVE every 15 minutes in this chat; new automatic delivery is not observed. EXT-r3 inherited admission completed private v1. Explicit lane/C1 fetch repaired the stale tracking-ref ancestry guard without changing any safety check. TRAIN retry remains an exact-ref guarded first save after the earlier local pre-save failure. p007 independently verified all 336 score rows and bindings. RUNS entry was appended with the existing CSV line endings; all seven metadata columns were checked.
+
+## Tiếp quản C3-v34, 2026-11-20T16:55:30.317234+00:00
+
+Tách coverage 32 nguồn của fast khỏi coverage thực đo của PQ. C là clean, Cv_FLOAT là codec của X, còn Cv sạch dùng cho khoanh vùng là codec của C. Định nghĩa endpoint trước khi mở điểm vocal IAD của job E2 đã chạy. Dùng lại ID automation cũ, chuyển từ chat v33 PAUSED sang chat v34.
