@@ -1,0 +1,17 @@
+# C4 decisions
+- D001: Apply C4 scope only; no Method B design, test60 scores, or official test.
+- D002: Safe sparse setup uses explicit no-checkout CLI because app create_worktree schema lacks sparse/no-checkout controls. Attach resulting existing checkout. Preserve before/after inventory.
+- D003: Existing lease without C4 is not authority; request C1 and continue E1/E2.
+- D004: Raw request saved byte-identically. Current C1 integrity hook explicitly permits the literal instructional host-path placeholder.
+- D005: Local tests limited to AST/metadata; numerical metrics and executable guard suite packaged for Kaggle CPU.
+- D006: A4 exists, so publish focused requests and keep researching independently. No claim accepted from a nonexistent delivery.
+
+- D007: Keep full-owner capacity fail-closed on HTTP404. Do not exclude unreadable non-SC203 entries; preserve r1 as pre-save admission block and use freshly verified gianghuongtruong for guard r2.
+
+- D008: Preserve originally committed TRAIN parity thresholds; treat C2-013 provisional absolute KL1e-8 as a separate additional admission check, never retroactively edit parity fixtures or pass criteria. C2-013 ACK sent before viewing parity outputs.
+- D009: Persist only structured admission stage, exception type, HTTP status and save-uncertainty flag. Never record raw API exception text, headers, signed URLs or credentials. A diagnostic does not authorize retry.
+
+- D010: C2-014 locks exact metadata cohort membership; accept verified hashes without authorizing dev/confirm before waveform staging, final scoring priorities, C1-merged harness and freezes. C2 pre-outcome read log retained.
+- D011: Reduce rate-limit pressure by a single mandatory full live account scan after input-access checks immediately before quota/lease/save; never exclude unreadable sessions or retry uncertain save acceptance. See DVT002.
+
+- D012: C1-012/C2-020 confirm preregistered N mapping. No Method B dev/confirm or V/T compute is admissible; retain independent fixed-TRAIN harness/control/feasibility work. No full baseline FREEZE or scientific-comparison claim under this disposition. Evidence: provenance/c2_N_disposition_intake.json.

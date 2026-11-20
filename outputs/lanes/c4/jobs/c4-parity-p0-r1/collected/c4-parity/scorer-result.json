@@ -1,0 +1,143 @@
+{
+  "status": "COMPLETE_FRESH_PAIRED_SCORE_PART",
+  "part": 0,
+  "source_ids": [
+    "1430325"
+  ],
+  "n_sources": 1,
+  "counts": {
+    "1430325-C": 6,
+    "1430325-X": 6,
+    "1430325-S_off": 6,
+    "1430325-S_on": 6,
+    "1430325-P5": 6
+  },
+  "cohort_sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb",
+  "evaluator_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+  "wall_s": 455.519719429,
+  "gpu_h": 0,
+  "official_split": "train",
+  "fresh_test_accessed": false,
+  "new_inference_calls": 0,
+  "item": "h1",
+  "arms": [
+    "C",
+    "X",
+    "S_off",
+    "S_on",
+    "P5"
+  ],
+  "files": [
+    {
+      "path": "RUN_REGISTRY.csv",
+      "sha256": "0f43ddf3f246b9b26408aa5263b707956145a3c332b0fe1c74b49195d53be3ac",
+      "bytes": 4349
+    },
+    {
+      "path": "alignment.jsonl",
+      "sha256": "4c35e163af29b5f5079e60629232986885215ef9000d85f44962fd9041658b68",
+      "bytes": 7352
+    },
+    {
+      "path": "audiobox-infer-source.txt",
+      "sha256": "0dd81c8952f0fdb9c706da5cae0b75b859e26720a6c08034dcfb23244f8c9733",
+      "bytes": 7440
+    },
+    {
+      "path": "embeddings/1430325-C.jsonl",
+      "sha256": "5f61ba8ef33f6ab775d4faacbcbc396e63b7f7822d37db56dc233723f02022ac",
+      "bytes": 70541
+    },
+    {
+      "path": "embeddings/1430325-P5.jsonl",
+      "sha256": "e467f94e2de75a83a6a4432e3ac5aab7cbdb3ed45ba601793b911c46334117d0",
+      "bytes": 70641
+    },
+    {
+      "path": "embeddings/1430325-S_off.jsonl",
+      "sha256": "abffe7cd2182b2911355ae6d096d962606c09e01cc3f8e86bd88f690b0ba087b",
+      "bytes": 70631
+    },
+    {
+      "path": "embeddings/1430325-S_on.jsonl",
+      "sha256": "f68d6c2bb9da73be7ed6418efdfee6f5cbda2d99a5086da982309f17a206c13b",
+      "bytes": 70663
+    },
+    {
+      "path": "embeddings/1430325-X.jsonl",
+      "sha256": "84500849ffc14465bff917e73845b87cd2fcb06799bad78ba713a2eb212e7869",
+      "bytes": 70603
+    },
+    {
+      "path": "rows/1430325-C.jsonl",
+      "sha256": "5a5aac79536d9c560d3bc073b9586d2ed2407935ed7b220ce344fabb20c9ddf8",
+      "bytes": 5501
+    },
+    {
+      "path": "rows/1430325-P5.jsonl",
+      "sha256": "9545f50d8ea8c8c39a72b3a8bfc16f6a0c69753a2e90879be424101b173b74c5",
+      "bytes": 6101
+    },
+    {
+      "path": "rows/1430325-S_off.jsonl",
+      "sha256": "eec2635a208d1ccec3c7a708f851ef36991fa7da805e9d4ee6b09aededd2b0d8",
+      "bytes": 6107
+    },
+    {
+      "path": "rows/1430325-S_on.jsonl",
+      "sha256": "5be6792496b8363b407c641f99cb76dcb60b217ed78a19e8b31fd4ecd48b434f",
+      "bytes": 6097
+    },
+    {
+      "path": "rows/1430325-X.jsonl",
+      "sha256": "78972d82bb3bd24ee9a829383249aa0a179ccbe586c0676567dce9d11c0104d3",
+      "bytes": 6007
+    },
+    {
+      "path": "runtime.json",
+      "sha256": "d8e135aab9121dabafbd6664c8884def4555fcf51f9db9fc2231d01bf297a454",
+      "bytes": 2059
+    },
+    {
+      "path": "unit-tests.log",
+      "sha256": "77017ff014d1ff9713402c1f6339713c118cefe1fd3d355a35d0a0bf3eae02b0",
+      "bytes": 666
+    },
+    {
+      "path": "windows.json",
+      "sha256": "1dec08e460ed68feb1d9b5ca2624a139f50cc054330c71ed3cd78732c0dd134d",
+      "bytes": 274
+    }
+  ],
+  "source_bootstrap": "separate aggregate after16/16 collected",
+  "limitations": [
+    "Decision regions only; position and chunk2 diagnostics omitted by v28a",
+    "Aligned uses intersection across all arms; raw retained",
+    "K3 retains preregistered last3 target; no change to gate or estimator"
+  ],
+  "support_id": "common",
+  "support_frames": 1320960,
+  "baseline_decode_missing_frames": null,
+  "scoring_profile": "decision",
+  "source_hashes": {
+    "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+    "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+    "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+    "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+    "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+    "ablation_metrics.py": "b3f33b8a29e0988cb20b24f23599a47ad0cae81ad7720a49986a4e7a33dcf371",
+    "codec_worker.py": "c9bf2fda217d4d7b34a859613517fac95dc98b7830929a83ac8f50bd25d81445",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "stage_metric_cache.py": "40c6682824bae457c9feabea1ba5022532497125262944bad9f4dbfe13a9bb80",
+    "metric-cache-manifest.json": "d3adbd7bcb97f4e399c93d1dcccafa6af3b5a7dd75fdcafa5e99783343f180fd",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "paired_score_worker.py": "cb7c2843688253a2f916897ac50b6d41cc42e475def7f0c35e0b144c705a20fc",
+    "k4_contract.py": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9",
+    "test_k4.py": "ecb43c27b642aaec8d8e48d6e368bb952ca91e4e0cc3ec1f4b2caddbe8f1950f",
+    "segments.py": "897c6ca52b0faa196c33ddb21d40d3411e1efea6dbe751d11f708ea6f6fe2a03",
+    "align.py": "f36f373ba98de79368a0f54d83769c90e79e0f536ab5ccda8ce9821c8e6eabcf"
+  }
+}

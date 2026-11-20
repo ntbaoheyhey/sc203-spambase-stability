@@ -1,3 +1,13 @@
+## 2026-11-20T03:09:38.566882+00:00 — C2 nhánhN theo prereg; C3 xác nhận primary test60
+
+Sau blind prereg3e92262967, C2 đã nhận verdict SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE và ACK nhánhN/no V/T search. Không scientific GPU/confirm theo thiết kế này; C2 viết report âm, cohort/hạ tầng giữ lại. Đây không là bằng chứng mọi separator kém hoặc mọi hướng vocal bất khả thi. Một hướng thay thế cần thiết kế và authority độc lập; C1 không tự đổi mapping sau verdict. [Release/cohort](../v32/C2_COHORT_INTAKE.md).
+
+C3 đã tái tính66primary/floor/loss/gates của test60 và khớp verdict; waveform/secondary còn mở. FAD K1raw/H1raw-aligned có point mismatch; hai phép tính thứbaH1 xác nhận, CI vẫn trong toleranceMC. Không sửa gate/verdict hoặc nhận full independent validation. [Test60](../v32/C3_TEST60_INTAKE.md), [FAD](../v32/C3_FAD_INTAKE.md). Chưa gửi nội dung ra ngoài nhóm.
+
+## 2026-11-20T02:12:44.056097+00:00 — DECISION_REQUEST: archive evidence để đạt65GB
+
+Đĩa hiện54.665GB; đã dọn cache tái tạo được≈1,932MB, chưa đạt65GB. Candidate archive ngoài ổ: run1400-wavs-sdkfix≈29,661GB và v20b≈8,478GB; đây là evidence, chưa xóa. Cần nhóm cung cấp đích archive và quyết định sau copy/hash verification. [Danh sách20mục và receipt](../v32/DISK_AUDIT_v32b.md). F8 và scientific gates không đổi.
+
 ## 2026-11-20T02:07:10.566784+00:00 — localisation test60 đủ cohort
 
 Verdict `SEPARATOR_FLOOR_TOO_HIGH`, subreason `NO_DOMINANT_STAGE`. Ba quantities raw whole vocal (mean/CI95,48nguồn), không pooling separator:
@@ -380,3 +390,17 @@ Giả định: pilot sẽ lặp lại ở64 và trên natural long-form — chư
 ## 2026-11-17T08:35:52.340162+00:00 — Phase A importance hoàn tất
 
 Đã kiểm: đủ40 joint×64 TRAIN,2.560 identities trước cutoff; full40 importance COMPLETE,9 hashes PASS. Sáu outcome qua cổng LOOCV; runtime R²0,2947 nên giới hạn dự báo vẫn rõ. Bảng và số từ Kaggle trongPHASE_A_IMPORTANCE.md; không nhân quả/không chọn TEST. Seed floor baseline0 không phải noise estimate. K5 cohort64 đã khóa và stage đã submit; K-track vẫn tiếp tục, chưa verdict mới.
+
+## 2026-11-20T02:40:24.082407+00:00 — bản đọc v32 đã reviewed; kiểm chứng C3 một phần
+
+Đã hoàn tất [PDF14trang](../v32/PAPER_READING_COPY.pdf) và [Markdown](../v32/PAPER_READING_COPY.md) từ prose7cf11c6344, đủ H và full test60. Verdict NO_DOMINANT_STAGE giữ nguyên; không causal attribution hoặc chọn Method B. [Receipt](../../outputs/v32/provenance/reading_copy_reviewed.json).
+
+C3 đã tái lập scalar/runtime/H5/H2-G/structural trong phạm vi đã khóa; FAD, waveform V3 và test60 V4 chưa xong. [Phạm vi](../v32/C3_PRIMARY_INTAKE.md). B do C2 là paper chính; F8 trống, chưa official test. Không gửi nội dung verdict này cho C2 trước prereg mù đãcommit/push. DECISION_REQUEST archive evidence trong DISK_AUDIT_v32b vẫn cần nơi backup; chưa xóa evidence.
+
+## 2026-11-20T02:41:43.337034+00:00 — phạm vi dữ liệu của bài B
+
+C2 đã kiểm inner metadata splits nhưng released SonicMaster weights chưa gắn được exact training-source manifest. C1 ACK tiếp tục source-disjoint SC203-held-out inner TRAIN, ghi checkpoint exposure UNKNOWN. Không gọi cohort mới của SC203 là model-unseen; chưa cấp quyền external confirmation hoặc official test. Trước claim unseen-music, nhóm cần evidence training provenance gắn weights hoặc chốt một phương án external confirmation riêng. [Receipt](../../outputs/v32/provenance/c2_provenance_intake.json).
+
+## 2026-11-20T02:46:57.865159+00:00 — H6 có đủ metadata định danh
+
+[Addendum](../v32/H6_IDENTITY_ADDENDUM.md) bổ sung đủ1.000nguồn/7.000item, đối chiếu mọi5.586item trong cache. Chưa chứng nhận waveform/config reuse hoặc clean reference thật; F8 chưa có quyền chạy. Đây là metadata nhỏ, không mở audio, score hay job mới.

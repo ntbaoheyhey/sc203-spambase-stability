@@ -1,0 +1,116 @@
+{
+  "utc": "2026-11-20T02:18:24.303417+00:00",
+  "before": {
+    "version": 1,
+    "created_utc": "2026-11-20T01:40:32.319465+00:00",
+    "authority": "C1",
+    "leases": {
+      "C1": [
+        "aajayagh",
+        "nthkhanh",
+        "maitvng",
+        "khanhvyk",
+        "gianghuongtruong",
+        "mnhcutephoomaique",
+        "hoangan269",
+        "lquangnhtt"
+      ],
+      "C2": [
+        "hngnguynqucc",
+        "vyonle",
+        "doanemily",
+        "sirvesta128",
+        "vientaifjs"
+      ],
+      "C3": [
+        "vanthinhh",
+        "tietietie",
+        "cementtttt",
+        "tnpham1710"
+      ]
+    },
+    "c1_residual": [],
+    "history": []
+  },
+  "after": {
+    "version": 2,
+    "created_utc": "2026-11-20T01:40:32.319465+00:00",
+    "authority": "C1",
+    "leases": {
+      "C1": [
+        "aajayagh",
+        "nthkhanh",
+        "maitvng",
+        "lquangnhtt"
+      ],
+      "C2": [
+        "hngnguynqucc",
+        "vyonle",
+        "doanemily",
+        "sirvesta128",
+        "vientaifjs"
+      ],
+      "C3": [
+        "vanthinhh",
+        "tietietie",
+        "cementtttt",
+        "tnpham1710"
+      ],
+      "C4": [
+        "khanhvyk",
+        "gianghuongtruong",
+        "mnhcutephoomaique",
+        "hoangan269"
+      ]
+    },
+    "c1_residual": [],
+    "history": [
+      {
+        "utc": "2026-11-20T02:18:24.303417+00:00",
+        "from_version": 1,
+        "to_version": 2,
+        "authority": "C1",
+        "reason": "REQUEST_v32b_C4: transfer four accounts after fresh exact-ref C1 reconciliation; 71 C1 manifests terminal or authenticated-absent, no ACTIVE/PREPARED residual.",
+        "transferred_from": "C1",
+        "transferred_to": "C4",
+        "accounts": [
+          "khanhvyk",
+          "gianghuongtruong",
+          "mnhcutephoomaique",
+          "hoangan269"
+        ],
+        "evidence": "outputs/v32/provenance/account_leases_v2.json",
+        "submission_admission_granted": false
+      }
+    ]
+  },
+  "shared_record_sha256": "88ac2d81d219d7da30627a2ccf837e3aa79b1258e6c885f16d43c7df4526df82",
+  "audits": [
+    {
+      "path": "outputs/v32/provenance/resume_exact_khanhvyk.json",
+      "sha256": "3f9070ea1faf9cd49a978fa57c345fb35f1b576d4a7869f08c22ead5a697ad64",
+      "refs": 6
+    },
+    {
+      "path": "outputs/v32/provenance/resume_exact_gianghuongtruong.json",
+      "sha256": "4484979f075f10a747dd7d10c33797680453a427dccef13cb94af17fb5d01f69",
+      "refs": 7
+    },
+    {
+      "path": "outputs/v32/provenance/resume_exact_mnhcutephoomaique.json",
+      "sha256": "10b9e9860a6344aa5d62385ec50fa255f36fdc479c4d0b81ca0790f22deb7e48",
+      "refs": 42
+    },
+    {
+      "path": "outputs/v32/provenance/resume_exact_hoangan269.json",
+      "sha256": "61910b5a4f07313c7fbe611f421d661e478b457cb047624683d8bfae689ca73f",
+      "refs": 16
+    }
+  ],
+  "c1_manifest_count": 71,
+  "c1_residual": [],
+  "atomic_replace": true,
+  "admission_guard_unchanged": true,
+  "live_capacity_caveat": "C1 exact refs only; prior full scans for khanhvyk and mnhcutephoomaique were incomplete. Every lane still must verify full live capacity including QUEUED before any submission.",
+  "metric_calls_local": 0
+}

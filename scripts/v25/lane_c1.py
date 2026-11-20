@@ -4,6 +4,7 @@ import fcntl
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 from account_pool import LANES, ROOT, lease_record
 
@@ -18,19 +19,19 @@ def update_status():
     state = (ROOT/'docs/v26/STATE.md').read_text()
     match = re.search(r'INBOX_C1_READ_LINES=(\d+)', state)
     lines = [datetime.now(timezone.utc).isoformat(), 'HEAD_PUSHED '+head,
-        'C1 integrator; leases v'+str(lease_record()['version']),
-        'P1: full-cohort localisation aggregate; then evidence/manuscript integration.',
+        'C1 tích hợp; leases v'+str(lease_record()['version'])+'; disk '+format(shutil.disk_usage(ROOT).free/1e9, '.3f')+' GB',
+        'P1 COMPLETE: test60 NO_DOMINANT_STAGE; tích hợp bản thảo và kiểm chứng của C3.',
         'Active C1 refs: '+(', '.join(active) or 'none'),
         'INBOX_C1_READ_LINES='+ (match.group(1) if match else '0'),
-        'Method B belongs to C2; official test closed until F8.',
-        'Needs: full verified localisation before VERDICT; C3 findings via inbox.']
+        'Method B thuộc C2; baseline/harness thuộc C4; F8 trống, official test đóng.',
+        'Cần từ lane: SHA prereg mù C2, findings C3, FREEZE/MERGE_READY C4; C1 xử lý theo protocol.']
     (LANES/'STATUS_C1.md').write_text('\n'.join(lines)+'\n')
 
 
 def send(to, message_id, kind, body):
-    assert to in {'C2', 'C3'} and len(body.splitlines()) <= 15
+    assert to in {'C2', 'C3', 'C4'} and len(body.splitlines()) <= 15
     assert kind in {'INFO', 'ACK', 'REJECT', 'VERDICT'}
-    assert re.fullmatch(r'C[123]-[A-Za-z0-9-]+', message_id)
+    assert re.fullmatch(r'C[1234]-[A-Za-z0-9-]+', message_id)
     with (LANES/f'INBOX_{to}.md').open('a+') as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
         stream.seek(0)

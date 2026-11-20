@@ -1,0 +1,136 @@
+"""Kaggle-only tests of C4 authority, data boundary and live capacity guards."""
+import copy
+from pathlib import Path
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path.cwd()/'scripts/lanes/c4'))
+from guards import validate_lease, stop_guard, job_folder, science_allowed, check_local
+
+
+def lease():
+    return dict(authority='C1', version=2,
+                leases={'C1':['owner'], 'C2':['method'], 'C3':['verify'], 'C4':['baseline']},
+                c1_residual=[])
+
+
+class AuthorityTests(unittest.TestCase):
+    def test_only_current_lease_and_c4_ref_can_mutate(self):
+        self.assertEqual(validate_lease(lease(), 'baseline', 'baseline/sc203-c4-smoke')['version'], 2)
+        for account,ref in [('owner','owner/sc203-c4-smoke'), ('baseline','baseline/sc203-v29-residual'),
+                            ('baseline','owner/sc203-c4-smoke')]:
+            with self.subTest(account=account,ref=ref), self.assertRaises(RuntimeError):
+                validate_lease(lease(),account,ref)
+
+    def test_missing_overlapping_or_residual_lease_denied(self):
+        variants=[]
+        row=lease();del row['leases']['C4'];variants.append(row)
+        row=lease();row['leases']['C1'].append('baseline');variants.append(row)
+        row=lease();row['c1_residual']=[dict(kernel_ref='baseline/sc203-c4-smoke')];variants.append(row)
+        row=lease();row['authority']='C4';variants.append(row)
+        for row in variants:
+            with self.subTest(row=row),self.assertRaises(RuntimeError):
+                validate_lease(row,'baseline','baseline/sc203-c4-smoke')
+
+    def test_only_existing_lane_stop_files_stop(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'work';root.mkdir();lanes=Path(temp)/'coord';lanes.mkdir()
+            (lanes/'OLD_STOP_NOTE.md').write_text('stop')
+            (lanes/'STOP_C1').touch()
+            stop_guard(root,lanes)
+            for p in [root/'STOP',lanes/'STOP_ALL',lanes/'STOP_C4']:
+                p.touch()
+                with self.assertRaises(RuntimeError):stop_guard(root,lanes)
+                p.unlink()
+
+    def test_path_escape_and_other_lane_denied(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            self.assertEqual(job_folder(root,Path('outputs/lanes/c4/jobs/c4-ok')).name,'c4-ok')
+            for p in ['outputs/v25/jobs/c4-bad','outputs/lanes/c2/jobs/c4-bad','../c4-bad',
+                      'outputs/lanes/c4/jobs/c4-ok/child']:
+                with self.subTest(path=p),self.assertRaises((RuntimeError,ValueError)):
+                    job_folder(root,Path(p))
+
+    def test_train_only_and_confirm_stays_locked(self):
+        row=dict(new_test_compute=False,authority=dict(phase='parity',official_split='train'))
+        self.assertTrue(science_allowed(row))
+        for key,value in [('official_split','test'),('phase','test60')]:
+            bad=copy.deepcopy(row);bad['authority'][key]=value
+            with self.assertRaises(RuntimeError):science_allowed(bad)
+        bad=copy.deepcopy(row);bad['new_test_compute']=True
+        with self.assertRaises(RuntimeError):science_allowed(bad)
+        for phase in ['dev','confirm']:
+            bad=copy.deepcopy(row);bad['authority']['phase']=phase
+            with self.assertRaises(RuntimeError):science_allowed(bad)
+
+    def test_low_disk_and_wrong_branch_deny_mutation(self):
+        with patch('guards.stop_guard'),patch('guards.shutil.disk_usage') as disk,\
+             patch('guards.subprocess.check_output') as branch:
+            disk.return_value=types.SimpleNamespace(free=49_999_999_999)
+            branch.return_value='lane/c4-baselines\n'
+            with self.assertRaisesRegex(RuntimeError,'50 GB'):check_local(Path.cwd())
+            disk.return_value.free=55_000_000_000
+            branch.return_value='research-v5-panel\n'
+            with self.assertRaisesRegex(RuntimeError,'Wrong branch'):check_local(Path.cwd())
+            branch.return_value='lane/c4-baselines\n'
+            check_local(Path.cwd())
+
+
+class CapacityTests(unittest.TestCase):
+    def test_transient_reads_retry_but_unreadable_status_never_passes(self):
+        from requests.exceptions import HTTPError
+        from live_capacity_c4 import capacity_read
+        blocked=HTTPError('PRIVATE_URL_OR_SECRET_MUST_NOT_BE_RECORDED')
+        blocked.response=types.SimpleNamespace(status_code=429)
+        pauses=[]
+        from unittest.mock import Mock
+        request=Mock(side_effect=[blocked,blocked,'COMPLETE'])
+        self.assertEqual(capacity_read(request,pauses.append),'COMPLETE')
+        self.assertEqual(pauses,[15,45])
+        request=Mock(side_effect=blocked)
+        with self.assertRaises(HTTPError):capacity_read(request,lambda _:None)
+        self.assertEqual(request.call_count,3)
+        missing=HTTPError('UNREADABLE_NON_SC203_REF')
+        missing.response=types.SimpleNamespace(status_code=404)
+        request=Mock(side_effect=missing)
+        with self.assertRaises(HTTPError):capacity_read(request,lambda _:None)
+        self.assertEqual(request.call_count,1)
+
+    def test_live_queued_and_residual_gpu_count(self):
+        # All active owner sessions count, regardless of lane or manifest ownership.
+        module=types.ModuleType('kagglesdk.kernels.types.kernels_api_service')
+        module.ApiGetKernelRequest=type('Request',(),{})
+        refs=['baseline/sc203-c1-old','baseline/sc203-c4-new','baseline/unrelated']
+        class Client:
+            def __enter__(self):return self
+            def __exit__(self,*_):pass
+            @property
+            def kernels(self):return self
+            @property
+            def kernels_api_client(self):return self
+            def get_kernel(self,request):
+                return types.SimpleNamespace(metadata=types.SimpleNamespace(enable_gpu=True,enable_tpu=False))
+        class API:
+            def kernels_list(self,**kw):
+                return [types.SimpleNamespace(ref=r) for r in refs[:1] if kw['page']==1] + [
+                    types.SimpleNamespace(ref=r) for r in refs[1:] if kw['page']==2]
+            def kernels_status(self,ref):
+                return types.SimpleNamespace(status=types.SimpleNamespace(name='QUEUED'))
+            def build_kaggle_client(self):return Client()
+        with patch.dict(sys.modules,{module.__name__:module}):
+            from live_capacity_c4 import live_capacity
+            result=live_capacity('baseline',API(),sleep=lambda _:None)
+        self.assertEqual(result['gpu'],3)
+        self.assertEqual(result['cpu'],1)
+        self.assertTrue(result['fully_paginated'])
+        self.assertEqual(result['pages'],3)
+        self.assertTrue(result['every_listed_status_read'])
+        self.assertEqual(result['out_of_scope_active_count'],1)
+        self.assertNotIn('unrelated',str(result))
+
+
+if __name__=='__main__':unittest.main()

@@ -15,3 +15,45 @@ Hai bundle core đã COMPLETE theo exact-ref API; sole dispatcher25688/caffeinat
 ## 2026-11-20T01:58:02Z — H6 chỉ kiểm identity metadata
 
 Inventory798 nguồn/5586 item được kiểm hash và identity mapping, chưa đủ official1000/7000 hoặc exact-config reuse. Không dùng score fields để chọn dữ liệu, method hay baseline. Giữ DRAFT/F8 trống và không tạo official job; [audit](H6_METADATA_AUDIT.md).
+
+## 2026-11-20T02:19:27.783816+00:00 — v32b: C4 và lease v2
+
+Chuyển khanhvyk, gianghuongtruong, mnhcutephoomaique, hoangan269 từ C1 sang C4 theo REQUEST_v32b_C4. Đối soát mới qua API cho71 manifest C1:69 terminal,2 ref lịch sử absent trong profile đã authenticate; không ACTIVE/PREPARED, c1_residual=[]. Ghi lease nguyên tử, tăng version2 và giữ history. Bốn metadata tests PASS: owner thuộc lease, STOP, residual exact ref, duplicate lease, capacity tính QUEUED/untracked và path guard. Dispatcher25688/caffeinate25690 không reload; automation cùngID ACTIVE15phút/promptv32b. [Snapshot lease/audit](../../outputs/v32/provenance/account_leases_v2.json), [resume](../../outputs/v32/provenance/resume_v32b.json).
+
+Lease transfer không cấp quyền submit: mọi lane đọc lại lease, full live capacity gồmQUEUED và quota ngay trước GPU. Full inventory cũ của khanhvyk lỗi404 và mnhcutephoomaique lỗi429 không được coi là capacity PASS. Sáu IAM lock theo C4-005 đã có trên inode gốc C1; C4 mở read-only/flock, tự giữ add-only/viewer/readback receipt trong prefix. C1 chưa đổi IAM. [Lock receipt](../../outputs/v32/provenance/c4_shared_locks.json). Harness thuộc C4; C1 chỉ merge sau kiểm prefix, C2/C3 dùng commit đã merge và pin.
+
+## 2026-11-20T02:19:27.783816+00:00 — dung lượng dưới60GB, evidence bất biến
+
+Đĩa hiện54.184GB; audit đã ghi20 mục lớn nhất, chỉ dọn167 bytecode tái tạo được (1,931,927bytes). Không xóa evidence/output/gitobjects/venv hoặc file lane; mục tiêu65GB chưa đạt. DECISION_REQUEST về nơi archive nằm trong CHAT_OUTBOX và DISK_AUDIT_v32b; chưa có backup/approval để xóa evidence. Chỉ metadata/prose/render nhỏ; dưới50GB là hard stop. [Audit](DISK_AUDIT_v32b.md).
+
+## 2026-11-20T02:19:27.783816+00:00 — tích hợp verdict đầy đủ, không diễn giải tên umbrella thành cơ chế
+
+Full test60 đã verified và pushcbbefac055: SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. A−F/B−F có lowerCI>0 nhưng mọi paired A−B CI chứa0 ở ba separator/raw-aligned. Giữ gate và subreason; không quy kết separator floor gây thất bại, không equivalence/causal attribution. Primary48 đủ;2322 dòng secondary có missingness/NA vẫn hiển thị. [Diễn giải](LOCALISATION_INTERPRETATION.md), [review metadata C1](../../outputs/v32/provenance/localisation_full_reviewed.json).
+
+C3 và C4 đã ACK full verdict. C2 chưa gửi prereg mù đã commit/push nên không gửi verdict body/path cho C2. C2-DEV001 về vô tình hiển thị official-test lịch sử đã được ACK; cần evidence deviation committed để C3 đánh giá. C1 không thiết kế/chọn Method B. B là paper chính, A là audit trung thực; F8 trống. Chỉ tạo reading copy v32 từ prose commit mới, giữ PDF16trang và mọi report/receipt H/localisation đã hoàn tất.
+
+## 2026-11-20T02:40:24.082407+00:00 — hoàn tất review bản đọc, giữ pin và giới hạn C3
+
+Bản đọc v32 từ prose7cf11c6344 đã kiểm14 trang/119 khối/82 URL, source và renderer hashes khớp. Receipt review riêng không sửa render receipt lịch sử hoặc report khoa học. PDF v29 và R2 giữ nguyên. Tiếp nhận C3 tại b4815782254: scalar/runtime/H5/H2-G/structural khớp; FAD/V3/V4 và manuscript độc lập chưa verified. C1 kiểm bytes/flags, không chạy số trên Mac và không đổi gate/verdict. [Review](../../outputs/v32/provenance/reading_copy_reviewed.json), [C3](C3_PRIMARY_INTAKE.md).
+
+C2 deviation committed đã xác nhận, không mở blindgate; phạm vi blindness phải ghi đúng test60/confirm, không phủ nhận historical official-test exposure. C4-007 đã ACK sau kiểm commit54e7576850: lỗi capacity404 trước save có evidence, guardr2 result/proof khớp. Giữ fail-closed, exact ref/live capacity/quota trước mỗi admission; lease transfer không cấp quyền submit. Không MERGE_READY/FREEZE và không lane merge. [Intake](../../outputs/v32/provenance/lane_evidence_intake.json).
+
+## 2026-11-20T02:41:43.337034+00:00 — ACK C2-012, giới hạn checkpoint exposure
+
+Đọc C2-D008/data audit tại df3c3b6fe4: inner TRAIN/val/test metadata không chứng minh tập huấn luyện của released checkpoint. Chấp nhận tiếp tục phần thiết kế/khóa source-disjoint SC203-held-out inner TRAIN đã thuộc v32, luôn ghi exposure UNKNOWN; không cho claim model-unseen hoặc chọn Method B từ test60. Cohort144/240 còn prospective, C2/C4 khóa theo protocol. Claim unseen cần weight-bound source provenance hoặc quyết định riêng cho external confirmation; chưa cấp quyền external data/official evaluation. [Receipt](../../outputs/v32/provenance/c2_provenance_intake.json).
+
+## 2026-11-20T02:46:57.865159+00:00 — bổ sung identity H6 từ metadata đãcache
+
+Dùng đúng receipt c3fbba907378 và revision04cc0dd51ff; chỉ định danh/shard/ordinal/globalindex/interval, không score fields hoặc waveform. Kiểm1.894hashes, đủ1.000source/7.000item và đối chiếu5.586cached IDs; bản đồ khoảng1MB, không job. Phần thiếu identity metadata được giải quyết; reuse/clean reference bytes/final protocol/FREEZE/F8 chưa có authority. Không đổi completed H6 cache report hay PDF đãreviewed; [addendum](H6_IDENTITY_ADDENDUM.md) giữ riêng chronology.
+
+## 2026-11-20T03:08:19.434814+00:00 — C2 nhánh N và tiếp nhận C3 test60, không sửa gate
+
+C1 kiểm cohort144/240 tại29abee2612:384row/352shard,110identitypins/4374exclusions. Sau đó blind prereg3e92262967 và SHA23d4db8d42014 đãpush/đọc lại trước VERDICT C1-012. C2 ACK mapping N cho SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE; không tìm V/T, không scientific GPU/confirm. Giữ cohort/infrastructure, viết report âm. Hướng thay thế cần thiết kế/authority độc lập, không đổi mapping sau outcome. C4 đã nhận INFO, không hủy job đang chạy. [Cohort và release](C2_COHORT_INTAKE.md).
+
+C3 test60 tại5332cfc7a1 khớp66primary/floor/loss/gates/verdict. Hai third H1 xác nhận outside-tolerance point; K1third/cutoff chưa đủ evidence, ba point MISMATCH và bốn CI MATCH_WITHIN_MC giữ nguyên. Không đổi estimator/tolerance/verdict hoặc chạy lại K/H; C1 chỉ cập nhật scope manuscript. [Test60](C3_TEST60_INTAKE.md), [FAD](C3_FAD_INTAKE.md).
+
+MERGE_READY C2-018 và C3-006 đã independently prefix-check100/198 paths và merge một lần/lane, hooks PASS, push. Partial merge không chứng nhận pending results, CUDA hoặc scientific admission. Giữ automation cùngID, sole dispatcher và leasesv2; chỉ file nhỏ. [Merge receipt](../../outputs/v32/provenance/lane_merges_reviewed.json), [control](../../outputs/v32/provenance/integration_control_reviewed.json).
+
+## 2026-11-20T03:09:38.566882+00:00 — C4-008 shared lock, không thay IAM
+
+Tạo đúng original C1 inode cho `dataset:lquangnhtt/sc203-v25-analysis-wheels`, tên SHA-prefix `f7f6627ed125fad840e1.lock`; giữ58inode trước đó, không unlink/replace hoặc đổi resource owner/version/roles. C4 tự dùng read-only/flock và intent/readback guard. Request chỉ cho fixed-TRAIN harness smoke đãthuộc phạm viC4, không mở C2 dev/confirm dưới nhánhN. [Receipt](../../outputs/v32/provenance/c4_analysis_wheels_lock.json).

@@ -1,5 +1,7 @@
 # Bản nháp thảo luận — điều nhận dạng được từ audit SonicMaster
 
+Kiểm chứng độc lập hiện còn giới hạn: Kiểm chứng C3 tại5332cfc7a1: scalar/runtime/structural H1 đã khớp trong phạm vi đã khóa, nhưng FAD point raw/aligned có sai khác ngoài tolerance được hai phép tính thứ ba xác nhận. FAD CIs vẫn MATCH_WITHIN_MC và NI upper PASS. Các số/verdict gốc giữ nguyên trong lúc chẩn đoán cutoff; chưa gọi full five-gate WIN đã được tái lập độc lập. [Phạm vi và hashes](../v32/C3_FAD_INTAKE.md).
+
 Bản nội bộ ngày 19/11/2026 giờ Việt Nam, nối [tóm tắt](PAPER_ABSTRACT_DRAFT.md), [phương pháp](PAPER_METHODS_DRAFT.md) và [kết quả](../v28/PAPER_RESULTS_DRAFT.md). Phần dưới diễn giải evidence đã kiểm; không mở thí nghiệm hoặc thay quy tắc quyết định.
 
 ## Vị trí bài A sau đối chứng upstream
@@ -24,11 +26,11 @@ PQ dự đoán production quality; ViSQOL là metric dự đoán theo recipe và
 
 ## Localisation chưa nhận dạng được tầng gây lỗi
 
-Native TRAIN screen chỉ giữ Mel-Band; HTDemucs/SCNet fail resum max. Đây là kết quả lịch sử được bảo toàn, không là gate hiện hành sau deviation v29b. Reviewer ruling trước test giữ vocal native và dựng accompaniment residual cho cả ba separator; mọi screen khác và TRAIN calibration giữ nguyên. Ba inference test60 đã verified, core/supplement scoring đang tiến tới aggregate đầy đủ. Chưa có test verdict, nên chưa nhận operational VAE/restoration-path dominance. [Ruling](TEST_SUBSET_RULING.md), [native appendix](LOCALISATION_NATIVE_MODE_APPENDIX.md), [report](LOCALISATION_REPORT.md).
+Native TRAIN screen chỉ giữ Mel-Band; HTDemucs/SCNet fail resum max. Đây là kết quả lịch sử được bảo toàn, không là gate hiện hành sau deviation v29b. Reviewer ruling trước test giữ vocal native và dựng accompaniment residual cho cả ba separator; mọi screen khác và TRAIN calibration giữ nguyên. Full aggregate test60 đã verified/committed với SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. Cả A/B vượt operational envelope ở ba model/raw-aligned, nhưng CI paired A−B đều chứa0; không model nào đạt geometry dominance. Umbrella không quy nguyên nhân cho separator kém; kết quả không là equivalence hoặc causal attribution. [Diễn giải đầy đủ](../v32/LOCALISATION_INTERPRETATION.md). [Ruling](TEST_SUBSET_RULING.md), [native appendix](LOCALISATION_NATIVE_MODE_APPENDIX.md), [report](LOCALISATION_REPORT.md).
 
 Với accompaniment residual, tổng stems đúng mixture do phép dựng ngay cả khi vocal sai. Resum identity không đo accuracy; native resum chỉ phản ánh mixture fidelity. Cross-separator agreement không loại shared bias hoặc biến pseudo-reference thành true stem. Deviation đã ghi trước test dùng floor max(TRAIN consistency,cross-separator C distances), không chọn theo Cv/S. Test60 giữ đủ48 vocal+12 no-vocal và không loại nguồn1592523 từ chẩn đoán TRAIN. [Prereg/deviation](PREREG_LOCALISATION.md), [TRAIN outlier](TRAIN_OUTLIER_1592523.md).
 
-V0 và v29 trả lời hai câu hỏi riêng. V0 KILL tuyến split-before-codec đã thử, không được mở lại từ gain mix. V29 dùng separator như công cụ đo và đang chạy theo residual ruling; chưa có full-cohort localisation verdict. Theo v32, Method B do C2 sở hữu và prereg các nhánh mù trước verdict; C1 chỉ chuyển verdict đầy đủ đã verified/committed. Pilot chỉ trên TRAIN/fresh theo gate khóa trước, không tune từ test60 hoặc nhận separation nói chung vô ích. [V0](../v28/V_TRACK.md), [v29](LOCALISATION_REPORT.md), [authority v30](../v30/REQUEST_v30.md).
+V0 và v29 trả lời hai câu hỏi riêng. V0 KILL tuyến split-before-codec đã thử, không được mở lại từ gain mix. V29 dùng separator như công cụ đo và đã có full-cohort verdict NO_DOMINANT_STAGE theo residual ruling. Theo v32, Method B do C2 sở hữu và prereg các nhánh mù trước verdict; C1 chỉ chuyển verdict đầy đủ đã verified/committed. Pilot chỉ trên TRAIN/fresh theo gate khóa trước, không tune từ test60 hoặc nhận separation nói chung vô ích. [V0](../v28/V_TRACK.md), [v29](LOCALISATION_REPORT.md), [authority v30](../v30/REQUEST_v30.md).
 
 ## Kết quả âm giới hạn từng giả thuyết đã thử
 

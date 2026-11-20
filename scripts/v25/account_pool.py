@@ -20,7 +20,9 @@ LEASES = LANES/'ACCOUNT_LEASES.json'
 def lease_record():
     record = read_json(LEASES)
     assert record['authority'] == 'C1' and record['version'] >= 1
-    accounts = [a for lane in ('C1', 'C2', 'C3') for a in record['leases'][lane]]
+    lanes = set(record['leases'])
+    assert lanes in ({'C1', 'C2', 'C3'}, {'C1', 'C2', 'C3', 'C4'}), 'Unknown lease lanes'
+    accounts = [a for lane in sorted(lanes) for a in record['leases'][lane]]
     assert len(accounts) == len(set(accounts)) and set(accounts) <= ALLOWED
     return record
 

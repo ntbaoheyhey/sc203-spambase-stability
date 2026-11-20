@@ -86,11 +86,12 @@ monofont: Menlo
 colorlinks: true
 toc-title: "Mục lục"
 header-includes:
-  - \usepackage{seqsplit}
   - \emergencystretch=4em
   - \AtBeginDocument{\raggedright}
   - \setlength{\parskip}{0.35em}
 ---
+
+\clearpage
 
 Bài B do C2 sở hữu là paper chính theo quyết định v32. Tài liệu này tập hợp
 phần audit A và localisation của C1; chưa mô tả hoặc chọn phương pháp B.
@@ -123,7 +124,22 @@ gốc giữ đầy đủ tables, missingness, prereg và mọi giới hạn khoa
     text = text.rstrip() + '\n'
     output.write_text(text)
     # Long identifiers may wrap in PDF; scientific prose and numbers are unchanged.
-    rendered = re.sub(r'`([^`\n]{30,})`', lambda m: '\\texttt{\\seqsplit{' + m[1].replace('_', r'\_') + '}}', text)
+    def wrap_identifier(match):
+        if len(match[1]) < 15:
+            return match[0]
+        escaped = {'\\': r'\textbackslash{}', '_': r'\_', '%': r'\%',
+            '&': r'\&', '#': r'\#', '$': r'\$', '{': r'\{', '}': r'\}',
+            '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}
+        body = r'\allowbreak{}'.join(escaped.get(c, c) for c in match[1])
+        return r'\texttt{' + body + '}'
+    # Consume every complete code span. A length-constrained regex can start
+    # at a closing backtick and accidentally treat intervening prose as code.
+    rendered = re.sub(r'`([^`\n]+)`', wrap_identifier, text)
+    rendered = '\n'.join(re.sub(r'(?<=\d);(?=[+\-−\d])',
+        lambda _: r';\allowbreak{}', line) if line.startswith('|') else line
+        for line in rendered.split('\n'))
+    rendered = rendered.replace('## 6. Bản đồ uncertainty của từng nghiên cứu',
+        '\\clearpage\n\n## 6. Bản đồ uncertainty của từng nghiên cứu')
     (qa / 'render.md').write_text(rendered)
     command = ['pandoc', str(qa/'render.md'), '--from=markdown', '--pdf-engine=xelatex', '--table-of-contents', '--toc-depth=1', '--verbose', '-o', str(pdf)]
     proc = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)

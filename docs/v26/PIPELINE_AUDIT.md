@@ -1,3 +1,31 @@
+## 2026-11-20T03:08:19.434814+00:00 — cohort/prereg C2 và primary test60 C3 đã tích hợp
+
+[Cohort Method B](../v32/C2_COHORT_INTAKE.md) tại `29abee2612` được C1 kiểm 384 hàng/352 shard, 110 identity pins và 4.374 exclusions. Blind prereg `3e92262967` đã push/kiểm trước khi C1 gửi verdict qua C1-012; C2 ACK ánh xạ **N / no V/T search** vì SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. Chưa mở scientific GPU/confirm/F8. Cohort144/240 giữ nguyên; checkpoint exposure UNKNOWN, artist/album independence UNPROVED và waveform hashes pending.
+
+[C3 kiểm test60 primary](../v32/C3_TEST60_INTAKE.md) tại `5332cfc7a1`: 60 identities, 66 comparisons, 288 floor checks và 576 loss checks khớp; gates/verdict/subreason khớp. Waveform và bảng secondary chưa được xác minh độc lập. C1 chỉ đối chiếu hash/flags, arithmetic do C3 chạy Kaggle.
+
+[FAD intake C3](../v32/C3_FAD_INTAKE.md): bốn result đã kiểm hash; K1 raw và H1 raw/aligned còn point MISMATCH, K1 aligned MATCH_INDEPENDENT. Bốn CI MATCH_WITHIN_MC/NI upper PASS theo tolerance đã khóa. Tại `5332cfc7a1`, hai phép tính thứ ba H1 có output/proof xác nhận khác point C1; K1 third/cutoff chưa đủ evidence. Không đổi estimator, tolerance hoặc verdict, chưa gọi full five-gate WIN đã kiểm độc lập.
+
+C1 đã merge C2-018 (100 path) và C3-006 (198 path), đúng prefix, hooks PASS và đãpush; đây là partial evidence, không chứng nhận pending jobs. Bảy exact refs C1: sáu aggregate COMPLETE; W5 PREPARED authenticated-absent, không submit. Dispatcher25688/caffeinate25690 và automation15phút cùngID giữ nguyên. Đĩa 54.207 GB, chỉ file nhỏ; legacy/PDF/report gốc giữ nguyên. Inbox đã xử lý tới231. C4-008 đã ACK: tạo duy nhất shared analysis-wheels lock, giữ58inode cũ; không đổiIAM. Hai parity PASS mới là ACK củaC4, chưa nhận committed proof. [API](../../outputs/v32/provenance/integration_resume_exact.json), [control](../../outputs/v32/provenance/integration_control_reviewed.json), [merge](../../outputs/v32/provenance/lane_merges_reviewed.json).
+
+## 2026-11-20T02:46:57.865159+00:00 — H6 đầy đủ identity metadata, F8 vẫn đóng
+
+Bổ sung H6: [identity metadata đầy đủ](../v32/H6_IDENTITY_ADDENDUM.md) đã đối chiếu1.000source/7.000item tại revision đãpin và1.894shard hashes. Inventory cache798source/5.586item khớp toàn bộ;202source/1.414item chưa có trong17cặp cache không đồng nghĩa thiếu trên Kaggle. Chưa waveform/reference bytes, exact-config reuse, final protocol/FREEZE/F8; không official package. PDF v32 giữ snapshot prose trước bổ sung này.
+
+## 2026-11-20T02:40:24.082407+00:00 — bản đọc v32 reviewed và kiểm chứng C3 một phần
+
+[Bản đọc v32 PDF](../v32/PAPER_READING_COPY.pdf) / [Markdown](../v32/PAPER_READING_COPY.md) đã kiểm đủ14 trang,119 khối văn bản và82 URL; [review](../../outputs/v32/provenance/reading_copy_reviewed.json) ghim prose7cf11c6344 và renderer dc6e472fef. Các report khoa học, PDF16trang lịch sử và PDF R2 giữ nguyên. [C3 tiếp nhận](../v32/C3_PRIMARY_INTAKE.md) xác nhận scalar K1+/H1, runtime theo tolerance đã khóa, H1 cấu trúc, H2-G và H5; FAD độc lập/V3/V4 và kiểm manuscript chưa đủ, không gọi full five-gate WIN đã kiểm độc lập.
+
+C2-DEV001/002 đã có trên GitHub tại b35ac980a4; blindness chỉ tới test60 VERDICT và Method B confirm, không nhận chưa từng thấy số test lịch sử. C2 chưa gửi blind preregSHA, nên chưa gửi verdict body/path. C4 đã push bằng chứng capacity404 và guardr2 PASS7/7 tại54e7576850; khanhvyk có hai unreadable refs, không mở admission bằng SC203-only scan. Chưa MERGE_READY/FREEZE, không merge. [Receipt lane](../../outputs/v32/provenance/lane_evidence_intake.json).
+
+[Đối soát exact-ref](../../outputs/v32/provenance/reading_copy_resume_exact.json) xác nhận aggregate test60/H1/H4/H5/H7 COMPLETE, không activeC1; W5 PREPARED vẫn chưa submit. Dispatcher25688/caffeinate25690 và automation15phút cùngID giữ nguyên. Không submit hoặc compute khoa học mới; dưới60GB chỉ file nhỏ.
+
+## 2026-11-20T02:21:23.343330+00:00 — full test60 và lease bốn luồng
+
+Cập nhật v32b 2026-11-20T02:21:23.343330+00:00: full localisation test60 COMPLETE/verified; core30/30, supplement60/60, bundles6/6. Report đã pushcbbefac055: **SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE**. Primary48 đủ ở ba model/raw-aligned; A−F/B−F CI dưới>0 nhưng mọi paired A−B CI chứa0. Không equivalence/causal attribution; tên umbrella không quy nguyên nhân cho separator. [Report](../v29/LOCALISATION_REPORT.md), [diễn giải](../v32/LOCALISATION_INTERPRETATION.md), [review metadata C1](../../outputs/v32/provenance/localisation_full_reviewed.json), [resume/API](../../outputs/v32/provenance/resume_v32b.json). H2-Q WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ verdict. H6 metadata798nguồn/5586item, F8 trống. PDF R2 và bản đọc16trang giữ snapshot lịch sử.
+
+Leasev2 đã chuyển bốn account cho C4;71manifest C1 trên đó không ACTIVE/PREPARED (69terminal,2authenticated-absent);c1_residual=[]. AggregateCOMPLETE,0active C1, W5 PREPARED giữhold. Dispatcher25688/caffeinate25690 và automation15phút cùngID giữ nguyên. Admission vẫn đọc lease/live capacity gồmQUEUED; không submit/cancel mới. C3/C4 đã ACK verdict; C2 chưa blind preregSHA nên chưa nhận. C1 không chọn MethodB; C4 sở hữu baseline/harness. Đĩa54.196GB, mục tiêu65GB chưa đạt; chỉ file nhỏ, evidence giữ nguyên. [Lease/audit](../../outputs/v32/provenance/account_leases_v2.json), [khóa IAM C4](../../outputs/v32/provenance/c4_shared_locks.json), [disk audit](../v32/DISK_AUDIT_v32b.md).
+
 ## 2026-11-20T02:04:06.860217+00:00 — đủ sáu bundles; aggregate test60 đã admit
 
 Localisation core30/30, supplement60/60 và bundles6/6 verified; aggregate nthkhanh/sc203-v29-test-aggregate-r1 RUNNING từ package925619bf3b. Chưa verdict test60 và không gửi số từng phần. H2-Q full16×6 WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ kết quả đã khóa. H6 metadata798nguồn/5586item đãkiểm, chưa official1000/7000 hoặc exact-config reuse; F8 trống. [Snapshot](../../outputs/v32/provenance/progress_20261120T020406Z.json), [exact ref](../../outputs/v31/provenance/wake_reconcile_20261120T020256Z.json), [admission](../../outputs/v32/provenance/localisation_aggregate_admission_reviewed.json), [H6](../v32/H6_METADATA_AUDIT.md).
