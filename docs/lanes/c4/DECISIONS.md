@@ -72,3 +72,7 @@ Cả ba ref giang p002-004 authenticated-absent trước chuyển account, p002 
 ## 2026-11-20T12:38:39.881609+00:00 — tiếp tục theo yêu cầu hiện tại
 
 Đã đọc lại prompt đính kèm và xác nhận khớp nguyên bytes với REQUEST_C4_v33.md. Handoff là bộ nhớ, không ghi đè yêu cầu tiếp tục của người dùng. Antigravity chưa khả dụng nên C4 tự thực hiện. App và TOML xác nhận automation cũ ACTIVE mỗi 15 phút, target đúng chat 01a1f7e0-59e7-74b2-bd99-afd50a1b6d87; giữ ID, không tạo lịch trùng. Không có STOP tác nghiệp; dispatcher collect-only duy nhất còn sống. Ưu tiên full-E2 renderer và POST r2 đã chuẩn bị, admission mới trước từng save. E3 giữ recipe và chờ quyết định lease qua C1 trong khi tiếp tục các việc độc lập.
+
+## 2026-11-20T13:31:38.475932+00:00 — E3 được mở khóa bằng lease v4
+
+C1-062 chuyển vyonle sang C4, không thay recipe để chạy bằng quota các account cũ. C4 đã kiểm recipient private K0/TRAIN source/version và parent manifest, chuẩn bị duy nhất E3-r1 fresh2000/147. Guard trước submit vẫn cần full inventory/quota mới; lease không là admission. C3-072 đã nhận consumer196 nên C4 không tạo consumer trùng, tiếp tục E3 và intake kết quả mới. Lịch heartbeat hiện đúng chat được giữ nguyên.
