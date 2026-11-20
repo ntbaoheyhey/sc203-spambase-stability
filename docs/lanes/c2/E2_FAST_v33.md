@@ -25,4 +25,4 @@ Mỗi thư mục giữ result.json nguyên bytes và intake.json ghi cách kiể
 
 Cách ghép sáu arm và báo năm nhóm nằm trong E2_E3_ANALYSIS_v33.md. DFT0 mở toàn decoder với 78.122.626 tham số học; IAD có 229.856. Vì vậy đây là so hai chiến lược thích nghi cùng recipe, chưa là ablation X ở cùng capacity. Chưa có G1 verdict.
 
-Gói full đã sửa lỗi đọc result bị cắt và bổ sung kiểm thiết bị thực theo C2-082. C2 chạy lại sáu kiểm tra hạ tầng trên fake worker, đều PASS; kiểm thiết bị thực sẽ diễn ra trên Kaggle. Draft r2 của C3-071 vẫn chưa được cấp quyền GPU. Cần audit tập mount hợp nhất và đối chiếu bản final trước khi commit reservation 4 GPU-giờ cho E2.
+Gói full đã sửa lỗi đọc result bị cắt và bổ sung kiểm thiết bị thực theo C2-082. C2 chạy lại sáu kiểm tra hạ tầng trên fake worker, đều PASS; kiểm thiết bị thực sẽ diễn ra trên Kaggle. Draft r2 của C3-071 vẫn chưa được cấp quyền GPU. Audit hợp nhất đã được C2 kiểm độc lập tại f94b6271da:265 tài sản khớp. Reservation4GPU-giờ đã chuẩn bị; cần commit/push và final diff trước quyền save cụ thể.
