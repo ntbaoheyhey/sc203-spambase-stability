@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from src.lanes.c3 import devfit32_batch_v34 as batch
+from src.lanes.c3.refresh_devfit32_v34 import read_prior_clap
 
 
 class TwoFrameFixture:
@@ -23,6 +24,30 @@ class TwoFrameFixture:
 
 
 class ComponentStartup(unittest.TestCase):
+    def test_original_clap_vectors_require_matching_source_support_and_file(self):
+        base = dict(source_id='s', row_id='v1', score_support=[0,1320960],
+                    clap_recipe='C1_music_audioset_epoch15; pinned')
+        old_clean = dict(base, clean_pin={'sha256':'clean'}, embedding=[.25]*512)
+        old_s = dict(base, arm='S', audio_pins={'S':{'sha256':'s-wave'}}, clap_embedding=[.5]*512)
+        with tempfile.TemporaryDirectory() as dest:
+            root = Path(dest)
+            original = root/'original'/'results'
+            original.mkdir(parents=True)
+            (original/'result.json').write_text(json.dumps(dict(status='COMPLETE', split_lock_sha256='lock',
+                                                               rows=[old_clean, old_s])))
+            bindings = {'owner/original':dict(path='results/result.json',
+                         bindings=[['v1','S','v1','s-wave'],['v2','C','v1','clean']])}
+            members = {'v1':{'source_id':'s'},'v2':{'source_id':'s'}}
+            found = read_prior_clap(root, bindings, members, 'lock')
+            self.assertEqual(found, {('v1','S'):[.5]*512, ('v2','C'):[.25]*512})
+            members['v2']['source_id'] = 'other'
+            with self.assertRaises(AssertionError):
+                read_prior_clap(root, bindings, members, 'lock')
+            members['v2']['source_id'] = 's'
+            bindings['owner/original']['bindings'][0][-1] = 'different-file'
+            with self.assertRaises(AssertionError):
+                read_prior_clap(root, bindings, members, 'lock')
+
     def test_each_component_finishes_after_checkpoint_creation(self):
         pins = [{'repo': 'facebook/audiobox-aesthetics'}, {'repo': 'lukewys/laion_clap'}]
         resolve_weights = Mock(side_effect=['pq-weights', 'clap-weights'])

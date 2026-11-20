@@ -1,3 +1,21 @@
+Khi thay X đích bằng X của một nguồn khác, E3 dịch output về phía nguồn cho và làm tăng sai số so với C đích ở cả bốn mức w dương trên 32 nguồn DEV_FIT. Ở w = 0, hai bản render cho cùng kết quả.
+
+## Đối chứng IAD-shuffle
+
+C3 đã chấm đủ 224 cặp ở năm mức w, tổng cộng 1.120 phép so. Mỗi cặp dùng cùng checkpoint E3 và latent dự đoán của clip đích. Hệ số chiếu có dấu đo thành phần của thay đổi output dọc theo X cho trừ X đích. Hai cột MSE lấy shuffle trừ E3 đúng X. CI95 pointwise dùng 10.000 draw theo nguồn, seed 20261120, giữ cố định hoán vị nguồn cho seed 20333.
+
+| w | Nguồn | Hệ số chiếu [CI95] | ΔMSE tới X cho [CI95] | ΔMSE tới C đích [CI95] |
+|---:|---:|---:|---:|---:|
+| 0 | 32 | 0 [0 đến 0] | 0 [0 đến 0] | 0 [0 đến 0] |
+| 0,25 | 32 | 0,177 [0,107 đến 0,272] | −0,01218 [−0,01504 đến −0,00954] | 0,00132 [0,00051 đến 0,00225] |
+| 0,50 | 32 | 0,355 [0,206 đến 0,562] | −0,02296 [−0,02807 đến −0,01820] | 0,00270 [0,00143 đến 0,00420] |
+| 0,75 | 32 | 0,526 [0,288 đến 0,858] | −0,03113 [−0,03775 đến −0,02489] | 0,00427 [0,00263 đến 0,00625] |
+| 1,00 | 32 | 0,671 [0,342 đến 1,132] | −0,03585 [−0,04325 đến −0,02880] | 0,00600 [0,00395 đến 0,00846] |
+
+Ở w = 1, MSE tuyệt đối tới X cho là 0,06704 [0,05587 đến 0,07828] khi dùng X cho và 0,10289 [0,08545 đến 0,12067] khi dùng X đích, trên 32 nguồn. Hệ số chiếu là 0,935 [0,317 đến 2,095] trong hợp FOCUS (28 nguồn, 140 cặp) và 0,393 [0,281 đến 0,540] trên các bản phối có vocal (17 nguồn, 119 cặp). Cả 1.120 mẫu số đều dương. Các nguồn DEV_FIT đã có trong dữ liệu huấn luyện của SonicMaster. Phép đo giọng hát tách bằng ba separator và so sánh blend tại PQ khớp được báo riêng khi có kết quả. [Bảng đầy đủ cho năm w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_summary.csv) · [Giá trị theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_sources.csv) · [Các cặp waveform](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_variants.csv)
+
+## PQ của bốn tham chiếu
+
 Trên 32 nguồn DEV_FIT, Audiobox PQ của S thấp hơn C trung bình 0,228 điểm (CI95 −0,418 đến −0,097).
 
 | Phiên bản | Nguồn | PQ trung bình | CI95 theo nguồn |

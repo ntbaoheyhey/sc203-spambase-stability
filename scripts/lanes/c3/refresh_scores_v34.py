@@ -3,11 +3,12 @@ import argparse
 from pathlib import Path
 from kaggle_v34 import program,submit,collect,TABLES
 from run_focus_v34 import inputs,TABLES as FOCUS_TABLES
-from devfit32_inputs_v34 import OUT
+from devfit32_inputs_v34 import OUT, prior_reference_clap
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=('submit','collect'));p.add_argument('owner');p.add_argument('name')
     p.add_argument('--batch',action='append',default=[]);p.add_argument('--fad',action='store_true');p.add_argument('--noise-controls',action='store_true');p.add_argument('--joint-power',action='store_true');p.add_argument('--e3',action='store_true')
+    p.add_argument('--prior-reference-clap',action='store_true',help='Mount the original E2 reference vectors for FAD')
     args=p.parse_args()
     if args.action=='collect':
         outputs=TABLES|FOCUS_TABLES|{'iad_by_type_private.csv','matched_power.csv','type_precision.csv','focus_type_margins.csv'}
@@ -20,7 +21,13 @@ if __name__=='__main__':
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')
         spec=inputs();spec.update(batches=args.batch,run_fad=args.fad,run_joint_power=args.joint_power,run_e3=args.e3)
+        kernels = list(args.batch)
+        if args.prior_reference_clap:
+            if not (args.fad or args.joint_power):
+                p.error('--prior-reference-clap is used with --fad or --joint-power')
+            spec['prior_clap'] = prior_reference_clap()
+            kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
         spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
         submit(args.owner,args.name,program(Path('src/lanes/c3/refresh_devfit32_v34.py'),spec,'devfit32'),
-               kernels=args.batch,timeout=43200 if args.joint_power else (32400 if args.fad else 1800))
+               kernels=kernels,timeout=43200 if args.joint_power else (32400 if args.fad else 1800))
