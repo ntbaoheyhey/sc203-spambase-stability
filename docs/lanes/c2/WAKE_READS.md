@@ -7,4 +7,4 @@ REQUEST_C2_v33.md — đọc đầu tiên; yêu cầu v33 thay nhiệm vụ v32.
 
 Antigravity hiện không khả dụng theo người dùng: C2 tự nghiên cứu và triển khai.
 Nhánh N của Method B vẫn đóng; không mở V/T. Không đọc DEV_GATE/CONFIRM/OFFICIAL
-hoặc kết quả test60 để chọn thiết kế. Harness v33 do C3 sở hữu; C1 tích hợp và nâng lease v3.
+hoặc kết quả test60 để chọn thiết kế. Harness v33 do C3 sở hữu; C1 tích hợp và sở hữu lease hiện hành (v4: vyonle đã chuyển sang C4).

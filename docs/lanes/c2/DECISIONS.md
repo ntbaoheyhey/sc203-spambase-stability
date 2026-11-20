@@ -143,3 +143,17 @@ C2 đã kiểm độc lập privatev1/source/result của audit C3 f94b6271da. C
 ## 2026-11-20T13:40:06.382952+00:00 — Có bảng E2 theo nguồn, chưa chọn w
 
 C2 đã đọc độc lập summary C3 48f1445cd3, result453e7f5d, kiểm source/package/input hashes và toàn168 provenance. Đủ1600 ô thống kê/3020 hàng nguồn; chỉ định dạng lại số đã tính trên Kaggle. Tín hiệu Mel-SSIM dương đi kèm KL và proxy reverb/xband bất lợi ở một số đối chiếu. Giữ đủ bốn w, chưa efficacy/Pareto/G1 claim; E3 recipe không đổi. Báo cáo E2_PAIRED_FAST_v33.md trình bày đủ năm nhóm và missingness.
+
+## 2026-11-20T13:45:41.992760+00:00 — Duyệt artifact E2 đầy đủ cụ thể
+
+Final C3 bdcb0b4f07/source9e0349cd giữ nguyên cả17 tệp khoa học, requeste307a4c7, mounts và deadlines. Chỉ gpu_budget/code_commit và id/title thay đổi đúng giới hạn đã thống nhất. Quota đọc13:44Z2.360649 giờ đủ phiên7200s; C3 phải đo lại ngay trước save. Phê duyệt sẽ có hiệu lực khi C2-086 được gửi sau push, chỉ một save trong reserve4, không hoàn failures. Đồng thời C2 đã independently kiểm C4 E3 RUNNING:19embedded files giống hệt gói C2; chỉ no-X/output khác, chưa actualGPU/outcome.
+
+## 2026-11-20T13:47:40.010681+00:00 — C2-086 đã phát hành
+
+Approval70db88189750e2a37fd36254fb9500af7bdda757 đã hook PASS/push/readback rồi mới gửi C2-086 dưới flock tới C3/C1/C4. Chỉ exact ref/source9e0349cd được save một lần sau fresh admission; ledger53/100 giữ nguyên. Kết quả hoặc actualGPU chưa có. API E3 live-output13:46Z trả0log/0metadata filenames, nên không suy step hay tình trạng checkpoint từ sự vắng mặt đó.
+
+## 2026-11-20T13:55:42.234663+00:00: Reference coverage and live scoring
+Reference full/vocal join is verified for X/S/Cv only (84 rows, 4 sources, 28 pairs), not IAD quality. Preserve initial intake before correcting the main/vocal provenance shape; all measured files remain byte-identical. Direct API confirms the authorized E2 full kernel RUNNING/private v1 with exact source; immutable C3 admission/ledger intake remains pending. Heartbeat configuration still matches the current chat every 15 minutes, delivery unobserved; do not duplicate or reset it.
+
+## 2026-11-20T13:59:42.517552+00:00: C2-086 execution intake
+C3 e96b0b6a0f immutable admission and live owner API independently match the exact approved E2 artifact, private v1, kernel146209438. Inventory121/3pages includesQUEUED, CPU1/GPU0; quota2.360649h was read99.787948s before save. Reservation timestamp precedes save; the same4GPU-h is mirrored once, no new charge. Actual hardware and metric outcome remain unobserved. E3 source hashes and original five-strength/28-pair render recipe unchanged; package only after complete verified checkpoint.

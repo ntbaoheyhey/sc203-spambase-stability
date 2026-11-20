@@ -17,3 +17,43 @@ Cập nhật 2026-11-20T12:01:12.201274+00:00: C2 E3-r1 đã accepted privatev1 
 DEV_FIT4 latent metadata đã sao chép nguyên bytes từ C3 commit76f472851afe396660902e5dc0397a653b55b1af vào outputs/lanes/c2/c3_devfit4_latents_v33.json, SHA4d46fc059129354c99dc217e85f93b367ace3e4ad6d315dff6043d456f4e4d9c. COMPLETE28pairs/4sources theo đúng thứ tự waveform DEV_FIT4; membership/source-disjointness với TRAIN147 và split/contract hashes khớp. Account hng đã privatev1/source readback vanthinhh/sc203-c3-v33-latent-fit4-r1. Chỉ nhận metadata trên Mac; actual tensor/PCM checks thực hiện khi render trên Kaggle.
 
 Đã đối chiếu thêm 28 record JSON tại chính pin C3: mỗi record hash khớp manifest, hợp đồng NCT hợp lệ và toàn bộ C/X FLAC cùng decoded-PCM hashes khớp waveform stage. Đây là kiểm metadata; không đọc tensor hoặc audio trên Mac.
+
+## Chuyển từ checkpoint hoàn tất sang render
+
+Kiểm lại ngày 20/11 lúc tiếp tục: toàn bộ file `src/lanes/c2/iad/` và ba file
+test numerical trong manifest E3 vẫn khớp SHA tại submission. Hai arm E3 đang
+RUNNING; chưa dùng trạng thái này như bằng chứng đã đủ 2.000 bước. Sau khi
+collector nhận output terminal, chạy `verify_iad_training.py`, kiểm result và
+checkpoint hash, rồi commit/push trước khi đóng gói render. Nếu result là
+RESUME_REQUIRED, chỉ tiếp tục đúng checkpoint của experiment này; không render
+checkpoint thiếu bước hoặc lấy E2 thay thế.
+
+Lệnh đóng gói dưới đây là bước tiếp theo khi training COMPLETE đã được kiểm
+và push. Lệnh không tự submit:
+
+```sh
+python -B scripts/lanes/c2/package_iad_render.py c2-iad-render-e3-p001-r1 \
+  --account hngnguynqucc \
+  --training-job outputs/lanes/c2/jobs/c2-iad-e3-r1 \
+  --shared-recipe outputs/lanes/c2/shared_e3_recipe_v33.json \
+  --dev-result outputs/lanes/c2/c3_devfit4_waveforms_v33.json \
+  --dev-ref vanthinhh/sc203-c3-v33-stage-fit4-r1 \
+  --membership outputs/lanes/c2/DEV_FIT_rows_v33.jsonl \
+  --latent-result outputs/lanes/c2/c3_devfit4_latents_v33.json \
+  --latent-ref vanthinhh/sc203-c3-v33-latent-fit4-r1 \
+  --row-start 0 --row-count 28 --timeout 1800 --profile fast
+```
+
+Thực thi bằng Python C1 ở chế độ chỉ đọc, không cài gói vào môi trường đó.
+Nếu có exact resume, thay training-job bằng session cuối đã kiểm và ghi rõ
+chuỗi checkpoint; không sửa membership hoặc recipe. Package phải qua hook,
+push và fresh admission như mọi job GPU. Dự kiến giữ 1 GPU-giờ cho render
+(hai T4 × 1.800 giây), sau đó còn 4 GPU-giờ chấm E3 trong phần render/eval
+đã phân bổ. Chưa có package hoặc save E3-render ở thời điểm ghi bổ sung này.
+
+E2-render trước đó ghi wall_s = 1231.259449273 trong result; đây chỉ là thời
+gian worker đã đo, không bảo đảm tốc độ E3 và không dùng để hoàn budget.
+Renderer E3 phải nạp z_hat NCT gốc, đối chiếu C/X waveform pins, giải mã từng
+chunk và giữ support hiện hành. Sau khi xác minh 140 waveform, dùng
+`prepare_c3_request.py` để thêm field API harness đã pin; giữ request render
+gốc và provenance. Giao C3 điểm fast/full và phối hợp DFT0 C4 trên cùng cohort.
