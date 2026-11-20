@@ -219,6 +219,9 @@ def main():
         from live_capacity_c4 import live_capacity
         admission_stage('input_access')
         manifest['input_access'] = ensure_inputs(account, kernels=metadata['kernel_sources'], datasets=metadata['dataset_sources'])
+        for pin in manifest.get('kernel_source_pins', []):
+            observed = [r for r in manifest['input_access'] if r['kind'] == 'kernel' and r['ref'] == pin['ref']]
+            assert len(observed) == 1 and all(observed[0].get(k) == v for k, v in pin.items()), 'Mounted kernel source/version changed'
         admission_stage('final_package_and_science_guards')
         pre_submit(root, folder, manifest)
         admission_stage('full_live_capacity_final')
