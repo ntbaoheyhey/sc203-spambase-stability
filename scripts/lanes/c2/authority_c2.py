@@ -39,6 +39,16 @@ def admission(root, folder, manifest):
         assert manifest['recipe']['latent_source'] == 'oracle', 'Sonic latent contract not yet admitted'
         assert manifest['recipe']['steps'] == 200 and manifest['recipe']['require_sources'] == 8, 'Only real smoke currently admitted'
         assert manifest['recipe']['no_x'] is False, 'C4 owns the paired DFT0 allocation'
+        c3 = read_json(root/manifest['c3_data']['result_path'])
+        assert hashlib.sha256((root/manifest['c3_data']['result_path']).read_bytes()).hexdigest() == manifest['c3_data']['result_sha256']
+        assert c3['status'] == 'COMPLETE' and c3['n_complete'] == c3['n_requested'] == len(c3['rows']) == 8
+        assert not c3['failures'] and len({r['source_id'] for r in c3['rows']}) == 8
+        assert c3['split_lock_sha256'] == manifest['c3_data']['split_lock_sha256']
+        assert all(r['split'] == 'POOL_TRAIN' and r['inner_split'] == 'train' for r in c3['rows'])
+        proof = read_json(root/manifest['mechanics_proof_path'])
+        assert proof['status'] == 'VERIFIED_IAD_MECHANICS' and proof['full_vae']['pass_']
+        for path in ['src/lanes/c2/iad/'+name for name in ('model.py','data.py','losses.py','train.py','checkpoint.py')]:
+            assert hashlib.sha256((root/path).read_bytes()).hexdigest() == proof['source_hashes'][path], 'Training mechanics changed after verification'
         assert manifest['budget_policy_path'] == 'outputs/lanes/c2/v33_budget.json'
         assert any(p['ref'] == manifest['budget_policy_path'] for p in manifest['inputs'])
         from budget_c2 import admission as budget_admission

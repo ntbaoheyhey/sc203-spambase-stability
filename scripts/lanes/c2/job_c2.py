@@ -339,6 +339,13 @@ def main():
                 result = read_json(result_path)
                 wall_s = result.get('wall_s')
                 manifest['gpu_hours'] = result.get('gpu_h', wall_s*2/3600 if wall_s is not None else None)
+                if manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md' and read_json(folder/'kernel-metadata.json')['enable_gpu']:
+                    # Preserve a conservative whole-session charge; worker time
+                    # excludes queue/initialization and cannot establish allocation.
+                    from budget_c2 import charged_hours
+                    manifest['gpu_hours'] = charged_hours(manifest)
+                    manifest['gpu_hours_basis'] = 'Conservative full server timeout times two allocated T4s'
+                    manifest['worker_gpu_hours_lower_bound'] = result.get('wall_worker_seconds',wall_s or 0)*2/3600
                 if not read_json(folder/'kernel-metadata.json')['enable_gpu']:
                     manifest['cpu_hours'] = wall_s/3600 if wall_s is not None else None
                     manifest['gpu_hours'] = 0
@@ -352,4 +359,13 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv)>1 and sys.argv[1]=='submit':
+        # Serialize all C2 saves across accounts, including the budget reservation.
+        import fcntl
+        directory=Path(__file__).resolve().parents[3]/'.qa/c2'
+        directory.mkdir(parents=True,exist_ok=True)
+        with (directory/'v33_submission.lock').open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            main()
+    else:
+        main()

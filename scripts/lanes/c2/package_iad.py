@@ -22,9 +22,15 @@ def package(mode, job_id, account, timeout_s, code_commit=None):
     assert mode in ('mechanics','train') and job_id.startswith('c2-iad-')
     folder = ROOT/'outputs/lanes/c2/jobs'/job_id
     assert not folder.exists(), 'Never replace prior attempt evidence'
-    paths = sorted((ROOT/'src/lanes/c2/iad').glob('*.py'))
+    source_root = ROOT/'src/lanes/c2/iad'
+    if mode == 'train':
+        assert code_commit and len(code_commit)==40
+        names=subprocess.check_output(['git','ls-tree','-r','--name-only',code_commit,'src/lanes/c2/iad'],cwd=ROOT,text=True).splitlines()
+        paths=[ROOT/name for name in names if name.endswith('.py')]
+    else:
+        paths = sorted(source_root.rglob('*.py'))
     test = ROOT/'tests/lanes/c2/test_iad.py'
-    files = {'iad/'+p.name:p.read_text() for p in paths}
+    files = {'iad/'+p.relative_to(source_root).as_posix():p.read_text() for p in paths}
     files['test_iad.py']=test.read_text()
     paths.append(test)
     worker = ROOT/'scripts/lanes/c2/iad_worker.py'
@@ -58,8 +64,9 @@ def package(mode, job_id, account, timeout_s, code_commit=None):
                     run_gpu_hours=10,resume=None,resume_sha256=None,require_sources=8,probe_sources=8)
         spec.update(c3_data=data,recipe=recipe,code_commit=code_commit)
         manifest.update(c3_data=data,recipe=recipe,code_commit=code_commit,design_round=1,budget_bucket='E2b',
-                        budget_policy_path='outputs/lanes/c2/v33_budget.json')
-        paths += [c3_path,ROOT/manifest['budget_policy_path']]
+                        budget_policy_path='outputs/lanes/c2/v33_budget.json',
+                        mechanics_proof_path='outputs/lanes/c2/iad_mechanics_verified_v33.json')
+        paths += [c3_path,ROOT/manifest['budget_policy_path'],ROOT/manifest['mechanics_proof_path']]
         sources.append(data['kernel_ref'])
     compressed=base64.b64encode(zlib.compress(json.dumps(files).encode())).decode()
     script='import base64,json,zlib\nFILES=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\n'
