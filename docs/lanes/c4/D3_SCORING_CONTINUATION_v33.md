@@ -24,3 +24,9 @@ Thời hạn tối đa một tuần theo kế hoạch D3 vẫn giữ nguyên. Ph
 C3 đã giao kế hoạch tại b2b61147fead1925695098363ab2f31b83cf4890. C4 chạy review metadata thành công: request hợp nhất 9d5be2ceefd054eb135039a5b4cc1b02ec3785b2c531af6250ea100f5fed1d63 giữ nguyên 14 items, thứ tự p001 rồi p002, cả hai chuỗi transport/renderer và vocal pin. Ba worker timers đã đối chiếu với result bytes; đây chưa là GPU-giờ tính phí.
 
 Phương án là main 2.700 giây, vocal 600 giây, parent 3.300 giây, server 3.600 giây, hai T4 và reservation tối đa 2 GPU-giờ. C4 đề nghị C1 phân bổ khoản D3 riêng trong cap hiện hành và ghi tổng cap/đã giữ/chưa dùng; không tự tăng cap hoặc mượn C2-086. Receipt `outputs/lanes/c4/provenance/d3_bounded_plan_review_v33.json` giữ trạng thái chưa cấp quyền save. CPU union audit 97 assets chỉ PREPARED tại pin; cần kết quả PASS và review immutable final package trước admission.
+
+## Allocation C1-080 đã nhận, 2026-11-20T15:05:04.245176+00:00
+
+C1 pin af197c8f7d60cfc87039a453bda749e4c3721583 đã phân bổ reservation `C1-v33-D3-full-vocal-r1`, campaign `C4-v33-D3-probe-eval`: cap 2 GPU-giờ, allocated 2, consumed-by-save 0, còn 2 trong đúng allocation này. Không có phần chưa phân bổ để thêm job. C4 đã đối chiếu request hash với plan đã review và lưu `d3_scoring_allocation_intake_v33.json`.
+
+Trạng thái vẫn ALLOCATED_PENDING_FINAL_REVIEW, không có quyền save. C3 thực hiện CPU audit và final package, C1 duyệt immutable package rồi mới cấp quyền một save cụ thể. Không mượn khoản C2 hoặc DFT0, không double charge, refund hoặc retry tự động. Giới hạn main/vocal/parent/server và hai T4 giữ nguyên.
