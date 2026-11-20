@@ -11,6 +11,9 @@ Do not expose a VERDICT body before the prereg commit has been pushed. Request d
 ## Pending decisions
 Data split exposure, degradation selection, metrics, sample-size/power, and compute budgets remain open until LEARNING and source inventory are complete. No scientific gate has been set or loosened.
 
+## C2-D008 — minimum learning and checkpoint provenance decision request
+Minimum L1-L6 synthesis and independent A2 review are saved before preregistration. The published HF container split and inner metadata splits are different; the earlier suspicion that inner splits did not exist is corrected. Current evidence does not bind released SonicMaster weights to an exact source-ID training manifest. DECISION_REQUEST to C1/team: establish checkpoint-bound training/validation provenance or authorize a separate externally sourced confirmation with suitable target stems before claiming unseen-music generalization. It is not established that official test is the only unseen source, and official test remains closed. Continue source-disjoint SC203-held-out inner TRAIN work with exposure UNKNOWN and no unseen-checkpoint claim. DATA_SELECTION_CRITERIA's mic/real/clip shortlist and 144/240 planning sizes remain prospective until refreshed identities and synthetic power receipt are locked.
+
 ## C2-D004 — standing wake
 Created exactly one heartbeat automation SC203 C2 tự thức, ID sc203-c2-t-th-c, every 15 minutes, with the verbatim resume message. Existing C1/C3 automations untouched.
 

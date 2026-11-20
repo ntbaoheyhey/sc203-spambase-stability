@@ -1,34 +1,59 @@
-# C2 learning record
-Status: IN PROGRESS. This is not a preregistration. Every claim below names evidence actually opened; unknowns remain unknown.
+# C2 minimum learning, before Method B preregistration
 
-## L5 — orchestration guards (local sources opened)
-Question: what protects a private submission and prevents duplication?
-Sources read: scripts/v25/job.py, dispatch_mentor_cpu.py, account_pool.py, live_capacity.py, dispatch_io.py; scripts/v24/kaggle_access.py. The first combined terminal read was truncated, then the dispatcher header and job tail were reopened.
-Understanding: a PREPARED manifest does not prove remote absence. An exact-ref status plus fully paginated authenticated owner inventory is required before a save. Script and manifest bytes must match committed bytes; privacy, source hash, image, accelerator and metadata require readback. Reconcile uncertain acceptance without another save. SUBMISSION_REJECTED is terminal for admission. Live session counts include QUEUED and sessions outside local manifests; read real GPU quota immediately before GPU admission.
-Design consequence: copy guard logic to the C2 prefix, preserve atomic receipts and exception redaction, enforce current leases.C2 at final save, keep C1 manifests read-only, and never use root-wide historical STOP semantics in place of the current C2 STOP contract.
-Open issue: ensure_inputs currently requires historical onboarding readiness; two C2 accounts need a separately guarded bootstrap path with mount/private/manifest evidence before scientific jobs. No readiness claim yet.
+Updated 2026-11-20. Minimum L1-L6 synthesis is complete for prospective B2/B3 design; implementation, checkpoint provenance and T4 costs still need the explicit checks below. No C2 scientific outcome, partial test60 score or VERDICT body has been read. Historical exposure is disclosed in DEVIATIONS.md, C2-DEV001. Imported A2 documents are evidence of submissions, not endorsed facts; see A2_REVIEW.md.
 
-## L1 — repo history
-Pending selected TRAIN and design-only sources. Do not open LOCALISATION_REPORT.md wholesale or partial test60 output.
+## L1 — What did previous SC203 experiments establish?
 
-## L2 — architecture and dataset
-Search located official AMAAI-Lab repository, dataset card, arXiv 2508.03448 and PMLR publication. Search snippets are discovery only; factual claims will follow actual source opening.
+Opened repository sources: docs/v16/B1_SYNTHETIC_MECHANISM.md; docs/v22/PHASE_R_FINAL.md (TRAIN sections; accidental historical-test exposure separately disclosed); docs/v26/PHASE_A_IMPORTANCE.md; docs/v28/K6_PILOT_VERDICT.md, V_TRACK.md and prereg/V0_DIAGNOSTIC.md; docs/v29/PREREG_LOCALISATION.md including the residual amendment; docs/v29/TRAIN_OUTLIER_1592523.md. No LOCALISATION_REPORT or test60 result was opened.
 
-## L3 — prior art
-Search located arXiv 2601.04343 and 2603.16926 and the authors' repository. Verification pending.
+B1's fixed movement toward the degraded input can improve spectrogram similarity while reducing production quality. That is not a learned correction of codec error. Phase R decomposes a Mel-SSIM discrepancy, not perceived damage or a causal share of robotic sound. V0's split-before-codec route failed its registered degraded pseudo-vocal PQ screen even though another proxy improved. K6's clean-reference oracle failed fixed headroom margins; its specific reference construction was not an upper bound on all possible conditioning. These routes remain closed, without substitution of a better-looking control.
 
-## L4 — methodology
-Pending paired design, source-level split, power, non-inferiority and distribution-shift analysis.
+Phase A's fitted importance over joint TRAIN configurations emphasizes prompt/guidance for quality and solver/steps for runtime. It is neither a causal experiment on each factor nor proof that seed noise explains variation. The mode-VAE base is effectively deterministic; changing seed is not a method. Localisation compares codec-clean and restoration paths relative to an empirical separator envelope. The residual amendment keeps native vocal estimates and defines accompaniment as mixture minus vocal; zero reconstruction error is then an identity, not evidence of separation accuracy. The umbrella negative verdict has several distinct reasons and cannot always be paraphrased as a bad separator.
 
-## L6 — metrics
-Pending exact implementation and applicability audit. No metric selected yet.
+Consequence: preregister V/T/N before the verdict; V must learn a decoder/refiner correction distinct from B1 and V0. T must isolate guidance/prompt changes with matched inference. N must report the actual subreason and recommend whether to stop. Do not use one proxy or one extractor as perceptual ground truth.
 
-### L5 guard implementation readback
-Independent copies now live under scripts/lanes/c2/. Thirteen metadata-only behavioral tests passed (outputs/lanes/c2/guard_tests_receipt.json): reject wrong lane/ref, re-read transferred leases, current STOP files, path escape, duplicate lease, scientific admission before prereg, accidental GPU/test mounts, uncertain intent, existing exact-ref and 403 ambiguity, live QUEUED/C1 residual/foreign-session capacity. Dispatcher preserves SUBMITTING bytes and holds that account; SUBMISSION_REJECTED is not retried. All child Python calls disable bytecode to preserve shared interpreter/code read-only use.
-Five actual quota reads and thirty private resource metadata readbacks are saved in outputs/lanes/c2/account_checks/. New-account bootstrap packages are CPU-only and pin the known K0 stage manifest hash; no audio or score files are opened. CUDA is intentionally not tested by a CPU session and must be checked at first actual GPU use. Input grants retain private owner/version and additive viewer readback guards; only current C2 recipients can be granted.
+## L2 — Architecture, dataset and what is actually held out
 
-### L2 exposure warning under investigation
-Actually opened Hugging Face dataset revision 04cc0dd51ff748b41373308d9ee152796c840233 through its API and the live splits endpoint. Both advertise only a single train split. A2-D1 claims three published splits and a fresh validation set; these claims are not accepted. Its cited upstream source revision returned HTTPError for both training/config files; this alone does not prove the code does not exist. Independent exact-source follow-up is required before cohort design.
+Opened [SonicMaster v5](https://arxiv.org/html/2508.03448v5), sections 3.1-3.2 and 4.1. It uses a frozen Stable Audio Open audio VAE, FLAN-T5 text conditioning and a multimodal flow network mapping degraded to clean latents. The pooled reference branch is optional; a clean reference is not available at deployment. Paper and released inference code must be distinguished when describing guidance and chunk behavior.
 
-### L5 shared IAM correction
-Canonical IAM locks must serialize all lanes on the same resource inode. Per-lane locks cannot do that. Adopted C1-005: read-only open of C1-owned existing lock plus exclusive flock; missing lock requires C1 creation. Evidence: outputs/lanes/c2/guard_tests_receipt_20261120T0202.json (15 tests PASS).
+Opened upstream code/config through the GitHub API at ab32b2d456e461b6bbc188d666caf2eabefa2f31; local snapshots are outputs/lanes/c2/literature/{sonicmaster_head,train_main,config_main}.txt. The config names separate local train/validation/test JSONL files; train_main loads those paths into dataset splits. This does not bind their membership to the released weights. The Hugging Face outer container exposes default/train, while inner meta.split has train/val/test. These statements are compatible.
+
+Metadata-only audit outputs/lanes/c2/data_audit.json verified 1,894 shards, 175,000 rows, 25,000 source IDs and seven variants per source. Inner train/val/test contain 23,500/500/1,000 sources respectively; no source crosses those splits. The thirteen named SC203 K/A/V/H/localisation cohorts have a 558-source union. Conservative exclusions also include whole recruitment pools, reserves and inherited exclusions, totaling 4,374 IDs in that audit. Refresh against current C1 identities before locking.
+
+Consequence: confirm means held out from SC203 method development, not proved unseen by SonicMaster. Use source-disjoint inner TRAIN, not official validation/test. Artist/album independence and actual checkpoint exposure remain unproved. Write a DECISION_REQUEST for additional provenance or external confirmation; continue TRAIN work with this limitation. Selection criteria for mic/real/clip precede availability counts and use physical recording mechanisms, not scores.
+
+## L3 — Required comparisons and transferable mechanisms
+
+Opened [MSR challenge summary](https://arxiv.org/abs/2601.04343), abstract, and [CUP system](https://arxiv.org/html/2603.16926v1), sections 2.1-2.2. CUP first separates using pretrained models, then applies instrument-specific BSRNN restoration. This targets unprocessed stems; SonicMaster's clean mixture and estimated vocals are a different target. A vocal/residual adaptation is not a reproduction of the full competition system.
+
+Opened Apollo's repository LICENSE (snapshot outputs/lanes/c2/literature/apollo_license.txt): CC-BY-SA 4.0, not the MIT assertion in A2-D2. Apollo's title is Band-sequence Modeling for High-Quality Audio Restoration. Code permissions, checkpoint permissions and T4 execution must each be verified. No measured T4 cost is available from the checked material.
+
+Opened [SRS](https://arxiv.org/abs/2510.21659), [VRDMG](https://arxiv.org/abs/2309.06934) and [Liu/Akama](https://arxiv.org/abs/2601.10345), abstracts. SRS is a direct complex-STFT vocal restorer and announces an MIT release; A2's proprietary assertion is unsupported. VRDMG combines diffusion guidance for vocal declipping/bandwidth extension. Liu/Akama restores pitch-shift artifacts with shallow diffusion; that does not establish performance on codec damage. The claimed VRDMG GitHub URL returned 404; weights and hardware claims remain unverified.
+
+Opened [Ho/Salimans CFG](https://arxiv.org/abs/2207.12598), abstract; [Feng et al. official repository](https://github.com/AI4Science-WestlakeU/flow_guidance), README; and [Coupled Guidance](https://arxiv.org/abs/2610.40109), abstract/authors. Combining conditional/unconditional predictions and coupling-aware flow guidance are distinct ideas. The checked flow papers do not establish a SonicMaster audio gain. Coupled Guidance's authors are Mateo Clémente, Léo Maxime Brunswic, Rui Heng Yang and Amir Rasouli; its stated experiments are robotics/images.
+
+Consequence: C4 owns original SonicMaster, upstream PR5, CUP-inspired separation/restoration and post-filter comparators. Require exact source/weight/config pins and an author-default baseline; compare selection budgets transparently. Do not discard a comparator for an unverified license or assume speech enhancement transfers to singing. C2 will not implement any comparator.
+
+## L4 — What can a dev/confirm experiment support?
+
+Opened [NIST paired-data discussion](https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm), definitions; [Lakens sample-size justification](https://doi.org/10.1525/collabra.33267), sensitivity-analysis section; and [Lakens equivalence primer](https://pure.tue.nl/ws/portalfiles/portal/80918653/lakeequi2017.pdf), published PDF. Pairing uses within-source differences; seven variants, time windows and three extractors are not additional independent sources. An insignificant superiority test does not establish equivalence or non-inferiority. Bounds must precede outcomes. A sensitivity analysis can disclose what a resource-limited sample can detect without pretending an unknown effect variance is known.
+
+Consequence: source-stratified dev-fit/dev-select/confirm; selection only on dev; one frozen candidate and one common confirm evaluation. Aggregate extractors within source, retain extractor disagreement, and bootstrap sources within degradation strata. Report effect sizes and intervals, not a small metric gain alone. Prospective power uses synthetic assumptions on Kaggle, including low-power scenarios and multiplicity; no test or confirm variance is used to enlarge n. A TRAIN-trained refiner evaluated on checkpoint-seen TRAIN cannot support an unseen-music generalization claim. Estimated clean vocals also share extractor bias; intervals do not remove it.
+
+## L5 — Can T4 training and resumption be made auditable?
+
+Opened scripts/v25/{job,dispatch_mentor_cpu,account_pool,live_capacity,dispatch_io}.py and scripts/v24/kaggle_access.py; C2 copies retain exact-ref/private/code/image readback, full live capacity including QUEUED, fresh quota and current lease at save, committed packages, terminal rejection and preserved uncertain saves. Canonical IAM lock inodes are opened read-only under exclusive flock; C1 creates missing locks. Eighteen metadata guard tests and source hashes are in outputs/lanes/c2/guard_tests_receipt_20261120T0214.json. Both new-account CPU bootstraps now verify private mounts/K0 hashes, not CUDA. The title/ref failure and its non-retry reconciliation are C2-DEV002.
+
+Opened [PyTorch AMP examples](https://docs.pytorch.org/docs/2.15/notes/amp_examples.html), typical training/gradient scaling, and [activation checkpointing](https://docs.pytorch.org/docs/2.15/checkpoint.html), API explanation. FP16 autocast plus scaling can reduce training memory; loss scaling and checkpointing do not establish numerical parity. Activation checkpointing recomputes forward work during backward and requires equivalent calls/RNG behavior. Documentation version is not a claim about the pinned Kaggle runtime.
+
+Consequence: pin actual runtime, train batch1 with accumulation and a small refiner first; measure peak allocated VRAM and step time on T4. Frozen inference/metric precision remains fixed. Checkpoints must contain model, optimizer, scaler, scheduler, RNG, sample position, config/cohort hashes and parent receipt; verify resumed next-step agreement on dev before long runs. Save private on Kaggle; Mac holds only hashes/metadata. Runtime feasibility is unknown until smoke receipts. GPU/session budgets must be prospective, with actual quota and GPU count reported separately.
+
+## L6 — What does each metric mean?
+
+Opened [Audiobox Aesthetics](https://arxiv.org/abs/2502.05139), abstract, and [official API README](https://github.com/facebookresearch/audiobox-aesthetics), four-axis output; [ViSQOL README](https://github.com/google/visqol), audio mode/input guidance; [original FAD paper](https://arxiv.org/abs/1812.08466), abstract; MSR summary metric list; local src/sonic_refine/metrics.py and scripts/v29/localisation_metric_helpers.py, with docs/v29/PREREG_LOCALISATION.md metric definitions.
+
+PQ predicts production quality without a clean reference. A PQ delta is not a signal distance, and a predictor optimized on separated singing may be miscalibrated. ViSQOL audio mode resamples to 48 kHz and compares mono signals with a clean reference; pseudo-vocal references are imperfect, and singing is not the speech mode. Local Mel-SSIM uses mono mel power, independent dB/min-max normalization and structural similarity; it can hide level differences and is not a perceptual robotic detector. KL is directional and must retain the current model/normalization/argument order. FAD is a corpus embedding statistic, not a paired per-source metric; small cohorts and representation choice limit interpretation. Do not invent per-source FAD significance.
+
+MSR uses Multi-Mel-SNR, Zimtohrli and FAD-CLAP; C4 must implement/pin the authoritative definitions. Local vocal features use matched voiced frames for cents disagreement and spectral flatness with explicit NA coverage; neither identifies perceived robotic artifacts. SI-SDR projects away scale and has silence/infinity cases. Raw common support is primary; alignment diagnostics cannot select the favorable result.
+
+Consequence: request C4's single metric contract, source-grain records, coverage and TRAIN parity before admitting scientific jobs. Use PQ plus reference-based fidelity/safety gates and extractor sensitivity, retain MSR metrics as separately labeled outcomes, and make no human-preference claim without listening evidence. No listening is authorized here.

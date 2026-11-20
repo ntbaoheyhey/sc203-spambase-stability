@@ -127,6 +127,41 @@ class GuardTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             authority.admission(self.root, folder, row)
 
+    def test_local_cpu_readiness_without_inherited_pool_row(self):
+        pool_file = self.root/'pool.json'
+        pool_file.write_text(json.dumps(dict(accounts={})))
+        local = self.root/'outputs/lanes/c2/account_readiness.json'
+        local.parent.mkdir(parents=True, exist_ok=True)
+        local.write_text(json.dumps(dict(accounts=dict(sirvesta128=dict(
+            status='READY', bootstrap_pass=True, capability='CPU_PRIVATE_MOUNTS_AND_K0_HASH_ONLY',
+            gpu_validation='PENDING_UNTIL_FIRST_GPU_USE')))))
+        with patch.object(pool, 'POOL', pool_file):
+            self.assertEqual(pool.choose_account(gpu=False, fallback='sirvesta128'), 'sirvesta128')
+        self.assertEqual(json.loads(local.read_text())['accounts']['sirvesta128']['gpu_validation'],
+                         'PENDING_UNTIL_FIRST_GPU_USE')
+
+    def test_synthetic_power_cannot_mount_data_or_use_network(self):
+        folder, row, metadata = self.fixture(purpose='design-power')
+        row.update(synthetic_only=True, design_plan_path='docs/lanes/c2/POWER_PLAN.md')
+        metadata.update(enable_internet=False, dataset_sources=['aajayagh/sc203-fixture'])
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        with self.assertRaisesRegex(AssertionError, 'no data mounts'):
+            authority.admission(self.root, folder, row)
+        metadata.update(dataset_sources=[], enable_internet=True)
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        with self.assertRaisesRegex(AssertionError, 'offline'):
+            authority.admission(self.root, folder, row)
+
+    def test_synthetic_power_requires_explicit_committed_plan(self):
+        folder, row, metadata = self.fixture(purpose='design-power')
+        metadata['enable_internet'] = False
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        with self.assertRaisesRegex(AssertionError, 'observed outcome'):
+            authority.admission(self.root, folder, row)
+        row.update(synthetic_only=True, design_plan_path='docs/lanes/c2/POWER_PLAN.md')
+        with self.assertRaisesRegex(AssertionError, 'Commit/pin'):
+            authority.admission(self.root, folder, row)
+
     def test_title_ref_mismatch_rejected_before_save(self):
         folder, row, metadata = self.fixture()
         metadata['title'] = 'SC203 C2 private CPU bootstrap'

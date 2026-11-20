@@ -1,0 +1,34 @@
+{
+  "lane": "C2",
+  "purpose": "design-power",
+  "data_scope": "NONE",
+  "synthetic_only": true,
+  "design_plan_path": "docs/lanes/c2/POWER_PLAN.md",
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-c2-design-power-r1",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T02:34:44.072949+00:00",
+  "script_sha256": "070237cd5593be3ce9002a59664f5dfb19c470b3792c4068bab90054d37120f8",
+  "timeout_s": 900,
+  "collect_roots": [
+    "c2-power"
+  ],
+  "collect_paths": [
+    "c2-power/result.json"
+  ],
+  "result_path": "c2-power/result.json",
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c2/power_worker.py",
+      "sha256": "ae2532ff4454c577d5b4ef6bb02645c026cbeb722b2bcc035583c09130b87181"
+    },
+    {
+      "ref": "docs/lanes/c2/POWER_PLAN.md",
+      "sha256": "8c1ec9e9242dfb172663a1489f3e2620d67e9bce4b8c13440f740147b9a60783"
+    }
+  ],
+  "source_hashes": {
+    "power_worker.py": "ae2532ff4454c577d5b4ef6bb02645c026cbeb722b2bcc035583c09130b87181"
+  },
+  "forecast_note": "Offline CPU synthetic power only; no observations, audio, weights, network or data mounts."
+}

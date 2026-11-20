@@ -164,8 +164,11 @@ def choose_account(gpu=False, fallback='hngnguynqucc'):
         if row.get('status') in ACTIVE|{'PREPARED'}:
             meta=read_json(path.with_name('kernel-metadata.json'))
             if bool(meta['enable_gpu'])==gpu:counts[row['account']]+=1
-    pool=read_json(POOL)['accounts']
-    ranked=sorted(accounts,key=lambda a:(counts[a],-pool[a]['gpu_quota']['available_hours'],a))
+    inherited=read_json(POOL).get('accounts',{}) if POOL.exists() else {}
+    # A locally bootstrapped account need not exist in C1's historical pool.
+    # Historical quota only breaks ties; live quota is still mandatory below.
+    ranked=sorted(accounts,key=lambda a:(counts[a],
+        -inherited.get(a,{}).get('gpu_quota',{}).get('available_hours',0) if gpu else 0,a))
     for account in ranked:
         if counts[account]>=(2 if gpu else 5):continue
         if gpu and quota(authenticate(account))['available_hours']<=0:continue
