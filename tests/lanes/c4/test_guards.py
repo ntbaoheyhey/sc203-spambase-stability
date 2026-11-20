@@ -79,6 +79,14 @@ class AuthorityTests(unittest.TestCase):
             branch.return_value='lane/c4-baselines\n'
             check_local(Path.cwd())
 
+    def test_n_disposition_denies_even_complete_scientific_metadata(self):
+        for phase in ('dev', 'confirm'):
+            row = dict(new_test_compute=False, authority=dict(phase=phase, official_split='train',
+                cohort_locked=True, cohort_sha256='a'*64, harness_merged=True, harness_commit='b'*40,
+                c4_freeze='c'*40, c2_freeze='d'*40, confirm_once_receipt='present'))
+            with self.assertRaisesRegex(RuntimeError, 'N disposition'):
+                science_allowed(row)
+
 
 class CapacityTests(unittest.TestCase):
     def test_transient_reads_retry_but_unreadable_status_never_passes(self):

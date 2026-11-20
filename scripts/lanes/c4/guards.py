@@ -74,6 +74,10 @@ def science_allowed(manifest):
     require(manifest.get('new_test_compute') is False, 'Official test compute is forbidden')
     require(authority.get('official_split') == 'train', 'Only official TRAIN inputs are admitted')
     require(phase in {'guard-test', 'bootstrap', 'parity', 'smoke', 'dev', 'confirm'}, 'Unknown C4 phase')
+    # C1-012/C2-020 bind prereg3e9226296718fe2bfca42ed3be90e636d5daee23 to N.
+    # A separately authorized future study needs a prospective admission revision;
+    # adding cohort/freeze metadata alone must never reopen the killed experiment.
+    require(phase not in {'dev', 'confirm'}, 'C2 N disposition prohibits C4 dev/confirm compute')
     if phase in {'dev', 'confirm'}:
         require(authority.get('cohort_locked') is True and len(authority.get('cohort_sha256', '')) == 64,
                 'C2 cohort pin missing')
