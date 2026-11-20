@@ -1,6 +1,7 @@
 """Fixed TRAIN separate/restore/residual adaptation; no quality metric or tuning."""
 import importlib.metadata
 import importlib.util
+from fractions import Fraction
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,14 @@ import random
 import sys
 import time
 import urllib.request
+
+
+def segment_record(value):
+    if value is None:
+        return None
+    if isinstance(value, Fraction):
+        return dict(seconds=float(value),numerator=value.numerator,denominator=value.denominator)
+    return dict(seconds=float(value))
 
 
 def main(spec):
@@ -102,7 +111,7 @@ def main(spec):
     result = dict(status='COMPLETE_C4_SEP_BSR_SMOKE', all_pass=True, source_hashes=spec['source_hashes'], rows=rows,
         separator=dict(name='htdemucs', version=importlib.metadata.version('demucs'), weights=pin['demucs_checkpoints'],
             shifts=1, overlap=.25, split=True,
-            segments=[getattr(m, 'segment', None) for m in getattr(separator, 'models', [separator])], seed=0,
+            segments=[segment_record(getattr(m, 'segment', None)) for m in getattr(separator, 'models', [separator])], seed=0,
             normalization='author CLI mono-mean/std, inverted after separation', native_vocal=True),
         bsr_checkpoint=bsr_pin['checkpoint'], bsr_config=bsr_pin['params'], resample=resample,
         runtime=runtime, setup_s=setup_s, wall_s=time.perf_counter()-started,

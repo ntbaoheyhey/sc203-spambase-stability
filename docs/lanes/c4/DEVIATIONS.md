@@ -25,3 +25,8 @@ Private c4-msr-clap-r1 reached receipt serialization after writing embeddings.js
 Private c4-sep-bsr-smoke-r1 stopped at `from models.MelRNN import MelRNN`, before input processing or restoration, with ModuleNotFoundError. The separator bundle materializes a regular top-level models package, which shadows MSRKit's namespace-directory models. Preserve its package, manifest and kernel.log.
 
 R2 loads the unchanged hash-pinned MSRKit MelRNN.py by explicit file path into a unique module name and checks that its two MSR dependencies resolve inside the pinned vendor directory. Weights, inference configuration, seed, residual policy, input waveforms and controls are unchanged. This is a path/import repair, not a new author configuration or quality-based choice.
+
+## DVT007 — Demucs segment metadata serialization, 2026-11-20
+Private c4-sep-bsr-smoke-r2 completed both input loops and wrote the remote audio files, then JSON serialization failed on Demucs' Fraction-valued segment metadata. No complete result/PASS receipt exists. Preserve r2 package, kernel log, runtime lock and all remote outputs; do not label the job verified.
+
+R3 serializes the exact segment numerator/denominator plus its seconds value. This changes receipt representation only; all inference source/weights/settings, input order, residual identity and finite/export controls remain unchanged. No configuration search or score-dependent selection. Wall/VRAM evidence must come from a complete new receipt, not be invented from the failed job.

@@ -95,11 +95,17 @@
     "scripts/lanes/c4/sep_bsr_smoke_worker.py": "9374fa721382be175d27b4e2f6769554bdf9560d5e314fcec36563ac14717c2b"
   },
   "script_sha256": "1d9f5cf81860ad71cff4df9ea8e74f2c906bb2408c3f1c77b47de1308c0ba08c",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-sep-bsr-smoke-r2/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-20T03:45:31.944560+00:00",
+  "end_utc": "2026-11-20T03:47:41.808452+00:00",
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 43200,
   "attempt": 1,
   "created_utc": "2026-11-20T03:42:39.971547+00:00",
@@ -117,5 +123,155 @@
   "collect_paths": [
     "c4-sep-bsr-smoke/result.json",
     "runtime-lock.json"
-  ]
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "22776bc65673158493ec5ee9933aca3114407835001fc17ba12a32d69f9f8bf1"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "b361cf8dbe3bc1256bc1f38637f2c6098b86427fe030476183ed090c09eb30c4"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "fe94e97811ed7153b8b1f9493fdee30808fc2a2da21ae44ca9dc6d96ad06292a"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T03:44:36.857330+00:00",
+  "submission_commit": "cdcb671d7ff26df6d2d51eb6be7e531bf0f5cef9",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:44:27.799821+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T03:45:31.943029+00:00",
+    "used_hours": 27.645033229444444,
+    "reserved_hours": 0.0,
+    "available_hours": 2.3549667705555555
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 8477,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:44:30.993243+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-sep-bsr-smoke-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 21,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "dataset",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v25-analysis-wheels",
+      "id": 13369220,
+      "private": true,
+      "version": 1
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v29-train-stage-r1",
+      "id": 145721316,
+      "private": true,
+      "version": 1,
+      "source_sha256": "5515c2afb04d598884829eb8806f792dbfba035a56957aeea4696f4676c3ef42"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1",
+      "id": 145180081,
+      "private": true,
+      "version": 1,
+      "source_sha256": "41114901d60bdc0c84f708b1e0d01af39bc2d31876c7f61befc7a86c8e0f908a"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v25-t6-vocals-train198-r1",
+      "id": 145179591,
+      "private": true,
+      "version": 1,
+      "source_sha256": "b0ee6149d44b883bcf7499946696c60bfa2f1da86f5f23fb22d33e5c8202633f"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-pilot-r1",
+      "id": 145548065,
+      "private": true,
+      "version": 1,
+      "source_sha256": "249b253f1cc3327496126ea626b936a5f5a32fe1a902e4a345b9fe26def73cee"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:45:31.539819+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 55,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-source-records-p0-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-source-records-p1-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 2,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146116832,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:47:39.555868+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T03:47:39.556000+00:00",
+    "used_hours": 27.672822118333332,
+    "reserved_hours": 0.0,
+    "available_hours": 2.3271778816666666
+  },
+  "account_quota_used_delta_hours": 0.027788888888888863,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-sep-bsr-smoke-r2",
+    "bytes": 2954,
+    "sha256": "976682af1d4ee5ccf9dae8d3e84435701c3df94c32bb9047bb591d2b9b46024b",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
