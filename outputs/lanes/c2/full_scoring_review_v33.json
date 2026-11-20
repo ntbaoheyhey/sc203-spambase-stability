@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-20T13:09:46.570393+00:00",
+  "scope": "Read-only C3 draft review; metadata-only child processes in C2 .qa; no numerical/scientific computation",
+  "c3_files": {
+    "src/lanes/c3/full_vocal_session_v33.py": "857c6b9e9cb9cee7b2d1c26909215b5e097d4fd7e909597958cd29cca365ec18",
+    "scripts/lanes/c3/prepare_full_vocal_session_v33.py": "00825cfd5c650329a6c0a5e4b154440e4dd267c806be5bcbba6b521aabb36179",
+    "tests/lanes/c3/test_full_vocal_process_v33.py": "4d323ab5464ed2ff9464e761d668afb5aef7a15d9633c1cba5747504b8fe0b29"
+  },
+  "existing_tests_run": 3,
+  "existing_tests_passed": true,
+  "truncated_result_observation": "JSONDecodeError",
+  "partial_rows_retained": true,
+  "review_status": "Preliminary; immutable package and Kaggle combined-mount audit pending",
+  "findings": [
+    "Parent reads result.json without JSONDecodeError handling; truncated component result stops the parent before the second worker and final report.",
+    "Wrapper asserts requested GPU count but does not record actual physical GPU allocation."
+  ]
+}

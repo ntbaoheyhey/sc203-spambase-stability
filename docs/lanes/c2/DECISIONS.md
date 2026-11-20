@@ -117,3 +117,29 @@ Budget C2 trước đây chỉ cộng job của C2 và30GPU-h C4, chưa cộng c
 ## 2026-11-20T12:52:14.903717+00:00 — E2 render thật đã hoàn tất
 
 Đủ140waveforms/28pairs/4sources/5w, full400step checkpoint đã nạp trênactual2T4. Verifiermetadata và C3validator cho derivative fastPASS; raw request và audio giữ nguyên, no local science. Worker1231s không hoàn charge1GPU-h. Ưu tiên immutable deliveryC3 trước full; full vẫn phải ghép main+vocal trongstage4. Đây phục vụ C1a/A0/R0, chưa efficacy hoặc G1.
+
+## 2026-11-20T12:59:53.844736+00:00 — Ghép metadata E2 và kiểm lịch nhắc
+
+Commit2d9fa08be82237413fc4d0be5151536c8e0b6a47 đã hook PASS/push/readback; C2-077 giao C3 fast140 và C2-078 supersede MERGE_READY C2-071 với96paths. C4 render pin c880163ac6c19fc39317ffc7418ac9f72552e22b đã C2 intake nguồn/metadata độc lập:28DFT0, cùng28pairs/4sources, hash C/X và13files renderer khoa học đều khớp. Full paired request168records là draft, chưa GPU authorization; SHAe307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d. C3 cần gói main+vocal dưới7200s/T4x2; C2 commit reservation trước khi cấp quyền.
+
+Heartbeat cùng ID vẫn ACTIVE15min đúng CODEX_THREAD_ID qua app/TOML/SQLite đọc-only; lần chạy cuối04:59:37Z chưa đổi, thời điểm thử tiếp vẫn dịch khi current turn inProgress. Không có delivery mới hoặc lỗi C2 mới sau sửa11:14; nguyên nhân chưa xác nhận. Giữ cấu hình đúng, không tạo lịch trùng. Tài liệu official https://learn.chatgpt.com/docs/automations?surface=app xác nhận lịch trong chat dùng context hiện có và hỗ trợ phút; không mô tả trường hợp chat bận.
+
+## 2026-11-20T13:05:58.214603+00:00 — Heartbeat hoãn khi chat còn lượt đang chạy
+
+Đọc trực tiếp bundled scheduler của app26.1111.21308/build27194 bằng REA CLI và kiểm SHA JS độc lập. Busy predicate trả active_without_completed_turn nếu latest turn chưa completed; nhánh scheduled ghi lại nextRunAt rồi return trước startTurn; helper retry là min(next schedule, now+60s). Điều này giải thích hợp lý readback C2 turn inProgress/next attempt dịch chuyển/last_run chưa đổi, nhưng chưa bắt runtime debug blockReason. Đây là cơ chế đã xác minh bằng static code, không tự nhận delivery đã thành công. Giữ ACTIVE15min/current chat, không đổi lịch/tạo trùng hoặc ngắt công việc chỉ để thử tick. Evidence và giới hạn REA ở heartbeat_v33.json; bundle lớn chỉ .qa local, không commit source ứng dụng.
+
+## 2026-11-20T13:11:14.812245+00:00 — Tiếp tục và review chấm đầy đủ
+
+Đọc lại REQUEST_C2_v33; STOP absent/đĩa267GiB/leasev3. Paired168 đã push/giao C2-079 tại2502e7c1e6; sửa memory cũ. C3 fast140 RUNNING, E3 fresh API RUNNING; không repeated save. Reminder view/TOML ACTIVE15min khớp current chat, chưa delivery mới. C2-082 yêu cầu sửa truncated-result JSON và ghi actual GPU allocation; ba process tests PASS, fault injection metadata-only tái hiện JSONDecodeError khiến parent bỏ vocal. Chưa reservation/authorization; scorer math nguyên.
+
+## 2026-11-20T13:21:04.992882+00:00 — Điểm fast E2 có đủ sáu arm
+
+C2 đã xác minh độc lập trên Kaggle và immutable C3 f966382c65: 140 hàng IAD/oracle, 28 hàng DFT0, cùng 28 cặp/bốn nguồn. Chẩn đoán waveform 140 hàng và chín controls cũng khớp source/result/PCM bindings. Giữ nguyên raw results trong scores/, không tính thống kê trên Mac. C3 tiếp tục paired source summaries; chưa chọn w hoặc nhận Pareto. Sáu tests của wrapper đã sửa đều PASS trong C2 .qa; cần union audit và final diff trước reservation cụ thể. Hai audit tài nguyên chỉ đọc xác nhận doanemily/vientaifjs có phiên trống và hơn4quota-h, dự phòng nếu E3 cần exact resume; không chuyển phiên đang chạy hoặc tiêu GPU mới.
+
+## 2026-11-20T13:33:58.949040+00:00 — Audit hợp nhất đạt và giữ ngân sách E2 cụ thể
+
+C2 đã kiểm độc lập privatev1/source/result của audit C3 f94b6271da. Cả265 tài sản dựng lại từ draft khớp hash/uniqueness/mount; đây không là numerical-runtime validation. Dự trù4GPU-giờ cho E2 full-vocal, ledger53/100 và render_eval5/10. Chưa cấp quyền save: cần final immutable diff rồi C2-086. Leasev4 chuyển vyonle sang C4; C2 cập nhật lựa chọn account.
+
+## 2026-11-20T13:40:06.382952+00:00 — Có bảng E2 theo nguồn, chưa chọn w
+
+C2 đã đọc độc lập summary C3 48f1445cd3, result453e7f5d, kiểm source/package/input hashes và toàn168 provenance. Đủ1600 ô thống kê/3020 hàng nguồn; chỉ định dạng lại số đã tính trên Kaggle. Tín hiệu Mel-SSIM dương đi kèm KL và proxy reverb/xband bất lợi ở một số đối chiếu. Giữ đủ bốn w, chưa efficacy/Pareto/G1 claim; E3 recipe không đổi. Báo cáo E2_PAIRED_FAST_v33.md trình bày đủ năm nhóm và missingness.
