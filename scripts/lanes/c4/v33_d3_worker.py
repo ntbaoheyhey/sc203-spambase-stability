@@ -29,8 +29,6 @@ def main(spec):
     import torch
     from src.lanes.c4.baselines.v33_precision import validate_precision
     validate_precision(manifest["sm5_precision"])
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
     from demucs.pretrained import get_model
     from demucs.apply import apply_model
     from src.lanes.c4.baselines.v33_transforms import compose_d3, residual, wave
@@ -105,5 +103,7 @@ def main(spec):
                   variants=["SEP_SM", "SEP_SM_V"], separator_weights=pin["demucs_checkpoints"],
                   separator_settings=dict(shifts=1, split=True, overlap=0.25, segment="author_default", seed=0),
                   runtime=runtime, wall_s=time.perf_counter()-started, gpu_h=None, used_gpus=1,
+                  separator_precision=dict(dtype="float32", matmul_allow_tf32=torch.backends.cuda.matmul.allow_tf32,
+                                           cudnn_allow_tf32=torch.backends.cudnn.allow_tf32),
                   metric_calls=0, clean_waveform_reads=0, verdict="C3_SCORING_REQUIRED")
     (out/"result.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")

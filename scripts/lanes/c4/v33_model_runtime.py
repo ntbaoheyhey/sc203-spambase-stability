@@ -1,4 +1,4 @@
-"""Reuse pinned SM5 assets with the explicit v33 EXACT-FP32 CLI derivative."""
+"""Reuse pinned SM5 assets and unchanged CLI with explicit author-FP32 flags."""
 import json
 import os
 from pathlib import Path
@@ -74,5 +74,6 @@ def run_sm5(source, target, prompt, checkpoint, env, precision):
     assert np.isfinite(result).all()
     record["output_subtype"] = sf.info(target).subtype
     assert record["output_subtype"] == "PCM_16"
-    assert record["tf32"] == {"matmul": False, "cudnn": False}
+    assert record["tf32"] == {"matmul": True, "cudnn": True}
+    assert record["binding"]["executed_ast_unchanged"] and not record["binding"]["overrides"]
     return result, record

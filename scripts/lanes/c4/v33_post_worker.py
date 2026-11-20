@@ -19,8 +19,6 @@ def main(spec):
     import numpy as np
     import soundfile as sf
     import torch
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
     torch.set_num_threads(2); torch.manual_seed(0)
     assert torch.cuda.device_count() == 1 and "T4" in torch.cuda.get_device_name(0)
     pin = json.loads(Path("src/lanes/c4/baselines/apollo_pins.json").read_text())
@@ -63,5 +61,7 @@ def main(spec):
     result = dict(status="COMPLETE_C4_V33_POST", all_pass=True, rows=rows, split="DEV_FIT", configuration=2,
                   source_hashes=spec["source_hashes"], input_manifest_sha256=spec["input_manifest_sha256"],
                   apollo_config=config, weight_sha256=weight["lfs"]["sha256"], metric_calls=0,
+                  precision=dict(dtype="float32", matmul_allow_tf32=torch.backends.cuda.matmul.allow_tf32,
+                                 cudnn_allow_tf32=torch.backends.cudnn.allow_tf32),
                   clean_waveform_reads=0, wall_s=time.perf_counter()-started, gpu_h=None, used_gpus=1)
     (out/"result.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")

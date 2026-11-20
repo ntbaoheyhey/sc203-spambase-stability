@@ -17,8 +17,8 @@ def input_manifest():
     return dict(schema="sc203-c4-fit-input-v1", study="v33", data_owner="C3", split="DEV_FIT",
                 official_split="train", c3_contract_sha256="b"*64, cohort_sha256="c"*64,
                 c3_commit="d"*40, harness_commit="e"*40, sm5_commit=SM5_COMMIT,
-                sm5_precision=dict(dtype="float32", autocast=False, matmul_allow_tf32=False,
-                                   cudnn_allow_tf32=False, c1_ack_message="SYNTHETIC_ONLY",
+                sm5_precision=dict(dtype="float32", autocast=False, matmul_allow_tf32=True,
+                                   cudnn_allow_tf32=True, c1_ack_message="SYNTHETIC_ONLY",
                                    c3_ack_message="SYNTHETIC_ONLY"),
                 waveform=dict(sample_rate=44100, channels=2, frames=1320960, input_frames=1323000,
                               export="FLOAT", confirmed_by="C3"),
@@ -129,7 +129,7 @@ class M1Controls(unittest.TestCase):
 
 class ContractControls(unittest.TestCase):
     def test_precision_requires_explicit_fp32_flags_and_acknowledgements(self):
-        for key, value in (("matmul_allow_tf32", True), ("cudnn_allow_tf32", True),
+        for key, value in (("matmul_allow_tf32", False), ("cudnn_allow_tf32", False),
                            ("autocast", True), ("dtype", "float16"), ("c1_ack_message", ""),
                            ("c3_ack_message", "")):
             data = input_manifest()
@@ -167,6 +167,20 @@ class ContractControls(unittest.TestCase):
                           source+"\n"+TF32_TARGETS[0]+" = True", source.replace("True", "False")):
             with self.assertRaises(ValueError):
                 exact_fp32_cli(malformed, "invalid_precision.py")
+
+    def test_author_cli_keeps_both_flags_and_exact_ast(self):
+        import ast
+        from src.lanes.c4.baselines.v33_precision import author_fp32_cli, TF32_TARGETS
+        cli = Path("src/lanes/c4/baselines/vendor/sonicmaster/SM5/infer_single.py")
+        source = cli.read_text()
+        _, binding = author_fp32_cli(source, str(cli))
+        self.assertTrue(binding["executed_ast_unchanged"])
+        self.assertEqual(binding["overrides"], {})
+        self.assertEqual(binding["effective_ast_sha256"],
+                         hashlib.sha256(ast.dump(ast.parse(source), include_attributes=False).encode()).hexdigest())
+        for target in TF32_TARGETS:
+            with self.assertRaises(ValueError):
+                author_fp32_cli(source.replace(target+" = True", target+" = False"), str(cli))
 
     def test_active_project_stop_applies_to_the_worktree(self):
         from scripts.lanes.c4.guards import stop_guard

@@ -1,4 +1,4 @@
-"""Execute the explicitly derived EXACT-FP32 SM5 CLI on Kaggle only."""
+"""Observe the unchanged author SM5 CLI with explicit C3 precision metadata."""
 import argparse
 import importlib.metadata
 import json
@@ -18,25 +18,25 @@ def main():
     if command and command[0] == "--":
         command = command[1:]
     sys.path.insert(0, str(Path.cwd()))
-    from src.lanes.c4.baselines.v33_precision import exact_fp32_cli, validate_precision
+    from src.lanes.c4.baselines.v33_precision import author_fp32_cli, validate_precision
     precision = validate_precision(json.loads(Path(args.precision_json).read_text()))
     cli = Path(args.cli).resolve()
-    executable, binding = exact_fp32_cli(cli.read_text(), str(cli))
+    executable, binding = author_fp32_cli(cli.read_text(), str(cli))
     import torch
     assert torch.cuda.device_count() == 1 and "T4" in torch.cuda.get_device_name(0)
     assert torch.get_default_dtype() == torch.float32 and not torch.is_autocast_enabled("cuda")
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
-    record = dict(status="FAILED", invocation="pinned SM5 AST with two declared TF32 overrides",
+    record = dict(status="FAILED", invocation="unchanged pinned author SM5 AST; no precision override",
                   precision=precision, binding=binding, gpu=torch.cuda.get_device_name(0), used_gpus=1)
     sys.path.insert(0, str(cli.parent))
     sys.argv = [str(cli), *command]
     try:
         exec(executable, {"__name__": "__main__", "__file__": str(cli), "__package__": None})
         torch.cuda.synchronize()
-        assert not torch.backends.cuda.matmul.allow_tf32 and not torch.backends.cudnn.allow_tf32
+        assert torch.backends.cuda.matmul.allow_tf32 and torch.backends.cudnn.allow_tf32
         assert not torch.is_autocast_enabled("cuda")
         record["status"] = "COMPLETE"
     except BaseException as error:

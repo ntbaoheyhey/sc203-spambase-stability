@@ -5,7 +5,7 @@ C4 khóa cấu hình và ngân sách dưới đây trước khi có số DEV_FIT
 | Arm | Cấu hình đã chọn | Ngân sách chỉnh mới |
 |---|---|---|
 | X | Input do C3 cung cấp; dùng lại endpoint blend alpha=1. | 0; không học. |
-| S / SM5 | `sonicmaster_pins.json`: source cdf43061f2474e54ec91bd0b4903eb3e5d15a229; Euler 10, guidance 1, seed 0, mode VAE, batch 10. Precision phải có ACK C1/C3 riêng; code C4 hiện chuẩn bị EXACT FP32, TF32 false/false, là override hai cờ so với CLI tác giả true/true. S endpoint là PCM16 đọc lại, giữ chunk/clamp/export. | 1 cấu hình, 1 seed; dùng cache C3. C4-025/C3-027 đang chốt precision trước bất kỳ GPU v33; không dùng smoke lịch sử làm authority. |
+| S / SM5 | `sonicmaster_pins.json`: source cdf43061f2474e54ec91bd0b4903eb3e5d15a229; Euler 10, guidance 1, seed 0, mode VAE, batch 10. FP32, không autocast, TF32 matmul/cudnn true/true theo nguyên CLI tác giả và contract C3 241fd9c2ed; không override precision. S endpoint là PCM16 đọc lại, giữ chunk/clamp/export. | 1 cấu hình, 1 seed; dùng cache C3. Authority: yêu cầu B.1, C1 ACK C4-023 theo canonical C3, C3-027/032 và C4-033. Đề xuất false/false đã rút trước mọi run khoa học. |
 | SM0 | Source ab32b2d456e461b6bbc188d666caf2eabefa2f31 và defaults đã pin; chỉ tham khảo. | 1 cấu hình, 1 seed; common support như S. |
 | BLEND(alpha) | `(1-alpha)*S + alpha*X`, alpha = 0, 0.1, ..., 1.0, áp một alpha toàn tập; 11 điểm có cả X/S. | 11 cấu hình cố định, 0 bước học, 0 chọn alpha từng clip, 0 quét thêm. |
 | M1 | Nguồn `scripts/v20/m1.py` nguyên bytes; fit DSP trên V=D(E(X)) và S, áp vào X. 40 bước Adam, lr 0.05, loudness/envelope 0.1/0.1; route đã có theo nhãn lỗi. | 1 cấu hình, 0 tìm thêm. 40 bước trên mỗi cặp có route DSP; route reverb/clipping trả S như code cũ. Không đọc clean khi fit. |
