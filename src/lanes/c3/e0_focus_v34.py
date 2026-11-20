@@ -1,0 +1,138 @@
+"""Locked FOCUS membership, E0 dispersion and PQ matching on Kaggle."""
+import csv
+from collections import defaultdict
+from pathlib import Path
+import numpy as np
+from scipy.stats import nct, t
+
+METRICS = ['mel_ssim','mmsnr','pq']
+TYPES = ['dark','xband','comp','volume']
+BLENDS = ['S'] + [f'BLEND_{i:02}' for i in range(1,10)] + ['X']
+SEED=20261120
+DRAWS=10000
+
+
+def write(path,rows):
+    if not rows: return
+    with path.open('w',newline='') as fp:
+        w=csv.DictWriter(fp,fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
+        w.writeheader();w.writerows(rows)
+
+
+def population(rows):
+    singles={k for k,r in rows.items() if len(r['types'])==1 and not r['hidden_clipping'][0]}
+    vocal={k for k,r in rows.items() if r['vocal_label']=='vocal'}
+    focus={k for k in singles if rows[k]['types'][0] in TYPES} | vocal
+    assert len({rows[k]['source_id'] for k in focus})==28
+    return singles,vocal,focus
+
+
+def paired_matrix(rows,scores,ids,arms,metrics):
+    """Average identical eligible variants per source; exclude incomplete sources."""
+    by_source=defaultdict(list)
+    for key in sorted(ids): by_source[rows[key]['source_id']].append(key)
+    values=[]
+    for keys in by_source.values():
+        if any(scores.get((k,a),{}).get(m) is None for k in keys for a in arms for m in metrics):
+            continue
+        values.append([[np.mean([scores[k,a][m] for k in keys]) for m in metrics] for a in arms])
+    return np.array(values).reshape(-1,len(arms),len(metrics))
+
+
+def n_required(sd, margin, alpha):
+    if sd<=0 or margin<=0: return None
+    def power(n):
+        return nct.sf(t.ppf(1-alpha,n-1),n-1,np.sqrt(n)*margin/sd)
+    lo,hi=2,2
+    while power(hi)<.8 and hi<65536: hi*=2
+    if power(hi)<.8: return None
+    while lo<hi:
+        mid=(lo+hi)//2
+        if power(mid)>=.8: hi=mid
+        else: lo=mid+1
+    return lo
+
+
+def main(spec,out):
+    rows=spec['rows']; scores={(k,a):v for k,a,v in spec['data']}
+    single,vocal,focus=population(rows)
+    all_arms=list(dict.fromkeys(spec['expected']+[a for k,a in scores]))
+    selected=['mel_ssim','mmsnr','lsd','kl','pq','visqol']
+    labels=sorted({t for r in rows.values() for t in r['types']})
+    strata={('locked_single',lab):{k for k in single if rows[k]['types']==[lab]} for lab in labels}
+    strata.update({('population','FOCUS_union'):focus,('population','vocal_panel'):vocal})
+    result,covs,sizes,matched,noise=[],[],[],[],[]
+    out.mkdir(exist_ok=True)
+    draws_by_n={}
+    def draws(n):
+        if n not in draws_by_n:
+            draws_by_n[n]=np.random.default_rng(SEED).integers(n,size=(DRAWS,n))
+        return draws_by_n[n]
+    for (kind,label),ids in strata.items():
+        for a in all_arms:
+            for metric in selected:
+                for ref in (None,'C') if a in ('S','Cv_FLOAT','C_ORACLE_ROUNDTRIP','X') else (None,):
+                    arms=[a] if ref is None else [a,ref]
+                    mat=paired_matrix(rows,scores,ids,arms,[metric])
+                    x=mat[:,0,0]
+                    if ref: x=x-mat[:,1,0]
+                    n=len(x)
+                    ci=np.quantile(x[draws(n)].mean(axis=1),[.025,.975]) if n>1 else [None,None]
+                    result.append(dict(stratum=kind,label=label,eligible_sources=len({rows[k]['source_id'] for k in ids}),
+                        eligible_pairs=len(ids),arm=a,reference=ref or 'ABSOLUTE',metric=metric,n=n,
+                        mean=float(x.mean()) if n else None,lo=ci[0],hi=ci[1]))
+    for a in BLENDS[1:]:
+        for metrics in (METRICS[:2],METRICS):
+            m=paired_matrix(rows,scores,focus,[a,'S'],metrics)
+            if len(m)<2: continue
+            d=m[:,0,:]-m[:,1,:];cov=np.cov(d,rowvar=False,ddof=1)
+            for i,m1 in enumerate(metrics):
+                for j,m2 in enumerate(metrics):
+                    covs.append(dict(population='FOCUS_union',comparison=a+'-S',common_metrics='+'.join(metrics),
+                                     n=len(m),metric_1=m1,metric_2=m2,covariance=cov[i,j]))
+                sd=float(d[:,i].std(ddof=1))
+                alpha=.0125 if m1=='pq' else .0125/4
+                effects={'mel_ssim':[.03,.045], 'mmsnr':[.5,.75], 'pq':[.025,.05,.075]}[m1]
+                for effect in effects:
+                    sizes.append(dict(population='FOCUS_union',variance_proxy=a+'-S',n_fit=len(m),metric=m1,
+                          paired_sd=sd,true_distance_from_null=effect,alpha=alpha,power=.8,
+                          planned_n=n_required(sd,effect,alpha),available_gate_sources=256))
+    for r in spec['pq_repeats']:
+        noise.append(r)
+    for arm in [a for a in all_arms if a.startswith('IAD') or a=='C_ORACLE_ROUNDTRIP']:
+        m=paired_matrix(rows,scores,focus,[arm]+BLENDS,METRICS)
+        n=len(m)
+        if n<2:
+            matched.append(dict(arm=arm,n_sources=n,status='NEED_PAIRED_PQ_CURVE')); continue
+        point=m.mean(axis=0); boot=m[draws(n)].mean(axis=1)
+        crossings=0
+        for k,(left,right) in enumerate(zip(BLENDS,BLENDS[1:])):
+            l,r=point[k+1],point[k+2]
+            denom=r[2]-l[2]
+            if abs(denom)<1e-12 or not min(l[2],r[2])<=point[0,2]<=max(l[2],r[2]):continue
+            crossings+=1
+            lam=(point[0,2]-l[2])/denom
+            den=boot[:,k+2,2]-boot[:,k+1,2]
+            frac=np.divide(boot[:,0,2]-boot[:,k+1,2],den,out=np.full(DRAWS,np.nan),where=abs(den)>1e-12)
+            valid=(frac>=0)&(frac<=1)
+            # Per-source influence includes variability of the PQ interpolation weight.
+            q=m[:,0,2]-(1-lam)*m[:,k+1,2]-lam*m[:,k+2,2]
+            for j,metric in enumerate(METRICS[:2]):
+                linear=m[:,0,j]-(1-lam)*m[:,k+1,j]-lam*m[:,k+2,j]
+                influence=linear-q*((r[j]-l[j])/denom)
+                dboot=boot[:,0,j]-(1-frac)*boot[:,k+1,j]-frac*boot[:,k+2,j]
+                ci=np.quantile(dboot,[.025,.975]) if valid.all() else (None,None)
+                matched.append(dict(arm=arm,n_sources=n,metric=metric,status='INSIDE_FIXED_SEGMENT' if valid.all() else 'UNSUPPORTED_DRAWS',
+                    left=left,right=right,matched_alpha=(k+lam)/10,mean_gap=float(linear.mean()),
+                    lo=ci[0],hi=ci[1],undefined_draws=int((~valid).sum()),
+                    paired_sd_fixed_weight=linear.std(ddof=1),linearized_sd=influence.std(ddof=1),
+                    pq_target=point[0,2],minimum_grid_pq=point[1:,2].min(),maximum_grid_pq=point[1:,2].max()))
+        if not crossings:
+            matched.append(dict(arm=arm,n_sources=n,status='NO_IDENTIFIABLE_SEGMENT',pq_target=point[0,2],
+                           minimum_grid_pq=point[1:,2].min(),maximum_grid_pq=point[1:,2].max()))
+    write(out/'focus_scores.csv',result)
+    write(out/'focus_covariance.csv',covs)
+    write(out/'focus_planning.csv',sizes)
+    write(out/'matched_pq.csv',matched)
+    write(out/'pq_repeatability.csv',noise)
+    print('FOCUS complete',len(result),len(covs),len(matched),flush=True)

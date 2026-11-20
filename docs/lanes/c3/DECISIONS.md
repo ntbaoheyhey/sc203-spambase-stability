@@ -161,3 +161,7 @@ Current attachment remains byte-identical to REQUEST_C3_v33. Existing heartbeat 
 ## Tiếp quản C3-v34, 2026-11-20T16:55:30.317234+00:00
 
 Tách coverage 32 nguồn của fast khỏi coverage thực đo của PQ. C là clean, Cv_FLOAT là codec của X, còn Cv sạch dùng cho khoanh vùng là codec của C. Định nghĩa endpoint trước khi mở điểm vocal IAD của job E2 đã chạy. Dùng lại ID automation cũ, chuyển từ chat v33 PAUSED sang chat v34.
+
+## FOCUS và chấm E0 ngày 21/11/2026
+
+C1 khóa bốn loại đơn không hidden clipping và panel vocal ở 0096927e26. Bảng r1 giữ cả biến thể có nhiều loại cho phụ liệu. E0 lọc theo đúng từng loại đơn, đồng thời lấy hợp các hàng của nguồn vocal và hàng FOCUS để tính hiệu chung. Có 28 nguồn ở hợp FOCUS. Ở E2 dùng toàn bốn nguồn cho phép kiểm K4 của P1. Nếu draw không có giao PQ, giữ mẫu số 10.000 và số draw thiếu giao. Chỉ báo khoảng có điều kiện kèm mẫu số khi thiếu giao.

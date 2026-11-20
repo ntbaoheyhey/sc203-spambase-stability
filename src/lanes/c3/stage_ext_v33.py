@@ -16,12 +16,13 @@ def sha(path):
     return digest.hexdigest()
 
 
-def main(spec):
+def main(spec, *, downloader=None):
     assert (Path('/') / 'kaggle/input').is_dir(), 'EXT audio stays on Kaggle'
     assert spec['split'] == 'EXT' and spec['usage'] == 'evaluation_only_after_system_freeze'
     import numpy as np
     import soundfile as sf
-    from src.lanes.c3.ext_transport_v33 import download_verified
+    if downloader is None:
+        from src.lanes.c3.ext_transport_v33 import download_verified as downloader
     started = time.monotonic()
     out = Path('c3-v33-ext-clean'); out.mkdir(exist_ok=False)
     result = dict(status='PARTIAL_CHECKPOINT', campaign='v33', task='D.6', split='EXT',
@@ -78,7 +79,7 @@ def main(spec):
             def download_progress(event):
                 result['archive_transport_progress'] = event
                 checkpoint()
-            result['archive_verified'] = download_verified(
+            result['archive_verified'] = downloader(
                 spec['archive']['url'], archive, spec['archive']['bytes'],
                 spec['archive']['md5'], progress=download_progress, **spec['transport'])
             checkpoint()

@@ -68,6 +68,8 @@ def main(spec, out):
     for field, labels in [('types',types), ('groups',groups)]:
         scope.extend((field[:-1], label, [k for k in all_ids if label in members[k][field]]) for label in labels)
     scope.extend(('single_type', label, [k for k in all_ids if members[k]['types'] == [label]]) for label in types)
+    scope.extend(('locked_single', label, [k for k in all_ids if members[k]['types'] == [label]
+                                          and not members[k]['hidden_clipping'][0]]) for label in types)
     e2_sources = sorted({members[k]['source_id'] for k,a in scores if a == 'DFT0_ORACLE'})
     assert len(e2_sources) == 4
     e2_ids = [k for k in all_ids if members[k]['source_id'] in e2_sources]
@@ -113,7 +115,7 @@ def main(spec, out):
             for a in base:
                 for col,val in stats(values(ids,a,m)).items():
                     line[f'{a}_{col}'] = val
-            for a in ('S','Cv_FLOAT','X'):
+            for a in ('S','Cv_FLOAT','C_ORACLE_ROUNDTRIP','X'):
                 for col,val in stats(values(ids,a,m,'C')).items():
                     line[f'{a}_minus_C_{col}'] = val
             by_type.append(line)
