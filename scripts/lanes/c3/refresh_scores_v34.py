@@ -3,25 +3,39 @@ import argparse
 from pathlib import Path
 from kaggle_v34 import program,submit,collect,TABLES
 from run_focus_v34 import inputs,TABLES as FOCUS_TABLES
-from devfit32_inputs_v34 import OUT, prior_reference_clap
+from devfit32_inputs_v34 import OUT, cohort, prior_reference_clap
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=('submit','collect'));p.add_argument('owner');p.add_argument('name')
     p.add_argument('--batch',action='append',default=[]);p.add_argument('--fad',action='store_true');p.add_argument('--noise-controls',action='store_true');p.add_argument('--joint-power',action='store_true');p.add_argument('--e3',action='store_true')
     p.add_argument('--prior-reference-clap',action='store_true',help='Mount the original E2 reference vectors for FAD')
+    p.add_argument('--fad-only',action='store_true',help='Calculate only the panel FAD table and private draws')
+    p.add_argument('--prior-fad',action='append',default=[],help='Reuse private panel draws for identical inputs')
     args=p.parse_args()
+    if args.fad_only:
+        if args.joint_power or args.noise_controls:
+            p.error('--fad-only calculates FAD without scalar or joint-power tables')
+        args.fad = True
+    if args.prior_fad and not args.fad:
+        p.error('--prior-fad requires FAD')
     if args.action=='collect':
         outputs=TABLES|FOCUS_TABLES|{'iad_by_type_private.csv','matched_power.csv','type_precision.csv','focus_type_margins.csv'}
         if args.fad:outputs.add('fad32.csv')
         if args.joint_power:outputs.add('joint_power.csv')
         if args.e3:outputs.update(('e3_paired.csv','e3_type_errors.csv'))
         if args.noise_controls:outputs.add('repeat_noise_32.csv')
-        collect(args.owner,args.name,outputs,'devfit32',OUT/'devfit32_v34'/args.name)
+        collect(args.owner,args.name,{'fad32.csv'} if args.fad_only else outputs,'devfit32',OUT/'devfit32_v34'/args.name)
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')
-        spec=inputs();spec.update(batches=args.batch,run_fad=args.fad,run_joint_power=args.joint_power,run_e3=args.e3)
-        kernels = list(args.batch)
+        if args.fad_only:
+            lock, rows = cohort()
+            spec = dict(lock=lock, rows=rows, data=[], expected=[])
+        else:
+            spec = inputs()
+        spec.update(batches=args.batch,run_fad=args.fad,only_fad=args.fad_only,prior_fad=args.prior_fad,
+                    run_joint_power=args.joint_power,run_e3=args.e3)
+        kernels = list(dict.fromkeys([*args.batch,*args.prior_fad]))
         if args.prior_reference_clap:
             if not (args.fad or args.joint_power):
                 p.error('--prior-reference-clap is used with --fad or --joint-power')

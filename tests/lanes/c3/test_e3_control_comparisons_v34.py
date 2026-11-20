@@ -67,7 +67,16 @@ class FADControl(unittest.TestCase):
         with patch.object(sys, 'path', [str(Path(fad.__file__).parent), *sys.path]), \
              patch.object(fad, 'BOOTSTRAP_DRAWS', n_draws), tempfile.TemporaryDirectory() as dest:
             from fad_cutoff_diagnostic import point
-            output = fad.summarize(vecs,members,Path(dest),point)
+            output = fad.summarize(vecs,members,Path(dest),point,keep_draws=True)
+            prior = [Path(dest)/'fad_draws.npz']
+            with patch.object(fad,'PairedFAD',side_effect=AssertionError('uncached vector matrix')):
+                reused = fad.summarize(vecs,members,Path(dest)/'second',point,prior_draws=prior,keep_draws=True)
+                self.assertEqual(output,reused)
+                self.assertTrue((Path(dest)/'second/fad_draws.npz').is_file())
+                changed = dict(vecs)
+                changed['00-0',shuffle] = changed['00-0',shuffle] + .01
+                with self.assertRaisesRegex(AssertionError,'uncached vector matrix'):
+                    fad.summarize(changed,members,Path(dest)/'changed',point,prior_draws=prior)
             plan = np.random.default_rng(20261120).integers(17,size=(n_draws,17))
             differences = []
             for draw in plan:

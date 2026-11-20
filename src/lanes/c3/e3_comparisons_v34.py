@@ -20,6 +20,9 @@ def practical_references(arm):
     correct = correct_input_arm(arm)
     if correct:
         references.append(correct)
+    family, marker, strength = arm.rpartition('_w')
+    if marker and strength.isdigit() and strength != '0000':
+        references.append(family+'_w0000')
     return references
 
 

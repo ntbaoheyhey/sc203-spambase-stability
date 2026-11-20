@@ -195,3 +195,7 @@ C3 giữ toàn bộ ViSQOL trên hai ref gốc và gom CLAP của E3 với C, X,
 ## So đúng X với IAD-S và FAD theo panel
 
 Theo thiết kế C2 dd9f0456d7, mỗi w của E3 đúng X đặt một PQ đích. C3 so với năm w của IAD-S theo đúng thứ tự, lấy fidelity cao nhất theo từng endpoint nếu nhiều đoạn giao và tính lại tất cả trong mỗi draw. Kết quả này dùng DEV_FIT32 và hợp FOCUS. Bảng ghi PQ đích, miền PQ của đối chứng, số draw có giao và số draw thiếu giao. Đối với FAD, C3 lấy hiệu hai functional trong cùng draw của nguồn cho toàn bộ cohort, hợp FOCUS và panel bản phối vocal. Arm có cùng mọi embedding trong một panel dùng lại cả 10.000 giá trị functional.
+
+## Phạm vi đối chiếu EXT trước outcome
+
+Danh sách 100 bài được cố định trước khi có điểm. Sáu bài ngắn bị loại đúng luật 30 giây và 94 bài đã stage sạch. Đối chiếu r2 dùng riêng tên, nghệ sĩ có thể nối qua ID và thời lượng gốc. Bản r1 dùng parser CSV khiến dấu nháy nằm trong tên bài gộp 87 ID của TSV. R2 lấy lại đủ 56.639 bản ghi vật lý, xử lý hai hàng có thêm trường trống, và giữ 11 cặp khớp tên để xem lại. Thời lượng chỉ mang tính mô tả. C3 chưa dùng bất kỳ outcome EXT nào. Điều khoản nghiên cứu, đính chính stem vocal và phạm vi nhận dạng ghi trong learn/EXT_license_v34.md.

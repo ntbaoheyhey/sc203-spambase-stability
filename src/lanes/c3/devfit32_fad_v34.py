@@ -1,6 +1,8 @@
 """Whole-functional FAD using the pinned feature-space cutoff and paired source draws."""
 import csv
 import hashlib
+import json
+from pathlib import Path
 
 import numpy as np
 
@@ -75,12 +77,31 @@ class PairedFAD:
         return max(0., float((mx-my) @ (mx-my) + np.trace(a+b-2*cross)))
 
 
-def summarize(vecs, members, out, point, expected_practical=()):
+def save_draws(out, cache):
+    temporary = out/'fad_draws.tmp'
+    with temporary.open('wb') as stream:
+        np.savez_compressed(stream,**cache)
+    temporary.replace(out/'fad_draws.npz')
+
+
+def summarize(vecs, members, out, point, expected_practical=(), prior_draws=(), keep_draws=False):
     from threadpoolctl import threadpool_limits
-    from fad_cutoff_diagnostic import cutoff_root
+    import fad_cutoff_diagnostic
     from e0_focus_v34 import population
     from e3_comparisons_v34 import practical_references
     _, vocal, focus = population(members)
+    out.mkdir(exist_ok=True)
+    cache = {}
+    for path in prior_draws:
+        with np.load(path,allow_pickle=False) as archive:
+            for key in archive.files:
+                values = archive[key]
+                if key in cache and not np.array_equal(cache[key],values):
+                    raise ValueError('Different FAD draws for the same input')
+                cache[key] = values
+    recipe = hashlib.sha256(Path(__file__).read_bytes())
+    recipe.update(Path(fad_cutoff_diagnostic.__file__).read_bytes())
+    cutoff_root = fad_cutoff_diagnostic.cutoff_root
     output = []
     for scope, keys, target in [('DEV_FIT32', set(members), 32), ('FOCUS_union', focus, 28),
                                 ('vocal_panel', vocal, 17)]:
@@ -96,9 +117,15 @@ def summarize(vecs, members, out, point, expected_practical=()):
             clean[sid] = vectors[0]
         plan = np.random.default_rng(20261120).integers(target,size=(BOOTSTRAP_DRAWS,target))
         counts = np.array([np.bincount(row,minlength=target) for row in plan])
-        sampled, points, support, identical = {}, {}, {}, {}
+        sampled, points, support = {}, {}, {}
         arms = sorted(({a for k,a in vecs if k in keys} | set(expected_practical))-{'C'}) or ['C']
         size = {sid:len(group) for sid,group in zip(sources,ids)}
+        panel_key = recipe.copy()
+        panel_key.update(json.dumps([scope,sources,ids],separators=(',',':')).encode())
+        panel_key.update(np.asarray(counts,dtype='<i4').tobytes())
+        for sid in sources:
+            if sid in clean:
+                panel_key.update(np.asarray(clean[sid],dtype='<f8').tobytes())
         with threadpool_limits(limits=1):
             for arm in arms:
                 support[arm] = {sid for sid,group in zip(sources,ids)
@@ -108,10 +135,14 @@ def summarize(vecs, members, out, point, expected_practical=()):
                 groups = [np.asarray([vecs[k,arm] for k in group],dtype=np.float64) for group in ids]
                 # Within one panel, row order, weights, clean vectors and draws are identical for every arm.
                 matrix = np.concatenate(groups)
-                digest = hashlib.sha256(matrix.tobytes()).digest()
-                if digest in identical:
-                    previous = identical[digest]
-                    points[arm], sampled[arm] = points[previous], sampled[previous]
+                signature = panel_key.copy()
+                signature.update(matrix.astype('<f8',copy=False).tobytes())
+                key = signature.hexdigest()
+                if key in cache:
+                    saved = cache[key]
+                    if saved.shape!=(len(counts)+1,) or not np.isfinite(saved).all():
+                        raise ValueError('Invalid FAD draw checkpoint')
+                    points[arm], sampled[arm] = float(saved[0]), saved[1:]
                     continue
                 c = np.array([clean[sid] for sid in sources])
                 estimator = PairedFAD(groups,c)
@@ -123,7 +154,10 @@ def summarize(vecs, members, out, point, expected_practical=()):
                         raise ValueError('Weighted FAD differs from the dense pinned formula')
                 points[arm] = original
                 sampled[arm] = np.array([estimator.point(row) for row in counts])
-                identical[digest] = arm
+                cache[key] = np.concatenate(([original],sampled[arm]))
+                if keep_draws:
+                    save_draws(out,cache)
+                print('FAD',scope,arm,len(counts),'draws',flush=True)
         for arm in arms:
             practical = arm.startswith('IAD') and not arm.startswith('IAD_ORACLE')
             references = practical_references(arm) if practical else (['S'] if 'S' in support else [])
@@ -139,6 +173,9 @@ def summarize(vecs, members, out, point, expected_practical=()):
                 estimate = points[arm] if ref=='absolute' else points[arm]-points[ref]
                 lo,hi = np.quantile(values,[.025,.975])
                 output.append(dict(prefix,mean=estimate,lo=lo,hi=hi,draws=len(values),status='COMPLETE'))
+    # A fully cached run still exposes its own private draw archive for the next batch.
+    if keep_draws and cache and not (out/'fad_draws.npz').exists():
+        save_draws(out,cache)
     with (out/'fad32.csv').open('w',newline='') as stream:
         w=csv.DictWriter(stream,fieldnames=output[0]);w.writeheader();w.writerows(output)
     return output

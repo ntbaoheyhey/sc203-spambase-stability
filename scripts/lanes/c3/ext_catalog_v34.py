@@ -18,7 +18,11 @@ TERMS = {
     ("C't Remix Comp.",'CC BY-NC-SA 3.0'): ('BY_NC_SA_3_0', MUSDB),
     ('Native Instruments','Restricted'): ('SOURCE_SPECIFIC_RESEARCH_TERMS_UNCONFIRMED', MUSDB),
 }
-ALIASES = {'Jokers, Jacks & Kings - Sea Of Leaves':'Jokers Jacks & Kings - Sea Of Leaves'}
+ALIAS_SOURCE = 'https://github.com/sigsep/website/issues/49'
+ALIASES = {
+    'Jokers, Jacks & Kings - Sea Of Leaves':('Jokers Jacks & Kings - Sea Of Leaves','_PUNCTUATION_ALIAS'),
+    'Patrick Talbot - Set Me Free':('Patrick Talbot - Set Free Me','_TITLE_ORDER_ALIAS'),
+}
 ERRATA = {
     'Al James - Schoolboy Facination':'Stem other chứa giọng hát tổng hợp',
     'Chris Durban - Celebrate':'Stem vocal lẫn âm của nhạc cụ khác',
@@ -57,26 +61,26 @@ def _update_catalog(result, destination):
     by_title = {r['Track Name']:r for r in catalog}
     assert len(catalog)==len(by_title)==150
     fields = ('source_id','track','catalog_source','catalog_license','catalog_url','status',
-              'research_terms','terms_url','upstream_stem_note','errata_url')
+              'research_terms','terms_url','upstream_stem_note','errata_url','catalog_track','alias_url')
     temp = destination.with_suffix('.csv.tmp')
     with temp.open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         for item in items:
             title = item['title']
-            canonical = ALIASES.get(title,title)
+            canonical, alias = ALIASES.get(title,(title,''))
             match = by_title.get(canonical,{})
             source, license_name = match.get('Source',''), match.get('License','')
             terms, url = TERMS.get((source,license_name), ('SOURCE_SPECIFIC_RESEARCH_TERMS_UNCONFIRMED',MUSDB))
             status = 'CATALOG_MATCH' if match else 'NO_CATALOG_MATCH'
             if license_name=='Restricted':
                 status = 'CHECK_TRACK_TERMS'
-            if canonical!=title:
-                status += '_PUNCTUATION_ALIAS'
+            status += alias
             writer.writerow(dict(source_id=item['source_id'], track=title, catalog_source=source,
                                  catalog_license=license_name, catalog_url=CATALOG, status=status,
                                  research_terms=terms, terms_url=url, upstream_stem_note=ERRATA.get(canonical,''),
-                                 errata_url=MUSDB+'#errata' if canonical in ERRATA else ''))
+                                 errata_url=MUSDB+'#errata' if canonical in ERRATA else '',
+                                 catalog_track=match.get('Track Name',''),alias_url=ALIAS_SOURCE if alias else ''))
     temp.replace(destination)
 
 
