@@ -1,11 +1,10 @@
-# C3-v32b wake order
-1. Read REQUEST_C3_v32b.md first, then REQUEST_C3_v32.md, then STATE_C3.md and ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md.
-2. Check existing STOP_ALL, STOP_C3 and worktree STOP; disk >=50GB. Below60GB no large new files.
-3. Read HANDOFF_C3.md, DECISIONS.md, LEARNING_C3.md, NEXT_ACTIONS.md and current BLOCKED.md if any.
-4. Push verified progress; reconcile actual Kaggle active refs before any submit. Only leases.C3; one dispatch_c3.py under caffeinate -i.
-5. Read prereg before code. CLEAN_ROOM.md records the exact independent-code commit; do not read C1 analysis before it has been pushed.
-6. Review inbox and ACK/REJECT by the same message ID using fcntl.flock. Test60 scores remain sealed until a C1 VERDICT; F8 is not permission.
-7. Re-read this list, STATE and inbox after compaction, a15min gap, before compute and before reporting numbers.
-8. Own prefixes: docs/lanes/c3, scripts/lanes/c3, src/lanes/c3, tests/lanes/c3, outputs/lanes/c3. Never modify other lanes' files or verdicts.
+REQUEST_C3_v33.md
 
-9. V32b: audit C4 harness on pinned merged commit before C2 confirm; check FREEZE precedes C2-result reads, BASELINE_PLAN parity and one confirm run. Read shared PROTOCOL_v32b.md and current lease. STATUS_C3 updates every wake.
+1. Read REQUEST_C3_v33.md, STATE_C3.md and ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md.
+2. Check current worktree STOP, STOP_ALL, STOP_C3 and free disk; below 50 GB stop, below 60 GB small files only.
+3. Read NEXT_ACTIONS.md, DECISIONS.md, LEARNING_v33.md and HANDOFF_C3.md. Antigravity is unavailable; C3 performs A3 research directly.
+4. Push verified C3 progress; reconcile all active jobs through Kaggle before submit; keep exactly one C3 dispatcher under caffeinate -i.
+5. Do not submit any v32 package. Existing v32 jobs may be collected only. Do not use test60 or OFFICIAL for D1.
+6. Read current ACCOUNT_LEASES.json; lquangnhtt cannot be submitted until C1 records lease v3.
+7. Work only under the five C3 prefixes plus authorized shared STATUS_C3 and append-only inboxes with fcntl.flock.
+8. Re-read after compaction, a 15-minute gap, before GPU use and before reporting results.
