@@ -3,10 +3,13 @@ import copy
 from pathlib import Path
 import sys
 import unittest
+import hashlib
+import json
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from src.lanes.c3.latent.resume import validate_resume_record
+from src.lanes.c3.latent.resume import validate_resume_record, copy_resume_files
 
 
 class ResumeTests(unittest.TestCase):
@@ -44,6 +47,41 @@ class ResumeTests(unittest.TestCase):
         record['files'] = record['files'][:-1]
         with self.assertRaises(AssertionError):
             validate_resume_record(record, self.spec, set())
+
+    def test_self_contained_copy_preserves_original_record(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'outputs/lanes/c3') as temporary:
+            root = Path(temporary)
+            source = root / 'source'
+            source.mkdir()
+            record = copy.deepcopy(self.record)
+            for file in record['files']:
+                raw = ('metadata fixture ' + file['name']).encode()
+                (source / file['name']).write_bytes(raw)
+                file.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+            path = source / 'record.json'
+            path.write_text(json.dumps(record))
+            restored = copy_resume_files(path, root / 'release', self.spec, set())
+            self.assertEqual(restored, record)
+            self.assertEqual((root / 'release/a_deg1/record.json').read_bytes(), path.read_bytes())
+            for file in record['files']:
+                self.assertEqual((root / 'release/a_deg1' / file['name']).read_bytes(), (source / file['name']).read_bytes())
+
+    def test_corrupt_checkpoint_is_rejected_before_copy(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'outputs/lanes/c3') as temporary:
+            root = Path(temporary)
+            source = root / 'source'
+            source.mkdir()
+            record = copy.deepcopy(self.record)
+            for file in record['files']:
+                raw = b'metadata fixture'
+                (source / file['name']).write_bytes(raw)
+                file.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+            (source / 'X.flac').write_bytes(b'corrupt fixture')
+            path = source / 'record.json'
+            path.write_text(json.dumps(record))
+            with self.assertRaises(AssertionError):
+                copy_resume_files(path, root / 'release', self.spec, set())
+            self.assertFalse((root / 'release/a_deg1').exists())
 
 
 if __name__ == '__main__':

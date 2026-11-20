@@ -201,17 +201,13 @@ def main(spec):
     sys.path.insert(0, str(vendor.resolve()))
     from model import TangoFlux
     from fullsong_chunking import make_vae_native_geometry, make_overlapping_chunks, crossfade_and_trim
-    from src.lanes.c3.latent.resume import validate_resume_record
+    from src.lanes.c3.latent.resume import copy_resume_files
     prior = {}
     for pin in spec.get('resume_receipts', []):
         candidates = [p for p in (Path('/') / 'kaggle/input').rglob('record.json') if sha(p) == pin['sha256']]
         assert len(candidates) == 1
-        record = json.loads(candidates[0].read_text())
-        row_id = validate_resume_record(record, spec, prior)
-        for file in record['files']:
-            path = candidates[0].parent / file['name']
-            assert path.stat().st_size == file['bytes'] and sha(path) == file['sha256']
-        prior[row_id] = dict(record, remote_resume=True, receipt_sha256=pin['sha256'])
+        record = copy_resume_files(candidates[0], OUT / 'items', spec, prior)
+        prior[record['row_id']] = record
     first = next((r for r in spec['items'] if r['row_id'] not in prior), None)
     first_staged = stage(first, spec) if first else None
     cli_reference = None
@@ -241,10 +237,13 @@ def main(spec):
         model_audio_seq_len=model.audio_seq_len, vae_sample_rate=vae.sampling_rate)
     completed = list(prior.values())
     failures = []
+    artifact_bytes = sum(file['bytes'] for row in completed for file in row['files'])
     for item in spec['items']:
         if item['row_id'] in prior:
             continue
         if time.monotonic() - started >= spec.get('checkpoint_deadline_s', 39600):
+            break
+        if artifact_bytes + 128_000_000 > spec.get('max_artifact_bytes', 18_000_000_000):
             break
         begin = time.monotonic()
         try:
@@ -298,6 +297,7 @@ def main(spec):
                 author_cli_parity=parity, wall_s=time.monotonic()-begin)
             write_json(folder / 'record.json', row)
             completed.append(row)
+            artifact_bytes += sum(file['bytes'] for file in files)
             print(json.dumps(dict(event='LATENT_ITEM_COMPLETE', row_id=item['row_id'],
                                   split=item['split'], n_complete=len(completed), wall_s=row['wall_s'])), flush=True)
         except Exception as error:
@@ -308,13 +308,15 @@ def main(spec):
         campaign='v33', engine=spec['engine'], account=spec['account'], n_requested=len(spec['items']),
         n_complete=len(complete_ids), remaining_ids=[r['row_id'] for r in spec['items'] if r['row_id'] not in complete_ids],
         failures=failures, contract_sha256=spec['contract_sha256'], split_lock_sha256=spec['split_lock_sha256'],
-        wall_s=time.monotonic()-started, metrics_computed=0, audio_or_latents_local_to_mac=False,
+        wall_s=time.monotonic()-started, artifact_bytes=artifact_bytes,
+        metrics_computed=0, audio_or_latents_local_to_mac=False,
         items=[dict(row_id=r['row_id'], source_id=r['source_id'], split=r['split'],
-                    record_sha256=sha(OUT/'items'/r['row_id']/'record.json') if not r.get('remote_resume') else r['receipt_sha256']) for r in completed],
+                    record_sha256=sha(OUT/'items'/r['row_id']/'record.json')) for r in completed],
         runtime=dict(python=sys.version.split()[0], torch=torch.__version__, numpy=np.__version__,
                      cuda=torch.version.cuda, gpu=torch.cuda.get_device_name(0),
                      tf32_matmul=torch.backends.cuda.matmul.allow_tf32, tf32_cudnn=torch.backends.cudnn.allow_tf32))
     write_json(OUT / 'result.json', result)
     print(json.dumps({k:v for k,v in result.items() if k != 'items'}), flush=True)
     if failures:
-        raise RuntimeError('Item failed; durable checkpoint retained; inspect safe failure record')
+        print(json.dumps(dict(event='LATENT_PARTIAL_CHECKPOINT', failures=failures,
+                              n_complete=len(complete_ids))), flush=True)

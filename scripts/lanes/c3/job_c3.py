@@ -110,6 +110,9 @@ def main():
             manifest['project_quota_cap']=None
         else:
             runtime_limit=manifest['timeout_s']
+        if gpu and manifest.get('worker_checkpoint_deadline_s'):
+            assert runtime_limit >= manifest['worker_checkpoint_deadline_s'] + manifest['checkpoint_flush_grace_s'], \
+                'Available session quota cannot cover the committed checkpoint and flush margin'
         request.session_timeout_seconds = runtime_limit
         request.dataset_data_sources = metadata['dataset_sources']; request.kernel_data_sources = metadata['kernel_sources']
         request.competition_data_sources = []

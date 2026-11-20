@@ -1,5 +1,9 @@
 """Metadata-only resume binding; no audio/model execution on the host."""
 from pathlib import PurePosixPath
+from pathlib import Path
+import hashlib
+import json
+import shutil
 
 
 def validate_resume_record(record, spec, seen):
@@ -25,3 +29,23 @@ def validate_resume_record(record, spec, seen):
     assert record['starts'] == [0, 880640] and record['valid_samples'] == [1320960, 442360]
     assert record['author_export'] == 'PCM_16' and record['internal_export'] == 'FLOAT'
     return row_id
+
+
+def copy_resume_files(record_path, destination_root, spec, seen):
+    """Validate every original object before making a self-contained checkpoint."""
+    record_path = Path(record_path)
+    record = json.loads(record_path.read_text())
+    row_id = validate_resume_record(record, spec, seen)
+    for file in record['files']:
+        source = record_path.parent / file['name']
+        digest = hashlib.sha256()
+        with source.open('rb') as stream:
+            for block in iter(lambda: stream.read(1048576), b''):
+                digest.update(block)
+        assert source.stat().st_size == file['bytes'] and digest.hexdigest() == file['sha256']
+    destination = Path(destination_root) / row_id
+    destination.mkdir(parents=True, exist_ok=False)
+    for file in record['files']:
+        shutil.copyfile(record_path.parent / file['name'], destination / file['name'])
+    shutil.copyfile(record_path, destination / 'record.json')
+    return record

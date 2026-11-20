@@ -26,13 +26,21 @@ def main():
     for o in m['outputs']:
         data=Path(o['path']).read_bytes();assert len(data)==o['bytes'] and sha(data)==o['sha256']
     path=folder/'collected'/m['result_path'];result=json.loads(path.read_text())
-    assert result['status']=='COMPLETE' and not result['remaining_ids'] and not result['failures']
-    assert result['n_requested']==result['n_complete']==len(spec['items'])==len(result['items'])
+    assert result['status'] in {'COMPLETE','PARTIAL_CHECKPOINT'}
+    assert result['n_requested']==len(spec['items'])
+    assert result['n_complete']==len(result['items'])
     assert len({r['row_id'] for r in result['items']})==len(result['items'])
+    requested={r['row_id']:r for r in spec['items']}
+    done={r['row_id'] for r in result['items']}
+    assert done<=requested.keys()
+    assert result['remaining_ids']==[r['row_id'] for r in spec['items'] if r['row_id'] not in done]
+    complete=not result['remaining_ids'] and not result['failures']
+    assert (result['status']=='COMPLETE')==complete
     assert result['metrics_computed']==0 and result['audio_or_latents_local_to_mac'] is False
     for key in ['contract_sha256','split_lock_sha256','engine']:assert result[key]==spec[key]
     records=[];total=0;parity=[]
-    for expected,summary in zip(spec['items'],result['items'],strict=True):
+    for summary in result['items']:
+        expected=requested[summary['row_id']]
         record_path=path.parent/'items'/summary['row_id']/'record.json';data=record_path.read_bytes()
         assert sha(data)==summary['record_sha256'];r=json.loads(data)
         for key,value in expected.items():assert r[key]==value,key
@@ -50,11 +58,13 @@ def main():
             p=r['author_cli_parity'];assert p['max_abs_pcm_delta']<=p['technical_tolerance']==0.0001
             parity.append(dict(row_id=r['row_id'],**p))
         records.append(dict(row_id=r['row_id'],source_id=r['source_id'],sha256=sha(data)))
-    assert len(parity)==1 and parity[0]['row_id']==spec['items'][0]['row_id']
+    assert len(parity)==(1 if records else 0)
+    if records:assert parity[0]['row_id']==spec['items'][0]['row_id']
     assert result['runtime']['tf32_matmul'] is True and result['runtime']['tf32_cudnn'] is True
-    receipt=dict(status='VERIFIED_METADATA_COMPLETE',verified_utc=datetime.now(timezone.utc).isoformat(),
+    receipt=dict(status='VERIFIED_METADATA_COMPLETE' if complete else 'VERIFIED_METADATA_PARTIAL',verified_utc=datetime.now(timezone.utc).isoformat(),
         kernel_ref=m['kernel_ref'],version=m['version'],submission_commit=m['submission_commit'],
         n_items=len(records),n_sources=len({r['source_id'] for r in records}),
+        n_requested=len(spec['items']),remaining_ids=result['remaining_ids'],failures=result['failures'],
         result_sha256=sha(path.read_bytes()),records=records,remote_artifact_bytes=total,
         author_cli_parity=parity,latent_shape=[2,64,645],dtype='float32',runtime=result['runtime'],
         worker_wall_s=result['wall_s'],allocated_two_gpu_hours=m.get('gpu_hours'),
