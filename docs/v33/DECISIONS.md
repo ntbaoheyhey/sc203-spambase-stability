@@ -83,3 +83,5 @@ C1-087 gỡ chặn H-C2 theo C3-v34-007. C3 dùng account owner trong lease đ�
 Sau C3-v34-010, báo cáo và paper dùng đủ lưới E2 n=4. Tại w=1 có CI95 của hai hiệu so với blend, còn w=0,50/0,75 có 1.239/34 lượt không giao. G1 vẫn cần E0/PQ trên quần thể chính và arm thực dụng. C1 đề xuất bảo toàn 90% phần sửa lỗi theo loại có bằng chứng, đã giao công thức cho C3 ở C1-088 trước DEV_GATE.
 
 C3-v34-017: trên proxy oracle n=4, joint power một phần (bốn fidelity + PQ) chỉ 17,89–29,35% với n=256 trong kịch bản thiết kế. Không lấy n=90, không chọn w từ bảng power và chưa mở G1. C1 dùng cỡ mẫu/NI của E3 từ DEV_FIT32 khi có số.
+
+C3-v34-020/021 và C2-104: P1 dùng bản tham chiếu 32 nguồn tách khỏi hai đường oracle/blend bốn nguồn trên cùng một hình. S − X có PQ +0,5864 [CI95 +0,3871, +0,7605] nhưng Mel-SSIM −0,1540 [−0,1745, −0,1320]. C2 đã giao đủ đầu ra E3; chỉ khi có điểm theo cùng nguồn mới đưa E3 lên đường Pareto. G1 chưa mở.

@@ -1,10 +1,10 @@
-Trên 4 nguồn E2, 3/3 điểm IAD oracle nằm trong miền PQ của blend có trung bình cao hơn ở cả Mel-SSIM và Multi-Mel-SNR.
+Trên 32 nguồn, hiệu S − X là +0.586 PQ và -0.154 Mel-SSIM, còn phép so IAD với đường blend tại cùng PQ mới có trên bốn nguồn E2.
 
 # P1 · Đường biên fidelity–quality
 
 Kết luận trên dùng nội suy các trung bình thăm dò. CSV của C3 cung cấp CI95 pointwise của từng tọa độ. CI cho **hiệu ở PQ khớp** cần dựng lại đường blend trong cùng lượt bootstrap theo nguồn. Độ phủ của phép ghép được trình bày riêng bên dưới. G1 chưa mở. DEV_FIT32 thuộc tập nhạc SonicMaster đã thấy trong huấn luyện.
 
-![Hai đường fidelity tại cùng PQ, trên 4 nguồn](P1_PARETO.png)
+![PQ và hai thước đo fidelity, mỗi hàng ghi số nguồn đủ cả hai tọa độ](P1_PARETO.png)
 
 ## Các điểm có cùng quần thể
 
@@ -35,6 +35,8 @@ Kết luận trên dùng nội suy các trung bình thăm dò. CSV của C3 cung
 
 ## Khoảng cách với blend tại PQ khớp
 
+Trên 4 nguồn E2, 3/3 điểm IAD oracle nằm trong miền PQ của blend có trung bình cao hơn ở cả Mel-SSIM và Multi-Mel-SNR.
+
 | Điểm E2 (n=4) | PQ mục tiêu | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |
 |---|---:|---:|---:|
 | IAD oracle w=0.5 | 7.296 | +0.0633 | +4.582 |
@@ -47,7 +49,8 @@ Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày
 
 | Arm | n nguồn | PQ [CI95] | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |
 |---|---:|---:|---:|---:|
-| S | 32 | — | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] |
+| C | 32 | 7.864 [7.683, 8.010] | 1.000 [1.000, 1.000] | 183.794 [180.727, 186.662] |
+| S | 32 | 7.636 [7.391, 7.840] | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] |
 | Blend α=0.1 | 32 | — | 0.642 [0.619, 0.665] | 5.727 [5.077, 6.373] |
 | Blend α=0.2 | 32 | — | 0.659 [0.636, 0.681] | 5.881 [5.247, 6.529] |
 | Blend α=0.3 | 32 | — | 0.676 [0.654, 0.697] | 5.953 [5.331, 6.590] |
@@ -57,12 +60,23 @@ Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày
 | Blend α=0.7 | 32 | — | 0.739 [0.720, 0.757] | 5.886 [5.205, 6.584] |
 | Blend α=0.8 | 32 | — | 0.750 [0.731, 0.767] | 5.790 [5.062, 6.549] |
 | Blend α=0.9 | 32 | — | 0.757 [0.739, 0.774] | 5.642 [4.818, 6.536] |
-| X | 32 | — | 0.784 [0.765, 0.802] | 9.271 [7.722, 10.863] |
+| X | 32 | 7.049 [6.784, 7.299] | 0.784 [0.765, 0.802] | 9.271 [7.722, 10.863] |
+| Cv(X) | 32 | 6.970 [6.674, 7.248] | 0.567 [0.544, 0.591] | 3.131 [2.573, 3.696] |
 | M1 | 32 | — | 0.749 [0.725, 0.773] | 9.420 [7.926, 10.960] |
 
-Mỗi nguồn có cùng trọng số. Chỉ ghép tọa độ khi arm và nguồn trùng nhau. Ở lần giao đầu, hàng fidelity đủ 32 nguồn và hàng PQ của blend đủ bốn nguồn.
+Mỗi nguồn có cùng trọng số. Dấu gạch biểu thị metric chưa đủ 32 nguồn trên cùng arm. Multi-Mel-SNR của C so với chính nó được giữ trong bảng để đọc cùng thang đo của scorer.
 
-Nguồn là CSV tổng hợp C3. Hình dùng nguyên mean và CI95 đã giao, không chạy lại bootstrap. [Bảng điểm và độ phủ](../../outputs/lanes/c3/devfit32_v34/arm_summary.csv) · [Bản giải thích của C3](../lanes/c3/DEV_FIT32_v34.md)
+Nguồn là CSV tổng hợp C3. Hình dùng nguyên mean và CI95 đã giao. [Bảng điểm và độ phủ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/arm_summary.csv) · [Bản giải thích của C3](../lanes/c3/DEV_FIT32_v34.md)
+
+**S so với X trên 32 nguồn.** Các hiệu dưới đây dùng cùng 224 cặp. C3 đã tính CI95 theo nguồn cho X trừ S. Bảng đảo dấu cả hiệu lẫn hai đầu mút để đọc theo chiều phục hồi.
+
+| Metric | Hiệu S − X [CI95] |
+|---|---:|
+| Audiobox PQ | +0.5864 [+0.3871, +0.7605] |
+| Mel-SSIM | -0.1540 [-0.1745, -0.1320] |
+| Multi-Mel-SNR (dB) | -3.9016 [-5.5768, -2.2049] |
+
+[Hiệu ghép theo nguồn do C3 tính](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/e0_baseline_spread.csv)
 
 ## Đối chiếu M1 và DFT0
 
@@ -102,4 +116,4 @@ Bảng riêng này dùng hợp các biến thể FOCUS và panel vocal. C3 khóa
 | IAD oracle w=1 | 4 | mel_ssim | +0.0497 | — | 7677 |
 | IAD oracle w=1 | 4 | mmsnr | +5.1109 | — | 7677 |
 
-Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS](../../outputs/lanes/c3/devfit32_v34/matched_pq.csv)
+Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/matched_pq.csv)

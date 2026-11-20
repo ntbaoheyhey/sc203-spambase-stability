@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import os
 from pathlib import Path
 
 import matplotlib
@@ -36,10 +37,16 @@ for i, arm in enumerate(ORACLE[1:], 1):
     LABELS[arm] = f"IAD oracle w={i / 4:g}"
 
 
+def report_link(path):
+    report_dir = Path(__file__).resolve().parents[2] / "docs" / "v34"
+    return os.path.relpath(path.resolve(), report_dir)
+
+
 def value(row, arm):
-    if not row.get(arm + "_mean"):
+    cells = [row.get(arm + suffix) for suffix in ("_mean", "_lo", "_hi")]
+    if not all(cells):
         return None
-    return tuple(float(row[arm + suffix]) for suffix in ("_mean", "_lo", "_hi"))
+    return tuple(float(cell) for cell in cells)
 
 
 def complete(rows, arm, n):
@@ -91,8 +98,7 @@ def controls(rows):
     )
 
 
-def plot(rows, n, path):
-    fig, axes = plt.subplots(1, 2, figsize=(12.8, 5.7), sharex=True)
+def draw_panel(axes, rows, n, title):
     families = [
         (BLEND, "#16726c", "o"),
         (ORACLE, "#b64c21", "D"),
@@ -104,7 +110,7 @@ def plot(rows, n, path):
         (["DFT0_SONIC"], "#6c5c50", "X"),
     ]
     family_labels = [
-        "Blend X/S, α = 0…1",
+        "S, X và blend theo α",
         "IAD oracle, w = 0…1",
         "M1",
         "Cv(X)",
@@ -151,7 +157,10 @@ def plot(rows, n, path):
             )
         ax.set_xlabel("Audiobox PQ")
         ax.set_ylabel(ylabel)
-        ax.set_title(ylabel, loc="left", fontsize=13, weight="bold", pad=12)
+        ax.set_title(
+            f"{title} · {ylabel}", loc="left", fontsize=12, weight="bold", pad=8
+        )
+        ax.tick_params(labelbottom=True)
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="both", alpha=0.16)
     handles = [
@@ -166,32 +175,61 @@ def plot(rows, n, path):
         for (arms, color, marker), label in zip(families, family_labels)
         if any(complete(rows, a, n) for a in arms)
     ]
-    fig.subplots_adjust(left=0.074, right=0.98, top=0.80, bottom=0.25, wspace=0.27)
+    return handles
+
+
+def plot(rows, n, full_rows, path):
+    panels = [(rows, n, f"{'E2 oracle' if n == 4 else 'DEV_FIT32'} · {n} nguồn")]
+    if n != 32 and all(complete(full_rows, arm, 32) for arm in ("S", "X")):
+        panels.insert(0, (full_rows, 32, "DEV_FIT32 · 32 nguồn"))
+
+    two_cohorts = len(panels) == 2
+    fig, axes = plt.subplots(
+        len(panels),
+        2,
+        squeeze=False,
+        figsize=(12, 8.4 if two_cohorts else 5.1),
+        sharex=True,
+        sharey="col",
+    )
+    handles = {}
+    for axis_row, (data, size, title) in zip(axes, panels):
+        for handle in draw_panel(axis_row, data, size, title):
+            handles[handle.get_label()] = handle
+
+    fig.subplots_adjust(
+        left=0.075,
+        right=0.98,
+        top=0.865 if two_cohorts else 0.79,
+        bottom=0.17 if two_cohorts else 0.25,
+        wspace=0.25,
+        hspace=0.53,
+    )
     fig.suptitle(
-        f"Đường fidelity–quality trên cùng {n} nguồn",
-        x=0.07,
-        y=0.98,
+        "Chất lượng dự đoán và độ trung thực",
+        x=0.072,
+        y=0.985,
         ha="left",
         fontsize=18,
         weight="bold",
     )
     fig.text(
-        0.07,
-        0.90,
-        "Khoảng ngang và dọc là CI95 theo nguồn của từng tọa độ. Điểm oracle dùng latent sạch.",
+        0.073,
+        0.923 if two_cohorts else 0.895,
+        "Mỗi điểm dùng cùng nguồn cho cả hai tọa độ. Các đoạn ngang và dọc là CI95 theo nguồn.",
         fontsize=10,
     )
     fig.legend(
-        handles=handles,
+        handles=handles.values(),
         loc="lower center",
-        bbox_to_anchor=(0.5, 0.066),
+        bbox_to_anchor=(0.5, 0.055),
         ncol=min(6, len(handles)),
         frameon=False,
     )
     fig.text(
-        0.07,
-        0.026,
-        "Điểm nằm cao hơn ở cùng PQ có fidelity lớn hơn. Các đường nối theo thứ tự hệ số đã chạy.",
+        0.073,
+        0.023,
+        "Đường nối theo thứ tự hệ số đã chấm. C là mốc sạch tự tham chiếu, các giá trị được ghi trong bảng.",
         fontsize=9,
     )
     fig.savefig(path, dpi=165, facecolor="white")
@@ -278,7 +316,7 @@ def main():
     fig_name = "P1_PARETO.png"
     out = args.output
     out.mkdir(exist_ok=True, parents=True)
-    plot(rows, n, out / fig_name)
+    plot(rows, n, full, out / fig_name)
     positive = sum(ms > 0 and snr > 0 for _, _, ms, snr in contrasts)
     panel_name = "E2" if cohort == "DEV_FIT_E2_4" else "DEV_FIT32"
     conclusion = (
@@ -291,14 +329,24 @@ def main():
             f"Trên {n} nguồn {panel_name}, chưa có điểm IAD đủ dữ liệu để so ở PQ khớp với blend."
         )
     )
+    reference_coverage = all(complete(full, a, 32) for a in ("C", "X", "Cv_FLOAT", "S"))
+    lead = conclusion
+    if reference_coverage and n != 32:
+        q_s = value(full["pq"], "S")[0]
+        q_x = value(full["pq"], "X")[0]
+        mel_gap = value(full["mel_ssim"], "S")[0] - value(full["mel_ssim"], "X")[0]
+        lead = (
+            f"Trên 32 nguồn, hiệu S − X là {q_s-q_x:+.3f} PQ và {mel_gap:+.3f} Mel-SSIM, "
+            "còn phép so IAD với đường blend tại cùng PQ mới có trên bốn nguồn E2."
+        )
     lines = [
-        conclusion,
+        lead,
         "",
         "# P1 · Đường biên fidelity–quality",
         "",
         "Kết luận trên dùng nội suy các trung bình thăm dò. CSV của C3 cung cấp CI95 pointwise của từng tọa độ. CI cho **hiệu ở PQ khớp** cần dựng lại đường blend trong cùng lượt bootstrap theo nguồn. Độ phủ của phép ghép được trình bày riêng bên dưới. G1 chưa mở. DEV_FIT32 thuộc tập nhạc SonicMaster đã thấy trong huấn luyện.",
         "",
-        f"![Hai đường fidelity tại cùng PQ, trên {n} nguồn]({fig_name})",
+        f"![PQ và hai thước đo fidelity, mỗi hàng ghi số nguồn đủ cả hai tọa độ]({fig_name})",
         "",
         "## Các điểm có cùng quần thể",
         "",
@@ -326,6 +374,7 @@ def main():
         "",
         "## Khoảng cách với blend tại PQ khớp",
         "",
+        *([conclusion, ""] if lead != conclusion else []),
         f"| Điểm {panel_name} (n={n}) | PQ mục tiêu | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |",
         "|---|---:|---:|---:|",
     ]
@@ -341,17 +390,51 @@ def main():
         "|---|---:|---:|---:|---:|",
     ]
     full = panels["DEV_FIT32"]
-    for arm in arms:
+    for arm in ["C", *arms]:
         if int(full["mel_ssim"].get(arm + "_n") or 0) == 32:
             lines.append(
                 f"| {LABELS.get(arm,arm)} | 32 | {format_cell(full['pq'],arm,32)} | {format_cell(full['mel_ssim'],arm,32)} | {format_cell(full['mmsnr'],arm,32)} |"
             )
     lines += [
         "",
-        "Mỗi nguồn có cùng trọng số. Chỉ ghép tọa độ khi arm và nguồn trùng nhau. Ở lần giao đầu, hàng fidelity đủ 32 nguồn và hàng PQ của blend đủ bốn nguồn.",
+        "Mỗi nguồn có cùng trọng số. Dấu gạch biểu thị metric chưa đủ 32 nguồn trên cùng arm. Multi-Mel-SNR của C so với chính nó được giữ trong bảng để đọc cùng thang đo của scorer.",
         "",
-        "Nguồn là CSV tổng hợp C3. Hình dùng nguyên mean và CI95 đã giao, không chạy lại bootstrap. [Bảng điểm và độ phủ](../../outputs/lanes/c3/devfit32_v34/arm_summary.csv) · [Bản giải thích của C3](../lanes/c3/DEV_FIT32_v34.md)",
+        f"Nguồn là CSV tổng hợp C3. Hình dùng nguyên mean và CI95 đã giao. [Bảng điểm và độ phủ]({report_link(args.csv)}) · [Bản giải thích của C3](../lanes/c3/DEV_FIT32_v34.md)",
     ]
+    spread_file = args.csv.with_name("e0_baseline_spread.csv")
+    if reference_coverage and spread_file.is_file():
+        with spread_file.open(newline="") as src:
+            deltas = {
+                r["metric"]: r
+                for r in csv.DictReader(src)
+                if r["stratum"] == "all"
+                and r["arm"] == "X"
+                and r["reference"] == "S"
+                and r["n"] == "32"
+                and r["pairs"] == "224"
+                and r["metric"] in METRICS
+            }
+        if all(k in deltas for k in METRICS):
+            lines.extend(
+                (
+                    "",
+                    "**S so với X trên 32 nguồn.** Các hiệu dưới đây dùng cùng 224 cặp. "
+                    "C3 đã tính CI95 theo nguồn cho X trừ S. Bảng đảo dấu cả hiệu lẫn hai đầu mút để đọc theo chiều phục hồi.",
+                    "",
+                    "| Metric | Hiệu S − X [CI95] |",
+                    "|---|---:|",
+                )
+            )
+            for key, label in zip(
+                METRICS, ("Audiobox PQ", "Mel-SSIM", "Multi-Mel-SNR (dB)")
+            ):
+                d = deltas[key]
+                lines.append(
+                    f"| {label} | {-float(d['mean']):+.4f} [{-float(d['hi']):+.4f}, {-float(d['lo']):+.4f}] |"
+                )
+            lines.extend(
+                ("", f"[Hiệu ghép theo nguồn do C3 tính]({report_link(spread_file)})")
+            )
     if all(complete(rows, a, n) for a in curve) and complete(rows, "M1", n):
         q_m1 = value(rows["pq"], "M1")[0]
         iad_at_m1 = interpolate(rows, q_m1, curve)
@@ -383,6 +466,8 @@ def main():
                     )
                 )
     k4_file = args.csv.with_name("e2_matched_pq_k4.csv")
+    if not k4_file.is_file():
+        k4_file = args.csv.parent.parent / "e2_matched_pq_k4.csv"
     if k4_file.is_file():
         with k4_file.open(newline="") as src:
             verified = list(csv.DictReader(src))
@@ -413,7 +498,7 @@ def main():
             (
                 "",
                 "Kết quả n=4 dùng latent sạch, tất cả bảy biến thể mỗi nguồn. "
-                "[Kết quả C3 từ output gốc](../../outputs/lanes/c3/devfit32_v34/e2_matched_pq_k4.csv)",
+                f"[Kết quả C3 từ output gốc]({report_link(k4_file)})",
             )
         )
     focus_file = args.csv.with_name("matched_pq.csv")
@@ -446,7 +531,7 @@ def main():
             )
         lines += [
             "",
-            "Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS](../../outputs/lanes/c3/devfit32_v34/matched_pq.csv)",
+            f"Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS]({report_link(focus_file)})",
         ]
     (out / "P1_PARETO.md").write_text("\n".join(lines) + "\n")
 
