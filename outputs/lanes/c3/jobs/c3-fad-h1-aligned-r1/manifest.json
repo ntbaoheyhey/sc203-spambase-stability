@@ -2,11 +2,11 @@
   "job": "c3-fad-h1-aligned-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-fad-h1-aligned-r1",
-  "status": "PREPARED",
+  "status": "RUNNING",
   "created_utc": "2026-11-20T02:26:09.484210+00:00",
   "timeout_s": 3600,
   "script_sha256": "4f4aec077c5bd8fc34e5da0e4ec6f1a1517c50c10ec292eab141887da620bfef",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/CLEAN_ROOM.md",
@@ -872,5 +872,47 @@
     "c3-fad"
   ],
   "result_path": "c3-fad/result.json",
-  "task": "C3 independent verification; TRAIN/metadata only"
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:29:02.319460+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:29:04.435445+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-fad-h1-aligned-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 20,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:29:39.934328+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 50,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T02:29:39.947853+00:00",
+  "version": 1,
+  "kernel_id": 146107136,
+  "last_checked_utc": "2026-11-20T02:34:28.866771+00:00"
 }

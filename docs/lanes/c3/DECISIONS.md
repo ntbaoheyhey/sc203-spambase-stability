@@ -31,3 +31,6 @@ C1-006 VERDICT releases full test60 for independent V4 only. Exact message/commi
 
 ## Primary collection and FAD transport
 Primary result hashes and926input pins rechecked;84scalar, H5 six-claim family, H2-G42entries and H1 structural64 match. Runtime intervals follow the unchanged MC tolerance. Full WIN remains incomplete until independent FAD. Float32 round-trip failed on original whole embedding JSON, so preserve all values as float64. Compressed raw arrays keep each K1/H1 primary raw/aligned package below1MB; no rounding or cap relaxation. H1 descriptive FAD contrasts are not yet independently verified.
+
+## Released test60 guard and V4 primary
+The corrected exact C1-006 release now binds252 metadata pins through the source commit's aggregate manifest. New packages must declare released_test60_independent_verification and pin the authorization hash; official-test path variants remain rejected.13 infrastructure tests passed. V4 primary code follows prereg/implementation prose without reading C1 analysis. It verifies60-source provenance,48-vocal primary,66summaries, floor/loss arithmetic and operational gate/subreason. Secondary tables and waveform scoring remain explicitly open.

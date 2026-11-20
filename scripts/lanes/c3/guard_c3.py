@@ -1,6 +1,7 @@
 """C3-only filesystem, lease, package and science-access guards."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -49,6 +50,42 @@ def committed(path):
     return raw
 
 
+def validate_release_document(record):
+    message = record["message"]
+    assert re.fullmatch(r"## [^\n]+ FROM C1 TO C3 ID C1-006 TYPE VERDICT", message.splitlines()[0])
+    assert message.count("\n## ") == 0, "Release must contain exactly one message"
+    assert record["message_id"] == "C1-006" and record["from"] == "C1" and record["type"] == "VERDICT"
+    assert hashlib.sha256(message.encode()).hexdigest() == record["message_sha256"]
+    assert record["source_commit"] in message and record["aggregate_sha256"] in message
+    return record
+
+
+def load_test60_authority():
+    release_raw = committed(ROOT/"outputs/lanes/c3/provenance/test60_release.json")
+    release = validate_release_document(json.loads(release_raw))
+    raw = committed(ROOT/"outputs/lanes/c3/provenance/test60_access.json")
+    authority = json.loads(raw)
+    assert authority["release_sha256"] == hashlib.sha256(release_raw).hexdigest()
+    assert authority["source_commit"] == release["source_commit"]
+    assert hashlib.sha256(committed(ROOT/release["aggregate_path"])).hexdigest() == release["aggregate_sha256"]
+    subprocess.run(["git","merge-base","--is-ancestor",release["source_commit"],"HEAD"],cwd=ROOT,check=True,capture_output=True)
+    authority["authorization_sha256"] = hashlib.sha256(raw).hexdigest()
+    return authority
+
+
+def validate_science_pin(pin, manifest, authority=None):
+    ref = pin["ref"]; normalized = ref.lower().replace("_", "-")
+    assert not any(x in normalized for x in ("official-test", "official/test", "officialtest")), "F8 not granted"
+    assert not Path(ref).is_absolute() and ".." not in Path(ref).parts, "Unsafe input path"
+    if "test60" not in normalized and "/v29-test-" not in normalized:
+        return True
+    assert manifest.get("science_scope") == "released_test60_independent_verification", "Test60 scope not authorized"
+    authority = load_test60_authority() if authority is None else authority
+    assert manifest.get("test60_authorization_sha256") == authority["authorization_sha256"], "Release pin missing or changed"
+    assert authority["allowed_inputs"].get(ref) == pin["sha256"], "Input outside released aggregate provenance"
+    return True
+
+
 def validate_bundle(folder, manifest):
     folder=Path(folder)
     guard(manifest["account"],manifest["kernel_ref"],folder)
@@ -61,8 +98,7 @@ def validate_bundle(folder, manifest):
     assert hashlib.sha256((folder/"run.py").read_bytes()).hexdigest()==manifest["script_sha256"]
     for pin in manifest.get("inputs",[]):
         ref=pin["ref"]
-        assert "test60" not in ref.lower() and "/v29-test-" not in ref, "Test60 sealed"
-        assert "official-test" not in ref.lower(), "F8 not granted"
+        validate_science_pin(pin, manifest)
         raw=committed(ROOT/ref)
         assert hashlib.sha256(raw).hexdigest()==pin["sha256"], "Input hash mismatch: "+ref
     for ref,digest in manifest.get("source_hashes",{}).items():

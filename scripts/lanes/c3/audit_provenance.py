@@ -1,5 +1,6 @@
 """V1 metadata/hash tracing only. Never executes source or loads test60 scores."""
 import csv
+import argparse
 from datetime import datetime,timezone
 import hashlib
 import json
@@ -14,11 +15,21 @@ JOBS=("v26-k1plus-owner-aggregate-r1","v30-h1-aggregate-r1",
 DOCS=sorted(set([*ROOT.glob("docs/v29/PAPER_*.md"),*ROOT.glob("docs/v30/PAPER_*.md"),
                  *ROOT.glob("docs/v30/H*_REPORT.md"),*ROOT.glob("docs/v27/K*VERDICT.md"),
                  *ROOT.glob("docs/v28/K*VERDICT.md"),*ROOT.glob("docs/v29/K*VERDICT.md")]))
-BLOCKED=("test60","/v29-test-","/official-test")
+ALLOW_RELEASED_TEST60=False
 
 
 def safe(ref):
-    if any(s in ref.lower() for s in BLOCKED):raise ValueError("Test evidence sealed: "+ref)
+    normalized=ref.lower().replace("_","-")
+    if any(s in normalized for s in ("official-test","official/test","officialtest")):
+        raise ValueError("F8 not granted: "+ref)
+    if "test60" in normalized or "/v29-test-" in normalized:
+        if not ALLOW_RELEASED_TEST60:raise ValueError("Test60 requires explicit released audit scope: "+ref)
+        from guard_c3 import load_test60_authority,validate_science_pin
+        authority=load_test60_authority()
+        validate_science_pin(dict(ref=ref,sha256=authority["allowed_inputs"].get(ref)),
+            dict(science_scope="released_test60_independent_verification",
+                 test60_authorization_sha256=authority["authorization_sha256"]),authority)
+        if ref not in authority["allowed_inputs"]:raise ValueError("Not in released aggregate provenance")
     p=(ROOT/ref).resolve()
     if not p.is_relative_to(ROOT):raise ValueError("Outside repo")
     return p
@@ -52,10 +63,14 @@ def flat_numbers(value,pointer=""):
 
 
 def main():
+    global ALLOW_RELEASED_TEST60
+    parser=argparse.ArgumentParser();parser.add_argument("--released-test60",action="store_true")
+    args=parser.parse_args();ALLOW_RELEASED_TEST60=args.released_test60
     stamp=datetime.now(timezone.utc).isoformat()
     head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     audit=[];documents={};artifact_values={};known_hashes={}
-    for name in JOBS:
+    jobs=JOBS+(("v29-test-aggregate-r1",) if ALLOW_RELEASED_TEST60 else ())
+    for name in jobs:
         folder=ROOT/"outputs/v25/jobs"/name;mp=folder/"manifest.json"
         if not mp.exists():
             audit.append({"job":name,"status":"MISSING_EVIDENCE","path":mp.relative_to(ROOT).as_posix()});continue
@@ -84,7 +99,8 @@ def main():
                           status="PROVENANCE_OK" if all(c["status"]=="PROVENANCE_OK" for c in checks) else "REVIEW_REQUIRED"))
     rows=[];coverage=[]
     number=re.compile(r"[-+−]?\d+(?:[.,]\d+)*%?")
-    for doc in DOCS:
+    documents_to_audit=DOCS+([ROOT/"docs/v29/LOCALISATION_REPORT.md"] if ALLOW_RELEASED_TEST60 else [])
+    for doc in documents_to_audit:
         ref=doc.relative_to(ROOT).as_posix();text=doc.read_text()
         # Only explicit linked result files establish document evidence candidates.
         links=[]
@@ -128,8 +144,8 @@ def main():
                 rows.append(row)
         coverage.append({"source_file":ref,"source_sha256":digest(doc),"numeric_occurrences":count,"linked_primary_results":links})
     out=ROOT/"outputs/lanes/c3/provenance";out.mkdir(parents=True,exist_ok=True)
-    result={"utc":stamp,"source_head":head,"scope":"TRAIN K1+ and H aggregates only; metadata/hash, no recomputation",
-            "test60_opened":False,"jobs":audit,"documents":coverage}
+    result={"utc":stamp,"source_head":head,"scope":"TRAIN and explicitly released test60" if ALLOW_RELEASED_TEST60 else "TRAIN K1+ and H aggregates only",
+            "scientific_recomputation":False,"test60_opened":ALLOW_RELEASED_TEST60,"jobs":audit,"documents":coverage}
     (out/"v1_initial_audit.json").write_text(json.dumps(result,indent=2)+"\n")
     dest=ROOT/"docs/lanes/c3/CLAIMS_LEDGER.csv"
     fields=["claim_id","value","source_file","source_line","evidence_file","expected_sha256","status","claim_type","notes","evidence_pointer"]

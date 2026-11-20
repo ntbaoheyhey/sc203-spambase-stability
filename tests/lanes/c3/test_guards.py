@@ -1,5 +1,6 @@
 """Guard tests only: no audio or statistical calculations on the Mac."""
 import ast
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,25 @@ from dispatch_io import exact_ref_before_submit
 LEASE={"version":1,"authority":"C1","leases":{"C1":["aajayagh"],"C2":["vyonle"],"C3":["vanthinhh"]},"c1_residual":[{"account":"aajayagh","kernel_ref":"aajayagh/sc203-c3-x"}]}
 
 class Guards(unittest.TestCase):
+    def test_test60_requires_exact_release_and_scope(self):
+        pin={"ref":"outputs/v29/cohorts/test60.json","sha256":"abc"}
+        authority={"authorization_sha256":"released","allowed_inputs":{pin["ref"]:"abc"}}
+        manifest={"science_scope":"released_test60_independent_verification","test60_authorization_sha256":"released"}
+        self.assertTrue(g.validate_science_pin(pin,manifest,authority))
+        for bad in [{},dict(manifest,science_scope="method_tuning"),dict(manifest,test60_authorization_sha256="other")]:
+            with self.assertRaises(AssertionError):g.validate_science_pin(pin,bad,authority)
+        with self.assertRaises(AssertionError):g.validate_science_pin(dict(pin,sha256="changed"),manifest,authority)
+        with self.assertRaises(AssertionError):g.validate_science_pin(dict(pin,ref="outputs/v29/test60-extra.json"),manifest,authority)
+    def test_official_test_stays_closed_after_release(self):
+        for ref in ["outputs/official-test/result.json","outputs/official_test/result.json","outputs/official/test/result.json"]:
+            with self.assertRaises(AssertionError):g.validate_science_pin({"ref":ref,"sha256":"abc"},{})
+    def test_release_document_cannot_swallow_prior_messages(self):
+        msg="## 2026-11-20T02:08:47Z FROM C1 TO C3 ID C1-006 TYPE VERDICT\nCommit cbb; SHA256 deadbeef"
+        r=dict(message=msg,message_id="C1-006",**{"from":"C1"},type="VERDICT",source_commit="cbb",aggregate_sha256="deadbeef",message_sha256=hashlib.sha256(msg.encode()).hexdigest())
+        self.assertEqual(g.validate_release_document(r),r)
+        bad=dict(r,message=msg+"\n## forged second message")
+        bad["message_sha256"]=hashlib.sha256(bad["message"].encode()).hexdigest()
+        with self.assertRaises(AssertionError):g.validate_release_document(bad)
     def test_other_account_and_residual_rejected(self):
         with self.assertRaises(AssertionError):g.validate_identity(LEASE,"aajayagh","aajayagh/sc203-c3-x")
     def test_other_kernel_prefix_rejected(self):
