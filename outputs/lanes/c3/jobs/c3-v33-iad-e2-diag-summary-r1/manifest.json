@@ -1,0 +1,166 @@
+{
+  "job": "c3-v33-iad-e2-diag-summary-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-iad-e2-diag-summary-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.7",
+  "created_utc": "2026-11-20T13:49:28.833870+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "1b559586abae43280beb96d2d85761ef3a1a21b781cb24ce1f9e3eddb77f5b51",
+  "clean_room_commit": "fd5ea51b5b829bc2afe20a2533a4473eecd7b2b0",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/learn/D4_power.md",
+      "sha256": "411d6fb82faf1ac941fb0a65b1de8f659e2e6c498a15b1d968846e5087783963"
+    },
+    {
+      "ref": "docs/lanes/c3/learn/D7_waveform_diagnostics.md",
+      "sha256": "7f63d67abd18d476b3ecd3fe1934ebee01ee6e97b97b0c92e58d856e86ab6813"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-iad-e2-wave-diag-r1/collected/c3-v33-waveform-diagnostics/result.json",
+      "sha256": "0626b3575744d54305f0d7d640792422b06e3a5ab2e7306ad3eac951bad2d84f"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-iad-e2-wave-diag-r1/run.py",
+      "sha256": "5ffa477aaeb52f16c17a6958ec3f6adcc87b67569f5586f725ec551c10c511be"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c3-v33-iad-e2-wave-diag-r1_verified.json",
+      "sha256": "9428ce839e2447ac4212fe5d21e5d4c42cee05131c5e95a433db5b52140e6b15"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_wave_diagnostic_summary_v33.py",
+      "sha256": "d470e76f78dbe0b974c8fdf01274f6f0f5c18957ba1511989216045258e8eb67"
+    },
+    {
+      "ref": "src/lanes/c3/summarize_waveform_diagnostics_v33.py",
+      "sha256": "dbd962979699402f9d2408f472d4e9095b8137f1a82cd66bf4ac114981584298"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_wave_diagnostic_summary_v33.py": "d470e76f78dbe0b974c8fdf01274f6f0f5c18957ba1511989216045258e8eb67",
+    "src/lanes/c3/summarize_waveform_diagnostics_v33.py": "dbd962979699402f9d2408f472d4e9095b8137f1a82cd66bf4ac114981584298"
+  },
+  "collect_roots": [
+    "c3-v33-wave-diagnostic-summary",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-wave-diagnostic-summary/result.json",
+  "collect_paths": [
+    "c3-v33-wave-diagnostic-summary/result.json",
+    "c3-v33-wave-diagnostic-summary/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-wave-diagnostic-summary/items/1184762_deg1/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1184762_deg2/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1184762_deg3/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1184762_deg4/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1184762_deg5/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1184762_deg6/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1184762_deg7/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1290444_deg1/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1290444_deg2/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1290444_deg3/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1290444_deg4/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1290444_deg5/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1290444_deg6/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1290444_deg7/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1492585_deg1/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1492585_deg2/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1492585_deg3/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1492585_deg4/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1492585_deg5/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1492585_deg6/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1492585_deg7/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1683638_deg1/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1683638_deg2/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1683638_deg3/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1683638_deg4/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1683638_deg5/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1683638_deg6/record.json",
+    "c3-v33-wave-diagnostic-summary/items/1683638_deg7/record.json"
+  ],
+  "submission_commit": "9c181f4ca29cde8d50b5a790a6a2f36eb8a8f45a",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T14:09:07.271218+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T14:09:09.886566+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-iad-e2-diag-summary-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 94,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T14:19:30.135293+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 124,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-e2-full-vocal-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 4,
+  "start_utc": "2026-11-20T14:19:30.141733+00:00",
+  "version": 1,
+  "kernel_id": 146213648,
+  "last_checked_utc": "2026-11-20T14:19:57.783305+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-iad-e2-diag-summary-r1",
+    "bytes": 796,
+    "sha256": "dc0bf1ed44a1b5269abc6fd9a375bada45e6594de6306ceea3dd2174c067687e",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 796,
+    "sha256": "dc0bf1ed44a1b5269abc6fd9a375bada45e6594de6306ceea3dd2174c067687e",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-iad-e2-diag-summary-r1/collected/c3-v33-wave-diagnostic-summary/result.json",
+      "bytes": 766755,
+      "sha256": "3bcc7bad1a599e42d28cfb403240d34e51149f3fecf2cfbf04458499f48dca97"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T14:20:00.051313+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.0002868942255555535,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
+}

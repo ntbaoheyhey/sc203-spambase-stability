@@ -1,0 +1,413 @@
+{
+  "testname": "SC203 music quality study — DRAFT",
+  "testId": "sc203_p3_vi_DRAFT_DO_NOT_RUN",
+  "language": "en",
+  "bufferSize": 4096,
+  "stopOnErrors": true,
+  "showButtonPreviousPage": false,
+  "pages": [
+    {
+      "type": "generic",
+      "id": "draft_notice",
+      "name": "Bản nháp",
+      "content": "Chỉ duyệt cấu hình. Chưa có audio, freeze hoặc người tham gia."
+    },
+    {
+      "type": "generic",
+      "id": "instructions",
+      "name": "Hướng dẫn",
+      "content": "<p>Bạn sẽ đánh giá chất lượng tổng thể của các phiên bản cùng một đoạn nhạc so với bản tham chiếu. Hãy xét sự tự nhiên, méo tiếng, âm sắc, độ rõ và không gian stereo. Bạn không cần đoán hệ thống nào tạo ra âm thanh.</p><p>Trước khi bắt đầu, dùng tai nghe trong nơi yên tĩnh và chỉnh âm lượng tham chiếu ở mức thoải mái. Giữ mức âm lượng đó trong bài thử. Bạn có thể dừng, nghỉ hoặc rút lui bất cứ lúc nào theo hướng dẫn của người vận hành.</p><p>Nghe bản tham chiếu và từng phiên bản. Bạn có thể chuyển qua lại, nghe lại và lặp một đoạn. Chấm mỗi phiên bản từ 0 đến 100: 0–20 kém, 20–40 yếu, 40–60 trung bình, 60–80 tốt, 80–100 rất tốt. Phiên bản không khác bản tham chiếu về chất lượng nên nhận 100. Dùng toàn thang khi phù hợp; không buộc phải xếp mỗi phiên bản vào một mức khác nhau.</p><p>Thực hiện hai trang luyện trước khi chấm chính thức. Điểm luyện không được phân tích. Bài chính dự kiến có 14 trang, gồm 12 đoạn nhạc khác nhau và hai đoạn lặp, mỗi đoạn dài 10 giây. Hai phần có bảy trang mỗi phần và có nghỉ ở giữa; dự kiến tổng thời gian 30–45 phút. Không trao đổi điểm với người khác. Nếu âm thanh không tải, bị ngắt do thiết bị hoặc giao diện lỗi, báo người vận hành; không cố đoán điểm.</p>"
+    },
+    {
+      "type": "consent",
+      "id": "consent",
+      "name": "Đồng ý tham gia",
+      "mustConsent": true,
+      "content": "REPLACE_WITH_APPROVED_CONSENT_STORAGE_RETENTION_WITHDRAWAL_AND_CONTACT"
+    },
+    {
+      "type": "volume",
+      "id": "volume",
+      "name": "Âm lượng thoải mái",
+      "stimulus": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_C.wav",
+      "defaultVolume": 0.5,
+      "content": "Chỉnh âm lượng thoải mái và giữ nguyên."
+    },
+    {
+      "type": "mushra",
+      "id": "practice_01",
+      "name": "Chất lượng âm thanh",
+      "content": "So sánh từng phiên bản với bản tham chiếu.",
+      "showWaveform": false,
+      "enableLooping": true,
+      "strict": true,
+      "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_C.wav",
+      "createAnchor35": true,
+      "createAnchor70": true,
+      "randomize": true,
+      "showConditionNames": false,
+      "switchBack": false,
+      "stimuli": {
+        "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_X.wav",
+        "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_S.wav",
+        "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_IAD.wav",
+        "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_BLEND.wav",
+        "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_BASELINE.wav"
+      }
+    },
+    {
+      "type": "mushra",
+      "id": "practice_02",
+      "name": "Chất lượng âm thanh",
+      "content": "So sánh từng phiên bản với bản tham chiếu.",
+      "showWaveform": false,
+      "enableLooping": true,
+      "strict": true,
+      "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_C.wav",
+      "createAnchor35": true,
+      "createAnchor70": true,
+      "randomize": true,
+      "showConditionNames": false,
+      "switchBack": false,
+      "stimuli": {
+        "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_X.wav",
+        "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_S.wav",
+        "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_IAD.wav",
+        "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_BLEND.wav",
+        "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_BASELINE.wav"
+      }
+    },
+    {
+      "type": "generic",
+      "id": "main_start",
+      "name": "Bắt đầu",
+      "content": "Phần chính thức gồm hai nhóm bài, có nghỉ giữa hai nhóm."
+    },
+    [
+      "random",
+      {
+        "type": "mushra",
+        "id": "item_01",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_03",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_05",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_07",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_09",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_11",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "repeat_02",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_BASELINE.wav"
+        }
+      }
+    ],
+    {
+      "type": "generic",
+      "id": "break",
+      "name": "Nghỉ",
+      "content": "Hãy nghỉ trước khi tiếp tục."
+    },
+    [
+      "random",
+      {
+        "type": "mushra",
+        "id": "item_02",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_04",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_06",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_08",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_10",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_12",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "repeat_01",
+        "name": "Chất lượng âm thanh",
+        "content": "So sánh từng phiên bản với bản tham chiếu.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_BASELINE.wav"
+        }
+      }
+    ],
+    {
+      "type": "generic",
+      "id": "review_done",
+      "name": "Duyệt xong",
+      "content": "Bản nháp không gửi hoặc lưu rating."
+    }
+  ]
+}

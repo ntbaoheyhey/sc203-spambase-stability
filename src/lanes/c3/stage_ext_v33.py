@@ -20,8 +20,8 @@ def main(spec):
     assert (Path('/') / 'kaggle/input').is_dir(), 'EXT audio stays on Kaggle'
     assert spec['split'] == 'EXT' and spec['usage'] == 'evaluation_only_after_system_freeze'
     import numpy as np
-    import requests
     import soundfile as sf
+    from src.lanes.c3.ext_transport_v33 import download_verified
     started = time.monotonic()
     out = Path('c3-v33-ext-clean'); out.mkdir(exist_ok=False)
     result = dict(status='PARTIAL_CHECKPOINT', campaign='v33', task='D.6', split='EXT',
@@ -75,16 +75,12 @@ def main(spec):
             tmp = Path(tmp)
             assert shutil.disk_usage(tmp).free > spec['archive']['bytes'] + 5_000_000_000
             archive = tmp / 'musdb18hq.zip'
-            md5 = hashlib.md5(); digest = hashlib.sha256(); size = 0
-            with requests.get(spec['archive']['url'], stream=True, timeout=(30, 120)) as response:
-                response.raise_for_status()
-                with archive.open('xb') as stream:
-                    for block in response.iter_content(8 * 1024 * 1024):
-                        size += len(block)
-                        assert size <= spec['archive']['bytes']
-                        stream.write(block); md5.update(block); digest.update(block)
-            assert size == spec['archive']['bytes'] and md5.hexdigest() == spec['archive']['md5']
-            result['archive_verified'] = dict(bytes=size, md5=md5.hexdigest(), sha256=digest.hexdigest())
+            def download_progress(event):
+                result['archive_transport_progress'] = event
+                checkpoint()
+            result['archive_verified'] = download_verified(
+                spec['archive']['url'], archive, spec['archive']['bytes'],
+                spec['archive']['md5'], progress=download_progress, **spec['transport'])
             checkpoint()
             with zipfile.ZipFile(archive) as zf:
                 members = zf.namelist()

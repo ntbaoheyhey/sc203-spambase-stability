@@ -1,0 +1,413 @@
+{
+  "testname": "SC203 music quality study — DRAFT",
+  "testId": "sc203_p3_en_DRAFT_DO_NOT_RUN",
+  "language": "en",
+  "bufferSize": 4096,
+  "stopOnErrors": true,
+  "showButtonPreviousPage": false,
+  "pages": [
+    {
+      "type": "generic",
+      "id": "draft_notice",
+      "name": "Draft",
+      "content": "Configuration review only. No audio, system freeze or participants."
+    },
+    {
+      "type": "generic",
+      "id": "instructions",
+      "name": "Instructions",
+      "content": "<p>Rate the overall audio quality of each version of the same musical excerpt against the reference. Consider naturalness, distortion, tone, clarity and stereo space. You do not need to identify the system that produced a version.</p><p>Use headphones in a quiet place. Set the reference to a comfortable listening volume before starting and keep that setting during the test. You may pause, take a break or withdraw under the operator&#x27;s instructions.</p><p>Listen to the reference and every version. Switch between versions, replay and loop sections as needed. Rate each version from 0 to 100: 0–20 bad, 20–40 poor, 40–60 fair, 60–80 good, 80–100 excellent. Give 100 when a version has no quality difference from the reference. Use the scale as appropriate; different versions may receive the same score.</p><p>Complete two practice pages before the main test. Practice ratings are not analyzed. The proposed main test has 14 pages: 12 different musical excerpts and two repeats, each lasting 10 seconds. There are two blocks of seven pages with a break between them; the expected total duration is 30–45 minutes. Do not discuss ratings with other listeners. Report loading problems, equipment interruptions or interface errors instead of guessing a score.</p>"
+    },
+    {
+      "type": "consent",
+      "id": "consent",
+      "name": "Consent",
+      "mustConsent": true,
+      "content": "REPLACE_WITH_APPROVED_CONSENT_STORAGE_RETENTION_WITHDRAWAL_AND_CONTACT"
+    },
+    {
+      "type": "volume",
+      "id": "volume",
+      "name": "Comfortable volume",
+      "stimulus": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_C.wav",
+      "defaultVolume": 0.5,
+      "content": "Set a comfortable volume, then keep it fixed."
+    },
+    {
+      "type": "mushra",
+      "id": "practice_01",
+      "name": "Audio quality",
+      "content": "Compare every version with the reference.",
+      "showWaveform": false,
+      "enableLooping": true,
+      "strict": true,
+      "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_C.wav",
+      "createAnchor35": true,
+      "createAnchor70": true,
+      "randomize": true,
+      "showConditionNames": false,
+      "switchBack": false,
+      "stimuli": {
+        "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_X.wav",
+        "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_S.wav",
+        "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_IAD.wav",
+        "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_BLEND.wav",
+        "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_01_BASELINE.wav"
+      }
+    },
+    {
+      "type": "mushra",
+      "id": "practice_02",
+      "name": "Audio quality",
+      "content": "Compare every version with the reference.",
+      "showWaveform": false,
+      "enableLooping": true,
+      "strict": true,
+      "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_C.wav",
+      "createAnchor35": true,
+      "createAnchor70": true,
+      "randomize": true,
+      "showConditionNames": false,
+      "switchBack": false,
+      "stimuli": {
+        "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_X.wav",
+        "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_S.wav",
+        "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_IAD.wav",
+        "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_BLEND.wav",
+        "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_practice_02_BASELINE.wav"
+      }
+    },
+    {
+      "type": "generic",
+      "id": "main_start",
+      "name": "Start",
+      "content": "The main test has two blocks with a break between them."
+    },
+    [
+      "random",
+      {
+        "type": "mushra",
+        "id": "item_01",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_03",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_03_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_05",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_05_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_07",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_07_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_09",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_09_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_11",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_11_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "repeat_02",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_BASELINE.wav"
+        }
+      }
+    ],
+    {
+      "type": "generic",
+      "id": "break",
+      "name": "Break",
+      "content": "Take a break before continuing."
+    },
+    [
+      "random",
+      {
+        "type": "mushra",
+        "id": "item_02",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_02_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_04",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_04_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_06",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_06_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_08",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_08_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_10",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_10_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "item_12",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_12_BASELINE.wav"
+        }
+      },
+      {
+        "type": "mushra",
+        "id": "repeat_01",
+        "name": "Audio quality",
+        "content": "Compare every version with the reference.",
+        "showWaveform": false,
+        "enableLooping": true,
+        "strict": true,
+        "reference": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_C.wav",
+        "createAnchor35": true,
+        "createAnchor70": true,
+        "randomize": true,
+        "showConditionNames": false,
+        "switchBack": false,
+        "stimuli": {
+          "condition_a": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_X.wav",
+          "condition_b": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_S.wav",
+          "condition_c": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_IAD.wav",
+          "condition_d": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_BLEND.wav",
+          "condition_e": "configs/sc203_p3_DRAFT/assets/REPLACE_item_01_BASELINE.wav"
+        }
+      }
+    ],
+    {
+      "type": "generic",
+      "id": "review_done",
+      "name": "Review complete",
+      "content": "This draft does not send or store ratings."
+    }
+  ]
+}

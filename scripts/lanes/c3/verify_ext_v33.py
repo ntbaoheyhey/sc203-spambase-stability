@@ -40,6 +40,37 @@ def verify(job):
     assert result['model_calls'] == result['metric_calls'] == result['degradation_calls'] == 0
     assert result['protected_data_used'] is False and result['local_mac_audio'] is False
     assert result['n_complete'] == len(result['items'])
+    if 'membership_titles' not in result:
+        # A resumed run may checkpoint the preserved prefix before the archive
+        # is readable. Verify that prefix without claiming a fresh archive audit.
+        assert result['status'] == 'PARTIAL_CHECKPOINT' and spec.get('resume')
+        pin = spec['resume']; prior_path = Path(pin['local_result_path'])
+        assert sha(prior_path.read_bytes()) == pin['result_sha256']
+        prior = json.loads(prior_path.read_text())
+        assert result['items'] == prior['items'] and result['n_complete'] == prior['n_complete'] > 0
+        assert result['n_requested'] == prior['n_requested'] == 100
+        assert result['resume'] == dict(pin, n_resumed=prior['n_complete'])
+        assert result['failures'] and all(f['stage'] == 'archive_download' for f in result['failures'])
+        assert not result['ineligible'] and 'archive_verified' not in result
+        records = []
+        for item in result['items']:
+            rel = Path('items') / item['source_id'] / 'record.json'
+            data = (path.parent / rel).read_bytes()
+            assert data == (prior_path.parent / rel).read_bytes()
+            assert sha(data) == item['record_sha256']
+            records.append(dict(source_id=item['source_id'], record_sha256=sha(data)))
+        receipt = dict(status='VERIFIED_EXT_PRESERVED_PREFIX_AFTER_TRANSPORT_FAILURE',
+                       verified_utc=datetime.now(timezone.utc).isoformat(), kernel_ref=m['kernel_ref'],
+                       version=m['version'], submission_commit=m['submission_commit'],
+                       result_sha256=sha(path.read_bytes()), parent_result_sha256=pin['result_sha256'],
+                       n_candidates=100, n_complete=result['n_complete'], n_new=0, records=records,
+                       failures=result['failures'], fresh_archive_verified=False,
+                       local_audio_or_tensor_read=False, model_or_metric_calls=0,
+                       degradation_generated=False, usage=spec['usage'])
+        target = Path('outputs/lanes/c3/provenance') / (job + '_verified.json')
+        target.write_text(json.dumps(receipt, indent=2) + '\n')
+        print(json.dumps({k: v for k, v in receipt.items() if k != 'records'}))
+        return
     assert result['n_requested'] == len(result['membership_titles']) == 100
     assert result['membership_titles'] == sorted(set(result['membership_titles']))
     assert sha(json.dumps(result['membership_titles'], ensure_ascii=False).encode()) == result['membership_sha256']
