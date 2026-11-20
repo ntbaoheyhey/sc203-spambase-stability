@@ -27,7 +27,7 @@ def main(spec):
     result = dict(status='PARTIAL_CHECKPOINT', campaign='v33', task='D.6', split='EXT',
                   usage=spec['usage'], dataset=spec['dataset'], license=spec['license'],
                   source_hashes=spec['source_hashes'], n_requested=100, n_complete=0,
-                  items=[], failures=[], model_calls=0, metric_calls=0, degradation_calls=0,
+                  items=[], ineligible=[], failures=[], model_calls=0, metric_calls=0, degradation_calls=0,
                   protected_data_used=False, local_mac_audio=False,
                   overlap_status='Different corpus; song-level/model-pretraining overlap not yet independently excluded')
 
@@ -35,7 +35,41 @@ def main(spec):
         result['wall_s'] = time.monotonic() - started
         (out / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
 
+    stage = 'resume'
+    current_title = None
+    current_geometry = None
     try:
+        retained = {}
+        if spec.get('resume'):
+            pin = spec['resume']
+            hits = [p for p in (Path('/') / 'kaggle/input').rglob('c3-v33-ext-clean/result.json')
+                    if sha(p) == pin['result_sha256']]
+            assert len(hits) == 1
+            previous = json.loads(hits[0].read_text())
+            assert previous['status'] == 'PARTIAL_CHECKPOINT'
+            assert previous['dataset'] == spec['dataset'] and previous['license'] == spec['license']
+            assert previous['usage'] == spec['usage'] and previous['n_complete'] == len(previous['items'])
+            for item in previous['items']:
+                source = hits[0].parent / 'items' / item['source_id']
+                raw = (source / 'record.json').read_bytes()
+                assert hashlib.sha256(raw).hexdigest() == item['record_sha256']
+                record = json.loads(raw)
+                assert record['source_hashes'] == pin['source_hashes'] and record['seed'] == spec['seed']
+                assert record['frames'] == 1323000 and record['usage'] == spec['usage']
+                assert record['source_id'] == item['source_id'] and record['title'] == item['title']
+                assert {f['name'] for f in record['files']} == {'C.wav', 'VOCAL_TRUE.wav'}
+                destination = out / 'items' / item['source_id']; destination.mkdir(parents=True, exist_ok=False)
+                for file in record['files']:
+                    path = source / file['name']
+                    assert path.stat().st_size == file['bytes'] and sha(path) == file['sha256']
+                    shutil.copyfile(path, destination / file['name'])
+                (destination / 'record.json').write_bytes(raw)
+                retained[item['title']] = item
+            result['resume'] = dict(pin, n_resumed=len(retained))
+            result['items'] = list(previous['items'])
+            result['n_complete'] = len(retained)
+            checkpoint()
+        stage = 'archive_download'
         # The public archive is temporary remote input; only crops and metadata are persisted.
         with tempfile.TemporaryDirectory(prefix='sc203-ext-input-') as tmp:
             tmp = Path(tmp)
@@ -62,10 +96,15 @@ def main(spec):
                 assert len(set(titles)) == 100
                 result['membership_titles'] = titles
                 result['membership_sha256'] = hashlib.sha256(json.dumps(titles, ensure_ascii=False).encode()).hexdigest()
+                assert set(retained) <= set(titles)
                 checkpoint()
                 for name, title in zip(mixtures, titles):
+                    current_title = title
+                    current_geometry = None
+                    if title in retained:
+                        continue
+                    stage = 'source_geometry'
                     source_id = 'EXT_MUSDBHQ_' + hashlib.sha256(title.encode()).hexdigest()[:20]
-                    directory = out / 'items' / source_id; directory.mkdir(parents=True, exist_ok=False)
                     vocal_name = str(Path(name).parent / 'vocals.wav')
                     assert vocal_name in members
                     infos = []
@@ -75,9 +114,20 @@ def main(spec):
                             shutil.copyfileobj(reader, writer, length=8 * 1024 * 1024)
                         infos.append((target, sf.info(target), sha(target), zf.getinfo(member).CRC))
                     reference, vocal = infos
+                    current_geometry = [dict(frames=i.frames, sample_rate=i.samplerate,
+                                             channels=i.channels, subtype=i.subtype) for _, i, _, _ in infos]
                     assert reference[1].samplerate == vocal[1].samplerate == 44100
                     assert reference[1].channels == vocal[1].channels == 2
-                    assert reference[1].frames == vocal[1].frames >= 1323000
+                    assert reference[1].frames == vocal[1].frames
+                    if reference[1].frames < 1323000:
+                        assert spec['short_source_policy'] == 'exclude_below_30s_before_outcomes'
+                        result['ineligible'].append(dict(source_id=source_id, title=title,
+                            reason='SOURCE_SHORTER_THAN_1323000_FRAMES', geometry=current_geometry,
+                            original_file_sha256=[info[2] for info in infos]))
+                        checkpoint()
+                        continue
+                    stage = 'crop_and_export'
+                    directory = out / 'items' / source_id; directory.mkdir(parents=True, exist_ok=False)
                     choices = reference[1].frames - 1323000 + 1
                     crop_seed = int.from_bytes(hashlib.sha256((str(spec['seed']) + ':' + title).encode()).digest()[:8], 'big')
                     offset = int(np.random.default_rng(crop_seed).integers(0, choices))
@@ -107,7 +157,10 @@ def main(spec):
                     result['n_complete'] += 1
                     checkpoint()
                     print(json.dumps(dict(event='EXT_SOURCE_STAGED', source_id=source_id, count=result['n_complete'])), flush=True)
+            assert result['n_complete'] + len(result['ineligible']) == result['n_requested']
+            result['n_eligible'] = result['n_complete']
             result['status'] = 'COMPLETE'
     except Exception as error:
-        result['failures'].append(dict(error_type=type(error).__name__, completed=result['n_complete']))
+        result['failures'].append(dict(error_type=type(error).__name__, completed=result['n_complete'],
+                                      stage=stage, title=current_title, geometry=current_geometry))
     checkpoint()
