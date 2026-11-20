@@ -30,7 +30,7 @@ def summarise(values, plan):
 
 
 def point_equal(a,b):
-    return abs(a-b)<=1e-9*max(abs(a),abs(b))
+    return bool(abs(a-b)<=1e-9*max(abs(a),abs(b)))
 
 
 def derive_gates(primary,models,complete):

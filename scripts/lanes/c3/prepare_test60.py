@@ -1,5 +1,6 @@
 """Pack released hash-pinned source metadata; statistical work stays on Kaggle."""
 import ast
+import argparse
 import base64
 import gzip
 import hashlib
@@ -10,6 +11,9 @@ from prepare_initial import make
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--revision', required=True, choices=['r1','r2'])
+    args=parser.parse_args()
     guard()
     release_raw=(ROOT/"outputs/lanes/c3/provenance/test60_release.json").read_bytes()
     release=validate_release_document(json.loads(release_raw))
@@ -51,7 +55,7 @@ def main():
     code+="run_test60(json.loads(payload_bytes))\n";ast.parse(code)
     for ref in ["docs/v29/PREREG_LOCALISATION.md","docs/v29/LOCALISATION_IMPLEMENTATION.md","docs/lanes/c3/V4_PLAN.md"]:
         pins[ref]=hashlib.sha256((ROOT/ref).read_bytes()).hexdigest()
-    name="c3-test60-primary-r1"
+    name="c3-test60-primary-"+args.revision
     make(name,"vanthinhh",code,"c3-test60",inputs=sorted(pins),source_files=[source,"scripts/lanes/c3/prepare_test60.py"],priority=1)
     folder=ROOT/"outputs/lanes/c3/jobs"/name;m=json.loads((folder/"manifest.json").read_text())
     assert m["status"]=="PREPARED";m.update(context,task="Independent verification of released test60 primary only; no tuning")

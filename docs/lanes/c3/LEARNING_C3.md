@@ -51,3 +51,6 @@ Question: how to construct an independent metric environment and preserve input 
 Audiobox supports pinned package installation and prediction from either file paths or tensors with explicit sample rate; checkpoint location can be supplied. PQ is the Production Quality output among four axes.
 ViSQOL audio mode requires48kHz, downmixes multiple channels and uses the audio SVR model; command-line WAV inputs and a pinned source build are supported. Its8–10s guidance makes the existing three-crop whole-clip contract important.
 Consequence: V3 must pin source/package/checkpoint, build its own ViSQOL binary remotely, preserve common support and the declared crop/weighting, and compare per-source rows. Installing a library alone is not evidence of parity.
+
+## Third FAD diagnostic
+Reopened [Mathiasen and Hvilshoj](https://arxiv.org/html/2009.14075v2) and [SciPy symmetric eigensolver documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eigh.html). A centered64-sample covariance has rank at most63. The third diagnostic evaluates the covariance formula on its positive sample support; discarded eigenvalues must fit the explicit machine-roundoff guard. This is an independent numerical diagnostic, not a change to statistical tolerance or C1 reference estimator.

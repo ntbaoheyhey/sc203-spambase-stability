@@ -1,18 +1,19 @@
 C3-v32b independent verification ACTIVE
+UTC 2026-11-20T02:42:57.247312+00:00
 WORKTREE ~/Documents/ChatGPT/sc203/.worktrees/lane-c3-verify
 BRANCH lane/c3-verify
-PUSHED_HEAD b4815782254b4bc0f667b719122b1174da41bec3
-AUTOMATION sc203-c3-t-th-c ACTIVE every15min; exact v32b prompt verified
-DISPATCHER stopped after fourth-FAD admission read failure; exact refs reconciled
-V2 primary COMPLETE: K1 scalar12/H1 scalar72 exact; H5 all6 exact; H2-G42 checks exact
-K1 runtime points exact; all7 interval comparisons within locked20-run MC tolerance
-H1 structural64 and runtime6 exact; hardware matching not established
-FAD three RUNNING; fourth PREPARED with bounded admission retry; V4 primary PREPARED
-V3 sample8 committed/pushed at062c869 before selected score inspection; waveform rescoring pending
-LEASE v2 C3 unchanged; reread before mutation; full capacity including QUEUED
-DISK54.2GB; no large files until C1 recovery notice
-CLEAN_ROOM C1 analysis unopened; FAD uses original float64 embeddings without rounding
-TEST60 RELEASED C1-006 for V4 only; corrected exact message proof; F8 CLOSED
-V8 C4 harness awaits merged pin; independent metric checks required before C2 confirm
-NEXT resume one dispatcher after admission diagnosis; V4 primary; V3; A3 delivery review
+PUSHED_HEAD 530ecc9ed92e3ad501e6d0e628de6104bf8fa3be
+AUTOMATION sc203-c3-t-th-c ACTIVE15min; exact v32b prompt verified
+DISPATCHER Python16626 caffeinate16627; exact API refs reconciled
+V2 primary verified/pushed; semantic132 report values mapped
+FAD H1 raw/aligned point provisional mismatch; third2 packages PREPARED
+FAD K1 aligned point MATCH; CI within MC; raw still API RUNNING
+V4 r1 serialization ERROR; bool conversion only; r2 PREPARED
+V3 committed8-source sample; waveform rescore pending
+LEASE v2 C3 unchanged; full live capacity including QUEUED at admission
+DISK54.2GB; small files only until C1 recovery notice
+CLEAN_ROOM independent FAD pushed before first C1 analysis read this wake
+TEST60 released C1-006 only for V4; F8 CLOSED
+V8 C4 awaits merged pin; A3 imports unchecked
+NEXT third FAD; V4 r2; MERGE_READY; V3; H3/H4/H7/H2-Q; A3 checks
 END_REASON ACTIVE_WORK

@@ -34,3 +34,8 @@ Primary result hashes and926input pins rechecked;84scalar, H5 six-claim family, 
 
 ## Released test60 guard and V4 primary
 The corrected exact C1-006 release now binds252 metadata pins through the source commit's aggregate manifest. New packages must declare released_test60_independent_verification and pin the authorization hash; official-test path variants remain rejected.13 infrastructure tests passed. V4 primary code follows prereg/implementation prose without reading C1 analysis. It verifies60-source provenance,48-vocal primary,66summaries, floor/loss arithmetic and operational gate/subreason. Secondary tables and waveform scoring remain explicitly open.
+
+## 2026-11-20T02:42:57.247312+00:00: FAD discrepancy follow-up and V4 infrastructure repair
+Three FAD collections hash-verified. H1 primary point differences are provisional MISMATCH under the unchanged1e-9 relative tolerance; CIs agree within locked MC bounds. Two third-calculation jobs use full covariance eigenspaces and algebraic sample rank, without importing C1 code. Do not send FINDING until their results are checked. K1+ aligned point matches.
+V4 primary r1 reached JSON output then failed on numpy.bool_; r2 wraps the comparison result in Python bool. No estimator, cohort, seed, gate or tolerance changes; original r1 retained.
+After independent FAD source was committed/pushed at b4815782254b4bc0f667b719122b1174da41bec3, first C1 analysis inspection was scripts/v30/h1_aggregate_worker.py. It calls the pinned FAD reference for points outside the two-thread context and draws inside it; threading sensitivity is only a hypothesis pending diagnosis.

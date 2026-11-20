@@ -2,11 +2,11 @@
   "job": "c3-test60-primary-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-test60-primary-r1",
-  "status": "PREPARED",
+  "status": "ERROR",
   "created_utc": "2026-11-20T02:32:49.284981+00:00",
   "timeout_s": 3600,
   "script_sha256": "c97be09d898f7ae6467c2fb3ab47800be0b957cdbf3f0dd8d7a3a1dfed63494a",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/V4_PLAN.md",
@@ -170,5 +170,77 @@
   "result_path": "c3-test60/result.json",
   "task": "Independent verification of released test60 primary only; no tuning",
   "science_scope": "released_test60_independent_verification",
-  "test60_authorization_sha256": "0bc5836f8025f917526c245f4d68b4ae6a189715a3d24632119d89c3b22dcb44"
+  "test60_authorization_sha256": "0bc5836f8025f917526c245f4d68b4ae6a189715a3d24632119d89c3b22dcb44",
+  "submission_commit": "530ecc9ed92e3ad501e6d0e628de6104bf8fa3be",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:37:18.336301+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-fad-k1-aligned-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-fad-k1-raw-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:37:20.573789+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-test60-primary-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 24,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:38:03.069459+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 54,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-fad-k1-aligned-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-fad-k1-raw-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 2,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T02:38:03.089624+00:00",
+  "version": 1,
+  "kernel_id": 146108359,
+  "last_checked_utc": "2026-11-20T02:39:13.415029+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-test60-primary-r1",
+    "bytes": 2811,
+    "sha256": "e84b3cff55699ffd68b92e76f7f20b8cf7f3ab2b96a09dcf8766a9bfcb56e5c6",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T02:39:14.593364+00:00",
+  "failure_cause": "No worker result; inspect kernel.log before retry"
 }
