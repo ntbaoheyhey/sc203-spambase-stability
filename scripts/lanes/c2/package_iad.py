@@ -33,6 +33,13 @@ def package(mode, job_id, account, timeout_s, code_commit=None):
     files = {'iad/'+p.relative_to(source_root).as_posix():p.read_text() for p in paths}
     files['test_iad.py']=test.read_text()
     paths.append(test)
+    if mode == 'mechanics':
+        render_test=ROOT/'tests/lanes/c2/test_iad_render.py'
+        if render_test.exists():
+            files['test_iad_render.py']=render_test.read_text();paths.append(render_test)
+        license_path=source_root/'vendor/LICENSE'
+        if license_path.exists():
+            files['iad/vendor/LICENSE']=license_path.read_text();paths.append(license_path)
     worker = ROOT/'scripts/lanes/c2/iad_worker.py'
     runtime_path = ROOT/'outputs/lanes/c2/v33_runtime.json'
     runtime = json.loads(runtime_path.read_text())

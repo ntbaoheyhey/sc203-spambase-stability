@@ -61,6 +61,10 @@ def mechanics(code, device='cpu'):
     module_spec = importlib.util.spec_from_file_location('test_iad',code/'test_iad.py')
     tests = importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(tests)
     rows = tests.run_all()
+    if (code/'test_iad_render.py').exists():
+        render_spec=importlib.util.spec_from_file_location('test_iad_render',code/'test_iad_render.py')
+        render_tests=importlib.util.module_from_spec(render_spec);render_spec.loader.exec_module(render_tests)
+        rows.extend(render_tests.run_all())
     candidates = list((Path('/')/'kaggle'/'input').glob('**/runtime/vae/vae/config.json'))
     assert len(candidates) == 1, {'vae_config_mounts':len(candidates)}
     vae = load_vae(candidates[0].parent, device)
