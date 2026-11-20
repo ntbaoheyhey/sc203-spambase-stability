@@ -59,9 +59,11 @@ def main(spec):
     setup_s = time.perf_counter()-started
     torch.cuda.reset_peak_memory_stats()
     results = []
+    input_arm = spec.get('input_arm', 'X')
+    assert input_arm in ('X', 'P5')
     for entry in spec['entries']:
         assert entry['official_split'] == 'train'
-        source = entry['arms']['X']
+        source = entry['arms'][input_arm]
         hits = [p for p in (Path('/')/'kaggle/input').rglob(source['path'])
                 if p.is_file() and sha(p) == source['sha256']]
         assert len(hits) == 1
@@ -81,7 +83,8 @@ def main(spec):
         assert rendered_sr == sr and rendered.shape == (source['frames'], 2)
         assert np.isfinite(rendered).all()
         assert np.array_equal(rendered, restored.squeeze(0).numpy().T)
-        results.append(dict(source_id=entry['source_id'], input_sha256=source['sha256'],
+        results.append(dict(source_id=entry['source_id'], input_arm=input_arm, input_pin=source,
+            input_sha256=source['sha256'],
             input_frames=source['frames'], output_frames=rendered.shape[0], channels=2,
             inference_s=inference_s, output_finite=True, export_exact=True,
             output=dict(path=target.name, sha256=sha(target), bytes=target.stat().st_size)))
@@ -101,7 +104,9 @@ def main(spec):
         peak_allocated_bytes=torch.cuda.max_memory_allocated(),
         peak_reserved_bytes=torch.cuda.max_memory_reserved(), python=platform.python_version(),
         packages={n: importlib.metadata.version(n) for n in ['torch','numpy','soundfile','huggingface-hub']},
-        output_semantics='Full-mixture restoration; no quality selection in smoke',
+        input_arm=input_arm,
+        output_semantics=('Apollo post-filter of exact saved H1 P5 waveform' if input_arm == 'P5'
+                          else 'Full-mixture restoration; no quality selection in smoke'),
         author_benchmark_reproduction='NOT_VALIDATED', metric_calls=0, training_steps=0,
         official_split='train')
     (out/'result.json').write_text(json.dumps(receipt, indent=2)+'\n')
