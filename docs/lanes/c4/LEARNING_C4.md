@@ -26,3 +26,10 @@ Opened [Dodge et al., Show Your Work, abstract](https://aclanthology.org/D19-122
 Consequence: log every default/alternative attempt, dev-selection rule and elapsed compute. Keep the predeclared maximum3 author configurations per eligible arm, report C2's method search effort separately, and never tune to a published number or inspect confirm while choosing.
 ## A4 final correction review
 Imported the three corrected deliveries and R01 with matching hashes. Checked three claims/file. Corrected license/CLAP/validation attribution partly improved; invented entrypoints, the wrong Zimtohrli package, and unsupported validation numbers remain. AG_REVIEW.md is the acceptance ledger; there will be no second correction loop.
+
+## E-L4 — separator controls and domain limits
+Opened [official Demucs README](https://github.com/facebookresearch/demucs), model descriptions and Separating tracks. HTDemucs outputs44.1kHz stereo; its segment limit is7.8s. The fine-tuned variant costs four separate model passes. Default file export may independently rescale stems to avoid clipping, which changes relative level.
+Consequence: pin API tensor outputs and export policy, checkpoint and overlap; do not treat an integer-PCM CLI output as the unchanged stem signal. Separator estimates remain proxies on degraded mixtures. Report separator-only control and assess multiple fixed separators only if preregistered.
+## E-L6 — elapsed GPU time and memory
+Opened [PyTorch CUDA semantics](https://docs.pytorch.org/docs/2.15/notes/cuda.html), Asynchronous execution and Memory management. GPU calls enqueue work; wall-clock measurements need synchronization before and after the measured region. Allocated tensor memory differs from reserved allocator memory and process-level VRAM.
+Consequence: record cold setup/load, synchronized inference, transfer/save and end-to-end elapsed separately. Report GPU model, visible/used device counts and both allocated/reserved peaks after reset. Compute attributable GPU-hours from explicitly stated device allocation and duration; account quota deltas are not job cost. A dual-T4 reservation is not a single-T4 speed result.
