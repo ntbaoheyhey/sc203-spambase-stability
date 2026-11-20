@@ -8,6 +8,6 @@ Prereg final hash23d4db8d42014c50d66e373fd49cbe7b7793b5f67c8fcc5eeae512ce34acb89
 
 Cohorts at29abee26123fb19bb0c621e3db27d7ba922b8639 are144dev/240confirm; all384 metadata rows verified. C4 received exact hashes and N disposition. Waveform hashes/harness merge/CUDA validation remain unexecuted, not hidden passes. B4_BINDING_PLAN is archival under N.
 
-Paper design/results/limitations are a negative record, not a successful-method or publication-ready claim. Current next step is commit/push the N record and deliver final SHA for C1/C3 evidence review. Positive Method B paper scope remains unresolved; a different study requires new prospective authority.
+Paper design/results/limitations are a negative record, not a successful-method or publication-ready claim. The N record is pushed at 96786d31683910d4637a18923c2989820814fd31. C1 merged the earlier cohort/prereg authority at b83c15553f452b5516730d01e802e2c68bc7e17d; final N integration and C3 review are separate coordination items. The current checkpoint records delivery and prevents stale V/T resumption. Positive Method B paper scope remains unresolved; a different study requires new prospective authority.
 
 All3 C2 CPU jobs COMPLETE; no scientific job prepared. One watcher19248 and caffeinate19249; automation sc203-c2-t-th-c keeps original v32b15m message. Each wake updates own STATUS and handles review/coordination only. STOP/disk/prefix/leases remain binding. No other lane/process/automation is changed.

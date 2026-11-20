@@ -1,4 +1,5 @@
 # C2-v32b wake order
+Final disposition: C1-012 after blind prereg maps to N (NO_DOMINANT_STAGE). Read NEGATIVE_REPORT.md and outputs/lanes/c2/method_disposition.json; do not resume V/T/confirm from an older handoff. Existing automation continues coordination and STATUS updates.
 1. REQUEST_C2_v32b.md first (verbatim supplemental message, including pasted escaping).
 2. REQUEST_C2_v32.md (verbatim local file); clone fallback REQUEST_C2_v32_REPO.md.
 3. STATE_C2.md.
