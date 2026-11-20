@@ -1,8 +1,8 @@
-# C2-v32b next actions
-1. Start one caffeinated dispatcher for committed CPU bootstraps; collect hash-verified mount receipts.
-2. Finish minimum L1-L6 learning and independent A2 claim checks; preserve unknown exposure.
-3. Audit K/H/localisation-TRAIN sources and exclusions; write degradation criteria before selection.
-4. Hash-lock source-disjoint dev/confirm; immediately send paths, hashes and commit to C4.
-5. Commit/push blind prereg with V/T/N mapping, comparator names and comparison gates; send SHA to C1.
-6. Consume C4 evaluation harness only at a C1-merged pinned commit; request metrics/parity through C4.
-7. Method pilot then gate and scale on dev; mutual FREEZE before one common confirm evaluation.
+# C2-v32b: branch N disposition
+
+The blind mapping has executed: SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE -> N. NEGATIVE_REPORT.md is the scientific disposition; outputs/lanes/c2/method_disposition.json closes V/T/confirm under this authority. Do not resume the old pilot/scale list.
+
+1. Commit/push the verified N report, timing receipts, paper design/results/limitations and current state. Send final evidence SHA to C1/C3; preserve C4's own workflow and the no-C2-confirm notice.
+2. Handle C1/C3 factual or provenance findings against the existing evidence, recording any correction without changing the immutable prereg. Only C1 integrates the branch.
+3. On each wake check STOP/disk, update STATUS, verify no accidental scientific admission and ACK relevant new inbox messages. Keep the existing automation ID and sole dispatcher; no new job is needed for the completed N branch.
+4. A new scientific direction requires a separately justified plan/authority. It is not unfinished V/T work, and no dormant prereg branch is automatically activated by a wake.
