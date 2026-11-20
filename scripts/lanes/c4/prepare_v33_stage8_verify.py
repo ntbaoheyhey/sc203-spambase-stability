@@ -9,6 +9,7 @@ from package_c4 import package, sha
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
+    parser.add_argument('--account', default='khanhvyk')
     parser.add_argument('--attempt', type=int, default=1)
     args = parser.parse_args()
     c3 = Path.cwd().parent/'lane-c3-verify'
@@ -28,7 +29,7 @@ if __name__ == '__main__':
                    source_ids=ids, pool_commit=split_commit, pool_path=pool_path,
                    pool_file_sha256=hashlib.sha256(pool_bytes).hexdigest(), source=source)
     worker = Path('scripts/lanes/c4/v33_stage8_verify_worker.py')
-    folder = package(f'c4-v33-stage8-verify-r{args.attempt}', 'khanhvyk',
+    folder = package(f'c4-v33-stage8-verify-r{args.attempt}', args.account,
         {str(worker):worker.read_text()}, dict(binding=binding),
         [worker, receipt, Path('scripts/lanes/c4/prepare_v33_stage8_verify.py')],
         phase='smoke', result_root='c4-v33-stage8-verify', entrypoint='v33_stage8_verify_worker',
