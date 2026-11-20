@@ -1,0 +1,79 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-parity-p1-r1",
+  "code_commit": "b843c222cbf905b1683520b674d143ff31f33914",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c4/eval/parity.py",
+      "sha256": "40456e47310a7df94490dc09b1d5f5a12ce2138b788471f44c30a7ce83f87d00"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "scripts/lanes/c4/parity_worker.py",
+      "sha256": "be4feefceb0153db1271ebcf831cbba26ece7b53fac2b94ec0cba47eee66c3e6"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/parity_source_1.json",
+      "sha256": "19db92ab10eb74f2ca51b914735bbc4189f3ca89f4f56e519160863f1c7e9844"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_parity.py",
+      "sha256": "7e1cfc92a8ffc5896835888b7ed8ac050ec6b4795a112054cb1b28d444e29f58"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/parity.py": "40456e47310a7df94490dc09b1d5f5a12ce2138b788471f44c30a7ce83f87d00",
+    "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c4/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "scripts/lanes/c4/parity_worker.py": "be4feefceb0153db1271ebcf831cbba26ece7b53fac2b94ec0cba47eee66c3e6"
+  },
+  "script_sha256": "5ee954b2864a10ec5666bd3f2c776592e67b7937b0f0df9e4d05efecee7eb4b4",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T02:27:08.830147+00:00",
+  "result_path": "c4-parity/result.json",
+  "collect_roots": [
+    "c4-parity",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "parity",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "collect_paths": [
+    "c4-parity/result.json",
+    "c4-parity/scorer-result.json",
+    "c4-parity/runtime.json",
+    "c4-parity/windows.json",
+    "c4-parity/alignment.jsonl",
+    "runtime-lock.json"
+  ]
+}

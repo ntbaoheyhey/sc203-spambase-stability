@@ -1,0 +1,81 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-msr-tests-r1",
+  "code_commit": "4cafb3659d9213c9d7fedb67cffc99c37882cb8e",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c4/eval/vendor/msrkit/calculate_metrics.py",
+      "sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+    },
+    {
+      "ref": "src/lanes/c4/eval/vendor/msrkit/LICENSE",
+      "sha256": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1"
+    },
+    {
+      "ref": "tests/lanes/c4/test_msr.py",
+      "sha256": "78556b9631d8f9f2f602657ec5e6f9e7b1ac8b06bb49f279c074bb1d74c3b4ad"
+    },
+    {
+      "ref": "scripts/lanes/c4/msr_test_worker.py",
+      "sha256": "106e4764e3548955fa746eb982fd79f463a2b95090240cd642dd0c8d7b8db838"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_msr_tests.py",
+      "sha256": "26e3d1d89b94acc2f0a8a6326a41047ad2b6979646383c873942d809d919275c"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/MSR_CONTRACT.md",
+      "sha256": "8319d25b1499c95f43aa6c921c90d2dc3ed2f022e59762ced52f3d1ce4de0b20"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c4/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c4/eval/vendor/msrkit/LICENSE": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1",
+    "tests/lanes/c4/test_msr.py": "78556b9631d8f9f2f602657ec5e6f9e7b1ac8b06bb49f279c074bb1d74c3b4ad",
+    "scripts/lanes/c4/msr_test_worker.py": "106e4764e3548955fa746eb982fd79f463a2b95090240cd642dd0c8d7b8db838"
+  },
+  "script_sha256": "45f47940c46d4155b737bfdfd703788f913584c581f470f18197b01db9d144ee",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T02:33:36.891541+00:00",
+  "result_path": "c4-msr-tests/result.json",
+  "collect_roots": [
+    "c4-msr-tests",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false
+}
