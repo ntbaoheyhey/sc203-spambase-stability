@@ -35,7 +35,8 @@ def sha(path):
 
 
 def stop_guard(root=ROOT, lanes=LANES):
-    require(not any(p.is_file() for p in [root/'STOP', lanes/'STOP_ALL', lanes/'STOP_C4']),
+    project = root.parent.parent if root.parent.name == '.worktrees' else root
+    require(not any(p.is_file() for p in [root/'STOP', project/'STOP', lanes/'STOP_ALL', lanes/'STOP_C4']),
             'Active C4 STOP file')
 
 

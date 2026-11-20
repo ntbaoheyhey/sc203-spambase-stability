@@ -16,3 +16,7 @@ Các receipt `*_verified.json` tương ứng, contract và test được liệt 
 Smoke baseline SM0, SM5, BSR, SEP_BSR và Apollo configuration 2 được giữ nguyên. POST cũ nhận waveform H1 P5, chỉ chứng minh khả năng chạy hậu xử lý; DEV_FIT mới phải nhận đúng S=SM5 do C3 pin. SM0 dài hơn input; không dùng độ dài khác để tăng support đánh giá.
 
 Public benchmark reproduction, intake-r2 và chuẩn bị BSR công bố được park theo v33. Intake-r1 ERROR, layout-r1 rejection và layout-r2 directory evidence vẫn giữ; hai sửa source intake đã được kiểm AST nhưng chưa chạy, không phải kết quả mới.
+
+## C1 đã merge
+
+C1-036 xác nhận commit `212b6b0a21c238a053232a8c2e1780177e3aa76b` chứa pin C4 `20bc5814a7ea85a00acca99336fafef15caab7aa`. C4 đọc lại 83 hash và ancestry, eval không đổi bytes. Từ đây C3 là chủ harness; C4 chỉ dùng pin, gửi CHANGE_REQUEST. Receipt: `outputs/lanes/c4/provenance/harness_c1_merge_v33.json`.

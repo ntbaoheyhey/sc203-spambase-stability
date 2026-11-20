@@ -123,6 +123,18 @@ class M1Controls(unittest.TestCase):
 
 
 class ContractControls(unittest.TestCase):
+    def test_active_project_stop_applies_to_the_worktree(self):
+        from guards import stop_guard
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder)/'project'
+            root = project/'.worktrees/lane-c4-baselines'
+            lanes = Path(folder)/'lanes'
+            root.mkdir(parents=True); lanes.mkdir()
+            stop_guard(root, lanes)
+            (project/'STOP').write_text('current user stop')
+            with self.assertRaises(RuntimeError):
+                stop_guard(root, lanes)
+
     def test_dft0_command_preserves_lr_data_and_every_explicit_budget(self):
         from src.lanes.c4.baselines.dft0_command import REQUIRED, derive_dft0, parse_options
         tokens = []
