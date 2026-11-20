@@ -117,3 +117,9 @@ Budget C2 trước đây chỉ cộng job của C2 và30GPU-h C4, chưa cộng c
 ## 2026-11-20T12:52:14.903717+00:00 — E2 render thật đã hoàn tất
 
 Đủ140waveforms/28pairs/4sources/5w, full400step checkpoint đã nạp trênactual2T4. Verifiermetadata và C3validator cho derivative fastPASS; raw request và audio giữ nguyên, no local science. Worker1231s không hoàn charge1GPU-h. Ưu tiên immutable deliveryC3 trước full; full vẫn phải ghép main+vocal trongstage4. Đây phục vụ C1a/A0/R0, chưa efficacy hoặc G1.
+
+## 2026-11-20T12:59:53.844736+00:00 — Ghép metadata E2 và kiểm lịch nhắc
+
+Commit2d9fa08be82237413fc4d0be5151536c8e0b6a47 đã hook PASS/push/readback; C2-077 giao C3 fast140 và C2-078 supersede MERGE_READY C2-071 với96paths. C4 render pin c880163ac6c19fc39317ffc7418ac9f72552e22b đã C2 intake nguồn/metadata độc lập:28DFT0, cùng28pairs/4sources, hash C/X và13files renderer khoa học đều khớp. Full paired request168records là draft, chưa GPU authorization; SHAe307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d. C3 cần gói main+vocal dưới7200s/T4x2; C2 commit reservation trước khi cấp quyền.
+
+Heartbeat cùng ID vẫn ACTIVE15min đúng CODEX_THREAD_ID qua app/TOML/SQLite đọc-only; lần chạy cuối04:59:37Z chưa đổi, thời điểm thử tiếp vẫn dịch khi current turn inProgress. Không có delivery mới hoặc lỗi C2 mới sau sửa11:14; nguyên nhân chưa xác nhận. Giữ cấu hình đúng, không tạo lịch trùng. Tài liệu official https://learn.chatgpt.com/docs/automations?surface=app xác nhận lịch trong chat dùng context hiện có và hỗ trợ phút; không mô tả trường hợp chat bận.
