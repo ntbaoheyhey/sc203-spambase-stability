@@ -14,7 +14,7 @@ Kết quả chính là phép cô lập chunk dư cùng so sánh quality/runtime 
 
 Phần phương pháp báo tường minh đơn vị nguồn, support của metric, lựa chọn pilot, continuation, missingness và phạm vi bootstrap. Đây là cách làm cho bằng chứng có thể kiểm lại, chưa phải một estimator mới hoặc chứng minh coverage sau mọi bước chọn. Các receipt nối package đã commit với source/cohort hashes và kết quả Kaggle; lịch sử này không được gọi là đăng ký trước qua một registry độc lập. [Phương pháp và chronology](PAPER_METHODS_DRAFT.md).
 
-Theo câu hỏi của mentor về vocal, nghiên cứu kiểm điều kiện dùng separator làm công cụ định vị lỗi. Native TRAIN screen không đủ hai model; v29b khóa deviation trước test, giữ native vocal và dựng accompaniment residual cho cả ba model. Ba inference test60 đã verified, scoring tiếp tục và chưa có full-cohort verdict. Native FAIL được giữ; residual identity không là accuracy evidence. Chưa quy lỗi VAE/restoration path hoặc giọng robot. [Báo cáo localisation](LOCALISATION_REPORT.md), [ruling](TEST_SUBSET_RULING.md).
+Theo câu hỏi của mentor về vocal, nghiên cứu kiểm điều kiện dùng separator làm công cụ định vị lỗi. Native TRAIN screen không đủ hai model; v29b khóa deviation trước test, giữ native vocal và dựng accompaniment residual cho cả ba model. Full test60 đã verified/committed với SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE: primary đủ48 vocal, cả hai path vượt envelope nhưng paired A−B CI chứa0 ở cả ba separator/raw-aligned. Native FAIL được giữ; residual identity không là accuracy evidence. Chưa quy lỗi VAE/restoration path hoặc giọng robot. [Báo cáo localisation](LOCALISATION_REPORT.md), [ruling](TEST_SUBSET_RULING.md).
 
 ## Ranh giới với prior art và kết luận rộng
 

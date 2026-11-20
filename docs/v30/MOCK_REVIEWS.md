@@ -1,6 +1,6 @@
 # Ba review giả lập cho bài A — v30
 
-Ngày19/11/2026. Đây là phản biện do Codex tự viết để kiểm claim, không phải review nhận từ ISMIR hoặc dự đoán acceptance. Trạng thái hiện tại NOT_READY_FOR_TARGET_SUBMISSION; localisation test60 ưu tiên1. Không thay prereg hoặc verdict K để đáp ứng phản biện.
+Cập nhật20/11/2026. Đây là phản biện do Codex tự viết để kiểm claim, không phải review nhận từ ISMIR hoặc dự đoán acceptance. Trạng thái hiện tại NOT_READY_FOR_TARGET_SUBMISSION; localisation test60 đã hoàn tất. Không thay prereg hoặc verdict K để đáp ứng phản biện.
 
 Quyết định v32: B do C2 là paper chính; A là phần audit hoặc bài ngắn. Không tìm thêm model/gate sau H3 để cứu claim. H2 WIN_SHORT_GRID chỉ thu hẹp câu trả lời về length≤30s; không khắc phục novelty sau PR5, cơ chế unresolved hoặc chất lượng không replication. [Quyết định](../v32/DECISIONS.md).
 
@@ -38,7 +38,7 @@ H5 chỉ bổ sung evidence cho target-superiority trong họ đã khóa; không
 
 | Phản biện | Kế hoạch trả lời | Evidence/giới hạn |
 |---|---|---|
-| Attribution chưa nhận dạng nguyên nhân | Test60 dùng floor,48 vocal đầy đủ,≥2/3 đồng thuận, aligned và metric veto đã khóa | Chỉ operational dominance; native FAIL giữ phụ lục, residual identity không là accuracy |
+| Attribution chưa nhận dạng nguyên nhân | Full test60 NO_DOMINANT_STAGE: A/B vượt envelope nhưng mọi paired A−B CI chứa0 | Không operational dominance, equivalence/causal attribution; native FAIL và residual identity limitations giữ |
 | Metric không thay người nghe | H7 full64 đã có12 CONCORDANT_SIGN với H1 raw PQ/ViSQOL; báo như secondary, không12 replication độc lập | Validation music-codec không tự chuyển sang restoration; không listening trong SC203 |
 | Speedup lẫn I/O/hardware | Báo actual timing scope, source code và hardware metadata | PR5 giữ final carry; baseline cũ thiếu pin hardware, K7a có bất đối xứng export |
 | Paper khó tái lập | Khóa commits, data/weight/evaluator hashes, source units, supports và receipts | Không xuất waveform/weights hoặc mở quyền mới chỉ để tiện reviewer |
@@ -46,8 +46,10 @@ H5 chỉ bổ sung evidence cho target-superiority trong họ đã khóa; không
 C2 thiết kế B với prereg mù đã commit/push trước khi nhận verdict localisation; C1 chỉ tích hợp evidence theo v32. Prior art MSR và postfilter phải đứng cạnh proposed method. Một kết quả âm hợp lệ có thể thu hẹp câu hỏi, không buộc phải tạo phương pháp mới bằng tuning test.
 
 
-Cập nhật v32 2026-11-20T02:04:06.860217+00:00: Localisation core30/30, supplement60/60 và bundles6/6 verified; aggregate nthkhanh/sc203-v29-test-aggregate-r1 RUNNING từ package925619bf3b. Chưa verdict test60 và không gửi số từng phần. H2-Q full16×6 WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ kết quả đã khóa. H6 metadata798nguồn/5586item đãkiểm, chưa official1000/7000 hoặc exact-config reuse; F8 trống. [Snapshot](../../outputs/v32/provenance/progress_20261120T020406Z.json), [exact ref](../../outputs/v31/provenance/wake_reconcile_20261120T020256Z.json), [admission](../../outputs/v32/provenance/localisation_aggregate_admission_reviewed.json), [H6](../v32/H6_METADATA_AUDIT.md). PDF cũ giữ snapshot lịch sử.
+Cập nhật v32b 2026-11-20T02:21:23.343330+00:00: full localisation test60 COMPLETE/verified; core30/30, supplement60/60, bundles6/6. Report đã pushcbbefac055: **SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE**. Primary48 đủ ở ba model/raw-aligned; A−F/B−F CI dưới>0 nhưng mọi paired A−B CI chứa0. Không equivalence/causal attribution; tên umbrella không quy nguyên nhân cho separator. [Report](../v29/LOCALISATION_REPORT.md), [diễn giải](../v32/LOCALISATION_INTERPRETATION.md), [review metadata C1](../../outputs/v32/provenance/localisation_full_reviewed.json), [resume/API](../../outputs/v32/provenance/resume_v32b.json). H2-Q WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ verdict. H6 metadata798nguồn/5586item, F8 trống. PDF R2 và bản đọc16trang giữ snapshot lịch sử.
 
 Cơ sở hiệu chuẩn phản biện: [L1 và ba bộ review công khai đã đọc](LEARNING_v30.md) cho thấy các reviewer cụ thể hỏi về miền khái quát hóa, định nghĩa tái lập và đóng góp nghiên cứu; không dùng chúng dự đoán acceptance. Bổ sung câu trả lời bắt buộc: source-bootstrap có điều kiện trên seed/checkpoint, H3 arm order gắn với worker, và hash PASS không đồng nghĩa quality claim PASS. Những giới hạn này được giữ khi điền aggregate, không mở thêm seed/cell/endpoint sau outcome.
 
 Bổ sung R2 về FAD: reviewer có thể hỏi vì sao ghép cặp và cùng n chưa đủ loại bias phụ thuộc phân phối. Trả lời bằng scope finite-sample của estimator và giới hạn coverage, không hứa paired-bootstrap đã debias hoặc thay evaluator sau outcome. [L5/L6 và nguồn](LEARNING_v30.md).
+
+Câu trả lời R3 sau full test60: không dùng loss Mel/ViSQOL có hướng để thay geometry gate sau outcome. Primary đầy đủ không biến2322 dòng secondary missing/NA thành COMPLETE. C3 sẽ tái tính độc lập; review metadata C1 không được gọi là xác nhận của C3. B và baseline giữ blind freeze của C2/C4, cùng harness do C4 sở hữu sau merge/pin.

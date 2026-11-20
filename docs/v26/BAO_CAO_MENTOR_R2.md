@@ -1,6 +1,6 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
-subtitle: "K1+ WIN · K2/K5/K7a gain nhỏ · K3/K7b NULL · v29 đang chấm test60"
+subtitle: "K1+ WIN · K2/K5/K7a gain nhỏ · K3/K7b NULL · test60 NO_DOMINANT_STAGE"
 date: "20/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
@@ -12,7 +12,7 @@ monofont: Menlo
 colorlinks: true
 ---
 
-Cập nhật v32 2026-11-20T02:04:06.860217+00:00: Localisation core30/30, supplement60/60 và bundles6/6 verified; aggregate nthkhanh/sc203-v29-test-aggregate-r1 RUNNING từ package925619bf3b. Chưa verdict test60 và không gửi số từng phần. H2-Q full16×6 WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ kết quả đã khóa. H6 metadata798nguồn/5586item đãkiểm, chưa official1000/7000 hoặc exact-config reuse; F8 trống. [Snapshot](../../outputs/v32/provenance/progress_20261120T020406Z.json), [exact ref](../../outputs/v31/provenance/wake_reconcile_20261120T020256Z.json), [admission](../../outputs/v32/provenance/localisation_aggregate_admission_reviewed.json), [H6](../v32/H6_METADATA_AUDIT.md). PDF cũ giữ snapshot lịch sử.
+Cập nhật v32b 2026-11-20T02:21:23.343330+00:00: full localisation test60 COMPLETE/verified; core30/30, supplement60/60, bundles6/6. Report đã pushcbbefac055: **SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE**. Primary48 đủ ở ba model/raw-aligned; A−F/B−F CI dưới>0 nhưng mọi paired A−B CI chứa0. Không equivalence/causal attribution; tên umbrella không quy nguyên nhân cho separator. [Report](../v29/LOCALISATION_REPORT.md), [diễn giải](../v32/LOCALISATION_INTERPRETATION.md), [review metadata C1](../../outputs/v32/provenance/localisation_full_reviewed.json), [resume/API](../../outputs/v32/provenance/resume_v32b.json). H2-Q WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ verdict. H6 metadata798nguồn/5586item, F8 trống. PDF R2 và bản đọc16trang giữ snapshot lịch sử.
 
 Người dùng quyết B do C2 là paper chính hướng ISMIR2027; A là audit có đối chứng và kết quả âm. PR5 đã có lợi ích; K1+ không thêm trênPR5 ở30s, H3 hai quality NULL và H4 unresolved. C3 nhận result/proof đã commit để tái tính. F8 vẫn trống. PDF R2 hiện giữ snapshot lịch sử, chưa phải bản phản ánh cập nhật này.
 
@@ -20,7 +20,7 @@ Người dùng quyết B do C2 là paper chính hướng ISMIR2027; A là audit 
 
 Theo chỉ thị mentor ngày 18/11, ưu tiên số 1 là định vị lỗi vocal giữa separator, Oobleck VAE và restoration transformer; K-track chạy nền. v29 là thí nghiệm localisation mới, V0 KILL giữ nguyên. Đã khóa TRAIN 24 để chọn 2–3 separator và test 60 từ panel192 đã chạm (48 vocal + 12 no-vocal); chỉ ngoại lệ localisation này được duyệt. Không tune/chọn phương pháp trên test, không WIN; F8 vẫn trống. [Prereg và giới hạn attribution](../v29/PREREG_LOCALISATION.md).
 
-**TRAIN native selection lịch sử:** HTDemucs/SCNet chỉ FAIL native-resum, nên bản native có verdict **SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT**; giữ nguyên trong phụ lục. Ruling v29b trước test chuyển cả ba separator sang native vocal và residual accompaniment, giữ các screen khác/floor calibration, và đã mở test60. Ba inference hiện COMPLETE/verified; scoring đang tiếp tục, chưa verdict test residual hoặc quy lỗi VAE/transformer. Mel TRAIN worker COMPLETE dù platform CANCEL_ACKNOWLEDGED; không rerun. [Báo cáo và phụ lục native](../v29/LOCALISATION_REPORT.md).
+**TRAIN native selection lịch sử:** HTDemucs/SCNet chỉ FAIL native-resum, nên bản native có verdict **SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT**; giữ nguyên trong phụ lục. Ruling v29b trước test chuyển cả ba separator sang native vocal và residual accompaniment, giữ các screen khác/floor calibration, và đã mở test60. Full test60 residual đã COMPLETE/verified: SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE; A/B đều vượt envelope nhưng CI paired A−B chứa0, chưa quy lỗi VAE/transformer. Mel TRAIN worker COMPLETE dù platform CANCEL_ACKNOWLEDGED; không rerun. [Báo cáo và phụ lục native](../v29/LOCALISATION_REPORT.md).
 
 **Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip 30 s. Chunk thứ hai chỉ có 10 s dữ liệu thật và 20 s zero padding. Trong phép thử TRAIN 12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
 
