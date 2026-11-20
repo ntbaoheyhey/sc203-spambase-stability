@@ -18,6 +18,7 @@ PYTHON = '.qa/v15-remote/bin/python'
 JOBS = Path('outputs/v25/jobs')
 sys.path[:0] = ['scripts/v25']
 from prepare_t0 import unpack
+from account_pool import c1_guard
 
 
 def read(path):
@@ -34,6 +35,7 @@ def proof(job):
 
 
 def guard():
+    c1_guard()
     assert not Path('STOP').is_file() and not Path('../../STOP').is_file()
     assert shutil.disk_usage('.').free >= 50_000_000_000
     assert subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() == 'research-v5-panel'
@@ -59,8 +61,10 @@ def commit(paths, message):
     assert not forbidden.intersection(paths)
     subprocess.run(['git', 'add', '--', *paths], check=True)
     subprocess.run(['git', 'diff', '--cached', '--check'], check=True)
-    subprocess.run(['git', 'commit', '-m', message], check=True)
+    subprocess.run(['git', '-c', 'core.hooksPath=.githooks', 'commit', '-m', message], check=True)
     subprocess.run(['git', 'push', 'origin', 'HEAD:research-v5-panel'], check=True)
+    from lane_c1 import update_status
+    update_status()
 
 
 def verifier(job):

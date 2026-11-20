@@ -1,6 +1,8 @@
 # Kế hoạch paper v30
 
-Readiness: NOT_READY_FOR_TARGET_SUBMISSION. Bài A là audit stopping policy; bài B phụ thuộc verdict test60. Không nhận F8 hoặc official test là đã được duyệt. Lịch ISMIR2027 trong request còn tentative, cần D5/nguồn edition2027 trước dùng làm deadline chính thức.
+Quyết định người dùng20/11/2026 08:37VN, ghi ở v32: **bài B do C2 là paper chính hướng ISMIR2027**. Bài A trở thành phần audit trong bài chính hoặc bài ngắn riêng. H1 cho thấy upstream PR5 đã thu được lợi ích và K1+ không thêm trên PR5 ở30s; H3 hai quality NULL; H4 chưa resolve cơ chế. Không giữ claim phương pháp mới hoặc cứu novelty bằng các nhánh K.
+
+Readiness: NOT_READY_FOR_TARGET_SUBMISSION. C1 giữ audit, localisation test60, H1–H7/H6 và PR4; C2 sở hữu toàn bộ Method B, C3 kiểm chứng độc lập. C1 chỉ gửi verdict test60 sau aggregate đủ cohort đã verified/committed; không gửi partial scores. F8 trống, official test chưa được duyệt. Lịch ISMIR2027 trong request còn tentative, cần nguồn edition2027 trước dùng làm deadline chính thức. [Phân công v32](../v32/REQUEST_v32_LANES.md).
 
 | Claim dự kiến | Bằng chứng hiện có | Còn thiếu | Track lấp |
 |---|---|---|---|

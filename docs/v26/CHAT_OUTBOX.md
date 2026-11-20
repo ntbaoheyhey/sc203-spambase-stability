@@ -1,3 +1,12 @@
+## 20/11/2026 — H3/H4 hoàn tất, giới hạn chất lượng và cơ chế
+
+H3 full16 đã verified: `POLICY_CLASS_OBSERVED_QUALITY_MIXED`, với AudioSR và Resemble đều NULL raw/aligned; Apollo structural NULL. MIXED không ngầm có một quality WIN.
+AudioSR tail ViSQOL raw−0,033970 [−0,050477;−0,018130]; Resemble whole ViSQOL NI FAIL. Hai candidates giảm paired runtime nhưng chưa replication quality benefit.
+H4 full16 đã verified: `NO_RESOLVED_MECHANISM`; P/C/I đều UNRESOLVED, mọi adjusted tail PQ/ViSQOL interval raw/aligned chứa0. Không equivalence hoặc chọn riêng aligned carry PQ CI95 dương.
+Giới hạn: TRAIN tái dùng, cấu hình model/context cụ thể, FAD16 bias, timing có export/order gắn worker; H4 giữ nominal clock/first chunk và không phân rã toàn bộ K1+.
+Localisation còn thiếu core proofs; Method B chỉ sau full test60 verdict. H6 không còn thiếu kết quả H1/H3, nhưng G3/FREEZE/final protocol/budget/F8 vẫn chưa đủ; official evaluation giữ đóng.
+[H3](../v30/H3_REPORT.md), [H4](../v30/H4_REPORT.md), [Results bài A](../v30/PAPER_RESULTS_v30.md), [gói H6](../v30/F8_REQUEST_PACKAGE.md). Đây là ghi chú nội bộ, không thông điệp đã gửi.
+
 ## 20/11/2026 — H1 và H7 hoàn tất, localisation tiếp tục ưu tiên1
 
 Đã kiểm full64: PR5−baseline WIN; raw tail PQ+0.250546 [0.183708;0.327760], ViSQOL+0.196547 [0.162861;0.232092], năm whole NI PASS.

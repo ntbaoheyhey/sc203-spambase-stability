@@ -2,6 +2,8 @@
 
 Đọc trực tiếp 19/11/2026; ghi URL và phạm vi thực mở. Localisation v29b vẫn ưu tiên1. Suy luận áp dụng bên dưới là của Codex; không là verdict thí nghiệm hoặc bảo đảm venue.
 
+Bổ sung L3 ngày20/11: [audit resource MSR](MSR_BASELINE_RESOURCE_AUDIT.md) đã tìm đúng repo CUPAudioGroup, ghim code/checkpoint metadata và kiểm semantics của vocal wrapper. Exact code có fallback từ silent stem sang mixture và những path cần đối chiếu; licence/resource cho toàn hệ chưa đủ. Áp dụng: chuẩn bị prior art/comparator có phạm vi rõ cho B sau verdict test60, chưa chọn hoặc execute. Không suy metadata weights thành VRAM, runtime hoặc baseline đã tái lập.
+
 ## L1 — Khi nào audit vượt quá engineering note?
 
 Nguồn đã mở: [ISMIR reviewer guidelines](https://ismir.net/conferences/reviewer-guidelines/), Evaluation Criteria; [IEEE SPS Guidelines for Reviewers](https://signalprocessingsociety.org/publications-resources/guidelines-reviewers), bản July2025, đoạn novelty/appropriateness và conference-to-journal; [Clean-FID project](https://www.cs.cmu.edu/~clean-fid/), Abstract/Aliased Resizing/Effects of JPEG, paper CVPR2022. ISMIR nêu chất lượng khoa học, tính mới và hiểu biết tái sử dụng; SPS yêu cầu lợi ích mới rõ và thực nghiệm hoàn chỉnh. Clean-FID nối cơ chế preprocessing với biến động metric và implementation tham chiếu. Không nguồn nào trong phần đã mở đặt quy tắc đủ hai model là chắc được nhận.
