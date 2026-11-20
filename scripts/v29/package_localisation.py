@@ -10,7 +10,7 @@ import subprocess
 import sys
 import zlib
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'v25'))
-from account_pool import choose_account, ensure_inputs, ready_accounts
+from account_pool import choose_account, ensure_inputs, ready_accounts, c1_guard
 
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -46,6 +46,7 @@ def package(job,phase,files,spec,inputs,kernels,datasets=(),gpu=False,internet=F
         '    sys.path.insert(0,str(Path.cwd()))\n    from '+entry+' import main\n    main(b["spec"])\n')
     ast.parse(code)
     if owner is None:owner=choose_account(gpu=gpu)
+    c1_guard(owner)
     ref=owner+'/sc203-'+job
     input_access=[]
     if owner in ready_accounts():

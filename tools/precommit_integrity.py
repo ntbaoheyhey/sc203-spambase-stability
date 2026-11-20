@@ -19,6 +19,9 @@ def text_findings(data):
         return []
     if '\0' in text:
         return []
+    # The verbatim v32 request uses this literal placeholder to prohibit real
+    # host paths. It is an instructional example, never a filesystem location.
+    text = text.replace('`/Users/...`', '`<host-path placeholder>`')
     return [name for name, pattern in [('absolute_path', ABSOLUTE), ('secret_pattern', SECRET)] if pattern.search(text)]
 
 

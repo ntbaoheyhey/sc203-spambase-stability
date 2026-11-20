@@ -14,6 +14,25 @@ from dispatch_io import read_json, write_json
 ROOT = Path(__file__).resolve().parents[2]
 POOL = ROOT/'outputs/account-onboarding/20261119/pool.json'
 ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
+LANES = Path.home()/'Documents/ChatGPT/sc203-lanes'
+LEASES = LANES/'ACCOUNT_LEASES.json'
+
+def lease_record():
+    record = read_json(LEASES)
+    assert record['authority'] == 'C1' and record['version'] >= 1
+    accounts = [a for lane in ('C1', 'C2', 'C3') for a in record['leases'][lane]]
+    assert len(accounts) == len(set(accounts)) and set(accounts) <= ALLOWED
+    return record
+
+def c1_guard(account=None, kernel_ref=None):
+    assert not any(p.is_file() for p in [ROOT/'STOP', ROOT.parents[1]/'STOP',
+        LANES/'STOP_ALL', LANES/'STOP_C1']), 'Active C1 STOP'
+    record = lease_record()
+    if account is not None:
+        residual = any(r.get('account') == account and r.get('kernel_ref') == kernel_ref
+            for r in record['c1_residual']) if kernel_ref else False
+        assert account in record['leases']['C1'] or residual, 'Account is not leased to C1'
+    return record
 
 def metadata(api, kind, ref):
     from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetRequest
@@ -90,15 +109,17 @@ def grant_inputs(recipients, kernels=(), datasets=()):
                 receipts.append(record)
     return receipts
 
-def ready_accounts():
+def ready_accounts(*, lane='C1'):
     if not POOL.exists():return []
+    leased = set(lease_record()['leases'][lane]) if lane else ALLOWED
     return [a for a,r in read_json(POOL).get('accounts',{}).items()
-        if a in ALLOWED and r.get('status')=='READY' and r.get('bootstrap_pass')]
+        if a in ALLOWED & leased and r.get('status')=='READY' and r.get('bootstrap_pass')]
 
 def ensure_inputs(account, kernels=(), datasets=()):
     """Verify recipient mounts; grant missing private inputs before reuse."""
     from requests.exceptions import HTTPError
-    assert account in ready_accounts()
+    # Readiness is shared by all lanes; owner selection defaults to C1 above.
+    assert account in ready_accounts(lane=None)
     receipts=[]
     for kind,refs in [('dataset',datasets),('kernel',kernels)]:
         for ref in dict.fromkeys(refs):
@@ -116,8 +137,9 @@ def ensure_inputs(account, kernels=(), datasets=()):
 
 def choose_account(gpu=False, fallback='aajayagh'):
     """Only select verified capacity for a new package; never migrate a live job."""
+    c1_guard(fallback)
     accounts=ready_accounts()
-    if not accounts:return fallback
+    if not accounts:raise RuntimeError('No READY account leased to C1')
     counts=Counter()
     for path in (ROOT/'outputs/v25/jobs').glob('*/manifest.json'):
         row=read_json(path)
@@ -130,7 +152,7 @@ def choose_account(gpu=False, fallback='aajayagh'):
         if counts[account]>=(2 if gpu else 5):continue
         if gpu and quota(authenticate(account))['available_hours']<=0:continue
         return account
-    return fallback
+    raise RuntimeError('No available READY account leased to C1')
 
 if __name__=='__main__':
     print(json.dumps(dict(ready_accounts=ready_accounts(),pool=str(POOL)),indent=2))

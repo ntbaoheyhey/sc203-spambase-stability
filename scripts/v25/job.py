@@ -31,6 +31,8 @@ def main():
     assert shutil.disk_usage(root).free >= 50_000_000_000
     api = authenticate(account)
     if args.action == 'submit':
+        from account_pool import c1_guard
+        c1_guard(account, manifest['kernel_ref'])
         print((root/'docs/v25/STATE.md').read_text(), flush=True)
         assert manifest['status'] == 'PREPARED'
         assert not manifest.get('v28a_profile_pending'), 'v28a decision profile parity/repackaging is still pending'
@@ -185,6 +187,12 @@ def main():
             print(json.dumps(dict(event='EXISTING_KERNEL_RECONCILED',
                 kernel_ref=manifest['kernel_ref'], status=existing)), flush=True)
             return
+        from live_capacity import live_capacity
+        live = live_capacity(account, api)
+        manifest['live_capacity_before'] = live
+        assert live['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
+        lease = c1_guard(account, manifest['kernel_ref'])
+        manifest['account_lease_version'] = lease['version']
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
         try:
             with api.build_kaggle_client() as client:
