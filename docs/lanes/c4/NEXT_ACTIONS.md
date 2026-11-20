@@ -1,10 +1,9 @@
 # C4 v33 — hành động tiếp
 
-1. Push BLEND/M1 VERIFIED336 outputs/28pairs/4sources và fast/full requests; gửi C3 immutable commit/SHA. C1-053 canonical lock đã có; C3 tự grant/readback leased scorer bằng guard C3. Chưa có quality scores.
-2. POST p001 source1184762/all7/config2 PREPARED. Sau commit, kiểm STOP/exact-ref/live inventory gồm QUEUED/quota/private mounts trước submit; tối đa hai GPU sessions/account.
-3. Theo dõi DFT0-r2, không submit lặp. Phân biệt COMPLETE session với actual CUDA2T4/200steps/checkpoint/result. Reserve4GPU-h giữ cả failure/unknown. r1 PREPARED/lifecycle PARKED_BEFORE_SUBMISSION, chưa submit.
-4. C2-052 đề xuất full E2 fresh400steps/64sources/server3600s/trainer3420s; xem throughput DFT0 trước ACK. Smoke code c2e18eb14b không đổi; NCT prospective E3.
-5. Hoàn thiện resume checkpoint chính DFT0 có hash/optimizer/RNG/recipe/fixed-probes trước longer run; không dùng checkpoint IAD.
-6. D3 p001 source1492585/all7 cần gắn C3-047 metric pin a5979fffed rồi package. Generator shifts1/seed0; metric shifts0/seed20261118/segment7.8/TF32FalseFalse. Full inference trước crop; đúng hai variants, chưa verdict.
-7. Gửi C1 MERGE_READY immutable kèm diff mới origin/research-v5-panel...HEAD. Giữ mọi failure; không merge lane hoặc mở PR.
-8. Nhận các shard tiếp khi C3 có S/Cv/hash; C/X metadata không chứng minh S/Cv ngoài28pairs. FREEZE trước DEV_GATE. Automation giữ trạng thái hiện hành; một dispatcher collect-only, không chờ Antigravity.
+1. BLEND requests immutable11661ca694 đã gửi C3 C4-053; viewer C3-051 verified. Theo dõi fast/full score, không tự đổi C3 evaluator. POST VERIFIED7 outputs/result738fe49c196c, fast/full requests đã tạo; push rồi gửi C3. C1 C4-057 đã yêu cầu canonical POST lock5221192301523e7f8b12.
+2. D3 r1 PREPARED khanhvyk chưa submit: admission fail404 tại full_live_capacity_final, save_may_have_occurred=false. Đối soát exact ref/inventory bằng script; giữ failure, không lặp save. Có thể chuyển account C4 sau authenticated absence và giữ nguyên recipe/source/pairs; không nới capacity guard. Current diagnosis session19848 cần quan sát.
+3. DFT0 smoke VERIFIED200steps/8sources/2T4; proof tại20c1f218b4, reserve4GPU-h giữ. Full E2 fresh400steps/64sources recipe4c3f190f135c đã ACK C4-056; C2 đã submit E2b. C4 full intake dft0_full_e2_delivery.json kiểm private source/result và source order, chưa chạy full.
+4. Commit/push full intake và exact resume code; package CPU resume-controls trên hoangan269, commit/admit/collect/verify. Test metadata và next-step no-X checkpoint/optimizer/RNG chạy trên Kaggle, không Mac. Existing training controls-r2 core guard không đổi. Khi proof pass, package full DFT0 bằng prepare_v33_full_dft0.py với training guard và resume proof. Reserve2GPU-h, fresh init, không warm-start smoke; full live admission trước submit.
+5. D3 chỉ SEP_SM/SEP_SM_V, generator shifts1/seed0, metric pin C3-047 measured shifts0/seed20261118; full inference trước crop. Chưa số/vocal verdict. Thiếu full suite không được coi là KILL.
+6. C1 MERGE_READY C4-054 immutable20c1f218b4 gồm167 C4-only paths từ base5df807c1, đang review. Newer source/results chưa tự coi merged; gửi pin tiếp khi runtime đã verify.
+7. Automation sc203-c4-t-th-c ACTIVE15phút đúng chat01a1f7e0-59e7-74b2-bd99-afd50a1b6d87, đọc lại thực. Một dispatcher PID34507/caffeinate34508 collect-only r4. Không chờ Antigravity; không audio/latent/checkpoint download về Mac; FREEZE trước DEV_GATE.

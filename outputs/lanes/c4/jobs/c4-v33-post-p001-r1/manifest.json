@@ -119,10 +119,16 @@
     "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91"
   },
   "script_sha256": "3cba0262e4678b646e18ee2bf15853ce57a54bc793f6c06563f2684f04cffee1",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-post-p001-r1/collected/c4-v33-post/result.json",
+      "bytes": 10215,
+      "sha256": "738fe49c196c76b31c8547a1f488f10542cf7f996bf03f9405a2c8f4da119fd5"
+    }
+  ],
   "start_utc": "2026-11-20T11:18:45.958136+00:00",
-  "end_utc": null,
-  "status": "RUNNING",
+  "end_utc": "2026-11-20T11:21:33.283765+00:00",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -665,5 +671,22 @@
   "version": 1,
   "kernel_id": 146186831,
   "private_verified": true,
-  "last_checked_utc": "2026-11-20T11:20:28.718960+00:00"
+  "last_checked_utc": "2026-11-20T11:21:30.886766+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T11:21:30.887654+00:00",
+    "used_hours": 27.084208055555557,
+    "reserved_hours": 0.0,
+    "available_hours": 2.9157919444444445
+  },
+  "account_quota_used_delta_hours": 0.0418549999999982,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-post-p001-r1",
+    "bytes": 1122,
+    "sha256": "25adb520a1edb48a3264d1cb326929c5c2feace1f8686b25494a9d9c63909f7b",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
 }
