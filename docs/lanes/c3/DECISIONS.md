@@ -72,3 +72,6 @@ The sole dispatcher exited after authentication but before save when validate_sc
 
 ## 2026-11-20T04:18:02.864891+00:00: remaining FAD packages
 Prepared20 immutable TRAIN packages for four H1 descriptive contrasts/modes, twelve H2-Q length/mode scopes and four H3 model/mode scopes. The existing C3 SVD estimator, strict point tolerance and20-repeat CI MC scheme are unchanged. H2 length10/20 controls assert embedding-array identity and use algebraic zero instead of invented replicate noise. Live capacity diagnosis on newly used accounts remains separate; do not admit an account with an unreadable inventory.
+
+## 2026-11-20T04:21:54.219680+00:00: move never-submitted packages within C3 lease
+The tnpham1710 full live inventory returned404; tietietie inventory is still pending. Neither account is admitted. Rerouted their14 never-submitted PREPARED packages across the fully enumerated vanthinhh/cementtttt accounts. Existing source/payload bytes and old metadata are preserved at edbb89c474; no kernel version was created under the old refs. Fresh exact-ref/live-capacity checks still run immediately before each new submission. No cancelled/migrated active job or changed guard; both accounts remain held in the sole dispatcher.
