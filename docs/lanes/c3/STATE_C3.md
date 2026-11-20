@@ -1,10 +1,10 @@
-C3-v34 đang lập bảng baseline để C1 khóa FOCUS.
-UTC 2026-11-20T16:55:30.317234+00:00
-Đã đối soát API năm account lease v4. Vanthinhh có 83 ref C3, cementtttt có 16, ba account còn lại có 0. Không có ref đang chạy hoặc COMPLETE chưa thu.
-Dispatcher C3 collect-only PID 96845, caffeinate -i PID 96846. Automation sc203-c3-t-th-c ACTIVE mỗi 15 phút, đúng chat v34.
-Đủ bảy shard fast cho 28 nguồn mới và bốn nguồn E2. Split DEV_FIT32 gồm 224 cặp, 17 nguồn vocal.
-E2 full-vocal đã thu metadata. Định nghĩa endpoint ba separator ở VOCAL_ENDPOINT_v34.md.
-FAD r1 lỗi ghi JSON. EXT-r3 giữ 58/100 nguồn. BLEND s1 đã kết thúc nhưng chưa có file điểm chính trong thư mục thu.
-D3 CPU báo MOUNT_FAILURE. TRAIN staging p001 giữ 0/200. Không lặp lại các ref cũ.
-Chưa có bảng FOCUS phát hành. G1_RULE DRAFT, chưa mở DEV_GATE, CONFIRM hoặc OFFICIAL.
+Đã giao bảng baseline DEV_FIT32 cho C1 tại outputs/lanes/c3/devfit32_v34/baseline_by_type.csv.
+UTC 2026-11-20T17:05:28.290888+00:00
+Fast BLEND/M1, X, S có 32 nguồn. PQ baseline và IAD oracle có bốn nguồn. Bảng absolute và bảng theo nguồn nằm cùng thư mục.
+FOCUS LOCKED tại 0096927e26. Quần thể fidelity/PQ hợp 28/32 nguồn và 256/300 nguồn DEV_GATE đủ điều kiện theo C1. Chưa có G1_RULE LOCKED.
+Đã khóa endpoint vocal tại 0628b458db trên 17 nguồn vocal. E2 HTDemucs MMSNR là metric phụ.
+Đối soát ban đầu đủ 99 ref ở năm account. CPU tổng hợp bảng r1 COMPLETE. Hai batch tham chiếu và blend đang qua bước kiểm session trước submit.
+Dispatcher 96845 / caffeinate 96846. Automation sc203-c3-t-th-c ACTIVE mỗi 15 phút trong chat này.
+Đã cấp viewer đúng 3 ref DEV_FIT cho hai account đối chứng C2. Đã gửi ba yêu cầu vào AG_QUEUE.
+Tiếp theo xử lý E0/FOCUS, chấm bổ sung PQ và ba separator, chuẩn bị latent DEV_GATE, sửa FAD và EXT.
 END_REASON=ACTIVE_WORK

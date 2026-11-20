@@ -1,0 +1,87 @@
+"""Read only scalar results and identity metadata from C3 DEV_FIT score jobs."""
+import hashlib
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / 'outputs/lanes/c3'
+FAST = ('mel_ssim', 'mmsnr', 'lsd', 'kl')
+METRICS = (*FAST, 'pq', 'visqol', 'vocal_mmsnr_htdemucs')
+BASE = ['C', 'X', 'Cv_FLOAT', 'C_ORACLE_ROUNDTRIP', 'S', *[f'BLEND_{i:02}' for i in range(1, 10)], 'M1', 'POST']
+ORACLE = [f'IAD_ORACLE_w{i:04}' for i in (250, 500, 750, 1000)] + ['DFT0_ORACLE']
+
+
+def cohort():
+    folder = OUT / 'splits_v33'
+    lock = hashlib.sha256((folder / 'lock.json').read_bytes()).hexdigest()
+    if lock != '6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571':
+        raise ValueError('Unexpected DEV_FIT split')
+    rows = [json.loads(line) for line in (folder / 'DEV_FIT_rows.jsonl').read_text().splitlines()[:224]]
+    by_id = {r['row_id']: {k: r[k] for k in ('source_id', 'types', 'groups', 'vocal_label', 'hidden_clipping')} for r in rows}
+    sources = {r['source_id'] for r in rows}
+    assert len(by_id) == 224 and len(sources) == 32
+    assert all(sum(r['source_id'] == s for r in rows) == 7 for s in sources)
+    assert all(r['split'] == 'DEV_FIT' and r['inner_split'] == 'train' for r in rows)
+    return lock, by_id
+
+
+def score_files():
+    root = OUT / 'jobs'
+    fast = ['blend-m1-fast-r1', *[f'blend-m1-p{i:03}-fast-r1' for i in range(2, 9)],
+            'reference28-fast-r1', 'score-fast-r1', *[f'post-p{i:03}-fast-r1' for i in range(1, 5)],
+            'iad-e2-fast-r1', 'dft0-e2-fast-r1']
+    full = ['reference28-full-r3', 'blend-m1-full-s0-r1', 'blend-m1-full-s1-r1']
+    for job in fast + full:
+        yield root / ('c3-v33-' + job) / 'collected/c3-v33-devfit-scores/result.json'
+    joined = root / 'c3-v33-e2-full-vocal-r1/collected/c3-v33-full-vocal'
+    yield joined / 'main/c3-v33-devfit-scores/result.json'
+    yield root / 'c3-v33-reference28-vocal-r2/collected/c3-v33-vocal/result.json'
+    yield joined / 'vocal/c3-v33-vocal/result.json'
+
+
+def scalars(row):
+    if 'mel_ssim' in row:
+        yield 'mel_ssim', row['mel_ssim']
+        yield 'mmsnr', row['mmsnr']['value']
+        yield 'lsd', row['lsd']['value']
+        yield 'kl', row['kl']
+        yield 'pq', (row.get('audiobox') or {}).get('PQ')
+        yield 'visqol', (row.get('visqol') or {}).get('value')
+        for kind, score in row['attributes']['metrics'].items():
+            for name, val in score['values'].items():
+                if name.endswith('abs_error_after'):
+                    yield f'attr.{kind}.{name}', val
+    yield 'vocal_mmsnr_htdemucs', (row.get('vocal', {}).get('mmsnr') or {}).get('value')
+
+
+def load_scores(extra_files=()):
+    lock, metadata = cohort()
+    scores, clean_by_hash, clean_hash = {}, {}, {}
+    for path in (*score_files(), *extra_files):
+        data = json.loads(path.read_text())
+        assert data['split_lock_sha256'] == lock and data['status'] == 'COMPLETE', path
+        for row in data['rows']:
+            key, arm = row['row_id'], row['arm']
+            if key not in metadata or row['source_id'] != metadata[key]['source_id']:
+                raise ValueError(f'Unexpected DEV_FIT member {key}')
+            assert row['score_support'] == [0, 1320960] and row['split'] == 'DEV_FIT'
+            assert row.get('alignment', 'raw') == 'raw' and not row.get('gain_fit')
+            clean = row['audio_pins']['C']['pcm_float32_sha256']
+            assert clean_hash.setdefault(key, clean) == clean
+            record = scores.setdefault((key, arm), {})
+            for metric, value in scalars(row):
+                if value is None or (metric == 'vocal_mmsnr_htdemucs' and metadata[key]['vocal_label'] != 'vocal'):
+                    continue
+                if not math.isfinite(value):
+                    raise ValueError(f'Nonfinite {key} {arm} {metric}')
+                # Fast is loaded first. Full supplies the extra metrics only.
+                record.setdefault(metric, value)
+                if arm == 'C' and metric in METRICS:
+                    clean_by_hash.setdefault(clean, {}).setdefault(metric, value)
+    for key, clean in clean_hash.items():
+        scores.setdefault((key, 'C'), {}).update(clean_by_hash.get(clean, {}))
+    assert set(clean_hash) == set(metadata)
+    return dict(lock=lock, rows=metadata, baseline=BASE, expected=BASE+ORACLE,
+                data=[[key, arm, vals] for (key, arm), vals in sorted(scores.items())],
+                metrics=METRICS)

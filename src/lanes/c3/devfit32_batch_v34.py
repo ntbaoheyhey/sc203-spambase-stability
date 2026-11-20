@@ -1,0 +1,125 @@
+"""Evaluate source-matched work in metric priority order on Kaggle CPU."""
+import hashlib
+import json
+import sys
+import tempfile
+from functools import lru_cache
+from pathlib import Path
+
+
+def main(spec, out):
+    for name, text in spec['files'].items():
+        path=Path(name)
+        if not name.startswith('src/lanes/c3/') or '..' in path.parts:
+            raise ValueError('Invalid source path')
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(text)
+    sys.path.insert(0,str(Path.cwd()))
+    from src.lanes.c3.eval.scorer_v33 import configure_runtime, Scorer, FRAMES, RATE
+    pins=configure_runtime(spec['account'], full=False)
+    import numpy as np
+    import soundfile as sf
+    import torch
+    from metric_runtime import load_pq, load_clap, checkpoint
+    from stage_metric_cache import main as stage_models
+    torch.set_num_threads(2)
+    if set(spec['components']) & {'pq','clap'}:
+        stage_models(pins)
+    input_root = Path.cwd().parent / 'input'
+    files = list(input_root.rglob('items'))
+    def locate(pin):
+        parts=Path(pin['path']).parts
+        if 'items' in parts:
+            prefix=parts.index('items')
+            hits=[f.joinpath(*parts[prefix+1:]) for f in files if tuple(f.parts[-prefix-1:])==parts[:prefix+1]]
+            hits=[p for p in hits if p.is_file()]
+        else:
+            hits=list(input_root.rglob(pin['path']))
+        for path in hits:
+            if hashlib.sha256(path.read_bytes()).hexdigest()==pin['sha256']:
+                return path
+        raise FileNotFoundError(pin['path'])
+    @lru_cache(maxsize=48)
+    def resolve(path,sha):
+        return locate(dict(path=path,sha256=sha))
+    def read(pin):
+        wave, rate=sf.read(resolve(pin['path'],pin['sha256']), dtype='float32', always_2d=True)
+        assert rate==RATE and wave.shape in ((FRAMES,2),(1323000,2)) and np.isfinite(wave).all()
+        return wave[:FRAMES]
+
+    out.mkdir(exist_ok=True)
+    rows_path=out/'scores.jsonl'
+    finished=set()
+    if spec.get('resume'):
+        slug=spec['resume'].split('/')[1]
+        hits=[p for p in input_root.rglob('batch_v34/scores.jsonl') if slug in p.parts]
+        assert len(hits)==1,'Expected exactly one resume checkpoint'
+        with hits[0].open() as f,rows_path.open('w') as fp:
+            for line in f:
+                r=json.loads(line)
+                assert r['plan_id']==spec['plan_id'] and r['row_id'] in spec['membership']
+                fp.write(line)
+                finished.add((r['row_id'],r['arm'],r['component']))
+    members=spec['membership']; rows=spec['rows']
+    assert len(rows)==224 and set(rows)==set(members)
+    assert len({v['source_id'] for v in members.values()})==32
+    expected={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
+    assert finished <= expected
+    failures=[]
+    models=pins['metric_pins']
+    def predictor(kind):
+        return next(p for p in models if kind in p['repo'])
+    # References and interpolation endpoints are scored first. Every completed item can be resumed.
+    with rows_path.open('a',buffering=1) as fp, tempfile.TemporaryDirectory() as tmp:
+        target=Path(tmp)/'candidate.wav'
+        clean_target=Path(tmp)/'clean.wav'
+        for component in ('pq','fast','visqol','clap'):
+            work=[(key,arm) for key in rows for arm,pin in rows[key]['arms'].items()
+                  if component in pin['components'] and (key,arm,component) not in finished]
+            if not work: continue
+            if component=='pq': model=load_pq(checkpoint(predictor('audiobox')))
+            elif component=='fast': model=Scorer(pins, profile='fast')
+            elif component=='clap': model=load_clap(checkpoint(predictor('clap')))
+            else:
+                from ablation_metrics import Extras
+                model=Extras(Scorer(pins,profile='fast').engine,pins)
+            cache={}
+            for key,arm in work:
+                item=rows[key];pin=item['arms'][arm]; ident=(pin['sha256'],component)
+                try:
+                    if component=='fast' or component=='visqol' or ident not in cache:
+                        wave=read(pin)
+                        if component=='fast':
+                            meta=dict(members[key],row_id=key,split='DEV_FIT',inner_split='train')
+                            raw=model.score(read(item['clean']),read(item['x']),wave,item=meta)
+                            vals=dict(mel_ssim=raw['mel_ssim'],kl=raw['kl'],lsd=raw['lsd']['value'],mmsnr=raw['mmsnr']['value'])
+                            for kind,res in raw['attributes']['metrics'].items():
+                                for field,val in res['values'].items():
+                                    if field.endswith('abs_error_after'):
+                                        vals[f'attr.{kind}.{field}']=val
+                        elif component=='clap':
+                            vals={'clap':list(map(float,model(wave.astype(np.float64))))}
+                        else:
+                            sf.write(target,wave,RATE,subtype='FLOAT')
+                            if component=='pq':
+                                vals={'pq':float(model.forward([dict(path=str(target))])[0]['PQ'])}
+                            else:
+                                sf.write(clean_target,read(item['clean']),RATE,subtype='FLOAT')
+                                vals={'visqol':model.visqol(target,clean_target)['value']}
+                        if component in ('pq','clap'):
+                            cache[ident]=vals
+                    else: vals=cache[ident]
+                    assert all(v is None or np.isfinite(v).all() for v in vals.values())
+                    record=dict(row_id=key,source_id=members[key]['source_id'],arm=arm,component=component,
+                                plan_id=spec['plan_id'],values=vals)
+                    fp.write(json.dumps(record,allow_nan=False)+'\n')
+                    finished.add((key,arm,component))
+                except (FileNotFoundError,ValueError,RuntimeError,AssertionError) as e:
+                    failures.append(dict(row_id=key,arm=arm,component=component,reason=type(e).__name__,detail=str(e)[:180]))
+                if (len(finished)+len(failures)) % 100 == 0:
+                    print(component,len(finished),'rows',len(failures),'failures',flush=True)
+            del model,cache
+    result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
+                complete=len(finished),failures=failures,plan_id=spec['plan_id'],split_lock=spec['split_lock'])
+    (out/'result.json').write_text(json.dumps(result,allow_nan=False))
+    print(result['status'],len(finished),len(failures),flush=True)
