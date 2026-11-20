@@ -1,6 +1,22 @@
-Khi thay X đích bằng X của một nguồn khác, E3 dịch output về phía nguồn cho và làm tăng sai số so với C đích ở cả bốn mức w dương trên 32 nguồn DEV_FIT. Ở w = 0, hai bản render cho cùng kết quả.
+Trên 28 nguồn FOCUS, FAD-CLAP của E3 ở w = 0,25 thấp hơn S 0,0560 đơn vị. Ở w = 1, CI95 của hiệu E3 trừ S kéo tới +0,0359 và bao gồm mức xấu đi vượt biên +0,02 đang dùng để lập kế hoạch G1.
+
+## FAD-CLAP của E3 thực dụng
+
+Bảng ghi FAD của E3 trừ FAD của S. Giá trị âm đồng nghĩa với phân phối embedding E3 gần phân phối sạch hơn theo FAD. Mỗi nguồn có trọng số bằng nhau, chia đều cho các biến thể đủ điều kiện của nguồn. Trong mỗi draw C3 tính lại cả hai FAD, rồi lấy hiệu. CI95 pointwise dùng 10.000 draw theo nguồn, seed 20261120. Cột vocal dùng embedding của bản phối có giọng hát.
+
+| w | DEV_FIT32, 32 nguồn/224 cặp [CI95] | FOCUS, 28 nguồn/140 cặp [CI95] | Vocal, 17 nguồn/119 cặp [CI95] |
+|---:|---:|---:|---:|
+| 0,00 | −0,0513 [−0,0760 đến −0,0254] | −0,0519 [−0,0772 đến −0,0218] | −0,0388 [−0,0697 đến 0,0035] |
+| 0,25 | −0,0441 [−0,0721 đến −0,0164] | −0,0560 [−0,1037 đến −0,0155] | −0,0238 [−0,0550 đến 0,0142] |
+| 0,50 | −0,0376 [−0,0603 đến −0,0098] | −0,0480 [−0,0908 đến −0,0094] | −0,0180 [−0,0446 đến 0,0189] |
+| 0,75 | −0,0189 [−0,0365 đến 0,0061] | −0,0290 [−0,0587 đến 0,0007] | −0,0033 [−0,0269 đến 0,0279] |
+| 1,00 | 0,0167 [−0,0020 đến 0,0430] | 0,0023 [−0,0300 đến 0,0359] | 0,0285 [−0,0013 đến 0,0635] |
+
+Ở w = 0, E3 tắt adapter và xuất FLOAT từ các latent chunk đã pin. Bảng dùng tham chiếu S WAV PCM16 của giao thức C3. Chênh lệch giữa hai bản ở w = 0 đã có trước khi tăng w. Dữ liệu DEV_FIT gồm các nguồn SonicMaster đã thấy. Các khoảng trên cung cấp bằng chứng thăm dò cho C1; quyết định cổng cần panel đã khóa. [Bảng FAD tuyệt đối và ghép với tham chiếu](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
 
 ## Đối chứng IAD-shuffle
+
+Khi thay X đích bằng X của một nguồn khác, E3 dịch output về phía nguồn cho và làm tăng sai số so với C đích ở cả bốn mức w dương trên 32 nguồn DEV_FIT. Ở w = 0, hai bản render cho cùng kết quả.
 
 C3 đã chấm đủ 224 cặp ở năm mức w, tổng cộng 1.120 phép so. Mỗi cặp dùng cùng checkpoint E3 và latent dự đoán của clip đích. Hệ số chiếu có dấu đo thành phần của thay đổi output dọc theo X cho trừ X đích. Hai cột MSE lấy shuffle trừ E3 đúng X. CI95 pointwise dùng 10.000 draw theo nguồn, seed 20261120, giữ cố định hoán vị nguồn cho seed 20333.
 

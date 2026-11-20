@@ -92,12 +92,23 @@ def main(spec,out):
     spec['data']=[[k,a,v] for (k,a),v in scores.items()]
     if spec.get('run_e3'):
         families = {'IAD_SONIC'}
-        for _, arm in scores.keys() | aliases.keys():
+        for _, arm in scores.keys() | aliases.keys() | embeddings.keys():
             family, marker, strength = arm.rpartition('_w')
             if arm.startswith('IAD') and not arm.startswith('IAD_ORACLE') and marker and strength.isdigit():
                 families.add(family)
         grid = [f'{family}_w{w:04d}' for family in sorted(families) for w in (0,250,500,750,1000)]
         spec['expected'] = list(dict.fromkeys([*spec['expected'], *grid]))
+    def run_fad():
+        prior = []
+        for ref in spec.get('prior_fad', []):
+            slug = ref.split('/')[1]
+            path, = (p for p in root.rglob('devfit32/fad_draws.npz') if slug in p.parts)
+            prior.append(path)
+        expected = [a for a in spec['expected'] if a.startswith('IAD') and not a.startswith('IAD_ORACLE')]
+        fad(embeddings,members,out,point,expected,prior_draws=prior,keep_draws=True)
+    if spec.get('only_fad'):
+        run_fad()
+        return
     tables(spec,out)
     e0(spec,out)
     power(spec,out)
@@ -122,8 +133,7 @@ def main(spec,out):
         from e3_comparisons_v34 import summarize as observed_e3
         observed_e3(spec,out)
     if spec.get('run_fad'):
-        expected_practical = [a for a in spec['expected'] if a.startswith('IAD') and not a.startswith('IAD_ORACLE')]
-        fad(embeddings,members,out,point,expected_practical)
+        run_fad()
     if spec.get('run_joint_power'):
         from joint_power_v34 import summarize as joint_power
         joint_power(spec,embeddings,out)

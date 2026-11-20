@@ -58,13 +58,20 @@ def main(spec, out):
     import torch
     from stage_metric_cache import main as stage_models
     torch.set_num_threads(2)
-    if set(spec['components']) & {'pq','clap'}:
+    active = set(spec.get('run_components',spec['components']))
+    assert active and active<=set(spec['components'])
+    if active & {'pq','clap'}:
         stage_models(pins)
     input_root = Path.cwd().parent / 'input'
     read = waveform_reader(input_root, RATE, FRAMES)
 
     out.mkdir(exist_ok=True)
     rows_path=out/'scores.jsonl'
+    members=spec['membership']; rows=spec['rows']
+    assert len(rows)==224 and set(rows)==set(members)
+    assert len({v['source_id'] for v in members.values()})==32
+    planned={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
+    expected={slot for slot in planned if slot[2] in active}
     finished=set()
     if spec.get('resume'):
         slug=spec['resume'].split('/')[1]
@@ -73,14 +80,15 @@ def main(spec, out):
         with hits[0].open() as f,rows_path.open('w') as fp:
             for line in f:
                 r=json.loads(line)
-                assert r['plan_id']==spec['plan_id'] and r['row_id'] in spec['membership']
+                slot = (r['row_id'],r['arm'],r['component'])
+                assert r['plan_id']==spec['plan_id'] and slot in planned
+                assert r['source_id']==members[r['row_id']]['source_id']
+                if slot not in expected:
+                    continue
+                if slot in finished:
+                    raise ValueError('Repeated component in the original checkpoint')
                 fp.write(line)
-                finished.add((r['row_id'],r['arm'],r['component']))
-    members=spec['membership']; rows=spec['rows']
-    assert len(rows)==224 and set(rows)==set(members)
-    assert len({v['source_id'] for v in members.values()})==32
-    expected={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
-    assert finished <= expected
+                finished.add(slot)
     failures=[]
     def save_progress():
         result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
@@ -88,6 +96,8 @@ def main(spec, out):
                     wall_s=time.monotonic()-started)
         if spec.get('pcm_aliases'):
             result['pcm_aliases'] = spec['pcm_aliases']
+        if spec.get('run_components'):
+            result['run_components'] = spec['run_components']
         tmp=out/'result.tmp'
         tmp.write_text(json.dumps(result,allow_nan=False))
         tmp.replace(out/'result.json')
@@ -100,6 +110,7 @@ def main(spec, out):
         target=Path(tmp)/'candidate.wav'
         clean_target=Path(tmp)/'clean.wav'
         for component in ('pq','fast','visqol','clap'):
+            if component not in active: continue
             if time.monotonic()-started>=spec.get('worker_seconds',float('inf')):break
             work=[(key,arm) for key in rows for arm,pin in rows[key]['arms'].items()
                   if component in pin['components'] and (key,arm,component) not in finished]

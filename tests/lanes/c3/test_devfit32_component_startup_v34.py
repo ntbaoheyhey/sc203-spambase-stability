@@ -87,8 +87,17 @@ class ComponentStartup(unittest.TestCase):
             try:
                 os.chdir(working)
                 with patch.dict(sys.modules, modules):
-                    batch.main(dict(files={}, account='fixture', components=components, rows=rows, membership=members,
-                                    plan_id='synthetic', split_lock='synthetic'), working/'result')
+                    spec = dict(files={}, account='fixture', components=components, rows=rows, membership=members,
+                                plan_id='synthetic', split_lock='synthetic')
+                    batch.main(spec, working/'result')
+                    old = root/'input'/'previous'/'batch_v34'
+                    old.mkdir(parents=True)
+                    measured = (working/'result'/'scores.jsonl').read_text().splitlines(keepends=True)
+                    (old/'scores.jsonl').write_text(''.join(measured[:3]))
+                    batch.main(dict(spec,resume='fixture/previous',run_components=['visqol']),working/'recovered')
+                    recovered = json.loads((working/'recovered'/'result.json').read_text())
+                    self.assertEqual((recovered['complete'],recovered['requested'],recovered['status']), (1,1,'COMPLETE'))
+                    self.assertEqual((working/'recovered'/'scores.jsonl').read_text(),measured[2])
             finally:
                 os.chdir(initial_cwd)
                 sys.path[:] = initial_path

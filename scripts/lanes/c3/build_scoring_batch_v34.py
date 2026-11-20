@@ -13,8 +13,10 @@ WHEELS = 'lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'
 
 
 def make_batch(mode, account, requests, components, resume=None, repair_refs=(), seconds=21600, noise_controls=False,
-               include_reference_clap=False):
+               include_reference_clap=False, run_components=()):
     lock, membership = cohort()
+    if run_components and (not resume or not set(run_components)<=set(components)):
+        raise ValueError('A component-only recovery needs the original resume plan and a subset of its components')
     have = {(k,a):v for k,a,v in load_scores()['data']}
     kernels = {ASSETS}
     datasets = {WHEELS}
@@ -130,6 +132,8 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
     if pcm_aliases:
         spec['pcm_aliases'] = sorted([key, arm, original] for (key, arm), original in pcm_aliases.items())
     spec['plan_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
+    if run_components:
+        spec['run_components'] = list(run_components)
     spec['worker_seconds'] = max(60, seconds - 300)
     if resume:
         if not resume.startswith(account+'/sc203-c3-v34-'):
@@ -150,9 +154,12 @@ if __name__ == '__main__':
     parser.add_argument('--noise-controls',action='store_true')
     parser.add_argument('--include-reference-clap',action='store_true')
     parser.add_argument('--resume')
+    parser.add_argument('--run-components',nargs='+',choices=('pq','fast','visqol','clap'),
+                        help='Recover only these components of the original --resume plan')
     parser.add_argument('--repair-ref',action='append',default=[])
     parser.add_argument('--seconds',type=int,default=21600)
     args=parser.parse_args()
     source, kernels, datasets=make_batch(args.mode,args.owner,args.request,args.components,args.resume,
-                                         args.repair_ref,args.seconds,args.noise_controls,args.include_reference_clap)
+                                         args.repair_ref,args.seconds,args.noise_controls,args.include_reference_clap,
+                                         args.run_components)
     submit(args.owner,args.name,source,kernels,datasets,timeout=args.seconds)
