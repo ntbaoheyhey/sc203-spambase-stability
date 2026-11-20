@@ -59,3 +59,5 @@ chunk và giữ support hiện hành. Sau khi xác minh 140 waveform, dùng
 gốc và provenance. Giao C3 điểm fast/full và phối hợp DFT0 C4 trên cùng cohort.
 
 Kiểm đối xứng sau khi cả hai arm hoàn tất: `verify_paired_e3.py` nhận hai commit và danh sách `--c2-job`/`--c4-job` theo thứ tự session. Nó kiểm chuỗi checkpoint riêng, đủ 2.000 bước, 8.000 tọa độ native gồm chunk_index, tám probe cố định, code/data/recipe và capacity. Bốn test metadata đã PASS; chưa có kết quả chạy checker trên E3 thật. Mã trainer/renderer không đổi.
+
+C4-105 controls independently verified at cf56296292 with live result659accc5: 11 training and10 render metadata controls,16 exact C2 science bindings and same DEV_FIT28/TRAIN147 native input metadata. No audio/model/metric calls; not a numerical E3-render result. Proof outputs/lanes/c2/c4_native_render_controls_v33.json.

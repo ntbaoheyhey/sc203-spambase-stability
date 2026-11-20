@@ -14,3 +14,5 @@
 10. Paired E3 checker scripts/lanes/c2/verify_paired_e3.py is prepared for immutable complete C2/C4 chains. Four metadata tests cover native chunk mismatch, missing/duplicate/reordered steps and microbatch count. Actual 8000-coordinate/checkpoint/probe comparison has not run; execute only after both arms complete and commit their evidence.
 
 11. Clean CLAP intake verified at C3-080 pin02b035a9; result9c3e024f copied unchanged, n4 clean/4S repeats. Report CLEAN_CLAP_INTAKE_v33.md; eight CPU model calls, no GPU/PQ/FAD/CI. Preserve anchor drift. C3 owns whole-functional FAD and sensitivity.
+
+12. BLEND/M1 and POST summaries independently verified on same original n4/28 C/X cohort, including 336 and56 score rows. Read BASELINE_CONTEXT_v33.md before interpreting E3; preserve full11alpha, missing quality and pointwise-CI limits. FAD source/variant layout note in learn/fad_small_cohort.md should go to C3 before wrapper is finalized.
