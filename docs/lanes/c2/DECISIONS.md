@@ -37,3 +37,6 @@ C1-012 delivered SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE at2026-11-20T03:01
 
 ## C2-D012 — 2026-11-20T07:35:36.288397+00:00 — v33 và A2 không khả dụng
 V33 là thẩm quyền mới cho IAD; N vẫn đóng. C2 tự đọc nguồn, thiết kế, code và kiểm chứng vì Antigravity không khả dụng. Đĩa hiện trên 50 GB. Giữ trạng thái trước v33 trong history/. Không sửa lease hoặc file lane khác.
+
+## C2-D013 — 2026-11-20T08:09:37.495618+00:00 — LR đối xứng trước run
+C4-017 REJECT và C1-039 được chấp nhận. Đề xuất riêng DFT0 lr 1e-5 chưa từng chạy và đã bị thay thế. IAD/DFT0 cùng AdamW lr 1e-4, steps/data/order/seed/crop/loss/precision; khác số tham số phải báo. Nếu baseline lỗi, giữ failure, không hạ riêng lr. 200 bước chỉ là smoke.

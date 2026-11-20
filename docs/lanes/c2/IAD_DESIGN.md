@@ -40,7 +40,7 @@ Khởi đầu 96 latent frames = 196,608 mẫu (4.458 s); halo 16 frames mỗi b
 
 Loss = waveform L1 + trung bình MR-STFT spectral convergence/log-magnitude L1, FFT 512/1024/2048, hop n/4, Hann, center=False; mọi phép phổ FP32. Không fit gain, shift hay normalize theo C. [Loss audio](learn/audio_losses.md) giải thích chọn chưa dùng GAN/mel/PQ loss. Đây là lựa chọn vòng 1, không phải reproduction loss VAE.
 
-AdamW, lr 1e-4 IAD; DFT0 khởi đầu 1e-5 để tránh phá pretrained decoder, báo khác biệt này rõ. Batch 1, accumulation 4, seed 20333. FP32 smoke trước, FP16+GradScaler tùy chọn phải có parity/runtime receipt. Checkpoint non-reentrant từng block; không deepcopy weight_norm.
+AdamW, lr 1e-4 cho cả IAD và DFT0, cùng số optimizer steps, dữ liệu, thứ tự lấy mẫu, seed, crop, loss và precision. Đề xuất lr 1e-5 riêng cho DFT0 đã bị C4/C1 bác trước mọi run và được thay thế bởi lr chung này. Nếu DFT0 lỗi ở lr chung, giữ và báo failure; không hạ riêng baseline. Batch 1, accumulation 4, seed 20333. FP32 smoke trước, FP16+GradScaler tùy chọn phải đổi đối xứng và có parity/runtime receipt. Checkpoint non-reentrant từng block; không deepcopy weight_norm. 200 bước là smoke, chưa là ngân sách E2/E3 đầy đủ.
 
 Smoke bắt buộc: 200 optimizer steps, đúng tám nguồn từ POOL_TRAIN do C3 cấp; so mean loss đầu/cuối và fixed probe để tránh nhiễu do sampling. Test synthetic chỉ kiểm mechanics, không được báo là smoke tám nguồn thật.
 

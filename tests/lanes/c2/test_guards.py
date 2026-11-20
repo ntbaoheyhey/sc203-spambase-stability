@@ -246,11 +246,50 @@ class GuardTests(unittest.TestCase):
                 return SimpleNamespace(status=SimpleNamespace(name='QUEUED'))
             def build_kaggle_client(self):
                 return Client()
-        result = capacity.live_capacity('sirvesta128', API())
+        result = capacity.live_capacity('sirvesta128', API(), reader=capacity.ReadThrottle(interval=0))
         self.assertEqual(result['gpu'], 2)
         self.assertEqual(result['cpu'], 1)
         self.assertTrue(result['fully_paginated'])
         self.assertNotIn('unrelated', json.dumps(result))
+
+    def test_capacity_429_retry_retains_same_read(self):
+        from requests.exceptions import HTTPError
+        delays = []
+        error = HTTPError(response=SimpleNamespace(status_code=429, headers={'Retry-After':'7'}))
+        read = unittest.mock.Mock(side_effect=[error, 'QUEUED'])
+        throttle = capacity.ReadThrottle(interval=0, sleep=delays.append)
+        self.assertEqual(throttle(read), 'QUEUED')
+        self.assertEqual(read.call_count, 2)
+        self.assertEqual(delays, [7.0])
+
+    def test_capacity_unreadable_status_cannot_be_skipped(self):
+        from requests.exceptions import HTTPError
+        error = HTTPError(response=SimpleNamespace(status_code=429, headers={}))
+        throttle = capacity.ReadThrottle(interval=0, sleep=lambda _: None)
+        with self.assertRaisesRegex(RuntimeError, 'no admission'):
+            throttle(unittest.mock.Mock(side_effect=error))
+        self.assertEqual(throttle.retries, 3)
+        forbidden = HTTPError(response=SimpleNamespace(status_code=403, headers={}))
+        read = unittest.mock.Mock(side_effect=forbidden)
+        with self.assertRaises(HTTPError):
+            throttle(read)
+        self.assertEqual(read.call_count, 1)
+
+    def test_capacity_pacing_and_long_retry_after(self):
+        from requests.exceptions import HTTPError
+        clock = [0.0]
+        delays = []
+        def sleep(seconds):
+            delays.append(seconds)
+            clock[0] += seconds
+        throttle = capacity.ReadThrottle(interval=1.1, sleep=sleep, clock=lambda: clock[0])
+        throttle(lambda: 1)
+        throttle(lambda: 2)
+        self.assertEqual(delays, [1.1])
+        error = HTTPError(response=SimpleNamespace(status_code=429, headers={'Retry-After':'120'}))
+        with self.assertRaisesRegex(RuntimeError, 'cooldown'):
+            throttle(unittest.mock.Mock(side_effect=error))
+        self.assertTrue(all(delay <= 60 for delay in delays))
 
 
 if __name__ == '__main__':
