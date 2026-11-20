@@ -203,3 +203,27 @@ Checkpoint E3 và ẑ của clip đích giữ cố định. Mỗi nguồn dùng 
 ## 2026-11-20T19:37:54Z — So lợi ích riêng của X ở cùng chất lượng
 
 C2-105 đã giao C3 gói shuffle ở commit 1771d7feed, gồm E3 đúng X cùng w và X của nguồn cho. Với IAD-S, cùng một w có thể cho PQ khác E3. Theo điều kiện quy nguyên nhân trong G1_RULE của C1, gói IAD-S sẽ yêu cầu thêm hiệu E3 trừ IAD-S ở PQ của từng điểm E3 trên hai metric fidelity. C3 nội suy giữa các mức w kề nhau của IAD-S, dựng lại giao điểm trong mỗi lượt bootstrap theo nguồn và báo cả trường hợp thiếu giao. Phép so cùng w vẫn đo thay đổi do đổi tín hiệu điều kiện ở cùng cường độ. [Luật G1 đang soạn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/f5cefab457dc96eb3c3ead80a1bdd25dbd1af9ab/docs/v33/G1_RULE.md)
+
+## 2026-11-20T19:41:03Z — Diễn giải shuffle và vocal
+
+Trên 224 cặp của 32 nguồn, phép hoán vị bảo toàn số nhãn lỗi trên từng biến thể. Có 181 cặp không chung loại lỗi, 36 cặp chung một phần và 7 cặp trùng toàn bộ tập nhãn. Có 18 trong 32 cặp nguồn đổi nhãn vocal/instrumental. Khi C3 giao số, hiệu fidelity của shuffle sẽ được mô tả là ảnh hưởng của việc thay X bằng bản ghi khác. Hệ số chiếu đo mức dịch theo hiệu waveform giữa hai bản ghi. Các số đếm mô tả toàn bộ phép ghép cố định. [Gói shuffle](../../../outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json)
+
+Theo C3-v34-021, đối chiếu codec sạch E2 có một nguồn vocal đủ bảy biến thể. Ở w = 1, tỷ lệ thu hồi khoảng cách trên sàn của nguồn này là 0,2454 với HTDemucs, 0,2272 với SCNet-small và 0,3109 với Mel-Band RoFormer. Cỡ mẫu một nguồn chưa cho CI theo nguồn. Điểm vận hành E3 và quyết định về nhánh vocal vẫn dùng số thực dụng trên panel đã khóa. [Bảng đối chiếu D(E(C)) do C3 giao](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7e18edfea0f9eacc50c74456538fad8f394f1383/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-panel-r2/oracle_vocal_summary.csv)
+
+## 2026-11-20T20:03:11Z — X sai kéo waveform về phía nguồn cho
+
+C3-v34-024 đã giao đủ 1.120 phép đối chiếu. Khi cấp X của nguồn khác, waveform tiến gần nguồn cho và xa C đích hơn ở cả bốn w dương. Bảng dùng hiệu MSE của shuffle trừ E3 đúng X tại cùng w, trên 224 cặp ở mỗi mức. Khoảng tin cậy 95% dùng 10.000 lượt bootstrap theo nguồn đích, có điều kiện trên hoán vị seed 20333.
+
+| w | n nguồn | Hệ số chiếu [CI95] | ΔMSE tới X nguồn cho [CI95] | ΔMSE tới C đích [CI95] |
+|---:|---:|---:|---:|---:|
+| 0,00 | 32 | 0,000 [0,000 đến 0,000] | 0,00000 [0,00000 đến 0,00000] | 0,00000 [0,00000 đến 0,00000] |
+| 0,25 | 32 | 0,177 [0,107 đến 0,272] | −0,01218 [−0,01504 đến −0,00954] | 0,00132 [0,00051 đến 0,00225] |
+| 0,50 | 32 | 0,355 [0,206 đến 0,562] | −0,02296 [−0,02807 đến −0,01820] | 0,00270 [0,00143 đến 0,00420] |
+| 0,75 | 32 | 0,526 [0,288 đến 0,858] | −0,03113 [−0,03775 đến −0,02489] | 0,00427 [0,00263 đến 0,00625] |
+| 1,00 | 32 | 0,671 [0,342 đến 1,132] | −0,03585 [−0,04325 đến −0,02880] | 0,00600 [0,00395 đến 0,00846] |
+
+Ở w = 1, hệ số bằng 0,935 [0,317 đến 2,095] trên hợp FOCUS/vocal (28 nguồn, 140 cặp) và 0,393 [0,281 đến 0,540] trên các bản phối có giọng (17 nguồn, 119 cặp). Đây là phép chiếu waveform của bản phối. Số liệu hỗ trợ A0 về ảnh hưởng của điều kiện sai. Để kết luận C1b về lợi ích riêng của X đúng cần hai hiệu fidelity so với IAD-S tại PQ khớp. Việc chọn w cần thêm đường blend, DFT0, M1 và endpoint vocal do separator đo. [Bảng do C3 giao](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/08def8d97d58f8c795659f85e7072f94bf35a638/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_summary.csv)
+
+## 2026-11-20T20:08:09Z — IAD-S đủ ngân sách đối chứng
+
+R2 dừng đúng thời hạn sau 1.938 bước, trạng thái RESUME_REQUIRED. R3 tiếp 62 bước từ checkpoint e2e01f80 trên cùng account rồi kết thúc ở bước 2.000. Cả IAD và IAD-S bắt đầu với mean loss 1,99603 trên tám nguồn probe TRAIN cố định. Sau 2.000 bước, IAD-S đạt 1,54168 trên probe này. Đây là số chẩn đoán huấn luyện. So sánh cơ chế sử dụng output DEV_FIT32 đã giao cho renderer hai thiết bị. [Kết quả r2](../../../outputs/lanes/c2/jobs/c2-v34-iads-train-r2/collected/iad-train/result.json) · [Kết quả r3](../../../outputs/lanes/c2/jobs/c2-v34-iads-train-r3/collected/iad-train/result.json)

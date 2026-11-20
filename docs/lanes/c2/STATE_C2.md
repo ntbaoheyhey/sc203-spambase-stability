@@ -1,14 +1,13 @@
 # C2-v34
-UTC 2026-11-20T19:29:51Z
-E3 trên 4 nguồn đã verify một lần, đủ 28 cặp và 140 waveform.
-E3 DEV_FIT32 hoàn tất 32 nguồn, 224 cặp, 1.120 waveform tại năm w. Checkpoint 6794d3ff.
-IAD-shuffle COMPLETE, 32 nguồn / 224 cặp / 1.120 waveform. 224 PCM trùng E3 ở w=0, cả 896 PCM khác khi w>0.
-IAD-S r1 kết thúc ở 0 bước vì phiên sirvesta128 có 0 CUDA. IAD-S r2 đang chạy trên doanemily, cùng recipe 147 nguồn.
-Nếu r2 báo RESUME_REQUIRED, tiếp tục từ checkpoint với cùng optimizer, RNG và mã bb58487dea.
-C2-103 đã giao C3 yêu cầu full duy nhất tại 9354778c61 (17 nguồn vocal). C2-104 đã giao C1.
-C2-105 đã giao C3 gói shuffle tại 1771d7feed. cementtttt và vanthinhh có quyền viewer trên cả ba bộ render.
-FOCUS đã khóa tại 0096927e26. G1 và đường Pareto E3 đủ 32 nguồn đang do C1 phụ trách.
-Cổng nhãn lỗi và nhánh vocal HTDemucs đã có code, tám unit test của đối chứng và vòng 2 đạt.
-Smoke prompt/vocal và feature matching đều COMPLETE trên 2 TRAIN và 2 DEV_FIT. C1 đã tích hợp 884e69f018.
-Dispatcher 92833/caffeinate 92834. Lịch sc203-c2-t-th-c ACTIVE mỗi 15 phút trên chat v34.
+UTC 2026-11-20T20:08:09Z
+E3 đúng X có 1.120 waveform ở năm mức w trên 32 nguồn/224 cặp. C2-103 đã giao gói tại 9354778c61, gồm 17 nguồn vocal.
+IAD-shuffle dùng cùng checkpoint E3 6794d3ff và đủ 1.120 waveform. C2-105 đã giao C3 tại 1771d7feed.
+C3-v34-024 trên 32 nguồn, w=1, hệ số chiếu 0,671 [0,342 đến 1,132], ΔMSE tới C đích +0,00600 [0,00395 đến 0,00846].
+IAD-S đã hoàn tất 2.000 bước trên 147 nguồn TRAIN, 229.856 tham số. R3 tiếp 62 bước từ checkpoint r2 ở bước 1.938.
+Checkpoint IAD-S 3620ef3b47140978942af96c4a9176fb72b5c4d0949a12d24e1d0f34ef72c31c, ref doanemily/sc203-c2-v34-iads-train-r3.
+Kaggle đã nhận hngnguynqucc/sc203-c2-v34-iads-fit32-r1 v1, kernel 146264633, 8 nhóm nguồn, 224 cặp × 5 w.
+Thu các nhóm đã xong. Khi đủ 32 nguồn, tạo gói IAD-S, cấp viewer C3 và giao phép so tại cùng w và cùng PQ.
+FOCUS khóa tại 0096927e26. G1 ở bản nháp. Chọn w và vòng 2 cần các điểm thực dụng do C3 chấm trên DEV_FIT32.
+Smoke prompt/vocal và feature matching đều hoàn tất trên 2 TRAIN và 2 DEV_FIT. Method và DECISIONS đã ghi giới hạn của phép hoán vị.
+Dispatcher 92833, caffeinate 92834. Lịch sc203-c2-t-th-c ACTIVE mỗi 15 phút trên chat v34.
 END_REASON=ACTIVE_WORK

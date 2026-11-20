@@ -51,3 +51,7 @@ Continuation 2026-11-20T14:16:17.560340+00:00: C1-072 confirms merge of C2-090 a
 E3 gốc đã thu bốn nguồn và verify một lần. Job hngnguynqucc/sc203-c2-v34-iad-fit196-r1 render bảy nhóm liên tiếp trong một session. Với các nhóm đã xong, progress.json trỏ tới request của worker. Khi đủ, dùng request_devfit32.py --include-original và gửi một REQUEST chấm theo VOCAL_ENDPOINT_v34 và FOCUS 0096927e26.
 
 IAD-S r1 trên sirvesta128 trả ERROR_GPU_ALLOCATION, không chạy bước nào. R2 trên doanemily có thời hạn 9.900 giây và checkpoint mỗi 50 bước. Nếu kết quả là RESUME_REQUIRED, dùng --resume-job từ đúng r2, đọc lại thời gian còn lại theo API và tiếp tục cùng code_commit. IAD-shuffle trên doanemily dùng seed 20333. Code phương pháp và unit test ở bb58487dea. C3-003 đã cấp quyền vào các mount DEV_FIT. Lịch cùng ID đã được bật lại sau khi đọc thấy PAUSED trên chính chat v34. C2-100 yêu cầu hai input của HTDemucs để smoke H-C2.
+
+## C2-v34, 2026-11-20T20:08:09Z
+
+E3 và shuffle đã giao C3 qua C2-103/C2-105. C3-v34-024 đã trả hệ số chiếu và hiệu MSE trên đủ 32 nguồn, xem DECISIONS. IAD-S đã hoàn tất 2.000 bước/147 TRAIN, checkpoint 3620ef3b47140978942af96c4a9176fb72b5c4d0949a12d24e1d0f34ef72c31c ở doanemily/sc203-c2-v34-iads-train-r3. Kaggle đã nhận render hngnguynqucc/sc203-c2-v34-iads-fit32-r1 với hai thiết bị và tám nhóm nguồn. NEXT_ACTIONS có cách ghép toàn bộ phần render và yêu cầu chấm tại cùng PQ. Chưa chọn w hoặc vòng 2.
