@@ -1,4 +1,4 @@
-"""Render a completed C4 oracle decoder with the unchanged tested C2 renderer."""
+"""Render a completed matched C4 decoder with the unchanged tested C2 renderer."""
 from argparse import Namespace
 import json
 from pathlib import Path
@@ -35,19 +35,35 @@ def main(spec):
         (out/'accelerator.json').write_text(json.dumps(accelerator, indent=2)+'\n')
         assert accelerator['cuda_available'] and len(names) == 2 and all('T4' in n for n in names)
         stage = 'OFFLINE_RUNTIME'
+        sonic = contract['latent_source'] == 'sonic'
         namespace = {'__name__': 'pinned_c2_runtime', '__file__': 'pinned_c2_runtime.py'}
-        exec(compile(training['c2_worker_source'], namespace['__file__'], 'exec'), namespace)
-        runtime = namespace['offline_runtime'](training['c2_spec'])
+        if sonic:
+            body = training['intake']['transport_sources']['scripts/lanes/c2/k0_wheel_runtime.py']
+            exec(compile(body, namespace['__file__'], 'exec'), namespace)
+            runtime = namespace['k0_wheel_runtime'](training['dft0_spec'])
+        else:
+            exec(compile(training['c2_worker_source'], namespace['__file__'], 'exec'), namespace)
+            runtime = namespace['offline_runtime'](training['c2_spec'])
         (out/'runtime.json').write_text(json.dumps(runtime, indent=2)+'\n')
         code = out/'iad-code'; code.mkdir()
-        for name, body in renderer['files'].items():
+        files = dict(renderer['files'])
+        if sonic:
+            for name in ['bind_latent_release.py', 'C3_TRAIN_manifest.json']:
+                files[name] = training['intake']['c2_files'][name]
+        for name, body in files.items():
             target = code/name
             assert not Path(name).is_absolute() and '..' not in Path(name).parts
             target.parent.mkdir(parents=True, exist_ok=True); target.write_text(body)
         sys.path.insert(0, str(code.resolve()))
         stage = 'INPUT_BINDING'
         dev = mounted('c3-v33-waveforms/result.json', contract['dev_result_sha256'])
-        train = mounted('c3-v33-waveforms/result.json', training['training_contract']['manifest_sha256'])
+        if sonic:
+            from bind_latent_release import bind_manifest
+            train, training_root = bind_manifest(training['c2_spec']['c3_data'], files,
+                Path('/')/'kaggle/input', Path('c4-e3-render-inputs'))
+        else:
+            train = mounted('c3-v33-waveforms/result.json', training['training_contract']['manifest_sha256'])
+            training_root = train.parent
         checkpoint = mounted(training['dft0_spec']['output_name']+'/latest.pt', contract['checkpoint_sha256'])
         configs = list((Path('/')/'kaggle/input').glob('**/runtime/vae/vae/config.json'))
         assert len(configs) == 1
@@ -56,7 +72,7 @@ def main(spec):
         args = dict(manifest=str(dev), manifest_sha256=contract['dev_result_sha256'],
             split_lock_sha256=contract['split_lock_sha256'], data_root=str(dev.parent),
             training_manifest=str(train), training_manifest_sha256=training['training_contract']['manifest_sha256'],
-            training_data_root=str(train.parent), vae_dir=str(configs[0].parent),
+            training_data_root=str(training_root), vae_dir=str(configs[0].parent),
             checkpoint=str(checkpoint), checkpoint_sha256=contract['checkpoint_sha256'],
             output='c4-v33-dft0-audio', code_commit=contract['render_code_commit'],
             membership=str(member), membership_sha256=contract['membership_sha256'],
@@ -64,13 +80,20 @@ def main(spec):
             profile='fast', strengths='1', row_start=0, row_count=28,
             latent_manifest=None, latent_manifest_sha256=None, latent_data_root=None,
             latent_contract_sha256=None, latent_kernel_ref=None)
+        if sonic:
+            native = renderer['native_inputs']
+            latents = mounted(native['latent_result_path'], contract['latent_result_sha256'])
+            args.update(latent_manifest=str(latents), latent_manifest_sha256=contract['latent_result_sha256'],
+                latent_data_root=str(latents.parent), latent_contract_sha256=contract['latent_contract_sha256'],
+                latent_kernel_ref=native['latent_source']['ref'])
         stage = 'RENDER'
         from iad.render import render
         rendered = render(Namespace(**args))
-        assert rendered['checkpoint_step'] == 400 and rendered['latent_source'] == 'oracle'
+        assert rendered['checkpoint_step'] == contract['training_steps']
+        assert rendered['latent_source'] == contract['latent_source']
         assert rendered['n_sources'] == 4 and len(rendered['rows']) == 28
         assert [r['row_id'] for r in rendered['rows']] == contract['row_ids']
-        assert all(r['arm'] == 'DFT0_ORACLE' and r['input_x'] is None and r['w'] == 1
+        assert all(r['arm'] == contract['arm'] and r['input_x'] is None and r['w'] == 1
                    and r['frames'] == 1323000 and r['score_support'] == [0, 1320960]
                    for r in rendered['rows'])
         result = dict(status='COMPLETE_C4_DFT0_RENDER', all_pass=True, source_hashes=spec['source_hashes'],
@@ -80,7 +103,8 @@ def main(spec):
             implementation_owner='C2', artifact_owner='C4', allocated_gpus=2, used_gpus=1,
             input_x_to_model=False, metric_calls=0, quality_scores_read=False,
             wall_s=time.perf_counter()-started, gpu_h=None,
-            scope='Full E2 oracle upper bound; not the practical E3 DFT0 baseline')
+            scope=('Practical E3 DFT0 baseline using Sonic native latents' if sonic else
+                   'Full E2 oracle upper bound; not the practical E3 DFT0 baseline'))
     except Exception as error:
         result = dict(status='ERROR_C4_DFT0_RENDER', all_pass=False, source_hashes=spec['source_hashes'],
             stage=stage, exception_type=type(error).__name__, wall_s=time.perf_counter()-started,

@@ -1,4 +1,4 @@
-"""Kaggle CPU metadata checks protecting the actual full-E2 DFT0 render."""
+"""Kaggle CPU controls protecting matched oracle and native-Sonic renders."""
 import copy
 import json
 from pathlib import Path
@@ -28,6 +28,22 @@ def fixture():
         split='DEV_FIT',official_split='train',arm='DFT0_ORACLE',render_contract=contract,
         render_contract_sha256=canonical_hash(contract)))
     return contract, train, renderer, fit, manifest
+
+
+def sonic_fixture():
+    c, _, _, f, m = fixture()
+    base = Path('outputs/lanes/c4/inputs/v33')
+    t = json.loads((base/'dft0_e3_delivery.json').read_text())
+    r = json.loads((base/'dft0_e3_renderer_delivery.json').read_text())
+    native = r['native_inputs']
+    c.update(experiment='E3-round1', latent_source='sonic', arm='DFT0_SONIC',
+        training_steps=2000, training_sources=147, training_code_commit=t['c2_spec']['code_commit'],
+        training_contract_sha256=canonical_hash(t['training_contract']),
+        latent_result_sha256=native['latent_result_sha256'],
+        latent_contract_sha256=native['latent_contract_sha256'],
+        native_input_binding_sha256=canonical_hash(native))
+    m['authority'].update(arm='DFT0_SONIC', render_contract_sha256=canonical_hash(c))
+    return c, t, r, f, m
 
 
 class RenderControls(unittest.TestCase):
@@ -70,6 +86,40 @@ class RenderControls(unittest.TestCase):
         with self.assertRaises(ValueError):render_session_timeout(m,0.49)
         m['timeout_s']=3600
         with self.assertRaises(ValueError):render_session_timeout(m,2)
+
+    def test_native_e3_real_release_is_source_disjoint_and_bound(self):
+        c,t,r,f,m = sonic_fixture()
+        self.assertEqual(validate_render_inputs(c,t,r,f), c)
+        self.assertEqual(render_authority(m), c)
+        from scripts.lanes.c4.guards import science_allowed
+        self.assertTrue(science_allowed(m))
+        m['timeout_s'] = 1800
+        self.assertEqual(render_session_timeout(m,0.5),1800)
+
+    def test_e3_cannot_consume_oracle_or_partial_checkpoint(self):
+        for key,value in [('latent_source','oracle'),('arm','DFT0_ORACLE'),
+                          ('training_steps',400),('training_sources',64),('training_complete',False),
+                          ('input_x_to_model',True),('strengths',[0.5,1.0])]:
+            c,*_=sonic_fixture();c[key]=value
+            with self.assertRaises(ValueError):validate_render_contract(c)
+
+    def test_e3_rejects_changed_native_release_and_order(self):
+        c,t,r,f,_=sonic_fixture();r['latent_manifest_text']+='\n'
+        with self.assertRaises(ValueError):validate_render_inputs(c,t,r,f)
+        c,t,r,f,_=sonic_fixture();r['native_inputs']['row_bindings'].reverse()
+        c['native_input_binding_sha256']=canonical_hash(r['native_inputs'])
+        with self.assertRaises(ValueError):validate_render_inputs(c,t,r,f)
+        c,t,r,f,_=sonic_fixture();r['native_inputs']['latent_contract_sha256']='e'*64
+        c['native_input_binding_sha256']=canonical_hash(r['native_inputs'])
+        with self.assertRaises(ValueError):validate_render_inputs(c,t,r,f)
+
+    def test_e3_rejects_unmatched_training_or_authority(self):
+        c,t,r,f,m=sonic_fixture();t['dft0_spec']['recipe']['no_x']=False
+        with self.assertRaises(ValueError):validate_render_inputs(c,t,r,f)
+        c,t,r,f,m=sonic_fixture();m['authority']['arm']='DFT0_ORACLE'
+        with self.assertRaises(ValueError):render_authority(m)
+        c,t,r,f,m=sonic_fixture();m['timeout_s']=1800
+        with self.assertRaises(ValueError):render_session_timeout(m,0.49)
 
 
 if __name__ == '__main__':
