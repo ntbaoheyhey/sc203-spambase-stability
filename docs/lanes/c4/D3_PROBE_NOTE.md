@@ -1,0 +1,17 @@
+# D3: đã có waveform đầu tiên, chưa có verdict
+
+D3 đã tạo đủ hai biến thể SEP_SM và SEP_SM_V trên 7 cặp của nguồn vocal 1492585. Chưa có điểm vocal/PQ hoặc CI95; đây là shard đầu tiên, n=1 nguồn, không phải kết luận GO/KILL cho panel vocal DEV_FIT.
+
+Kernel hoangan269/sc203-c4-v33-d3-p001-r2 COMPLETE/private v1; result SHA c7566be7b9316a1af2b7d29be781d8960b6f3e2b4457ac895340d56672613c14. C4 đã đối chiếu source/result và mọi input/output binding với request. Worker 633.5916644419999 giây; chỉ dùng GPU0, không suy attributable GPU-giờ từ quota account vì full E2 chạy đồng thời. R1 khanhvyk không submit do inventory404; failure/absence được giữ.
+
+| Kiểm tra | Phạm vi đã xác minh |
+|---|---|
+| Coverage | 7 cặp, 1 nguồn vocal, 14 outputs; S đối chứng có trong fast/full request |
+| HTDemucs generator | Weight SHA8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4; shifts1, seed0, overlap.25, segment mặc định; runtime FP32/TF32false,true |
+| SM5 | 14 lần gọi giữ nguyên AST tác giả, FP32/no autocast/TF32true,true, S/stem output PCM16; không prompt search |
+| Geometry | X/S full1323000, run hai stem trước cộng rồi crop1320960; FLOAT export; không rescale vì peak vượt1 |
+| Số liệu | 0 metric calls, 0 clean reads ở renderer; CI95 chưa có |
+
+C3 chấm bằng extractor đã pin riêng: shifts0, seed20261118, segment7.8, TF32false,false. Không trộn recipe sinh arm với recipe chấm. Requests outputs/lanes/c4/requests/v33_d3_p001_fast.json và v33_d3_p001_full.json đã qua metadata validator APIv1.1. Canonical lock/readback scorer còn phải hoàn tất theo C4-068.
+
+Luật trước run giữ nguyên: mỗi biến thể GO chỉ khi paired source-bootstrap10000/seed20261120 cho vocal MMSNR có CI95 lower>0 và mean mix deltaPQ≥−0.05; báo cả CI95 PQ. Không đạt thì KILL biến thể. Một nguồn không đủ áp luật toàn panel; tiếp tục nguồn vocal1683638 đã nằm trong shard plan và dữ liệu được phát hành. Hạn tối đa một tuần, không đổi metric/cấu hình theo outcome. Bằng chứng: outputs/lanes/c4/provenance/d3_p001_verified_v33.json và result remote metadata đã thu.

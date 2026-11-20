@@ -159,10 +159,16 @@
     "src/lanes/c4/eval/separator_sources.json": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c"
   },
   "script_sha256": "87d699ac2eee4753efb76267d6697afafdb034c8781f6070ebd2220ee71d3909",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-d3-p001-r2/collected/c4-v33-d3/result.json",
+      "bytes": 44776,
+      "sha256": "c7566be7b9316a1af2b7d29be781d8960b6f3e2b4457ac895340d56672613c14"
+    }
+  ],
   "start_utc": "2026-11-20T11:43:05.581750+00:00",
-  "end_utc": null,
-  "status": "RUNNING",
+  "end_utc": "2026-11-20T11:55:07.121090+00:00",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 2,
@@ -741,5 +747,22 @@
   "version": 1,
   "kernel_id": 146190469,
   "private_verified": true,
-  "last_checked_utc": "2026-11-20T11:50:56.353626+00:00"
+  "last_checked_utc": "2026-11-20T11:55:04.328164+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T11:55:04.328918+00:00",
+    "used_hours": 27.505789301666667,
+    "reserved_hours": 0.0,
+    "available_hours": 2.4942106983333336
+  },
+  "account_quota_used_delta_hours": 0.3847240722222196,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-d3-p001-r2",
+    "bytes": 810,
+    "sha256": "e5dd6d98affdfbd796418b59eae75bf3bd61de1745707f71f041a534b7c753d9",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
 }
