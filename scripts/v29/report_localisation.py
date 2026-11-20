@@ -131,7 +131,8 @@ def main():
         'CI pointwise không bao phủ systematic model bias hoặc familywise inference. '
         'LOCALISED_TRANSFORMER chỉ restoration-path dominance, không transformer-only causality; '
         'LOCALISED_VAE không chứng minh đường còn lại vô lỗi. Không nghe, không WIN, không tune test60. '
-        'Method B được thiết kế sau verdict này trên TRAIN theo v30, chưa được execute.']
+        'Method B thuộc C2 theo v32; C1 không thiết kế hoặc chọn phương pháp từ test60. '
+        'C2 nhận verdict sau khi gửi SHA prereg mù đã commit/push.']
     report = Path('docs/v29/LOCALISATION_REPORT.md')
     report.write_text('\n'.join(lines)+'\n')
     outbox = Path('docs/v26/CHAT_OUTBOX.md')

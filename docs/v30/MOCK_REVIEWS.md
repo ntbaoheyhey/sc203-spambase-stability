@@ -43,7 +43,7 @@ H5 chỉ bổ sung evidence cho target-superiority trong họ đã khóa; không
 | Speedup lẫn I/O/hardware | Báo actual timing scope, source code và hardware metadata | PR5 giữ final carry; baseline cũ thiếu pin hardware, K7a có bất đối xứng export |
 | Paper khó tái lập | Khóa commits, data/weight/evaluator hashes, source units, supports và receipts | Không xuất waveform/weights hoặc mở quyền mới chỉ để tiện reviewer |
 
-Sau verdict localisation mới thiết kế B trên TRAIN; prior art MSR và postfilter phải đứng cạnh proposed method. Một kết quả âm hợp lệ có thể thu hẹp câu hỏi, không buộc phải tạo phương pháp mới bằng tuning test.
+C2 thiết kế B với prereg mù đã commit/push trước khi nhận verdict localisation; C1 chỉ tích hợp evidence theo v32. Prior art MSR và postfilter phải đứng cạnh proposed method. Một kết quả âm hợp lệ có thể thu hẹp câu hỏi, không buộc phải tạo phương pháp mới bằng tuning test.
 
 
 Cập nhật v31 2026-11-19T20:03:02.525382+00:00: Localisation core21/30, supplement60/60 và bundles4/6 verified; core states={"COMPLETE": 21, "RUNNING": 9}. H3 full16 COMPLETE: AudioSR/Resemble đều NULL raw/aligned, Apollo structural NULL; formal MIXED không ngầm có quality WIN. H4 full16 COMPLETE: NO_RESOLVED_MECHANISM, P/C/I đều UNRESOLVED; mọi adjusted primary interval raw/aligned cắt0, không equivalence hoặc cell selection. H2-Q aggregate RUNNING; H1/H5/H7 hoàn tất. F8 trống, H6 DRAFT; Method B chỉ sau full test60 verdict. [Snapshot](../../outputs/v31/provenance/progress_20261119T200302Z.json), [exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T200032Z.json), [H3](../v30/H3_REPORT.md), [H4](../v30/H4_REPORT.md). PDF giữ snapshot lịch sử.
