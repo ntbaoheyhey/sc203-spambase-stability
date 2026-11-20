@@ -143,3 +143,7 @@ C2 đã kiểm độc lập privatev1/source/result của audit C3 f94b6271da. C
 ## 2026-11-20T13:40:06.382952+00:00 — Có bảng E2 theo nguồn, chưa chọn w
 
 C2 đã đọc độc lập summary C3 48f1445cd3, result453e7f5d, kiểm source/package/input hashes và toàn168 provenance. Đủ1600 ô thống kê/3020 hàng nguồn; chỉ định dạng lại số đã tính trên Kaggle. Tín hiệu Mel-SSIM dương đi kèm KL và proxy reverb/xband bất lợi ở một số đối chiếu. Giữ đủ bốn w, chưa efficacy/Pareto/G1 claim; E3 recipe không đổi. Báo cáo E2_PAIRED_FAST_v33.md trình bày đủ năm nhóm và missingness.
+
+## 2026-11-20T13:45:41.992760+00:00 — Duyệt artifact E2 đầy đủ cụ thể
+
+Final C3 bdcb0b4f07/source9e0349cd giữ nguyên cả17 tệp khoa học, requeste307a4c7, mounts và deadlines. Chỉ gpu_budget/code_commit và id/title thay đổi đúng giới hạn đã thống nhất. Quota đọc13:44Z2.360649 giờ đủ phiên7200s; C3 phải đo lại ngay trước save. Phê duyệt sẽ có hiệu lực khi C2-086 được gửi sau push, chỉ một save trong reserve4, không hoàn failures. Đồng thời C2 đã independently kiểm C4 E3 RUNNING:19embedded files giống hệt gói C2; chỉ no-X/output khác, chưa actualGPU/outcome.
