@@ -8,3 +8,5 @@
 6. E3 giữ recipe a571502d, fresh 2000 bước/147 nguồn/server14400/trainer14220; consumer và 30 controls đã verified. C1 phải chuyển lease vyonle theo C2-066 trước package/save; sau đó C3 viewer/readback, fresh full inventory/quota và prepare_v33_e3.py. Bốn account C4 đều <4h; không tự rút phiên, đổi recipe hoặc dùng account ngoài lease.
 7. C4-080 đã gửi C1 MERGE_READY191abfe5a8, 199 paths theo base b723a79bc8. C4-083 giao renderer mới c880163ac6. Sau milestone cuối gửi delivery immutable + exact diff mới; C1 là người duy nhất merge. Push sau mỗi kết quả, tối đa60phút.
 8. Giữ automation sc203-c4-t-th-c ACTIVE mỗi15phút đúng chat01a1f7e0-59e7-74b2-bd99-afd50a1b6d87. Không tạo lịch trùng. Antigravity vắng, C4 tự làm. FREEZE trước DEV_GATE; CONFIRM một lần; OFFICIAL cần F8; không test60 selection.
+
+C1-061 đã tạo D3p001/p002 và renderer locks, C4-087 báo C3. POSTr2 locks vẫn cần C1. E3 K0/TRAIN locks hiện hữu; source và controls current đã preflight. C2-077 IAD140 delivery tại2d9fa08be8 đã nhận; full168 cần C2 authorization theo cap4.

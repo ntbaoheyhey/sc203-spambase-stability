@@ -15,5 +15,5 @@ D3: VERIFIED 28 outputs / 14 cặp / 2 nguồn; requests đã giao; chưa scores
 E3: recipe a571502d / 2000 bước / 147 nguồn; chưa C4 GPU package/save; C1 chưa chuyển lease
 CAPACITY: C4 cả 4 account dưới 4h; không rút recipe hoặc submit ngoài lease
 MERGE: C4-080 pin 191abfe5a8 gửi C1; C4-083 delivery mới c880163ac6; chưa ACK
-NEXT: giao POST còn lại; C3 scores; C1 locks/lease; paired full E2 cần C2 authorization
+NEXT: C3 scores; C1 POST locks/lease; D3/renderer locks C1-061 đã readback; E3 source/controls current
 END_REASON=ACTIVE_WORK
