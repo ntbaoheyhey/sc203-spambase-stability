@@ -69,6 +69,7 @@ def summarize(spec, out):
                     ci = np.quantile(diff[draws(n)].mean(axis=1), [.025,.975]) if n>1 else (None,None)
                     rows.append(dict(coverage(sources), reference=reference, metric=metric, mean_delta=point,
                                      lo=ci[0], hi=ci[1], draws=10000 if n>1 else 0, seed=20261120,
+                                     paired_source_sd=float(diff.std(ddof=1)) if n>1 else None,
                                      status='FULL' if n==len(count_by_source) else ('PARTIAL' if n else 'MISSING')))
 
             matched_controls = [('BLEND_AT_MATCHED_PQ', GRID)]
@@ -92,6 +93,7 @@ def summarize(spec, out):
                     missing = len(estimates)-len(valid)
                     ci = np.quantile(valid,[.025,.975]) if len(valid) else (None,None)
                     supported = bool(np.isfinite(gaps[j]))
+                    boot_se = float(valid.std(ddof=1)) if len(valid)>1 else None
                     rows.append(dict(coverage(sources), reference=reference, metric=metric,
                                      mean_delta=float(gaps[j]) if supported else None,
                                      target_pq=float(means[0,0,0]) if n else None,
@@ -100,6 +102,8 @@ def summarize(spec, out):
                                      lo=ci[0] if supported and missing==0 else None,
                                      hi=ci[1] if supported and missing==0 else None,
                                      conditional_lo=ci[0],conditional_hi=ci[1],
+                                     bootstrap_se=boot_se if supported and missing==0 else None,
+                                     conditional_se=boot_se,
                                      draws=len(estimates), supported_draws=len(valid), undefined_draws=missing, seed=20261120,
                                      status='SUPPORTED' if supported else ('OUTSIDE_SUPPORT' if n else 'MISSING')))
     write(out/'e3_paired.csv',rows or [dict(status='NO_PRACTICAL_ARM_SCORES_YET')])
@@ -112,7 +116,8 @@ def summarize(spec, out):
         label = metric.split('.')[1]
         for scope, ids in [('type', {k for k in members if label in members[k]['types']}),
                            ('locked_single', {k for k in singles if members[k]['types']==[label]})]:
-            target = len({members[k]['source_id'] for k in ids})
+            eligible = Counter(members[k]['source_id'] for k in ids)
+            target = len(eligible)
             for arm in arms:
                 references = ['S']
                 counterpart = attribution_reference(arm,declared)
@@ -124,6 +129,8 @@ def summarize(spec, out):
                     values = data[:,0,0]-data[:,1,0]
                     ci = np.quantile(values[draws(n)].mean(axis=1),[.025,.975]) if n>1 else (None,None)
                     by_type.append(dict(scope=scope,label=label,arm=arm,reference=reference,metric=metric,n_sources=n,
-                                        target_sources=target,delta_error=float(values.mean()) if n else None,
+                                        target_sources=target,n_pairs=sum(eligible[s] for s in sources),target_pairs=len(ids),
+                                        delta_error=float(values.mean()) if n else None,
+                                        paired_source_sd=float(values.std(ddof=1)) if n>1 else None,
                                         lo=ci[0],hi=ci[1],draws=10000 if n>1 else 0,seed=20261120))
     write(out/'e3_type_errors.csv',by_type or [dict(status='NO_PRACTICAL_ARM_SCORES_YET')])

@@ -68,8 +68,13 @@ def main(spec, out):
     out.mkdir(exist_ok=True)
     rows_path=out/'scores.jsonl'
     members=spec['membership']; rows=spec['rows']
-    assert len(rows)==224 and set(rows)==set(members)
-    assert len({v['source_id'] for v in members.values()})==32
+    assert set(rows)==set(members)
+    sources={v['source_id'] for v in members.values()}
+    if spec.get('panel')=='D3_DEV_FIT2':
+        assert sources=={'1492585','1683638'} and len(rows)==14
+        assert all(set(r['arms'])=={'S','SEP_SM','SEP_SM_V'} for r in rows.values())
+    else:
+        assert len(rows)==224 and len(sources)==32
     planned={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
     expected={slot for slot in planned if slot[2] in active}
     finished=set()
@@ -94,6 +99,8 @@ def main(spec, out):
         result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
                     complete=len(finished),failures=failures,plan_id=spec['plan_id'],split_lock=spec['split_lock'],
                     wall_s=time.monotonic()-started)
+        if spec.get('panel')=='D3_DEV_FIT2':
+            result.update(panel=spec['panel'],n_sources=len(sources),n_pairs=len(rows))
         if spec.get('pcm_aliases'):
             result['pcm_aliases'] = spec['pcm_aliases']
         if spec.get('run_components'):
@@ -164,5 +171,9 @@ def main(spec, out):
                 if (len(finished)+len(failures)) % 100 == 0:
                     save_progress()
                     print(component,len(finished),'rows',len(failures),'failures',flush=True)
+            save_progress()
             del model,cache
     print(save_progress(),len(finished),len(failures),flush=True)
+    if spec.get('panel')=='D3_DEV_FIT2':
+        from src.lanes.c3.d3_mix_summary_v34 import summarize
+        summarize(spec, rows_path, out)

@@ -14,3 +14,9 @@
 - IN PROGRESS. C2-108 ở a7dfa84e41 đã giao đủ IAD-S. Giữ năm w, ghi trực tiếp E3 đúng X trừ IAD-S cùng w, đồng thời ghép E3 với đường IAD-S tại cùng PQ trên DEV_FIT32 và FOCUS. Hai ref đích là iads-pq-fast32-r1 và iads-clap-visqol32-r1 của cementtttt. Vocal ba separator tiếp tục theo dung lượng GPU thật.
 
 - DONE. C1-102/C2-110 đã có kết quả trên hai clip chẩn đoán trong `sc203-c3-v34-clap-export-probe-r1/clap_probe.csv`. C1-103 đã kiểm lại 21/21 kết quả từ scalar gốc trong `sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv`. C3-v34-033 báo K4 FAD và C3-v34-034 báo K4 scalar.
+
+- DONE phần bản phối D3. `sc203-c3-v34-d3-mix-r1` đã thu đủ 84/84 thành phần mới trên 14 cặp/2 nguồn, giao C4 qua C3-v34-040. Thành phần vocal D3 tiếp tục riêng theo giao thức gốc.
+
+- DONE. C1-105 đã có số draw được hai đầu S/X kẹp trên cả hai panel ở `sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv` và 80 ô hiệp phương sai FOCUS. Trong lượt tổng hợp đủ lưới, dùng `--pq-support` để tách số lượt chỉ giao ở nội điểm và số lượt không giao trên cùng tập nguồn.
+
+- DONE phần PQ/fast của C2-108. Đã thu 1.792/1.792, 224 alias w=0 và 16 bảng `sc203-c3-v34-e3-iads-scalar32-r1`. C3-v34-041 giao C1/C2 các hiệu E3 đúng X trừ IAD-S cùng w và tại cùng PQ trên 32 nguồn và FOCUS 28 nguồn. Thu tiếp ViSQOL, CLAP, FAD và endpoint vocal theo tình trạng thật.

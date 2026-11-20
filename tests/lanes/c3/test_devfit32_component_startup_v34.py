@@ -98,6 +98,13 @@ class ComponentStartup(unittest.TestCase):
                     recovered = json.loads((working/'recovered'/'result.json').read_text())
                     self.assertEqual((recovered['complete'],recovered['requested'],recovered['status']), (1,1,'COMPLETE'))
                     self.assertEqual((working/'recovered'/'scores.jsonl').read_text(),measured[2])
+                    interrupted = working/'interrupted'
+                    with patch.object(batch, 'load_quality_model', side_effect=[pq, RuntimeError('CLAP startup')]):
+                        with self.assertRaisesRegex(RuntimeError, 'CLAP startup'):
+                            batch.main(dict(spec, components=['pq','clap']), interrupted)
+                    partial = json.loads((interrupted/'result.json').read_text())
+                    self.assertEqual((partial['status'], partial['complete'], partial['requested']), ('PARTIAL',1,2))
+                    self.assertEqual(json.loads((interrupted/'scores.jsonl').read_text())['component'], 'pq')
             finally:
                 os.chdir(initial_cwd)
                 sys.path[:] = initial_path

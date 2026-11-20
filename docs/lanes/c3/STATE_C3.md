@@ -1,15 +1,17 @@
 E3 w=1 so với S trên DEV_FIT32 tăng Mel-SSIM +0,14525 [0,12772 đến 0,16138] và Multi-Mel-SNR +0,634 dB [0,302 đến 0,978], giảm PQ −0,16773 [−0,26043 đến −0,06742].
-UTC 2026-11-20T22:08:11Z
+UTC 2026-11-20T22:59:52Z
 Đã thu e3-pq-fast32-r2 đủ 2.240/2.240 thành phần và e3-scalar32-r1 đủ 15 bảng. Đường E3 đủ 32 nguồn/224 cặp cho cả năm w, FOCUS đã khóa ở 0096927e26 có 28 nguồn/140 cặp.
 So tại PQ khớp với blend mới có bốn nguồn/28 cặp. Ở w=1 có 10.000/10.000 draw có giao, hiệu +0,08678 Mel [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. FOCUS của bốn nguồn có 18 cặp.
+C1-105, w=1 có ít nhất 9.992/10.000 draw với giao PQ trên 32 nguồn và 9.915/10.000 trên FOCUS từ hai đầu S/X. Có 80 ô hiệp phương sai E3−S trên FOCUS. Bảng e3_pq_support.csv ghi đủ năm w, không ngoại suy.
 FOCUS w=1 so S có PQ −0,14025 [−0,25013 đến −0,02722] và KL thô +0,000825 [0,000610 đến 0,001058]. Bảng sai số từng loại và số nguồn nằm cùng gói scalar.
 Hai batch blend và hai batch ViSQOL gốc vẫn chạy, thu theo thành phần trước mọi retry. M1 có fidelity trên 32 nguồn, PQ nội điểm blend và M1 đã giao mới có bốn nguồn.
-C2-103, C2-105 và C2-108 đã giao đủ 224 cặp × 5 w cho E3 đúng X, IAD-shuffle và IAD-S. Hai batch IAD-S, shuffle32-r1 của cementtttt đang chạy. Dùng lại 224 PCM ở w=0.
+C2-108 đã có đủ IAD-S PQ/fast trên 32 nguồn. Cùng w=1, E3 đúng X trừ IAD-S cho Mel +0,13725 [0,12024 đến 0,15271] và Multi-Mel-SNR +0,6364 dB [0,3842 đến 0,9027]. Tại cùng PQ, w=0,75 và 1 ngoài miền IAD-S trên cả hai panel. Shuffle và IAD-S CLAP/ViSQOL còn chạy.
 C1-099, C1-100 đã hoàn tất K4 donor (15/15) và K4 FAD (15/15 so S, 12 hiệu so off). Trên FOCUS 28 nguồn, FAD w=1 trừ off +0,05421 [0,00785 đến 0,09867]. C1/C2 đã nhận C3-v34-033.
 FAD thăm dò E3 trừ S trên FOCUS ở w=0,25 là −0,0560 [−0,1037 đến −0,0155], ở w=1 là +0,0023 [−0,0300 đến +0,0359]. C1 đã tích hợp d7ab51bdc9.
 Vocal r2 đã giữ 333 khoảng cách trên panel mục tiêu 17 nguồn. Còn một nguồn E2 đủ bảy biến thể cho ba separator. DFT0 thực dụng và POST mở rộng còn thiếu gói waveform.
 DEV_GATE có đủ 2.100 đầu vào, 123 latent trên 18 nguồn (17 nguồn đủ bảy biến thể). G1 còn DRAFT, số điểm gate bằng 0.
 EXT đã stage 94/100 bài. Có 40 bài MedleyDB với quyền nghiên cứu phi thương mại và 54 DSD cần xác nhận. Trên 94 bài, 85 không trùng tên TRAIN. Trong 11 cặp ứng viên còn lại, 10 có nghệ sĩ khác nhau và ID 1333793 còn thiếu nghệ sĩ. Chưa chấm EXT.
-C1-102/C2-110 đã thu hai clip. 1656490_deg6 tái hiện L2 off–S PCM16 = 0,479833, S FLOAT–PCM16 = 0,482116, đọc S hai lần L2 = 0. C1-103 có 21/21 MATCH (≤8,89 × 10⁻¹⁶). C1 đã tích hợp 524682e766 tại 9d9cb5b3e0.
+C1-102/C2-110 đã thu hai clip. 1656490_deg6 tái hiện L2 off–S PCM16 = 0,479833, S FLOAT–PCM16 = 0,482116, đọc S hai lần L2 = 0. C1-103 có 21/21 MATCH (≤8,89 × 10⁻¹⁶). C1 đã tích hợp hai K4 và đưa số E3 vào bản thảo ở f50dd483d6.
+D3 bản phối đã thu 84/84. Trên hai nguồn/14 cặp, SEP_SM_V trừ S có PQ +0,13517 [0,01860 đến 0,25174] và ViSQOL −0,09238 [−0,16745 đến −0,01731]. Thành phần vocal còn thiếu.
 Lease v4. Hai tài khoản đang chạy còn 0,0121 và 0,0431 GPU-giờ. tnpham1710 có 75/77 ref terminal và hai ref trả 404, tietietie cũng trả 404 khi đếm toàn bộ session. Dispatcher 96845 và caffeinate 96846. Một lịch C3 ACTIVE mỗi 15 phút.
 END_REASON=ACTIVE_WORK
