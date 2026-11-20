@@ -51,3 +51,5 @@ Bảng dưới giữ đủ năm mức w trong từng nhóm; đây là mô tả g
 Không có dòng mang cờ chẩn đoán trong sidecar gốc. Các cực trị lag/RMS vẫn được giữ nguyên, không loại ngoại lai, fit gain hoặc sửa waveform. Đây là năm nhánh oracle/IAD; summary này không bao gồm DFT0, nên không suy chẩn đoán DFT0 từ nó. Các CI diagnostic riêng cũng không thay thế CI contrast quality.
 
 Bằng chứng đầy đủ: `outputs/lanes/c2/scores/iad_e2_diagnostic_summary_v33/{result,intake}.json` và `tables.csv`; verifier `scripts/lanes/c2/intake_diagnostic_summary_v33.py`. Đọc cùng E2_PAIRED_FAST_v33.md; PQ, ViSQOL, vocal và FAD của IAD vẫn cần kết quả C3. Giữ nguyên recipe E3, mọi nguồn và ngân sách.
+
+Renderer cũng đã lưu `raw_chunk_peak` và `raw_chunk_clipped_fraction` trong `outputs/lanes/c2/jobs/c2-iad-render-e2-p001-r1/collected/iad-render/manifest.json`. Chúng đo trước clamp trên các chunk có overlap/padding, khác support của bảng waveform trên. C2 chưa tính thêm summary/CI từ chúng; C3 sở hữu tổng hợp theo nguồn nếu dùng.

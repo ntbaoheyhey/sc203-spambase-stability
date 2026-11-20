@@ -18,3 +18,5 @@
 12. BLEND/M1 and POST summaries independently verified on same original n4/28 C/X cohort, including 336 and56 score rows. Read BASELINE_CONTEXT_v33.md before interpreting E3; preserve full11alpha, missing quality and pointwise-CI limits. FAD source/variant layout note in learn/fad_small_cohort.md should go to C3 before wrapper is finalized.
 
 13. C1-076 confirms C2-092 merged at19b0beab246285b50f591f96351efd44bbfbaec6. Prepare new immutable delivery for baseline summaries, C4 native controls, FAD layout note and C3-082 diagnostic intake; do not reuse C2-092.
+
+14. E2 full intake chuẩn bị ở scripts/lanes/c2/intake_e2_full_v33.py --c3-pin <immutable-result-pin>. Sáu metadata controls PASS,17 approved source files/request168 checked; chưa chạy với outcome thật. Giữ parent/main/vocal nguyên bytes, thiếu thành phần/rows/undefined vocal và physical GPU; C3 tiếp tục source contrasts/FAD. Collector16550/caffeinate16551 thay đúng81959/81960 sau fed344120a push; first cycle và unique process verified, collect-only.
