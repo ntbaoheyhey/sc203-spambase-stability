@@ -1,17 +1,126 @@
-# E0 — chưa có đủ paired DEV_FIT endpoints
+# E0 v33 — ước lượng ban đầu trên DEV_FIT
 
-Chưa thể báo n thực nghiệm: latent/reference DEV_FIT và scorer đầy đủ đang chạy/chuẩn bị, chưa có contrast S–blend/M1/Cv đủ PQ. Không dùng POOL_TRAIN smoke hoặc các điểm C identity thay E0.
+Đã có PARTIAL_E0 cho các contrast baseline dưới đây; chưa đủ căn cứ khóa G1 hoặc phân bổ panel. Các số chỉ được định dạng lại từ kết quả Kaggle đã kiểm binding; không tính thống kê trên Mac.
 
-| Endpoint | Mục tiêu | n nguồn có cặp E0 hiện tại | n cần cho80% |
-|---|---|---:|---|
-| Mel-SSIM | detect+0,03 so với0 | 0 | Chưa ước lượng |
-| Multi-Mel-SNR | detect+0,5dB so với0 | 0 | Chưa ước lượng |
-| Audiobox PQ | NI margin−0,05, assumed true delta0 | 0 | Chưa ước lượng |
+Kết quả: `outputs/lanes/c3/jobs/c3-v33-e0-reference-fast-r1/collected/c3-v33-e0/result.json`; SHA256 `d82ee3b8f6cf5bf5a2125e77311a47f1871d517f32edf5947a269b53d13f9ce3`. Receipt: `outputs/lanes/c3/provenance/c3-v33-e0-reference-fast-r1_verified.json`. Kernel private: `vanthinhh/sc203-c3-v33-e0-reference-fast-r1`, version 1.
 
-Khóa thiết kế tính trước số: trung bình variant đủ điều kiện trong nguồn, rồi trung bình nguồn; pair theo row/source/reference/scorer. Báo coverage và thiếu riêng từng arm/endpoint. Toàn bộ1050variant không phải1050nguồn độc lập; DEV_FIT có150nguồn. Bảng theo5group/19type và vocal phải có n nguồn/n variant, CI của SD và missingness; những type EQ chỉ có3anchor/source DEV_FIT không cho precision tốt chỉ vì nhiều biến thể.
+Split lock `6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571`. Scorer API `c3-v33-devfit-v1.1`, numerical pin `aa1b21ce3106d75e6d771af9cf671dc9d2008ecc`. Đầu vào score và source hashes giữ trong JSON. Cv_FLOAT là D(E(X)), không phải C_ORACLE_ROUNDTRIP=D(E(C)); S là author PCM16 reload. Mọi contrast bên dưới có chiều candidate − S.
 
-Với source paired SD=s, bảng detect dùng ceil(((z(1−alpha)+z(0,8))*s/delta)^2), kèm kiểm noncentral-t và CI/sensitivity của s. Báo alpha một phía0,05 để mô tả; bản lập kế hoạch gate dùng0,0125/event và mức bảo thủ0,003125 cho bốn superiority claims. NI dùng distance tới null true_delta+0,05 và giả định rõ. Không gọi các bảng một endpoint là power cho toàn quy tắc GO.
+Đơn vị độc lập là nguồn: trung bình đều các variant có cặp trong nguồn, rồi trung bình đều nguồn. Trong từng nhóm/loại chỉ lấy variant đủ điều kiện; nhóm/loại đồng xuất hiện có thể dùng chung nguồn, không cộng các n thành tổng độc lập. Bootstrap percentile 95%, 10.000 draw, seed 20261120; các endpoint có cùng membership dùng cùng chỉ số nguồn.
 
-C3-040 đã báo C1: G1 còn đòi mean>=effect target, nên tại true effect đúng target không thể giả định joint GO80% nhờ tăng n. Simulation toàn AND rule sẽ khóa vector true effects và covariance nguồn trước gate. Không thay khoa học để có n đẹp. Điểm matched-PQ phải nội suy lại trong từng bootstrap; actual matched diagnostic frozen alpha có CI conditional riêng. FAD resample cụm nguồn và tính lại functional. Không center một per-source FAD giả.
+## Endpoint toàn bộ nguồn
 
-Seed20261120,10.000 shared source draws, percentile CI95. Chưa phân DEV_GATE thành bốn panel, chưa dùng POWER_RESERVE. C1 là người khóaG1 sau bảng E0; đây không phải authorization mở gate.
+| Contrast | Metric | n nguồn / variant có cặp | Mean delta [CI95] | Paired SD [CI95] |
+|---|---|---:|---|---|
+| Cv_FLOAT-S | mel_ssim | 4 / 28 | -0.0621859 [-0.0883574; -0.0360144] | 0.0305223 [0.000551443; 0.0332353] |
+| Cv_FLOAT-S | mmsnr | 4 / 28 | -3.28477 [-3.83261; -2.47783] | 0.812145 [0.0589559; 0.976067] |
+| Cv_FLOAT-S | pq | 0 / 0 | — — | — — |
+
+## n để đạt power phát hiện 80%, chưa phải joint GO
+
+One-sided paired noncentral-t, giả định hiệu nguồn độc lập và phân phối chuẩn. Mel-SSIM phát hiện true delta +0,03 so với null 0; Multi-Mel-SNR phát hiện +0,5 dB so với 0. PQ dùng raw scale, NI margin −0,05 và true delta giả định 0. Ba alpha chỉ là sensitivity lập kế hoạch, không tự bảo đảm FWER hoặc cho phép dùng lại gate.
+
+| Contrast | Metric | n tại α=0,05 | n tại α=0,0125 | n tại α=0,003125 | n từ hai biên CI của SD, α=0,0125 |
+|---|---|---:|---:|---:|---|
+| Cv_FLOAT-S | mel_ssim | 8 | 13 | 18 | 2, 15 |
+| Cv_FLOAT-S | mmsnr | 18 | 28 | 38 | 3, 39 |
+| Cv_FLOAT-S | pq | — | — | — | — |
+
+CI của SD và n từ hai biên chỉ mô tả độ nhạy, không là CI đã hiệu chuẩn cho n cần. JSON giữ thêm SD ×0,5/1/1,5/2 và các scenario PQ true delta −0,04/−0,025/0/+0,025 khi PQ có số. Với 2–4 nguồn, bootstrap có thể suy biến và rất lạc quan; không lấy những n nhỏ này làm panel chính thức.
+
+## Coverage theo 5 nhóm, 19 loại và vocal
+
+Các ô thiếu giữ nguyên, không được thay bằng 0. n/variant là số có cặp theo từng metric; mẫu số eligible và danh sách missing nằm trong JSON. Với một nguồn chỉ có mean mô tả, không có SD/CI/power.
+
+| Contrast | Phân tầng | Metric | n / variant có cặp | Mean [CI95] | SD [CI95] | n80 tại α=0,0125 |
+|---|---|---|---:|---|---|---:|
+| Cv_FLOAT-S | group: Amplitude | mel_ssim | 4 / 14 | -0.0645594 [-0.0940683; -0.0350506] | 0.0371834 [0.0078036; 0.0440498] | 18 |
+| Cv_FLOAT-S | group: Amplitude | mmsnr | 4 / 14 | -3.03839 [-4.12878; -1.94799] | 1.36989 [0.225062; 1.62833] | 74 |
+| Cv_FLOAT-S | group: Amplitude | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | group: Dynamics | mel_ssim | 3 / 6 | -0.0629571 [-0.125528; -0.0272816] | 0.0543658 [0; 0.0567228] | 34 |
+| Cv_FLOAT-S | group: Dynamics | mmsnr | 3 / 6 | -4.49132 [-6.56112; -3.13385] | 1.82129 [0; 1.97873] | 129 |
+| Cv_FLOAT-S | group: Dynamics | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | group: EQ | mel_ssim | 4 / 14 | -0.0708224 [-0.112072; -0.0295729] | 0.0476465 [0.000437248; 0.0484581] | 27 |
+| Cv_FLOAT-S | group: EQ | mmsnr | 4 / 14 | -3.38625 [-4.32219; -2.29799] | 1.26417 [0.0848715; 1.54346] | 64 |
+| Cv_FLOAT-S | group: EQ | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | group: Reverb | mel_ssim | 3 / 6 | -0.0713752 [-0.140748; -0.0321481] | 0.0602501 [0; 0.0627003] | 41 |
+| Cv_FLOAT-S | group: Reverb | mmsnr | 3 / 6 | -1.43402 [-2.40131; -0.809568] | 0.849447 [0; 0.918993] | 31 |
+| Cv_FLOAT-S | group: Reverb | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | group: Stereo | mel_ssim | 2 / 4 | -0.0739719 [-0.150227; 0.00228308] | 0.107841 [0; 0.107841] | 126 |
+| Cv_FLOAT-S | group: Stereo | mmsnr | 2 / 4 | -2.16747 [-2.2661; -2.06885] | 0.139478 [0; 0.139478] | 4 |
+| Cv_FLOAT-S | group: Stereo | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: airy | mel_ssim | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: airy | mmsnr | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: airy | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: big | mel_ssim | 1 / 1 | -0.0394314 — | — — | — |
+| Cv_FLOAT-S | type: big | mmsnr | 1 / 1 | -1.09976 — | — — | — |
+| Cv_FLOAT-S | type: big | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: boom | mel_ssim | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: boom | mmsnr | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: boom | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: bright | mel_ssim | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: bright | mmsnr | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: bright | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: clarity | mel_ssim | 1 / 3 | -0.125719 — | — — | — |
+| Cv_FLOAT-S | type: clarity | mmsnr | 1 / 3 | -4.15217 — | — — | — |
+| Cv_FLOAT-S | type: clarity | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: clip | mel_ssim | 4 / 9 | -0.0660284 [-0.0944965; -0.0364783] | 0.0364933 [0.00726782; 0.0436687] | 17 |
+| Cv_FLOAT-S | type: clip | mmsnr | 4 / 9 | -3.89025 [-5.97089; -1.96666] | 2.5287 [0.0360056; 3.07567] | 246 |
+| Cv_FLOAT-S | type: clip | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: comp | mel_ssim | 3 / 4 | -0.0769441 [-0.125528; -0.044001] | 0.0429553 [0; 0.0470699] | 23 |
+| Cv_FLOAT-S | type: comp | mmsnr | 3 / 4 | -6.43977 [-11.4466; -3.779] | 4.33894 [0; 4.42691] | 719 |
+| Cv_FLOAT-S | type: comp | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: dark | mel_ssim | 1 / 1 | -0.0103881 — | — — | — |
+| Cv_FLOAT-S | type: dark | mmsnr | 1 / 1 | -1.5604 — | — — | — |
+| Cv_FLOAT-S | type: dark | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: mic | mel_ssim | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: mic | mmsnr | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: mic | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: mix | mel_ssim | 2 / 3 | -0.0304343 [-0.0360038; -0.0248648] | 0.00787644 [0; 0.00787644] | 4 |
+| Cv_FLOAT-S | type: mix | mmsnr | 2 / 3 | -1.6203 [-2.72123; -0.519378] | 1.55694 [0; 1.55694] | 95 |
+| Cv_FLOAT-S | type: mix | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: mud | mel_ssim | 2 / 3 | -0.0455913 [-0.0635641; -0.0276185] | 0.0254173 [0; 0.0254173] | 10 |
+| Cv_FLOAT-S | type: mud | mmsnr | 2 / 3 | -3.73395 [-4.01622; -3.45167] | 0.399202 [0; 0.399202] | 9 |
+| Cv_FLOAT-S | type: mud | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: punch | mel_ssim | 2 / 2 | -0.010691 [-0.0108197; -0.0105623] | 0.000181988 [0; 0.000181988] | 2 |
+| Cv_FLOAT-S | type: punch | mmsnr | 2 / 2 | -1.92482 [-2.17405; -1.67559] | 0.35246 [0; 0.35246] | 8 |
+| Cv_FLOAT-S | type: punch | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: real | mel_ssim | 1 / 1 | -0.140748 — | — — | — |
+| Cv_FLOAT-S | type: real | mmsnr | 1 / 1 | -1.09119 — | — — | — |
+| Cv_FLOAT-S | type: real | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: small | mel_ssim | 1 / 1 | -0.0516807 — | — — | — |
+| Cv_FLOAT-S | type: small | mmsnr | 1 / 1 | -1.76147 — | — — | — |
+| Cv_FLOAT-S | type: small | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: stereo | mel_ssim | 2 / 4 | -0.0739719 [-0.150227; 0.00228308] | 0.107841 [0; 0.107841] | 126 |
+| Cv_FLOAT-S | type: stereo | mmsnr | 2 / 4 | -2.16747 [-2.2661; -2.06885] | 0.139478 [0; 0.139478] | 4 |
+| Cv_FLOAT-S | type: stereo | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: vocal | mel_ssim | 1 / 1 | -0.159705 — | — — | — |
+| Cv_FLOAT-S | type: vocal | mmsnr | 1 / 1 | -3.0465 — | — — | — |
+| Cv_FLOAT-S | type: vocal | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: volume | mel_ssim | 4 / 5 | -0.0533247 [-0.0972442; -0.0231314] | 0.0433863 [0.000167197; 0.051587] | 23 |
+| Cv_FLOAT-S | type: volume | mmsnr | 4 / 5 | -1.66926 [-2.27524; -1.06328] | 0.702566 [0.0364742; 0.739701] | 22 |
+| Cv_FLOAT-S | type: volume | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: warm | mel_ssim | 1 / 1 | -0.0394314 — | — — | — |
+| Cv_FLOAT-S | type: warm | mmsnr | 1 / 1 | -1.09976 — | — — | — |
+| Cv_FLOAT-S | type: warm | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | type: xband | mel_ssim | 3 / 5 | -0.0538966 [-0.0926939; -0.0343883] | 0.0335996 [0; 0.0336627] | 15 |
+| Cv_FLOAT-S | type: xband | mmsnr | 3 / 5 | -3.84743 [-4.7894; -2.29447] | 1.35504 [0; 1.44045] | 73 |
+| Cv_FLOAT-S | type: xband | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | vocal_label: instrumental | mel_ssim | 2 / 14 | -0.0593017 [-0.087806; -0.0307975] | 0.0403111 [0; 0.0403111] | 20 |
+| Cv_FLOAT-S | vocal_label: instrumental | mmsnr | 2 / 14 | -3.71671 [-3.94851; -3.48491] | 0.32781 [0; 0.32781] | 7 |
+| Cv_FLOAT-S | vocal_label: instrumental | pq | 0 / 0 | — — | — — | — |
+| Cv_FLOAT-S | vocal_label: vocal | mel_ssim | 2 / 14 | -0.0650701 [-0.0889089; -0.0412313] | 0.0337131 [0; 0.0337131] | 15 |
+| Cv_FLOAT-S | vocal_label: vocal | mmsnr | 2 / 14 | -2.85283 [-3.60283; -2.10283] | 1.06066 [0; 1.06066] | 46 |
+| Cv_FLOAT-S | vocal_label: vocal | pq | 0 / 0 | — — | — — | — |
+
+## Covariance và phạm vi còn thiếu
+
+Covariance/correlation giữ đúng thứ tự cột, chỉ trên cùng nguồn và cùng variant giữa mọi cột được đưa vào. Không bù PQ thiếu, không coi covariance baseline là variance IAD. Các ma trận toàn nguồn trong kết quả:
+
+- `c3-v33-reference28-fast-r1`: n=4; cột `[{"contrast": "Cv_FLOAT-S", "metric": "mel_ssim"}, {"contrast": "Cv_FLOAT-S", "metric": "mmsnr"}]`; covariance `[[0.0009316091057434233, 0.014663061695279499], [0.014663061695279499, 0.6595803111035665]]`; correlation `[[1.0, 0.5915261627483541], [0.5915261627483541, 1.0]]`; cột thiếu `[{"contrast": "Cv_FLOAT-S", "metric": "pq"}]`.
+
+Đây là biến thiên giữa nguồn của baseline proxy, chưa phải repeat/numerical noise. Các bootstrap SD bằng 0 được giữ và đếm trong `zero_sd_bootstrap_draws`; draw undefined và missingness không bị loại âm thầm.
+
+Joint-GO, whole-functional FAD và matched-PQ chưa ước lượng. Cần bổ sung PQ/full, mở rộng nguồn DEV_FIT theo thứ tự đã khóa và có vector hiệu thực/covariance cho simulation toàn quy tắc. Ở true effect đúng mean threshold, không hứa 80% GO chỉ bằng tăng n. FAD phải tính lại functional theo source draws; matched-PQ phải nội suy lại target và alpha trong mỗi draw.
+
+Đề xuất hành động là hoàn thiện full endpoint và E0 trên DEV_FIT trước khi C1 quyết panel. POWER_RESERVE, DEV_GATE, CONFIRM và OFFICIAL chưa được dùng; không đổi membership hoặc margin. Đây không phải chứng nhận metric đầy đủ hay kết luận efficacy IAD.

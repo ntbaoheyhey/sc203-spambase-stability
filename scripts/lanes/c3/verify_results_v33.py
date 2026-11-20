@@ -118,7 +118,7 @@ def verify(job):
         receipt.update(status='VERIFIED_BOUND_SCORE_ROWS', n_rows=len(actual), n_sources=result['n_sources'],
                        candidate_arms=spec['candidate_arms'], rows_sha256=result['rows_sha256'],
                        identity_controls=identities, gate_eligible=False,
-                       scope='Transport/runtime identity smoke; not E0, method evidence or full certification')
+                       scope='Independent exploratory DEV_FIT score rows with source/input/runtime bindings; statistical aggregation and full certification remain separate')
     else:
         assert result['status'] == 'PASS' and result['metric_calls'] == 0
         assert result['source_hashes'] == spec['source_hashes'] and result['contract_sha256'] == spec['contract_sha256']
