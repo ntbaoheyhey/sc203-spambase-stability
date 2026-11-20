@@ -6,7 +6,7 @@
   "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
   "account": "sirvesta128",
   "kernel_ref": "sirvesta128/sc203-c2-iad-render-mechanics-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "timeout_s": 1800,
   "created_utc": "2026-11-20T09:01:12.929820+00:00",
   "offline_wheels_ref": "sirvesta128/sc203-v25-offline-wheels-20261115",
@@ -103,5 +103,85 @@
       "ref": "docs/lanes/c2/REQUEST_C2_v33.md",
       "sha256": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
     }
-  ]
+  ],
+  "submission_commit": "1b5b6fa74865518730c5e18d7fc5ae3ba9dd1975",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T09:03:29.848484+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 1800,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T09:03:33.429482+00:00",
+    "kernel_ref": "sirvesta128/sc203-c2-iad-render-mechanics-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 3,
+      "scoped_refs": 105,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T09:05:37.523473+00:00",
+    "started_utc": "2026-11-20T09:03:33.432151+00:00",
+    "read_retries": 0,
+    "account": "sirvesta128",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 109,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T09:05:37.524399+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T09:05:39.329944+00:00",
+    "returned_ref": "sirvesta128/sc203-c2-iad-render-mechanics-r1",
+    "version": 1,
+    "kernel_id": 146163930,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146163930,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T09:08:42.133649+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-c2-iad-render-mechanics-r1",
+    "bytes": 4569,
+    "sha256": "2e9725b9bf90c83adca4b69430baf909f6ce7d6df1811dbe30c862ec9b3f68da",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-render-mechanics-r1/collected/iad-mechanics/mechanics.json",
+      "bytes": 2580,
+      "sha256": "c95dab658d705d846e21cfa10146ea171db5d3855d9fae737475ba57cf6b163b"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-render-mechanics-r1/collected/iad-mechanics/result.json",
+      "bytes": 3164,
+      "sha256": "7a99fd484c809de5ddb22da8a45d29933e83190daedc262ca8ec67ab8eb31539"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-render-mechanics-r1/collected/iad-mechanics/runtime.json",
+      "bytes": 334,
+      "sha256": "50a126acb6b35ac51d70ab0bb57cea5a926207e40ec685cfc8086467837231da"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T09:08:43.956712+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.026241511936111107,
+  "failure_cause": null
 }
