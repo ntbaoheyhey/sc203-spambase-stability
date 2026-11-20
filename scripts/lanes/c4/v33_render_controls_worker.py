@@ -20,8 +20,8 @@ def main(spec):
                                      '-p', name, '-v'], stdout=stream, stderr=subprocess.STDOUT)
         outcomes.append(dict(suite=name, passed=result.returncode == 0))
     result = dict(status='COMPLETE_C4_RENDER_CONTROLS', all_pass=all(r['passed'] for r in outcomes),
-        source_hashes=spec['source_hashes'], suites=outcomes, training_controls=11, render_controls=6,
+        source_hashes=spec['source_hashes'], suites=outcomes, training_controls=11, render_controls=10,
         wall_s=time.perf_counter()-started, gpu_h=0, real_audio_reads=0, model_calls=0, metric_calls=0,
-        scope='Metadata admission and reservation; C2 numerical renderer proof remains separately pinned')
+        scope='Oracle and native-Sonic metadata admission; C2 numerical renderer proof remains separately pinned')
     (out/'result.json').write_text(json.dumps(result, indent=2)+'\n')
     assert result['all_pass'], 'Preserve failed controls'
