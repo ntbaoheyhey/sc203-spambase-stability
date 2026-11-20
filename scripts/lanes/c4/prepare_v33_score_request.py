@@ -68,9 +68,16 @@ def main():
         item = copy.deepcopy(by_id[rendered['pair_id']])
         assert set(item['arms']) == {'C', 'X', 'S'}
         assert item['source_id'] == rendered['source_id'] == original['source_id']
+        observed_inputs = {'S': rendered['input']} if arm == 'POST' else rendered['inputs']
         for role in ('X', 'S'):
             assert item['arms'][role]['sha256'] == original['inputs'][role]['sha256']
             assert item['arms'][role]['frames'] == 1323000
+            if role in observed_inputs:
+                observed = observed_inputs[role]
+                assert observed['sha256'] == item['arms'][role]['sha256']
+                if item['arms'][role].get('pcm_float32_sha256'):
+                    assert item['arms'][role]['pcm_float32_sha256'] == observed['pcm_float32_sha256']
+                item['arms'][role]['pcm_float32_sha256'] = observed['pcm_float32_sha256']
             assert len(item['arms'][role]['pcm_float32_sha256']) == 64
         assert item['arms']['S']['subtype'] == 'PCM_16'
         candidates = {'POST': rendered['output']} if arm == 'POST' else rendered['outputs']

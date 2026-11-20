@@ -10,10 +10,10 @@ DISPATCHER: PID 61837, caffeinate 61838; collect-only
 CONTROLS: training-r2 VERIFIED 11/11; author-r4 VERIFIED 24/24
 DATA: stage8-r2 VERIFIED 16/16; chỉ POOL_TRAIN, chưa train
 C2: delivery 6c632823c0/code c2e18eb14b; C4 độc lập kiểm remote mechanics
-DFT0: delivery JSON đã push 486fcef433; smoke 200 bước/8 nguồn; reserve 4 GPU-h
+DFT0: smoke-r1 PREPARED, source 8e5c695c6f; 200 bước/8 nguồn; reserve 4 GPU-h
 INPUT_ACCESS: wheel private cần canonical lock C1, C4-042; chưa GPU save
 PRECISION: FP32/no autocast/TF32 true,true; S PCM16 reload
 C3: stage-fit4 28/28; latent-fit4 và scoring mới đang chuẩn bị; chưa S/Cv DEV_FIT
-SCORING: renderer PCM metadata + request adapter đang kiểm; C4-041 common-support API
+SCORING: C3-041 ACK common support tại aa1b21ce31; renderer ghi full input PCM hash
 NEXT: commit proof → package smoke → verify mounts/capacity/quota → submit
 END_REASON=ACTIVE_WORK

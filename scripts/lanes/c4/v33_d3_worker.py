@@ -42,7 +42,7 @@ def main(spec):
     results = []
     for row in rows:
         folder = out/row["pair_id"]; folder.mkdir()
-        inputs, vocals = {}, {}
+        inputs, vocals, input_receipts = {}, {}, {}
         separator.to("cuda:0")
         for arm in ("X", "S"):
             source_pin = row["inputs"][arm]
@@ -50,8 +50,10 @@ def main(spec):
             assert sf.info(source).subtype == source_pin["subtype"]
             value, sr = sf.read(source, dtype="float32", always_2d=True)
             assert sr == 44100 and value.shape == (source_pin["frames"], 2)
+            input_pcm_hash = hashlib.sha256(value.astype("<f4").tobytes()).hexdigest()
             if source_pin.get("pcm_float32_sha256"):
-                assert hashlib.sha256(value.astype("<f4").tobytes()).hexdigest() == source_pin["pcm_float32_sha256"]
+                assert input_pcm_hash == source_pin["pcm_float32_sha256"]
+            input_receipts[arm] = dict(source_pin, pcm_float32_sha256=input_pcm_hash)
             # Restore the full C3 clip, including its final partial SM5 chunk.
             # Cropping before inference changes overlap/carry inside scored support.
             inputs[arm] = wave(value.copy())
@@ -97,7 +99,7 @@ def main(spec):
                                   pcm_float32_sha256=hashlib.sha256(reloaded.astype("<f4").tobytes()).hexdigest(),
                                   scoring_support=[0, support],
                                   sample_rate=44100, subtype="FLOAT", peak=float(np.abs(value).max()))
-        record = dict(pair_id=row["pair_id"], source_id=row["source_id"], inputs=row["inputs"],
+        record = dict(pair_id=row["pair_id"], source_id=row["source_id"], inputs=input_receipts,
                       outputs=outputs, prompt=row["prompt"], seed=0, separator_identity_max_error=identity,
                       sm5=observations, native_stems=native_stems,
                       inference_frames=len(inputs["S"]), scoring_support=[0, support])

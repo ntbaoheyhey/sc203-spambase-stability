@@ -36,7 +36,7 @@ def main(spec):
     support = manifest["waveform"]["frames"]
     records = []
     for row in manifest["rows"]:
-        inputs = {}
+        inputs, input_receipts = {}, {}
         for arm in ("X", "S", "V"):
             pin = row["inputs"][arm]
             hits = [p for p in input_root.rglob(pin["path"]) if p.is_file() and sha(p) == pin["sha256"]]
@@ -48,9 +48,11 @@ def main(spec):
             wave(value)
             if sr != pin["sample_rate"] or value.shape != (pin["frames"], pin["channels"]):
                 raise ValueError("Waveform geometry changed")
+            pcm_hash = hashlib.sha256(value.astype("<f4").tobytes()).hexdigest()
             if pin.get("pcm_float32_sha256"):
-                if hashlib.sha256(value.astype("<f4").tobytes()).hexdigest() != pin["pcm_float32_sha256"]:
+                if pcm_hash != pin["pcm_float32_sha256"]:
                     raise ValueError("Decoded C3 input changed")
+            input_receipts[arm] = dict(pin, pcm_float32_sha256=pcm_hash)
             inputs[arm] = value[:support].copy()  # C3's fixed support, never shortest-input fitting.
         folder = out / row["pair_id"]
         folder.mkdir()
@@ -82,7 +84,7 @@ def main(spec):
                            for label, arm in (("BLEND_00", "S"), ("BLEND_10", "X"))}
         if any(outputs[label]["pcm_float32_sha256"] != h for label, h in endpoint_hashes.items()):
             raise ValueError("Blend endpoint differs from the decoded input prefix")
-        record.update(inputs=row["inputs"], outputs=outputs, m1=fit_record,
+        record.update(inputs=input_receipts, outputs=outputs, m1=fit_record,
                       scoring_support=[0, support], endpoint_prefix_pcm_sha256=endpoint_hashes,
                       wall_s=time.perf_counter()-pair_started)
         records.append(record)

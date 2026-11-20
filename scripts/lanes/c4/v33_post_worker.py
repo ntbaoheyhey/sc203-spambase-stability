@@ -43,8 +43,9 @@ def main(spec):
         assert sf.info(source).subtype == source_pin["subtype"]
         value, sr = sf.read(source, dtype="float32", always_2d=True)
         assert sr == 44100 and value.shape == (source_pin["frames"], 2) and np.isfinite(value).all()
+        input_pcm_hash = hashlib.sha256(value.astype("<f4").tobytes()).hexdigest()
         if source_pin.get("pcm_float32_sha256"):
-            assert hashlib.sha256(value.astype("<f4").tobytes()).hexdigest() == source_pin["pcm_float32_sha256"]
+            assert input_pcm_hash == source_pin["pcm_float32_sha256"]
         # Fixed model context uses the full clip; scoring alone uses the prefix.
         tensor = torch.from_numpy(value.T.copy())[None]
         with torch.inference_mode():
@@ -57,7 +58,8 @@ def main(spec):
         sf.write(target, value, 44100, subtype="FLOAT")
         reloaded, sr = sf.read(target, dtype="float32", always_2d=True)
         assert sr == 44100 and np.array_equal(reloaded, value)
-        rows.append(dict(pair_id=row["pair_id"], source_id=row["source_id"], input=source_pin,
+        rows.append(dict(pair_id=row["pair_id"], source_id=row["source_id"],
+                         input=dict(source_pin, pcm_float32_sha256=input_pcm_hash),
                          inference_frames=source_pin["frames"], scoring_support=[0, support],
                          output=dict(path=target.as_posix(), sha256=sha(target), frames=support, sample_rate=44100,
                                      pcm_float32_sha256=hashlib.sha256(reloaded.astype("<f4").tobytes()).hexdigest(),
