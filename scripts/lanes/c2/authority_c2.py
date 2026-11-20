@@ -6,7 +6,7 @@ import subprocess
 from account_pool_c2 import c2_guard
 from dispatch_io_c2 import read_json
 
-INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power'}
+INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power', 'iad-mechanics'}
 
 
 def admission(root, folder, manifest):
@@ -20,6 +20,12 @@ def admission(root, folder, manifest):
     assert metadata['enable_gpu'] is False, 'Initial infrastructure packages are CPU only'
     assert not metadata.get('competition_sources'), 'No official competition test input'
     assert all('test' not in ref.lower() for ref in metadata['kernel_sources']), 'No test kernels in infrastructure'
+    if manifest['purpose'] == 'iad-mechanics':
+        assert manifest.get('synthetic_only') is True, 'Mechanics must not read scientific waveforms'
+        assert manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md'
+        assert metadata['kernel_sources'] == ['aajayagh/sc203-v25-k0-stage-aajayagh-r1']
+        assert not metadata['dataset_sources'], 'Only pinned model assets for mechanics'
+        assert any(p['ref'] == manifest['authority_path'] for p in manifest['inputs'])
     if manifest['purpose'] == 'design-power':
         assert not metadata['dataset_sources'] and not metadata['kernel_sources'], 'Synthetic power has no data mounts'
         assert metadata.get('enable_internet') is False, 'Synthetic power is offline'

@@ -179,7 +179,14 @@ def main():
         if gpu:
             request.machine_shape = 'NvidiaTeslaT4'
         request.docker_image = IMAGE; request.docker_image_pinning_type = 'original'
-        if (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
+        if manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md':
+            runtime_limit = min(manifest['timeout_s'], 39600,
+                                int(fresh['available_hours']*3600) if gpu else 39600)
+            assert runtime_limit > 0
+            manifest['requested_session_timeout_s'] = runtime_limit
+            manifest['session_limit_basis'] = 'v33 declared run budget / actual quota / 11-hour resume margin'
+            manifest['project_quota_cap'] = 'P1 100 allocated GPU-hours, including failures'
+        elif (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
             # Existing timeout_s remains historical forecast metadata. New
             # sessions use only the platform ceiling and actual available quota.
             runtime_limit=min(43200,int(fresh['available_hours']*3600)) if gpu else 43200
