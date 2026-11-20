@@ -1,16 +1,16 @@
 # C2-v32b
-UTC: 2026-11-20T02:34:44.072949+00:00
+UTC: 2026-11-20T02:46:03.391524+00:00
 BRANCH: lane/c2-method-b
-PUSHED_HEAD: df3c3b6fe478dcd1660b5dcb7bda609365f01f36
-PHASE: B1 minimum synthesis complete; B2 metadata refresh + prospective power
-STOP: none; DISK: 54233759744 bytes; small files only
-BLINDNESS: no partial test60 or VERDICT body; historical exposure C2-DEV001 disclosed
-VERDICT_ARRIVAL: none in current inbox read; C1 withholding until pushed prereg
-COHORTS/PREREG: not locked; prospective mic/real/clip; power pending
-KAGGLE: both CPU bootstraps COMPLETE/verified; offline synthetic-power package PREPARED
-DISPATCHER: caffeinate launcher 19248; .qa/c2/dispatch_c2_20261120T023911Z.log
-AUTOMATION_ID: sc203-c2-t-th-c; same v32b 15-minute heartbeat
-C4: owns comparators/harness; send cohort hash/path/pushed SHA immediately on lock
-A2: D1-D4/R01 reviewed; A2R02 sole correction round issued; proceed independently
-NEXT: commit/push receipts and power package; restart one dispatcher; lock cohort
-NEXT_B: send cohort paths/hashes/pushed SHA to C4; commit blind prereg before VERDICT
+PUSHED_HEAD: 935ba5d808086ddfcf4d35f317bc229825f24f9e
+PHASE: B2 metadata cohorts locked; committing receipts, then blind B3
+STOP: none; DISK: 54228008960 bytes; small files only
+BLINDNESS: no partial test60 or VERDICT body; C2-DEV001 disclosed
+VERDICT_ARRIVAL: none in inbox; C1 withholding until pushed prereg
+COHORTS: dev144/confirm240 locked 02:42:08Z; waveform hashes pending Kaggle
+PREREG: not yet created; V/T/N mapping remains blind
+KAGGLE: both CPU bootstraps and synthetic-power COMPLETE/collected
+DISPATCHER: Python19248; caffeinate19249; exactly one watcher verified
+AUTOMATION: sc203-c2-t-th-c; v32b heartbeat every15m
+C4: contract ACK; cohort INFO immediately after push; no method outcomes sent
+A2: A2R02_CORRECTIONS.md present; review pending; no further correction round
+NEXT: push cohort/power receipts; send C4 hashes; finish and push blind prereg
