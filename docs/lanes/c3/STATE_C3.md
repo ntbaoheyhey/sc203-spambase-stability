@@ -1,18 +1,18 @@
 PHASE: v33 P0
-UTC: 2026-11-20T11:17:27.678840+00:00
-TASK: C3-v33 resumed after original prompt reread; A3 unavailable
-STOP: current guards clear; disk_bytes_free=289660993536
-GIT: 02f75ef96b confirmed pushed; historical dirty evidence preserved
-V32: collect-only; never submit historical PREPARED packages
-DISPATCHER: sole collect-only PID29001/caffeinate29002 retained
-AUTOMATION: ACTIVE15min current chat01a1f7e0-23ed-70f3-bcb9-51133bda1910; user requested
+UTC: 2026-11-20T11:24:48.571018+00:00
+TASK: C3-v33 active; attachment reread; A3 unavailable
+STOP: clear; disk_bytes_free=289601163264
+GIT: 79c68206980ae4fed95a22c8c5f707eda13dbed4 pushed; historical dirty evidence preserved
+V32: collect-only; never submit old PREPARED packages
+DISPATCHER: collect-only PID39498/caffeinate39499 restarted after network exit
+AUTOMATION: ACTIVE15min in current chat01a1f7e0-23ed-70f3-bcb9-51133bda1910
 D.1: split ACKed; gate/confirm/reserve unopened
-D.2: stage64 verified64/64; full DEV_FIT C/X verified1050/1050 over150 sources
-D.2: stage64 four viewers read result hash/inventory; numerical consumer checks still required
-D.2: latent-fit4 verified28/28; train-p000 RUNNING; cement bootstrap verified/READY
-D.3: reference full-prefix8/8 exact fast score dictionaries; reference28 packages committed
-D.3: reference28-fast verified84/84 rows; cache owner phone verification blocks sharing; public exact-hash cache packaging
-D.4: real paired E0 pending; no reserve/gate allocation
-D.5-D.8: no human labels; EXT assets unresolved; MUSHRA draft
-NEXT: release full C/X; admit cement shard and fast scorer; resolve metric-cache
+D.2: C/X stage64 and DEV_FIT150/1050 released to four viewers
+D.2: train-p000 verified147/200; complete first64 prefix; four viewer result readbacks
+D.2: fit-p001 verified191/196; no item failures; resumes needed53+5
+D.3: reference28-fast verified84/84; C4 BLEND/M1 requests intake336 rows
+D.3: metric-assets CPU running; full and isolated vocal packages prepared
+D.4: source-paired E0 pending full PQ; reserve unused
+D.5-D.8: human labels absent; EXT assets and MUSHRA QA pending
+NEXT: push prefix/release; resume shards; score BLEND/full/vocal
 END_REASON=ACTIVE_WORK
