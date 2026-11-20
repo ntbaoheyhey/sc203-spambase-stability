@@ -43,3 +43,15 @@ C4-017 REJECT và C1-039 được chấp nhận. Đề xuất riêng DFT0 lr 1e-
 
 ## C2-D014 — 2026-11-20T08:38:14.519709+00:00 — hạ tầng và loss smoke
 Pacing1.1giây đã đọc đủ106 kernel sở hữu, không retry429, mechanics r1 private submit thành công. R1 sau đó lỗi DNS PyPI trước import/test, không có kết quả tensor hoặc chất lượng. R2 giữ nguyên ref mới và dùng archive wheel đã pin offline; không xóa r1. Fixed probe một crop mỗi nguồn được khóa trước training, lưu trong checkpoint để resume không đổi baseline. Loader nhận schema C3 thực, kiểm cả FLAC và decoded float32 hash, no-X không mở X. Budget reserve toàn timeout dualT4 và giữ30 GPU-giờ C4 trước mọi run GPU.
+
+## 2026-11-20T09:39:14.155513+00:00 — Giữ nguyên overlap và kết thúc consumer NCT
+
+Nguồn NCT đã nối vào trainer/probe/render, giữ chunk_index và chỉ đọc z_hat. Kaggle CPU consumer12/12 pass, tám nguồn file/tensor/PCM/native-crop đã kiểm. Đây là validation của consumer, không model/metric call trên dữ liệu thật. Không thay frozen smoke c2e18eb14b đang chạy. C3 DEV_FIT4 được đọc lại privatev1 từ hng. Full E2 vẫn phải khóa paired recipe sau throughput trước mọi outcome DEV_FIT; render admission từ chối dùng smoke làm full experiment. C1 đã merge gói trước6c632823c0. Các claim được phục vụ: C1a/C1b/H-A/H-B/A0/R0.
+
+## 2026-11-20T09:50:45.647237+00:00 — Smoke thật và đề xuất full E2 trong ngân sách còn lại
+
+Smoke r2 được xác minh lại sau source-membership guard: đủ200 bước/tám nguồn, hai T4, loss và gradient hữu hạn; fixed TRAIN probe giảm. Không suy held-out quality từ probe. E2b vẫn charged8/10 kể cả failure. C2-052 đề xuất fresh400steps/stage64 trong server3600s/trainer3420s, final2GPU-h, nguyên science pin c2e18eb14b; chưa full submit và không warm-start. Chờ ACK feasibility C4, trong lúc đó hoàn tất controls, render integration và chuẩn bị E3.
+
+## 2026-11-20T11:15:22.440839+00:00 — Sửa heartbeat theo yêu cầu người dùng
+
+Đọc lại prompt mới: nguyên bytes trùng REQUEST_C2_v33.md, SHA1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b. Automation sc203-c2-t-th-c trước đây PAUSED và trỏ chat cũ; đã cập nhật bằng app tool thành ACTIVE, mỗi15phút, target current chat01a1f7df-2165-71f3-baa4-eaafffa2abb4, giữ nguyên resume prompt. Đọc lại cấu hình xác nhận đúng; chưa quan sát lượt tick mới. Antigravity không khả dụng; C2 tự làm A2.

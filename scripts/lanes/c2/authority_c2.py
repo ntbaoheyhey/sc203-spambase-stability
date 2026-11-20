@@ -10,6 +10,7 @@ INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power', 
 SCIENCE = {'iad-train'}
 CONSUMER = {'iad-consumer'}
 RENDER = {'iad-render'}
+FULL_E2 = {'iad-e2-full'}
 
 
 def validate_iad_runtime(manifest, metadata):
@@ -31,7 +32,7 @@ def admission(root, folder, manifest):
     c2_guard(manifest['account'], manifest['kernel_ref'])
     assert manifest.get('lane') == 'C2', 'Explicit C2 ownership required'
     purpose = manifest.get('purpose')
-    assert purpose in INFRASTRUCTURE | SCIENCE | CONSUMER | RENDER, 'Unknown C2 run purpose'
+    assert purpose in INFRASTRUCTURE | SCIENCE | CONSUMER | RENDER | FULL_E2, 'Unknown C2 run purpose'
     metadata = read_json(folder/'kernel-metadata.json')
     assert metadata['id'] == manifest['kernel_ref'] and metadata['is_private'] is True
     assert metadata['title'] == metadata['id'].split('/')[1], 'New-kernel title must equal exact slug; Kaggle derives initial ref from title'
@@ -79,6 +80,40 @@ def admission(root, folder, manifest):
             assert manifest['latent_ref'].startswith(tuple(account+'/' for account in c3_accounts))
             expected.add(manifest['latent_ref'])
         assert set(metadata['kernel_sources'])==expected
+        assert manifest['budget_policy_path']=='outputs/lanes/c2/v33_budget.json'
+        from budget_c2 import admission as budget_admission
+        budget_admission(root,root/folder,manifest,read_json(root/manifest['budget_policy_path']))
+    elif purpose in FULL_E2:
+        assert manifest.get('authority_path')=='docs/lanes/c2/REQUEST_C2_v33.md'
+        assert c2_guard()['version']>=3 and metadata['enable_gpu'] is True
+        assert manifest['data_scope']=='POOL_TRAIN' and manifest['budget_bucket']=='E2b'
+        assert manifest['design_round']==1 and manifest['recipe']['no_x'] is False
+        validate_iad_runtime(manifest,metadata)
+        from frozen_training import derive_e2
+        base=root/manifest['frozen_base_script_path']
+        assert hashlib.sha256(base.read_bytes()).hexdigest()==manifest['frozen_base_script_sha256']
+        shared=read_json(root/manifest['shared_recipe_path'])
+        expected,spec=derive_e2(base.read_text(),shared)
+        assert (folder/'run.py').read_text()==expected
+        assert spec['recipe']==manifest['recipe'] and spec['c3_data']==manifest['c3_data']
+        assert manifest['timeout_s']==shared['server_timeout_s']
+        assert manifest['code_commit']==shared['code_commit']
+        smoke=read_json(root/manifest['smoke_proof_path'])
+        assert smoke['train_200_step_smoke_complete'] and smoke['code_commit']==manifest['code_commit']
+        proof=read_json(root/manifest['mechanics_proof_path'])
+        assert proof['status']=='VERIFIED_IAD_MECHANICS' and proof['full_vae']['pass_']
+        for path,value in manifest['science_source_hashes'].items():
+            assert proof['source_hashes'][path]==value
+            assert hashlib.sha256(subprocess.check_output(['git','show',manifest['code_commit']+':'+path],cwd=root)).hexdigest()==value
+        data=manifest['c3_data'];c3=read_json(root/data['result_path'])
+        assert hashlib.sha256((root/data['result_path']).read_bytes()).hexdigest()==data['result_sha256']
+        assert c3['status']=='COMPLETE' and not c3['failures']
+        assert c3['n_complete']==c3['n_requested']==len(c3['rows'])
+        assert len({row['source_id'] for row in c3['rows']})==manifest['recipe']['require_sources']
+        assert c3['split_lock_sha256']==data['split_lock_sha256']
+        assert all(row['split']=='POOL_TRAIN' and row['inner_split']=='train' for row in c3['rows'])
+        assert data['kernel_ref'].startswith(tuple(account+'/' for account in c2_guard()['leases']['C3']))
+        assert set(metadata['kernel_sources'])=={'aajayagh/sc203-v25-k0-stage-aajayagh-r1',data['kernel_ref']}
         assert manifest['budget_policy_path']=='outputs/lanes/c2/v33_budget.json'
         from budget_c2 import admission as budget_admission
         budget_admission(root,root/folder,manifest,read_json(root/manifest['budget_policy_path']))
