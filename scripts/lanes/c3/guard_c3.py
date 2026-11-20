@@ -15,7 +15,7 @@ JOB_ROOT = ROOT/"outputs/lanes/c3/jobs"
 def lease_record():
     record=json.loads((LANES/"ACCOUNT_LEASES.json").read_text())
     assert record["authority"]=="C1" and record["version"]>=1
-    accounts=[a for lane in ("C1","C2","C3") for a in record["leases"][lane]]
+    accounts=[a for lane in record["leases"] for a in record["leases"][lane]]
     assert len(accounts)==len(set(accounts)), "Overlapping leases"
     return record
 

@@ -16,3 +16,12 @@ The repository only configures remote.origin.fetch for main. A plain fetch of re
 
 ## 2026-11-20: resume and V3 selection
 Current STOP files absent;58.1GB free. C1-004 ACK received for shared canonical IAM locks; new resource locks must be requested from C1. Exact API reconciliation confirms H2-G active; V3 selection is terminal/collected. Corrected process receipt: Python70739, caffeinate70741. Commit and push selected IDs before selected per-source score inspection.
+
+## V32b four-lane extension
+Original v32 remains effective; v32b adds C4 harness/baseline audit before C2 confirm. Automation updated in place, same ID sc203-c3-t-th-c and15-minute schedule. Lease file currently v1 with unchanged C3 accounts; only C1 edits it. Guard overlap validation must include every listed lane, including C4 when added. Freeze checks will use commit and read-access logs; timestamps alone cannot prove absence of unlogged reads. No new large local files until C1 reports disk at least60GB.
+
+## Bootstrap remedy and primary verification package
+Cement bootstrap r1 failed because the pinned dataset stores offline-wheels.bin, not loose .whl files. API metadata confirmed the three dataset filenames; r2 reads the wheel archive without downloading weights locally. Error evidence preserved. Primary verifier adapts only source-table schemas; no C1 analysis code opened. Recomputes H2 tables, K1+/H1 scalars/runtime, H1 alias metadata, H5 all six targets, and post-hoc influence. Full five-gate WIN remains unverified until independent FAD from embeddings.
+
+## Hook path guard
+Initial v32b commit attempt rejected Kaggle-root literals and a remote traceback. Replaced source literals with cwd-relative construction; preserved original failed-job log in kernel.log.gz with SHA receipt and root-labelled readable text. No hook bypass and no lost evidence. Prepared, never-submitted packages updated before their first commit.

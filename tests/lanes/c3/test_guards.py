@@ -35,6 +35,12 @@ class Guards(unittest.TestCase):
             (p/"ACCOUNT_LEASES.json").write_text(json.dumps(bad))
             with patch.object(g,"LANES",p):
                 with self.assertRaises(AssertionError):g.lease_record()
+    def test_c4_overlap_is_rejected(self):
+        with tempfile.TemporaryDirectory(dir=".qa/c3") as d:
+            p=Path(d);bad=json.loads(json.dumps(LEASE));bad["leases"]["C4"]=["vanthinhh"]
+            (p/"ACCOUNT_LEASES.json").write_text(json.dumps(bad))
+            with patch.object(g,"LANES",p):
+                with self.assertRaises(AssertionError):g.lease_record()
     def test_existing_ref_reconciles_without_save(self):
         with patch("dispatch_io.read_status",return_value="COMPLETE"):
             state,proof=exact_ref_before_submit("vanthinhh","vanthinhh/sc203-c3-x")

@@ -6,3 +6,4 @@
 5. Review ledger mappings semantically; finish cohort/n/commit checks and all negative-result traces.
 6. V3 independently pin PQ/ViSQOL setup and rescore selected waveforms on Kaggle.
 7. V5 influence/dependence/power; V6 author-side red-team audit; V7 clean-clone Kaggle reproduction.
+8. V8: on C4 INFO, independently verify fixed-file metrics before C2 confirm; audit FREEZE timeline and baseline configuration/one-shot confirm.
