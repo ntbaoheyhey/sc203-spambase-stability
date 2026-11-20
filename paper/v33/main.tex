@@ -1,0 +1,688 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[submission]{ismir}
+\usepackage{amsmath,amssymb,cite,url,graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[bookmarks=false,hidelinks,
+  pdftitle={Input-Aware Decoding for Frozen Latent Music Restoration},
+  pdfsubject={SC203 v33 internal research scaffold, not a submission},
+  pdfauthor={Anonymous Authors}]{hyperref}
+\title{Input-Aware Decoding for Frozen Latent Music Restoration}
+\oneauthor{Anonymous Authors}{Internal research draft --- 20 November 2026}
+\def\authorname{Anonymous Authors}
+\newcommand{\pending}{\textemdash}
+\newcommand{\splitname}[1]{\textsc{#1}}
+\newcommand{\draftnote}[1]{\par\noindent\textbf{Draft status.} #1\par}
+\newcommand{\slot}[2]{%
+  \fbox{\begin{minipage}[c][#1][c]{0.91\columnwidth}
+  \centering #2
+  \end{minipage}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\sloppy
+\begin{document}
+\maketitle
+\noindent\textbf{Internal scaffold --- no D1 results.}\par
+\begin{abstract}
+Generative music restoration can improve apparent quality while changing
+details of the original recording. A latent codec introduces an additional
+information bottleneck, but the degraded input may retain details that need
+not pass through it. We study input-aware decoding (IAD) for a frozen
+SonicMaster restorer and Oobleck autoencoder. Small residual adapters expose
+decoder features to a multiscale representation of the input, with a scalar
+controlling their contribution. The study separates oracle clean latents
+from predicted latents and compares IAD with decoder fine-tuning without
+input access, waveform blending, and restoration baselines. Its central
+question is whether input access improves fidelity at matched predicted
+quality across heterogeneous degradations, without copying the corruption.
+The evaluation design combines source-disjoint development and confirmation
+sets, degradation-specific safeguards, cost reporting, and a planned
+human listening study. Input-conditioned vocoders and decoder adaptation
+already exist; the proposed contribution is a controlled test of their
+value in this frozen, multi-degradation setting. This internal scaffold
+contains the method and evaluation plan, with experimental result cells
+deliberately empty. No IAD quality improvement is established here.
+\end{abstract}
+
+\section{Introduction}
+Music restoration should remove unwanted degradation while retaining the
+musical identity and detail of the recording. A generative system can
+produce a plausible result without preserving all of those details.
+SonicMaster~\cite{sonicmaster} provides a useful setting for studying this
+distinction: its prompt-conditioned latent model addresses 19 degradation
+types in five groups, followed by waveform reconstruction through an
+audio autoencoder. The waveform decoder sees the restored latent, but
+need not directly recover every detail still available in the input.
+
+Let $C$ be the clean recording, $X$ its degraded observation, and $S$ the
+frozen system output. We ask whether an additional path from $X$ into
+the decoder can improve the fidelity--quality tradeoff. The path could
+also reintroduce noise, reverberation, clipping, or an unwanted spectral
+shape. Fidelity alone is therefore insufficient: copying $X$ can score
+well on some reference-based measures while failing the restoration task.
+The perception--distortion perspective~\cite{blau} motivates evaluating
+an operating curve instead of one favorable metric.
+
+The planned contributions are (i) a controlled decoder intervention with
+explicit frozen components, (ii) a comparison against no-input adaptation
+and input/output blending at matched quality, and (iii) a source-based
+evaluation spanning degradation groups, ablations, confirmation, and
+human ratings. Each is a research objective until its corresponding
+results are available. The main hypotheses are that input access helps
+more for approximately reversible corruptions, exceeds trivial blending,
+and benefits from selective rather than indiscriminate conditioning.
+
+\section{Related Work and Scope}
+Latent music restoration is not restricted to one formulation.
+LOUDAR~\cite{loudar} combines a diffusion prior with latent operator
+optimization. Speech systems such as DiTSE and VoiceBridge
+~\cite{ditse,voicebridge} also study fidelity and latent representations.
+Their results motivate careful evaluation, but do not establish that
+an adapter transfers to polyphonic music or to this codec.
+
+The closest architectural precedent is FlashSR~\cite{flashsr}: its
+super-resolution vocoder injects features of the low-resolution
+waveform into multiple vocoder layers and evaluates music.
+DisCoder~\cite{discoder} adapts a music codec decoder and supplies
+encoder features. AudioGAR~\cite{audiogar} adapts a decoder to latents
+closer to those produced by a frozen generator, including a music model.
+BaME~\cite{bame} uses degraded phase in a speech vocoder and explicitly
+handles unreliable phase. StableSR~\cite{stablesr} is a cross-domain
+precedent for controllable decoder feature conditioning.
+
+Consequently, neither input-aware music vocoding nor decoder adaptation
+is claimed as new. The distinction to test is whether a small adapter
+inside a frozen music restoration decoder improves a controlled
+frontier over heterogeneous corruptions. A successful oracle result
+alone would not establish that distinction under predicted latents.
+
+\clearpage
+\section{Input-Aware Decoding}
+\subsection{Frozen System and Information Paths}
+Write $E$ and $D$ for the original codec encoder and decoder, and $R$
+for the latent restorer. The clean-codec reconstruction is
+$C_v=D(E(C))$; the practical latent is $\hat z=R(X,p)$ for prompt $p$.
+The method output is
+\begin{equation}
+Y_w=D_\theta(\hat z;E_{\mathrm{feat}}(X),w),\qquad w\in[0,1].
+\end{equation}
+The parameters of $R$, $E$, and the original $D$ remain frozen in IAD.
+Only $\theta$, the residual adapters, is trained. Gradients traverse
+the frozen decoder to reach these adapters. The input features come
+from the frozen encoder and do not update it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,
+              minimum height=0.7cm,font=\small},
+  arrow/.style={-{Latex[length=2mm]},thick}]
+\node[box,text width=1.0cm] (x) at (0,0) {$X,p$};
+\node[box,text width=2.1cm] (r) at (2.4,0) {Frozen restorer\\$R$};
+\node[box,text width=2.0cm] (d) at (5.1,0) {Frozen decoder\\$D$ + adapters};
+\node[box,text width=2.1cm] (e) at (2.4,-1.5) {Frozen encoder\\features of $X$};
+\draw[arrow] (x) -- (r);
+\draw[arrow] (r) -- node[above,font=\small] {$\hat z$} (d);
+\draw[arrow] (x.south) |- (e.west);
+\draw[arrow] (e.east) -| node[pos=.2,below,font=\small] {$wA_\theta$} (d.south);
+\draw[arrow] (d.east) -- ++(.5,0) node[right,font=\small] {$Y_w$};
+\end{tikzpicture}
+\caption{F1. Information paths in the proposed IAD system.
+Only the adapters are trainable. The oracle experiment substitutes
+$E(C)$ for $\hat z$; it is labeled separately from practical restoration.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Residual Adapter}
+At decoder level $\ell$, the draft intervention is
+\begin{equation}
+h'_\ell=h_\ell+wA_{\theta,\ell}(e_\ell(X),h_\ell).
+\end{equation}
+Each adapter projects the input and decoder features to width 32,
+concatenates them, applies a three-tap convolution and SiLU, then
+projects back to the decoder width. The final projection is initialized
+to zero. Five adapters follow the five upsampling blocks, at waveform
+strides 256, 32, 8, 2, and 1. The anticipated adapter count is 229,856
+parameters; the delivered checkpoint must report the runtime count.
+The frozen Oobleck latent has 64 channels and a hop of 2,048 samples.
+
+The $w=0$ implementation bypasses the input path and invokes the original
+decoder. Identity must be checked on the same latent and numerical
+path. The released baseline $S$ includes the author's PCM16 export
+and reload; a FLOAT-rendered $Y_0$ is not automatically byte-identical
+to that file. Raw-decoder identity and export effects are reported
+separately. No interpolation of input features may conceal a temporal
+support mismatch.
+
+\subsection{Oracle and Practical Training}
+E2 uses the clean latent $E(C)$ to test the potential of decoder-side
+information. E3 uses the frozen restorer's predicted $\hat z$. Training
+examples for both come only from \splitname{Pool\_Train}; development
+choices use \splitname{Dev\_Fit}. Oracle and practical results are
+never pooled, since their latent distributions and boundary contexts
+differ.
+
+The initial crop is 96 latent frames (196,608 waveform samples), with
+a 16-frame halo at either side and a loss on the central 131,072
+samples. Crop origins align to the latent hop. The draft loss is
+waveform L1 plus averaged multiresolution STFT spectral-convergence
+and log-magnitude L1 terms, using FFT sizes 512, 1,024, and 2,048.
+No reference-fitted gain or shift is used. Loss and crop definitions
+are shared with the no-input comparison.
+
+The initial optimizer is AdamW at $10^{-4}$, zero weight decay,
+batch size one with four-step accumulation, and seed 20333.
+Both methods must use the same step budget, data order, crop, loss,
+and precision. The 200-step, eight-source smoke test is a mechanics
+check, not a final training budget or quality result. The full
+recipe is frozen before its scientific run.
+
+\subsection{No-Input Baseline and Later Extensions}
+DFT0 uses the same code path with input access disabled, training the
+full decoder while retaining the frozen encoder and restorer. It is
+a capacity-different baseline, not a parameter-matched ablation;
+trainable weights and GPU-hours must be shown. This comparison tests
+whether gains can be explained by decoder adaptation alone.
+
+Prompt-conditioned reliability gates and features of a separated
+vocal are later extensions. They are not present in the first IAD
+design. A separator output is an estimated feature, never a clean
+stem label. Their contribution must be isolated by removing each
+component under matched training conditions.
+
+\subsection{Closest-Work Comparison}
+\begin{table}[ht]
+\centering
+\renewcommand{\thetable}{R}
+\begin{tabularx}{\columnwidth}{@{}l Y@{}}
+\toprule
+Precedent & Shared idea; distinction to test\\
+\midrule
+FlashSR & Multilevel waveform features in a music SR vocoder;
+IAD tests heterogeneous degradation and frozen Oobleck.\\
+DisCoder & Music decoder adaptation and encoder skips;
+IAD supplies degraded $X$ beside predicted latents.\\
+AudioGAR & Decoder adaptation with a frozen generator;
+IAD must beat adaptation without access to $X$.\\
+BaME & Degraded-phase conditioning with reliability control;
+IAD studies music features and task-specific safeguards.\\
+StableSR & Controllable decoder feature conditioning in images;
+audio transfer alone is not the novelty claim.\\
+\bottomrule
+\end{tabularx}
+\caption{Architectural precedents from Section 2.
+The distinctions are hypotheses, not measured advantages.}
+\label{tab:related}
+\end{table}
+
+\clearpage
+\section{Data, Pipeline, and Measurement}
+\subsection{Source-Disjoint Evaluation}
+The split is defined by music source, not by degraded variant,
+window, or stem. All variants of a source remain together.
+The accepted manifest excludes 4,758 protected historical sources,
+including earlier development and confirmation cohorts.
+Table~\ref{tab:protocol} records the current protocol, not results.
+The training manifests of 5,000 and 20,000 items share an exact
+5,000-item prefix within the eligible source pool.
+
+\setcounter{table}{-1}
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\columnwidth}{@{}l r Y@{}}
+\toprule
+Partition & Sources & Permitted use\\
+\midrule
+Pool\_Train & 18,261 & Adapter training\\
+Dev\_Fit & 150 & Exploration and E0\\
+Dev\_Gate & 300 & Gated evaluation only\\
+Confirm & 600 & One locked evaluation\\
+Power reserve & 600 & Closed; no allocation yet\\
+EXT & \pending & External evaluation only\\
+Official & \pending & Signed authorization required\\
+\bottomrule
+\end{tabularx}
+\caption{T0. Current source allocation. Counts do not imply
+that evaluation has run or that each event has adequate power.
+Fresh event panels and E0-based power remain unresolved.}
+\label{tab:protocol}
+\end{table}
+
+The 19 types are represented within five degradation groups using
+hierarchical balancing and seven variants per source. Nominal
+coverage does not guarantee useful precision within each type:
+the current equalization strata have only three anchor sources per
+type in development and six per type in the gate pool.
+The E0 analysis must assess the actual source counts and variance
+before a gate or type-level conclusion.
+
+All these sources originate from the SonicMaster training catalog.
+Source-disjoint adapter splits therefore do not imply that the
+frozen restorer has never seen their music. External evaluation is
+restricted to licensed, evaluation-only material. Even there,
+absence from all upstream training corpora cannot be asserted
+without provenance.
+
+\subsection{Canonical Rendering}
+The common pipeline is the author PR5 configuration: FP32,
+autocast disabled, and both matmul and cuDNN TF32 flags enabled.
+The runtime records hardware and library versions explicitly.
+The baseline $S$ is the author's PCM16 waveform reloaded for
+evaluation. Blending, projection, and probes consume that same
+endpoint and export FLOAT. An internal FLOAT decoder output is
+labeled separately.
+
+At 44.1 kHz, the retained stereo waveform has 1,323,000 frames.
+The default scoring interval is $[0,1{,}320{,}960)$, shared by all
+arms and references. Full processing precedes the scoring crop.
+Full-song tests additionally report continuous-track and boundary
+behavior; repetition of short clips is not evidence of long-form
+restoration.
+
+\subsection{Historical Pipeline Analysis}
+A previous source-paired analysis attributed 97.87\% of a specified
+Mel-SSIM drop to the codec term (95\% CI [97.20, 98.46], 100 training
+sources). This is an operational decomposition, not a mathematical
+ceiling or a proportion of perceived damage. Earlier chunking
+audits also showed that scheduling and scoring support can change
+tail metrics. An extra strict-stop rule was structurally identical
+to PR5 at one tested duration.
+
+The prior localization report found no dominant stage; a confidence
+interval crossing zero does not establish equivalence of codec
+and transformer effects. These internal historical summaries
+motivate transparent measurement, but their held-out waveforms
+and outcomes are not reused to tune IAD. The historical analysis
+table is reserved for an auditable summary, separate from D1 results.
+
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\columnwidth}{@{}Y c c@{}}
+\toprule
+Historical analysis & Source $n$ & Effect [95\% CI]\\
+\midrule
+Codec decomposition & \pending & \pending\\
+Codec comparison & \pending & \pending\\
+Chunk/support controls & \pending & \pending\\
+Vocal localization & \pending & \pending\\
+\bottomrule
+\end{tabularx}
+\caption{T1. Reserved historical audit summary. Entries will be
+transcribed from the evidence ledger with cohort and estimator
+identifiers; no historical outcome becomes a D1 treatment effect.}
+\label{tab:audit}
+\end{table}
+
+\subsection{Metrics and Evaluator Status}
+Fidelity endpoints include Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD,
+and explicitly qualified vocal proxies. Quality endpoints include
+Audiobox PQ, FAD-CLAP, and KL. The original task-specific metrics
+for all 19 degradations are required to detect corruption copied
+from $X$. Raw alignment is primary; any aligned analysis is a
+separately specified sensitivity check.
+
+The transferred evaluator is partial: scalar fixtures,
+saved-vector FAD, and MMSNR/SI-SNR controls are available.
+Independent PQ/ViSQOL, embedding bootstrap, vocal validation,
+and complete degradation coverage are not yet certified.
+Technical fixture tests are not scientific restoration results.
+
+\clearpage
+\section{Frontier Evaluation and Decision Rule}
+\subsection{Baselines and Operating Points}
+The baseline set contains the degraded input $X$, codec reconstruction
+$C_v$, frozen restoration $S$, the SM5 implementation comparator,
+DSP projection M1, a post-filter, DFT0, and an applicable strong
+restoration baseline. Their implementation, development budget,
+and failure cases must be specified before gate evaluation.
+The scope of a bandwidth-extension model, for example, does not
+automatically extend to every distortion.
+
+For waveform blending,
+\begin{equation}
+B_\alpha=(1-\alpha)S+\alpha X,\quad
+\alpha\in\{0,0.1,\ldots,1\}.
+\end{equation}
+IAD initially uses $w\in\{0,0.25,0.5,0.75,1\}$.
+Neither sweep is assumed monotonic in quality or fidelity.
+One IAD operating point is selected on development data and
+frozen before a gate. The entire measured curve is retained.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & $n$ & $\Delta$Mel & $\Delta$MMSNR & $\Delta$PQ\\
+\midrule
+$X$ & \pending & \pending & \pending & \pending\\
+$C_v$ & \pending & \pending & \pending & \pending\\
+$S$ & \pending & \pending & \pending & \pending\\
+SM5 & \pending & \pending & \pending & \pending\\
+Blend & \pending & \pending & \pending & \pending\\
+M1 & \pending & \pending & \pending & \pending\\
+Post-filter & \pending & \pending & \pending & \pending\\
+DFT0 & \pending & \pending & \pending & \pending\\
+Strong baseline & \pending & \pending & \pending & \pending\\
+Oracle no-X & \pending & \pending & \pending & \pending\\
+Oracle IAD & \pending & \pending & \pending & \pending\\
+Practical IAD & \pending & \pending & \pending & \pending\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Frozen contrast & ViSQOL & KL & FAD & Matched PQ\\
+\midrule
+IAD vs.\ $S$ & \pending & \pending & \pending & \pending\\
+IAD vs.\ blend & \pending & \pending & \pending & \pending\\
+IAD vs.\ DFT0 & \pending & \pending & \pending & \pending\\
+\bottomrule
+\end{tabular}
+\caption{T2. Empty primary and quality results. Deltas are relative
+to $S$ unless the contrast says otherwise; every eventual estimate
+needs a source count and paired interval. Oracle rows are diagnostic,
+not substitutes for practical IAD. A dash means not measured.}
+\label{tab:primary}
+\end{table}
+
+\subsection{Matched-Quality Comparison}
+For a frozen IAD point, the primary comparison uses the fidelity
+of blending at its predicted quality $q$. Interpolation follows
+adjacent points in \emph{alpha order}; it must not sort points by
+their observed fidelity. The relevant branch, quality range,
+and handling of multiple crossings are fixed from development.
+No extrapolation is permitted. A target outside the supported
+range does not establish matched-quality superiority.
+
+Each source bootstrap draw reconstructs the quality match and
+the fidelity contrast. Holding the fitted alpha fixed would omit
+its uncertainty. Interpolated values are approximations, not
+waveforms that have actually been generated and scored.
+A separately budgeted development diagnostic must estimate
+interpolation error before making a frontier claim.
+
+\begin{figure}[ht]
+\centering
+\slot{3.0cm}{\textbf{F2: reserved frontier plot}\\[6pt]
+PQ on the horizontal axis; fidelity on the vertical axis.\\[4pt]
+Measured IAD and blend points, source-bootstrap bands,
+and the frozen comparison point.\\[4pt]
+\emph{No curves or synthetic outcomes drawn.}}
+\caption{F2. Planned fidelity--quality comparison. Separate panels
+will show Mel-SSIM and Multi-Mel-SNR, with fixed support and
+clearly distinguished exploration and gate cohorts.}
+\label{fig:frontier}
+\end{figure}
+
+\subsection{Inference and Gate Status}
+The independent sampling unit is the source. Variants are first
+aggregated within source with fixed weights. Paired bootstrap
+draws retain the same source indices across arms and metrics;
+the draft uses 10,000 draws and seed 20261120. FAD is recomputed
+as a distributional functional from resampled source embeddings.
+There is no fictitious per-source FAD observation.
+
+The proposed G1 threshold is a mean gain of at least 0.03
+Mel-SSIM and 0.5 dB Multi-Mel-SNR, positive paired confidence
+evidence, PQ non-inferiority at $-0.05$, superiority to the
+matched-quality blend, and quality/type-specific safeguards.
+These values are \textbf{not locked}: E0 power, type margins,
+nonlinear inference, and event panels are still required.
+Four superiority claims use Holm adjustment.
+
+At most four gate events are permitted project-wide, with at most
+two method-design rounds for G1. An allocation of 0.0125 per event
+does not itself correct adaptive reuse of the same sources.
+Fresh source panels or another validated design must be fixed
+before the first event. The planned actions are GO to expanded
+evaluation, one eligible ITERATE on development data, or KILL
+to a separate analysis study. No gate outcome has been observed.
+
+\clearpage
+\section{Degradation Analysis and Ablations}
+\subsection{Where Input Information Helps}
+The central risk is that an adapter preserves useful detail and
+degradation together. We therefore report both fidelity and the
+task metric within each corruption type, then summarize the five
+groups using fixed weights. The hypothesis of greater gains on
+approximately reversible distortions must be tested as a
+specified interaction; it cannot be established by selecting
+the best-looking subgroup after evaluation.
+
+The first comparison separates oracle no-X and oracle IAD from
+practical DFT0 and practical IAD. A large oracle gain with little
+practical gain would be compatible with a latent-distribution or
+context problem. It would not justify declaring the method
+successful under restored latents. Conversely, a DFT0 gain of
+similar size would weaken attribution to input access.
+
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\columnwidth}{@{}Y c c c@{}}
+\toprule
+Comparison / panel & $n$ & Effect [CI] & Type NI\\
+\midrule
+Oracle IAD vs.\ no-X & \pending & \pending & \pending\\
+Practical IAD vs.\ DFT0 & \pending & \pending & \pending\\
+Full vs.\ no prompt gate & \pending & \pending & \pending\\
+Full vs.\ no vocal features & \pending & \pending & \pending\\
+$w=0$ / export control & \pending & \pending & \pending\\
+Input / prompt controls & \pending & \pending & \pending\\
+Equalization & \pending & \pending & \pending\\
+Dynamics & \pending & \pending & \pending\\
+Reverb & \pending & \pending & \pending\\
+Amplitude & \pending & \pending & \pending\\
+Stereo & \pending & \pending & \pending\\
+All 19 type coverage & \pending & \pending & \pending\\
+Vocal panel & \pending & \pending & \pending\\
+D3 stem-restoration probe & \pending & \pending & \pending\\
+\bottomrule
+\end{tabularx}
+\caption{T3. Empty ablation and degradation results. Group labels
+follow the SonicMaster taxonomy. Interactions, ablations, and
+descriptive type breakdowns have distinct inferential roles.
+NI denotes a prespecified non-inferiority assessment.}
+\label{tab:ablations}
+\end{table}
+
+\subsection{Conditioning Controls}
+The prompt and vocal extensions need comparisons against the
+same basic adapter without each added signal. Matched training
+budgets are essential: extra steps or additional clean supervision
+would confound the conditioning claim. Input or prompt mismatch
+controls, if included, are declared before their gate and used to
+test dependence on the intended information path.
+
+The $w=0$ control tests the decoder bypass on matching numerical
+representations. A separate exported-waveform control quantifies
+the PCM16/FLOAT distinction. These are implementation checks,
+not evidence of improved music restoration. Errors, non-finite
+outputs, support changes, and failed runs remain in the record
+with their cause and compute cost.
+
+\begin{figure}[ht]
+\centering
+\slot{3.1cm}{\textbf{F3: reserved diagnostic panels}\\[6pt]
+Group effects and uncertainty; all 19 type safeguards.\\[4pt]
+Vocal/mixture results with separator limitations.\\[4pt]
+Continuous-track and chunk-boundary behavior.\\[4pt]
+\emph{No selected examples or outcome traces yet.}}
+\caption{F3. Planned heterogeneity and long-form analysis.
+Sources and crops are fixed by metadata rules before inspecting
+outputs; a favorable example cannot replace cohort inference.}
+\label{fig:groups}
+\end{figure}
+
+\subsection{Bounded Stem-Restoration Probe}
+The separate D3 probe evaluates separation followed by restoration
+and remixing under a one-week scope and a fixed kill rule.
+Its mixture and identity controls distinguish restoration from
+separator artifacts and recombination effects. D3 is neither
+the main IAD method nor a reopening of the historical Method B
+branch. A negative or inconclusive probe is retained as such.
+
+Vocal endpoints use explicitly described proxies and separator
+floors. Neither a separator output nor an automatically assigned
+vocal label becomes human ground truth. No listening judgment is
+assigned by the software agent. Any interpretation of robotic
+voice artifacts requires the frozen-system human study and
+cannot rest solely on a surrogate metric.
+
+\subsection{Cost and Long-Form Scope}
+Table~\ref{tab:cost} will disclose parameters, allocated GPU-hours
+including failures, and measured real-time factor on named
+hardware. Oracle and practical arms share their declared budget
+with the corresponding no-X comparison. Checkpoint/resume
+behavior is verified before long sessions.
+
+For continuous tracks, the study must preserve source identity,
+native duration, and boundary context. Whole-track and boundary
+metrics answer different questions. Speedup requires matched
+hardware and accounting; fewer nominal calls do not alone
+establish faster inference. Any out-of-domain material remains
+evaluation-only.
+
+\clearpage
+\section{Confirmation, Listening, and Reporting}
+\subsection{Compute and Reproducibility Record}
+The implementation record binds source code, model weights,
+manifests, training recipes, and evaluator versions to each result.
+Waveform and checkpoint hashes remain with the remote artifacts.
+The planned P1 allocation is capped at 100 GPU-hours across the
+paired method and no-X arms, rendering, and the possible second
+round; unused capacity does not authorize an unrecorded search.
+Table~\ref{tab:cost} will report actual consumption, not the cap as
+if it had been spent.
+
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\columnwidth}{@{}Y c c c@{}}
+\toprule
+Arm / setting & Trainable & GPU-h & RTF [CI]\\
+\midrule
+Frozen $S$ / SM5 & \pending & \pending & \pending\\
+Oracle no-X / IAD & \pending & \pending & \pending\\
+Practical DFT0 & \pending & \pending & \pending\\
+Practical IAD & \pending & \pending & \pending\\
+Blend / M1 / post-filter & \pending & \pending & \pending\\
+Strong baseline & \pending & \pending & \pending\\
+D3 probe & \pending & \pending & \pending\\
+Continuous-track panel & \pending & \pending & \pending\\
+\bottomrule
+\end{tabularx}
+\caption{T4. Empty cost and long-form record. Final rows will
+separate paired arms, name hardware and track lengths, and retain
+failed-run cost. Trainable denotes the number of updated parameters.}
+\label{tab:cost}
+\end{table}
+
+\subsection{Confirmation and Transfer}
+After the development decisions, one locked configuration is
+evaluated once on \splitname{Confirm}. The G3 assessment checks
+the prespecified consistency of direction and uncertainty with
+development. This is distinct from asserting a positive effect
+because two confidence intervals overlap. The exact confirmation
+contrasts and acceptance rule must be written before release.
+
+\splitname{EXT} tests transfer beyond the development catalog;
+its licensing and upstream exposure limitations are documented.
+The official test is permitted only once after the signed F8
+authorization, with system and scorer hashes fixed. Neither
+confirmation nor official results are used to choose a new
+method, operating point, or threshold.
+
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\columnwidth}{@{}Y c c c@{}}
+\toprule
+Evaluation & Sources & Listeners & Effect [CI]\\
+\midrule
+Confirm & \pending & n/a & \pending\\
+EXT & \pending & n/a & \pending\\
+Official, authorized & \pending & n/a & \pending\\
+Listening: IAD vs.\ $S$ & \pending & \pending & \pending\\
+Listening: vs.\ blend & \pending & \pending & \pending\\
+Listening: vs.\ strong & \pending & \pending & \pending\\
+\bottomrule
+\end{tabularx}
+\caption{T5. Empty confirmation, transfer, and listening results.
+No entries imply that participants have been recruited or that
+protected evaluations have been opened.}
+\label{tab:confirm}
+\end{table}
+
+\subsection{Planned Human Study}
+The proposed P3 study follows the MUSHRA framework
+~\cite{mushra}, implemented with webMUSHRA~\cite{webmushra}.
+The initial plan is 24 valid external adult listeners and
+12 ten-second excerpts from distinct confirmation sources,
+chosen by a fixed metadata rule before outcomes. A public
+reference, hidden reference, and 3.5/7 kHz low-pass anchors
+accompany blinded systems. Randomization, calibration,
+training, consent, and technical screening are part of the
+package.
+
+The systems are $X$, $S$, frozen IAD, a frozen blend point, and
+the strongest eligible non-IAD baseline selected on development.
+A small separate pilot checks the interface, anchors, duration,
+and variance assumptions. It does not select model settings or
+examples. Recruitment and listening have not begun; the proposed
+sample size is a budget, not a demonstrated power guarantee.
+
+The primary contrasts are IAD against $S$, blend, and the strong
+baseline, with Holm adjustment. A model with listener and source
+effects and a two-way paired bootstrap are planned. Ratings are
+not independent replicates, and the product of listeners,
+sources, and systems is not the effective sample size.
+Screening is fixed before unblinding, with both eligible and
+screened analyses retained. Deviations from the assessor and
+environment requirements are described as MUSHRA-style testing.
+
+\subsection{Limitations and Interpretation}
+This study concerns one frozen restorer and one codec; even a
+positive result would not prove general benefit for all latent
+audio models. Synthetic degradations may not reproduce historical
+recordings, and the original checkpoint's exposure to training
+music limits generalization claims. Source disjointness also
+does not prove artist or album independence.
+
+Predicted quality is a proxy, and winning its matched frontier
+does not establish listener preference. Shared structure between
+training losses and metrics can favor some endpoints.
+Small type panels, finite-sample FAD, missing outputs, and
+separator errors require explicit uncertainty and coverage.
+All failures and non-improvements remain reportable.
+
+\section{Conclusion}
+The proposed experiment asks whether degraded-input features add
+useful information to a frozen music restoration decoder beyond
+decoder adaptation and waveform blending. The scaffold fixes
+the comparisons needed to answer that question and reserves
+the result slots. G0 requires differentiation from existing
+input-conditioned vocoders; G1 is still a draft pending E0 and
+valid event-level inference. No method-success, perceptual, or
+submission-readiness claim is made at this stage.
+
+\clearpage
+\bibliography{references}
+
+\section{Ethics Statement}
+The planned listening study is voluntary and uses adult external
+participants with consent, comfortable listening levels, and a
+right to stop. The team must finalize contact details, retention,
+compensation, and any institutional requirements before recruitment.
+No listening data have been collected. External recordings are
+evaluation-only and require a license check before use or sharing.
+Restoration can alter artistic detail; a plausible output should
+not be represented as an authenticated recovery of the original.
+
+\section{AI Usage Statement}
+AI coding assistants helped organize evidence, draft this scaffold,
+and prepare implementation and evaluation infrastructure.
+The team remains responsible for verifying sources, code, results,
+and the final manuscript. The assistants did not listen to audio,
+assign perceptual labels, recruit participants, or conduct the
+proposed protected evaluations.
+\end{document}

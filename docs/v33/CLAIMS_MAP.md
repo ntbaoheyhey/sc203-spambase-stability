@@ -17,7 +17,7 @@ Mọi hàng D1 dưới đây là giả thuyết hoặc công việc chuẩn bị
 | H-C1: prompt gate có ích | IAD đầy đủ trừ prompt; cùng training budget | T3 ablation prompt | C2; C3 chấm | Chưa có số |
 | H-C2: vocal features có ích | IAD đầy đủ trừ vocal; lỗi vocal và mixture | T3 ablation vocal | C2; C3 chấm | Chưa có số; separator không là ground truth |
 | A0: w=0 giữ baseline; không sao chép lỗi | Off-path identity, w sweep, wrong-prompt/input ablation trong thiết kế C2 | F1; T3 controls | C2; C3 kiểm | Chưa có số; scope ablation cần C2 FREEZE |
-| G0: khác biệt với nghiên cứu gần nhất | >=30 thẻ 2024–2026, >=5 full text + StableSR nền | Related Work; G0_NOVELTY | C1 tự làm A1 | Đã đọc nhóm gần nhất; đang mở rộng |
+| G0: khác biệt với nghiên cứu gần nhất | >=30 thẻ 2024–2026, >=5 full text + StableSR nền | Related Work; G0_NOVELTY | C1 tự làm A1 | 32 cards, DIFFERENTIATE; FlashSR/BaME/DisCoder/AudioGAR đã đưa vào khung paper |
 | G1: GO/ITERATE/KILL có hành động | C2/C4 FREEZE → C3 DEV_GATE → luật C1 | T2 gate; GATE_LOG | C1 + C3 | DRAFT, chưa mở gate |
 | D3: tách–phục hồi đáng chi phí | Probe một tuần, mixture/identity controls, kill gate | T3 D3; T4 | C4; C3 chấm | Probe riêng, không mở lại N |
 | L1: full-song giữ gain | Nhạc liên tục thật; boundary/whole, không coi clip lặp là full-song | T4 long-form; F3 | C3 dữ liệu/chấm; C2/C4 arm | Chưa có số; license EXT cần kiểm |

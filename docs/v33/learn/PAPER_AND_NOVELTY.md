@@ -7,3 +7,9 @@ StableSR dùng đặc trưng encoder nhiều mức để điều chỉnh decoder
 SonicMaster báo cả metric theo loại lỗi và chất lượng tổng thể; LOUDAR có baseline latent và waveform; DisCoder có MUSHRA và ablation latent target; DiTSE đặt vấn đề chất lượng codec trong latent enhancement. Áp dụng: bảng tách fidelity/quality, baseline no-X và blend, tiêu chí không chép lại lỗi, ablation và nghe bởi người thật. Không sao chép số bài khác vào cột kết quả của SC203. SonicMaster là bài ICML 2026 theo [PMLR](https://proceedings.mlr.press/v306/melechovsky26a.html), không ghi nhầm là bài ISMIR.
 
 [ISMIR 2026](https://ismir2026.ismir.net/authors/author-guidelines) dùng sáu trang nội dung và trang tham khảo bổ sung. Kho [template chính thức](https://github.com/ismir/paper_templates) hiện có đến 2026; dùng bản đó, chưa tự đổi thành template 2027. Học về thống kê, Pareto và MUSHRA được ghi riêng trước khi khóa kế hoạch tương ứng.
+
+## Khung paper, kiểm tiếp 20/11
+
+Đã đối chiếu lại [author guidelines](https://ismir2026.ismir.net/authors/author-guidelines), template chính thức đã pin và [PMLR SonicMaster](https://proceedings.mlr.press/v306/melechovsky26a.html). Áp dụng đúng 6+N, Times 10pt, hai cột, line numbers và citation phía dưới figure/table; không thay margins/font để ép trang. Main text có hypothesis/plan, bảng D1 rỗng và không vẽ frontier giả. Số lịch sử duy nhất trong prose lấy từ Phase R đã phát hành, không tái tính. Bib metadata gần nhất được kiểm trực tiếp arXiv/PMLR; phân biệt preprint với proceedings.
+
+TeX Basic thiếu Courier và Helvetica của style. Đã cài hai gói nhỏ bằng tlmgr vào .qa/v33-texmf, cùng config/var riêng dưới .qa; không đổi Python chung hoặc TeX hệ thống. ISMIR style tự đặt IEEEtran bibliography style, main.tex không đặt lần hai. Build dùng pdfLaTeX/BibTeX, sau đó render mọi trang để kiểm.

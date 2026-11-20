@@ -22,6 +22,8 @@ DEV_GATE được mở tối đa bốn sự kiện cả dự án, mỗi sự ki�
 
 Khóa lưới w và alpha, nhánh/đoạn nội suy, phạm vi PQ và cách xử lý không đơn điệu từ DEV_FIT. C2 freeze đúng một w vận hành cho G1; đường toàn bộ được báo mô tả. Với PQ của IAD tại w đó, tìm alpha trên các đoạn kề nhau trong **thứ tự alpha**, không sắp xếp điểm theo fidelity. C4/C3 khóa đoạn chính từ DEV_FIT; nội suy tuyến tính quality/fidelity trong đoạn, dựng lại phép ghép PQ trong từng bootstrap.
 
+Lưới blend chính gồm đúng 11 alpha từ 0 đến 1 bước 0,1. Diagnostic actual matched-point theo ACK C1/C4-021 được phép tối đa một điểm mỗi vòng thiết kế, hai điểm tổng, chỉ DEV_FIT và budget riêng. C1/C3 pin w/target/đoạn trước run; endpoint thì reuse, đoạn phẳng hoặc ngoài support thì NOT_IDENTIFIABLE, không chạy đuổi target. Đây không phải mở rộng lưới chính. CI conditional ở alpha đã freeze chỉ mô tả sai số nội suy; không thay bootstrap whole-functional của matched-PQ claim.
+
 Không ngoại suy. Nếu PQ không nằm trong support baseline đã khóa, matched-PQ superiority chưa chứng minh; dùng nhánh ITERATE/KILL theo luật, không chọn w khác từ DEV_GATE. Báo đường blend đầy đủ để thấy nhánh không đơn điệu. Nếu nhiều đoạn giao cùng PQ, baseline chính phải là nhánh mạnh nhất được xác định trên DEV_FIT; kiểm nhạy cảm với mọi nhánh trên gate, điều chỉnh họ comparisons trước khi claim vượt toàn bộ frontier. Nội suy là xấp xỉ giữa điểm đã chấm, không là kết quả waveform mới; cần actual matched-point trên DEV_FIT để lượng hóa sai số nội suy so với ngưỡng khoa học.
 
 ## E0 và cỡ mẫu
