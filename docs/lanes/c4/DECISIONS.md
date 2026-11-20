@@ -46,3 +46,7 @@ DFT0-r2 bị chặn trước save tại atomic reservation vì r1 dùng status P
 ## 2026-11-20T09:34:11.194060+00:00 — intake DEV_FIT bốn nguồn
 
 C3 release67fdfef62d và consumer source8f7dc4d3 đã đọc lại trên Kaggle, private/version/source hashes khớp. Consumer28/28 và8 full/prefix controls PASS; C/X/S PCM16, Cv FLOAT thực. Pinned worker payload hashes là tập source runtime; manifest còn hai packaging scripts, nên đối chiếu exact payload bytes thay vì đồng nhất sai hai tập. Intake giữ đủ28pair theo shard1 trước số, dùng C3 raw PCM/file hashes. Không tải waveform/tensor; không tự tính metric trên Mac. Tiếp tục BLEND/M1 CPU với đúng11alpha và40bước M1.
+
+## 2026-11-20T09:39:53.903091+00:00 — đính chính scope HTDemucs smoke
+
+C3-045 đúng: actual smoke dùng shifts0/seed20261118/segment7.8/TF32FalseFalse. C4-047 đã gán nhầm planned D3 shifts1/seed0 là đã smoke; rút claim đó trước mọi D3 run/outcome. C4 giữ đúng generation recipe trước số, scorer dùng recipe độc lập do C3 pin; không sửa evaluator và không lựa chọn theo outcome. C3 vocal_extractor_v33.json đang working tree, chưa có tại bbc15bab; chờ immutable pin trong khi BLEND/M1 và DFT0 chạy. Đã gửi correction C4-050. Primary MMSNR/pseudo-reference/support/kill rule giữ nguyên.
