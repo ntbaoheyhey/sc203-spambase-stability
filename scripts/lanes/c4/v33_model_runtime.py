@@ -1,4 +1,4 @@
-"""Reuse pinned SM5 assets and unchanged CLI for v33 baseline/probe jobs."""
+"""Reuse pinned SM5 assets with the explicit v33 EXACT-FP32 CLI derivative."""
 import json
 import os
 from pathlib import Path
@@ -50,15 +50,20 @@ def setup_sm5(runtime_sha256):
     return checkpoint, env
 
 
-def run_sm5(source, target, prompt, checkpoint, env):
+def run_sm5(source, target, prompt, checkpoint, env, precision):
     import numpy as np
     import soundfile as sf
     source_info = sf.info(source)
-    observer = Path("scripts/lanes/c4/sonicmaster_cli_observer.py")
+    from src.lanes.c4.baselines.v33_precision import validate_precision
+    validate_precision(precision)
+    observer = Path("scripts/lanes/c4/v33_sm5_observer.py")
     cli = Path("src/lanes/c4/baselines/vendor/sonicmaster/SM5/infer_single.py")
     observation = target.with_suffix(".observation.json")
     log = target.with_suffix(".log")
-    command = [sys.executable, str(observer), "--cli", str(cli), "--observation", str(observation), "--",
+    precision_path = target.with_suffix(".precision.json")
+    precision_path.write_text(json.dumps(precision, indent=2)+"\n")
+    command = [sys.executable, str(observer), "--cli", str(cli), "--observation", str(observation),
+               "--precision-json", str(precision_path), "--",
                "--ckpt", str(checkpoint), "--input", str(source), "--prompt", prompt, "--output", str(target)]
     with log.open("w") as stream:
         subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
@@ -68,4 +73,6 @@ def run_sm5(source, target, prompt, checkpoint, env):
     assert sr == source_info.samplerate == 44100 and result.shape == (source_info.frames, 2)
     assert np.isfinite(result).all()
     record["output_subtype"] = sf.info(target).subtype
+    assert record["output_subtype"] == "PCM_16"
+    assert record["tf32"] == {"matmul": False, "cudnn": False}
     return result, record

@@ -11,7 +11,8 @@ if __name__ == "__main__":
     parser.add_argument("--attempt", type=int, default=1)
     args = parser.parse_args()
     paths = [Path("src/lanes/c4/baselines")/name for name in
-             ("v33_transforms.py", "v33_contract.py", "dft0_command.py", "m1_v33_pin.json", "vendor/sc203/m1.py")]
+             ("v33_transforms.py", "v33_contract.py", "v33_precision.py", "dft0_command.py",
+              "m1_v33_pin.json", "vendor/sc203/m1.py", "vendor/sonicmaster/SM5/infer_single.py")]
     paths += [Path("tests/lanes/c4/test_v33_baselines.py"), Path("scripts/lanes/c4/v33_controls_worker.py"),
               Path("scripts/lanes/c4/guards.py")]
     folder = package(f"c4-v33-controls-r{args.attempt}", args.account,

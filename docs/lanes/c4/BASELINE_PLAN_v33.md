@@ -5,7 +5,7 @@ C4 khóa cấu hình và ngân sách dưới đây trước khi có số DEV_FIT
 | Arm | Cấu hình đã chọn | Ngân sách chỉnh mới |
 |---|---|---|
 | X | Input do C3 cung cấp; dùng lại endpoint blend alpha=1. | 0; không học. |
-| S / SM5 | `sonicmaster_pins.json`: source cdf43061f2474e54ec91bd0b4903eb3e5d15a229; Euler 10, guidance 1, seed 0, mode VAE, batch 10; giữ TF32 và quy tắc chunk/export đã pin. | 1 cấu hình, 1 seed; dùng cache C3, không chạy lại smoke. |
+| S / SM5 | `sonicmaster_pins.json`: source cdf43061f2474e54ec91bd0b4903eb3e5d15a229; Euler 10, guidance 1, seed 0, mode VAE, batch 10. Precision phải có ACK C1/C3 riêng; code C4 hiện chuẩn bị EXACT FP32, TF32 false/false, là override hai cờ so với CLI tác giả true/true. S endpoint là PCM16 đọc lại, giữ chunk/clamp/export. | 1 cấu hình, 1 seed; dùng cache C3. C4-025/C3-027 đang chốt precision trước bất kỳ GPU v33; không dùng smoke lịch sử làm authority. |
 | SM0 | Source ab32b2d456e461b6bbc188d666caf2eabefa2f31 và defaults đã pin; chỉ tham khảo. | 1 cấu hình, 1 seed; common support như S. |
 | BLEND(alpha) | `(1-alpha)*S + alpha*X`, alpha = 0, 0.1, ..., 1.0, áp một alpha toàn tập; 11 điểm có cả X/S. | 11 cấu hình cố định, 0 bước học, 0 chọn alpha từng clip, 0 quét thêm. |
 | M1 | Nguồn `scripts/v20/m1.py` nguyên bytes; fit DSP trên V=D(E(X)) và S, áp vào X. 40 bước Adam, lr 0.05, loudness/envelope 0.1/0.1; route đã có theo nhãn lỗi. | 1 cấu hình, 0 tìm thêm. 40 bước trên mỗi cặp có route DSP; route reverb/clipping trả S như code cũ. Không đọc clean khi fit. |
@@ -22,7 +22,7 @@ Không có ngân sách GPU-giờ dự án tùy tiện: inference mỗi arm đún
 
 C3 cung cấp ID tập, source grouping, degradation/group, prompt, waveform hash, X/S và V cho M1, pin harness và dịch vụ chấm. Chỉ DEV_FIT cho khám phá; không dùng test60, OFFICIAL, CONFIRM hay DEV_GATE để chọn cấu hình. Mỗi sample dùng cùng stereo 44.1 kHz và vùng support C3 pin; đề nghị kế thừa 1,320,960 frames, cần C3 xác nhận. Không tự cắt tới độ dài ngắn nhất, pad, gain-fit hay align theo chất lượng. Raw là chính; alignment chỉ là diagnostic do C3 công bố.
 
-Đề nghị native FLOAT cho baseline mới để giữ phép cộng và không cắt đỉnh ngầm; C3 áp cùng transport metric cho mọi arm. SM5 tác giả có PCM16/export riêng phải ghi đúng nguồn, không giả vờ undo lượng tử hóa. Chốt common export với C3 trước run; mọi clipping/peak-over-one được ghi, không chuẩn hóa riêng từng stem. Endpoints blend tái sử dụng X/S cùng support, có control bảo toàn trước export.
+C3-027 xác nhận S PCM16 là endpoint scorer/baseline; S_FLOAT chỉ internal parity. BLEND/M1/probe xuất FLOAT từ S PCM16 đã đọc lại; không giả vờ undo lượng tử hóa. C3 áp cùng transport metric cho mọi arm. Full input 1.323.000 frames; scoring support [0,1.320.960). POST/D3 xử lý full input trước khi lấy support để không đổi context/chunk/carry trong vùng chấm. Mọi clipping/peak-over-one được ghi, không chuẩn hóa riêng từng stem. Endpoints blend tái sử dụng X/S cùng support, có control bảo toàn trước export.
 
 Fidelity: Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD và metric vocal. Quality: Audiobox PQ, FAD-CLAP, KL. C3 chấm đủ metric lỗi của SonicMaster Bảng 1/2 cho 19 loại và 5 nhóm, gồm điểm riêng từng loại trên tổ hợp lỗi. Thiếu metric phải ghi NA/lý do, không coi là zero. FAD là thống kê cả cohort; không làm FAD từng clip. Báo n nguồn, n clip và CI95 cặp theo nguồn; không dùng clip phụ thuộc như mẫu độc lập.
 
@@ -32,10 +32,12 @@ Fidelity: Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD và metric vocal. Quality: Audiob
 
 HTDemucs 4.0.1, checkpoint 955717e8-8726e21a.th và SHA trong `separator_pins.json`; shifts=1, split=True, overlap=0.25, segment mặc định, RNG=0 như smoke baseline. Lấy vocal tensor chưa rescale; accompaniment=`X-vocal(X)` để bảo toàn mix, cùng quy tắc residual cho S. Không dùng `S-vocal(X)` trong SEP_SM_V. SM5 cho hai stem dùng cùng prompt và seed cố định; không tìm prompt riêng. Export stem không normalize/clamp thêm trước cộng, ngoài clamp đã thuộc CLI SM5 được ghi rõ.
 
-Primary vocal metric đề nghị khóa: Multi-Mel-SNR tăng là tốt, đo trên vocal do extractor C3 cố định tách candidate và clean cùng recipe. Đây là pseudo-reference, không phải vocal ground truth. C3 phải xác nhận metric/extractor trước khi chạy; không chọn lại metric sau số. Đơn vị bootstrap là nguồn: tính paired delta theo clip, trung bình trong nguồn, bootstrap 10,000 lần seed 20261120, percentile CI95.
+Primary vocal metric Multi-Mel-SNR đã được C3-025 xác nhận: tăng là tốt, đo trên vocal do extractor C3 cố định tách candidate và clean cùng recipe. Đây là pseudo-reference, không phải vocal ground truth. Pin extractor và scoring contract thực phải có trước khi chạy; không chọn lại metric sau số. Đơn vị bootstrap là nguồn: tính paired delta theo clip, trung bình trong nguồn, bootstrap 10,000 lần seed 20261120, percentile CI95; C3-027 đã đồng ý seed này.
 
 Mỗi biến thể GO chỉ nếu cận dưới CI95 của delta vocal so với S > 0 và delta PQ mix trung bình >= -0.05; báo cả CI95 PQ. Không đạt thì KILL biến thể đó. Kết luận GO D3 khi ít nhất một biến thể đạt; công khai cả hai và giới hạn kiểm hai biến thể, không tuyên bố kiểm định family-wise. C1 quyết định có đưa vào IAD. Hết một tuần, viết D3_PROBE_NOTE.md một trang; thiếu dữ liệu/hạ tầng sau ba cách sửa là BLOCKED gửi C1, không bịa verdict khoa học.
 
 RUNS.csv ghi mỗi run: ID, mục đích, cấu hình/pin, commit, split, số chính hoặc NOT_RUN/ERROR, GPU-giờ. Trước mỗi DEV_GATE gửi FREEZE chứa commit/config/input/harness cho mọi arm; không đọc số IAD DEV_GATE trước FREEZE. P2 baseline bổ sung chỉ sau GO và yêu cầu G0_NOVELTY của C1.
 
 Đồng bộ trước outcome với STATS_PLAN của C1: D3 dùng seed bootstrap 20261120, vẫn 10.000 draw/CI95 cặp theo nguồn. C1 điều hành thống kê; C3 tính CI. T2/T3/T4 và H0/H-B/D3/R0 trong CLAIMS_MAP là đích của các runner này.
+
+C2-033 đã sửa lr trước training/outcome: IAD và full-decoder DFT0 cùng 1e-4, AdamW weight_decay0, cùng steps/data/order/seed/crop/loss/precision. Smoke200 bước/8 nguồn chưa là ngân sách full E2; chỉ train sau code/recipe chính thức. Diagnostic matched-PQ tuân theo MATCHED_PQ_DIAGNOSTIC_v33.md, tối đa một điểm mỗi vòng/hai điểm cả dự án; chưa chạy và không thêm vào lưới 11 alpha.

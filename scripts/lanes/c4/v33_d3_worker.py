@@ -27,6 +27,10 @@ def main(spec):
     import numpy as np
     import soundfile as sf
     import torch
+    from src.lanes.c4.baselines.v33_precision import validate_precision
+    validate_precision(manifest["sm5_precision"])
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
     from demucs.pretrained import get_model
     from demucs.apply import apply_model
     from src.lanes.c4.baselines.v33_transforms import compose_d3, residual, wave
@@ -44,9 +48,12 @@ def main(spec):
         for arm in ("X", "S"):
             source_pin = row["inputs"][arm]
             source = mounted(source_pin["path"], source_pin["sha256"])
+            assert sf.info(source).subtype == source_pin["subtype"]
             value, sr = sf.read(source, dtype="float32", always_2d=True)
             assert sr == 44100 and value.shape == (source_pin["frames"], 2)
-            inputs[arm] = wave(value[:support].copy())
+            # Restore the full C3 clip, including its final partial SM5 chunk.
+            # Cropping before inference changes overlap/carry inside scored support.
+            inputs[arm] = wave(value.copy())
             tensor = torch.from_numpy(inputs[arm].T.copy()).to("cuda:0")
             ref = tensor.mean(0); mean, std = ref.mean(), ref.std()
             assert std > 0, "Silent input needs explicit C3 diagnosis; no arbitrary scale"
@@ -74,10 +81,13 @@ def main(spec):
             source = folder/(label+"_input.wav")
             sf.write(source, stem, 44100, subtype="FLOAT")
             restored[label], observations[label] = run_sm5(source, folder/(label+"_sm5.wav"),
-                                                          row["prompt"], checkpoint, env)
+                                                          row["prompt"], checkpoint, env,
+                                                          manifest["sm5_precision"])
         variants = compose_d3(inputs["S"], vocals["S"], restored["vocal"], restored["accompaniment"])
         outputs = {}
         for label, value in variants.items():
+            assert value.shape == inputs["S"].shape
+            value = value[:support].copy()
             target = folder/(label+".wav")
             sf.write(target, value, 44100, subtype="FLOAT")
             reloaded, sr = sf.read(target, dtype="float32", always_2d=True)
@@ -86,7 +96,8 @@ def main(spec):
                                   sample_rate=44100, subtype="FLOAT", peak=float(np.abs(value).max()))
         record = dict(pair_id=row["pair_id"], source_id=row["source_id"], inputs=row["inputs"],
                       outputs=outputs, prompt=row["prompt"], seed=0, separator_identity_max_error=identity,
-                      sm5=observations, native_stems=native_stems)
+                      sm5=observations, native_stems=native_stems,
+                      inference_frames=len(inputs["S"]), scoring_support=[0, support])
         results.append(record)
         (folder/"record.json").write_text(json.dumps(record, indent=2, allow_nan=False)+"\n")
     result = dict(status="COMPLETE_C4_V33_D3", all_pass=True, rows=results, split="DEV_FIT",

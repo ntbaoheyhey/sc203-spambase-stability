@@ -1,9 +1,9 @@
 # C4 v33 — hành động tiếp
 
-1. Hoàn tất đối soát job cũ; giữ evidence v32 và park public benchmark reproduction.
-2. Commit/push harness hiện có, gửi MERGE_READY và danh sách verified/unverified cho C1/C3.
-3. Khóa BASELINE_PLAN_v33 và luật D3 trước DEV_FIT; tự nghiên cứu nguồn vì A4 không khả dụng.
-4. Dựng runner blend/M1 theo pin cũ; nhận C3 DEV_FIT/S/V và harness pin.
-5. Nhận C2 code --no-x cùng ngân sách để DFT0; POST dùng config2 đã verify.
-6. Chuẩn bị đúng hai biến thể D3, giới hạn một tuần; không xem DEV_GATE trước FREEZE.
-7. Mỗi kết quả commit/push, RUNS.csv và status UTC; khi phụ thuộc thiếu tiếp tục code/tài liệu/test cần thiết.
+1. Giữ controls-r2 ERROR và log 18 PASS/2 import errors; chạy controls-r3 sau sửa namespace import và kiểm precision/geometry/export. Chỉ numerical controls trên Kaggle; Mac AST/metadata.
+2. C1/C3 chốt boolean TF32 qua C4-025/C3-027; runner EXACT FP32 đang chuẩn bị false/false có khai báo override hai cờ CLI. Không gán ACK giả hoặc chạy GPU trước pin thống nhất.
+3. Khi C3 có X/S PCM16/Cv FLOAT cùng hashes và scorer pin: dựng manifest thực, shard theo nguồn, chạy BLEND/M1 trước rồi gửi toàn bảng cho C1/C2. DEV_FIT150 nguồn/1050 cặp; common support1320960/full1323000.
+4. Nhận code pin và full recipe C2: C2-033 đã sửa IAD/DFT0 cùng lr1e-4. Smoke200 bước/8 nguồn chưa là full E2. DFT0 train đúng POOL_TRAIN, giữ failure/resume, không tune riêng.
+5. POST config2 và hai D3 xử lý full clip trước crop scoring. Vocal MMSNR đã C3 ACK; cần scorer/extractor thực pin; seed bootstrap20261120. Viết verdict khi có số, không bịa verdict do thiếu input.
+6. Gửi C3 bản MATCHED_PQ_DIAGNOSTIC_v33 để pin ngân sách tối đa1 điểm/vòng. Chưa chạy, không thêm vào lưới 11 alpha.
+7. Mỗi kết quả cập nhật RUNS/STATE/STATUS và push. C3 đã sở hữu harness sau C1 merge; v32 reproduction PARKED. Automation thực PAUSED giữ nguyên; một C4 dispatcher collect-only dưới caffeinate.

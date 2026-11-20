@@ -42,6 +42,8 @@ def main(spec):
             hits = [p for p in input_root.rglob(pin["path"]) if p.is_file() and sha(p) == pin["sha256"]]
             if len(hits) != 1:
                 raise ValueError("Missing or ambiguous pinned input: "+arm)
+            if sf.info(hits[0]).subtype != pin["subtype"]:
+                raise ValueError("Input subtype differs from the pinned C3 representation")
             value, sr = sf.read(hits[0], dtype="float32", always_2d=True)
             wave(value)
             if sr != pin["sample_rate"] or value.shape != (pin["frames"], pin["channels"]):

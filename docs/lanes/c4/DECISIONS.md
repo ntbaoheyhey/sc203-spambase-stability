@@ -28,3 +28,5 @@
 - D018 (v33, trước mọi DEV_FIT): giữ 11 alpha đúng yêu cầu; không biến nội suy matched-PQ thành điểm waveform đã chấm. Đồng bộ bootstrap D3 seed20261120 với STATS_PLAN C1; C3 thực hiện thống kê. Draft C2 --no-x train full decoder, phải báo khác tham số với IAD adapter và đợi pin/recipe chính thức trước train.
 
 - D019 (trước train): C2 ACK C4-017 đề xuất IAD lr1e-4/DFT0 lr1e-5. C4 REJECT phần này vì B.1/B.3 v33 yêu cầu cùng lr; đã báo C1 C4-023. Không chạy DFT0 với ngân sách bất đối xứng hoặc tự hạ lr sau failure. Full decoder khác số tham số vẫn được báo riêng.
+
+- D020 (2026-11-20T08:05:24.727180+00:00): HEAD1fe65c1076c đã push; package controls-r2 giữ nguyên. Automation thực đọc PAUSED, không ghi ACTIVE hoặc tự bật lại. C1/C3 có bất nhất TF32; C4-025 yêu cầu hợp đồng hai cờ và representation trước GPU, giữ luồng công việc CPU độc lập. Vocal MMSNR đã được C3 ACK, seed20261120 theo C1.

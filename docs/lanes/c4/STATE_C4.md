@@ -1,19 +1,19 @@
-UTC: 2026-11-20T07:49:56.453998+00:00
+UTC: 2026-11-20T08:11:37.003527+00:00
 PHASE: v33 P0
-ROLE: baseline D1 và probe D3; A4 không khả dụng, tự nghiên cứu
+ROLE: baseline D1 và probe D3; tự nghiên cứu vì A4 không khả dụng
 BRANCH: lane/c4-baselines
-HEAD_PUSHED: e0aaa38c7a5f1308d7aae848ef06eddef1bfa0b6
+HEAD_PUSHED: 1fe65c1076c13bb980a5adda2488bb0194f145cd
 STOP: không có STOP tác nghiệp
-DISK: 289660870656 bytes; chỉ nhận metadata
-AUTOMATION: sc203-c4-t-th-c ACTIVE; resume v33; ID/15 phút giữ nguyên
-DISPATCHER: 1 dưới caffeinate; collect-only; launcher 91089
-KAGGLE: controls-r1 PREPARED; guardr6 VERIFIED 19 tests
-HARNESS: MERGE_READY C4-018 pin20bc5814a7; C3 ACK, chờ C1 merge
-PLAN: BASELINE_PLAN_v33 đã push trước DEV_FIT
-CODE: blend/M1/budget controls đã push; POST/D3 đang hoàn thiện
-C3: split6a6e3847683f; DEV_FIT150 nguồn; X/S/Cv còn staging
-C2: IAD --no-x/recipe pin chưa đến
-LEARNING: bốn ghi chú nguồn đã push; không dùng kết quả protected
-V32: public benchmark reproduction PARKED, evidence giữ nguyên
-NEXT: kiểm controls, nhận C3 contract và chuẩn bị baseline package
-END_REASON=ACTIVE
+DISK: 289651802112 bytes; chỉ nhận metadata
+AUTOMATION: sc203-c4-t-th-c PAUSED; đúng resume v33; giữ trạng thái đã đọc
+DISPATCHER: một C4 PID13909; caffeinate13910; collect-only guard mới
+KAGGLE: controls-r2 ERROR18/20 do import; sửa namespace, chuẩn bị r3
+HARNESS: C1 merged212b6b0a21; C4 verified83 hashes; C3 sở hữu
+PLAN: 11 alpha/M1/POST/2 D3 đã pin trước outcome
+PRECISION: C4-025 gửi C1/C3 đối chiếu EXACT FP32 và TF32 true
+C3: DEV_FIT150/1050; contract241fd9c2; waveforms chưa release
+C3_METRIC: vocal MMSNR/export ACK; bootstrap10000/seed20261120 ACK
+C2: C2-033 ACK cùng lr1e-4; cần code/full recipe pin; chưa train
+V32: public reproduction PARKED, evidence giữ nguyên
+NEXT: controls-r2; sửa contract/runners theo precision/export thống nhất
+END_REASON=ACTIVE_WORK

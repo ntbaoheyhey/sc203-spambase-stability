@@ -11,12 +11,17 @@ from src.lanes.c4.baselines.v33_transforms import blend, compose_d3, m1, residua
 
 
 def input_manifest():
-    pins = {arm: dict(path=f"synthetic/{arm}.wav", sha256="a"*64, frames=88200,
-                     sample_rate=44100, channels=2) for arm in ("X", "S", "V")}
+    pins = {arm: dict(path=f"synthetic/{arm}.wav", sha256="a"*64, frames=1323000,
+                     sample_rate=44100, channels=2, subtype="FLOAT" if arm == "V" else "PCM_16")
+            for arm in ("X", "S", "V")}
     return dict(schema="sc203-c4-fit-input-v1", study="v33", data_owner="C3", split="DEV_FIT",
                 official_split="train", c3_contract_sha256="b"*64, cohort_sha256="c"*64,
                 c3_commit="d"*40, harness_commit="e"*40, sm5_commit=SM5_COMMIT,
-                waveform=dict(sample_rate=44100, channels=2, frames=88200, export="FLOAT", confirmed_by="C3"),
+                sm5_precision=dict(dtype="float32", autocast=False, matmul_allow_tf32=False,
+                                   cudnn_allow_tf32=False, c1_ack_message="SYNTHETIC_ONLY",
+                                   c3_ack_message="SYNTHETIC_ONLY"),
+                waveform=dict(sample_rate=44100, channels=2, frames=1320960, input_frames=1323000,
+                              export="FLOAT", confirmed_by="C3"),
                 rows=[dict(pair_id="synthetic_01", source_id="synthetic", degradations=["volume"],
                            prompt="synthetic-control-only", seed=0, inputs=pins)])
 
@@ -123,8 +128,48 @@ class M1Controls(unittest.TestCase):
 
 
 class ContractControls(unittest.TestCase):
+    def test_precision_requires_explicit_fp32_flags_and_acknowledgements(self):
+        for key, value in (("matmul_allow_tf32", True), ("cudnn_allow_tf32", True),
+                           ("autocast", True), ("dtype", "float16"), ("c1_ack_message", ""),
+                           ("c3_ack_message", "")):
+            data = input_manifest()
+            data["sm5_precision"][key] = value
+            with self.assertRaises(ValueError):
+                validate_fit(data)
+
+    def test_full_geometry_and_s_representation_are_bound(self):
+        data = input_manifest()
+        data["rows"][0]["inputs"]["S"]["subtype"] = "FLOAT"
+        with self.assertRaises(ValueError):
+            validate_fit(data)
+        data = input_manifest()
+        data["waveform"]["input_frames"] = data["waveform"]["frames"]
+        with self.assertRaises(ValueError):
+            validate_fit(data)
+
+    def test_precision_derivative_changes_only_two_flags(self):
+        from types import SimpleNamespace
+        from src.lanes.c4.baselines.v33_precision import exact_fp32_cli, TF32_TARGETS
+        source = "\n".join([name+" = True" for name in TF32_TARGETS]+["unchanged = [3, 1, 4]"])
+        torch = SimpleNamespace(backends=SimpleNamespace(cuda=SimpleNamespace(matmul=SimpleNamespace()),
+                                                       cudnn=SimpleNamespace()))
+        compiled, binding = exact_fp32_cli(source, "synthetic_precision.py")
+        namespace = {"torch": torch}
+        exec(compiled, namespace)
+        self.assertFalse(torch.backends.cuda.matmul.allow_tf32)
+        self.assertFalse(torch.backends.cudnn.allow_tf32)
+        self.assertEqual(namespace["unchanged"], [3, 1, 4])
+        self.assertEqual(set(binding["overrides"]), set(TF32_TARGETS))
+        cli = Path("src/lanes/c4/baselines/vendor/sonicmaster/SM5/infer_single.py")
+        _, actual_binding = exact_fp32_cli(cli.read_text(), str(cli))
+        self.assertEqual(actual_binding["upstream_sha256"], hashlib.sha256(cli.read_bytes()).hexdigest())
+        for malformed in (source.replace(TF32_TARGETS[0]+" = True", ""),
+                          source+"\n"+TF32_TARGETS[0]+" = True", source.replace("True", "False")):
+            with self.assertRaises(ValueError):
+                exact_fp32_cli(malformed, "invalid_precision.py")
+
     def test_active_project_stop_applies_to_the_worktree(self):
-        from guards import stop_guard
+        from scripts.lanes.c4.guards import stop_guard
         with tempfile.TemporaryDirectory() as folder:
             project = Path(folder)/'project'
             root = project/'.worktrees/lane-c4-baselines'
@@ -153,7 +198,7 @@ class ContractControls(unittest.TestCase):
             derive_dft0(tokens+['--resume', 'iad.pt', '--resume-sha256', 'a'*64], output='c4-dft0-e2')
 
     def test_actual_admission_guard_binds_split_and_manifest(self):
-        from guards import science_allowed
+        from scripts.lanes.c4.guards import science_allowed
         data = input_manifest()
         job = dict(new_test_compute=False, v33_input_manifest=data,
                    authority=dict(phase="v33-dev-fit", study="v33", split="DEV_FIT",

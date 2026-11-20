@@ -1,17 +1,15 @@
 # C4 v33 handoff
 
-Tiếp tục REQUEST_C4_v33.md; đọc WAKE_READS, STATE, INBOX. Antigravity/A4 hiện không khả dụng; C4 tự nghiên cứu. Không áp lại lệnh dừng N/disk lịch sử cho D1.
+Tiếp tục REQUEST_C4_v33.md; đọc WAKE_READS, STATE, INBOX. Antigravity/A4 không khả dụng; C4 tự nghiên cứu. STOP tác nghiệp vắng, đĩa khoảng289GB; audio/latent/weights vẫn ở Kaggle. Automation sc203-c4-t-th-c đọc thực là PAUSED, đúng prompt v33; không tự ghi ACTIVE hoặc bật lại. Một dispatcher collect-only PID13909, caffeinate13910; .qa/c4/dispatcher.json là bản ghi hiện hành.
 
-STOP tác nghiệp vắng, đĩa khoảng 289 GB. guardr6 đã COMPLETE, collect và verify 19 tests, private v1, hash remote/source/result khớp. Không còn job C4 active trong 31 manifest. Chưa submit job v33.
+Harness đã C1 merge20bc5814a7 tại212b6b0a21; C4 kiểm83 hash; C3 sở hữu. Không chỉnh evaluator C4 sau bàn giao. Chứng nhận partial, không full19metrics/PQ/ViSQOL/bootstrap/vocal.
 
-HARNESS_HANDOFF_v33.md và provenance/harness_handoff_v33.json đóng gói nguyên trạng 83 file. C1 đã merge tại212b6b0a21c238a053232a8c2e1780177e3aa76b, C4 đã đọc lại83 hash; C3 là chủ harness từ pin đó. C4 không chỉnh eval sau bàn giao. Scalar fixture, saved-vector FAD và smoke có phạm vi riêng; không full harness certification.
+Controls-r1 VERIFIED17, guardr6 VERIFIED19. Controls-r2 source385bd7197c/submission1fe65c1076 đã chạy privatev1:18 PASS,2 import errors do subprocess unittest không nhận sys.path launcher. Log/result giữ nguyên; repair đổi import sang scripts.lanes.c4.guards. Controls-r3 sẽ kiểm thêm precision/geometry/export. Không có audio thật, metric hay GPU trong controls.
 
-BASELINE_PLAN_v33.md đã viết trước DEV_FIT: 11 alpha cố định, M1 40 bước/lr .05/weights .1, DFT0 matched recipe C2, POST Apollo config2, đúng hai D3. C4-016 yêu cầu C3 X/S/V + ID/harness, C4-017 yêu cầu C2 --no-x và ngân sách. Chưa có phụ thuộc mới, không có số DEV_FIT.
+C3 split6a6e384768: DEV_FIT150 nguồn/1050variant/84vocal; waveform chưa release. C3-027 xác nhận S PCM16 endpoint, S_FLOAT chỉ internal, Cv FLOAT và output baseline FLOAT, full1323000/common1320960; vocal MMSNR và seed20261120 đã ACK. Precision còn bất nhất: C1 yêu cầu EXACT FP32; C3 contract241fd9c2ed true/true theo author CLI. C4-025/C3-027 yêu cầu C1 chốt hai cờ trước GPU. C4 runner chuẩn bị false/false với hai AST overrides được khai báo, không sửa vendor bytes; manifest cần ACK C1/C3 thật trước science.
 
-Public benchmark reproduction/intake v32 PARKED theo user. Giữ intake-r1 ERROR, layout-r1 rejection, layout-r2 directory evidence và hai source repairs chưa chạy. Không mở lại công việc không phục vụ D1.
+POST/D3 đã sửa xử lý full clip trước lấy scoring prefix; không đổi context/carry vì cắt sớm. D3 đúng SEP_SM và S-vocal(S)+restored vocal(X), không normalize stem. Plan và luật kill đã có trước số; chưa có verdict. D3 SM5 stems giữ PCM16 author export, mix FLOAT.
 
-Automation sc203-c4-t-th-c đã đổi đúng dòng resume v33 và ACTIVE, giữ ID/15 phút/target. Dispatcher cần khởi động đúng một bản dưới caffeinate, trước mắt collect-only để không tự chạy việc v32.
+C2-033 đã ACK IAD/DFT0 cùng lr1e-4, AdamWwd0, cùng steps/data/order/seed/crop/loss/precision trước train. --no-x mở full decoder, phải báo khác số tham số với adapter IAD. Smoke200/8 chưa là full E2. Code/recipe chính thức và POOL_TRAIN artifacts chưa đến, chưa có DFT0 checkpoint.
 
-Tiếp: push + MERGE_READY cho C1/C3, learning notes nguồn gốc, runner blend/M1/D3 với meaningful controls trên Kaggle, DFT0 recipe validator, chờ input bằng cách tiếp tục công việc độc lập. Không tải audio/weights/latent về Mac. Không đọc DEV_GATE trước FREEZE; không test60/OFFICIAL. Mọi write thuộc prefix C4 hoặc coordination đã cho phép.
-
-Tiến độ mới: controls-r1 đã VERIFIED 17 tests, source4e63a01fc5; đang thêm actual admission và command-equivalence control cho code mới. POST/D3 workers đã có ởedd1604c69 nhưng chưa chạy GPU. DFT0 draft C2 lr khác IAD bị C4 REJECT trước train (C4-017 REJECT/C4-023). C3 DEV_FIT150 nguồn/1050variant,84nguồn vocal; chưa có waveform. Bootstrap D3 seed đồng bộ20261120.
+MATCHED_PQ_DIAGNOSTIC_v33.md ghi tối đa1 điểm/vòng,2 tổng; cần C3 pin trước chạy. Không mở rộng11alpha chính. v32 public reproduction PARKED, evidence giữ nguyên. NEXT_ACTIONS liệt kê công việc; không đọc DEV_GATE trước FREEZE, không test60/OFFICIAL.

@@ -19,6 +19,8 @@ def main(spec):
     import numpy as np
     import soundfile as sf
     import torch
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
     torch.set_num_threads(2); torch.manual_seed(0)
     assert torch.cuda.device_count() == 1 and "T4" in torch.cuda.get_device_name(0)
     pin = json.loads(Path("src/lanes/c4/baselines/apollo_pins.json").read_text())
@@ -39,20 +41,23 @@ def main(spec):
     for row in manifest["rows"]:
         source_pin = row["inputs"]["S"]
         source = mounted(source_pin["path"], source_pin["sha256"])
+        assert sf.info(source).subtype == source_pin["subtype"]
         value, sr = sf.read(source, dtype="float32", always_2d=True)
         assert sr == 44100 and value.shape == (source_pin["frames"], 2) and np.isfinite(value).all()
-        tensor = torch.from_numpy(value[:support].T.copy())[None]
+        # Fixed model context uses the full clip; scoring alone uses the prefix.
+        tensor = torch.from_numpy(value.T.copy())[None]
         with torch.inference_mode():
             restored = upstream.run_model(model, tensor, torch.device("cuda:0"), chunk_samples=chunk,
                                           overlap_samples=overlap, chunk_pad_samples=padding,
                                           chunk_batch_size=config["chunk_batch_size"])
         assert restored.shape == tensor.shape and torch.isfinite(restored).all()
-        value = restored[0].detach().cpu().numpy().T
+        value = restored[0].detach().cpu().numpy().T[:support].copy()
         target = out/(row["pair_id"]+"-POST.wav")
         sf.write(target, value, 44100, subtype="FLOAT")
         reloaded, sr = sf.read(target, dtype="float32", always_2d=True)
         assert sr == 44100 and np.array_equal(reloaded, value)
         rows.append(dict(pair_id=row["pair_id"], source_id=row["source_id"], input=source_pin,
+                         inference_frames=source_pin["frames"], scoring_support=[0, support],
                          output=dict(path=target.as_posix(), sha256=sha(target), frames=support, sample_rate=44100,
                                      channels=2, subtype="FLOAT", peak=float(np.abs(value).max()))))
     result = dict(status="COMPLETE_C4_V33_POST", all_pass=True, rows=rows, split="DEV_FIT", configuration=2,

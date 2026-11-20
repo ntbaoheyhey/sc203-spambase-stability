@@ -30,7 +30,8 @@ def main():
     for ref in [*kernels, *datasets]:
         assert len(ref.split('/')) >= 2 and ref.split('/')[1].startswith('sc203-')
     base = Path('src/lanes/c4/baselines'); script = Path('scripts/lanes/c4'); evaluation = Path('src/lanes/c4/eval')
-    paths = [base/'v33_contract.py', base/'v33_transforms.py', base/'m1_v33_pin.json', base/'vendor/sc203/m1.py']
+    paths = [base/'v33_contract.py', base/'v33_precision.py', base/'v33_transforms.py',
+             base/'m1_v33_pin.json', base/'vendor/sc203/m1.py']
     names = {'BLEND_M1': ('v33_fit_worker', 'c4-v33-fit'),
              'POST': ('v33_post_worker', 'c4-v33-post'), 'D3': ('v33_d3_worker', 'c4-v33-d3')}
     entrypoint, result_root = names[args.arm]
@@ -43,7 +44,7 @@ def main():
     if args.arm == 'D3':
         assert delivery['c3_vocal_metric_ack_message']
         assert any(row.get('vocal_panel') is True for row in manifest['rows'])
-        paths += [base/'sonicmaster_pins.json', script/'v33_model_runtime.py', script/'sonicmaster_cli_observer.py',
+        paths += [base/'sonicmaster_pins.json', script/'v33_model_runtime.py', script/'v33_sm5_observer.py',
                   Path('outputs/lanes/c4/provenance/sonicmaster_cli_source_binding.json')]
         paths += [p for p in (base/'vendor/sonicmaster/SM5').rglob('*') if p.is_file()]
         paths += [evaluation/name for name in ('extractors.py', 'c1_runtime.py', 'separator_pins.json', 'separator_sources.json')]
