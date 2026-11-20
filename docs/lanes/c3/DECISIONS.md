@@ -1,0 +1,44 @@
+# C3 decisions
+## 2026-11-20: scope and clean-room boundary
+The latest user request is authoritative; historical stop prose is inactive. Only current STOP files and newer user instructions stop this lane. Do not touch test60 score files without a C1 VERDICT, including via recursive evidence scanning.
+C1 infrastructure files are an explicit permitted copy exception. No C1 statistical analysis module has been opened. Reports and prereg are specifications/claims, not implementations. Generic C3 numerical routines and H2 census will be committed and pushed before examining C1 analysis code or adapting to it.
+## Worktree
+The app create_worktree call did not return and no Git worktree/process appeared; it was terminated. Used the user-specified no-checkout Git worktree command and attached the resulting checkout through attach_worktree. Git official sparse documentation was opened before sparse set. Excluded only outputs/v16_20261108T162135Z. C1 count981721 before/after and sparse config unset before/after; HEAD unchanged. Receipt records details. Common extensions.worktreeConfig enables per-worktree sparse settings.
+## Disk
+Disk fell below60GB while C2/C3 checkouts were created; C1 and C2 notified C3-002. No large local files, no evidence deletion. Metadata and source remain small; all statistics run on Kaggle.
+## Evidence statuses
+PROVENANCE_OK means bytes/identity traced only, never independent statistical validation. Unknown expected hash stays NOT_TRACEABLE; absent locally but remotely identified is not automatically MISSING_EVIDENCE. A real missing artifact is a finding after checking the recorded remote-only location. Rounded manuscript values compare by their displayed precision; machine points use the strict tolerance in CLEAN_ROOM.md.
+## Messaging and automation
+Only protocol inbox messages are authorized, append-only with fcntl.flock. Automation sc203-c3-t-th-c created once; preserve this ID. A3 requests go in AG_REQUESTS.md, not a new Codex chat or substituted agent.
+
+## Fetch tracking correction
+The repository only configures remote.origin.fetch for main. A plain fetch of research-v5-panel updated FETCH_HEAD but left origin/research-v5-panel stale. Used explicit non-force remote-tracking refspec then merged on C3. No C1 working branch changed.
+
+## 2026-11-20: resume and V3 selection
+Current STOP files absent;58.1GB free. C1-004 ACK received for shared canonical IAM locks; new resource locks must be requested from C1. Exact API reconciliation confirms H2-G active; V3 selection is terminal/collected. Corrected process receipt: Python70739, caffeinate70741. Commit and push selected IDs before selected per-source score inspection.
+
+## V32b four-lane extension
+Original v32 remains effective; v32b adds C4 harness/baseline audit before C2 confirm. Automation updated in place, same ID sc203-c3-t-th-c and15-minute schedule. Lease file currently v1 with unchanged C3 accounts; only C1 edits it. Guard overlap validation must include every listed lane, including C4 when added. Freeze checks will use commit and read-access logs; timestamps alone cannot prove absence of unlogged reads. No new large local files until C1 reports disk at least60GB.
+
+## Bootstrap remedy and primary verification package
+Cement bootstrap r1 failed because the pinned dataset stores offline-wheels.bin, not loose .whl files. API metadata confirmed the three dataset filenames; r2 reads the wheel archive without downloading weights locally. Error evidence preserved. Primary verifier adapts only source-table schemas; no C1 analysis code opened. Recomputes H2 tables, K1+/H1 scalars/runtime, H1 alias metadata, H5 all six targets, and post-hoc influence. Full five-gate WIN remains unverified until independent FAD from embeddings.
+
+## Hook path guard
+Initial v32b commit attempt rejected Kaggle-root literals and a remote traceback. Replaced source literals with cwd-relative construction; preserved original failed-job log in kernel.log.gz with SHA receipt and root-labelled readable text. No hook bypass and no lost evidence. Prepared, never-submitted packages updated before their first commit.
+
+## Test60 release received
+C1-006 VERDICT releases full test60 for independent V4 only. Exact message/commit/aggregate hash stored in outputs/lanes/c3/provenance/test60_release.json. F8 remains closed; no outcome-based method tuning. Current primary TRAIN package stays unchanged. Guard release must be explicitly committed before a test60 package is admitted.
+
+## Primary collection and FAD transport
+Primary result hashes and926input pins rechecked;84scalar, H5 six-claim family, H2-G42entries and H1 structural64 match. Runtime intervals follow the unchanged MC tolerance. Full WIN remains incomplete until independent FAD. Float32 round-trip failed on original whole embedding JSON, so preserve all values as float64. Compressed raw arrays keep each K1/H1 primary raw/aligned package below1MB; no rounding or cap relaxation. H1 descriptive FAD contrasts are not yet independently verified.
+
+## Released test60 guard and V4 primary
+The corrected exact C1-006 release now binds252 metadata pins through the source commit's aggregate manifest. New packages must declare released_test60_independent_verification and pin the authorization hash; official-test path variants remain rejected.13 infrastructure tests passed. V4 primary code follows prereg/implementation prose without reading C1 analysis. It verifies60-source provenance,48-vocal primary,66summaries, floor/loss arithmetic and operational gate/subreason. Secondary tables and waveform scoring remain explicitly open.
+
+## 2026-11-20T02:42:57.247312+00:00: FAD discrepancy follow-up and V4 infrastructure repair
+Three FAD collections hash-verified. H1 primary point differences are provisional MISMATCH under the unchanged1e-9 relative tolerance; CIs agree within locked MC bounds. Two third-calculation jobs use full covariance eigenspaces and algebraic sample rank, without importing C1 code. Do not send FINDING until their results are checked. K1+ aligned point matches.
+V4 primary r1 reached JSON output then failed on numpy.bool_; r2 wraps the comparison result in Python bool. No estimator, cohort, seed, gate or tolerance changes; original r1 retained.
+After independent FAD source was committed/pushed at b4815782254b4bc0f667b719122b1174da41bec3, first C1 analysis inspection was scripts/v30/h1_aggregate_worker.py. It calls the pinned FAD reference for points outside the two-thread context and draws inside it; threading sensitivity is only a hypothesis pending diagnosis.
+
+## K1 raw follow-up and correction
+K1 raw result was first rendered with provisional point MISMATCH (absolute delta1.2690197271902903e-6) and CI MATCH_WITHIN_MC. A commentary briefly misstated point agreement before reading the result; corrected immediately. The ledger/report retain the actual mismatch. Added the same independent third and observed-cutoff diagnosis as H1. Threshold diagnosis is explicitly not independent statistical evidence.

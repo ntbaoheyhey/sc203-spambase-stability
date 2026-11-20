@@ -1,0 +1,79 @@
+{
+  "job": "c3-bootstrap-cementtttt-r2",
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-c3-bootstrap-cementtttt-r2",
+  "status": "ERROR",
+  "created_utc": "2026-11-20T02:10:08.336196+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "59a360719d8e24b9361cf0863b6c10b02addbd642068a0d9bdafa122302f760b",
+  "private_verified": true,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/accounts/cementtttt.json",
+      "sha256": "0006ab6755ab191e6741c684f8884b2f4a294e135d83f99c75bcd2335bd75c8c"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/bootstrap_template.py": "9db20e1cf06ada969a710578f03a6f94abcc69ac3df137219e88424dadb83101"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": true,
+  "priority": 0,
+  "collect_roots": [
+    "c3-bootstrap"
+  ],
+  "result_path": "c3-bootstrap/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "7fc5cdac31c8deb88ab995dadefe9c2b0a1de50b",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:15:32.963414+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:15:35.659940+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-bootstrap-cementtttt-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 82,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:16:52.631827+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 108,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 1,
+  "start_utc": "2026-11-20T02:16:52.650585+00:00",
+  "version": 1,
+  "kernel_id": 146105427,
+  "last_checked_utc": "2026-11-20T02:18:52.269045+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-bootstrap-cementtttt-r2",
+    "bytes": 1234,
+    "sha256": "0216203b89b560ed16cfb772d481bbdad1cb5a4bd3ba3c0af97e04641b3bef2e",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T02:18:52.830103+00:00",
+  "failure_cause": "No worker result; inspect kernel.log before retry"
+}
