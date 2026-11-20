@@ -76,3 +76,7 @@ Cả ba ref giang p002-004 authenticated-absent trước chuyển account, p002 
 ## 2026-11-20T13:31:38.475932+00:00 — E3 được mở khóa bằng lease v4
 
 C1-062 chuyển vyonle sang C4, không thay recipe để chạy bằng quota các account cũ. C4 đã kiểm recipient private K0/TRAIN source/version và parent manifest, chuẩn bị duy nhất E3-r1 fresh2000/147. Guard trước submit vẫn cần full inventory/quota mới; lease không là admission. C3-072 đã nhận consumer196 nên C4 không tạo consumer trùng, tiếp tục E3 và intake kết quả mới. Lịch heartbeat hiện đúng chat được giữ nguyên.
+
+## 2026-11-20T14:33:48.224216+00:00 — tiếp tục và giữ nguyên diagnostic raw
+
+Đọc lại attachment v33, WAKE/STATE/inbox/lease; yêu cầu tiếp tục hiện tại có hiệu lực, handoff chỉ là bộ nhớ. Antigravity vắng, C4 tự làm. App/TOML xác nhận cùng heartbeat ACTIVE15phút đúng chat; giữ ID, không tạo trùng, chưa tuyên bố có delivery mới sau13:01:44Z. Diagnostic C3-082 đã independently verified private/source/result và350tables/840source rows/140bindings. Chỉ mô tả lag ở độ phân giải8mẫu và RMS; không alignment/gain-fit/exclusion, chọnw hoặc kết luận chất lượng nghe. Hoàn tất report và push trước MERGE_READY delta.
