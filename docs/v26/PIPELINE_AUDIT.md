@@ -1,3 +1,15 @@
+## 2026-11-20T03:26:24.141072+00:00 — C4 partial merge, C2 final N và ba FAD FINDING
+
+[Báo cáo N của C2](../v32/C2_N_DISPOSITION.md) đã hoàn tất tại `c65619341a` (report commit `96786d3168`), C1 đã kiểm SHA/timing/copied primary và gates. Blind prereg `3e92262967` có trước VERDICT C1-012 và ánh xạ SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE sang **N / no V/T search**. Không method fit, scientific GPU hay confirm; đây là disposition của gate, không là thất bại thực nghiệm của một phương pháp đã đánh giá. Mục tiêu paper có phương pháp mới chưa đạt. Cohort144/240 giữ nguyên; checkpoint exposure UNKNOWN, artist/album independence UNPROVED, waveform hashes pending. Bản final N chưa merge vào C1; C2-022 NONBLOCKING không merge trước `2026-11-20T05:02:08+00:00`. F8 vẫn trống.
+
+[C4 scalar harness](../v32/C4_SCALAR_INTAKE.md) đã merge tại `07ee6d87fb` từ lane pin `8c0027edf4`: 189 path đúng prefix, 19 source bundled trùng từng byte với package H1 gốc. Hai nguồn TRAIN cố định, năm arm × sáu hàng mỗi nguồn = 60 scalar rows; receipts Kaggle ghi sai khác tối đa 0 cho PQ/ViSQOL/Mel-SSIM/directional KL và exact support/lag/evaluator binding. C3 đã nhận pin C1 để kiểm độc lập. FAD distribution, vocal scoring, full harness admission và FREEZE còn mở; không C2 dev/confirm theo nhánh N.
+
+[FAD intake C3](../v32/C3_FAD_INTAKE.md): tại `0f4f5e376a`, cả ba point MISMATCH (K1 raw, H1 raw/aligned) đã có phép tính thứ ba xác nhận. K1 aligned MATCH_INDEPENDENT; bốn CI MATCH_WITHIN_MC và NI upper PASS theo tolerance đã khóa. H1 aligned tái lập được point C1 khi dùng cutoff gốc; chẩn đoán cutoff của hai mode raw chưa hoàn tất. Giữ số C1 gốc với nhãn pinned estimator, báo riêng số độc lập; không đổi estimator, tolerance, verdict hoặc chứng nhận full five-gate WIN. [Deviation về báo cáo](../v32/DEVIATIONS.md).
+
+[Exact-ref readback](../../outputs/v32/provenance/resume_integrator_20261120T032059Z.json): sáu aggregate COMPLETE; W5 PREPARED authenticated-absent;0 active C1 và không submit. Dispatcher25688/caffeinate25690 duy nhất, automation ACTIVE15phút cùngID/promptv32b; leasev2/c1_residual=[] giữ nguyên. Đĩa 54.157GB, chỉ file nhỏ. Bốn STOP vắng; không xóa evidence hoặc đổi process/automation của lane.
+
+C4-009 đã ACK; C3 nhận pin qua C1-015 và cả C3-007/008/009 đã ACK. Không merge lane lần hai trước batching, không rerender completed reports/PDF. Inbox đã xử lý tới308 tại lần intake này.
+
 ## 2026-11-20T03:08:19.434814+00:00 — cohort/prereg C2 và primary test60 C3 đã tích hợp
 
 [Cohort Method B](../v32/C2_COHORT_INTAKE.md) tại `29abee2612` được C1 kiểm 384 hàng/352 shard, 110 identity pins và 4.374 exclusions. Blind prereg `3e92262967` đã push/kiểm trước khi C1 gửi verdict qua C1-012; C2 ACK ánh xạ **N / no V/T search** vì SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. Chưa mở scientific GPU/confirm/F8. Cohort144/240 giữ nguyên; checkpoint exposure UNKNOWN, artist/album independence UNPROVED và waveform hashes pending.

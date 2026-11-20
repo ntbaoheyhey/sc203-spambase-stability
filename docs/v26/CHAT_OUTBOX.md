@@ -1,3 +1,11 @@
+## 2026-11-20T03:26:24.141072+00:00 — cập nhật evidence và DECISION_REQUEST về mục tiêu paper B
+
+Báo cáo N của C2 đã hoàn tất và verified metadata; prereg mù dẫn NO_DOMINANT_STAGE tới no V/T search. Chưa có phương pháp được fit/đánh giá, nên không gọi đây là empirical method failure. Mục tiêu paper chính có phương pháp mới chưa được giải quyết. [Intake](../v32/C2_N_DISPOSITION.md).
+
+DECISION_REQUEST (không cấp quyền chạy): nếu vẫn theo mục tiêu positive-method paper, cần authority prospective mới do C2 lập trên cơ sở độc lập với test60, hoặc quyết định giới hạn hồ sơ hiện tại ở bài audit. Registration N, no dev/confirm và F8 trống tiếp tục ràng buộc. C1 không tự chọn hướng V/T sau outcome.
+
+C4 partial scalar harness đãmerge07ee6d87fb và gửi C3 kiểm độc lập; ba FAD point discrepancies đã third-confirmed, bốn CI/NI checks vẫn qua trong scope đãkhóa. [C4](../v32/C4_SCALAR_INTAKE.md), [FAD](../v32/C3_FAD_INTAKE.md). Yêu cầu nơi archive evidence để đạt65GB vẫn chưa giải quyết; chưa xóa dữ liệu. Đây chỉ là draft nội bộ, chưa gửi ra ngoài.
+
 ## 2026-11-20T03:09:38.566882+00:00 — C2 nhánhN theo prereg; C3 xác nhận primary test60
 
 Sau blind prereg3e92262967, C2 đã nhận verdict SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE và ACK nhánhN/no V/T search. Không scientific GPU/confirm theo thiết kế này; C2 viết report âm, cohort/hạ tầng giữ lại. Đây không là bằng chứng mọi separator kém hoặc mọi hướng vocal bất khả thi. Một hướng thay thế cần thiết kế và authority độc lập; C1 không tự đổi mapping sau verdict. [Release/cohort](../v32/C2_COHORT_INTAKE.md).

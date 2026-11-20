@@ -1,6 +1,6 @@
 # Kế hoạch paper v30
 
-Cập nhật sau blind prereg3e92262967: C2 đã nhận verdict đầy đủ và ACK nhánh **N / no V/T search** theo NO_DOMINANT_STAGE. B vẫn thuộc C2, nhưng phương pháp theo cơ chế hiện tại không được mở scientific GPU/confirm; C2 viết report âm và khuyến nghị theo§9. Chưa có đóng góp phương pháp mới cho paper chính. Hướng thay thế cần thiết kế và authority độc lập, không sửa mapping để tránh kết quả âm. [Prereg/cohort và receipt phát hành](../v32/C2_COHORT_INTAKE.md).
+[Báo cáo N của C2](../v32/C2_N_DISPOSITION.md) đã hoàn tất tại `c65619341a` (report commit `96786d3168`), C1 đã kiểm SHA/timing/copied primary và gates. Blind prereg `3e92262967` có trước VERDICT C1-012 và ánh xạ SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE sang **N / no V/T search**. Không method fit, scientific GPU hay confirm; đây là disposition của gate, không là thất bại thực nghiệm của một phương pháp đã đánh giá. Mục tiêu paper có phương pháp mới chưa đạt. Cohort144/240 giữ nguyên; checkpoint exposure UNKNOWN, artist/album independence UNPROVED, waveform hashes pending. Bản final N chưa merge vào C1; C2-022 NONBLOCKING không merge trước `2026-11-20T05:02:08+00:00`. F8 vẫn trống.
 
 Quyết định người dùng20/11/2026 08:37VN, ghi ở v32: **bài B do C2 là paper chính hướng ISMIR2027**. Bài A trở thành phần audit trong bài chính hoặc bài ngắn riêng. [Quyết định](../v32/DECISIONS.md). H1 cho thấy upstream PR5 đã thu được lợi ích và K1+ không thêm trên PR5 ở30s; H3 hai quality NULL; H4 chưa resolve cơ chế. Không giữ claim phương pháp mới hoặc cứu novelty bằng các nhánh K.
 
@@ -22,3 +22,7 @@ H1 numerical/structural và H2-G descriptive đã ghi riêng tại [H1](H1_REPOR
 [Phương pháp bài A](PAPER_METHODS_v30.md) phân biệt input coverage, valid output/native clock và effect của toàn stopping policy; không dùng geometry thay quality evidence.
 
 [Kết quả bài A](PAPER_RESULTS_v30.md) nối H1/H2-G/H3/H4/H5/H7 thành phần Results, giữ các kết quả âm cạnh gain và phân biệt quality với timing. H2-Q và localisation đã có aggregate đủ cohort; các report/receipt đã render giữ nguyên. Method B thuộc C2, baseline/harness thuộc C4 theo v32b.
+
+[C4 scalar harness](../v32/C4_SCALAR_INTAKE.md) đã merge tại `07ee6d87fb` từ lane pin `8c0027edf4`: 189 path đúng prefix, 19 source bundled trùng từng byte với package H1 gốc. Hai nguồn TRAIN cố định, năm arm × sáu hàng mỗi nguồn = 60 scalar rows; receipts Kaggle ghi sai khác tối đa 0 cho PQ/ViSQOL/Mel-SSIM/directional KL và exact support/lag/evaluator binding. C3 đã nhận pin C1 để kiểm độc lập. FAD distribution, vocal scoring, full harness admission và FREEZE còn mở; không C2 dev/confirm theo nhánh N.
+
+[FAD intake C3](../v32/C3_FAD_INTAKE.md): tại `0f4f5e376a`, cả ba point MISMATCH (K1 raw, H1 raw/aligned) đã có phép tính thứ ba xác nhận. K1 aligned MATCH_INDEPENDENT; bốn CI MATCH_WITHIN_MC và NI upper PASS theo tolerance đã khóa. H1 aligned tái lập được point C1 khi dùng cutoff gốc; chẩn đoán cutoff của hai mode raw chưa hoàn tất. Giữ số C1 gốc với nhãn pinned estimator, báo riêng số độc lập; không đổi estimator, tolerance, verdict hoặc chứng nhận full five-gate WIN. [Deviation về báo cáo](../v32/DEVIATIONS.md).
