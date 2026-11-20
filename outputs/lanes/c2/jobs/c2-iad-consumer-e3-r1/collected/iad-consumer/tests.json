@@ -1,0 +1,120 @@
+[
+  {
+    "test": "test_zero_and_off",
+    "pass": true,
+    "details": {
+      "zero_max_abs": 0.0,
+      "off_max_abs": 0.0
+    }
+  },
+  {
+    "test": "test_gradient_and_no_x",
+    "pass": true,
+    "details": {
+      "frozen_base": true,
+      "adapter_gradients": true,
+      "no_x_is_decoder_ft": true
+    }
+  },
+  {
+    "test": "test_checkpoint_parity",
+    "pass": true,
+    "details": {
+      "gradient_max_abs": 0.0
+    }
+  },
+  {
+    "test": "test_resume_and_loss",
+    "pass": true,
+    "details": {
+      "synthetic_loss_first": 0.632654070854187,
+      "synthetic_loss_last": 0.22124187648296356,
+      "resume_loss_abs_error": 0.0,
+      "not_train_smoke": true
+    }
+  },
+  {
+    "test": "test_loss_finite",
+    "pass": true,
+    "details": {
+      "identity_loss": 0.0,
+      "silence_gradients_finite": true
+    }
+  },
+  {
+    "test": "test_manifest_guards",
+    "pass": true,
+    "details": {
+      "no_x_loader_does_not_read_X": true,
+      "source_overlap_rejected": true,
+      "gate_rejected": true,
+      "stateless_sampling": true
+    }
+  },
+  {
+    "test": "test_c3_release_and_fixed_probe",
+    "pass": true,
+    "details": {
+      "c3_stage_schema": true,
+      "no_x_does_not_open_X": true,
+      "fixed_probe_repeatable": true,
+      "probe_preserves_weights_and_mode": true,
+      "split_and_pcm_hash_guards": true
+    }
+  },
+  {
+    "test": "test_oracle_render_and_export",
+    "pass": true,
+    "details": {
+      "w0_max_abs": 0.0,
+      "output_frames": 5177,
+      "float_roundtrip_exact": true,
+      "synthetic_only": true
+    }
+  },
+  {
+    "test": "test_native_support_and_no_x",
+    "pass": true,
+    "details": {
+      "native_frames": 1323000,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "no_x_guards": true,
+      "synthetic_only": true
+    }
+  },
+  {
+    "test": "test_nct_native_crop_and_no_x",
+    "pass_": true,
+    "details": {
+      "original_chunks_distinct": true,
+      "no_x_skips_waveform_and_z_x": true,
+      "native_windows": [
+        550,
+        120
+      ],
+      "repeatable_sampling": true,
+      "synthetic_only": true
+    }
+  },
+  {
+    "test": "test_nct_probe_preserves_chunk",
+    "pass_": true,
+    "details": {
+      "probe_uses_original_chunk": true,
+      "no_oracle_encode": true,
+      "synthetic_only": true
+    }
+  },
+  {
+    "test": "test_sonic_render_uses_cached_chunks",
+    "pass_": true,
+    "details": {
+      "cached_latent_w0_max_abs": 0.0,
+      "no_clean_encoding": true,
+      "synthetic_only": true
+    }
+  }
+]

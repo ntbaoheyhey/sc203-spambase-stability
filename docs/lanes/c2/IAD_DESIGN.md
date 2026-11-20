@@ -56,6 +56,8 @@ Tính GPU-giờ theo toàn session × số GPU được cấp, không chỉ kern
 
 Ledger tính bảo thủ toàn bộ timeout × 2 T4 cho từng intent đã submit, kể cả failure/acceptance chưa rõ; chưa hoàn lại phần không dùng khi chưa có thời gian session chính xác. Policy ở outputs/lanes/c2/v33_budget.json. Wheel runtime dùng archive private hoặc cùng năm wheel byte-identical sẵn trong K0, kiểm hash/size rồi cài offline. Mechanics r1 lỗi DNS trước test; smoke GPU r1 không thấy driver trước training. Hai lỗi không là scientific failure. Smoke r2 giữ nguyên recipe/code khoa học và đã VERIFIED200 bước/8 nguồn trên hai T4. Fixed TRAIN probe giảm; không phải chất lượng held-out. Full E2b400/64 khởi tạo mới đã RUNNING sau C4-056 ACK; E2b charged/reserved10/10, không được tự thêm session.
 
+E3 vòng 1 đã khóa đối xứng với C4 tại shared_e3_recipe_v33.json: 2.000 bước trên 147 nguồn, server 14.400 giây/trainer 14.220 giây, giữ 8 GPU-giờ cho session đầu trong cap 20 của mỗi arm. C3 cấp manifest COMPLETE riêng cho prefix; shard gốc vẫn PARTIAL_CHECKPOINT. Consumer CPU sẽ kiểm đủ 147 tensor/PCM/native crops trước GPU. Không warm-start từ E2 hoặc smoke; code khoa học NCT giữ pin dae668e5c6. Đây là kế hoạch trước outcome, chưa là kết quả E3.
+
 ## 6. Đánh giá và rủi ro
 
 Chỉ POOL_TRAIN và DEV_FIT; C2 không mở DEV_GATE. C3 phải cấp schema/pin trước train. Renderer xuất FLOAT và record support/hash, raw peak, tỷ lệ clipping; chính sách clamp phải khớp S/harness C3 trước so sánh. Test parity kiểm raw D(z).

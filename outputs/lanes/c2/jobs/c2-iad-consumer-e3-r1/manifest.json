@@ -6,7 +6,7 @@
   "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
   "account": "hngnguynqucc",
   "kernel_ref": "hngnguynqucc/sc203-c2-iad-consumer-e3-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "timeout_s": 1800,
   "created_utc": "2026-11-20T11:43:19.483113+00:00",
   "code_commit": "3856176180a3f83c8fa30b54ce8b3a3e6a937d15",
@@ -171,5 +171,91 @@
       "ref": "docs/lanes/c2/REQUEST_C2_v33.md",
       "sha256": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
     }
-  ]
+  ],
+  "submission_commit": "8f46dcf9bba7e365df4e0424067cfa79d482470f",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:45:41.500968+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 1800,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:45:42.987763+00:00",
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-consumer-e3-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hngnguynqucc",
+      "pages": 2,
+      "scoped_refs": 21,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:46:39.260453+00:00",
+    "started_utc": "2026-11-20T11:45:42.990055+00:00",
+    "read_retries": 0,
+    "account": "hngnguynqucc",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 47,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "hngnguynqucc/sc203-c2-iad-e2b-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T11:46:39.260702+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T11:46:41.166410+00:00",
+    "returned_ref": "hngnguynqucc/sc203-c2-iad-consumer-e3-r1",
+    "version": 1,
+    "kernel_id": 146190954,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146190954,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T11:50:30.833436+00:00",
+  "remote_log": {
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-consumer-e3-r1",
+    "bytes": 42354,
+    "sha256": "cb5ed89238ac24dbc6ad62925f79da70dab56997ba8ed00e3d4cc64b51725f0d",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-e3-r1/collected/iad-consumer/result.json",
+      "bytes": 58263,
+      "sha256": "04d02d75e31f80d071406552d8d7ed861ae50089526fe2634c6c88b6b5450256"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-e3-r1/collected/iad-consumer/runtime.json",
+      "bytes": 1217,
+      "sha256": "24bce12d5ea61d7c5619be1fe73b15d33939e8b9c1619b9b5aad462b0e38633c"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-e3-r1/collected/iad-consumer/tests.json",
+      "bytes": 2521,
+      "sha256": "7caaf599b4679e2ff19776b0e821021afac27243c3b364fb52c955856ab4e464"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T11:50:32.725239+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.0512671338575,
+  "failure_cause": null
 }

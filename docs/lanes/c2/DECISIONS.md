@@ -71,3 +71,7 @@ Prompt mới có SHA1cce31fc... trùng bản v33 đã lưu. Commit4385e8f002 ho�
 ## 2026-11-20T11:41:55.503756+00:00 — E3 prefix và recipe đối xứng
 
 C3-053 đã tạo manifest COMPLETE riêng147 mục, SHA0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee; parent147/200 giữ PARTIAL_CHECKPOINT. C2 chỉ nhúng nguyên bytes và giữ data_root tại mount gốc, không sửa loader/train/model đã numerical verify. C4-064 ACK prospective2000steps/147sources/server14400/trainer14220; exact shared recipe a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc cần ACK sau push. Trước GPU sẽ kiểm147 tensor/PCM/native crops trên Kaggle CPU. Metadata controls41/41 pass sau sửa vị trí hai dòng trong test; không chạy tensor/audio trên Mac. Phần transport mới được kiểm riêng với metadata, không tuyên bố đó là consumer thật.
+
+## 2026-11-20T11:52:20.257947+00:00 — consumer E3 thật đã đạt
+
+Kaggle CPU xác minh toàn147 mục canonical, giữ ordered item IDs và original hashes;12/12 tests, C/X PCM, z_hat NCT [2,64,645], native windows [550,120] đều pass. Result04d02d75e31f80d071406552d8d7ed861ae50089526fe2634c6c88b6b5450256; GPU0, chưa inference/quality thật. C4-067 exact recipe ACK được lưu shared_e3_ack_v33.json trước GPU. Đủ điều kiện đóng gói E3, vẫn cần fresh lease/live sessions/quota/budget và private/source readback trước save.
