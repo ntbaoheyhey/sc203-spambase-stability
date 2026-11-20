@@ -199,3 +199,7 @@ C1-097 báo S trừ X trên cùng 32 nguồn có PQ tăng 0,5864 (CI95 0,3871 đ
 ## 2026-11-20T19:23:04Z — Đối chứng X sai đã đủ 32 nguồn
 
 Checkpoint E3 và ẑ của clip đích giữ cố định. Mỗi nguồn dùng X của một nguồn khác trong cùng cohort, seed 20333. Đủ 224 biến thể cho cả năm w. So hash PCM giữa hai output ghép cùng clip, cả 224 cặp trùng ở w = 0. Ở mỗi w dương, cả 224 cặp khác nhau. Kết quả xác nhận thay X làm đổi output. Mức hại và dấu hiệu chép nội dung cần C3 đo trên cùng waveform. Gói đã ghép sẵn reference đúng, X nguồn cho và năm cặp arm cùng w. [Gói chấm](../../../outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json) · [Kết quả renderer](../../../outputs/lanes/c2/jobs/c2-v34-shuffle-fit32-r1/collected/iad-render-runtime/result.json)
+
+## 2026-11-20T19:37:54Z — So lợi ích riêng của X ở cùng chất lượng
+
+C2-105 đã giao C3 gói shuffle ở commit 1771d7feed, gồm E3 đúng X cùng w và X của nguồn cho. Với IAD-S, cùng một w có thể cho PQ khác E3. Theo điều kiện quy nguyên nhân trong G1_RULE của C1, gói IAD-S sẽ yêu cầu thêm hiệu E3 trừ IAD-S ở PQ của từng điểm E3 trên hai metric fidelity. C3 nội suy giữa các mức w kề nhau của IAD-S, dựng lại giao điểm trong mỗi lượt bootstrap theo nguồn và báo cả trường hợp thiếu giao. Phép so cùng w vẫn đo thay đổi do đổi tín hiệu điều kiện ở cùng cường độ. [Luật G1 đang soạn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/f5cefab457dc96eb3c3ead80a1bdd25dbd1af9ab/docs/v33/G1_RULE.md)

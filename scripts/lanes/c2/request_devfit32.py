@@ -10,6 +10,30 @@ from dispatch_io_c2 import read_json, write_json
 from package_v34 import BASE_RENDER, C3_PIN, JOBS, OUT, ROOT, WAVES, cohort_release
 
 
+def matched_iad_s_request(paired_arms):
+    """Use correct-X operating points as targets and the ordered IAD-S grid as the comparator."""
+    by_strength = {arm.rsplit('_w', 1)[1]: arm for arm in paired_arms}
+    grid = ['0000', '0250', '0500', '0750', '1000']
+    if set(by_strength) != set(grid) or len(paired_arms) != len(grid):
+        raise ValueError('The matched-PQ contrast requires all five IAD-S strengths')
+    control = [by_strength[w] for w in grid]
+    return dict(
+        quality_metric='Audiobox PQ',
+        target_arms=[paired_arms[arm] for arm in control],
+        comparator_grid=control,
+        contrast='Correct-X E3 minus IAD-S at the PQ of each measured correct-X operating point',
+        fidelity_metrics=['Mel-SSIM', 'Multi-Mel-SNR'],
+        panels=['DEV_FIT32', 'locked FOCUS/vocal union'],
+        aggregation='Average eligible variants within source, then weight sources equally on the same panel.',
+        interpolation='Use adjacent IAD-S strengths in the listed order. At multiple crossings or a flat '
+                      'segment at the target PQ, take the highest supported fidelity for each metric.',
+        uncertainty='Recompute both systems, target PQ and the interpolated control in each shared '
+                    'source-bootstrap draw. Report paired pointwise CI95, n sources and n pairs.',
+        missing_support='Do not extrapolate. Report missing intersections for both the point estimate '
+                        'and the draws. Distinguish a CI on supported draws from an unconditional CI.',
+    )
+
+
 def build(jobs, *, include_original):
     release, _ = cohort_release(WAVES, 'c3-v33-waveforms')
     cohort = release['rows'][:224]
@@ -57,6 +81,9 @@ def build(jobs, *, include_original):
                         or pin['pcm_float32_sha256'] != canonical[role + '_pcm_float32_sha256']):
                     raise ValueError('C/X differ between the original and full waveform stage for ' + key)
             condition = item.get('conditioning', {})
+            if condition.get('x_source') == 's_reencode' and (
+                    condition.get('row_id') != key or condition.get('source_id') != canonical['source_id']):
+                raise ValueError('IAD-S must use the reconstruction of its own target: ' + key)
             if condition.get('x_source') == 'shuffled':
                 donor = records[condition['row_id']]
                 if (donor['source_id'] == canonical['source_id'] or donor['source_id'] != condition['source_id']
@@ -75,7 +102,10 @@ def build(jobs, *, include_original):
             joined[key] = item
     if set(joined) != set(expected):
         raise ValueError(f'Incomplete DEV_FIT32 coverage: {len(joined)} of 224 pairs')
-    x_source = joined[expected[0]].get('conditioning', {}).get('x_source', 'x')
+    conditions = {item.get('conditioning', {}).get('x_source', 'x') for item in joined.values()}
+    if len(conditions) != 1 or not conditions <= {'x', 's_reencode', 'shuffled'}:
+        raise ValueError('A scoring request must use one conditioning source across all shards')
+    x_source = conditions.pop()
     comparisons = dict(unit='source', intervals='paired source bootstrap, retain support failures',
                        fidelity=['Mel-SSIM','Multi-Mel-SNR','ViSQOL','LSD'], quality=['Audiobox PQ','FAD-CLAP','KL'],
                        panels=['all 32','locked FOCUS','17 upstream vocal sources','every degradation type'])
@@ -99,6 +129,8 @@ def build(jobs, *, include_original):
         comparisons['reference'] = dict(request=reference_path.relative_to(ROOT).as_posix(),
             sha256=sha256(reference_path.read_bytes()).hexdigest(), per_strength=pairing,
             raw_comparison_mounts=reference['kernel_sources'], reuse_existing_scores=True)
+        if x_source == 's_reencode':
+            comparisons['matched_pq'] = matched_iad_s_request(pairing)
     if x_source == 'shuffled':
         comparisons['donor_copy'] = dict(
             coefficient='dot(Y_shuffle - Y_X, X_donor - X_target) / squared_norm(X_donor - X_target)',
