@@ -34,3 +34,7 @@
 - D021: C4-033 rút diễn giải false/false sau khi kiểm source author PR5 và historical T0 EXACT đều true/true. B.1 yêu cầu cấu hình tác giả, C1 ACK C4-023 canonical theo C3; giữ FP32/no autocast/true,true và nguyên AST. Không có run khoa học dùng override. Controls-r3 không chứng nhận source mới; remote controls-r4 sẽ kiểm lại. Evidence precision_author_resolution_v33.json.
 
 - D022: Stage8 verify r1 trên khanhvyk bị chặn full live capacity HTTP404 trước save. Không bỏ session unreadable. Giữ manifest/log, chuyển r2 sang hoangan269 thuộc lease C4 và cấp viewer private qua canonical lock nếu cần; source/version/hash giữ nguyên. Không có compute r1.
+
+## 2026-11-20T09:25:05.717249+00:00 — tiếp tục độc lập và thay transport wheel
+
+REQUEST_C4_v33 thay lệnh dừng lịch sử; Antigravity không khả dụng. Session79860 đã kết thúc HTTP403 tại grant; chưa ghi C4-045/046 và không submit GPU. Readback chỉ đọc xác nhận original recipient còn403, mirror privatev1 và K0/stage8 khớp source/version. Chọn mirror archive đồng SHA; giữ nguyên code C2 và recipe, park r1 chưa submit. R2 ghi CUDA thật trước model và bật internet theo allocation C2-r2/C3, không đổi pip offline. C3 đã có latent-fit4 metadata28/28; ưu tiên BLEND/M1 đủ bốn nguồn theo shard đã khóa.

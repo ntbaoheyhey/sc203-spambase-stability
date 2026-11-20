@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 import time
 
 
@@ -14,15 +15,31 @@ def main(spec):
     delivery = validate_delivery(json.loads(Path(spec['delivery_path']).read_text()))
     contract = delivery['training_contract']
     assert spec['training_contract'] == contract
+    out = Path(delivery['dft0_spec']['output_name'])
+    out.mkdir(exist_ok=False)
+    import torch
+    count = torch.cuda.device_count()
+    names, errors = [], []
+    for index in range(count):
+        try:
+            names.append(torch.cuda.get_device_name(index))
+        except Exception as error:
+            errors.append(dict(index=index, exception_type=type(error).__name__))
+    accelerator = dict(visible_gpu_count=count, requested_gpu_count=contract['allocated_gpus'],
+        cuda_available=torch.cuda.is_available(), gpu_names=names, device_errors=errors,
+        torch_version=str(torch.__version__), cuda_version=torch.version.cuda,
+        python_version=sys.version.split()[0], model_calls=0, training_steps=0,
+        scope='Actual device visibility before C2 runtime setup/model execution')
+    (out/'accelerator.json').write_text(json.dumps(accelerator, indent=2)+'\n')
+    assert accelerator['cuda_available'] and not errors, 'CUDA unavailable; inspect accelerator.json'
+    assert count == len(names) == contract['allocated_gpus'] == 2, 'Expected two actual visible T4s; inspect accelerator.json'
+    assert all('T4' in name for name in accelerator['gpu_names'])
     # Verify all sixteen C/X files remotely before any model call; no audio output.
     from v33_stage8_verify_worker import main as verify_stage
     verify_stage(dict(spec, binding=delivery['stage8_binding']))
-    import torch
-    assert torch.cuda.device_count() == contract['allocated_gpus'] == 2
-    assert all('T4' in torch.cuda.get_device_name(i) for i in range(2))
+    (out/'stage8-verify.json').write_bytes(Path('c4-v33-stage8-verify/result.json').read_bytes())
     namespace = {'__name__':'c4_pinned_c2_worker', '__file__':'c4_pinned_c2_worker.py'}
     exec(compile(delivery['c2_worker_source'], namespace['__file__'], 'exec'), namespace)
-    out = Path(delivery['dft0_spec']['output_name'])
     failure = None
     try:
         namespace['main'](delivery['dft0_spec'], delivery['c2_files'])
@@ -49,6 +66,7 @@ def main(spec):
         wall_s=time.perf_counter()-started, gpu_h=None, allocated_gpus=2,
         charged_reserved_gpu_hours=contract['server_timeout_s']*2/3600,
         gpu_hours_basis='Full requested server reservation, not measured session time',
+        accelerator=accelerator,
         metric_calls=0, quality_scores_read=False)
     (out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     if failure is not None:

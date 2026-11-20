@@ -34,7 +34,7 @@ if __name__ == '__main__':
         [*paths,args.guard_proof,scripts/'prepare_v33_dft0.py',scripts/'guards.py',
          scripts/'job_c4.py',scripts/'package_c4.py',Path('docs/lanes/c4/DFT0_EXECUTION_v33.md')],
         phase='v33-pool-train',result_root='c4-v33-dft0-e2a',entrypoint='v33_dft0_worker',
-        kernels=delivery['kernel_sources'],datasets=delivery['dataset_sources'],gpu=True,internet=False,
+        kernels=delivery['kernel_sources'],datasets=delivery['dataset_sources'],gpu=True,internet=True,
         authority=dict(phase='v33-pool-train',study='v33',split='POOL_TRAIN',official_split='train',
             arm='DFT0',bucket=contract['bucket'],training_contract_sha256=canonical_hash(contract)))
     path=folder/'manifest.json';record=json.loads(path.read_text())
@@ -43,5 +43,5 @@ if __name__ == '__main__':
     record['kernel_source_pins']=delivery['kernel_source_pins']
     record['collect_paths']=['c4-v33-dft0-e2a/'+name for name in
         ('result.json','c2-worker-result.json','recipe.json','probe_before.json','probe_after.json',
-         'mechanics.json','runtime.json','train.jsonl','failure.json')]
+         'mechanics.json','runtime.json','train.jsonl','failure.json','accelerator.json','stage8-verify.json')]
     path.write_text(json.dumps(record,indent=2)+'\n')
