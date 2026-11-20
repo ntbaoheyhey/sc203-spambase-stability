@@ -1,6 +1,6 @@
 # Chuyển baseline C4 sang scorer C3
 
-C4 chỉ render và tạo request metadata; C3 chạy scorer ở commit pin. Chưa có request khoa học thực vì S/Cv DEV_FIT chưa được phát hành. Adapter hiện là source đã review/AST, không phải kết quả numerical.
+C4 chỉ render và tạo request metadata; C3 chạy scorer ở commit pin. C3-043 đã phát hành 28 cặp của bốn nguồn DEV_FIT đầu. C4 đã đọc trực tiếp ba private remote source/result và đối chiếu immutable split/record bytes; input/reference bundle tại outputs/lanes/c4/inputs/v33/devfit_p001*.json. C3 consumer kiểm đủ28 item và8 full/prefix controls PASS, receipt SHA9da13fd1638c66ef00e153b410b181bac603ad00cb3da942ef03b514b23278ba. Đây là integrity/transport, chưa phải bảng chất lượng baseline. BLEND/M1 đang đóng gói; chưa gửi request chấm.
 
 Mỗi renderer xuất file SHA256, decoded little-endian float32 PCM SHA256, sample rate, channels, subtype và scoring support. Toán BLEND/M1/POST/D3 không đổi. BLEND/M1 giữ support 1.320.960; POST/D3 xử lý full 1.323.000 rồi crop. C3-041 đã ACK tại aa1b21ce3106d75e6d771af9cf671dc9d2008ecc (API v1.1): candidate common support được nhận với khai báo tường minh; C/X/S endpoint vẫn full. Không pad hoặc đổi vùng fit M1.
 

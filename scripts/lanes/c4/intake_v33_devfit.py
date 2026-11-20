@@ -4,11 +4,14 @@ Audio, tensors, and numerical scoring stay on Kaggle. C3 consumer receipts
 supply observed FLAC subtypes and full decoded PCM hashes before packaging.
 """
 import argparse
+import ast
+import base64
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
+import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from account_pool_c4 import metadata
@@ -26,6 +29,20 @@ def sha(raw):
 
 def git_bytes(commit, path):
     return subprocess.check_output(['git', 'show', commit+':'+str(path)], cwd=ROOT)
+
+
+def embedded_hashes(source):
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and len(node.value) > 1000:
+            try:
+                payload = json.loads(zlib.decompress(base64.b64decode(node.value)))
+            except (ValueError, zlib.error):
+                continue
+            if isinstance(payload, dict) and set(payload) == {'files', 'spec'}:
+                hashes = {name:sha(body.encode()) for name,body in payload['files'].items()}
+                assert hashes == payload['spec']['source_hashes']
+                return hashes
+    raise ValueError('Expected immutable C3 source payload')
 
 
 def remote_json(account, ref, name, expected=None):
@@ -87,10 +104,13 @@ def main():
         observed = metadata(authenticate(recipient), 'kernel', manifest['kernel_ref'])
         assert observed['private'] and observed['version'] == manifest.get('version', 1)
         assert observed['source_sha256'] == manifest['script_sha256']
-        assert sha(git_bytes(commit, folder/'run.py')) == observed['source_sha256']
+        script = git_bytes(commit, folder/'run.py')
+        assert sha(script) == observed['source_sha256']
         if label == 'consumer':
             raw = remote_json(recipient, manifest['kernel_ref'], manifest['result_path'])
-            assert json.loads(raw)['source_hashes'] == manifest['source_hashes']
+            hashes = embedded_hashes(script)
+            assert json.loads(raw)['source_hashes'] == hashes
+            assert all(manifest['source_hashes'].get(k) == v for k,v in hashes.items())
         else:
             raw = git_bytes(commit, folder/'collected'/manifest['result_path'])
             remote_json(recipient, manifest['kernel_ref'], manifest['result_path'], raw)

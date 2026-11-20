@@ -42,3 +42,7 @@ REQUEST_C4_v33 thay lệnh dừng lịch sử; Antigravity không khả dụng. 
 ## 2026-11-20T09:31:06.094499+00:00 — trạng thái package chưa submit
 
 DFT0-r2 bị chặn trước save tại atomic reservation vì r1 dùng status PARKED_SUPERSEDED ngoài schema sổ ngân sách. Giữ guard11-test nguyên byte. R1 vẫn là package PREPARED về transport, thêm lifecycle PARKED_BEFORE_SUBMISSION/superseded_by; authenticated absence và không start/reservation đã kiểm. Pre-submit nguyên bản từ chối r1 vì source/input đã đổi. Không có refund hay bỏ charge của attempted job. Sau correction reserved_totals vẫn E2a0/E3 0. Evidence admission-errors.jsonl của r2 giữ nguyên, chưa save hoặc charge.
+
+## 2026-11-20T09:34:11.194060+00:00 — intake DEV_FIT bốn nguồn
+
+C3 release67fdfef62d và consumer source8f7dc4d3 đã đọc lại trên Kaggle, private/version/source hashes khớp. Consumer28/28 và8 full/prefix controls PASS; C/X/S PCM16, Cv FLOAT thực. Pinned worker payload hashes là tập source runtime; manifest còn hai packaging scripts, nên đối chiếu exact payload bytes thay vì đồng nhất sai hai tập. Intake giữ đủ28pair theo shard1 trước số, dùng C3 raw PCM/file hashes. Không tải waveform/tensor; không tự tính metric trên Mac. Tiếp tục BLEND/M1 CPU với đúng11alpha và40bước M1.
