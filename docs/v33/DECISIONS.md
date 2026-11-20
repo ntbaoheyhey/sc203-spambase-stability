@@ -59,3 +59,9 @@ Lịch nhắc đúng chatc1, ACTIVE15 phút, giữ nguyên ID. Read-thread cho t
 Đã đọc lại attachment/REQUEST và yêu cầu tiếp tục hiện tại; STOP vắng. Reminder app/TOML khớp current thread và15phút, không suy lần delivery mới. C3-083/C4-109/C2-094 merge/push e13cc9c973,78dc204d33,5959d6980c:269lane paths;19C3 tests,5C4tests,16C2science bindings/budget giữ nguyên. Không rerun receipt writer sau merge.
 
 Diagnostic E2 vào E2_REVIEW/paper:350tables/840source rows/140rawbindings,n4/28. Lag0 ở8samples không là nghe sạch; thiếuDFT0 diagnostic; không fitgain/align/loại mẫu. Brief sửa E0 thànhpartial, giữ adversePOST vàparameter mismatch. PDF6+1/15fonts đã xem trang5–7, trang1–4 byte-identical review trước. Không khoa học trênMac,subagent/CUA hoặcsubmit/IAM. C1-079 phân biệt FAD source/outcome và D3 bounded plan trongcap.
+
+## 2026-11-20T14:59:16.164028+00:00 — D3 có trần riêng, PR và reminder đã đối chiếu
+
+C1 kiểm yêu cầu C2/C4 và BASELINE_PLAN: 100 GPU-giờ là cap IAD.3–IAD.5, D3 B.5 là probe được giao riêng. Vì chưa có numeric D3 scoring cap, C1 cụ thể hóa thành 2 GPU-giờ/một session/14 cặp hiện có; không rút từ render_eval hoặc DFT0 và không thêm arm/tuning. Audit/final package còn thiếu nên chỉ allocation, chưa save authorization. Xem D3_SCORING_ALLOCATION.md.
+
+PR4 diagnostic body đã cập nhật 14:53Z và kiểm lại khớp SHA d139b88183d8, draft/base/title giữ nguyên. Reminder app view/TOML/environment vẫn ACTIVE 15 phút đúng current chat, không mutation hoặc duplicate; không suy delivery mới. C2-094 merge đã xong; C1-080 sẽ ACK sau push.
