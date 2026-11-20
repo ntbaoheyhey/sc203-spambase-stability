@@ -6,7 +6,7 @@ import subprocess
 from account_pool_c2 import c2_guard
 from dispatch_io_c2 import read_json
 
-INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power', 'iad-mechanics'}
+INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power', 'iad-mechanics', 'iad-checkpoint'}
 SCIENCE = {'iad-train'}
 CONSUMER = {'iad-consumer'}
 RENDER = {'iad-render'}
@@ -146,6 +146,18 @@ def admission(root, folder, manifest):
         assert any(p['ref'] == manifest['budget_policy_path'] for p in manifest['inputs'])
         from budget_c2 import admission as budget_admission
         budget_admission(root, root/folder, manifest, read_json(root/manifest['budget_policy_path']))
+    if manifest['purpose'] == 'iad-checkpoint':
+        assert manifest.get('authority_path')=='docs/lanes/c2/REQUEST_C2_v33.md'
+        assert c2_guard()['version']>=3
+        validate_iad_runtime(manifest,metadata)
+        assert manifest['real_data_model_calls']==manifest['quality_metrics_computed']==0
+        training=read_json(root/manifest['training_manifest_path'])
+        proof=read_json(root/manifest['smoke_proof_path'])
+        assert training['status']=='COMPLETE' and training['kernel_ref']==manifest['training_ref']
+        assert training['account']==manifest['account'] and training['data_scope']=='POOL_TRAIN'
+        assert proof['train_200_step_smoke_complete'] and proof['kernel_ref']==training['kernel_ref']
+        assert proof['checkpoint_sha256']==manifest['checkpoint_sha256']
+        assert set(metadata['kernel_sources'])=={'aajayagh/sc203-v25-k0-stage-aajayagh-r1',training['kernel_ref']}
     if manifest['purpose'] == 'iad-mechanics':
         assert manifest.get('synthetic_only') is True, 'Mechanics must not read scientific waveforms'
         assert manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md'

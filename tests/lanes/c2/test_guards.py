@@ -219,6 +219,29 @@ class GuardTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             authority.admission(self.root, folder, row)
 
+    def test_checkpoint_readback_is_cpu_only_and_bound_to_owned_training(self):
+        folder,row,metadata=self.fixture(purpose='iad-checkpoint')
+        self.record['version']=3;self.lease_path.write_text(json.dumps(self.record))
+        ref='sirvesta128/sc203-c2-smoke-control'
+        row.update(authority_path='docs/lanes/c2/REQUEST_C2_v33.md',
+            real_data_model_calls=0,quality_metrics_computed=0,training_ref=ref,
+            training_manifest_path='training.json',smoke_proof_path='proof.json',checkpoint_sha256='a'*64)
+        (self.root/'training.json').write_text(json.dumps(dict(status='COMPLETE',kernel_ref=ref,
+            account='sirvesta128',data_scope='POOL_TRAIN')))
+        (self.root/'proof.json').write_text(json.dumps(dict(train_200_step_smoke_complete=True,
+            kernel_ref=ref,checkpoint_sha256='a'*64)))
+        metadata['kernel_sources']=['aajayagh/sc203-v25-k0-stage-aajayagh-r1',ref]
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        with patch.object(authority,'validate_iad_runtime'):
+            authority.admission(self.root,folder,row)
+            row['checkpoint_sha256']='b'*64
+            with self.assertRaises(AssertionError):authority.admission(self.root,folder,row)
+            row['checkpoint_sha256']='a'*64;row['quality_metrics_computed']=1
+            with self.assertRaises(AssertionError):authority.admission(self.root,folder,row)
+            row['quality_metrics_computed']=0;metadata['enable_gpu']=True
+            (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+            with self.assertRaises(AssertionError):authority.admission(self.root,folder,row)
+
     def test_dispatcher_preserves_rejected_and_uncertain_manifest_bytes(self):
         for state in ['SUBMITTING', 'SUBMISSION_REJECTED']:
             folder, _, _ = self.fixture(status=state)
