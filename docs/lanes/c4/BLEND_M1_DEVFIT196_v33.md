@@ -9,6 +9,8 @@ Bảy shard BLEND/M1 đã COMPLETE và C4 xác minh độc lập đủ 2.352 out
 
 Cohort giữ canonical offset 28, toàn bộ biến thể của từng nguồn, không giao bốn nguồn E2 ban đầu. Tất cả nguồn khoa học đồng byte với shard1: 11 alpha 0..1, M1 40 bước Adam/lr0.05/weights0.1, fit Cv→S rồi áp X; không đọc clean để fit. S PCM16 được đọc lại; output FLOAT dài1320960, stereo44100Hz. Hai endpoint hash PCM trùng prefix S/X. Chưa chọn alpha, không thêm điểm matched-PQ.
 
+Trong delivery này, `Cv_FLOAT.wav` là codec roundtrip của input bị lỗi X: worker C3 tạo `z_x = E(X)`, decode `z_x`, rồi clamp/crossfade/trim theo cấu hình gốc. C4 gọi tín hiệu này là V trong hàm M1. Nó không phải clean C hoặc `C_ORACLE_ROUNDTRIP` của E2; fit V→S rồi áp vào X không đọc clean để tối ưu DSP.
+
 Mọi job nằm trên vyonle ở private version1; ref Kaggle dùng blend-m1, còn folder local dùng blend_m1. Shard7 từng bị chặn trước save khi đủ năm CPU; chỉ admission sau slot trống, giữ log và không có uncertain-save retry. C1-069 đã tạo bảy canonical locks để C3 tiếp tục guarded readback/grants.
 
 Có 14 request fast/full dưới outputs/lanes/c4/requests/v33_blend_m1_p002_fast.json đến p008_full.json, từng request đã qua pinned C3 validator aa1b21ce3106d75e6d771af9cf671dc9d2008ecc. Các request full là giao diện dữ liệu, không tự mở thêm GPU budget. C3 giữ scorer và mọi thống kê.

@@ -3,16 +3,14 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import fcntl
-from functools import lru_cache
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import time
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2]/'v25'), str(Path(__file__).resolve().parents[2]/'v24')]
 from guards import check_local, c4_guard, science_allowed
-from dispatch_io import read_json,write_json,read_status
+from dispatch_io import read_json
 from kaggle_access import ALLOWED, authenticate, quota
 
 ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
@@ -25,11 +23,13 @@ def check():
 
 def command(*args):
     # A stalled read-only collector must not hold all admission indefinitely.
-    timeout = 900 if args[:2] == ('scripts/lanes/c4/job_c4.py', 'collect') else None
+    action = args[1] if args[:1] == ('scripts/lanes/c4/job_c4.py',) else None
+    timeout = {'collect': 900, 'status': 120}.get(action)
     try:
         result = subprocess.run([sys.executable,*args],capture_output=True,text=True,timeout=timeout)
     except subprocess.TimeoutExpired:
-        raise RuntimeError('Metadata collection exceeded 900s; no resubmission; inspect partial files') from None
+        raise RuntimeError('Metadata ' + str(action) + ' exceeded ' + str(timeout) +
+                           's; no resubmission; inspect manifest and partial files') from None
     if result.returncode:
         for line in result.stderr.splitlines():
             try:
@@ -64,6 +64,7 @@ def cycle(held_accounts=(), collect_only=False):
     check()
     held_accounts=set(held_accounts)
     root=Path('outputs/lanes/c4/jobs'); counts=Counter(); gpu_counts=Counter(); targets=[]
+    deferred_reads=[]
     for path in sorted(root.glob('*/manifest.json')):
         row=read_json(path)
         gpu=read_json(path.with_name('kernel-metadata.json'))['enable_gpu']
@@ -71,20 +72,33 @@ def cycle(held_accounts=(), collect_only=False):
         # An uncertain save stays intact while its owner is explicitly held.
         # Other live jobs on that owner may still be polled and collected.
         if row['status'] in ACTIVE and not (row['account'] in held_accounts and row['status']=='SUBMITTING'):
-            row['status']=read_status(row['account'],row['kernel_ref'])
-            row['last_checked_utc']=datetime.now(timezone.utc).isoformat()
-            write_json(path,row)
+            # Kaggle authentication owns process-global state. Poll each owner
+            # in a separate process and never infer a status after a failed read.
+            try:
+                command('scripts/lanes/c4/job_c4.py','status',str(path.parent))
+            except RuntimeError:
+                if not collect_only:
+                    raise
+                deferred_reads.append(dict(job=path.parent.name,action='status'))
+                continue
+            row=read_json(path)
         if row['status'] in ACTIVE:
             (gpu_counts if gpu else counts)[row['account']]+=1
         if candidate(path):
             targets.append(path)
             if row['status'] in TERMINAL and not row.get('end_utc'):
-                command('scripts/lanes/c4/job_c4.py','collect',str(path.parent))
+                try:
+                    command('scripts/lanes/c4/job_c4.py','collect',str(path.parent))
+                except RuntimeError:
+                    if not collect_only:
+                        raise
+                    deferred_reads.append(dict(job=path.parent.name,action='collect'))
+                    continue
                 row=read_json(path)
                 print(json.dumps(dict(event='C4_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
     if collect_only:
         print(json.dumps(dict(event='C4_RECONCILED_NO_SUBMISSIONS',
-            utc=datetime.now(timezone.utc).isoformat(),jobs=len(targets))),flush=True)
+            utc=datetime.now(timezone.utc).isoformat(),jobs=len(targets),deferred_reads=deferred_reads)),flush=True)
         return True
     for path in sorted(targets,key=rank):
         row=read_json(path)
