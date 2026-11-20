@@ -16,9 +16,11 @@ Dataset: yongyizang/MSRBench revision1b7087548d99cda8cec39be8525532bf67cce2af; V
 
 Preserve the complete private Kaggle archive and a small cohort receipt with member SHA256/size/CRC, not decoded audio. Reject duplicate/traversing ZIP paths, encrypted members, missing pairs or unexpected membership. Public input access is a frozen URL and archive digest; it does not alter private SC203 IAM. Usual STOP/disk/lease/full-owner-capacity/exact-ref guards still apply.
 
-## Subsequent stages remain closed
+## Stage2: separate fixed released-baseline authority
 
 The intake authority does not admit inference or scoring. After inspecting its metadata, prospectively bind a separate released-BSRNN inference/metric protocol and its guard tests to the exact cohort receipt. Use the existing author default once, preserve failures and report runtime/export/environment differences; no checkpoint, seed or training search. A partial or current-release reproduction is never labeled exact historical paper parity without its missing bindings. FAD requires the complete declared population; two-file or two-channel controls cannot substitute for a published cohort score.
+
+The separate phase public-reproduction-baseline is restricted to PUBLIC_BSR_PROTOCOL.md: full250 DT0 vocal pairs, one fixed released BSRNN source/config/checkpoint, seed0 and author-default FLAC export. It requires a complete pre-outcome archive/cohort receipt, six verified current-source SI-SNR controls and a new remote guard proof covering the baseline helper and all19 authority tests. Its only mounts are the verified intake kernel and pinned metric-runtime wheels. A layout diagnostic, incomplete cohort, changed source, extra dataset or C2 mount is rejected. Until every prerequisite is verified and committed, inference remains inadmissible; the inventory phase itself is unchanged.
 
 Source readbacks: outputs/lanes/c4/provenance/reproduction_sources/. No external waveform or outcome was read when this plan was written.
 

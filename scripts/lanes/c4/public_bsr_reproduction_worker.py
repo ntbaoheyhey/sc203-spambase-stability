@@ -2,6 +2,7 @@
 import ast
 import hashlib
 import importlib.util
+import importlib.metadata
 import json
 import os
 from pathlib import Path
@@ -52,8 +53,10 @@ def main(spec):
     for name, expected in spec['source_hashes'].items():
         assert sha(name) == expected
     authority = spec['authority']
-    assert authority['phase'] == 'public-reproduction-baseline' and authority['official_split'] == 'validation'
-    assert not authority['c2_dependent'] and not authority['quality_selection'] and authority['training_steps'] == 0
+    from public_baseline_guard import PUBLIC_BASELINE_AUTHORITY
+    from guards import science_allowed
+    assert authority == PUBLIC_BASELINE_AUTHORITY
+    science_allowed(dict(authority=authority, new_test_compute=False))
     os.environ['CUDA_VISIBLE_DEVICES'] = '0'
     from src.lanes.c4.eval.c1_runtime import materialize
     materialize(json.loads(Path('src/lanes/c4/eval/c1_sources.json').read_text()), Path.cwd())
@@ -103,6 +106,8 @@ def main(spec):
                             MelRNN=types.SimpleNamespace(MelRNN=module.MelRNN)))
     model = author['load_generator'](config, str(checkpoint), device='cuda:0')
     torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats()
+    setup_s = time.perf_counter()-started
+    scalar_s = 0.
     rows, reference_paths, output_paths = [], [], []
     with zipfile.ZipFile(archive) as bundle:
         for index, entry in enumerate(cohort['records']):
@@ -129,17 +134,21 @@ def main(spec):
             assert output_sr == sr and rendered.shape == clean.shape and np.isfinite(rendered).all()
             info = sf.info(output)
             assert info.subtype == 'PCM_16', 'Retain author default FLAC transport'
+            tick = time.perf_counter()
+            sisnr_record = sisnr(clean.T,rendered.T)
+            mmsnr_record = multi_mel_snr(clean.T,rendered.T,sr)
+            scalar_s += time.perf_counter()-tick
             row = dict(source_id=entry['source_id'], input=entry['mixture'], target=entry['target'],
                        output=dict(path=str(output.relative_to(out)), sha256=sha(output), bytes=output.stat().st_size,
                                    sample_rate=sr, frames=info.frames, channels=info.channels, subtype=info.subtype),
-                       inference_s=inference_s, sisnr=sisnr(clean.T,rendered.T),
-                       mmsnr=multi_mel_snr(clean.T,rendered.T,sr))
+                       inference_s=inference_s, sisnr=sisnr_record, mmsnr=mmsnr_record)
             rows.append(row); reference_paths.append(str(paths['target'])); output_paths.append(str(output))
             with row_path.open('a') as stream:
                 stream.write(json.dumps(row,allow_nan=False)+'\n')
     bsr_peak = dict(allocated=torch.cuda.max_memory_allocated(), reserved=torch.cuda.max_memory_reserved())
     del model
     torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+    clap_started = time.perf_counter()
     clap_pin = json.loads(Path('src/lanes/c4/eval/msr_clap_pin.json').read_text())
     model_root = out/'clap'
     for pin in clap_pin['files']:
@@ -157,6 +166,7 @@ def main(spec):
         np.save(out/(name+'-embeddings.npy'),values)
     fad = frechet_from_embeddings(embeddings['reference'],embeddings['prediction'],source_count=250,
             embedding_id='msrkit_transformers_clap_htsat_unfused_stereo_channels')
+    clap_fad_s = time.perf_counter()-clap_started
     controls['complete_fad_population'] = fad['status'] == 'VALID' and fad['embedding_rows'] == [500,500]
     complete = all(r[k]['status'] == 'VALID' for r in rows for k in ['sisnr','mmsnr'])
     summary = {k:float(np.mean([r[k]['value'] for r in rows])) if complete else None for k in ['sisnr','mmsnr']}
@@ -172,9 +182,13 @@ def main(spec):
                   model_revision=model_pin['model_revision'], config=model_pin['params'],
                   clap_revision=clap_pin['revision'], metric_device='cuda:0 CLAP; CPU scalar/covariance',
                   runtime_lock_sha256=sha('runtime-lock.json'),
+                  packages={n:importlib.metadata.version(n) for n in
+                            ['torch','torchaudio','numpy','scipy','transformers','soundfile','einops']},
                   bsr_memory=bsr_peak, clap_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
                   clap_peak_reserved_bytes=torch.cuda.max_memory_reserved(),
                   wall_s=time.perf_counter()-started, gpu_h=None, gpu=torch.cuda.get_device_name(0), used_gpus=1,
+                  setup_s=setup_s, synchronized_inference_s=sum(r['inference_s'] for r in rows),
+                  scalar_metrics_s=scalar_s, clap_setup_embedding_fad_s=clap_fad_s,
                   tf32=dict(matmul=torch.backends.cuda.matmul.allow_tf32,cudnn=torch.backends.cudnn.allow_tf32),
                   official_split='validation', training_steps=0, quality_selection=False, c2_dependent=False,
                   author_environment_reproduced=False, historical_paper_parity='UNRESOLVED_EXACT_BINDINGS',

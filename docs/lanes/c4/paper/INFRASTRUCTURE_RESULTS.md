@@ -1,6 +1,6 @@
 # Baseline and evaluation infrastructure — limited results
 
-These are implementation and feasibility findings on fixed historical TRAIN inputs. They are not dev-selected baseline quality, confirm outcomes or a Method B improvement claim. C2's preregistered N disposition leaves the scientific comparison unrun.
+The baseline feasibility and C1 parity findings below use fixed historical TRAIN inputs; separate synthetic controls and public archive diagnostics are explicitly identified. They are not dev-selected baseline quality, confirm outcomes or a Method B improvement claim. C2's preregistered N disposition leaves the scientific comparison unrun.
 
 | Component | Observed result | Receipt |
 |---|---|---|
@@ -41,3 +41,9 @@ SM5 reports70.124s and36.523s for the same CLI-process scope, peak allocated10,9
 The SEP adaptation reports60.200s setup and72.395s total wall time, one used T4, peak allocated2,340,144,640bytes and reserved3,619,684,352bytes. Per-source separation takes6.078s/1.570s and restoration1.020s/0.801s; reconstruction max errors are2.98e-8/1.49e-8. These are execution/algebraic controls, with metric_calls0. [SEP receipt](../../../../outputs/lanes/c4/jobs/c4-sep-bsr-smoke-r3/collected/c4-sep-bsr-smoke/result.json).
 
 FAD parity uses saved H1 TRAIN64 vectors and unchanged point threading,65.137s CPU wall time. Exact agreement does not validate embedding generation or bootstrap confidence intervals. [Scoped audit](../FAD_PARITY_AUDIT.md).
+
+The prospective public-validation reproduction uses a distinct SI-SNR implementation from pinned torchmetrics1.8.2. Six synthetic controls passed before any public waveform was decoded: author example, averaging distinct stereo channels, offset invariance, constant-reference missingness, unequal support rejection and nonfinite rejection. The example result is15.091756820678711dB; this validates the fixture and wrapper, not a published baseline score. [Verified proof](../../../../outputs/lanes/c4/provenance/c4-sisnr-tests-r1_verified.json), [worker receipt](../../../../outputs/lanes/c4/jobs/c4-sisnr-tests-r1/collected/c4-sisnr-tests/result.json).
+
+Public archive intake r1 passed its frozen archive size/hash assertions, then failed its FLAC directory assumption. A subsequent layout job's save explicitly rejected the failed intake kernel as an input. Both attempts remain recorded, with no waveform decoding or model/metric calls. The independent metadata diagnosis downloads the same frozen public archive on Kaggle; no public inference or published-number reproduction has been validated. [Intake failure](../../../../outputs/lanes/c4/jobs/c4-msrbench-intake-r1/manifest.json), [rejected layout mount](../../../../outputs/lanes/c4/jobs/c4-msrbench-layout-r1/manifest.json), [deviation](../DEVIATIONS.md).
+
+C3's reported PQ/ViSQOL build failed before scoring at its immutable scalar-audit pin. This is an environment failure, not evidence of a numerical mismatch; raw Mel-SSIM/KL remains the completed independent scope. [Existing C3 intake](../../../../outputs/lanes/c4/provenance/c3_scalar_intake.json); coordination C4-013 ACK from C3 at2026-11-20T04:28:33UTC.

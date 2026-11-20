@@ -17,8 +17,8 @@ def main(spec):
     sys.path.insert(0,str(Path.cwd()/'scripts/lanes/c4'))
     out=Path('c4-guards');out.mkdir(exist_ok=False)
     log=io.StringIO()
-    suite=unittest.defaultTestLoader.discover('tests/lanes/c4',pattern='test_guards.py')
-    assert suite.countTestCases() >= 7, 'Guard tests were not discovered'
+    suite=unittest.defaultTestLoader.discover('tests/lanes/c4',pattern='test_*guard*.py')
+    assert suite.countTestCases() == 19, 'All nineteen authority tests must be discovered'
     result=unittest.TextTestRunner(stream=log,verbosity=2).run(suite)
     (out/'tests.log').write_text(log.getvalue())
     receipt=dict(status='COMPLETE_C4_GUARDS' if result.wasSuccessful() else 'FAIL_C4_GUARDS',

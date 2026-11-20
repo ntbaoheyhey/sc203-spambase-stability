@@ -89,6 +89,11 @@ def science_allowed(manifest):
         require(authority == PUBLIC_INTAKE_AUTHORITY,
                 'Public intake must match the exact validation inventory-only authority')
         return True
+    if phase == 'public-reproduction-baseline':
+        from public_baseline_guard import PUBLIC_BASELINE_AUTHORITY
+        require(authority == PUBLIC_BASELINE_AUTHORITY,
+                'Public baseline must match the exact fixed validation protocol')
+        return True
     require(authority.get('official_split') == 'train', 'Only official TRAIN inputs are admitted for this phase')
     require(phase in {'guard-test', 'bootstrap', 'parity', 'smoke', 'dev', 'confirm'}, 'Unknown C4 phase')
     if phase in {'dev', 'confirm'}:
@@ -113,7 +118,11 @@ def validate_public_intake_proof(root, manifest):
     proof = json.loads((root/path).read_text())
     require(proof.get('all_pass') is True and proof.get('private_verified') is True
             and proof.get('phase') == 'guard-test', 'Public intake requires verified remote guards')
-    for name in ['scripts/lanes/c4/guards.py', 'tests/lanes/c4/test_guards.py']:
+    names = ['scripts/lanes/c4/guards.py', 'tests/lanes/c4/test_guards.py']
+    if manifest.get('authority', {}).get('phase') == 'public-reproduction-baseline':
+        names += ['scripts/lanes/c4/public_baseline_guard.py',
+                  'tests/lanes/c4/test_public_baseline_guard.py', 'scripts/lanes/c4/guard_worker.py']
+    for name in names:
         require(proof['source_hashes'].get(name) == sha(root/name),
                 'Public intake guard tests do not cover current source')
     require(any(p['ref'] == path.as_posix() and p['sha256'] == pin['sha256']
@@ -125,8 +134,12 @@ def pre_submit(root, folder, manifest):
     job_folder(root, folder)
     c4_guard(manifest['account'], manifest['kernel_ref'])
     science_allowed(manifest)
-    if manifest['authority']['phase'] == 'public-reproduction-intake':
+    if manifest['authority']['phase'] in {'public-reproduction-intake', 'public-reproduction-baseline'}:
         validate_public_intake_proof(root, manifest)
+    if manifest['authority']['phase'] == 'public-reproduction-baseline':
+        from public_baseline_guard import validate_public_baseline, validate_public_baseline_mounts
+        validate_public_baseline(root, manifest)
+        validate_public_baseline_mounts(json.loads((root/folder/'kernel-metadata.json').read_text()), manifest)
     for pin in manifest.get('inputs', []):
         path = Path(pin['ref'])
         require(not path.is_absolute() and '..' not in path.parts, 'Nonrelative source pin')
