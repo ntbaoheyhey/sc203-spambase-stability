@@ -32,8 +32,10 @@ Fidelity: Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD và metric vocal. Quality: Audiob
 
 HTDemucs 4.0.1, checkpoint 955717e8-8726e21a.th và SHA trong `separator_pins.json`; shifts=1, split=True, overlap=0.25, segment mặc định, RNG=0 như smoke baseline. Lấy vocal tensor chưa rescale; accompaniment=`X-vocal(X)` để bảo toàn mix, cùng quy tắc residual cho S. Không dùng `S-vocal(X)` trong SEP_SM_V. SM5 cho hai stem dùng cùng prompt và seed cố định; không tìm prompt riêng. Export stem không normalize/clamp thêm trước cộng, ngoài clamp đã thuộc CLI SM5 được ghi rõ.
 
-Primary vocal metric đề nghị khóa: Multi-Mel-SNR tăng là tốt, đo trên vocal do extractor C3 cố định tách candidate và clean cùng recipe. Đây là pseudo-reference, không phải vocal ground truth. C3 phải xác nhận metric/extractor trước khi chạy; không chọn lại metric sau số. Đơn vị bootstrap là nguồn: tính paired delta theo clip, trung bình trong nguồn, bootstrap 10,000 lần seed 3304, percentile CI95.
+Primary vocal metric đề nghị khóa: Multi-Mel-SNR tăng là tốt, đo trên vocal do extractor C3 cố định tách candidate và clean cùng recipe. Đây là pseudo-reference, không phải vocal ground truth. C3 phải xác nhận metric/extractor trước khi chạy; không chọn lại metric sau số. Đơn vị bootstrap là nguồn: tính paired delta theo clip, trung bình trong nguồn, bootstrap 10,000 lần seed 20261120, percentile CI95.
 
 Mỗi biến thể GO chỉ nếu cận dưới CI95 của delta vocal so với S > 0 và delta PQ mix trung bình >= -0.05; báo cả CI95 PQ. Không đạt thì KILL biến thể đó. Kết luận GO D3 khi ít nhất một biến thể đạt; công khai cả hai và giới hạn kiểm hai biến thể, không tuyên bố kiểm định family-wise. C1 quyết định có đưa vào IAD. Hết một tuần, viết D3_PROBE_NOTE.md một trang; thiếu dữ liệu/hạ tầng sau ba cách sửa là BLOCKED gửi C1, không bịa verdict khoa học.
 
 RUNS.csv ghi mỗi run: ID, mục đích, cấu hình/pin, commit, split, số chính hoặc NOT_RUN/ERROR, GPU-giờ. Trước mỗi DEV_GATE gửi FREEZE chứa commit/config/input/harness cho mọi arm; không đọc số IAD DEV_GATE trước FREEZE. P2 baseline bổ sung chỉ sau GO và yêu cầu G0_NOVELTY của C1.
+
+Đồng bộ trước outcome với STATS_PLAN của C1: D3 dùng seed bootstrap 20261120, vẫn 10.000 draw/CI95 cặp theo nguồn. C1 điều hành thống kê; C3 tính CI. T2/T3/T4 và H0/H-B/D3/R0 trong CLAIMS_MAP là đích của các runner này.
