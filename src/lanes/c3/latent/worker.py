@@ -181,9 +181,14 @@ def stage_only(spec):
                               n_complete=len(rows),failures=failures)),flush=True)
 
 
-def main(spec):
+def main(spec, *, stage_input=None):
+    stage_input = stage if stage_input is None else stage_input
     assert (Path('/') / 'kaggle/input').is_dir(), 'Model/audio work only on Kaggle'
-    assert spec['campaign'] == 'v33' and spec['engine'] == 'SM5_PR5_FP32'
+    assert spec['engine'] == 'SM5_PR5_FP32'
+    if spec['campaign'] == 'v34':
+        assert all(r['split'] == 'DEV_GATE' for r in spec['items'])
+    else:
+        assert spec['campaign'] == 'v33'
     assert all(r['inner_split'] == 'train' and r['split'] in {'POOL_TRAIN', 'DEV_FIT', 'DEV_GATE', 'CONFIRM'} for r in spec['items'])
     OUT.mkdir(exist_ok=True)
     started = time.monotonic()
@@ -209,7 +214,7 @@ def main(spec):
         record = copy_resume_files(candidates[0], OUT / 'items', spec, prior)
         prior[record['row_id']] = record
     first = next((r for r in spec['items'] if r['row_id'] not in prior), None)
-    first_staged = stage(first, spec) if first else None
+    first_staged = stage_input(first, spec) if first else None
     cli_reference = None
     if first and spec.get('verify_author_first'):
         folder = first_staged[0]
@@ -247,7 +252,7 @@ def main(spec):
             break
         begin = time.monotonic()
         try:
-            folder, waves, hashes = first_staged if item is first else stage(item, spec)
+            folder, waves, hashes = first_staged if item is first else stage_input(item, spec)
             with torch.inference_mode():
                 audio = torch.from_numpy(waves['X'].T.copy()).to('cuda')
                 chunks = make_overlapping_chunks(audio, geometry)
@@ -305,7 +310,7 @@ def main(spec):
             break
     complete_ids = {r['row_id'] for r in completed}
     result = dict(status='COMPLETE' if len(complete_ids) == len(spec['items']) else 'PARTIAL_CHECKPOINT',
-        campaign='v33', engine=spec['engine'], account=spec['account'], n_requested=len(spec['items']),
+        campaign=spec['campaign'], engine=spec['engine'], account=spec['account'], n_requested=len(spec['items']),
         n_complete=len(complete_ids), remaining_ids=[r['row_id'] for r in spec['items'] if r['row_id'] not in complete_ids],
         failures=failures, contract_sha256=spec['contract_sha256'], split_lock_sha256=spec['split_lock_sha256'],
         wall_s=time.monotonic()-started, artifact_bytes=artifact_bytes,

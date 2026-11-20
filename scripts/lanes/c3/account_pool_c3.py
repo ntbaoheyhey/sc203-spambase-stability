@@ -54,7 +54,15 @@ def validate_output_audience(record, kind, ref, recipients):
     assert kind in {'kernel', 'dataset'}
     owner, slug = ref.split('/')
     assert owner in record['leases']['C3'], 'Output owner is not leased to C3'
-    assert slug.startswith('sc203-c3-v33-'), 'Not a C3 v33 output'
+    # C1-087 names these two retained v25 resources and one internal reader.
+    legacy_demucs = {
+        ('kernel', 'lquangnhtt/sc203-v25-t6-vocals-train198-r1'),
+        ('dataset', 'lquangnhtt/sc203-v25-analysis-wheels'),
+    }
+    if (kind, ref) in legacy_demucs:
+        assert set(recipients) == {'sirvesta128'} and 'sirvesta128' in record['leases']['C2']
+    else:
+        assert slug.startswith('sc203-c3-v33-'), 'Not a C3 v33 output'
     audience = set(record['leases']['C2']) | set(record['leases']['C4'])
     assert recipients and set(recipients) <= audience, 'Output viewers must be current C2/C4 accounts'
 

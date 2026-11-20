@@ -1,0 +1,22 @@
+"""Refresh tables after a group of completed private multi-source scoring batches."""
+import argparse
+from pathlib import Path
+from kaggle_v34 import program,submit,collect,TABLES
+from run_focus_v34 import inputs,TABLES as FOCUS_TABLES
+from devfit32_inputs_v34 import OUT
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('action',choices=('submit','collect'));p.add_argument('owner');p.add_argument('name')
+    p.add_argument('--batch',action='append',default=[]);p.add_argument('--fad',action='store_true')
+    args=p.parse_args()
+    if args.action=='collect':
+        outputs=TABLES|FOCUS_TABLES|{'iad_by_type_private.csv'}
+        if args.fad:outputs.add('fad32.csv')
+        collect(args.owner,args.name,outputs,'devfit32',OUT/'devfit32_v34'/args.name)
+    else:
+        if not args.batch:raise ValueError('At least one completed component batch is required')
+        spec=inputs();spec.update(batches=args.batch,run_fad=args.fad)
+        names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic')
+        spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
+        submit(args.owner,args.name,program(Path('src/lanes/c3/refresh_devfit32_v34.py'),spec,'devfit32'),
+               kernels=args.batch,timeout=32400 if args.fad else 1800)

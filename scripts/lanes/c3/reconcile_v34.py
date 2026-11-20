@@ -1,5 +1,6 @@
 """List C3's owned Kaggle sessions and completed jobs that still need collection."""
 import argparse
+import csv
 import json
 import time
 from pathlib import Path
@@ -27,6 +28,14 @@ def inventory(owner):
         row = json.loads(path.read_text())
         if row.get('account') == owner:
             manifests[row['kernel_ref']] = row
+    collected_refs = set()
+    runs = Path('outputs/lanes/c3/RUNS.csv')
+    if runs.exists():
+        with runs.open(newline='') as stream:
+            for row in csv.DictReader(stream):
+                result = row.get('result_path')
+                if result and Path(result).is_file():
+                    collected_refs.add(row.get('kaggle_ref'))
     active, pending, unreadable = {}, [], {}
     for ref in sorted(refs):
         try:
@@ -36,7 +45,7 @@ def inventory(owner):
                                getattr(getattr(error, 'response', None), 'status_code', None)]
             continue
         if state == 'COMPLETE':
-            if not manifests.get(ref, {}).get('end_utc'):
+            if ref not in collected_refs and not manifests.get(ref, {}).get('end_utc'):
                 pending.append(ref)
         elif state not in {'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}:
             active[ref] = state
