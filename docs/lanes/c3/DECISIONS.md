@@ -146,3 +146,6 @@ User continuation remains active; Antigravity unavailable. Existing heartbeat ve
 
 ## 2026-11-20T13:37:29.497457+00:00: exact-byte evidence archive and verified consumer
 Commit hook rejected mount-audit raw JSON because it contains runtime absolute mount paths. Preserve the unchanged2677bytes in deterministic gzip, record both compressed and original hashes in manifest.result_archive, and list the shipped archive in outputs. Raw local evidence is retained. Hook policy is unchanged. DEV_FIT196 consumer independently verified196items/28sources,1177files/981PCM/392tensors; no model/metric calls.
+
+## 2026-11-20T14:01:18.166739+00:00: read throttling and collector recovery
+Kaggle live status returned HTTP429/Retry-After10. Prior collector82817 exited after read-only failure; it was already absent before replacement. Three infrastructure tests verify separate owner processes, no inferred state after an unreadable job, continued independent collect-only reads, and fail-closed admission. New collector65266/caffeinate65267 uses pushed75b972039aef167e921b1d7bb7c67442c2789db8; no remote cancellation/save in recovery. E2 admission C3-079 was delivered at e96b0b6a0f. Existing session91939 still owns the POST admission; never repeat save.

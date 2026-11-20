@@ -4,6 +4,6 @@ Bạn sẽ đánh giá chất lượng tổng thể của các phiên bản cùn
 
 Trước khi bắt đầu, dùng tai nghe trong nơi yên tĩnh và chỉnh âm lượng tham chiếu ở mức thoải mái. Giữ mức âm lượng đó trong bài thử. Bạn có thể dừng, nghỉ hoặc rút lui bất cứ lúc nào theo hướng dẫn của người vận hành.
 
-Nghe bản tham chiếu và từng phiên bản. Bạn có thể chuyển qua lại, nghe lại và lặp một đoạn. Chấm mỗi phiên bản từ0 đến100:0–20 kém,20–40 yếu,40–60 trung bình,60–80 tốt,80–100 rất tốt. Phiên bản không khác bản tham chiếu về chất lượng nên nhận100. Dùng toàn thang khi phù hợp; không buộc phải xếp mỗi phiên bản vào một mức khác nhau.
+Nghe bản tham chiếu và từng phiên bản. Bạn có thể chuyển qua lại, nghe lại và lặp một đoạn. Chấm mỗi phiên bản từ 0 đến 100: 0–20 kém, 20–40 yếu, 40–60 trung bình, 60–80 tốt, 80–100 rất tốt. Phiên bản không khác bản tham chiếu về chất lượng nên nhận 100. Dùng toàn thang khi phù hợp; không buộc phải xếp mỗi phiên bản vào một mức khác nhau.
 
 Thực hiện hai trang luyện trước khi chấm chính thức. Điểm luyện không được phân tích. Không trao đổi điểm với người khác. Nếu âm thanh không tải, bị ngắt do thiết bị hoặc giao diện lỗi, báo người vận hành; không cố đoán điểm. Nghỉ giữa hai phần khi cần.

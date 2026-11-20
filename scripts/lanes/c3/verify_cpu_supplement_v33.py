@@ -73,7 +73,12 @@ def clean_clap(folder, spec, result):
     rows = {row['source_id']: row for row in result['rows']}
     assert len(rows) == len(result['rows']) == result['n_sources'] == len(items)
     assert rows.keys() == items.keys() and result['model_calls'] == 2 * len(items)
-    raw_rows = (folder / 'collected/c3-v33-clean-clap/rows.jsonl').read_bytes()
+    rows_path = folder / 'collected/c3-v33-clean-clap/rows.jsonl'
+    # The initial collection allowlist omitted this redundant sidecar. Validate
+    # the producer's exact serialization from the fully bound result if absent;
+    # do not invent a downloaded file or recompute embeddings.
+    raw_rows = (rows_path.read_bytes() if rows_path.exists() else
+                ''.join(json.dumps(row, allow_nan=False) + '\n' for row in result['rows']).encode())
     assert sha(raw_rows) == result['rows_sha256']
     assert [json.loads(line) for line in raw_rows.splitlines()] == result['rows']
     repeats = []
@@ -105,7 +110,8 @@ def clean_clap(folder, spec, result):
     return dict(status='VERIFIED_BOUND_CLEAN_CLAP', n_sources=len(rows), model_calls=result['model_calls'],
                 anchor_all_exact=result['anchor_all_exact'], anchor_repeats=repeats,
                 reference_result=spec['reference_result'], numerical_source_hashes=spec['numerical_source_hashes'],
-                embedding_dimension=512, fad_computed=False)
+                embedding_dimension=512, fad_computed=False,
+                rows_validation='collected_jsonl' if rows_path.exists() else 'producer_serialization_hash_from_bound_result')
 
 
 def diagnostic_summary(spec, result):

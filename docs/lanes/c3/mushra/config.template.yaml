@@ -4,7 +4,7 @@ testId: sc203_p3_DRAFT_DO_NOT_RUN
 bufferSize: 4096
 stopOnErrors: true
 showButtonPreviousPage: false
-remoteService: service/write.php
+# Draft only: no result sender. The pinned FinishPage ignores writeResults.
 pages:
   - type: generic
     id: instructions
@@ -40,9 +40,7 @@ pages:
         condition_b: configs/sc203_p3/assets/REPLACE_S.wav
         condition_c: configs/sc203_p3/assets/REPLACE_BASELINE.wav
         condition_d: configs/sc203_p3/assets/REPLACE_IAD.wav
-  - type: finish
-    id: finish
-    name: Finished / Hoàn tất
-    content: "Thank you. Cảm ơn bạn."
-    showResults: false
-    writeResults: true
+  - type: generic
+    id: review_done
+    name: Review complete / Duyệt xong
+    content: "Draft only; ratings are not sent. Bản nháp không gửi rating."
