@@ -76,7 +76,7 @@ def find_waveform(pin):
 
 def score_visqol(reference,candidate,sample_rate,binary,model,folder,whole):
     import numpy as np
-    import scipy.signal
+    import librosa
     import soundfile as sf
     # Official audio mode requires48kHz mono. The declared PCM16 transport
     # and three equal whole-clip crops are preserved.
@@ -85,10 +85,10 @@ def score_visqol(reference,candidate,sample_rate,binary,model,folder,whole):
     boundaries=np.linspace(0,len(ref),4,dtype=int) if whole else [0,len(ref)]
     values=[]
     for index,(left,right) in enumerate(zip(boundaries[:-1],boundaries[1:])):
-        a=scipy.signal.resample_poly(ref[left:right],160,147)
-        b=scipy.signal.resample_poly(deg[left:right],160,147)
+        a=librosa.resample(ref[left:right],orig_sr=44100,target_sr=48000,res_type='soxr_hq')
+        b=librosa.resample(deg[left:right],orig_sr=44100,target_sr=48000,res_type='soxr_hq')
         p=folder/('r'+str(index)+'.wav');q=folder/('d'+str(index)+'.wav')
-        sf.write(p,a,48000,subtype='PCM_16');sf.write(q,b,48000,subtype='PCM_16')
+        sf.write(p,np.clip(a,-1,1),48000,subtype='PCM_16');sf.write(q,np.clip(b,-1,1),48000,subtype='PCM_16')
         output=folder/('visqol-'+str(index)+'.csv')
         command([binary,'--reference_file',p,'--degraded_file',q,
                  '--similarity_to_quality_model',model,'--results_csv',output])
@@ -119,9 +119,10 @@ def run_waveforms(payload):
     predictor.model.enable_autocast=False
     assert importlib.metadata.version('audiobox-aesthetics')=='0.0.4'
     receipt.update(python=platform.python_version(),versions={name:importlib.metadata.version(name)
-        for name in ['numpy','scipy','soundfile','torch','torchaudio','audiobox-aesthetics']},
+        for name in ['numpy','scipy','soundfile','torch','torchaudio','audiobox-aesthetics','librosa','soxr']},
         device='cpu',dtype='float32',independent_visqol_build=True,
-        c1_modules_imported=False,resampler='scipy.signal.resample_poly160/147, defaults',
+        c1_modules_imported=False,resampler='librosa.resample soxr_hq float64 mono',
+        transport_inspected_after_independent_commit='0f5c7bdbcd',
         scope='Eight prespecified sources; S_on/S_off; raw whole/tail only')
     (out/'environment.json').write_text(json.dumps(receipt,indent=2)+'\n')
     rows=[];waveform_proofs=[]
@@ -135,8 +136,10 @@ def run_waveforms(payload):
         for arm in ['S_on','S_off']:
             for region,left,right in [('whole',0,1320960),('tail',882000,1320960)]:
                 reference=waves['C'][left:right];candidate=waves[arm][left:right]
-                pq=float(predictor.forward([dict(path=torch.from_numpy(candidate.T.copy()),sample_rate=44100)])[0]['PQ'])
                 folder=root/(item['source_id']+'-'+arm+'-'+region);folder.mkdir()
+                pq_input=folder/'candidate-float.wav'
+                sf.write(pq_input,candidate,44100,subtype='FLOAT')
+                pq=float(predictor.forward([dict(path=str(pq_input))])[0]['PQ'])
                 visqol,crops=score_visqol(reference,candidate,44100,binary,model,folder,region=='whole')
                 expected=item['expected'][arm][region]
                 comparisons={}
@@ -153,7 +156,8 @@ def run_waveforms(payload):
                     statuses={k:v['status'] for k,v in comparisons.items()})),flush=True)
     result=dict(status='COMPLETE_C3_WAVEFORM_VERIFICATION',compute_location='Kaggle',rows=rows,
         waveform_proofs=waveform_proofs,environment=receipt,source_ids=payload['source_ids'],
-        sample_sha256=payload['sample_sha256'],clean_room=True,aligned_rescored=False,
+        sample_sha256=payload['sample_sha256'],independent_metric_installation=True,
+        transport_compared_after_independent_source_push=True,aligned_rescored=False,
         c1_verdict_changed=False,wall_s=time.monotonic()-start,
         discrepancy_policy='Third minimal Kaggle calculation and preprocessing diagnosis required before FINDING')
     (out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')

@@ -2,7 +2,7 @@
   "job": "c3-waveforms-raw-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r1",
-  "status": "PREPARED",
+  "status": "SUPERSEDED_PRE_SUBMISSION",
   "created_utc": "2026-11-20T03:25:04.423657+00:00",
   "timeout_s": 3600,
   "script_sha256": "47b94c1a61913d5944aa9075e85639a9a17b263282421697e572f4ee0c3f7370",
@@ -700,5 +700,7 @@
     "c3-waveforms"
   ],
   "result_path": "c3-waveforms/result.json",
-  "task": "C3 independent verification; TRAIN/metadata only"
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "superseded_by": "c3-waveforms-raw-r2",
+  "reason": "After independent source push, inspect documented pinned transport: soxr_hq and FLOAT file API. No scientific execution or changed tolerance."
 }
