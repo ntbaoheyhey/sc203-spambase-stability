@@ -1,0 +1,50 @@
+{
+  "repo": "yongyizang/MSRKit",
+  "commit": "70b715d9f543993d458a6f5fa1600c8b9b2b1c35",
+  "model_repo": "yongyizang/MSRChallengeBaseline",
+  "model_revision": "e3d2e56b96ff861468492a0eac1b7694edb83a9d",
+  "checkpoint": {
+    "filename": "melrnn/Vocals.pth",
+    "sha256": "7206d45c657f02b10becfa1f0d5626636793a5529ece5dcd23e89b383a4c1e6c",
+    "bytes": 22514585
+  },
+  "config_sha256": "de3dc7f8ae3f70f3619e29ba7743d805a171f4edfe2e4e2b6b7f61baa628d2ce",
+  "source_files": [
+    {
+      "repo": "yongyizang/MSRKit",
+      "path": "models/MelRNN.py",
+      "url": "https://raw.githubusercontent.com/yongyizang/MSRKit/70b715d9f543993d458a6f5fa1600c8b9b2b1c35/models/MelRNN.py",
+      "sha256": "42155dae8588fad1310a7c6ac06fa4e85a0e1e45cff3197bda29f0c8978edc86"
+    },
+    {
+      "repo": "yongyizang/MSRKit",
+      "path": "modules/generator/RNNBlock.py",
+      "url": "https://raw.githubusercontent.com/yongyizang/MSRKit/70b715d9f543993d458a6f5fa1600c8b9b2b1c35/modules/generator/RNNBlock.py",
+      "sha256": "4602d7898379c8c544a80cd188b901ae1dc045decf9b66788af66173983b0fa8"
+    },
+    {
+      "repo": "yongyizang/MSRKit",
+      "path": "modules/spectral_ops.py",
+      "url": "https://raw.githubusercontent.com/yongyizang/MSRKit/70b715d9f543993d458a6f5fa1600c8b9b2b1c35/modules/spectral_ops.py",
+      "sha256": "43d4766e893de38fe2737447f1bd249dfc401720e30251f708d773253e08aec4"
+    }
+  ],
+  "code_license": "MIT",
+  "weights_license": "Apache-2.0",
+  "params": {
+    "hidden_channels": 128,
+    "num_layers": 4,
+    "num_groups": 4,
+    "window_size": 2048,
+    "hop_size": 512,
+    "sample_rate": 48000
+  },
+  "inference": {
+    "precision": "float32",
+    "device": "cuda:0",
+    "full_clip": true,
+    "channel_policy": "channels as independent batch rows, matching author process_audio",
+    "seed": 0,
+    "training_steps": 0
+  }
+}

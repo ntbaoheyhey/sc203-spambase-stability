@@ -38,3 +38,6 @@ Additional eligibility discrepancy: public_model_metadata.json pins the official
 2. CUP BSRNN checkpoint only Google Drive/Baidu with unknown official HF: FAIL; the pinned README links yongyizang/MSRChallengeBaseline.
 3. CUP validation vocal1.42/Zimt0.015: FAIL against Table1; the vocal value is1.3298 and that table has no Zimtohrli column.
 Disposition: R01 and all unchecked corrected rows remain quarantined. No further A4 revision round; C4 proceeds from source pins. Published challenge scores are context only, never SC203 selection targets.
+
+## Additional source-license readback
+Independent raw LICENSE reads at C1's pinned commits found Apollo CC-BY-SA-4.0 and Resemble MIT. A4's corrected D1 source-license assertions (MIT/Apache-2.0 respectively) are still wrong. Keep source and model permission pins separately; baseline_code_licenses.json records hashes. This is independent resolution after the one correction round, not another request to A4.
