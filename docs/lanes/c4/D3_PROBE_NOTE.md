@@ -1,6 +1,6 @@
 # D3: hai nguồn đã có waveform, chưa có verdict
 
-D3 đã tạo đủ hai biến thể SEP_SM và SEP_SM_V trên 14 cặp của hai nguồn vocal 1492585 và 1683638. Chưa có điểm vocal/PQ hoặc CI95; hai shard có n=2 nguồn, chưa có kết luận GO/KILL cho panel vocal DEV_FIT.
+D3 đã tạo đủ hai biến thể SEP_SM và SEP_SM_V trên 14 cặp của hai nguồn vocal 1492585 và 1683638. C4 đã tiếp nhận 42 hàng fast score tại `D3_FAST_RESULTS_v33.md`; điểm vocal/PQ và CI95 vẫn thiếu, nên chưa có kết luận GO/KILL cho panel vocal DEV_FIT. Review metadata mới tại `D3_SCORING_CONTINUATION_v33.md` xác nhận hai request runtime C3 giữ nguyên items/renderer, nhưng gói full PREPARED chưa chứa vocal component; cần kế hoạch chấm mix/vocal có thời gian và ngân sách rõ ràng.
 
 Kernel hoangan269/sc203-c4-v33-d3-p001-r2 COMPLETE/private v1; result SHA c7566be7b9316a1af2b7d29be781d8960b6f3e2b4457ac895340d56672613c14. C4 đã đối chiếu source/result và mọi input/output binding với request. Worker 633.5916644419999 giây; chỉ dùng GPU0, không suy attributable GPU-giờ từ quota account vì full E2 chạy đồng thời. R1 khanhvyk không submit do inventory404; failure/absence được giữ.
 
