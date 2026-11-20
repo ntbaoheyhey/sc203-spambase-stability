@@ -41,8 +41,9 @@ def main():
         kernels.update(p['source_ref'] for p in waves.values())
         fixtures.append(dict(source_id=fixture['source_id'],waves=waves,rows=rows))
     author=json.loads(read('outputs/lanes/c3/provenance/c4_original_metric_sources/receipt.json',merged=False))
-    wheels=json.loads(read('outputs/lanes/c3/provenance/c4_metric_wheels.json',merged=False))
+    wheels=json.loads(read('outputs/lanes/c3/provenance/c4_metric_wheels_cp313.json',merged=False))
     read('docs/lanes/c3/C4_AUDIT_CONTRACT.md',merged=False)
+    read('docs/lanes/c3/C4_TRANSPORT_DIAGNOSIS.md',merged=False)
     read('outputs/lanes/c3/provenance/c4_original_metric_sources/extract_kl_ssim_mass.py.txt',author['sha256'],merged=False)
     payload=dict(c1_merged_pin=C1,c4_pin=C4,fixtures=fixtures,original_author_metric=author,scalar_wheels=wheels)
     raw=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
@@ -51,7 +52,7 @@ def main():
     code+='payload_bytes=gzip.decompress(base64.b85decode('+repr(base64.b85encode(gzip.compress(raw,mtime=0)).decode())+'))\n'
     code+='assert hashlib.sha256(payload_bytes).hexdigest()=='+repr(hashlib.sha256(raw).hexdigest())+'\n'
     code+='run_c4_scalar(json.loads(payload_bytes))\n'
-    name='c3-c4-mel-kl-r1'
+    name='c3-c4-mel-kl-r2'
     make(name,'vanthinhh',code,'c3-c4-scalar',inputs=sorted(pins),source_files=sources,internet=True,priority=3)
     folder=ROOT/'outputs/lanes/c3/jobs'/name
     metadata=json.loads((folder/'kernel-metadata.json').read_text());metadata['kernel_sources']=sorted(kernels)

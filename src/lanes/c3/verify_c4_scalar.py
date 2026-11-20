@@ -22,7 +22,9 @@ def independent_mel_scores(reference,candidate):
     for picture in pictures:
         profile=picture.mean(axis=1)
         distributions.append(profile/(profile.sum()+1e-10))
-    p,q=distributions
+    # The pinned C1/C4 profile calls the author's directional function with
+    # candidate first and clean second. Disclosed after independent source push.
+    q,p=distributions
     kl=float(np.sum(p*np.log((p+1e-10)/(q+1e-10))))
     normalized=[(x-x.min())/(x.max()-x.min()+1e-8) for x in pictures]
     similarity=float(structural_similarity(*normalized,data_range=1.,win_size=7,
@@ -79,6 +81,7 @@ def run_c4_scalar(payload):
         original_author_metric=payload['original_author_metric'],rows=rows,waveform_proofs=waveforms,
         versions={k:importlib.metadata.version(k) for k in ['numpy','scipy','librosa','scikit-image','soundfile']},
         c1_c4_modules_imported=False,aligned_verified=False,scope='Raw Mel-SSIM/KL only;30 fixed rows',
+        kl_direction='candidate_to_clean',transport_read_after_independent_commit='9f4b2fac2478c7f96c023398ed6b84f56b30e3ce',
         limitations=['Metric recipe uses the original author source; discrepancies require transport diagnosis and third calculation',
                     'No FAD/PQ/ViSQOL/vocal/full harness or baseline FREEZE/confirm certification'])
     out=Path('c3-c4-scalar');out.mkdir(exist_ok=True)
