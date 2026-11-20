@@ -43,10 +43,10 @@
   },
   "script_sha256": "609665f62d373f1fc695f514b0b27df3e0e5cb4ad4d60a0b3e8c72165281ae1c",
   "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "start_utc": "2026-11-20T04:16:29.407909+00:00",
+  "end_utc": "2026-11-20T04:22:38.305427+00:00",
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 43200,
   "attempt": 1,
   "created_utc": "2026-11-20T04:13:53.766923+00:00",
@@ -79,5 +79,83 @@
   "collect_paths": [
     "c4-msrbench-intake/result.json",
     "c4-msrbench-intake/cohort.json"
-  ]
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "ccaba8196bf5b31eab217a46fd275592f682440ef00731fd5e02484e7c9484dd"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "eaedc2ec1b44e7152e1084b843f56e206b3ac909a16546fcf08a3935b39e15e3"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "aebc3ca1fb0fe7fc5b5e79a731e86710fa4e51e02eed4081db9e58a33e2e43bd"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T04:15:29.860219+00:00",
+  "submission_commit": "6718d1a841e8dad0c56e01a17b874d936b12773d",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:15:26.910560+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:15:29.772363+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-msrbench-intake-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 25,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:16:29.406087+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 59,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146120630,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T04:22:37.186174+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-msrbench-intake-r1",
+    "bytes": 1542,
+    "sha256": "57f3f73b3b3da4e96a5b5900ec1d13ad24e0dde8dab6de49931f98068bc9691b",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

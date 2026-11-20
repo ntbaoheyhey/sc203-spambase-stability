@@ -30,3 +30,8 @@ R2 loads the unchanged hash-pinned MSRKit MelRNN.py by explicit file path into a
 Private c4-sep-bsr-smoke-r2 completed both input loops and wrote the remote audio files, then JSON serialization failed on Demucs' Fraction-valued segment metadata. No complete result/PASS receipt exists. Preserve r2 package, kernel log, runtime lock and all remote outputs; do not label the job verified.
 
 R3 serializes the exact segment numerator/denominator plus its seconds value. This changes receipt representation only; all inference source/weights/settings, input order, residual identity and finite/export controls remain unchanged. No configuration search or score-dependent selection. Wall/VRAM evidence must come from a complete new receipt, not be invented from the failed job.
+
+## DVT008 — public archive directory mismatch, 2026-11-20
+Private c4-msrbench-intake-r1 failed at the unexpected-FLAC-parent check after the pinned archive size/SHA assertions. The card documents mixture/targets directories, but the full ZIP layout was not captured before this failure. No waveform decoding, model or metric call occurred. Preserve r1 source, manifest, private archive and kernel.log.
+
+A separate inventory-only diagnostic mounts that exact private output, rechecks the archive digest, and records the ZIP directory without extraction or decoding. It admits no cohort or inference. Repair the parser only from its metadata evidence; keep the frozen archive and all250 DT0/target selection unchanged. This is an input-layout diagnosis, not a score-driven retry.
