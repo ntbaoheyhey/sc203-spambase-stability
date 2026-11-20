@@ -2,7 +2,7 @@
 
 Cập nhật 2026-11-20T12:37:59.912990+00:00. Tiếp tục REQUEST_C2_v33 và WAKE_READS; Antigravity không khả dụng nên C2 làm A2. Chỉ operational STOP hiện hành hoặc tin dừng mới có hiệu lực. Giữ Method B N đóng; không V/T, protected outcomes, DEV_GATE trực tiếp. Numerical work chỉ Kaggle; Mac chỉ code/hash/metadata. Giữ raw kernel logs và REQUEST_C2_v32.md untracked.
 
-Latest pushed/readback 246896b29b29647d9f7ce33892a3b0c59261c04f, hook PASS. C2-071 MERGE_READY đã gửi exact78paths against b723a79bc891684cc19abbfe29e5fbab71e3d5a8, chưa ACK. Dispatcher collect-only81959/caffeinate81960; không tự resubmit. Heartbeat sc203-c2-t-th-c ACTIVE15min trỏ01a1f7df-2165-71f3-baa4-eaafffa2abb4 qua app/TOML, delivery tiếp theo chưa quan sát.
+Latest pushed/readback 841e2f5fc32ead960bc081d80cd38cfe7be64ec1, hook PASS. C2-071 MERGE_READY đã gửi exact78paths against b723a79bc891684cc19abbfe29e5fbab71e3d5a8, chưa ACK. Dispatcher collect-only81959/caffeinate81960; không tự resubmit. Heartbeat sc203-c2-t-th-c ACTIVE15min trỏ01a1f7df-2165-71f3-baa4-eaafffa2abb4 qua app/TOML, delivery tiếp theo chưa quan sát.
 
 E2b400/64 verified và push fc00886143612c8bbe60612423e33ff43e4449ed: result ddcee8a55305a167da9d255afe08e9587c76fbe844f3d9be1e39eeff873ea60a; remote checkpoint eb6b71ecd60803a4ac2e58a0300d751d5d0dd1794a8674050f23d468d02de120. Actual2T4/finite loss-gradient, fixed TRAIN probe n8 giảm chỉ diagnostic. E2b charge10/10, không thêm session. C4 E2a immutable6f8fc0541f67af54d4efaf95626ba376865e97f9 đã C2 kiểm nguồn/artifact hashes, recipe và toàn1600 sampled coordinates/order cùng E2b; proof paired_e2_verified_v33.json. DFT0 full decoder78122626params khác IAD229856; chưa là isolated capacity-matched X effect và chưa DEV_FIT quality.
 

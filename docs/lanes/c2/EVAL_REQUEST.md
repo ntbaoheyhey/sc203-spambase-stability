@@ -1,6 +1,6 @@
 # Yêu cầu đánh giá C2-v33 gửi C3
 
-C3 chấm độc lập các waveform IAD trên DEV_FIT bằng API v1.1 tại pin aa1b21ce3106d75e6d771af9cf671dc9d2008ecc. File này mô tả giao diện hiện hành; yêu cầu v32 gửi C4 được giữ nguyên trong history/pre_v33_EVAL_REQUEST.md. Không dùng yêu cầu cũ để mở nhánh N hoặc cohort đã đóng.
+C3 chấm độc lập các waveform IAD trên DEV_FIT bằng API v1.1 tại pin aa1b21ce3106d75e6d771af9cf671dc9d2008ecc. Request chuyển tới preparer C3 phải có requested_harness_commit bằng pin này; scorer_commit là nhãn provenance, preparer không dùng nhãn đó để khóa source. Với E2 đã submit trước sửa transport, giữ nguyên scoring_request gốc và hash; bản request dẫn xuất gửi C3 chỉ bổ sung requested_harness_commit, kèm hash bản gốc, không sửa items/arms/PCM. Generator C2 mới đã xuất cả hai trường. File này mô tả giao diện hiện hành; yêu cầu v32 gửi C4 được giữ nguyên trong history/pre_v33_EVAL_REQUEST.md. Không dùng yêu cầu cũ để mở nhánh N hoặc cohort đã đóng.
 
 E2b đã hoàn tất 400 bước/64 nguồn TRAIN, matched recipe 4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c. C2 đã chuẩn bị render 28 cặp/4 nguồn DEV_FIT, cùng checkpoint eb6b71ecd60803a4ac2e58a0300d751d5d0dd1794a8674050f23d468d02de120, tại w = 0, 0.25, 0.5, 0.75, 1. C4 cung cấp E2a DFT0 bằng --no-x. E3 là thí nghiệm riêng dùng z_hat NCT nguyên bản; không dùng latent oracle để thay kết quả thực tế.
 

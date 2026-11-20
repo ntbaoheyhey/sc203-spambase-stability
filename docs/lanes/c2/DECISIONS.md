@@ -103,3 +103,7 @@ C2-069 gửi C3/C1 vì nhánh FOCUS cũ trong job_c3 có thể cấp tới 12 gi
 C2 kiểm độc lập immutable C4 E2a6f8fc0541f bằng verify_paired_e2.py: toàn1600 lượt source/variant/crop theo400 bước trùng E2b, recipe chỉ khác no-X/architecture, source và10artifact hashes khớp. Cần báo capacity asymmetry78122626 versus229856params; đây chưa cô lập hiệu ứng X và chưa quality. Công việc phục vụ C1a/H0/R0 trong CLAIMS_MAP. Không đổi training hoặc ngân sách.
 
 App/TOML reconfirm heartbeat ACTIVE15min đúng chat01a1f7df-2165-71f3-baa4-eaafffa2abb4; thread hiện vẫn inProgress. Chưa quan sát tick tự động tiếp theo; không gán nguyên nhân thiếu delivery khi chưa có log scheduler. Không tạo automation trùng. E2 render/E3 fresh API vẫn RUNNING.
+
+## 2026-11-20T12:41:50.692521+00:00 — Khóa source evaluator ở đúng trường API
+
+C3 prepare_scores_v33.py chỉ enforce requested_harness_commit, không dùng trường scorer_commit của renderer C2. Đã bổ sung trường được enforce cho future requests và kiểm3 metadata tests với validator pinned C3;12 source files của scorer hiện khớp aa1b21ce31. E2 đã submit giữ nguyên raw scoring_request/hash; lúc collect tạo request dẫn xuất chỉ thêm trường pin và origin hash. Đây là sửa transport, không sửa audio/model/metric hoặc repeat save. Full budget authorization vẫn chưa cấp.

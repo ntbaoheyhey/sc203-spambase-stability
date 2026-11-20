@@ -80,7 +80,8 @@ def scoring_request(items, candidate_arms, *, split_lock_sha256, kernel_sources,
             for field in ('sha256', 'pcm_float32_sha256'):
                 if field in pin and (len(pin[field]) != 64 or set(pin[field]) - set('0123456789abcdef')):
                     raise ValueError('Invalid transport SHA256')
-    return dict(api=API, scorer_commit=C3_SCORER_PIN, split='DEV_FIT', profile=profile,
+    return dict(api=API, scorer_commit=C3_SCORER_PIN,
+                requested_harness_commit=C3_SCORER_PIN, split='DEV_FIT', profile=profile,
                 split_lock_sha256=split_lock_sha256, candidate_arms=candidate_arms,
                 kernel_sources=list(dict.fromkeys(kernel_sources)), dataset_sources=[], items=items,
                 renderer_provenance=provenance, gate_eligible=False,
