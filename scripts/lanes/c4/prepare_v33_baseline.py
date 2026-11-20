@@ -21,6 +21,8 @@ def main():
         assert not path.is_absolute() and '..' not in path.parts
         assert path.is_relative_to(Path('outputs/lanes/c4'))
     manifest = validate_fit(json.loads(args.input_manifest.read_text()))
+    from v33_c3_delivery import PLAN, validate_c3_delivery
+    cohort_binding = validate_c3_delivery(manifest, args.arm, args.shard)
     delivery = json.loads(args.delivery.read_text())
     assert delivery['input_manifest_file_sha256'] == sha(args.input_manifest)
     assert delivery['c3_contract_sha256'] == manifest['c3_contract_sha256']
@@ -50,11 +52,13 @@ def main():
         paths += [evaluation/name for name in ('extractors.py', 'c1_runtime.py', 'separator_pins.json', 'separator_sources.json')]
         pin = json.loads((evaluation/'separator_pins.json').read_text())
         kernels += pin['kernel_sources']; datasets += pin['dataset_sources']
-    inputs = [*paths, args.input_manifest, args.delivery, script/'prepare_v33_baseline.py', script/'package_c4.py',
+    inputs = [*paths, args.input_manifest, args.delivery, PLAN, script/'plan_v33_shards.py',
+              script/'v33_c3_delivery.py', script/'prepare_v33_baseline.py', script/'package_c4.py',
               script/'guards.py', Path('docs/lanes/c4/BASELINE_PLAN_v33.md')]
     folder = package(f'c4-v33-{args.arm.lower()}-p{args.shard:03d}-r{args.attempt}', args.account,
                      {str(p): p.read_text() for p in paths},
-                     dict(input_manifest=manifest, input_manifest_sha256=canonical_hash(manifest)), inputs,
+                     dict(input_manifest=manifest, input_manifest_sha256=canonical_hash(manifest),
+                          c3_cohort_binding=cohort_binding), inputs,
                      phase='v33-dev-fit', result_root=result_root, entrypoint=entrypoint,
                      kernels=list(dict.fromkeys(kernels)), datasets=list(dict.fromkeys(datasets)),
                      gpu=args.arm != 'BLEND_M1', internet=False,

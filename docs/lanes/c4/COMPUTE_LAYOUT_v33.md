@@ -11,3 +11,5 @@ POST một output/cặp; D3 giữ native stems, SM5 stems và hai mix để ch�
 Inference có thể tiếp tục từ những shard đã COMPLETE: không resubmit ref tồn tại, không ghi đè output. Mỗi checkpoint training DFT0 phải gồm optimizer/scaler/RNG/sampler state theo code C2, resume cùng recipe. C4 chưa chạy train khi code/recipe/data chưa pin.
 
 Private outputs cần được C1/C3 đọc qua viewer quyền tối thiểu do account_pool guard; không đổi IAM trực tiếp. Dùng dataset private cho artifact lớn lâu dài. RUNS.csv ghi worker wall time và GPU-giờ đo/không biết riêng; không đổi quota delta hay elapsed CLI thành GPU-giờ.
+
+Đã dựng dev_fit_shards_v33.json từ hai metadata blob ở C3 commit6a6e384768, đối chiếu272 shard metadata: BLEND/M1 38, POST150, D3 84. Preparer kiểm từng source/row/label/prompt/vocal flag và giữ nguyên thứ tự; không mở waveform hoặc coi plan là delivery sẵn sàng.

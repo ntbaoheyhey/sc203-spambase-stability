@@ -10,3 +10,5 @@ C4 trực tiếp kiểm nguồn vì Antigravity/A4 chưa khả dụng. Các ghi 
 | D3 và MSR Challenge | learn/d3_separate_restore.md | Hai biến thể, residual đúng, báo vocal và mix, luật một tuần. |
 
 Ba kết luận kiểm trực tiếp thay A4: Apollo README có configuration 2 tại pin đã dùng; AudioGAR code tách cache/train/eval và có weights theo model nên không cắm chung vào SonicMaster; Demucs mặc định rescale lúc export có thể phá tổng stem. Đây là nguồn và suy luận, chưa phải kết quả khoa học SC203.
+
+- Precision: learn/precision_tf32.md; ba nguồn primary, T4/Turing so với TF32/Ampere; không suy numerical parity từ cờ.
