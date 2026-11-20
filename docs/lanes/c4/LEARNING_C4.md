@@ -33,3 +33,10 @@ Consequence: pin API tensor outputs and export policy, checkpoint and overlap; d
 ## E-L6 — elapsed GPU time and memory
 Opened [PyTorch CUDA semantics](https://docs.pytorch.org/docs/2.15/notes/cuda.html), Asynchronous execution and Memory management. GPU calls enqueue work; wall-clock measurements need synchronization before and after the measured region. Allocated tensor memory differs from reserved allocator memory and process-level VRAM.
 Consequence: record cold setup/load, synchronized inference, transfer/save and end-to-end elapsed separately. Report GPU model, visible/used device counts and both allocated/reserved peaks after reset. Compute attributable GPU-hours from explicitly stated device allocation and duration; account quota deltas are not job cost. A dual-T4 reservation is not a single-T4 speed result.
+
+## E-L3 follow-up: CLAP preprocessing and distribution identity
+Question: does MSRKit FAD match C1 CLAP, and is its preprocessing deterministic?
+Opened the public laion/clap-htsat-unfused model card, transformers CLAP docs, exact transformers4.57.1 feature_extraction_clap.py and the already-pinned MSRKit get_clap_embeddings body.
+The model card declares Apache-2.0. MSR uses two channel embeddings and a different checkpoint from C1. The pinned feature extractor random-crops long input; MSRKit passes padding=True, which zero-pads short input at this version despite the saved repeatpad string. C4 records paired per-source RNG seeds and exact crop locations before outcomes; this is an explicit adaptation, not published-challenge parity. Complete paired source/channel records and singular small-cohort warnings protect interpretation.
+Evidence: CLAP_CONTRACT.md; src/lanes/c4/eval/msr_clap_pin.json; outputs/lanes/c4/provenance/clap_source_readback.json.
+URLs: https://huggingface.co/laion/clap-htsat-unfused ; https://huggingface.co/docs/transformers/model_doc/clap ; https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/clap/feature_extraction_clap.py .
