@@ -4,7 +4,7 @@
   "data_scope": "POOL_TRAIN",
   "account": "hngnguynqucc",
   "kernel_ref": "hngnguynqucc/sc203-c2-iad-e3-r1",
-  "status": "PREPARED",
+  "status": "RUNNING",
   "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
   "timeout_s": 14400,
   "created_utc": "2026-11-20T11:55:54.465264+00:00",
@@ -231,5 +231,109 @@
       "ref": "docs/lanes/c2/REQUEST_C2_v33.md",
       "sha256": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
     }
-  ]
+  ],
+  "submission_commit": "093965630e8dae61e299f6906c386f588042cf3d",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:58:35.588532+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "hngnguynqucc/sc203-c2-iad-e2b-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T11:58:36.018762+00:00",
+    "used_hours": 22.91776680861111,
+    "reserved_hours": 0.0,
+    "available_hours": 7.082233191388888
+  },
+  "forecast_quota_hours": 4.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 14400,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:58:38.228112+00:00",
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-e3-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hngnguynqucc",
+      "pages": 2,
+      "scoped_refs": 22,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:59:34.122455+00:00",
+    "started_utc": "2026-11-20T11:58:38.232685+00:00",
+    "read_retries": 0,
+    "account": "hngnguynqucc",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 48,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "hngnguynqucc/sc203-c2-iad-e2b-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "budget_before": {
+    "limit_gpu_hours": 100,
+    "external_reserved_gpu_hours": 30.0,
+    "previous_c2_reserved_gpu_hours": 10.0,
+    "candidate_gpu_hours": 8.0,
+    "total_reserved_gpu_hours": 48.0,
+    "bucket": "E3_round1",
+    "bucket_total_gpu_hours": 8.0,
+    "previous_runs": [
+      {
+        "id": "c2-iad-e2b-r1",
+        "bucket": "E2b",
+        "gpu_hours": 2.0
+      },
+      {
+        "id": "c2-iad-smoke-r1",
+        "bucket": "E2b",
+        "gpu_hours": 4.0
+      },
+      {
+        "id": "c2-iad-smoke-r2",
+        "bucket": "E2b",
+        "gpu_hours": 4.0
+      }
+    ],
+    "accounting": "Full requested dual-T4 allocation, including failures; no inferred refunds"
+  },
+  "quota_immediately_before_save": {
+    "observed_utc": "2026-11-20T11:59:35.177275+00:00",
+    "used_hours": 22.93420114638889,
+    "reserved_hours": 0.0,
+    "available_hours": 7.065798853611112
+  },
+  "start_utc": "2026-11-20T11:59:35.177286+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T11:59:37.099151+00:00",
+    "returned_ref": "hngnguynqucc/sc203-c2-iad-e3-r1",
+    "version": 1,
+    "kernel_id": 146192788,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146192788,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T12:00:41.180577+00:00"
 }

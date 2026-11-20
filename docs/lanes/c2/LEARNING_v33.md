@@ -1,7 +1,11 @@
 # Học C2-v33
 
-C2 tự nghiên cứu vì Antigravity không khả dụng. Sáu ghi chú ở learn/: oobleck.md, cfw.md, audio_decoder_adaptation.md, audio_losses.md, perception_distortion.md, kaggle_training.md.
+C2 tự nghiên cứu vì Antigravity không khả dụng. Sáu ghi chú nền ở learn/: oobleck.md, cfw.md, audio_decoder_adaptation.md, audio_losses.md, perception_distortion.md, kaggle_training.md; hai bổ sung là render_transport.md và input_conditioned_prior_art.md.
 
-Đã tự kiểm ba điểm dễ nhầm: CFW StableSR khác SFT CodeFormer; SonicMaster dùng mode và không có latent scaling ảnh; VoiceBridge cập nhật cả bridge/decoder trong khi AudioGAR giữ generator cố định. Không claim tính mới rộng hơn phục hồi nhạc có input bị lỗi. C1 giữ quyền G0.
+Đã tự kiểm CFW StableSR khác SFT CodeFormer; SonicMaster dùng mode, không có latent scaling ảnh. AudioGAR giữ generator cố định, train lại decoder bằng reconstruction/adversarial/feature matching; source train và loss đã đọc/hash tại sources_training.json. VoiceBridge post-train cả bridge/decoder và có rủi ro overfit metric; chưa xác minh được source training chính chủ. Không thay bằng repo trùng tên.
 
-Các nguồn code và SHA256 được giữ tại outputs/lanes/c2/literature/v33/. API config HF bị 401; cần đối chiếu config pin trên mount Kaggle. Còn đọc sâu code AudioGAR; VoiceBridge chưa có nguồn training chính chủ xác minh được. Không chờ A2.
+VAE config/weights đã kiểm từ mount Kaggle và numerical mechanics, khắc phục giới hạn HTTP401 lúc đọc HF. Source/hash ở outputs/lanes/c2/literature/v33/; C2 không tuyên bố loss waveform L1+MR-STFT là reproduction codec loss. NCT consumer đã kiểm toàn147 TRAIN file/PCM/tensor/native crop trên Kaggle, không biến validation thành quality result.
+
+G0 của C1 là DIFFERENTIATE. FlashSR đã có decoder nhận input waveform đa tầng và đánh giá music; BaME dùng degraded phase. Không claim first input-aware/music decoder hoặc novelty riêng của multilevel injection. Giả thuyết cần kiểm là frozen SonicMaster/Oobleck adapter cho đa lỗi và frontier ở PQ khớp, kèm metric bắt sao chép lỗi X; prompt/vocal chỉ sau GO.
+
+Matched E2/E3 vòng1 giữ FP32/no-autocast/TF32TrueTrue/LR1e-4, không đổi loss hay crop sau outcome. Actual GPU resume, render checkpoint thật và C3 DEV_FIT quality còn cần kiểm. Học không chặn pipeline đã được cấp quyền.

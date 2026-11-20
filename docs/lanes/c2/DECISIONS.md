@@ -75,3 +75,7 @@ C3-053 đã tạo manifest COMPLETE riêng147 mục, SHA0e123ce98eeedba12e6912a6
 ## 2026-11-20T11:52:20.257947+00:00 — consumer E3 thật đã đạt
 
 Kaggle CPU xác minh toàn147 mục canonical, giữ ordered item IDs và original hashes;12/12 tests, C/X PCM, z_hat NCT [2,64,645], native windows [550,120] đều pass. Result04d02d75e31f80d071406552d8d7ed861ae50089526fe2634c6c88b6b5450256; GPU0, chưa inference/quality thật. C4-067 exact recipe ACK được lưu shared_e3_ack_v33.json trước GPU. Đủ điều kiện đóng gói E3, vẫn cần fresh lease/live sessions/quota/budget và private/source readback trước save.
+
+## 2026-11-20T12:01:12.201274+00:00 — E3 single-save sau verified consumer147
+
+Package093965630e đã hook/push/readback trước save. Live owned inventory48 refs kiểm đủ, chỉ E2b RUNNING dùng1GPU session,0CPU; quota ngay trước save7.065798853611112h. E3-r1 accepted privatev1 từ11:59:35Z, requested14400s, charged/reserved8/20 GPU-h; total P1 reservation48/100 gồm C4 reserved30. Không suy actual CUDA từ metadata. C2-063 gửi C1 exact immutable54path delivery; C2-062 giao C4 CPU147/source proof. Giữ E2b10/10 và không submit lại. Read-only status helper lỗi import path đã sửa bằng import account_pool_c2 trước; không save/compute hoặc thay science source trong lần lỗi.
