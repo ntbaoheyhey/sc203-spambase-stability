@@ -1,0 +1,101 @@
+{
+  "lane": "C2",
+  "purpose": "bootstrap",
+  "data_scope": "NONE",
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-c2-private-cpu-bootstrap",
+  "status": "COMPLETE",
+  "created_utc": "2026-11-20T01:54:10.069244+00:00",
+  "script_sha256": "22fe3891ac43c71329892197116f32adc0ac4dcb6eb27019eb49a82f458d5798",
+  "timeout_s": 900,
+  "collect_roots": [
+    "c2-bootstrap"
+  ],
+  "collect_paths": [
+    "c2-bootstrap/result.json"
+  ],
+  "result_path": "c2-bootstrap/result.json",
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c2/bootstrap_worker.py",
+      "sha256": "a2ea609ec13623715c49389702f37575c75474ab50e6ca6bcd9a1acbc905c3dd"
+    },
+    {
+      "ref": "outputs/lanes/c2/account_checks/sirvesta128-inputs.json",
+      "sha256": "9880cbbb6549eaddfe0872770184378172dbf6269fc33d7cedbfd304275bd7cd"
+    }
+  ],
+  "source_hashes": {
+    "bootstrap_worker.py": "a2ea609ec13623715c49389702f37575c75474ab50e6ca6bcd9a1acbc905c3dd"
+  },
+  "forecast_note": "CPU metadata mount/hash check only; CUDA intentionally not requested.",
+  "submission_commit": "1bb39a8d7b764bfc370c6e4abea682980cfe4857",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:08:09.884599+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:08:11.897446+00:00",
+    "kernel_ref": "sirvesta128/sc203-c2-bootstrap-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 100,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:09:27.502887+00:00",
+    "account": "sirvesta128",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 104,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 1,
+  "start_utc": "2026-11-20T02:09:27.503287+00:00",
+  "requested_kernel_ref": "sirvesta128/sc203-c2-bootstrap-r1",
+  "version": 1,
+  "kernel_id": 146104503,
+  "private_verified": true,
+  "manual_readonly_reconciliation": {
+    "utc": "2026-11-20T02:14:26.425518+00:00",
+    "path": "outputs/lanes/c2/bootstrap_uncertain_readback_20261120T0212.json",
+    "sha256": "ec80a06ea50369bdfe489bb1576371f9b639a9798da6c7fbae92709c506e5502",
+    "reason": "Kaggle initial slug derived from title; exact code/private/image readback matched; no resubmission",
+    "automatic_retry": false
+  },
+  "last_checked_utc": "2026-11-20T02:14:28.106124+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-c2-private-cpu-bootstrap",
+    "bytes": 938,
+    "sha256": "00b4464decdbc26de86b99a09cff767423b600750d41e0759f352b1ae1cf1e61",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-bootstrap-sirvesta128-r1/collected/c2-bootstrap/result.json",
+      "bytes": 1483,
+      "sha256": "45f0ad221489958fea6797b16f76020a94f218b2b2b307d2ab91b30f52f87538"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T02:14:29.075557+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.00010757054999999917,
+  "failure_cause": null
+}
