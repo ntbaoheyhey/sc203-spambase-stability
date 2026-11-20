@@ -132,7 +132,7 @@ def main():
                 print(json.dumps(dict(event='C4_DISPATCH_STOP',error_type=type(error).__name__,
                     reason=str(error) if isinstance(error,(AssertionError,RuntimeError)) else 'Platform API; inspect before resume')),flush=True)
                 raise SystemExit(1) from None
-            if done or not args.watch or time.monotonic()>=deadline:
+            if not args.watch or time.monotonic()>=deadline:
                 return
             time.sleep(60)
 
