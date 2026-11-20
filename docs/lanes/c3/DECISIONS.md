@@ -54,3 +54,6 @@ C2 reportedN closure; no method/confirm compute is inferred. C2 design/chronolog
 C2 pinned N delivery passes18 displayed-contrast/54-value checks against independently verified test60 primary. Prereg/cohort bytes and retained CPU job hashes match. Recorded push/delivery/open chronology is consistent, but cannot exclude unlogged reads or jobs. No method/confirm admission is inferred.
 Independent waveform source0f5c7bdbcd was pushed before C1 scorer inspection. r1 remains preserved and was never submitted; r2 adopts the documented soxr_hq/PCM16 and official FLOAT-file Audiobox transport. The installation/build remain independently constructed; no C1 metric module is imported. Sample/support/arms/tolerance are unchanged.
 C1 merge07ee6d87 with partial C4 harness was merged into C3 atda5a513550. C4 audit uses this immutable pin only; newer C4 smoke code is outside scope.
+
+## C4 initial independent implementation
+The first C3 Mel-SSIM/KL implementation uses the original author public recipe, separate pinned library installation, and fixed C4 raw fixtures. C1/C4 implementation modules remain unopened for this implementation. C4 source bundle is read only as a hash-bound artifact until this source is committed/pushed. No baseline freeze or confirm is inferred under C2 N.
