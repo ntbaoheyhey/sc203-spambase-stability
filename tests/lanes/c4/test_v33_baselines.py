@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import numpy as np
-from src.lanes.c4.baselines.v33_contract import BUDGET_FIELDS, SM5_COMMIT, validate_budget, validate_fit
+from src.lanes.c4.baselines.v33_contract import BUDGET_FIELDS, SM5_COMMIT, canonical_hash, validate_budget, validate_fit
 from src.lanes.c4.baselines.v33_transforms import blend, compose_d3, m1, residual
 
 
@@ -123,6 +123,21 @@ class M1Controls(unittest.TestCase):
 
 
 class ContractControls(unittest.TestCase):
+    def test_actual_admission_guard_binds_split_and_manifest(self):
+        from guards import science_allowed
+        data = input_manifest()
+        job = dict(new_test_compute=False, v33_input_manifest=data,
+                   authority=dict(phase="v33-dev-fit", study="v33", split="DEV_FIT",
+                                  official_split="train", arm="BLEND_M1", input_manifest_sha256=canonical_hash(data)))
+        self.assertTrue(science_allowed(job))
+        job["v33_input_manifest"]["rows"][0]["source_id"] = "substituted_source"
+        with self.assertRaises(RuntimeError):
+            science_allowed(job)
+        job["v33_input_manifest"]["split"] = "DEV_GATE"
+        job["authority"]["input_manifest_sha256"] = canonical_hash(job["v33_input_manifest"])
+        with self.assertRaises(ValueError):
+            science_allowed(job)
+
     def test_only_dev_fit_from_train(self):
         validate_fit(input_manifest())
         for split in ("DEV_GATE", "CONFIRM", "OFFICIAL", "EXT", "test60"):
