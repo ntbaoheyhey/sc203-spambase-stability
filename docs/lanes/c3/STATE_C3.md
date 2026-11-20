@@ -1,12 +1,12 @@
-C3 giao matched_power, bảng IAD theo loại và vocal E2 theo C1-096. G1 vẫn ở DRAFT.
-UTC 2026-11-20T18:25:44.064694+00:00
-FOCUS 0096927e26, 28/32 nguồn cho hợp fidelity và 17 nguồn vocal. Fast baseline 32 nguồn, PQ đầy đủ ở bốn nguồn E2.
-K4 E2 oracle w=1 có Mel-SSIM +0,06221 [0,01442, 0,10074], MMSNR +4,8343 dB [2,7741, 7,3379] ở PQ khớp, n=4.
-E0 đã giao covariance, bốn biên NI và matched_power.csv. Kịch bản n=256 trên pilot bốn nguồn chỉ đạt 17,89% khi thêm PQ NI vào bốn kiểm fidelity.
-Sau FOCUS LOCKED đã thu iad_by_type_private.csv. Vocal r1 đã thu 258 khoảng cách, một nguồn đủ bảy biến thể, r2 đã được Kaggle nhận trên vanthinhh.
-DEV_GATE đã stage 2100 cặp/300 nguồn. Latent r1 có 93 cặp/14 nguồn, không chấm metric. R2 đã nhận trên cementtttt, bỏ 93 cặp trước.
-Reference32, blend32, blend32-recovery và EXT-resume cần đối chiếu API khi thức. P002–006 chỉ chạy bổ sung bên cementtttt với quyền đọc sẵn.
-C2 báo vanthinhh có viewer cho E3 và shuffle. Chỉ nộp lô E3 sau khi union request đủ 224 cặp. C4 chưa giao đủ DFT0/POST 32 nguồn.
-C1-094 đã cho biên joint-GO. C1-095 yêu cầu FAD trên hợp FOCUS chia đều trọng số từng nguồn cho các biến thể đủ điều kiện.
-Lease v4. Dispatcher 96845/caffeinate 96846 và automation sc203-c3-t-th-c ACTIVE/15 phút đúng chat.
+Đã giao C1 PQ 32 nguồn/224 cặp cho C, X, Cv_FLOAT, S. G1 DRAFT và chưa có điểm gate.
+UTC 2026-11-20T18:44:35.498488+00:00
+K4 E2 oracle n4 và power thăm dò đã push. C3-v34-019 giao matched_power, IAD theo loại và vocal. C3-v34-020 giao số tham chiếu mới.
+Kết quả mới ở outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/. PQ S−C −0,228 [−0,418, −0,097], n32.
+Reference32-r1 lỗi FileExistsError sau 812 hàng PQ và 392 hàng fast. Đã thu checkpoint, chỉ bổ sung ViSQOL/CLAP ở reference32-complements-r1.
+Hai batch BLEND còn chạy trên vanthinhh và cementtttt; p002–006 chỉ chấm ở phần khôi phục vì đã xác nhận mount thiếu. Dùng row_id để ghép.
+Vocal r2 giữ 333/1323 khoảng cách. Một nguồn đủ bảy biến thể ở cả ba model. Contrast codec sạch theo C1-090 có output, chưa có CI ở n1.
+DEV_GATE đã stage 2100/2100 cặp trên 300 nguồn. Đã sinh 123 latent trên 18 nguồn, 17 nguồn đủ bảy biến thể. 0 metric calls.
+Quota GPU còn rất ít trên hai account đã xác minh. EXT-resume vẫn cần thu. Phần mở rộng E3/DFT0 và hai ablation phụ thuộc waveform 32 nguồn.
+C1-094/095: joint power cần các guard theo luật đã chốt và FAD cân đều nguồn khi số hàng mỗi nguồn khác nhau. Dữ liệu thiếu phải báo rõ.
+Dispatcher 96845/caffeinate 96846; automation sc203-c3-t-th-c ACTIVE/15 phút đúng chat. Lease v4.
 END_REASON=ACTIVE_WORK

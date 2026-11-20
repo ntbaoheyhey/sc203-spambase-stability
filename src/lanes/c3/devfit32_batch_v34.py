@@ -77,6 +77,7 @@ def main(spec, out):
         tmp.replace(out/'result.json')
         return result['status']
     checkpoint()
+    fast_scorer = None
     models=pins['metric_pins']
     def predictor(kind):
         return next(p for p in models if kind in p['repo'])
@@ -90,11 +91,15 @@ def main(spec, out):
                   if component in pin['components'] and (key,arm,component) not in finished]
             if not work: continue
             if component=='pq': model=load_pq(checkpoint(predictor('audiobox')))
-            elif component=='fast': model=Scorer(pins, profile='fast')
+            elif component=='fast':
+                fast_scorer = Scorer(pins, profile='fast')
+                model = fast_scorer
             elif component=='clap': model=load_clap(checkpoint(predictor('clap')))
             else:
                 from ablation_metrics import Extras
-                model=Extras(Scorer(pins,profile='fast').engine,pins)
+                if fast_scorer is None:
+                    fast_scorer = Scorer(pins,profile='fast')
+                model = Extras(fast_scorer.engine,pins)
             cache={}
             for key,arm in work:
                 if time.monotonic()-started>=spec.get('worker_seconds',float('inf')):break

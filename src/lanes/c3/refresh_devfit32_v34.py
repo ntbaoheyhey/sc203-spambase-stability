@@ -74,3 +74,6 @@ def main(spec,out):
         write_csv(out/'repeat_noise_32.csv',noise_rows)
     if spec.get('run_fad'):
         fad(embeddings,members,out,point)
+    if spec.get('run_joint_power'):
+        from joint_power_v34 import summarize as joint_power
+        joint_power(spec,embeddings,out)
