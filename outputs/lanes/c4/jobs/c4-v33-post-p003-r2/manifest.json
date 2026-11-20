@@ -86,7 +86,7 @@
     },
     {
       "ref": "scripts/lanes/c4/prepare_v33_baseline.py",
-      "sha256": "288a55dbb377591eb3bfa5373523ca65ebde3941846323938a64fe368ff7e9fc"
+      "sha256": "4d8c734aed4c01acb3dde473fd967ca805e087193a01a55e242234860690be0a"
     },
     {
       "ref": "scripts/lanes/c4/package_c4.py",
@@ -535,8 +535,6 @@
   },
   "kernel_source_pins": [
     {
-      "kind": "kernel",
-      "recipient": "gianghuongtruong",
       "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
       "id": 146161495,
       "private": true,
@@ -544,8 +542,6 @@
       "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
     },
     {
-      "kind": "kernel",
-      "recipient": "gianghuongtruong",
       "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
       "id": 146163737,
       "private": true,
@@ -555,5 +551,29 @@
   ],
   "collect_paths": [
     "c4-v33-post/result.json"
-  ]
+  ],
+  "source_identity_normalization": {
+    "utc": "2026-11-20T12:32:43.613164+00:00",
+    "previous_observations": [
+      {
+        "kind": "kernel",
+        "recipient": "gianghuongtruong",
+        "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+        "id": 146161495,
+        "private": true,
+        "version": 1,
+        "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+      },
+      {
+        "kind": "kernel",
+        "recipient": "gianghuongtruong",
+        "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+        "id": 146163737,
+        "private": true,
+        "version": 1,
+        "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+      }
+    ],
+    "reason": "Recipient is access context, not immutable source identity; owner/version/private/id/source unchanged"
+  }
 }

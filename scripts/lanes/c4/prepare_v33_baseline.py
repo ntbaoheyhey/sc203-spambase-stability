@@ -65,7 +65,14 @@ def main():
                      authority=dict(phase='v33-dev-fit', study='v33', split='DEV_FIT', official_split='train',
                                     arm=args.arm, input_manifest_sha256=canonical_hash(manifest)))
     path = folder/'manifest.json'; record = json.loads(path.read_text())
-    record['kernel_source_pins'] = delivery['kernel_source_pins']
+    # Access observations contain the original recipient, which is not part of
+    # the immutable source identity when a prepared shard changes leased owner.
+    identity = {'ref', 'id', 'private', 'version', 'source_sha256'}
+    for pin in delivery['kernel_source_pins']:
+        assert identity <= set(pin) <= identity | {'kind', 'recipient'}
+    record['kernel_source_pins'] = [
+        {key: pin[key] for key in pin if key in identity}
+        for pin in delivery['kernel_source_pins']]
     record['collect_paths'] = [result_root+'/result.json']
     path.write_text(json.dumps(record, indent=2)+'\n')
 
