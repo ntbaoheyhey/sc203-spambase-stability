@@ -1,15 +1,15 @@
-UTC: 2026-11-20T02:59:26.022649+00:00
-ROLE: C4 baseline/harness for paper B
+UTC: 2026-11-20T03:09:18.467123+00:00
+ROLE: C4 independent baseline/harness, paper B
 BRANCH: lane/c4-baselines
-HEAD_PUSHED: 6ba9e024186735b54b40efc83aa1abd4f3d79c7f
+HEAD_PUSHED: 107c4036d2c1572adf372f88f67c898eb7bfd96c
 AUTOMATION: sc203-c4-t-th-c ACTIVE every15min
-DISPATCHER:34725 caffeinate34726 collect-only; .qa/c4/dispatch-20261120T025112Z.log
-KAGGLE: p0 VERIFIED exact; p1 RUNNING; Zimr1 ERROR collected; CLAP PREPARED; BSR parked
+DISPATCHER:50646 under caffeinate50649; .qa/c4/dispatch-20261120T030308Z.log
+KAGGLE: both parity VERIFIED exact; guardr3 PASS8; Zimr2/Apollo/BSR/CLAP submitted
 LEASE: v2; full capacity/quota/lease/exact-ref fresh before every save
-DISK: 54231814144 bytes; small files only
-A4: single correction round closed; verified facts only
-SCIENCE: no C2 outcomes/test60 files/official test; no FREEZE
-E1: p0 exact; MSR PASS5; CLAP/Zimr2/three-extractor validation pending
-E2: C2 metadata hashes verified; waveform staging/final prereg pending
-NEXT: reconcile; guardr3/Zimr2; collect p1; BSR/CLAP/Apollo smoke; vocal adapter
+DISK: 54178062336 bytes; small files only
+A4: correction round closed; verified facts only
+SCIENCE: C2 N; no method/dev/confirm; no C2 quality/test60 files/official test
+E1: scalar2x5x6 exact; guard8/MSR5 verified; extension/vocal/FAD/C3 audit still open
+E2: cohort/prereg hashes verified; N does not authorize scientific comparison or FREEZE
+NEXT: partial scalar MERGE_READY; collect controls/smokes; extractor/source/default pins
 END_REASON: ACTIVE_WORK

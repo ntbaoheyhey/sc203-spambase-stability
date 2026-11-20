@@ -1,7 +1,7 @@
 # C4 next actions
-1. Collect and verify both TRAIN parity jobs; investigate failures without changing tolerance or fixture.
-2. Collect MSR remote numerical tests; add pinned Zimtohrli source-build and CLAP embedding checks.
-3. Finish source/default/license eligibility and execute BSRNN/Apollo/SonicMaster TRAIN smoke on Kaggle.
-4. Reread live capacity for mnhcutephoomaique after429 settles; bootstrap and mount checks only after admission. khanhvyk remains blocked by two non-SC203 unreadable statuses.
-5. Send C3 audit package and C1 MERGE_READY only for verified scope; C2 exact cohort hashes/final metric priority still required before dev.
-6. No FREEZE until dev selection is complete; no C2 method scores, test60 result files or official test.
+1. Commit/push exact two-source parity and guardr3 proof; send partial MERGE_READY to C1 and audit INFO to C3/C2.
+2. Collect/verify Zimr2, CLAP, Apollo and BSR; preserve any failed attempts and bounded technical remedies.
+3. Complete fixed native-vocal/residual extractor smoke only after C1 shared lock C4-008; develop source-level scorer with honest coverage.
+4. Finish SonicMaster0/PR5 source/weight/license/default pins and distinguish standalone Apollo smoke from post-decoder adaptation. Published benchmark reproduction remains separate.
+5. Keep khanhvyk/mnhcutephoomaique fail-closed until complete fresh owner inventories pass; bootstrap only when useful to independent C4 work.
+6. C2 N: no method search, dev selection or confirm. Keep cohort/prereg immutable, no full FREEZE, no C2 quality/test60 files/official test.

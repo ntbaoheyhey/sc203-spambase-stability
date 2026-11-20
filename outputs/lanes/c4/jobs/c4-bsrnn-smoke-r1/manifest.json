@@ -56,9 +56,9 @@
   },
   "script_sha256": "41352d86e547051c857ff5c726b8769af0f5f2ecc8b7efbda45a3f377328d97c",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-20T03:07:14.213349+00:00",
   "end_utc": null,
-  "status": "PREPARED",
+  "status": "SUBMITTED",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -87,5 +87,104 @@
     "basis": "Exact ref authenticated absent after pre-save429 cooldown; all save guards required",
     "reconciliation": "outputs/lanes/c4/provenance/wake_reconciliation_20261120T0300.json",
     "readback_utc": "2026-11-20T03:00:10.353027+00:00"
-  }
+  },
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "9edb976806e445d3364ea273f9c994f970717c801b451c76c4fa644315be5d03"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "20e617e8838efb0d8df12970b7e1acd1b5ebb8aaaaf4cd5e3effa7191a0c8847"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "8c40c6305a7484bdec1a5831f9442e7dde0e741016d41a3d2ac661eb6f576dc2"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T03:06:11.941691+00:00",
+  "submission_commit": "08e307acd9adf81c8ac32feff1cae8892d3044c5",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:06:08.049553+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "hoangan269/sc203-c4-apollo-smoke-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T03:07:14.212601+00:00",
+    "used_hours": 26.50973972222222,
+    "reserved_hours": 0.0,
+    "available_hours": 3.490260277777778
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 12594,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:06:10.543161+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-bsrnn-smoke-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 19,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-pilot-r1",
+      "id": 145548065,
+      "private": true,
+      "version": 1,
+      "source_sha256": "249b253f1cc3327496126ea626b936a5f5a32fe1a902e4a345b9fe26def73cee"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:07:13.800520+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 63,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [
+      {
+        "kernel_ref": "hoangan269/sc203-c4-apollo-smoke-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146111993,
+  "private_verified": true
 }
