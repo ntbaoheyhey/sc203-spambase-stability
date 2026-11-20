@@ -1,0 +1,41 @@
+# Learning C3
+Sources below were actually opened on2026-11-20. Reports are claims, not validation. Pending entries stay pending.
+
+## S1 — paired resampling and Monte Carlo uncertainty
+Question: what stays paired and what uncertainty comes from finite draws?
+Opened [SciPy bootstrap documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) and [Koehler, Brown and Haneuse2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC3337209/).
+Understanding: paired resampling uses the same source indices across arms/endpoints. Percentile/basic/BCa differ in interval construction; BCa also corrects bias/acceleration. Re-running a finite bootstrap changes interval quantiles even on identical data. MC error is SD across repeated simulations, distinct from sampling SE of the effect.
+Consequence: reproduce the prereg percentile scheme first and quantify endpoint MC variation from repeated runs; do not confuse SciPy's statistic standard_error with MC error of interval endpoints. H5 bootstrap-t follows its explicit null-centered formula. Small-n coverage needs separate sensitivity.
+
+## S2 — multiplicity
+Opened [R p.adjust](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html).
+Understanding: Holm orders p-values and rejects sequentially; it can control FWER without independence when the input p-values are valid. H5 adds the prereg two-endpoint Bonferroni OR before Holm over six claims.
+Consequence: preserve all six including NULL, stable tie order and all twelve endpoints. Approximate bootstrap p-values are not exact randomization p-values. Target-family control does not certify the entire composite WIN decision.
+
+## S3 — NI versus equivalence
+Opened [Lakens2017](https://journals.sagepub.com/doi/full/10.1177/1948550617697177).
+Understanding: failure to reject zero is compatible with low power. Equivalence requires excluding effects beyond both prespecified bounds; NI addresses one bound.
+Consequence: verify the five directional CI inequalities exactly. Keep statistical NULL distinct from equivalence and structural identity.
+
+## S4 — dependence
+Opened [Saravanan, Berman and Sober2020](https://arxiv.org/abs/2007.07797).
+Understanding: treating nested observations as independent can underestimate uncertainty; the resampling level must reflect the independent sampling units.
+Consequence: audit source/song/artist/file identities before any clustered sensitivity. Windows/channels cannot become independent sources. Article demonstrations do not prove a specific SC203 bootstrap is calibrated.
+
+## S5 — metric validity
+Opened [ViSQOL official README](https://github.com/google/visqol) and [Gui et al., FAD2024](https://arxiv.org/abs/2311.01616).
+Understanding: ViSQOL audio mode expects48kHz, downmixes multichannel audio and uses its audio SVR model; input duration/reference assumptions matter. FAD depends on embedding choice, sample size and reference distribution.
+Consequence: independently pin metric packages/configuration and preprocessing for V3. Aggregate FAD cannot be treated as per-source FAD; resampling does not eliminate finite-sample bias. Audiobox correlations/Mel-SSIM validity still need primary-paper table checks.
+
+## S6 — review and reproducibility
+Opened [ISMIR reviewer guidelines](https://ismir.net/conferences/reviewer-guidelines/) and [ISMIR reproducible research resources](https://ismir.net/resources/reproducible-research/).
+Understanding: scientific soundness, substantial contribution, reusable insight and concrete evidence matter. The site also prohibits AI-generated official peer reviews.
+Consequence: RED_TEAM_REVIEW is an internal author-side audit, never a review submitted as an ISMIR reviewer. No claim of independent human review. The2027 deadline remains unverified.
+
+## S7 — repo and infrastructure
+Read K1+/scale/heldout/K7 scale prereg, H1–H7 prereg, localisation prereg text and job.py/dispatch_mentor_cpu.py/account_pool.py/kaggle_access.py/dispatch_io.py/live_capacity.py.
+Guards to retain: private kernel plus readback/source/image hash; exact-ref reconciliation and ambiguous-save no-retry; commit exact script/manifest; live fully-paginated sessions including QUEUED; GPU quota; max2GPU/5CPU; STOP and50GB; lease reread immediately before write; viewer-only grants with intent/lock/owner-version-member readback; small metadata-only collection, URL redaction, terminal collection; registry append only and lane-only writes.
+The original collector mutates manifests and account grant receipts under C1 paths; C3 copies must redirect all writes. Newly onboarded accounts need bootstrap evidence; empty authenticated owner inventory is an infrastructure case to handle explicitly without weakening no-duplicate checks.
+
+## Worktree isolation
+Opened [Git sparse-checkout](https://git-scm.com/docs/git-sparse-checkout): set enables worktree-specific configuration. Tested per-worktree scope and C1 file count; proof outputs/lanes/c3/provenance/worktree_setup.json.
