@@ -1,8 +1,8 @@
-# C2-v32b: branch N disposition
+# C2-v33
 
-The blind mapping has executed: SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE -> N. NEGATIVE_REPORT.md is the scientific disposition; outputs/lanes/c2/method_disposition.json closes V/T/confirm under this authority. Do not resume the old pilot/scale list.
-
-1. N report, timing receipts and paper record are committed at 96786d31683910d4637a18923c2989820814fd31. The push and four unique deliveries are reconciled in n_delivery_reconciliation.json. C1 accepted N at C2-022; final integration is queued NONBLOCKING until at least2026-11-20T05:02:08Z. C4 closure is ACKed; C3 completed its scoped N audit at ca4be529ae126259dccb36ec2cb973b28c5c7c17 with no concrete mismatch. See C3_N_AUDIT_INTAKE.md for scope and remaining limitations. Preserve C4's own workflow and the no-C2-confirm notice.
-2. Handle C1/C3 factual or provenance findings against the existing evidence, recording any correction without changing the immutable prereg. Only C1 integrates the branch.
-3. On each wake check STOP/disk, update STATUS, verify no accidental scientific admission and ACK relevant new inbox messages. Keep the existing automation ID and sole dispatcher; no new job is needed for the completed N branch.
-4. A new scientific direction requires a separately justified plan/authority. It is not unfinished V/T work, and no dormant prereg branch is automatically activated by a wake.
+1. IAD.1: đọc Oobleck pin, SonicMaster encode/decode, CFW StableSR/CodeFormer; sáu ghi chú học và IAD_DESIGN.md.
+2. IAD.2: code zero-init, w, --no-x, oracle/sonic latent, train/checkpoint/resume; parity và smoke 200 bước/8 nguồn TRAIN trên Kaggle.
+3. IAD.3: E2a no-X và E2b có-X trên split C3, báo 5 nhóm lỗi; ghi RUNS.csv và gửi FINDING khi có số.
+4. IAD.4: E3 khi có latent; quét w, đối chiếu baseline DEV_FIT.
+5. IAD.5: FREEZE và GATE_REQUEST; không tự chấm DEV_GATE.
+6. Tối đa hai vòng thiết kế và 100 GPU-giờ P1; không phụ thuộc Antigravity.

@@ -34,3 +34,6 @@ The final authority is3e9226296718fe2bfca42ed3be90e636d5daee23, PREREG_METHOD_B.
 
 ## C2-D011 — N disposition and reasoned stop recommendation
 C1-012 delivered SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE at2026-11-20T03:01:10.957073+00:00, after the prereg push. Follow N exactly: no V/T scientific GPU, method fit, source staging for a method or confirm evaluation. Completed report NEGATIVE_REPORT.md binds the full-cohort C1 evidence without recalculating statistics locally. Recommend closing the current mechanism-selected Method B route because neither required localisation label was delivered. This does not establish inadequate separators, equivalence of stages, zero restoration headroom or impossibility of a future method. The positive-method paper objective remains unresolved; a new direction needs independent prospective authority. C4 and C3 received C2-020/021; C1 received same-ID ACK C1-012. Preserve evidence and existing lane automation/processes.
+
+## C2-D012 — 2026-11-20T07:35:36.288397+00:00 — v33 và A2 không khả dụng
+V33 là thẩm quyền mới cho IAD; N vẫn đóng. C2 tự đọc nguồn, thiết kế, code và kiểm chứng vì Antigravity không khả dụng. Đĩa hiện trên 50 GB. Giữ trạng thái trước v33 trong history/. Không sửa lease hoặc file lane khác.
