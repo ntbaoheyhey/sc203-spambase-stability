@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import re
+import subprocess
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 from src.lanes.c3.eval.manifest_v33 import validate_request
 from package_v33 import package
@@ -31,6 +33,12 @@ def main():
         'src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py']
     paths.append('src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py')
     files={path:Path(path).read_text() for path in paths}
+    requested_commit=spec.get('requested_harness_commit')
+    if requested_commit:
+        assert re.fullmatch(r'[0-9a-f]{40}',requested_commit)
+        for path,source in files.items():
+            assert subprocess.check_output(['git','show',requested_commit+':'+path])==source.encode(), \
+                'Requested harness differs from packaged source: '+path
     kernels=spec.pop('kernel_sources');datasets=spec.pop('dataset_sources',[])
     assert all(ref.startswith(tuple(a+'/' for a in ['vanthinhh','hngnguynqucc','vyonle','doanemily',
         'sirvesta128','vientaifjs','khanhvyk','gianghuongtruong','mnhcutephoomaique','hoangan269',
