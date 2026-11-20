@@ -42,3 +42,10 @@ After independent FAD source was committed/pushed at b4815782254b4bc0f667b719122
 
 ## K1 raw follow-up and correction
 K1 raw result was first rendered with provisional point MISMATCH (absolute delta1.2690197271902903e-6) and CI MATCH_WITHIN_MC. A commentary briefly misstated point agreement before reading the result; corrected immediately. The ledger/report retain the actual mismatch. Added the same independent third and observed-cutoff diagnosis as H1. Threshold diagnosis is explicitly not independent statistical evidence.
+
+## 2026-11-20T03:25:37.971055+00:00: confirmed FAD diagnosis and independent waveform package
+All three third covariance calculations agree with independent SVD. All three observed-cutoff jobs reproduce C1 under the frozen point tolerance; these diagnoses are not independent evidence. MINOR findings C3-007/008/009 retain the mismatch and passing NI intervals without changing verdicts.
+V1 explicitly released test60 audit passes all nine aggregate pin audits; ledger4134 occurrences with474 explicitly mapped values. C1 merged partial C3 pin5332cfc under84e6f13b.
+A second pre-admission HTTPError left H2Q PREPARED. Read-only exact-ref and full62-ref inventory confirmed no active sessions. Added bounded transient-read retries to full live inventory without admitting unreadable403/404 or incomplete scans;16 infrastructure tests pass. No save retry was added.
+V3 independent source uses only prereg, output metadata and original Audiobox/ViSQOL documentation/package source; no C1 scorer modules read. Four input mounts verified private atv1 via canonical IAM locks. CPU raw whole/tail only; initial resampler assumption is explicit. Historical W3 report was incidentally opened while locating metric documentation; no historical TEST data enters the V3 package or changes any method/threshold.
+C2 reportedN closure; no method/confirm compute is inferred. C2 design/chronology and C4 partial harness audit remain separate work.
