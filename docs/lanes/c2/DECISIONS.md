@@ -147,3 +147,7 @@ C2 đã đọc độc lập summary C3 48f1445cd3, result453e7f5d, kiểm source
 ## 2026-11-20T13:45:41.992760+00:00 — Duyệt artifact E2 đầy đủ cụ thể
 
 Final C3 bdcb0b4f07/source9e0349cd giữ nguyên cả17 tệp khoa học, requeste307a4c7, mounts và deadlines. Chỉ gpu_budget/code_commit và id/title thay đổi đúng giới hạn đã thống nhất. Quota đọc13:44Z2.360649 giờ đủ phiên7200s; C3 phải đo lại ngay trước save. Phê duyệt sẽ có hiệu lực khi C2-086 được gửi sau push, chỉ một save trong reserve4, không hoàn failures. Đồng thời C2 đã independently kiểm C4 E3 RUNNING:19embedded files giống hệt gói C2; chỉ no-X/output khác, chưa actualGPU/outcome.
+
+## 2026-11-20T13:47:40.010681+00:00 — C2-086 đã phát hành
+
+Approval70db88189750e2a37fd36254fb9500af7bdda757 đã hook PASS/push/readback rồi mới gửi C2-086 dưới flock tới C3/C1/C4. Chỉ exact ref/source9e0349cd được save một lần sau fresh admission; ledger53/100 giữ nguyên. Kết quả hoặc actualGPU chưa có. API E3 live-output13:46Z trả0log/0metadata filenames, nên không suy step hay tình trạng checkpoint từ sự vắng mặt đó.
