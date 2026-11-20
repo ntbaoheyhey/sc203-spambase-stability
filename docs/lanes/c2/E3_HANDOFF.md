@@ -1,6 +1,6 @@
 # E3 round1: recipe và dữ liệu đối xứng
 
-C2/C4 dùng fresh initialization, 2.000 bước trên 147 nguồn của prefix C3, giữ toàn bộ code NCT đã kiểm tại dae668e5c6314fb41081e9305cefb302917c974b. C4-064 đã ACK thiết kế/feasibility và C4-067 đã ACK hash recipe chính xác trước hai nhánh GPU. Chưa có outcome E3.
+C2/C4 dùng fresh initialization, 2.000 bước trên 147 nguồn của prefix C3, giữ toàn bộ code NCT đã kiểm tại dae668e5c6314fb41081e9305cefb302917c974b. C4-064 đã ACK thiết kế/feasibility và C4-067 đã ACK hash recipe chính xác trước hai nhánh GPU. C2 training đã COMPLETE/VERIFIED tại cbfc8625cf; C4 chưa hoàn tất. Chưa có kết quả chất lượng DEV_FIT E3.
 
 Recipe: outputs/lanes/c2/shared_e3_recipe_v33.json, SHA a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc. AdamW LR1e-4, wd0, crop96/halo16, accumulation4, seed20333, FP32/TF32 True/True, save50, fixed TRAIN probes8. C4 chỉ đổi no_x và output. DFT0 đọc z_hat, không waveform X/z_x trong huấn luyện; consumer độc lập được phép kiểm reference bytes.
 
