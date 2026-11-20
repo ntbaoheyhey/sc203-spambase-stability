@@ -26,3 +26,10 @@ E0 PQ C3-068 tại 2660ea5c0103021e97723e6d0155a6d072f7b6c3 đã independently i
 Quota đọc lại lúc 13:12:02Z qua bốn process tách biệt: khanhvyk 3.739806h, gianghuongtruong 2.297098h, mnhcutephoomaique 3.266693h, hoangan269 1.641609h; reserved đều 0. Cả bốn vẫn không đủ phiên E3 14400 giây đã khóa. Evidence `outputs/lanes/c4/provenance/e3_quota_refresh_20261120T131202Z.json`; chưa full inventory mới hoặc save. Hai intake khoa học mới đã push/readback tại `4fc6c3b75b3b1c25a0d3dd283fab8252682d4ac0`.
 
 Đã kiểm thêm bằng read_thread của app: thread c4 đúng ID trên, turn heartbeat 01a1f90c-6f6b-73c3-8d99-c26579dcdf28 bắt đầu13:01:44Z và có thông báo nhắc đã đến. Evidence `outputs/lanes/c4/provenance/reminder_readback_20261120T1313Z.json`; không tạo hoặc sửa lịch trùng.
+
+
+C3-071 scores đã tiếp nhận độc lập: C3 pin f966382c65b6a6f4476d4ebd46ba9a2fd9195795; IAD140 result89d3512110dc2abb2f3932ffb0695a87d0b78a5c6575900faa32e9f4df4f8bb2, DFT028 result713a97170b03a44a44e6bb126b3b9ed6d6e5ee25d6ebd27d39db5e5d4e6e3a67. Private/source/request/row bindings PASS; cùng n4/28pairs/record/C-X file+PCM với baseline, dù đường dẫn mount staging/latent khác. scores/v33_iad_e2_fast_p001 và v33_dft0_e2_fast_p001; E2_FAST_RESULTS_v33.md. Chưa source summary/CI/PQ/full, không chọn w.
+
+DEV_FIT196 release C3-070 tại184597a761 đã independently intake metadata, all196record hashes/canonical order/source và remote filename inventory PASS trên hoangan269. Đúng28nguồn tiếp theo, không overlap4nguồn trước; BLEND shards2–8. Proof provenance/devfit196_release_intake_v33.json; báo cáo DEVFIT196_INTAKE_v33.md. C4-090 đã xin C3 consumer receipts file/PCM/S-Cv hashes/tensor trước baseline input/package; chưa numerical proof, không dùng metadata làm quyền submit.
+
+C4-089 đã báo C1/C2/C3 về paired renderer+E0 intake. C4-091 gửi C1 MERGE_READY dc762c772a184eabf8bd2221e3a47a5333260690 với exact243paths theo base b723a79bc8; lease/POST locks vẫn pending. Các scores/release intake nêu trên là công việc mới sau delivery đó, cần push/delivery tiếp.

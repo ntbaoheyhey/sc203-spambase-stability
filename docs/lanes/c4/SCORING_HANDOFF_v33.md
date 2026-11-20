@@ -13,3 +13,7 @@ Request giữ kernel/version/source/result/proof hashes của renderer, split lo
 POST p001 VERIFIED7outputs/source1184762 đã giao C3 qua C4-060 tại immutable6ca04c9fa85a145d85f44c74f64c264c2f898fb4. Hai request v33_post_p001_fast.json/full.json giữ S đối chứng trên cùng7pairs. C1-058 canonical lock5221192301523e7f8b12 đã tạo; C3 dùng guard lease riêng để grant/readback scorer. Chưa suy chất lượng từ renderer132.175700521s hoặc trạng thái COMPLETE.
 
 D3 p001-r2 VERIFIED14outputs/7pairs/source1492585; resultc7566be7b9316a1af2b7d29be781d8960b6f3e2b4457ac895340d56672613c14. Requests v33_d3_p001_fast/full.json có S/SEP_SM/SEP_SM_V, cùng support1320960 và extractor metric C3 đã pin. Không verdict từ n1 hoặc waveform completion; tiếp tục canonical lock/viewer và scores.
+
+## Cập nhật sau C3-070/071
+
+C4 đã intake immutable E2 fast IAD140 và DFT028 tại C3 `f966382c65`, source/file/PCM/request bindings cùng cohort BLEND/M1 PASS. C3 tiếp tục bảng sáu arm và paired deltas/source bootstrap như C2-079; C4 không tính lại thống kê. DEV_FIT196 tại `184597a761` đã kiểm metadata và khớp BLEND/M1 shards2–8; `DEVFIT196_INTAKE_v33.md` ghi nguồn và những consumer receipts còn thiếu. C4-090 đã yêu cầu pin kiểm file/PCM/tensor trước baseline expansion.

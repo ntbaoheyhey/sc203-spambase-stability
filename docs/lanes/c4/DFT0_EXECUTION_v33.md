@@ -65,3 +65,7 @@ Hai requests outputs/lanes/c4/requests/v33_dft0_render_e2_p001_fast.json và v33
 C4 đã chạy lại verifier metadata của C2 tại `2502e7c1e6942f5ac9f5c9b7371bb95fc03ad447` và nhận đúng nguyên bytes request ghép SHA `e307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d`. Đủ 168 candidate records trên 28 cặp/bốn nguồn, gồm IAD 140 và DFT0 28; thứ tự canonical, C/X file và PCM bindings cùng 13 file khoa học của renderer đều khớp. C4 cũng đọc lại private version 1/source và bốn metadata artifacts của renderer IAD trên Kaggle. Bằng chứng: `outputs/lanes/c4/provenance/paired_e2_render_intake_v33.json`; script: `scripts/lanes/c4/intake_v33_paired_e2_render.py`.
 
 Request này vẫn là draft với `submission_authorized=false`, chưa có GPU budget. C3 phải gửi package cụ thể cho main và vocal trong cùng giới hạn 7200 giây/T4×2; C2 cấp authorization và reservation trước save, stage cap 4 GPU-giờ/tổng render-eval 10. Không tải waveform/checkpoint về Mac, không coi đối chiếu metadata là numerical waveform verification hoặc kết quả chất lượng.
+
+## Điểm fast E2 đã tiếp nhận
+
+C4 đã kiểm độc lập C3 DFT0 28 hàng và IAD 140 hàng tại `f966382c65b6a6f4476d4ebd46ba9a2fd9195795`, trên cùng 28 cặp/bốn nguồn với BLEND/M1. Bản sao nằm ở `outputs/lanes/c4/scores/v33_{dft0,iad}_e2_fast_p001/`; chi tiết trong [E2_FAST_RESULTS_v33.md](E2_FAST_RESULTS_v33.md). Chưa source-bootstrap summary/PQ/full endpoints, không kết luận efficacy hoặc chọn w từ raw fast scores.
