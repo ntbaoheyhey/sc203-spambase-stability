@@ -55,3 +55,9 @@ H5 kiểm sáu target-superiority claims hồi cứu, Bonferroni2 trong mỗi OR
 H7 Zimtohrli đủ64 nguồn cho ba contrasts K1+ nominal−baseline, PR5−baseline và K1+ nominal−PR5, ở whole/tail. Cả sáu endpoint có CI theo chiều distance giảm;12 đối chiếu dấu với H1 raw PQ/ViSQOL là `CONCORDANT_SIGN`. Đây là đồng thuận mô tả trên cùng outputs, không12 replication độc lập hoặc human validation. Zimtohrli có internal DTW/energy matching; contrast nominal−PR5 vẫn chỉ mô tả trên common support. [H7: toàn bộ CI và settings](H7_REPORT.md).
 
 Các nghiên cứu hoàn tất hỗ trợ câu chuyện hẹp về tác động phụ thuộc implementation của stopping policy. H1 thu hẹp claim incremental sau upstream fix; H3 không cho replicated quality benefit; H4 giữ cơ chế chưa giải quyết. Localisation đã đủ60 nguồn/90 score proofs/sáu bundles và cho SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. A/B đều vượt envelope nhưng CI paired A−B chứa0 ở cả ba separator/raw-aligned, primary48 đầy đủ. Không nhận dạng được tầng trội hoặc equivalence; test60 không là final official evaluation. [Bảng và giới hạn](../v32/LOCALISATION_INTERPRETATION.md). H6/F8 còn DRAFT và đánh giá `NOT_READY_FOR_TARGET_SUBMISSION` giữ nguyên. [Claim-to-evidence và các phần còn thiếu](PAPER_PLAN_v30.md).
+
+## Bổ sung kiểm chứng ngày20/11
+
+C3 tại `b4586170bac3`: tám tail vectors K1/H1 giữ cận dưới dương sau LOO và loại1/2/4/8 effect lớn nhất; chỉ độ nhạy sau outcome, chưa full NI/compound WIN hoặc perceptual validation. Raw C4 có30Mel-SSIM/30KL MATCH_INDEPENDENT ở tolerance đãkhóa; loại PQ/ViSQOL/aligned/FAD/vocal/full harness. [Intake](../v32/C3_ROBUSTNESS_INTAKE.md).
+
+C4 tại `7218953a381a`: hai fixed TRAIN sources mỗi nguồn48VALID records/sáu raw C/X scalar parity rows,0restoration/separation calls mới; SM0 CLI khả thi nhưng output PCM_16 dài2200920frames và chưa author-score/environment/adapter-parity reproduction. Quyền đọc17H1kernels+metricwheels đãkiểm, không C1 IAM mutation. [Phạm vi](../v32/C4_FOLLOWUP_INTAKE.md).

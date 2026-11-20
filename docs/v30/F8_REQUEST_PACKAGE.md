@@ -37,3 +37,7 @@ Trước admission: G3 receipt PASS và committed FREEZE chứa code/config/weig
 Script hiện tại chỉ đọc snapshot/pins, không tạo ledger hoặc job. Nhóm có thể xét scope/cost assumptions trong gói này; quyết định thực thi chỉ có nghĩa khi G3/FREEZE/budget được hoàn chỉnh. Các phần thiếu được giữ hiển thị để không nhầm chuẩn bị H6 với quyền chạy official test.
 
 Cập nhật20/11/2026: snapshot candidate_plan.json giữ nguyên chronology và pins trước H1. Script metadata phân biệt danh sách thiếu lịch sử với current_train_evidence đã kiểm hash; H1 và H3 không còn thiếu kết quả. H3 COMPLETE không có nghĩa generality quality PASS: formal POLICY_CLASS_OBSERVED_QUALITY_MIXED bao gồm AudioSR/Resemble đều NULL và Apollo structural NULL. Điều này không chọn lại candidate/comparator, mở G3/F8 hoặc tạo official package; mọi thiếu hụt final protocol/budget vẫn giữ. [H1 report](H1_REPORT.md), [H3 report](H3_REPORT.md).
+
+## Bổ sung kiểm source export
+
+H6 có một khác biệt export contract trong cached source: PCM_16 so với candidate snapshot FLOAT. Chưa live runtime/output-byte proof, không whole-cohort ruling hoặc quyền reuse/recompute; F8 trống. [Audit nguồn](../v32/H6_EXPORT_COMPATIBILITY.md). Không sửa candidate snapshot hoặc hợp thức hóa conversion của output lịch sử; final freeze cần binding đúng bytes/config đãđược phép.

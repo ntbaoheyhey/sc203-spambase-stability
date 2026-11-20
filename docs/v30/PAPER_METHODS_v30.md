@@ -66,3 +66,9 @@ Các số FAD C1 được báo theo pinned estimator: float64, sample covariance
 C3 có ba point ngoài tolerance tương đối đã khóa, xác nhận bằng phép tính thứ ba; bốn CI vẫn MATCH_WITHIN_MC và NI upper PASS. Cả ba diagnostic tại ca4be529ae tái lập số C1 khi áp cutoff quan sát; đây là kiểm implementation, không phải evidence thống kê độc lập. Vì vậy mathematical-formula agreement không được mô tả là machine-point identity. Giữ point/CI/verdict C1 gốc, ghi riêng point C3 tại [intake](../v32/C3_FAD_INTAKE.md) và [deviation](../v32/DEVIATIONS.md). Không hậu kiểm đổi cutoff, tolerance hoặc estimator để làm PASS.
 
 Kiểm chứng scalar bổ sung của C3 ghim mã trước execution, dùng source-bootstrap10.000 draws/seed20261119, mean/CI và gate đã khóa cho H2-Q/H3/H4/H7. C1 kiểm exact source, input/output hashes và payload bằng AST; không thực thi numerical code trên Mac. Phạm vi kết quả và phần chưa chứng nhận được ghi tại [intake](../v32/C3_SECONDARY_INTAKE.md). Đây là audit của nghiên cứu đã hoàn tất, không thiết kế lại estimator hoặc cohort.
+
+## Phạm vi audit sau outcome
+
+C3 tại `b4586170bac3`: tám tail vectors K1/H1 giữ cận dưới dương sau LOO và loại1/2/4/8 effect lớn nhất; chỉ độ nhạy sau outcome, chưa full NI/compound WIN hoặc perceptual validation. Raw C4 có30Mel-SSIM/30KL MATCH_INDEPENDENT ở tolerance đãkhóa; loại PQ/ViSQOL/aligned/FAD/vocal/full harness. [Intake](../v32/C3_ROBUSTNESS_INTAKE.md).
+
+C1 kiểm frozen package theo source/hash tại submission; source revision về sau được ghi riêng, không ép package lịch sử giống mã mới. Không thay estimator, tolerance, cohort hoặc verdict. H6 có một khác biệt export contract trong cached source: PCM_16 so với candidate snapshot FLOAT. Chưa live runtime/output-byte proof, không whole-cohort ruling hoặc quyền reuse/recompute; F8 trống. [Audit nguồn](../v32/H6_EXPORT_COMPATIBILITY.md).

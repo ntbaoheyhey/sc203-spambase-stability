@@ -11,3 +11,7 @@ C3 đã nhận C1 pin `07ee6d87fb44b01ccc1d66aaf038aa7866607ef1` qua C1-015 đ�
 Merge tiếp theo của C4 là NONBLOCKING thì không trước `2026-11-20T05:14:01+00:00`. Các thay đổi của lane sau pin này nằm ngoài intake. [Audit C4 tại pin](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/8c0027edf41313208c5c379edeabaf7f7b20fd73/docs/lanes/c4/SCALAR_PARITY_AUDIT.md).
 
 Hạ tầng C4-011 đã được gỡ ở commit C1 `7763a78987`: tạo16 original IAM lock cho H1 score-p01–p15 và aggregate, giữ nguyên59inode đã có. [Receipt](../../outputs/v32/provenance/c4_fad_shared_locks.json). C1 không sửa IAM/kernel/source/version hoặc submit; C4 tự dùng guard add-only viewer/readback. Việc này không chứng nhận FAD parity hay full harness.
+
+## Bổ sung 2026-11-20T04:11:23.596066+00:00
+
+[C3 raw Mel/KL](C3_ROBUSTNESS_INTAKE.md) đã có30+30 MATCH_INDEPENDENT trên đúng hai nguồn/five arms/three regions; không chứng nhận các metric hoặc mode khác. [C4 follow-up](C4_FOLLOWUP_INTAKE.md) ghi quyền đọc, hai source-record jobs và SM0 CLI; đây chưa là full harness/FREEZE hay lane merge mới.

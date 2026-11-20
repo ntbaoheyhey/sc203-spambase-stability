@@ -5,7 +5,7 @@
 3. `docs/v26/STATE.md`, `docs/v26/BLOCKED.md`, `docs/v32/DECISIONS.md`, `docs/v29/LEARNING_v29.md`, `docs/v30/LEARNING_v30.md`, `docs/v29/PREREG_LOCALISATION.md` gồm deviation và `docs/v29/TEST_SUBSET_RULING.md`.
 4. `~/Documents/ChatGPT/sc203-lanes/PROTOCOL_v32b.md`, `ACCOUNT_LEASES.json`, `INBOX_C1.md` từ cursor STATE. ACK/REJECT tin mới; chỉ C1 cập nhật lease/merge. C4 sở hữu baseline/harness; B thuộc C2.
 5. `docs/KAGGLE_POOL.md`, pool receipt, `docs/v26/AG_REQUESTS.md` và OUTBOX_AG read-only; không mở lại correction đã CLOSED1/1.
-6. Intake mới: `docs/v32/C2_N_DISPOSITION.md`, `C4_SCALAR_INTAKE.md`, `C3_FAD_INTAKE.md`, `C3_SECONDARY_INTAKE.md`, `DEVIATIONS.md`. Final N chưa merge trước batching; C4 chỉ partial scalar; ba FAD point discrepancies đã third-confirmed và cả ba cutoff diagnostics tái lập C1, không đổi estimator/verdict.
+6. Intake mới: `docs/v32/C2_N_DISPOSITION.md`, `C4_SCALAR_INTAKE.md`, `C3_FAD_INTAKE.md`, `C3_SECONDARY_INTAKE.md`, `C3_ROBUSTNESS_INTAKE.md`, `C4_FOLLOWUP_INTAKE.md`, `H6_EXPORT_COMPATIBILITY.md`, `DEVIATIONS.md`. Final N chưa merge trước batching; C4 chỉ partial scalar; ba FAD point discrepancies đã third-confirmed và cả ba cutoff diagnostics tái lập C1, không đổi estimator/verdict.
 
 Tiếp tục v32b: kiểm STOP root/W, STOP_ALL, STOP_C1 hiện tồn tại; kiểm disk, Git, dispatcher và API exact refs trước submit. Automation15phút giữ cùngID. Không dùng hold cũ hoặc NEXT_ACTIONS lịch sử làm trạng thái mới.
 
