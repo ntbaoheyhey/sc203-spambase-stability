@@ -9,6 +9,7 @@ from dispatch_io_c2 import read_json
 INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power', 'iad-mechanics'}
 SCIENCE = {'iad-train'}
 CONSUMER = {'iad-consumer'}
+RENDER = {'iad-render'}
 
 
 def validate_iad_runtime(manifest, metadata):
@@ -30,7 +31,7 @@ def admission(root, folder, manifest):
     c2_guard(manifest['account'], manifest['kernel_ref'])
     assert manifest.get('lane') == 'C2', 'Explicit C2 ownership required'
     purpose = manifest.get('purpose')
-    assert purpose in INFRASTRUCTURE | SCIENCE | CONSUMER, 'Unknown C2 run purpose'
+    assert purpose in INFRASTRUCTURE | SCIENCE | CONSUMER | RENDER, 'Unknown C2 run purpose'
     metadata = read_json(folder/'kernel-metadata.json')
     assert metadata['id'] == manifest['kernel_ref'] and metadata['is_private'] is True
     assert metadata['title'] == metadata['id'].split('/')[1], 'New-kernel title must equal exact slug; Kaggle derives initial ref from title'
@@ -59,6 +60,28 @@ def admission(root, folder, manifest):
         assert c3['split_lock_sha256']==data['split_lock_sha256']
         assert c3['contract_sha256']==data['contract_sha256']
         assert all(item['split']=='POOL_TRAIN' for item in c3['items'])
+    elif purpose in RENDER:
+        assert manifest.get('authority_path')=='docs/lanes/c2/REQUEST_C2_v33.md'
+        assert c2_guard()['version']>=3 and manifest['data_scope']=='DEV_FIT'
+        assert metadata['enable_gpu'] is True and manifest['budget_bucket']=='render_eval'
+        validate_iad_runtime(manifest,metadata)
+        from render_contract import validate_training,validate_dev
+        train=read_json(root/manifest['training_manifest_path'])
+        result=read_json(root/manifest['training_result_path'])
+        shared=read_json(root/manifest['shared_recipe_path'])
+        validate_training(train,result,shared)
+        validate_dev(read_json(root/manifest['dev_result_path']),train['c3_data']['split_lock_sha256'])
+        c3_accounts=c2_guard()['leases']['C3']
+        assert manifest['dev_ref'].startswith(tuple(account+'/' for account in c3_accounts))
+        expected={'aajayagh/sc203-v25-k0-stage-aajayagh-r1',train['kernel_ref'],
+                  train['c3_data']['kernel_ref'],manifest['dev_ref']}
+        if manifest.get('latent_ref'):
+            assert manifest['latent_ref'].startswith(tuple(account+'/' for account in c3_accounts))
+            expected.add(manifest['latent_ref'])
+        assert set(metadata['kernel_sources'])==expected
+        assert manifest['budget_policy_path']=='outputs/lanes/c2/v33_budget.json'
+        from budget_c2 import admission as budget_admission
+        budget_admission(root,root/folder,manifest,read_json(root/manifest['budget_policy_path']))
     else:
         assert manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md'
         assert c2_guard()['version'] >= 3, 'v33 lease required'

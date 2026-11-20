@@ -6,7 +6,7 @@
   "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
   "account": "sirvesta128",
   "kernel_ref": "sirvesta128/sc203-c2-iad-consumer-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "timeout_s": 1800,
   "created_utc": "2026-11-20T09:29:40.185041+00:00",
   "code_commit": "dae668e5c6314fb41081e9305cefb302917c974b",
@@ -180,5 +180,85 @@
       "ref": "outputs/lanes/c2/c3_latent8_v33/items/967230_deg6/record.json",
       "sha256": "f01033b23b40609925c6bd3835ba5932e33e218fdc3e0d58d940967f74ab2f50"
     }
-  ]
+  ],
+  "submission_commit": "11169f19c888fbce18c73260aa2953cc4b50c349",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T09:31:40.752852+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 1800,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T09:31:43.563180+00:00",
+    "kernel_ref": "sirvesta128/sc203-c2-iad-consumer-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 3,
+      "scoped_refs": 106,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T09:33:49.226233+00:00",
+    "started_utc": "2026-11-20T09:31:43.564776+00:00",
+    "read_retries": 0,
+    "account": "sirvesta128",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 110,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T09:33:49.227035+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T09:33:51.034829+00:00",
+    "returned_ref": "sirvesta128/sc203-c2-iad-consumer-r1",
+    "version": 1,
+    "kernel_id": 146168111,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146168111,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T09:36:02.698098+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-c2-iad-consumer-r1",
+    "bytes": 8634,
+    "sha256": "ffa46f2adc79f279abec2c5dace8239933482a5393ae56a48ee71327b41892e8",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-r1/collected/iad-consumer/result.json",
+      "bytes": 8697,
+      "sha256": "9830700d801353aa19006e895bf2bc8bc6ff2a857f04395b73c5328fd7e25440"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-r1/collected/iad-consumer/runtime.json",
+      "bytes": 1217,
+      "sha256": "24bce12d5ea61d7c5619be1fe73b15d33939e8b9c1619b9b5aad462b0e38633c"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-r1/collected/iad-consumer/tests.json",
+      "bytes": 2521,
+      "sha256": "7caaf599b4679e2ff19776b0e821021afac27243c3b364fb52c955856ab4e464"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T09:36:05.007282+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.028689900499722226,
+  "failure_cause": null
 }

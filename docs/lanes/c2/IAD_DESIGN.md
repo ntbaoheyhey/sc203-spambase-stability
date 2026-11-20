@@ -66,6 +66,6 @@ Checkpoint SM đã thấy TRAIN: không claim unseen music. Yêu cầu C1 tóm t
 
 ## 7. Điều còn cần kiểm
 
-Kaggle CPU đã qua7 mechanics tests cộng VAE pin thật; renderer synthetic nâng tổng lên9, w0 max error0. NCT trainer/probe/render vừa tích hợp, consumer numerical trên Kaggle còn pending. Smoke T4 200 bước/tám nguồn, resume GPU, rendering/scoring thật và bảng E2 vẫn chưa hoàn thành.
+Kaggle CPU đã qua7 mechanics tests cộng VAE pin thật; renderer synthetic nâng tổng lên9, w0 max error0. NCT trainer/probe/render đã qua consumer Kaggle CPU: 12/12 tests và byte/tensor/native-crop verification tám nguồn thật, result9830700d801353aa19006e895bf2bc8bc6ff2a857f04395b73c5328fd7e25440. Không model/quality call trên dữ liệu thật trong consumer. Smoke T4 200 bước/tám nguồn, resume GPU, rendering/scoring thật và bảng E2 vẫn chưa hoàn thành.
 
 G0 của C1 là DIFFERENTIATE: FlashSR đã đưa LR waveform feature nhiều tầng vào decoder để phục hồi audio/music; BaME dùng degraded phase và chọn theo quality. Không claim first input-aware/music decoder hoặc novelty của multilevel injection. Phân biệt cần chứng minh là frozen SonicMaster/Oobleck adapter, phục hồi đa lỗi và frontier ở cùng PQ kèm kiểm sao chép lỗi X; prompt/vocal chỉ sau GO. G1 chưa mở.
