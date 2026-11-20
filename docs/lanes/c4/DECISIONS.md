@@ -38,3 +38,7 @@
 ## 2026-11-20T09:25:05.717249+00:00 — tiếp tục độc lập và thay transport wheel
 
 REQUEST_C4_v33 thay lệnh dừng lịch sử; Antigravity không khả dụng. Session79860 đã kết thúc HTTP403 tại grant; chưa ghi C4-045/046 và không submit GPU. Readback chỉ đọc xác nhận original recipient còn403, mirror privatev1 và K0/stage8 khớp source/version. Chọn mirror archive đồng SHA; giữ nguyên code C2 và recipe, park r1 chưa submit. R2 ghi CUDA thật trước model và bật internet theo allocation C2-r2/C3, không đổi pip offline. C3 đã có latent-fit4 metadata28/28; ưu tiên BLEND/M1 đủ bốn nguồn theo shard đã khóa.
+
+## 2026-11-20T09:31:06.094499+00:00 — trạng thái package chưa submit
+
+DFT0-r2 bị chặn trước save tại atomic reservation vì r1 dùng status PARKED_SUPERSEDED ngoài schema sổ ngân sách. Giữ guard11-test nguyên byte. R1 vẫn là package PREPARED về transport, thêm lifecycle PARKED_BEFORE_SUBMISSION/superseded_by; authenticated absence và không start/reservation đã kiểm. Pre-submit nguyên bản từ chối r1 vì source/input đã đổi. Không có refund hay bỏ charge của attempted job. Sau correction reserved_totals vẫn E2a0/E3 0. Evidence admission-errors.jsonl của r2 giữ nguyên, chưa save hoặc charge.
