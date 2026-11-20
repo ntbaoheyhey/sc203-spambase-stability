@@ -110,7 +110,8 @@ def main_round2_smoke(spec, files):
     mounts = working.parent / 'input'
     if working.name != 'working' or working.parent.name != 'kaggle' or not mounts.is_dir():
         raise RuntimeError('Native smoke runs on Kaggle')
-    root=working/'iad-round2-smoke'
+    feature_smoke = spec.get('smoke_kind') == 'feature_matching'
+    root=working/('iad-feature-smoke' if feature_smoke else 'iad-round2-smoke')
     root.mkdir()
     start=time.monotonic()
     stage='bootstrap'
@@ -129,14 +130,18 @@ def main_round2_smoke(spec, files):
         from iad.data import assert_source_disjoint, load_manifest
         from iad.train import load_vae
         from bind_latent_release import bind_manifest
-        from test_round2_method import RoundTwo
+        if feature_smoke:
+            from test_feature_matching_v34 import PerceptualOption as tests
+        else:
+            from test_round2_method import RoundTwo as tests
         torch.set_num_threads(min(4, max(1, os.cpu_count() or 1)))
-        unit=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(RoundTwo))
+        unit=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(tests))
         if not unit.wasSuccessful():
             raise RuntimeError('Round-two unit tests failed')
         with tempfile.TemporaryDirectory(prefix='iad-smoke-') as temporary:
             stage='separator runtime'
-            install_vocal_runtime(spec['separator'], Path(temporary))
+            if not feature_smoke:
+                install_vocal_runtime(spec['separator'], Path(temporary))
             data=spec['c3_data']
             train_path,train_root=bind_manifest(data,files,mounts,working/'iad-inputs')
             dev_path=find_input('c3-v33-latents/result.json',spec['dev_latent']['result_sha256'])
@@ -146,8 +151,9 @@ def main_round2_smoke(spec, files):
             assert_source_disjoint(train,dev)
             stage='native mechanics'
             vae_path=find_input('runtime/vae/vae/config.json',spec['vae_config_sha256']).parent
-            details=run_ablations(train,dev,load_vae(vae_path,'cpu'),'cpu')
-            result=dict(status='COMPLETE_ROUND2_SMOKE',device='cpu',unit_tests=unit.testsRun,
+            experiment = run_feature_smoke if feature_smoke else run_ablations
+            details=experiment(train,dev,load_vae(vae_path,'cpu'),'cpu')
+            result=dict(status='COMPLETE_FEATURE_SMOKE' if feature_smoke else 'COMPLETE_ROUND2_SMOKE',device='cpu',unit_tests=unit.testsRun,
                         wall_s=time.monotonic()-start,**details)
     except Exception as exc:
         result=dict(status='ERROR',stage=stage,error=str(exc),wall_s=time.monotonic()-start)

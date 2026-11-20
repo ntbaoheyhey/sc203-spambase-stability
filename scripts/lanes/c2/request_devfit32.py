@@ -56,6 +56,14 @@ def build(jobs, *, include_original):
                 if (pin['sha256'] != canonical[role + '_flac_sha256']
                         or pin['pcm_float32_sha256'] != canonical[role + '_pcm_float32_sha256']):
                     raise ValueError('C/X differ between the original and full waveform stage for ' + key)
+            condition = item.get('conditioning', {})
+            if condition.get('x_source') == 'shuffled':
+                donor = records[condition['row_id']]
+                if (donor['source_id'] == canonical['source_id'] or donor['source_id'] != condition['source_id']
+                        or donor['frames'] != canonical['frames'] or donor['X_flac_sha256'] != condition['sha256']):
+                    raise ValueError('Invalid different-source donor for ' + key)
+                condition['donor_x'] = dict(path='c3-v33-waveforms/items/'+donor['row_id']+'/X.flac',
+                                            sha256=condition['sha256'],pcm_float32_sha256=donor['X_pcm_float32_sha256'])
             if folder == BASE_RENDER:
                 # Mount only the full stage: an additional fit4 mount makes identical C/X ambiguous.
                 rel = item['reference_record']['path']

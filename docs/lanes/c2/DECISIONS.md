@@ -183,3 +183,7 @@ IAD-S dùng S_FLOAT.wav từ release latent để giữ nguyên số lượt ch�
 ## 2026-11-20T17:20Z — Chọn thiết bị cho smoke và tiếp tục IAD-S
 
 IAD-S r1 được Kaggle nhận nhưng worker thấy 0 CUDA và dừng ở 0 bước. R2 chuyển sang doanemily, nơi có quyền dùng TRAIN và đủ thời gian cho một session 9.900 giây cùng render shuffle đang chạy. Giới hạn session chỉ quyết định thời điểm lưu checkpoint. Nếu còn thiếu bước, r2 sẽ được tiếp tục cùng optimizer, RNG và tọa độ kế tiếp. Smoke H-C1/H-C2 dùng CPU Kaggle trên sirvesta128 với hai nguồn mỗi split. Việc chọn arm và w vẫn cần đường Pareto thực tế trên DEV_FIT32.
+
+## 2026-11-20T17:32Z — Phân biệt kết quả oracle và lựa chọn thực dụng
+
+C2 đã đọc P1_PARETO ở nhánh tích hợp 1a5106fa6f và tin C1-089. Trong E2 oracle (4 nguồn), PQ trung bình đi từ 7,378 khi w = 0 xuống 7,146 khi w = 1. C3 báo tại w = 1 hiệu Mel-SSIM so với blend cùng PQ là +0,0622 với CI95 [0,0144 đến 0,1007]. M1 cho dấu khác nhau ở hai thước đo fidelity. Vì vậy hồ sơ ứng viên sẽ giữ cả M1, DFT0 và blend cùng PQ. C2 đã chuẩn bị phương án feature matching. Việc chọn w và quyết định huấn luyện vòng 2 cần C3 chấm E3 thực dụng, IAD-S và IAD-shuffle trên DEV_FIT32.

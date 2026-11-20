@@ -12,7 +12,6 @@ from diffusers import AutoencoderOobleck
 from .model import IADDecoder
 from .conditioning import SOURCES, validate_condition
 from .round2 import Round2Inputs
-from .losses import ReconstructionLoss
 from .data import load_manifest, file_hash
 from .checkpoint import load_checkpoint, save_checkpoint
 
@@ -46,6 +45,9 @@ def arguments():
     p.add_argument("--no-vocal", dest="vocal_mode", action="store_const", const="null")
     p.add_argument("--latent-source", choices=["oracle", "sonic"], required=True)
     p.add_argument("--latent-contract-sha256")
+    p.add_argument("--feature-weight", type=float, default=0.0)
+    p.add_argument("--critic-state")
+    p.add_argument("--critic-sha256")
     p.add_argument("--steps", type=int, default=200)
     p.add_argument("--frames", type=int, default=96)
     p.add_argument("--halo-frames", type=int, default=16)
@@ -130,14 +132,18 @@ def train(args):
                        gradient_checkpointing=args.gradient_checkpointing,
                        prompt_mode=prompt_mode, vocal_mode=vocal_mode).to(device).train()
     conditioner = Round2Inputs(model, data, device) if model.extended else None
-    objective = ReconstructionLoss().to(device)
+    from .feature_matching import load_objective
+    objective = load_objective(args).to(device)
     optimizer = torch.optim.AdamW(model.trainable_parameters(), lr=args.lr, weight_decay=0.0)
     scaler = torch.amp.GradScaler("cuda", enabled=args.precision == "fp16")
     recipe = {k: v for k, v in vars(args).items() if k not in {
-        "resume", "resume_sha256", "output", "data_root", "vae_dir", "manifest", "session_seconds"}}
+        "resume", "resume_sha256", "output", "data_root", "vae_dir", "manifest", "session_seconds", "critic_state"}}
     for key, mode in [('prompt_mode',prompt_mode), ('vocal_mode',vocal_mode)]:
         if mode == 'off':
             recipe.pop(key, None)
+    if not getattr(args, 'feature_weight', 0):
+        recipe.pop('feature_weight', None)
+        recipe.pop('critic_sha256', None)
     if x_source == "x":
         recipe.pop("x_source", None)  # Existing X checkpoints predate this option.
     recipe.update(vae_config_sha256=VAE_CONFIG_SHA, vae_weights_sha256=VAE_WEIGHTS_SHA,

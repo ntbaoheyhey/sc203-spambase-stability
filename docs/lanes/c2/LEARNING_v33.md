@@ -9,3 +9,9 @@ VAE config/weights đã kiểm từ mount Kaggle và numerical mechanics, khắc
 G0 của C1 là DIFFERENTIATE. FlashSR đã có decoder nhận input waveform đa tầng và đánh giá music; BaME dùng degraded phase. Không claim first input-aware/music decoder hoặc novelty riêng của multilevel injection. Giả thuyết cần kiểm là frozen SonicMaster/Oobleck adapter cho đa lỗi và frontier ở PQ khớp, kèm metric bắt sao chép lỗi X; prompt/vocal chỉ sau GO.
 
 Matched E2/E3 vòng1 giữ FP32/no-autocast/TF32TrueTrue/LR1e-4, không đổi loss hay crop sau outcome. Real full-checkpoint render nay đã VERIFIED140waveforms/28pairs/4sources; C3 đã có fast summary 1600 ô, CI theo nguồn trên pilot n4/28; full quality và actual GPU resume còn cần kiểm. Các proxy reverb/xband bất lợi nhắc rằng fidelity tổng hợp không chứng minh không chép lỗi X. Học không chặn pipeline đã được cấp quyền.
+
+## V34, ngày 21/11 theo giờ Việt Nam
+
+Bản S_FLOAT trong release của C3 cho phép đổi duy nhất tín hiệu ở encoder của adapter. Cả IAD và IAD-S dùng cùng tọa độ native và cùng lượng tính toán mỗi bước. Với IAD-shuffle, một cặp nguồn cố định làm đơn vị diễn giải cho cả năm w. Độ hại lên clip đích và mức dịch về phía nguồn cho là hai đại lượng riêng. [Ghi chú đối chứng](learn/attribution_controls.md)
+
+Smoke H-C1/H-C2 đã chạy được ba arm cùng 459.812 tham số trên 2 nguồn TRAIN và 2 nguồn DEV_FIT. Chi phí tạo bốn cache HTDemucs trên CPU là 136,32 giây tính cả I/O. Có thể dùng lại cache giữa các ablation và giữ nguyên crop, đồng thời đo vocal bằng ba separator của C3. [Ghi chú vocal](learn/vocal_features.md)
