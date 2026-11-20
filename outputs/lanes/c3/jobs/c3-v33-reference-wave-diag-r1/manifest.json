@@ -2,12 +2,12 @@
   "job": "c3-v33-reference-wave-diag-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-v33-reference-wave-diag-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "campaign": "v33",
   "task": "D.7",
   "created_utc": "2026-11-20T12:52:11.708489+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "f74ea9ba5338ec6c7b288ddfd449864009763b1e93493a14d6e3f62bb16d9755",
   "clean_room_commit": "bd63d24e952f34a456d082724fb43e7adc8ff8aa",
   "bootstrap": false,
@@ -101,5 +101,87 @@
     "c3-v33-waveform-diagnostics/items/1683638_deg5/record.json",
     "c3-v33-waveform-diagnostics/items/1683638_deg6/record.json",
     "c3-v33-waveform-diagnostics/items/1683638_deg7/record.json"
-  ]
+  ],
+  "submission_commit": "2660ea5c0103021e97723e6d0155a6d072f7b6c3",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T12:57:30.146190+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T12:57:33.130874+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-reference-wave-diag-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 80,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T12:58:50.820135+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 110,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-full-s0-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T12:58:50.838293+00:00",
+  "version": 1,
+  "kernel_id": 146201462,
+  "last_checked_utc": "2026-11-20T13:03:21.359351+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-reference-wave-diag-r1",
+    "bytes": 4241,
+    "sha256": "592c043f6010a99ad5d4bd67d3e2a600cd84b51efa7169d2e55c7b76a5de791d",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 4241,
+    "sha256": "592c043f6010a99ad5d4bd67d3e2a600cd84b51efa7169d2e55c7b76a5de791d",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-reference-wave-diag-r1/collected/c3-v33-waveform-diagnostics/result.json",
+      "bytes": 169495,
+      "sha256": "1a3d8c05c8fe76b0480f7567495c672f4c65c3dd0a1f4b0638a6885482561ad9"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T13:03:23.572475+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.02090139654388888,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
 }

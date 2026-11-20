@@ -1,0 +1,7 @@
+# Chấm đầy đủ và vocal trong một ngân sách
+
+Giữ nguyên mã số học và chạy hai worker bằng hai process tuần tự. C2-076 cho phép phương án một session hoặc chia reservation; C2-079 cụ thể hóa một session. Vì vậy gói chính dùng một session 7.200 giây với hai T4, giới hạn tối đa 4 GPU-giờ, kể cả thất bại. Hai bản nháp chia 6.000/1.200 giây được giữ làm lịch sử phương án, không submit.
+
+Nguồn đã đọc ngày 20/11/2026: [Python subprocess](https://docs.python.org/3/library/subprocess.html), [mã CPython 3.13](https://raw.githubusercontent.com/python/cpython/3.13/Lib/subprocess.py), [PyTorch CUDA semantics](https://docs.pytorch.org/docs/2.15/notes/cuda.html), và mã Kaggle SDK đang cài đặt với trường session_timeout_seconds trong job_c3.py. Tài liệu subprocess xác nhận cwd/env riêng và timeout; mã nguồn cho thấy timeout cần kết thúc và thu process. PyTorch đặt các cờ CUDA trong runtime process; dùng process mới giúp cô lập cờ precision và model đã nạp. Đây là lựa chọn hạ tầng, không phải bằng chứng parity mới.
+
+Áp dụng: hai thư mục làm việc riêng, launcher là file để cơ chế re-exec của bootstrap chạy lại đúng lệnh; copy và kiểm SHA từng numerical source. Main tối đa 6.000 giây, vocal tối đa 900 giây, deadline parent 6.900 giây, chừa 300 giây trong timeout server cho khởi động/thu output. Parent không import numpy/torch và không chấm. Mọi row đã ghi được giữ nếu một component thất bại; không tự hoàn reservation hoặc retry. CPU audit kiểm mount/hash của tập input hợp nhất trước khi tiêu GPU. Test Mac chỉ tạo process giả, không audio/model/metric.

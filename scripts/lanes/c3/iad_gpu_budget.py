@@ -45,12 +45,16 @@ def validate_budget(budget):
     assert type(hours) in {int, float} and math.isfinite(hours) and 0 < hours <= 4
     assert hours >= seconds * budget['allocated_gpu_count'] / 3600
     assert budget['failure_refund_allowed'] is False
+    if 'minimum_session_seconds' in budget:
+        minimum = budget['minimum_session_seconds']
+        assert type(minimum) is int and 0 < minimum <= seconds
 
 
 def bounded_timeout(budget, quota_hours):
     validate_budget(budget)
     seconds = min(43200, budget['server_timeout_seconds'], int(quota_hours * 3600))
     assert seconds > 0, 'No actual GPU quota remains'
+    assert seconds >= budget.get('minimum_session_seconds', 1), 'Fresh quota cannot cover the approved complete session'
     return seconds
 
 

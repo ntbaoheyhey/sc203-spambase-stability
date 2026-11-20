@@ -37,6 +37,9 @@ class BudgetTests(unittest.TestCase):
             bounded_timeout(budget(submission_authorized=False), 12)
         with self.assertRaises(AssertionError):
             bounded_timeout(budget(reserved_gpu_hours=2), 12)
+        with self.assertRaises(AssertionError):
+            bounded_timeout(budget(minimum_session_seconds=7200), 1.99)
+        self.assertEqual(bounded_timeout(budget(minimum_session_seconds=7200), 2), 7200)
 
     def test_failed_or_unknown_save_keeps_reservation(self):
         parent = ROOT / 'outputs/lanes/c3/process'; parent.mkdir(exist_ok=True)
@@ -50,6 +53,21 @@ class BudgetTests(unittest.TestCase):
                 reserve_before_save(budget(reservation_id='test-e2-retry'), dict(manifest, kernel_ref='vanthinhh/sc203-c3-iad-b'), 7200, ledger)
             reserve_before_save(budget(stage='E3', reservation_id='test-e3-1'), dict(manifest, kernel_ref='vanthinhh/sc203-c3-iad-c'), 7200, ledger)
             self.assertEqual(sum(json.loads(x)['reserved_gpu_hours'] for x in ledger.read_text().splitlines()), 8)
+
+    def test_main_and_vocal_share_one_stage_cap(self):
+        parent = ROOT / 'outputs/lanes/c3/process'; parent.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=parent) as directory:
+            ledger = Path(directory) / 'ledger.jsonl'
+            manifest = dict(kernel_ref='vanthinhh/sc203-c3-iad-main', script_sha256='a'*64, submission_commit='b'*40)
+            reserve_before_save(budget(reservation_id='test-main', server_timeout_seconds=6000,
+                                       reserved_gpu_hours=10/3), manifest, 6000, ledger)
+            reserve_before_save(budget(reservation_id='test-vocal', server_timeout_seconds=1200,
+                                       reserved_gpu_hours=2/3), dict(manifest, kernel_ref='vanthinhh/sc203-c3-iad-vocal'), 1200, ledger)
+            with self.assertRaises(AssertionError):
+                reserve_before_save(budget(reservation_id='test-extra', server_timeout_seconds=1,
+                                           reserved_gpu_hours=1/1800),
+                                    dict(manifest, kernel_ref='vanthinhh/sc203-c3-iad-extra'), 1, ledger)
+            self.assertEqual(sum(json.loads(x)['reserved_gpu_hours'] for x in ledger.read_text().splitlines()), 4)
 
 
 if __name__ == '__main__':
