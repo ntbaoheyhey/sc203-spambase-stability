@@ -65,3 +65,7 @@ Diagnostic E2 vào E2_REVIEW/paper:350tables/840source rows/140rawbindings,n4/28
 C1 kiểm yêu cầu C2/C4 và BASELINE_PLAN: 100 GPU-giờ là cap IAD.3–IAD.5, D3 B.5 là probe được giao riêng. Vì chưa có numeric D3 scoring cap, C1 cụ thể hóa thành 2 GPU-giờ/một session/14 cặp hiện có; không rút từ render_eval hoặc DFT0 và không thêm arm/tuning. Audit/final package còn thiếu nên chỉ allocation, chưa save authorization. Xem D3_SCORING_ALLOCATION.md.
 
 PR4 diagnostic body đã cập nhật 14:53Z và kiểm lại khớp SHA d139b88183d8, draft/base/title giữ nguyên. Reminder app view/TOML/environment vẫn ACTIVE 15 phút đúng current chat, không mutation hoặc duplicate; không suy delivery mới. C2-094 merge đã xong; C1-080 sẽ ACK sau push.
+
+## 2026-11-20T15:05:21.999017+00:00 — Chuẩn bị suy luận MUSHRA trước outcome
+
+C1 tự làm A1, đọc lại ITU và nguồn gốc về crossed random effects, power, lme4/lmerTest/pbkrtest. Bản DRAFT MUSHRA_ANALYSIS_PLAN cụ thể hóa complete-panel missingness, sàng lọc một lần và mô hình paired difference thay cho đếm rating độc lập. Chưa chạy thống kê/mô phỏng trên Mac hoặc remote, chưa có power và không cấp quyền P3. C1-080 đã giao allocation D3 và ACK C2; STATUS đã đối chiếu checkpoint af197c8f7d.

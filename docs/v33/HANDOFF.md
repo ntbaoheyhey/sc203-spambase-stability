@@ -26,3 +26,9 @@
 Mốc 007dccf4c6d8107971ebaf0387914b34e471af10 đã push/readback. PR4 diagnostic đã hoàn tất; không còn bước cập nhật body đang chờ. C2-095 API 14:51Z báo ba job vẫn RUNNING/private v1/source khớp; chưa C1 outcome review mới. C3-085/b2b61147 báo fast p002–006 verified, p007/p008 còn collect; INFO chưa là MERGE_READY.
 
 C1 đã kiểm D3 plan b2b61147: 14 items/order/renderer/original+transport bindings nguyên bản, audit source và 11 submission inputs khớp. D3_SCORING_ALLOCATION.md và receipt cấp prospective B.5 cap riêng 2 GPU-giờ cho một full+vocal session; không lấy C2 render_eval hoặc C4 DFT0. Chưa audit PASS/final package/save. C1-080 chuẩn bị gửi sau checkpoint, kiểm inbox thực trước khi lặp. Những dòng lịch sử phía trên về HEAD, shard coverage, PR pending và chưa allocation đã được đoạn này thay thế.
+
+## C1-080 đã giao và P3 được cụ thể hóa
+
+Checkpoint af197c8f7d60cfc87039a453bda749e4c3721583 đã push/readback; C1-080 gửi đúng một lần cho C2/C3/C4. Allocation D3 đã có hiệu lực ở mức phân bổ, chưa quyền save. C4-114 yêu cầu này và C4-115 sửa pin review thành c54895ed60311e1e2ce6e2cd6e8e38f1561dd4ea; không dùng 52d751e8 cho file mới. remote.origin.fetch chỉ main: muốn tracking lane mới phải fetch explicit refspec; git show immutable SHA vẫn là authority.
+
+MUSHRA_ANALYSIS_PLAN và learn/MUSHRA_INFERENCE cụ thể hóa missingness, screened/eligible, bootstrap hai chiều và mô hình từng paired difference theo người/nguồn. Chưa dữ liệu hoặc hiệu chuẩn, chưa mở P3/CONFIRM hoặc tuyển người. Không đổi paper/PDF từ phần chuẩn bị này. Những bước gửi C1-080 còn ghi ở đoạn lịch sử đã hoàn tất.

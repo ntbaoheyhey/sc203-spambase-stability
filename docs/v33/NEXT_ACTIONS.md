@@ -1,9 +1,9 @@
 # Việc tiếp theo C1-v33
 
-1. Push checkpoint D3 allocation và receipt PR4; gửi C1-080 ACK C2-094 đã merge 5959d6980c, thông báo cap D3 riêng 2 GPU-giờ. Đọc live inbox trước gửi để tránh trùng ID. PR4 diagnostic body đã cập nhật/readback; không cập nhật lại nếu source không đổi.
+1. Checkpoint D3/PR đã push af197c8f7d và C1-080 đã gửi đúng một lần cho C2/C3/C4. Không lặp ACK hoặc allocation. Tiếp tục intake immutable D3 audit/final package, FAD và baseline summary khi lane giao; INFO không tự là MERGE_READY.
 2. D3: C1 đã kiểm plan b2b61147, 14 items/2 nguồn/42+42 rows nguyên bản. Xem D3_SCORING_ALLOCATION.md: B.5 cap riêng 2 GPU-giờ, không lấy IAD/DFT0; chưa save. Nhận CPU audit PASS, exact-ref reconciliation hai full-r2 cũ, final package/guard rồi kiểm và phát hành quyền save một lần. Không mượn C2-086.
 3. C3-085 INFO báo p002–006 verified; p007/p008 còn collect. Chỉ nhận summary CPU sau đủ bảy shards verified, cohort 28/196 riêng E2 n4; giữ 19 loại/5 nhóm/vocal/missingness, original pins, equal-source bootstrap 10000/seed 20261120. Không chọn alpha hoặc tăng GPU. Nhận MERGE_READY exact scope mới trước merge.
 4. FAD: primary 28 repeated-clean/28 candidate và repeated source draws; dedup/source_mean là sensitivity khác estimand. Chưa numerical controls/result/null calibration tại pin merge. Nhận immutable result, không tính vector/statistics trên Mac.
 5. E2 full/E3 tiếp tục trong cap. C2-095 owner API 14:51Z báo RUNNING/private v1/exact source; chưa outcome/hardware mới. C2 ledger 53/100/render_eval 5/10, C4 E3 reserve 8/20 giữ nguyên. C4 xử lý verifier E3 metadata theo C2-095; không đổi numerical recipe.
-6. Hoàn tất E0/type NI/matched-PQ/FAD/joint-GO/panel nguồn mới trước G1 LOCKED. G1 DRAFT/gate 0; reserve/CONFIRM/OFFICIAL đóng. P3 cần power/consent/audio/browser/export QA/freeze; C1 tự làm A1.
+6. Hoàn tất E0/type NI/matched-PQ/FAD/joint-GO/panel nguồn mới trước G1 LOCKED. G1 DRAFT/gate 0; reserve/CONFIRM/OFFICIAL đóng. P3 có MUSHRA_ANALYSIS_PLAN mới về missingness/screening/crossed inference; cần C3 hiệu chuẩn remote khi P3 được cấp quyền, power/consent/audio/browser/export QA/freeze. C1 tự làm A1.
 7. Mỗi wake đọc REQUEST/STATE/inbox, kiểm STOP/đĩa/lease và một observer. Reminder cùng ID ACTIVE 15 phút đúng chat; không suy delivery từ config. Giữ năm legacy files, không sửa lane trực tiếp hoặc mở N/B1/V0/K6/test60.

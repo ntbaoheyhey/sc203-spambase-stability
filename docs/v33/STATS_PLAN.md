@@ -39,3 +39,7 @@ Power cho MUSHRA phải dùng người nghe và đoạn làm hai nguồn biến 
 ## Đóng băng và báo cáo
 
 Trước event, pin dataset manifest, exclusions, C2/C4 FREEZE, scorer, rule, stats, configs, phiên bản metric và expected coverage. Ghi mọi lần release DEV_GATE vào GATE_LOG. Khi lỗi hạ tầng xảy ra trước outcome, sửa cùng cấu hình và lưu sự cố; nếu đã lộ một phần outcome thì tính một lần mở gate và không dùng nó để chỉnh ngưỡng. C1 không rerun test60/official cũ hoặc chọn D1 từ các số đó.
+
+## Chi tiết listening P3
+
+Thiết kế cụ thể ở [MUSHRA_ANALYSIS_PLAN](MUSHRA_ANALYSIS_PLAN.md), vẫn DRAFT: ba paired contrasts, eligible/screened panels định trước, mixed model trên difference theo người và nguồn, Holm và sensitivity bootstrap hai chiều. C1 chưa nhận power, rating hoặc numerical calibration; 24 người/12 nguồn là dự toán. Không lấy các ratings phụ thuộc làm số mẫu hoặc chỉnh mô hình theo p.

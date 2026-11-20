@@ -49,3 +49,7 @@ C1 giữ đề xuất 12 nguồn, đoạn 10 giây/crop ở tâm, hai luyện v�
 C1 đã kiểm lại bản C3 `c1735e80fc69d4c74308a933b4131934afdfaf6b`: dựng trong sandbox riêng cho kết quả byte-identical với cả hai cấu hình và layout receipt. Bản sửa có hai bài luyện, 12 nguồn unique và hai repeat, chia hai block bảy trial; crop 10 giây ở tâm; đủ X/S/IAD/BLEND/BASELINE. Hai repeat dùng đúng placeholder của nguồn gốc ở block còn lại, không tăng n. Reference ẩn và hai anchor do upstream đã pin bổ sung; trang cuối generic không gửi kết quả.
 
 Các khác biệt ghi ở mục trước đã được giải quyết ở mức cấu trúc draft. Chưa chọn nguồn CONFIRM hoặc audio, chưa có browser/audio QA, recruitment hay chấp thuận P3. Nhóm vẫn phải khóa power, consent, gain/anchor, endpoint riêng tư và export bằng dữ liệu giả trước main. [Receipt C1 của bản sửa](../../outputs/v33/provenance/mushra_c1_revision_review_v33.json).
+
+## Phân tích cụ thể trước main
+
+[MUSHRA_ANALYSIS_PLAN](MUSHRA_ANALYSIS_PLAN.md) bổ sung estimand, complete-panel missingness, thứ tự sàng lọc một lần, mô hình paired difference có hai random factors, Kenward–Roger/Holm và bootstrap hai chiều. Đây là DRAFT trước P3, chưa có hiệu chuẩn/power hoặc tuyển người. Hai repeat không tăng n; không bỏ source variance để cứu p. Các lựa chọn này sẽ được khóa cùng gói triển khai sau QA, không thay kết quả E0 hoặc mở CONFIRM.

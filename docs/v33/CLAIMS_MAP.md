@@ -24,7 +24,7 @@ E2 hiện có kết quả thăm dò trên bốn nguồn DEV_FIT; E3, Pareto và 
 | C2: confirm cùng dấu với dev | CONFIRM một lần, cấu hình khóa | T5 Confirm | C3; C1 G3 | Chưa mở |
 | C3: transfer ra nhạc ngoài | EXT chỉ đánh giá; không gradient/tuning | T5 EXT | C3 | Chỉ metadata/clean staging; EXT_SCOPE giữ 12 RIR chưa đủ license/preprocessing, không claim full 19-type; model/metric sau freeze, không tuning |
 | C4: official test một lần | F8 chữ ký nhóm và config/scorer freeze | T5 Official | C3; C1 chuẩn bị F8 | Chưa được phép chạy |
-| C5: lợi ích người nghe | MUSHRA P3, người ngoài nhóm, hệ thống khóa | T5 Listening | C3 gói; người thật chạy; C1 thống kê | Draft C3 c1735e8 đã C1 rebuild byte-identical: 2 practice/12 unique/2 repeat, center10s, năm candidate; chỉ cấu trúc, P3/power/audio/consent chưa khóa |
+| C5: lợi ích người nghe | MUSHRA P3, người ngoài nhóm, hệ thống khóa | T5 Listening | C3 gói; người thật chạy; C1 thống kê | Draft C3 c1735e8 đã C1 rebuild byte-identical: 2 practice/12 unique/2 repeat, center 10s, năm candidate; MUSHRA_ANALYSIS_PLAN bổ sung missingness/screening/crossed inference, chưa hiệu chuẩn/power/audio/consent/P3 freeze |
 | R0: chi phí và tái lập | RUNS.csv, GPU-hour, parameters, RTF, session/checkpoint hashes | T4; phụ liệu | C2/C3/C4 | Mỗi run ghi một dòng; phân biệt worker time với GPU-hour reservation. C2 E2b 10/10; C2-086 đã cấp quyền một save, C3-079 private v1 RUNNING theo immutable admission; reserve4 full E2 nằm trong ledger53/100 và render_eval5/10; C4 E3 reserve8/20. Không suy refund hoặc cộng hai lần delegated reservation |
 
 Nếu có đề xuất thí nghiệm mới, lane ghi ID claim và ô tương ứng trước khi tiêu GPU. C1 không mở thêm việc bài A. G1 KILL mới tạo D2_PLAN; hiện chưa tạo vì chưa có verdict.
