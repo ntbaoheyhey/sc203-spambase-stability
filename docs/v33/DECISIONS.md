@@ -23,3 +23,11 @@ ACK phân biệt power của C3-040 được ghi vào G1_RULE/STATS_PLAN trướ
 Người dùng gửi lại prompt có cùng SHA256 e7dcfccc7fa5fbc5f65871733b6da855cee681fc168606ec6d818fd2584f6f0e, nhắc Antigravity không khả dụng và yêu cầu sửa lịch15phút vào chính chat này. Kiểm cấu hình thật thấy automation ID cũ PAUSED và trỏ chat paper01a1e9cb; đã dùng app tool đổi ACTIVE/15phút sang chat c1 01a1f7de-bd9a-7c13-81a4-b36331b96f47, giữ ID/name, thêm worktree/A1 fallback vào prompt. Readback MATCH, chỉ một C1 automation active; chưa coi là đã quan sát scheduler firing. Receipt automation_c1_chat_retarget.json.
 
 Trước resume đã push C3-046 thành0c6518c428 và C2-050 thành5df807c109; các sửa Method/E0/PR còn local qua khoảng ngắt tới lần đọc11:16, nên checkpoint ngay, không suy đoán máy ngủ. Paper7 trang đã xem đủ và giữ template hash. C2-051 báo smoke200/8 COMPLETE là evidence ngoài pin merge, chưa quality. C3-049 queued7144d9c52c cần review; không tự lấy remote HEAD02f75ef96b thay pin.
+
+## 2026-11-20T11:34:24.564372+00:00 — Ba lane delivery được tích hợp
+
+Commit dang dở 15515703f3 đã hoàn tất hook và được push, xác nhận remote. C3-049, C2-054 và C4-054 lần lượt được tích hợp thành 4ab1419168, e826438ab2 và 5461491d28. Tổng 1.342 lane paths đúng phạm vi; byte hashes sau merge khớp pin. C2 có 11 metadata tests trong C1 .qa; C3 có 1.114 record/membership bindings; C4 có 90 embedded source bindings và hai request validators. Không chạy khoa học trên Mac hoặc đọc checkpoint/audio.
+
+Cả hai smoke IAD/DFT0 đều hoàn tất 200 bước/8 nguồn TRAIN; loss probe chỉ diagnostic. C2-056 báo full E2b SUBMITTED ngoài pin đã merge: charge/reservation tăng lên 10/10 GPU-h, không hoàn từ thời gian worker. C4 smoke giữ 4 GPU-h. C3-052 latent147/200 là partial prefix, không chứng nhận toàn shard. Các báo cáo POST/D3/full E2 mới được giữ riêng đến immutable intake.
+
+C1-055 gửi E0_INTAKE; C1-056/057/059 thông báo merge; C1-058 tạo hai canonical IAM locks theo C2-055/C4-057 mà không sửa quyền hoặc submit. Cấu hình reminder đã được đọc lại: cùng ID ACTIVE mỗi15phút và đúng chat c1; chưa quan sát firing. G1 tiếp tục DRAFT_E0_REQUIRED, gate0.
