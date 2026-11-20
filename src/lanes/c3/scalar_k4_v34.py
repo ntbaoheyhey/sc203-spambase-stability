@@ -1,0 +1,117 @@
+"""Recompute the DEV_FIT32 paper points directly from the recorded scalar observations."""
+import csv
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+
+METRICS = ('pq','mel_ssim','mmsnr')
+XBAND = 'attr.xband.cosine_abs_error_after'
+ARMS = [f'IAD_SONIC_w{w:04d}' for w in (0,250,500,750,1000)]
+SEED = 20261120
+DRAWS = 10000
+
+
+def mounted(root,ref,relative):
+    slug = ref.split('/')[1]
+    path, = (p for p in root.rglob(relative) if slug in p.parts)
+    return path
+
+
+def source_estimate(keys, members, scores, reference, arm, metric, contrast):
+    groups=defaultdict(list)
+    for key in sorted(keys):
+        x = scores[key,arm][metric]
+        if contrast:
+            x -= reference[key][metric]
+        assert math.isfinite(x)
+        groups[members[key]['source_id']].append(x)
+    source_means=np.array([math.fsum(groups[s])/len(groups[s]) for s in sorted(groups)])
+    n=len(source_means)
+    rng=np.random.Generator(np.random.PCG64(SEED))
+    sampled=rng.integers(n,size=(DRAWS,n))
+    multiplicities=np.zeros((DRAWS,n),dtype=np.int16)
+    np.add.at(multiplicities,(np.arange(DRAWS)[:,None],sampled),1)
+    boot=multiplicities @ source_means / n
+    lo,hi=np.percentile(boot,[2.5,97.5])
+    return dict(n_sources=n,n_pairs=len(keys),mean=math.fsum(source_means)/n,lo=float(lo),hi=float(hi))
+
+
+def read_table(path):
+    with path.open(newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def main(spec,out):
+    root=Path.cwd().parent/'input'
+    assert Path.cwd().parts == (Path.cwd().anchor, 'kaggle', 'working') and root.is_dir()
+    members,s=spec['members'],spec['reference']
+    path=mounted(root,spec['original'],'batch_v34/scores.jsonl')
+    meta=json.loads((path.parent/'result.json').read_text())
+    assert meta['status']=='COMPLETE' and meta['split_lock']==spec['lock'] and not meta['failures']
+    scores,seen={},set()
+    with path.open() as stream:
+        for line in stream:
+            r=json.loads(line)
+            key,arm,component=r['row_id'],r['arm'],r['component']
+            assert members[key]['source_id']==r['source_id'] and arm in ARMS and component in ('pq','fast')
+            assert r['plan_id']==meta['plan_id'] and (key,arm,component) not in seen
+            seen.add((key,arm,component))
+            result=scores.setdefault((key,arm),{})
+            assert not result.keys() & r['values'].keys()
+            result.update(r['values'])
+    assert len(seen)==meta['requested']==meta['complete']==2240 and len(scores)==1120
+    all_keys=set(members)
+    singles={k for k,r in members.items() if len(r['types'])==1 and not r['hidden_clipping'][0]}
+    focus={k for k,r in members.items() if r['vocal_label']=='vocal'} | {
+        k for k in singles if members[k]['types'][0] in ('dark','xband','comp','volume')}
+    xband={k for k in singles if members[k]['types']==['xband']}
+    rows=[]
+    def add(scope,keys,arm,metric,vs_s):
+        row=source_estimate(keys,members,scores,s,arm,metric,vs_s)
+        expected={'DEV_FIT32':(32,224),'FOCUS_union':(28,140),'locked_single_xband':(8,9)}
+        assert (row['n_sources'],row['n_pairs'])==expected[scope]
+        rows.append(dict(scope=scope,arm=arm,reference='S' if vs_s else 'ABSOLUTE',metric=metric,
+                         **row,draws=DRAWS,seed=SEED))
+    for arm in ARMS:
+        for metric in METRICS:
+            add('DEV_FIT32',all_keys,arm,metric,False)
+    for metric in METRICS:
+        add('DEV_FIT32',all_keys,ARMS[-1],metric,True)
+    for arm in ARMS[-2:]:
+        add('FOCUS_union',focus,arm,'kl',True)
+    add('locked_single_xband',xband,ARMS[-1],XBAND,True)
+    add('locked_single_xband',xband,ARMS[-1],XBAND,False)
+
+    # Only now read the exploratory numbers for comparison at their published precision.
+    directory=mounted(root,spec['published'],'devfit32/arm_summary.csv').parent
+    absolute={r['metric']:r for r in read_table(directory/'arm_summary.csv') if r['cohort']=='DEV_FIT32'}
+    paired={(r['scope'],r['arm'],r['reference'],r['metric']):r for r in read_table(directory/'e3_paired.csv')}
+    typed={(r['scope'],r['label'],r['arm'],r['reference'],r['metric']):r for r in read_table(directory/'e3_type_errors.csv')}
+    for row in rows:
+        scope,arm,ref,metric=(row[k] for k in ('scope','arm','reference','metric'))
+        row.update(max_abs_difference=None,status='INDEPENDENT_ABSOLUTE')
+        if scope=='locked_single_xband' and ref=='ABSOLUTE':
+            continue
+        if scope=='locked_single_xband':
+            original=typed['locked_single','xband',arm,ref,metric]
+            fields=('delta_error','lo','hi')
+            coverage=int(original['n_sources'])==row['n_sources']
+        elif ref=='ABSOLUTE':
+            original=absolute[metric]
+            fields=tuple(arm+'_'+f for f in ('mean','lo','hi'))
+            coverage=(int(original[arm+'_n']),int(original[arm+'_pairs']))==(row['n_sources'],row['n_pairs'])
+        else:
+            original=paired[scope,arm,ref,metric]
+            fields=('mean_delta','lo','hi')
+            coverage=(int(original['n_sources']),int(original['n_pairs']))==(row['n_sources'],row['n_pairs'])
+        error=max(abs(row[k]-float(original[f])) for k,f in zip(('mean','lo','hi'),fields))
+        row.update(max_abs_difference=error,status='MATCH' if coverage and error<=1e-10 else 'REVIEW')
+    out.mkdir(exist_ok=True)
+    with (out/'scalar_k4.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=rows[0])
+        writer.writeheader()
+        writer.writerows(rows)

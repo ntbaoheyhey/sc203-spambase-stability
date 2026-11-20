@@ -14,6 +14,8 @@ Mỗi ô ghi trung bình và CI95 pointwise từ 10.000 lần lấy mẫu theo n
 
 Trên FOCUS (28 nguồn, 140 cặp), ở w = 0,25, hiệu E3 trừ S là +0,0429 Mel-SSIM [0,0350 đến 0,0509], +0,581 dB [0,381 đến 0,821] và −0,0107 PQ [−0,0402 đến +0,0180]. Ở w = 1, các hiệu tương ứng là +0,1405 [0,1169 đến 0,1640], +0,828 dB [0,386 đến 1,320] và −0,1403 [−0,2501 đến −0,0272]. KL thô tăng +0,000825 [0,000610 đến 0,001058] ở w = 1, so với biên lập kế hoạch +0,00027433. Trong nhóm chỉ có lỗi xband (8 nguồn, 9 cặp), lỗi cosin ở w = 1 tăng +0,01442 [0,00451 đến 0,02921] so với S. Đây là CI95 thăm dò. [Các hiệu ghép từng w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv) · [Sai số theo loại lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_type_errors.csv) · [Biên theo loại đã ấn định](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/focus_type_margins.csv)
 
+C3 đã kiểm lại 21 ước lượng và các cận CI95 mà C1 yêu cầu cho bản thảo từ điểm gốc theo biến thể. Cả 15 tọa độ của đường E3, ba hiệu w=1 trừ S trên toàn tập, hai hiệu KL trên FOCUS và hiệu lỗi cosin xband đơn đều khớp. Sai khác lớn nhất là 8,88 × 10⁻¹⁶. Trên tám nguồn xband đơn, lỗi cosin tuyệt đối của E3 w=1 là 0,02369 [0,00836 đến 0,04718]. [Bảng kiểm độc lập và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv)
+
 **Blend tại PQ khớp.** Trên bốn nguồn có đủ 11 điểm blend (28 cặp), PQ đích ở w = 1 là 7,0720. E3 trừ blend đạt +0,08678 Mel-SSIM [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. Trong FOCUS của cùng bốn nguồn (18 cặp), PQ đích là 7,0818, các hiệu là +0,08083 [0,02438 đến 0,14594] và +1,073 dB [0,638 đến 2,647]. Cả 10.000 lần lấy mẫu đều có giao ở w = 1. Với w = 0 / 0,25 / 0,50 / 0,75 / 1, số lần thiếu giao trên 28 cặp là 3.266 / 1.865 / 197 / 0 / 0, còn trên 18 cặp FOCUS là 6.756 / 369 / 0 / 47 / 0. Từng lần lấy mẫu dùng cùng nguồn cho cả hai đường và chọn fidelity cao nhất của các đoạn α kề nhau có giao cho từng endpoint. Điểm E3 dùng latent dự đoán. Các mốc PQ này chỉ đại diện cho bốn nguồn có đủ lưới. [Bảng miền PQ, độ phủ và khoảng có điều kiện](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
 
 Trên 28 nguồn FOCUS, FAD-CLAP của E3 ở w = 0,25 thấp hơn S 0,0560 đơn vị. Ở w = 1, CI95 của hiệu E3 trừ S kéo tới +0,0359 và bao gồm mức xấu đi vượt biên +0,02 đang dùng để lập kế hoạch G1.
@@ -31,6 +33,24 @@ Bảng ghi FAD của E3 trừ FAD của S. Giá trị âm đồng nghĩa với p
 | 1,00 | 0,0167 [−0,0020 đến 0,0430] | 0,0023 [−0,0300 đến 0,0359] | 0,0285 [−0,0013 đến 0,0635] |
 
 Ở w = 0, E3 tắt adapter và xuất FLOAT từ các latent chunk đã pin. Bảng dùng tham chiếu S WAV PCM16 của giao thức C3. Chênh lệch giữa hai bản ở w = 0 đã có trước khi tăng w. Dữ liệu DEV_FIT gồm các nguồn SonicMaster đã thấy. Các khoảng trên cung cấp bằng chứng thăm dò cho C1; quyết định cổng cần panel đã khóa. [Bảng FAD tuyệt đối và ghép với tham chiếu](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
+
+**FAD khi bật adapter.** C3 tính lại từ embedding gốc bằng SVD, dùng cùng nguồn ở hai vế. Cả 15 hiệu so với S cùng các cận CI95 khớp bảng đã giao, sai khác tối đa 2,24 × 10⁻¹⁵. Bảng dưới lấy E3 w=0 làm mốc cho cả bốn mức w dương. Trên FOCUS, CI95 ở w=0,25 bao gồm 0. Ở w=1, FAD tăng so với khi tắt adapter trên cả ba panel. Mỗi hàng đủ 10.000 draw, CI95 pointwise. Cột vocal đo bản phối chứa giọng hát. [Cả 27 phép so và độ phủ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv)
+
+| w | DEV_FIT32, 32 nguồn / 224 cặp | FOCUS, 28 nguồn / 140 cặp | Bản phối vocal, 17 nguồn / 119 cặp |
+|---:|---:|---:|---:|
+| 0,25 | +0,00724 [−0,00317 đến +0,01814] | −0,00407 [−0,03970 đến +0,01790] | +0,01497 [+0,00014 đến +0,03059] |
+| 0,50 | +0,01372 [−0,00000 đến +0,03209] | +0,00391 [−0,02765 đến +0,02867] | +0,02075 [−0,00352 đến +0,04800] |
+| 0,75 | +0,03241 [+0,01260 đến +0,05853] | +0,02296 [−0,00604 đến +0,05084] | +0,03550 [−0,00103 đến +0,07235] |
+| 1,00 | +0,06800 [+0,03632 đến +0,10691] | +0,05421 [+0,00785 đến +0,09867] | +0,06732 [+0,00981 đến +0,12374] |
+
+**Chẩn đoán CLAP theo cách xuất waveform.** Trong cùng một lần nạp HTSAT, E3 off và S PCM16 cho kết quả rất gần nhau ở clip có sai khác PCM lớn nhất mà C2 báo. Ở clip có khoảng cách embedding cũ lớn nhất trong 224 cặp, thay S FLOAT bằng S PCM16 làm L2 tăng đến 0,48212. Hai lần đọc S PCM16 có đầu vào lượng tử hóa và vector đầu ra trùng nhau ở cả hai clip.
+
+| Clip chẩn đoán (mỗi hàng một nguồn) | Số mẫu int16 khác, off so S FLOAT / PCM16 | L2 off so S FLOAT / PCM16 | L2 S FLOAT so PCM16 | L2 vector cũ so trích lại, off / PCM16 |
+|---|---:|---:|---:|---:|
+| 1683638_deg7, C2 chọn theo PCM | 6.238 / 718.643 | 0,0000382 / 0,000535 | 0,000555 | 0 / 0,000000967 |
+| 1656490_deg6, L2 cũ cao nhất | 1.835 / 719.180 | 0,003396 / 0,479833 | 0,482116 | 0 / 0 |
+
+Mỗi lần so đếm trên 1.440.000 mẫu đi vào HTSAT, gồm ba cửa sổ mono ở 48 kHz. Ở 1656490_deg6, mô hình tái hiện đúng L2 đã lưu giữa off và S PCM16. Hai clip được chọn có chủ đích trên DEV_FIT nên kết quả chỉ mô tả từng clip. Mức thay đổi FAD của cả panel khi bật adapter nằm ở bảng so với E3 off phía trên. [Số mẫu theo cửa sổ, vector trích lại và phép lặp S](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-clap-export-probe-r1/clap_probe.csv)
 
 ## Đối chứng IAD-shuffle
 
