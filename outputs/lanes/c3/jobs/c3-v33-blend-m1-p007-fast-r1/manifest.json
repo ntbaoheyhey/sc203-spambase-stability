@@ -2,12 +2,12 @@
   "job": "c3-v33-blend-m1-p007-fast-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-p007-fast-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "campaign": "v33",
   "task": "D.7",
   "created_utc": "2026-11-20T14:26:39.801533+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "a9b329e42c60e95d7c2383e898f7760ef50b19fb4f387996a2f9d05f704861a6",
   "clean_room_commit": "ec4c2a5dc55a25dfaedc06c481dc8ef037492f10",
   "bootstrap": false,
@@ -141,5 +141,87 @@
     "c3-v33-devfit-scores/items/1707899_deg5/record.json",
     "c3-v33-devfit-scores/items/1707899_deg6/record.json",
     "c3-v33-devfit-scores/items/1707899_deg7/record.json"
-  ]
+  ],
+  "submission_commit": "3ee41977fc60b7264a7e92bf95da55cc3572bffa",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T14:28:09.291431+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T14:28:12.051655+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-p007-fast-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 95,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T14:29:50.922750+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 125,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-e2-full-vocal-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 4,
+  "start_utc": "2026-11-20T14:29:50.931658+00:00",
+  "version": 1,
+  "kernel_id": 146215237,
+  "last_checked_utc": "2026-11-20T14:55:51.440898+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-p007-fast-r1",
+    "bytes": 6079,
+    "sha256": "1f867153215d0641f6fca8b4cd094d53e5c240d2d50571cd47a9fec288b1dfb9",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 6079,
+    "sha256": "1f867153215d0641f6fca8b4cd094d53e5c240d2d50571cd47a9fec288b1dfb9",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-blend-m1-p007-fast-r1/collected/c3-v33-devfit-scores/result.json",
+      "bytes": 4270916,
+      "sha256": "cc8ecdb32623017eb8d339db988c6abe3b5fa5ebd0c8eee07e2c189293af09b1"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-blend-m1-p007-fast-r1/collected/offline-bootstrap/result.json",
+      "bytes": 1252,
+      "sha256": "6115bf809cb26beb5f2ba39b573893f30cb8e0617970fe12388e8a456e0fd045"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-blend-m1-p007-fast-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T14:55:56.565599+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.3259623405538889,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
 }

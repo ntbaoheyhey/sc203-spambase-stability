@@ -153,3 +153,7 @@ Kaggle live status returned HTTP429/Retry-After10. Prior collector82817 exited a
 ## 2026-11-20T14:41:32.931428+00:00: continuation, cohort bindings and FAD layout
 
 Prompt bytes and current-chat heartbeat reverified. Historical handoff boundary is context, current continuation remains active. Preserve ongoing admission75763; p008 still preflight and no repeat save. p002/p003 scores are verified against committed sources and exact request/result/audio bindings. Seven-shard adapter retains original row objects/requests, rejects overlapping sources and writes bounded metadata partitions; eight metadata controls PASS and the statistical aggregation block is byte-identical. C2-093 FAD note read at4b4c32a959: primary is28clean/28candidate with whole-source repeated draws; no deduplication or source averaging in primary. Separately named sensitivities explicitly change covariance/estimand.
+
+## 2026-11-20T15:01:45.673821+00:00: continuation and tracking-ref repair
+
+Current attachment remains byte-identical to REQUEST_C3_v33. Existing heartbeat is ACTIVE every 15 minutes in this chat; new automatic delivery is not observed. EXT-r3 inherited admission completed private v1. Explicit lane/C1 fetch repaired the stale tracking-ref ancestry guard without changing any safety check. TRAIN retry remains an exact-ref guarded first save after the earlier local pre-save failure. p007 independently verified all 336 score rows and bindings. RUNS entry was appended with the existing CSV line endings; all seven metadata columns were checked.
