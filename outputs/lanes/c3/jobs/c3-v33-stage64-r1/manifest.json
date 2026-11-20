@@ -1,0 +1,131 @@
+{
+  "job": "c3-v33-stage64-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-stage64-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T09:17:14.006318+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "f38d09a405831303a50be332b3deede7f1cf09a2dbbbc61bf1394f40aa2ed07c",
+  "clean_room_commit": "db3e9b209073c7e2501c1571cfa65c84ca4b9a62",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-stage8-r1/collected/c3-v33-waveforms/result.json",
+      "sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl",
+      "sha256": "5923f20c0a69337bc608b01d34556616fe7dce23ce3a96201c022a0744b0f582"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/POOL_TRAIN_5000.jsonl",
+      "sha256": "2c62100dc6fcce116db53914a22c4e6eb6005bd7f400a1786a724c8f56d036aa"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_latents_v33.py",
+      "sha256": "d7da0934a72d3fe1d903b2b1282e65a9f1d7e39a62552796a02d07bb20c4128c"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_latents_v33.py": "d7da0934a72d3fe1d903b2b1282e65a9f1d7e39a62552796a02d07bb20c4128c",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/worker.py": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+  },
+  "collect_roots": [
+    "c3-v33-waveforms",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-waveforms/result.json",
+  "collect_paths": [
+    "c3-v33-waveforms/result.json",
+    "c3-v33-waveforms/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-waveforms/items/1407898_deg3/record.json",
+    "c3-v33-waveforms/items/1842372_deg4/record.json",
+    "c3-v33-waveforms/items/1754589_deg5/record.json",
+    "c3-v33-waveforms/items/967230_deg6/record.json",
+    "c3-v33-waveforms/items/2237887_deg3/record.json",
+    "c3-v33-waveforms/items/1693080_deg3/record.json",
+    "c3-v33-waveforms/items/2214470_deg1/record.json",
+    "c3-v33-waveforms/items/1655766_deg4/record.json",
+    "c3-v33-waveforms/items/1114617_deg7/record.json",
+    "c3-v33-waveforms/items/1484431_deg4/record.json",
+    "c3-v33-waveforms/items/167896_deg2/record.json",
+    "c3-v33-waveforms/items/2201739_deg1/record.json",
+    "c3-v33-waveforms/items/154687_deg6/record.json",
+    "c3-v33-waveforms/items/2137968_deg2/record.json",
+    "c3-v33-waveforms/items/1679908_deg4/record.json",
+    "c3-v33-waveforms/items/977167_deg1/record.json",
+    "c3-v33-waveforms/items/2138033_deg1/record.json",
+    "c3-v33-waveforms/items/1096995_deg2/record.json",
+    "c3-v33-waveforms/items/1579982_deg7/record.json",
+    "c3-v33-waveforms/items/79252_deg1/record.json",
+    "c3-v33-waveforms/items/1266594_deg4/record.json",
+    "c3-v33-waveforms/items/126403_deg6/record.json",
+    "c3-v33-waveforms/items/1246849_deg1/record.json",
+    "c3-v33-waveforms/items/1195619_deg6/record.json",
+    "c3-v33-waveforms/items/1097498_deg3/record.json",
+    "c3-v33-waveforms/items/1162836_deg1/record.json",
+    "c3-v33-waveforms/items/1314894_deg6/record.json",
+    "c3-v33-waveforms/items/1567136_deg4/record.json",
+    "c3-v33-waveforms/items/1712026_deg3/record.json",
+    "c3-v33-waveforms/items/1785236_deg3/record.json",
+    "c3-v33-waveforms/items/917999_deg1/record.json",
+    "c3-v33-waveforms/items/1689838_deg1/record.json",
+    "c3-v33-waveforms/items/2184778_deg1/record.json",
+    "c3-v33-waveforms/items/1707510_deg7/record.json",
+    "c3-v33-waveforms/items/1301085_deg4/record.json",
+    "c3-v33-waveforms/items/1364486_deg5/record.json",
+    "c3-v33-waveforms/items/1852676_deg6/record.json",
+    "c3-v33-waveforms/items/1436885_deg3/record.json",
+    "c3-v33-waveforms/items/1921365_deg4/record.json",
+    "c3-v33-waveforms/items/88620_deg5/record.json",
+    "c3-v33-waveforms/items/1494563_deg4/record.json",
+    "c3-v33-waveforms/items/1681880_deg4/record.json",
+    "c3-v33-waveforms/items/1967937_deg3/record.json",
+    "c3-v33-waveforms/items/91675_deg3/record.json",
+    "c3-v33-waveforms/items/1441580_deg3/record.json",
+    "c3-v33-waveforms/items/1104879_deg6/record.json",
+    "c3-v33-waveforms/items/1308393_deg4/record.json",
+    "c3-v33-waveforms/items/1709558_deg4/record.json",
+    "c3-v33-waveforms/items/1450118_deg4/record.json",
+    "c3-v33-waveforms/items/479668_deg7/record.json",
+    "c3-v33-waveforms/items/2182706_deg3/record.json",
+    "c3-v33-waveforms/items/289315_deg4/record.json",
+    "c3-v33-waveforms/items/1773333_deg4/record.json",
+    "c3-v33-waveforms/items/2227939_deg3/record.json",
+    "c3-v33-waveforms/items/1612386_deg5/record.json",
+    "c3-v33-waveforms/items/160483_deg2/record.json",
+    "c3-v33-waveforms/items/1705165_deg4/record.json",
+    "c3-v33-waveforms/items/805187_deg2/record.json",
+    "c3-v33-waveforms/items/47521_deg7/record.json",
+    "c3-v33-waveforms/items/1962654_deg2/record.json",
+    "c3-v33-waveforms/items/1515709_deg2/record.json",
+    "c3-v33-waveforms/items/1531802_deg6/record.json",
+    "c3-v33-waveforms/items/1454922_deg5/record.json",
+    "c3-v33-waveforms/items/1819867_deg5/record.json"
+  ]
+}
