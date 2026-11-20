@@ -188,16 +188,17 @@ def main(spec):
     sys.path.insert(0, str(vendor.resolve()))
     from model import TangoFlux
     from fullsong_chunking import make_vae_native_geometry, make_overlapping_chunks, crossfade_and_trim
+    from src.lanes.c3.latent.resume import validate_resume_record
     prior = {}
     for pin in spec.get('resume_receipts', []):
         candidates = [p for p in (Path('/') / 'kaggle/input').rglob('record.json') if sha(p) == pin['sha256']]
         assert len(candidates) == 1
         record = json.loads(candidates[0].read_text())
-        assert record['contract_sha256'] == spec['contract_sha256']
-        assert record['split_lock_sha256'] == spec['split_lock_sha256']
+        row_id = validate_resume_record(record, spec, prior)
         for file in record['files']:
-            assert sha(candidates[0].parent / file['name']) == file['sha256']
-        prior[record['row_id']] = dict(record, remote_resume=True, receipt_sha256=pin['sha256'])
+            path = candidates[0].parent / file['name']
+            assert path.stat().st_size == file['bytes'] and sha(path) == file['sha256']
+        prior[row_id] = dict(record, remote_resume=True, receipt_sha256=pin['sha256'])
     first = next((r for r in spec['items'] if r['row_id'] not in prior), None)
     first_staged = stage(first, spec) if first else None
     cli_reference = None
@@ -273,6 +274,7 @@ def main(spec):
                      for p in sorted(folder.iterdir()) if p.suffix in {'.wav', '.flac', '.npz'}]
             row = dict(item, **hashes, files=files, engine=spec['engine'], seed=0,
                 contract_sha256=spec['contract_sha256'], split_lock_sha256=spec['split_lock_sha256'],
+                dataset_revision=spec['dataset_revision'], source_hashes=spec['source_hashes'],
                 latent_shape=list(z_hat.shape), latent_dtype='float32', author_export='PCM_16', internal_export='FLOAT',
                 starts=[i * geometry.stride for i in range(len(chunks))],
                 valid_samples=[min(geometry.chunk_size, 1323000-i*geometry.stride) for i in range(len(chunks))],
