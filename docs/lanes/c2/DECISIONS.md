@@ -187,3 +187,7 @@ IAD-S r1 được Kaggle nhận nhưng worker thấy 0 CUDA và dừng ở 0 bư
 ## 2026-11-20T17:32Z — Phân biệt kết quả oracle và lựa chọn thực dụng
 
 C2 đã đọc P1_PARETO ở nhánh tích hợp 1a5106fa6f và tin C1-089. Trong E2 oracle (4 nguồn), PQ trung bình đi từ 7,378 khi w = 0 xuống 7,146 khi w = 1. C3 báo tại w = 1 hiệu Mel-SSIM so với blend cùng PQ là +0,0622 với CI95 [0,0144 đến 0,1007]. M1 cho dấu khác nhau ở hai thước đo fidelity. Vì vậy hồ sơ ứng viên sẽ giữ cả M1, DFT0 và blend cùng PQ. C2 đã chuẩn bị phương án feature matching. Việc chọn w và quyết định huấn luyện vòng 2 cần C3 chấm E3 thực dụng, IAD-S và IAD-shuffle trên DEV_FIT32.
+
+## 2026-11-20T18:45:29Z — Đủ DEV_FIT32 cho C1b, H-A và H-B
+
+E3 thực dụng có đủ 32 nguồn với 224 cặp và 1.120 waveform. Bảy nhóm của job mở rộng hoàn tất trong 6.098,44 giây worker trên hai T4 được cấp, tạo 980 waveform. Gộp với 140 waveform của job gốc, dùng chung stage C/X để tránh hai mount cùng khớp một file. C3 chấm cả lưới và bootstrap theo nguồn. Chưa chọn điểm vận hành. [Output của worker](../../../outputs/lanes/c2/jobs/c2-v34-iad-fit196-r1/collected/iad-render-runtime/result.json) · [Gói C3](../../../outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json)
