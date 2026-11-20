@@ -78,3 +78,6 @@ The tnpham1710 full live inventory returned404; tietietie inventory is still pen
 
 ## 2026-11-20T04:30:14.517823+00:00: released secondary partial verification and build evidence
 Verified three complete secondary packages with source/input/output and partition hashes, exact submitted payload bytes and recorded comparison flags.12166 saved comparisons MATCH_INDEPENDENT; five packages still open. All numerical work ran on Kaggle. V3r3/C4PQViSQOLr1 original logs confirm the same Abseil compile failure before scoring; gzip bytes match remote log hashes. No numerical FINDING or tolerance change. Runtime/structural source reviewed against saved record schemas before first submission.
+
+## 2026-11-20T04:33:14.958303+00:00: second independent metric build remedy
+Original dependency logs and primary GCC/Bazel documentation support explicit cstdint inclusion. Fresh V3r4/C4PQViSQOLr2 retain byte-identical payloads; AST confirms only environment() changes. Receipt provenance/visqol_header_build_repair.json. Compiler version/flags will be recorded on Kaggle. No dependency, numerical scoring function, metric pin, support or tolerance changes. Remedy2 of at most3; build success remains unverified.

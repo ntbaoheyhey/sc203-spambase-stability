@@ -2,7 +2,7 @@ C3-v32b independent verification ACTIVE
 UTC 2026-11-20T04:30:14.517823+00:00
 WORKTREE ~/Documents/ChatGPT/sc203/.worktrees/lane-c3-verify
 BRANCH lane/c3-verify; C1f29384cf merged at e87b4a04bd
-LAST_CONFIRMED_PUSH 73d93bce6cefbe686f34753dc2c9a116b042366c
+LAST_CONFIRMED_PUSH a72173bec8d22d464b98c4b60f73ae510779720f
 AUTOMATION sc203-c3-t-th-c ACTIVE15min exact v32b verified
 DISPATCHER28360/caffeinate28361; held for checkpoint, resume after push readback
 V1 ledger5268; V2 primary84scalar/H5/H2G; secondary276 verified
@@ -16,5 +16,5 @@ V6 internal audit written; noMOCK read
 V7 H5 snapshot replay VERIFIED; fullclone/current guide open
 C1-018/C4-013 ACK sent; C1new66fc8fc pending merge
 LEASEv2; heldtietietie/tnpham1710;diskbelow60GBsmallfiles;C2N/F8closed
-NEXT push checkpoint, resume dispatcher; build remedy2; C1merge
+NEXT push build remedy2 then resume same dispatcher; C1merge/remaining collection
 END_REASON ACTIVE_WORK

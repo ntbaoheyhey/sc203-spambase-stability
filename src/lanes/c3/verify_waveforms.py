@@ -57,8 +57,17 @@ def environment(payload,root):
     base='https://github.com/bazelbuild/bazel/releases/download/5.1.0/bazel-5.1.0-linux-x86_64'
     checksum=urllib.request.urlopen(base+'.sha256',timeout=60).read().decode().split()[0]
     bazel=download(base,root/'bazel-5.1.0',checksum);bazel.chmod(0o755)
+    # The pinned Abseil relies on a transitive cstdint include unavailable in
+    # the observed compiler headers. Explicitly include it for C++ only;
+    # retain all dependency versions, source bytes and optimization settings.
+    header_flags=['--cxxopt=-include','--cxxopt=cstdint',
+                  '--host_cxxopt=-include','--host_cxxopt=cstdint']
+    compiler_version=subprocess.check_output(['g++','--version'],text=True).splitlines()[0]
+    print(json.dumps(dict(event='C3_BUILD_HEADER_REMEDY',remedy_number=2,
+        compiler=compiler_version,flags=header_flags)),flush=True)
     command([bazel,'--batch','--output_user_root='+str(root/'bazel-cache'),
-             'build',':visqol','-c','opt','--jobs=2','--local_ram_resources=5000'],cwd=vis)
+             'build',':visqol','-c','opt','--jobs=2','--local_ram_resources=5000',
+             *header_flags],cwd=vis)
     binary=vis/'bazel-bin/visqol'
     model=vis/'model/libsvm_nu_svr_model.txt'
     assert sha(model)==payload['visqol']['model_sha256']
@@ -68,7 +77,8 @@ def environment(payload,root):
     return binary,model,weights,dict(bazel_version='5.1.0',bazel_sha256=checksum,
         workspace_original_sha256=hashlib.sha256(original_workspace).hexdigest(),
         workspace_mirror_sha256=sha(workspace),armadillo_archive_sha256=archive_sha,
-        armadillo_url=mirror,build_change='URL-only repair; original dependency checksum unchanged',
+        armadillo_url=mirror,build_change='Checksum-identical URL mirror and explicit cstdint include',
+        build_remedy_number=2,build_header_flags=header_flags,compiler=compiler_version,
         visqol_source_commit=payload['visqol']['source_commit'],visqol_binary_sha256=sha(binary),
         visqol_model_sha256=sha(model),audiobox_checkpoint_sha256=sha(weights))
 
