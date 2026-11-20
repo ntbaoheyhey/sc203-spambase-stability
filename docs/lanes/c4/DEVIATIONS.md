@@ -20,3 +20,8 @@ While inspecting C1 k0-stage-aajayagh-r1/result.json for runtime model hashes, i
 
 ## DVT005 — CLAP receipt serialization, 2026-11-20
 Private c4-msr-clap-r1 reached receipt serialization after writing embeddings.json, then failed because the finite-cohort control held a NumPy boolean. No PASS/result receipt exists. Keep embeddings, logs and manifest. R2 converts this single control to builtin bool and verifies all control types before serialization; model/revision, crop seeds, original-function parity, support, FAD computation and tolerances are unchanged. No quality-based change or published-challenge claim.
+
+## DVT006 — separator/restorer import collision, 2026-11-20
+Private c4-sep-bsr-smoke-r1 stopped at `from models.MelRNN import MelRNN`, before input processing or restoration, with ModuleNotFoundError. The separator bundle materializes a regular top-level models package, which shadows MSRKit's namespace-directory models. Preserve its package, manifest and kernel.log.
+
+R2 loads the unchanged hash-pinned MSRKit MelRNN.py by explicit file path into a unique module name and checks that its two MSR dependencies resolve inside the pinned vendor directory. Weights, inference configuration, seed, residual policy, input waveforms and controls are unchanged. This is a path/import repair, not a new author configuration or quality-based choice.

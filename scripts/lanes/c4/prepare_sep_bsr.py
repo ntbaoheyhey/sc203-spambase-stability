@@ -6,7 +6,8 @@ from package_c4 import package
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(); parser.add_argument('--account',required=True); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument('--account',required=True)
+    parser.add_argument('--job',default='c4-sep-bsr-smoke-r1'); args = parser.parse_args()
     base = Path('src/lanes/c4/baselines'); ep = Path('src/lanes/c4/eval')
     paths = [base/'msr_bsrnn_pins.json', *sorted((base/'vendor/msrkit').rglob('*'))]
     paths = [p for p in paths if p.is_file()]
@@ -18,7 +19,7 @@ if __name__ == '__main__':
     inputs = [*paths, *fixtures, Path('scripts/lanes/c4/prepare_sep_bsr.py'),Path('scripts/lanes/c4/package_c4.py'),
               Path('docs/lanes/c4/PIPELINE_SMOKE_CONTRACT.md'),Path('outputs/lanes/c4/provenance/demucs_license.txt'),
               Path('outputs/lanes/c4/provenance/demucs_readme.txt'),Path('outputs/lanes/c4/provenance/demucs_separate.py')]
-    folder = package('c4-sep-bsr-smoke-r1', args.account, {str(p):p.read_text() for p in paths},
+    folder = package(args.job, args.account, {str(p):p.read_text() for p in paths},
         dict(entries=entries), inputs, phase='smoke', result_root='c4-sep-bsr-smoke', entrypoint='sep_bsr_smoke_worker',
         kernels=[*pin['kernel_sources'],'aajayagh/sc203-v26-k1plus-stage-pilot-r1'],
         datasets=pin['dataset_sources'], gpu=True, internet=True)

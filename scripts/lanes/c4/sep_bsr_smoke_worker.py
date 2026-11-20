@@ -1,5 +1,6 @@
 """Fixed TRAIN separate/restore/residual adaptation; no quality metric or tuning."""
 import importlib.metadata
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -44,7 +45,14 @@ def main(spec):
             count += len(chunk); assert count <= bsr_pin['checkpoint']['bytes']; stream.write(chunk)
     assert sha(checkpoint) == bsr_pin['checkpoint']['sha256'] and count == bsr_pin['checkpoint']['bytes']
     sys.path.insert(0, str(base.resolve()))
-    from models.MelRNN import MelRNN
+    # The separator bundle contains a regular package named models. Load the
+    # unchanged MSR file by its pinned path so that Python cannot choose it.
+    module_spec = importlib.util.spec_from_file_location('c4_msr_melrnn', base/'models/MelRNN.py')
+    module = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(module)
+    MelRNN = module.MelRNN
+    for name in ['modules.generator.RNNBlock','modules.spectral_ops']:
+        Path(sys.modules[name].__file__).resolve().relative_to(base.resolve())
     restorer = MelRNN(**bsr_pin['params'])
     restorer.load_state_dict(torch.load(checkpoint, map_location='cpu', weights_only=True), strict=True)
     restorer = restorer.to('cuda:0').eval()
@@ -103,5 +111,6 @@ def main(spec):
         peak_allocated_bytes=torch.cuda.max_memory_allocated(), peak_reserved_bytes=torch.cuda.max_memory_reserved(),
         tf32=dict(matmul=torch.backends.cuda.matmul.allow_tf32,cudnn=torch.backends.cudnn.allow_tf32),
         metric_calls=0, training_steps=0, official_split='train', author_benchmark_reproduction='NOT_VALIDATED',
+        restorer_import='Unchanged pinned MelRNN.py loaded by explicit file path; dependency origins checked',
         scope='C4 native-tensor vocal-only residual adaptation; not full CUP ensemble/eight-stem or Demucs export CLI')
     (out/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')

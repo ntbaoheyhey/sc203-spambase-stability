@@ -13,3 +13,7 @@ Automation sc203-c4-t-th-c remains single existing C4 automation. Preserve failu
 Next: collect/verify active jobs, vocal source records, SonicMaster source/weight/license/default pins, SEP_BSR and post-decoder reproduction documentation. FAD/full harness remains unvalidated.
 
 SonicMaster source/weight/license/default pins are recorded; exact VAE license obtained as a small frozen-assets file with matching hash. Independent original/PR5 CLI smoke remains unvalidated. PIPELINE_SMOKE_CONTRACT.md prospectively declares SEP_BSR candidate1 and Apollo candidate2 on saved H1P5, no quality search.
+
+Latest wake: c04a2095422e1cf2b6ec448a6205fdf1f9c8ad79 was pushed and checked with ls-remote (do not trust stale origin tracking). Guardr4 privatev1 verified9/9; Apollo POST privatev1 verified on both exact saved P5 inputs, no quality metrics. SEP_BSR r1 failed before inference from models import collision; DVT006 records an unchanged-model path repair. Source-records p0/p1 remain active; existing watcher and automation unchanged.
+
+FAD draft now reviews all16 C1 H1 TRAIN score-part hashes plus aggregate hash and exact PSD/Frechet AST equality. Its pre-output tolerance remains1e-7+rtol1e-6. Preserve C1 default-thread point policy (outside its bootstrap thread limit). Recipient preflight found16 missing private kernel permissions and shared locks; exact paths in fad_input_preflight.json. No FAD package/submission/result yet. Request original C1 locks, commit implementation, then package/admit with ordinary guards.

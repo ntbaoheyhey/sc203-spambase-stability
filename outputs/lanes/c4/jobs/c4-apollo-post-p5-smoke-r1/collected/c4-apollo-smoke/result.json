@@ -1,0 +1,114 @@
+{
+  "status": "COMPLETE_C4_APOLLO_SMOKE",
+  "all_pass": true,
+  "source_hashes": {
+    "src/lanes/c4/baselines/apollo_pins.json": "b38e3e585709f65547da05543152baaf884a9280ab3ae1a97094e55b14c2001f",
+    "src/lanes/c4/baselines/vendor/apollo/LICENSE": "eb8364a4474d5b6e207f3800c75b04070dde1f4ea9c210c38cd836f7a3f24203",
+    "src/lanes/c4/baselines/vendor/apollo/README.md": "2d84169543dbfccbee5c563f18097635256ede59620c3e1b061a0128676bdc99",
+    "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91",
+    "src/lanes/c4/baselines/vendor/apollo/inference.py": "6410cae56d31fe0e802f0995c14ce390b4256bf5207311cf67db4fbac3bab8c7",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/__init__.py": "c78eaabe6c0bba559596118d61fbe96289fd8f279f056533a53f9bfc568d157e",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py": "e34d96c2f0320f34f1297023652b741b7e5e1028fe12a946cbf9faf95f442e89",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/base_model.py": "8fc90f5af762ae1d0d26cc51ec03ef4a2f956483d63d72e0d39b040f90e7c598",
+    "scripts/lanes/c4/apollo_smoke_worker.py": "9219b44bec8223b6fe59eacd39530f2bf2a45bab550b72752016fbc88008347f"
+  },
+  "source_commit": "e84bcacc59d5455f05d86a5c97dd4aeb3c14dbb6",
+  "model_revision": "c68bd80fdd9c0d93d2f4a833cb154624f660a561",
+  "checkpoint_sha256": "99d9af7f1ff20e63c393035513a655392818d66b4d7fc23d658175c1f15e8d76",
+  "license": "CC-BY-SA-4.0",
+  "params": {
+    "sr": 44100,
+    "win": 20,
+    "feature_dim": 256,
+    "layer": 6
+  },
+  "results": [
+    {
+      "source_id": "1430325",
+      "input_arm": "P5",
+      "input_pin": {
+        "path": "h1-inference/audio/1430325_deg3/P5.wav",
+        "sha256": "9c02cf45011431961be9b1c1a6ba52e980b4d3ea0da7ba0128f8f8e6e7894da4",
+        "source_id": "1430325",
+        "frames": 1323000,
+        "source_ref": "aajayagh/sc203-v30-h1-infer-p0-r1"
+      },
+      "input_sha256": "9c02cf45011431961be9b1c1a6ba52e980b4d3ea0da7ba0128f8f8e6e7894da4",
+      "input_frames": 1323000,
+      "output_frames": 1323000,
+      "channels": 2,
+      "inference_s": 18.259107825,
+      "output_finite": true,
+      "export_exact": true,
+      "output": {
+        "path": "1430325-apollo-44100.wav",
+        "sha256": "24faf2a75bb3b82de345d5547348f42be19908827e084078e782810111ea019c",
+        "bytes": 10584088
+      }
+    },
+    {
+      "source_id": "1622914",
+      "input_arm": "P5",
+      "input_pin": {
+        "path": "h1-inference/audio/1622914_deg2/P5.wav",
+        "sha256": "e716636ab5c23debed172560552011c6d06ed39efa99b37e5d292fedcfc65cfd",
+        "source_id": "1622914",
+        "frames": 1323000,
+        "source_ref": "aajayagh/sc203-v30-h1-infer-p0-r1"
+      },
+      "input_sha256": "e716636ab5c23debed172560552011c6d06ed39efa99b37e5d292fedcfc65cfd",
+      "input_frames": 1323000,
+      "output_frames": 1323000,
+      "channels": 2,
+      "inference_s": 12.087197425000028,
+      "output_finite": true,
+      "export_exact": true,
+      "output": {
+        "path": "1622914-apollo-44100.wav",
+        "sha256": "91741704a4e8d14dffb287f95fe15e23570386a9bc22c17def323bad74ceffde",
+        "bytes": 10584088
+      }
+    }
+  ],
+  "author_profile": "published_chunk",
+  "author_profile_config": {
+    "chunk_seconds": 6.0,
+    "overlap_seconds": 1.0,
+    "chunk_pad_seconds": 1.0,
+    "chunk_batch_size": 2
+  },
+  "inference_config": {
+    "chunk_samples": 264600,
+    "overlap_samples": 44100,
+    "chunk_batch_size": 2,
+    "chunk_pad_samples": 44100,
+    "precision": "FP32",
+    "export": "FLOAT",
+    "gain_normalization": false
+  },
+  "tf32": {
+    "matmul": false,
+    "cudnn": true
+  },
+  "setup_s": 12.34136911500002,
+  "wall_s": 45.966907144000004,
+  "gpu_h": null,
+  "gpu_hours_scope": "One visible T4 used; full Kaggle reservation duration unavailable",
+  "gpu": "Tesla T4",
+  "used_gpus": 1,
+  "peak_allocated_bytes": 6896290816,
+  "peak_reserved_bytes": 9592373248,
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "soundfile": "0.14.0",
+    "huggingface-hub": "1.33.0"
+  },
+  "input_arm": "P5",
+  "output_semantics": "Apollo post-filter of exact saved H1 P5 waveform",
+  "author_benchmark_reproduction": "NOT_VALIDATED",
+  "metric_calls": 0,
+  "training_steps": 0,
+  "official_split": "train"
+}
