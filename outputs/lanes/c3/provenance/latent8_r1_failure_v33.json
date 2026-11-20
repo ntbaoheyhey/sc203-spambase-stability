@@ -1,0 +1,33 @@
+{
+  "kernel_ref": "vanthinhh/sc203-c3-v33-latent8-r1",
+  "submission_commit": "f4e5414113317b01cd2d068015a396ed6cc4f77b",
+  "status": "ERROR_BEFORE_LATENT_ITEM",
+  "failure": "VAE config not found in parent-process offline cache",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-latent8-r1",
+    "bytes": 7462,
+    "sha256": "c7acdc0182a12c44e6649ab2c0ed1a8b8bc12e77d89c0de74541c5a3875aea70",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 7472,
+    "sha256": "4e156836d5495a6f25de5c17acf9d4f42d077427f28fa97172fbe6dbeadaa8c4",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "latent_records_collected": 0,
+  "quota_before": {
+    "observed_utc": "2026-11-20T08:27:27.166192+00:00",
+    "used_hours": 24.403510833333332,
+    "reserved_hours": 0.0,
+    "available_hours": 5.596489166666667
+  },
+  "quota_after": {
+    "observed_utc": "2026-11-20T08:31:50.520469+00:00",
+    "used_hours": 24.456991666666667,
+    "reserved_hours": 0.0,
+    "available_hours": 5.543008333333334
+  },
+  "account_quota_delta_hours": 0.0534808333333352,
+  "scope": "Account quota delta includes concurrent work; no per-job GPU-hour attribution",
+  "remedy": "Set HF cache environment before bootstrap imports and pass explicit pinned VAE revision/cache_dir; no math/config change"
+}

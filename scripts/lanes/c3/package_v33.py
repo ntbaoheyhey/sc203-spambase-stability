@@ -58,7 +58,8 @@ def package(name, account, files, spec, inputs, *, entrypoint, function='main', 
         inputs=[dict(ref=p,sha256=sha(Path(p).read_bytes())) for p in paths],
         source_hashes={p:sha(Path(p).read_bytes()) for p in paths if p.startswith(('src/lanes/c3/','scripts/lanes/c3/'))},
         collect_roots=[result_root,'offline-bootstrap','runtime-lock.json'],result_path=result_root+'/result.json',
-        collect_paths=[result_root+'/result.json']+[result_root+'/items/'+r['row_id']+'/record.json' for r in spec.get('items',[])])
+        collect_paths=[result_root+'/result.json',result_root+'/author_cli.log','runtime-lock.json','offline-bootstrap/result.json']+
+            [result_root+'/items/'+r['row_id']+'/record.json' for r in spec.get('items',[])])
     for name_,value in [('kernel-metadata.json',meta),('manifest.json',manifest)]:
         (folder/name_).write_text(json.dumps(value,indent=2)+'\n')
     print(json.dumps(dict(prepared=name,account=account,gpu=gpu,items=len(spec.get('items',[])),script_bytes=len(source))))

@@ -3,15 +3,17 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
-from urllib.parse import urlencode, urlparse
+from urllib.parse import urlparse
 import urllib.request
-from urllib.error import HTTPError, URLError
+from .transport import RowCache, retrieve, validate_staged_record
 
 BASE = Path('src/lanes/c3/latent')
 OUT = Path('c3-v33-latents')
+ROW_CACHE = RowCache()
 
 
 def sha(path):
@@ -29,31 +31,11 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def retrieve(operation):
-    for attempt in range(4):
-        try:
-            return operation()
-        except (URLError, TimeoutError, ConnectionError) as error:
-            status = getattr(error, 'code', None)
-            if isinstance(error, HTTPError) and status not in {408, 429, 500, 502, 503, 504}:
-                raise
-            print(json.dumps(dict(event='TRANSPORT_RETRY', attempt=attempt + 1,
-                                  error_type=type(error).__name__, http_status=status)), flush=True)
-            if attempt == 3:
-                raise RuntimeError('Bounded input transport failed') from None
-            time.sleep((2, 5, 10)[attempt])
-
-
 def stage(item, spec):
     import numpy as np
     import soundfile as sf
     dataset = spec['dataset']
-    query = urlencode(dict(dataset=dataset, config='default', split='train',
-                           offset=item['global_index'], length=1))
-    def read_metadata():
-        with urllib.request.urlopen('https://datasets-server.huggingface.co/rows?' + query, timeout=40) as response:
-            return json.load(response)
-    wrapped = retrieve(read_metadata)['rows'][0]
+    wrapped = ROW_CACHE.get(item, spec)
     raw = wrapped['row']
     meta = json.loads(raw['meta']) if isinstance(raw['meta'], str) else raw['meta']
     assert wrapped['row_idx'] == item['global_index'] and raw['id'] == item['row_id']
@@ -92,6 +74,13 @@ def stage(item, spec):
 
 
 def prepare_assets(spec):
+    # Hub/diffusers constants are captured on import, including inside bootstrap.
+    cache = Path('c3-v33-hub-cache').resolve()
+    os.environ.update(HF_HUB_CACHE=str(cache), HUGGINGFACE_HUB_CACHE=str(cache),
+                      HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', HF_DATASETS_OFFLINE='1',
+                      PYTHONDONTWRITEBYTECODE='1', CUDA_VISIBLE_DEVICES='0')
+    for key in ('HF_TOKEN', 'HUGGINGFACE_TOKEN', 'HUGGINGFACEHUB_API_TOKEN'):
+        os.environ.pop(key, None)
     from src.lanes.c3.latent.c1_runtime import materialize
     materialize(json.loads((BASE / 'c1_sources.json').read_text()), Path.cwd())
     from offline_bootstrap_worker import main as bootstrap
@@ -112,7 +101,6 @@ def prepare_assets(spec):
         assert path.stat().st_size == row['bytes'] == expected[row['sha256']]['bytes']
         assert sha(path) == row['sha256']
         verified[row['sha256']] = path
-    cache = Path('c3-v33-hub-cache').resolve()
     for role in ('text', 'vae'):
         model = pin['assets']['models'][role]
         root = cache / ('models--' + model['repo'].replace('/', '--'))
@@ -127,11 +115,6 @@ def prepare_assets(spec):
                     target.symlink_to(path.resolve())
         (root / 'refs').mkdir(parents=True, exist_ok=True)
         (root / 'refs/main').write_text(model['revision'])
-    os.environ.update(HF_HUB_CACHE=str(cache), HUGGINGFACE_HUB_CACHE=str(cache),
-                      HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', HF_DATASETS_OFFLINE='1',
-                      PYTHONDONTWRITEBYTECODE='1', CUDA_VISIBLE_DEVICES='0')
-    for key in ('HF_TOKEN', 'HUGGINGFACE_TOKEN', 'HUGGINGFACEHUB_API_TOKEN'):
-        os.environ.pop(key, None)
     return next(path for digest, path in verified.items()
                 if expected[digest]['role'] == 'sonicmaster'
                 and expected[digest]['path'] == 'model.safetensors')
@@ -146,8 +129,33 @@ def stage_only(spec):
     OUT.mkdir(exist_ok=True)
     started = time.monotonic()
     rows, failures = [], []
+    requested = {item['row_id']:item for item in spec['items']}
+    assert len(requested)==len(spec['items'])
+    resumed = {}
+    for pin in spec.get('stage_resume', []):
+        hits = [p for p in (Path('/')/'kaggle/input').rglob('c3-v33-waveforms/result.json') if sha(p)==pin['result_sha256']]
+        assert len(hits)==1, 'Pinned stage checkpoint missing or ambiguous'
+        prior=json.loads(hits[0].read_text())
+        assert prior['split_lock_sha256']==spec['split_lock_sha256']
+        assert prior['n_complete']==len(prior['rows'])
+        for record in prior['rows']:
+            row_id=record['row_id']
+            assert row_id in requested and row_id not in resumed
+            validate_staged_record(record,requested[row_id],spec['split_lock_sha256'])
+            source=hits[0].parent/'items'/row_id
+            assert json.loads((source/'record.json').read_text())==record
+            destination=OUT/'items'/row_id;destination.mkdir(parents=True,exist_ok=True)
+            for file in record['files']:
+                path=source/file['name']
+                assert path.stat().st_size==file['bytes'] and sha(path)==file['sha256']
+                shutil.copyfile(path,destination/file['name'])
+            write_json(destination/'record.json',record)
+            resumed[row_id]=record
     for item in spec['items']:
         try:
+            if item['row_id'] in resumed:
+                rows.append(resumed[item['row_id']])
+                continue
             folder, waves, hashes = stage(item, spec)
             row = dict(item, **hashes, sample_rate=44100, channels=2, frames=1323000,
                        score_support=[0,1320960], split_lock_sha256=spec['split_lock_sha256'],
@@ -161,6 +169,7 @@ def stage_only(spec):
             break
     result = dict(status='COMPLETE' if len(rows)==len(spec['items']) else 'PARTIAL_CHECKPOINT',
                   campaign='v33', purpose=spec.get('purpose','C2 oracle smoke paired inputs'), rows=rows, failures=failures,
+                  n_resumed=len(resumed),
                   n_requested=len(spec['items']), n_complete=len(rows), model_calls=0, metric_calls=0,
                   split_lock_sha256=spec['split_lock_sha256'], wall_s=time.monotonic()-started)
     write_json(OUT / 'result.json', result)
@@ -221,7 +230,9 @@ def main(spec):
     del weights
     model.to('cuda').eval().requires_grad_(False)
     vae = AutoencoderOobleck.from_pretrained('stabilityai/stable-audio-open-1.0', subfolder='vae',
-                                           local_files_only=True).to('cuda').eval().requires_grad_(False)
+        revision=json.loads((BASE/'sonicmaster_pins.json').read_text())['assets']['models']['vae']['revision'],
+        cache_dir=str(Path('c3-v33-hub-cache').resolve()),
+        local_files_only=True).to('cuda').eval().requires_grad_(False)
     geometry = make_vae_native_geometry(vae_hop_length=vae.hop_length,
         model_audio_seq_len=model.audio_seq_len, vae_sample_rate=vae.sampling_rate)
     completed = list(prior.values())

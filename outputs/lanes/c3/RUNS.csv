@@ -1,2 +1,5 @@
 id,purpose,configuration,commit,dataset,key_result,gpu_hours
 c3-v33-stage8-r1,Paired C/X for C2 oracle smoke,CPU; pinned TRAIN revision; first 8 distinct sources,22a7a129007ad26c78cae1227fa8c404806a75f4,POOL_TRAIN_5000 prefix8,COMPLETE 8 sources/16 FLAC; model_calls=0; metric_calls=0,0
+c3-v33-type-controls-r1,Official attribute and LSD controlled-distortion validation,CPU; 23 synthetic controls; seed20261120,f4e5414113317b01cd2d068015a396ed6cc4f77b,synthetic only,PASS23/23; 19 types and4 ancillary controls,0
+c3-v33-stage-fit-r1,C/X paired DEV_FIT for oracle E2,CPU; original FLAC; 150 sources/1050 variants,f4e5414113317b01cd2d068015a396ed6cc4f77b,DEV_FIT,"ERROR HTTP429; verified partial28/1050 pairs,4 sources; checkpoint retained",0
+c3-v33-latent8-r1,Author SM5 runtime and CLI smoke,FP32; TF32true/true; Euler10; guidance1; seed0; posterior mode,f4e5414113317b01cd2d068015a396ed6cc4f77b,POOL_TRAIN prefix8,ERROR before latent record; parent VAE offline cache miss; original log retained,UNKNOWN (no worker timing)

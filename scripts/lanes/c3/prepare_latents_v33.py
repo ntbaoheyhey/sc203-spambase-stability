@@ -8,13 +8,19 @@ from package_v33 import package
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('mode',choices=['stage8','stage-fit','latent8'])
+    parser.add_argument('mode',choices=['stage8','stage-fit','latent8','latent-fit4'])
     parser.add_argument('--account',default='vanthinhh')
+    parser.add_argument('--name')
+    parser.add_argument('--resume-job')
     args=parser.parse_args()
     root=Path('outputs/lanes/c3/splits_v33')
-    manifest=root/('DEV_FIT_rows.jsonl' if args.mode=='stage-fit' else 'POOL_TRAIN_5000.jsonl')
+    manifest=root/('DEV_FIT_rows.jsonl' if args.mode in {'stage-fit','latent-fit4'} else 'POOL_TRAIN_5000.jsonl')
     items=[json.loads(line) for line in manifest.read_text().splitlines()]
-    if args.mode!='stage-fit':
+    if args.mode=='latent-fit4':
+        items=items[:28]
+        assert len({r['source_id'] for r in items})==4
+        assert all(sum(r['source_id']==sid for r in items)==7 for sid in {r['source_id'] for r in items})
+    elif args.mode!='stage-fit':
         items=items[:8]
         assert len({r['source_id'] for r in items})==8
     else:
@@ -25,15 +31,28 @@ def main():
     spec=dict(dataset='amaai-lab/SonicMasterDataset',dataset_revision=json.loads(lock.read_text())['dataset_revision'],
               split_lock_sha256=hashlib.sha256(lock.read_bytes()).hexdigest(),items=items)
     worker=Path('src/lanes/c3/latent/worker.py')
-    files={str(worker):worker.read_text()}
+    transport=Path('src/lanes/c3/latent/transport.py')
+    files={str(p):p.read_text() for p in (worker,transport)}
     inputs=[str(manifest),str(lock),'outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl',
             'scripts/lanes/c3/prepare_latents_v33.py','scripts/lanes/c3/package_v33.py']
     if args.mode in {'stage8','stage-fit'}:
         spec['purpose']='C2 oracle paired inputs; no model or metric call'
         name='c3-v33-stage-fit-r1' if args.mode=='stage-fit' else 'c3-v33-stage8-r1'
-        package(name,args.account,files,spec,inputs,
+        kernels=[]
+        if args.resume_job:
+            prior=Path('outputs/lanes/c3/jobs')/args.resume_job
+            old=json.loads((prior/'manifest.json').read_text())
+            assert old['campaign']=='v33' and old['account']==args.account
+            result=prior/'collected'/old['result_path']
+            body=json.loads(result.read_text())
+            assert body['model_calls']==body['metric_calls']==0
+            assert body['n_complete']>0 and body['split_lock_sha256']==spec['split_lock_sha256']
+            spec['stage_resume']=[dict(kernel_ref=old['kernel_ref'],result_sha256=hashlib.sha256(result.read_bytes()).hexdigest())]
+            kernels=[old['kernel_ref']]
+            inputs.append(str(result))
+        package(args.name or name,args.account,files,spec,inputs,
                 entrypoint='src.lanes.c3.latent.worker',function='stage_only',
-                result_root='c3-v33-waveforms',internet=True)
+                result_root='c3-v33-waveforms',internet=True,kernels=kernels)
         return
     contract=Path('docs/lanes/c3/LATENT_CONTRACT_v33.md')
     files={str(p):p.read_text() for p in Path('src/lanes/c3/latent').rglob('*') if p.is_file()}
@@ -43,7 +62,9 @@ def main():
                 runtime_sha256='3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb',
                 contract_sha256=hashlib.sha256(contract.read_bytes()).hexdigest(),verify_author_first=True)
     inputs.append(str(contract))
-    package('c3-v33-latent8-r1',args.account,files,spec,inputs,
+    assert not args.resume_job, 'Use declared latent resume receipts for model outputs'
+    name='c3-v33-latent-fit4-r1' if args.mode=='latent-fit4' else 'c3-v33-latent8-r1'
+    package(args.name or name,args.account,files,spec,inputs,
             entrypoint='src.lanes.c3.latent.worker',result_root='c3-v33-latents',gpu=True,internet=True,
             kernels=['lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1'],
             datasets=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'])
