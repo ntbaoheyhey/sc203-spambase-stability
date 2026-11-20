@@ -4,7 +4,7 @@ C4 đã nhận delivery chính thức của C2 và xác minh trực tiếp sourc
 
 C4 chạy E2a no-X, C2 chạy E2b có X, không chạy trùng. Phân bổ C4 là E2a 10 và E3 DFT0 vòng 1 20 GPU-giờ trong cap 100 của C2; C4-029/C2-039 đã ACK. Smoke 200 bước trên tám nguồn POOL_TRAIN dùng lr 1e-4, AdamW wd0, seed 20333, batch 1/accumulation 4, crop 96/halo 16, FP32 không autocast, TF32 true/true, fixed probes 8, checkpoint mỗi 50 bước. C4 chỉ đổi no_x và output; canonical argv đổi thứ tự cờ không đổi Namespace. No-X mở full decoder, encoder đóng băng; phải báo khác số tham số và chi phí với adapter IAD.
 
-Smoke server 7.200 giây/trainer 7.020 giây, reserve 4 GPU-giờ cho hai T4 kể cả setup/failure. Không rút thời gian recipe riêng C4, không áp ngoại lệ FOCUS, không đổi lr khi baseline lỗi. Full E2 đã được khóa sau throughput smoke như phần cập nhật bên dưới; 200 steps không đại diện full E2. E3 vẫn cần recipe riêng.
+Smoke server 7.200 giây/trainer 7.020 giây, reserve 4 GPU-giờ cho hai T4 kể cả setup/failure. Không rút thời gian recipe riêng C4, không áp ngoại lệ FOCUS, không đổi lr khi baseline lỗi. Full E2 đã được khóa sau throughput smoke như phần cập nhật bên dưới; 200 steps không đại diện full E2. E3 đã có recipe riêng a571502d và intake consumer147 như cập nhật cuối tài liệu.
 
 Wrapper C4 kiểm toàn bộ 16 FLAC/PCM/geometry stage8 trên Kaggle trước model rồi thực thi nguyên C2 worker/module. Nó giữ result/checkpoint của C2 và báo session completion tách khỏi training completion. Checkpoint ở Kaggle private, Mac chỉ thu JSON/log nhỏ. Source stage8 vanthinhh/sc203-c3-v33-stage8-r1 v1 và result4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909 đã kiểm độc lập 16/16 qua stage8-r2. Không dùng latent POOL_TRAIN như dữ liệu DEV_FIT.
 
@@ -26,4 +26,12 @@ Full E2a r1 đã RUNNING/private v1 từ11:40:50Z bằng commit5adb605eacc8abedc
 
 Resume-controls-r1 COMPLETE và VERIFIED:5/5 metadata controls, synthetic no-X next-step/loss/model weights chính xác sau restore optimizer và Python/CPU Torch RNG; fixed-probe progress khôi phục. Runtime74.774645575s,0GPU-h,0audio/metric calls. Không test CUDA RNG ở CPU. Proof tại outputs/lanes/c4/provenance/c4-v33-resume-controls-r1_verified.json.
 
-Renderer DFT0_ORACLE đã có code/contract, chỉ được dùng checkpoint full E2 COMPLETE400/64. Render-controls-r1 ERROR do import test guards; training11/11 và render5/6, không numerical/model failure. Future admission cần proof mới phủ guards/job/helper hashes hiện tại; training-controls-r2 cũ chỉ bảo vệ submissions đã pin trước thay đổi. E3 exact recipe a571502d đã ACK C4-067 nhưng consumer147 và delivery NCT C4 chưa hoàn tất; không E3 save.
+Renderer DFT0_ORACLE đã có code/contract, chỉ được dùng checkpoint full E2 COMPLETE400/64. Render-controls-r1 ERROR do import test guards; training11/11 và render5/6, không numerical/model failure. Future admission cần proof mới phủ guards/job/helper hashes hiện tại; training-controls-r2 cũ chỉ bảo vệ submissions đã pin trước thay đổi. E3 exact recipe a571502d đã ACK C4-067; consumer147, delivery NCT và thin worker C4 đã hoàn thiện ở mức source/AST. Remote controls mới phải PASS trước admission; chưa E3 save.
+
+## E3 native-latent: cập nhật 2026-11-20T12:21:04.188790+00:00
+
+C4 intake độc lập C2 f1cb9334fef88612b663ec59b70c29e1c16e4e76: private v1, 12 synthetic tests và 147/147 tensor/PCM/native-crop records, result04d02d75e31f80d071406552d8d7ed861ae50089526fe2634c6c88b6b5450256. Toàn bộ16 source/test/license hashes khớp science dae668e5c6314fb41081e9305cefb302917c974b. Manifest selected COMPLETE147 giữ nguyên prefix, parent vẫn PARTIAL147/200.
+
+Thin worker không gọi main_sonic với output hardcoded; nó dùng nguyên train, mechanics và bind_manifest, đổi duy nhất no_x/output. Recipe fresh2000steps/147sources/server14400/trainer14220, LR1e-4/accum4/crop96/halo16/seed20333/FP32/TF32true,true. Không dùng E2 hay smoke warm start. Exact resume chỉ lấy checkpoint chính DFT0 và giữ cap20, reservation8GPU-h mỗi session đầu.
+
+Bộ CPU controls mới bảo vệ30 trường hợp training/render/resume/E3, so sánh Namespace trực tiếp với main_sonic C2 dưới stub không model, và exact synthetic no-X next-step/optimizer/RNG với source NCT. Chưa có kết quả controls ở thời điểm ghi. Bốn account C4 hiện đều dưới4 account-hours; C2 đề xuất vyonle tại C2-066, C1 quyết định lease.

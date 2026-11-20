@@ -61,6 +61,12 @@ def validate_training(contract):
             and iad["--split-lock-sha256"] == contract["split_lock_sha256"], "Wrong C3 data lock")
     require(iad["--latent-source"] == ("oracle" if bucket == "E2a" else "sonic"),
             "Oracle and realistic training must not be interchanged")
+    if bucket == 'E3_DFT0_R1':
+        digest(contract.get('latent_contract_sha256'))
+        require(iad.get('--latent-contract-sha256') == contract['latent_contract_sha256'],
+                'Realistic training must bind the native C3 latent contract')
+    else:
+        require('--latent-contract-sha256' not in iad, 'Oracle E2 recipe must remain unchanged')
     for key in ("--steps", "--frames", "--width", "--accumulation",
                 "--save-every", "--session-seconds", "--probe-sources"):
         require(str(int(iad[key])) == iad[key] and int(iad[key]) > 0, "Positive explicit integer: " + key)

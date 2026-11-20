@@ -198,6 +198,9 @@ def pre_submit(root, folder, manifest):
         proof = json.loads((root/proof_path).read_text())
         require(proof.get('all_pass') is True and proof.get('private_verified') is True
                 and proof.get('phase') == 'guard-test', 'Verified remote training controls required')
+        if delivery.get('schema') == 'sc203-c4-dft0-e3-v1':
+            from src.lanes.c4.baselines.v33_e3_delivery import validate_e3_proof
+            validate_e3_proof(root, proof)
         for name in ['scripts/lanes/c4/guards.py', 'scripts/lanes/c4/job_c4.py',
                      'src/lanes/c4/baselines/v33_training.py',
                      'src/lanes/c4/baselines/v33_dft0_delivery.py',
