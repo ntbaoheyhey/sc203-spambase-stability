@@ -154,3 +154,6 @@ Approval70db88189750e2a37fd36254fb9500af7bdda757 đã hook PASS/push/readback r�
 
 ## 2026-11-20T13:55:42.234663+00:00: Reference coverage and live scoring
 Reference full/vocal join is verified for X/S/Cv only (84 rows, 4 sources, 28 pairs), not IAD quality. Preserve initial intake before correcting the main/vocal provenance shape; all measured files remain byte-identical. Direct API confirms the authorized E2 full kernel RUNNING/private v1 with exact source; immutable C3 admission/ledger intake remains pending. Heartbeat configuration still matches the current chat every 15 minutes, delivery unobserved; do not duplicate or reset it.
+
+## 2026-11-20T13:59:42.517552+00:00: C2-086 execution intake
+C3 e96b0b6a0f immutable admission and live owner API independently match the exact approved E2 artifact, private v1, kernel146209438. Inventory121/3pages includesQUEUED, CPU1/GPU0; quota2.360649h was read99.787948s before save. Reservation timestamp precedes save; the same4GPU-h is mirrored once, no new charge. Actual hardware and metric outcome remain unobserved. E3 source hashes and original five-strength/28-pair render recipe unchanged; package only after complete verified checkpoint.
