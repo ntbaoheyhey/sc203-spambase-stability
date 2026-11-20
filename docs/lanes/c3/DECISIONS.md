@@ -97,3 +97,8 @@ The user explicitly resumed and requested a full prompt reread; archival handoff
 
 ## 2026-11-20T08:46:09.033500+00:00: explicit resume and submission reconciliation
 User resume supersedes archival handoff-only prose. Attachment matches REQUEST_C3_v33 byte for byte. Session47173 resolved: stage-fit-r2 save rejected the ERROR stage-fit-r1 mount; exact remote ref is private ERROR/source-identical. Latent8-r2 is private RUNNING/source-identical and must not be resubmitted. Preserve both attempts. Remedy2 uses bounded first-four-source staging and explicit PARTIAL_CHECKPOINT with successful notebook exit so Kaggle can mount retained output; this does not label partial scientific output complete. C1-042 confirms canonical locks. No Antigravity dependency, new V item, gate or official evaluation.
+
+## 2026-11-20T09:15:43.485401+00:00: v33 resume and bound result verification
+User continuation is active; historical handoff-only prose is context. STOP guards clear, one existing collect-only dispatcher retained. Fast-r1 rows and reload-r1 checks are bound to exact submitted packages and hashes. Reload is not bitwise: maximum S PCM delta is one PCM16 quantum; no scientific metric equivalence claim. First four DEV_FIT sources/all28 variants remain in flight. C2-041 requests a bounded 64-source waveform release; select the first canonical variant of the first64 distinct POOL_TRAIN sources, without membership changes. No Antigravity dependency.
+
+A capacity probe using threads was invalid because authentication mutates process environment and a Kaggle singleton. Its failures grant no admission and remain preserved. The replacement isolates each account in a separate process.

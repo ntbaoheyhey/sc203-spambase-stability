@@ -8,7 +8,7 @@ from package_v33 import package
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('mode',choices=['stage8','stage-fit','stage-fit4','latent8','latent-fit4'])
+    parser.add_argument('mode',choices=['stage8','stage64','stage-fit','stage-fit4','latent8','latent-fit4'])
     parser.add_argument('--account',default='vanthinhh')
     parser.add_argument('--name')
     parser.add_argument('--resume-job')
@@ -20,6 +20,14 @@ def main():
         items=items[:28]
         assert len({r['source_id'] for r in items})==4
         assert all(sum(r['source_id']==sid for r in items)==7 for sid in {r['source_id'] for r in items})
+    elif args.mode=='stage64':
+        selected=[];seen=set()
+        for item in items:
+            if item['source_id'] not in seen:
+                selected.append(item);seen.add(item['source_id'])
+            if len(selected)==64:break
+        items=selected
+        assert len(items)==len(seen)==64
     elif args.mode!='stage-fit':
         items=items[:8]
         assert len({r['source_id'] for r in items})==8
@@ -35,9 +43,11 @@ def main():
     files={str(p):p.read_text() for p in (worker,transport)}
     inputs=[str(manifest),str(lock),'outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl',
             'scripts/lanes/c3/prepare_latents_v33.py','scripts/lanes/c3/package_v33.py']
-    if args.mode in {'stage8','stage-fit','stage-fit4'}:
+    if args.mode in {'stage8','stage64','stage-fit','stage-fit4'}:
         spec['purpose']='C2 oracle paired inputs; no model or metric call'
-        name='c3-v33-stage-fit-r1' if args.mode=='stage-fit' else 'c3-v33-stage8-r1'
+        name='c3-v33-'+args.mode+'-r1'
+        if args.mode=='stage64':
+            spec['purpose']='C2 E2 paired inputs: first 64 distinct canonical POOL_TRAIN sources, first available variant per source; no model/metric call'
         kernels=[]
         if args.resume_job:
             prior=Path('outputs/lanes/c3/jobs')/args.resume_job
