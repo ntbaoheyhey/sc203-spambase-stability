@@ -2,12 +2,12 @@
   "job": "c3-v33-stage-train-p001-r1",
   "account": "cementtttt",
   "kernel_ref": "cementtttt/sc203-c3-v33-stage-train-p001-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "campaign": "v33",
   "task": "D.2",
   "created_utc": "2026-11-20T14:54:08.384189+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "be90bd56e15923915fc78bffd8d5b74330aa4746bc5f22fc8146cc9fa5491cd7",
   "clean_room_commit": "c8a8e7e19c1d0464215d64f9a5a5d86e37817087",
   "bootstrap": false,
@@ -263,5 +263,77 @@
     "c3-v33-waveforms/items/1802719_deg3/record.json",
     "c3-v33-waveforms/items/873614_deg2/record.json",
     "c3-v33-waveforms/items/1453975_deg5/record.json"
-  ]
+  ],
+  "submission_commit": "559cd1a1f8850e22906ff37c36344979bc6f2414",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T15:00:26.862922+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T15:00:29.498598+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-stage-train-p001-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 96,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T15:02:11.737787+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 122,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-blend-m1-full-s1-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 4,
+  "start_utc": "2026-11-20T15:02:11.745748+00:00",
+  "version": 1,
+  "kernel_id": 146220001,
+  "last_checked_utc": "2026-11-20T15:06:37.182938+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-v33-stage-train-p001-r1",
+    "bytes": 1888,
+    "sha256": "a55393a86bddf43857284a1c9adcd8f3cd05274a56a834623220988c868b8300",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 1888,
+    "sha256": "a55393a86bddf43857284a1c9adcd8f3cd05274a56a834623220988c868b8300",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-p001-r1/collected/c3-v33-waveforms/result.json",
+      "bytes": 507,
+      "sha256": "679e2fd9b01535ece10c15c2e78c25f704b546619cc2a4f42fdf413293a1a11d"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T15:06:39.138443+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.04793581006138889,
+  "worker_status": "PARTIAL_CHECKPOINT",
+  "failure_cause": "See worker JSON and kernel.log"
 }

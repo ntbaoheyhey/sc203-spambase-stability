@@ -35,6 +35,7 @@ def write_json(path,value):
 
 def read_status(account,ref,*,authenticate=None,sleep=time.sleep):
     from requests.exceptions import ConnectionError,Timeout,HTTPError
+    from live_capacity import bounded_sleep, retry_after_seconds
     if authenticate is None:
         from kaggle_access import authenticate
     assert ref.startswith(account+'/sc203-')
@@ -46,7 +47,8 @@ def read_status(account,ref,*,authenticate=None,sleep=time.sleep):
             if attempt==2:raise
             print(json.dumps(dict(event='STATUS_READ_RETRY',account=account,kernel_ref=ref,
                 attempt=attempt+1,error=type(error).__name__,http_status=status)),flush=True)
-            sleep([5,15][attempt])
+            fallback = [15,30][attempt] if status == 429 else [5,15][attempt]
+            bounded_sleep(retry_after_seconds(getattr(error, 'response', None), fallback), sleep)
 
 
 def owned_sc203_refs(account):

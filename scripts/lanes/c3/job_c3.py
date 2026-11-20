@@ -58,6 +58,10 @@ def run(args):
         assert metadata['id'] == manifest['kernel_ref']
         gpu = metadata['enable_gpu']
         from iad_gpu_budget import budget_from_bundle, bounded_timeout, reserve_before_save
+        from d3_gpu_budget import is_d3_bundle
+        d3 = is_d3_bundle(source, metadata)
+        if d3:
+            from d3_gpu_budget import budget_from_bundle, bounded_timeout, reserve_before_save
         iad_budget = budget_from_bundle(source, metadata)
         if not gpu:
             active = []
@@ -113,7 +117,9 @@ def run(args):
             runtime_limit = bounded_timeout(iad_budget, fresh['available_hours'])
             manifest['requested_session_timeout_s'] = runtime_limit
             manifest['gpu_budget'] = iad_budget
-            manifest['session_limit_basis'] = 'C2/C1 explicit IAD scoring reservation; overrides historical FOCUS'
+            manifest['session_limit_basis'] = (
+                'C1 exact-source D3 approval; separate 2 GPU-hour allocation'
+                if d3 else 'C2/C1 explicit IAD scoring reservation; overrides historical FOCUS')
             manifest['project_quota_cap'] = iad_budget['reserved_gpu_hours']
         elif (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
             # Existing timeout_s remains historical forecast metadata. New
