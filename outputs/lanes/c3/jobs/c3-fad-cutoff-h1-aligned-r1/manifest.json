@@ -1,0 +1,32 @@
+{
+  "job": "c3-fad-cutoff-h1-aligned-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-fad-cutoff-h1-aligned-r1",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T02:46:01.264607+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "c5e71703a97d0c24d538df1f10d58ee6eb117c98ab14ac0771a7994f903090e1",
+  "private_verified": false,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/payload.json.gz",
+      "sha256": "2ce023da3dfc6b3c7d249968d278be709cc4bb02912d108c7b8cfcce61f7cabf"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/payload-provenance.json",
+      "sha256": "3c98e07c6767ad1b8c5ab183e2623ae2335816760de2ca789494795a4fa74dce"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/fad_cutoff_diagnostic.py": "680f37783021e74f23cc4b037da417c0a227946a265f3278b96fa5526e908f32",
+    "scripts/lanes/c3/prepare_fad_cutoff.py": "51933f5b5ba44d1f1a8b85ddc30a0b6ae361b7b79e0f226dddc78f60373e1d1c"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 1,
+  "collect_roots": [
+    "c3-fad-cutoff"
+  ],
+  "result_path": "c3-fad-cutoff/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only"
+}
