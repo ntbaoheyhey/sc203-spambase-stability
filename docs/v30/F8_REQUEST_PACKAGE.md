@@ -2,6 +2,10 @@
 
 Ngày19/11/2026, cập nhật20/11. Gói này chuẩn bị quyết định của nhóm cho Bài A; **chưa xin thực thi ngay**. Chưa có G3 PASS, `docs/v25/FREEZE.md` hoặc F8 được điền. H1 full64 đã verified (PR5−baseline WIN, incremental structural NULL); H3 full16 đã COMPLETE nhưng hai ứng viên đều quality NULL, không có replicated quality benefit. Lựa chọn cuối, protocol và tổng budget vẫn chưa chốt. `m1_freeze.json` là detector freeze, không phải method freeze. [Prereg H6](prereg/H6.md), [snapshot ứng viên và pins](../../outputs/v30/f8/candidate_plan.json), [script kiểm metadata](../../scripts/v30/f8_readiness.py).
 
+Cập nhật v32: B do C2 là paper chính, nên gói A này giữ DRAFT và chưa đại diện final method của bài chính. H2-Q đã WIN_SHORT_GRID full16×6 nhưng không mở G3/FREEZE/F8 hoặc thay baseline table. C1 phối hợp scope cuối sau protocol của C2 và findings của C3; không thêm official job. [Quyết định](../v32/DECISIONS.md).
+
+[Audit metadata v32](../v32/H6_METADATA_AUDIT.md) xác nhận17 cặp cases/stage đã cache:5586 item riêng/798 nguồn,7 item/nguồn; không ambiguous item→source. Chưa đủ chứng nhận danh sách1000/7000, chưa kiểm exact-config reuse; một cases benchmark thiếu companion manifest cục bộ. Audit chỉ định danh/hash, không mở waveform hoặc dùng score fields. Các gate bên dưới giữ nguyên.
+
 ## Cấu hình ứng viên cụ thể
 
 K1+ S_on: engine FP32, VAE mode, Euler10, guidance1, seed0, given prompt, input_gain=none, clamp=true, official stitch, nominal chunk1323000/stride882000, skip_redundant=true, FLOAT export. Giữ valid support1320960; 2040 zero-fill ngoài support được báo riêng. Không thêm K2/K5/K7 chỉ vì chúng có WIN nhỏ. Snapshot này pin code hiện hành; không giả rằng phương pháp cuối đã được chọn qua G3.

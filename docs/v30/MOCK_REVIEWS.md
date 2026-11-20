@@ -2,6 +2,8 @@
 
 Ngày19/11/2026. Đây là phản biện do Codex tự viết để kiểm claim, không phải review nhận từ ISMIR hoặc dự đoán acceptance. Trạng thái hiện tại NOT_READY_FOR_TARGET_SUBMISSION; localisation test60 ưu tiên1. Không thay prereg hoặc verdict K để đáp ứng phản biện.
 
+Quyết định v32: B do C2 là paper chính; A là phần audit hoặc bài ngắn. Không tìm thêm model/gate sau H3 để cứu claim. H2 WIN_SHORT_GRID chỉ thu hẹp câu trả lời về length≤30s; không khắc phục novelty sau PR5, cơ chế unresolved hoặc chất lượng không replication. [Quyết định](../v32/DECISIONS.md).
+
 ## R1 — Đóng góp mới và miền áp dụng
 
 **Đánh giá giả lập sauH1: reject, confidence cao về khoảng trống generality.** Đối chứng upstream đã có: PR5 thắng baseline; strict stopping thêm vàoPR5 có structural NULL ở30s. Sáu nhánh trong một pipeline không tạo sáu replication độc lập. Proxy dài ghép variant không đại diện bài nhạc dài tự nhiên. Cụm “lớp lỗi phổ biến” hiện vượt evidence.
@@ -9,7 +11,7 @@ Ngày19/11/2026. Đây là phản biện do Codex tự viết để kiểm claim
 | Phản biện | Kế hoạch trả lời | Evidence cần trước claim |
 |---|---|---|
 | K1+ có thêm gì sau PR5? | H1 đã có upstream-fix WIN/incremental structural NULL; contrast nominal−PR5 giữ mô tả | Đủ64 plan proofs, score/FAD/runtime và exact PR5 commit |
-| Lỗi xảy ra bao nhiêu và ở độ dài nào? | H2 khóa length grid, phân bố metadata thật và mẫu số; tách geometry khỏi quality | Bảng miền có chunk dư và paired outcome theo length |
+| Lỗi xảy ra bao nhiêu và ở độ dài nào? | H2 đã full16×6:25/29.9s WIN,20.1s NULL; controls identity; census tách khỏi quality | Bảng miền có chunk dư và paired outcome theo length |
 | Chỉ là bug một repo? | H3 đã hoàn tất: cùng pattern input coverage ở hai implementation, cả hai quality NULL dù runtime giảm; Apollo là structural control | Không trả lời bằng claim replicated quality benefit; giữ paired negative outcomes và whole ViSQOL NI FAIL của Resemble |
 | Cơ chế bị nhập nhằng | H4 full16 đã có NO_RESOLVED_MECHANISM; P/C/I đều UNRESOLVED | Chưa phân rã nguyên nhân K1+; aligned carry PQ CI95 riêng lẻ không qua adjusted rule; không chọn arm hoặc đổi gate |
 
@@ -41,10 +43,10 @@ H5 chỉ bổ sung evidence cho target-superiority trong họ đã khóa; không
 | Speedup lẫn I/O/hardware | Báo actual timing scope, source code và hardware metadata | PR5 giữ final carry; baseline cũ thiếu pin hardware, K7a có bất đối xứng export |
 | Paper khó tái lập | Khóa commits, data/weight/evaluator hashes, source units, supports và receipts | Không xuất waveform/weights hoặc mở quyền mới chỉ để tiện reviewer |
 
-Sau verdict localisation mới thiết kế B trên TRAIN; prior art MSR và postfilter phải đứng cạnh proposed method. Một kết quả âm hợp lệ có thể thu hẹp câu hỏi, không buộc phải tạo phương pháp mới bằng tuning test.
+C2 thiết kế B với prereg mù đã commit/push trước khi nhận verdict localisation; C1 chỉ tích hợp evidence theo v32. Prior art MSR và postfilter phải đứng cạnh proposed method. Một kết quả âm hợp lệ có thể thu hẹp câu hỏi, không buộc phải tạo phương pháp mới bằng tuning test.
 
 
-Cập nhật v31 2026-11-19T20:03:02.525382+00:00: Localisation core21/30, supplement60/60 và bundles4/6 verified; core states={"COMPLETE": 21, "RUNNING": 9}. H3 full16 COMPLETE: AudioSR/Resemble đều NULL raw/aligned, Apollo structural NULL; formal MIXED không ngầm có quality WIN. H4 full16 COMPLETE: NO_RESOLVED_MECHANISM, P/C/I đều UNRESOLVED; mọi adjusted primary interval raw/aligned cắt0, không equivalence hoặc cell selection. H2-Q aggregate RUNNING; H1/H5/H7 hoàn tất. F8 trống, H6 DRAFT; Method B chỉ sau full test60 verdict. [Snapshot](../../outputs/v31/provenance/progress_20261119T200302Z.json), [exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T200032Z.json), [H3](../v30/H3_REPORT.md), [H4](../v30/H4_REPORT.md). PDF giữ snapshot lịch sử.
+Cập nhật v32 2026-11-20T02:04:06.860217+00:00: Localisation core30/30, supplement60/60 và bundles6/6 verified; aggregate nthkhanh/sc203-v29-test-aggregate-r1 RUNNING từ package925619bf3b. Chưa verdict test60 và không gửi số từng phần. H2-Q full16×6 WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ kết quả đã khóa. H6 metadata798nguồn/5586item đãkiểm, chưa official1000/7000 hoặc exact-config reuse; F8 trống. [Snapshot](../../outputs/v32/provenance/progress_20261120T020406Z.json), [exact ref](../../outputs/v31/provenance/wake_reconcile_20261120T020256Z.json), [admission](../../outputs/v32/provenance/localisation_aggregate_admission_reviewed.json), [H6](../v32/H6_METADATA_AUDIT.md). PDF cũ giữ snapshot lịch sử.
 
 Cơ sở hiệu chuẩn phản biện: [L1 và ba bộ review công khai đã đọc](LEARNING_v30.md) cho thấy các reviewer cụ thể hỏi về miền khái quát hóa, định nghĩa tái lập và đóng góp nghiên cứu; không dùng chúng dự đoán acceptance. Bổ sung câu trả lời bắt buộc: source-bootstrap có điều kiện trên seed/checkpoint, H3 arm order gắn với worker, và hash PASS không đồng nghĩa quality claim PASS. Những giới hạn này được giữ khi điền aggregate, không mở thêm seed/cell/endpoint sau outcome.
 

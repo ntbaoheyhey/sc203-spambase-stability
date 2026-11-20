@@ -1,6 +1,6 @@
 # Phương pháp bài A — miền áp dụng của chính sách dừng
 
-Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, H3 full16 đã hoàn tất: AudioSR/Resemble NULL raw/aligned, Apollo structural NULL và summary POLICY_CLASS_OBSERVED_QUALITY_MIXED. H4 full16 NO_RESOLVED_MECHANISM; H2-Q còn aggregate. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B chỉ được thiết kế sau verdict localisation test60.
+Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, H3 full16 đã hoàn tất: AudioSR/Resemble NULL raw/aligned, Apollo structural NULL và summary POLICY_CLASS_OBSERVED_QUALITY_MIXED. H4 full16 NO_RESOLVED_MECHANISM; H2-Q full16×6 WIN_SHORT_GRID. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B thuộc C2 theo v32; prereg mù của C2 phải commit/push trước khi C1 gửi verdict localisation test60.
 
 ## 1. Input coverage và valid output là hai điều kiện riêng
 

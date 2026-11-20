@@ -1,6 +1,6 @@
 # Kết quả bài A — đối chứng upstream, miền áp dụng và kết quả âm
 
-Bản thảo20/11/2026, chỉ tổng hợp các aggregate đủ cohort đã verified. Các số dưới đây được chép và làm tròn từ báo cáo Kaggle; không chạy lại metric hoặc bootstrap. [Kết quả K](../v28/PAPER_RESULTS_DRAFT.md) giữ verdict gốc; [methods v30](PAPER_METHODS_v30.md) mô tả các nghiên cứu bổ sung. H2-Q chưa có aggregate hoàn chỉnh, localisation test60 chưa có verdict và H6/F8 chưa cho phép official evaluation. Vì vậy đây chưa là kết quả xác nhận cuối của phương pháp.
+Bản thảo20/11/2026, chỉ tổng hợp các aggregate đủ cohort đã verified. Các số dưới đây được chép và làm tròn từ báo cáo Kaggle; không chạy lại metric hoặc bootstrap. [Kết quả K](../v28/PAPER_RESULTS_DRAFT.md) giữ verdict gốc; [methods v30](PAPER_METHODS_v30.md) mô tả các nghiên cứu bổ sung. H2-Q đã có aggregate WIN_SHORT_GRID; localisation test60 chưa có verdict và H6/F8 chưa cho phép official evaluation. Vì vậy đây chưa là kết quả xác nhận cuối của phương pháp.
 
 ## 1. Đối chứng upstream thu hẹp claim incremental
 
@@ -14,7 +14,7 @@ Contrast K1+ nominal−PR5 đã prereg cho mục đích mô tả: raw tail PQ+0,
 
 H2-G đọc duration metadata của catalog FMA:106558/106574 ID hợp lệ;16 duration bằng0 được giữ trong danh sách invalid. Với nominal clock,52531 tracks (49,2980%) có một chunk dư theo quy tắc input coverage. Với native PR5 clock, con số là53484 (50,1924%). Tỷ lệ calls dư tương ứng chỉ3,4316% và3,4779% trên tổng calls gốc. [H2-G: census, bins, sensitivity±1s và hashes](H2_REPORT.md).
 
-Hai mẫu số trả lời hai câu hỏi khác nhau. Tỷ lệ tracks có extra start không phải tỷ lệ audio bị suy giảm, tỷ lệ người dùng được lợi hoặc phần trăm GPU runtime tiết kiệm. Duration catalog có độ phân giải hữu hạn; sensitivity±1s đã khóa không là confidence bound cho độ dài thật. H2-Q kiểm sáu prefixes10/20/20.1/25/29.9/30s trên16 TRAIN nguồn, với24/24 score proofs đã đủ; chỉ aggregate toàn grid mới quyết định `WIN_SHORT_GRID`, `NULL_SHORT_GRID` hoặc `INCOMPLETE`. Không diễn giải score từng length trong bản thảo này.
+Hai mẫu số trả lời hai câu hỏi khác nhau. Tỷ lệ tracks có extra start không phải tỷ lệ audio bị suy giảm, tỷ lệ người dùng được lợi hoặc phần trăm GPU runtime tiết kiệm. Duration catalog có độ phân giải hữu hạn; sensitivity±1s đã khóa không là confidence bound cho độ dài thật. H2-Q full16 TRAIN×sáu prefixes10/20/20.1/25/29.9/30s đã cho `WIN_SHORT_GRID`:25/29.9s WIN cả raw/aligned,20.1s NULL, controls10/20s alias identity. 30s reuse output cũng WIN theo target H2. Đủ primary/runtime16 và FAD10000 draws mỗi mode/length, missing=[]. Gate25s có raw tail PQ+0,105730 [0,053325;0,159933], ViSQOL+0,114277 [0,086154;0,149086]; năm whole NI đạt. Đây là effect trong grid TRAIN tái dùng, không fresh/full-song confirmation. Các CI pointwise, FAD16 còn bias, timing gồm export và hardware của30s reuse chưa recorded. [H2-Q đầy đủ](H2_REPORT.md), [bảng copy từ aggregate](results/H2_AGGREGATE.md).
 
 ## 3. Generality của pattern không đồng nghĩa replication chất lượng
 

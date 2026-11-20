@@ -1,3 +1,15 @@
+## 2026-11-20T02:07:10.566784+00:00 — localisation test60 đủ cohort
+
+Verdict `SEPARATOR_FLOOR_TOO_HIGH`, subreason `NO_DOMINANT_STAGE`. Ba quantities raw whole vocal (mean/CI95,48nguồn), không pooling separator:
+
+- htdemucs: Sep(Cv)−Sep(C) A=0.705261 [0.661681; 0.749860] (48/48); Sep(S)−Sep(Cv) B=0.698353 [0.627409; 0.770486] (48/48); floor F=0.261980 [0.231055; 0.302756] (48/48).
+
+- scnet_small: Sep(Cv)−Sep(C) A=0.702619 [0.659980; 0.745671] (48/48); Sep(S)−Sep(Cv) B=0.706700 [0.634951; 0.780344] (48/48); floor F=0.249606 [0.217184; 0.295430] (48/48).
+
+- melband_kj: Sep(Cv)−Sep(C) A=0.723319 [0.675815; 0.775075] (48/48); Sep(S)−Sep(Cv) B=0.701127 [0.630897; 0.771749] (48/48); floor F=0.265634 [0.232256; 0.311531] (48/48).
+
+Giới hạn: không true stems, nhãn tự động/pseudo-reference có bias; attribution operational. [Report](../v29/LOCALISATION_REPORT.md). Method B chỉ thiết kế TRAIN; F8/official evaluation vẫn đóng.
+
 ## 20/11/2026 — H3/H4 hoàn tất, giới hạn chất lượng và cơ chế
 
 H3 full16 đã verified: `POLICY_CLASS_OBSERVED_QUALITY_MIXED`, với AudioSR và Resemble đều NULL raw/aligned; Apollo structural NULL. MIXED không ngầm có một quality WIN.

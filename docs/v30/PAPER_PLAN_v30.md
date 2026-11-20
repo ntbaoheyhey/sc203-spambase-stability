@@ -1,13 +1,13 @@
 # Kế hoạch paper v30
 
-Quyết định người dùng20/11/2026 08:37VN, ghi ở v32: **bài B do C2 là paper chính hướng ISMIR2027**. Bài A trở thành phần audit trong bài chính hoặc bài ngắn riêng. H1 cho thấy upstream PR5 đã thu được lợi ích và K1+ không thêm trên PR5 ở30s; H3 hai quality NULL; H4 chưa resolve cơ chế. Không giữ claim phương pháp mới hoặc cứu novelty bằng các nhánh K.
+Quyết định người dùng20/11/2026 08:37VN, ghi ở v32: **bài B do C2 là paper chính hướng ISMIR2027**. Bài A trở thành phần audit trong bài chính hoặc bài ngắn riêng. [Quyết định](../v32/DECISIONS.md). H1 cho thấy upstream PR5 đã thu được lợi ích và K1+ không thêm trên PR5 ở30s; H3 hai quality NULL; H4 chưa resolve cơ chế. Không giữ claim phương pháp mới hoặc cứu novelty bằng các nhánh K.
 
 Readiness: NOT_READY_FOR_TARGET_SUBMISSION. C1 giữ audit, localisation test60, H1–H7/H6 và PR4; C2 sở hữu toàn bộ Method B, C3 kiểm chứng độc lập. C1 chỉ gửi verdict test60 sau aggregate đủ cohort đã verified/committed; không gửi partial scores. F8 trống, official test chưa được duyệt. Lịch ISMIR2027 trong request còn tentative, cần nguồn edition2027 trước dùng làm deadline chính thức. [Phân công v32](../v32/REQUEST_v32_LANES.md).
 
 | Claim dự kiến | Bằng chứng hiện có | Còn thiếu | Track lấp |
 |---|---|---|---|
 | Bỏ chunk dư cải thiện tail trong setup SonicMaster ghim | K1+ scale/prereg/CI/runtime; H1 đủ64 cho PR5+K1+=PR5 về cấu trúc trên30s | H1 numerical hoàn tất: PR5−baseline WIN; incremental structural NULL; không claim thêm gain trênPR5 ở30s | H1 bốn arms |
-| Là lỗi policy có miền áp dụng đo được | H2-G census106558 duration hợp lệ; khoảng49–50% catalog có chunk dư theo hai clock | Inference grid16×6 đã kiểm;24/24 scores verified, aggregate full16×6 RUNNING; chưa quality verdict; không suy census là quality/speedup | H2-Q |
+| Là lỗi policy có miền áp dụng đo được | H2-G census106558 duration hợp lệ; khoảng49–50% catalog có chunk dư theo hai clock | H2-Q full16×6 WIN_SHORT_GRID:25/29.9s WIN,20.1s NULL; controls10/20 identity; không full-song hoặc prevalence quality/speedup | H2-Q |
 | Stopping policy có tác động phụ thuộc implementation | H3 full16 COMPLETE: AudioSR/Resemble đều NULL raw/aligned; Apollo structural NULL; hai ứng viên runtime giảm | POLICY_CLASS_OBSERVED_QUALITY_MIXED; không có replicated quality benefit; Resemble whole ViSQOL NI FAIL. Giới hạn hai cấu hình/TRAIN tái dùng giữ nguyên | H3 hoàn tất |
 | Sensitivity của pad và carry | H4 full16 COMPLETE: NO_RESOLVED_MECHANISM; P/C/I đều UNRESOLVED | Mọi adjusted tail PQ/ViSQOL interval raw/aligned cắt0; chưa phân rã nguyên nhân K1+, không equivalence hoặc chọn cell | H4 hoàn tất |
 | K gains chịu kiểm tra multiplicity | Sáu verdict khóa; CI pointwise | H5 target Holm hoàn tất:4/6survive; compound WIN FWER chưa xác lập | H5 secondary, không đổi verdict |
