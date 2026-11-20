@@ -1,0 +1,64 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-zimtohrli-r2",
+  "code_commit": "6ba9e024186735b54b40efc83aa1abd4f3d79c7f",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c4/eval/zimtohrli.py",
+      "sha256": "a66923e06f696f57b171c2480d5aefc239b4fc134e1474033b90351a2700aa5d"
+    },
+    {
+      "ref": "src/lanes/c4/eval/zimtohrli_source_pin.json",
+      "sha256": "6a84975ca7a0c934476eabb74b17c23a93814748acce6472d2342075618dea48"
+    },
+    {
+      "ref": "scripts/lanes/c4/zimtohrli_worker.py",
+      "sha256": "0768fc46291621a672ba86d5a0069955680f2fd2be949ccb96d4a2b349b6d2d6"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_zimtohrli.py",
+      "sha256": "3e3ddd605cd7dae706439dc454e154680147bf8a14ae7483ab8d78b97c0db7c1"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/ZIMTOHRLI_CONTRACT.md",
+      "sha256": "3a2b53b2ffe3fbfdbd486f9761bf7198d7d5110ccb11cf1e786b754881db1469"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c4/eval/zimtohrli.py": "a66923e06f696f57b171c2480d5aefc239b4fc134e1474033b90351a2700aa5d",
+    "src/lanes/c4/eval/zimtohrli_source_pin.json": "6a84975ca7a0c934476eabb74b17c23a93814748acce6472d2342075618dea48",
+    "scripts/lanes/c4/zimtohrli_worker.py": "0768fc46291621a672ba86d5a0069955680f2fd2be949ccb96d4a2b349b6d2d6"
+  },
+  "script_sha256": "13408a2ff3a890190e0f0ae1d9276d68cf05a2ba622bb0a8aae636ef9872a071",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 2,
+  "created_utc": "2026-11-20T02:59:37.631872+00:00",
+  "result_path": "c4-zimtohrli/result.json",
+  "collect_roots": [
+    "c4-zimtohrli",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "previous_failed_ref": "gianghuongtruong/sc203-c4-zimtohrli-r1",
+  "remedy": "Remove unavailable metadata getters only; original distance/default constructor unchanged"
+}

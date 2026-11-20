@@ -58,7 +58,7 @@
   "outputs": [],
   "start_utc": null,
   "end_utc": null,
-  "status": "PARKED_ADMISSION",
+  "status": "PREPARED",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -82,5 +82,10 @@
     "reason": "Full account status HTTP429 before save; cooldown and fresh full admission required",
     "diagnostic_path": "outputs/lanes/c4/jobs/c4-bsrnn-smoke-r1/admission-errors.jsonl",
     "source_unchanged": true
+  },
+  "admission_reopen": {
+    "basis": "Exact ref authenticated absent after pre-save429 cooldown; all save guards required",
+    "reconciliation": "outputs/lanes/c4/provenance/wake_reconciliation_20261120T0300.json",
+    "readback_utc": "2026-11-20T03:00:10.353027+00:00"
   }
 }
