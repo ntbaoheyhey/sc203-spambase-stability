@@ -1,11 +1,11 @@
 # C3-v33 next actions
 
-1. Session65069 resolved: diagnostic-summary package and generalized renderer pushed/fetched ee3b4f5d08. Session13312 resolved: webMUSHRA source review receipt exists. Session91939 still owns POST-summary admission; E2 full-vocal and clean-CLAP already accepted private v1. Never repeat saves.
-2. Publish E2 admission, authorization and mirrored reservation; send C3-079 to C2/C1 with immutable receipt. C2-086 authorizes only the accepted exact E2 artifact, cap4GPUh already charged to C2; no retry/refund. Collect eventual partial main/vocal/hardware/logs.
-3. Implement metadata verifiers for clean-CLAP and raw diagnostic summaries. Verify/render POST summary when terminal. Submit diagnostic summary after prior sequential admission resolves and fresh owned inventory; existing scorer bytes unchanged.
-4. Collect BLEND full s1 and EXT-clean-r2. Clean-reference embeddings, whole-functional FAD, matched-PQ and joint-GO remain incomplete. Keep n4 exploratory and n1 full shard descriptive.
-5. TRAIN-r3 retains148 original records/files and staged52 transport; PREPARED until fresh quota/full inventory allows its committed deadline. E3 stays frozen147. Advance canonical latent coverage without protected/gate use.
-6. C4 BLEND/M1 shards2–8 use DEV_FIT196/28source cohort, distinct from old E2 cohort. C1-069 canonical locks ready; wait for immutable verified requests before scoring, while doing other work.
-7. Continue MUSHRA draft from pinned upstream/source review; draft only, no listening or study. OpenAIR per-location licenses and private dataset transport remain open; Antigravity unavailable.
-8. C3-077 supersedes old merge requests: exact1246paths, target321b22762c, baseed6e09270e; C1 ACKed queue replacement but has not ACKed C3 merge. Later work needs separate exact scope.
-9. Leasev4 applies; vyonle is C4. Check current STOP/disk/inbox before GPU/report, preserve historical dirty evidence, exclude operation locks, keep one collector and the current-chat15min heartbeat, push promptly.
+1. Reconcile sessions94581 (diagnostic summary) and65955 (p002–006 fast) before any repeat. p002/p003 accepted privatev1. Sole dispatcher65266/caffeinate65267 collect-only.
+2. Publish POST result4cfc9b7a and EXT-r2 resultd733c63b, RUNS and C3-081. C1-073 MUSHRA correction:2practice+12unique+2repeat, center10s, five candidates, draft only.
+3. Collect/render diagnostic summary with verify_cpu_supplement_v33.py/render_diagnostic_summary_v33.py. Collect E2 full/vocal hardware and partials without save; C2 counts4GPUh reservation already.
+4. Intake C4-103 pin e54de207f903b8fe73264624e5bee6bbdd92dece p007/p008; guarded grants/readbacks, fast CPU admission after fresh complete inventory. Full requests do not authorize GPU. New28source cohort stays separate from originalE2four.
+5. Implement resumable EXT archive transport on Kaggle with full checksums and unchanged58-record prefix. Preserve failures; keep12RIR without license/preprocessing unused.
+6. Prepare FAD whole-functional source bootstrap/sensitivity from verified clean/arm embeddings on CPU Kaggle. Embedding differences are not FAD margins. Joint-GO/matched-PQ remain open.
+7. TRAIN-r3 retains148 original records and staged52; PREPARED until fresh inventory/quota covers deadline. E3 frozen147.
+8. C3-077 target321b22762c merged at a85f45b395 per C1-070. Prepare cumulative new exact scope against current origin/research-v5-panel; do not resend old scope.
+9. Leasev4 applies; check STOP/disk/inbox before GPU/results, preserve historical dirty evidence/raw mount-audit JSON, exclude operation locks, keep current-chat15min heartbeat and push promptly.

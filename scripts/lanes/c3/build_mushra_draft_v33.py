@@ -10,8 +10,8 @@ DOCS = ROOT / 'docs/lanes/c3/mushra'
 UPSTREAM = '8c353f738aa88fa9dee0dc1aa7d18d2a06441cb5'
 
 
-def page(item_id, language):
-    asset = 'configs/sc203_p3_DRAFT/assets/REPLACE_' + item_id
+def page(item_id, language, asset_id=None):
+    asset = 'configs/sc203_p3_DRAFT/assets/REPLACE_' + (asset_id or item_id)
     return dict(type='mushra', id=item_id,
                 name='Chất lượng âm thanh' if language == 'vi' else 'Audio quality',
                 content='So sánh từng phiên bản với bản tham chiếu.' if language == 'vi' else
@@ -20,7 +20,7 @@ def page(item_id, language):
                 reference=asset + '_C.wav', createAnchor35=True, createAnchor70=True,
                 randomize=True, showConditionNames=False, switchBack=False,
                 stimuli={f'condition_{letter}': asset + '_' + name + '.wav'
-                         for letter, name in zip('abcd', ['X', 'S', 'BASELINE', 'IAD'])})
+                         for letter, name in zip('abcde', ['X', 'S', 'IAD', 'BLEND', 'BASELINE'])})
 
 
 def instructions(language):
@@ -48,14 +48,27 @@ def build(language):
                   'The main test has two blocks with a break between them.')]
     slots = []
     groups = ['EQ', 'Dynamics', 'Amplitude', 'Reverb', 'Stereo']
+    for group_index, group in enumerate(groups):
+        for offset in range(2):
+            slots.append(dict(item_id=f'item_{len(slots) + 1:02d}', block=offset + 1,
+                              kind='unique', anchor_group=group,
+                              vocal_stratum='vocal' if (group_index + offset) % 2 == 0 else 'non_vocal',
+                              source_id=None, row_id=None, crop_start_frame=None, crop_seconds=10,
+                              crop_policy='center_of_common_valid_support', audio_assets=None))
     for block in [1, 2]:
-        trial_pages = []
-        for group in groups:
-            for vocal in ['vocal', 'non_vocal']:
-                item_id = f'item_{len(slots) + 1:02d}'
-                slots.append(dict(item_id=item_id, block=block, anchor_group=group, vocal_stratum=vocal,
-                                  source_id=None, row_id=None, crop_start_frame=None, audio_assets=None))
-                trial_pages.append(page(item_id, language))
+        slots.append(dict(item_id=f'item_{len(slots) + 1:02d}', block=block, kind='unique',
+                          anchor_group=None, group_policy='hash_order_from_remaining_vocal_candidates',
+                          vocal_stratum='vocal', source_id=None, row_id=None,
+                          crop_start_frame=None, crop_seconds=10,
+                          crop_policy='center_of_common_valid_support', audio_assets=None))
+    # Repeats use exactly the original asset placeholders in the opposite block.
+    # They are reliability observations, not two additional sampled sources.
+    for number, original in enumerate(slots[:2], 1):
+        slots.append(dict(original, item_id=f'repeat_{number:02d}',
+                          block=3 - original['block'], kind='repeat', repeat_of=original['item_id']))
+    for block in [1, 2]:
+        trial_pages = [page(slot['item_id'], language, slot.get('repeat_of'))
+                       for slot in slots if slot['block'] == block]
         pages.append(['random', *trial_pages])
         if block == 1:
             pages.append(dict(type='generic', id='break', name='Nghỉ' if vi else 'Break',
@@ -76,11 +89,22 @@ def validate(config, slots):
     assert len({p['id'] for p in flat}) == len(flat)
     assert not any(p['type'] == 'finish' for p in flat) and 'remoteService' not in config
     trials = [p for p in flat if p['type'] == 'mushra']
-    assert len(trials) == 22 and len(slots) == 20
-    assert Counter(slot['block'] for slot in slots) == {1: 10, 2: 10}
-    assert all(count == 2 for count in Counter((s['anchor_group'], s['vocal_stratum']) for s in slots).values())
+    assert len(trials) == 16 and len(slots) == 14
+    assert Counter(slot['block'] for slot in slots) == {1: 7, 2: 7}
+    unique = [s for s in slots if s['kind'] == 'unique']
+    repeats = [s for s in slots if s['kind'] == 'repeat']
+    assert len(unique) == 12 and len(repeats) == 2
+    assert Counter(s['anchor_group'] for s in unique if s['anchor_group']) == {
+        'EQ': 2, 'Dynamics': 2, 'Amplitude': 2, 'Reverb': 2, 'Stereo': 2}
+    assert sum(s['vocal_stratum'] == 'vocal' for s in unique) >= 6
+    by_id = {p['id']: p for p in trials}
+    for repeat in repeats:
+        original = next(s for s in unique if s['item_id'] == repeat['repeat_of'])
+        assert repeat['block'] != original['block']
+        assert by_id[repeat['item_id']]['stimuli'] == by_id[original['item_id']]['stimuli']
+        assert by_id[repeat['item_id']]['reference'] == by_id[original['item_id']]['reference']
     for trial in trials:
-        assert len(trial['stimuli']) == 4 and all('REPLACE_' in path for path in trial['stimuli'].values())
+        assert len(trial['stimuli']) == 5 and all('REPLACE_' in path for path in trial['stimuli'].values())
         assert trial['reference'] not in trial['stimuli'].values()
         assert trial['strict'] and trial['createAnchor35'] and trial['createAnchor70']
         assert trial['randomize'] and not trial['showConditionNames'] and not trial['switchBack']
@@ -100,9 +124,14 @@ def main():
         hashes[str(path.relative_to(ROOT))] = hashlib.sha256(raw.encode()).hexdigest()
     receipt = dict(status='DRAFT_METADATA_VALIDATED', upstream_commit=UPSTREAM, configuration_hashes=hashes,
                    serialization='JSON subset of YAML; JSON round-trip and metadata checks',
-                   slots=slots, practice_ids=['practice_01', 'practice_02'], randomization='Within each ten-item block and within each trial',
+                   slots=slots, practice_ids=['practice_01', 'practice_02'], unique_sources=12, repeat_trials=2,
+                   crop_seconds=10, crop_policy='center_of_common_valid_support',
+                   randomization='Within each seven-trial block and within each trial; participant seeds pending P3',
                    hidden_reference='Pinned upstream automatically inserts the exact reference object',
-                   candidates=4, rated_conditions_with_hidden_reference_and_anchors=7,
+                   candidates=5, rated_conditions_with_hidden_reference_and_anchors=8,
+                   candidate_names=['X', 'S', 'IAD', 'BLEND', 'BASELINE'],
+                   deduplication='Only byte-identical frozen stimuli; reduce contrast family before outcomes',
+                   c1_review_message='C1-073',
                    scientific_sampling_performed=False, confirm_opened=False, audio_downloaded=False,
                    browser_or_audio_qa=False, participants_recruited=False, result_sender_present=False,
                    global_widget_language='en; all study instructions and page content separately en/vi',
