@@ -15,3 +15,9 @@ DFT0-r1 chưa từng submit, đã đối soát authenticated profile và park gi
 Resume C4 packaging và longer-run admission còn phải hoàn thiện; C2 trainer đã lưu optimizer/scaler/RNG/step/recipe/fixed-probe baseline. Chỉ resume checkpoint chính DFT0 có hash; không lấy checkpoint IAD làm DFT0. Mọi attempt và failure giữ nguyên.
 
 C2-052 đề xuất full E2 fresh400steps/64sources/server3600s/trainer3420s trước DEV_FIT. Chưa ACK feasibility vì DFT0 throughput còn chờ result; smoke pin đang chạy không đổi.
+
+## Kết quả đã xác minh 2026-11-20T11:18:20.899664+00:00
+
+DFT0-r2 COMPLETE và VERIFIED200 optimizer steps trên8 nguồn POOL_TRAIN, hai TeslaT4 thực; 200 loss/gradient đều finite. Thời gian train1150.355924443s, wrapper1272.606456901s, peak CUDA5926462976bytes. Checkpoint SHAe9bd9a3fce61e73b020138221bdfffb3fc55baced9bf801f249cdcac1fd110de ở Kaggle private. Có78122626 tham số decoder train, encoder đóng băng; không phải adapter-only control. Fixed TRAIN probe n8:1.6511039584875107 →1.1111155822873116, không phải held-out hay quality DEV_FIT. Result SHA6f824278051717730e171655c6523d57a4efebadbc6cc15b09ec5400415b7063; giữ full4GPU-h reservation.
+
+Theo throughput này,400steps trong3420s của C2-052 có vẻ khả thi; đây là dự phóng, không bảo đảm64sources có cùng tốc độ. Giữ shared recipe fresh initialization; không warm-start smoke, không đổi steps hay LR khi chấm. Resume packaging còn phải hoàn thiện trước run dài.

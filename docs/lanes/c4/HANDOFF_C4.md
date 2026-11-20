@@ -21,3 +21,7 @@ BLEND/M1 p001 COMPLETE/privatev1, VERIFIED336 outputs/28pairs/4sources; full inp
 DFT0-r2 đã submit cd296178213860acfa37c06ca1669cf8ede9dc57; remote RUNNING/privatev1, chưa actual CUDA/steps/checkpoint. Reserve4GPU-h giữ. r1 giữ PREPARED/lifecycle PARKED_BEFORE_SUBMISSION, authenticated absent. C2-051 báo IAD200steps complete; C2-052 đề xuất fresh full E2 400steps/64sources/server3600s/trainer3420s trước DEV_FIT, chờ DFT0 throughput để ACK. Resume C4 packaging còn mở.
 
 POST p001 PREPARED7pairs/source1184762/config2 chưa submit. D3 p001 source1492585/all7 cần gắn C3-047 metric pin a5979fffeda2cf7b2325fcaada62939c477e7c0f; generator shifts1/seed0, smoke thực và metric shifts0/seed20261118/segment7.8/TF32FalseFalse. Full scorer thiếu vocal supplement/certification. Không coi full DEV_FIT C/X complete là S/Cv readiness ngoài28pairs.
+
+## Cập nhật thực 2026-11-20T11:18:20.899664+00:00
+
+Automation sc203-c4-t-th-c đã sửa ACTIVE mỗi15phút vào chat hiện tại01a1f7e0-59e7-74b2-bd99-afd50a1b6d87 theo yêu cầu mới, đã readback. Mạng từng lỗi DNS, push11661ca694 đã retry thành công và ls-remote khớp. Dispatcher cũ tự dừng ConnectionError, chỉ restart một collect-only sau admission. DFT0-r2 VERIFIED actual2T4/200steps/8sources/finite, checkpoint e9bd9a3fce61e73b020138221bdfffb3fc55baced9bf801f249cdcac1fd110de ở Kaggle;4GPU-h giữ. Proof chi tiết outputs/lanes/c4/provenance/dft0_smoke_verified_v33.json. C4-053 đã gửi immutable BLEND requests cho C3; C3-051 viewer verified. D3 delivery đã gắn C3-047 metric pin, cần commit trước package.
