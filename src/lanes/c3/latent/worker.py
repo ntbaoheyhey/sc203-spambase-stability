@@ -173,8 +173,12 @@ def stage_only(spec):
                   n_requested=len(spec['items']), n_complete=len(rows), model_calls=0, metric_calls=0,
                   split_lock_sha256=spec['split_lock_sha256'], wall_s=time.monotonic()-started)
     write_json(OUT / 'result.json', result)
+    # Kaggle rejects ERROR notebooks as input mounts. A transport checkpoint
+    # therefore exits normally with an explicit non-COMPLETE result, retaining
+    # failure evidence and allowing the next version to validate and resume it.
     if failures:
-        raise RuntimeError('Input staging failed; keep partial checkpoint')
+        print(json.dumps(dict(event='STAGING_PARTIAL_CHECKPOINT',
+                              n_complete=len(rows),failures=failures)),flush=True)
 
 
 def main(spec):

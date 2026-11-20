@@ -2,7 +2,7 @@
   "job": "c3-v33-stage-fit-r2",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-v33-stage-fit-r2",
-  "status": "PREPARED",
+  "status": "SUBMISSION_REJECTED",
   "campaign": "v33",
   "task": "D.2",
   "created_utc": "2026-11-20T08:40:05.297709+00:00",
@@ -1113,5 +1113,53 @@
     "c3-v33-waveforms/items/25282_deg5/record.json",
     "c3-v33-waveforms/items/25282_deg6/record.json",
     "c3-v33-waveforms/items/25282_deg7/record.json"
-  ]
+  ],
+  "submission_commit": "f9598a46a22f1d0af9d320607124a3d061bacec0",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T08:41:48.045932+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T08:41:49.882550+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-stage-fit-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 55,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T08:42:50.644747+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 85,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T08:42:50.669472+00:00",
+  "version": 1,
+  "kernel_id": 146160446,
+  "failure_cause": {
+    "error": "",
+    "invalid_kernels": [
+      "vanthinhh/sc203-c3-v33-stage-fit-r1"
+    ],
+    "invalid_datasets": []
+  }
 }
