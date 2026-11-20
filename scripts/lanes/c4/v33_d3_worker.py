@@ -1,4 +1,5 @@
 """Exactly two predeclared D3 variants on the C3 DEV_FIT vocal panel."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -49,6 +50,8 @@ def main(spec):
             assert sf.info(source).subtype == source_pin["subtype"]
             value, sr = sf.read(source, dtype="float32", always_2d=True)
             assert sr == 44100 and value.shape == (source_pin["frames"], 2)
+            if source_pin.get("pcm_float32_sha256"):
+                assert hashlib.sha256(value.astype("<f4").tobytes()).hexdigest() == source_pin["pcm_float32_sha256"]
             # Restore the full C3 clip, including its final partial SM5 chunk.
             # Cropping before inference changes overlap/carry inside scored support.
             inputs[arm] = wave(value.copy())
@@ -91,6 +94,8 @@ def main(spec):
             reloaded, sr = sf.read(target, dtype="float32", always_2d=True)
             assert sr == 44100 and np.array_equal(reloaded, value)
             outputs[label] = dict(path=target.as_posix(), sha256=sha(target), frames=support, channels=2,
+                                  pcm_float32_sha256=hashlib.sha256(reloaded.astype("<f4").tobytes()).hexdigest(),
+                                  scoring_support=[0, support],
                                   sample_rate=44100, subtype="FLOAT", peak=float(np.abs(value).max()))
         record = dict(pair_id=row["pair_id"], source_id=row["source_id"], inputs=row["inputs"],
                       outputs=outputs, prompt=row["prompt"], seed=0, separator_identity_max_error=identity,

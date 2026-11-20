@@ -1,4 +1,5 @@
 """Apollo configuration 2 on the exact C3 SM5 output; no configuration search."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -42,6 +43,8 @@ def main(spec):
         assert sf.info(source).subtype == source_pin["subtype"]
         value, sr = sf.read(source, dtype="float32", always_2d=True)
         assert sr == 44100 and value.shape == (source_pin["frames"], 2) and np.isfinite(value).all()
+        if source_pin.get("pcm_float32_sha256"):
+            assert hashlib.sha256(value.astype("<f4").tobytes()).hexdigest() == source_pin["pcm_float32_sha256"]
         # Fixed model context uses the full clip; scoring alone uses the prefix.
         tensor = torch.from_numpy(value.T.copy())[None]
         with torch.inference_mode():
@@ -57,6 +60,8 @@ def main(spec):
         rows.append(dict(pair_id=row["pair_id"], source_id=row["source_id"], input=source_pin,
                          inference_frames=source_pin["frames"], scoring_support=[0, support],
                          output=dict(path=target.as_posix(), sha256=sha(target), frames=support, sample_rate=44100,
+                                     pcm_float32_sha256=hashlib.sha256(reloaded.astype("<f4").tobytes()).hexdigest(),
+                                     scoring_support=[0, support],
                                      channels=2, subtype="FLOAT", peak=float(np.abs(value).max()))))
     result = dict(status="COMPLETE_C4_V33_POST", all_pass=True, rows=rows, split="DEV_FIT", configuration=2,
                   source_hashes=spec["source_hashes"], input_manifest_sha256=spec["input_manifest_sha256"],

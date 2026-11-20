@@ -48,6 +48,9 @@ def main(spec):
             wave(value)
             if sr != pin["sample_rate"] or value.shape != (pin["frames"], pin["channels"]):
                 raise ValueError("Waveform geometry changed")
+            if pin.get("pcm_float32_sha256"):
+                if hashlib.sha256(value.astype("<f4").tobytes()).hexdigest() != pin["pcm_float32_sha256"]:
+                    raise ValueError("Decoded C3 input changed")
             inputs[arm] = value[:support].copy()  # C3's fixed support, never shortest-input fitting.
         folder = out / row["pair_id"]
         folder.mkdir()
@@ -61,6 +64,8 @@ def main(spec):
             if sr != 44100 or not np.array_equal(readback, value):
                 raise ValueError("FLOAT transport changed waveform")
             outputs[label] = dict(path=target.as_posix(), sha256=sha(target), frames=support, channels=2,
+                                  pcm_float32_sha256=hashlib.sha256(readback.astype("<f4").tobytes()).hexdigest(),
+                                  scoring_support=[0, support],
                                   sample_rate=44100, subtype="FLOAT", peak=float(np.abs(value).max()))
         value, fit_record = m1(inputs["X"], inputs["V"], inputs["S"], row["degradations"])
         target = folder / "M1.wav"
@@ -69,9 +74,17 @@ def main(spec):
         if sr != 44100 or not np.array_equal(readback, value):
             raise ValueError("M1 FLOAT transport changed waveform")
         outputs["M1"] = dict(path=target.as_posix(), sha256=sha(target), frames=support, channels=2,
+                             pcm_float32_sha256=hashlib.sha256(readback.astype("<f4").tobytes()).hexdigest(),
+                             scoring_support=[0, support],
                              sample_rate=44100, subtype="FLOAT", peak=float(np.abs(value).max()))
         record = {key: row[key] for key in ("pair_id", "source_id", "degradations", "prompt", "seed")}
-        record.update(inputs=row["inputs"], outputs=outputs, m1=fit_record, wall_s=time.perf_counter()-pair_started)
+        endpoint_hashes = {label: hashlib.sha256(inputs[arm].astype("<f4").tobytes()).hexdigest()
+                           for label, arm in (("BLEND_00", "S"), ("BLEND_10", "X"))}
+        if any(outputs[label]["pcm_float32_sha256"] != h for label, h in endpoint_hashes.items()):
+            raise ValueError("Blend endpoint differs from the decoded input prefix")
+        record.update(inputs=row["inputs"], outputs=outputs, m1=fit_record,
+                      scoring_support=[0, support], endpoint_prefix_pcm_sha256=endpoint_hashes,
+                      wall_s=time.perf_counter()-pair_started)
         records.append(record)
         (folder/"record.json").write_text(json.dumps(record, indent=2, allow_nan=False)+"\n")
     result = dict(status="COMPLETE_C4_V33_FIT", all_pass=True, split="DEV_FIT", rows=records,
