@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 LANES = Path.home() / 'Documents/ChatGPT/sc203-lanes'
 LEASES = LANES / 'ACCOUNT_LEASES.json'
 JOBS = Path('outputs/lanes/c4/jobs')
@@ -81,6 +84,15 @@ def science_allowed(manifest):
     authority = manifest.get('authority', {})
     phase = authority.get('phase')
     require(manifest.get('new_test_compute') is False, 'Official test compute is forbidden')
+    if phase == 'v33-dev-fit':
+        from src.lanes.c4.baselines.v33_contract import validate_fit, canonical_hash
+        inputs = validate_fit(manifest.get('v33_input_manifest', {}))
+        require(canonical_hash(inputs) == authority.get('input_manifest_sha256'),
+                'v33 input manifest changed')
+        require(authority.get('study') == 'v33' and authority.get('split') == 'DEV_FIT'
+                and authority.get('official_split') == 'train', 'v33 DEV_FIT authority required')
+        require(authority.get('arm') in {'BLEND_M1', 'POST', 'D3'}, 'Unknown fixed v33 arm')
+        return True
     # C1-012/C2-020 bind prereg3e9226296718fe2bfca42ed3be90e636d5daee23 to N.
     # A separately authorized future study needs a prospective admission revision;
     # adding cohort/freeze metadata alone must never reopen the killed experiment.

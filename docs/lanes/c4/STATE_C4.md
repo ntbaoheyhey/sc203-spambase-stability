@@ -1,18 +1,19 @@
-UTC: 2026-11-20T07:35:38.700647+00:00
+UTC: 2026-11-20T07:49:56.453998+00:00
 PHASE: v33 P0
-ROLE: C4 baseline D1 và probe D3
+ROLE: baseline D1 và probe D3; A4 không khả dụng, tự nghiên cứu
 BRANCH: lane/c4-baselines
-HEAD_PUSHED: 88f2e6676b463dab9777d838f3d3092556e40bd3; cần đọc lại remote
-A4: không khả dụng; C4 tự tra cứu
+HEAD_PUSHED: e0aaa38c7a5f1308d7aae848ef06eddef1bfa0b6
 STOP: không có STOP tác nghiệp
-DISK: 289251946496 bytes; không tải audio/latent/checkpoint
-AUTOMATION: sc203-c4-t-th-c ACTIVE; resume v33; giữ ID/15 phút
-DISPATCHER: 0; đối soát API trước khởi động lại một dispatcher
-KAGGLE: guardr6 COMPLETE/VERIFIED; 19 tests qua; 0 active trong 31 manifests
-HARNESS: chuẩn bị MERGE_READY nguyên trạng cho C1/C3
-V32: park public benchmark reproduction/intake; giữ evidence và sửa source
-BASELINES: SM5, SM0, blend 11 alpha, M1 cố định, DFT0 matched, POST config2
-D3: đúng SEP_SM và SEP_SM_V; viết kill rule trước run
-DEPENDENCIES: C3 ID/S/harness; C2 IAD --no-x và ngân sách
-NEXT: push/MERGE_READY, học nguồn, runner blend/M1/D3 và controls
+DISK: 289660870656 bytes; chỉ nhận metadata
+AUTOMATION: sc203-c4-t-th-c ACTIVE; resume v33; ID/15 phút giữ nguyên
+DISPATCHER: 1 dưới caffeinate; collect-only; launcher 91089
+KAGGLE: controls-r1 PREPARED; guardr6 VERIFIED 19 tests
+HARNESS: MERGE_READY C4-018 pin20bc5814a7; C3 ACK, chờ C1 merge
+PLAN: BASELINE_PLAN_v33 đã push trước DEV_FIT
+CODE: blend/M1/budget controls đã push; POST/D3 đang hoàn thiện
+C3: split6a6e3847683f; DEV_FIT150 nguồn; X/S/Cv còn staging
+C2: IAD --no-x/recipe pin chưa đến
+LEARNING: bốn ghi chú nguồn đã push; không dùng kết quả protected
+V32: public benchmark reproduction PARKED, evidence giữ nguyên
+NEXT: kiểm controls, nhận C3 contract và chuẩn bị baseline package
 END_REASON=ACTIVE

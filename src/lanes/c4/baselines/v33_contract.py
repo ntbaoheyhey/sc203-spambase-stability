@@ -54,11 +54,12 @@ def validate_fit(manifest):
         labels = row.get("degradations")
         require(isinstance(labels, list) and 0 < len(labels) == len(set(labels)) and set(labels) <= DEGRADATIONS, "Unknown or duplicate degradation labels")
         require(isinstance(row.get("prompt"), str) and bool(row["prompt"]), "Missing common prompt")
-        require(row.get("seed") == 0, "Only the fixed seed is registered")
+        require(type(row.get("seed")) is int and row["seed"] == 0, "Only the fixed seed is registered")
         for arm in ("X", "S", "V"):
             pin = row.get("inputs", {}).get(arm, {})
             path = PurePosixPath(pin.get("path", ""))
-            require(str(path) not in ("", ".") and not path.is_absolute() and ".." not in path.parts, "Invalid mounted input path")
+            require(str(path) not in ("", ".") and not path.is_absolute() and ".." not in path.parts
+                    and not any(c in str(path) for c in "*?[]\\"), "Invalid mounted input path")
             digest(pin.get("sha256"))
             require(pin.get("sample_rate") == 44100 and pin.get("channels") == 2, "Input geometry disagrees with contract")
             require(type(pin.get("frames")) is int and pin["frames"] >= geometry["frames"], "Short input; padding forbidden")
