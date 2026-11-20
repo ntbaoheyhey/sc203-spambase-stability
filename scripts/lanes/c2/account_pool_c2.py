@@ -29,7 +29,8 @@ def iam_lock_path(kind, ref):
 def lease_record():
     record = read_json(LEASES)
     assert record['authority'] == 'C1' and record['version'] >= 1
-    accounts = [a for lane in ('C1', 'C2', 'C3') for a in record['leases'][lane]]
+    assert {'C1', 'C2', 'C3'} <= set(record['leases'])
+    accounts = [a for assigned in record['leases'].values() for a in assigned]
     assert len(accounts) == len(set(accounts)) and set(accounts) <= ALLOWED
     return record
 

@@ -74,6 +74,15 @@ class GuardTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             pool.c2_guard()
 
+    def test_new_c4_lane_is_included_in_duplicate_detection(self):
+        self.record['leases']['C4'] = ['khanhvyk']
+        self.lease_path.write_text(json.dumps(self.record))
+        pool.c2_guard()
+        self.record['leases']['C4'].append('sirvesta128')
+        self.lease_path.write_text(json.dumps(self.record))
+        with self.assertRaises(AssertionError):
+            pool.c2_guard()
+
     def test_missing_shared_iam_lock_is_not_created(self):
         with patch.object(pool, 'IAM_LOCKS', self.root):
             with self.assertRaises(AssertionError):

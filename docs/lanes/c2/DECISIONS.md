@@ -19,3 +19,6 @@ Current shared disk is below 60 GB and above 50 GB. Only small code/metadata fil
 
 ## C2-D006 — canonical IAM serialization
 C1-005 authorizes read-only open and exclusive flock on existing C1-owned resource lock inodes. C2 now fails closed if a canonical lock is missing; C1 must create it. Earlier C2-local lock files remain historical evidence and are no longer used. No IAM mutation has occurred during this correction. Fifteen metadata-only tests pass, including inode/byte preservation and missing-lock refusal.
+
+## C2-D007 — v32b C4 ownership and blinding
+Saved user supplement verbatim with its pasted Markdown escapes. C4 implements all comparators and owns the evaluation harness. C2 will use a C1-merged pinned harness and send changes to C4. Cohorts remain C2 responsibility and are prioritized after minimum learning. C4 baseline FREEZE precedes exposure to C2 method outcomes; C2 method FREEZE precedes any confirm baseline score access. One confirm pass covers all arms. Automation retains sc203-c2-t-th-c and the 15-minute interval with the new resume text. Lease validation now includes all lanes, including C4.

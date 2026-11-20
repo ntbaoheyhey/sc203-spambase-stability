@@ -1,8 +1,8 @@
-# Next actions
-1. Complete independent C2 guard copies and failure-mode tests.
-2. Read current C2 leases; record actual quota/live capacity and private input mounts.
-3. Commit first CPU bootstrap package before starting one caffeinated dispatcher.
-4. Complete L1-L6 source reading and TRAIN source exposure inventory.
-5. Select 2-4 degradations by written TRAIN-only criteria; lock dev/confirm source hashes.
-6. Commit and push blind prereg; send its SHA to C1 before VERDICT.
-7. Build independent development-only inference/separation/scoring with parity evidence.
+# C2-v32b next actions
+1. Start one caffeinated dispatcher for committed CPU bootstraps; collect hash-verified mount receipts.
+2. Finish minimum L1-L6 learning and independent A2 claim checks; preserve unknown exposure.
+3. Audit K/H/localisation-TRAIN sources and exclusions; write degradation criteria before selection.
+4. Hash-lock source-disjoint dev/confirm; immediately send paths, hashes and commit to C4.
+5. Commit/push blind prereg with V/T/N mapping, comparator names and comparison gates; send SHA to C1.
+6. Consume C4 evaluation harness only at a C1-merged pinned commit; request metrics/parity through C4.
+7. Method pilot then gate and scale on dev; mutual FREEZE before one common confirm evaluation.
