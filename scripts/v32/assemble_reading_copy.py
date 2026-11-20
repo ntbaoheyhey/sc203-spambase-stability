@@ -135,6 +135,11 @@ gốc giữ đầy đủ tables, missingness, prereg và mọi giới hạn khoa
     # Consume every complete code span. A length-constrained regex can start
     # at a closing backtick and accidentally treat intervening prose as code.
     rendered = re.sub(r'`([^`\n]+)`', wrap_identifier, text)
+    rendered = '\n'.join(re.sub(r'(?<=\d);(?=[+\-−\d])',
+        lambda _: r';\allowbreak{}', line) if line.startswith('|') else line
+        for line in rendered.split('\n'))
+    rendered = rendered.replace('## 6. Bản đồ uncertainty của từng nghiên cứu',
+        '\\clearpage\n\n## 6. Bản đồ uncertainty của từng nghiên cứu')
     (qa / 'render.md').write_text(rendered)
     command = ['pandoc', str(qa/'render.md'), '--from=markdown', '--pdf-engine=xelatex', '--table-of-contents', '--toc-depth=1', '--verbose', '-o', str(pdf)]
     proc = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
