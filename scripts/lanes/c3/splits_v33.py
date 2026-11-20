@@ -161,7 +161,9 @@ def select(eligible, sizes=SIZES):
             base, remainder = divmod(size // 5, len(kinds))
             for index, kind in enumerate(kinds):
                 n = base + (index < remainder)
-                cells.extend([(kind, 'vocal', (n + 1) // 2), (kind, 'instrumental', n // 2)])
+                # Upstream applies vocal-band attenuation only to vocal sources.
+                vocal_n = n if kind == 'vocal' else (n + 1) // 2
+                cells.extend([(kind, 'vocal', vocal_n), (kind, 'instrumental', n - vocal_n)])
         chosen = []
         for kind, label, n in sorted(cells, key=lambda c: (len(buckets[c[:2]]), c[0], c[1])):
             ordered = sorted((sid for sid in buckets[kind, label] if sid not in used),
