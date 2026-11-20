@@ -11,7 +11,7 @@ if __name__ == '__main__':
     parser.add_argument('--attempt', type=int, default=1)
     args = parser.parse_args()
     paths = [Path('src/lanes/c4/baselines')/name for name in
-             ('v33_training.py', 'v33_contract.py', 'v33_precision.py', 'dft0_command.py')]
+             ('v33_training.py', 'v33_dft0_delivery.py', 'v33_contract.py', 'v33_precision.py', 'dft0_command.py')]
     paths += [Path('scripts/lanes/c4')/name for name in
               ('guards.py', 'job_c4.py', 'v33_training_controls_worker.py')]
     paths += [Path('tests/lanes/c4/test_v33_training.py')]

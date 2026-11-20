@@ -151,6 +151,28 @@ def pre_submit(root, folder, manifest):
     job_folder(root, folder)
     c4_guard(manifest['account'], manifest['kernel_ref'])
     science_allowed(manifest)
+    if manifest['authority']['phase'] == 'v33-pool-train':
+        from package_c4 import unpack
+        from src.lanes.c4.baselines.v33_dft0_delivery import validate_delivery
+        payload = unpack(root/folder/'run.py')
+        delivery_path = manifest['delivery_path']
+        require(delivery_path.startswith('outputs/lanes/c4/') and '..' not in Path(delivery_path).parts,
+                'Training delivery must remain in the C4 prefix')
+        delivery = validate_delivery(json.loads(payload['files'][delivery_path]))
+        require(delivery['training_contract'] == manifest['training_contract']
+                == payload['spec']['training_contract'], 'Executable training contract mismatch')
+        require(payload['files'][delivery_path] == (root/delivery_path).read_text(), 'Training delivery bytes changed')
+        pin = manifest['training_guard_proof']; proof_path = Path(pin['path'])
+        require(proof_path.parent == Path('outputs/lanes/c4/provenance')
+                and sha(root/proof_path) == pin['sha256'], 'Training proof missing or changed')
+        proof = json.loads((root/proof_path).read_text())
+        require(proof.get('all_pass') is True and proof.get('private_verified') is True
+                and proof.get('phase') == 'guard-test', 'Verified remote training controls required')
+        for name in ['scripts/lanes/c4/guards.py', 'scripts/lanes/c4/job_c4.py',
+                     'src/lanes/c4/baselines/v33_training.py',
+                     'src/lanes/c4/baselines/v33_dft0_delivery.py',
+                     'src/lanes/c4/baselines/dft0_command.py']:
+            require(proof['source_hashes'].get(name) == sha(root/name), 'Training controls are stale: '+name)
     if manifest['authority']['phase'] in {'public-reproduction-intake', 'public-reproduction-baseline'}:
         validate_public_intake_proof(root, manifest)
     if manifest['authority']['phase'] == 'public-reproduction-baseline':

@@ -52,6 +52,46 @@ def charged(number=1, status='ERROR'):
 
 
 class TrainingAdmissionControls(unittest.TestCase):
+    def test_c2_worker_spec_changes_only_no_x_and_output(self):
+        from src.lanes.c4.baselines.v33_dft0_delivery import derive_spec
+        value = dict(mode='train', output_name='iad-train', code_commit='c'*40,
+            c3_data=dict(split='POOL_TRAIN', result_sha256='a'*64, split_lock_sha256='b'*64),
+            runtime={'archive_sha256':'d'*64}, embedded_hashes={'iad/train.py':'e'*64},
+            recipe=dict(no_x=False, latent_source='oracle', steps=200, frames=96, halo_frames=16,
+                width=32, accumulation=4, lr=1e-4, seed=20333, precision='fp32',
+                gradient_checkpointing=True, disable_cudnn=False, save_every=50,
+                session_seconds=1620, run_gpu_hours=10, resume=None, resume_sha256=None,
+                require_sources=8, probe_sources=8))
+        before = copy.deepcopy(value)
+        changed = derive_spec(value, 'c4-dft0-smoke')
+        self.assertEqual(value, before)
+        self.assertTrue(changed['recipe']['no_x'])
+        changed['recipe']['no_x'] = False; changed['output_name'] = value['output_name']
+        self.assertEqual(changed, value)
+        for key, replacement in (('resume','iad.pt'), ('unknown_new_budget',5)):
+            altered = copy.deepcopy(value); altered['recipe'][key] = replacement
+            with self.assertRaises(ValueError):
+                derive_spec(altered, 'c4-dft0-smoke')
+
+    def test_c2_worker_rejects_implicit_booleans_and_nontraining_data(self):
+        from src.lanes.c4.baselines.v33_dft0_delivery import argv_from_spec
+        from src.lanes.c4.baselines.dft0_command import parse_options
+        values = parse_options(contract()['iad_argv'])
+        recipe = {k[2:].replace('-','_'):v for k,v in values.items() if k in {
+            '--latent-source','--steps','--frames','--halo-frames','--width','--accumulation',
+            '--lr','--seed','--precision','--save-every','--session-seconds','--run-gpu-hours',
+            '--require-sources','--probe-sources'}}
+        recipe.update(no_x=False, gradient_checkpointing=False, disable_cudnn=False,
+                      resume=None, resume_sha256=None)
+        value = dict(mode='train', output_name='iad-train', code_commit='c'*40,
+            c3_data=dict(split='POOL_TRAIN', result_sha256='a'*64, split_lock_sha256='b'*64), recipe=recipe)
+        argv_from_spec(value)
+        recipe['gradient_checkpointing'] = 'False'
+        with self.assertRaises(ValueError):argv_from_spec(value)
+        recipe['gradient_checkpointing'] = False
+        value['c3_data']['split'] = 'DEV_FIT'
+        with self.assertRaises(ValueError):argv_from_spec(value)
+
     def test_pool_train_and_original_no_x_pair(self):
         self.assertTrue(science_allowed(job()))
         for split in ('DEV_FIT', 'DEV_GATE', 'CONFIRM', 'OFFICIAL', 'EXT', 'test60'):
