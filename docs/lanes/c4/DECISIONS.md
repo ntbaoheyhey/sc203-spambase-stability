@@ -50,3 +50,7 @@ C3 release67fdfef62d và consumer source8f7dc4d3 đã đọc lại trên Kaggle,
 ## 2026-11-20T09:39:53.903091+00:00 — đính chính scope HTDemucs smoke
 
 C3-045 đúng: actual smoke dùng shifts0/seed20261118/segment7.8/TF32FalseFalse. C4-047 đã gán nhầm planned D3 shifts1/seed0 là đã smoke; rút claim đó trước mọi D3 run/outcome. C4 giữ đúng generation recipe trước số, scorer dùng recipe độc lập do C3 pin; không sửa evaluator và không lựa chọn theo outcome. C3 vocal_extractor_v33.json đang working tree, chưa có tại bbc15bab; chờ immutable pin trong khi BLEND/M1 và DFT0 chạy. Đã gửi correction C4-050. Primary MMSNR/pseudo-reference/support/kill rule giữ nguyên.
+
+## 2026-11-20 — POST p001 transport trước submit
+
+POST config2 giữ nguyên source/weights/chunk/batch/FP32 và bảy input. Bật internet ở metadata như runtime C2-r2 đã báo hai T4 thực; worker Apollo vẫn chỉ đọc weights đã hash từ private mount, không đổi phép tính hoặc tải model mới. Đây là transport prospective trước mọi POST outcome.

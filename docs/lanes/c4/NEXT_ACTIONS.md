@@ -1,10 +1,10 @@
 # C4 v33 — hành động tiếp
 
-1. Đóng gói DFT0-r2 từ delivery mirror đồng SHA; r1 PARKED chưa submit đã readback authenticated absence. Original wheel grant403 đã giữ evidence, không lặp IAM write.
-2. Giữ recipe C2 c2e18eb14b/6c632823c0: 200 bước/8 nguồn/lr1e-4/seed20333/FP32/accum4/frames96/halo16; chỉ no-X/output khác. Server7200s/trainer7020s, reserve4GPU-h trong E2a10. Recheck STOP/live sessions gồm QUEUED/quota/mount ngay trước submit; accelerator receipt kiểm hai T4 thật.
-3. Hoàn thiện resume C4 từ checkpoint DFT0 có hash trước dài hạn; không dùng checkpoint IAD. Full E2/E3 steps chưa khóa.
-4. Intake C3 latent-fit4 COMPLETE28/28 đã private release/readback bốn recipients; kiểm immutable result/records và canonical IDs. Render11 BLEND+M1 trên bốn nguồn đầu đủ bảy biến thể, giữ reference bundle để gửi C3 chấm.
-5. C3 APIv1.1 aa1b21ce31 đã ACK common support. Request phải có C/X/S full, file/PCM hash, reference_record và candidate prefix1320960; numerical prefix check C3 còn mở.
-6. POST config2 và đúng hai D3 xử lý full clip trước crop. D3 cần scorer/vocal-extractor pin; bootstrap10000/seed20261120. Chưa score/verdict.
-7. Diagnostic matched-PQ tối đa1 actual point/vòng,2 tổng; cần ACK run pin. Main uncertainty giữ whole-functional bootstrap.
-8. Mỗi kết quả cập nhật RUNS/STATE/STATUS rồi push. Gửi C1 MERGE_READY immutable với diff prefix. Automation giữ PAUSED; một dispatcher collect-only dưới caffeinate. C4 tự nghiên cứu, không chờ Antigravity.
+1. Push BLEND/M1 VERIFIED336 outputs/28pairs/4sources và fast/full requests; gửi C3 immutable commit/SHA. C1-053 canonical lock đã có; C3 tự grant/readback leased scorer bằng guard C3. Chưa có quality scores.
+2. POST p001 source1184762/all7/config2 PREPARED. Sau commit, kiểm STOP/exact-ref/live inventory gồm QUEUED/quota/private mounts trước submit; tối đa hai GPU sessions/account.
+3. Theo dõi DFT0-r2, không submit lặp. Phân biệt COMPLETE session với actual CUDA2T4/200steps/checkpoint/result. Reserve4GPU-h giữ cả failure/unknown. r1 PREPARED/lifecycle PARKED_BEFORE_SUBMISSION, chưa submit.
+4. C2-052 đề xuất full E2 fresh400steps/64sources/server3600s/trainer3420s; xem throughput DFT0 trước ACK. Smoke code c2e18eb14b không đổi; NCT prospective E3.
+5. Hoàn thiện resume checkpoint chính DFT0 có hash/optimizer/RNG/recipe/fixed-probes trước longer run; không dùng checkpoint IAD.
+6. D3 p001 source1492585/all7 cần gắn C3-047 metric pin a5979fffed rồi package. Generator shifts1/seed0; metric shifts0/seed20261118/segment7.8/TF32FalseFalse. Full inference trước crop; đúng hai variants, chưa verdict.
+7. Gửi C1 MERGE_READY immutable kèm diff mới origin/research-v5-panel...HEAD. Giữ mọi failure; không merge lane hoặc mở PR.
+8. Nhận các shard tiếp khi C3 có S/Cv/hash; C/X metadata không chứng minh S/Cv ngoài28pairs. FREEZE trước DEV_GATE. Automation giữ trạng thái hiện hành; một dispatcher collect-only, không chờ Antigravity.
