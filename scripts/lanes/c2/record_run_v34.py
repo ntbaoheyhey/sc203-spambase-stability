@@ -36,6 +36,9 @@ def record_run(root, folder, manifest):
     details = {k:result[k] for k in ('n_sources','n_pairs','n_rows','step','sources','x_source',
                                       'n_train','n_dev_fit','unit_tests','separator_calls','separator_seconds','control_smoke')
                if k in result}
+    if status == 'COMPLETE_W0_REFERENCE':
+        for name, values in result['panels']['DEV_FIT32']['comparisons'].items():
+            details[name] = {k: values[k] for k in ('mean_clip_rms', 'max_abs', 'pairs_above_one_lsb')}
     count = result.get('n_sources', result.get('sources', manifest.get('planned_sources','')))
     if 'n_train' in result and 'n_dev_fit' in result:
         count = result['n_train'] + result['n_dev_fit']
