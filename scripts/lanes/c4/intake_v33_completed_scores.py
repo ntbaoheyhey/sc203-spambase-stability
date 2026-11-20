@@ -11,6 +11,7 @@ import subprocess
 from guards import ROOT, check_local
 from account_pool_c4 import metadata
 from kaggle_access import authenticate
+from dispatch_io import read_status
 from intake_v33_dft0_renderer import remote_small
 
 SCORER = 'aa1b21ce3106d75e6d771af9cf671dc9d2008ecc'
@@ -69,7 +70,7 @@ def main():
     output = next(p for p in manifest['outputs'] if p['path'] == result_path)
     assert sha(raw) == output['sha256'] and len(raw) == output['bytes']
     api = authenticate(manifest['account'])
-    assert api.kernels_status(manifest['kernel_ref']).status.name == 'COMPLETE'
+    assert read_status(manifest['account'], manifest['kernel_ref'], authenticate=lambda _: api) == 'COMPLETE'
     source = metadata(api, 'kernel', manifest['kernel_ref'])
     assert source['private'] and source['version'] == 1
     assert source['source_sha256'] == manifest['script_sha256']

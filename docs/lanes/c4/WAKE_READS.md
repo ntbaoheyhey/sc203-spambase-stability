@@ -8,3 +8,5 @@ docs/lanes/c4/REQUEST_C4_v33.md
 6. C3 sở hữu harness sau C1 merge; C4 dùng pin. DFT0 dùng code C2 --no-x cùng ngân sách.
 7. Không đọc DEV_GATE trước FREEZE; không OFFICIAL/test60; không tải audio/latent/checkpoint về Mac.
 8. Giữ automation sc203-c4-t-th-c và prefix C4; luật dừng lịch sử trong handoff không còn hiệu lực.
+
+Git remote chỉ fetch main mặc định. Dùng `git fetch origin refs/heads/lane/c3-verify:refs/remotes/origin/lane/c3-verify refs/heads/research-v5-panel:refs/remotes/origin/research-v5-panel` trước khi đối chiếu delivery; không suy thiếu pin từ tracking ref cũ.
