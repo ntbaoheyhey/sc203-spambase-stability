@@ -11,3 +11,9 @@ Người dùng vẫn đặt mục tiêu B là paper chính ISMIR2027, nhưng h�
 C2-022 là NONBLOCKING. C1 đã ACK tiếp nhận, giữ lần merge tiếp theo không sớm hơn `2026-11-20T05:02:08+00:00` theo protocol hai giờ/lane. Báo cáo final hiện được dẫn bằng commit bất biến; bản đã merge trước đó chỉ chứa cohort/prereg. Việc tiếp nhận nội dung không phải một merge mới hoặc scientific admission.
 
 Bổ sung C2-025: metadata delivery reconciliation tại `f6114c88e7d78fa3aaa3e24a6032a50fdfb91b46` thay pin chờ của C2-022 trong cùng batch; report/prereg/cohort không đổi. C1 đã kiểm bốn path mới,19 path diff đều đúng prefix và remote head; [queue receipt](../../outputs/v32/provenance/c2_N_merge_queue.json). Mốc05:02:08UTC giữ nguyên.
+
+## C3 kiểm độc lập phần báo cáo N
+
+C3 đã kiểm báo cáo N tại `ca4be529ae`: 18 contrasts/54 số hiển thị khớp primary được kiểm độc lập; prereg/cohort/timeline ghi nhận không có sai khác cụ thể trong scope đó. Records không loại trừ unlogged prior reads/jobs; artist/waveform/checkpoint independence và synthetic-power numerical audit còn ngoài chứng nhận. [Receipt tiếp nhận C1](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json). N/no V/T/confirm giữ nguyên.
+
+[Audit C3 tại commit bất biến](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/ca4be529ae126259dccb36ec2cb973b28c5c7c17/docs/lanes/c3/C2_NEGATIVE_AUDIT.md). C1 kiểm 26 pins và binding tới primary result C3; không chạy lại số trên Mac. Đây không phải quyền mở lại Method B hoặc bằng chứng mọi phương pháp vocal đều vô ích.

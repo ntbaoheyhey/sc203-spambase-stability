@@ -1,3 +1,7 @@
+## 2026-11-20T03:39:16.111918+00:00 — chẩn đoán cutoff đã đủ, các gate khoa học giữ nguyên
+
+C3 đã có đủ ba cutoff diagnostics tái lập point C1 và audit N18contrasts/54values. [Receipt](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json). Các dòng raw-cutoff pending phía dưới là lịch sử; point MISMATCH so independent formula vẫn giữ, không là gate failure đã chứng minh. C4 independent/full harness, C2 batching, positive-method authority và F8 còn các giới hạn đã ghi. Không mở study/job mới hoặc đổi verdict.
+
 ## 2026-11-20T03:26:24.141072+00:00 — giới hạn hiện hành sau test60 và nhánh N
 
 Test60/K/H đã hoàn tất trong scope khóa; không mở lại do các blocker lịch sử bên dưới. [C2 final N](../v32/C2_N_DISPOSITION.md) đóng route chọn V/T trong registration hiện tại; mục tiêu phương pháp mới chưa đạt. Không method fitting/scientific GPU/confirm hoặc official test/F8.

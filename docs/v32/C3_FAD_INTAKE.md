@@ -1,6 +1,6 @@
 # C1 tiếp nhận ba sai khác điểm FAD đã xác nhận
 
-Cập nhật 2026-11-20T03:26:24.141072+00:00, lane pin `0f4f5e376a1b105246555c4dab3058d8c6cdcbad`. C3-007/008/009 đều MINOR point MISMATCH dưới tolerance tương đối `1e-9*max(abs(a),abs(b))`, không thêm absolute tolerance. C1 đã kiểm result/manifest/source hashes và flags của ba phép tính thứ ba; hai job mới còn được đọc lại remote private version1/source bytes. [Receipt mới](../../outputs/v32/provenance/c3_fad_findings_intake.json). Arithmetic chạy trên Kaggle; C1 không tính lại trên Mac.
+Cập nhật 2026-11-20T03:39:16.111918+00:00, lane pin `ca4be529ae126259dccb36ec2cb973b28c5c7c17`. C3-007/008/009 giữ MINOR point MISMATCH dưới tolerance tương đối đã khóa; phép tính thứ ba vẫn khớp C3 SVD. C3-011 bổ sung đủ ba cutoff diagnostics; C1 đã kiểm input/source/result hashes, hai raw job được remote private-version/source readback. [Receipt cập nhật](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json); [receipt third calculations trước đó](../../outputs/v32/provenance/c3_fad_findings_intake.json). Arithmetic trên Kaggle, không tính lại trên Mac.
 
 | Study / mode | Point C1 gốc | Point C3 độc lập | Phép tính thứ ba |
 |---|---:|---:|---:|
@@ -10,7 +10,15 @@ Cập nhật 2026-11-20T03:26:24.141072+00:00, lane pin `0f4f5e376a1b105246555c4
 
 Ba phép tính covariance thứ ba đều khớp SVD độc lập C3, khác point C1 ngoài tolerance đã khóa. K1 aligned vẫn MATCH_INDEPENDENT theo [intake trước](../../outputs/v32/provenance/c3_fad_intake.json). Cả bốn CI MATCH_WITHIN_MC và NI upper PASS; H1 chỉ bao gồm P5−S_off. Bốn CI dùng 10.000 draws và phạm vi tolerance MC đã khóa, không xác nhận coverage hoặc toàn bộ five-gate WIN.
 
-H1 aligned có diagnostic áp cutoff gốc: point −0.00058329804693385556 khớp C1, sai khác tuyệt đối được job ghi là 1.4988010832439613e−15. Diagnostic này tái lập implementation đã quan sát, không phải evidence thống kê độc lập. K1 raw/H1 raw chưa có diagnostic đủ để xác định nguyên nhân. Không quy toàn bộ ba sai khác cho cutoff khi mới một mode đã kiểm.
+Cả ba diagnostic áp cutoff gốc đều tái lập point C1:
+
+| Study / mode | Point diagnostic | Sai khác tuyệt đối với C1 do job ghi |
+|---|---:|---:|
+| H1 / raw | -0.0013531516852903769 | 4.6074255521943996e-15 |
+| H1 / aligned | -0.00058329804693385556 | 1.4988010832439613e-15 |
+| K1 / raw | -0.0052178925436062729 | 0 |
+
+Đây là tái lập implementation đã quan sát, không phải evidence thống kê độc lập. Ba point MISMATCH so với SVD/third vẫn được giữ; không đổi chúng thành PASS bằng việc thay tolerance hoặc cutoff. Hai raw diagnostics còn pending trong snapshot trước nay đã có output/proof tại ca4be529ae.
 
 Pinned `pinned_fad.py` có SHA256 `1254703c13b182adb00cce42bba755181cb0d40c93f146b050abbd9f2524e1be`; dùng sample covariance ddof1, float64 và cắt eigenvalues dưới `10*eps64*d*max(lambda_max,1)` trong cả hai matrix square roots. [Deviation và cách báo cáo](DEVIATIONS.md) phân biệt formula với lựa chọn số học. Số C1 trong report/machine artifact vẫn giữ nguyên, có nhãn pinned estimator; bảng trên báo số độc lập riêng. Không đổi estimator, tolerance, prereg, bootstrap, cohort, verdict hoặc rerender PDF đã reviewed.
 
