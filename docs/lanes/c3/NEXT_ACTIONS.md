@@ -1,11 +1,11 @@
 # C3-v33 next actions
 
-1. Session18684 resolved: DEV_FIT196 consumer RUNNING. Session56299: commit5540148c34 pushed/fetched and C3-075 sent to C1/C2/C4; POSTp002 accepted privatev1, p003/p004 chain ongoing. Reconcile before repeating any save.
-2. C1-064: ship gzip archive of existing mount-audit result (2677bytes, f0fc5af9b5f810b46359e875000bb94975bf435369b2e8d06ebd140cbdac02cb) to next immutable delivery. Refresh C3-only scope against fetched C1; C1 alone merges.
-3. DEV_FIT196 consumer verified on Kaggle; commit/push and deliver numerical receipt and staged C/X reference bundle to C4. Preserve first record S_author_reference.wav. Metadata releases alone are not numerical proof.
-4. C2-082 repaired full draft1303eeb8 independently reviewed; union CPU audit verified265assets. C3-072 requests committed reservation. Prepare final package and semantic diff only under stated cap4GPUh, then require C2 approval before save. Canonical raw request stays unauthorized; gpu_budget carries authority.
-5. Collect/verify POSTp002–004, BLEND source full shards and EXT-clean-r2. Prepare paired POST source summaries after all four shards. Join full/vocal explicitly; clean-reference embeddings, FAD, matched-PQ and joint-GO remain Kaggle work.
-6. Paired E2 source summary already verified1600tables/3020source rows/4sources/28pairs. Preserve per-arm provenance, equal-source bootstrap and explicit C/X transport aliases. No PQ/Pareto/w-selection claim.
-7. TRAIN-r3 retains148 original records/files and uses staged52 input transport; remains PREPARED until fresh quota/inventory admission. E3 membership remains frozen147. Advance canonical latent shards and consumer releases with real quota.
-8. Direct research: OpenAIR per-location licensing, private dataset transport, MUSHRA browser/audio QA. Antigravity unavailable; no dependency wait.
-9. Leasev4 applies: vyonle belongs to C4, C3 accounts unchanged. Re-read wake/state/inbox before GPU/report and after15min. Sole collector82817/caffeinate82818; same15min heartbeat. Preserve historical dirty evidence, exclude operation locks, push results promptly.
+1. Session65069 resolved: diagnostic-summary package and generalized renderer pushed/fetched ee3b4f5d08. Session13312 resolved: webMUSHRA source review receipt exists. Session91939 still owns POST-summary admission; E2 full-vocal and clean-CLAP already accepted private v1. Never repeat saves.
+2. Publish E2 admission, authorization and mirrored reservation; send C3-079 to C2/C1 with immutable receipt. C2-086 authorizes only the accepted exact E2 artifact, cap4GPUh already charged to C2; no retry/refund. Collect eventual partial main/vocal/hardware/logs.
+3. Implement metadata verifiers for clean-CLAP and raw diagnostic summaries. Verify/render POST summary when terminal. Submit diagnostic summary after prior sequential admission resolves and fresh owned inventory; existing scorer bytes unchanged.
+4. Collect BLEND full s1 and EXT-clean-r2. Clean-reference embeddings, whole-functional FAD, matched-PQ and joint-GO remain incomplete. Keep n4 exploratory and n1 full shard descriptive.
+5. TRAIN-r3 retains148 original records/files and staged52 transport; PREPARED until fresh quota/full inventory allows its committed deadline. E3 stays frozen147. Advance canonical latent coverage without protected/gate use.
+6. C4 BLEND/M1 shards2–8 use DEV_FIT196/28source cohort, distinct from old E2 cohort. C1-069 canonical locks ready; wait for immutable verified requests before scoring, while doing other work.
+7. Continue MUSHRA draft from pinned upstream/source review; draft only, no listening or study. OpenAIR per-location licenses and private dataset transport remain open; Antigravity unavailable.
+8. C3-077 supersedes old merge requests: exact1246paths, target321b22762c, baseed6e09270e; C1 ACKed queue replacement but has not ACKed C3 merge. Later work needs separate exact scope.
+9. Leasev4 applies; vyonle is C4. Check current STOP/disk/inbox before GPU/report, preserve historical dirty evidence, exclude operation locks, keep one collector and the current-chat15min heartbeat, push promptly.

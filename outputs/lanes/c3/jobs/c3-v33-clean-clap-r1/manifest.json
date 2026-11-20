@@ -2,12 +2,12 @@
   "job": "c3-v33-clean-clap-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-v33-clean-clap-r1",
-  "status": "PREPARED",
+  "status": "RUNNING",
   "campaign": "v33",
   "task": "D.3",
   "created_utc": "2026-11-20T13:47:00.160386+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "2720c3ad9051a3e1d6ab19b2e11a329863e8c5cde6435e5cac829de51fdb8f58",
   "clean_room_commit": "3a5a62891b1b5b962001977e9decd0d6a405a9aa",
   "bootstrap": false,
@@ -122,5 +122,63 @@
     "c3-v33-clean-clap/items/1290444_deg1/record.json",
     "c3-v33-clean-clap/items/1492585_deg1/record.json",
     "c3-v33-clean-clap/items/1683638_deg1/record.json"
-  ]
+  ],
+  "submission_commit": "fd5ea51b5b829bc2afe20a2533a4473eecd7b2b0",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T13:51:07.375616+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T13:51:09.986665+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-clean-clap-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 92,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T13:53:52.931326+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 122,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-e2-full-vocal-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 4,
+  "start_utc": "2026-11-20T13:53:52.938776+00:00",
+  "version": 1,
+  "kernel_id": 146209871,
+  "last_checked_utc": "2026-11-20T13:54:06.902153+00:00"
 }
