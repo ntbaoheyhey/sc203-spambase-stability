@@ -22,21 +22,42 @@ def package(args):
     data=shared['c3_data'];release_path=ROOT/data['result_path'];release=json.loads(release_path.read_text())
     smoke_path=ROOT/'outputs/lanes/c2/shared_smoke_recipe_v33.json';smoke=json.loads(smoke_path.read_text())
     validate_shared(shared,release,smoke['recipe']);assert sha(release_path)==data['result_sha256']
+    binding=ROOT/'scripts/lanes/c2/bind_latent_release.py'
+    extra_paths=[binding]
+    if data.get('mounted_result_sha256'):
+        from bind_latent_release import validate_projection
+        mounted_path=ROOT/data['mounted_result_path'];extra_paths.append(mounted_path)
+        assert sha(mounted_path)==data['mounted_result_sha256']
+        validate_projection(release,json.loads(mounted_path.read_text()))
     proof_path=ROOT/'outputs/lanes/c2/iad_nct_verified_v33.json';proof=json.loads(proof_path.read_text())
     assert proof['status']=='VERIFIED_IAD_NCT_CONSUMER' and proof['tests_passed']==12
     source=ROOT/'src/lanes/c2/iad';paths=sorted(source.rglob('*.py'))
     license=source/'vendor/LICENSE';paths.append(license)
     files={'iad/'+path.relative_to(source).as_posix():path.read_text() for path in paths}
+    files['bind_latent_release.py']=binding.read_text()
+    if data.get('mounted_result_sha256'):files['C3_TRAIN_manifest.json']=release_path.read_text()
     for name in ('test_iad.py','test_iad_render.py','test_iad_nct.py'):
         path=ROOT/'tests/lanes/c2'/name;paths.append(path);files[name]=path.read_text()
     for path in paths:
         relative=str(path.relative_to(ROOT))
         assert sha(path)==proof['source_hashes'][relative]
         assert subprocess.check_output(['git','show',shared['code_commit']+':'+relative],cwd=ROOT)==path.read_bytes()
+    consumer_folder=(ROOT/args.consumer_job).resolve()
+    assert consumer_folder.parent==ROOT/'outputs/lanes/c2/jobs'
+    consumer_path=consumer_folder/'manifest.json';consumer=json.loads(consumer_path.read_text())
+    consumer_result_path=consumer_folder/'collected'/consumer['result_path']
+    consumer_result=json.loads(consumer_result_path.read_text())
+    from sonic_training_contract import validate_consumer
+    validate_consumer(consumer,consumer_result,shared)
+    for entry in consumer['outputs']:
+        assert sha(ROOT/entry['path'])==entry['sha256']
+    for path in paths:
+        assert consumer['source_hashes'][str(path.relative_to(ROOT))]==sha(path)
+    extra_paths += [consumer_path,consumer_result_path]
     validation=ROOT/'scripts/lanes/c2/iad_worker.py';files['validation_worker.py']=validation.read_text()
     worker=ROOT/'scripts/lanes/c2/iad_sonic_worker.py';runtime=ROOT/'outputs/lanes/c2/v33_runtime.json'
     bootstrap=ROOT/'scripts/lanes/c2/k0_wheel_runtime.py';gpu=ROOT/'scripts/lanes/c2/gpu_preflight.py'
-    paths += [validation,worker,runtime,bootstrap,gpu,shared_path,release_path,proof_path,smoke_path,Path(__file__),
+    paths += extra_paths+[validation,worker,runtime,bootstrap,gpu,shared_path,release_path,proof_path,smoke_path,Path(__file__),
         ROOT/'scripts/lanes/c2/sonic_training_contract.py',ROOT/'scripts/lanes/c2/authority_c2.py',
         ROOT/'outputs/lanes/c2/v33_budget.json',ROOT/'docs/lanes/c2/REQUEST_C2_v33.md']
     resume=None;resume_paths={}
@@ -62,6 +83,8 @@ def package(args):
         budget_bucket='E3_round1',budget_policy_path='outputs/lanes/c2/v33_budget.json',c3_data=data,recipe=shared['recipe'],
         shared_recipe_path=str(shared_path.relative_to(ROOT)),nct_proof_path=str(proof_path.relative_to(ROOT)),
         smoke_recipe_path=str(smoke_path.relative_to(ROOT)),resume_from=resume,**resume_paths,
+        consumer_manifest_path=str(consumer_path.relative_to(ROOT)),
+        consumer_result_path=str(consumer_result_path.relative_to(ROOT)),
         runtime_transport='k0-individual-wheels',runtime_bootstrap_path=str(bootstrap.relative_to(ROOT)),
         collect_roots=['iad-train'],result_path='iad-train/result.json',script_sha256=sha(folder/'run.py'),
         source_hashes=pins,inputs=[dict(ref=name,sha256=value) for name,value in pins.items()])
@@ -76,4 +99,5 @@ def package(args):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('job_id');p.add_argument('--account',default='hngnguynqucc')
-    p.add_argument('--shared-recipe',required=True);p.add_argument('--resume-job');package(p.parse_args())
+    p.add_argument('--shared-recipe',required=True);p.add_argument('--consumer-job',required=True)
+    p.add_argument('--resume-job');package(p.parse_args())

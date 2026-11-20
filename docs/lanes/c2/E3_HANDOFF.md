@@ -1,0 +1,13 @@
+# E3 round1: recipe và dữ liệu đối xứng
+
+C2/C4 dùng fresh initialization, 2.000 bước trên 147 nguồn của prefix C3, giữ toàn bộ code NCT đã kiểm tại dae668e5c6314fb41081e9305cefb302917c974b. C4-064 đã ACK thiết kế/feasibility; cần ACK hash recipe chính xác trước hai nhánh GPU. Chưa có outcome E3.
+
+Recipe: outputs/lanes/c2/shared_e3_recipe_v33.json, SHA a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc. AdamW LR1e-4, wd0, crop96/halo16, accumulation4, seed20333, FP32/TF32 True/True, save50, fixed TRAIN probes8. C4 chỉ đổi no_x và output. DFT0 đọc z_hat, không waveform X/z_x trong huấn luyện; consumer độc lập được phép kiểm reference bytes.
+
+C3 release commit76f472851afe396660902e5dc0397a653b55b1af. Manifest chọn prefix147 COMPLETE: outputs/lanes/c2/c3_train_prefix147_v33.json SHA0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee. Mount vanthinhh/sc203-c3-v33-latent-train-p000-r1 v1 vẫn có result8ac81e656e6c1214caadeb7982015c75c5760e95e6abb64b8022b78f8fbeb42d và status PARTIAL_CHECKPOINT147/200. bind_latent_release.py nhúng đúng manifest C3, đối chiếu ordered items với prefix mount và trả data_root gốc. Không copy mảng hoặc đổi record hashes; giữ toàn bộ parent provenance.
+
+First session server14400s/trainer14220s giữ8 GPU-giờ trong cap20 mỗi arm, kể cả failure. Dự phóng2000steps khoảng3,3 giờ từ oracle smoke; throughput Sonic chưa đo. Resume chỉ checkpoint của cùng experiment, code, recipe, membership và target step. Không warm-start E2/smoke hoặc tự tăng cap/steps. Hai session14400s chiếm16 GPU-giờ; không tự dùng phần4 còn lại thành session mới.
+
+CPU package: package_iad_consumer.py c2-iad-consumer-e3-r1 --account hngnguynqucc --shared-recipe outputs/lanes/c2/shared_e3_recipe_v33.json. C2 phải commit/push toàn input trước package, rồi commit/push package và fresh admission trước submit. Consumer147 chạy nguyên tests/consume_release đã kiểm, đọc từng tensor/C/X và native crop; không model/quality call thật. E3 package_iad_sonic.py yêu cầu --consumer-job của release này trước GPU, ngoài proof12/12 hiện có. C4 có thể dùng kết quả consumer khi đối chiếu exact release/source hashes; tự fresh admission lease/capacity/quota trước train.
+
+C2 E2b400/64 vẫn là experiment oracle độc lập, science pin c2e18eb14b không đổi. E3 render về sau dùng cùng manifest TRAIN được nhúng cho source-disjointness và checkpoint hash; DEV_FIT4 latent release riêng. Metadata support không thay numerical consumer, GPU resume hoặc C3 quality scoring.

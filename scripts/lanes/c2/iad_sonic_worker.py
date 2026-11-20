@@ -43,12 +43,13 @@ def main_sonic(spec,files):
         (out/'mechanics.json').write_text(json.dumps(proof,indent=2)+'\n')
         assert proof['all_pass']
         stage='NCT_INPUT_BINDING';data=spec['c3_data']
-        manifest=sonic_input('c3-v33-latents/result.json',data['result_sha256'])
+        from bind_latent_release import bind_manifest
+        manifest,data_root=bind_manifest(data,files,Path('/')/'kaggle'/'input',working/'iad-inputs')
         from argparse import Namespace
         from iad.train import train
         args=dict(spec['recipe'],manifest=str(manifest),manifest_sha256=data['result_sha256'],
             split_lock_sha256=data['split_lock_sha256'],latent_contract_sha256=data['contract_sha256'],
-            data_root=str(manifest.parent),vae_dir=str(vae_directory),output=str(out),code_commit=spec['code_commit'])
+            data_root=str(data_root),vae_dir=str(vae_directory),output=str(out),code_commit=spec['code_commit'])
         assert args['latent_source']=='sonic'
         resume=spec.get('resume')
         if resume:

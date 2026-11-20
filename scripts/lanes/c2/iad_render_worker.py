@@ -43,14 +43,20 @@ def main_render(spec,files):
         stage='INPUT_BINDING'
         train=spec['training'];dev=spec['dev'];latent=spec.get('latent')
         manifest=find_input('c3-v33-waveforms/result.json',dev['result_sha256'])
-        training_manifest=find_input(train['manifest_relative'],train['manifest_sha256'])
+        if train['latent_source']=='sonic' and train['c3_data'].get('mounted_result_sha256'):
+            from bind_latent_release import bind_manifest
+            training_manifest,training_data_root=bind_manifest(
+                train['c3_data'],files,Path('/')/'kaggle'/'input',working/'iad-inputs')
+        else:
+            training_manifest=find_input(train['manifest_relative'],train['manifest_sha256'])
+            training_data_root=training_manifest.parent
         checkpoint=find_input('iad-train/latest.pt',train['checkpoint_sha256'])
         vae_configs=list((Path('/')/'kaggle'/'input').glob('**/runtime/vae/vae/config.json'))
         assert len(vae_configs)==1
         args=dict(manifest=str(manifest),manifest_sha256=dev['result_sha256'],
             split_lock_sha256=dev['split_lock_sha256'],data_root=str(manifest.parent),
             training_manifest=str(training_manifest),training_manifest_sha256=train['manifest_sha256'],
-            training_data_root=str(training_manifest.parent),vae_dir=str(vae_configs[0].parent),
+            training_data_root=str(training_data_root),vae_dir=str(vae_configs[0].parent),
             checkpoint=str(checkpoint),checkpoint_sha256=train['checkpoint_sha256'],
             output=str(working/'iad-render'),code_commit=spec['code_commit'],
             membership=str(code/'DEV_FIT_rows.jsonl'),membership_sha256=spec['membership_sha256'],

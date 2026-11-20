@@ -67,3 +67,7 @@ Kaggle CPU readback COMPLETE: smoke checkpoint byte-pinned nạp được bằng
 ## 2026-11-20T11:35:01.526973+00:00 — tiếp tục sau handoff
 
 Prompt mới có SHA1cce31fc... trùng bản v33 đã lưu. Commit4385e8f002 hoàn tất và push/readback sau lỗi remote được khắc phục bằng HTTP/1.1, không force. Cập nhật trạng thái cũ để không submit lại E2b. Heartbeat vẫn ACTIVE15min đúng current chat, chưa quan sát delivery. C3 usable prefix147 có quyền dùng nhưng shard gốc PARTIAL_CHECKPOINT; yêu cầu manifest chọn prefix do C3 sở hữu để giữ loader khoa học nguyên bytes. Chuẩn bị DEV_FIT4/28 pairs và metadata verifier bảo vệ đủ sweep/hash/support trước request C3. CLAIMS_MAP: công việc phục vụ C1a/C1b/A0/R0; không thêm arm hoặc mở protected gate.
+
+## 2026-11-20T11:41:55.503756+00:00 — E3 prefix và recipe đối xứng
+
+C3-053 đã tạo manifest COMPLETE riêng147 mục, SHA0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee; parent147/200 giữ PARTIAL_CHECKPOINT. C2 chỉ nhúng nguyên bytes và giữ data_root tại mount gốc, không sửa loader/train/model đã numerical verify. C4-064 ACK prospective2000steps/147sources/server14400/trainer14220; exact shared recipe a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc cần ACK sau push. Trước GPU sẽ kiểm147 tensor/PCM/native crops trên Kaggle CPU. Metadata controls41/41 pass sau sửa vị trí hai dòng trong test; không chạy tensor/audio trên Mac. Phần transport mới được kiểm riêng với metadata, không tuyên bố đó là consumer thật.

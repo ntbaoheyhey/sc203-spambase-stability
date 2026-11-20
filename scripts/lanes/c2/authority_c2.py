@@ -57,11 +57,24 @@ def admission(root, folder, manifest):
         assert hashlib.sha256((root/data['result_path']).read_bytes()).hexdigest()==data['result_sha256']
         assert c3['status']=='COMPLETE' and c3['engine']=='SM5_PR5_FP32'
         assert not c3['failures'] and not c3['remaining_ids']
-        assert c3['n_complete']==c3['n_requested']==len(c3['items'])==8
-        assert len({item['source_id'] for item in c3['items']})==8
+        assert c3['n_complete']==c3['n_requested']==len(c3['items'])==manifest.get('expected_rows',8)
+        assert len({item['source_id'] for item in c3['items']})==manifest.get('expected_sources',8)
         assert c3['split_lock_sha256']==data['split_lock_sha256']
         assert c3['contract_sha256']==data['contract_sha256']
         assert all(item['split']=='POOL_TRAIN' for item in c3['items'])
+        if manifest.get('shared_recipe_path'):
+            from sonic_training_contract import validate_shared
+            shared=read_json(root/manifest['shared_recipe_path'])
+            smoke=read_json(root/'outputs/lanes/c2/shared_smoke_recipe_v33.json')
+            validate_shared(shared,c3,smoke['recipe'])
+            assert shared['c3_data']==data and shared['recipe']['require_sources']==manifest['expected_sources']
+        else:
+            assert c3['n_complete']==8 and not data.get('mounted_result_sha256')
+        if data.get('mounted_result_sha256'):
+            from bind_latent_release import validate_projection
+            mounted_path=root/data['mounted_result_path']
+            assert hashlib.sha256(mounted_path.read_bytes()).hexdigest()==data['mounted_result_sha256']
+            validate_projection(c3,read_json(mounted_path))
     elif purpose in RENDER:
         assert manifest.get('authority_path')=='docs/lanes/c2/REQUEST_C2_v33.md'
         assert c2_guard()['version']>=3 and manifest['data_scope']=='DEV_FIT'
@@ -90,14 +103,22 @@ def admission(root, folder, manifest):
         assert manifest['data_scope']=='POOL_TRAIN' and manifest['budget_bucket']=='E3_round1'
         assert manifest['design_round']==1
         validate_iad_runtime(manifest,metadata)
-        from sonic_training_contract import validate_shared,validate_resume
+        from sonic_training_contract import validate_shared,validate_resume,validate_consumer
         from frozen_training import read_spec
         shared=read_json(root/manifest['shared_recipe_path']);data=manifest['c3_data']
         release=read_json(root/data['result_path'])
         validate_shared(shared,release,read_json(root/manifest['smoke_recipe_path'])['recipe'])
+        if data.get('mounted_result_sha256'):
+            from bind_latent_release import validate_projection
+            mounted_path=root/data['mounted_result_path']
+            assert hashlib.sha256(mounted_path.read_bytes()).hexdigest()==data['mounted_result_sha256']
+            validate_projection(release,read_json(mounted_path))
         assert hashlib.sha256((root/data['result_path']).read_bytes()).hexdigest()==data['result_sha256']
         assert manifest['recipe']==shared['recipe'] and data==shared['c3_data']
         assert manifest['code_commit']==shared['code_commit'] and manifest['timeout_s']==shared['server_timeout_s']
+        consumer=read_json(root/manifest['consumer_manifest_path'])
+        consumer_result=read_json(root/manifest['consumer_result_path'])
+        validate_consumer(consumer,consumer_result,shared)
         _,spec=read_spec((folder/'run.py').read_text())
         assert spec['recipe']==shared['recipe'] and spec['c3_data']==data and spec['code_commit']==shared['code_commit']
         proof=read_json(root/manifest['nct_proof_path'])

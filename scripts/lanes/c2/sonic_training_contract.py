@@ -32,6 +32,20 @@ def validate_shared(shared,release,smoke_recipe):
         raise ValueError('E3 source/variant membership is incomplete or protected')
 
 
+def validate_consumer(job,result,shared):
+    if (job['status']!='COMPLETE' or job['purpose']!='iad-consumer' or not job['private_verified']
+            or job['c3_data']!=shared['c3_data'] or result['status']!='COMPLETE_IAD_NCT_CONSUMER'
+            or not result['all_pass'] or result['real_data_model_calls']!=0
+            or result['quality_metrics_computed']!=0):
+        raise ValueError('The exact E3 release must pass a private Kaggle CPU consumer before GPU training')
+    consumer=result['consumer']
+    if (consumer['n_sources']!=shared['recipe']['require_sources']
+            or consumer['n_rows']!=job['expected_rows']
+            or len(consumer['rows'])!=consumer['n_rows'] or not consumer['paired_no_x_coordinates']
+            or any(not row['C_X_hashes_verified'] for row in consumer['rows'])):
+        raise ValueError('Consumer did not verify every native E3 item')
+
+
 def validate_resume(previous,result,shared):
     if (previous['status']!='COMPLETE' or previous['purpose']!='iad-e3-train'
             or previous['code_commit']!=shared['code_commit']

@@ -6,7 +6,7 @@ import sys
 import unittest
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'scripts/lanes/c2'))
-from sonic_training_contract import validate_shared,validate_resume
+from sonic_training_contract import validate_shared,validate_resume,validate_consumer
 
 
 class SonicContract(unittest.TestCase):
@@ -44,6 +44,18 @@ class SonicContract(unittest.TestCase):
         with self.assertRaises(ValueError):validate_resume(previous,result,self.shared)
         previous['recipe']['steps']-=1;result['step']=self.shared['recipe']['steps']
         with self.assertRaises(ValueError):validate_resume(previous,result,self.shared)
+
+    def test_gpu_requires_complete_consumer_of_same_release(self):
+        job=dict(status='COMPLETE',purpose='iad-consumer',private_verified=True,
+            c3_data=copy.deepcopy(self.shared['c3_data']),expected_rows=8)
+        result=dict(status='COMPLETE_IAD_NCT_CONSUMER',all_pass=True,real_data_model_calls=0,
+            quality_metrics_computed=0,consumer=dict(n_sources=8,n_rows=8,
+                rows=[dict(C_X_hashes_verified=True) for _ in range(8)],paired_no_x_coordinates=True))
+        validate_consumer(job,result,self.shared)
+        job['c3_data']['result_sha256']='f'*64
+        with self.assertRaises(ValueError):validate_consumer(job,result,self.shared)
+        job['c3_data']=copy.deepcopy(self.shared['c3_data']);result['consumer']['rows'].pop()
+        with self.assertRaises(ValueError):validate_consumer(job,result,self.shared)
 
 
 if __name__=='__main__':unittest.main()
