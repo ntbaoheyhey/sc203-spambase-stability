@@ -51,3 +51,11 @@ C4 đã chạy lại verifier metadata nguyên bytes của C2 tại 841e2f5fc32e
 DFT0 có 78.122.626 tham số train, IAD có 229.856. Đây là đối chứng cùng dữ liệu, số bước và hyperparameters; chưa cô lập riêng ảnh hưởng của X ở cùng năng lực mô hình. Không suy chất lượng DEV_FIT từ TRAIN probe.
 
 Renderer full E2 hoangan269/sc203-c4-v33-dft0-render-e2-p001-r1 đã được Kaggle nhận private v1, source readback khớp commit ad57d3971362d90f66075eee05b782dec0937f67. Phiên yêu cầu 1.800 giây, strengths=[1], không đưa X vào decoder, đủ 28 cặp trên bốn nguồn; chưa có kết quả render tại thời điểm ghi. Verifier metadata riêng sẽ kiểm checkpoint, FLOAT hashes, geometry và request C3 trước bàn giao.
+
+## Renderer full E2 đã xác minh (2026-11-20T12:49:14.327038+00:00)
+
+DFT0_ORACLE đã tạo đủ 28 waveform FLOAT cho bốn nguồn DEV_FIT. Checkpoint đúng full E2 400 bước/64 nguồn, SHA a34c4c088f9a50091deeaba0accb902faabd967841eba94207e2a8777e56ad08; không đưa X vào decoder, chỉ strength 1. Cả 28 bản ghi giữ native 1.323.000 frames và scoring support [0,1.320.960), cùng thứ tự đã khóa. Hai T4 thực được cấp, worker dùng GPU0; thời gian 306.867740744 giây, chưa biết GPU-giờ quy thuộc.
+
+Result SHA 8a00ba9621b02e682077c637aeb3f835b2a041f45cd6c9cbd9428de1ba489b1e. C4 đối chiếu source/private version, result và manifest/request trực tiếp với Kaggle; kiểm presence 28 waveform nhưng không tải audio. Hash và FLOAT reload do renderer C2 nguyên bytes xác minh từ xa. Proof: outputs/lanes/c4/provenance/dft0_render_e2_verified_v33.json.
+
+Hai requests outputs/lanes/c4/requests/v33_dft0_render_e2_p001_fast.json và v33_dft0_render_e2_p001_full.json đã qua validator C3 pin aa1b21ce31. Derivative giữ origin hash, bổ sung requested_harness_commit theo C2-074; không đổi candidate hoặc scorer. Full request chỉ là metadata để C2/C3 ghép kế hoạch 168 records dưới cap E2 4 GPU-h, chưa cấp authorization mới. Chưa có điểm chất lượng hoặc CI; E2 oracle không thay baseline E3 thực tế.

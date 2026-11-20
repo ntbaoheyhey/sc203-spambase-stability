@@ -14,3 +14,5 @@ POST đã có kết quả fast do C3 tính cho bảy cặp của nguồn 1184762
 Cấu hình vẫn Apollo configuration 2 chạy trên S PCM16 đã đọc lại, xử lý đủ 1.323.000 frames trước lấy support [0,1.320.960). Không đổi cấu hình sau số. Ba nguồn còn lại đã đóng gói theo shard plan trước kết quả; admission bị chặn bởi quyền đọc kho Apollo, trước mọi save. C4-074 xin C1 tạo canonical lock; mọi lỗi và package giữ nguyên.
 
 Remedy transport: ba ref giang r1 đã authenticated-absent và park; r2 dùng hoangan269 đã có quyền đọc, giữ nguyên shard/source/configuration2. Fresh admission kiểm từng job; không tự retry save.
+
+Shard p002-r2 đã COMPLETE/private v1 và VERIFIED bảy outputs của nguồn 1290444, configuration 2 không đổi; wall 110.38771072000003 giây. Result SHA 32bb2e9017bf23698951234e9bb0aae22da24e6d8d57ee2c677e64c659db8dc7. Fast/full requests v33_post_p002 đã qua C3 metadata validator, chưa là scores. P003-r2 đã single-save/private v1; p004-r2 đang fresh admission. Cả bốn nguồn giữ đúng shard plan, không chọn theo chất lượng.

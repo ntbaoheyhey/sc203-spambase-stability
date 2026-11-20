@@ -120,9 +120,9 @@
   },
   "script_sha256": "35a1071d68be91e85dc99738ce32c3a67446e3d443d642602b841ca9217d3456",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-20T12:48:04.864012+00:00",
   "end_utc": null,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -575,5 +575,117 @@
       }
     ],
     "reason": "Recipient is access context, not immutable source identity; owner/version/private/id/source unchanged"
-  }
+  },
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "22fc413e0a637a3241bd0e6ff676d066a99430b51292ee2c04887ab7599c7c22"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "6b401c86097b94bc72a5596f267119fd2418b57dd75fad553ab024d272e2db46"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T12:46:38.617075+00:00",
+  "submission_commit": "191abfe5a802d1bc9ed53a8fc9ddbf3a7edffdd0",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T12:46:34.019143+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "hoangan269/sc203-c4-v33-dft0-render-e2-p001-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T12:48:04.863763+00:00",
+    "used_hours": 28.281371944444444,
+    "reserved_hours": 0.0,
+    "available_hours": 1.7186280555555555
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 6199,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T12:46:36.230902+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-post-p003-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 45,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+      "id": 146161495,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "id": 146163737,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "hoangan269/sc203-c4-apollo-smoke-r2",
+      "id": 146113260,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f458b8ac7ec28b5de36c2bd530db1e6ea50f552eddc09c67f65686bece5b868d"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T12:48:03.818636+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 89,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146199723,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T12:48:32.826851+00:00"
 }

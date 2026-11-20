@@ -110,6 +110,11 @@ def main():
     for profile, path in targets.items():
         value = copy.deepcopy(request)
         value['profile'] = profile
+        value['requested_harness_commit'] = C3_PIN
+        value['c4_intake'] = dict(origin_request_sha256=sha(request_path),
+            kernel_ref=manifest['kernel_ref'], version=manifest['version'], private=True,
+            source_sha256=manifest['script_sha256'], result_sha256=proof['result_sha256'],
+            transport_changes=['profile', 'requested_harness_commit', 'c4_intake'])
         namespace['validate_request'](value, membership)
         path.write_text(json.dumps(value, indent=2)+'\n')
         requests[profile] = dict(path=str(path), sha256=sha(path), submitted=False)
