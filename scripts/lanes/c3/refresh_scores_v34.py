@@ -11,7 +11,15 @@ if __name__=='__main__':
     p.add_argument('--prior-reference-clap',action='store_true',help='Mount the original E2 reference vectors for FAD')
     p.add_argument('--fad-only',action='store_true',help='Calculate only the panel FAD table and private draws')
     p.add_argument('--prior-fad',action='append',default=[],help='Reuse private panel draws for identical inputs')
+    p.add_argument('--pq-support',action='store_true',help='Include same-cohort endpoint and full-grid PQ support counts')
+    p.add_argument('--pq-support-only',action='store_true',help='Produce only E0 PQ support and available practical FOCUS covariance')
     args=p.parse_args()
+    if args.pq_support_only:
+        if args.fad or args.fad_only or args.joint_power or args.noise_controls or args.e3:
+            p.error('--pq-support-only emits the two E0 tables')
+        args.pq_support = True
+    if args.fad_only and args.pq_support:
+        p.error('Use a scalar refresh to include endpoint PQ support')
     if args.fad_only:
         if args.joint_power or args.noise_controls:
             p.error('--fad-only calculates FAD without scalar or joint-power tables')
@@ -24,6 +32,8 @@ if __name__=='__main__':
         if args.joint_power:outputs.add('joint_power.csv')
         if args.e3:outputs.update(('e3_paired.csv','e3_type_errors.csv'))
         if args.noise_controls:outputs.add('repeat_noise_32.csv')
+        if args.pq_support:outputs.add('e3_pq_support.csv')
+        if args.pq_support_only:outputs={'e3_pq_support.csv','e3_focus_covariance.csv'}
         collect(args.owner,args.name,{'fad32.csv'} if args.fad_only else outputs,'devfit32',OUT/'devfit32_v34'/args.name)
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
@@ -34,7 +44,8 @@ if __name__=='__main__':
         else:
             spec = inputs()
         spec.update(batches=args.batch,run_fad=args.fad,only_fad=args.fad_only,prior_fad=args.prior_fad,
-                    run_joint_power=args.joint_power,run_e3=args.e3)
+                    run_joint_power=args.joint_power,run_e3=args.e3,
+                    run_pq_support=args.pq_support,only_pq_support=args.pq_support_only)
         kernels = list(dict.fromkeys([*args.batch,*args.prior_fad]))
         if args.prior_reference_clap:
             if not (args.fad or args.joint_power):
@@ -42,6 +53,7 @@ if __name__=='__main__':
             spec['prior_clap'] = prior_reference_clap()
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
+        if args.pq_support:names+=('pq_support_v34',)
         spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
         submit(args.owner,args.name,program(Path('src/lanes/c3/refresh_devfit32_v34.py'),spec,'devfit32'),
                kernels=kernels,timeout=43200 if args.joint_power else (32400 if args.fad else 1800))

@@ -63,3 +63,9 @@ Ba hệ đã đủ DEV_FIT32. C2-108 giao IAD-S lúc 21:16 UTC cho C3 và C2-109
 ## C2-v34, 2026-11-20T21:56:09Z
 
 C2-110 đã giao C1/C3 kết quả PCM ở w = 0 tại bb8920e728. C3-v34-031 có đủ E3 đúng X trên 32 nguồn. C1-104 đã cập nhật P1 tại 9d9cb5b3e0. C3-v34-033 đã giao FAD tại w dương so với chính renderer ở w = 0. Các hiệu ghép và lý do ưu tiên kiểm w = 0,25 có trong DECISIONS. C3 đang chấm IAD-S, blend và endpoint vocal. DFT0 thực dụng thuộc C4. Packager prompt/vocal đã qua kiểm thử trên metadata của cả ba cấu hình đã smoke.
+
+## C2-v34, 2026-11-20T23:03:02Z
+
+C1 đã tích hợp C2-111 (6d0910968b). C3-v34-041 giao IAD-S trên đủ 32 nguồn. Ở cùng w = 1, E3 đúng X hơn IAD-S ở hai metric fidelity. Tại cùng PQ, w = 0,25 có hiệu điểm dương nhưng mất giao 1.299/10.000 lượt trên DEV_FIT32 và 2.414 trên FOCUS. Các mức 0,75 và 1 nằm ngoài miền PQ trung bình của IAD-S. Đã ghi số và nguồn trong DECISIONS. Bước kế tiếp dùng blend đủ nguồn, DFT0 và vocal để chọn cấu hình.
+
+C2 đã thu mọi job của mình và giao đủ ba hệ cho C3. BLOCKED.md ghi các tín hiệu tiếp tục đối với blend, DFT0, vocal và G1. Lịch tự thức cùng ID và dispatcher collect-only vẫn hoạt động.

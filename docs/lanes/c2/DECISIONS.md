@@ -264,3 +264,25 @@ Trên xband ở w = 1, sai số cosin tăng so với S. Dấu này phù hợp v�
 C2 đã đọc P1 tại 9d9cb5b3e0. Trên hợp FOCUS/vocal, w = 0,25 là mức dương duy nhất mà toàn bộ CI95 của hiệu KL nằm dưới biên lập kế hoạch +0,0002743315. Ở w = 0,50, khoảng [0,000217 đến 0,000413] cắt biên. Ở w = 0,75 và 1, cả khoảng nằm trên biên. C2 ưu tiên kiểm w = 0,25 khi đủ các nội điểm PQ. Trên bốn nguồn hiện có, phép ghép với blend ở mức này mất giao trong 1.865/10.000 lượt. Tại PQ trung bình của M1 trên bốn nguồn, C1 báo hiệu E3 nội suy +0,0165 Mel-SSIM và −0,787 dB Multi-Mel-SNR, chưa có CI. [P1 của C1](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/9d9cb5b3e0ef62ba0de376fb55f6e4d823bbd302/docs/v34/P1_PARETO.md)
 
 Theo C3-v34-033, trên 28 nguồn FOCUS/140 cặp, FAD của E3 trừ chính renderer khi tắt adapter là −0,00407 [CI95 −0,03970 đến +0,01790] ở w = 0,25 và +0,05421 [+0,00785 đến +0,09867] ở w = 1. Ở w = 1, hiệu là +0,06800 [+0,03632 đến +0,10691] trên toàn bộ 32 nguồn và +0,06732 [+0,00981 đến +0,12374] trên 17 bản phối vocal. C3 dùng cùng lượt bootstrap cho cả hai FAD. C2 dành lượt thiết kế còn lại đến khi IAD-S và blend đủ nguồn cho phép đọc hiệu ở cùng PQ. Hai so sánh này có thể đổi quyết định dùng checkpoint vòng 1, học cổng theo lỗi, hay đổi loss. Bằng chứng để chọn nhánh stem phụ thuộc thêm endpoint của ba separator. [Bảng K4 của C3](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-fad-k4-r1/output)
+
+## 2026-11-20T22:27Z — Độ nhạy của CLAP với bản xuất trên hai clip
+
+C3-v34-035 đã trích lại ba phiên bản âm thanh trong cùng lần nạp CLAP. Ở 1683638_deg7, clip có sai khác mẫu lớn nhất giữa w = 0 và S FLOAT, khoảng cách L2 giữa hai embedding là 0,0000382. Đổi tham chiếu sang S PCM16 cho L2 bằng 0,0005349. Ở 1656490_deg6, clip có khoảng cách embedding lớn nhất trong 224 cặp, L2 giữa w = 0 và S PCM16 bằng 0,4798333. Giữa w = 0 và S FLOAT, L2 là 0,0033961. Riêng S FLOAT đối chiếu S PCM16 cho L2 bằng 0,4821161. Hai lần đọc S PCM16 trong cùng model cho L2 bằng 0 ở cả hai clip. Việc đổi bản xuất đủ tái hiện chênh lệch trên clip cực trị. Hai clip được chọn có chủ đích. Ước lượng tác động trên panel dùng bảng FAD ghép theo nguồn và mốc w = 0 của C3-v34-033. [Số theo cửa sổ và cặp waveform](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/9dc88039acd3af38dd14643312358c0278f279ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-clap-export-probe-r1/clap_probe.csv)
+
+## 2026-11-20T23:03:02Z — Đối chứng cùng kiến trúc IAD-S trên DEV_FIT32
+
+Thay S bằng X thật cải thiện hai thước đo fidelity ở cùng cường độ adapter. Ở w = 1 trên 32 nguồn/224 cặp, E3 đúng X trừ IAD-S đạt +0,13725 Mel-SSIM [CI95 0,12024 đến 0,15271] và +0,6364 dB Multi-Mel-SNR [0,3842 đến 0,9027]. Hiệu Audiobox PQ là −0,10115 [−0,22810 đến +0,02962]. Trên hợp FOCUS/vocal, 28 nguồn/140 cặp, các hiệu là +0,13334 [0,11032 đến 0,15592], +0,8647 dB [0,5222 đến 1,2592] và −0,08094 [−0,22588 đến +0,06737]. Riêng lỗi cosin xband đơn tăng +0,01238 [0,00454 đến 0,02280] trên tám nguồn/chín cặp.
+
+C3 lấy từng PQ của E3 làm đích. Miền PQ trung bình của IAD-S là [7,56926 đến 7,65297] trên DEV_FIT32 và [7,52165 đến 7,59730] trên FOCUS. Bảng ghi hiệu điểm ở cùng PQ khi có giao và số lượt bootstrap có giao trong tổng số 10.000. Mỗi lượt lấy mẫu lại cả nguồn và dựng lại hai đường.
+
+| w | ΔMel-SSIM ở PQ khớp, n=32 | ΔMulti-Mel-SNR (dB), n=32 | Lượt có giao, n=32 | Lượt có giao, FOCUS n=28 |
+|---:|---:|---:|---:|---:|
+| 0,00 | −0,01044 | −0,0541 | 10000 | 10000 |
+| 0,25 | 0,03883 | 0,5371 | 8701 | 7586 |
+| 0,50 | 0,09529 | 0,7721 | 4965 | 5310 |
+| 0,75 | Ngoài miền | Ngoài miền | 2147 | 3201 |
+| 1,00 | Ngoài miền | Ngoài miền | 622 | 1361 |
+
+Ở w = 0,25, trên 32 nguồn, CI95 có điều kiện khi có giao là [0,03228 đến 0,04746] cho Mel-SSIM và [0,4155 đến 0,6720] dB cho Multi-Mel-SNR. Trên FOCUS ở cùng w, hai hiệu điểm là +0,03294 và +0,5610 dB, các CI95 có điều kiện là [0,02645 đến 0,04165] và [0,3963 đến 0,7531]. Ở w = 0, cả hai hệ trùng PCM khi so trực tiếp. Ở cùng PQ của điểm này, một đoạn khác trên đường IAD-S có thể đạt fidelity cao hơn. [Bảng hiệu ghép của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fd747f7ba9049d84686a4302660e103bd10116ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_paired.csv)
+
+C2 giữ cách diễn giải theo mức bằng chứng. Đối chứng cùng w cho thấy X đúng mang thêm fidelity sau khi ghép kiến trúc và lịch huấn luyện. Tại cùng PQ, hai hiệu dương ở w = 0,25 chỉ có khoảng trên các lượt có giao. Mọi w dương đều mất giao trong một phần lượt bootstrap. Vì vậy claim lợi ích riêng ở cùng PQ trên toàn quần thể vẫn mở. Ở w cao, cả sai số xband và mất miền PQ đều bất lợi cho checkpoint hiện tại. Giữ w = 0,25 là điểm cần đọc trước khi C3 giao đường blend đủ 32 nguồn. [Điểm và sai số theo loại](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fd747f7ba9049d84686a4302660e103bd10116ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)

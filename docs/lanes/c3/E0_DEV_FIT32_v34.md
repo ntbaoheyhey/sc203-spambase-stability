@@ -1,4 +1,37 @@
-E0 cho mốc lập kế hoạch ban đầu **90 nguồn FOCUS đủ điều kiện** nếu chênh lệch PQ thật bằng 0 và phương sai của IAD so với blend tương đương phương sai thăm dò hiện có. Dữ liệu hiện tại chưa đủ để C1 mở G1.
+C3 chưa đề xuất cỡ mẫu cho G1. Ở w = 0,75 và 1, hiệu KL thô của E3 trừ S trên 28 nguồn FOCUS có cả hai cận CI95 cao hơn biên lập kế hoạch +0,0002743315. Tính xác suất qua toàn bộ điều kiện vẫn cần DFT0 thực dụng, PQ của lưới blend và các phép đo chất lượng trên cùng tập nguồn.
+
+## Miền PQ trên đủ nguồn
+
+Trên DEV_FIT32 và FOCUS, PQ trung bình của E3 nằm giữa PQ của S và X ở cả năm w. C3 lấy lại cùng nguồn cho ba arm trong mỗi draw, cân đều nguồn sau khi lấy trung bình các biến thể đủ điều kiện. Phép đếm dùng cả hai thứ tự của S và X, kể cả khi bằng đầu mút. Với mỗi draw đã nằm giữa hai đầu, đường nối các α theo thứ tự sẽ có ít nhất một đoạn giao. Các draw còn lại vẫn có thể giao ở nội điểm.
+
+| w | Số draw nằm giữa S và X, DEV_FIT32 (32 nguồn / 224 cặp) | Số draw nằm giữa S và X, FOCUS (28 nguồn / 140 cặp) |
+|---:|---:|---:|
+| 0,00 | 7.562 / 10.000 | 7.037 / 10.000 |
+| 0,25 | 9.032 / 10.000 | 7.619 / 10.000 |
+| 0,50 | 9.860 / 10.000 | 9.162 / 10.000 |
+| 0,75 | 9.935 / 10.000 | 9.520 / 10.000 |
+| 1,00 | 9.992 / 10.000 | 9.915 / 10.000 |
+
+Ở w=1, tám draw trên DEV_FIT32 và 85 draw trên FOCUS có PQ của E3 cao hơn cả hai đầu. Không có draw nào bằng đầu mút trong dữ liệu lần này. Lưới đủ 11 điểm mới có bốn nguồn trên mỗi panel, nên số draw chỉ giao ở nội điểm và số không giao được để trống cho toàn cohort. Các số đếm mô tả miền PQ trong 10.000 draw với seed 20261120. Tính hiệu fidelity cần hai giá trị fidelity ở đoạn giao. [Đếm theo từng chiều và độ phủ của lưới](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
+
+Đã tính hiệp phương sai ghép của E3 trừ S trên FOCUS cho Mel-SSIM, Multi-Mel-SNR, PQ và KL. Mỗi ma trận 4 × 4 dùng cùng 28 nguồn và cùng 140 cặp. Ở w=1, phương sai của hiệu PQ là 0,096207 điểm². Các khối có ViSQOL và DFT0 sẽ bổ sung khi có đủ hàng ghép. [Năm ma trận hiệp phương sai](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_focus_covariance.csv)
+
+## Các sai số của E3 đã đo trên DEV_FIT
+
+Trên FOCUS (28 nguồn, 140 cặp), KL thô của E3 trừ S là +0,000595 [0,000433 đến 0,000775] ở w=0,75 và +0,000825 [0,000610 đến 0,001058] ở w=1. Trên các biến thể đơn của xband, sai số cosin trung bình tăng theo w và đạt +0,01442 [0,00451 đến 0,02921] ở w=1. Bảng ghi hiệu sai số E3 trừ S và CI95 pointwise từ 10.000 draw theo nguồn, seed 20261120. Các biên vận hành dùng cho cận một phía của phép thử đã định ở G1. [Điểm ghép cho từng lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_type_errors.csv) · [Kiểm lại các số dùng trong bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv)
+
+| w | dark (8 nguồn, 8 cặp) | xband (8 nguồn, 9 cặp) | comp (5 nguồn, 7 cặp) | volume (17 nguồn, 18 cặp) |
+|---:|---:|---:|---:|---:|
+| 0,00 | 5,2e−09 [−5,3e−09 đến 2e−08] | −7,1e−08 [−2,6e−07 đến 3,7e−08] | 7,5e−10 [−2,5e−08 đến 3e−08] | −1,2e−07 [−4,1e−07 đến 4,3e−08] |
+| 0,25 | −0,00023 [−0,00147 đến 0,00104] | 0,00432 [0,00047 đến 0,01153] | −0,00194 [−0,00326 đến −0,00054] | −0,00059 [−0,00176 đến 0,00045] |
+| 0,50 | −0,00066 [−0,00436 đến 0,00215] | 0,00777 [0,00154 đến 0,01874] | −0,00315 [−0,00633 đến 0,00003] | −0,00189 [−0,00470 đến 0,00076] |
+| 0,75 | 0,00032 [−0,00347 đến 0,00360] | 0,01088 [0,00299 đến 0,02342] | −0,00410 [−0,00976 đến 0,00157] | −0,00195 [−0,00607 đến 0,00249] |
+| 1,00 | −0,00018 [−0,00152 đến 0,00093] | 0,01442 [0,00451 đến 0,02921] | −0,00472 [−0,01244 đến 0,00301] | 0,00134 [−0,00531 đến 0,00840] |
+| Biên trên | 0,00176 | 0,00508 | 0,00261 | 0,00928 |
+
+## Kịch bản PQ ban đầu
+
+Mốc 90 nguồn trong kịch bản ban đầu áp dụng riêng cho PQ với các giả định dưới đây.
 
 Phép tính dùng hợp 28 nguồn DEV_FIT theo FOCUS 0096927e26. Trong mỗi nguồn vocal, lấy đủ bảy biến thể. Với nguồn khác, lấy đúng biến thể đơn dark/xband/comp/volume có hidden clipping bằng false. Mỗi nguồn chỉ góp một trung bình. Ở độ phủ hiện có, hiệu BLEND_02 − S cho paired SD Mel-SSIM 0,01495 và Multi-Mel-SNR 0,47861 dB (n=28). Paired SD PQ là 0,15102 (n=4). Hiệu này cho phương sai thay thế, trong khi endpoint G1 sẽ so IAD với blend ở cùng PQ. [Hiệu, số nguồn và hiệp phương sai](../../../outputs/lanes/c3/devfit32_v34/focus_covariance.csv)
 
@@ -10,7 +43,7 @@ Phép tính dùng hợp 28 nguồn DEV_FIT theo FOCUS 0096927e26. Trong mỗi ng
 
 Dùng kiểm t ghép một phía với phân phối t phi tâm, alpha 0,0125. Kịch bản thứ nhất vượt 256 nguồn DEV_GATE đủ điều kiện. Sai số giữa nguồn quyết định power. Cả 56 phép đo PQ lặp cùng waveform X hoặc S đều trùng nhau (bốn nguồn). Kiểm lặp đó chưa đo độ ổn định trên quần thể nguồn mới. [Bảng độ nhạy](../../../outputs/lanes/c3/devfit32_v34/focus_planning.csv) · [Hai lần đo Audiobox](../../../outputs/lanes/c3/devfit32_v34/pq_repeatability.csv)
 
-Nếu dùng SD thay thế ở 28 nguồn và alpha 0,003125 cho một trong bốn kiểm superiority, n phát hiện true gap +0,03 Mel-SSIM hoặc +0,5 dB lần lượt là 7 và 16. Các n trên là cho từng kiểm. Điều kiện AND, sai số nội suy, các biên NI theo loại và bất định estimation ở n=4 chưa được quy thành joint power. Bảng khớp PQ trên FOCUS báo số draw ra ngoài từng đoạn cố định. Cần PQ của cả lưới trên 32 nguồn và waveform E3 ghép cặp để hoàn tất khuyến nghị G1. [Các đoạn nội suy](../../../outputs/lanes/c3/devfit32_v34/matched_pq.csv) · [Điểm tuyệt đối và chênh với C theo mask khóa](../../../outputs/lanes/c3/devfit32_v34/focus_scores.csv)
+Nếu dùng SD thay thế ở 28 nguồn và alpha 0,003125 cho một trong bốn kiểm superiority, n phát hiện true gap +0,03 Mel-SSIM hoặc +0,5 dB lần lượt là 7 và 16. Các n trên là cho từng kiểm. Điều kiện AND, sai số nội suy, các biên NI theo loại và bất định estimation ở n=4 chưa được quy thành joint power. Bảng khớp PQ trên FOCUS báo số draw ra ngoài từng đoạn cố định. Hiện E3 có đủ năm w trên 32 nguồn. Để hoàn tất khuyến nghị G1 cần PQ của cả lưới blend, DFT0 thực dụng và các safeguard ghép cặp. [Các đoạn nội suy](../../../outputs/lanes/c3/devfit32_v34/matched_pq.csv) · [Điểm tuyệt đối và chênh với C theo mask khóa](../../../outputs/lanes/c3/devfit32_v34/focus_scores.csv)
 
 ## Biên NI theo loại đã khóa
 
@@ -27,4 +60,4 @@ Mỗi biên bằng 0 khi cận dưới không dương. Để qua safeguard tươ
 
 ## Power của các phép so chính
 
-Mốc 90 cho riêng PQ chưa đủ căn cứ để mở G1. Lấy bốn nguồn E2 làm phân phối thử trên đúng mask FOCUS và lấy lại nguồn cho mỗi thí nghiệm mô phỏng. Trong 10.000 lần, dựng lại mọi đoạn blend, ghép IAD với DFT0 và áp Holm cho bốn kiểm fidelity một phía ở alpha sự kiện 0,0125. Kịch bản w=1 giả định hiệu thật +0,03 Mel-SSIM và +0,5 dB trước cả hai đối chứng, cùng PQ thật bằng DFT0. Với n dự kiến 90/128/256, xác suất vượt bốn kiểm fidelity và có giao PQ là 26,89%/65,32%/99,05%. Khi thêm PQ NI so DFT0 với biên −0,05, xác suất còn 0,62%/5,40%/17,89%. MCSE ở n=256 khoảng 0,38 điểm phần trăm. Phương sai và quan hệ giữa endpoints đến từ bốn nguồn oracle. Chưa có ViSQOL, KL, FAD và bốn safeguard theo loại trong xác suất này. C3 đề nghị giữ nguyên 256 nguồn đủ điều kiện, chưa cấp n cho sự kiện G1 tới khi có PQ của E3 và baseline trên DEV_FIT32. [Bảng kịch bản, giả định và số draw ngoài support](../../../outputs/lanes/c3/devfit32_v34/matched_power.csv)
+Mốc 90 cho riêng PQ chưa đủ căn cứ để mở G1. Lấy bốn nguồn E2 làm phân phối thử trên đúng mask FOCUS và lấy lại nguồn cho mỗi thí nghiệm mô phỏng. Trong 10.000 lần, dựng lại mọi đoạn blend, ghép IAD với DFT0 và áp Holm cho bốn kiểm fidelity một phía ở alpha sự kiện 0,0125. Kịch bản w=1 giả định hiệu thật +0,03 Mel-SSIM và +0,5 dB trước cả hai đối chứng, cùng PQ thật bằng DFT0. Với n dự kiến 90/128/256, xác suất vượt bốn kiểm fidelity và có giao PQ là 26,89%/65,32%/99,05%. Khi thêm PQ NI so DFT0 với biên −0,05, xác suất còn 0,62%/5,40%/17,89%. MCSE ở n=256 khoảng 0,38 điểm phần trăm. Phương sai và quan hệ giữa endpoints đến từ bốn nguồn oracle. Chưa có ViSQOL, KL, FAD và bốn safeguard theo loại trong xác suất này. C3 đề nghị giữ nguyên 256 nguồn đủ điều kiện, tiếp tục giữ mở việc chọn n tới khi đủ dữ liệu thực dụng cho toàn bộ luật G1. [Bảng kịch bản, giả định và số draw ngoài support](../../../outputs/lanes/c3/devfit32_v34/matched_power.csv)

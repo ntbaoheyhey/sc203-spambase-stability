@@ -90,6 +90,11 @@ def main(spec,out):
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
     apply_pcm_aliases(aliases, scores, embeddings)
     spec['data']=[[k,a,v] for (k,a),v in scores.items()]
+    if spec.get('run_pq_support'):
+        from pq_support_v34 import summarize as pq_support
+        pq_support(spec,out,include_covariance=spec.get('only_pq_support',False))
+        if spec.get('only_pq_support'):
+            return
     if spec.get('run_e3'):
         families = {'IAD_SONIC'}
         for _, arm in scores.keys() | aliases.keys() | embeddings.keys():

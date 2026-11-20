@@ -57,6 +57,26 @@ def n_required(sd, margin, alpha):
     return lo
 
 
+def covariance_rows(differences, arm, reference, metrics):
+    """Use the same complete sources for every entry of a reported covariance block."""
+    n = len(differences)
+    if n < 2:
+        return []
+    matrix = np.atleast_2d(np.cov(differences, rowvar=False, ddof=1))
+    return [dict(population='FOCUS_union', comparison=arm+'-'+reference, common_metrics='+'.join(metrics),
+                 n=n, metric_1=left, metric_2=right, covariance=matrix[i,j])
+            for i,left in enumerate(metrics) for j,right in enumerate(metrics)]
+
+
+def practical_covariances(members, scores, focus, arms):
+    result = []
+    for arm in arms:
+        for ref,metrics in [('S', [*METRICS, 'kl']), ('S', ['visqol', 'kl']), ('DFT0_SONIC', METRICS)]:
+            common = paired_matrix(members,scores,focus,[arm,ref],metrics)
+            result.extend(covariance_rows(common[:,0,:]-common[:,1,:],arm,ref,metrics))
+    return result
+
+
 def main(spec,out):
     rows=spec['rows']; scores={(k,a):v for k,a,v in spec['data']}
     single,vocal,focus=population(rows)
@@ -89,11 +109,9 @@ def main(spec,out):
         for metrics in (METRICS[:2],METRICS):
             m=paired_matrix(rows,scores,focus,[a,'S'],metrics)
             if len(m)<2: continue
-            d=m[:,0,:]-m[:,1,:];cov=np.cov(d,rowvar=False,ddof=1)
+            d=m[:,0,:]-m[:,1,:]
+            covs.extend(covariance_rows(d,a,'S',metrics))
             for i,m1 in enumerate(metrics):
-                for j,m2 in enumerate(metrics):
-                    covs.append(dict(population='FOCUS_union',comparison=a+'-S',common_metrics='+'.join(metrics),
-                                     n=len(m),metric_1=m1,metric_2=m2,covariance=cov[i,j]))
                 sd=float(d[:,i].std(ddof=1))
                 alpha=.0125 if m1=='pq' else .0125/4
                 effects={'mel_ssim':[.03,.045], 'mmsnr':[.5,.75], 'pq':[.025,.05,.075]}[m1]
@@ -101,6 +119,9 @@ def main(spec,out):
                     sizes.append(dict(population='FOCUS_union',variance_proxy=a+'-S',n_fit=len(m),metric=m1,
                           paired_sd=sd,true_distance_from_null=effect,alpha=alpha,power=.8,
                           planned_n=n_required(sd,effect,alpha),available_gate_sources=256))
+    # Preserve the observed fast block while complementary ViSQOL or DFT0 is incomplete.
+    practical = sorted(a for a in all_arms if a.startswith('IAD_SONIC_w'))
+    covs.extend(practical_covariances(rows,scores,focus,practical))
     for r in spec['pq_repeats']:
         noise.append(r)
     for arm in [a for a in all_arms if a.startswith('IAD') or a=='C_ORACLE_ROUNDTRIP']:

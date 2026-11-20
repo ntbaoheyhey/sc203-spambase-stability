@@ -14,11 +14,42 @@ Mỗi ô ghi trung bình và CI95 pointwise từ 10.000 lần lấy mẫu theo n
 
 Trên FOCUS (28 nguồn, 140 cặp), ở w = 0,25, hiệu E3 trừ S là +0,0429 Mel-SSIM [0,0350 đến 0,0509], +0,581 dB [0,381 đến 0,821] và −0,0107 PQ [−0,0402 đến +0,0180]. Ở w = 1, các hiệu tương ứng là +0,1405 [0,1169 đến 0,1640], +0,828 dB [0,386 đến 1,320] và −0,1403 [−0,2501 đến −0,0272]. KL thô tăng +0,000825 [0,000610 đến 0,001058] ở w = 1, so với biên lập kế hoạch +0,00027433. Trong nhóm chỉ có lỗi xband (8 nguồn, 9 cặp), lỗi cosin ở w = 1 tăng +0,01442 [0,00451 đến 0,02921] so với S. Đây là CI95 thăm dò. [Các hiệu ghép từng w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv) · [Sai số theo loại lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_type_errors.csv) · [Biên theo loại đã ấn định](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/focus_type_margins.csv)
 
+So với M1 ở w=1 trên cùng 32 nguồn, hiệu E3 trừ M1 là +0,02588 Mel-SSIM [CI95 0,00735 đến 0,04514] và −3,416 dB Multi-Mel-SNR [−5,107 đến −1,693]. Trên FOCUS n=28, hiệu tương ứng là −0,01308 [−0,04408 đến +0,01653] và −9,051 dB [−14,902 đến −3,947]. PQ của M1 trong lượt này có bốn nguồn. [Các hiệu E3 trừ M1 và độ phủ theo metric](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
+
 C3 đã kiểm lại 21 ước lượng và các cận CI95 mà C1 yêu cầu cho bản thảo từ điểm gốc theo biến thể. Cả 15 tọa độ của đường E3, ba hiệu w=1 trừ S trên toàn tập, hai hiệu KL trên FOCUS và hiệu lỗi cosin xband đơn đều khớp. Sai khác lớn nhất là 8,88 × 10⁻¹⁶. Trên tám nguồn xband đơn, lỗi cosin tuyệt đối của E3 w=1 là 0,02369 [0,00836 đến 0,04718]. [Bảng kiểm độc lập và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv)
 
 **Blend tại PQ khớp.** Trên bốn nguồn có đủ 11 điểm blend (28 cặp), PQ đích ở w = 1 là 7,0720. E3 trừ blend đạt +0,08678 Mel-SSIM [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. Trong FOCUS của cùng bốn nguồn (18 cặp), PQ đích là 7,0818, các hiệu là +0,08083 [0,02438 đến 0,14594] và +1,073 dB [0,638 đến 2,647]. Cả 10.000 lần lấy mẫu đều có giao ở w = 1. Với w = 0 / 0,25 / 0,50 / 0,75 / 1, số lần thiếu giao trên 28 cặp là 3.266 / 1.865 / 197 / 0 / 0, còn trên 18 cặp FOCUS là 6.756 / 369 / 0 / 47 / 0. Từng lần lấy mẫu dùng cùng nguồn cho cả hai đường và chọn fidelity cao nhất của các đoạn α kề nhau có giao cho từng endpoint. Điểm E3 dùng latent dự đoán. Các mốc PQ này chỉ đại diện cho bốn nguồn có đủ lưới. [Bảng miền PQ, độ phủ và khoảng có điều kiện](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
 
 Trên 28 nguồn FOCUS, FAD-CLAP của E3 ở w = 0,25 thấp hơn S 0,0560 đơn vị. Ở w = 1, CI95 của hiệu E3 trừ S kéo tới +0,0359 và bao gồm mức xấu đi vượt biên +0,02 đang dùng để lập kế hoạch G1.
+
+## E3 dùng đúng X so với IAD-S
+
+Ở cùng w=1, điều kiện X đích tăng fidelity so với đối chứng chỉ nhận S. Trên DEV_FIT32 (32 nguồn, 224 cặp), hiệu E3 đúng X trừ IAD-S là +0,13725 Mel-SSIM [CI95 0,12024 đến 0,15271], +0,6364 dB Multi-Mel-SNR [0,3842 đến 0,9027] và −0,1012 PQ [−0,2281 đến +0,0296]. Trên FOCUS, lỗi cosin xband ở w=1 tăng +0,01238 [0,00454 đến 0,02280] trên tám nguồn/chín cặp có lỗi đơn. Các hiệu cùng w ở mức 0 bằng 0 vì hai arm dùng cùng PCM ở cả 224 cặp. [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/source_arm_metric.csv) · [So sánh từng loại lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
+
+| w | ΔMel-SSIM cùng w, FOCUS (28 / 140) | ΔMulti-Mel-SNR (dB) | ΔAudiobox PQ |
+|---:|---:|---:|---:|
+| 0,00 | 0,0000 [0,0000 đến 0,0000] | 0,000 [0,000 đến 0,000] | 0,0000 [0,0000 đến 0,0000] |
+| 0,25 | 0,0361 [0,0286 đến 0,0437] | 0,542 [0,372 đến 0,753] | −0,0270 [−0,0797 đến 0,0183] |
+| 0,50 | 0,0839 [0,0675 đến 0,1003] | 0,798 [0,539 đến 1,124] | −0,0528 [−0,1520 đến 0,0421] |
+| 0,75 | 0,1153 [0,0942 đến 0,1362] | 0,863 [0,558 đến 1,223] | −0,0604 [−0,1929 đến 0,0716] |
+| 1,00 | 0,1333 [0,1103 đến 0,1559] | 0,865 [0,522 đến 1,259] | −0,0809 [−0,2259 đến 0,0674] |
+
+**So với đường IAD-S tại cùng PQ.** Miền PQ trung bình của năm w đối chứng là [7,56926 đến 7,65297] trên DEV_FIT32 và [7,52165 đến 7,59730] trên FOCUS. Ở w=0,25 và 0,50, so sánh tại PQ đích cho hiệu fidelity dương trên mẫu quan sát ở cả hai panel. Các khoảng trong hai hàng w này chỉ dùng những draw có giao. Ở w=0,75 và 1, PQ đích của mẫu nằm ngoài miền đối chứng ở cả hai panel.
+
+| Panel (nguồn / cặp) | w E3 | PQ đích | Draw có giao / 10.000 | ΔMel-SSIM tại PQ đích | ΔMulti-Mel-SNR (dB) tại PQ đích |
+|---|---:|---:|---:|---:|---:|
+| DEV_FIT32 (32 / 224) | 0,00 | 7,6358 | 10.000 | −0,0104 [−0,0129 đến 0,0000] | −0,054 [−0,118 đến 0,000] |
+| DEV_FIT32 (32 / 224) | 0,25 | 7,6192 | 8.701 | 0,0388 [0,0323 đến 0,0475] (có ĐK) | 0,537 [0,416 đến 0,672] (có ĐK) |
+| DEV_FIT32 (32 / 224) | 0,50 | 7,5704 | 4.965 | 0,0953 [0,0801 đến 0,1053] (có ĐK) | 0,772 [0,552 đến 0,911] (có ĐK) |
+| DEV_FIT32 (32 / 224) | 0,75 | 7,5229 | 2.147 | ngoài miền | ngoài miền |
+| DEV_FIT32 (32 / 224) | 1,00 | 7,4681 | 622 | ngoài miền | ngoài miền |
+| FOCUS (28 / 140) | 0,00 | 7,5809 | 10.000 | −0,0099 [−0,0123 đến 0,0000] | −0,029 [−0,116 đến 0,000] |
+| FOCUS (28 / 140) | 0,25 | 7,5703 | 7.586 | 0,0329 [0,0264 đến 0,0417] (có ĐK) | 0,561 [0,396 đến 0,753] (có ĐK) |
+| FOCUS (28 / 140) | 0,50 | 7,5341 | 5.310 | 0,0855 [0,0676 đến 0,1002] (có ĐK) | 0,855 [0,552 đến 1,129] (có ĐK) |
+| FOCUS (28 / 140) | 0,75 | 7,4972 | 3.201 | ngoài miền | ngoài miền |
+| FOCUS (28 / 140) | 1,00 | 7,4407 | 1.361 | ngoài miền | ngoài miền |
+
+Mỗi draw lấy lại cùng nguồn cho E3 và năm w IAD-S. C3 kiểm mọi đoạn giữa hai w kề nhau, chọn fidelity cao nhất tại giao điểm riêng cho từng endpoint. Do đó so với đường ở PQ của w=0 vẫn có thể cho hiệu âm dù so đúng hai arm cùng w=0 cho hiệu bằng 0. Khi một số draw thiếu giao, CI95 có điều kiện chỉ mô tả phần có giao. Ở w=1 trên FOCUS, chỉ 1.361/10.000 draw có giao. Phép đo ViSQOL và endpoint vocal của các đối chứng còn thiếu ở lượt này. [Các hiệu, độ phủ, CI95 và số draw thiếu giao](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_paired.csv) · [Trung bình theo arm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/arm_summary.csv)
 
 ## FAD-CLAP của E3 thực dụng
 
@@ -100,3 +131,9 @@ Trong bản đầu, type và group tính các nhãn chồng lấn. single_type y
 K4 dựng lại đường blend trong mỗi draw trên bốn nguồn E2. Với w=1, hiệu ở PQ khớp là +0,06221 Mel-SSIM [0,01442, 0,10074] và +4,8343 dB Multi-Mel-SNR [2,7741, 7,3379]. Cả 10.000 draw đều có giao. Với w=0,50 và 0,75, lần lượt 1.239 và 34 draw thiếu giao. CSV ghi riêng khoảng có điều kiện trên các draw có giao. [K4 E2 ghép lại từ điểm gốc](../../../outputs/lanes/c3/devfit32_v34/e2_matched_pq_k4.csv)
 
 FAD-CLAP trên bốn nguồn E2 là mô tả cohort nhỏ. Thiết kế chính dùng đủ 28 biến thể và lặp vector sạch cho đúng biến thể. FAD của S là 0,4499 [0,3543, 0,5497]. Hiệu Cv_FLOAT trừ S là +0,3114 [0,0738, 0,5776]. C3 khôi phục các functional đã lưu từ job trước. [Điểm và hai phân tích độ nhạy](../../../outputs/lanes/c3/devfit32_v34/fad_e2_reference.csv)
+
+## Probe D3 trên hai nguồn vocal
+
+Trên 14 cặp của 1492585 và 1683638, cả hai arm D3 có PQ trung bình cao hơn S và ViSQOL của bản phối thấp hơn S. SEP_SM có ΔPQ +0,04298 [CI95 −0,07421 đến +0,16018] và ΔViSQOL −0,12496 [−0,20924 đến −0,04067]. SEP_SM_V có ΔPQ +0,13517 [+0,01860 đến +0,25174] và ΔViSQOL −0,09238 [−0,16745 đến −0,01731]. Các hiệu lấy arm trừ S, cân đều hai nguồn sau khi trung bình bảy biến thể. Với hai nguồn và 10.000 draw, hai cận CI95 percentile trùng với hai hiệu theo nguồn. Quyết định cho probe còn cần Multi-Mel-SNR của stem vocal đã tách.
+
+C3 đã chấm đủ 84 thành phần PQ, CLAP và ViSQOL của 28 waveform D3, dùng lại 42 hàng fast và các tham chiếu S khớp nguyên tệp. Các vector CLAP ở lại trên Kaggle. [Mười hai hiệu của bản phối](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv) · [Các hiệu theo từng nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_sources.csv)
