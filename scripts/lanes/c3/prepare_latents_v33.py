@@ -8,13 +8,17 @@ from package_v33 import package
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('mode',choices=['stage8','latent8'])
+    parser.add_argument('mode',choices=['stage8','stage-fit','latent8'])
     parser.add_argument('--account',default='vanthinhh')
     args=parser.parse_args()
     root=Path('outputs/lanes/c3/splits_v33')
-    manifest=root/'POOL_TRAIN_5000.jsonl'
-    items=[json.loads(line) for line in manifest.read_text().splitlines()[:8]]
-    assert len({r['source_id'] for r in items})==8
+    manifest=root/('DEV_FIT_rows.jsonl' if args.mode=='stage-fit' else 'POOL_TRAIN_5000.jsonl')
+    items=[json.loads(line) for line in manifest.read_text().splitlines()]
+    if args.mode!='stage-fit':
+        items=items[:8]
+        assert len({r['source_id'] for r in items})==8
+    else:
+        assert len(items)==1050 and len({r['source_id'] for r in items})==150
     index={r['row_id']:r for r in map(json.loads,Path('outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl').read_text().splitlines())}
     items=[dict(row,global_index=index[row['row_id']]['global_index']) for row in items]
     lock=root/'lock.json'
@@ -24,8 +28,10 @@ def main():
     files={str(worker):worker.read_text()}
     inputs=[str(manifest),str(lock),'outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl',
             'scripts/lanes/c3/prepare_latents_v33.py','scripts/lanes/c3/package_v33.py']
-    if args.mode=='stage8':
-        package('c3-v33-stage8-r1',args.account,files,spec,inputs,
+    if args.mode in {'stage8','stage-fit'}:
+        spec['purpose']='C2 oracle paired inputs; no model or metric call'
+        name='c3-v33-stage-fit-r1' if args.mode=='stage-fit' else 'c3-v33-stage8-r1'
+        package(name,args.account,files,spec,inputs,
                 entrypoint='src.lanes.c3.latent.worker',function='stage_only',
                 result_root='c3-v33-waveforms',internet=True)
         return

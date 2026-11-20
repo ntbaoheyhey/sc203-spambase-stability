@@ -141,7 +141,7 @@ def stage_only(spec):
     """Release paired C/X for the oracle smoke without waiting for SM latents."""
     global OUT
     assert (Path('/') / 'kaggle/input').is_dir()
-    assert all(r['split'] == 'POOL_TRAIN' and r['inner_split'] == 'train' for r in spec['items'])
+    assert all(r['split'] in {'POOL_TRAIN','DEV_FIT'} and r['inner_split'] == 'train' for r in spec['items'])
     OUT = Path('c3-v33-waveforms')
     OUT.mkdir(exist_ok=True)
     started = time.monotonic()
@@ -160,7 +160,7 @@ def stage_only(spec):
             failures.append(dict(row_id=item['row_id'], error_type=type(error).__name__))
             break
     result = dict(status='COMPLETE' if len(rows)==len(spec['items']) else 'PARTIAL_CHECKPOINT',
-                  campaign='v33', purpose='C2 oracle smoke paired inputs', rows=rows, failures=failures,
+                  campaign='v33', purpose=spec.get('purpose','C2 oracle smoke paired inputs'), rows=rows, failures=failures,
                   n_requested=len(spec['items']), n_complete=len(rows), model_calls=0, metric_calls=0,
                   split_lock_sha256=spec['split_lock_sha256'], wall_s=time.monotonic()-started)
     write_json(OUT / 'result.json', result)
