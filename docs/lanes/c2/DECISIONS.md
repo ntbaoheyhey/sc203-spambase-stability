@@ -161,3 +161,7 @@ C3 e96b0b6a0f immutable admission and live owner API independently match the exa
 ## 2026-11-20T14:16:17.560340+00:00 — Tiếp tục sau handoff
 
 Đọc lại prompt v33, guards và inbox. C1-072 đã merge C2-090; không gửi lại pin cũ. Ba owner API readback lúc14:13Z giữ đúng privatev1/source và RUNNING. Rà soát checker E3, bốn metadata controls PASS; chưa kiểm E3 thật. Clean CLAP giữ nguyên vector và anchor drift; không tính FAD trên Mac. Sửa NEXT_ACTIONS đã cũ về quyền đọc doanemily. App/TOML/SQLite của lịch15phút vẫn khớp chat hiện tại, nhưng chưa có delivery mới; không reset lịch hoặc tạo bản trùng.
+
+## 2026-11-20T14:34:26.440403+00:00 — Chẩn đoán E2 và lịch nhắc
+
+Tiếp tục yêu cầu hiện hành sau khi đọc lại attachment; handoff chỉ là ngữ cảnh, không khôi phục lệnh dừng cũ. C3-082 được kiểm nguyên bytes/source/API và provenance, định dạng mọi mức w và năm nhóm từ bảng Kaggle. Không tính lại thống kê trên Mac. Zero lag/flags chỉ thuộc độ phân giải và bộ chẩn đoán đã định; clamp có sẵn giới hạn suy luận về overshoot. C1-076 đã tích hợp C2-092. Lịch cùng ID ACTIVE15min trỏ đúng chat hiện tại; chưa quan sát lượt tự động mới nên không báo đã giao nhắc và không tạo lịch trùng.
