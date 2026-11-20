@@ -358,6 +358,9 @@ def main():
                 manifest['failure_cause'] = None if result['status'].startswith('COMPLETE') else 'See worker JSON and kernel.log'
             elif status in ['ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                 manifest['failure_cause'] = 'No worker result; inspect kernel.log before retry'
+        if args.action == 'collect' and manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v34.md':
+            from record_run_v34 import record_run
+            record_run(root, folder, manifest)
         write(path,manifest)
     print(json.dumps({k:manifest.get(k) for k in ['kernel_ref','status','private_verified','quota_before','failure_cause']}),flush=True)
 

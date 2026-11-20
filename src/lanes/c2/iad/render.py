@@ -10,6 +10,7 @@ import soundfile as sf
 import torch
 from .data import AudioManifest, assert_source_disjoint, file_hash, load_manifest
 from .model import IADDecoder
+from .round2 import Round2Inputs
 from .conditioning import SOURCES, SHUFFLE_SEED, shuffled_donors, validate_condition
 from .train import load_vae, VAE_CONFIG_SHA, VAE_WEIGHTS_SHA
 from .c3_request import C3_SCORER_PIN, load_membership, reference_item, scoring_request
@@ -19,13 +20,16 @@ PR5_HELPER_SHA = '203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35f
 
 
 @torch.inference_mode()
-def render_waveform(model, clean, degraded, geometry, strengths, latent_chunks=None):
+def render_waveform(model, clean, degraded, geometry, strengths, latent_chunks=None, conditioning=None):
     if model.training or clean.ndim != 2 or clean.shape[0] != 2:
         raise ValueError('Render requires eval mode and native stereo CT waveform')
     if model.no_x and (degraded is not None or strengths != [1.0]):
         raise ValueError('DFT0 must never consume X or use a strength sweep')
     clean_chunks = make_overlapping_chunks(clean, geometry)
     x_chunks = make_overlapping_chunks(degraded, geometry) if degraded is not None else None
+    extras = dict(conditioning or {})
+    vocal = extras.pop('vocal', None)
+    vocal_chunks = make_overlapping_chunks(vocal[0], geometry) if vocal is not None else None
     if latent_chunks is None:
         z_chunks = [model.encode_clean(chunk[None]) for chunk in clean_chunks]
     else:
@@ -37,7 +41,10 @@ def render_waveform(model, clean, degraded, geometry, strengths, latent_chunks=N
         waves = []; peaks = []; clipped = []; total = []
         for index,z in enumerate(z_chunks):
             x = x_chunks[index][None] if x_chunks is not None and strength != 0 else None
-            raw = model(z,x,w=strength)
+            inputs = extras.copy() if strength else {}
+            if vocal_chunks is not None and strength:
+                inputs['vocal'] = vocal_chunks[index][None]
+            raw = model(z,x,w=strength,**inputs)
             if raw.shape != (1,2,geometry.chunk_size) or not torch.isfinite(raw).all():
                 raise ValueError('Decoder produced nonfinite or wrong-length audio')
             peaks.append(float(raw.abs().max()))
@@ -63,12 +70,13 @@ def load_render_checkpoint(path, expected_sha256, vae_directory, device):
     recipe = state['recipe']
     if recipe['vae_config_sha256'] != VAE_CONFIG_SHA or recipe['vae_weights_sha256'] != VAE_WEIGHTS_SHA:
         raise ValueError('Training used a different base VAE')
-    model = IADDecoder(load_vae(vae_directory,device),width=recipe['width'],no_x=recipe['no_x']).to(device).eval()
+    model = IADDecoder(load_vae(vae_directory,device),width=recipe['width'],no_x=recipe['no_x'],
+                       prompt_mode=recipe.get('prompt_mode','off'),vocal_mode=recipe.get('vocal_mode','off')).to(device).eval()
     model.load_learned_state(state['learned'])
     return model,recipe,state['step']
 
 
-def arm_name(no_x, latent_source, strength, x_source='x'):
+def arm_name(no_x, latent_source, strength, x_source='x', prompt_mode='off', vocal_mode='off'):
     if latent_source not in ('oracle', 'sonic'):
         raise ValueError('Unknown decoder latent source')
     if no_x:
@@ -76,6 +84,8 @@ def arm_name(no_x, latent_source, strength, x_source='x'):
     if latent_source == 'oracle' and strength == 0:
         return 'C_ORACLE_ROUNDTRIP'
     prefix = {'x': 'IAD', 's_reencode': 'IAD_S', 'shuffled': 'IAD_SHUFFLE'}[x_source]
+    if prompt_mode != 'off' or vocal_mode != 'off':
+        prefix += f'_P{prompt_mode.upper()}_V{vocal_mode.upper()}'
     return f'{prefix}_{latent_source.upper()}_w{int(round(strength*1000)):04d}'
 
 
@@ -90,6 +100,8 @@ def arguments():
     p.add_argument('--row-start',type=int,default=0)
     p.add_argument('--row-count',type=int,required=True)
     p.add_argument('--x-source', choices=SOURCES, default='x')
+    p.add_argument('--no-prompt', action='store_true')
+    p.add_argument('--no-vocal', action='store_true')
     p.add_argument('--shuffle-seed', type=int, default=SHUFFLE_SEED)
     p.add_argument('--training-data-root')
     for name in ('latent-manifest', 'latent-manifest-sha256', 'latent-data-root',
@@ -122,6 +134,12 @@ def render(args):
     latent_source=recipe['latent_source']
     x_source = getattr(args, 'x_source', 'x')
     validate_condition(x_source, latent_source, model.no_x, checkpoint_source=recipe.get('x_source', 'x'))
+    for flag, key in [('no_prompt','prompt_mode'), ('no_vocal','vocal_mode')]:
+        if getattr(args, flag, False):
+            if getattr(model, key) == 'off':
+                raise ValueError('Requested ablation has no trained branch: ' + key)
+            setattr(model, key, 'null')
+    conditioner = Round2Inputs(model, data, 'cuda:0') if model.extended else None
     donors = {}
     seed = getattr(args, 'shuffle_seed', SHUFFLE_SEED)
     if x_source == 'shuffled':
@@ -153,7 +171,7 @@ def render(args):
     geometry=make_vae_native_geometry(model.hop,645,44100)
     output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
     rows=[];items=[];started=time.monotonic()
-    candidate_arms=[arm_name(model.no_x,latent_source,w,x_source) for w in strengths]
+    candidate_arms=[arm_name(model.no_x,latent_source,w,x_source,model.prompt_mode,model.vocal_mode) for w in strengths]
     if len(set(candidate_arms))!=len(candidate_arms):
         raise ValueError('Requested strengths collide at arm-name precision')
     for row in data.rows[args.row_start:args.row_start+args.row_count]:
@@ -172,9 +190,10 @@ def render(args):
         if x_source != 'x':
             item['conditioning'] = condition
         z=latents.latent_chunks(latent_row) if latent_row is not None else None
-        rendered=render_waveform(model,clean,x,geometry,strengths,latent_chunks=z)
+        extras = conditioner.for_row(row, 0, clean.shape[-1]) if conditioner and strengths != [0.0] else {}
+        rendered=render_waveform(model,clean,x,geometry,strengths,latent_chunks=z,conditioning=extras)
         for w,(wave,diagnostic) in rendered.items():
-            arm=arm_name(model.no_x,latent_source,w,x_source)
+            arm=arm_name(model.no_x,latent_source,w,x_source,model.prompt_mode,model.vocal_mode)
             relative=Path('items')/row['variant_id']/(arm+'.wav')
             target=output/relative;target.parent.mkdir(parents=True,exist_ok=True)
             sf.write(target,wave,44100,subtype='FLOAT')
@@ -201,6 +220,7 @@ def render(args):
         dev_manifest_sha256=args.manifest_sha256,training_manifest_sha256=args.training_manifest_sha256,
         split_lock_sha256=args.split_lock_sha256,checkpoint_sha256=args.checkpoint_sha256,
         checkpoint_step=step,training_code_commit=recipe['code_commit'],render_code_commit=args.code_commit,
+        prompt_mode=model.prompt_mode,vocal_mode=model.vocal_mode,
         x_source=x_source,shuffle_seed=seed if x_source=='shuffled' else None,
         latent_source=latent_source,latent_manifest_sha256=args.latent_manifest_sha256,
         latent_contract_sha256=args.latent_contract_sha256,

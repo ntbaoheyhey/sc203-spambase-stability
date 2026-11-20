@@ -19,9 +19,10 @@ def submit(api, folder, manifest, image):
     meta = read_json(folder / 'kernel-metadata.json')
     account, ref = manifest['account'], manifest['kernel_ref']
     c2_guard(account, ref)
-    if (manifest['status'] != 'PREPARED' or manifest['data_scope'] not in ('POOL_TRAIN', 'DEV_FIT')
+    if (manifest['status'] != 'PREPARED' or manifest['data_scope'] not in ('POOL_TRAIN', 'DEV_FIT', 'POOL_TRAIN+DEV_FIT')
             or meta['id'] != ref or meta['title'] != ref.split('/')[1] or not meta['is_private']
-            or meta['competition_sources'] or meta['dataset_sources'] or meta['enable_internet']):
+            or meta['competition_sources'] or meta['enable_internet']
+            or set(meta['dataset_sources']) - {'lquangnhtt/sc203-v25-analysis-wheels'}):
         raise ValueError('Expected a fresh private, offline C2 experiment on TRAIN or DEV_FIT')
     if subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() != 'lane/c2-method-b':
         raise ValueError('Wrong lane worktree')
@@ -36,7 +37,8 @@ def submit(api, folder, manifest, image):
     if existing is not None:
         raise RuntimeError('Ref already exists (' + existing + '); no new version submitted')
     duration = manifest['timeout_s']
-    if not 0 < duration <= 39600 or (gpu and quota(api)['available_hours'] * 3600 < duration):
+    available = quota(api)['available_hours']
+    if not 0 < duration <= 39600 or (gpu and available * 3600 < duration):
         raise RuntimeError('Insufficient available session time for this experiment')
     c2_guard(account, ref)
     if shutil.disk_usage(Path.cwd()).free < 50_000_000_000:
@@ -49,13 +51,14 @@ def submit(api, folder, manifest, image):
     if gpu:
         request.machine_shape = 'NvidiaTeslaT4'
     request.kernel_data_sources = meta['kernel_sources']
+    request.dataset_data_sources = meta['dataset_sources']
     request.session_timeout_seconds = duration
     manifest.update(status='SUBMITTING', start_utc=datetime.now(timezone.utc).isoformat())
     write_json(path, manifest)
     try:
         with api.build_kaggle_client() as client:
             saved = client.kernels.kernels_api_client.save_kernel(request)
-    except Exception as exc:
+    except Exception:
         raise RuntimeError('Save response unavailable; reconcile the ref before further action') from None
     if saved.error or saved.invalid_kernel_sources or saved.invalid_dataset_sources:
         manifest.update(status='SUBMISSION_REJECTED', failure_cause=str(saved.error),
@@ -66,5 +69,7 @@ def submit(api, folder, manifest, image):
         manifest.update(status='SUBMITTED', version=saved.version_number, kernel_id=saved.kernel_id)
     write_json(path, manifest)
     print(json.dumps({k: manifest.get(k) for k in ('kernel_ref', 'status', 'version', 'failure_cause')}), flush=True)
+    from record_run_v34 import record_run
+    record_run(Path.cwd(), folder, manifest)
     if manifest['status'] != 'SUBMITTED':
         raise RuntimeError('Kaggle rejected this experiment')

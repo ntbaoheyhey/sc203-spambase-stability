@@ -11,6 +11,7 @@ import torch
 from diffusers import AutoencoderOobleck
 from .model import IADDecoder
 from .conditioning import SOURCES, validate_condition
+from .round2 import Round2Inputs
 from .losses import ReconstructionLoss
 from .data import load_manifest, file_hash
 from .checkpoint import load_checkpoint, save_checkpoint
@@ -39,6 +40,10 @@ def arguments():
     p.add_argument("--code-commit", required=True)
     p.add_argument("--no-x", action="store_true")
     p.add_argument("--x-source", choices=SOURCES, default="x")
+    p.add_argument("--prompt-mode", choices=("off","labels","null"), default="off")
+    p.add_argument("--no-prompt", dest="prompt_mode", action="store_const", const="null")
+    p.add_argument("--vocal-mode", choices=("off","stem","null"), default="off")
+    p.add_argument("--no-vocal", dest="vocal_mode", action="store_const", const="null")
     p.add_argument("--latent-source", choices=["oracle", "sonic"], required=True)
     p.add_argument("--latent-contract-sha256")
     p.add_argument("--steps", type=int, default=200)
@@ -62,7 +67,7 @@ def arguments():
 
 
 @torch.no_grad()
-def evaluate_probes(model, objective, data, probes, latent_source, no_x, halo_frames, device):
+def evaluate_probes(model, objective, data, probes, latent_source, no_x, halo_frames, device, conditioner=None):
     """A fixed source-level TRAIN diagnostic, never a DEV_FIT quality score."""
     rows = []
     was_training = model.training
@@ -77,7 +82,8 @@ def evaluate_probes(model, objective, data, probes, latent_source, no_x, halo_fr
             c, x, z = [None if v is None else v.unsqueeze(0).to(device) for v in values]
             if z is None:
                 z = model.encode_clean(c)
-            y = model(z, x)
+            extras = conditioner.for_coordinate(coord) if conditioner else {}
+            y = model(z, x, **extras)
             halo = halo_frames*model.hop
             center = slice(halo, -halo if halo else None)
             loss, parts = objective(y[..., center], c[..., center])
@@ -93,6 +99,9 @@ def evaluate_probes(model, objective, data, probes, latent_source, no_x, halo_fr
 def train(args):
     x_source = getattr(args, "x_source", "x")
     validate_condition(x_source, args.latent_source, args.no_x, training=True)
+    prompt_mode, vocal_mode = getattr(args, "prompt_mode", "off"), getattr(args, "vocal_mode", "off")
+    if (prompt_mode != 'off' or vocal_mode != 'off') and (args.latent_source != 'sonic' or x_source != 'x'):
+        raise ValueError('Round-two ablations use original X and practical Sonic latents')
     if not (Path("/")/"kaggle"/"working").is_dir() or not torch.cuda.is_available():
         raise RuntimeError("Scientific training runs only on Kaggle CUDA")
     if not 0 < args.session_seconds <= 11*3600 or not 0 < args.run_gpu_hours <= 100:
@@ -118,12 +127,17 @@ def train(args):
         raise ValueError("Smoke source count differs from declared eight-source panel")
     device = torch.device("cuda:0")
     model = IADDecoder(load_vae(args.vae_dir, device), width=args.width, no_x=args.no_x,
-                       gradient_checkpointing=args.gradient_checkpointing).to(device).train()
+                       gradient_checkpointing=args.gradient_checkpointing,
+                       prompt_mode=prompt_mode, vocal_mode=vocal_mode).to(device).train()
+    conditioner = Round2Inputs(model, data, device) if model.extended else None
     objective = ReconstructionLoss().to(device)
     optimizer = torch.optim.AdamW(model.trainable_parameters(), lr=args.lr, weight_decay=0.0)
     scaler = torch.amp.GradScaler("cuda", enabled=args.precision == "fp16")
     recipe = {k: v for k, v in vars(args).items() if k not in {
         "resume", "resume_sha256", "output", "data_root", "vae_dir", "manifest", "session_seconds"}}
+    for key, mode in [('prompt_mode',prompt_mode), ('vocal_mode',vocal_mode)]:
+        if mode == 'off':
+            recipe.pop(key, None)
     if x_source == "x":
         recipe.pop("x_source", None)  # Existing X checkpoints predate this option.
     recipe.update(vae_config_sha256=VAE_CONFIG_SHA, vae_weights_sha256=VAE_WEIGHTS_SHA,
@@ -160,7 +174,7 @@ def train(args):
         raise ValueError("Resume lacks the original fixed-probe baseline")
     if not step:
         progress.update(probes=probes, initial_probe=evaluate_probes(
-            model, objective, data, probes, args.latent_source, args.no_x, args.halo_frames, device))
+            model, objective, data, probes, args.latent_source, args.no_x, args.halo_frames, device, conditioner))
     (out/"probe_before.json").write_text(json.dumps(progress["initial_probe"], indent=2)+"\n")
     save_checkpoint(checkpoint_path, model, optimizer, scaler, recipe=recipe, step=step,
                     elapsed_seconds=previous_seconds+time.monotonic()-started, progress=progress)
@@ -182,7 +196,8 @@ def train(args):
                     z = model.encode_clean(c)
                 context = torch.autocast("cuda", dtype=torch.float16) if args.precision == "fp16" else nullcontext()
                 with context:
-                    y = model(z, x)
+                    extras = conditioner.for_coordinate(coord) if conditioner else {}
+                    y = model(z, x, **extras)
                 center = slice(halo, -halo if halo else None)
                 loss, parts = objective(y[..., center], c[..., center])
                 if not torch.isfinite(loss):
@@ -207,7 +222,7 @@ def train(args):
     final_probe = None
     if step == args.steps:
         final_probe = evaluate_probes(model, objective, data, probes, args.latent_source,
-                                     args.no_x, args.halo_frames, device)
+                                     args.no_x, args.halo_frames, device, conditioner)
         (out/"probe_after.json").write_text(json.dumps(final_probe, indent=2)+"\n")
     result = dict(status="COMPLETE" if step == args.steps else "RESUME_REQUIRED", step=step,
                   sources=len(data.sources), checkpoint_sha256=file_hash(checkpoint_path),

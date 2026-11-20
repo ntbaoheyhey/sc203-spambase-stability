@@ -1,12 +1,13 @@
 # C2-v34
-UTC 2026-11-20T16:50:18Z
-C2 đang mở rộng cùng checkpoint E3 từ 4 lên 32 nguồn DEV_FIT.
-Nhánh lane/c2-method-b. Yêu cầu hiện hành là REQUEST_C2_v34.md.
-E3 TRAIN hoàn tất 2.000 bước trên 147 nguồn. Checkpoint Kaggle 6794d3ff.
-E3 DEV_FIT4 đã thu và verify một lần, đủ 140 waveform cho 28 cặp. C3 chưa giao điểm E3.
-Đối soát API trên bốn account lease v4 được 15 ref C2, 13 COMPLETE đã thu, 2 ERROR lịch sử, 0 active.
-Dispatcher C2 collect-only PID 92833, caffeinate PID 92834.
-Lịch sc203-c2-t-th-c ACTIVE mỗi 15 phút trên chat 01a1f9da-56cb-7873-8d99-e3461e34c9a1.
-Tiếp theo là 196 cặp × 5 w, một REQUEST C3 cho DEV_FIT32, IAD-S và IAD-shuffle.
-E2 full-vocal do C3 giao. FOCUS, P1_PARETO và luật G1 khóa thuộc C1.
+UTC 2026-11-20T17:20Z
+E3 trên 4 nguồn đã verify một lần, đủ 28 cặp và 140 waveform.
+E3 trên 28 nguồn còn lại đang chạy ở hngnguynqucc/sc203-c2-v34-iad-fit196-r1.
+IAD-shuffle trên 32 nguồn đang chạy ở doanemily/sc203-c2-v34-shuffle-fit32-r1, seed 20333.
+IAD-S r1 kết thúc ở 0 bước vì phiên sirvesta128 có 0 CUDA. IAD-S r2 đang chạy trên doanemily, cùng recipe 147 nguồn.
+R2 có thể cần resume, dùng đúng checkpoint và còn đủ quota. R2 không dùng lại ref r1.
+C2 sẽ dựng một REQUEST PQ, ViSQOL, vocal và metric từng lỗi cho E3 khi đủ 224 cặp.
+FOCUS đã khóa tại 0096927e26. G1 và đường Pareto E3 đủ 32 nguồn đang do C1 phụ trách.
+Cổng nhãn lỗi và nhánh vocal HTDemucs đã có code, tám unit test của đối chứng và vòng 2 đạt.
+C3-v34-009 đã cấp hai input của H-C2. Bước tiếp theo là smoke CPU riêng trên hai TRAIN và hai DEV_FIT.
+Dispatcher 92833/caffeinate 92834. Lịch sc203-c2-t-th-c ACTIVE mỗi 15 phút trên chat v34.
 END_REASON=ACTIVE_WORK
