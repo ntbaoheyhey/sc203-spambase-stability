@@ -82,12 +82,13 @@ class Round2Inputs:
         self.cache = cache if cache is not None else (VocalCache(device) if model.vocal_mode == 'stem' else None)
         self.by_id = {row['row_id']:row for row in data.rows} if model.extended else {}
 
-    def for_row(self, row, start, length):
+    def for_row(self, row, start, length, *, waveform_row=None):
         args = {}
         if self.model.prompt_mode == 'labels':
             args['labels'] = type_vector(row['degradations'], self.device)
         if self.model.vocal_mode == 'stem':
-            args['vocal'] = self.cache.window(self.data, row, start, length)[None].to(self.device)
+            stem_row = row if waveform_row is None else waveform_row
+            args['vocal'] = self.cache.window(self.data, stem_row, start, length)[None].to(self.device)
         return args
 
     def for_coordinate(self, coord):

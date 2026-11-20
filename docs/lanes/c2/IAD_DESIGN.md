@@ -74,6 +74,8 @@ G0 của C1 là DIFFERENTIATE: FlashSR đã đưa LR waveform feature nhiều t�
 
 Cập nhật E2 inference: full checkpoint đã nạp trên actual2T4 và render đủ140 waveform/28pairs/4DEV_FITsources ở năm mức w; metadata/hash/native support/FLOAT verification PASS. E2_RENDER_v33.md giữ proof và request C3. Đây đóng kiểm thử render thật, chưa đóng quality hoặc actual GPU resume.
 
-## Kiến trúc vòng 2 đang smoke
+## Kiến trúc vòng 2 đã chạy smoke
 
-Mỗi tầng dùng g = sigmoid(Wt + b), với t là vector 19 nhãn đa trị của biến thể. H-C1 bỏ prompt bằng t = 0 và giữ bias tầng. H-C2 lấy vocal HTDemucs của cả clip X, qua cùng encoder Oobleck đóng băng và một Fusion riêng tại năm tầng. Công thức hiệu chỉnh là w nhân tổng g lần residual từ X và residual từ vocal. Bản bỏ vocal dùng tensor bằng 0 cùng chiều dài. Hai phép bỏ nhánh giữ cùng số tham số. Smoke chạy trên crop TRAIN và DEV_FIT để kiểm support, gradient và đường w = 0. Quyết định huấn luyện vòng 2 dùng số E3, đối chứng và baseline theo FOCUS đã khóa.
+Mỗi tầng dùng g = sigmoid(Wt + b), với t là vector 19 nhãn đa trị của biến thể. H-C1 bỏ prompt bằng t = 0 và giữ bias tầng. H-C2 lấy vocal HTDemucs của cả clip X, qua cùng encoder Oobleck đóng băng và một Fusion riêng tại năm tầng. Công thức hiệu chỉnh là w nhân tổng g lần residual từ X và residual từ vocal. Bản bỏ vocal dùng tensor bằng 0 cùng chiều dài. Hai phép bỏ nhánh giữ cùng số tham số. Smoke native đã kiểm support, gradient và đường w = 0 trên hai nguồn TRAIN và hai nguồn DEV_FIT. Ba cấu hình có cùng 459.812 tham số học. Trong lưới DEV_FIT32 có 88/224 biến thể mang tổ hợp nhãn chưa xuất hiện trong release TRAIN của adapter. [Độ phủ nhãn](learn/prompt_gate.md) · [Output smoke](../../../outputs/lanes/c2/jobs/c2-v34-round2-smoke-r1/collected/iad-round2-smoke/result.json) Quyết định huấn luyện vòng 2 dùng số E3, đối chứng và baseline theo FOCUS đã khóa.
+
+Khi kiểm tra một decoder có thêm nhánh vocal bằng phép hoán vị X, cả đường waveform và đường stem phải nhận cùng bài cho. Prompt vẫn mô tả nhiệm vụ của bài đích. Unit test ghép một đích mang nhãn dark với một nguồn cho mang nhãn volume và kiểm riêng nhãn đưa vào cổng cùng file đầu vào của bộ tách.

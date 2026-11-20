@@ -97,6 +97,21 @@ class RoundTwo(unittest.TestCase):
         self.assertEqual(set(net.learned_state()),set(net.adapters.state_dict()))
         self.assertNotIn('prompt_mode',net.architecture())
 
+    def test_shuffle_takes_stem_from_donor_and_prompt_from_target(self):
+        target = {'row_id': 'target', 'degradations': ['dark']}
+        donor = {'row_id': 'donor', 'degradations': ['volume']}
+        data = SimpleNamespace(rows=[target, donor])
+        cache = Mock()
+        stem = torch.ones(2, 18)
+        cache.window.return_value = stem
+        inputs = Round2Inputs(model(), data, 'cpu', cache=cache)
+
+        result = inputs.for_row(target, 0, 18, waveform_row=donor)
+
+        cache.window.assert_called_once_with(data, donor, 0, 18)
+        self.assertTrue(torch.equal(result['labels'], type_vector(['dark'], 'cpu')))
+        self.assertTrue(torch.equal(result['vocal'], stem[None]))
+
 
 if __name__ == '__main__':
     unittest.main()
