@@ -51,6 +51,8 @@ Trên 28 nguồn FOCUS, FAD-CLAP của E3 ở w = 0,25 thấp hơn S 0,0560 đơ
 
 Mỗi draw lấy lại cùng nguồn cho E3 và năm w IAD-S. C3 kiểm mọi đoạn giữa hai w kề nhau, chọn fidelity cao nhất tại giao điểm riêng cho từng endpoint. Do đó so với đường ở PQ của w=0 vẫn có thể cho hiệu âm dù so đúng hai arm cùng w=0 cho hiệu bằng 0. Khi một số draw thiếu giao, CI95 có điều kiện chỉ mô tả phần có giao. Ở w=1 trên FOCUS, chỉ 1.361/10.000 draw có giao. Phép đo ViSQOL và endpoint vocal của các đối chứng còn thiếu ở lượt này. [Các hiệu, độ phủ, CI95 và số draw thiếu giao](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_paired.csv) · [Trung bình theo arm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/arm_summary.csv)
 
+C3 đã kiểm lại 26/26 hàng cho mục Conditioning Controls từ hai output scalar gốc. K4 khớp cả sáu hiệu cùng w=1 và 20 hiệu theo đường IAD-S, gồm trạng thái tại PQ đích, các khoảng có điều kiện và số draw có hoặc thiếu giao. Sai khác liên tục lớn nhất là 5,50 × 10⁻¹⁵. [Bảng kiểm K4 IAD-S](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv)
+
 ## FAD-CLAP của E3 thực dụng
 
 Bảng ghi FAD của E3 trừ FAD của S. Giá trị âm đồng nghĩa với phân phối embedding E3 gần phân phối sạch hơn theo FAD. Mỗi nguồn có trọng số bằng nhau, chia đều cho các biến thể đủ điều kiện của nguồn. Trong mỗi draw C3 tính lại cả hai FAD, rồi lấy hiệu. CI95 pointwise dùng 10.000 draw theo nguồn, seed 20261120. Cột vocal dùng embedding của bản phối có giọng hát.

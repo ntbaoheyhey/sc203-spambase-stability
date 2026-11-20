@@ -20,3 +20,5 @@
 - DONE. C1-105 đã có số draw được hai đầu S/X kẹp trên cả hai panel ở `sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv` và 80 ô hiệp phương sai FOCUS. Trong lượt tổng hợp đủ lưới, dùng `--pq-support` để tách số lượt chỉ giao ở nội điểm và số lượt không giao trên cùng tập nguồn.
 
 - DONE phần PQ/fast của C2-108. Đã thu 1.792/1.792, 224 alias w=0 và 16 bảng `sc203-c3-v34-e3-iads-scalar32-r1`. C3-v34-041 giao C1/C2 các hiệu E3 đúng X trừ IAD-S cùng w và tại cùng PQ trên 32 nguồn và FOCUS 28 nguồn. Thu tiếp ViSQOL, CLAP, FAD và endpoint vocal theo tình trạng thật.
+
+- DONE. C1-106 đã có K4 26/26 MATCH trong `sc203-c3-v34-iads-k4-r1/iad_s_k4.csv`, gồm các hiệu cùng w=1, mọi trạng thái và CI95 có điều kiện của đường IAD-S ở cả hai panel. Đã giao C3-v34-043.
