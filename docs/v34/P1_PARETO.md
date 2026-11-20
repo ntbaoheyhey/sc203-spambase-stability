@@ -1,0 +1,65 @@
+Trên 4 nguồn E2, 3/3 điểm IAD oracle nằm trong miền PQ của blend có trung bình cao hơn ở cả Mel-SSIM và Multi-Mel-SNR.
+
+# P1 · Đường biên fidelity–quality
+
+Kết luận trên dùng nội suy các trung bình thăm dò. CSV của C3 cung cấp CI95 pointwise của từng tọa độ. CI cho **hiệu ở PQ khớp** cần dựng lại đường blend trong cùng lượt bootstrap theo nguồn. Chưa có CI này hoặc verdict G1. DEV_FIT32 thuộc tập nhạc SonicMaster đã thấy trong huấn luyện.
+
+![Hai đường fidelity tại cùng PQ, trên 4 nguồn](P1_PARETO.png)
+
+## Các điểm có cùng quần thể
+
+| Arm | n nguồn | PQ [CI95] | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |
+|---|---:|---:|---:|---:|
+| S | 4 | 7.375 [6.456, 8.135] | 0.619 [0.580, 0.659] | 5.628 [4.147, 6.900] |
+| Blend α=0.1 | 4 | 7.328 [6.350, 8.115] | 0.635 [0.586, 0.683] | 6.184 [4.716, 7.625] |
+| Blend α=0.2 | 4 | 7.243 [6.203, 8.089] | 0.658 [0.603, 0.712] | 6.341 [5.083, 7.586] |
+| Blend α=0.3 | 4 | 7.172 [6.138, 8.060] | 0.678 [0.622, 0.735] | 6.309 [5.251, 7.367] |
+| Blend α=0.4 | 4 | 7.108 [6.081, 8.029] | 0.697 [0.641, 0.752] | 6.199 [5.329, 7.069] |
+| Blend α=0.5 | 4 | 7.048 [6.011, 7.993] | 0.713 [0.661, 0.765] | 6.041 [5.354, 6.728] |
+| Blend α=0.6 | 4 | 6.983 [5.934, 7.947] | 0.728 [0.681, 0.776] | 5.839 [5.343, 6.334] |
+| Blend α=0.7 | 4 | 6.911 [5.840, 7.888] | 0.743 [0.697, 0.784] | 5.582 [5.289, 5.899] |
+| Blend α=0.8 | 4 | 6.835 [5.746, 7.820] | 0.758 [0.712, 0.792] | 5.205 [5.019, 5.378] |
+| Blend α=0.9 | 4 | 6.749 [5.649, 7.751] | 0.773 [0.729, 0.802] | 4.525 [4.208, 4.841] |
+| X | 4 | 6.622 [5.637, 7.601] | 0.814 [0.792, 0.827] | 6.606 [3.206, 10.007] |
+| Cv(X) | 4 | 6.696 [5.725, 7.642] | 0.557 [0.514, 0.600] | 2.343 [1.502, 3.183] |
+| M1 | 4 | 7.170 [6.171, 7.951] | 0.745 [0.721, 0.771] | 7.791 [3.879, 11.703] |
+| POST | 4 | — | 0.593 [0.559, 0.626] | 5.421 [3.792, 6.908] |
+| DFT0 oracle | 4 | 7.492 [6.856, 7.996] | 0.680 [0.637, 0.717] | 10.432 [7.798, 13.021] |
+| IAD oracle w=0 · Cv sạch | 4 | 7.378 [6.420, 8.118] | 0.660 [0.620, 0.697] | 9.709 [6.570, 12.661] |
+| IAD oracle w=0.25 | 4 | 7.377 [6.392, 8.106] | 0.681 [0.643, 0.716] | 10.363 [7.741, 12.935] |
+| IAD oracle w=0.5 | 4 | 7.296 [6.205, 8.085] | 0.707 [0.673, 0.742] | 10.825 [8.571, 13.135] |
+| IAD oracle w=0.75 | 4 | 7.217 [6.058, 8.068] | 0.730 [0.699, 0.766] | 11.057 [8.998, 13.245] |
+| IAD oracle w=1 | 4 | 7.146 [5.934, 8.053] | 0.748 [0.718, 0.785] | 11.098 [9.010, 13.286] |
+
+Điểm w=0 của E2 là D(E(C)). Cv(X) là D(E(X)). Mỗi hàng dùng cùng panel. Dấu gạch biểu thị metric chưa đủ số nguồn. Đối chứng IAD-S và IAD-shuffle, POST, IAD và DFT0 thực dụng được đưa lên hình khi có đủ cả ba tọa độ trên cùng panel.
+
+## Khoảng cách với blend tại PQ khớp
+
+| Điểm E2 (n=4) | PQ mục tiêu | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |
+|---|---:|---:|---:|
+| IAD oracle w=0.5 | 7.296 | +0.0633 | +4.582 |
+| IAD oracle w=0.75 | 7.217 | +0.0645 | +4.728 |
+| IAD oracle w=1 | 7.146 | +0.0622 | +4.834 |
+
+Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày toàn bộ các mức w có thể ghép. Sai số nội suy và độ bất định của hiệu còn mở. M1 và DFT0 trên hình là các điểm đo trực tiếp.
+
+## Fidelity trên cả DEV_FIT32
+
+| Arm | n nguồn | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |
+|---|---:|---:|---:|
+| S | 32 | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] |
+| Blend α=0.1 | 32 | 0.642 [0.619, 0.665] | 5.727 [5.077, 6.373] |
+| Blend α=0.2 | 32 | 0.659 [0.636, 0.681] | 5.881 [5.247, 6.529] |
+| Blend α=0.3 | 32 | 0.676 [0.654, 0.697] | 5.953 [5.331, 6.590] |
+| Blend α=0.4 | 32 | 0.693 [0.672, 0.713] | 5.980 [5.359, 6.616] |
+| Blend α=0.5 | 32 | 0.710 [0.690, 0.729] | 5.975 [5.342, 6.617] |
+| Blend α=0.6 | 32 | 0.726 [0.706, 0.744] | 5.943 [5.294, 6.611] |
+| Blend α=0.7 | 32 | 0.739 [0.720, 0.757] | 5.886 [5.205, 6.584] |
+| Blend α=0.8 | 32 | 0.750 [0.731, 0.767] | 5.790 [5.062, 6.549] |
+| Blend α=0.9 | 32 | 0.757 [0.739, 0.774] | 5.642 [4.818, 6.536] |
+| X | 32 | 0.784 [0.765, 0.802] | 9.271 [7.722, 10.863] |
+| M1 | 32 | 0.749 [0.725, 0.773] | 9.420 [7.926, 10.960] |
+
+Mỗi nguồn có cùng trọng số. Chỉ ghép tọa độ khi arm và nguồn trùng nhau. Ở lần giao đầu, hàng fidelity đủ 32 nguồn và hàng PQ của blend đủ bốn nguồn.
+
+Nguồn là CSV tổng hợp C3. Hình dùng nguyên mean và CI95 đã giao, không chạy lại bootstrap. [Bảng điểm và độ phủ](../../outputs/lanes/c3/devfit32_v34/arm_summary.csv) · [Bản giải thích của C3](../lanes/c3/DEV_FIT32_v34.md)

@@ -73,3 +73,9 @@ C1 tự làm A1, đọc lại ITU và nguồn gốc về crossed random effects,
 ## C1-v34 ngày 20/11/2026
 
 Từ v34, mọi allocation, reservation và authorization GPU khám phá đang mở đều hết hiệu lực, kể cả D3. Mỗi lane tự kiểm quota và session theo lease.
+
+FOCUS khóa tại 0096927e26 theo năm tiêu chí đã commit ở 2b1630a641. Chọn dark, xband, comp và volume, cộng panel nguồn vocal. C1-084 đã giao cả ba lane. Phần lịch sử test60 chỉ dùng cho báo cáo, không dùng để chọn loại.
+
+G1 dùng bốn contrast fidelity với blend ở PQ khớp và DFT0. Các ngưỡng so với S chuyển sang báo cáo mô tả. IAD-S cùng kiến trúc là điều kiện để viết claim thông tin riêng trong X. Hiện PQ có n=4 và baseline fidelity có n=32; không ghép hai quần thể thành một điểm. P1 và báo cáo tiến độ sử dụng CI95 do C3 xuất.
+
+C1-087 gỡ chặn H-C2 theo C3-v34-007. C3 dùng account owner trong lease để cấp riêng viewer nội bộ cho C2 trên hai gói weight/wheels v25 được nêu trong yêu cầu. Lease v4 không đổi.

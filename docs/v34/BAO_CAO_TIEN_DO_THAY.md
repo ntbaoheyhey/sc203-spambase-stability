@@ -1,0 +1,41 @@
+Trên tập khoanh vùng lịch sử, cả đường qua VAE lẫn bước phục hồi latent đều làm thay đổi giọng hát vượt sàn đo của ba bộ tách. Kết quả này dẫn nhóm tới một thử nghiệm ở decoder. Lợi ích của phương pháp mới trên nhạc được phục hồi thực tế vẫn là câu hỏi mở.
+
+# Báo cáo tiến độ gửi thầy Triết và anh Minh Quân
+
+Cập nhật sáng 21/11/2026, giờ Việt Nam. G1 của phương pháp mới chưa mở.
+
+## Phần I · Theo định hướng của thầy Triết và anh Minh Quân
+
+**Giọng thay đổi ở đâu?** Theo đề nghị của anh Quân, nhóm giữ cùng đoạn nhạc và lần lượt tách giọng từ bản lỗi X, bản sạch C, bản sạch qua một vòng VAE Cv = D(E(C)) và đầu ra SonicMaster S. Ba bộ tách là HTDemucs, SCNet-small và Mel-Band RoFormer. Phép khoanh vùng đã qua cổng lịch sử trên test60 giữ riêng, gồm 60 nguồn, trong đó 48 nguồn có giọng là quần thể chính và 12 nguồn không giọng là đối chứng. Chỉ trích kết quả đã khóa của phép khoanh vùng. [Diễn giải đã khóa](../v32/LOCALISATION_INTERPRETATION.md) · [Phép tính độc lập của C3](../v32/C3_TEST60_INTAKE.md)
+
+| Bộ tách · đã qua cổng khoanh vùng, n = 48 nguồn có giọng | Khoảng cách A giữa Cv và C | Khoảng cách B giữa S và Cv | Sàn separator F | Hiệu ghép A − B [CI95] |
+|---|---:|---:|---:|---:|
+| HTDemucs | 0,705 | 0,698 | 0,262 | +0,007 [−0,058, +0,072] |
+| SCNet-small | 0,703 | 0,707 | 0,250 | −0,004 [−0,074, +0,064] |
+| Mel-Band RoFormer | 0,723 | 0,701 | 0,266 | +0,022 [−0,043, +0,086] |
+
+Khoảng cách được đo giữa hai giọng do cùng một mô hình tách. Cả A và B đều vượt F ở cả ba bộ tách. CI95 của A − B đều chứa 0, nên phép đo chưa xác định được tầng trội. Thiết kế này cũng chưa cho phép nói VAE gây đúng một nửa cảm giác “robot”.
+
+**Tách giọng rồi phục hồi có giúp không?** Method B đi theo nhánh N của luật đã đăng ký vì không xác định được tầng trội. Nhóm đóng nhánh đó trước khi fit ứng viên, nên không có hiệu số Method B so với baseline. D3 là phép thử trực tiếp khác, đã tạo hai hệ thống tách–phục hồi trên 14 cặp thuộc hai nguồn vocal, ở mức thăm dò. Với D3, kết luận cần cả fidelity của giọng và PQ của bản phối. Lúc lập bảng, nhóm chưa có đủ hiệu ghép và CI95 cho hai điều kiện đó. [Kết quả Method B](../lanes/c2/NEGATIVE_REPORT.md) · [Thử nghiệm D3](../lanes/c4/D3_PROBE_NOTE.md)
+
+**Tập trung vào vài loại lỗi.** Nhóm khóa bốn loại trước khi đọc kết quả IAD theo loại. Dark và xband kiểm phần âm sắc giọng còn trong hỗn hợp; compression kiểm diễn biến cường độ giọng và nền; volume kiểm khả năng giữ chi tiết khi mức âm tuyệt đối mơ hồ. Nhóm giữ thêm panel giọng hát theo nhãn nguồn. Trong DEV_FIT32 có 26 nguồn mang lỗi FOCUS và 17 nguồn có giọng; hợp có 28 nguồn. Trong DEV_GATE và CONFIRM, hợp tương ứng có 256 và 522 nguồn đủ điều kiện theo manifest. Đây là số nguồn có sẵn, chưa phải cỡ mẫu đã chấm. [FOCUS và lý do loại các lỗi khác](FOCUS_v34.md)
+
+## Phần II · Mở rộng của nhóm
+
+**Từ VAE đến IAD.** Vì sai khác đã xuất hiện ở đầu ra VAE, nhóm thử đưa thông tin còn trong X vào một adapter nhỏ ở decoder trong khi đóng băng hệ thống nền. E2 dùng latent từ bản sạch để hỏi decoder có khả năng tận dụng thông tin này hay không. E3 dùng latent SonicMaster dự đoán để kiểm phép phục hồi có thể triển khai.
+
+| Kết quả thăm dò | Số nguồn | Hiệu trung bình [CI95 theo nguồn] |
+|---|---:|---|
+| Blend α=0,2 trừ S, Mel-SSIM | 32 | +0,0292 [+0,0238, +0,0352] |
+| Cùng phép so, Multi-Mel-SNR | 32 | +0,512 dB [+0,350, +0,671] |
+| Cùng phép so, Audiobox PQ | 4 | −0,132 [−0,254, −0,035] |
+| IAD oracle w=1 trừ DFT0 oracle, Mel-SSIM | 4 | +0,0678 [+0,0512, +0,0844] |
+| Cùng phép so, Multi-Mel-SNR | 4 | +0,666 dB [−0,046, +1,319] |
+
+Trên đúng bốn nguồn E2, ba mức w nằm trong miền PQ đã đo của blend. Khi nội suy các trung bình ở cùng PQ, IAD cao hơn blend khoảng 0,062–0,065 Mel-SSIM và 4,58–4,83 dB Multi-Mel-SNR. Các hiệu nội suy này chưa có CI95 ghép. M1 và DFT0 cũng là các đối chứng mạnh. Đường E3 thực dụng đủ 32 nguồn, IAD-S cùng kiến trúc và IAD-shuffle sẽ quyết định liệu lợi ích có chuyển sang sử dụng thực tế và có phụ thuộc thông tin riêng trong X hay không. [Bảng P1 và CI95 từng tọa độ](P1_PARETO.md) · [So ghép E2 với DFT0](../v33/E2_REVIEW.md)
+
+**Đo lại giọng và xác nhận.** C3 đã định nghĩa đầu ra IAD như phiên bản thứ năm. Với từng separator, lấy mức giảm khoảng cách giọng từ S đến đầu ra mới, chia cho khoảng cách S còn vượt sàn F. Báo tử, mẫu, khoảng cách Cv sạch và CI theo nguồn; mẫu gần 0 thì giữ hiệu tuyệt đối và đánh dấu tỷ lệ không xác định theo quy tắc đã viết. Chỉ số này theo dõi phần sai khác của bản phục hồi có thể lấy lại, chưa quy toàn bộ mức lấy lại cho VAE. [Định nghĩa endpoint vocal của C3](../lanes/c3/VOCAL_ENDPOINT_v34.md)
+
+E0 trên hợp FOCUS/vocal có 28 nguồn đủ fidelity và bốn nguồn đủ PQ. Với biên PQ thăm dò −0,05 và phương sai lấy từ blend, C3 ước tính riêng phép kiểm PQ cần 90 nguồn nếu hai hệ ngang PQ, hoặc 350 nếu IAD thấp hơn 0,025; chỉ có 256 nguồn đủ điều kiện trong DEV_GATE. Đây là kịch bản lập kế hoạch, chưa phải cỡ mẫu chốt. [E0 trên đúng quần thể](../lanes/c3/E0_DEV_FIT32_v34.md)
+
+C1 sẽ cố định cỡ mẫu, biên không kém hơn và phép so blend ở PQ khớp từ E0 trước khi mở G1. Huấn luyện và DEV lấy từ những nguồn SonicMaster đã thấy. EXT chỉ dùng để đánh giá sau kiểm license; OFFICIAL chạy một lần khi có chữ ký F8. MUSHRA nhỏ với người ngoài nhóm dành cho hệ thống đã đóng băng ở cuối nghiên cứu. [Luật G1](../v33/G1_RULE.md) · [Kế hoạch nghe](../v33/MUSHRA_ANALYSIS_PLAN.md)

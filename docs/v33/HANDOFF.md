@@ -32,3 +32,7 @@ C1 đã kiểm D3 plan b2b61147: 14 items/order/renderer/original+transport bind
 Checkpoint af197c8f7d60cfc87039a453bda749e4c3721583 đã push/readback; C1-080 gửi đúng một lần cho C2/C3/C4. Allocation D3 đã có hiệu lực ở mức phân bổ, chưa quyền save. C4-114 yêu cầu này và C4-115 sửa pin review thành c54895ed60311e1e2ce6e2cd6e8e38f1561dd4ea; không dùng 52d751e8 cho file mới. remote.origin.fetch chỉ main: muốn tracking lane mới phải fetch explicit refspec; git show immutable SHA vẫn là authority.
 
 MUSHRA_ANALYSIS_PLAN và learn/MUSHRA_INFERENCE cụ thể hóa missingness, screened/eligible, bootstrap hai chiều và mô hình từng paired difference theo người/nguồn. Chưa dữ liệu hoặc hiệu chuẩn, chưa mở P3/CONFIRM hoặc tuyển người. Không đổi paper/PDF từ phần chuẩn bị này. Những bước gửi C1-080 còn ghi ở đoạn lịch sử đã hoàn tất.
+
+## C1-v34
+
+Đọc docs/v34/WAKE_READS.md. Bản hiện hành của FOCUS khóa tại 0096927e26, P1 đã có oracle n=4 so với blend ở PQ khớp và bảng fidelity n=32. C1-084 giải phóng bảng IAD theo loại. G1 đã sửa quần thể, comparator và quy nguyên nhân; chưa đủ E0 để khóa n/NI. C4-117 và C3-v34-004 đã tích hợp, không lặp các receipt v33. C1-086 dành cho lần tính lại của C3 trước khi đưa số vào paper. Xem NEXT_ACTIONS cho việc còn làm và nguồn số.

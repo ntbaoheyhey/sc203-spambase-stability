@@ -2,7 +2,7 @@ C1 khóa bốn loại lỗi `dark`, `xband`, `comp`, `volume` và panel vocal th
 
 # Tập FOCUS v34
 
-**LOCKED**. Năm tiêu chí bên dưới đã được commit tại `2b1630a6415fa5205313e5c30f43655da851fa54` trước khi chọn. Commit mang thông điệp `Lock the four FOCUS types and vocal population before IAD breakdown` là mốc phát hành cho các lane.
+**LOCKED**. Năm tiêu chí bên dưới đã được commit tại `2b1630a6415fa5205313e5c30f43655da851fa54` trước khi chọn. Commit khóa là `0096927e2665a03bf21786d93b3a0c1c21c72ce6`, đã báo cho C2, C3 và C4 bằng INFO C1-084.
 
 ## Tiêu chí đã viết trước
 
@@ -52,3 +52,16 @@ Trong DEV_FIT32 có 26 nguồn mang ít nhất một loại FOCUS đủ điều 
 | stereo | 10 / 116 / 255 | Generator cộng hai kênh rồi nhân bản. Thành phần side mất đi dù Mel-SSIM của X cao. |
 
 Liên hệ với robot, chìm và rè là giả thuyết cơ chế. Điểm spectral hoặc nhãn vocal upstream chưa phải đánh giá nghe. Các ràng buộc của gain, shelf, bandpass, nhánh vocal và phép cộng kênh đã được đối chiếu trực tiếp. [Hàm DSP](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts/deg_functions.py) · [Trình sinh và ghi FLAC](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts/degrade_final.py)
+
+## Bổ sung sau khóa, 21/11/2026
+
+C3-v34-006 đã giao CI95 theo đúng mask đơn lỗi của commit 0096927e26. Bảng này bổ sung độ bất định cho số baseline đã dùng.
+
+| Loại | n nguồn | Mel-SSIM của S [CI95] | Mel-SSIM của X [CI95] | LSD của S, dB [CI95] |
+|---|---:|---:|---:|---:|
+| dark | 8 | 0.658 [0.617, 0.705] | 0.939 [0.905, 0.967] | 14.310 [12.684, 15.984] |
+| xband | 8 | 0.677 [0.642, 0.733] | 0.908 [0.876, 0.940] | 11.913 [10.892, 13.213] |
+| comp | 5 | 0.672 [0.627, 0.722] | 0.894 [0.850, 0.930] | 14.464 [11.887, 17.110] |
+| volume | 17 | 0.651 [0.616, 0.690] | 0.915 [0.876, 0.948] | 14.576 [13.463, 15.712] |
+
+Nguồn C3 theo cùng mask đã khóa. [Điểm và CI95](../../outputs/lanes/c3/devfit32_v34/focus_scores.csv)

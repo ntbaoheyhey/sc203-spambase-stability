@@ -76,29 +76,29 @@ results are available. The main hypotheses are that input access helps
 more for approximately reversible corruptions, exceeds trivial blending,
 and benefits from selective rather than indiscriminate conditioning.
 
+
 \section{Related Work and Scope}
-Latent music restoration is not restricted to one formulation.
 LOUDAR~\cite{loudar} combines a diffusion prior with latent operator
-optimization. Speech systems such as DiTSE and VoiceBridge
-~\cite{ditse,voicebridge} also study fidelity and latent representations.
-Their results motivate careful evaluation, but do not establish that
-an adapter transfers to polyphonic music or to this codec.
+optimization. DiTSE and VoiceBridge~\cite{ditse,voicebridge} address
+fidelity in speech. Music adds overlapping instruments and voices
+whose relative levels and timbres can change under restoration.
 
-The closest architectural precedent is FlashSR~\cite{flashsr}: its
-super-resolution vocoder injects features of the low-resolution
-waveform into multiple vocoder layers and evaluates music.
-DisCoder~\cite{discoder} adapts a music codec decoder and supplies
-encoder features. AudioGAR~\cite{audiogar} adapts a decoder to latents
-closer to those produced by a frozen generator, including a music model.
-BaME~\cite{bame} uses degraded phase in a speech vocoder and explicitly
-handles unreliable phase. StableSR~\cite{stablesr} is a cross-domain
-precedent for controllable decoder feature conditioning.
+FlashSR~\cite{flashsr} supplies low-resolution waveform features to
+multiple layers of a music super-resolution vocoder.
+DisCoder~\cite{discoder} passes encoder features to an adapted music
+decoder. AudioGAR~\cite{audiogar} addresses a different source of
+error by training a decoder on latents produced along the path to
+generation. BaME~\cite{bame} illustrates a risk of reusing the
+observation: reverberant phase can impair speech quality.
+StableSR~\cite{stablesr} varies the strength of decoder conditioning
+to study the fidelity--realism tradeoff in images.
 
-Consequently, neither input-aware music vocoding nor decoder adaptation
-is claimed as new. The distinction to test is whether a small adapter
-inside a frozen music restoration decoder improves a controlled
-frontier over heterogeneous corruptions. A successful oracle result
-alone would not establish that distinction under predicted latents.
+These precedents motivate two distinct comparisons in music. A
+waveform blend tests how much of the same tradeoff is available
+through mixing alone. A matched adapter conditioned on $S$ tests
+whether the degraded observation $X$ supplies additional
+information. Both controls matter when the decoder may also
+benefit from adapting to predicted latents.
 
 \clearpage
 \section{Input-Aware Decoding}
@@ -289,39 +289,46 @@ Full-song tests additionally report continuous-track and boundary
 behavior; repetition of short clips is not evidence of long-form
 restoration.
 
-\subsection{Historical Pipeline Analysis}
-A previous source-paired analysis attributed 97.87\% of a specified
-Mel-SSIM drop to the codec term (95\% CI [97.20, 98.46], 100 training
-sources). This is an operational decomposition, not a mathematical
-ceiling or a proportion of perceived damage. Earlier chunking
-audits also showed that scheduling and scoring support can change
-tail metrics. An extra strict-stop rule was structurally identical
-to PR5 at one tested duration.
 
-The prior localization report found no dominant stage; a confidence
-interval crossing zero does not establish equivalence of codec
-and transformer effects. These internal historical summaries
-motivate transparent measurement, but their held-out waveforms
-and outcomes are not reused to tune IAD. The historical analysis
-table is reserved for an auditable summary, separate from D1 results.
+\subsection{Analysis of the Codec, Vocal Stages, and Chunking}
+Phase R assigned 97.87\% of a specified Mel-SSIM drop to the codec
+term (95\% CI [97.20, 98.46], 100 training sources). The
+decomposition concerns this metric and rendering path. Vocal
+artifacts require a separate measurement.
+
+Three separators extracted vocals from the same four versions:
+degraded $X$, clean $C$, its codec round trip $C_v=D(E(C))$, and
+restored $S$. On the 48 vocal sources in the locked historical
+test60 panel, both the $C_v$--$C$ distance ($A$) and the
+$S$--$C_v$ distance ($B$) exceeded the empirical separator
+floor. Their paired differences spanned zero for every separator
+(Table~\ref{tab:audit}). The prespecified decision found no
+dominant stage. The stage-selected Method B route therefore
+closed before fitting a candidate.
 
 \begin{table}[ht]
 \centering
-\begin{tabularx}{\columnwidth}{@{}Y c c@{}}
+\begin{tabularx}{\columnwidth}{@{}Y r l@{}}
 \toprule
-Historical analysis & Source $n$ & Effect [95\% CI]\\
+Separator & $A-B$ & Paired 95\% CI\\
 \midrule
-Codec decomposition & \pending & \pending\\
-Codec comparison & \pending & \pending\\
-Chunk/support controls & \pending & \pending\\
-Vocal localization & \pending & \pending\\
+HTDemucs & $+0.007$ & $[-0.058,\ 0.072]$\\
+SCNet-small & $-0.004$ & $[-0.074,\ 0.064]$\\
+Mel-Band RoFormer & $+0.022$ & $[-0.043,\ 0.086]$\\
 \bottomrule
 \end{tabularx}
-\caption{T1. Reserved historical audit summary. Entries will be
-transcribed from the evidence ledger with cohort and estimator
-identifiers; no historical outcome becomes a D1 treatment effect.}
+\caption{Historical vocal localization, raw whole clips.
+Each row uses the same 48 vocal sources. The comparison does
+not estimate the fraction of perceived robotic voice.}
 \label{tab:audit}
 \end{table}
+
+The chunk audit found that removing a redundant final chunk
+changed tail quality on 64 training sources. Adding the same
+stopping rule to PR5 at the tested duration gave an identical
+schedule. IAD and its controls therefore share chunk boundaries,
+scored support, precision, and gain. The historical panel is
+reserved for this analysis.
 
 \subsection{Metrics and Evaluator Status}
 Fidelity endpoints include Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD,
@@ -333,9 +340,9 @@ separately specified sensitivity check.
 
 The evaluator remains partial. Reference checks cover 28 items
 from four sources and eight fast full/prefix comparisons; reference
-PQ/ViSQOL and vocal-proxy rows are now available. E0 estimates on
-these same four sources provide baseline variance proxies, not
-independent additional samples or established IAD power.
+PQ/ViSQOL and vocal-proxy rows are available. The expanded
+development set has baseline fidelity across 32 sources; the
+complete quality coordinates currently cover the four-source pilot.
 Joint-GO sensitivity, embedding bootstrap, and vocal validity remain open.
 
 \clearpage
@@ -415,7 +422,7 @@ Each source bootstrap draw reconstructs the quality match and
 the fidelity contrast. Holding the fitted alpha fixed would omit
 its uncertainty. Interpolated values are approximations, not
 waveforms that have actually been generated and scored.
-A separately budgeted development diagnostic must estimate
+A development diagnostic must estimate
 interpolation error before making a frontier claim.
 
 \begin{figure}[ht]
@@ -439,17 +446,18 @@ the draft uses 10,000 draws and seed 20261120. FAD is recomputed
 as a distributional functional from resampled source embeddings.
 There is no fictitious per-source FAD observation.
 
-The proposed G1 threshold is a mean gain of at least 0.03
-Mel-SSIM and 0.5 dB Multi-Mel-SNR, positive paired confidence
-evidence, PQ non-inferiority at $-0.05$, superiority to the
-matched-quality blend, and quality/type-specific safeguards.
-These values are \textbf{not locked}: E0 power, type margins,
-nonlinear inference, and event panels are still required.
-Four superiority claims use Holm adjustment.
-Detecting a positive effect is distinct from passing the whole rule:
-at a true mean equal to a mean threshold, that condition alone passes
-about half the time under symmetric sampling. E0 must assess joint
-GO sensitivity above the thresholds as well as detection power.
+
+G1 uses the union of single-effect dark EQ, multiband EQ,
+compression and volume examples with the vocal panel. Each source
+receives equal weight. Other types are reported descriptively.
+At a frozen practical operating point, the four primary contrasts
+are two fidelity measures against the matched-PQ blend and against
+DFT0. Quality non-inferiority also applies to DFT0. Gains over
+$S$ alone were attainable by blending in the development pilot.
+C3 must calibrate paired uncertainty, sample size and safeguards
+before the gate rule is locked. The claim that $X$ carries the
+benefit additionally requires superiority over a matched IAD-$S$
+control. A shuffled-input control probes source correspondence.
 
 At most four gate events are permitted project-wide, with at most
 two method-design rounds for G1. An allocation of 0.0125 per event
@@ -511,7 +519,7 @@ Full vs.\ no vocal features & \pending & \pending & \pending\\
 $w=0$ / export control & \pending & \pending & \pending\\
 Input / prompt controls & \pending & \pending & \pending\\
 Five degradation groups & \pending & \pending & \pending\\
-All 19 type safeguards & \pending & \pending & \pending\\
+Other types (descriptive) & \pending & \pending & \pending\\
 Vocal panel & \pending & \pending & \pending\\
 D3 stem-restoration probe & \pending & \pending & \pending\\
 \bottomrule
@@ -547,19 +555,18 @@ outputs; a favorable example cannot replace cohort inference.}
 \end{figure}
 
 \subsection{Bounded Stem-Restoration Probe}
-The separate D3 probe evaluates separation followed by restoration
-and remixing under a one-week scope and a fixed kill rule.
-Its mixture and identity controls distinguish restoration from
-separator artifacts and recombination effects. D3 is neither
-the main IAD method nor a reopening of the historical Method B
-branch. A negative or inconclusive probe is retained as such.
 
-Vocal endpoints use explicitly described proxies and separator
-floors. Neither a separator output nor an automatically assigned
-vocal label becomes human ground truth. No listening judgment is
-assigned by the software agent. Any interpretation of robotic
-voice artifacts requires the frozen-system human study and
-cannot rest solely on a surrogate metric.
+D3 separates the mixture, restores the stems and remixes them.
+Mixture and identity controls quantify the added effect of stem
+processing. Its decision uses both vocal fidelity and mixture PQ.
+
+In the five-version vocal endpoint, the same separator measures
+distance $d$ to its own estimate of the clean vocal. For each
+separator, recovery by system $Y$ is the ratio of the mean paired
+improvement $d(S)-d(Y)$ to the mean excess $d(S)-F$ above its
+floor $F$. The clean codec distance is reported alongside this
+ratio. Ratios with an unsupported denominator remain undefined.
+Robotic voice is a listening question.
 
 \clearpage
 \section{Confirmation, Listening, and Reporting}
@@ -567,11 +574,11 @@ cannot rest solely on a surrogate metric.
 The implementation record binds source code, model weights,
 manifests, training recipes, and evaluator versions to each result.
 Waveform and checkpoint hashes remain with the remote artifacts.
-The planned P1 allocation is capped at 100 GPU-hours across the
-paired method and no-X arms, rendering, and the possible second
-round; unused capacity does not authorize an unrecorded search.
-Table~\ref{tab:cost} will report actual consumption, not the cap as
-if it had been spent.
+
+Table~\ref{tab:cost} reports measured accelerator time by arm,
+including failed runs. Each exploratory result records its source
+count, software revision and output location. Gate evaluations
+add frozen model and scorer versions.
 
 \begin{table}[ht]
 \centering

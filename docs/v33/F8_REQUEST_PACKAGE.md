@@ -24,3 +24,5 @@ Không ngoại suy timing K1+ thành timing adapter. C3/C4 cập nhật dự to�
 C3 tạo một evaluation ledger gồm exact refs, dataset hash, source support, attempt/failure, config/scorer hashes và output hashes. Retry vì platform phải giữ bytes/config/seed, bảo tồn lỗi và không xem số để sửa thiết kế. C1 nhận aggregate một lần, áp family đã khóa; bảng T5 báo mean/CI, paired deltas, missingness và tất cả arm đã freeze. OFFICIAL chỉ đánh giá, không chọn w hoặc prompt.
 
 Chữ ký nhóm: **chưa có**. FREEZE_SHA: **chưa có**. Tổng budget: **chưa có**. Người chịu trách nhiệm chấm: C3. C1 chỉ mở bước xin F8 sau khi gói đã cụ thể đủ để nhóm duyệt.
+
+Khi nhóm xem F8 cho D1, hồ sơ cần trỏ đến commit FOCUS 0096927e26, luật G1 đã khóa và verdict trong GATE_LOG, hệ E3 thực dụng và các baseline freeze, bảng CONFIRM và thông tin license của EXT. Hiện F8 vẫn ở bản nháp, phần ký để trống.
