@@ -38,3 +38,5 @@ MUSHRA_ANALYSIS_PLAN và learn/MUSHRA_INFERENCE cụ thể hóa missingness, scr
 Đọc docs/v34/WAKE_READS.md. Bản hiện hành của FOCUS khóa tại 0096927e26, P1 đã có oracle n=4 so với blend ở PQ khớp và bảng fidelity n=32. C1-084 giải phóng bảng IAD theo loại. G1 đã sửa quần thể, comparator và quy nguyên nhân; chưa đủ E0 để khóa n/NI. C4-117 và C3-v34-004 đã tích hợp, không lặp các receipt v33. C1-086 dành cho lần tính lại của C3 trước khi đưa số vào paper. Xem NEXT_ACTIONS cho việc còn làm và nguồn số.
 
 Bổ sung 21/11: C3-v34-010 hoàn tất K4 cho số oracle n=4 trước khi paper dùng. C3-v34-012 cung cấp bốn biên loại theo C1-088. C2-101 và C3-v34-013 đã tích hợp. Xem G1_RULE và P1, không dùng lại trạng thái chờ K4 phía trên.
+
+C3-v34-026 đã hoàn tất C1-099. Bảng 3 ở mục *Conditioning Controls* báo các hiệu shuffle ở cả năm mức w trên 32 nguồn, sau khi tích hợp C3-v34-027 tại fbafc75f2b. Phép so E3 với blend và IAD-S ở cùng PQ cùng phép so với DFT0 thực dụng là các bước tiếp theo. [Bảng K4](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-donor-k4-r1/donor_k4.csv) · [Các phụ thuộc hiện tại](../v34/BLOCKED.md)

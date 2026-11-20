@@ -342,6 +342,14 @@ def donor_diagnostic(path):
             f"[Bảng donor của C3]({report_link(path)})",
         )
     )
+    k4 = path.parent.parent / "sc203-c3-v34-donor-k4-r1" / "donor_k4.csv"
+    if path.parent.name == "sc203-c3-v34-shuffle-donor-r1" and k4.is_file():
+        lines.extend((
+            "",
+            "C3 đã tính lại từ đầu ra gốc cả 15 ước lượng của năm hàng DEV_FIT32, gồm số nguồn, trung bình và hai cận CI95. "
+            "Bản thảo sử dụng năm hàng này. Hai hàng FOCUS/vocal và bản phối có giọng là kết quả thăm dò ngoài phạm vi lần tính lại. "
+            f"[Bảng K4 của toàn bộ 32 nguồn]({report_link(k4)})",
+        ))
     return lines
 
 

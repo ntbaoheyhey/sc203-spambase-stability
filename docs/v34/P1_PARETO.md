@@ -133,3 +133,5 @@ Giữ latent và checkpoint của E3. Tại mỗi w, thay X đích bằng X củ
 | Bản phối có giọng | 1 | 17 / 119 | 0.393 [0.281, 0.540] | -0.04186 [-0.05253, -0.03144] | 0.00702 [0.00371, 0.01098] |
 
 C3 cân đều nguồn đích, dùng 10.000 draw (seed 20261120) và giữ cố định hoán vị nguồn cho (seed 20333). Các hàng FOCUS/vocal và bản phối có giọng chồng lấn với tập đầy đủ. Đây là phép đo trên waveform cả bản phối. So IAD với IAD-S tại PQ khớp và endpoint theo separator là hai phép đo riêng. [Bảng donor của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_summary.csv)
+
+C3 đã tính lại từ đầu ra gốc cả 15 ước lượng của năm hàng DEV_FIT32, gồm số nguồn, trung bình và hai cận CI95. Bản thảo sử dụng năm hàng này. Hai hàng FOCUS/vocal và bản phối có giọng là kết quả thăm dò ngoài phạm vi lần tính lại. [Bảng K4 của toàn bộ 32 nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-donor-k4-r1/donor_k4.csv)

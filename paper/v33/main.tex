@@ -10,7 +10,7 @@
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[bookmarks=false,hidelinks,
   pdftitle={Input-Aware Decoding for Frozen Latent Music Restoration},
-  pdfsubject={SC203 v34 exploratory oracle pilot},
+  pdfsubject={Exploratory oracle pilot and predicted-latent conditioning control},
   pdfauthor={Anonymous Authors}]{hyperref}
 \renewcommand{\theHtable}{\thetable}
 \title{Input-Aware Decoding for Frozen Latent Music Restoration}
@@ -27,7 +27,7 @@
 \sloppy
 \begin{document}
 \maketitle
-\noindent\textbf{Internal draft --- oracle development pilot only.}\par
+\noindent\textbf{Internal draft. Exploratory development results.}\par
 \begin{abstract}
 Generative music restoration can improve apparent quality while changing
 details of the original recording. A latent codec introduces an additional
@@ -42,11 +42,13 @@ question is whether input access improves fidelity at matched predicted
 quality across heterogeneous degradations, without copying the corruption.
 The evaluation design combines source-disjoint development and confirmation
 sets, degradation-specific safeguards, cost reporting, and a planned
-human listening study. Input-conditioned vocoders and decoder adaptation
-already exist; the proposed contribution is a controlled test of their
-value in this frozen, multi-degradation setting. A four-source clean-latent pilot showed positive exploratory
-matched-quality contrasts against blending at one strength.
-Practical restoration and perceptual benefit require confirmation.
+human listening study. In a four-source clean-latent pilot, IAD
+exceeded blending on both fidelity measures at matched predicted
+quality at one strength. With predicted latents held fixed on 32
+development tracks, swapping the degraded input between tracks moved
+the output toward the donor on average and increased clean-target
+error at all four positive strengths. Whether correctly paired input improves
+restoration at matched quality remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -184,8 +186,9 @@ The initial optimizer is AdamW at $10^{-4}$, zero weight decay,
 batch size one with four-step accumulation, and seed 20333.
 Step budget, data order, crop, loss, and precision are shared.
 The E2 pilot completed 400 steps on 64 training sources per arm;
-its sampled coordinates and recipe match. The first E3 recipe fixes
-2,000 steps and 147 sources, but has no reported outcome here.
+its sampled coordinates and recipe match. E3 trained the adapters for
+2,000 steps on 147 sources before the conditioning test in
+Section~\ref{sec:conditioning}.
 Checkpoint, probe, and RNG state are saved for resume.
 
 \subsection{No-Input Baseline and Later Extensions}
@@ -343,9 +346,9 @@ The evaluator remains partial. Reference checks cover 28 items
 from four sources and eight fast full/prefix comparisons; reference
 PQ/ViSQOL and vocal-proxy rows are available. Reference PQ and fidelity now cover all 32 development
 sources for $C$, $X$, $D(E(X))$, and $S$. The measured oracle
-and blend curves remain paired on four sources. All practical
-IAD outputs have been rendered for scoring; practical comparisons
-and vocal validation remain open.
+and blend curves remain paired on four sources. The practical
+conditioning control covers 32 sources. Matched-quality comparisons
+with predicted latents and the vocal endpoints remain open.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
@@ -491,52 +494,60 @@ their no-X baselines separates oracle capacity from practical
 benefit. Oracle gain alone remains compatible with a latent or
 context mismatch; similar DFT0 gains weaken attribution to input.
 
+\subsection{Conditioning Controls}
+\label{sec:conditioning}
+For each target track, we kept the E3 weights and its predicted
+latent fixed. We decoded it with its own degraded waveform $X_t$
+and again with a different track's degraded waveform $X_d$.
+One length-compatible donor assignment was held fixed across all
+five strengths. The 32 target tracks come from SonicMaster's
+training catalog.
+
+Let $\Delta Y$ be the shuffled output minus the correctly
+conditioned output at the same $w$, and let $v=X_d-X_t$.
+The signed projection $\langle\Delta Y,v\rangle/\langle v,v\rangle$
+measures movement along the donor direction and can exceed one.
+For each reference waveform, $\Delta\mathrm{MSE}$ is the mean
+squared error after the swap minus the error with the target's own input.
+
+% C3-v34-026, pin 7da8ed7a4f3f9a7aa1bdcaba2bb6815aec7846ea.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-donor-k4-r1/donor_k4.csv
 \begin{table}[ht]
 \centering
-\begin{tabularx}{\columnwidth}{@{}Y c c c@{}}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\newcommand{\estci}[3]{\begin{tabular}{@{}c@{}}$#1$\\$[#2,#3]$\end{tabular}}
+\begin{tabular}{@{}c c c c@{}}
 \toprule
-Comparison / panel & $n$ & Effect [CI] & Type NI\\
+ & & \multicolumn{2}{c}{$10^3 \times \Delta\mathrm{MSE}$}\\
+\cmidrule(l){3-4}
+$w$ & Projection & Degraded donor & Clean target\\
 \midrule
-Practical IAD vs.\ DFT0 & \pending & \pending & \pending\\
-Full vs.\ no prompt gate & \pending & \pending & \pending\\
-Full vs.\ no vocal features & \pending & \pending & \pending\\
-$w=0$ / export control & \pending & \pending & \pending\\
-Input / prompt controls & \pending & \pending & \pending\\
-Five degradation groups & \pending & \pending & \pending\\
-Other types (descriptive) & \pending & \pending & \pending\\
-Vocal panel & \pending & \pending & \pending\\
-D3 stem-restoration probe & \pending & \pending & \pending\\
+0    & \estci{0}{0}{0} & \estci{0}{0}{0} & \estci{0}{0}{0}\\[3pt]
+0.25 & \estci{0.177}{0.107}{0.272} & \estci{-12.178}{-15.037}{-9.540} & \estci{1.316}{0.513}{2.254}\\[3pt]
+0.50 & \estci{0.355}{0.206}{0.562} & \estci{-22.958}{-28.073}{-18.201} & \estci{2.698}{1.427}{4.204}\\[3pt]
+0.75 & \estci{0.526}{0.288}{0.858} & \estci{-31.133}{-37.753}{-24.888} & \estci{4.271}{2.630}{6.250}\\[3pt]
+1.00 & \estci{0.671}{0.342}{1.132} & \estci{-35.849}{-43.251}{-28.805} & \estci{6.005}{3.946}{8.459}\\
 \bottomrule
-\end{tabularx}
-\caption{T3. Reserved ablation and degradation assessments. Group labels
-follow the SonicMaster taxonomy. Interactions, ablations, and
-descriptive type breakdowns have distinct inferential roles.
-NI denotes a prespecified non-inferiority assessment.}
-\label{tab:ablations}
+\end{tabular}
+\endgroup
+\caption{E3 input swap on 32 development tracks, with seven
+paired variants per track at each strength. Means weight tracks
+equally. Brackets give pointwise 95\% intervals from 10,000
+target-track bootstrap draws (seed 20261120), conditional on one
+donor permutation (seed 20333).}
+\label{tab:donor}
 \end{table}
 
-\subsection{Conditioning Controls}
-IAD-$S$ trains the same adapter on features re-encoded from
-$S$, testing information in $X$ beyond the restorer's output.
-IAD-shuffle keeps the target latent and trained weights fixed,
-assigning a different length-compatible donor per source with
-one seeded cycle across strengths. This inference-only control
-tests sensitivity to source correspondence. Prompt and vocal
-ablations each vary one condition during matched training.
-The $w=0$ and export checks isolate representation effects.
-
-\begin{figure}[ht]
-\centering
-\slot{3.1cm}{\textbf{F3: reserved diagnostic panels}\\[4pt]
-FOCUS safeguards and descriptive effects across 19 types.\\[4pt]
-Vocal/mixture results with separator limitations.\\[4pt]
-Continuous-track and chunk-boundary behavior.\\[4pt]
-\emph{Pilot tables precede these future panels.}}
-\caption{F3. Planned heterogeneity and long-form analysis.
-Sources and crops are fixed by metadata rules before inspecting
-outputs; a favorable example cannot replace cohort inference.}
-\label{fig:groups}
-\end{figure}
+At $w=0$ all three contrasts were zero (Table~\ref{tab:donor}).
+At every positive strength the mean projection pointed toward the
+degraded donor and the mean MSE to the clean target increased.
+This tests whether the decoder responds to the identity of the
+conditioning track. To establish that $X$ adds useful detail at
+matched predicted quality, we compare correct-$X$ E3 with the
+same adapter architecture trained on features re-encoded from $S$
+(IAD-$S$). That comparison is pending.
 
 \subsection{Bounded Stem-Restoration Probe}
 
@@ -665,15 +676,12 @@ separator errors require explicit uncertainty and coverage.
 All failures and non-improvements remain reportable.
 
 \section{Conclusion}
-The proposed experiment asks whether degraded-input features add
-useful information to a frozen music restoration decoder beyond
-decoder adaptation and waveform blending. The oracle pilot shows
-a matched-quality advantage over blending at one strength on
-four sources, alongside adverse metric shifts at others.
-Validation with predicted latents remains open. G0 requires differentiation from existing
-input-conditioned vocoders; G1 is still a draft pending E0 and
-valid event-level inference. No method-success, perceptual, or
-submission-readiness claim is made at this stage.
+On four clean-latent pilot tracks, IAD exceeded blending at
+matched PQ at one strength. On 32 tracks with predicted latents,
+swapping in another track's input increased clean-target error
+at every positive $w$. E3 still needs comparison with blending
+and IAD-$S$ at matched PQ and with practical DFT0 under the PQ
+non-inferiority rule. G1 awaits power estimates for the full rule.
 
 \clearpage
 \bibliography{references}
