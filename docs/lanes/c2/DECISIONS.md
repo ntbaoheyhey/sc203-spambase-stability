@@ -127,3 +127,7 @@ Heartbeat cùng ID vẫn ACTIVE15min đúng CODEX_THREAD_ID qua app/TOML/SQLite 
 ## 2026-11-20T13:05:58.214603+00:00 — Heartbeat hoãn khi chat còn lượt đang chạy
 
 Đọc trực tiếp bundled scheduler của app26.1111.21308/build27194 bằng REA CLI và kiểm SHA JS độc lập. Busy predicate trả active_without_completed_turn nếu latest turn chưa completed; nhánh scheduled ghi lại nextRunAt rồi return trước startTurn; helper retry là min(next schedule, now+60s). Điều này giải thích hợp lý readback C2 turn inProgress/next attempt dịch chuyển/last_run chưa đổi, nhưng chưa bắt runtime debug blockReason. Đây là cơ chế đã xác minh bằng static code, không tự nhận delivery đã thành công. Giữ ACTIVE15min/current chat, không đổi lịch/tạo trùng hoặc ngắt công việc chỉ để thử tick. Evidence và giới hạn REA ở heartbeat_v33.json; bundle lớn chỉ .qa local, không commit source ứng dụng.
+
+## 2026-11-20T13:11:14.812245+00:00 — Tiếp tục và review chấm đầy đủ
+
+Đọc lại REQUEST_C2_v33; STOP absent/đĩa267GiB/leasev3. Paired168 đã push/giao C2-079 tại2502e7c1e6; sửa memory cũ. C3 fast140 RUNNING, E3 fresh API RUNNING; không repeated save. Reminder view/TOML ACTIVE15min khớp current chat, chưa delivery mới. C2-082 yêu cầu sửa truncated-result JSON và ghi actual GPU allocation; ba process tests PASS, fault injection metadata-only tái hiện JSONDecodeError khiến parent bỏ vocal. Chưa reservation/authorization; scorer math nguyên.
