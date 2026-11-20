@@ -22,7 +22,7 @@ DFT0-r2 COMPLETE và VERIFIED200 optimizer steps trên8 nguồn POOL_TRAIN, hai 
 
 Theo throughput này,400steps trong3420s của C2-052 có vẻ khả thi; đây là dự phóng, không bảo đảm64sources có cùng tốc độ. Giữ shared recipe fresh initialization; không warm-start smoke, không đổi steps hay LR khi chấm. Resume proof bên dưới đã PASS trước admission full E2.
 
-Full E2a r1 đã RUNNING/private v1 từ11:40:50Z bằng commit5adb605eacc8abedc1a97ce9533caa07e6766482 sau resume proof PASS. Fresh400steps/64sources, không smoke warm-start; wrapper kiểm128FLAC/PCM trước model. Reserve thêm2GPU-h, tổng E2a6/10; giữ4GPU-h smoke và mọi failure. Chưa có full result tại lần cập nhật này.
+Full E2a r1 đã RUNNING/private v1 từ11:40:50Z bằng commit5adb605eacc8abedc1a97ce9533caa07e6766482 sau resume proof PASS. Fresh400steps/64sources, không smoke warm-start; wrapper kiểm128FLAC/PCM trước model. Reserve thêm2GPU-h, tổng E2a6/10; giữ4GPU-h smoke và mọi failure. Full result đã được xác minh như cập nhật dưới đây.
 
 Resume-controls-r1 COMPLETE và VERIFIED:5/5 metadata controls, synthetic no-X next-step/loss/model weights chính xác sau restore optimizer và Python/CPU Torch RNG; fixed-probe progress khôi phục. Runtime74.774645575s,0GPU-h,0audio/metric calls. Không test CUDA RNG ở CPU. Proof tại outputs/lanes/c4/provenance/c4-v33-resume-controls-r1_verified.json.
 
@@ -35,3 +35,11 @@ C4 intake độc lập C2 f1cb9334fef88612b663ec59b70c29e1c16e4e76: private v1, 
 Thin worker không gọi main_sonic với output hardcoded; nó dùng nguyên train, mechanics và bind_manifest, đổi duy nhất no_x/output. Recipe fresh2000steps/147sources/server14400/trainer14220, LR1e-4/accum4/crop96/halo16/seed20333/FP32/TF32true,true. Không dùng E2 hay smoke warm start. Exact resume chỉ lấy checkpoint chính DFT0 và giữ cap20, reservation8GPU-h mỗi session đầu.
 
 Bộ CPU controls mới bảo vệ30 trường hợp training/render/resume/E3, so sánh Namespace trực tiếp với main_sonic C2 dưới stub không model, và exact synthetic no-X next-step/optimizer/RNG với source NCT. Chưa có kết quả controls ở thời điểm ghi. Bốn account C4 hiện đều dưới4 account-hours; C2 đề xuất vyonle tại C2-066, C1 quyết định lease.
+
+## Full E2 đã xác minh 2026-11-20T12:30:40.670881+00:00
+
+400/400 optimizer steps trên 64 nguồn POOL_TRAIN, 128 FLAC/PCM đã kiểm, hai Tesla T4 thực; toàn bộ loss/gradient finite. Fresh initialization, no-X full decoder 78122626 tham số, giữ nguyên paired recipe 4c3f190f và C2 c2e18eb14b. Train 2355.909887953s, wrapper 2472.6258858779997s, peak 5926462976 bytes.
+
+Checkpoint SHA a34c4c088f9a50091deeaba0accb902faabd967841eba94207e2a8777e56ad08 còn trên Kaggle private; không tải về Mac. Result SHA 4c112b508f119cee3b93ea68d27a1ce8f5390ac8cb45766d3393530a3fc01eac. Fixed TRAIN probe n8 cùng tọa độ: 1.5716936886310577 → 1.1292415633797646; không phải held-out/DEV_FIT quality. Giữ 2 GPU-h full cộng 4 GPU-h smoke, E2a 6/10. Proof: outputs/lanes/c4/provenance/dft0_full_e2_verified_v33.json.
+
+E3 CPU controls-r1 đã chạy 30/30 cùng exact synthetic no-X next-step/optimizer/Python và CPU Torch RNG restore; không có CUDA RNG claim. Renderer DFT0_ORACLE sẽ dùng checkpoint full này, strengths=[1], không X, đủ 28 cặp DEV_FIT.

@@ -1,6 +1,6 @@
-# D3: đã có waveform đầu tiên, chưa có verdict
+# D3: hai nguồn đã có waveform, chưa có verdict
 
-D3 đã tạo đủ hai biến thể SEP_SM và SEP_SM_V trên 7 cặp của nguồn vocal 1492585. Chưa có điểm vocal/PQ hoặc CI95; đây là shard đầu tiên, n=1 nguồn, không phải kết luận GO/KILL cho panel vocal DEV_FIT.
+D3 đã tạo đủ hai biến thể SEP_SM và SEP_SM_V trên 14 cặp của hai nguồn vocal 1492585 và 1683638. Chưa có điểm vocal/PQ hoặc CI95; hai shard có n=2 nguồn, chưa có kết luận GO/KILL cho panel vocal DEV_FIT.
 
 Kernel hoangan269/sc203-c4-v33-d3-p001-r2 COMPLETE/private v1; result SHA c7566be7b9316a1af2b7d29be781d8960b6f3e2b4457ac895340d56672613c14. C4 đã đối chiếu source/result và mọi input/output binding với request. Worker 633.5916644419999 giây; chỉ dùng GPU0, không suy attributable GPU-giờ từ quota account vì full E2 chạy đồng thời. R1 khanhvyk không submit do inventory404; failure/absence được giữ.
 
@@ -15,3 +15,5 @@ Kernel hoangan269/sc203-c4-v33-d3-p001-r2 COMPLETE/private v1; result SHA c7566b
 C3 chấm bằng extractor đã pin riêng: shifts0, seed20261118, segment7.8, TF32false,false. Không trộn recipe sinh arm với recipe chấm. Requests outputs/lanes/c4/requests/v33_d3_p001_fast.json và v33_d3_p001_full.json đã qua metadata validator APIv1.1. Canonical lock/readback scorer còn phải hoàn tất theo C4-068.
 
 Luật trước run giữ nguyên: mỗi biến thể GO chỉ khi paired source-bootstrap10000/seed20261120 cho vocal MMSNR có CI95 lower>0 và mean mix deltaPQ≥−0.05; báo cả CI95 PQ. Không đạt thì KILL biến thể. Một nguồn không đủ áp luật toàn panel; tiếp tục nguồn vocal1683638 đã nằm trong shard plan và dữ liệu được phát hành. Hạn tối đa một tuần, không đổi metric/cấu hình theo outcome. Bằng chứng: outputs/lanes/c4/provenance/d3_p001_verified_v33.json và result remote metadata đã thu.
+
+Shard p002-r1 trên hoangan269 COMPLETE/private v1 và VERIFIED 14 outputs/7 cặp/source1683638; result SHA5dbe6cc59f38aaf255f195148d421d9f76ce3ced34011b40ccea67416d4b0c66, wall680.82110315s. Cả14 SM5 invocation giữ nguyên AST/FP32/TF32true,true, đầy đủ geometry/input/PCM/output binding. Hai requests fast/full tại outputs/lanes/c4/requests/v33_d3_p002_{fast,full}.json đã qua C3 metadata validator. Tổng hai shard có28outputs/14cặp/2nguồn; chưa điểm vocal/PQ và không suy CI hoặc verdict từ waveform.

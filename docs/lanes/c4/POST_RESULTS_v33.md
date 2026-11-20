@@ -12,3 +12,5 @@ POST đã có kết quả fast do C3 tính cho bảy cặp của nguồn 1184762
 | Bảng và intake | outputs/lanes/c4/scores/v33_post_fast_p001/{rows.jsonl,intake.json}. |
 
 Cấu hình vẫn Apollo configuration 2 chạy trên S PCM16 đã đọc lại, xử lý đủ 1.323.000 frames trước lấy support [0,1.320.960). Không đổi cấu hình sau số. Ba nguồn còn lại đã đóng gói theo shard plan trước kết quả; admission bị chặn bởi quyền đọc kho Apollo, trước mọi save. C4-074 xin C1 tạo canonical lock; mọi lỗi và package giữ nguyên.
+
+Remedy transport: ba ref giang r1 đã authenticated-absent và park; r2 dùng hoangan269 đã có quyền đọc, giữ nguyên shard/source/configuration2. Fresh admission kiểm từng job; không tự retry save.

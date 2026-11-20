@@ -64,3 +64,7 @@ C4-056 ACK recipe full E2 4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007
 ## 2026-11-20T12:21:04.188790+00:00 — tiếp tục C4 độc lập và admission E3
 
 Prompt hiện tại được đối chiếu nguyên bytes; Antigravity không khả dụng, C4 tiếp tục. Lịch cùng ID ACTIVE15phút đúng chat đã app/TOML readback. POST p002 bị chặn trước save vì Apollo viewer403 và canonical lock thiếu; C4-074 đã xin C1, không retry save. E3-only guard bổ sung source-proof binding; ba manifest POST PREPARED được cập nhật duy nhất pin admission guard, giữ nguyên run.py/science và lưu previous manifest SHA/commit. Không đổi package đã submit.
+
+## 2026-11-20T12:30:40.670881+00:00 — POST transport remedy
+
+Cả ba ref giang p002-004 authenticated-absent trước chuyển account, p002 failure trước save giữ nguyên. R2 dùng hoangan269 đã có quyền đọc; cùng nguồn/config2/bytes khoa học. R1 park, không chờ đổi IAM. Full E2a verified400/64, giữ reserve6/10; không tái train.
