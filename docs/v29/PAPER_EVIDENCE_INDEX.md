@@ -56,3 +56,9 @@ Cập nhật v32: [H2-Q](../v30/H2_REPORT.md) đã WIN_SHORT_GRID full16×6, v�
 Các kết quả K nằm trên official TRAIN; “fresh” chỉ nói về lịch sử tuyển chọn SC203. Test60 chỉ localisation theo ruling v29b, không chọn hoặc tune; phần test còn lại chưa có F8. Không dùng bảng này để phát lệnh chạy lại, mở arm/model/cohort mới, đổi gate hoặc công bố dữ liệu. Manifest/result lịch sử và các lỗi hạ tầng vẫn bất biến.
 
 C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đối chiếu, tổng276 MATCH_INDEPENDENT. C1 kiểm669 input pins, AST/payload nguyên bytes, bốn exact refs COMPLETE/private-v1/source và output hashes. H3 giữ hai NULL và Resemble whole ViSQOL NI FAIL; H4 giữ NO_RESOLVED_MECHANISM; H7 có384channel-RMS/12sign labels khớp. Phạm vi là saved scalar aggregation/decision logic; không chứng nhận FAD/runtime/structural aliases/waveform scoring hoặc secondary test60. [Intake](../v32/C3_SECONDARY_INTAKE.md), [receipt](../../outputs/v32/provenance/c3_secondary_intake.json).
+
+## Bổ sung C1 v32b
+
+- [C3 robustness và raw C4](../v32/C3_ROBUSTNESS_INTAKE.md): post-hoc sensitivity và60metric comparisons, scope hẹp.
+- [C4 source/CLI/access](../v32/C4_FOLLOWUP_INTAKE.md): hạ tầng, chưa FREEZE/full admission.
+- [H6 export contract](../v32/H6_EXPORT_COMPATIBILITY.md): một cached source, chưa runtime/cohort reuse ruling.

@@ -12,6 +12,17 @@ monofont: Menlo
 colorlinks: true
 ---
 
+## 2026-11-20T04:11:23.596066+00:00 — thêm kiểm chứng có phạm vi, giữ disposition N
+
+C3 tại `b4586170bac3`: tám tail vectors K1/H1 giữ cận dưới dương sau LOO và loại1/2/4/8 effect lớn nhất; chỉ độ nhạy sau outcome, chưa full NI/compound WIN hoặc perceptual validation. Raw C4 có30Mel-SSIM/30KL MATCH_INDEPENDENT ở tolerance đãkhóa; loại PQ/ViSQOL/aligned/FAD/vocal/full harness. [Intake](../v32/C3_ROBUSTNESS_INTAKE.md).
+
+C4 tại `7218953a381a`: hai fixed TRAIN sources mỗi nguồn48VALID records/sáu raw C/X scalar parity rows,0restoration/separation calls mới; SM0 CLI khả thi nhưng output PCM_16 dài2200920frames và chưa author-score/environment/adapter-parity reproduction. Quyền đọc17H1kernels+metricwheels đãkiểm, không C1 IAM mutation. [Phạm vi](../v32/C4_FOLLOWUP_INTAKE.md).
+
+H6 có một khác biệt export contract trong cached source: PCM_16 so với candidate snapshot FLOAT. Chưa live runtime/output-byte proof, không whole-cohort ruling hoặc quyền reuse/recompute; F8 trống. [Audit nguồn](../v32/H6_EXPORT_COMPATIBILITY.md).
+
+C2-026 pin13cb5d1b4b vẫn NONBLOCKING tới05:02:08UTC; chưa merge lane mới. N là disposition của prereg, không empirical failure của phương pháp đãfit. Report/PDF/legacy giữ nguyên. [Exact-ref và GitHub/PR4](../../outputs/v32/provenance/resume_integrator_20261120T040719Z.json) xác nhận sáu aggregate COMPLETE, W5 authenticated-absent,0active C1; không submit/cancel.
+
+
 Cập nhật v32b 2026-11-20T02:21:23.343330+00:00: full localisation test60 COMPLETE/verified; core30/30, supplement60/60, bundles6/6. Report đã pushcbbefac055: **SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE**. Primary48 đủ ở ba model/raw-aligned; A−F/B−F CI dưới>0 nhưng mọi paired A−B CI chứa0. Không equivalence/causal attribution; tên umbrella không quy nguyên nhân cho separator. [Report](../v29/LOCALISATION_REPORT.md), [diễn giải](../v32/LOCALISATION_INTERPRETATION.md), [review metadata C1](../../outputs/v32/provenance/localisation_full_reviewed.json), [resume/API](../../outputs/v32/provenance/resume_v32b.json). H2-Q WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ verdict. H6 metadata798nguồn/5586item, F8 trống. PDF R2 và bản đọc16trang giữ snapshot lịch sử.
 
 Người dùng quyết B do C2 là paper chính hướng ISMIR2027; A là audit có đối chứng và kết quả âm. PR5 đã có lợi ích; K1+ không thêm trênPR5 ở30s, H3 hai quality NULL và H4 unresolved. C3 nhận result/proof đã commit để tái tính. F8 vẫn trống. PDF R2 hiện giữ snapshot lịch sử, chưa phải bản phản ánh cập nhật này.

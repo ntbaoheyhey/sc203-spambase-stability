@@ -13,3 +13,11 @@ Phạm vi thay đổi là documentation/intake sau outcome. Không claim full in
 ## Bổ sung C1-D001 — 2026-11-20T03:39:16.111918+00:00: đủ ba cutoff diagnostics
 
 C3-011 tại `ca4be529ae126259dccb36ec2cb973b28c5c7c17` đã bổ sung K1 raw và H1 raw; cả ba mode tái lập point C1 với cutoff gốc. C1 kiểm input/source/output hashes và remote private-v1/source của hai job mới. [Receipt](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json). Ba independent point MISMATCH và bốn CI MATCH_WITHIN_MC/NI upper PASS giữ nguyên; diagnostic không thay clean-room evidence hoặc chứng nhận coverage/full five-gate WIN. Không sửa report/PDF, estimator, tolerance, cohort, seed hay verdict. Các dòng pending phía trên ghi đúng snapshot ban đầu.
+
+## C1-D002 — 2026-11-20T04:11:23.596066+00:00: sửa temporal source assertion
+
+Review session84338 thoát1 trước khi tạo receipt vì yêu cầu source tại intake revision bằng source tại submission cũ. C3 đã sửa URL Armadillo giữ checksum cho job waveform khác; raw Mel/KL frozen package không đổi. C1 kiểm source/hash/AST đúng submission, ghi riêng diff revision trong [receipt](../../outputs/v32/provenance/c3_robustness_c4_intake.json). Không nới parity/tolerance hoặc sửa lane/package/result.
+
+## C1-D003 — 2026-11-20T04:11:23.596066+00:00: in nhầm embedded historical metadata
+
+Khi tìm subtype trong cached auto_s15.py, tìm kiếm rộng đã in literal cases kèm author-provided content-score fields. Không chạy evaluation hoặc dùng metadata đó cho selection/tuning/exclusion; không khẳng định test pristine. Các bước sau chỉ dùng AST export contract. [Disclosure và scope](H6_EXPORT_COMPATIBILITY.md); không mở F8 hoặc thay cohort.

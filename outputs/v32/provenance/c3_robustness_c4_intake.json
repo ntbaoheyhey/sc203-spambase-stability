@@ -1,0 +1,214 @@
+{
+  "utc": "2026-11-20T04:06:09.431500+00:00",
+  "status": "PASS_C3_013_014_SCOPED_INTAKE",
+  "C3_commit": "b4586170bac38bc645eaf8c0179eae9958782b9c",
+  "messages": [
+    "C3-013",
+    "C3-014"
+  ],
+  "intakes": [
+    {
+      "label": "robustness",
+      "source_receipt_path": "outputs/lanes/c3/provenance/robustness_verified.json",
+      "source_receipt_sha256": "3fd372caaa55a960951ac3d3e7937b824d8949ceb195200d0b012c7b32258d1d",
+      "manifest_path": "outputs/lanes/c3/jobs/c3-robustness-r1/manifest.json",
+      "manifest_sha256": "a1f26023d504dbe5b6f48b2d2c75a2d6d4425dd15a12a3254d73484aca4d947d",
+      "result_path": "outputs/lanes/c3/jobs/c3-robustness-r1/collected/c3-robustness/result.json",
+      "result_sha256": "b297025625957da858f35fce00002ccb11b9472eec81cb1741a4a321bd1e226c",
+      "submission_commit": "73be246817155b3e7133cf84e49336964b714275",
+      "run_sha256": "73b0828337d0f1dfd98a90b0b2fc4a7a3dcf91dda290d5beaa6b59fb1d44eb02",
+      "source_functions_AST_equal": true,
+      "source_revisions": [
+        {
+          "path": "src/lanes/c3/independent_stats.py",
+          "submission_sha256": "5adcc45a00e6756f22be03e3468dc64dc8070fb290c679e4f803081ae2f66fae",
+          "intake_revision_sha256": "5adcc45a00e6756f22be03e3468dc64dc8070fb290c679e4f803081ae2f66fae"
+        },
+        {
+          "path": "src/lanes/c3/robustness.py",
+          "submission_sha256": "f95363800d7e799da58c8193703f6d9161d81c285885314d684aaa6ccdd989d2",
+          "intake_revision_sha256": "f95363800d7e799da58c8193703f6d9161d81c285885314d684aaa6ccdd989d2"
+        },
+        {
+          "path": "scripts/lanes/c3/prepare_robustness.py",
+          "submission_sha256": "82f15bc213611d0a42b32d21859f7d027d1d668c09474565f8670a920be0747d",
+          "intake_revision_sha256": "82f15bc213611d0a42b32d21859f7d027d1d668c09474565f8670a920be0747d"
+        }
+      ],
+      "inputs_hash_verified": 7,
+      "payload_sha256": "c6408a47c73d845a0054a0c9cd5c7edf56cc9e4a0a459b3a4d03c5f0b7dbf3d2",
+      "remote_private_version_source": {
+        "ref": "vanthinhh/sc203-c3-robustness-r1",
+        "id": 146116869,
+        "private": true,
+        "version": 1,
+        "source_sha256": "73b0828337d0f1dfd98a90b0b2fc4a7a3dcf91dda290d5beaa6b59fb1d44eb02"
+      },
+      "exact_ref_proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "scope": {
+        "vectors": 8,
+        "all_recorded_LOO_lower_positive": true,
+        "all_recorded_adverse_deletion_lower_positive": true,
+        "design_power_rows": 2,
+        "interpretation": "Descriptive post-hoc pointwise sensitivity only. Outcome-selected deletion intervals do not establish post-selection coverage. Gaussian paired-t design power is not observed/bootstrap/OR-NI-composite power.",
+        "identity_audit": {
+          "source_count": 64,
+          "unique_source_ids": true,
+          "distinct_clean_waveform_hashes": 64,
+          "duplicate_clean_byte_groups": [],
+          "metadata_row_hashes_unique": true,
+          "artist_membership_available": false,
+          "album_membership_available": false,
+          "source_ids_are_independent_artists": "UNPROVED",
+          "checkpoint_training_exposure": "UNKNOWN",
+          "no_audio_loaded_locally": true,
+          "scope": "Identity and existing recorded hashes only; equal-byte exclusion does not detect related songs or recordings"
+        },
+        "full_composite_win_robustness": false,
+        "perceptual_noise_floor_established": false
+      }
+    },
+    {
+      "label": "c4_raw_mel_kl",
+      "source_receipt_path": "outputs/lanes/c3/provenance/c4_scalar_verified.json",
+      "source_receipt_sha256": "835dfa5a3306e83f418016e5d83c763e7210e9259e46485b9b4f90351144ae0f",
+      "manifest_path": "outputs/lanes/c3/jobs/c3-c4-mel-kl-r2/manifest.json",
+      "manifest_sha256": "e3cb57340a1feca04e7525d42c9bd45a550983aa092d4791f88e0b1b94b6e73c",
+      "result_path": "outputs/lanes/c3/jobs/c3-c4-mel-kl-r2/collected/c3-c4-scalar/result.json",
+      "result_sha256": "063900d1ecdc2b3cf703630289a7fba90fa8c9a25d5f200cca126f4d71ee94b4",
+      "submission_commit": "6f51e32717aa47b28465ba36c660154aacecbc58",
+      "run_sha256": "b77770bc39657bf67b38f6c1a4efa78d9953f30c9493de371cfc0d9be151182b",
+      "source_functions_AST_equal": true,
+      "source_revisions": [
+        {
+          "path": "src/lanes/c3/verify_waveforms.py",
+          "submission_sha256": "c1bb058bd26759466f8190513f2972c5ea680c19b4edf1473151dee86298de5b",
+          "intake_revision_sha256": "6782256cc0f225c45644cbb0fd0379c1bd55fcd3f07e4c231eda272d81f71640",
+          "later_revision_diff": "diff --git a/src/lanes/c3/verify_waveforms.py b/src/lanes/c3/verify_waveforms.py\nindex d1fba88163..4651893e56 100644\n--- a/src/lanes/c3/verify_waveforms.py\n+++ b/src/lanes/c3/verify_waveforms.py\n@@ -47,6 +47,13 @@ def environment(payload,root):\n     command(['git','clone','--filter=blob:none','--no-checkout','https://github.com/google/visqol.git',vis])\n     command(['git','checkout','--detach',payload['visqol']['source_commit']],cwd=vis)\n     assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=vis,text=True).strip()==payload['visqol']['source_commit']\n+    # Only the transport URL changes: the original archive SHA remains binding.\n+    workspace=vis/'WORKSPACE';original_workspace=workspace.read_bytes()\n+    old='http://sourceforge.net/projects/arma/files/armadillo-9.860.2.tar.xz'\n+    mirror='https://distfiles.macports.org/armadillo/armadillo-9.860.2.tar.xz'\n+    archive_sha='d856ea58c18998997bcae6689784d2d3eeb5daf1379d569fddc277fe046a996b'\n+    assert original_workspace.decode().count(old)==1 and archive_sha in original_workspace.decode()\n+    workspace.write_text(original_workspace.decode().replace(old,mirror))\n     base='https://github.com/bazelbuild/bazel/releases/download/5.1.0/bazel-5.1.0-linux-x86_64'\n     checksum=urllib.request.urlopen(base+'.sha256',timeout=60).read().decode().split()[0]\n     bazel=download(base,root/'bazel-5.1.0',checksum);bazel.chmod(0o755)\n@@ -59,6 +66,9 @@ def environment(payload,root):\n     weights=download('https://huggingface.co/'+checkpoint['repo']+'/resolve/'+checkpoint['revision']+'/'+checkpoint['filename'],\n                      root/'audiobox-checkpoint.pt',checkpoint['sha256'])\n     return binary,model,weights,dict(bazel_version='5.1.0',bazel_sha256=checksum,\n+        workspace_original_sha256=hashlib.sha256(original_workspace).hexdigest(),\n+        workspace_mirror_sha256=sha(workspace),armadillo_archive_sha256=archive_sha,\n+        armadillo_url=mirror,build_change='URL-only repair; original dependency checksum unchanged',\n         visqol_source_commit=payload['visqol']['source_commit'],visqol_binary_sha256=sha(binary),\n         visqol_model_sha256=sha(model),audiobox_checkpoint_sha256=sha(weights))\n \n",
+          "interpretation": "Later URL-only Armadillo build remedy is outside the frozen raw Mel/KL package; source and AST checks use the submission commit."
+        },
+        {
+          "path": "src/lanes/c3/verify_c4_scalar.py",
+          "submission_sha256": "9d01f93ba33e437e56dfc0a8a8d8164b4eb88f82a5af8a27f2e084363b0445bb",
+          "intake_revision_sha256": "9d01f93ba33e437e56dfc0a8a8d8164b4eb88f82a5af8a27f2e084363b0445bb"
+        },
+        {
+          "path": "scripts/lanes/c3/prepare_c4_scalar.py",
+          "submission_sha256": "0c476c99bf8648f3e32dec97750e3fa88b29c249c27fb0e57007a1bb43e2a740",
+          "intake_revision_sha256": "0c476c99bf8648f3e32dec97750e3fa88b29c249c27fb0e57007a1bb43e2a740"
+        }
+      ],
+      "inputs_hash_verified": 22,
+      "payload_sha256": "0f6b4d17cd6c8e63cbcff2a353cf611dd36f1876a1a7a773c89e210c4a429b76",
+      "remote_private_version_source": {
+        "ref": "vanthinhh/sc203-c3-c4-mel-kl-r2",
+        "id": 146117242,
+        "private": true,
+        "version": 1,
+        "source_sha256": "b77770bc39657bf67b38f6c1a4efa78d9953f30c9493de371cfc0d9be151182b"
+      },
+      "exact_ref_proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "scope": {
+        "raw_rows": 30,
+        "metric_comparisons": {
+          "mel_ssim": 30,
+          "kl": 30
+        },
+        "status": "MATCH_INDEPENDENT",
+        "c4_pin": "8c0027edf41313208c5c379edeabaf7f7b20fd73",
+        "c1_merged_pin": "07ee6d87fb44b01ccc1d66aaf038aa7866607ef1",
+        "remote_row_receipt_sha256": "692cdd97e1c1c8ee4d81d243dde2d96556024f9be8f960b8c1c9454244a9c640",
+        "remote_rows_match_C4_output_and_C1_original": [
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1430325/1430325-C.jsonl",
+            "sha256": "5a5aac79536d9c560d3bc073b9586d2ed2407935ed7b220ce344fabb20c9ddf8"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1430325/1430325-P5.jsonl",
+            "sha256": "9545f50d8ea8c8c39a72b3a8bfc16f6a0c69753a2e90879be424101b173b74c5"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1430325/1430325-S_off.jsonl",
+            "sha256": "eec2635a208d1ccec3c7a708f851ef36991fa7da805e9d4ee6b09aededd2b0d8"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1430325/1430325-S_on.jsonl",
+            "sha256": "5be6792496b8363b407c641f99cb76dcb60b217ed78a19e8b31fd4ecd48b434f"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1430325/1430325-X.jsonl",
+            "sha256": "78972d82bb3bd24ee9a829383249aa0a179ccbe586c0676567dce9d11c0104d3"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1622914/1622914-C.jsonl",
+            "sha256": "bee966aceb637e5a23a1b6b31df4dab18ed70b46205076dc80c62cec930a382d"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1622914/1622914-P5.jsonl",
+            "sha256": "fd8979c7d7512c6fa9168fc7d23bdb4592cada52a6cc004d9e48d2ddc238d21d"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1622914/1622914-S_off.jsonl",
+            "sha256": "ce96eae2a21e8e400eb77da029f2abaa718e10129df973247a7103adaed76bab"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1622914/1622914-S_on.jsonl",
+            "sha256": "5b6cee37d53dfddaf9450efc6503b7063d2139c86b967a6db45df148b28bd919"
+          },
+          {
+            "path": "outputs/lanes/c3/provenance/c4_remote_rows/1622914/1622914-X.jsonl",
+            "sha256": "c8f6851999bb3274b9218d91eb7ad413cd22875fc9746c39af484651292e5768"
+          }
+        ],
+        "kl_direction": "candidate_to_clean",
+        "original_recipe": {
+          "repo": "AdrLfv/SonicMaster-eval",
+          "commit": "7d0c654ef916649facc92c375a873b76503566bf",
+          "path": "evaluation/extract_kl_ssim_mass.py",
+          "url": "https://raw.githubusercontent.com/AdrLfv/SonicMaster-eval/7d0c654ef916649facc92c375a873b76503566bf/evaluation/extract_kl_ssim_mass.py",
+          "sha256": "0d0216f83eae59ef85d1bcac9c554e23320033d835fa69bef14e9c75cf4d09a8",
+          "bytes": 11138,
+          "role": "original-author metric source; not C1/C4 analysis",
+          "scientific_execution": false,
+          "utils": {
+            "url": "https://raw.githubusercontent.com/AdrLfv/SonicMaster-eval/7d0c654ef916649facc92c375a873b76503566bf/utils.py",
+            "sha256": "2d8ecce2efe59386ceead3ac8081f42af802dda40169bfe159c4b723c1618c45",
+            "bytes": 13090
+          }
+        },
+        "transport_change_disclosed": "Python 3.13 wheel and KL argument direction corrected after initial independent source push; no tolerance change.",
+        "exclusions": [
+          "PQ",
+          "ViSQOL",
+          "aligned lag/support",
+          "FAD",
+          "vocal",
+          "full harness",
+          "FREEZE",
+          "confirm"
+        ]
+      }
+    }
+  ],
+  "local_scientific_compute": false,
+  "local_audio_reads": 0,
+  "lane_merged": false,
+  "scientific_gate_changed": false,
+  "full_harness_admission": false,
+  "prior_C1_review_failure": {
+    "session": 84338,
+    "exit_code": 1,
+    "failed_condition": "Source at intake revision required to equal source at earlier submission",
+    "path": "src/lanes/c3/verify_waveforms.py",
+    "cause": "Temporal provenance assertion was too strong; frozen package unchanged",
+    "original_review_sha256": "b808ebf236acbb3041130a346db32525343df0cda35aaf194dfc80627f17ca5e"
+  },
+  "review_script": "scripts/v32/review_c3_robustness_c4.py",
+  "review_script_sha256": "c0cac1d409febf332e0ee33e54662cc4f5c56ec194da7582d9232f31d2c8d65a"
+}

@@ -420,3 +420,13 @@ C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đ
 C2 blind prereg3e92262967 ánh xạ NO_DOMINANT_STAGE sang N; report60263428 và C3 audit18contrasts/54values đã kiểm. Không có method fit hoặc confirm để gọi là thất bại thực nghiệm. Mục tiêu paper có phương pháp mới chưa đạt. Quyết định còn cần của nhóm: giữ N trong registration hiện tại; nếu yêu cầu một hướng B mới, C2 cần mandate/justification riêng không dùng test60 để chọn/tune, rồi khóa dev-only design và harness trước outcome mới. Không mở V/T search, confirm hoặc F8 bằng mục ghi này. [Disposition](../v32/C2_N_DISPOSITION.md).
 
 Đĩa dưới60GB; đích backup trong [audit](../v32/DISK_AUDIT_v32b.md) còn chưa xác định. Không xóa evidence. Đây là nội dung nội bộ cho nhóm, chưa gửi ra ngoài.
+
+## 2026-11-20T04:11:23.596066+00:00 — nội bộ: kiểm chứng bổ sung, chưa thay quyết định nghiên cứu
+
+C3 tại `b4586170bac3`: tám tail vectors K1/H1 giữ cận dưới dương sau LOO và loại1/2/4/8 effect lớn nhất; chỉ độ nhạy sau outcome, chưa full NI/compound WIN hoặc perceptual validation. Raw C4 có30Mel-SSIM/30KL MATCH_INDEPENDENT ở tolerance đãkhóa; loại PQ/ViSQOL/aligned/FAD/vocal/full harness. [Intake](../v32/C3_ROBUSTNESS_INTAKE.md).
+
+C4 tại `7218953a381a`: hai fixed TRAIN sources mỗi nguồn48VALID records/sáu raw C/X scalar parity rows,0restoration/separation calls mới; SM0 CLI khả thi nhưng output PCM_16 dài2200920frames và chưa author-score/environment/adapter-parity reproduction. Quyền đọc17H1kernels+metricwheels đãkiểm, không C1 IAM mutation. [Phạm vi](../v32/C4_FOLLOWUP_INTAKE.md).
+
+H6 có một khác biệt export contract trong cached source: PCM_16 so với candidate snapshot FLOAT. Chưa live runtime/output-byte proof, không whole-cohort ruling hoặc quyền reuse/recompute; F8 trống. [Audit nguồn](../v32/H6_EXPORT_COMPATIBILITY.md).
+
+Không gửi ra ngoài. DECISION_REQUEST về hướng prospective sauN và nơi backup evidence giữ nguyên, không tự mở method fit/confirm/F8.
