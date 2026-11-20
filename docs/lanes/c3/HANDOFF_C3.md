@@ -1,8 +1,12 @@
 # Current handoff: C3-v33 P0
 
-Active at 2026-11-20T14:41:32.931428+00:00. User explicitly continued; archived handoff-only instruction is not a stop. Prompt bytes and ACTIVE15-minute current-chat heartbeat reverified; no new reminder delivery observed. Latest pushed ec81bc94de6b3373e9a8eb4d385bc10258ec64a1. C3-083 fixed MERGE_READY target e807c64bdd/215paths, no ACK yet.
+Active at 2026-11-20T14:55:01.289745+00:00; user continuation is current. Antigravity unavailable; current-chat heartbeat ACTIVE15min, no new delivery observed. Latest pushed c8a8e7e19c1d0464215d64f9a5a5d86e37817087; STATE/NEXT_ACTIONS detail live work. Historical handoff-only instruction is not a stop.
 
-Session75763 still owns p008 preflight and EXT-r3; never repeat saves. Collector65266/caffeinate65267 alive. p002/p003 verified336rows each. Cohort source adapter/verifier/renderer has eight passing metadata tests; statistical block byte-identical to prior pinned source. New package requires all seven verified results. FAD package committed but not admitted; C2-093 note read and primary seven-variant/repeated-source layout confirmed by code inspection. No numerical work on Mac.
+p002–006 fast VERIFIED1680rows/140pairs/20sources, immutable b2b61147fe. p007/p008 accepted privatev1; cohort28 source/verifier/renderer committed with8 metadata tests and unchanged statistical block. Full-vocal verifier1658554614 has8 metadata controls; no new full outcome yet.
+
+Session75763/PID97509 owns EXT-r3 admission. Session66928 waits97509 then FAD admission. Session25750/PID30397 waits private FAD admission then D3CPUaudit. All finite chains keep one collector65266/caffeinate65267. No repeat saves. D3 plan b2b61147fe proposes42+42rows,n2,server3600/2GPUh, dedicated reservation unknown; C3-085 delivered. Stage nextTRAIN200 oncementtttt newly prepared, requires committed package before CPU admission. Quota0.9557h insufficient GPU plans; E3 remains147.
+
+C1-079 confirms C3-083 targete807c64bdd merged/pushed e13cc9c973. C3-086 next unused ID. Historical dirty v32/access/process/raw mount-audit evidence remains untouched.
 
 Archival history below is not an active stop or task instruction.
 
