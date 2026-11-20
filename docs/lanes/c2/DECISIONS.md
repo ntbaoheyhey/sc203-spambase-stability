@@ -286,3 +286,31 @@ C3 lấy từng PQ của E3 làm đích. Miền PQ trung bình của IAD-S là [
 Ở w = 0,25, trên 32 nguồn, CI95 có điều kiện khi có giao là [0,03228 đến 0,04746] cho Mel-SSIM và [0,4155 đến 0,6720] dB cho Multi-Mel-SNR. Trên FOCUS ở cùng w, hai hiệu điểm là +0,03294 và +0,5610 dB, các CI95 có điều kiện là [0,02645 đến 0,04165] và [0,3963 đến 0,7531]. Ở w = 0, cả hai hệ trùng PCM khi so trực tiếp. Ở cùng PQ của điểm này, một đoạn khác trên đường IAD-S có thể đạt fidelity cao hơn. [Bảng hiệu ghép của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fd747f7ba9049d84686a4302660e103bd10116ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_paired.csv)
 
 C2 giữ cách diễn giải theo mức bằng chứng. Đối chứng cùng w cho thấy X đúng mang thêm fidelity sau khi ghép kiến trúc và lịch huấn luyện. Tại cùng PQ, hai hiệu dương ở w = 0,25 chỉ có khoảng trên các lượt có giao. Mọi w dương đều mất giao trong một phần lượt bootstrap. Vì vậy claim lợi ích riêng ở cùng PQ trên toàn quần thể vẫn mở. Ở w cao, cả sai số xband và mất miền PQ đều bất lợi cho checkpoint hiện tại. Giữ w = 0,25 là điểm cần đọc trước khi C3 giao đường blend đủ 32 nguồn. [Điểm và sai số theo loại](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fd747f7ba9049d84686a4302660e103bd10116ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
+
+## 2026-11-20T23:32:43Z — Dấu vết của bài cho ở các cặp trùng nhãn lỗi
+
+Đổi bài cung cấp X làm output dịch về phía bài cho ngay cả trong bảy cặp có cùng bộ nhãn lỗi. C2 ghép bảng điểm theo biến thể của C3 với hoán vị seed 20333 đã giao ở C2-105. Ba nhóm dựa trên nhãn lỗi của X cho và X đích, đã được đếm lúc 19:41 UTC trước khi có điểm donor. Mỗi CI95 dưới đây là khoảng percentile pointwise của 10.000 lần lấy mẫu lại nguồn đích, với hoán vị cố định. Hiệu MSE lấy shuffle trừ E3 đúng X. [Bảng điểm gốc theo cặp](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/08def8d97d58f8c795659f85e7072f94bf35a638/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_variants.csv) · [Kết quả cho đủ năm mức w](../../../outputs/lanes/c2/v34_shuffle_label_overlap.csv)
+
+| Bộ nhãn lỗi ở w = 1 | Nguồn đích / cặp | Hệ số chiếu trung bình [CI95] | ΔMSE tới X cho [CI95] | ΔMSE tới C đích [CI95] |
+|---|---:|---:|---:|---:|
+| Trùng toàn bộ | 7 / 7 | 4,749 [0,187 đến 13,754] | −0,04812 [−0,08421 đến −0,01727] | +0,00389 [−0,00318 đến +0,01223] |
+| Trùng một phần | 23 / 36 | 1,172 [0,335 đến 2,569] | −0,03261 [−0,04807 đến −0,01938] | +0,00108 [−0,00250 đến +0,00479] |
+| Không trùng | 32 / 181 | 0,359 [0,294 đến 0,442] | −0,03744 [−0,04549 đến −0,02975] | +0,00721 [0,00495 đến 0,00985] |
+
+Cả bảy cặp trùng nhãn đều có hệ số chiếu dương và MSE tới X cho giảm ở w = 0,25 và 1. Ở w = 1, năm cặp có MSE tới C đích tăng, hai cặp giảm. Hệ số chiếu có trung vị 0,341. Riêng cặp volume 1352918_deg4 nhận X từ 2235925_deg4 có hệ số 31,679 với bình phương chuẩn của hiệu hai X chỉ 0,768 (sáu cặp còn lại từ 56.822 trở lên). Phép chiếu chia cho bình phương chuẩn của hiệu hai X nên hệ số có thể vượt 1. C2 giữ cặp này trong mọi ước lượng và dùng cả dấu theo cặp lẫn MSE để đọc kết quả. [Các cặp nguồn cho và đích](../../../outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json) · [Mã tổng hợp theo nguồn](../../../scripts/lanes/c2/shuffle_label_overlap.py)
+
+Đối với A0/C1b, dữ liệu ủng hộ kết luận hẹp rằng thay bản ghi điều kiện có thể làm output gần bản ghi cho hơn ngay cả khi tên lỗi giữ nguyên. Cả bảy cặp trùng nhãn đều là cặp đơn lỗi, năm cặp đổi trạng thái vocal/instrumental, một cặp có cờ hidden clipping khác nhau giữa X cho và X đích. Mức độ lỗi cũng có thể đổi. Độ lớn hiệu giữa ba nhóm phụ thuộc vào các nguồn và số biến thể của từng nhóm. Cổng H-C1 chỉ nhận nhãn lỗi nên phép shuffle giữ vai trò riêng khi diễn giải độ nhạy với bản ghi.
+
+### Miền PQ của hai đối chứng ở điểm ưu tiên
+
+C2 giữ w = 0,25 làm điểm đọc đầu tiên khi đủ lưới blend. C3-v34-043 đã tính lại các hiệu IAD-S từ điểm gốc. Ở w = 0,25, hai hiệu fidelity dương, với CI95 có điều kiện ở 8.701/10.000 lượt trên 32 nguồn và 7.586 trên FOCUS (28 nguồn). Đối với blend, C3-v34-039 báo số lượt mà hai đầu S/X đã kẹp PQ của E3 như bảng dưới. Mỗi lượt như thế bảo đảm có ít nhất một giao điểm trên lưới đầy đủ. Những lượt còn lại vẫn có thể giao ở nội điểm. Để tính hiệu fidelity cần điểm của chính đoạn blend cắt PQ đích. [Đối chứng IAD-S đã được C3 tính lại](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/464389a27efff1e26d68d098591a48c2d2677cde/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv) · [Số lượt hai đầu blend kẹp PQ](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fd747f7ba9049d84686a4302660e103bd10116ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
+
+| w E3 | Số lượt giữa hai đầu blend / 10.000, 32 nguồn (224 cặp) | Số lượt giữa hai đầu blend / 10.000, FOCUS 28 nguồn (140 cặp) |
+|---:|---:|---:|
+| 0 | 7.562 | 7.037 |
+| 0,25 | 9.032 | 7.619 |
+| 0,50 | 9.860 | 9.162 |
+| 0,75 | 9.935 | 9.520 |
+| 1 | 9.992 | 9.915 |
+
+Ở w = 1, gần như mọi lượt có PQ nằm giữa hai đầu blend. Trên FOCUS, CI95 của raw KL trừ S ở mức này vẫn hoàn toàn trên biên lập kế hoạch. Khi C3 giao lưới blend, C2 sẽ đọc cả Mel-SSIM lẫn Multi-Mel-SNR tại giao điểm, cùng sai số xband và KL theo FOCUS. Việc chọn nhánh vocal dùng thêm endpoint theo separator. Quyết định huấn luyện vòng hai và điểm vận hành vẫn mở. [Đường Pareto của C1](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/f50dd483d6185997d6f1df310466c7ce9a339bdf/docs/v34/P1_PARETO.md)
