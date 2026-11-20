@@ -1,6 +1,6 @@
 # Học C2-v33
 
-C2 tự nghiên cứu vì Antigravity không khả dụng. Sáu ghi chú nền ở learn/: oobleck.md, cfw.md, audio_decoder_adaptation.md, audio_losses.md, perception_distortion.md, kaggle_training.md; hai bổ sung là render_transport.md và input_conditioned_prior_art.md.
+C2 tự nghiên cứu vì Antigravity không khả dụng. Sáu ghi chú nền ở learn/: oobleck.md, cfw.md, audio_decoder_adaptation.md, audio_losses.md, perception_distortion.md, kaggle_training.md; bổ sung render_transport.md, input_conditioned_prior_art.md và fad_small_cohort.md.
 
 Đã tự kiểm CFW StableSR khác SFT CodeFormer; SonicMaster dùng mode, không có latent scaling ảnh. AudioGAR giữ generator cố định, train lại decoder bằng reconstruction/adversarial/feature matching; source train và loss đã đọc/hash tại sources_training.json. VoiceBridge post-train cả bridge/decoder và có rủi ro overfit metric; chưa xác minh được source training chính chủ. Không thay bằng repo trùng tên.
 

@@ -1,6 +1,6 @@
 # Tiếp nhận clean CLAP cho cohort E2
 
-Đã kiểm độc lập đầu vào clean CLAP của bốn nguồn E2. Đây là dữ liệu để C3 tính FAD; chưa có kết quả FAD hoặc kết luận chất lượng của IAD.
+Đã kiểm độc lập đầu vào clean CLAP của bốn nguồn E2. Đây là recipe C1, khác MSR FAD-CLAP; dữ liệu sẽ dùng để C3 tính FAD tương ứng. Chưa có kết quả FAD hoặc kết luận chất lượng của IAD.
 
 Kết quả C3 tại `02b035a9cdb0ab8efd591b2548b571426b2616d2`, private v1 `vanthinhh/sc203-c3-v33-clean-clap-r1`. SHA256 result: `9c3e024fccb3f44c5c8195c7b343de4e768a8ad5c05700518c84e48e2f1a2712`. Nguồn C, anchor S, support [0, 1320960), scorer và code số học khớp reference E2.
 
