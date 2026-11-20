@@ -9,3 +9,7 @@ Tensor FP32 NCT [2,64,645]; starts [0,880640]; valid_samples [1320960,442360]. D
 hngnguynqucc, sirvesta128, khanhvyk và hoangan269 đều đọc đúng result hash, thấy 147 NPZ và 736 audio filenames (gồm author CLI control). Đây là metadata/inventory readback; chưa phải recipient numerical consumer. Không cần chạy lại 147 mục để bắt đầu huấn luyện.
 
 DEV_FIT shard kế tiếp cementtttt/sc203-c3-v33-latent-fit-p001-r1 đã giữ 191/196 mục, không item failure, còn 5 mục; result SHA82684c452e0334f1ddefdd1a5e1919672e4366d20af41e6b368e67cd39a2bdaa. Chuẩn bị resume tự chứa và kiểm toàn bộ file trước dùng lại.
+
+Theo C2-057, C3 đã phát hành hai manifest COMPLETE cho phạm vi prefix cố định tại `outputs/lanes/c3/releases/train_prefix64_v33.json` (SHA256 `c8f7f99c436128cfb77eb7818a4dc3693151c13a5c7accecb207f3a0e9e39a36`) và `train_prefix147_v33.json` (SHA256 `0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee`). COMPLETE chỉ áp dụng membership 64 hoặc 147 đã đủ; parent 200 vẫn PARTIAL_CHECKPOINT. Các item, record và file hashes giữ nguyên. Trường provenance giữ nguyên parent result SHA, số hoàn tất, thời gian và artifact bytes; không gán runtime toàn shard cho prefix.
+
+Worker của C2/C4 có thể nhúng nguyên bytes manifest prefix và trỏ data root tới thư mục `c3-v33-latents` trong output gốc. Loader vẫn phải kiểm record, tensor và PCM trên Kaggle. Không copy audio, không inference lại, không thay split hoặc config.
