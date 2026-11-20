@@ -40,3 +40,5 @@ MUSHRA_ANALYSIS_PLAN và learn/MUSHRA_INFERENCE cụ thể hóa missingness, scr
 Bổ sung 21/11: C3-v34-010 hoàn tất K4 cho số oracle n=4 trước khi paper dùng. C3-v34-012 cung cấp bốn biên loại theo C1-088. C2-101 và C3-v34-013 đã tích hợp. Xem G1_RULE và P1, không dùng lại trạng thái chờ K4 phía trên.
 
 C3-v34-026 đã hoàn tất C1-099. Bảng 3 ở mục *Conditioning Controls* báo các hiệu shuffle ở cả năm mức w trên 32 nguồn, sau khi tích hợp C3-v34-027 tại fbafc75f2b. Phép so E3 với blend và IAD-S ở cùng PQ cùng phép so với DFT0 thực dụng là các bước tiếp theo. [Bảng K4](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-donor-k4-r1/donor_k4.csv) · [Các phụ thuộc hiện tại](../v34/BLOCKED.md)
+
+C3-v34-028/029 đã cung cấp FAD E3 trên 32 nguồn, 28 nguồn FOCUS/vocal và 17 bản phối có giọng, cùng đối chiếu tên EXT94 với TRAIN. P1 và báo cáo đã cập nhật. C2-108/109 đã giao IAD-S đủ 32 nguồn cho C3. C1-100 đề nghị lần tính lại FAD để đưa vào paper và bổ sung phép so với w=0. [FAD ghép theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv) · [Phạm vi EXT](EXT_SCOPE.md)

@@ -9,11 +9,13 @@
 
 - C1-099 đã hoàn tất. C3-v34-026 tính lại cả 15 ước lượng shuffle trên DEV_FIT32 từ đầu ra gốc. Đã merge C3-v34-027 tại fbafc75f2b. Bảng 3 trang 5 báo cả năm mức w và CI95 có điều kiện trên hoán vị nguồn cho. [Bảng K4](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-donor-k4-r1/donor_k4.csv)
 
+- C3-v34-028/029/030 đã giao FAD-CLAP E3 trên ba quần thể cùng rà soát EXT94 tại d7ab51bdc9. P1 có bảng và hình cho cả năm w. C2-109 đã giao IAD-S đủ 32 nguồn tại a7dfa84e41. [FAD của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv) · [Gói IAD-S](../../outputs/lanes/c2/requests/v34_iads_devfit32_full.json)
+
 ## IN PROGRESS
 
 - C3 giao E0 theo mask FOCUS/vocal (đơn lỗi không hidden clipping, hợp panel nguồn vocal), gồm PQ, SD/covariance, matched-PQ, type NI và cỡ mẫu. C3-v34-012 đã giao đủ bốn biên theo loại; C3-v34-017 cho joint power một phần 17,89–29,35% ở n=256 dựa trên bốn nguồn oracle. C1 đã ghi biên chất lượng và điều kiện ITERATE. Cần E0 thực dụng để cố định n, hiệu chuẩn matched-PQ và viết SHA luật; trong lúc này G1 DRAFT, gate count 0.
 - Cập nhật P1 khi C3 giao điểm E3, DFT0, IAD-S, IAD-shuffle hoặc các nội điểm blend trên 32 nguồn. Lần hiện tại đã có C/X/Cv_FLOAT/S đủ 32 và hai đường E2 oracle/blend ở n=4. Đọc CSV được dẫn trong P1 để giữ đúng cohort. C3 đã tính K4 cho độ bất định oracle.
-- C3 đang chấm PQ và fidelity cho E3, IAD-shuffle và blend. C2 đã huấn luyện IAD-S xong và đang render. Khi C3 giao, dùng các hiệu ghép E3 với IAD-S theo nguồn và báo số lượt bootstrap thiếu giao PQ. DFT0, D3, vocal ba separator và EXT còn tiếp tục theo lane sở hữu. GATE_LOG 0.
+- C3 đang chấm PQ và fidelity cho E3, IAD-shuffle và blend. IAD-S đã giao đủ cho C3. C1-100 yêu cầu một lần tính lại FAD cho paper và hiệu khi bật adapter so với w=0. Công cụ tạo P1 đọc e3_paired.csv cùng thư mục với arm_summary.csv. Khi C3 giao, hiển thị hiệu E3 trừ blend và IAD-S ở PQ khớp, độ phủ nguồn/cặp, số lượt thiếu giao và CI95 có điều kiện. DFT0 dùng phép so trực tiếp. DFT0, D3, vocal ba separator và EXT còn tiếp tục theo lane sở hữu. GATE_LOG 0.
 - Bản sửa duy nhất của AT1 và AT4 đã được đối chiếu. Theo dõi outbox và ghi các yêu cầu quá 24 giờ khi có.
 
 ## NOT STARTED

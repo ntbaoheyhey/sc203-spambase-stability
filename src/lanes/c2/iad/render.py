@@ -190,7 +190,10 @@ def render(args):
         if x_source != 'x':
             item['conditioning'] = condition
         z=latents.latent_chunks(latent_row) if latent_row is not None else None
-        extras = conditioner.for_row(row, 0, clean.shape[-1]) if conditioner and strengths != [0.0] else {}
+        extras = {}
+        if conditioner and strengths != [0.0]:
+            # Keep the target prompt fixed. Both waveform branches must see the supplied X.
+            extras = conditioner.for_row(row, 0, clean.shape[-1], waveform_row=condition_row)
         rendered=render_waveform(model,clean,x,geometry,strengths,latent_chunks=z,conditioning=extras)
         for w,(wave,diagnostic) in rendered.items():
             arm=arm_name(model.no_x,latent_source,w,x_source,model.prompt_mode,model.vocal_mode)

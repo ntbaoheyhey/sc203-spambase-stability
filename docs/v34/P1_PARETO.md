@@ -118,6 +118,22 @@ Bảng riêng này dùng hợp các biến thể FOCUS và panel vocal. C3 khóa
 
 Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/matched_pq.csv)
 
+## FAD-CLAP của E3 trên latent dự đoán
+
+Giá trị âm cho biết phân phối embedding của E3 gần phân phối sạch hơn theo FAD. C3 cân đều nguồn, chia trọng số cho các biến thể đủ điều kiện rồi tính lại cả hai FAD trong mỗi lượt bootstrap. Các cột dùng CI95 pointwise từ 10.000 lượt theo nguồn (seed 20261120). Các panel có nguồn chồng lấn.
+
+| w | DEV_FIT32 · 32 nguồn, 224 cặp | FOCUS/vocal · 28 nguồn, 140 cặp | Bản phối có giọng · 17 nguồn, 119 cặp |
+|---:|---:|---:|---:|
+| 0 | -0.05131 [-0.07596, -0.02542] | -0.05193 [-0.07717, -0.02179] | -0.03879 [-0.06969, +0.00353] |
+| 0.25 | -0.04407 [-0.07207, -0.01641] | -0.05600 [-0.10373, -0.01555] | -0.02382 [-0.05504, +0.01417] |
+| 0.5 | -0.03759 [-0.06029, -0.00975] | -0.04803 [-0.09084, -0.00938] | -0.01804 [-0.04463, +0.01893] |
+| 0.75 | -0.01890 [-0.03645, +0.00613] | -0.02898 [-0.05867, +0.00071] | -0.00329 [-0.02695, +0.02791] |
+| 1 | +0.01669 [-0.00197, +0.04304] | +0.00227 [-0.03004, +0.03590] | +0.02853 [-0.00126, +0.06353] |
+
+![Hiệu FAD-CLAP E3 trừ S và CI95 theo nguồn qua năm mức w](P1_FAD_E3.png)
+
+Ở w=1 trên 28 nguồn FOCUS/vocal, cận trên CI95 của hiệu là +0,03590. Ở w=0, E3 tắt adapter và render FLOAT, còn S là bản tham chiếu PCM16. Chênh lệch giữa hai đầu ra ở w=0 đã xuất hiện trước khi bật adapter. Đường ngang +0,02 là biên lập kế hoạch trên hợp FOCUS/vocal. Cột bản phối có giọng dùng embedding của cả bản phối. [Bảng FAD-CLAP của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
+
 ## IAD-shuffle trên latent dự đoán
 
 Giữ latent và checkpoint của E3. Tại mỗi w, thay X đích bằng X của một bài khác. Hệ số chiếu đo thay đổi đầu ra theo hướng X nguồn cho trừ X đích. Hiệu MSE lấy output shuffle trừ output đúng X ở cùng w, với cùng một tín hiệu tham chiếu. Hệ số chiếu có thể lớn hơn 1.

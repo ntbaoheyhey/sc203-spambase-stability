@@ -85,6 +85,10 @@ K4 trên toàn bộ bốn nguồn E2 (28 cặp) đã dựng lại tất cả cá
 
 FAD-CLAP đã có phép tính tham chiếu `paired_variants` trên bốn nguồn. Cv_FLOAT trừ S bằng +0,3114 [CI95 +0,0738, +0,5776], X trừ S bằng +0,0356 [−0,1311, +0,2352]. Đây là biến thiên giữa các hệ ở cohort nhỏ. Không dùng các giá trị đó như sai số số học hoặc coi chúng là biên NI của IAD. [Kết quả FAD toàn functional](../../outputs/lanes/c3/devfit32_v34/fad_e2_reference.csv)
 
+### FAD của E3 trên DEV_FIT trước cổng
+
+Trên hợp FOCUS/vocal (28 nguồn, 140 cặp), CI95 pointwise của FAD-CLAP E3 trừ S ở w=1 là [−0,03004 đến +0,03590], với hiệu +0,00227. Cận trên vượt biên lập kế hoạch +0,02. Khi adapter tắt (w=0), hiệu đã là −0,05193 [−0,07717 đến −0,02179] giữa E3 FLOAT và S PCM16. Với mỗi lượt bootstrap, C3 lấy cùng nguồn để tính lại cả hai FAD, chia đều trọng số của nguồn cho những biến thể đủ điều kiện. Đây là số thăm dò của DEV_FIT. Quyết định G1 dùng cận một phía và toàn bộ luật trên panel gate sau freeze. C1-100 yêu cầu thêm hiệu so với E3 w=0 và lần tính lại dành cho bản thảo. [FAD theo năm mức w và ba quần thể](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
+
 ### Power mô phỏng trên pilot oracle
 
 C3-v34-017 đã dựng lại đường blend và áp Holm trong 10.000 thí nghiệm mô phỏng từ bốn nguồn E2 theo mask FOCUS. Trong kịch bản làm việc +0,03 Mel-SSIM, +0,5 dB cho cả hai comparator và chênh PQ thật bằng 0, kết quả ở n=256 như sau. Số nguồn dùng để ước lượng phân phối vẫn là bốn.
