@@ -50,5 +50,43 @@
     "only_c2_error_seen_utc": "2026-11-20T04:31:55.560Z",
     "error_predates_repair": true,
     "configuration_changed": false
+  },
+  "static_scheduler_inspection": {
+    "utc": "2026-11-20T13:05:58.214603+00:00",
+    "app_version": "26.1111.21308",
+    "app_build": "27194",
+    "artifact_sha256": "64782f30d783c24eb483e92f9a2e884ada6d24dc105fc27659ba16e073da145c",
+    "source_member": ".vite/build/early-bootstrap-226-2f6bd181558008cf.js",
+    "source_sha256": "97adba36c0c0e9e145ab364c82eb3433abe3675ab7c6e3ab282035b67a4d60bb",
+    "source_declared_integrity_match": true,
+    "rea_parent_evidence_id": "ev_e932e5e1930234eac47b75d044c5f06ca3c6685ccdafc470c2df2f5b5318ae41",
+    "rea_evidence_local_only": ".qa/c2/heartbeat_scheduler_rea_evidence.json",
+    "source_text_ranges": [
+      {
+        "start": 318645,
+        "end": 318726,
+        "role": "busy retry at min(next schedule, now + 60000ms)"
+      },
+      {
+        "start": 341485,
+        "end": 343259,
+        "role": "unfinished latest turn prevents heartbeat"
+      },
+      {
+        "start": 5022307,
+        "end": 5022639,
+        "role": "scheduled caller reschedules and returns before startTurn"
+      }
+    ],
+    "ranges_unit": "zero-based decoded JavaScript character offsets",
+    "static_mechanism_confirmed": true,
+    "runtime_observation": "Current chat turn inProgress, last_run_at unchanged, next_run_at retries; no new C2 error since repair.",
+    "runtime_inference": "Busy-turn deferral is consistent with the observed scheduler state; exact debug blockReason was not captured.",
+    "specific_runtime_block_reason_confirmed": false,
+    "limitations": [
+      "REA source semantics partially limited by 1024MiB worker heap; selected source manually read and SHA-verified.",
+      "ASAR declared integrity contradicts seven unpacked native files; record-and-continue retained them as untrusted. The selected JS member itself matches declared hash.",
+      "Static inspection did not execute or patch the scheduler. No MCP configuration was repaired; installed REA CLI sufficed."
+    ]
   }
 }
