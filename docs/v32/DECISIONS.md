@@ -31,3 +31,13 @@ Lease transfer không cấp quyền submit: mọi lane đọc lại lease, full 
 Full test60 đã verified và pushcbbefac055: SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. A−F/B−F có lowerCI>0 nhưng mọi paired A−B CI chứa0 ở ba separator/raw-aligned. Giữ gate và subreason; không quy kết separator floor gây thất bại, không equivalence/causal attribution. Primary48 đủ;2322 dòng secondary có missingness/NA vẫn hiển thị. [Diễn giải](LOCALISATION_INTERPRETATION.md), [review metadata C1](../../outputs/v32/provenance/localisation_full_reviewed.json).
 
 C3 và C4 đã ACK full verdict. C2 chưa gửi prereg mù đã commit/push nên không gửi verdict body/path cho C2. C2-DEV001 về vô tình hiển thị official-test lịch sử đã được ACK; cần evidence deviation committed để C3 đánh giá. C1 không thiết kế/chọn Method B. B là paper chính, A là audit trung thực; F8 trống. Chỉ tạo reading copy v32 từ prose commit mới, giữ PDF16trang và mọi report/receipt H/localisation đã hoàn tất.
+
+## 2026-11-20T02:40:24.082407+00:00 — hoàn tất review bản đọc, giữ pin và giới hạn C3
+
+Bản đọc v32 từ prose7cf11c6344 đã kiểm14 trang/119 khối/82 URL, source và renderer hashes khớp. Receipt review riêng không sửa render receipt lịch sử hoặc report khoa học. PDF v29 và R2 giữ nguyên. Tiếp nhận C3 tại b4815782254: scalar/runtime/H5/H2-G/structural khớp; FAD/V3/V4 và manuscript độc lập chưa verified. C1 kiểm bytes/flags, không chạy số trên Mac và không đổi gate/verdict. [Review](../../outputs/v32/provenance/reading_copy_reviewed.json), [C3](C3_PRIMARY_INTAKE.md).
+
+C2 deviation committed đã xác nhận, không mở blindgate; phạm vi blindness phải ghi đúng test60/confirm, không phủ nhận historical official-test exposure. C4-007 đã ACK sau kiểm commit54e7576850: lỗi capacity404 trước save có evidence, guardr2 result/proof khớp. Giữ fail-closed, exact ref/live capacity/quota trước mỗi admission; lease transfer không cấp quyền submit. Không MERGE_READY/FREEZE và không lane merge. [Intake](../../outputs/v32/provenance/lane_evidence_intake.json).
+
+## 2026-11-20T02:41:43.337034+00:00 — ACK C2-012, giới hạn checkpoint exposure
+
+Đọc C2-D008/data audit tại df3c3b6fe4: inner TRAIN/val/test metadata không chứng minh tập huấn luyện của released checkpoint. Chấp nhận tiếp tục phần thiết kế/khóa source-disjoint SC203-held-out inner TRAIN đã thuộc v32, luôn ghi exposure UNKNOWN; không cho claim model-unseen hoặc chọn Method B từ test60. Cohort144/240 còn prospective, C2/C4 khóa theo protocol. Claim unseen cần weight-bound source provenance hoặc quyết định riêng cho external confirmation; chưa cấp quyền external data/official evaluation. [Receipt](../../outputs/v32/provenance/c2_provenance_intake.json).

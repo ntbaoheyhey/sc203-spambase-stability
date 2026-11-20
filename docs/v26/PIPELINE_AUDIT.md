@@ -1,3 +1,11 @@
+## 2026-11-20T02:40:24.082407+00:00 — bản đọc v32 reviewed và kiểm chứng C3 một phần
+
+[Bản đọc v32 PDF](../v32/PAPER_READING_COPY.pdf) / [Markdown](../v32/PAPER_READING_COPY.md) đã kiểm đủ14 trang,119 khối văn bản và82 URL; [review](../../outputs/v32/provenance/reading_copy_reviewed.json) ghim prose7cf11c6344 và renderer dc6e472fef. Các report khoa học, PDF16trang lịch sử và PDF R2 giữ nguyên. [C3 tiếp nhận](../v32/C3_PRIMARY_INTAKE.md) xác nhận scalar K1+/H1, runtime theo tolerance đã khóa, H1 cấu trúc, H2-G và H5; FAD độc lập/V3/V4 và kiểm manuscript chưa đủ, không gọi full five-gate WIN đã kiểm độc lập.
+
+C2-DEV001/002 đã có trên GitHub tại b35ac980a4; blindness chỉ tới test60 VERDICT và Method B confirm, không nhận chưa từng thấy số test lịch sử. C2 chưa gửi blind preregSHA, nên chưa gửi verdict body/path. C4 đã push bằng chứng capacity404 và guardr2 PASS7/7 tại54e7576850; khanhvyk có hai unreadable refs, không mở admission bằng SC203-only scan. Chưa MERGE_READY/FREEZE, không merge. [Receipt lane](../../outputs/v32/provenance/lane_evidence_intake.json).
+
+[Đối soát exact-ref](../../outputs/v32/provenance/reading_copy_resume_exact.json) xác nhận aggregate test60/H1/H4/H5/H7 COMPLETE, không activeC1; W5 PREPARED vẫn chưa submit. Dispatcher25688/caffeinate25690 và automation15phút cùngID giữ nguyên. Không submit hoặc compute khoa học mới; dưới60GB chỉ file nhỏ.
+
 ## 2026-11-20T02:21:23.343330+00:00 — full test60 và lease bốn luồng
 
 Cập nhật v32b 2026-11-20T02:21:23.343330+00:00: full localisation test60 COMPLETE/verified; core30/30, supplement60/60, bundles6/6. Report đã pushcbbefac055: **SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE**. Primary48 đủ ở ba model/raw-aligned; A−F/B−F CI dưới>0 nhưng mọi paired A−B CI chứa0. Không equivalence/causal attribution; tên umbrella không quy nguyên nhân cho separator. [Report](../v29/LOCALISATION_REPORT.md), [diễn giải](../v32/LOCALISATION_INTERPRETATION.md), [review metadata C1](../../outputs/v32/provenance/localisation_full_reviewed.json), [resume/API](../../outputs/v32/provenance/resume_v32b.json). H2-Q WIN_SHORT_GRID; H1/H3/H4/H5/H7 giữ verdict. H6 metadata798nguồn/5586item, F8 trống. PDF R2 và bản đọc16trang giữ snapshot lịch sử.

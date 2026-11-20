@@ -1,6 +1,8 @@
 # Mức sẵn sàng của hồ sơ SC203 — sau toàn bộ primary scale
 
-Đã ghép [bản đọc nội bộ PDF](PAPER_READING_COPY.pdf) / [Markdown](PAPER_READING_COPY.md) từ các phần tại snapshot `905d5028ca`. Toàn bộ 16 trang đã kiểm trực quan; [review](../../outputs/v29/provenance/paper_reading_copy_reviewed.json) ghi hashes, nội dung và liên kết. Đây là bản để đọc và góp ý trong nhóm, chưa là manuscript theo template venue; việc hoàn thiện trình bày không thay đánh giá khoa học bên dưới.
+Đã kiểm [bản đọc nội bộ v32 PDF](../v32/PAPER_READING_COPY.pdf) / [Markdown](../v32/PAPER_READING_COPY.md), ghim prose `7cf11c6344fee590a014a5447121fd44b2e97bb6`: 14 trang A4, 119 khối văn bản và 82 URL trong PDF khớp nguồn. [Review](../../outputs/v32/provenance/reading_copy_reviewed.json) ghi hash nguồn, renderer và kiểm trực quan đủ trang. [Bản 16 trang v29](PAPER_READING_COPY.pdf) giữ snapshot lịch sử `905d5028ca`. Đây là tài liệu góp ý nội bộ, chưa là manuscript theo template venue; trình bày hoàn thiện không thay đánh giá khoa học.
+
+[Kiểm chứng ban đầu của C3](../v32/C3_PRIMARY_INTAKE.md) đã khớp scalar K1+/H1, runtime trong phạm vi đã khóa, H1 cấu trúc, H2-G và H5. FAD độc lập, V3 waveform và V4 test60 còn ngoài phạm vi receipt; chưa gọi full five-gate WIN hoặc toàn bộ manuscript được kiểm chứng độc lập. Phần tiếp nhận này bổ sung cho PDF đã ghim, không thay số hay verdict.
 
 Đánh giá hiện tại của Codex: **NOT_READY_FOR_TARGET_SUBMISSION**. Bằng chứng đã đủ để viết một bài audit pipeline có đối chứng và kết quả âm, nhưng chưa đủ để khẳng định hồ sơ đáp ứng mức đóng góp A*/A hoặc Q1/Q2. Đây là nhận định khoa học, không dự báo acceptance hay tiêu chí chính thức mới. K7a đã WIN qua PQ trên confirmation 56, với ViSQOL và runtime CI cắt 0; sáu primary scale đã đủ verdict. Đánh giá này chốt evidence của vòng hiện hành, không dựa trên pilot hoặc score lẻ. [Chỉ mục evidence](PAPER_EVIDENCE_INDEX.md), [quyết định paper](../v28/PAPER_DECISION.md).
 

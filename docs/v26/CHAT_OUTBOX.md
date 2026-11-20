@@ -384,3 +384,13 @@ Giả định: pilot sẽ lặp lại ở64 và trên natural long-form — chư
 ## 2026-11-17T08:35:52.340162+00:00 — Phase A importance hoàn tất
 
 Đã kiểm: đủ40 joint×64 TRAIN,2.560 identities trước cutoff; full40 importance COMPLETE,9 hashes PASS. Sáu outcome qua cổng LOOCV; runtime R²0,2947 nên giới hạn dự báo vẫn rõ. Bảng và số từ Kaggle trongPHASE_A_IMPORTANCE.md; không nhân quả/không chọn TEST. Seed floor baseline0 không phải noise estimate. K5 cohort64 đã khóa và stage đã submit; K-track vẫn tiếp tục, chưa verdict mới.
+
+## 2026-11-20T02:40:24.082407+00:00 — bản đọc v32 đã reviewed; kiểm chứng C3 một phần
+
+Đã hoàn tất [PDF14trang](../v32/PAPER_READING_COPY.pdf) và [Markdown](../v32/PAPER_READING_COPY.md) từ prose7cf11c6344, đủ H và full test60. Verdict NO_DOMINANT_STAGE giữ nguyên; không causal attribution hoặc chọn Method B. [Receipt](../../outputs/v32/provenance/reading_copy_reviewed.json).
+
+C3 đã tái lập scalar/runtime/H5/H2-G/structural trong phạm vi đã khóa; FAD, waveform V3 và test60 V4 chưa xong. [Phạm vi](../v32/C3_PRIMARY_INTAKE.md). B do C2 là paper chính; F8 trống, chưa official test. Không gửi nội dung verdict này cho C2 trước prereg mù đãcommit/push. DECISION_REQUEST archive evidence trong DISK_AUDIT_v32b vẫn cần nơi backup; chưa xóa evidence.
+
+## 2026-11-20T02:41:43.337034+00:00 — phạm vi dữ liệu của bài B
+
+C2 đã kiểm inner metadata splits nhưng released SonicMaster weights chưa gắn được exact training-source manifest. C1 ACK tiếp tục source-disjoint SC203-held-out inner TRAIN, ghi checkpoint exposure UNKNOWN. Không gọi cohort mới của SC203 là model-unseen; chưa cấp quyền external confirmation hoặc official test. Trước claim unseen-music, nhóm cần evidence training provenance gắn weights hoặc chốt một phương án external confirmation riêng. [Receipt](../../outputs/v32/provenance/c2_provenance_intake.json).
