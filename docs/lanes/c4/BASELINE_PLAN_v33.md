@@ -41,3 +41,7 @@ RUNS.csv ghi mỗi run: ID, mục đích, cấu hình/pin, commit, split, số c
 Đồng bộ trước outcome với STATS_PLAN của C1: D3 dùng seed bootstrap 20261120, vẫn 10.000 draw/CI95 cặp theo nguồn. C1 điều hành thống kê; C3 tính CI. T2/T3/T4 và H0/H-B/D3/R0 trong CLAIMS_MAP là đích của các runner này.
 
 C2-033 đã sửa lr trước training/outcome: IAD và full-decoder DFT0 cùng 1e-4, AdamW weight_decay0, cùng steps/data/order/seed/crop/loss/precision. Smoke200 bước/8 nguồn chưa là ngân sách full E2; chỉ train sau code/recipe chính thức. Diagnostic matched-PQ tuân theo MATCHED_PQ_DIAGNOSTIC_v33.md, tối đa một điểm mỗi vòng/hai điểm cả dự án; chưa chạy và không thêm vào lưới 11 alpha.
+
+Theo C1-040, FlashSR và BaME là prior art bắt buộc cho decoder nhìn input. Applicability, implementation pins và giới hạn BWE/speech so với 19 lỗi nhạc được ghi tại [ghi chú C4](learn/input_conditioned_prior_art.md). Chưa thêm arm, thay ngân sách hay mở P2 từ nhận xét kiến trúc này.
+
+C1 ACK C4-025 ngày 20/11 lúc 08:36 UTC đã chốt rõ author FP32/no autocast/TF32 true/true và S PCM16 reload; thay mọi diễn giải false/false trước đó. Controls-r4 private v1 đạt24/24, result SHA f4b1acb5fcdaf40f06b977e9ec34b004e078a9d8584b9f28c121d789bc9fe258; chỉ xác minh controls, không điểm chất lượng.

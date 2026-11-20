@@ -1,0 +1,54 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-stage8-verify-r2",
+  "code_commit": "7ea3e89ddd1cbc641a71642c59ee6b4d74143266",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c4/v33_stage8_verify_worker.py",
+      "sha256": "819c7bb60819b9ca7ea924bfd60c088220b4c4d505b6c92f354abd3b50523a80"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/stage8_result.json",
+      "sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_stage8_verify.py",
+      "sha256": "dc6de367bf382889c65f991d403340aa7c04e01adbb8787aa460627393982cab"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c4/v33_stage8_verify_worker.py": "819c7bb60819b9ca7ea924bfd60c088220b4c4d505b6c92f354abd3b50523a80"
+  },
+  "script_sha256": "3fad1d3bcc367b906609523394703181f567cae68dcd5e4513b72322ea653d9e",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T08:43:20.284335+00:00",
+  "result_path": "c4-v33-stage8-verify/result.json",
+  "collect_roots": [
+    "c4-v33-stage8-verify",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "smoke",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "kernel_source_pins": [
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "version": 1,
+      "private": true,
+      "source_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d"
+    }
+  ],
+  "collect_paths": [
+    "c4-v33-stage8-verify/result.json"
+  ]
+}
