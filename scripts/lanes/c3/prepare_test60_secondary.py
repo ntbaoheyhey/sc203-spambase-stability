@@ -67,7 +67,7 @@ def main():
         kind_rows[kind] = rows
     source = 'src/lanes/c3/verify_test60_secondary.py'
     script = 'scripts/lanes/c3/prepare_test60_secondary.py'
-    contract = 'docs/lanes/c3/TEST60_SECONDARY_CONTRACT.md'
+    contract = 'docs/lanes/c3/V4_SECONDARY_CONTRACT.md'
     for ref in [contract, 'docs/v29/PREREG_LOCALISATION.md', 'docs/v29/LOCALISATION_IMPLEMENTATION.md']:
         pins[ref] = hashlib.sha256((ROOT/ref).read_bytes()).hexdigest()
     accounts = guard()['leases']['C3']

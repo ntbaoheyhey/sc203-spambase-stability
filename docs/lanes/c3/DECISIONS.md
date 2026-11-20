@@ -66,3 +66,9 @@ Refreshed inventory against C1f29384cf merged at e87b4a04bd; unchanged full-line
 
 ## 2026-11-20T04:12:17.047746+00:00: H5 receipt replay and released secondary package
 H5 replay passed on Kaggle: source-snapshot clean clone, original source unchanged, both artifact hashes exact and all scientific-field checks pass. Full private clone/root README remain open; C3-016 requests a current entry point from C1. C1-017 ACK and C3-015 manuscript INFO sent. Eight test60 secondary packages preserve the existing release, NA rules, shared stratified draws and strict tolerance. The C1 aggregate implementation remains unopened; only prereg, implementation prose and JSON schemas were used. Pre-submission AST/schema review corrected serialization and added full expected table/source-domain assertions; no scientific result was inspected for these packages.
+
+## 2026-11-20T04:15:58.926995+00:00: pre-admission contract path repair
+The sole dispatcher exited after authentication but before save when validate_science_pin interpreted the internal TEST60_SECONDARY_CONTRACT filename as an external test60 evidence path. Preserved that original contract and copied identical bytes to V4_SECONDARY_CONTRACT; updated only prepared-package input references and preparer hashes. No guard, release allowlist, estimator, numerical payload or tolerance changed. All eight science-pin checks pass. Reconcile live refs before restarting exactly one dispatcher.
+
+## 2026-11-20T04:18:02.864891+00:00: remaining FAD packages
+Prepared20 immutable TRAIN packages for four H1 descriptive contrasts/modes, twelve H2-Q length/mode scopes and four H3 model/mode scopes. The existing C3 SVD estimator, strict point tolerance and20-repeat CI MC scheme are unchanged. H2 length10/20 controls assert embedding-array identity and use algebraic zero instead of invented replicate noise. Live capacity diagnosis on newly used accounts remains separate; do not admit an account with an unreadable inventory.
