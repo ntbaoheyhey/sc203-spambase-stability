@@ -123,10 +123,36 @@
     "outputs/lanes/c4/inputs/v33/devfit_p001.json": "31c37583e7760e009e8dcc40c8da8b37c65cd91c74cdbf20769714a03f239df8"
   },
   "script_sha256": "15f8c9a016804076fd222a97cd84b7c3355061c40fdc207a7e1fd4f49dccaae2",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
-  "status": "PREPARED",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-e3-controls-r1/collected/c4-v33-e3-controls/result.json",
+      "bytes": 4784,
+      "sha256": "325a657db2cc00ee067b305e00dbd30a915487434d3b5e05ceed3db79640a81b"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-e3-controls-r1/collected/c4-v33-e3-controls/test_v33_e3.py.log",
+      "bytes": 1262,
+      "sha256": "6e9471d876b456dc2ccae7e0124f63320a74cbfec6bb74311859aedea017c0c7"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-e3-controls-r1/collected/c4-v33-e3-controls/test_v33_render.py.log",
+      "bytes": 940,
+      "sha256": "c61c2934b1ee298834af835ecd99aca3dbdd1cf96c192dec3edd15d428577511"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-e3-controls-r1/collected/c4-v33-e3-controls/test_v33_resume.py.log",
+      "bytes": 810,
+      "sha256": "58b88385921649c6f2384fb2ec516d8e471fcd26697c82fdaa20591cf037db3c"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-e3-controls-r1/collected/c4-v33-e3-controls/test_v33_training.py.log",
+      "bytes": 1804,
+      "sha256": "6b1f5c8f8be24d615073c3993e72bf9e28b994dc935e3c9381ec5eca387b35c0"
+    }
+  ],
+  "start_utc": "2026-11-20T12:25:06.232531+00:00",
+  "end_utc": "2026-11-20T12:28:00.535765+00:00",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -157,5 +183,101 @@
     "c4-v33-e3-controls/test_v33_render.py.log",
     "c4-v33-e3-controls/test_v33_resume.py.log",
     "c4-v33-e3-controls/test_v33_e3.py.log"
-  ]
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "2a8a8533eb6e9c6a4c0e90ac519b5f7951bb39fa0936584f0f7db43d7c3bb31a"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "59b0afd9821903c38fa7a61a1cd96a8af4073be4b4110be965c67c389e07ab56"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T12:23:37.607562+00:00",
+  "submission_commit": "2d47a2087e078e76864f2484f7293d403901848c",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T12:23:34.095101+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T12:23:36.531409+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-e3-controls-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 42,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "id": 145180069,
+      "private": true,
+      "version": 1,
+      "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T12:25:06.232335+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 86,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [
+      {
+        "kernel_ref": "hoangan269/sc203-c4-v33-d3-p002-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146196116,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T12:27:57.657152+00:00",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-e3-controls-r1",
+    "bytes": 1481,
+    "sha256": "013091443ea6849da536de959783c0be71a2cf234ae983f28e01074e4dfe9a2f",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.028342564931944435
 }

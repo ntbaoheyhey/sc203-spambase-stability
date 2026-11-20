@@ -1,0 +1,53 @@
+{
+  "no_x": true,
+  "latent_source": "oracle",
+  "steps": 400,
+  "frames": 96,
+  "halo_frames": 16,
+  "width": 32,
+  "accumulation": 4,
+  "lr": 0.0001,
+  "seed": 20333,
+  "precision": "fp32",
+  "gradient_checkpointing": true,
+  "disable_cudnn": false,
+  "save_every": 50,
+  "run_gpu_hours": 10,
+  "require_sources": 64,
+  "probe_sources": 8,
+  "manifest_sha256": "4826f1529c1fc4565b68046d8632eb856c0d8eb6cc3ff66592a06b56f4e13808",
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "code_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+  "vae_config_sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9",
+  "vae_weights_sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+  "architecture": {
+    "no_x": true,
+    "width": 32,
+    "hop": 2048,
+    "channels": [
+      1024,
+      512,
+      256,
+      128,
+      128
+    ],
+    "trainable_parameters": 78122626,
+    "encoder_frozen": true,
+    "decoder_frozen": false
+  },
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "cudnn_version": 92700,
+  "gpu_model": "Tesla T4",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "loss": {
+    "wave_l1": 1.0,
+    "mrstft": 1.0,
+    "fft_sizes": [
+      512,
+      1024,
+      2048
+    ]
+  }
+}
