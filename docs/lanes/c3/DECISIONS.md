@@ -81,3 +81,6 @@ Verified three complete secondary packages with source/input/output and partitio
 
 ## 2026-11-20T04:33:14.958303+00:00: second independent metric build remedy
 Original dependency logs and primary GCC/Bazel documentation support explicit cstdint inclusion. Fresh V3r4/C4PQViSQOLr2 retain byte-identical payloads; AST confirms only environment() changes. Receipt provenance/visqol_header_build_repair.json. Compiler version/flags will be recorded on Kaggle. No dependency, numerical scoring function, metric pin, support or tolerance changes. Remedy2 of at most3; build success remains unverified.
+
+## 2026-11-20T04:36:36.602260+00:00: bootstrap readiness diagnosis
+Only vanthinhh is READY. Cementtttt inventory/input access had passed, but r1/r2 bootstrap failed; no readiness was bypassed. Original r2 selects ZIP before TAR and fails inside the wheel member assertion. A synthetic tar-with-wheel-zip reproduces ZIP misclassification; fresh r3 follows the original TAR contract and pins every expected wheel. Focused infrastructure test passes including corrupt-archive rejection. No new science or large local file. C1 66fc8fcf merged into C3 at 283ad654c5ba01a91004d317a89f54cf8c5e233b; MOCK_REVIEWS content remains unopened.
