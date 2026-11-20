@@ -1,0 +1,15 @@
+# API chấm DEV_FIT v33
+
+C3 cung cấp API `c3-v33-devfit-v1` cho arm có tên tùy ý từ manifest đã commit; bản đầu là **implementation pending numerical smoke**, chưa chứng nhận đầy đủ. Không dùng API này để mở DEV_GATE, CONFIRM hoặc OFFICIAL. C2/C4 không sửa evaluator; mọi thay đổi gửi CHANGE_REQUEST tới C3.
+
+Python entry point: `configure_runtime(account, full=False)`, `Scorer(pins, profile='fast').score(C, X, candidate, item=item)`, trong `src/lanes/c3/eval/scorer_v33.py`. Chỉ chạy trên Kaggle. Các mảng float32 frame-major stereo dài 1.323.000 mẫu hoặc common support 1.320.960 mẫu, 44,1 kHz. Worker transport yêu cầu file đủ 1.323.000 mẫu và kiểm cả file hash lẫn PCM hash khi được khai báo. Không alignment hoặc gain fit trước scorer. Multi-Mel-SNR giữ scale normalization nội tại của MSRKit; ghi riêng để tránh hiểu lầm.
+
+Manifest JSON có các trường `split: DEV_FIT`, `profile: fast|full`, `split_lock_sha256`, `candidate_arms`, `kernel_sources`, `dataset_sources`, `items`. Mỗi item gồm nguyên metadata canonical trong `DEV_FIT_rows.jsonl`, `reference_record: {path, sha256}`, và `arms: {arm_name: {path, sha256, pcm_float32_sha256?}}`. Bắt buộc có C, X và đủ candidate arms, không arm thừa. C/X phải khớp record staging cùng split lock, source, row, prompt, loại lỗi và decoded PCM hash. Path tương đối so với mount, không `..`; tìm bằng path và hash, từ chối thiếu/trùng. Source audio không tải về Mac.
+
+Chuẩn bị bằng `python -B scripts/lanes/c3/prepare_scores_v33.py outputs/lanes/c3/requests/<name>.json --name c3-v33-score-<name>`. Request, source, split và tài liệu phải commit trước khi đóng gói; gói phải commit/push trước admission. Giữ nguồn renderer/hash trong request. C3 giữ một dòng RUNS cho mỗi job và trả bảng, số thiếu cùng pin.
+
+Fast trả Mel-SSIM và KL theo runtime C1, Multi-Mel-SNR chính thức, LSD khai báo, metric riêng từng loại lỗi chính thức SonicMaster và clipping phụ khi metadata yêu cầu. Full thêm Audiobox PQ/CE/CU/PC, ViSQOL recipe C1 và embedding CLAP recipe C1. FAD là functional của cohort, không metric từng clip; MSR FAD-CLAP có embedding recipe riêng. Worker hiện chưa cấp separator: full phải ghi `FULL_INCOMPLETE`, không được gọi là full certification. Hook `vocal_extractor` của Python API nhận separator đã pin, dùng cùng separator cho C/output và báo pseudo-reference/shared bias. Runtime full cần mount metric cache, build ViSQOL và các asset được pin; không tự tải bản mới.
+
+Tên `S` dành cho PCM16 output tác giả được reload. `S_FLOAT` là diagnostic nội bộ. `Cv_FLOAT` là **D(E(X))**; clean codec reference phải tên **C_ORACLE_ROUNDTRIP = D(E(C))**. Blend/M1/probe dùng S PCM16 reload và xuất FLOAT. Candidate C dùng làm identity control; không là baseline thực tế.
+
+Output: `c3-v33-devfit-scores/result.json` chứa rows, n yêu cầu/đã chấm, failure theo row/arm/stage, runtime/source/request/split/audio bindings; `rows.jsonl` có hash riêng. Mọi row giữ `gate_eligible=false`. COMPLETE chỉ là toàn bộ request chạy xong, không phải metric certification. Không loại bỏ nguồn hay thay nguồn khi lỗi. CI/power/bootstrap theo nguồn là bước riêng, không suy n độc lập từ biến thể hoặc kênh stereo.
