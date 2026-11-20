@@ -137,3 +137,6 @@ Current user continuation overrides archived handoff-only prose. Prompt byte-ide
 
 ## 2026-11-20T13:16:26.456002+00:00: explicit continuation, verified IAD and wrapper recovery
 Prompt bytes and current-chat heartbeat reverified. Session23406 and message IDs069/070 resolved. IAD fast140 and waveform diagnostics140/n4 independently bound; nine controls pass. Wrapper now records malformed-result raw hash/error and continues vocal within deadline; nvidia-smi records actual physical GPU count/model before child workers without parent CUDA. Six metadata/process tests pass. Numerical scorer and pinned vocal source remain unchanged. Full draft remains unauthorized.
+
+## 2026-11-20T13:29:07.262784+00:00: paired E2 summary and combined mounts verified
+Kaggle paired bootstrap verified1600tables/3020source rows, preserving original168 score bindings and baseline336 cohort. C/X transport paths and optional geometry fields differ, but exact file and decoded PCM hashes match; both pins/differences retained. Four metadata tests protect mismatches and duplicate rows. Full union audit verifies265assets only, not numerical runtime; C3-072 requests C2 reservation before final package/save. Leasev4 leaves C3 accounts unchanged; vyonle moves C2→C4 and TRAIN147 viewer/readback proceeds under C1-062.
