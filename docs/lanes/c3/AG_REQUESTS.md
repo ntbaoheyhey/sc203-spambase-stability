@@ -21,3 +21,5 @@ A3-D3: audit every reference in docs/v29/PAPER_REFERENCES.md and drafts; do not 
 A3-D4: ISMIR reviewer/reproducibility requirements, separate2026 rules from unconfirmed2027. Deliver A3-D4_ISMIR.md.
 ## Delivery
 No delivered label until file exists. C3 imports into ag_import with SHA256 and independently checks3 claims per delivered file. At most1 correction round; unresolved facts stay unverified. No waiting for A3.
+
+A3R02 received and imported: sole correction round closed. Three claims independently checked; remaining locator correction and scope in A3_DELIVERY_AUDIT.md. No further correction requested.

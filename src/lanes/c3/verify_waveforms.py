@@ -47,6 +47,13 @@ def environment(payload,root):
     command(['git','clone','--filter=blob:none','--no-checkout','https://github.com/google/visqol.git',vis])
     command(['git','checkout','--detach',payload['visqol']['source_commit']],cwd=vis)
     assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=vis,text=True).strip()==payload['visqol']['source_commit']
+    # Only the transport URL changes: the original archive SHA remains binding.
+    workspace=vis/'WORKSPACE';original_workspace=workspace.read_bytes()
+    old='http://sourceforge.net/projects/arma/files/armadillo-9.860.2.tar.xz'
+    mirror='https://distfiles.macports.org/armadillo/armadillo-9.860.2.tar.xz'
+    archive_sha='d856ea58c18998997bcae6689784d2d3eeb5daf1379d569fddc277fe046a996b'
+    assert original_workspace.decode().count(old)==1 and archive_sha in original_workspace.decode()
+    workspace.write_text(original_workspace.decode().replace(old,mirror))
     base='https://github.com/bazelbuild/bazel/releases/download/5.1.0/bazel-5.1.0-linux-x86_64'
     checksum=urllib.request.urlopen(base+'.sha256',timeout=60).read().decode().split()[0]
     bazel=download(base,root/'bazel-5.1.0',checksum);bazel.chmod(0o755)
@@ -59,6 +66,9 @@ def environment(payload,root):
     weights=download('https://huggingface.co/'+checkpoint['repo']+'/resolve/'+checkpoint['revision']+'/'+checkpoint['filename'],
                      root/'audiobox-checkpoint.pt',checkpoint['sha256'])
     return binary,model,weights,dict(bazel_version='5.1.0',bazel_sha256=checksum,
+        workspace_original_sha256=hashlib.sha256(original_workspace).hexdigest(),
+        workspace_mirror_sha256=sha(workspace),armadillo_archive_sha256=archive_sha,
+        armadillo_url=mirror,build_change='URL-only repair; original dependency checksum unchanged',
         visqol_source_commit=payload['visqol']['source_commit'],visqol_binary_sha256=sha(binary),
         visqol_model_sha256=sha(model),audiobox_checkpoint_sha256=sha(weights))
 

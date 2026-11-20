@@ -2,11 +2,11 @@
   "job": "c3-waveforms-raw-r2",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r2",
-  "status": "PREPARED",
+  "status": "ERROR",
   "created_utc": "2026-11-20T03:28:59.491888+00:00",
   "timeout_s": 3600,
   "script_sha256": "c2f448183b4f86569b031cc32266331391e6f3294f81a3f1a218f6b75de08702",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/V3_CONTRACT.md",
@@ -700,5 +700,57 @@
     "c3-waveforms"
   ],
   "result_path": "c3-waveforms/result.json",
-  "task": "C3 independent verification; TRAIN/metadata only"
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "ca4be529ae126259dccb36ec2cb973b28c5c7c17",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:35:56.468060+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:35:58.613235+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 36,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:36:47.985017+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 66,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T03:36:48.005117+00:00",
+  "version": 1,
+  "kernel_id": 146115717,
+  "last_checked_utc": "2026-11-20T03:43:56.889812+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r2",
+    "bytes": 12097,
+    "sha256": "b0c8a4d482cd5f8f4fb41f30236260e42524ef07bf53d8e3f01be59eb1de76a2",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T03:43:58.086632+00:00",
+  "failure_cause": "No worker result; inspect kernel.log before retry"
 }

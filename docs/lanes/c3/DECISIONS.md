@@ -57,3 +57,6 @@ C1 merge07ee6d87 with partial C4 harness was merged into C3 atda5a513550. C4 aud
 
 ## C4 initial independent implementation
 The first C3 Mel-SSIM/KL implementation uses the original author public recipe, separate pinned library installation, and fixed C4 raw fixtures. C1/C4 implementation modules remain unopened for this implementation. C4 source bundle is read only as a hash-bound artifact until this source is committed/pushed. No baseline freeze or confirm is inferred under C2 N.
+
+## 2026-11-20T03:54:16.483108+00:00: robustness and C4 raw scalar evidence
+V5 eight tail vectors retain positive lower bounds in recorded LOO/adverse-deletion checks; post-hoc/cluster/power limits retained. C4 raw Mel/KL30rows each MATCH under original1e-9relative tolerance; full harness open. V3r2 failed before scoring at retired Armadillo URL; r3 uses byte-identical mirror, unchanged checksum, first build remedy. A3 sole correction imported; three claims checked and ViSQOL locators corrected. C3 dispatcher temporarily held across commit/push so a newly committed package cannot submit before its push readback; same process resumes afterward.

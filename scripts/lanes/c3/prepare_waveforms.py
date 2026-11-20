@@ -63,12 +63,13 @@ def main():
         wheels=[p for p in wheels['files'] if p['package'] in ['audiobox-aesthetics','submitit','huggingface-hub']])
     read('outputs/lanes/c3/provenance/v3_input_access.json')
     read('docs/lanes/c3/V3_SELECTION.md');read('docs/lanes/c3/V3_CONTRACT.md')
+    read('docs/lanes/c3/V3_BUILD_REPAIR.md')
     raw=json.dumps(payload,separators=(',',':'),allow_nan=False).encode()
     code=(ROOT/'src/lanes/c3/verify_waveforms.py').read_text()+'\nimport base64,gzip\n'
     code+='payload_bytes=gzip.decompress(base64.b85decode('+repr(base64.b85encode(gzip.compress(raw,mtime=0)).decode())+'))\n'
     code+='assert hashlib.sha256(payload_bytes).hexdigest()=='+repr(hashlib.sha256(raw).hexdigest())+'\n'
     code+='run_waveforms(json.loads(payload_bytes))\n'
-    name='c3-waveforms-raw-r2'
+    name='c3-waveforms-raw-r3'
     make(name,'vanthinhh',code,'c3-waveforms',inputs=sorted(PINS),
         source_files=['src/lanes/c3/verify_waveforms.py','scripts/lanes/c3/prepare_waveforms.py'],internet=True,priority=2)
     folder=ROOT/'outputs/lanes/c3/jobs'/name

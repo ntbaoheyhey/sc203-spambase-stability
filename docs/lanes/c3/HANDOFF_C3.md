@@ -1,9 +1,17 @@
 # C3 handoff
-Resume REQUEST_C3_v32b then v32, WAKE_READS, STATE and shared inbox. Only current STOP files stop this lane; disk below50GB is hard stop, below60GB small files only.
-Latest pushed checkpoint73be246817 contains C2N audit, secondary276 MATCH_INDEPENDENT/186 semantic mappings, initial C4 metric package and V5 prepared package. C1 has merged only5332cfc at84e6f13b; C1 partial C4 pin07ee6d87 was merged locally atda5a513550 and pushed withca4be529.
-Primary and test60 remain hash-verified; ledger660 values explicitly mapped of4134 occurrences. All3 FAD third calculations agree with C3; all3 observed-cutoff diagnoses reproduce C1. Original3MINOR point findings remain; all4CI withinMC. C1 ACKed updated diagnosis C3-011 and C2N audit C3-010. C3-012 reports secondary results, excludes FAD/runtime/structural/waveforms.
-V3 raw waveformr2 RUNNING fromca4be529 with independent install/build; r1 superseded before submission. Transport was inspected only after initialsource0f5c7b push. No waveform metric result yet.
-C4 initial independent Mel/KL source9f4b2fac was pushed before C4/C1 scalar wrapper read. r1 failed installation before metrics: cp311 wheel versus KagglePython3.13. Preserved raw gzip log. r2 uses same library versions withcp313 and explicit native candidate-to-clean KL direction; no tolerance/support/sample change. All10 C4 raw row files remotely read back and SHA-match C1 rows; receipt c4_remote_rows.json.
-V5 robustness package is PREPARED at73be246817:8 tail vectors, LOO/adverse-deletion diagnostics and n16 Gaussian design-power sensitivity. Metadata64 distinct sourceIDs/cleanbyte hashes; artist/album unknown, no invented clusters or human noise floor.
-One dispatcherPython74578 undercaffeinate74579, automation sc203-c3-t-th-c ACTIVE15min, leasev2 unchanged. Check actual PID/API/job state before trusting these snapshots. C2 N closes method/dev/confirm; C4 has no fullFREEZE/confirm.
-Remaining: collect/verify V3/C4/V5, finish C4PQ/ViSQOL and aligned/extension scope, V6 manuscript internal audit, V7 clean reproduction, remaining FAD/runtime/structural and secondary claims. A3R02 sole correction not yet observed. No MOCK_REVIEWS reads or C1 module imports.
+
+Resume REQUEST_C3_v32b then v32, WAKE_READS, STATE and shared inbox. Current STOP files only; below50GB hardstop and below60GB smallfiles.
+
+Last pushed6f51e32717; this checkpoint adds V5/C4 raw scalar results and V3r3 build remedy. C1 only merged C3pin5332cfc at84e6f13b. C1partial C4pin07ee6d87 is locally merged atda5a513550.
+
+Primary/test60/secondary scope unchanged; ledger660/4134 and secondary276MATCH. All3FAD third/cutoff diagnoses complete;3MINOR points retained,4CI withinMC. C1 ACKed C3-010/011/012.
+
+V5 COMPLETE/hash-verified: ROBUSTNESS_AUDIT.md and provenance/robustness_verified.json;8tail vectors, every LOO and largest1/2/4/8 deletion lower bound positive. Descriptive only; no fullfive-gate, artist independence, perceptual noise floor or observed-power claim.
+
+C4 raw Mel30/KL30MATCH from original author recipe at r2; all10 C4rowfiles remotely hash verified. C4_SCALAR_VERIFICATION.md and provenance/c4_scalar_verified.json. r1failed cp311 wheel before metrics; r2cp313/native candidate-to-clean KL disclosed after initialsource9f4b2fac push. PQ/ViSQOL/aligned/extensions/full open. C2N bars method/dev/confirm; no fullFREEZE.
+
+V3r2 ERROR Armadillo404 before scoring. Original gzip log retained. V3r3 PREPARED URL-only MacPorts mirror of identical original archive SHA. No sample/metric/tolerance change. First build remedy; diagnose any new failure.
+
+A3R02 imported unchanged;three claims checked;sole correction round closed. ViSQOL locators II-C/III-D corrected. MOCK_REVIEWS unopened.
+
+Dispatcher74578/caffeinate74579 and automation sc203-c3-t-th-c ACTIVE15min. Recheck API/PIDs. Remaining V3/C4PQViSQOL;V6 internal audit/V7clean Kaggle reproduction;H1descriptive FAD, secondary runtime/structural/test60secondary.

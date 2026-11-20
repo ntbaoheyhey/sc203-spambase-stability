@@ -2,11 +2,11 @@
   "job": "c3-c4-mel-kl-r2",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-c4-mel-kl-r2",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "created_utc": "2026-11-20T03:44:49.766298+00:00",
   "timeout_s": 3600,
   "script_sha256": "b77770bc39657bf67b38f6c1a4efa78d9953f30c9493de371cfc0d9be151182b",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/C4_AUDIT_CONTRACT.md",
@@ -109,5 +109,66 @@
     "c3-c4-scalar"
   ],
   "result_path": "c3-c4-scalar/result.json",
-  "task": "C3 independent verification; TRAIN/metadata only"
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "6f51e32717aa47b28465ba36c660154aacecbc58",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:47:53.841769+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:47:56.703091+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-c4-mel-kl-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 39,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:48:46.758509+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 69,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T03:48:46.777814+00:00",
+  "version": 1,
+  "kernel_id": 146117242,
+  "last_checked_utc": "2026-11-20T03:50:51.317186+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-c4-mel-kl-r2",
+    "bytes": 2300,
+    "sha256": "68fce93532e171afb89a53bd57e14d0966bea019f650e77cac89ea2aa745df42",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-c4-mel-kl-r2/collected/c3-c4-scalar/result.json",
+      "bytes": 43284,
+      "sha256": "063900d1ecdc2b3cf703630289a7fba90fa8c9a25d5f200cca126f4d71ee94b4"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T03:50:52.484519+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": null,
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
+  "failure_cause": null
 }

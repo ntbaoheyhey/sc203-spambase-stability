@@ -1,20 +1,20 @@
 C3-v32b independent verification ACTIVE
-UTC 2026-11-20T03:34:14.471392+00:00
+UTC 2026-11-20T03:54:16.483108+00:00
 WORKTREE ~/Documents/ChatGPT/sc203/.worktrees/lane-c3-verify
-BRANCH lane/c3-verify; local merge da5a513550 of C1 07ee6d87
-PUSHED_HEAD c7679aaab5a3e56edf0a4028d529e05561b89b8c
-AUTOMATION sc203-c3-t-th-c ACTIVE15min exact v32b prompt verified
-DISPATCHER Python74578 under caffeinate74579; exact APIs precede all submissions
-V2 primary verified; ledger660 values mapped/4134 occurrences
-FAD4 CI withinMC;3 point mismatches; all3 third calculations agree with C3
-FAD cutoff all3 reproduce C1;3MINOR findings retained; diagnosis C3-011 ACKed
-V4 test60 primary66 MATCH; floor/loss/gates/verdict match
-V3 r1 SUPERSEDED_PRE_SUBMISSION; r2 RUNNING from ca4be529; transport disclosed
-Secondary H2Q/H3/H4/H7 collected;276 MATCH_INDEPENDENT,186 report values mapped
-C2 N audit:54 displayed values, unchanged384-source metadata, recorded timeline verified
-C4 pin07ee6d87; independent Mel/KL30 raw rows PREPARED; no FREEZE/confirm
-A3 original15claims checked; sole correctionA3R02 pending
-LEASE v2 C3 unchanged; DISK54.1GB small files only; F8 CLOSED
-MERGE_READY C3-006 pin5332cfc merged byC1 at84e6f13b; newer work not merged
-NEXT push C4 independent source; V3 build/score; C4 readback/PQ/ViSQOL; V5/V6/V7
+BRANCH lane/c3-verify; local C1pin07ee6d87 merge da5a513550
+PUSHED_HEAD 6f51e32717aa47b28465ba36c660154aacecbc58; next checkpoint contains this state
+AUTOMATION sc203-c3-t-th-c ACTIVE15min exact v32b verified
+DISPATCHER Python74578/caffeinate74579; held only across commit/push
+V1 ledger660/4134; V2 primary verified in stated scope
+FAD4CI withinMC;3MINOR point mismatches;3third/3cutoff diagnoses complete
+V4 test60 primary66 MATCH; secondary/waveform open
+V3r2 ERROR Armadillo404 before scores; r3 URL-only/checksum-preserving repair PREPARED
+Secondary H2Q/H3/H4/H7:276MATCH; C1ACK C3-012 received
+V5 hash-verified:8tail vectors positive LOO/deletions; descriptive only
+C4r2 hash-verified:Mel30/KL30MATCH; PQ/ViSQOL/aligned/full open
+C2N audit54values/384identities; noV/T/confirm; C4no fullFREEZE
+A3R02 imported;3claims checked; sole correction round closed
+LEASEv2 unchanged; disk54.1GB smallfiles; F8closed
+C1last merged C3pin5332cfc at84e6f13b; newer work not merged
+NEXT V3build; C4PQ/ViSQOL; V6/V7; remaining aggregate scope
 END_REASON ACTIVE_WORK
