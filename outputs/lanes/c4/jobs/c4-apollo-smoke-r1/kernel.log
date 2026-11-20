@@ -1,0 +1,66 @@
+[{"stream_name":"stdout","time":12.512590307,"data":"[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, np.int64(47)] 80\n"}
+,{"stream_name":"stderr","time":21.934488368,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":21.936557975,"data":"  File \"<kaggle-root>/src/script.py\", line 12, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":21.936576472,"data":"    main(b[\"spec\"])\n"}
+,{"stream_name":"stderr","time":21.936581432,"data":"    ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936585752,"data":"  File \"<kaggle-root>/working/scripts/lanes/c4/apollo_smoke_worker.py\", line 69, in main\n"}
+,{"stream_name":"stderr","time":21.936590129,"data":"    restored = upstream.run_model(model, audio, torch.device('cuda:0'))\n"}
+,{"stream_name":"stderr","time":21.936594539,"data":"  File \"<kaggle-root>/working/src/lanes/c4/baselines/vendor/apollo/inference.py\", line 159, in run_model\n"}
+,{"stream_name":"stderr","time":21.936598953,"data":"    return model(audio.to(device)).detach().to(\"cpu\")\n"}
+,{"stream_name":"stderr","time":21.936602928,"data":"           ~~~~~^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936606769,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":21.936610785,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.93661492,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936619102999998,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":21.93662342,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936627875,"data":"  File \"<kaggle-root>/working/src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py\", line 289, in forward\n"}
+,{"stream_name":"stderr","time":21.936631982,"data":"    feature = self.net(subband_feature)\n"}
+,{"stream_name":"stderr","time":21.936636027,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":21.936640298,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936643972,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936647489,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":21.936651299,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.93665476,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py\", line 253, in forward\n"}
+,{"stream_name":"stderr","time":21.93665866,"data":"    input = module(input)\n"}
+,{"stream_name":"stderr","time":21.936662257000002,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":21.936666142,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936675703,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936678614,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":21.936681132,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936683778,"data":"  File \"<kaggle-root>/working/src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py\", line 199, in forward\n"}
+,{"stream_name":"stderr","time":21.936695875,"data":"    band_output, _ = self.band_net(band_input)\n"}
+,{"stream_name":"stderr","time":21.936698457,"data":"                     ~~~~~~~~~~~~~^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936701797,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":21.936719178,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936723435,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936727511,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":21.936731751,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936735879,"data":"  File \"<kaggle-root>/working/src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py\", line 136, in forward\n"}
+,{"stream_name":"stderr","time":21.936740127,"data":"    gate, z = self.MLP(output).chunk(2, dim=1)\n"}
+,{"stream_name":"stderr","time":21.936744157,"data":"              ~~~~~~~~^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936747557,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":21.936751365,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936754716,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936758158,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":21.936761768,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936765224,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py\", line 253, in forward\n"}
+,{"stream_name":"stderr","time":21.936768916,"data":"    input = module(input)\n"}
+,{"stream_name":"stderr","time":21.936772343,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":21.936776005,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936779447,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936782892,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":21.936786743,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":21.936796586,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/activation.py\", line 475, in forward\n"}
+,{"stream_name":"stderr","time":21.936799448,"data":"    return F.silu(input, inplace=self.inplace)\n"}
+,{"stream_name":"stderr","time":21.936801824,"data":"           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.936804346,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 2397, in silu\n"}
+,{"stream_name":"stderr","time":21.936819882,"data":"    return torch._C._nn.silu(input)\n"}
+,{"stream_name":"stderr","time":21.936824032,"data":"           ~~~~~~~~~~~~~~~~~^^^^^^^\n"}
+,{"stream_name":"stderr","time":21.93683302,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.66 GiB. GPU 0 has a total capacity of 14.56 GiB of which 2.89 GiB is free. Including non-PyTorch memory, this process has 11.67 GiB memory in use. Of the allocated memory 8.31 GiB is allocated by PyTorch, and 3.22 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  ([URL]
+,{"stream_name":"stderr","time":29.347184989,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":29.347232947,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":29.641582992,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":29.641607974,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":30.438961403,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":31.511031985,"data":"[NbConvertApp] Writing 298830 bytes to __results__.html\n"}
+]

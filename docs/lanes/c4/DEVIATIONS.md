@@ -9,3 +9,11 @@ Remedy r2 removes only those unavailable metadata getters, records their unavail
 BSRNN smoke r1 was never saved: a full live-capacity status read returned429 at2026-11-20T02:50:15Z, with manifest PREPARED and save_may_have_occurred=false. Preserve admission-errors.jsonl and park admission during cooldown. Unknown save acceptance is never retried.
 
 Keep one complete fully paginated account scan after input-access verification, immediately before quota/lease/save, instead of an additional redundant scan before input checks. Every listed status, QUEUED and all-lane residuals still count; limits2GPU/5CPU stay unchanged. Pace status reads and retry transient read-only failures at most three times with15/45-second backoff; any unreadable status still fails closed. New mocked pagination/backoff tests run only on Kaggle. Exact-ref reconciliation, immutable source/package checks, fresh quota and fresh lease guards remain.
+
+## DVT003 — Apollo full-file T4 OOM, 2026-11-20
+Private c4-apollo-smoke-r1 failed on its first fixed TRAIN input while using the unchanged full-file author default in FP32 on one visible T4. The log reports a3.66GiB allocation request with2.89GiB free; no quality score or completed result was emitted. Preserve exact r1 package and kernel.log.
+
+Candidate2 uses the exact pinned README example6s/overlap1s/context1s/batch2, prospectively recorded in APOLLO_SMOKE_CONTRACT.md and apollo_pins.json. This consumes the second published configuration and changes inference context; it is not a path-only repair. No lower precision, allocator tuning or outcome-based configuration search.
+
+## DVT004 — incidental K0 identity metadata
+While inspecting C1 k0-stage-aajayagh-r1/result.json for runtime model hashes, its four historical official-test item identity/prompt/hash records were also printed. No score, test60 result, audio or model output was opened or used. Retain only the runtime asset pins for C4; existing fixed TRAIN fixtures/cohort and budgets remain unchanged. Future runtime intake selects assets metadata without displaying item records.

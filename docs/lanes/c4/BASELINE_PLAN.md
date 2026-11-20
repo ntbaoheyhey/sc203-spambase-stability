@@ -1,5 +1,5 @@
 # Paper B baseline plan — pre-outcome v0
-Status: design before C2 results; cohort and source/checkpoint pins pending. This is not FREEZE.
+Status: baseline design before C2 quality outcomes. Cohort/prereg metadata are locked, but C2's preregistered N disposition prohibits C2-dependent dev/confirm. Independent fixed-TRAIN feasibility and harness work continue; this is not FREEZE.
 ## Eligibility written before any cohort scores
 Directly relevant to music/vocal restoration; public source and downloadable weights; independently verified code and checkpoint permissions; author defaults; demonstrated execution on one T4 16 GB. Missing eligibility is recorded, never silently replaced after results.
 ## Candidate arms
@@ -29,3 +29,8 @@ Per-number receipt links; candidate/checkpoint/source versions; successful and f
 - Resemble: source8e978149bfe8abab3eb77d965d579a111afdb0ff is MIT, as is its pinned model card. Its speech domain limits music applicability. Keep as optional coverage, never substitute silently for a strong music baseline.
 - AudioSR: general bandwidth-restoration candidate only; weight card for pinned audiosr_basic says Apache-2.0. H3's prior T4 memory issue remains an explicit eligibility risk; no hidden precision/chunk tuning.
 License file readbacks: outputs/lanes/c4/provenance/baseline_code_licenses.json. These source decisions do not change the maximum3 published-config budget or unlock dev/confirm.
+
+## Fixed-TRAIN feasibility intake, 2026-11-20
+- BSR author configuration: privatev1 c4-bsrnn-smoke-r1 verified; both fixed30s TRAIN X inputs produce finite stereo vocal estimates on one visible T4. No quality metrics or whole-mixture restoration claim. Proof: outputs/lanes/c4/provenance/c4-bsrnn-smoke-r1_verified.json. The SEP_BSR pipeline still needs its own separator/input/residual binding and execution.
+- Apollo default full-file FP32: private c4-apollo-smoke-r1 fails with CUDA OOM on the first input; preserve failure. Register the exact same-commit README alternative6s/overlap1s/context1s/batch2 as configuration2 before its execution. See APOLLO_SMOKE_CONTRACT.md and DEVIATIONS.md DVT003. No quality-driven choice, precision search or hidden default replacement. This direct-X smoke does not yet validate a post-decoder adaptation.
+- Published-benchmark numerical reproduction remains NOT_VALIDATED for both systems. Neither smoke nor C2's N disposition permits a superiority claim or a replacement confirm study.

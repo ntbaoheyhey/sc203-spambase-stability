@@ -55,10 +55,16 @@
     "scripts/lanes/c4/bsrnn_smoke_worker.py": "78f193e94c911ce34731dc152bc6870750b04f9a4583392b9b247c4b8ac4d3bb"
   },
   "script_sha256": "41352d86e547051c857ff5c726b8769af0f5f2ecc8b7efbda45a3f377328d97c",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-bsrnn-smoke-r1/collected/c4-bsrnn-smoke/result.json",
+      "bytes": 3627,
+      "sha256": "dda79addc7c5b222fe2a7f184ffa4dc0c8a18f79ef32d008d20415cb2c497af1"
+    }
+  ],
   "start_utc": "2026-11-20T03:07:14.213349+00:00",
-  "end_utc": null,
-  "status": "SUBMITTED",
+  "end_utc": "2026-11-20T03:09:26.184107+00:00",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -186,5 +192,23 @@
   },
   "version": 1,
   "kernel_id": 146111993,
-  "private_verified": true
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:09:23.552617+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T03:09:23.552741+00:00",
+    "used_hours": 26.522013055555558,
+    "reserved_hours": 0.0,
+    "available_hours": 3.4779869444444445
+  },
+  "account_quota_used_delta_hours": 0.012273333333336467,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-bsrnn-smoke-r1",
+    "bytes": 803,
+    "sha256": "9d9d281a3f7256d059da061dc1d39c0103d246d66d51c8d60b8a91c8dbea9bb2",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
 }
