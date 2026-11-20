@@ -2,12 +2,12 @@
   "job": "c3-v33-blend-m1-p003-fast-r1",
   "account": "cementtttt",
   "kernel_ref": "cementtttt/sc203-c3-v33-blend-m1-p003-fast-r1",
-  "status": "PREPARED",
+  "status": "RUNNING",
   "campaign": "v33",
   "task": "D.7",
   "created_utc": "2026-11-20T14:08:34.244136+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "624a2ef59c53767da2a193241e9a28c1b5a2ae8a7f9b017078f8651f24352faf",
   "clean_room_commit": "9c181f4ca29cde8d50b5a790a6a2f36eb8a8f45a",
   "bootstrap": false,
@@ -141,5 +141,63 @@
     "c3-v33-devfit-scores/items/2139474_deg5/record.json",
     "c3-v33-devfit-scores/items/2139474_deg6/record.json",
     "c3-v33-devfit-scores/items/2139474_deg7/record.json"
-  ]
+  ],
+  "submission_commit": "ca13ef608dcb0706632335fea88b86f0e7edbaff",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T14:13:06.275613+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-blend-m1-p002-fast-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T14:13:08.263466+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-blend-m1-p003-fast-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 92,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T14:15:41.412700+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 118,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-blend-m1-full-s1-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      },
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-blend-m1-p002-fast-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 4,
+  "start_utc": "2026-11-20T14:15:41.439648+00:00",
+  "version": 1,
+  "kernel_id": 146213088,
+  "last_checked_utc": "2026-11-20T14:26:25.704865+00:00"
 }
