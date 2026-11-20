@@ -1,3 +1,7 @@
+## 2026-11-20T02:12:44.056097+00:00 — DECISION_REQUEST: archive evidence để đạt65GB
+
+Đĩa hiện54.665GB; đã dọn cache tái tạo được≈1,932MB, chưa đạt65GB. Candidate archive ngoài ổ: run1400-wavs-sdkfix≈29,661GB và v20b≈8,478GB; đây là evidence, chưa xóa. Cần nhóm cung cấp đích archive và quyết định sau copy/hash verification. [Danh sách20mục và receipt](../v32/DISK_AUDIT_v32b.md). F8 và scientific gates không đổi.
+
 ## 2026-11-20T02:07:10.566784+00:00 — localisation test60 đủ cohort
 
 Verdict `SEPARATOR_FLOOR_TOO_HIGH`, subreason `NO_DOMINANT_STAGE`. Ba quantities raw whole vocal (mean/CI95,48nguồn), không pooling separator:

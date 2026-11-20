@@ -1,19 +1,11 @@
-Đọc đầu tiên: `docs/v32/REQUEST_v32_LANES.md`, rồi `docs/v31/REQUEST_v31_WAKE.md`.
+# Đọc lại mỗi wake, sau compaction và trước compute
 
-Tiếp tục v32: đọc docs/v29/WAKE_READS.md, docs/v26/STATE.md và `~/Documents/ChatGPT/sc203-lanes/INBOX_C1.md`. Kiểm STOP root/W, STOP_ALL và STOP_C1; chỉ đọc lease C1 cho package mới. C1 tích hợp, Method B thuộc C2.
+1. `docs/v32/REQUEST_v32b_C4.md`, rồi `docs/v32/REQUEST_v32_LANES.md`.
+2. `docs/v31/REQUEST_v31_WAKE.md`, `docs/v29/REQUEST_v29b.md`, `docs/v30/REQUEST_v30.md`, `docs/v29/REQUEST_v29.md`; v28/v28a/v28b còn hiệu lực khi tương thích.
+3. `docs/v26/STATE.md`, `docs/v26/BLOCKED.md`, `docs/v32/DECISIONS.md`, `docs/v29/LEARNING_v29.md`, `docs/v30/LEARNING_v30.md`, `docs/v29/PREREG_LOCALISATION.md` gồm deviation và `docs/v29/TEST_SUBSET_RULING.md`.
+4. `~/Documents/ChatGPT/sc203-lanes/PROTOCOL_v32b.md`, `ACCOUNT_LEASES.json`, `INBOX_C1.md` từ cursor STATE. ACK/REJECT tin mới; chỉ C1 cập nhật lease/merge. C4 sở hữu baseline/harness; B thuộc C2.
+5. `docs/KAGGLE_POOL.md`, pool receipt, `docs/v26/AG_REQUESTS.md` và OUTBOX_AG read-only; không mở lại correction đã CLOSED1/1.
 
-Đọc đầu tiên: `docs/v31/REQUEST_v31_WAKE.md`.
+Tiếp tục v32b: kiểm STOP root/W, STOP_ALL, STOP_C1 hiện tồn tại; kiểm disk, Git, dispatcher và API exact refs trước submit. Automation15phút giữ cùngID. Không dùng hold cũ hoặc NEXT_ACTIONS lịch sử làm trạng thái mới.
 
-Tiếp tục v31: đọc docs/v29/WAKE_READS.md (đầu tiên là docs/v31/REQUEST_v31_WAKE.md), docs/v26/STATE.md, rồi làm tiếp ngay, không hỏi lại.
-
-# Đọc lại mỗi wake / sau compaction / trước compute
-
-Đọc theo thứ tự: REQUEST_v29b.md; ../v30/REQUEST_v30.md; REQUEST_v29.md; LEARNING_v29.md; PREREG_LOCALISATION.md (cả phụ lục deviation); TEST_SUBSET_RULING.md; ../v26/STATE.md và BLOCKED.md. Các REQUEST_v28/v28a/v28b giữ hiệu lực khi tương thích. Đọc OUTBOX_AG read-only. Ruling v29b mới nhất hủy chỉ thị dừng cũ; kiểm STOP hiện tại.
-
-Không chạy lại K đã COMPLETE; ưu tiên localisation test60. Không dùng lịch sử NEXT_ACTIONS để thay trạng thái hiện tại.
-
-Tiếp tục v30: đọc docs/v29/WAKE_READS.md (gồm REQUEST_v29b và REQUEST_v30), docs/v26/STATE.md, rồi làm tiếp ngay, không hỏi lại.
-
-Account expansion 2026-11-19: đọc thêm `docs/KAGGLE_POOL.md` và pool receipt trước khi chọn account cho package mới; chỉ dùng account READY, không đổi job đã chạy.
-
-v32: đọc `docs/v32/DECISIONS.md` và inbox từ offset trong STATE; ACK/FINDING trước khi tiếp P1. Không dùng hold cũ đã bị REQUEST_v32 hủy.
+Full localisation test60 đã COMPLETE và report đãpushcbbefac055; đọc `docs/v32/LOCALISATION_INTERPRETATION.md` để tích hợp. Không chạy lại K/H đã COMPLETE hoặc rerender report đã có receipt. C3 đã nhận VERDICT; chỉ gửi C2 sau blind preregSHA đã commit/push. F8 trống; không official evaluation. Dưới60GB chỉ file nhỏ, dưới50GB hard stop; evidence không xóa nếu chưa backup.

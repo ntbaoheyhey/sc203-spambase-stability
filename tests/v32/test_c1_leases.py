@@ -49,5 +49,25 @@ class AdmissionTests(unittest.TestCase):
         self.assertNotIn('unrelated',json.dumps(observed))
         self.assertEqual(api.kernels_list.call_count,2)
 
+    def test_c4_transfer_is_excluded_and_residual_is_exact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); lease=root/'leases.json'; ready=root/'pool.json'
+            data=dict(authority='C1',version=2,leases=dict(C1=['nthkhanh'],C2=['doanemily'],
+                C3=['vanthinhh'],C4=['khanhvyk']),c1_residual=[])
+            lease.write_text(json.dumps(data))
+            ready.write_text(json.dumps(dict(accounts={a:dict(status='READY',bootstrap_pass=True,
+                gpu_quota=dict(available_hours=30)) for a in ['nthkhanh','khanhvyk']})))
+            with patch.multiple(pool,ROOT=root,LANES=root,LEASES=lease,POOL=ready):
+                self.assertEqual(pool.ready_accounts(),['nthkhanh'])
+                self.assertEqual(pool.ready_accounts(lane='C4'),['khanhvyk'])
+                with self.assertRaises(AssertionError):pool.c1_guard('khanhvyk')
+                ref='khanhvyk/sc203-c1-existing'
+                data['c1_residual']=[dict(account='khanhvyk',kernel_ref=ref)]
+                lease.write_text(json.dumps(data))
+                self.assertEqual(pool.c1_guard('khanhvyk',ref)['version'],2)
+                with self.assertRaises(AssertionError):pool.c1_guard('khanhvyk','khanhvyk/sc203-new')
+                data['leases']['C1'].append('khanhvyk');lease.write_text(json.dumps(data))
+                with self.assertRaises(AssertionError):pool.lease_record()
+
 
 if __name__ == '__main__':unittest.main()

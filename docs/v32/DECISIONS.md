@@ -15,3 +15,19 @@ Hai bundle core đã COMPLETE theo exact-ref API; sole dispatcher25688/caffeinat
 ## 2026-11-20T01:58:02Z — H6 chỉ kiểm identity metadata
 
 Inventory798 nguồn/5586 item được kiểm hash và identity mapping, chưa đủ official1000/7000 hoặc exact-config reuse. Không dùng score fields để chọn dữ liệu, method hay baseline. Giữ DRAFT/F8 trống và không tạo official job; [audit](H6_METADATA_AUDIT.md).
+
+## 2026-11-20T02:19:27.783816+00:00 — v32b: C4 và lease v2
+
+Chuyển khanhvyk, gianghuongtruong, mnhcutephoomaique, hoangan269 từ C1 sang C4 theo REQUEST_v32b_C4. Đối soát mới qua API cho71 manifest C1:69 terminal,2 ref lịch sử absent trong profile đã authenticate; không ACTIVE/PREPARED, c1_residual=[]. Ghi lease nguyên tử, tăng version2 và giữ history. Bốn metadata tests PASS: owner thuộc lease, STOP, residual exact ref, duplicate lease, capacity tính QUEUED/untracked và path guard. Dispatcher25688/caffeinate25690 không reload; automation cùngID ACTIVE15phút/promptv32b. [Snapshot lease/audit](../../outputs/v32/provenance/account_leases_v2.json), [resume](../../outputs/v32/provenance/resume_v32b.json).
+
+Lease transfer không cấp quyền submit: mọi lane đọc lại lease, full live capacity gồmQUEUED và quota ngay trước GPU. Full inventory cũ của khanhvyk lỗi404 và mnhcutephoomaique lỗi429 không được coi là capacity PASS. Sáu IAM lock theo C4-005 đã có trên inode gốc C1; C4 mở read-only/flock, tự giữ add-only/viewer/readback receipt trong prefix. C1 chưa đổi IAM. [Lock receipt](../../outputs/v32/provenance/c4_shared_locks.json). Harness thuộc C4; C1 chỉ merge sau kiểm prefix, C2/C3 dùng commit đã merge và pin.
+
+## 2026-11-20T02:19:27.783816+00:00 — dung lượng dưới60GB, evidence bất biến
+
+Đĩa hiện54.184GB; audit đã ghi20 mục lớn nhất, chỉ dọn167 bytecode tái tạo được (1,931,927bytes). Không xóa evidence/output/gitobjects/venv hoặc file lane; mục tiêu65GB chưa đạt. DECISION_REQUEST về nơi archive nằm trong CHAT_OUTBOX và DISK_AUDIT_v32b; chưa có backup/approval để xóa evidence. Chỉ metadata/prose/render nhỏ; dưới50GB là hard stop. [Audit](DISK_AUDIT_v32b.md).
+
+## 2026-11-20T02:19:27.783816+00:00 — tích hợp verdict đầy đủ, không diễn giải tên umbrella thành cơ chế
+
+Full test60 đã verified và pushcbbefac055: SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. A−F/B−F có lowerCI>0 nhưng mọi paired A−B CI chứa0 ở ba separator/raw-aligned. Giữ gate và subreason; không quy kết separator floor gây thất bại, không equivalence/causal attribution. Primary48 đủ;2322 dòng secondary có missingness/NA vẫn hiển thị. [Diễn giải](LOCALISATION_INTERPRETATION.md), [review metadata C1](../../outputs/v32/provenance/localisation_full_reviewed.json).
+
+C3 và C4 đã ACK full verdict. C2 chưa gửi prereg mù đã commit/push nên không gửi verdict body/path cho C2. C2-DEV001 về vô tình hiển thị official-test lịch sử đã được ACK; cần evidence deviation committed để C3 đánh giá. C1 không thiết kế/chọn Method B. B là paper chính, A là audit trung thực; F8 trống. Chỉ tạo reading copy v32 từ prose commit mới, giữ PDF16trang và mọi report/receipt H/localisation đã hoàn tất.
