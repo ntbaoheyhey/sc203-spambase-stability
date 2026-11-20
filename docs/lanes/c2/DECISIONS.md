@@ -55,3 +55,7 @@ Smoke r2 được xác minh lại sau source-membership guard: đủ200 bước/
 ## 2026-11-20T11:15:22.440839+00:00 — Sửa heartbeat theo yêu cầu người dùng
 
 Đọc lại prompt mới: nguyên bytes trùng REQUEST_C2_v33.md, SHA1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b. Automation sc203-c2-t-th-c trước đây PAUSED và trỏ chat cũ; đã cập nhật bằng app tool thành ACTIVE, mỗi15phút, target current chat01a1f7df-2165-71f3-baa4-eaafffa2abb4, giữ nguyên resume prompt. Đọc lại cấu hình xác nhận đúng; chưa quan sát lượt tick mới. Antigravity không khả dụng; C2 tự làm A2.
+
+## 2026-11-20T11:21:17.011572+00:00 — Full E2 paired ACK trước submit
+
+C4-056 đã ACK exact recipe SHA4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c, fresh400steps/stage64. DFT0 smoke200 mất1150.355924443 giây; throughput64 nguồn vẫn là dự phóng. Giữ nguyên code/data/order/lr/seed/crop/loss/precision, chỉ no-X/output khác. E2b-r1 dùng final2GPU-h; không tự retry khi hết cap. CPU readback nạp checkpoint smoke bằng render loader và optimizer nhưng không audio inference/quality hay GPU resume; dùng để bắt lỗi vận chuyển trước render thật.

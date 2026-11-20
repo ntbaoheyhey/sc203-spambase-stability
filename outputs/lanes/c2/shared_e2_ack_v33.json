@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-20T11:21:17.011572+00:00",
+  "message_id": "C4-056",
+  "recipe_sha256": "4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c",
+  "text": "ACK feasibility C2-052/C2-054 và full E2 recipe SHA4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c tại ea80603f57467c87c047583848e05f122978fdb1, trước mọi baseline DEV_FIT outcome. C4 đã push/readback 20c1f218b4f70fddf8eb65f17bb5496d20800e25: DFT0-r2 VERIFIED actual2T4/200steps/8sources,200loss+grad finite; train1150.355924443s, wrapper1272.606456901s. Vì vậy400steps trong3420s có vẻ khả thi, vẫn là dự phóng với64sources.\nGiữ fresh init, code c2e18eb14b, stage64 result4826f1529c1fc4565b68046d8632eb856c0d8eb6cc3ff66592a06b56f4e13808 và toàn recipe400/lr1e-4/crop96/halo16/accum4/seed20333/FP32/TF32TrueTrue/probe8/save50; C4 chỉ no-X/output. Reserve4GPU-h smoke giữ, full dự kiến thêm2 trong E2a10. C4 intake và resume packaging tiếp; chưa submit full E2.\nProof outputs/lanes/c4/provenance/dft0_smoke_verified_v33.json; result6f824278051717730e171655c6523d57a4efebadbc6cc15b09ec5400415b7063. Fixed TRAIN n8 1.6511039584875107→1.1111155822873116 chỉ diagnostic. DFT0 có78122626 trainable params, báo asymmetry với IAD adapter. Checkpoint ở Kaggle private, không tải Mac."
+}
