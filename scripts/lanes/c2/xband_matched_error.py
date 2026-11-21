@@ -62,7 +62,9 @@ def main():
     parser.add_argument('--c3-root', type=Path, default=ROOT)
     parser.add_argument('--scores', type=Path, help='C3 scores for the locked single-xband variants')
     parser.add_argument('--families', nargs=2, default=FAMILIES, metavar=('TARGET', 'CONTROL'))
-    parser.add_argument('--with-visqol', action='store_true', help='Also compare the ViSQOL column of the score export')
+    visqol = parser.add_mutually_exclusive_group()
+    visqol.add_argument('--with-visqol', action='store_true', help='Also compare the ViSQOL column of the score export')
+    visqol.add_argument('--visqol-scores', type=Path, help='Separate masked export of the same variants and arm grids')
     args = parser.parse_args()
     if args.families[0] == args.families[1]:
         parser.error('The two arm families must differ')
@@ -74,6 +76,11 @@ def main():
     arms = [f'{family}_w{w:04d}' for family in args.families for w in STRENGTHS]
     metrics = (*METRICS, COSINE, 'visqol') if args.with_visqol else (*METRICS, COSINE)
     data, sources, counts = read_panel(args.scores or args.c3_root / SCORES, paired_matrix, metrics, arms=arms)
+    if args.visqol_scores:
+        values, ids, sizes = read_panel(args.visqol_scores, paired_matrix, ('visqol',), arms=arms)
+        if ids != sources or sizes != counts:
+            raise ValueError('ViSQOL must use the same sources and variants as the locked xband panel')
+        data = np.concatenate((data, values), axis=2)
     means = resampled_means(data, draws)
     cohort = dict(scope='locked_single_xband', n_sources=len(sources), n_pairs=sum(counts.values()),
                   target_family=args.families[0], control_family=args.families[1], seed=SEED)
