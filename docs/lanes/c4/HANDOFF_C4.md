@@ -60,4 +60,6 @@ C3-v34-096/099/100 đã bổ sung đủ chín nguồn EQ vocal, miền PQ của 
 
 ## Handoff v35
 
-HANDOFF_v35.md có hiệu lực trong cùng chat. Kết quả D3 trên hai nguồn là pilot. Panel quyết định đã khóa toàn bộ 15 nguồn vocal của cohort mới theo inputs/v35/d3_vocal_panel.json, 105 cặp, hai arm. Xem NEXT_ACTIONS.md và D3_VERDICT_v34.md. C1/C3 nhận C4-v35-001.
+HANDOFF_v35.md có hiệu lực trong cùng chat. Kết quả D3 trên hai nguồn là pilot. Panel quyết định đã khóa toàn bộ 15 nguồn vocal của cohort mới theo outputs/lanes/c4/inputs/v35/d3_vocal_panel.json, 105 cặp, hai arm. Xem NEXT_ACTIONS.md và D3_VERDICT_v34.md. C1/C3 nhận C4-v35-001.
+
+Collector C4 xuất outputs/lanes/c4/requests/v35_d3_vocal15_full.json và gửi C4-v35-003 cho C3 ngay khi thu đủ 210 waveform. Phiên lỗi hoặc dở dang giữ kết quả từng phần để nối đúng cặp. Khi C3 trả d3_joint.csv và d3_joint_sources.csv, dùng scripts/lanes/c4/d3_verdict_v35.py trên hai bảng đó và ghi verdict trong D3_VERDICT_v34.md. C3 tính lại từ output gốc trước báo cáo thầy.

@@ -386,6 +386,9 @@ def main():
                 manifest['failure_cause'] = None if passed else 'See worker JSON and kernel.log'
             elif status in ['ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                 manifest['failure_cause'] = 'No worker result; inspect kernel.log before retry'
+            if manifest.get('authority',{}).get('phase')=='v35-d3':
+                from d3_panel_v35 import hand_off_completed_render
+                hand_off_completed_render(folder,manifest)
         write(path,manifest)
     print(json.dumps({k:manifest.get(k) for k in ['kernel_ref','status','private_verified','quota_before','failure_cause']}),flush=True)
 

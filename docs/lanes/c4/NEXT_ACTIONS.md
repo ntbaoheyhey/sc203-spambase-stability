@@ -8,7 +8,7 @@ D3-v35 đang mở cho một lần suy luận trên 15 nguồn vocal. C3 đã gia
 | DONE | BLEND và M1 | Tám shard cũ có 2.688 waveform (11 mức α và M1). Năm mức bổ sung có 1.120 waveform. Lưới 16 mức α và M1 đã đủ 224 cặp. |
 | DONE | Huấn luyện E3 | DFT0 có 78.122.626 tham số học, 2.000 bước, 147 nguồn, checkpoint a4ab42e15c0d. C2 và C3 đã có IAD thực dụng cùng panel. |
 | DONE | H0 và B1 | DFT0 đủ 224 cặp. POST gồm 28 cặp E2 và 196 cặp cohort, đủ 32 nguồn. C3-v34-061 đã trả điểm PQ/fidelity và hiệp phương sai cho DFT0. C3-v34-083/085 đã trả hiệu ghép BLEND và kết quả POST. |
-| IN PROGRESS | D3-v35 | Pilot n=2 tạm thời. Render 105 cặp trên đủ 15 nguồn vocal của cohort mới, cả SEP_SM và SEP_SM_V. C3 chấm và review số trước khi C1 đưa vào báo cáo thầy. C4 áp luật cũ cho từng arm rồi đóng D3. |
+| IN PROGRESS | D3-v35 | Kaggle đang chạy lượt r1 trên panel cố định 15 nguồn/105 cặp. Khi có đủ 210 waveform, collector gửi C4-v35-003. C4 áp luật đã khóa lên hai bảng của C3 và gửi kết luận cho C1 sau khi C3 tính lại từ đầu ra gốc. [Luật và kết quả pilot](D3_VERDICT_v34.md) |
 | DONE | H-C2 | SEPARATOR_NOTE_v34.md chọn HTDemucs chính và SCNet-small dự phòng. Thời gian có hai clip X đo trên T4, độ bền theo mức nén chưa có benchmark. |
 | DONE | B2 | DeepAFx-ST đã render 17/17 cặp EQ đơn trên 16 nguồn theo ngân sách định trước. C3-v34-096/099 đã trả điểm so S, X và M1 trên đủ panel, cùng kết quả ghép PQ với BLEND 16 mức. [Kết quả và độ phủ](STRONG_FOCUS_v34.md) |
 | DONE | FREEZE C4 | C4-v34-005 đã giao cho C1 và C3 commit 314f0566aa, checkpoint, lưới 16 mức α và cấu hình. G1 do C1 quản lý. |
