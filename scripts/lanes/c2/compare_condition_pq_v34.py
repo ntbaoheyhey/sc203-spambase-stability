@@ -91,9 +91,10 @@ def joint_rows(scope, counts, means, seed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('tables', type=Path, help='C3 scalar export with source_arm_metric.csv and focus_scores.csv')
+    parser.add_argument('tables', type=Path, help='C3 directory containing the source score export')
     parser.add_argument('--c3-root', type=Path, default=ROOT)
     parser.add_argument('--x-source', choices=(*FAMILIES, 'both'), required=True)
+    parser.add_argument('--focus-only', action='store_true', help='Use a complete standalone FOCUS source export')
     args = parser.parse_args()
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
@@ -106,21 +107,24 @@ def main():
     arms = [f'{family}_w{w:04d}' for family in families for w in STRENGTHS]
     if joint:
         arms.extend(('S', 'X'))
-    ids, counts, data = completed_sources(args.tables / 'source_arm_metric.csv', arms, METRICS,
+    scope = 'FOCUS_union' if args.focus_only else 'DEV_FIT32'
+    table = 'focus_source_arm_metric.csv' if args.focus_only else 'source_arm_metric.csv'
+    ids, counts, data = completed_sources(args.tables / table, arms, METRICS, scope=scope,
                                           include_pilot=True, require_all_blend_arms=False)
     if len(ids) != len(counts):
-        raise ValueError('Incomplete full DEV_FIT32 conditioning grid')
-    members = {r['row_id']: r for r in json.loads(REQUEST.read_text())['items']}
-    _, vocal, focus = population(members)
-    focus_counts = Counter(members[k]['source_id'] for k in focus)
-    panels = [('DEV_FIT32', counts, resampled_means(data, draws)),
-              ('FOCUS_union', focus_counts, focus_curve(args.tables, arms, METRICS, focus_counts, draws))]
-    if joint:
-        vocal_counts = Counter(members[key]['source_id'] for key in vocal)
-        if any(counts[sid] != n for sid, n in vocal_counts.items()):
-            raise ValueError('Whole-source scores cannot represent a partial-source vocal mask')
-        vocal_data = data[[i for i, sid in enumerate(ids) if sid in vocal_counts]]
-        panels.append(('vocal_panel', vocal_counts, resampled_means(vocal_data, draws)))
+        raise ValueError(f'Incomplete {scope} conditioning grid')
+    panels = [(scope, counts, resampled_means(data, draws))]
+    if not args.focus_only:
+        members = {r['row_id']: r for r in json.loads(REQUEST.read_text())['items']}
+        _, vocal, focus = population(members)
+        focus_counts = Counter(members[k]['source_id'] for k in focus)
+        panels.append(('FOCUS_union', focus_counts, focus_curve(args.tables, arms, METRICS, focus_counts, draws)))
+        if joint:
+            vocal_counts = Counter(members[key]['source_id'] for key in vocal)
+            if any(counts[sid] != n for sid, n in vocal_counts.items()):
+                raise ValueError('Whole-source scores cannot represent a partial-source vocal mask')
+            vocal_data = data[[i for i, sid in enumerate(ids) if sid in vocal_counts]]
+            panels.append(('vocal_panel', vocal_counts, resampled_means(vocal_data, draws)))
     rows = []
     coordinates = np.array(STRENGTHS) / 1000
     for scope, sizes, means in panels:
