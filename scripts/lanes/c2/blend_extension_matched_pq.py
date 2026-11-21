@@ -106,6 +106,30 @@ def mean_crossings(alpha, curve_pq, target, *, crossing_fractions=None):
     return intervals
 
 
+def single_curve_estimates(target, controls, coordinates):
+    """Use the strongest control at every PQ crossing, independently for each fidelity."""
+    import matched_power_v34
+    from matched_power_v34 import METRICS, matched_fidelity
+
+    gaps = matched_fidelity(target, controls)
+    point, boot = gaps[0], gaps[1:]
+    valid = np.isfinite(boot).all(axis=1)
+    hits = mean_crossings(coordinates, controls[0, :, 0], target[0, 0],
+                          crossing_fractions=getattr(matched_power_v34, 'crossing_fractions', None))
+    has_point = bool(np.isfinite(point).all())
+    if has_point != bool(hits):
+        raise ValueError('Mean crossing and C3 fidelity support disagree')
+    estimates = {}
+    for k, metric in enumerate(METRICS[1:]):
+        lo, hi = np.quantile(boot[valid, k], [.025, .975]) if valid.any() else (None, None)
+        full_ci = has_point and len(boot) > 0 and valid.all()
+        estimates[metric] = dict(point_supported=has_point, delta=point[k] if has_point else None,
+                                 lo=lo if full_ci else None, hi=hi if full_ci else None,
+                                 conditional_lo=lo, conditional_hi=hi, supported_draws=int(valid.sum()),
+                                 missing_draws=int((~valid).sum()), draws=len(boot))
+    return hits, estimates
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_scores', type=Path, help='C3 source_arm_metric.csv from the blend checkpoint')
@@ -114,8 +138,7 @@ def main():
     args = parser.parse_args()
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
-    import matched_power_v34
-    from matched_power_v34 import METRICS, matched_fidelity
+    from matched_power_v34 import METRICS
 
     blend_arms, alpha = blend_grid(args.blend_request)
     arms = [f'IAD_SONIC_w{w:04d}' for w in STRENGTHS] + blend_arms
@@ -127,26 +150,13 @@ def main():
     rows = []
     for i, strength in enumerate(STRENGTHS):
         target = means[:, i, :]
-        gaps = matched_fidelity(target, controls)
-        point, boot = gaps[0], gaps[1:]
-        valid = np.isfinite(boot).all(axis=1)
-        hits = mean_crossings(alpha, controls[0, :, 0], target[0, 0],
-                              crossing_fractions=getattr(matched_power_v34, 'crossing_fractions', None))
-        has_point = bool(np.isfinite(point).all())
-        if has_point != bool(hits):
-            raise ValueError('Mean crossing and C3 fidelity support disagree')
-        for k, metric in enumerate(METRICS[1:]):
-            lo, hi = np.quantile(boot[valid, k], [.025, .975]) if valid.any() else (None, None)
-            full_ci = has_point and len(boot) and valid.all()
+        hits, estimates = single_curve_estimates(target, controls, alpha)
+        for metric, estimate in estimates.items():
             rows.append(dict(e3_w=strength / 1000, metric=metric, n_sources=n, target_sources=len(counts),
                              n_pairs=sum(counts[sid] for sid in ids), target_pairs=sum(counts.values()),
                              target_pq=target[0, 0], min_blend_pq=controls[0, :, 0].min(),
                              max_blend_pq=controls[0, :, 0].max(), mean_crossing_intervals=json.dumps(hits),
-                             point_supported=has_point, delta=point[k] if has_point else None,
-                             lo=lo if full_ci else None, hi=hi if full_ci else None,
-                             conditional_lo=lo, conditional_hi=hi, supported_draws=int(valid.sum()),
-                             missing_draws=int((~valid).sum()), draws=len(boot),
-                             seed=SEED if len(boot) else None, source_ids=' '.join(ids), **grid))
+                             **estimate, seed=SEED if estimate['draws'] else None, source_ids=' '.join(ids), **grid))
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator='\n')
     writer.writeheader()
     writer.writerows(rows)

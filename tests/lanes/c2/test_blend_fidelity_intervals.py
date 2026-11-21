@@ -10,10 +10,11 @@ from unittest.mock import patch
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
-from blend_fidelity_intervals import strict_intervals
+from blend_fidelity_intervals import read_means, strict_intervals
 from blend_extension_matched_pq import completed_sources, mean_crossings
 from blend_grid_v34 import blend_grid, grid_columns, score_rows
 from compare_pq_controls_v34 import compare_controls, ordered_bootstrap_batches, support_counts
+from compare_condition_pq_v34 import focus_curve
 
 
 class BlendCoordinates(unittest.TestCase):
@@ -120,6 +121,47 @@ class BlendCoordinates(unittest.TestCase):
             hits = int((iads & (ends | extra)).sum())
             self.assertLessEqual(counts['joint_lower'], hits)
             self.assertLessEqual(hits, counts['joint_upper'])
+
+    def test_focus_fidelity_bootstraps_whole_sources_and_keeps_legacy_means_point_only(self):
+        members = {k: {'source_id': sid} for k, sid in [('a1', 'a'), ('a2', 'a'), ('b1', 'b')]}
+        matrix = np.array([[[.2, 1.]], [[.8, 3.]]])
+        def draws(n):
+            self.assertEqual(n, 2)
+            return np.array([[0, 0], [1, 1]])
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / 'focus_scores.csv').write_text(
+                'stratum,label,reference,arm,metric,n,eligible_pairs,mean\n'
+                'population,FOCUS_union,ABSOLUTE,S,mel_ssim,2,3,.5\n'
+                'population,FOCUS_union,ABSOLUTE,S,mmsnr,2,3,2.0\n')
+            def panel():
+                result, = read_means(folder, members, set(members), ['S'], None, focus_draws=draws, focus_only=True)
+                return result
+            self.assertEqual(panel()[3].shape, (1, 1, 2))
+            (folder / 'focus_source_arm_metric.csv').touch()
+            with patch('blend_fidelity_intervals.completed_sources', return_value=(['a', 'b'], {'a': 2, 'b': 1}, matrix)):
+                scope, n, pairs, means = panel()
+                self.assertEqual((scope, n, pairs), ('FOCUS_union', 2, 3))
+                np.testing.assert_allclose(means[:, 0], [[.5, 2.], [.2, 1.], [.8, 3.]])
+            with patch('blend_fidelity_intervals.completed_sources', return_value=(['a'], {'a': 2, 'b': 1}, matrix[:1])):
+                with self.assertRaisesRegex(ValueError, 'Incomplete fidelity'):
+                    panel()
+
+    def test_shuffle_focus_mean_only_when_scoped_control_rows_are_partial(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'focus_source_arm_metric.csv').write_text(
+                'scope,source_id,arm,metric,n_variants,n_eligible,value\n'
+                'FOCUS_union,a,IAD_SHUFFLE_SONIC_w0250,pq,1,1,7\n'
+                'FOCUS_union,b,IAD_SHUFFLE_SONIC_w0250,pq,1,0,\n')
+            aggregate = root / 'focus_scores.csv'
+            header = 'stratum,label,reference,arm,metric,n,eligible_pairs,mean\n'
+            aggregate.write_text(header + 'population,FOCUS_union,ABSOLUTE,IAD_SHUFFLE_SONIC_w0250,pq,2,2,7.5\n')
+            args = (root, ['IAD_SHUFFLE_SONIC_w0250'], ('pq',), {'a': 1, 'b': 1}, None)
+            np.testing.assert_array_equal(focus_curve(*args), [[[7.5]]])
+            aggregate.write_text(header + 'population,FOCUS_union,ABSOLUTE,IAD_SHUFFLE_SONIC_w0250,pq,1,2,7\n')
+            with self.assertRaisesRegex(ValueError, 'Incomplete FOCUS aggregate'):
+                focus_curve(*args)
 
     def test_focus_uses_eligible_variants_and_rejects_unlabelled_source_means(self):
         with tempfile.TemporaryDirectory() as folder:
