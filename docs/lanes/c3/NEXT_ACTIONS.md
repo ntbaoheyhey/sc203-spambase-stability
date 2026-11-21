@@ -1,6 +1,14 @@
-# Công việc C3-v34
+# Công việc C3
 
-## Công việc hiện tại
+## Vòng hai và D3 theo HANDOFF v35
+
+- **C2-144 đang chấm.** Thu PQ/fast và ViSQOL/CLAP của prompt-vocal từ hai ref ghi trong STATE. Trên FOCUS 28 nguồn/140 cặp, xuất từng w dương với PQ đích và PQ của S, mọi nghiệm đường trung bình, hiệu Mel-SSIM và Multi-Mel-SNR trước blend 16 và DFT0 w=1, CI95 và độ phủ. Đếm trực tiếp trên cùng lượt nguồn khi cả hai fidelity cùng thắng cả hai đối chứng. Lượt thiếu giao đóng góp 0 vào mẫu số 10.000. Giao phần fidelity khi có kết quả, bổ sung PQ, ViSQOL, KL, FAD và bốn guard FOCUS kèm độ phủ. C2 chọn w theo C2-141.
+- **Vocal vòng hai đã thử đóng gói.** Ref dự kiến là vanthinhh/sc203-c3-v34-vocal-hc1-prompt32-r1. Dùng request prompt-vocal và v34_e3_iad_devfit32_full.json, chọn S và đủ năm w của cả hai họ. Tiếp tục từ cementtttt/sc203-c3-v34-vocal-method32-resume-r2. Bổ sung phép so ghép prompt-vocal với E3 cùng w cho vocal_paired.csv, chạy thử trên dữ liệu giả, rồi đối soát ref, tải và quota trước khi nộp.
+- **D3 đã nhận đủ đầu vào qua C4-v35-003.** Lấy danh sách 105 cặp từ inputs/v35/d3_vocal_panel.json và từng waveform từ requests/v35_d3_vocal15_full.json trong worktree C4. Áp scorer cho đúng 15 nguồn, mỗi nguồn bảy biến thể. Dùng HTDemucs a5979fff và Audiobox PQ. Giao bảng theo nguồn, bảng quyết định cho cả hai arm và K4 từ đầu ra gốc. Mỗi arm cần cận dưới CI95 của hiệu vocal > 0 dB và trung bình ΔPQ ≥ −0,05. Hai ID pilot nằm ngoài panel này.
+- **DFT0/POST/nội điểm còn 152 thành phần.** Đã thu manifest của dft0-post-mid-extras32-r1 với 2.956/3.108 thành phần và 0 lỗi ghi nhận. Tiếp tục từ checkpoint gốc trên cùng plan ec5e1ecf6abb3607e21c9424937a9aa13498742bafda01fe90e61deba9b8ffeb. Khi đủ mới ghép allarms-full32-r1 và DeepAFx.
+- **Đã xong.** C1 đã ghi C3-v35-001 vào SELF_REVIEW. E0 và K4 của E3 vòng một hoàn tất. G1 còn DRAFT, DEV_GATE có 0 lần mở. Hai ablation vòng hai sẽ được C2 giao riêng.
+
+## Các mốc v34 trước bàn giao
 
 - DONE C1-134. C3-v34-100 giao ba hiệu R của E3 trừ blend ở cùng PQ trên 17 nguồn/119 cặp. K4 khớp 3/3, 9.282/10.000 lượt có giao và 9.242 lượt cùng gần stem sạch hơn.
 
