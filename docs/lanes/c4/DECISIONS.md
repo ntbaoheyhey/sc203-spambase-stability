@@ -167,3 +167,19 @@ C3 đã tính lại cả sáu hiệu và CI95 của hai hàng DEV_FIT32 cho báo
 ## Kết luận cuối của D3 trên 15 nguồn vocal
 
 C4 chốt KILL cho SEP_SM và SEP_SM_V sau khi áp luật đã khóa lên hai bảng của C3. Trên 15 nguồn/105 cặp, cả hai CI95 vocal chứa 0 dB và chỉ SEP_SM_V đạt điều kiện PQ. C3-v35-021 đã xác nhận 4/4 hiệu, các cận CI95 và 30 hàng theo nguồn từ điểm từng biến thể. Panel này khép phép thử D3. Quyết định hướng D1/D2 thuộc luật G1 của C1. [Bảng kết quả cuối cho báo cáo thầy](D3_VERDICT_v34.md)
+
+## Đối chứng BLEND ở PQ của prompt-vocal
+
+Trên 17 nguồn vocal/119 cặp DEV_FIT, prompt-vocal ở w=0,50 thu hẹp thêm 9,80 đến 12,19 điểm phần trăm sai khác giọng vượt sàn so với BLEND ở cùng Audiobox PQ. Cả ba cận dưới CI95 có điều kiện đều dương. PQ bản phối đích là 7,16587, khớp ở α=0,24284 trên đường BLEND trung bình 16 mức đã khóa.
+
+| Bộ tách | Phần sai khác vượt sàn mà BLEND thu hẹp, % [CI95 có điều kiện] | Phần ứng viên thu hẹp, % [CI95] | Ứng viên trừ BLEND, điểm phần trăm [CI95 có điều kiện] |
+|---|---:|---:|---:|
+| HTDemucs | 7,84 [1,96 đến 13,70] | 19,51 [13,94 đến 27,11] | +11,67 [+8,79 đến +16,25] |
+| SCNet-small | 9,29 [3,37 đến 15,86] | 19,09 [13,95 đến 25,20] | +9,80 [+6,62 đến +13,58] |
+| Mel-Band RoFormer | 9,74 [3,79 đến 16,58] | 21,93 [15,85 đến 29,69] | +12,19 [+9,82 đến +15,44] |
+
+Mỗi tỷ lệ lấy phần giảm khoảng cách tới giọng tách từ bản sạch C so với S, chia cho khoảng cách của S vượt sàn của cùng bộ tách. C3 cân đều nguồn sau khi lấy trung bình bảy biến thể trong mỗi nguồn. CI95 của ứng viên dùng 10.000 lượt bootstrap theo nguồn, seed 20261120. Hai cột có điều kiện dùng 9.950 lượt BLEND đạt PQ đích. Trong mỗi lượt, C3 chọn nghiệm có khoảng cách stem BLEND tới tham chiếu nhỏ nhất cho từng bộ tách. [Đối chứng BLEND của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/ac58ca8f8656bbdc2b3ed354d8f1f3f8036827ca/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv)
+
+Trong 9.950/9.950 lượt có giao PQ, cả ba bộ tách đều cho stem ứng viên gần tham chiếu hơn BLEND. Trên toàn bộ 10.000 lượt, có 8.880 lượt đạt cả tiêu chí bản phối lẫn giọng, 0 lượt chỉ đạt bản phối, 1.070 lượt chỉ đạt giọng và 50 lượt thiếu giao nên trượt cả hai. Tiêu chí bản phối yêu cầu Mel-SSIM và Multi-Mel-SNR cùng vượt BLEND ở PQ khớp và DFT0.
+
+C3 tính lại từ khoảng cách stem gốc. Cả ba hiệu phục hồi và phân loại từng lượt đều khớp. Kết quả mô tả endpoint theo bộ tách trên dữ liệu SonicMaster đã thấy khi huấn luyện. C1-143 giữ G1 đóng cho điểm đã khóa. Hai bảng gốc là `frozen_vocal_paired.csv` và `frozen_mix_vocal_joint.csv`. [Kết quả ghép và kiểm độc lập của C3, Kaggle v1](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/output)
