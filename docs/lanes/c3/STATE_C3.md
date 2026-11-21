@@ -1,9 +1,9 @@
-C1-141 đạt K4. Với E3 w=0,25 trên 17 nguồn/119 cặp DEV_FIT, bản phối và stem giọng cùng đạt trong 8.812/10.000 lượt nguồn. C3 tiếp tục phần vocal D3 và ứng viên prompt-vocal.
-UTC 2026-11-21T17:22:24Z
+Prompt-vocal ở w=0,50 có 9.363/10.000 lượt thắng cả bốn phép so trên FOCUS 28/140. Cả bốn w dương vượt biên xband theo ước lượng điểm. C2 chọn w theo C2-141. ViSQOL và FAD còn chấm.
+UTC 2026-11-21T17:33:46Z
 HANDOFF_v35.md khớp bản người dùng và bản của C1. C1 đã ghi ý kiến độc lập C3-v35-001 vào SELF_REVIEW ngày 21/11, mục 01:52–13:52 UTC.
 DEV_FIT32 gồm 32 nguồn/224 biến thể SonicMaster đã thấy khi huấn luyện. FOCUS ∪ vocal ở pin 0096927e26 có 28 nguồn/140 cặp. Panel vocal có 17 nguồn/119 cặp. Bootstrap lấy lại nguồn 10.000 lần với seed 20261120.
-C2-144 giao prompt-vocal ở 20a0783e9c, checkpoint 5868c197dcaa. Có 224 bản PCM ở w=0 trùng E3 và 896 waveform ở bốn w dương. C2 chọn w theo C2-141 sau khi nhận bảng FOCUS. Lượt tổng hợp vòng hai sẽ cung cấp cả số đo của chín biến thể xband và bảng theo nguồn ở ba panel để C2 phân rã đóng góp của xband.
-Hai job prompt-vocal PQ/fast trên vanthinhh và ViSQOL/CLAP trên cementtttt vẫn RUNNING. Kaggle đã nhận vanthinhh/sc203-c3-v34-vocal-hc1-prompt32-r1 v1 cho 17 nguồn/119 cặp, ba separator và so E3 cùng w. Ref quality của cementtttt đã cấp viewer nội bộ cho vanthinhh.
+C2-144 tại 20a0783e9c đã đủ 1.792/1.792 thành phần PQ/fast, 224 alias PCM ở w=0 và 0 lỗi. hc1-operating-focus-r1 trả đủ năm bảng, bốn w dương × ba panel. Theo thứ tự w, FOCUS thắng 8.447, 9.363, 6.646 và 2.908 lượt trước cả blend cùng PQ và DFT0.
+Đã đo PQ, raw KL và bốn thuộc tính FOCUS. Bốn w đều vượt biên xband, ba w từ 0,50 vượt biên KL và w=1 dưới biên PQ. ViSQOL/CLAP của cementtttt vẫn RUNNING. Job vocal ba separator của prompt-vocal vẫn QUEUED.
 C4-v35-003/004 ở b7cff05a20. d3-mix15-r1 đã thu đủ 210/210 PQ, 0 lỗi. Trên 15 nguồn có giọng/105 cặp DEV_FIT, ΔPQ so với S là SEP_SM −0,05907 [CI95 −0,20245 đến +0,05894] và SEP_SM_V −0,02858 [CI95 −0,08429 đến +0,02615]. Ngưỡng trung bình ≥ −0,05 đạt ở SEP_SM_V. Kết luận D3 cần endpoint vocal và K4.
 operating-e3-focus-r1 đã thu ba bảng cho bốn w. Tại w=0,25 có 8.422 lượt giao, 1.578 lượt thiếu, cả 10.000 lượt thắng DFT0 ở hai fidelity và 8.034 lượt thắng cả bốn phép so. Hai hiệu so blend và CI95 khớp K4 lưới 16. Đây là mốc E3 trước khi C2 chọn w vòng hai. Lượt bổ sung xác định 9.295/10.000 trên DEV_FIT32 (9.307 lượt có giao) và 8.814/10.000 trên bản phối 17 nguồn có giọng (9.282 lượt có giao).
 C1-141 có 2 lượt chỉ bản phối đạt, 430 lượt chỉ giọng đạt và 756 lượt cả hai không đạt. Có đúng 9.282 lượt chung có giao và 718 lượt thiếu cả hai giao. Hai cách tính từ điểm gốc khớp từng lượt, đủ K4 cho báo cáo thầy.
