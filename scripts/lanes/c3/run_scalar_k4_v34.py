@@ -7,6 +7,47 @@ from devfit32_inputs_v34 import OUT, cohort
 from kaggle_v34 import collect, program, submit
 
 
+def original_blend_grid(members, lock):
+    """Project legacy fast scores and the original available blend PQ coordinates."""
+    grid = {'S','X',*[f'BLEND_{i:02d}' for i in range(1,10)]}
+    fast = ['blend-m1-fast-r1', *[f'blend-m1-p{i:03}-fast-r1' for i in range(2,9)]]
+    allowed = {job: grid for job in fast}
+    allowed['reference28-full-r3'] = {'S','X'}
+    for job in ('blend-m1-full-s0-r1','blend-m1-full-s1-r1'):
+        allowed[job] = grid - {'S','X'}
+    records, pins = {}, {}
+    for job, arms in allowed.items():
+        p = OUT/'jobs'/('c3-v33-'+job)/'collected/c3-v33-devfit-scores/result.json'
+        batch = json.loads(p.read_text())
+        assert batch['status'] == 'COMPLETE' and batch['split_lock_sha256'] == lock
+        for row in batch['rows']:
+            key, arm = row['row_id'], row['arm']
+            if arm not in arms:
+                continue
+            assert row['source_id'] == members[key]['source_id'] and row['score_support'] == [0,1320960]
+            assert row['split'] == 'DEV_FIT' and not row.get('gain_fit') and row.get('alignment','raw') == 'raw'
+            slot = (key, arm)
+            wave = (row['audio_pins']['C']['sha256'], row['audio_pins'][arm]['sha256'])
+            if job in fast:
+                assert slot not in records
+                records[slot] = dict(mel_ssim=row['mel_ssim'], mmsnr=row['mmsnr']['value'])
+                pins[slot] = wave
+            else:
+                assert wave == pins[slot] and 'pq' not in records[slot]
+                records[slot]['pq'] = row['audiobox']['PQ']
+    with (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').open() as f:
+        for line in f:
+            row = json.loads(line)
+            if row['component'] == 'pq' and row['arm'] in ('S','X'):
+                key, arm = row['row_id'], row['arm']
+                assert members[key]['source_id'] == row['source_id'] and 'pq' not in records[key,arm]
+                records[key,arm]['pq'] = row['values']['pq']
+    assert records.keys() == {(k,a) for k in members for a in grid}
+    for arm in grid:
+        assert sum('pq' in records[k,arm] for k in members) == (224 if arm in ('S','X') else 28)
+    return [[k, a, record] for (k,a), record in sorted(records.items())]
+
+
 def original_s(members, lock):
     """Project the original S score records onto the requested columns for transport."""
     jobs = ['blend-m1-fast-r1', *[f'blend-m1-p{i:03}-fast-r1' for i in range(2,9)]]

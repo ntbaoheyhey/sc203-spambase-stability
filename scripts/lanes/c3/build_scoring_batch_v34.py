@@ -13,10 +13,13 @@ WHEELS = 'lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'
 
 
 def make_batch(mode, account, requests, components, resume=None, repair_refs=(), seconds=21600, noise_controls=False,
-               include_reference_clap=False, run_components=()):
+               include_reference_clap=False, run_components=(), requested_arms=()):
     lock, membership = cohort()
     if run_components and (not resume or not set(run_components)<=set(components)):
         raise ValueError('A component-only recovery needs the original resume plan and a subset of its components')
+    selected_arms = set(requested_arms)
+    if selected_arms and mode != 'requests':
+        raise ValueError('Select target arms only from delivered scoring requests')
     saved = load_scores()
     have = {(k,a):v for k,a,v in saved['data']}
     kernels = {ASSETS}
@@ -95,6 +98,8 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
                     assert have[key,'S']['pq'] == s_row['audiobox']['PQ']
                     assert have[key,'S']['visqol'] == s_row['visqol']['value']
                 for arm in r['candidate_arms']:
+                    if selected_arms and arm not in selected_arms:
+                        continue
                     if mode == 'post4' and arm != 'POST':
                         continue
                     if mode == 'blend' and arm in ('S','X'):
@@ -116,6 +121,8 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
         raise ValueError('Merged render inputs must cover exactly 32 sources / 224 variants')
     if mode == 'requests':
         arm_set = {a for row in candidates.values() for a in row['arms']}
+        if selected_arms - arm_set:
+            raise ValueError('Missing requested target arms: ' + ', '.join(sorted(selected_arms - arm_set)))
         if any(set(row['arms']) != arm_set for row in candidates.values()):
             raise ValueError('Every delivered arm needs the same 224 row IDs')
     if noise_controls:
@@ -186,6 +193,7 @@ if __name__ == '__main__':
     parser.add_argument('name')
     parser.add_argument('mode', choices=('reference','blend','requests','post4'))
     parser.add_argument('--request',type=Path,action='append',default=[])
+    parser.add_argument('--arm',action='append',default=[],help='Score this delivered candidate on every row; repeat for multiple new arms')
     parser.add_argument('--components',nargs='+',choices=('pq','fast','visqol','clap'))
     parser.add_argument('--noise-controls',action='store_true')
     parser.add_argument('--include-reference-clap',action='store_true')
@@ -198,5 +206,5 @@ if __name__ == '__main__':
     components = args.components or (['pq','visqol'] if args.mode == 'post4' else ['pq','fast'])
     source, kernels, datasets=make_batch(args.mode,args.owner,args.request,components,args.resume,
                                          args.repair_ref,args.seconds,args.noise_controls,args.include_reference_clap,
-                                         args.run_components)
+                                         args.run_components,args.arm)
     submit(args.owner,args.name,source,kernels,datasets,timeout=args.seconds)
