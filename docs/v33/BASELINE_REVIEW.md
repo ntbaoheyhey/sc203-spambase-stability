@@ -15,6 +15,19 @@ Cùng một tín hiệu giọng phục hồi được ghép với hai phần n�
 
 ![Hai hiệu PQ theo từng bài và CI95 của trung bình 15 nguồn](../v34/D3_PQ_15_SOURCES.png)
 
+### Thời gian xử lý của hai lượt render
+
+Lượt D3 hoàn tất hai cách phối trong 4.533,44 giây trên hai T4. Mỗi biến thể đầu vào dài 30 giây (1.323.000 mẫu ở 44,1 kHz). Một đoạn nhạc được tính một lần dù worker xuất nhiều bản phối hoặc nhiều mức w. Cột cuối lấy thời gian worker chia cho tổng thời lượng các biến thể đầu vào của chính lượt đó.
+
+| Lượt render trên DEV_FIT | Nguồn / biến thể | Tổng giây đầu vào | Waveform xuất | Giây worker | GPU-giờ được cấp | Giây worker / giây đầu vào |
+|---|---:|---:|---:|---:|---:|---:|
+| D3, SEP_SM và SEP_SM_V chung lượt | 15 / 105 | 3.150 | 210 | 4.533,44 | 2,518576 | 1,4392 |
+| Prompt-vocal, năm mức w chung lượt | 32 / 224 | 6.720 | 1.120 | 5.597,85 | 3,109919 | 0,8330 |
+
+D3 dùng bản phối S đã có sẵn, tách giọng từ X và S rồi dùng chung phần giọng đã phục hồi cho hai cách phối. Worker chạy trên đoạn đầu vào đầy đủ và xuất 1.320.960 mẫu mỗi waveform cho bước chấm. Hai T4 phục vụ các nhóm nguồn song song. GPU-giờ bằng thời gian worker nhân hai rồi chia 3.600. [Đầu vào D3](../../scripts/lanes/c4/d3_panel_v35.py) · [Hai bước tách và phối](../../scripts/lanes/c4/v33_d3_worker.py) · [Thời gian worker D3](../../outputs/lanes/c4/jobs/c4-v35-d3-vocal15-r1/collected/c4-v35-d3/result.json)
+
+Prompt-vocal xuất cả năm mức w trong tám nhóm nguồn trên hai T4. Các phép chấm của C3 có lượt chạy riêng. Mỗi hàng là một lần đo cho toàn bộ công việc ghi ở hàng đó. Chi phí tăng thêm của từng cách phối, độ trễ ở một mức w cố định và CI95 giữa các lần chạy còn thiếu số đo. [Thời gian worker prompt-vocal](../../outputs/lanes/c2/jobs/c2-v34-r2-prompt-vocal-fit32-r1/collected/iad-render-runtime/result.json) · [Các đoạn đầu vào](../../outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json) · [Các lần render của C2](../lanes/c2/METHOD_DRAFT_v33.md#chi-phí-render-trên-dev_fit32)
+
 ## POST và các baseline phát triển trước đó
 
 POST tăng nhẹ điểm Audiobox PQ và giảm ViSQOL so với S trên bốn nguồn DEV_FIT ban đầu, 28 cặp. Mel-SSIM, LSD và KL cũng bất lợi. PQ tuyệt đối của POST là 7,38814 [CI95 6,45765 đến 8,15900], ViSQOL là 3,60673 [3,52080 đến 3,68778]. C3-v34-051 đã giao hai điểm và các hiệu cân đều theo nguồn. C3-v34-054 tính lại độc lập cả hai hiệu cùng CI95 từ điểm gốc. FAD của POST và 28 nguồn bổ sung còn mở. [K4 cho bản thảo](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv) · [PQ và ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)

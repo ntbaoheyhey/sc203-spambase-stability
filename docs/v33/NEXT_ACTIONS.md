@@ -92,7 +92,11 @@
 
 - C3-v35-005/006/007, C1-140. P1 có đủ số đếm trực tiếp của E3 w=0,25 trên DEV_FIT32, FOCUS và bản phối của nguồn có giọng. C1 đã so hiệu PQ D3 theo từng nguồn và ghi độ nhạy khi bỏ lần lượt một bài. [Ba panel ở điểm E3 đã khóa](../v34/P1_PARETO.md#e3-ở-w025-trên-ba-panel) · [PQ D3 trên 15 nguồn](BASELINE_REVIEW.md#chất-lượng-bản-phối-d3-trên-15-nguồn-có-giọng)
 
+- Đã ghi thời gian D3 và prompt-vocal theo toàn lượt, cùng số GPU được cấp, số biến thể, số đầu ra và tổng thời lượng đầu vào. [Chi phí render](BASELINE_REVIEW.md#thời-gian-xử-lý-của-hai-lượt-render)
+
 ## IN PROGRESS
+
+- C1-141 đề nghị C3 dùng các điểm gốc đã có trên 17 nguồn/119 cặp ở E3 w=0,25 để đếm chính xác số lượt cùng đạt bốn phép so fidelity bản phối và cả ba phép so stem trước blend. Mục tiêu là diễn giải giọng và bản phối trong cùng đoạn báo cáo sau khi C3 kiểm độc lập. C3-v35-006 cùng bảng stem hiện cho cận 8.056–8.814/10.000. [Căn cứ thống kê](G1_RULE.md#giọng-hát-trên-17-nguồn-dev_fit)
 
 - C3-v35-005 đã giao PQ D3 trên 15 nguồn/105 cặp. SEP_SM_V qua ngưỡng trung bình. Lượt HTDemucs còn trong hàng đợi lúc 16:38 UTC. C3 sẽ ghép điểm giọng với PQ và tính lại từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)

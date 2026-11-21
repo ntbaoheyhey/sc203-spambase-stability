@@ -643,10 +643,11 @@ The implementation record binds source code, model weights,
 manifests, training recipes, and evaluator versions to each result.
 Waveform and checkpoint hashes remain with the remote artifacts.
 
-Table~\ref{tab:cost} reports measured accelerator time by arm,
-including failed runs. Each exploratory result records its source
-count, software revision and output location. Gate evaluations
-add frozen model and scorer versions.
+Table~\ref{tab:cost} specifies the compute record for frozen systems.
+For batch rendering, we divide elapsed worker time by the total
+duration of the input excerpts, counting each excerpt once across
+shared outputs. The run record identifies cached inputs and device
+allocation.
 
 \begin{table}[ht]
 \centering
@@ -664,9 +665,10 @@ D3 probe & \pending & \pending & \pending\\
 Continuous-track panel & \pending & \pending & \pending\\
 \bottomrule
 \end{tabularx}
-\caption{T4. Empty cost and long-form record. Final rows will
-separate paired arms, name hardware and track lengths, and retain
-failed-run cost. Trainable denotes the number of updated parameters.}
+\caption{T4. Planned compute and long-form measurements. GPU-hours
+use elapsed time and the number of allocated devices. RTF denotes
+real-time factor. Shared render and failed-run costs are identified
+separately. Trainable counts parameters updated during adaptation.}
 \label{tab:cost}
 \end{table}
 
