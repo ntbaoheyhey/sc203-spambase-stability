@@ -1,4 +1,8 @@
-# D3: hai nguồn đã có waveform, chưa có verdict
+# Ghi chép suy luận D3 trên hai nguồn pilot
+
+C3 đã chấm xong 14 cặp của hai nguồn dưới đây. Cả hai phương án nhận KILL trong pilot. Panel quyết định của v35 gồm 15 nguồn vocal khác. Các số đo pilot, tình trạng chấm panel quyết định và kết luận của C4 được cập nhật ở [D3_VERDICT_v34.md](D3_VERDICT_v34.md).
+
+## Ghi chép v33 trước khi C3 giao điểm vocal và PQ
 
 D3 đã tạo đủ hai biến thể SEP_SM và SEP_SM_V trên 14 cặp của hai nguồn vocal 1492585 và 1683638. C4 đã tiếp nhận 42 hàng fast score tại `D3_FAST_RESULTS_v33.md`; điểm vocal/PQ và CI95 vẫn thiếu, nên chưa có kết luận GO/KILL cho panel vocal DEV_FIT. Review metadata mới tại `D3_SCORING_CONTINUATION_v33.md` xác nhận hai request runtime C3 giữ nguyên items/renderer, nhưng gói full PREPARED chưa chứa vocal component; cần kế hoạch chấm mix/vocal có thời gian và ngân sách rõ ràng.
 

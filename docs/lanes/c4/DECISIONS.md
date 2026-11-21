@@ -144,3 +144,7 @@ DFT0 ở w=1. PQ bản phối của E3 trên panel vocal là 7,23186, khớp BLE
 ## D3-v35 · Khóa panel trước suy luận
 
 C4 lấy toàn bộ 15 nguồn vocal của 28 nguồn cohort DEV_FIT p002–p008, đủ bảy biến thể theo thứ tự đã có. Hai nguồn E2 có kết quả cũ được báo riêng ở phần pilot. Panel chính có 105 cặp, 210 bản phối mới. Không huấn luyện hoặc chỉnh cấu hình. Lặp đúng HTDemucs 4.0.1, shifts=1, seed=0 và SM5 của pilot. C3 dùng extractor scoring đã khóa a5979fff, shifts=0, seed=20261118. Với từng arm, tính hiệu so với S theo cặp, cân đều nguồn, bootstrap 10.000 lượt/seed 20261120. GO khi cận dưới CI95 của ΔMulti-Mel-SNR vocal > 0 đồng thời mean ΔPQ mix ≥ −0,05. D3 GO nếu ít nhất một arm đạt. Thiếu cặp hoặc điểm hữu hạn thì giữ kết quả tạm thời. Sau verdict trên panel này, đóng D3. [Danh sách nguồn và cặp](../../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json) · [Luật gốc](BASELINE_PLAN_v33.md)
+
+## 21/11/2026, 15:42 UTC — Ô D3 trong CLAIMS_MAP
+
+Trong hai giờ kể từ kết quả vocal C3-v34-100, C4 hoàn tất phần suy luận của panel D3. Worker trả đủ 15 nguồn × hai phương án × bảy biến thể, với 0 lần gọi metric. Số đo vocal và PQ thuộc bước chấm ghép của C3. C3 đã nhận 105 cặp qua C4-v35-003 và có pin Git b7cff05a20. Bước tiếp theo của C4 là áp luật đã khóa lên hai bảng C3 giao. [Kết quả gốc](../../../outputs/lanes/c4/jobs/c4-v35-d3-vocal15-r1/collected/c4-v35-d3/result.json) · [Gói chấm](../../../outputs/lanes/c4/requests/v35_d3_vocal15_full.json)
