@@ -2307,12 +2307,19 @@ def baseline_quality_summary(folder):
             rows.append(f"| {panel} | {label} | {n} / {pairs} | " + " | ".join(cells) + " |")
     if not rows:
         return []
+    sources = f"[PQ và ViSQOL của C3]({report_link(scores_path)}) · [FAD-CLAP của C3]({report_link(fad_path)})"
+    k4_path = folder.parent / "sc203-c3-v34-baseline-quality32-k4-r1/baseline_quality_k4.csv"
+    checked = {(r["arm"], r["metric"]) for r in optional_summary(k4_path)
+               if (r["scope"], r["reference"], r["n_sources"], r["n_pairs"], r["draws"], r["seed"], r["k4_status"]) ==
+               ("DEV_FIT32", "S", "32", "224", "10000", "20261120", "MATCH")}
+    if checked == {(arm, metric) for arm in arms for metric in ("pq", "visqol", "fad_clap")}:
+        sources += f" · [K4 của sáu hiệu trên 32 nguồn/224 cặp]({report_link(k4_path)})"
     return ["", "### Chất lượng POST và DFT0 trên các panel đủ điểm", "",
              "Các hiệu lấy từng phương án trừ S trên cùng nguồn và biến thể. PQ và ViSQOL cao hơn là thuận lợi. "
              "FAD-CLAP thấp hơn biểu thị phân bố embedding gần bản sạch hơn.", "",
              "| Panel | Phương án | Nguồn / cặp | ΔPQ [CI95] | ΔViSQOL [CI95] | ΔFAD-CLAP [CI95] |",
              "|---|---|---:|---:|---:|---:|", *rows, "",
-             f"[PQ và ViSQOL của C3]({report_link(scores_path)}) · [FAD-CLAP của C3]({report_link(fad_path)})"]
+             sources]
 
 
 def main():

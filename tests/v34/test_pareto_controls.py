@@ -313,6 +313,7 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("| -0.15143 [-0.18335, -0.12049] | +0.16941", report)
         self.assertIn("| FOCUS/vocal | DFT0 w=1 | 28 / 140 | -0.09842", report)
         self.assertIn("| Bản phối có giọng | POST | 17 / 119 |", report)
+        self.assertIn("baseline_quality_k4.csv", report)
         with TemporaryDirectory() as empty:
             self.assertEqual(self.pareto.baseline_quality_summary(Path(empty)), [])
 

@@ -42,7 +42,16 @@ Cả hai cách phối đạt điều kiện về PQ và đều làm giảm chỉ
 
 Trên 32 nguồn, cả hai CI95 có điều kiện đều dương. Trên FOCUS/vocal, hai ước lượng điểm cùng dương nhưng vẫn tương thích với hiệu bằng 0. Trước DFT0 cố định ở w=1, cũng trên 28/140, E3 tăng +0,03796 Mel-SSIM [CI95 +0,03013 đến +0,04562] và +1,22691 dB [+1,04095 đến +1,41909]. Hiệu PQ tương ứng là +0,08773 [−0,02695 đến +0,18534]. [K4 trên lưới 16](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv) · [K4 của DFT0](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-k4-r1/dft0_k4.csv)
 
-Nhóm cũng đo M1, một bộ xử lý tín hiệu khớp theo bản nhạc, cùng bộ hậu lọc POST và đối chứng EQ DeepAFx-ST. Các đường của chúng nằm trong P1. Trên bốn nguồn DEV_FIT/28 cặp đã được C3 tính lại, POST trừ S tăng +0,01317 Audiobox PQ [CI95 +0,00137 đến +0,02424] và giảm −0,20421 ViSQOL [−0,27424 đến −0,12168]. C3 đã hoàn tất bảng PQ, ViSQOL và FAD-CLAP trên đủ 32 nguồn/224 cặp cho 35 phương án, gồm POST và DFT0. [Độ phủ của 35 phương án](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/arm_summary.csv) · [Hai hiệu POST đã kiểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv) · [P1 và các hệ cơ sở](P1_PARETO.md)
+**Chất lượng của hai hệ cơ sở.** Trên 32 bài DEV_FIT/224 cặp, bộ hậu lọc POST tăng nhẹ điểm chất lượng dự đoán Audiobox PQ so với SonicMaster (S). Điểm tương đồng ViSQOL giảm và phân bố embedding theo FAD-CLAP xa bản sạch hơn. DFT0 ở w=1 bất lợi so với S ở cả ba thước đo. C3 đã tính lại độc lập sáu hiệu trong bảng.
+
+| Phương án trừ S, 32 bài / 224 cặp | ΔAudiobox PQ [CI95] | ΔViSQOL [CI95] | ΔFAD-CLAP [CI95] |
+|---|---:|---:|---:|
+| POST | +0,02107 [+0,01165 đến +0,03276] | −0,15143 [−0,18335 đến −0,12049] | +0,16941 [+0,13096 đến +0,20603] |
+| DFT0 w=1 | −0,10065 [−0,17731 đến −0,01723] | −0,12199 [−0,16731 đến −0,08125] | +0,29646 [+0,23107 đến +0,36808] |
+
+Mỗi bài đóng góp bảy biến thể. Với PQ và ViSQOL, C3 lấy trung bình hiệu trong từng bài rồi lấy lại bài theo cặp. Với FAD-CLAP, C3 tính lại khoảng cách của mỗi hệ đến tập bản sạch từ các embedding trên cùng lượt. Cả sáu CI95 dùng 10.000 lượt. P1 cũng có M1, DeepAFx-ST và lưới blend. [Sáu hiệu chất lượng được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/baseline_quality_k4.csv) · [P1 và các hệ cơ sở](P1_PARETO.md#chất-lượng-post-và-dft0-trên-các-panel-đủ-điểm)
+
+Bốn bài ban đầu (28 cặp) nằm trong nhóm 32 bài trên. Ở tập con này, POST trừ S tăng +0,01317 PQ [CI95 +0,00137 đến +0,02424] và giảm −0,20421 ViSQOL [−0,27424 đến −0,12168]. [Kết quả pilot đã kiểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv)
 
 **Đối chứng thông tin trong X.** IAD-S đọc đặc trưng mã hóa lại từ S. IAD-shuffle đọc X của một bài khác theo hoán vị cố định. Ở PQ của E3 w=0,25 trên FOCUS/vocal 28/140, mức lợi nhỏ hơn trước hai đối chứng là +0,03294 Mel-SSIM [CI95 +0,02672 đến +0,04167], +0,56102 dB Multi-Mel-SNR [+0,37912 đến +0,74322] và +0,05096 ViSQOL MOS-LQO [+0,02883 đến +0,08143]. Các khoảng dùng 6.462/10.000 lượt cùng đạt PQ. ViSQOL dương trong cả 6.462 lượt. Trên 32/224, mức lợi ViSQOL là +0,03652 [+0,01587 đến +0,06484], dương ở 8.169/8.171 lượt khớp chung. [K4 của hai fidelity](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-conditioning-k4-r1/conditioning_k4.csv) · [K4 ViSQOL](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-controls-k4-r1/conditioning_visqol_k4.csv)
 

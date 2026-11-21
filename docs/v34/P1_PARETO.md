@@ -375,7 +375,7 @@ Các hiệu lấy từng phương án trừ S trên cùng nguồn và biến th�
 | Bản phối có giọng | POST | 17 / 119 | +0.02332 [+0.00826, +0.04266] | -0.13513 [-0.17967, -0.09568] | +0.15447 [+0.10430, +0.20533] |
 | Bản phối có giọng | DFT0 w=1 | 17 / 119 | -0.05349 [-0.18311, +0.09053] | -0.09249 [-0.13285, -0.05349] | +0.32006 [+0.21948, +0.43439] |
 
-[PQ và ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_scores.csv) · [FAD-CLAP của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/fad32.csv)
+[PQ và ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_scores.csv) · [FAD-CLAP của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/fad32.csv) · [K4 của sáu hiệu trên 32 nguồn/224 cặp](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/baseline_quality_k4.csv)
 ## Nội suy theo trung bình trên panel 32 nguồn (16 mức blend)
 
 Trên 32 nguồn DEV_FIT32, 4/5 điểm IAD thực dụng nằm trong miền PQ của blend có trung bình cao hơn ở cả Mel-SSIM và Multi-Mel-SNR.

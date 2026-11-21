@@ -37,7 +37,7 @@ C3 đã giao 26 bảng cho 35 phương án trên 32 nguồn/224 cặp. POST có 
 | POST | +0,02107 [+0,01165 đến +0,03276] | −0,15143 [−0,18335 đến −0,12049] | +0,16941 [+0,13096 đến +0,20603] |
 | DFT0 w=1 | −0,10065 [−0,17731 đến −0,01723] | −0,12199 [−0,16731 đến −0,08125] | +0,29646 [+0,23107 đến +0,36808] |
 
-P1 báo riêng kết quả trên FOCUS/vocal (28 nguồn/140 cặp) và trên bản phối có giọng (17/119). Hai panel này dùng lại nguồn trong DEV_FIT32. [Hiệu PQ và ViSQOL ghép theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_scores.csv) · [FAD-CLAP theo panel](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/fad32.csv)
+P1 báo riêng kết quả trên FOCUS/vocal (28 nguồn/140 cặp) và trên bản phối có giọng (17/119). Hai panel này dùng lại nguồn trong DEV_FIT32. C1-144 hoàn tất. C3 tính lại từ PQ, ViSQOL và embedding gốc trên 32/224, khớp cả sáu hiệu và các cận CI95. [Sáu hiệu chất lượng được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/baseline_quality_k4.csv) · [Hiệu PQ và ViSQOL ghép theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_scores.csv) · [FAD-CLAP theo panel](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/fad32.csv)
 
 ## POST và các baseline phát triển trước đó
 
