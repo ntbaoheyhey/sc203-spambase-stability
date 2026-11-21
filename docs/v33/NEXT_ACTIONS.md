@@ -116,12 +116,14 @@
 
 - C1-146 đã hoàn tất ở C3-v35-022/023. Bảng 4 trang 6 báo GPU-giờ TRAIN, GPU-giờ render và giây worker trên mỗi giây đầu vào cho ba cấu hình IAD và D3. Mỗi cấu hình có một thời gian toàn lô. [Bốn cấu hình trong Bảng 4](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv) · [Mười lượt chạy đã đối chiếu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/cost_attempts.csv)
 
+- C1-147 đã nhận đối chứng giọng từ C3-v35-024/025. Ở PQ 7,16587 của prompt-vocal w=0,50 trên 17 nguồn/119 cặp, P1 và Phần II của báo cáo thầy ghi R của blend với CI95 trên 9.950 lượt khớp. Trên cùng panel, 8.880/10.000 lượt H-C1 vượt blend và DFT0 ở cả hai fidelity của bản phối. [Đối chứng giọng tại PQ của prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv) · [P1 trên panel có giọng](../v34/P1_PARETO.md#giọng-của-blend-tại-pq-bản-phối-của-prompt-vocal)
+
 ## IN PROGRESS
 
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
 - C3 hoàn thiện power toàn luật của checkpoint 5868c197dcaa ở w=0,50 khi ViSQOL và FAD-CLAP đã có cùng nguồn. C1 đưa ước lượng vào P1 ở đúng arm. Quyết định trước cổng đã ghi ở C1-143. [Hiệu chuẩn dưới giả thuyết không](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv) · [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)
-- C3 hoàn tất ViSQOL, FAD-CLAP và endpoint stem H-C1 trên ba bộ tách. C2-150 đã xác nhận ba arm đủ 2.000 bước. C3 chấm hai bản ablation để C1 đọc hiệu của nhãn khi giữ stem và hiệu của stem khi giữ nhãn. Tám cửa sổ loss TRAIN và phân tích xband thăm dò C2-151 (8 nguồn/9 cặp) chưa trả lời hai phép so này. [Kế hoạch ghép](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
+- C3 hoàn tất ViSQOL và FAD-CLAP, rồi ghép stem H-C1 với đối chứng C1-147 trên cùng lượt nguồn ở cả ba bộ tách. C2-150 đã xác nhận ba arm đủ 2.000 bước. C3 chấm hai bản ablation để C1 đọc hiệu của nhãn khi giữ stem và hiệu của stem khi giữ nhãn. Tám cửa sổ loss TRAIN và phân tích xband thăm dò C2-151 (8 nguồn/9 cặp) chưa trả lời hai phép so này. [Kế hoạch ghép](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
 - Với E0 của ứng viên mới, giữ riêng mô phỏng theo phân bố FIT và độ nhạy theo nhãn GATE. C3-v34-065 đã định lượng riêng PQ trên 231 nguồn có đại diện cho E3. Có 25 nguồn ở ô vắng và 123 nguồn ở ô chỉ có một đại diện FIT. [Phạm vi E0](E0_INTAKE.md)
 - Stem E3, hai đối chứng đầu vào, blend và DFT0 đã có đủ 17/17 nguồn. C1 theo dõi phần điểm chất lượng và stem riêng của H-C1. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.

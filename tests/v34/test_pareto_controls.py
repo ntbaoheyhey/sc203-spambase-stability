@@ -270,6 +270,38 @@ class ParetoControls(unittest.TestCase):
             self.assertEqual(quality([scalar], scalar_file, fad_file), [])
             self.assertEqual(quality([dict(scalar, seed="98")], scalar_file, fad_file, donor_swap=True), [])
 
+    def test_frozen_blend_stems_use_the_vocal_panel_and_conditional_intervals(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        path = base / "sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv"
+        mixture = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+        freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+        selection = json.loads(freeze.read_text())
+        def render(control_path, mix_path=mixture):
+            return "\n".join(self.pareto.frozen_vocal_reference(control_path, mix_path, selection))
+        report = render(path)
+        self.assertIn("7.16587", report)
+        self.assertIn("α=0.24284", report)
+        self.assertIn("9950 lượt khớp PQ và 50 lượt thiếu giao", report)
+        self.assertIn("| HTDemucs | 0.97143 [0.89420, 1.05999] | +7.84 [+1.96, +13.70] |", report)
+        self.assertIn("+9.29 [+3.37, +15.86]", report)
+        self.assertIn("+9.74 [+3.79, +16.58]", report)
+        self.assertIn("8880/10000", report)
+        self.assertIn("+0.19013 [-0.08535, +0.54400] dB", report)
+
+        row = self.pareto.optional_summary(path)[0]
+        with TemporaryDirectory() as tmp:
+            controls = Path(tmp) / "controls.csv"
+            mix = Path(tmp) / "mix.csv"
+            write_csv(controls, [dict(row, undefined_den_on_supported_draws="1",
+                                      conditional_lo_recovery="", conditional_hi_recovery="")])
+            self.assertIn("+7.84 [—] (1 lượt mẫu số ≤ 0)", render(controls))
+            write_csv(controls, [dict(row, scope="FOCUS_union"), dict(row, k4_status="REVIEW")])
+            self.assertEqual(render(controls), "")
+            mix_row = next(r for r in self.pareto.optional_summary(mixture) if r["scope"] == "vocal_panel")
+            write_csv(mix, [dict(mix_row, target_pq="7.53381")])
+            with self.assertRaisesRegex(ValueError, "different PQ targets"):
+                render(path, mix)
+
     def test_round_two_xband_uses_distinct_panel_and_subset_pq(self):
         jobs = ROOT / "outputs/lanes/c2/jobs"
         panel = jobs / "c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv"

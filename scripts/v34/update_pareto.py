@@ -1557,11 +1557,78 @@ def blend_grid_sensitivity(current, previous_file):
             "|---|---:|---:|---:|---:|---:|", *rows, "", f"[Hiệu và CI95 trên lưới 11]({report_link(previous_file)})"]
 
 
-def stem_recovery_interval(row):
-    gain = f"{100 * float(row['recovery_gain']):+.2f}" if row["recovery_gain"] else "—"
+def stem_recovery_interval(row, point_field="recovery_gain"):
+    point = row[point_field]
+    gain = f"{100 * float(point):+.2f}" if point else "—"
     lo, hi = row["conditional_lo_recovery"], row["conditional_hi_recovery"]
     ci = f"[{100 * float(lo):+.2f}, {100 * float(hi):+.2f}]" if lo and hi else "[—]"
     return f"{gain} {ci}"
+
+
+def frozen_vocal_reference(path, mix_path, selection):
+    """Show the blend vocal reference at the selected candidate's whole-mix PQ."""
+    shared = {"scope": "vocal_panel", "n_sources": "17", "n_pairs": "119",
+              "seed": str(selection["seed"]), "draws": str(selection["draws"])}
+    required = dict(shared, reference="BLEND_AT_MATCHED_PQ", nodes="16", target_arm=selection["selected_arm"])
+    controls = {}
+    for row in optional_summary(path):
+        if row.get("k4_status") != "MATCH" or any(row.get(k) != v for k, v in required.items()):
+            continue
+        model = row["model"]
+        if model not in SEPARATORS:
+            continue
+        if model in controls:
+            raise ValueError(f"Duplicate frozen vocal reference for {model}")
+        controls[model] = row
+    if not controls:
+        return []
+    r = next(iter(controls.values()))
+    matched, missing, wins, draws = (int(r[k]) for k in ("supported_draws", "missing_draws", "mix_joint_wins", "draws"))
+    common = ("target_mix_pq", "alpha_intervals", "point_supported", "supported_draws", "missing_draws", "mix_joint_wins")
+    if (not 0 <= wins <= matched <= draws or missing != draws - matched
+            or any(row[k] != r[k] for row in controls.values() for k in common)):
+        raise ValueError("Vocal reference rows disagree on the common blend match or draw counts")
+    roots = json.loads(r["alpha_intervals"])
+    alphas = ", ".join(f"{a:.5f}" if a == b else f"{a:.5f}–{b:.5f}" for a, b in roots)
+    matching = f"Đường blend trung bình có nghiệm α={alphas}." if roots else "Đường blend trung bình thiếu giao."
+    lines = ["", "### Giọng của blend tại PQ bản phối của prompt-vocal", "",
+             f"Trên 17 bài DEV_FIT có giọng (119 cặp), prompt-vocal w={selection['selected_w']:g} có PQ bản phối "
+             f"{float(r['target_mix_pq']):.5f}. {matching} Trong {draws} lượt lấy lại bài, có {matched} lượt khớp PQ "
+             f"và {missing} lượt thiếu giao. Mỗi bộ tách dùng nghiệm có khoảng cách stem blend đến stem sạch nhỏ nhất.", "",
+             "R là phần khoảng cách của S vượt sàn bộ tách mà blend thu hẹp. C3 cân đều các bài, rồi lấy tỷ số "
+             "giữa hai trung bình. CI95 dùng các lượt có giao. CI95 của R cần mẫu số dương trong mọi lượt đó.", "",
+             "| Bộ tách · 17 bài / 119 cặp | Khoảng cách stem blend đến stem sạch [CI95] | R của blend, % [CI95] |",
+             "|---|---:|---:|"]
+    for model, label in SEPARATORS.items():
+        if model not in controls:
+            continue
+        row = controls[model]
+        distance = f"{float(row['blend_distance']):.5f}" if row["blend_distance"] else "—"
+        lo, hi = row["conditional_lo_distance"], row["conditional_hi_distance"]
+        interval = f"[{float(lo):.5f}, {float(hi):.5f}]" if lo and hi else "[—]"
+        bad = int(row["undefined_den_on_supported_draws"])
+        if not 0 <= bad <= matched or (bad and (row["conditional_lo_recovery"] or row["conditional_hi_recovery"])):
+            raise ValueError(f"Incompatible vocal recovery interval for {model}")
+        recovery = stem_recovery_interval(row, "blend_recovery")
+        if bad:
+            recovery += f" ({bad} lượt mẫu số ≤ 0)"
+        lines.append(f"| {label} | {distance} {interval} | {recovery} |")
+    lines.extend(("", f"[Đối chứng giọng đã kiểm độc lập]({report_link(path)})"))
+    mix_key = dict(shared, arm=selection["selected_arm"], checkpoint_sha256=selection["checkpoint_sha256"], k4_status="MATCH")
+    mix_rows = [row for row in optional_summary(mix_path) if all(row.get(k) == v for k, v in mix_key.items())]
+    if mix_rows:
+        mix, = mix_rows
+        if (int(mix["joint_wins"]) != wins or int(mix["supported_draws"]) != matched
+                or not math.isclose(float(mix["target_pq"]), float(r["target_mix_pq"]), rel_tol=0, abs_tol=1e-10)):
+            raise ValueError("Mixture and vocal summaries use different PQ targets or source draws")
+        mel = operating_effect(mix, "blend_mel_ssim", "blend_mel_ssim_conditional")
+        snr = operating_effect(mix, "blend_mmsnr", "blend_mmsnr_conditional")
+        lines.extend(("", f"Trên bản phối của cùng 17 bài, H-C1 trừ blend đạt {mel} Mel-SSIM và {snr} dB "
+                      f"Multi-Mel-SNR (CI95 có điều kiện). Có {wins}/{draws} lượt vượt cả blend và DFT0 ở cả hai "
+                      "fidelity. Đây là cận trên cho số lượt cùng thuận về bản phối và giọng. Hiệu giọng H-C1 trừ "
+                      "blend cần khoảng cách của ứng viên trên chính các lượt đã ghép. "
+                      f"[K4 của bản phối]({report_link(mix_path)})"))
+    return lines
 
 
 def stem_grid_results(rows, path):
@@ -2697,6 +2764,9 @@ def main():
                     f"CI95 dùng {mel['supported_draws']}/{mel['draws']} lượt có giao. "
                     f"Cả hai hiệu dương trong {mel['joint_fidelity_wins']}/{mel['draws']} lượt. "
                     f"[Phép so đã được C3 tính lại]({report_link(checked_file)})"))
+            selection_lines.extend(frozen_vocal_reference(
+                base / "sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv",
+                freeze_k4 / "frozen_operating_k4.csv", selected))
             xband_jobs = c2_dir / "jobs"
             selection_lines.extend(xband_contributions(
                 xband_jobs / "c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv",

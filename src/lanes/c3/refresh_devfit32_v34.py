@@ -44,6 +44,10 @@ def main(spec,out):
     for name,code in spec.pop('analysis_files').items():
         if Path(name).name!=name or not name.endswith('.py'):raise ValueError('Unexpected module name')
         (source_root/name).write_text(code)
+    if spec.get('frozen_vocal_pair'):
+        from frozen_vocal_controls_v35 import pair_target
+        pair_target(spec['frozen_vocal_pair'],Path.cwd().parent/'input',out)
+        return
     if spec.get('frozen_e3_k4'):
         from frozen_operating_k4_v35 import verify_e3_reference
         verify_e3_reference(spec,Path.cwd().parent/'input',out)
@@ -115,6 +119,10 @@ def main(spec,out):
         else:
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
     apply_pcm_aliases(aliases, scores, embeddings)
+    if spec.get('frozen_vocal_controls'):
+        from frozen_vocal_controls_v35 import summarize
+        summarize(spec,scores,out)
+        return
     if spec.get('operating_points_only'):
         from operating_points_v35 import summarize
         summarize(spec,scores,embeddings,out,aliases)

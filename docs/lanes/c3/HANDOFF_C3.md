@@ -4,7 +4,7 @@ C3 đã nhận cả bản bỏ nhãn lỗi (`no-prompt`) và bản bỏ stem gi�
 
 C3-v35-021 đã giao verdict cuối **KILL cho D3** trên 15 nguồn vocal/105 cặp DEV_FIT. So với S, hiệu Multi-Mel-SNR vocal là +0,09050 dB [CI95 −0,39986 đến +0,52712] ở SEP_SM và −0,17638 dB [−0,96296 đến +0,43253] ở SEP_SM_V. Riêng SEP_SM_V đạt ngưỡng PQ trung bình. K4 khớp bốn hiệu, CI95 và 30 hàng theo nguồn. [Bảng D3 cho báo cáo thầy](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/SUMMARY.md)
 
-Năm job chấm hai ablation gồm PQ/fast và CLAP/ViSQOL cho từng bản, cùng một lượt đo stem trên 17 nguồn cho cả hai. Hai job còn lại của prompt-vocal đo chất lượng bản phối và stem. Mốc gần nhất ở STATE_C3.md.
+Năm job chấm hai ablation gồm PQ/fast và CLAP/ViSQOL cho từng bản, cùng một lượt đo stem trên 17 nguồn cho cả hai. Hai job của prompt-vocal đo chất lượng bản phối và stem. Đối chứng blend ở PQ bản phối của prompt-vocal w=0,50 đã qua K4 trên 17 nguồn. Tỷ lệ phục hồi giọng của blend bằng 7,84% theo HTDemucs, 9,29% theo SCNet-small và 9,74% theo Mel-Band RoFormer, với 9.950/10.000 lượt khớp PQ. [Mức đối chứng và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/SUMMARY.md)
 
 Bảng 4 theo C1-146 đã có K4 của mười lượt, gồm hai lần lỗi cấp GPU và lượt nối 22 bước cuối của no-prompt. Bốn lô render có tỷ số giây worker trên giây nhạc đầu vào 0,8330 (prompt-vocal), 0,7991 (no-prompt), 0,7900 (no-vocal) và 1,4392 (D3). [Thời gian và GPU-giờ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/SUMMARY.md)
 

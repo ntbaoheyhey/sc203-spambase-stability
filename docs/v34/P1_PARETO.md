@@ -8,6 +8,22 @@ Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. �
 
 Trước E3 tại cùng PQ trên 28 nguồn/140 cặp FOCUS, prompt-vocal đạt +0.00278 Mel-SSIM [-0.02953, +0.01377] và +0.01947 dB Multi-Mel-SNR [-0.02590, +0.09652]. CI95 dùng 9990/10000 lượt có giao. Cả hai hiệu dương trong 6480/10000 lượt. [Phép so đã được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv)
 
+### Giọng của blend tại PQ bản phối của prompt-vocal
+
+Trên 17 bài DEV_FIT có giọng (119 cặp), prompt-vocal w=0.5 có PQ bản phối 7.16587. Đường blend trung bình có nghiệm α=0.24284. Trong 10000 lượt lấy lại bài, có 9950 lượt khớp PQ và 50 lượt thiếu giao. Mỗi bộ tách dùng nghiệm có khoảng cách stem blend đến stem sạch nhỏ nhất.
+
+R là phần khoảng cách của S vượt sàn bộ tách mà blend thu hẹp. C3 cân đều các bài, rồi lấy tỷ số giữa hai trung bình. CI95 dùng các lượt có giao. CI95 của R cần mẫu số dương trong mọi lượt đó.
+
+| Bộ tách · 17 bài / 119 cặp | Khoảng cách stem blend đến stem sạch [CI95] | R của blend, % [CI95] |
+|---|---:|---:|
+| HTDemucs | 0.97143 [0.89420, 1.05999] | +7.84 [+1.96, +13.70] |
+| SCNet-small | 0.96437 [0.88677, 1.04865] | +9.29 [+3.37, +15.86] |
+| Mel-Band RoFormer | 0.95552 [0.87724, 1.04419] | +9.74 [+3.79, +16.58] |
+
+[Đối chứng giọng đã kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv)
+
+Trên bản phối của cùng 17 bài, H-C1 trừ blend đạt +0.07510 [+0.05013, +0.09064] Mel-SSIM và +0.19013 [-0.08535, +0.54400] dB Multi-Mel-SNR (CI95 có điều kiện). Có 8880/10000 lượt vượt cả blend và DFT0 ở cả hai fidelity. Đây là cận trên cho số lượt cùng thuận về bản phối và giọng. Hiệu giọng H-C1 trừ blend cần khoảng cách của ứng viên trên chính các lượt đã ghép. [K4 của bản phối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv)
+
 ### Đóng góp của xband vào hiệu prompt-vocal trừ E3 trên FOCUS
 
 Ở PQ của prompt-vocal w=0,5, cả hai phần dùng nghiệm mạnh nhất của E3 trên toàn panel cho từng metric. Các biến thể được chia thành hai nhóm và giữ nguyên trọng số trong nguồn. Tổng hai đóng góp bằng hiệu panel. Một nguồn có thể góp biến thể cho cả hai nhóm. CI95 dùng các lượt nguồn ghép được PQ đích.
