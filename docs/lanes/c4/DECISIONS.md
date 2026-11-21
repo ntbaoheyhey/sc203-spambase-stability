@@ -167,3 +167,15 @@ C3 đã tính lại cả sáu hiệu và CI95 của hai hàng DEV_FIT32 cho báo
 ## Kết luận cuối của D3 trên 15 nguồn vocal
 
 C4 chốt KILL cho SEP_SM và SEP_SM_V sau khi áp luật đã khóa lên hai bảng của C3. Trên 15 nguồn/105 cặp, cả hai CI95 vocal chứa 0 dB và chỉ SEP_SM_V đạt điều kiện PQ. C3-v35-021 đã xác nhận 4/4 hiệu, các cận CI95 và 30 hàng theo nguồn từ điểm từng biến thể. Panel này khép phép thử D3. Quyết định hướng D1/D2 thuộc luật G1 của C1. [Bảng kết quả cuối cho báo cáo thầy](D3_VERDICT_v34.md)
+
+## Đối chứng BLEND ở PQ của prompt-vocal
+
+Trên 17 nguồn vocal/119 cặp DEV_FIT, mức PQ bản phối 7,16587 của prompt-vocal w=0,50 khớp với BLEND ở α=0,24284 trên đường trung bình 16 mức đã khóa. C3-v35-024 đo phần sai khác giọng vượt sàn của S mà riêng BLEND thu hẹp ở PQ đó.
+
+| Bộ tách | Phần sai khác vượt sàn mà BLEND thu hẹp [CI95 có điều kiện] |
+|---|---:|
+| HTDemucs | 7,84% [1,96% đến 13,70%] |
+| SCNet-small | 9,29% [3,37% đến 15,86%] |
+| Mel-Band RoFormer | 9,74% [3,79% đến 16,58%] |
+
+Các khoảng dùng 9.950/10.000 lượt bootstrap theo nguồn có giao PQ, với seed 20261120. Có 50 lượt thiếu giao. C3 đã kiểm độc lập cả ba hàng. Phép so ứng viên với BLEND sẽ dùng điểm stem của ứng viên và cùng các lượt lấy mẫu. [Bảng đối chứng BLEND của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/ac58ca8f8656bbdc2b3ed354d8f1f3f8036827ca/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv)
