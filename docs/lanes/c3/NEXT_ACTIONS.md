@@ -2,6 +2,9 @@
 
 ## Vòng hai và D3 theo HANDOFF v35
 
+- **Đã giao C1-147.** C3-v35-025 gửi pin `ac58ca8f86` và danh sách 12 đường dẫn so với base `4254243a67`. C1 đã tích hợp đối chứng vocal ở `53762ad93b`. Thu stem prompt-vocal để ghép theo cùng lượt nguồn.
+- **Đã chuẩn bị đầu vào EXT có điều khoản nghiên cứu.** Tập MedleyDB gồm 40 đoạn/1.200 giây, đủ 40 bản phối và 40 stem giọng gốc. Bảng chỉ tới hai tệp cho từng nguồn ngay trong stage private cùng đoạn cắt và điều khoản. Dùng danh sách này cho phần MedleyDB khi đánh giá hệ đã khóa. [Đầu vào theo bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv)
+
 - **C1-146 đã đủ K4 cho Bảng 4.** Bốn hàng tách chi phí TRAIN và render toàn lô, cùng thời gian worker trên thời lượng nhạc đầu vào. Hai lượt lỗi cấp GPU và hai phần của lượt TRAIN no-prompt có hàng riêng. Cả mười lượt khớp sổ C2/C4. [Chi phí và mẫu số từng lô](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/SUMMARY.md)
 
 - **Đã hoàn tất C1-144.** K4 trên toàn DEV_FIT32 (32 nguồn/224 cặp) khớp sáu hiệu và CI95 của POST và DFT0 w=1 trừ S. Sai khác lớn nhất dưới 2 × 10⁻¹⁵. [Bảng PQ, ViSQOL và FAD-CLAP cho báo cáo thầy](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/SUMMARY.md)

@@ -2,6 +2,12 @@
 
 Trong 94 bài, 40 bài MedleyDB có điều khoản nghiên cứu phi thương mại CC BY-NC-SA 4.0. Với 54 bài DSD100, FAQ của thư viện Mixing Secrets yêu cầu thống nhất điều khoản nghiên cứu với người đóng góp. Hồ sơ SC203 hiện chưa có xác nhận riêng cho các bài này. SigSep cũng ghi nhận stem vocal của *Chris Durban – Celebrate* và *Hop Along – Sister Cities* có lẫn nhạc cụ. Bài thứ hai thuộc MedleyDB. [Điều khoản và đính chính theo bài](../../../outputs/lanes/c3/ext_v34/license_retained.csv) · [Nguồn và phạm vi sử dụng](learn/EXT_license_v34.md)
 
+## Đầu vào đánh giá của 40 bài MedleyDB
+
+C3 đã lập danh sách 40 đoạn có bản phối sạch và stem giọng gốc, tổng cộng 1.200 giây nhạc. Theo tên ghi công trong danh mục, 40 bài có 30 tên nghệ sĩ khác nhau và bốn tên xuất hiện ở nhiều bài. Cột ghi chú giữ đính chính của SigSep cho *Hop Along – Sister Cities*, nơi stem giọng có lẫn nhạc cụ. Danh sách dùng đúng các bài MedleyDB có điều khoản nghiên cứu trong sổ quyền của dự án. [Danh sách theo bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv)
+
+Mỗi hàng ghi `stage_ref`, `mixture_path` và `vocal_path` trong đầu ra Kaggle private, SHA256 của tệp và PCM, vị trí đoạn cắt và nguồn điều khoản. `crop_start_frame` và `crop_stop_frame_exclusive` tính trên bản thu gốc. Hai tệp WAV trong stage đã chứa đúng đoạn 1.323.000 khung stereo ở 44.100 Hz. Cả 40 hàng khớp mã băm bản ghi của các đoạn đã chọn ở `d7ab51bdc9`. Thuật toán đánh giá có thể dùng trực tiếp hai đường dẫn trên từng hàng khi cấu hình hệ thống đã khóa. Số lượt tạo lỗi, suy luận và chấm EXT hiện đều bằng 0. [Thống kê đầu vào](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/result.json)
+
 ## Đối chiếu với dữ liệu TRAIN phát hành
 
 Trong 94 bài đã stage, 85 bài có tên chuẩn hóa khác với toàn bộ 23.500 nguồn TRAIN đã phát hành. Chín bài còn lại có 11 cặp trùng tên. Cả 11 cặp của chín bài đều có tên nghệ sĩ chuẩn hóa khác nhau. Hai bản TRAIN trùng tên với *James May – On The Line* mang tên Cephas (ID 2131105) và Slingshot Miracle (ID 1333793). [Danh sách 11 cặp, tên nghệ sĩ và nguồn theo ID](../../../outputs/lanes/c3/ext_v34/candidate_artists_v34.csv) · [Độ phủ theo 94 nguồn](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-train-overlap-r2/overlap.csv)

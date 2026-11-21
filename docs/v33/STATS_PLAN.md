@@ -62,6 +62,12 @@ Power cho MUSHRA phải dùng người nghe và đoạn làm hai nguồn biến 
 
 Trước event, pin dataset manifest, exclusions, C2/C4 FREEZE, scorer, rule, stats, configs, phiên bản metric và expected coverage. Ghi mọi lần release DEV_GATE vào GATE_LOG. Khi lỗi hạ tầng xảy ra trước outcome, sửa cùng cấu hình và lưu sự cố; nếu đã lộ một phần outcome thì tính một lần mở gate và không dùng nó để chỉnh ngưỡng. C1 không rerun test60/official cũ hoặc chọn D1 từ các số đó.
 
+## Độ nhạy của các hiệu EXT theo tên nghệ sĩ ghi công
+
+Với danh mục MedleyDB đã chuẩn bị, phân tích chính cân đều bài. Ở các điểm vận hành cố định, với mỗi đối chứng và metric scalar, lấy hiệu giữa hai hệ trên cùng biến thể, bình quân các biến thể đủ điểm trong từng bài, rồi bình quân các bài. CI95 chính lấy lại bài theo cặp. Giữ chung các biến thể, stem và đầu ra hệ thống của mỗi bài trong một lượt.
+
+C1 ghi phép nhạy bổ sung trước khi có điểm EXT. Trên chính các bài đủ dữ liệu cho phép so, lấy trung bình hiệu theo bài trong từng `credited_artist`, sau đó cân đều các tên có mặt. CI95 mô tả của đại lượng này lấy lại các tên ghi công với xác suất bằng nhau, giữ toàn bộ bài của mỗi tên được lấy. Dùng 10.000 lượt và seed 20261120 như phân tích chính. Báo số bài, số biến thể ghép và số tên thực có cho từng phép so. Chênh giữa hai trung bình cho biết kết quả thay đổi bao nhiêu khi bớt trọng số của những tên có nhiều bài. Với FAD-CLAP, phân tích chính vẫn tính lại khoảng cách giữa các phân bố embedding trong từng lượt lấy lại bài. [Thành phần theo tên ghi công](EXT_SCOPE.md#thành-phần-theo-tên-nghệ-sĩ-ghi-công) · [Danh sách 40 đoạn và stem gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv)
+
 ## Chi tiết listening P3
 
 Thiết kế cụ thể ở [MUSHRA_ANALYSIS_PLAN](MUSHRA_ANALYSIS_PLAN.md), vẫn DRAFT: ba paired contrasts, eligible/screened panels định trước, mixed model trên difference theo người và nguồn, Holm và sensitivity bootstrap hai chiều. C1 chưa nhận power, rating hoặc numerical calibration; 24 người/12 nguồn là dự toán. Không lấy các ratings phụ thuộc làm số mẫu hoặc chỉnh mô hình theo p.

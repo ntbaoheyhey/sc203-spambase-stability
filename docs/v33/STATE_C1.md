@@ -1,5 +1,5 @@
 C1-143 giữ DEV_GATE đóng cho cả E3 và prompt-vocal w=0,50. GATE_OPEN_COUNT=0. Chỉ verdict KILL trên DEV_GATE mới mở D2.
-UTC 2026-11-21T21:29:31+00:00
+UTC 2026-11-21T21:44:11+00:00
 FOCUS khóa ở 0096927e26 trước kết quả theo loại. Hợp dark/xband/comp/volume và vocal có 28/32 nguồn FIT (140 cặp), 256/300 GATE và 522/600 CONFIRM. FIT thuộc danh mục huấn luyện SonicMaster. Có 25 nguồn GATE thuộc ô nhãn vắng ở FIT.
 C4 đã khóa blend 16 và DFT0 w=1. C2-141 khóa E3 w=0,25. E0 đủ 325 kịch bản. Cả bốn w dương đều dưới 80% ở n=64/90/128/192/256. Ở w=0,25, power thiết kế theo FIT là 12,81% [CI95 MC 12,17 đến 13,48%] tại n=128 và 48,05% [47,07 đến 49,03%] tại n=256.
 E3 w=0,25 thắng hai fidelity trước blend và DFT0 trên 9.295/10.000 lượt ở 32/224, 8.034/10.000 ở FOCUS 28/140 và 8.814/10.000 ở bản phối có giọng 17/119. C1-141 xác nhận 8.812/10.000 lượt cùng thắng ở bản phối và stem theo ba bộ tách. [K4 của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv)
@@ -11,5 +11,7 @@ C2-150 có đủ ba checkpoint 2.000 bước trên 147 TRAIN. Hiệu loss trên 
 C4 đóng D3 (KILL) ở 15 nguồn vocal/105 cặp. SEP_SM trừ S có Δgiọng +0,09050 dB [CI95 −0,39986 đến +0,52712], ΔPQ −0,05907 [−0,20245 đến +0,05894]. SEP_SM_V có Δgiọng −0,17638 dB [−0,96296 đến +0,43253], ΔPQ −0,02858 [−0,08429 đến +0,02615]. Chỉ SEP_SM_V qua ngưỡng PQ. Hai cận dưới giọng đều dưới 0. C3 kiểm lại bốn hiệu. [Bốn hiệu D3 được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv)
 C1-146 hoàn tất ở C3-v35-022. Bảng 4 có bốn thời gian toàn lô, Bảng 2 có sáu hiệu baseline đã kiểm theo C1-144. Hai ablation đã tích hợp ở f64c41c9f2. C3 tiếp tục chấm hiệu quả theo cặp. [Bốn cấu hình trong Bảng 4](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv)
 C1-147 đã có R của blend tại PQ 7,16587 của prompt-vocal (α=0,24284). Trên 17 bài/119 cặp, HTDemucs 7,84% [CI95 1,96% đến 13,70%], SCNet-small 9,29% [CI95 3,37% đến 15,86%], Mel-Band RoFormer 9,74% [CI95 3,79% đến 16,58%], từ 9.950/10.000 lượt có giao. Bản phối H-C1 thắng ở 8.880 lượt. C3 còn đo stem ứng viên và đếm thắng đồng thời. [Đối chứng giọng tại PQ của prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv)
+C1-148 đề nghị C3 dùng ΔPQ H-C1 trừ DFT0 trên DEV_FIT để tính độ nhạy theo nhãn trên 231/256 nguồn GATE có đại diện ở FIT.
+C3-v35-026 lập danh mục EXT 40 đoạn MedleyDB có stem gốc, 30 giây/đoạn, 30 tên ghi công. Bốn tên lặp lại chiếm 14/40 bài. 54 bài DSD chờ điều khoản, sáu bài quá ngắn. EXT có 0 lượt tạo lỗi, suy luận và chấm. [Phạm vi](EXT_SCOPE.md)
 Đọc HANDOFF_v35 trước. SELF_REVIEW kế tiếp khoảng 01:52 UTC ngày 22/11. EXT chỉ đánh giá, OFFICIAL cần F8, POWER_RESERVE dành cho CONFIRM. [Bốn việc cần Bảo theo mốc](../v35/BLOCKED_FOR_BAO.md)
 END_REASON=ACTIVE_WORK
