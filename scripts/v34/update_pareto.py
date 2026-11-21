@@ -847,6 +847,7 @@ def main():
         help="C3's completed paired FAD analysis, delivered separately from the scalar scores",
     )
     parser.add_argument("--post-summary", type=Path, help="C3's four-source POST PQ and ViSQOL summary")
+    parser.add_argument("--comparison-dir", type=Path, help="C3 summary directory containing e3_paired.csv")
     args = parser.parse_args()
     panels = {}
     with args.csv.open(newline="") as src:
@@ -902,7 +903,14 @@ def main():
     )
     reference_coverage = all(complete(full, a, 32) for a in ("C", "X", "Cv_FLOAT", "S"))
     lead = conclusion
-    paired_file = args.csv.with_name("e3_paired.csv")
+    comparison_dir = args.comparison_dir or args.csv.parent
+    # This release updates the absolute scores and baseline spreads only.
+    if args.comparison_dir is None and comparison_dir.name == "sc203-c3-v34-reference-post-tables-r1":
+        if not (comparison_dir / "e3_paired.csv").is_file():
+            comparison_dir = comparison_dir.parent / "sc203-c3-v34-blend-checkpoint-summary-r1"
+    paired_file = comparison_dir / "e3_paired.csv"
+    if args.comparison_dir is not None and not paired_file.is_file():
+        parser.error(f"Missing paired summary in {comparison_dir}")
     paired = []
     if paired_file.is_file():
         with paired_file.open(newline="") as src:
@@ -973,19 +981,25 @@ def main():
     if n != 32:
         cohorts.append(("Bốn nguồn E2 ban đầu", rows, n))
     for title, scores, count in cohorts:
+        with_visqol = "visqol" in scores and any(
+            format_cell(scores["visqol"], arm, count) != "—" for arm in base_arms
+        )
+        metrics = (*METRICS, "visqol") if with_visqol else METRICS
+        header = "| Arm | n nguồn | PQ [CI95] | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |"
         lines.extend([
             f"## {title}", "",
-            "| Arm | n nguồn | PQ [CI95] | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |",
-            "|---|---:|---:|---:|---:|",
+            header + (" ViSQOL [CI95] |" if with_visqol else ""),
+            "|---|" + "---:|" * (1 + len(metrics)),
         ])
         for arm in [*base_arms, *controls(scores)]:
-            cells = [format_cell(scores[k], arm, count) for k in METRICS]
+            cells = [format_cell(scores[k], arm, count) for k in metrics]
             if any(cell != "—" for cell in cells):
                 lines.append(f"| {LABELS.get(arm, arm)} | {count} | " + " | ".join(cells) + " |")
         lines.append("")
     lines += [
         "Điểm w=0 của E2 là D(E(C)). Cv(X) là D(E(X)). Dấu gạch biểu thị metric thiếu dữ liệu trên quần thể đang xét. "
-        "Hình hiển thị các arm đủ cả ba tọa độ. C là mốc sạch tự tham chiếu trong bảng. "
+        "Các điểm tọa độ tuyệt đối cần đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cùng nguồn và cặp. "
+        "C là mốc sạch tự tham chiếu trong bảng. "
         f"[Bảng điểm và độ phủ của C3]({report_link(args.csv)})",
         "",
         *post_lines,
@@ -1102,7 +1116,7 @@ def main():
                 f"[Kết quả C3 từ output gốc]({report_link(k4_file)})",
             )
         )
-    focus_file = args.csv.with_name("matched_pq.csv")
+    focus_file = comparison_dir / "matched_pq.csv"
     if focus_file.is_file():
         with focus_file.open(newline="") as src:
             focus = list(csv.DictReader(src))
@@ -1135,12 +1149,12 @@ def main():
             f"Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS]({report_link(focus_file)})",
         ]
     if paired:
-        lines.extend(blend_endpoint_support(args.csv.with_name("e3_pq_support.csv")))
+        lines.extend(blend_endpoint_support(comparison_dir / "e3_pq_support.csv"))
         lines.extend(practical_comparisons(paired_file, paired))
         if match and int(match["n_sources"]) > 4:
             lines.extend(blend_design_results(base.parent.parent / "c2/v34_blend_fidelity_intervals"))
-        lines.extend(focus_safeguards(args.csv.parent, paired))
-        lines.extend(xband_controls(args.csv.parent, paired))
+        lines.extend(focus_safeguards(comparison_dir, paired))
+        lines.extend(xband_controls(comparison_dir, paired))
     fad = args.fad_summary
     if fad is None:
         fad = base / "sc203-c3-v34-fad-k4-r1/fad_k4.csv"

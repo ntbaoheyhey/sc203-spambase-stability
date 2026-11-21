@@ -10,7 +10,7 @@ Trên 32 nguồn DEV_FIT, E3 ở w = 1 tăng Mel-SSIM và Multi-Mel-SNR so với
 | 0,75 | 32 / 224 | 7,523 [7,277 đến 7,746] | 0,763 [0,744 đến 0,780] | 6,11 [5,51 đến 6,70] | 11,17 [10,67 đến 11,75] | 0,001135 [0,000991 đến 0,001291] |
 | 1,00 | 32 / 224 | 7,468 [7,215 đến 7,700] | 0,775 [0,756 đến 0,792] | 6,00 [5,39 đến 6,60] | 10,90 [10,39 đến 11,50] | 0,001322 [0,001146 đến 0,001516] |
 
-Mỗi ô ghi trung bình và CI95 pointwise từ 10.000 lần lấy mẫu theo nguồn, seed 20261120. Mỗi nguồn đóng góp trung bình của bảy biến thể. Đây là các nguồn SonicMaster đã thấy khi huấn luyện. [Bảng theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/source_arm_metric.csv) · [Mọi arm và metric theo cohort](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/arm_summary.csv)
+Mỗi ô ghi trung bình và CI95 pointwise từ 10.000 lần lấy mẫu theo nguồn, seed 20261120. Mỗi nguồn đóng góp trung bình của bảy biến thể. Đây là các nguồn SonicMaster đã thấy khi huấn luyện. [Bảng theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-reference-post-tables-r1/source_arm_metric.csv) · [Mọi arm và metric theo cohort](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-reference-post-tables-r1/arm_summary.csv)
 
 Trên FOCUS (28 nguồn, 140 cặp), ở w = 0,25, hiệu E3 trừ S là +0,0429 Mel-SSIM [0,0350 đến 0,0509], +0,581 dB [0,381 đến 0,821] và −0,0107 PQ [−0,0402 đến +0,0180]. Ở w = 1, các hiệu tương ứng là +0,1405 [0,1169 đến 0,1640], +0,828 dB [0,386 đến 1,320] và −0,1403 [−0,2501 đến −0,0272]. KL thô tăng +0,000825 [0,000610 đến 0,001058] ở w = 1, so với biên lập kế hoạch +0,00027433. Trong nhóm chỉ có lỗi xband (8 nguồn, 9 cặp), lỗi cosin ở w = 1 tăng +0,01442 [0,00451 đến 0,02921] so với S. Đây là CI95 thăm dò. [Các hiệu ghép từng w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv) · [Sai số theo loại lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_type_errors.csv) · [Biên theo loại đã ấn định](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/focus_type_margins.csv)
 
@@ -122,18 +122,20 @@ C3 đã chấm đủ 224 cặp ở năm mức w, tổng cộng 1.120 phép so. M
 
 C3 đã tính K4 từ CSV gốc của 1.120 phép so theo yêu cầu C1-099. Cả 15 tổ hợp của ba contrast và năm w đều khớp về n, trung bình và hai đầu CI95. Sai khác tuyệt đối lớn nhất trên 45 giá trị là 2,22 × 10⁻¹⁶. Riêng ΔMSE tới X cho được dựng lại từ hai MSE tuyệt đối ở từng biến thể. [Bảng K4 theo w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-donor-k4-r1/donor_k4.csv)
 
-## PQ của bốn tham chiếu
+## PQ và ViSQOL của bốn tham chiếu
+
+ViSQOL hiện đủ 224 cặp cho từng tham chiếu C, X, S và Cv_FLOAT trên 32 nguồn. Lượt khôi phục giữ 563 ô, bổ sung 249 ô và kết thúc với 812/812 ô, 0 lỗi. Trong số bổ sung có 62 ô dùng lại phép đo của cùng hai tệp. Ghép với 84 ô X/S/Cv_FLOAT của bốn nguồn E2 cho tổng 896 hàng. [Checkpoint ViSQOL theo biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-reference-visqol-resume-r1/scores.jsonl)
 
 Trên 32 nguồn DEV_FIT, Audiobox PQ của S thấp hơn C trung bình 0,228 điểm (CI95 −0,418 đến −0,097).
 
-| Phiên bản | Nguồn | PQ trung bình | CI95 theo nguồn |
+| Phiên bản | Nguồn / cặp | Audiobox PQ [CI95] | ViSQOL [CI95] |
 |---|---:|---:|---:|
-| C sạch | 32 | 7,864 | [7,683, 8,010] |
-| X | 32 | 7,049 | [6,784, 7,299] |
-| Cv của X | 32 | 6,970 | [6,674, 7,248] |
-| S | 32 | 7,636 | [7,391, 7,840] |
+| C sạch | 32 / 224 | 7,864 [7,683 đến 8,010] | 4,732 [4,732 đến 4,732] |
+| X | 32 / 224 | 7,049 [6,784 đến 7,299] | 3,669 [3,537 đến 3,793] |
+| Cv của X | 32 / 224 | 6,970 [6,674 đến 7,248] | 3,272 [3,141 đến 3,395] |
+| S | 32 / 224 | 7,636 [7,391 đến 7,840] | 3,822 [3,745 đến 3,897] |
 
-Cả bốn phiên bản có PQ trên 224 cặp. PQ của M1, blend ở các alpha giữa hai đầu mút và IAD oracle trong lượt này vẫn có bốn nguồn. Các hiệu S − C, Cv_FLOAT − C và X − C dùng cùng hàng trong từng nguồn. [Bảng baseline 19 loại và 5 nhóm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/baseline_by_type.csv) · [Mean, CI95 và n theo arm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/arm_summary.csv) · [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/source_arm_metric.csv)
+PQ và ViSQOL của M1 cùng chín mức blend nội điểm đã có trên 12 nguồn. POST có cả hai điểm trên bốn nguồn E2. Bảng tổng hợp ghi n nguồn và số cặp riêng cho từng ô. Các hiệu S − C, Cv_FLOAT − C và X − C dùng cùng hàng trong từng nguồn. [Baseline theo loại và nhóm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-reference-post-tables-r1/baseline_by_type.csv) · [Bảng tổng hợp theo cohort](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-reference-post-tables-r1/arm_summary.csv)
 
 ## Các hiệu ghép với S và kiểm E2
 
@@ -163,6 +165,8 @@ Trên bốn nguồn E2 của DEV_FIT32, POST tăng nhẹ Audiobox PQ và giảm 
 | ViSQOL | 4 / 28 | 3,60673 [3,52080 đến 3,68778] | −0,20421 [−0,27424 đến −0,12168] |
 
 Các tệp C/X/S khớp với lượt tham chiếu gốc. Bảng Pareto có thể dùng PQ này cùng Mel-SSIM và Multi-Mel-SNR trên chính bốn nguồn. Điểm trên 28 nguồn còn lại phụ thuộc vào waveform của C4. [Bảng POST và hiệu ghép với S](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
+
+C3 đã tính lại hai hiệu POST trừ S từ 56 điểm thành phần POST và các hàng S gốc. Cả hai trung bình và bốn cận CI95 khớp với bảng trên, sai khác lớn nhất 2,78 × 10⁻¹⁷. [K4 POST cho bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv)
 
 ## Probe D3 trên hai nguồn vocal
 

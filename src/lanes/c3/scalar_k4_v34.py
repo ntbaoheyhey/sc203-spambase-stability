@@ -45,9 +45,60 @@ def read_table(path):
         return list(csv.DictReader(f))
 
 
+def check_post(spec, root, out):
+    keys, members = spec['items'], spec['members']
+    original = mounted(root, spec['post'], 'batch_v34/scores.jsonl')
+    meta = json.loads(original.with_name('result.json').read_text())
+    assert meta['status'] == 'COMPLETE' and meta['split_lock'] == spec['lock'] and not meta['failures']
+    ref_path = mounted(root, spec['reference'], 'c3-v33-devfit-scores/result.json')
+    ref_batch = json.loads(ref_path.read_text())
+    assert ref_batch['status'] == 'COMPLETE' and ref_batch['split_lock_sha256'] == spec['lock']
+    reference = {}
+    for r in ref_batch['rows']:
+        key = r['row_id']
+        if r['arm'] != 'S' or key not in keys:
+            continue
+        assert key not in reference and r['source_id'] == members[key]['source_id']
+        assert r['score_support'] == [0,1320960] and r['split'] == 'DEV_FIT'
+        assert all(r['audio_pins'][a]['sha256'] == keys[key][a] for a in ('C','S'))
+        reference[key] = dict(pq=r['audiobox']['PQ'], visqol=r['visqol']['value'])
+    assert reference.keys() == keys.keys()
+    scores = {}
+    with original.open() as stream:
+        for line in stream:
+            r = json.loads(line)
+            k, m = r['row_id'], r['component']
+            assert r['arm'] == 'POST' and r['plan_id'] == meta['plan_id'] and m in ('pq','visqol')
+            binding = meta['post_scores'][k]
+            assert (binding['candidate_sha256'], binding['clean_sha256']) == (keys[k]['POST'], keys[k]['C'])
+            assert r['source_id'] == members[k]['source_id']
+            values = scores.setdefault((k,'POST'), {})
+            assert m not in values
+            values[m] = r['values'][m]
+    assert len(scores) == 28 and all(set(v) == {'pq','visqol'} for v in scores.values())
+    rows = []
+    for metric in ('pq','visqol'):
+        stats = source_estimate(keys, members, scores, reference, 'POST', metric, True)
+        assert stats['n_sources'] == 4 and stats['n_pairs'] == 28
+        rows.append(dict(arm='POST', reference='S', metric=metric, draws=DRAWS, seed=SEED, **stats))
+    published = {r['metric']: r for r in read_table(original.with_name('post_summary.csv')) if r['reference'] == 'S'}
+    for row in rows:
+        old = published[row['metric']]
+        same = all(int(old[k]) == row[k] for k in ('n_sources','n_pairs','draws','seed'))
+        error = max(abs(float(old[k]) - row[k]) for k in ('mean','lo','hi'))
+        row.update(max_abs_difference=error, k4_status='MATCH' if same and error <= 1e-10 else 'REVIEW')
+    out.mkdir(exist_ok=True)
+    with (out/'post_k4.csv').open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def main(spec,out):
     root=Path.cwd().parent/'input'
     assert Path.cwd().parts == (Path.cwd().anchor, 'kaggle', 'working') and root.is_dir()
+    if 'post' in spec:
+        return check_post(spec, root, out)
     members,s=spec['members'],spec['reference']
     path=mounted(root,spec['original'],'batch_v34/scores.jsonl')
     meta=json.loads((path.parent/'result.json').read_text())

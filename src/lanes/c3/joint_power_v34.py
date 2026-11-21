@@ -139,6 +139,10 @@ def summarize(spec, vectors, out):
                             undefined_draws=int((~valid).sum()),joint_power=rate,mcse=mc,
                             mc_lo=max(0.,center-rad),mc_hi=min(1.,center+rad)))
                 print('G1 joint power',arm,total,flush=True)
+    for row in results:
+        row['resampling_population'] = 'DEV_FIT_FOCUS_union'
+        row['source_weights'] = 'uniform'
+        row['full_gate_power_status'] = 'NOT_IDENTIFIED_FROM_EMPIRICAL_FIT'
     with (out/'joint_power.csv').open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for r in results for k in r)))
         writer.writeheader();writer.writerows(results)

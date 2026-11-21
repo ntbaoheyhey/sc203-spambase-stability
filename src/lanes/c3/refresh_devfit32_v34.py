@@ -95,7 +95,7 @@ def main(spec,out):
         pq_support(spec,out,include_covariance=spec.get('only_pq_support',False))
         if spec.get('only_pq_support'):
             return
-    if spec.get('run_e3'):
+    if spec.get('run_e3') or spec.get('only_tables'):
         families = {'IAD_SONIC'}
         for _, arm in scores.keys() | aliases.keys() | embeddings.keys():
             family, marker, strength = arm.rpartition('_w')
@@ -115,6 +115,8 @@ def main(spec,out):
         run_fad()
         return
     tables(spec,out)
+    if spec.get('only_tables'):
+        return
     e0(spec,out)
     power(spec,out)
     margins(spec,out)

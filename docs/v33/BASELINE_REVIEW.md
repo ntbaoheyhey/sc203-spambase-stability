@@ -1,6 +1,6 @@
 # Baseline DEV_FIT: giữ kết quả bất lợi và cohort riêng
 
-POST tăng nhẹ điểm Audiobox PQ và giảm ViSQOL so với S trên bốn nguồn DEV_FIT ban đầu, 28 cặp. Mel-SSIM, LSD và KL cũng bất lợi. PQ tuyệt đối của POST là 7,38814 [CI95 6,45765 đến 8,15900], ViSQOL là 3,60673 [3,52080 đến 3,68778]. C3-v34-051 đã giao hai điểm và các hiệu nguồn-cân-đều. FAD của POST và 28 nguồn bổ sung còn mở. [PQ và ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
+POST tăng nhẹ điểm Audiobox PQ và giảm ViSQOL so với S trên bốn nguồn DEV_FIT ban đầu, 28 cặp. Mel-SSIM, LSD và KL cũng bất lợi. PQ tuyệt đối của POST là 7,38814 [CI95 6,45765 đến 8,15900], ViSQOL là 3,60673 [3,52080 đến 3,68778]. C3-v34-051 đã giao hai điểm và các hiệu cân đều theo nguồn. C3-v34-054 tính lại độc lập cả hai hiệu cùng CI95 từ điểm gốc. FAD của POST và 28 nguồn bổ sung còn mở. [K4 cho bản thảo](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv) · [PQ và ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
 
 | Metric, POST − S | n nguồn / cặp | Delta [CI95] |
 |---|---:|---|

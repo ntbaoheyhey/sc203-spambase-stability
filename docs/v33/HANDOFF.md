@@ -43,7 +43,11 @@ Bản thảo có 6 trang nội dung và 1 trang tài liệu/đạo đức tại 
 
 C2-116 đã tính CI95 ghép PQ cho tám nguồn xband. Ở w=0,25, 8.756/10.000 lượt tìm được điểm giao. Một nguồn chiếm 84,9% tổng mức tăng sai số cosin so S. Phân tích chính giữ đủ tám nguồn. [Ước lượng có điều kiện](../../outputs/lanes/c2/v34_xband_source_sensitivity/matched_pq.csv)
 
-C3-v34-053 tại 452f924684 giao ba kết quả. E3 trừ blend đã ghép được 12 nguồn. Ở w=1, CI95 có điều kiện cho Multi-Mel-SNR chứa 0 trên hai panel. POST đã có PQ và ViSQOL trên bốn nguồn, C1-110 dành cho bài. E0 có 25/256 nguồn GATE ở ô vắng trong FIT và 123 nguồn ở ô có một đại diện. G1 vẫn DRAFT, 0 lần mở. [Bảng P1 hiện hành](../v34/P1_PARETO.md) · [Độ phủ nhãn](../../outputs/lanes/c3/devfit32_v34/e0_label_profile_support.csv)
+C3-v34-053 tại 452f924684 giao ba kết quả. E3 trừ blend đã ghép được 12 nguồn. Ở w=1, CI95 có điều kiện cho Multi-Mel-SNR chứa 0 trên hai panel. POST đã có PQ và ViSQOL trên bốn nguồn, C3-v34-054 đã hoàn tất C1-110 và trang 4 của bản thảo báo cả hai hiệu POST. E0 có 25/256 nguồn GATE ở ô vắng trong FIT và 123 nguồn ở ô có một đại diện. G1 vẫn DRAFT, 0 lần mở. [Bảng P1 hiện hành](../v34/P1_PARETO.md) · [Độ phủ nhãn](../../outputs/lanes/c3/devfit32_v34/e0_label_profile_support.csv)
+
+C2-117 đã giao hiệu ghép trên tám nguồn bổ sung và miền α thắng hai metric trên toàn panel. Các nguồn bổ sung thuộc DEV_FIT196. C2 sẽ đọc đủ 32 nguồn trước khi quyết vòng hai. [Miền α](../../outputs/lanes/c2/v34_blend_fidelity_intervals/alpha_intervals.csv)
+
+C3-v34-055 tại 2f63a886ce tích hợp bảng K4 POST và ViSQOL tham chiếu đủ 32 nguồn, 224 cặp. Để tạo lại P1, dùng `scripts/v34/update_pareto.py` với `sc203-c3-v34-reference-post-tables-r1/arm_summary.csv`. Công cụ lấy hiệu ghép từ `sc203-c3-v34-blend-checkpoint-summary-r1` của lần giao 12 nguồn. Ở lần giao khác có thể chỉ định `--comparison-dir` khi C3 giao điểm tuyệt đối và hiệu ghép riêng. [Điểm tuyệt đối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-reference-post-tables-r1/arm_summary.csv) · [Bảng dùng ở trang 4 của bài](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv)
 
 ### Các mốc v34 trước đó
 

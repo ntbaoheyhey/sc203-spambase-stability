@@ -372,11 +372,15 @@ restoration baseline. Scope, budget, and failures must be specified
 before gate evaluation.
 
 % POST source: C3 c1735e80fc69d4c74308a933b4131934afdfaf6b; result 4cfc9b7a.
-On four development sources (28 pairs), the frozen post-filter
-changes Mel-SSIM by $-0.02665$ (95\% CI [$-0.03322,-0.01881$])
-versus $S$. LSD and raw KL worsen; the Multi-Mel-SNR interval
-crosses zero. These pointwise exploratory intervals do not establish
-matched-quality behavior; PQ and FAD remain pending.
+% C3-v34-054, independently recomputed from the original POST and S scores.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv
+On four development tracks (28 pairs), the frozen post-filter
+changed Mel-SSIM by $-0.02665$ relative to $S$ (95\% CI
+$[-0.03322,-0.01881]$). Audiobox PQ increased by $0.01317$
+($[0.00137,0.02424]$), while the ViSQOL difference was
+$-0.20421$ ($[-0.27424,-0.12168]$). LSD and raw KL worsened.
+The Multi-Mel-SNR interval included zero. These pointwise
+intervals resample tracks. Post-filter FAD remains pending.
 
 For waveform blending,
 \begin{equation}
