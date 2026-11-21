@@ -36,15 +36,18 @@ if __name__=='__main__':
         if args.focus_eq_panel:
             rows={k:r for k,r in rows.items() if k in eq_keys}
         selected=set(args.arm)
+        wave_refs={}
         for sn in ['latent-fit4-r1','latent-fit-p001-r2']:
             folder=OUT/'jobs'/('c3-v33-'+sn)
-            kernels.add(json.loads((folder/'manifest.json').read_text())['kernel_ref'])
+            source=json.loads((folder/'manifest.json').read_text())['kernel_ref']
+            kernels.add(source)
             for path in folder.glob('collected/c3-v33-latents/items/*/record.json'):
                 r=json.loads(path.read_text());k=r['row_id']
                 if k not in rows:continue
                 files={f['name']:f['sha256'] for f in r['files']}
                 for a,filename in [('C','C.flac'),('S','S.wav'),('X','X.flac'),('Cv_FLOAT','Cv_FLOAT.wav')]:
                     rows[k]['arms'][a]=dict(path=f'c3-v33-latents/items/{k}/{filename}',sha256=files[filename])
+                    wave_refs[k,a]=source
         assert all(len(r['arms'])==4 for r in rows.values())
         def add_pin(arms,name,pin):
             stored=arms.setdefault(name,{f:pin[f] for f in ('path','sha256')})
@@ -62,14 +65,23 @@ if __name__=='__main__':
                 for a in request['candidate_arms']:
                     if selected and a not in selected:continue
                     add_pin(rows[k]['arms'],a,item['arms'][a])
+                    wave_refs.setdefault((k,a),item['arms'][a].get('kernel_ref'))
                     if a in item.get('paired_correct_x',{}):
-                        add_pin(rows[k]['arms'],correct['per_strength'][a],item['paired_correct_x'][a])
+                        correct_arm=correct['per_strength'][a]
+                        paired_pin=item['paired_correct_x'][a]
+                        add_pin(rows[k]['arms'],correct_arm,paired_pin)
+                        wave_refs.setdefault((k,correct_arm),paired_pin.get('kernel_ref'))
         if selected:
             for r in rows.values():
                 r['arms']={a:pin for a,pin in r['arms'].items() if a=='C' or a in selected}
             rows={k:r for k,r in rows.items() if len(r['arms'])>1}
             if selected - {a for r in rows.values() for a in r['arms']}:
                 raise ValueError('Missing one or more selected vocal arms')
+            needed={wave_refs[k,a] for k,r in rows.items() for a in r['arms']}
+            if None not in needed:
+                if not needed<=kernels:
+                    raise ValueError('Vocal waveform source missing from the delivered request')
+                kernels=set(pin['kernel_sources']) | needed
         eq_present={k for k,r in rows.items() if 'DEEPAFX_ST_EQ' in r['arms']}
         if eq_present and eq_present != eq_keys:
             raise ValueError('The delivered DeepAFx vocal rows differ from the locked subset')

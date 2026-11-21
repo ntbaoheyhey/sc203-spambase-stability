@@ -21,7 +21,8 @@ class VocalSubset(unittest.TestCase):
                     if arm=='C' or (i==8 and variant==1 and arm=='S'):
                         continue
                     distances.append(dict(row_id=key,source_id=sid,model=model,arm=arm,arm_sha=pin['sha256'],
-                                          clean_sha='C'+sid,recipe='recipe',distance=2. if arm=='S' else 1.,floor=.5))
+                                          clean_sha='C'+sid,recipe='recipe',distance=2. if arm=='S' else 1.,
+                                          floor=.5 if arm=='S' else .6))
         with TemporaryDirectory() as temp:
             out=Path(temp)
             main(dict(rows=rows,pin={'models':[model]},recipe='recipe',resume_rows=distances,summary_only=True),out)

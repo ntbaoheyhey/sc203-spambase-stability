@@ -30,7 +30,7 @@ def summarize(records,models,out,panel,reference='S'):
             absolute.append(np.mean([rows[k]['distance'] for k in sorted(keys)]))
             absolute_count += len(keys)
             if not keys.issubset(base):continue
-            raw=[[base[k]['distance'], rows[k]['distance'],rows[k]['floor']] for k in sorted(keys)]
+            raw=[[base[k]['distance'], rows[k]['distance'],base[k]['floor']] for k in sorted(keys)]
             if any(v is None for row in raw for v in row):continue
             source_values.append(np.mean(raw,axis=0))
             pair_count += len(keys)
