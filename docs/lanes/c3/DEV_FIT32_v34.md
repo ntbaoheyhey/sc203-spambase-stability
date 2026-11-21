@@ -350,6 +350,25 @@ Trên 16 nguồn DEV_FIT có 17 biến thể EQ đơn, DeepAFx-ST tăng Mel-SSIM
 
 Trên bảy nguồn có đủ lưới blend 11 mức, tám biến thể cho PQ trung bình của EQ là 7,61746. Mục tiêu nằm ngoài miền của đường blend trung bình. Chỉ 48/10.000 lượt lấy mẫu nguồn có giao, nên hiệu điểm tại PQ khớp chưa xác định. Panel xband có 0/10.000 lượt giao trên bốn nguồn đủ lưới. CI95 của các hiệu trực tiếp dùng 10.000 lượt lấy mẫu nguồn, seed 20261120. Chín biến thể EQ có vocal đang được chấm riêng bằng ba separator. Dữ liệu DEV_FIT lấy từ các nguồn SonicMaster đã thấy khi huấn luyện. [So sánh ghép và độ phủ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv) · [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_sources.csv) · [FAD-CLAP](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_fad.csv)
 
+## ViSQOL ở cùng PQ và vocal trên cả 17 nguồn
+
+Tại PQ của E3 w=0,25, ViSQOL của E3 cao hơn cả IAD-S và shuffle trên đường trung bình của hai panel. Bảng dùng hiệu nhỏ hơn sau khi chọn ViSQOL mạnh nhất ở mọi giao điểm của từng đối chứng. Khoảng tin cậy chỉ dùng lượt có giao với cả hai đường. Hoán vị donor được giữ cố định ở seed 20333. K4 từ điểm thành phần gốc đã khớp cả hai hàng. [Bảng K4](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-controls-k4-r1/conditioning_visqol_k4.csv)
+
+| Panel | Nguồn / cặp | ΔViSQOL nhỏ hơn [CI95 có điều kiện], MOS-LQO | Lượt khớp chung / 10.000 | Lượt dương trong số khớp chung |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | +0,03652 [0,01587 đến 0,06484] | 8.171 | 8.169 |
+| FOCUS | 28 / 140 | +0,05096 [0,02883 đến 0,08143] | 6.462 | 6.462 |
+
+Trên đủ 17 nguồn có giọng/119 cặp, E3 giảm sai khác stem vocal của S theo cả ba separator. R lấy hiệu khoảng cách từ S và E3 tới stem C, rồi chia cho phần khoảng cách S vượt sàn separator. CI95 lấy lại nguồn 10.000 lần với seed 20261120. Dữ liệu DEV_FIT đã được SonicMaster thấy khi huấn luyện. [Các khoảng cách, mẫu số và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-method32-resume-r2/vocal_summary.csv)
+
+| Separator | R ở w=0,25 [CI95] | R ở w=1 [CI95] |
+|---|---:|---:|
+| HTDemucs | 9,34% [6,97% đến 11,77%] | 18,09% [11,95% đến 24,66%] |
+| SCNet-small | 10,24% [7,82% đến 12,99%] | 17,26% [10,90% đến 23,78%] |
+| Mel-Band RoFormer | 11,02% [7,98% đến 14,37%] | 24,80% [16,35% đến 35,71%] |
+
+C2-135 có riêng 90 điểm ViSQOL của E3 và IAD-S trên tám nguồn/chín biến thể xband đơn. Bảng giữ số biến thể mỗi nguồn và liên kết của chín waveform trùng ở w=0. [ViSQOL theo biến thể xband](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-controls-k4-r1/xband_visqol_variants.csv)
+
 ## X hoán đổi và hai đối chứng ở cùng PQ
 
 Ở w=1 trên đủ 32 nguồn, hoán đổi X theo seed 20333 làm giảm cả Mel-SSIM, Multi-Mel-SNR và Audiobox PQ so với E3 nhận đúng X. Trên FOCUS, hiệu cũng âm ở cả ba metric. Bảng dùng trung bình các biến thể đủ điều kiện trong từng nguồn, rồi lấy lại nguồn 10.000 lần với seed 20261120.
