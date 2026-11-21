@@ -89,7 +89,7 @@
 ## IN PROGRESS
 
 - C4-v35-001 đã khóa 15 nguồn vocal ngoài hai nguồn pilot, gồm 105 cặp trên cohort p002–008. C4-v35-002 đã nộp lượt render duy nhất `hoangan269/sc203-c4-v35-d3-vocal15-r1`. [Panel chính đã khóa](../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json) C3 chấm và tính lại. C1 sửa verdict và cập nhật Phần I sau khi đủ n. Method B nhánh N vẫn đóng.
-- C1 lập SELF_REVIEW mỗi khoảng 12 giờ. C3 trả dòng đồng ý hoặc phản đối qua inbox để C1 ghi nguyên văn, mốc kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
+- C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
 - Khi có kết quả H-C1 trên DEV_FIT, tính lại độ khả thi của chính ứng viên theo cùng mô hình và quần thể trước khi khóa G1. [Quyết định C1-128](G1_RULE.md#power-của-toàn-luật-g1-trên-e3)
 - C3 đã nhận gói prompt-vocal. Trên FOCUS/vocal, ở mỗi w dương, đếm lượt thắng cả Mel-SSIM và Multi-Mel-SNR trước cả blend 16 khớp PQ lẫn DFT0 w=1 trên cùng 10.000 lượt nguồn. Ghi cả độ phủ và các guard theo C2-141. C2 tiếp tục hai ablation, sau đó chọn điểm vận hành và gửi FREEZE. C1 sẽ diễn giải riêng tác dụng của nhãn ở cùng stem và của stem ở cùng nhãn. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)

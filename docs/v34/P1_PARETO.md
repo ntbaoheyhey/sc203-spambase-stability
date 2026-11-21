@@ -31,7 +31,7 @@ Mỗi lượt lấy lại nguồn chỉ thành công khi blend đạt PQ của E
 | FOCUS/vocal | 0.75 | 28 / 140 | 7.49720 | 9771/10000 (97.71%) | 229 | 7372/10000 (73.72%) | 7372/9771 (75.45%) |
 | FOCUS/vocal | 1 | 28 / 140 | 7.44071 | 9997/10000 (99.97%) | 3 | 3633/10000 (36.33%) | 3633/9997 (36.34%) |
 
-[Số đếm ghép theo nguồn và CI95 cho hai fidelity](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Luật G1 trước outcome](../v33/G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)
+[Số đếm ghép theo nguồn và CI95 cho hai fidelity](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Cận số lượt E3 vượt cả blend và DFT0 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)
 
 ### Power E0 của điểm vận hành trước DEV_GATE
 

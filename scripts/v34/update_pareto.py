@@ -936,7 +936,7 @@ def matched_blend_success(path):
                      f"| {float(r['target_pq']):.5f} | {matched}/{total} ({matched / total:.2%}) "
                      f"| {total - matched} | {wins}/{total} ({wins / total:.2%}) | {conditional} |")
     lines.extend(("", f"[Số đếm ghép theo nguồn và CI95 cho hai fidelity]({report_link(path)}) "
-                  "· [Luật G1 trước outcome](../v33/G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)"))
+                  "· [Cận số lượt E3 vượt cả blend và DFT0 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)"))
     return lines
 
 

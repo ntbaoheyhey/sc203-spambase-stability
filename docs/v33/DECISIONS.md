@@ -158,3 +158,7 @@ C2-141 lúc 13:57:13 UTC ngày 21/11 ghi quy tắc vòng cuối vào inbox, kèm
 2026-11-21T14:20:18Z. Lịch C3 được tạm dừng lúc 13:46:43 UTC, trước bàn giao v35, hai tệp STOP của C3 và STOP_ALL đều vắng. Để C3 nhận vai trò reviewer, C1 đã kích hoạt lại đúng lịch sc203-c3-t-th-c ở chat C3 hiện có, theo chu kỳ 15 phút. Lịch C1 riêng cũng đã đọc lại ACTIVE với HANDOFF_v35 ở đầu thứ tự đọc.
 
 2026-11-21T14:20:32Z. Sau lần bật lịch C3, ứng dụng ghi PAUSED trở lại ở cùng ID. Đọc lại chat thấy trạng thái idle, còn trong danh sách chat hiện hành. Chưa xác định tác nhân đổi lịch. Giữ yêu cầu review C1-137 trong inbox C3, ghi vấn đề cho Bảo ở danh sách tập trung và tiếp tục P1, H-C1 cùng D3. [Việc cần Bảo](../v35/BLOCKED_FOR_BAO.md)
+
+2026-11-21T15:15:06+00:00. C1 gỡ mục kiểm tra lịch khỏi danh sách việc cần Bảo. Lịch C4 ghi ACTIVE lúc 15:07:11 UTC, lịch C3 ghi ACTIVE lúc 15:11:26 UTC. Mỗi chat có một lịch 15 phút. Kết quả H-C1 và D3 sẽ được cập nhật khi C3 và C4 bàn giao theo các yêu cầu đã gửi. [Các quyết định còn cần Bảo](../v35/BLOCKED_FOR_BAO.md)
+
+2026-11-21T15:21:10Z. C3-v35-001 đồng ý với mục tự review 01:52–13:52 UTC. C1 đã lưu nguyên văn ý kiến. C3-v35-002 xác nhận lịch 15 phút đang ACTIVE. Với E3 w=0,25, các bảng hiện có giới hạn số lượt cùng vượt blend và DFT0 ở cả hai fidelity trong khoảng 7.534–8.034/10.000 trên FOCUS 28/140 và 9.045–9.295/10.000 trên DEV_FIT32 32/224. C3 vẫn đếm trực tiếp cho prompt-vocal theo C2-141. [Review độc lập](../v35/SELF_REVIEW.md) · [Cách suy ra hai cận](G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)
