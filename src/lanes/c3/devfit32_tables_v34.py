@@ -44,6 +44,8 @@ def main(spec, out):
     assert len(sources) == 32
     assert all(k in members for k, _ in scores)
     arms = list(dict.fromkeys(spec['expected'] + sorted({a for k, a in scores})))
+    if 'DFT0_SONIC' in arms and 'DFT0_SONIC' not in base:
+        base = [*base, 'DFT0_SONIC']
     extra = sorted({m for v in scores.values() for m in v if m.startswith('attr.')})
     metrics = list(spec['metrics'])
     types = sorted({v for r in members.values() for v in r['types']})

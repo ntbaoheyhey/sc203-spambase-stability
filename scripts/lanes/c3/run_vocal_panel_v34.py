@@ -12,17 +12,30 @@ if __name__=='__main__':
     p.add_argument('--request',type=Path,action='append',default=[])
     p.add_argument('--resume',action='append',default=[]);p.add_argument('--seconds',type=int,default=2100)
     p.add_argument('--paired-controls',action='store_true',help='Collect same-w vocal contrasts for delivered controls')
+    p.add_argument('--arm',action='append',default=[],help='Measure only these delivered arms. C is always the clean anchor.')
+    p.add_argument('--focus-eq-panel',action='store_true',help='Use only the nine vocal variants in the locked DeepAFx panel')
+    p.add_argument('--summary-only',action='store_true',help='Join collected distance checkpoints on Kaggle CPU')
+    p.add_argument('--focus-eq-table',action='store_true',help='Collect vocal contrasts for the DeepAFx panel')
     args=p.parse_args()
     if args.action=='collect':
-        files={'vocal_summary.csv','result.json','distances.jsonl'}
+        files={'vocal_summary.csv','result.json'}
+        if not args.summary_only:files.add('distances.jsonl')
+        if args.focus_eq_table:files.add('vocal_focus_eq.csv')
         if args.paired_controls:files.add('vocal_paired.csv')
-        collect(args.owner,args.name,files,'vocal_panel',OUT/'devfit32_v34'/args.name)
+        collect(args.owner,args.name,files,'vocal_panel',OUT/'devfit32_v34'/args.name,include_failed=True,
+                optional_on_failure=() if args.summary_only else files-{'distances.jsonl'})
     else:
         lock,membership=cohort()
         pin=json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())
         bundle=json.loads(Path('src/lanes/c3/eval/separator_sources.json').read_text())
         kernels=set(pin['kernel_sources']);datasets=set(pin['dataset_sources'])
         rows={k:dict(row_id=k,source_id=v['source_id'],arms={}) for k,v in membership.items() if v['vocal_label']=='vocal'}
+        assert len(rows)==119 and len({r['source_id'] for r in rows.values()})==17
+        eq_keys={k for k in rows if membership[k]['types'] in (['dark'],['xband'])
+                 and not membership[k]['hidden_clipping'][0]}
+        if args.focus_eq_panel:
+            rows={k:r for k,r in rows.items() if k in eq_keys}
+        selected=set(args.arm)
         for sn in ['latent-fit4-r1','latent-fit-p001-r2']:
             folder=OUT/'jobs'/('c3-v33-'+sn)
             kernels.add(json.loads((folder/'manifest.json').read_text())['kernel_ref'])
@@ -47,26 +60,56 @@ if __name__=='__main__':
                 k=item['row_id']
                 if k not in rows:continue
                 for a in request['candidate_arms']:
+                    if selected and a not in selected:continue
                     add_pin(rows[k]['arms'],a,item['arms'][a])
                     if a in item.get('paired_correct_x',{}):
                         add_pin(rows[k]['arms'],correct['per_strength'][a],item['paired_correct_x'][a])
-        resume_rows = []
+        if selected:
+            for r in rows.values():
+                r['arms']={a:pin for a,pin in r['arms'].items() if a=='C' or a in selected}
+            rows={k:r for k,r in rows.items() if len(r['arms'])>1}
+            if selected - {a for r in rows.values() for a in r['arms']}:
+                raise ValueError('Missing one or more selected vocal arms')
+        eq_present={k for k,r in rows.items() if 'DEEPAFX_ST_EQ' in r['arms']}
+        if eq_present and eq_present != eq_keys:
+            raise ValueError('The delivered DeepAFx vocal rows differ from the locked subset')
+        rows=dict(sorted(rows.items(),key=lambda kv:(kv[0] not in eq_present,kv[1]['source_id'],kv[0])))
+        resume_rows, resume_refs = [], []
         for ref in args.resume:
             owner,slug=ref.split('/')
             guard(owner,ref)
             assert slug.startswith('sc203-c3-v34-vocal')
             previous = OUT/'devfit32_v34'/ref.split('/')[1]
-            body = json.loads((previous/'result.json').read_text())
-            assert body['status'] in ('PARTIAL', 'COMPLETE')
-            saved = [json.loads(line) for line in (previous/'distances.jsonl').read_text().splitlines()]
-            assert len(saved) == body['complete']
-            resume_rows.extend(saved)
+            checkpoint=previous/'distances.jsonl'
+            # A terminated worker may have flushed more measurements than its last progress record.
+            with checkpoint.open() as stream:
+                saved=[json.loads(line) for line in stream]
+            manifest=previous/'result.json'
+            if manifest.is_file():
+                body=json.loads(manifest.read_text())
+                assert body['status'] in ('PARTIAL','COMPLETE')
+                if body['status']=='COMPLETE':
+                    assert body['complete']==len(saved)
+                else:
+                    assert body['complete']<=len(saved)
+            if owner==args.owner:
+                resume_refs.append(dict(ref=ref,complete=len(saved)))
+                kernels.add(ref)
+            else:
+                resume_rows.extend(r for r in saved if r['row_id'] in rows and r['arm'] in rows[r['row_id']]['arms'])
         cal=json.loads(Path('outputs/v29/provenance/train_selection_residual_v29b.json').read_text())['calibration']
         sources=['src/lanes/c3/eval/extractors.py','src/lanes/c3/eval/c1_runtime.py']
         files={f:Path(f).read_text() for f in sources}
         files['localisation_metric_helpers.py']=Path('scripts/v29/localisation_metric_helpers.py').read_text()
         recipe=hashlib.sha256(json.dumps([pin,bundle['payload_sha256'],cal,files],sort_keys=True).encode()).hexdigest()
         spec=dict(pin=pin,bundle=bundle,files=files,calibration=cal,recipe=recipe,
-                  rows=list(rows.values()),resume_rows=resume_rows,worker_seconds=args.seconds-min(360,max(60,args.seconds//8)))
+                  rows=list(rows.values()),resume_rows=resume_rows,resume_refs=resume_refs,
+                  worker_seconds=args.seconds-min(360,max(60,args.seconds//8)))
+        if args.summary_only:
+            if not args.resume:
+                p.error('--summary-only requires collected distance checkpoints in --resume')
+            spec.update(summary_only=True,resume_refs=resume_refs,files={},bundle={},calibration={})
+            kernels={r['ref'] for r in resume_refs}
+            datasets=set()
         submit(args.owner,args.name,program(Path('src/lanes/c3/vocal_panel_v34.py'),spec,'vocal_panel'),
-               sorted(kernels),sorted(datasets),gpu=True,timeout=args.seconds)
+               sorted(kernels),sorted(datasets),gpu=not args.summary_only,timeout=args.seconds)

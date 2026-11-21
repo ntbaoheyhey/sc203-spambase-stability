@@ -7,28 +7,45 @@ import time
 from pathlib import Path
 
 
-def summarize(records,models,out,reference='S'):
+def summarize(records,models,out,panel,reference='S'):
     import numpy as np
     from collections import defaultdict
     grouped=defaultdict(dict)
     for r in records:
         grouped[r['model'],r['arm'],r['source_id']][r['row_id']]=r
+    targets=defaultdict(lambda: defaultdict(set))
+    for item in panel:
+        for arm in item['arms']:
+            if arm!='C':
+                targets[arm][item['source_id']].add(item['row_id'])
     summary=[]
-    for model,arm in sorted({(m,a) for m,a,s in grouped}):
+    for model,arm in sorted((m,a) for m in models for a in targets):
         if reference == 'C_ORACLE_ROUNDTRIP' and not arm.startswith('IAD_ORACLE'):
             continue
-        source_values=[]
-        for m,a,sid in sorted(grouped):
-            if (m,a)!=(model,arm):continue
-            rows=grouped[m,a,sid]; base=grouped.get((m,reference,sid),{})
-            if len(rows)!=7 or rows.keys()!=base.keys():continue
-            raw=[[base[k]['distance'], rows[k]['distance'],rows[k]['floor']] for k in sorted(rows)]
+        source_values, absolute = [], []
+        pair_count = absolute_count = 0
+        for sid,keys in sorted(targets[arm].items()):
+            rows=grouped.get((model,arm,sid),{}); base=grouped.get((model,reference,sid),{})
+            if any(rows.get(k,{}).get('distance') is None for k in keys):continue
+            absolute.append(np.mean([rows[k]['distance'] for k in sorted(keys)]))
+            absolute_count += len(keys)
+            if not keys.issubset(base):continue
+            raw=[[base[k]['distance'], rows[k]['distance'],rows[k]['floor']] for k in sorted(keys)]
             if any(v is None for row in raw for v in row):continue
             source_values.append(np.mean(raw,axis=0))
+            pair_count += len(keys)
         n=len(source_values)
-        line=dict(model=model,arm=arm,reference_arm=reference,n_sources=n,n_target=17,mean_d_reference=None,mean_d_arm=None,
+        line=dict(model=model,arm=arm,reference_arm=reference,n_sources=n,n_pairs=pair_count,
+                  n_target=len(targets[arm]),pairs_target=sum(map(len,targets[arm].values())),
+                  n_arm_sources=len(absolute),n_arm_pairs=absolute_count,arm_distance=None,arm_lo=None,arm_hi=None,
+                  mean_d_reference=None,mean_d_arm=None,
                   mean_floor=None,numerator=None,denominator=None,recovery=None,
                   recovery_lo=None,recovery_hi=None,absolute_lo=None,absolute_hi=None,undefined_draws=None)
+        if absolute:
+            line['arm_distance'] = np.mean(absolute)
+        if len(absolute)>=2:
+            ids=np.random.default_rng(20261120).integers(len(absolute),size=(10000,len(absolute)))
+            line['arm_lo'],line['arm_hi']=np.quantile(np.asarray(absolute)[ids].mean(axis=1),[.025,.975])
         if n:
             values=np.array(source_values);s,a,f=values.mean(axis=0)
             line.update(mean_d_reference=s,mean_d_arm=a,mean_floor=f,numerator=s-a,denominator=s-f,
@@ -62,21 +79,23 @@ def summarize_controls(records,models,rows,out):
         for control in controls:
             target='IAD_SONIC_w'+control.rsplit('_w',1)[1]
             delta, ratio_inputs = [], []
+            distance_pairs, recovery_pairs = 0, 0
             for sid,keys in sorted(by_source.items()):
-                assert len(keys)==7
                 pairs=[(measured.get((k,target,model),{}),measured.get((k,control,model),{})) for k in keys]
                 if any(a.get('distance') is None or b.get('distance') is None for a,b in pairs):
                     continue
                 change=float(np.mean([a['distance']-b['distance'] for a,b in pairs]))
                 delta.append(change)
+                distance_pairs+=len(keys)
                 base=[measured.get((k,'S',model),{}) for k in keys]
                 if all(r.get('floor') is not None and r.get('distance') is not None for r in base):
                     denom=float(np.mean([r['distance']-r['floor'] for r in base]))
                     ratio_inputs.append([-change,denom])
+                    recovery_pairs+=len(keys)
             prefix=dict(model=model,arm=target,reference_arm=control,target_sources=len(by_source),seed=20261120)
-            for metric,values in [('distance_delta',delta),('recovery_delta',ratio_inputs)]:
+            for metric,values,count in [('distance_delta',delta,distance_pairs),('recovery_delta',ratio_inputs,recovery_pairs)]:
                 n=len(values)
-                row=dict(prefix,metric=metric,n_sources=n,n_pairs=7*n,mean=None,lo=None,hi=None,
+                row=dict(prefix,metric=metric,n_sources=n,n_pairs=count,mean=None,lo=None,hi=None,
                          numerator=None,denominator=None,draws=0,undefined_draws=None)
                 if n:
                     array=np.asarray(values)
@@ -107,8 +126,97 @@ def waveform_key(pin):
     return 'file:'+pin['sha256']
 
 
+def summarize_focus_eq(records,models,rows,out):
+    import numpy as np
+    from collections import defaultdict
+    candidate='DEEPAFX_ST_EQ'
+    panel=defaultdict(list)
+    for r in rows:
+        if candidate in r['arms']:
+            panel[r['source_id']].append(r['row_id'])
+    if not panel:
+        return
+    assert len(panel)==9 and sum(map(len,panel.values()))==9
+    measured={(r['row_id'],r['arm'],r['model']):r['distance'] for r in records}
+    refs=['S','X','M1']+sorted({arm for r in rows for arm in r['arms'] if arm.startswith('BLEND_')})
+    table=[]
+    for model in models:
+        for ref in refs:
+            deltas, count = [], 0
+            for _,keys in sorted(panel.items()):
+                common=[(measured.get((k,candidate,model)),measured.get((k,ref,model))) for k in keys]
+                if any(x is None or y is None for x,y in common):continue
+                deltas.append(np.mean([x-y for x,y in common]))
+                count+=len(keys)
+            n=len(deltas)
+            row=dict(model=model,arm=candidate,reference=ref,metric='distance_delta',n_sources=n,n_pairs=count,
+                     target_sources=len(panel),target_pairs=9,mean=np.mean(deltas) if n else None,
+                     lo=None,hi=None,draws=0,seed=20261120)
+            if n>=2:
+                plan=np.random.default_rng(20261120).integers(n,size=(10000,n))
+                row['lo'],row['hi']=np.quantile(np.asarray(deltas)[plan].mean(axis=1),[.025,.975])
+                row['draws']=len(plan)
+            table.append(row)
+    with (out/'vocal_focus_eq.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=table[0])
+        writer.writeheader()
+        writer.writerows(table)
+
+
 def main(spec,out):
     started=time.monotonic();out.mkdir(exist_ok=True)
+    rows=spec['rows']
+    models=spec['pin']['models']
+    lookup={r['row_id']:r for r in rows}
+    assert len(lookup)==len(rows) and 0 < len(rows) <= 119
+    nsources=len({r['source_id'] for r in rows})
+    assert nsources <= 17
+    records=[];seen=set();failures=[]
+    known_distances = {}
+    def previous_records():
+        yield from spec.get('resume_rows', [])
+        root=Path.cwd().parent/'input'
+        for batch in spec.get('resume_refs', []):
+            slug=batch['ref'].split('/')[1]
+            path,=(p for p in root.rglob('vocal_panel/distances.jsonl') if slug in p.parts)
+            with path.open() as f:
+                count=0
+                for line in f:
+                    count+=1
+                    yield json.loads(line)
+            assert count==batch['complete']
+    for rec in previous_records():
+        k, a, m = rec['row_id'], rec['arm'], rec['model']
+        if k not in lookup or a not in lookup[k]['arms']:
+            continue
+        if (m not in models or rec['source_id'] != lookup[k]['source_id'] or rec['recipe'] != spec['recipe']
+                or rec['clean_sha'] != lookup[k]['arms']['C']['sha256'] or rec['arm_sha'] != lookup[k]['arms'][a]['sha256']):
+            raise ValueError('Vocal checkpoint does not match the row, waveform or recipe')
+        identity = rec['clean_sha'],m,waveform_key(lookup[k]['arms'][a])
+        known_distances.setdefault(identity,rec['distance'])
+        if (k,a,m) not in seen:
+            records.append(rec)
+            seen.add((k,a,m))
+    expected={(r['row_id'],a,m) for r in rows for a in r['arms'] if a!='C' for m in models}
+    def checkpoint(ngpu):
+        result=dict(status='COMPLETE' if seen==expected else 'PARTIAL',expected=len(expected),complete=len(seen),
+                    source_count=nsources,models=models,failures=failures,gpus=ngpu,wall_s=time.monotonic()-started)
+        temporary=out/'result.tmp'
+        temporary.write_text(json.dumps(result,allow_nan=False))
+        temporary.replace(out/'result.json')
+    def report(ngpu):
+        summarize(records,models,out,rows)
+        summarize(records,models,out,rows,reference='C_ORACLE_ROUNDTRIP')
+        summarize_controls(records,models,rows,out)
+        summarize_focus_eq(records,models,rows,out)
+        checkpoint(ngpu)
+    if spec.get('summary_only'):
+        report(0)
+        return
+    with (out/'distances.jsonl').open('w') as fp:
+        for r in records:
+            fp.write(json.dumps(r,allow_nan=False)+'\n')
+    checkpoint(None)
     for name,body in spec['files'].items():
         dest=Path(name);assert not dest.is_absolute() and '..' not in dest.parts
         dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(body)
@@ -121,6 +229,7 @@ def main(spec,out):
     import soundfile as sf
     import torch
     ngpu=torch.cuda.device_count();assert ngpu>=1
+    checkpoint(ngpu)
     from concurrent.futures import ThreadPoolExecutor
     devices = {m: i%ngpu for i,m in enumerate(models)}
     nets={m:ResidualExtractor(m,assets,Path.cwd(),device='cuda:'+str(i%ngpu)) for i,m in enumerate(models)}
@@ -132,8 +241,6 @@ def main(spec,out):
         groups = {d:[m for m in needed if devices[m]==d] for d in set(devices.values())}
         futures = [pool.submit(on_device,d,names) for d,names in groups.items() if names]
         return {m:stem for future in futures for m,stem in future.result().items()}
-    rows=spec['rows']; assert len(rows)==119 and len({r['source_id'] for r in rows})==17
-    lookup={r['row_id']:r for r in rows}
     input_root=Path.cwd().parent/'input'
     cache={}
     def wave(pin):
@@ -146,23 +253,8 @@ def main(spec,out):
         y,sr=sf.read(cache[key],always_2d=True,dtype='float32')
         assert sr==44100 and y.shape in ((1320960,2),(1323000,2)) and np.isfinite(y).all()
         return np.ascontiguousarray(y[:1320960].T)
-    records=[];seen=set();failures=[]
-    known_distances = {}
-    for rec in spec.get('resume_rows', []):
-        k, a, m = rec['row_id'], rec['arm'], rec['model']
-        if k not in lookup or a not in lookup[k]['arms']:
-            continue
-        if rec['recipe'] != spec['recipe'] or rec['clean_sha'] != lookup[k]['arms']['C']['sha256'] or rec['arm_sha'] != lookup[k]['arms'][a]['sha256']:
-            raise ValueError('Vocal checkpoint does not match the waveform or separation recipe')
-        if (k,a,m) not in seen:
-            records.append(rec)
-            seen.add((k,a,m))
-        assert m in models
-        known_distances[rec['clean_sha'],m,waveform_key(lookup[k]['arms'][a])] = rec['distance']
-    expected={(r['row_id'],a,m) for r in rows for a in r['arms'] if a!='C' for m in models}
     last_clean=None
-    with (out/'distances.jsonl').open('w',buffering=1) as fp:
-        for r in records:fp.write(json.dumps(r,allow_nan=False)+'\n')
+    with (out/'distances.jsonl').open('a',buffering=1) as fp:
         for row in rows:
             k=row['row_id'];sid=row['source_id'];clean=row['arms']['C']
             if time.monotonic()-started>spec['worker_seconds']:break
@@ -194,11 +286,7 @@ def main(spec,out):
                         fp.write(json.dumps(rec,allow_nan=False)+'\n');records.append(rec);seen.add((k,a,m))
                 except (ValueError,FileNotFoundError,RuntimeError) as exc:
                     failures.append(dict(row_id=k,arm=a,error=type(exc).__name__,detail=str(exc)[:160]))
+            checkpoint(ngpu)
             print('Vocal',k,len(seen),'of',len(expected),flush=True)
     pool.shutdown()
-    summarize(records,models,out)
-    summarize(records,models,out,reference='C_ORACLE_ROUNDTRIP')
-    summarize_controls(records,models,rows,out)
-    result=dict(status='COMPLETE' if seen==expected else 'PARTIAL',expected=len(expected),complete=len(seen),
-                source_count=17,models=models,failures=failures,gpus=ngpu,wall_s=time.monotonic()-started)
-    (out/'result.json').write_text(json.dumps(result))
+    report(ngpu)

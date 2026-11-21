@@ -15,14 +15,28 @@ if __name__=='__main__':
     p.add_argument('--pq-support-only',action='store_true',help='Produce only E0 PQ support and available practical FOCUS covariance')
     p.add_argument('--tables-only', action='store_true', help='Refresh the four core scalar tables after component collection')
     p.add_argument('--blend-k4', action='store_true', help='Also check the full matched blend from original variant records for the paper')
+    p.add_argument('--grid-points', choices=(11,16), type=int, help='Use the original 11 knots or the frozen 16 knots')
+    p.add_argument('--blend-crossings', action='store_true', help='Export every mean-curve alpha solution and retain every draw on Kaggle')
+    p.add_argument('--dft0-covariance', action='store_true', help='Report both PQ variances, their covariance and the paired E3-DFT0 SD')
+    p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     args=p.parse_args()
+    if args.joint_power and args.grid_points == 11:
+        p.error('C1-113 requires the frozen 16-point grid for full-rule power')
+    if args.grid_points is None:
+        args.grid_points = 16 if args.joint_power else 11
     e3_original = 'vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
     if args.blend_k4:
         args.e3 = args.pq_support = True
         if args.action == 'submit' and e3_original not in args.batch:
             args.batch.append(e3_original)
+    if args.blend_crossings:
+        args.e3 = args.pq_support = True
+    if args.dft0_covariance:
+        args.e3 = True
     if args.tables_only and any((args.fad,args.fad_only,args.joint_power,args.noise_controls,args.pq_support,args.pq_support_only,args.e3)):
         p.error('--tables-only produces the source, arm, baseline-type and baseline-spread tables')
+    if args.focus_eq_only and any((args.fad,args.fad_only,args.joint_power,args.noise_controls,args.pq_support,args.pq_support_only,args.e3,args.tables_only)):
+        p.error('--focus-eq-only produces the three DeepAFx panel tables')
     if args.pq_support_only:
         if args.fad or args.fad_only or args.joint_power or args.noise_controls or args.e3:
             p.error('--pq-support-only emits the two E0 tables')
@@ -43,9 +57,15 @@ if __name__=='__main__':
         if args.noise_controls:outputs.add('repeat_noise_32.csv')
         if args.pq_support:outputs.add('e3_pq_support.csv')
         if args.blend_k4:outputs.add('e3_blend_k4.csv')
+        if args.blend_crossings:
+            outputs.update(('e3_blend_crossings.csv','focus_source_arm_metric.csv',
+                            'e3_joint_controls.csv','e3_joint_control_crossings.csv'))
+        if args.dft0_covariance:outputs.add('e3_dft0_pq_covariance.csv')
         if args.pq_support_only:outputs={'e3_pq_support.csv','e3_focus_covariance.csv'}
         if args.tables_only:
             outputs = TABLES
+        if args.focus_eq_only:
+            outputs = {'focus_eq_summary.csv','focus_eq_sources.csv','focus_eq_fad.csv'}
         collect(args.owner,args.name,{'fad32.csv'} if args.fad_only else outputs,'devfit32',OUT/'devfit32_v34'/args.name)
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
@@ -58,14 +78,20 @@ if __name__=='__main__':
         spec.update(batches=args.batch,run_fad=args.fad,only_fad=args.fad_only,prior_fad=args.prior_fad,
                     run_joint_power=args.joint_power,run_e3=args.e3,
                     run_pq_support=args.pq_support,only_pq_support=args.pq_support_only,only_tables=args.tables_only)
+        spec['focus_eq_only'] = args.focus_eq_only
+        spec['grid_points'] = args.grid_points
+        spec['export_blend_crossings'] = args.blend_crossings
+        spec['dft0_covariance'] = args.dft0_covariance
         kernels = list(dict.fromkeys([*args.batch,*args.prior_fad]))
         if args.prior_reference_clap:
-            if not (args.fad or args.joint_power):
+            if not (args.fad or args.joint_power or args.focus_eq_only):
                 p.error('--prior-reference-clap is used with --fad or --joint-power')
             spec['prior_clap'] = prior_reference_clap()
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
         if args.pq_support:names+=('pq_support_v34',)
+        if args.focus_eq_only:names+=('focus_eq_v34',)
+        if args.blend_crossings:names+=('joint_controls_v34',)
         if args.blend_k4:
             from run_scalar_k4_v34 import original_blend_grid
             spec['blend_k4'] = dict(e3=e3_original, grid=original_blend_grid(spec['rows'],spec['lock']),

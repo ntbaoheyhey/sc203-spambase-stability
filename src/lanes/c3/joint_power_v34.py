@@ -4,7 +4,8 @@ import csv
 import numpy as np
 
 from devfit32_fad_v34 import PairedFAD
-from matched_power_v34 import GRID, METRICS, endpoints
+from e0_focus_v34 import FROZEN_BLENDS
+from matched_power_v34 import METRICS, endpoints
 
 TYPE_ENDPOINTS = {
     'dark': 'attr.dark.abs_error_after',
@@ -29,7 +30,7 @@ def joint_inputs(members, values, vectors, arm, control):
     sources = sorted({members[k]['source_id'] for k in focus})
     assert len(sources) == 28
     groups = [[k for k in sorted(focus) if members[k]['source_id']==s] for s in sources]
-    operating_arms = [arm, control] + GRID
+    operating_arms = [arm, control] + FROZEN_BLENDS
     required = []
     for k in sorted(focus):
         required.extend((k, a, m) for a in operating_arms for m in METRICS)
@@ -78,12 +79,35 @@ def p_values(null_dev, simulated_dev, true_distance):
     return p
 
 
+def planning_effects(location, true_pq, observed_guards, margins, *, plugin):
+    """Distances from the one-sided nulls. Positive means favorable for every test."""
+    neutral = np.zeros_like(observed_guards)
+    kl_only = neutral.copy()
+    kl_only[1] = observed_guards[1]
+    if plugin:
+        conditions = [('FIT_PLUGIN','FIT_ALL',location[:4],observed_guards)]
+    else:
+        conditions = [(label,guard_label,[mel,snr,mel,snr],effects)
+                      for label,mel,snr in [('ASSUMED_LARGE',.03,.5),('ASSUMED_SMALL',.015,.25)]
+                      for guard_label,effects in [('ZERO',neutral),('FIT_KL',kl_only),('FIT_ALL',observed_guards)]]
+    for label,guard_label,fidelity,effects in conditions:
+        params=dict(fidelity_scenario=label,guard_scenario=guard_label,assumed_mel=fidelity[0],
+                    assumed_mmsnr=fidelity[1],assumed_other_guard_deltas=0 if guard_label=='ZERO' else None,
+                    assumed_matched_mel=fidelity[0],assumed_matched_mmsnr=fidelity[1],
+                    assumed_dft_mel=fidelity[2],assumed_dft_mmsnr=fidelity[3],
+                    assumed_visqol_minus_s=effects[0],assumed_raw_kl_minus_s=-effects[1],
+                    assumed_fad_minus_s=-effects[-1])
+        params.update({f'assumed_{kind}_error_minus_s':-effect for kind,effect in zip(TYPE_ENDPOINTS,effects[2:-1])})
+        yield params,np.r_[fidelity,.05+true_pq,margins+effects]
+
+
 def summarize(spec, vectors, out):
     from threadpoolctl import threadpool_limits
     members=spec['rows']; values={(k,a):v for k,a,v in spec['data']}
     with (out/'focus_type_margins.csv').open() as stream:
         margin={r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
     assert set(margin)==set(TYPE_ENDPOINTS)
+    guard_margins=np.array([.02,.0002743315,*[margin[k] for k in TYPE_ENDPOINTS],.02])
     practical=sorted({a for _,a in values if a.startswith('IAD_SONIC_w')})
     results=[]
     baseline_fad = {}
@@ -99,6 +123,7 @@ def summarize(spec, vectors, out):
             at_base=np.ones((1,n),dtype=int)
             base_guards=guards(at_base,quality,type_diff)[0]
             base_fad=fad['S'].point(at_base[0])-fad[arm].point(at_base[0])
+            observed_guards=np.r_[base_guards,base_fad]
             for total in (64,90,128,192,256):
                 counts=trial_counts(n,total)
                 scalar=[np.einsum('dn,nak->dak',c/total,curve,optimize=True) for c in counts]
@@ -107,7 +132,7 @@ def summarize(spec, vectors, out):
                     baseline_fad[total]=[np.array([fad['S'].point(row) for row in c]) for c in counts]
                 fad_diff=[baseline_fad[total][i]-np.array([fad[arm].point(row) for row in c])-base_fad
                           for i,c in enumerate(counts)]
-                for true_pq in (0.,-.025):
+                for true_pq,plugin in [(0.,False),(-.025,False),(empirical_pq,True)]:
                     # Move the IAD quality coordinate for the assumed IAD-minus-DFT0
                     # difference, then genuinely reconstruct the new PQ crossings.
                     shift=true_pq-empirical_pq
@@ -115,15 +140,14 @@ def summarize(spec, vectors, out):
                     location=endpoints(base[None,:,:])[0]
                     if not np.isfinite(location).all():
                         results.append(dict(arm=arm,total=total,assumed_pq_vs_dft=true_pq,
+                            fidelity_scenario='FIT_PLUGIN' if plugin else 'ASSUMED',
                             status='ASSUMED_PQ_OUTSIDE_FOCUS_BLEND_SUPPORT'));continue
                     deviations=[]
                     for i,means in enumerate(scalar):
                         shifted=means.copy();shifted[:,0,0]+=shift
                         deviations.append(np.column_stack((endpoints(shifted)-location,extra[i],fad_diff[i])))
                     null_dev,test_dev=deviations;valid=np.isfinite(test_dev).all(axis=1)
-                    for mel,snr in ((.03,.5),(.015,.25)):
-                        distance=[mel,snr,mel,snr,.05+true_pq,.02,.0002743315,
-                                  *[margin[label] for label in TYPE_ENDPOINTS],.02]
+                    for params,distance in planning_effects(location,true_pq,observed_guards,guard_margins,plugin=plugin):
                         p=p_values(null_dev,test_dev,distance)
                         order=np.sort(p[:,:4],axis=1)
                         sup=(order<=ALPHA/np.arange(4,0,-1)).all(axis=1)
@@ -134,12 +158,14 @@ def summarize(spec, vectors, out):
                         rad=z*np.sqrt(rate*(1-rate)/DRAWS+z*z/(4*DRAWS**2))/den
                         center=(rate+z*z/(2*DRAWS))/den
                         results.append(dict(arm=arm,status='EMPIRICAL_FULL_RULE_SCENARIO',
-                            n_fit=n,total=total,assumed_mel=mel,assumed_mmsnr=snr,
-                            assumed_pq_vs_dft=true_pq,assumed_other_guard_deltas=0,draws=DRAWS,seed=SEED,
+                            n_fit=n,total=total,**params,assumed_pq_vs_dft=true_pq,draws=DRAWS,seed=SEED,
                             undefined_draws=int((~valid).sum()),joint_power=rate,mcse=mc,
                             mc_lo=max(0.,center-rad),mc_hi=min(1.,center+rad)))
                 print('G1 joint power',arm,total,flush=True)
     for row in results:
+        row['grid_points'] = len(FROZEN_BLENDS)
+        row['dft0_arm'] = 'DFT0_SONIC'
+        row['dft0_w'] = 1
         row['resampling_population'] = 'DEV_FIT_FOCUS_union'
         row['source_weights'] = 'uniform'
         row['full_gate_power_status'] = 'NOT_IDENTIFIED_FROM_EMPIRICAL_FIT'

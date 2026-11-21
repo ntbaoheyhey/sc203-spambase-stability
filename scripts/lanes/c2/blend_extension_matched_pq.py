@@ -22,14 +22,23 @@ def completed_sources(table, arms, metrics, *, include_pilot=False, scope='DEV_F
     if request['split'] != 'DEV_FIT' or request['gate_eligible']:
         raise ValueError('Expected the exploratory E3 DEV_FIT request')
     members = {r['row_id']: r for r in request['items']}
-    if scope == 'FOCUS_union':
+    if scope in ('FOCUS_union', 'vocal_panel'):
         from e0_focus_v34 import population
-        _, _, eligible = population(members)
+        _, vocal, focus = population(members)
+        eligible = vocal if scope == 'vocal_panel' else focus
     elif scope == 'DEV_FIT32':
         eligible = members.keys()
     else:
         raise ValueError(f'Unknown DEV_FIT population {scope}')
     counts = Counter(members[key]['source_id'] for key in eligible)
+    input_scope = scope
+    if scope == 'vocal_panel':
+        # C3's ordinary source table averages all variants. The locked upstream
+        # vocal label covers the entire source, so these are the vocal-panel means.
+        whole = Counter(r['source_id'] for r in members.values())
+        if any(n != whole[sid] for sid, n in counts.items()):
+            raise ValueError('Partial-source vocal labels require variant-level scores')
+        input_scope = 'DEV_FIT32'
     if not include_pilot:
         pilot = json.loads((C2_OUTPUT / 'devfit4_coverage_v33.json').read_text())
         for sid in {members[key]['source_id'] for key in pilot['canonical_row_ids']}:
@@ -38,7 +47,7 @@ def completed_sources(table, arms, metrics, *, include_pilot=False, scope='DEV_F
     for row in score_rows(table, arms, require_all_blend_arms=require_all_blend_arms):
         if scope == 'FOCUS_union' and 'scope' not in row:
             raise ValueError('FOCUS requires source means explicitly marked scope=FOCUS_union')
-        if (row.get('scope') or 'DEV_FIT32') != scope:
+        if (row.get('scope') or 'DEV_FIT32') != input_scope:
             continue
         sid, arm, metric = row['source_id'], row['arm'], row['metric']
         if sid not in counts or metric not in metrics:
@@ -65,9 +74,22 @@ def resampled_means(source, draws):
     return np.concatenate((point, source[draws(len(source))].mean(axis=1)))
 
 
-def mean_crossings(alpha, curve_pq, target):
+def mean_crossings(alpha, curve_pq, target, *, crossing_fractions=None):
     """Each [start, end] is a matching point or a complete flat segment on the mean curve."""
     intervals = []
+    if crossing_fractions is not None:
+        curve = np.asarray(curve_pq, dtype=float)[None, :, None]
+        for j, lower, upper in crossing_fractions(np.array([[target]]), curve):
+            if not np.isfinite(lower[0]):
+                continue
+            start, end = [(1 - f) * alpha[j] + f * alpha[j + 1] for f in (lower[0], upper[0])]
+            if intervals and intervals[-1][1] == start:
+                intervals[-1][1] = end
+            else:
+                intervals.append([start, end])
+        return intervals
+
+    # Earlier C3 pins used a tolerance for a flat segment and did not expose its fractions.
     for j, (left, right) in enumerate(zip(curve_pq, curve_pq[1:])):
         if abs(right - left) < 1e-12:
             if abs(target - left) >= 1e-12:
@@ -92,6 +114,7 @@ def main():
     args = parser.parse_args()
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
+    import matched_power_v34
     from matched_power_v34 import METRICS, matched_fidelity
 
     blend_arms, alpha = blend_grid(args.blend_request)
@@ -107,7 +130,8 @@ def main():
         gaps = matched_fidelity(target, controls)
         point, boot = gaps[0], gaps[1:]
         valid = np.isfinite(boot).all(axis=1)
-        hits = mean_crossings(alpha, controls[0, :, 0], target[0, 0])
+        hits = mean_crossings(alpha, controls[0, :, 0], target[0, 0],
+                              crossing_fractions=getattr(matched_power_v34, 'crossing_fractions', None))
         has_point = bool(np.isfinite(point).all())
         if has_point != bool(hits):
             raise ValueError('Mean crossing and C3 fidelity support disagree')

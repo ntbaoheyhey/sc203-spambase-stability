@@ -25,6 +25,7 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
     kernels = {ASSETS}
     datasets = {WHEELS}
     candidates = {}
+    arm_mounts = {}
     pcm_aliases = {}
     prior_vectors = set()
     if include_reference_clap:
@@ -100,11 +101,15 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
                 for arm in r['candidate_arms']:
                     if selected_arms and arm not in selected_arms:
                         continue
+                    if mode == 'focus-eq' and arm != 'DEEPAFX_ST_EQ':
+                        continue
                     if mode == 'post4' and arm != 'POST':
                         continue
                     if mode == 'blend' and arm in ('S','X'):
                         continue
                     add(key,arm,pins[arm],pins['C'],pins['X'])
+                    if selected_arms:
+                        arm_mounts[key,arm] = [pins[a].get('kernel_ref') for a in (arm,'C','X')]
                     matched = item.get('paired_correct_x', {}).get(arm)
                     candidate_pcm = pins[arm].get('pcm_float32_sha256')
                     if matched and candidate_pcm and candidate_pcm == matched.get('pcm_float32_sha256'):
@@ -117,6 +122,13 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
         pilot = set(post_reference)
         assert len(pilot) == 28 and set(candidates) == pilot
         membership = {key: membership[key] for key in sorted(pilot)}
+    if mode == 'focus-eq':
+        eligible = {k:r for k,r in membership.items()
+                    if r['types'] in (['dark'],['xband']) and not r['hidden_clipping'][0]}
+        assert len(eligible) == 17 and len({r['source_id'] for r in eligible.values()}) == 16
+        if candidates.keys() != eligible.keys():
+            raise ValueError('DeepAFx EQ must cover the exact locked single dark/xband variants')
+        membership = eligible
     if set(candidates) != set(membership):
         raise ValueError('Merged render inputs must cover exactly 32 sources / 224 variants')
     if mode == 'requests':
@@ -161,12 +173,21 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
             pin['components']=[c for c in components if (c=='clap' and (key,arm,pin['sha256']) not in prior_vectors) or
                                (c=='fast' and any(m not in observed for m in FAST)) or
                                (c in ('pq','visqol') and c not in observed)]
+    if selected_arms and not noise_controls and not include_reference_clap:
+        needed = {ref for k,r in candidates.items() for a,pin in r['arms'].items() if pin['components']
+                  for ref in arm_mounts[k,a]}
+        if needed and None not in needed:
+            if not needed.issubset(kernels):
+                raise ValueError('A candidate file refers to a kernel outside its delivered request')
+            kernels = {ASSETS, *needed}
     modules=['scorer_v33.py','manifest_v33.py','c1_runtime.py','c1_sources.json','c1_metric_pins.json',
              'msr.py','lsd.py','sonicmaster_types.py','vendor/msrkit/calculate_metrics.py']
     files=['src/lanes/c3/eval/'+name for name in modules]
     files+=['src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py']
     spec=dict(account=account, split_lock=lock, membership=membership, rows=candidates,
               asset_ref=ASSETS, components=components, repair_refs=sorted(repair_refs), files={p:Path(p).read_text() for p in files})
+    if mode == 'focus-eq':
+        spec['panel'] = 'FOCUS_EQ_DEV_FIT16'
     if mode == 'post4':
         spec['panel'] = 'POST_DEV_FIT_E2_4'
         spec['reference_s'] = {k: {m: have[k,'S'][m] for m in components} for k in membership}
@@ -191,7 +212,7 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('owner')
     parser.add_argument('name')
-    parser.add_argument('mode', choices=('reference','blend','requests','post4'))
+    parser.add_argument('mode', choices=('reference','blend','requests','post4','focus-eq'))
     parser.add_argument('--request',type=Path,action='append',default=[])
     parser.add_argument('--arm',action='append',default=[],help='Score this delivered candidate on every row; repeat for multiple new arms')
     parser.add_argument('--components',nargs='+',choices=('pq','fast','visqol','clap'))

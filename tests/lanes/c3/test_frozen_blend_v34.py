@@ -1,0 +1,97 @@
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
+
+
+class FrozenBlend(unittest.TestCase):
+    def setUp(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            import e3_comparisons_v34 as compare
+        self.compare=compare
+
+    def test_nonuniform_grid_reports_all_roots_and_endpoint_specific_maxima(self):
+        c=self.compare
+        grid=c.blend_grid({'grid_points':16})
+        np.testing.assert_allclose([c.BLEND_ALPHA[a] for a in grid],
+                                   [0,.05,.10,.15,.20,.25,.30,.35,.40,.45,.50,.60,.70,.80,.90,1])
+        np.testing.assert_equal(grid[1:5],['BLEND_A005','BLEND_01','BLEND_A015','BLEND_02'])
+        means=np.zeros((1,17,3))
+        means[0,0]=[1,5,10]
+        means[0,2]=[2,4,2]
+        means[0,3]=[0,0,10]
+        means[0,1]=[0,6,0]
+        means[0,-1]=[.5,7,8]
+        gaps=c.matched_fidelity(means[:,:1,:][:,0],means[:,1:])[0]
+        np.testing.assert_allclose(gaps,[0,4])
+        rows=c.point_crossings({},means,grid,gaps)
+        np.testing.assert_allclose([r['alpha_lo'] for r in rows],[.025,.075])
+        self.assertEqual([r['strongest_mel_ssim'] for r in rows],[True,False])
+        self.assertEqual([r['strongest_mmsnr'] for r in rows],[False,True])
+        # Bounded plateau above 0.5 spans two original tenths and has no duplicate endpoint rows.
+        means[0,1:,0]=0
+        means[0,12:14,0]=1
+        gaps=c.matched_fidelity(means[:,0],means[:,1:])[0]
+        row,=c.point_crossings({},means,grid,gaps)
+        self.assertEqual((row['status'],row['alpha_lo'],row['alpha_hi']),('PLATEAU',.6,.7))
+        means[0,0,0]+=5e-13
+        self.assertTrue(np.isnan(c.matched_fidelity(means[:,0],means[:,1:])).all())
+
+    def test_focus_counts_and_paired_pq_covariance(self):
+        c=self.compare
+        members={'a':{'source_id':'s1'},'b':{'source_id':'s1'},'c':{'source_id':'s2'}}
+        scores={}
+        for i,key in enumerate(members):
+            scores[key,'IAD_SONIC_w0000']={'pq':float(i+1)}
+            scores[key,'DFT0_SONIC']={'pq':float(i)}
+        focus={'a','c'}
+        row=next(r for r in c.focus_source_rows(members,scores,focus,['S','X'])
+                 if (r['source_id'],r['arm'],r['metric'])==('s1','IAD_SONIC_w0000','pq'))
+        self.assertEqual((row['n_variants'],row['n_eligible'],row['value']),(1,1,1.))
+        row=next(r for r in c.dft0_pq_covariances(members,scores,focus) if r['scope']=='FOCUS_union')
+        self.assertEqual((row['n_sources'],row['n_pairs'],row['mean_delta'],row['sd_delta']),(2,2,1.,0.))
+        self.assertEqual(row['covariance_e3_dft0'],2.)
+
+    def test_both_controls_use_the_same_source_draws(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            import joint_controls_v34 as joint
+        grid=self.compare.blend_grid({})
+        iad_s=[f'IAD_S_SONIC_w{w:04}' for w in (0,250,500,750,1000)]
+        data=np.zeros((4,1+len(grid)+len(iad_s),3))
+        for i in range(4):
+            data[i,0]=[1.,6.,9.]
+            data[i,1:1+len(grid),0]=np.linspace(0,2 if i in (0,1) else .5,len(grid))
+            data[i,1:1+len(grid),1]=4.
+            data[i,1+len(grid):,0]=np.linspace(0,2 if i in (0,2) else .5,len(iad_s))
+            data[i,1+len(grid):,2]=8.
+        plan=np.repeat(np.arange(4)[:,None],4,axis=1)
+        with patch.object(joint,'draws',return_value=plan):
+            rows,roots=joint.compare(data,grid,iad_s,{})
+        for row,expected in zip(rows,[2.,1.]):
+            self.assertEqual([row[k] for k in ('both','blend_only','iad_s_only','neither')],[1,1,1,1])
+            self.assertEqual(row['mean_delta'],expected)
+            self.assertEqual(row['conditional_lo'],expected)
+            self.assertIsNone(row['lo'])
+        self.assertEqual({r['parameter'] for r in roots},{'alpha','w'})
+
+    def test_full_rule_keeps_adverse_kl_type_and_fad_signs(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            from joint_power_v34 import planning_effects
+        margins=np.array([.02,.0002743315,.01,.005,.01,.01,.02])
+        # ViSQOL is candidate minus S. KL, four errors and FAD are S minus candidate.
+        observed=np.array([.01,-.00031,0.,-.008,0.,0.,-.04])
+        actual=np.array([.03,.4,.02,.1,-.025])
+        scenarios=list(planning_effects(actual,-.025,observed,margins,plugin=False))
+        self.assertEqual(len(scenarios),6)
+        by_guard={p['guard_scenario']:d for p,d in scenarios if p['fidelity_scenario']=='ASSUMED_LARGE'}
+        np.testing.assert_allclose(by_guard['ZERO'][5:],margins)
+        self.assertAlmostEqual(by_guard['FIT_KL'][6],.0002743315-.00031)
+        self.assertAlmostEqual(by_guard['FIT_KL'][8],.005)
+        self.assertAlmostEqual(by_guard['FIT_ALL'][8],-.003)
+        self.assertAlmostEqual(by_guard['FIT_ALL'][-1],-.02)
+        (params,effects),=planning_effects(actual,-.025,observed,margins,plugin=True)
+        self.assertEqual(params['assumed_raw_kl_minus_s'],.00031)
+        self.assertEqual(params['assumed_xband_error_minus_s'],.008)
+        np.testing.assert_allclose(effects[:5],[.03,.4,.02,.1,.025])

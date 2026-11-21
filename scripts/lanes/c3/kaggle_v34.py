@@ -71,7 +71,8 @@ def submit(owner, name, source, kernels=(), datasets=(), gpu=False, timeout=1800
         print('Submitted', out.ref, 'version', out.version_number, flush=True)
 
 
-def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, include_failed=False):
+def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, include_failed=False,
+            optional_on_failure=()):
     import requests
     ref = owner + '/' + name
     guard(owner, ref)
@@ -103,8 +104,11 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
             fetched.add(dest)
         if fetched == set(files):
             break
-    if fetched != set(files):
-        raise RuntimeError('Missing output tables: ' + str(set(files) - fetched))
+    missing = set(files) - fetched
+    if state != 'COMPLETE':
+        missing -= set(optional_on_failure)
+    if missing:
+        raise RuntimeError('Missing output tables: ' + str(missing))
     print('Collected', sorted(fetched), flush=True)
 
 

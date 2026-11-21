@@ -237,6 +237,35 @@ Nếu PQ đích nằm giữa S và X, đường blend liên tục theo α phải
 
 [Điểm hai đầu, miền PQ IAD-S và căn cứ của từng cận](../../outputs/lanes/c2/v34_joint_pq_support_bounds.csv)
 
+## Fidelity của bản phối trên các nguồn có giọng
+
+Các hiệu dưới đây đo trên cả bản phối của những nguồn mang nhãn có giọng. C3 đo riêng khoảng cách trên stem giọng bằng từng separator. Cột cuối dùng hai đầu S/X và miền IAD-S để giới hạn số lượt có thể khớp cả hai đường.
+
+| w E3 | Nguồn / cặp | PQ E3 | Metric | E3 trừ IAD-S | CI95 | Lượt dùng cho CI95 | Cận khớp cả hai / tổng |
+|---:|---:|---:|---|---:|---|---|---:|
+| 0 | 17 / 119 | 7.25702 | Mel-SSIM | -0.00965 | [-0.01234, +0.00000] | Toàn bộ · 10000 | 9889–10000 / 10000 |
+| 0 | 17 / 119 | 7.25702 | Multi-Mel-SNR (dB) | -0.06589 | [-0.18064, +0.00000] | Toàn bộ · 10000 | 9889–10000 / 10000 |
+| 0.25 | 17 / 119 | 7.23186 | Mel-SSIM | +0.04066 | [+0.03282, +0.04658] | Có điều kiện · 5225/10000 | 4459–5225 / 10000 |
+| 0.25 | 17 / 119 | 7.23186 | Multi-Mel-SNR (dB) | +0.59327 | [+0.42194, +0.74366] | Có điều kiện · 5225/10000 | 4459–5225 / 10000 |
+| 0.5 | 17 / 119 | 7.16271 | Mel-SSIM | — | [+0.07886, +0.10413] | Có điều kiện · 2122/10000 | 1991–2122 / 10000 |
+| 0.5 | 17 / 119 | 7.16271 | Multi-Mel-SNR (dB) | — | [+0.57002, +1.04441] | Có điều kiện · 2122/10000 | 1991–2122 / 10000 |
+| 0.75 | 17 / 119 | 7.09540 | Mel-SSIM | — | [+0.10152, +0.13167] | Có điều kiện · 949/10000 | 908–949 / 10000 |
+| 0.75 | 17 / 119 | 7.09540 | Multi-Mel-SNR (dB) | — | [+0.47295, +1.03904] | Có điều kiện · 949/10000 | 908–949 / 10000 |
+| 1 | 17 / 119 | 7.02039 | Mel-SSIM | — | [+0.10889, +0.13990] | Có điều kiện · 388/10000 | 378–388 / 10000 |
+| 1 | 17 / 119 | 7.02039 | Multi-Mel-SNR (dB) | — | [+0.27915, +0.93032] | Có điều kiện · 388/10000 | 378–388 / 10000 |
+
+Trên các nguồn có đủ điểm nội bộ của blend, C2 đã đếm giao chung trong mẫu bootstrap và duyệt mọi dãy lấy nguồn có thứ tự. Một cách phân bổ số lần xuất hiện của từng nguồn có thể ứng với nhiều dãy. Hai cột cuối có mẫu số riêng.
+
+| w E3 | Mức α | Nguồn / cặp | Khớp cả hai / lượt bootstrap | Dãy có giao / mọi dãy | Cách phân bổ có giao / tổng |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 11 | 6 / 42 | 8832 / 10000 | 41080 / 46656 | 381 / 462 |
+| 0.25 | 11 | 6 / 42 | 4 / 10000 | 13 / 46656 | 3 / 462 |
+| 0.5 | 11 | 6 / 42 | 0 / 10000 | 0 / 46656 | 0 / 462 |
+| 0.75 | 11 | 6 / 42 | 2 / 10000 | 7 / 46656 | 2 / 462 |
+| 1 | 11 | 6 / 42 | 0 / 10000 | 0 / 46656 | 0 / 462 |
+
+[IAD-S trên panel có giọng](../../outputs/lanes/c2/v34_vocal_mix_controls/iads_matched.csv) · [Cận số lượt trên toàn panel](../../outputs/lanes/c2/v34_vocal_mix_controls/support_bounds.csv) · [Hai đối chứng trên các nguồn đủ lưới](../../outputs/lanes/c2/v34_vocal_mix_controls/matched_controls.csv) · [Kết quả duyệt mọi dãy nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/exact_support.csv)
+
 ## Hiệu ghép theo nguồn của E3 dùng đúng X
 
 Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstrap cho blend và IAD-S. S, M1, DFT0 và IAD-S ở w ghi cụ thể được so trực tiếp trên các cặp đã chấm. Độ phủ ghi số nguồn và số cặp có kết quả trên số dự kiến của từng quần thể.
@@ -484,6 +513,47 @@ C2-116 lấy mẫu lại các nguồn, giữ nguyên các cặp của mỗi ngu�
 | 1 | Multi-Mel-SNR (dB) | 8 / 9 | — | [-0.45460, +1.14653] | 3396 / 10000 | 6604 |
 
 [Khoảng và độ phủ khi ghép PQ của C2](../../outputs/lanes/c2/v34_xband_source_sensitivity/matched_pq.csv)
+
+## Đối chứng EQ DeepAFx-ST trên dark và xband đơn lỗi
+
+Mỗi nguồn có trọng số bằng nhau sau khi chọn biến thể đơn lỗi. Bảng ghi số nguồn và số cặp có điểm trên số dự kiến của từng nhóm. Hình vẽ các hiệu trực tiếp khi PQ và cả hai fidelity đều đủ trên toàn panel dark/xband. Các đoạn quanh điểm là CI95 ghép theo nguồn.
+
+| Nhóm | Phép đo | Metric | Nguồn · cặp | Điểm hoặc hiệu | CI95 | Lượt dùng cho CI95 |
+|---|---|---|---:|---:|---|---|
+| dark/xband | Điểm EQ | Mel-SSIM | 16/16 · 17/17 | +0.91355 | [+0.89127, +0.93354] | Toàn bộ · 10000 |
+| dark/xband | Điểm EQ | Multi-Mel-SNR (dB) | 16/16 · 17/17 | +3.92131 | [+1.61626, +6.10633] | Toàn bộ · 10000 |
+| dark/xband | Điểm EQ | LSD | 16/16 · 17/17 | +7.61843 | [+6.57512, +8.72681] | Toàn bộ · 10000 |
+| dark/xband | Điểm EQ | KL thô | 16/16 · 17/17 | +0.00375 | [+0.00226, +0.00530] | Toàn bộ · 10000 |
+| dark/xband | Điểm EQ | Audiobox PQ | 16/16 · 17/17 | +7.72863 | [+7.53421, +7.90319] | Toàn bộ · 10000 |
+| dark/xband | Điểm EQ | ViSQOL | 16/16 · 17/17 | +4.07702 | [+3.93211, +4.21992] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ S | Mel-SSIM | 16/16 · 17/17 | +0.24610 | [+0.19557, +0.29251] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ S | Multi-Mel-SNR (dB) | 16/16 · 17/17 | -4.29898 | [-6.98634, -1.67747] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ S | LSD | 16/16 · 17/17 | -5.49339 | [-7.40335, -3.58732] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ S | KL thô | 16/16 · 17/17 | +0.00306 | [+0.00173, +0.00443] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ S | Audiobox PQ | 16/16 · 17/17 | -0.16949 | [-0.29531, -0.04320] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ S | ViSQOL | 16/16 · 17/17 | +0.07283 | [-0.11593, +0.25642] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ X | Mel-SSIM | 16/16 · 17/17 | -0.01025 | [-0.02130, +0.00109] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ X | Multi-Mel-SNR (dB) | 16/16 · 17/17 | -7.12503 | [-12.38104, -2.45507] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ X | LSD | 16/16 · 17/17 | +0.15784 | [-0.84634, +1.15898] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ X | KL thô | 16/16 · 17/17 | -0.00038 | [-0.00144, +0.00065] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ X | Audiobox PQ | 16/16 · 17/17 | -0.18623 | [-0.25347, -0.12331] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ X | ViSQOL | 16/16 · 17/17 | -0.01860 | [-0.10047, +0.08041] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | Mel-SSIM | 16/16 · 17/17 | -0.03096 | [-0.04153, -0.02109] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | Multi-Mel-SNR (dB) | 16/16 · 17/17 | -9.32657 | [-14.98085, -4.35994] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | LSD | 16/16 · 17/17 | +0.96420 | [-0.25402, +2.16039] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | KL thô | 16/16 · 17/17 | +0.00057 | [-0.00039, +0.00153] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | Audiobox PQ | 7/16 · 8/17 | -0.21596 | [-0.30066, -0.13709] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | ViSQOL | 7/16 · 8/17 | -0.18532 | [-0.26032, -0.11257] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ blend ở PQ khớp (11 mức) | Mel-SSIM | 7/16 · 8/17 | — | [+0.07432, +0.21004] | Có điều kiện · 48/10000 |
+| dark/xband | EQ trừ blend ở PQ khớp (11 mức) | Multi-Mel-SNR (dB) | 7/16 · 8/17 | — | [-8.42309, -3.34111] | Có điều kiện · 48/10000 |
+| dark | EQ trừ S | Sai số dark | 8/8 · 8/8 | +0.00481 | [-0.00220, +0.01170] | Toàn bộ · 10000 |
+| xband | EQ trừ S | Sai số cosin xband | 8/8 · 9/9 | +0.11611 | [+0.05460, +0.17873] | Toàn bộ · 10000 |
+| dark/xband | Điểm EQ | FAD-CLAP | 16/16 · 17/17 | +0.15450 | [+0.11557, +0.21099] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ S | FAD-CLAP | 16/16 · 17/17 | -0.30741 | [-0.39432, -0.22924] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ X | FAD-CLAP | 16/16 · 17/17 | +0.02160 | [-0.00515, +0.05235] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | FAD-CLAP | 7/16 · 8/17 | +0.05377 | [+0.02110, +0.09593] | Toàn bộ · 10000 |
+
+[Điểm, hiệu ghép và miền PQ của EQ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv) · [FAD-CLAP trên đúng nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_fad.csv)
 
 ## FAD-CLAP của E3 trên latent dự đoán
 

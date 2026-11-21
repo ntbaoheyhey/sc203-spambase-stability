@@ -5,7 +5,7 @@ from collections import Counter
 import numpy as np
 
 from devfit32_tables_v34 import draws
-from e0_focus_v34 import BLENDS, paired_matrix, population, practical_covariances, write
+from e0_focus_v34 import BLENDS, blend_grid, paired_matrix, population, practical_covariances, write
 
 
 def bracketed(target, left, right):
@@ -52,8 +52,9 @@ def summarize(spec, out, *, include_covariance=False):
             inside = bracketed(target,left,right)
             lower = int(inside.sum())
             point = endpoints[:,:,0].mean(axis=0)
-            grid, complete = paired_matrix(members,scores,keys,BLENDS,['pq'],return_sources=True)
-            row = dict(scope=scope,arm=arm,n_sources=n,n_pairs=len(keys),draws=len(indices),seed=20261120,
+            labels = blend_grid(spec)
+            grid, complete = paired_matrix(members,scores,keys,labels,['pq'],return_sources=True)
+            row = dict(scope=scope,arm=arm,grid_points=len(labels),n_sources=n,n_pairs=len(keys),draws=len(indices),seed=20261120,
                        target_pq=float(point[0]),s_pq=float(point[1]),x_pq=float(point[2]),
                        point_between_endpoints=bool(bracketed(*point)),endpoint_supported_draws=lower,
                        below_both=int(np.sum(target<np.minimum(left,right))),

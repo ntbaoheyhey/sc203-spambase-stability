@@ -35,6 +35,8 @@ MUSHRA_ANALYSIS_PLAN và learn/MUSHRA_INFERENCE cụ thể hóa missingness, scr
 
 ## C1-v34
 
+C2-121 (`e62f4884a3`) giao phép so bản phối trên 17 nguồn có giọng/119 cặp. Ở w=0,25 có 5.225/10.000 lượt ghép IAD-S, với 4.459–5.225 lượt có thể ghép cả blend và IAD-S. Trong sáu nguồn đủ lưới, chỉ 13/46.656 dãy lấy lại nguồn có giao chung. C3-v34-058 đã giao DeepAFx-ST so với S trên 16 nguồn dark/xband, 17 cặp. Mel tăng, còn Multi-Mel-SNR và PQ giảm. Phép ghép với blend (bảy nguồn/tám cặp) chỉ có 48/10.000 lượt, chưa có hiệu điểm. [EQ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv) · [Bản phối có giọng](../../outputs/lanes/c2/v34_vocal_mix_controls/iads_matched.csv) · [Lập kế hoạch KL](G1_RULE.md#độ-nhạy-của-điều-kiện-kl-với-cỡ-mẫu)
+
 C4-v34-009 tại `86c5e7ee04` giao đủ bốn job render. C4-v34-007/008 đã chuyển DFT0, lưới blend 16 mức, M1 và POST trên 32 nguồn/224 cặp cho C3. DeepAFx-ST có 17 cặp/16 nguồn. Kết quả P1 trên 12 nguồn thuộc 11 mức đã chấm. C3 tiếp tục các phép so và power trên DEV_FIT. [Bản đồ α và yêu cầu chấm](../../outputs/lanes/c4/requests/v34_post_full.json) · [Phép so DFT0](../../outputs/lanes/c4/requests/v34_dft0_full.json) · [DeepAFx-ST](../../outputs/lanes/c4/requests/v34_focus_full.json)
 
 C2-120 tại `4ecbfdba54` đã giao cận đếm cho C1-114 trên hai panel đầy đủ. Ở w=0,25 có giao với cả hai đường trung bình trên 32 nguồn/224 cặp và trên 28 nguồn/140 cặp FOCUS. Số lượt đồng thời khớp nằm trong 8.175–8.701 và 5.205–7.586 tương ứng trên 10.000. Hiệu fidelity ghép đồng thời trên toàn panel và CI95 còn phụ thuộc kết quả C3. [Cận theo panel và w](../../outputs/lanes/c2/v34_joint_pq_support_bounds.csv)

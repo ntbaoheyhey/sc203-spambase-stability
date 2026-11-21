@@ -1,0 +1,45 @@
+import csv
+import importlib.util
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@unittest.skipUnless(importlib.util.find_spec("matplotlib"), "P1 uses matplotlib")
+class ParetoControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from scripts.v34 import update_pareto
+
+        cls.pareto = update_pareto
+
+    def test_eq_table_keeps_partial_m1_but_plot_uses_full_pairs(self):
+        folder = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2"
+        lines, plotted = self.pareto.focus_eq_results(folder)
+        self.assertEqual(set(plotted), {"S", "X"})
+        self.assertTrue(any("EQ trừ M1 | Audiobox PQ | 7/16 · 8/17" in line for line in lines))
+        self.assertTrue(any("EQ trừ M1 | Mel-SSIM | 16/16 · 17/17" in line for line in lines))
+        self.assertTrue(any("Mel-SSIM | 7/16 · 8/17 | —" in line and "48/10000" in line for line in lines))
+
+    def test_joint_interval_with_missing_point_and_figure_grid_mismatch(self):
+        row = dict(scope="DEV_FIT32", arm="IAD_SONIC_w0250", grid_points="16", n_sources="8",
+                   target_sources="32", n_pairs="56", target_pairs="224", metric="mel_ssim",
+                   target_pq="7.1", iad_s_pq_min="7.2", iad_s_pq_max="7.4",
+                   point_status="OUTSIDE_JOINT_SUPPORT", draws="10", seed="42", both="2",
+                   blend_only="6", iad_s_only="2", neither="0", mean_delta="", lo="", hi="",
+                   conditional_lo="0", conditional_hi="0.2")
+        point = dict(row, supported_draws="8")
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "e3_joint_controls.csv"
+            with path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=row)
+                writer.writeheader()
+                writer.writerows((row, dict(row, metric="mmsnr")))
+            lines, overlay = self.pareto.c3_joint_controls(path, [point])
+            self.assertEqual(overlay["n_sources"], "8")
+            self.assertTrue(any("— | [+0.00000, +0.20000] | Có điều kiện · 2/10" in line for line in lines))
+            for changed in (dict(point, grid_points="11"), dict(point, n_pairs="55"), dict(point, seed="17")):
+                self.assertIsNone(self.pareto.c3_joint_controls(path, [changed])[1])

@@ -7,8 +7,20 @@ import numpy as np
 METRICS = ['mel_ssim','mmsnr','pq']
 TYPES = ['dark','xband','comp','volume']
 BLENDS = ['S'] + [f'BLEND_{i:02}' for i in range(1,10)] + ['X']
+BLEND_ALPHA = {arm: i / 10 for i, arm in enumerate(BLENDS)}
+BLEND_ALPHA.update({f'BLEND_A{i:03}': i / 100 for i in (5, 15, 25, 35, 45)})
+FROZEN_BLENDS = sorted(BLEND_ALPHA, key=BLEND_ALPHA.get)
 SEED=20261120
 DRAWS=10000
+
+
+def blend_grid(spec):
+    points = spec.get('grid_points', 11)
+    if points == 11:
+        return BLENDS
+    if points == 16:
+        return FROZEN_BLENDS
+    raise ValueError(f'Unknown blend grid with {points} knots')
 
 
 def write(path,rows):
@@ -79,6 +91,7 @@ def practical_covariances(members, scores, focus, arms):
 
 def main(spec,out):
     rows=spec['rows']; scores={(k,a):v for k,a,v in spec['data']}
+    grid = blend_grid(spec)
     single,vocal,focus=population(rows)
     all_arms=list(dict.fromkeys(spec['expected']+[a for k,a in scores]))
     selected=['mel_ssim','mmsnr','lsd','kl','pq','visqol']
@@ -105,7 +118,7 @@ def main(spec,out):
                     result.append(dict(stratum=kind,label=label,eligible_sources=len({rows[k]['source_id'] for k in ids}),
                         eligible_pairs=len(ids),arm=a,reference=ref or 'ABSOLUTE',metric=metric,n=n,
                         mean=float(x.mean()) if n else None,lo=ci[0],hi=ci[1]))
-    for a in BLENDS[1:]:
+    for a in grid[1:]:
         for metrics in (METRICS[:2],METRICS):
             m=paired_matrix(rows,scores,focus,[a,'S'],metrics)
             if len(m)<2: continue
@@ -125,20 +138,24 @@ def main(spec,out):
     for r in spec['pq_repeats']:
         noise.append(r)
     for arm in [a for a in all_arms if a.startswith('IAD') or a=='C_ORACLE_ROUNDTRIP']:
-        m=paired_matrix(rows,scores,focus,[arm]+BLENDS,METRICS)
+        m=paired_matrix(rows,scores,focus,[arm]+grid,METRICS)
         n=len(m)
         if n<2:
             matched.append(dict(arm=arm,n_sources=n,status='NEED_PAIRED_PQ_CURVE')); continue
         point=m.mean(axis=0); boot=m[draws(n)].mean(axis=1)
         crossings=0
-        for k,(left,right) in enumerate(zip(BLENDS,BLENDS[1:])):
+        for k,(left,right) in enumerate(zip(grid,grid[1:])):
             l,r=point[k+1],point[k+2]
             denom=r[2]-l[2]
-            if abs(denom)<1e-12 or not min(l[2],r[2])<=point[0,2]<=max(l[2],r[2]):continue
+            if not min(l[2],r[2])<=point[0,2]<=max(l[2],r[2]):continue
             crossings+=1
+            if denom==0:
+                matched.append(dict(arm=arm,n_sources=n,status='FLAT_SEGMENT_AT_TARGET',left=left,right=right,
+                                    alpha_lower=BLEND_ALPHA[left],alpha_upper=BLEND_ALPHA[right],pq_target=point[0,2]))
+                continue
             lam=(point[0,2]-l[2])/denom
             den=boot[:,k+2,2]-boot[:,k+1,2]
-            frac=np.divide(boot[:,0,2]-boot[:,k+1,2],den,out=np.full(DRAWS,np.nan),where=abs(den)>1e-12)
+            frac=np.divide(boot[:,0,2]-boot[:,k+1,2],den,out=np.full(DRAWS,np.nan),where=den!=0)
             valid=(frac>=0)&(frac<=1)
             # Per-source influence includes variability of the PQ interpolation weight.
             q=m[:,0,2]-(1-lam)*m[:,k+1,2]-lam*m[:,k+2,2]
@@ -148,7 +165,7 @@ def main(spec,out):
                 dboot=boot[:,0,j]-(1-frac)*boot[:,k+1,j]-frac*boot[:,k+2,j]
                 ci=np.quantile(dboot,[.025,.975]) if valid.all() else (None,None)
                 matched.append(dict(arm=arm,n_sources=n,metric=metric,status='INSIDE_FIXED_SEGMENT' if valid.all() else 'UNSUPPORTED_DRAWS',
-                    left=left,right=right,matched_alpha=(k+lam)/10,mean_gap=float(linear.mean()),
+                    left=left,right=right,matched_alpha=BLEND_ALPHA[left]+lam*(BLEND_ALPHA[right]-BLEND_ALPHA[left]),mean_gap=float(linear.mean()),
                     lo=ci[0],hi=ci[1],undefined_draws=int((~valid).sum()),
                     paired_sd_fixed_weight=linear.std(ddof=1),linearized_sd=influence.std(ddof=1),
                     pq_target=point[0,2],minimum_grid_pq=point[1:,2].min(),maximum_grid_pq=point[1:,2].max()))
@@ -158,6 +175,6 @@ def main(spec,out):
     write(out/'focus_scores.csv',result)
     write(out/'focus_covariance.csv',covs)
     write(out/'focus_planning.csv',sizes)
-    write(out/'matched_pq.csv',matched)
+    write(out/'matched_pq.csv',[dict(r,grid_points=len(grid)) for r in matched])
     write(out/'pq_repeatability.csv',noise)
     print('FOCUS complete',len(result),len(covs),len(matched),flush=True)

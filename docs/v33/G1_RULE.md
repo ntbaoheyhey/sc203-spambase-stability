@@ -21,6 +21,8 @@ C4 đã khóa các đối chứng ở `314f0566aa` trước khi chấm năm mứ
 
 R của C3 so với S đo mức giảm sai khác giọng của toàn pipeline trên phần vượt sàn F. Với câu hỏi riêng về VAE, đối chứng phù hợp là cùng latent sạch: ở E2, giữ E(C) cố định rồi so d(Cv sạch) với d(IAD oracle) đến giọng của C trong cùng separator. Một tỷ lệ mô tả có thể dùng tử số mean[d(Cv sạch) − d(IAD oracle)] và mẫu số mean[d(Cv sạch) − F], giữ các nguồn và draw chung. Báo hiệu tuyệt đối, từng model, mẫu số và trường hợp không xác định. Đây là contrast bổ trợ khi C3 đã pin trước score tương ứng; bất kỳ phân tích nào có outcome đã thấy phải ghi thăm dò. Không diễn giải R so với S của hệ thực dụng thành tỷ lệ lỗi do riêng VAE gây ra.
 
+C2-121 xét fidelity của cả bản phối trên 17 nguồn có giọng (119 cặp DEV_FIT). Ở w=0,25, PQ đích 7,23186 có giao với cả hai đường trung bình. E3 trừ IAD-S đạt +0,04066 Mel-SSIM [CI95 +0,03282 đến +0,04658] và +0,59327 dB [+0,42194 đến +0,74366], có điều kiện trên 5.225/10.000 lượt. Cận số lượt cùng khớp blend và IAD-S là 4.459–5.225. Riêng sáu nguồn đủ 11 mức blend (42 cặp), chỉ 13/46.656 dãy lấy nguồn có cả hai giao. Endpoint phục hồi giọng dùng khoảng cách của stem và sàn của từng separator theo định nghĩa trên. [Đối chứng IAD-S trên bản phối có giọng](../../outputs/lanes/c2/v34_vocal_mix_controls/iads_matched.csv) · [Cận trên 17 nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/support_bounds.csv) · [Phân bố trên sáu nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/exact_support.csv)
+
 ## Suy luận và bảo vệ chất lượng
 
 Trước lần mở đầu, C3 lập panel event từ các source ID đủ điều kiện theo FOCUS_SHA. Dùng nhãn vocal và vector bốn cờ thuộc loại để cân bằng nguồn giữa các event; một nguồn xuất hiện trong một panel. Ghi seed/hash thứ tự trước outcome. Phương án dùng hết 256 nguồn cho hai panel 128 có thể cân bằng đồng thời các nhãn đã khóa. Power cho một metric toàn hợp chưa bảo đảm NI bên trong từng loại hoặc chừa đủ panel cho G2. Chỉ xác lập số event, n và nhu cầu nguồn dự phòng sau khi tính đồng thời các điều kiện bằng E0, trước lần mở đầu. [Độ phủ theo từng panel](#khả-năng-chia-hai-panel-128-nguồn)
@@ -145,6 +147,21 @@ Mỗi nguồn mang năm cờ. Bốn cờ lỗi ghi nguồn có ít nhất một 
 Ở w=0,25, dùng mô hình t ghép, α một phía 0,0125, hiệu sai số thật bằng 0 và SD điểm từ DEV_FIT (dark/xband/comp/volume lần lượt 8/8/5/17 nguồn). Trong mỗi panel minh họa, power riêng của dark là 93,9%, xband 81,9%, comp và volume đều trên 99,9%. Gọi pᵢ là bốn xác suất riêng. Xác suất đạt đồng thời bốn phép NI nằm giữa max(0, 1 − Σ(1 − pᵢ)) và min(pᵢ), tức **75,8–81,9% mỗi panel** theo mô hình này. Hai cận cho phép các phép kiểm phụ thuộc nhau. Mục tiêu 80% nằm giữa hai cận. Các phép so fidelity, ghép PQ và điều kiện chất lượng bổ sung có thể làm giảm xác suất qua toàn luật. [SD ghép và CI95 quan sát trên DEV_FIT](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
 
 Nếu hai event dùng ít nhất 41 nguồn xband riêng mỗi event như kịch bản SD điểm, tối đa hai trong 84 nguồn xband còn lại cho lần đánh giá độc lập sau đó. Phương án 128/128 trong bảng dùng trọn 256 nguồn đủ điều kiện. Việc giữ nguồn dự phòng cho G2, chốt số event và chọn n vẫn phụ thuộc power toàn luật và độ bất định của SD.
+
+### Độ nhạy của điều kiện KL với cỡ mẫu
+
+Trên hợp FOCUS/vocal, E3 ở w=0,50 có hiệu KL thô so với S gần biên không kém hơn. C1 dùng mô hình t ghép một phía đã áp cho các sai số theo loại để xác định mức tăng KL thật lớn nhất mà riêng phép kiểm này còn đạt power 80%. Dữ liệu đầu vào gồm SD và CI95 thăm dò của C3 trên 28 nguồn, 140 cặp. Trong mô hình, các hiệu theo nguồn độc lập, phân phối chuẩn và có cùng SD như ở DEV_FIT.
+
+Gọi M = 0,0002743315 là biên KL thô đã ghi cho G1, δ là hiệu KL thật của E3 trừ S. Với α một phía 0,0125 và n nguồn, giải λ sao cho xác suất phân phối t không tâm (n−1 bậc tự do, tham số λ) vượt phân vị 0,9875 của t trung tâm bằng 0,80. Khi đó δ lớn nhất là M − λ·SD/√n. Giá trị λ là 3,11390 với n=128 và 3,09831 với n=256. Hai cỡ mẫu biểu thị một panel cân bằng và toàn bộ hợp đủ điều kiện theo nhãn. Mọi giá trị KL trong bảng đã nhân 1.000, kể cả biên M × 1.000 = 0,2743315.
+
+| w | Hiệu KL × 1.000 [CI95 theo nguồn], DEV_FIT 28/140 | SD × 1.000 | δ × 1.000 lớn nhất cho 80%, n=128 | δ × 1.000 lớn nhất cho 80%, n=256 |
+|---:|---:|---:|---:|---:|
+| 0,25 | +0,07760 [+0,03826 đến +0,11990] | 0,11510 | +0,24265 | +0,25204 |
+| 0,50 | +0,31154 [+0,21743 đến +0,41316] | 0,26626 | +0,20105 | +0,22277 |
+| 0,75 | +0,59481 [+0,43298 đến +0,77468] | 0,46361 | +0,14673 | +0,18456 |
+| 1 | +0,82499 [+0,61019 đến +1,05829] | 0,61135 | +0,10607 | +0,15595 |
+
+Ở w=0,50, nếu đặt δ đúng bằng cận dưới CI95 DEV_FIT (+0,00021743) và giữ SD điểm, xác suất qua riêng KL là 56,1% với 128 nguồn và 87,7% với 256 nguồn. Nếu đặt δ bằng trung bình DEV_FIT (+0,00031154), hiệu thật vượt biên bất lợi. Xác suất kết luận không kém hơn khi đó là 0,0070% và 0,00040% tương ứng. Tăng n giúp phân biệt hai phía của biên rõ hơn. Ở w=0,25, cả CI95 quan sát nằm dưới mức δ cho 80% ở n=128 trong cùng mô hình. Những xác suất này phụ thuộc vào δ và SD giả định. Theo C1-115, C3-v34-059 đã chuẩn bị ba kịch bản cho các điều kiện chất lượng và thuộc tính trong mô phỏng toàn luật. Kịch bản thứ nhất đặt các hiệu bằng 0, kịch bản thứ hai dùng riêng hiệu KL đo trên FIT, kịch bản thứ ba dùng toàn bộ các hiệu FIT. Mỗi ước tính power phải ghi rõ kịch bản và quần thể dùng. C3 còn phải hiệu chuẩn phép kiểm bằng bootstrap nguồn cùng các điều kiện fidelity, PQ, FAD, ViSQOL và lỗi thuộc tính trước khi C1 chốt n. [Hiệu, CI95 và SD của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_paired.csv) · [Phương sai trên đúng hợp FOCUS/vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend12-support-r1/e3_focus_covariance.csv)
 
 ### Độ phủ DEV_FIT khi ước lượng power cho DEV_GATE
 

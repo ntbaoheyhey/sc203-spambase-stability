@@ -80,6 +80,10 @@ def main(spec, out):
     elif spec.get('panel') == 'POST_DEV_FIT_E2_4':
         assert sources == {'1184762','1290444','1492585','1683638'} and len(rows) == 28
         assert active == {'pq','visqol'} and all(set(r['arms']) == {'POST'} for r in rows.values())
+    elif spec.get('panel') == 'FOCUS_EQ_DEV_FIT16':
+        assert len(rows) == 17 and len(sources) == 16
+        assert all(r['types'] in (['dark'],['xband']) and not r['hidden_clipping'][0] for r in members.values())
+        assert all(set(r['arms']) == {'DEEPAFX_ST_EQ'} for r in rows.values())
     else:
         assert len(rows)==224 and len(sources)==32
     planned={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
