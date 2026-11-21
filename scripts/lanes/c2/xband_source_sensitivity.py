@@ -18,7 +18,9 @@ ARMS = [f'{family}_w{w:04d}' for family in FAMILIES for w in STRENGTHS] + ['S']
 COSINE = 'attr.xband.cosine_abs_error_after'
 
 
-def read_panel(path, paired_matrix, metrics):
+def read_panel(path, paired_matrix, metrics, *, arms=None):
+    # A combined export can include additional ablations. The original export has an exact arm contract.
+    selected_arms = ARMS if arms is None else arms
     request = json.loads(REQUEST.read_text())
     members = {r['row_id']: r for r in request['items']
                if r['split'] == 'DEV_FIT' and r['types'] == ['xband'] and not r['hidden_clipping'][0]}
@@ -27,16 +29,18 @@ def read_panel(path, paired_matrix, metrics):
     with path.open(newline='') as stream:
         for row in csv.DictReader(stream):
             key, arm = row['row_id'], row['arm']
+            if arms is not None and arm not in selected_arms:
+                continue
             if (key not in members or row['source_id'] != members[key]['source_id']
-                    or arm not in ARMS or (key, arm) in scores):
+                    or arm not in selected_arms or (key, arm) in scores):
                 raise ValueError(f'Unpaired or duplicate xband score for {key}, {arm}')
             values = {name: float(row[name]) for name in metrics}
             if not all(np.isfinite(value) for value in values.values()):
                 raise ValueError(f'Nonfinite xband score for {key}, {arm}')
             scores[key, arm] = values
-    if len(scores) != len(members) * len(ARMS) or len(counts) < 3:
+    if len(scores) != len(members) * len(selected_arms) or len(counts) < 3:
         raise ValueError('Incomplete xband grid or too few sources for leave-one-source-out SD')
-    matrix, sources = paired_matrix(members, scores, members, ARMS, metrics, return_sources=True)
+    matrix, sources = paired_matrix(members, scores, members, selected_arms, metrics, return_sources=True)
     return matrix, sources, counts
 
 

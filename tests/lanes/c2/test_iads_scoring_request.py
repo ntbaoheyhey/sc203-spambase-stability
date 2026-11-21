@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
-import request_devfit32 as requests
-from request_devfit32 import matched_iad_s_request
+with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'), *sys.path]):
+    import request_devfit32 as requests
+    from request_devfit32 import matched_iad_s_request
 
 
 class MatchedControl(unittest.TestCase):

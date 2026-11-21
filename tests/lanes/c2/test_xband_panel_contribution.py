@@ -6,9 +6,39 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
 from xband_panel_contribution import contrast_rows, matched_components, weighted_xband
+from xband_matched_error import summarize as xband_errors
 
 
 class XbandPanelContribution(unittest.TestCase):
+    def test_error_extrema_and_fidelity_share_draws_across_multiple_crossings(self):
+        # A flat matching segment spans both endpoint errors; a later crossing also qualifies.
+        def crossings(target, curve):
+            hit = target[:, 0] == 1.
+            yield 1, np.where(hit, 0., np.nan), np.where(hit, 1., np.nan)
+            yield 3, np.where(hit, .5, np.nan), np.where(hit, .5, np.nan)
+
+        data = np.ones((4, 10, 4))
+        data[:, :5, 1:3] = 3.
+        data[:, :5, 3] = 5.
+        data[:, 5:, 3] = [4., 1., 6., 2., 2.]
+        data[1, :5, 3] = 7.
+        data[3, :5, 0] = 9.
+        rows = list(xband_errors(data, np.arange(5) / 4, crossings))
+        matched = next(r for r in rows if r['target_w'] == .25 and r['comparison'] == 'matched_pq')
+        self.assertEqual((matched['delta_cosine_vs_min_control'], matched['delta_cosine_vs_max_control']), (4., -1.))
+        self.assertEqual((matched['supported_draws'], matched['missing_draws']), (2, 1))
+        self.assertEqual((matched['both_fidelities_higher_draws'],
+                          matched['both_fidelities_higher_and_error_higher_draws']), (2, 1))
+        fixed = next(r for r in rows if r['target_w'] == .25 and r['comparison'] == 'same_w')
+        self.assertEqual((fixed['delta_cosine_vs_min_control'], fixed['delta_cosine_vs_max_control']), (4., 4.))
+        visqol = np.full(data.shape[:2] + (1,), 3.)
+        visqol[:, :5] = 4.
+        visqol[1, :5] = 2.
+        measured = list(xband_errors(np.concatenate((data, visqol), axis=2), np.arange(5) / 4, crossings))
+        matched = next(r for r in measured if r['target_w'] == .25 and r['comparison'] == 'matched_pq')
+        self.assertEqual((matched['delta_visqol'], matched['all_three_fidelities_higher_draws'],
+                          matched['all_three_fidelities_higher_and_error_higher_draws']), (1., 1, 0))
+
     def test_original_source_denominators_and_outside_sources(self):
         matrix = np.ones((3, 1, 1))
         values = np.array([10., 3., 100.]).reshape(3, 1, 1)

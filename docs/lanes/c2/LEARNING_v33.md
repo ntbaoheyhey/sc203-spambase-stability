@@ -29,3 +29,5 @@ Trên các nguồn FOCUS, C3-v34-071 cho thấy cả 6.462 lượt ghép đượ
 Khi một loại lỗi làm giảm độ tin cậy của một điểm vận hành, tính phần đóng góp của nó vào hiệu fidelity theo trọng số nguồn của panel. Trên FOCUS, chín biến thể xband đơn chiếm 12,84% trọng số, trong khi phần lợi thế E3 còn lại vẫn dương ở cả hai fidelity tại PQ của w = 0,25. [Cách tính và phép thử](learn/xband_panel_contribution.md)
 
 Để đo phần lợi ViSQOL của đúng X, tìm lại các giao điểm PQ trên cùng lượt lấy mẫu nguồn của cả ba đường. Ở w E3 = 0,25, đúng X hơn cả hai đối chứng trong 8.169/8.171 lượt khớp chung trên 32 nguồn DEV_FIT và 6.462/6.462 lượt khớp chung trên 28 nguồn FOCUS. [Ghi chú phép so](learn/visqol_matched_controls.md)
+
+Trên xband đơn, lấy cả sai số cosin nhỏ nhất và lớn nhất trong các nghiệm PQ giúp nhận ra khi mọi nghiệm đều có cùng đánh đổi. Khi đánh giá stem, thêm điểm vào lưới blend có thể đổi cả khoảng hiệu R dù số mẫu khớp giữ nguyên. [Sai số xband ở PQ khớp](learn/xband_matched_error.md) · [Hai lưới blend trên cùng nguồn có giọng](learn/vocal_matched_pq.md)

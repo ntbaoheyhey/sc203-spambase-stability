@@ -1,4 +1,4 @@
-"""Decompose E3-minus-IAD-S panel means into single-xband and remaining variants."""
+"""Decompose a paired conditioning contrast into single-xband and remaining variants."""
 import argparse
 import csv
 import json
@@ -76,15 +76,26 @@ def main():
     parser.add_argument('source_scores', type=Path, help='Full DEV_FIT source_arm_metric.csv')
     parser.add_argument('focus_scores', type=Path, help='FOCUS source_arm_metric.csv after the locked mask')
     parser.add_argument('--c3-root', type=Path, default=ROOT)
+    parser.add_argument('--scores', type=Path, help='C3 scores for the locked single-xband variants')
+    parser.add_argument('--families', nargs=2, metavar=('TARGET', 'CONTROL'),
+                        help='Use the two named five-strength families from a shared export')
     args = parser.parse_args()
+    if args.families and args.families[0] == args.families[1]:
+        parser.error('The two arm families must differ')
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
     from e0_focus_v34 import paired_matrix
     from matched_power_v34 import METRICS, crossing_fractions
 
-    xband, band_sources, band_counts = read_panel(args.c3_root / SCORES, paired_matrix, METRICS)
-    # read_panel includes S as its last arm. Both comparisons here use only the two IAD sweeps.
-    arms = ARMS[:-1]
+    scores = args.scores or args.c3_root / SCORES
+    if args.families:
+        arms = [f'{family}_w{w:04d}' for family in args.families for w in STRENGTHS]
+        xband, band_sources, band_counts = read_panel(scores, paired_matrix, METRICS, arms=arms)
+    else:
+        arms = ARMS[:-1]
+        # The original exact export also contains S as its last arm.
+        full_grid, band_sources, band_counts = read_panel(scores, paired_matrix, METRICS)
+        xband = full_grid[:, :-1]
     coordinates = np.array(STRENGTHS) / 1000
     rows = []
     for scope in ('DEV_FIT32', 'FOCUS_union', 'vocal_panel'):
@@ -92,8 +103,8 @@ def main():
         sources, counts, matrix = completed_sources(table, arms, METRICS, include_pilot=True,
                                                     scope=scope, require_all_blend_arms=False)
         if sources != sorted(counts):
-            raise ValueError(f'Missing full E3 or IAD-S source on {scope}')
-        band, weights = weighted_xband(sources, counts, matrix, band_sources, band_counts, xband[:, :-1])
+            raise ValueError(f'Incomplete conditioning source grid on {scope}')
+        band, weights = weighted_xband(sources, counts, matrix, band_sources, band_counts, xband)
         means = resampled_means(np.stack((matrix, band), axis=-1), draws)
         e3, iads = np.split(means, 2, axis=1)
         pairs = sum(counts.values())
@@ -105,7 +116,9 @@ def main():
         for i, strength in enumerate(coordinates):
             target = e3[:, i]
             hits = mean_crossings(coordinates, iads[0, :, 0, 0], target[0, 0, 0], crossing_fractions=crossing_fractions)
-            common_w = dict(**common, e3_w=strength, target_pq=target[0, 0, 0])
+            axis = (dict(target_family=args.families[0], control_family=args.families[1], target_w=strength)
+                    if args.families else dict(e3_w=strength))
+            common_w = dict(**common, **axis, target_pq=target[0, 0, 0])
             fixed = target - iads[:, i]
             rows.extend(contrast_rows(fixed, np.full(fixed.shape[:2], strength), METRICS,
                                       dict(**common_w, comparison='same_w', mean_pq_intervals=None)))
