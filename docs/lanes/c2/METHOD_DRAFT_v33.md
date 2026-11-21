@@ -117,6 +117,16 @@ So với đường E3 vòng một tại cùng PQ trên FOCUS (28 nguồn/140 bi�
 
 Chúng tôi cũng đã thử kỹ thuật feature matching bằng loss L1 giữa các đặc trưng mà một critic đóng băng trích từ bản phục hồi và bản sạch. Smoke dùng critic 132.915 tham số, hai bước học critic và hai bước học adapter trên hai nguồn TRAIN, với kiểm tra đường suy luận trên hai nguồn DEV_FIT. [Thiết kế loss](learn/perceptual_loss_v34.md) · [Kết quả smoke của critic](../../../outputs/lanes/c2/jobs/c2-v34-feature-smoke-r1/collected/iad-feature-smoke/result.json)
 
+Ở w=0,50, C3 đo thêm khoảng cách phổ log (LSD) của bản phối. Trong mỗi lượt lấy mẫu lại theo nguồn, C3 lấy LSD thấp nhất của đối chứng trong tất cả các nghiệm khớp PQ. Bảng ghi LSD của `prompt-vocal` trừ LSD của đối chứng, tính bằng dB. Số âm cho biết phổ của ứng viên gần bản sạch hơn theo thước đo này. Các CI95 dùng những lượt có giao. C3 đã xác nhận độc lập cả sáu hiệu. [LSD, các nghiệm PQ và độ phủ](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/97387e63d2caf4352ecff190544d224ba4f35fd0/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/matched_lsd_visqol.csv)
+
+| Panel (nguồn / biến thể) | ΔLSD so với blend [CI95] | Lượt giao blend / 10.000 | ΔLSD so với E3 [CI95] | Lượt giao E3 / 10.000 |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 (32 / 224) | −3,05148 [−3,88293 đến −2,21071] | 9.973 | +0,02572 [−0,11056 đến +0,36467] | 10.000 |
+| FOCUS (28 / 140) | −2,54535 [−3,40535 đến −1,54606] | 9.768 | −0,02332 [−0,27530 đến +0,65172] | 9.990 |
+| Bản phối có giọng (17 / 119) | −3,21775 [−4,29902 đến −1,96259] | 9.950 | −0,08885 [−0,27115 đến +0,37082] | 9.993 |
+
+Trên cả ba panel, ứng viên có LSD thấp hơn blend ở mọi lượt có giao. Cả ba CI95 của hiệu so với E3 đều chứa 0. Trên FOCUS, khi cân đều 28 nguồn, PQ bản phối của ứng viên trừ PQ của DFT0 cố định ở w=1 là +0,05127 điểm [CI95 −0,08226 đến +0,17339]. [Kết quả C3-v35-027](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/97387e63d2caf4352ecff190544d224ba4f35fd0/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/SUMMARY.md)
+
 ## Chi phí render trên DEV_FIT32
 
 C4 đo thời gian HTDemucs là 1,61 và 1,59 giây cho hai clip X TRAIN dài khoảng 30 giây, với FP32 trên một T4. SCNet-small là phương án dự phòng cho nhánh đầu vào. [Phép đo thời gian và các bộ tách](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b1b851777e888d74a0c8c237def62cbbb6fe394e/docs/lanes/c4/SEPARATOR_NOTE_v34.md)
