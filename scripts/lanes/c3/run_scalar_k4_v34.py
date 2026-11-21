@@ -281,10 +281,20 @@ if __name__ == '__main__':
     check.add_argument('--frozen-e3-k4',type=Path,metavar='C2_RESULT',help='Check the two C1-142 FOCUS contrasts against the C2-149 result')
     check.add_argument('--frozen-ablation-k4',metavar='PAIRED_BATCH',
                        help='Recompute the six C1-149 FOCUS contrasts from the original variant batches')
+    check.add_argument('--ablation-attributes-k4',metavar='PAIRED_BATCH',
+                       help='Recompute the ten C1-150 same-weight attribute-error and raw KL contrasts')
+    check.add_argument('--ablation-vocal-strata',action='store_true',
+                       help='Partition the C1-149 FOCUS fidelity effects at the pooled crossings by upstream vocal label')
     check.add_argument('--frozen-vocal-target',action='append',metavar='VOCAL_BATCH',
                        help='Compare the measured C2-147 stems with matched blend. Repeat for partial checkpoints.')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.ablation_attributes_k4:
+            collect(args.owner,args.name,{'frozen_ablation_attributes_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
+        if args.ablation_vocal_strata:
+            collect(args.owner,args.name,{'ablation_vocal_strata.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.frozen_ablation_k4:
             collect(args.owner,args.name,{'frozen_ablation_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
             raise SystemExit(0)
@@ -330,9 +340,19 @@ if __name__ == '__main__':
             spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
             kernels=[control,*refs]
-        elif args.frozen_ablation_k4:
+        elif args.ablation_vocal_strata:
+            freeze=frozen_round_two_plan(lock)
+            source_ref='cementtttt/sc203-c3-v34-ablations-paired32-r2'
+            k4_ref='cementtttt/sc203-c3-v34-hc1-ablations-k4-r1'
+            names=('ablation_vocal_strata_v35','e0_focus_v34','iad_s_k4_v34','scalar_k4_v34')
+            spec=dict(members=members,ablation_vocal_strata=dict(arm=freeze['arm'],freeze_commit=freeze['freeze_commit'],
+                      source_ref=source_ref,k4_ref=k4_ref),
+                      analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
+            kernels=[source_ref,k4_ref]
+            worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
+        elif args.frozen_ablation_k4 or args.ablation_attributes_k4:
             from guard_c3 import guard
-            published = args.frozen_ablation_k4
+            published = args.frozen_ablation_k4 or args.ablation_attributes_k4
             guard(published.split('/')[0], published)
             plan = frozen_round_two_plan(lock)
             def plan_for(ref, count):
@@ -345,10 +365,14 @@ if __name__ == '__main__':
                                 ('IAD_PLABELS_VNULL_SONIC','vanthinhh/sc203-c3-v34-no-vocal-pq-fast32-r1')]:
                 controls.append(dict(family=family,ref=ref,plan_id=plan_for(ref,1792)))
             names = ('frozen_operating_k4_v35','blend_k4_v34','matched_power_v34','iad_s_k4_v34','scalar_k4_v34','e0_focus_v34')
-            spec = dict(lock=lock,members=members,original=original,e3_plan=plan_for(original,2240),
-                        frozen_ablation_k4=plan,controls=controls,published=published,
+            spec = dict(lock=lock,members=members,controls=controls,published=published,
                         analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
-            kernels = [original,plan['batch'],published,*(c['ref'] for c in controls)]
+            kernels = [plan['batch'],published,*(c['ref'] for c in controls)]
+            if args.frozen_ablation_k4:
+                spec.update(frozen_ablation_k4=plan,original=original,e3_plan=plan_for(original,2240))
+                kernels.append(original)
+            else:
+                spec['ablation_attributes_k4']=plan
             worker = Path('src/lanes/c3/refresh_devfit32_v34.py')
         elif args.frozen_e3_k4:
             plan = frozen_round_two_plan(lock)

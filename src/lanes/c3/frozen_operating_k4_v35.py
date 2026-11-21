@@ -133,6 +133,46 @@ def verify_ablation_references(spec, root, out):
     write(out/'frozen_ablation_k4.csv',rows)
 
 
+def verify_ablation_attributes(spec, root, out):
+    from scalar_k4_v34 import mounted, read_component_batch, read_table, source_estimate
+
+    members,plan,lock = spec['members'],spec['ablation_attributes_k4'],spec['lock']
+    arm = plan['arm']
+    target = read_component_batch(root,plan['batch'],lock,members,plan['batch_arms'],expected_plan=plan['plan_id'])
+    singles,focus = locked_focus(members)
+    published = spec['published']
+    attributes = read_table(mounted(root,published,'devfit32/e3_type_errors.csv'))
+    kl = read_table(mounted(root,published,'devfit32/e3_paired.csv'))
+    reported = {(r['reference'],r['metric']):r for r in attributes if r['scope']=='locked_single' and r['arm']==arm}
+    reported.update({(r['reference'],'kl'):r for r in kl
+                     if r['scope']=='FOCUS_union' and r['label']=='' and r['metric']=='kl' and r['arm']==arm})
+    masks = {metric:(limit['label'],{k for k in singles if members[k]['types']==[limit['label']]})
+             for metric,limit in plan['limits'].items() if 'label' in limit}
+    masks['kl']=('',focus)
+    expected={'dark':(8,8),'xband':(8,9),'comp':(5,7),'volume':(17,18),'':(28,140)}
+    assert {label for label,_ in masks.values()}==set(expected)
+    rows=[]
+    for control in spec['controls']:
+        family=control['family']
+        reference=family+'_w'+arm.rsplit('_w',1)[1]
+        arms=[f'{family}_w{w:04d}' for w in (250,500,750,1000)]
+        batch=read_component_batch(root,control['ref'],lock,members,arms,expected_plan=control['plan_id'])
+        fixed={key:batch[key,reference] for key in members}
+        for metric,(label,keys) in masks.items():
+            values=source_estimate(keys,members,target,fixed,arm,metric,True)
+            assert (values['n_sources'],values['n_pairs'])==expected[label]
+            row=dict(arm=arm,reference=reference,scope='locked_single' if label else 'FOCUS_union',
+                     label=label,metric=metric,draws=DRAWS,seed=SEED,**values,
+                     freeze_commit=plan['freeze_commit'],checkpoint_sha256=plan['checkpoint'],
+                     candidate_ref=plan['batch'],control_ref=control['ref'],published_ref=published)
+            old=reported[reference,metric]
+            check_fields(row,dict(old,mean=old['delta_error' if label else 'mean_delta']),
+                         ('scope','label','arm','reference','metric','n_sources','n_pairs','draws','seed'),('mean','lo','hi'))
+            rows.append(row)
+    out.mkdir(exist_ok=True)
+    write(out/'frozen_ablation_attributes_k4.csv',rows)
+
+
 def verify_point(plan, raw, grid, scope, groups, sample, old, published_roots):
     arm = plan['arm']
     n = len(groups)

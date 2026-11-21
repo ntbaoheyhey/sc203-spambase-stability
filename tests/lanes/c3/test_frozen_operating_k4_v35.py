@@ -10,6 +10,55 @@ import numpy as np
 
 
 class FrozenOperatingK4(unittest.TestCase):
+    def test_fixed_attributes_pair_by_source_within_each_locked_mask(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            import frozen_operating_k4_v35 as k4
+            import scalar_k4_v34 as scalar
+        metrics={label:f'attr.{label}.abs_error_after' for label in ('dark','comp','volume')}
+        metrics['xband']='attr.xband.cosine_abs_error_after'
+        samples={'dark':(8,8),'xband':(8,9),'comp':(5,7),'volume':(17,18)}
+        members={}
+        for label,(n,count) in samples.items():
+            for i in range(count):
+                members[f'{label}-{i}']=dict(source_id=f's{i%n:02d}',types=[label],hidden_clipping=[False],vocal_label='instrumental')
+        for i in range(98):
+            members[f'mix-{i}']=dict(source_id=f's{i%28:02d}',types=['dark','volume'],hidden_clipping=[False],vocal_label='vocal')
+        members['hidden']=dict(source_id='extra',types=['xband'],hidden_clipping=[True],vocal_label='instrumental')
+        target='full_w0500'
+        two=['no_prompt','no_stem']
+        raw={};reports={'attr':[],'kl':[]}
+        for family,offset in [('full',0),('no_prompt',-1),('no_stem',2)]:
+            raw[family]={(k,family+'_w0500'):{m:(i+offset if family=='full' else offset) for m in ['kl',*metrics.values()]}
+                         for i,k in enumerate(members)}
+        for family in two:
+            ref=family+'_w0500'
+            for label,metric in [*metrics.items(),('','kl')]:
+                groups={}
+                for k,item in members.items():
+                    if k=='hidden' or (label and item['types']!=[label]):continue
+                    groups.setdefault(item['source_id'],[]).append(raw['full'][k,target][metric]-raw[family][k,ref][metric])
+                delta=np.array([np.mean(groups[sid]) for sid in sorted(groups)])
+                boot=np.random.default_rng(scalar.SEED).choice(delta,(scalar.DRAWS,len(delta))).mean(axis=1)
+                lo,hi=np.quantile(boot,[.025,.975])
+                row=dict(scope='locked_single' if label else 'FOCUS_union',label=label,metric=metric,reference=ref,arm=target,
+                         n_sources=len(groups),n_pairs=sum(map(len,groups.values())),draws=scalar.DRAWS,seed=scalar.SEED,lo=lo,hi=hi)
+                row['delta_error' if label else 'mean_delta']=delta.mean()
+                reports['attr' if label else 'kl'].append(row)
+        plan=dict(arm=target,batch='full',batch_arms=[target],plan_id='full',limits={m:{'label':l} for l,m in metrics.items()},
+                  checkpoint='ck',freeze_commit='freeze')
+        spec=dict(members=members,lock='fit',published='paired',ablation_attributes_k4=plan,
+                  controls=[dict(family=f,ref=f,plan_id=f) for f in two])
+        with TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            with (patch.object(scalar,'read_component_batch',side_effect=lambda root,ref,*a,**k:raw[ref]),
+                  patch.object(scalar,'mounted',side_effect=lambda root,ref,path:path),
+                  patch.object(scalar,'read_table',side_effect=lambda path:reports['attr' if 'type_errors' in path else 'kl'])):
+                k4.verify_ablation_attributes(spec,out,out)
+            with (out/'frozen_ablation_attributes_k4.csv').open() as f: rows=list(csv.DictReader(f))
+        self.assertEqual(len(rows),10)
+        self.assertTrue(all(r['k4_status']=='MATCH' for r in rows))
+
     def test_ablation_point_outside_support_retains_conditional_draws_and_fixed_pq(self):
         modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
         with patch.object(sys,'path',[str(modules),*sys.path]):
