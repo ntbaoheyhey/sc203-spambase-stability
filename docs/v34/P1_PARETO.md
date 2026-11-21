@@ -1,8 +1,10 @@
-C2 đã khóa prompt-vocal w=0,5 theo nhánh mô tả trên FOCUS (28 nguồn/140 cặp). Ở điểm đó, 9363/10000 lượt thắng cả hai fidelity trước blend và DFT0.
+Ở cùng PQ trên 28 bài FOCUS/140 cặp, thêm stem khi giữ nhãn làm tăng cả hai chỉ số fidelity của bản phối. Khi thêm nhãn và giữ stem, cả hai CI95 đều chứa 0.
 
 # P1 · Đường biên fidelity–quality
 
 Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở. [Thiết kế và quyết định trước cổng](../v33/G1_RULE.md)
+
+## Ứng viên prompt-vocal ở điểm đã khóa
 
 Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. Ở điểm đã khóa, KL cũng vượt biên. Sáu trong tám chỉ số bảo vệ đã có điểm. ViSQOL và FAD-CLAP được chấm riêng. [FREEZE theo quy tắc C2-141](../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json) · [K4 điểm đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv) · [K4 sáu chỉ số bảo vệ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_guard_k4.csv)
 
@@ -38,6 +40,28 @@ R là phần khoảng cách của S vượt sàn bộ tách mà blend thu hẹp.
 [Đối chứng giọng đã kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv)
 
 Trên bản phối của cùng 17 bài, H-C1 trừ blend đạt +0.07510 [+0.05013, +0.09064] Mel-SSIM và +0.19013 [-0.08535, +0.54400] dB Multi-Mel-SNR (CI95 có điều kiện). Có 8880/10000 lượt vượt cả blend và DFT0 ở cả hai fidelity. Đây là cận trên cho số lượt cùng thuận về bản phối và giọng trên đủ 17 bài. [K4 của bản phối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv)
+
+### Giọng của prompt-vocal so với blend ở cùng PQ bản phối
+
+Ở w=0.5, có đủ bảy biến thể trên cả ba bộ tách cho 17/17 bài và 119/119 cặp.
+PQ bản phối của 17 bài là 7.16587. Có 9950/10000 lượt khớp blend và 50 lượt thiếu giao.
+
+R đo phần khoảng cách của S vượt sàn mà ứng viên thu hẹp. Hiệu khoảng cách lấy blend trừ ứng viên. ΔR dương khi ứng viên phục hồi nhiều hơn blend. CI95 của R dùng toàn bộ 10000 lượt lấy lại bài. Hai CI95 so với blend chỉ dùng các lượt có giao. CI95 của tỷ lệ cần mẫu số dương ở mọi lượt dùng cho khoảng.
+
+| Bộ tách | R của H-C1, % [CI95] | Hiệu khoảng cách [CI95] | ΔR trước blend, điểm phần trăm [CI95] |
+|---|---:|---:|---:|
+| HTDemucs | +19.51 [+13.94, +27.11] | +0.06735 [+0.05075, +0.08791] | +11.67 [+8.79, +16.25] |
+| SCNet-small | +19.09 [+13.95, +25.20] | +0.05712 [+0.03738, +0.07811] | +9.80 [+6.62, +13.58] |
+| Mel-Band RoFormer | +21.93 [+15.85, +29.69] | +0.06985 [+0.05490, +0.08835] | +12.19 [+9.82, +15.44] |
+
+H-C1 đạt đồng thời hai điều kiện trong 8880/10000 lượt. Bản phối đạt khi cả hai fidelity vượt blend ở cùng PQ và DFT0. Giọng đạt khi ứng viên gần stem tách từ bản sạch hơn blend theo cả ba bộ tách. Mọi lượt thiếu giao nằm trong mẫu số.
+
+| Trên 10.000 lượt | Giọng đạt | Giọng chưa đạt |
+|---|---:|---:|
+| Bản phối đạt | 8880 | 0 |
+| Bản phối chưa đạt | 1070 | 50 |
+
+[Hiệu ghép giọng của ứng viên](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Số lượt ghép bản phối và giọng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_mix_vocal_joint.csv)
 
 ### Đóng góp của xband vào hiệu prompt-vocal trừ E3 trên FOCUS
 
@@ -97,6 +121,57 @@ Mỗi ô ghi số lượt qua mười kiểm trên 10.000 lượt và cận trê
 Trên 28 bài FIT/140 cặp, cân theo nhãn của 231/256 nguồn GATE có đại diện cho ΔPQ H-C1 trừ DFT0 bằng +0.12736 [+0.00244, +0.25055]. CI95 giữ cố định số nguồn đích từng ô và tâm của 7 ô chỉ có một bài FIT (123 nguồn đích). Còn 25 nguồn thuộc ô vắng ở FIT.
 
 Nếu ΔPQ thật bằng 0 và SD của ô đơn bằng SD gộp, power của riêng kiểm không kém hơn là 21.79% ở n=231 (biên -0.05, α một phía 0.0125). [Mọi giả định về hiệu thật và SD của ô đơn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/dft0_pq_power.csv)
+
+### Đóng góp của nhãn lỗi và nhánh giọng ở điểm đã khóa
+
+Mỗi hiệu lấy prompt-vocal w=0.5 trừ hệ bỏ một đầu vào. So với hệ bỏ nhãn đo tác dụng của nhãn khi giữ stem. So với hệ bỏ stem đo tác dụng của nhánh giọng khi giữ nhãn.
+
+Ở cùng w, mỗi ô ghi hiệu [CI95 theo bài]. Nếu chỉ một phần panel có điểm, số bài/cặp dùng cho ô đó nằm trong ngoặc.
+
+| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB |
+|---|---|---:|---:|---:|
+| FOCUS/vocal (28/140) | Bỏ nhãn, giữ stem | -0.00445 [-0.00944, -0.00056] | +0.00279 [+0.00217, +0.00344] | +0.00738 [+0.00016, +0.01543] |
+| FOCUS/vocal (28/140) | Bỏ stem, giữ nhãn | +0.01983 [+0.01032, +0.02991] | +0.00377 [+0.00257, +0.00502] | -0.00047 [-0.02748, +0.02510] |
+| DEV_FIT32 (32/224) | Bỏ nhãn, giữ stem | -0.00506 [-0.00939, -0.00173] | +0.00290 [+0.00255, +0.00322] | +0.00316 [-0.00258, +0.00921] |
+| DEV_FIT32 (32/224) | Bỏ stem, giữ nhãn | +0.01755 [+0.00928, +0.02656] | +0.00300 [+0.00180, +0.00423] | -0.00632 [-0.02833, +0.01335] |
+| Bản phối có giọng (17/119) | Bỏ nhãn, giữ stem | -0.00739 [-0.01504, -0.00140] | +0.00269 [+0.00221, +0.00316] | +0.00508 [-0.00371, +0.01428] |
+| Bản phối có giọng (17/119) | Bỏ stem, giữ nhãn | +0.03315 [+0.02080, +0.04533] | +0.00411 [+0.00233, +0.00599] | -0.03102 [-0.06343, -0.00223] |
+
+Ở cùng PQ, C3 tìm mọi giao điểm trên năm mức w của riêng từng hệ bỏ đầu vào và lấy fidelity cao nhất cho từng chỉ số. Hiệu điểm để trống nếu đường trung bình thiếu giao. CI95 dùng các lượt có giao. Số lượt cả hai hiệu cùng dương dùng toàn bộ lượt lấy lại bài.
+
+| Panel | Bài / cặp | Đối chứng | PQ đích | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Có giao / tổng | Thiếu giao | Cùng dương / tổng |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| FOCUS/vocal | 28 / 140 | Bỏ nhãn, giữ stem | 7.53381 | -0.00042 [-0.01849, +0.00260] | +0.00608 [-0.00670, +0.03222] | 10000 / 10000 | 0 | 4405 / 10000 |
+| FOCUS/vocal | 28 / 140 | Bỏ stem, giữ nhãn | 7.53381 | +0.02523 [+0.01511, +0.05184] | +0.10974 [+0.03850, +0.25929] | 9537 / 10000 | 463 | 9515 / 10000 |
+| DEV_FIT32 | 32 / 224 | Bỏ nhãn, giữ stem | 7.56636 | +0.00032 [-0.00496, +0.00215] | +0.00795 [+0.00027, +0.02798] | 10000 / 10000 | 0 | 6204 / 10000 |
+| DEV_FIT32 | 32 / 224 | Bỏ stem, giữ nhãn | 7.56636 | +0.01798 [+0.01086, +0.03182] | +0.04931 [+0.01535, +0.09594] | 9966 / 10000 | 34 | 9944 / 10000 |
+| Bản phối có giọng | 17 / 119 | Bỏ nhãn, giữ stem | 7.16587 | -0.00022 [-0.01393, +0.00235] | +0.00922 [-0.00264, +0.05817] | 10000 / 10000 | 0 | 4684 / 10000 |
+| Bản phối có giọng | 17 / 119 | Bỏ stem, giữ nhãn | 7.16587 | +0.02569 [+0.01682, +0.04774] | +0.06424 [+0.00749, +0.13831] | 9751 / 10000 | 249 | 9608 / 10000 |
+
+[Hiệu theo nguồn và mọi nghiệm của đường trung bình do C3 giao](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_paired.csv)
+
+C3 đã tính lại từ điểm gốc bốn hiệu fidelity tại cùng PQ và hai hiệu PQ tại cùng w trên FOCUS. Cả sáu hiệu, CI95 và các số đếm đều khớp. [Kiểm độc lập C1-149](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
+
+![Hiệu fidelity khi bỏ nhãn hoặc bỏ stem trên FOCUS](P1_ABLATIONS.png)
+
+Ký hiệu là hiệu điểm và đường ngang là CI95. Với đối chứng cùng PQ, CI95 chỉ dùng các lượt có giao. Bảng phía trên ghi độ phủ của từng đối chứng.
+
+### Khoảng cách phổ khi bỏ nhãn hoặc bỏ stem
+
+Hiệu lấy LSD của H-C1 trừ LSD của đối chứng. Giá trị âm nghĩa là phổ của ứng viên gần bản sạch hơn. Trên mỗi lượt, C3 chọn nghiệm có LSD thấp nhất của từng đối chứng. CI95 chỉ dùng các lượt có giao.
+
+| Panel | Nguồn / cặp | Đối chứng | ΔLSD, dB [CI95] | Lượt có giao | Thiếu giao | Lượt LSD thấp hơn |
+|---|---:|---|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | Bỏ nhãn, giữ stem | +0.04156 [-0.00125, +0.15952] | 10000 / 10000 | 0 | 313 / 10000 |
+| DEV_FIT32 | 32 / 224 | Bỏ stem, giữ nhãn | -0.40574 [-0.73365, -0.24848] | 9966 / 10000 | 34 | 9964 / 10000 |
+| FOCUS/vocal | 28 / 140 | Bỏ nhãn, giữ stem | +0.04986 [-0.01220, +0.42087] | 10000 / 10000 | 0 | 733 / 10000 |
+| FOCUS/vocal | 28 / 140 | Bỏ stem, giữ nhãn | -0.58431 [-1.23462, -0.34629] | 9537 / 10000 | 463 | 9516 / 10000 |
+| Bản phối có giọng | 17 / 119 | Bỏ nhãn, giữ stem | +0.05000 [-0.01063, +0.36209] | 10000 / 10000 | 0 | 674 / 10000 |
+| Bản phối có giọng | 17 / 119 | Bỏ stem, giữ nhãn | -0.56616 [-1.09920, -0.35705] | 9751 / 10000 | 249 | 9738 / 10000 |
+
+[Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/matched_lsd_visqol.csv)
+
+## Đường biên và các điểm vận hành
 
 | E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |
 |---|---:|---|---|---:|

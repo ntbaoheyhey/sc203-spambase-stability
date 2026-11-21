@@ -279,10 +279,15 @@ if __name__ == '__main__':
     check.add_argument('--conditioning',action='store_true',help='Check both matched conditioning controls for C1-121')
     check.add_argument('--conditioning-visqol',action='store_true',help='Check matched ViSQOL for C1-130 and export the measured xband variants for C2-135')
     check.add_argument('--frozen-e3-k4',type=Path,metavar='C2_RESULT',help='Check the two C1-142 FOCUS contrasts against the C2-149 result')
+    check.add_argument('--frozen-ablation-k4',metavar='PAIRED_BATCH',
+                       help='Recompute the six C1-149 FOCUS contrasts from the original variant batches')
     check.add_argument('--frozen-vocal-target',action='append',metavar='VOCAL_BATCH',
                        help='Compare the measured C2-147 stems with matched blend. Repeat for partial checkpoints.')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.frozen_ablation_k4:
+            collect(args.owner,args.name,{'frozen_ablation_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.frozen_vocal_target:
             collect(args.owner,args.name,{'frozen_vocal_sources.csv','frozen_vocal_paired.csv','frozen_mix_vocal_joint.csv'},
                     'k4',OUT/'devfit32_v34'/args.name)
@@ -325,6 +330,26 @@ if __name__ == '__main__':
             spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
             kernels=[control,*refs]
+        elif args.frozen_ablation_k4:
+            from guard_c3 import guard
+            published = args.frozen_ablation_k4
+            guard(published.split('/')[0], published)
+            plan = frozen_round_two_plan(lock)
+            def plan_for(ref, count):
+                status = json.loads((OUT/'devfit32_v34'/ref.split('/')[1]/'result.json').read_text())
+                assert status['status']=='COMPLETE' and status['split_lock']==lock and not status['failures']
+                assert status['complete']==status['requested']==count
+                return status['plan_id']
+            controls = []
+            for family, ref in [('IAD_PNULL_VSTEM_SONIC','cementtttt/sc203-c3-v34-no-prompt-pq-fast32-r1'),
+                                ('IAD_PLABELS_VNULL_SONIC','vanthinhh/sc203-c3-v34-no-vocal-pq-fast32-r1')]:
+                controls.append(dict(family=family,ref=ref,plan_id=plan_for(ref,1792)))
+            names = ('frozen_operating_k4_v35','blend_k4_v34','matched_power_v34','iad_s_k4_v34','scalar_k4_v34','e0_focus_v34')
+            spec = dict(lock=lock,members=members,original=original,e3_plan=plan_for(original,2240),
+                        frozen_ablation_k4=plan,controls=controls,published=published,
+                        analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
+            kernels = [original,plan['batch'],published,*(c['ref'] for c in controls)]
+            worker = Path('src/lanes/c3/refresh_devfit32_v34.py')
         elif args.frozen_e3_k4:
             plan = frozen_round_two_plan(lock)
             report_bytes = args.frozen_e3_k4.read_bytes()

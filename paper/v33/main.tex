@@ -50,7 +50,10 @@ $w=0.25$ were positive on 32 tracks and included zero on the
 prespecified 28-track FOCUS/vocal panel. On that panel, the
 intervals for a decoder with additional degradation labels and
 vocal features also included zero against the original IAD at
-matched quality.
+matched quality. Keeping labels fixed, the vocal input improved
+both fidelity measures. On 17 vocal tracks, the full model
+recovered 9.8--12.2 percentage points more excess vocal distance
+than matched blend across three separators.
 \end{abstract}
 
 \section{Introduction}
@@ -117,10 +120,8 @@ The method output is
 \begin{equation}
 Y_w=D_\theta(\hat z;E_{\mathrm{feat}}(X),w),\qquad w\in[0,1].
 \end{equation}
-The parameters of $R$, $E$, and the original $D$ remain frozen in IAD.
-Only $\theta$, the residual adapters, is trained. Gradients traverse
-the frozen decoder to reach these adapters. The input features come
-from the frozen encoder and do not update it.
+IAD freezes $R$, $E$ and $D$. Gradients through $D$ update
+only the residual adapters $\theta$. Input features come from $E$.
 
 \begin{figure}[ht]
 \centering
@@ -138,9 +139,8 @@ from the frozen encoder and do not update it.
 \draw[arrow] (e.east) -| node[pos=.2,below,font=\small] {$wA_\theta$} (d.south);
 \draw[arrow] (d.east) -- ++(.5,0) node[right,font=\small] {$Y_w$};
 \end{tikzpicture}
-\caption{F1. Information paths in the proposed IAD system.
-Only the adapters are trainable. The oracle experiment substitutes
-$E(C)$ for $\hat z$; it is labeled separately from practical restoration.}
+\caption{IAD information paths. The oracle experiment supplies
+$E(C)$ in place of the practical latent $\hat z$.}
 \label{fig:architecture}
 \end{figure}
 
@@ -153,15 +153,12 @@ Each adapter projects the input and decoder features to width 32,
 concatenates them, applies a three-tap convolution and SiLU, then
 projects back to the decoder width. The final projection is initialized
 to zero. Five adapters follow the five upsampling blocks, at waveform
-strides 256, 32, 8, 2, and 1. The mechanics runtime counted 229,856
-trainable parameters; a trained checkpoint must retain this binding.
+strides 256, 32, 8, 2, and 1, with 229,856 trainable parameters.
 The frozen Oobleck latent has 64 channels and a hop of 2,048 samples.
 
-At $w=0$, the implementation bypasses $X$ and calls the original
-decoder. Identity checks use the same latent and numerical path.
-The released $S$ includes PCM16 export/reload, whereas $Y_0$ is FLOAT;
-raw-decoder identity does not imply exported-byte identity.
-Feature interpolation must not conceal a support mismatch.
+At $w=0$, the original decoder bypasses $X$. We check identity
+on the same latent, numerical path and feature support. PCM16
+export/reload of $S$ can differ from the FLOAT output $Y_0$.
 
 \subsection{Oracle and Practical Training}
 E2 encodes clean training windows; E3 uses saved predicted latents
@@ -184,27 +181,33 @@ and log-magnitude L1 terms, using FFT sizes 512, 1,024, and 2,048.
 Hann windows use hop FFT/4 and no centering. No reference-fitted
 gain or shift is used; both methods share the loss and crop.
 
-The initial optimizer is AdamW at $10^{-4}$, zero weight decay,
-batch size one with four-step accumulation, and seed 20333.
-Step budget, data order, crop, loss, and precision are shared.
-The E2 pilot completed 400 steps on 64 training sources per arm;
-its sampled coordinates and recipe match. E3 trained the adapters for
-2,000 steps on 147 sources before the conditioning test in
-Section~\ref{sec:conditioning}.
-Checkpoint, probe, and RNG state are saved for resume.
+We use AdamW ($10^{-4}$, zero weight decay), batches of one,
+four-step accumulation and seed 20333. Arms share steps, order,
+crop, loss and precision. E2 used matched coordinates for 400 steps
+on 64 tracks per arm. E3 trained for 2,000 steps on 147 tracks
+before the conditioning test (Section~\ref{sec:conditioning}).
+Resumption uses saved checkpoints, probes and RNG state.
 
 \subsection{No-Input Baseline and Later Extensions}
-DFT0 uses the same code path with input access disabled, training the
-full decoder while retaining the frozen encoder and restorer. Its
-78,122,626 trainable parameters exceed IAD's 229,856, so it is
-not a parameter-matched ablation. This comparison tests
-whether gains can be explained by decoder adaptation alone.
+DFT0 disables input access on the same code path. With $R$ and
+$E$ frozen, it trains all 78,122,626 decoder parameters. This
+tests decoder adaptation alone with more capacity than IAD.
 
 The second-round candidate gates residuals with degradation labels
 and encodes the vocal estimated by HTDemucs from $X$. Two matched
 training ablations zero either the label vector or the vocal input
 while retaining the other. These comparisons isolate each component
 with its partner active.
+
+% C1-149: sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv.
+At the full model's PQ on 28 FOCUS tracks (140 pairs), adding
+the vocal input with labels present gained $0.0252$ Mel-SSIM
+(95\% CI $[0.0151,0.0518]$) and $0.110$~dB Multi-Mel-SNR
+($[0.039,0.259]$). Adding labels with the vocal input present
+gave $-0.0004$ $[-0.0185,0.0026]$ and $0.006$~dB
+$[-0.007,0.032]$. Intervals use 9,537 and 10,000 matched
+track draws, respectively. Both effects were positive in 9,515
+and 4,405 of all 10,000 draws.
 
 \subsection{Closest-Work Comparison}
 \begin{table}[ht]
@@ -310,28 +313,31 @@ Distances use extracted vocals over whole clips.}
 \end{table}
 
 % C1-119: sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv.
-E2 and $C_v$ shared the clean latent $E(C)$ on two vocal tracks
-(14 development pairs). In Table~\ref{tab:audit}'s separator order,
-E2 at $w=1$ removed 0.0946, 0.0971 and 0.1342 of the respective
-$C_v$ distances above floor (0.3504, 0.3586, 0.3777). Recovery was 27.0\%
-($[24.5,34.4]\%$), 27.1\% ($[22.7,44.0]\%$) and 35.5\%
-($[31.1,48.5]\%$). These pointwise 95\% intervals resample
-the two tracks.
+On two vocal tracks (14 pairs), E2 and $C_v$ shared $E(C)$.
+In Table~\ref{tab:audit}'s separator order, E2 at $w=1$ removed
+0.0946, 0.0971 and 0.1342 of the excess $C_v$ distances
+(0.3504, 0.3586, 0.3777). Recovery was 27.0\% $[24.5,34.4]$,
+27.1\% $[22.7,44.0]$ and 35.5\% $[31.1,48.5]$ (pointwise
+95\% intervals in percent by resampling tracks).
 
 % C1-132: sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv.
 % C1-134: sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv.
 % C1-141: sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv.
-On 17 vocal development tracks (119 pairs), E3 at $w=0.25$
-recovered $9.34\%$ (95\% CI $[6.97,11.77]\%$), $10.24\%$
-($[7.82,12.99]\%$), and $11.02\%$ ($[7.98,14.37]\%$) of
-the excess vocal distance of $S$ in Table~\ref{tab:audit}'s
-separator order. At matched mixture PQ (7.23186,
-$\alpha=0.11227$), recovery exceeded the 16-knot blend by
-4.65 $[2.17,7.33]$, 4.84 $[2.36,7.77]$, and 5.22
-$[2.72,8.34]$ percentage points (95\% CIs on 9,282 matched
-draws). In 8,812 of all 10,000 track draws, E3 beat both the
-matched blend and DFT0 on both mixture fidelity measures and
-was closer to the clean vocal than blend for all three separators.
+% C3-v35-028: sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv and frozen_mix_vocal_joint.csv.
+On 17 vocal tracks (119 pairs), E3 ($w=0.25$) recovered
+9.34\% $[6.97,11.77]$, 10.24\% $[7.82,12.99]$ and
+11.02\% $[7.98,14.37]$ of the excess vocal distance of $S$
+in the same separator order. At E3's mixture PQ (7.23186,
+$\alpha=0.11227$), gains over blend were 4.65 $[2.17,7.33]$,
+4.84 $[2.36,7.77]$ and 5.22 $[2.72,8.34]$ percentage points.
+Prompt-vocal ($w=0.50$) gained 11.67 $[8.79,16.25]$,
+9.80 $[6.62,13.58]$ and 12.19 $[9.82,15.44]$ points over
+blend at its own PQ (7.16587, $\alpha=0.24284$). The 95\%
+intervals against blend use 9,282 and 9,950 matched draws,
+respectively. E3 and prompt-vocal passed both mixture and vocal
+criteria on 8,812 and 8,880 of 10,000 track draws. This requires
+both mixture fidelities to beat blend and DFT0, and vocals closer
+to the clean-mix vocals than blend for all three separators.
 
 % C3-v35-021, sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv.
 % The original two-track pilot is separate (sc203-c3-v34-d3-k4-r1/d3_k4.csv).
@@ -346,9 +352,9 @@ gave $-0.176$ dB ($[-0.963,0.433]$) and $-0.029$ PQ
 threshold of $-0.05$. Both lower vocal bounds fell below zero.
 D3 required a strictly positive lower bound and was closed.
 
-Removing a redundant final chunk changed tail quality on 64
-training tracks. The PR5 schedule was preserved at the tested
-duration. All arms share chunk boundaries, support, precision and gain.
+Removing a redundant final chunk changed tail quality on 64 training
+tracks. All arms share PR5 boundaries at the tested duration,
+support, precision and gain.
 
 \subsection{Metrics and Evaluator Status}
 We measure fidelity with Mel-SSIM, Multi-Mel-SNR, ViSQOL,
@@ -361,10 +367,10 @@ Reference checks cover 28 items from four sources and eight
 fast/full-prefix comparisons. PQ and fidelity cover $C$, $X$,
 $D(E(X))$, $S$, E3, and IAD-$S$ on 32 tracks (224 pairs).
 
-For E3, vocal recovery is $\overline{d(S)-d(Y)}/\overline{d(S)-F}$,
-where $d$ measures distance to the extracted clean vocal and $F$ is the
-separator floor. E2 substitutes $C_v$ for $S$. Unsupported
-ratios are undefined.
+Vocal recovery is $\overline{d(S)-d(Y)}/\overline{d(S)-F}$ for
+positive denominators. Here $d$ is distance to the extracted clean
+vocal, $F$ the separator floor and bars denote track means. E2 uses $C_v$
+in place of $S$.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}

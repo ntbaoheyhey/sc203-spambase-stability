@@ -30,6 +30,7 @@ XBAND_MATCHED = Path("v34_xband_source_sensitivity/cosine_at_matched_pq.csv")
 STEMS_MATCHED = Path("v34_vocal_matched_controls/blend_grids_iads.csv")
 STEMS_FULL = STEMS_MATCHED.with_name("blend_grids_iads_full17.csv")
 SEPARATORS = {"htdemucs": "HTDemucs", "scnet_small": "SCNet-small", "melband_kj": "Mel-Band RoFormer"}
+ABLATION_LABELS = {"IAD_PNULL_VSTEM_SONIC": "Bỏ nhãn, giữ stem", "IAD_PLABELS_VNULL_SONIC": "Bỏ stem, giữ nhãn"}
 LABELS = {
     "S": "S",
     "X": "X",
@@ -1577,10 +1578,11 @@ def stem_recovery_interval(row, point_field="recovery_gain"):
     return effect_interval(row, point_field, "conditional_lo_recovery", "conditional_hi_recovery", percent=True)
 
 
-def frozen_spectral_comparisons(path, operating_path, selection):
+def frozen_spectral_comparisons(path, operating_path, selection, *, ablations=False):
     """Read C3's matched log-spectral distances on the complete panels of the frozen system."""
     panels = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
-    controls = {"BLEND": ("Blend", "16"), "IAD_SONIC": ("E3", "5")}
+    controls = ({family: (label, "5") for family, label in ABLATION_LABELS.items()} if ablations
+                else {"BLEND": ("Blend", "16"), "IAD_SONIC": ("E3", "5")})
     frozen = {r["scope"]: r for r in optional_summary(operating_path)
               if r["arm"] == selection["selected_arm"] and r["checkpoint_sha256"] == selection["checkpoint_sha256"]
               and r["k4_status"] == "MATCH"}
@@ -1605,12 +1607,122 @@ def frozen_spectral_comparisons(path, operating_path, selection):
                      f"{matched} / {draws} | {missing} | {wins} / {draws} |")
     if not table:
         return []
-    return ["", "### Khoảng cách phổ ở cùng PQ bản phối", "",
+    title = "Khoảng cách phổ khi bỏ nhãn hoặc bỏ stem" if ablations else "Khoảng cách phổ ở cùng PQ bản phối"
+    return ["", f"### {title}", "",
             "Hiệu lấy LSD của H-C1 trừ LSD của đối chứng. Giá trị âm nghĩa là phổ của ứng viên gần bản sạch hơn. "
             "Trên mỗi lượt, C3 chọn nghiệm có LSD thấp nhất của từng đối chứng. CI95 chỉ dùng các lượt có giao.", "",
             "| Panel | Nguồn / cặp | Đối chứng | ΔLSD, dB [CI95] | Lượt có giao | Thiếu giao | Lượt LSD thấp hơn |",
             "|---|---:|---|---:|---:|---:|---:|", *table, "",
             f"[Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình]({report_link(path)})"]
+
+
+def plot_frozen_ablations(cells, selection, path):
+    """Plot the measured FOCUS effects in their original units, showing conditional intervals separately."""
+    suffix = selection["selected_arm"][selection["selected_arm"].rindex("_w"):]
+    styles = [(suffix, "Cùng w", "#176a67", "o", .12, "lo", "hi"),
+              ("_AT_MATCHED_PQ", "Cùng PQ", "#a54720", "D", -.12, "conditional_lo", "conditional_hi")]
+    plotted_families = [family for family in ABLATION_LABELS if any(ref.startswith(family + "_") for ref, _ in cells)]
+    fig, axes = plt.subplots(1, 2, figsize=(8, 2.8), sharey=True)
+    for ax, metric, title in zip(axes, METRICS[1:], ("ΔMel-SSIM", "ΔMulti-Mel-SNR, dB")):
+        ax.axvline(0, color="#92989c", lw=1, ls="--", zorder=0)
+        for y, family in enumerate(plotted_families):
+            for ending, _, color, marker, offset, low, high in styles:
+                r = cells.get((family + ending, metric))
+                if r:
+                    if r[low] and r[high]:
+                        ax.hlines(y + offset, float(r[low]), float(r[high]), color=color, lw=2)
+                    if r["mean_delta"]:
+                        ax.plot(float(r["mean_delta"]), y + offset, marker, color=color, ms=5)
+        ax.set(xlabel=title, ylim=(len(plotted_families) - .55, -.45))
+        ax.spines[["right", "top", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.margins(x=.12)
+    axes[0].set_yticks(range(len(plotted_families)), [ABLATION_LABELS[f] for f in plotted_families])
+    fig.suptitle(f"Hiệu của prompt-vocal trừ từng đối chứng trên {selection['n_sources']} bài FOCUS "
+                 f"({selection['n_pairs']} cặp)", y=.97)
+    handles = [Line2D([], [], color=color, marker=marker, label=label) for _, label, color, marker, *_ in styles]
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False)
+    fig.subplots_adjust(left=.19, right=.98, top=.83, bottom=.34, wspace=.22)
+    fig.savefig(path, dpi=150, bbox_inches="tight", pad_inches=.13)
+    plt.close(fig)
+
+
+def frozen_ablations(path, selection):
+    """Read fixed-strength and matched-PQ comparisons for C2's two trained ablations."""
+    panels = {"FOCUS_union": ("FOCUS/vocal", selection["n_sources"], selection["n_pairs"]),
+              "DEV_FIT32": ("DEV_FIT32", 32, 224), "vocal_panel": ("Bản phối có giọng", 17, 119)}
+    arm = selection["selected_arm"]
+    suffix = arm[arm.rindex("_w"):]
+    refs = {family + ending for family in ABLATION_LABELS for ending in (suffix, "_AT_MATCHED_PQ")}
+    cells = {}
+    for row in optional_summary(path):
+        scope, ref, metric = row.get("scope"), row.get("reference"), row.get("metric")
+        if (scope not in panels or ref not in refs or metric not in METRICS or row.get("arm") != arm
+                or row.get("seed") != str(selection["seed"]) or not int(row["n_sources"])):
+            continue
+        _, size, pairs = panels[scope]
+        n, count = int(row["n_sources"]), int(row["n_pairs"])
+        if ((int(row["target_sources"]), int(row["target_pairs"])) != (size, pairs)
+                or not 1 <= n <= size or not n <= count <= pairs
+                or int(row["draws"]) != (selection["draws"] if n >= 2 else 0)):
+            raise ValueError(f"Unexpected ablation target panel for {scope}")
+        key = (scope, ref, metric)
+        if key in cells:
+            raise ValueError(f"Duplicate ablation contrast for {key}")
+        cells[key] = row
+    same_w, matched_pq = [], []
+    for scope, (panel, size, pairs) in panels.items():
+        for family, label in ABLATION_LABELS.items():
+            fixed = [cells.get((scope, family + suffix, metric)) for metric in METRICS]
+            if any(fixed):
+                effects = []
+                for r in fixed:
+                    if not r:
+                        effects.append("—")
+                        continue
+                    effect = effect_interval(r, "mean_delta", "lo", "hi")
+                    if (int(r["n_sources"]), int(r["n_pairs"])) != (size, pairs):
+                        effect += f" ({r['n_sources']} / {r['n_pairs']})"
+                    effects.append(effect)
+                same_w.append(f"| {panel} ({size}/{pairs}) | {label} | " + " | ".join(effects) + " |")
+            ref = family + "_AT_MATCHED_PQ"
+            mel, snr = (cells.get((scope, ref, metric)) for metric in METRICS[1:])
+            if not mel or not snr:
+                continue
+            shared = ("n_sources", "n_pairs", "target_pq", "grid_points", "draws", "supported_draws", "undefined_draws",
+                      "joint_supported_draws", "joint_wins", "status")
+            if any(mel[k] != snr[k] for k in shared) or mel["grid_points"] != "5":
+                raise ValueError(f"Ablation fidelities use different draws or curves for {scope} {label}")
+            draws, support, missing = (int(mel[k]) for k in ("draws", "supported_draws", "undefined_draws"))
+            wins = int(mel["joint_wins"] or 0)
+            if not (0 <= wins <= support <= draws and support + missing == draws and int(mel["joint_supported_draws"]) == support):
+                raise ValueError(f"Inconsistent ablation crossing counts for {scope} {label}")
+            effects = [effect_interval(r, "mean_delta", "conditional_lo", "conditional_hi") for r in (mel, snr)]
+            counts = f"{support} / {draws} | {missing} | {wins} / {draws}" if draws else "— | — | —"
+            matched_pq.append(f"| {panel} | {mel['n_sources']} / {mel['n_pairs']} | {label} | "
+                              f"{float(mel['target_pq']):.5f} | {effects[0]} | {effects[1]} | {counts} |")
+    if not same_w and not matched_pq:
+        return [], {}
+    lines = ["", "### Đóng góp của nhãn lỗi và nhánh giọng ở điểm đã khóa", "",
+             f"Mỗi hiệu lấy prompt-vocal w={selection['selected_w']:g} trừ hệ bỏ một đầu vào. "
+             "So với hệ bỏ nhãn đo tác dụng của nhãn khi giữ stem. So với hệ bỏ stem đo tác dụng của nhánh giọng khi giữ nhãn."]
+    if same_w:
+        lines.extend(("", "Ở cùng w, mỗi ô ghi hiệu [CI95 theo bài]. Nếu chỉ một phần panel có điểm, "
+                      "số bài/cặp dùng cho ô đó nằm trong ngoặc.", "",
+                      "| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB |",
+                      "|---|---|---:|---:|---:|", *same_w))
+    if matched_pq:
+        lines.extend(("", "Ở cùng PQ, C3 tìm mọi giao điểm trên năm mức w của riêng từng hệ bỏ đầu vào và lấy fidelity "
+                      "cao nhất cho từng chỉ số. Hiệu điểm để trống nếu đường trung bình thiếu giao. CI95 dùng các lượt "
+                      "có giao. Số lượt cả hai hiệu cùng dương dùng toàn bộ lượt lấy lại bài.", "",
+                      "| Panel | Bài / cặp | Đối chứng | PQ đích | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | "
+                      "Có giao / tổng | Thiếu giao | Cùng dương / tổng |",
+                      "|---|---:|---|---:|---:|---:|---:|---:|---:|", *matched_pq))
+    full_focus = {(ref, metric): r for (scope, ref, metric), r in cells.items()
+                  if scope == "FOCUS_union" and metric in METRICS[1:]
+                  and (int(r["n_sources"]), int(r["n_pairs"])) == (selection["n_sources"], selection["n_pairs"])
+                  and (r["mean_delta"] or r.get("conditional_lo"))}
+    return [*lines, "", f"[Hiệu theo nguồn và mọi nghiệm của đường trung bình do C3 giao]({report_link(path)})"], full_focus
 
 
 def frozen_pq_profile(path, selection):
@@ -1752,8 +1864,8 @@ def frozen_paired_vocals(folder, selection, controls_path):
     verified = {r["model"]: r for r in paired if r["k4_status"] == "MATCH"}
     if verified:
         lines.extend(("", "R đo phần khoảng cách của S vượt sàn mà ứng viên thu hẹp. Hiệu khoảng cách lấy blend trừ ứng viên. "
-                      "ΔR dương khi ứng viên phục hồi nhiều hơn blend. CI95 của R dùng các lượt lấy lại bài. "
-                      "Hai CI95 so với blend chỉ dùng các lượt có giao.", "",
+                      f"ΔR dương khi ứng viên phục hồi nhiều hơn blend. CI95 của R dùng toàn bộ {draws} lượt lấy lại bài. "
+                      "Hai CI95 so với blend chỉ dùng các lượt có giao. CI95 của tỷ lệ cần mẫu số dương ở mọi lượt dùng cho khoảng.", "",
                       "| Bộ tách | R của H-C1, % [CI95] | Hiệu khoảng cách [CI95] | ΔR trước blend, điểm phần trăm [CI95] |",
                       "|---|---:|---:|---:|"))
         for model, label in SEPARATORS.items():
@@ -1781,7 +1893,8 @@ def frozen_paired_vocals(folder, selection, controls_path):
                 if (int(ref["mix_joint_wins"]) != int(r["mix_wins"]) or int(ref["supported_draws"]) != matched
                         or not math.isclose(float(ref["target_mix_pq"]), target, rel_tol=0, abs_tol=1e-10)):
                     raise ValueError("Full-panel vocal comparison differs from the frozen blend reference")
-        lines.extend(("", "Bản phối đạt khi cả hai fidelity vượt blend ở cùng PQ và DFT0. Giọng đạt khi ứng viên "
+        lines.extend(("", f"H-C1 đạt đồng thời hai điều kiện trong {r['both']}/{draws} lượt. "
+                      "Bản phối đạt khi cả hai fidelity vượt blend ở cùng PQ và DFT0. Giọng đạt khi ứng viên "
                       "gần stem tách từ bản sạch hơn blend theo cả ba bộ tách. Mọi lượt thiếu giao nằm trong mẫu số.", "",
                       *mix_vocal_partition(r)))
     return [*lines, "", " · ".join(links)]
@@ -2641,6 +2754,8 @@ def main():
     parser.add_argument("--joint-dir", type=Path, help="C3 directory with joint controls and blend support on the matching grid")
     parser.add_argument("--vocal-pair-dir", type=Path,
                         help="C3's partial or full paired stem release for the frozen prompt-vocal candidate.")
+    parser.add_argument("--ablation-dir", type=Path,
+                        help="C3's e3_paired.csv directory for trained no-prompt and no-vocal comparisons.")
     parser.add_argument("--operating-dir", type=Path, action="append", default=[],
                         help="Add a C3 FOCUS operating_points.csv directory for the four paired fidelity contrasts.")
     parser.add_argument("--eq-dir", type=Path, help="C3 summary directory for the single-effect FOCUS EQ comparator")
@@ -2665,6 +2780,12 @@ def main():
         paired_vocal_lines = frozen_paired_vocals(vocal_pair_dir, selected, vocal_control_path)
     if args.vocal_pair_dir and not paired_vocal_lines:
         parser.error(f"No paired vocal summary for the selected candidate in {vocal_pair_dir}")
+    ablation_lines, ablation_focus = [], {}
+    if selected and (args.ablation_dir or allarms or args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2"):
+        ablation_dir = args.ablation_dir or base / "sc203-c3-v34-ablations-paired32-r2"
+        ablation_lines, ablation_focus = frozen_ablations(ablation_dir / "e3_paired.csv", selected)
+    if args.ablation_dir and not ablation_lines:
+        parser.error(f"No trained ablation contrasts for the selected candidate in {args.ablation_dir}")
     candidate_power, candidate_arm = [], None
     if args.candidate_e0:
         power_file, candidate_arm = args.candidate_e0
@@ -2945,6 +3066,38 @@ def main():
             selection_lines.extend(frozen_pq_profile(pq_profile / "dft0_pq_power.csv", selected))
     if args.vocal_pair_dir and not selection_lines:
         selection_lines.extend(paired_vocal_lines)
+    if args.ablation_dir or current_hc1:
+        selection_lines.extend(ablation_lines)
+        if ablation_lines:
+            k4_path = base / "sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv"
+            k4 = {(r["reference"], r["metric"]): r for r in optional_summary(k4_path)
+                  if r["scope"] == "FOCUS_union" and r["arm"] == selected["selected_arm"]
+                  and (r["n_sources"], r["n_pairs"]) == (str(selected["n_sources"]), str(selected["n_pairs"]))
+                  and r["checkpoint_sha256"] == selected["checkpoint_sha256"] and r["k4_status"] == "MATCH"
+                  and Path(r["published_ref"]).name == ablation_dir.name}
+            suffix = selected["selected_arm"][selected["selected_arm"].rindex("_w"):]
+            expected = {(family + ending, metric) for family in ABLATION_LABELS
+                        for ending, metric in [(suffix, "pq"), ("_AT_MATCHED_PQ", "mel_ssim"), ("_AT_MATCHED_PQ", "mmsnr")]}
+            if k4.keys() == expected:
+                selection_lines.extend(("", "C3 đã tính lại từ điểm gốc bốn hiệu fidelity tại cùng PQ và hai hiệu PQ "
+                                        "tại cùng w trên FOCUS. Cả sáu hiệu, CI95 và các số đếm đều khớp. "
+                                        f"[Kiểm độc lập C1-149]({report_link(k4_path)})"))
+                stem_gain = [k4["IAD_PLABELS_VNULL_SONIC_AT_MATCHED_PQ", m] for m in METRICS[1:]]
+                label_gain = [k4["IAD_PNULL_VSTEM_SONIC_AT_MATCHED_PQ", m] for m in METRICS[1:]]
+                if (all(r["conditional_lo"] and float(r["conditional_lo"]) > 0 for r in stem_gain)
+                        and all(r["conditional_lo"] and r["conditional_hi"] and
+                                float(r["conditional_lo"]) <= 0 <= float(r["conditional_hi"]) for r in label_gain)):
+                    lead = (f"Ở cùng PQ trên {selected['n_sources']} bài FOCUS/{selected['n_pairs']} cặp, "
+                            "thêm stem khi giữ nhãn làm tăng cả hai chỉ số fidelity của bản phối. Khi thêm nhãn "
+                            "và giữ stem, cả hai CI95 đều chứa 0.")
+        if ablation_focus:
+            plot_frozen_ablations(ablation_focus, selected, out / "P1_ABLATIONS.png")
+            selection_lines.extend(("", "![Hiệu fidelity khi bỏ nhãn hoặc bỏ stem trên FOCUS](P1_ABLATIONS.png)", "",
+                                    "Ký hiệu là hiệu điểm và đường ngang là CI95. Với đối chứng cùng PQ, CI95 chỉ dùng "
+                                    "các lượt có giao. Bảng phía trên ghi độ phủ của từng đối chứng."))
+        if ablation_lines:
+            selection_lines.extend(frozen_spectral_comparisons(ablation_dir / "matched_lsd_visqol.csv",
+                base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv", selected, ablations=True))
     e0_lines = []
     if grid_sizes == {"16"} and dft_release and candidate_arm != PRACTICAL[1]:
         e0_lines = design_power_summary(base / "sc203-c3-v34-joint-power16-r1/joint_power.csv", PRACTICAL[1])
@@ -2955,7 +3108,8 @@ def main():
         "# P1 · Đường biên fidelity–quality",
         "",
         "Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở. [Thiết kế và quyết định trước cổng](../v33/G1_RULE.md)",
-        *selection_lines,
+        *(["", "## Ứng viên prompt-vocal ở điểm đã khóa", *selection_lines,
+           "", "## Đường biên và các điểm vận hành"] if selection_lines else []),
         "",
         *(["| E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |",
            "|---|---:|---|---|---:|", *headline_rows, "", headline_source, ""]

@@ -411,6 +411,46 @@ class ParetoControls(unittest.TestCase):
         with TemporaryDirectory() as empty:
             self.assertEqual(self.pareto.baseline_quality_summary(Path(empty)), [])
 
+    def test_trained_ablations_distinguish_fixed_strength_and_missing_mean_crossings(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+        selected = json.loads(freeze.read_text())
+        no_prompt, no_vocal = "IAD_PNULL_VSTEM_SONIC", "IAD_PLABELS_VNULL_SONIC"
+        panel = dict(scope="FOCUS_union", arm=selected["selected_arm"], seed=selected["seed"], target_sources=28,
+                     target_pairs=140, n_sources=12, n_pairs=60, draws=selected["draws"])
+        # A mean outside support can coexist with matched bootstrap draws on this subset.
+        matched = dict(panel, reference=no_prompt + "_AT_MATCHED_PQ", target_pq=7.2, grid_points=5,
+                       mean_delta="", status="OUTSIDE_SUPPORT", supported_draws=3500, undefined_draws=6500,
+                       joint_supported_draws=3500, joint_wins=2100, conditional_lo=-.05, conditional_hi=.15)
+        fixed = dict(panel, reference=no_vocal + "_w0500", metric="pq", mean_delta=.04, lo=-.02, hi=.10)
+        rows = [dict(matched, metric="mel_ssim"), dict(matched, metric="mmsnr"), fixed,
+                dict(fixed, arm="IAD_SONIC_w0500", mean_delta=99.)]
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / "e3_paired.csv"
+            fields = {key: "" for row in rows for key in row}
+            write_csv(path, [fields | row for row in rows])
+            out = folder / "P1"
+            subprocess.run([sys.executable, str(ROOT / "scripts/v34/update_pareto.py"),
+                            str(base / "sc203-c3-v34-allarms-full32-r1/arm_summary.csv"),
+                            "--output", str(out), "--ablation-dir", str(folder)], cwd=ROOT, check=True)
+            report = (out / "P1_PARETO.md").read_text()
+            self.assertIn("Bỏ stem, giữ nhãn | +0.04000 [-0.02000, +0.10000] (12 / 60) | — | — |", report)
+            self.assertIn("12 / 60 | Bỏ nhãn, giữ stem | 7.20000 | — [-0.05000, +0.15000]", report)
+            self.assertIn("| 3500 / 10000 | 6500 | 2100 / 10000 |", report)
+            self.assertNotIn("+99.00000", report)
+            self.assertFalse((out / "P1_ABLATIONS.png").exists())
+            complete = [fields | row | dict(n_sources=28, n_pairs=140) for row in rows]
+            write_csv(path, complete)
+            _, figure_rows = self.pareto.frozen_ablations(path, selected)
+            self.assertEqual(set(figure_rows), {(no_prompt + "_AT_MATCHED_PQ", m) for m in ("mel_ssim", "mmsnr")})
+            self.pareto.plot_frozen_ablations(figure_rows, selected, folder / "focus.png")
+            self.assertTrue((folder / "focus.png").is_file())
+            rows[1]["joint_wins"] = 2101
+            write_csv(path, [fields | row for row in rows])
+            with self.assertRaisesRegex(ValueError, "different draws"):
+                self.pareto.frozen_ablations(path, selected)
+
     def test_spectral_comparisons_and_pq_planning_use_the_frozen_system(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34"
         profile = base / "sc203-c3-v34-hc1-frozen0500-pq-profile-r1"
@@ -430,6 +470,23 @@ class ParetoControls(unittest.TestCase):
         other = dict(selected, checkpoint_sha256="other")
         self.assertEqual(self.pareto.frozen_spectral_comparisons(spectral, operating, other), [])
         self.assertEqual(self.pareto.frozen_pq_profile(power, other), [])
+
+    def test_published_round_two_panel_uses_the_verified_counts_for_each_model(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1"
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            subprocess.run([sys.executable, str(ROOT / "scripts/v34/update_pareto.py"), str(base / "arm_summary.csv"),
+                            "--output", str(out)], cwd=ROOT, check=True)
+            report = (out / "P1_PARETO.md").read_text()
+            self.assertTrue((out / "P1_ABLATIONS.png").is_file())
+        self.assertIn("thêm stem khi giữ nhãn", report.splitlines()[0])
+        self.assertIn("| Bản phối đạt | 8880 | 0 |", report)
+        self.assertIn("| Bản phối chưa đạt | 1070 | 50 |", report)
+        self.assertIn("| Bản phối đạt | 8812 | 2 |", report)
+        self.assertIn("+19.51 [+13.94, +27.11]", report)
+        self.assertIn("+11.67 [+8.79, +16.25]", report)
+        self.assertIn("| 9537 / 10000 | 463 | 9515 / 10000 |", report)
+        self.assertIn("Kiểm độc lập C1-149", report)
 
     def test_candidate_e0_preserves_e3_and_checks_the_frozen_point_before_writing(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34"

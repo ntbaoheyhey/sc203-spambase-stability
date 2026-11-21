@@ -122,13 +122,15 @@
 
 - C1-148 hoàn tất ở C3-v35-027. Trên 28 nguồn FIT/140 cặp, cân theo nhãn của 231/256 nguồn GATE có đại diện cho ΔPQ H-C1 trừ DFT0 bằng +0,12736 [CI95 có điều kiện +0,00244 đến +0,25055]. P1 có đủ sáu hiệu LSD so với blend và E3 tại cùng PQ trên ba panel DEV_FIT. [Độ nhạy của kiểm PQ](G1_RULE.md#độ-nhạy-của-pq-theo-nhãn-ở-điểm-h-c1-đã-khóa) · [Hiệu LSD do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/matched_lsd_visqol.csv)
 
+- C3-v35-028 hoàn tất C1-149. Ở cùng PQ trên 28 bài FOCUS/140 cặp, H-C1 vượt hệ bỏ stem ở cả hai fidelity (9.515/10.000 lượt cùng dương, 9.537 lượt giao). Trước hệ bỏ nhãn, cả hai CI95 chứa 0 (4.405/10.000 lượt cùng dương). Trên 17 bài có giọng/119 cặp, C3 hoàn tất phép ghép của C1-147. Có 8.880/10.000 lượt cùng đạt điều kiện bản phối và giọng, 50 lượt thiếu giao. P1, Phần II và bản thảo đã có các kết quả theo nguồn. [Ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv) · [Giọng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Số lượt đạt](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_mix_vocal_joint.csv)
+
 ## IN PROGRESS
 
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
 - C3 hoàn thiện power toàn luật của checkpoint 5868c197dcaa ở w=0,50 khi ViSQOL và FAD-CLAP đã có cùng nguồn. C1 đưa ước lượng vào P1 ở đúng arm. Quyết định trước cổng đã ghi ở C1-143. [Hiệu chuẩn dưới giả thuyết không](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv) · [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)
-- C3 hoàn tất ViSQOL và FAD-CLAP, rồi ghép stem H-C1 với đối chứng C1-147 trên cùng lượt nguồn ở cả ba bộ tách. C2-150 đã xác nhận ba arm đủ 2.000 bước. C3 chấm hai bản ablation để C1 đọc hiệu của nhãn khi giữ stem và hiệu của stem khi giữ nhãn. Tám cửa sổ loss TRAIN và phân tích xband thăm dò C2-151 (8 nguồn/9 cặp) chưa trả lời hai phép so này. [Kế hoạch ghép](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
-- Stem E3, hai đối chứng đầu vào, blend và DFT0 đã có đủ 17/17 nguồn. C1 theo dõi phần điểm chất lượng và stem riêng của H-C1. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
+- C3 chấm ViSQOL và FAD-CLAP của cả ba hệ vòng hai, cùng stem của hai hệ bỏ đầu vào. C1 sẽ đối chiếu phần chất lượng và giọng trên đúng tập nguồn có điểm. [Kế hoạch ghép](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
+- EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
 ## NOT STARTED

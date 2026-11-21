@@ -80,3 +80,9 @@ C1-125 đã có K4 lưới 16 tại w=0,25, 4/4 hàng khớp từ điểm gốc.
 C1 giữ DEV_GATE đóng cho E3 trong thiết kế đã xét. Pin f9c968b9c1 chứa 325 kịch bản toàn luật và 75 kịch bản hiệu chuẩn trên FOCUS 28 nguồn/140 cặp. Trong kịch bản thiết kế, E3 w=0,25 có power 12,81% [CI95 MC 12,17% đến 13,48%] ở n=128 và 48,05% [47,07% đến 49,03%] ở n=256. [Bảng power](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv) · [Hiệu chuẩn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-matched-null16-r1/matched_null_calibration.csv)
 
 C3-v34-089 đã giao đủ 15 hiệu ViSQOL và 15 hiệu FAD của shuffle so với E3 cùng w trên ba panel. H-C1 dùng tên arm C2 đặt trong request DEV_FIT32. Khi có điểm và embedding của prompt-vocal, dùng `--e0-candidate-family IAD_PLABELS_VSTEM_SONIC`. Hai họ ablation là `IAD_PNULL_VSTEM_SONIC` và `IAD_PLABELS_VNULL_SONIC`. Phép thử bằng dữ liệu giả đã phân biệt điểm H-C1 với E3 khi cả hai cùng có mặt.
+
+## Vòng hai · C1-148, C1-149 và giọng đã khóa
+
+C1 đã tích hợp C1-148 ở ae058d87db. C1-149 có bốn hiệu fidelity khớp PQ và hai ΔPQ cùng w, đều đủ K4 trên 28 nguồn/140 cặp. C2-154/155 có bảng theo nguồn ở năm w và chín biến thể xband. Điểm giọng của ứng viên đã khớp K4 trên đủ 17/119 và cả ba separator, với 8.880/10.000 lượt cùng thuận cho bản phối và giọng. [C1-149](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/SUMMARY.md) · [Hai ablation](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/SUMMARY.md) · [Giọng của điểm đã khóa](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/SUMMARY.md)
+
+Còn ba batch quality của ứng viên và hai ablation, cùng batch stem của hai ablation. Cờ thu và chạy E0 toàn luật ở NEXT_ACTIONS. Lấy điểm terminal từ tài khoản sở hữu, dùng viewer private nội bộ cho đầu vào C3 khác tài khoản. C1-143 giữ G1 đóng.
