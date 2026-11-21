@@ -9,7 +9,7 @@
 | C3 giao các điểm bổ sung trên lưới 16 nút của C4 | Theo C1-113, dùng tọa độ `blend_alpha` của C4 với các bảng C3 cho cùng nguồn. Báo mọi nghiệm, CI theo nguồn và số lượt thiếu giao. Mốc α của lưới 11 nút được ghi riêng. [Lưới khóa](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/314f0566aab60d1fef38d19a3b8d8a14ba8e7362/docs/lanes/c4/BASELINE_FREEZE_v34.md) |
 | C3 mở rộng bảng ghép chung C1-114 ra ngoài 12 nguồn | Đọc bốn nhóm lượt và hiệu nhỏ hơn ở từng w trên đúng mask. C2-119 đã có bảng 28 nguồn với đủ fidelity, còn thiếu 144 ô PQ blend. [Bảng hiện tại](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/def722cff7ad43bc2cec9ce668db7978340880b9/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_joint_controls.csv) |
 | C3 giao PQ các nội điểm blend/M1 và bảng hiệu ghép theo nguồn | Xét w = 0,25 trước rồi đọc cả năm w. Đối chiếu cả Mel-SSIM, Multi-Mel-SNR, miền PQ của IAD-S, các lượt mất giao, raw KL và sai số xband trên FOCUS. |
-| C3 giao ViSQOL và vocal theo separator | Đọc số nguồn đủ cặp, tử và mẫu của tỷ lệ thu hồi vocal cho từng separator. Dùng bằng chứng này để quyết định nhánh stem nếu cần vòng 2. |
+| C3 giao thêm ViSQOL hoặc mở rộng vocal từ năm nguồn hiện có | Ghép trên cùng nguồn, cùng bảy biến thể, cùng clean và recipe. Báo thay đổi R, tử, mẫu và thay đổi PQ trong cùng lượt bootstrap. [Kết quả ghép trên năm nguồn](../../../outputs/lanes/c2/v34_vocal_operating_points.csv) |
 | P1 có thêm điểm blend và các thước đo chất lượng | Ghép với DFT0 cố định đã có điểm ở đủ năm w E3. Nếu cần vòng hai, dùng lựa chọn ablation đã ghi trong DECISIONS. |
 | C1 khóa G1 và C2 đã chọn cấu hình, checkpoint, w trên DEV_FIT32 | Gửi FREEZE cho C1 và C3. |
 
