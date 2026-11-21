@@ -4,8 +4,8 @@ Lịch sử: docs/lanes/c4/REQUEST_C4_v33.md
 1. Đọc STATE_C4.md, NEXT_ACTIONS.md, HANDOFF_C4.md.
 2. Đọc ~/Documents/ChatGPT/sc203-lanes/INBOX_C4.md và ACCOUNT_LEASES.json.
 3. Kiểm STOP tác nghiệp, đĩa, push, đối soát mọi job active qua API, đúng một dispatcher C4.
-4. Đọc BASELINE_PLAN_v33.md, DECISIONS.md và LEARNING_v33.md trước compute.
-5. Giao AT2 và AT3 qua AG_QUEUE.md theo v34 rồi tiếp tục công việc C4.
+4. Đọc BASELINE_FREEZE_v34.md, BASELINE_PLAN_v33.md, DECISIONS.md và LEARNING_v33.md trước compute.
+5. AT2 và AT3 đã có trong AG_OUTBOX.md. Dùng SEPARATOR_NOTE_v34.md và STRONG_FOCUS_v34.md.
 6. C3 sở hữu harness sau C1 merge; C4 dùng pin. DFT0 dùng code C2 --no-x cùng ngân sách.
 7. Không đọc DEV_GATE trước FREEZE; không OFFICIAL/test60; không tải audio/latent/checkpoint về Mac.
 8. Giữ automation sc203-c4-t-th-c và prefix C4; luật dừng lịch sử trong handoff không còn hiệu lực.

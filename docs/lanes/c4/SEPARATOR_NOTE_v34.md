@@ -2,7 +2,7 @@ C2 nên dùng **HTDemucs làm separator chính** để lấy đặc trưng vocal
 
 | Separator và checkpoint | Sàn F đã công bố, 48 nguồn vocal [CI95] | Giây cho hai clip X, theo thứ tự nguồn | Giấy phép |
 |---|---:|---:|---|
-| HTDemucs, 955717e8 | 0,2620 [0,2311 đến 0,3028] | 1,61 và 1,59 | Demucs phát hành theo MIT. [Tác giả](https://github.com/facebookresearch/demucs#license) |
+| HTDemucs, 955717e8 | 0,2620 [0,2311 đến 0,3028] | 1,61 và 1,59 | Code MIT. Tác giả giới hạn weight phát hành cho mục đích khoa học. [Giải thích của tác giả](https://github.com/facebookresearch/demucs/issues/327#issuecomment-1134828611) |
 | SCNet-small, 1bc0d1ab | 0,2496 [0,2172 đến 0,2954] | 1,27 và 1,27 | MIT cho code và checkpoint phát hành. [Xác nhận của tác giả](https://github.com/starrytong/SCNet/issues/35) |
 | Mel-Band RoFormer KJ, 87201f4d | 0,2656 [0,2323 đến 0,3115] | 11,98 và 12,25 | Model card của đúng weight ghi MIT. [Model card](https://huggingface.co/KimberleyJSN/melbandroformer/blob/ac9b0614ab3cd7f77219e18ba494dfd93956c348/README.md) |
 

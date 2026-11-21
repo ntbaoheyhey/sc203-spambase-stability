@@ -589,6 +589,35 @@ def common_pq_results(path, blend_points, grid_nodes):
     return lines, mel
 
 
+def joint_support_bounds(path):
+    """Read the full-panel bounds that use IAD-S and the two blend endpoints."""
+    if not path.is_file():
+        return []
+    with path.open(newline="") as src:
+        rows = list(csv.DictReader(src))
+    if not rows:
+        return []
+    statuses = {"JOINT_CROSSING_GUARANTEED": "Có", "OUTSIDE_IADS": "Ngoài IAD-S",
+                "INTERIOR_PQ_NEEDED": "Cần PQ nội điểm"}
+    lines = [
+        "", "### Cận số lượt ghép được cả hai đối chứng trên toàn panel", "",
+        "Nếu PQ đích nằm giữa S và X, đường blend liên tục theo α phải đạt PQ đó. "
+        "Lập luận áp dụng cho cả lưới 11 và 16 mức. Cận trên là số lượt có giao với IAD-S. "
+        "Cận dưới trên DEV_FIT32 đếm trực tiếp các lượt vừa được S/X kẹp vừa có giao IAD-S. "
+        "Cận dưới trên FOCUS/vocal dùng hai số đếm riêng, cộng lại rồi trừ tổng số lượt và lấy tối thiểu bằng 0. "
+        "Hai cận mô tả số lượt có thể ghép. CI95 của hiệu fidelity cần điểm tại các nghiệm blend.", "",
+        "| Panel | w | Nguồn / cặp | PQ E3 | Cả hai đạt PQ trung bình | S/X kẹp | IAD-S có giao | Cận số lượt ghép cả hai | Tổng lượt |",
+        "|---|---:|---:|---:|---|---:|---:|---:|---:|",
+    ]
+    for row in rows:
+        scope = "FOCUS/vocal" if row["scope"] == "FOCUS_union" else row["scope"]
+        lines.append(f"| {scope} | {float(row['e3_w']):g} | {row['n_sources']} / {row['n_pairs']} "
+                     f"| {float(row['target_pq']):.5f} | {statuses[row['point_status']]} | {row['s_x_bracketed']} "
+                     f"| {row['iads_supported']} | {row['joint_lower']}–{row['joint_upper']} | {row['draws']} |")
+    lines.extend(("", f"[Điểm hai đầu, miền PQ IAD-S và căn cứ của từng cận]({report_link(path)})"))
+    return lines
+
+
 def read_blend_support(path):
     if not path.is_file():
         return []
@@ -660,8 +689,9 @@ def blend_endpoint_support(path, rows=None):
                          f"| {counts[3]} | {counts[4]} | {counts[5]} |")
         lines.extend(("", f"[Điểm giao và độ phủ trên đúng tập có đủ lưới]({report_link(path)})"))
         if path.parent.name == "sc203-c3-v34-blend12-support-r1":
-            lines.extend(("", "C3-v34-056 dùng 11 mức α cách nhau 0,10. Lưới C4 đã khóa cho G1 có thêm "
-                          "năm mức 0,05, 0,15, 0,25, 0,35 và 0,45. [Cấu hình lưới G1](../v33/G1_RULE.md)"))
+            lines.extend(("", "C3-v34-056 dùng 11 mức α cách nhau 0,10. C4-v34-008 đã giao waveform cho "
+                          "đủ 16 mức trên 32 nguồn/224 cặp, gồm năm mức bổ sung 0,05, 0,15, 0,25, 0,35 và 0,45. "
+                          "[Lưới α cùng yêu cầu chấm M1 và POST](../../outputs/lanes/c4/requests/v34_post_full.json)"))
     return lines
 
 
@@ -1275,6 +1305,8 @@ def main():
     if paired:
         lines.extend(blend_endpoint_support(support_file, support_rows))
         lines.extend(common_lines)
+        if common_lines:
+            lines.extend(joint_support_bounds(base.parent.parent / "c2/v34_joint_pq_support_bounds.csv"))
         lines.extend(practical_comparisons(paired_file, paired))
         if match and int(match["n_sources"]) > 4:
             lines.extend(blend_design_results(base.parent.parent / "c2/v34_blend_fidelity_intervals"))

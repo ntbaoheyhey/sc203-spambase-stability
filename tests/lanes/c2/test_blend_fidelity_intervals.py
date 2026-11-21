@@ -3,14 +3,16 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
 from blend_fidelity_intervals import strict_intervals
-from blend_extension_matched_pq import mean_crossings
+from blend_extension_matched_pq import completed_sources, mean_crossings
 from blend_grid_v34 import blend_grid, grid_columns, score_rows
-from compare_pq_controls_v34 import compare_controls
+from compare_pq_controls_v34 import compare_controls, support_counts
 
 
 class BlendCoordinates(unittest.TestCase):
@@ -79,6 +81,39 @@ class BlendCoordinates(unittest.TestCase):
         rows = compare_controls(np.ones((3, 2)), np.zeros((3, 2)), ['mel_ssim', 'mmsnr'])
         for row in rows:
             self.assertEqual((row['lo'], row['hi'], row['both_fidelities_positive']), (0., 0., 0))
+
+    def test_endpoint_support_bounds_for_every_possible_interior(self):
+        iads = np.array([True, True, True, False, False])
+        ends = np.array([True, True, False, True, False])
+        counts = support_counts(iads, ends)
+        self.assertEqual((counts['count_only_lower'], counts['joint_lower'], counts['joint_upper']), (1, 2, 3))
+        self.assertEqual((counts['missing_lower'], counts['missing_upper']), (2, 3))
+        for mask in range(1 << len(ends)):
+            extra = np.array([bool(mask & (1 << i)) for i in range(len(ends))])
+            hits = int((iads & (ends | extra)).sum())
+            self.assertLessEqual(counts['joint_lower'], hits)
+            self.assertLessEqual(hits, counts['joint_upper'])
+
+    def test_focus_uses_eligible_variants_and_rejects_unlabelled_source_means(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'requests').mkdir()
+            members = [dict(row_id=key, source_id=sid) for key, sid in [('a1','a'), ('a2','a'), ('b1','b')]]
+            request = dict(split='DEV_FIT', gate_eligible=False, items=members)
+            (root / 'requests/v34_e3_iad_devfit32_full.json').write_text(json.dumps(request))
+            table = root / 'scores.csv'
+            header = 'source_id,arm,metric,n_variants,n_eligible,value'
+            focus = SimpleNamespace(population=lambda rows: (set(), set(), {'a2','b1'}))
+            with patch('blend_extension_matched_pq.C2_OUTPUT', root), patch.dict(sys.modules, {'e0_focus_v34': focus}):
+                table.write_text(header+'\na,S,pq,2,2,8\n')
+                with self.assertRaisesRegex(ValueError, 'scope=FOCUS_union'):
+                    completed_sources(table, ['S'], ['pq'], include_pilot=True, scope='FOCUS_union')
+                table.write_text('scope,'+header+'\nDEV_FIT32,a,S,pq,2,2,8\nFOCUS_union,a,S,pq,1,1,7\n'
+                                 'FOCUS_union,b,S,pq,1,0,\nFOCUS_union,a,BLEND_A005,pq,1,1,6\n')
+                ids, counts, values = completed_sources(table, ['S'], ['pq'], include_pilot=True,
+                                                        scope='FOCUS_union', require_all_blend_arms=False)
+                self.assertEqual((ids, dict(counts)), (['a'], {'a': 1, 'b': 1}))
+                self.assertEqual(values.tolist(), [[[7.]]])
 
 
 class BlendFidelityIntervals(unittest.TestCase):

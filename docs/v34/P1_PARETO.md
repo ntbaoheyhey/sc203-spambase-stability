@@ -199,7 +199,7 @@ C3 dựng lại PQ đích, hai đầu S và X và cả đường blend trên đ�
 
 [Điểm giao và độ phủ trên đúng tập có đủ lưới](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend12-support-r1/e3_pq_support.csv)
 
-C3-v34-056 dùng 11 mức α cách nhau 0,10. Lưới C4 đã khóa cho G1 có thêm năm mức 0,05, 0,15, 0,25, 0,35 và 0,45. [Cấu hình lưới G1](../v33/G1_RULE.md)
+C3-v34-056 dùng 11 mức α cách nhau 0,10. C4-v34-008 đã giao waveform cho đủ 16 mức trên 32 nguồn/224 cặp, gồm năm mức bổ sung 0,05, 0,15, 0,25, 0,35 và 0,45. [Lưới α cùng yêu cầu chấm M1 và POST](../../outputs/lanes/c4/requests/v34_post_full.json)
 
 ## Blend và IAD-S tại PQ của E3 trên cùng nguồn
 
@@ -217,6 +217,25 @@ C2 dùng lưới blend 11 mức và năm mức w của IAD-S. Mỗi lượt boot
 Trong 4089/10000 lượt ghép được cả hai, với mỗi metric C2 lấy hiệu nhỏ hơn giữa E3 trừ blend và E3 trừ IAD-S. CI95 mô tả có điều kiện là [+0.03169, +0.05764] Mel-SSIM và [+0.13264, +0.73527] dB Multi-Mel-SNR.
 
 [Miền PQ, nghiệm trên đường trung bình và số lượt của C2](../../outputs/lanes/c2/v34_blend_iads_common_pq.csv)
+
+### Cận số lượt ghép được cả hai đối chứng trên toàn panel
+
+Nếu PQ đích nằm giữa S và X, đường blend liên tục theo α phải đạt PQ đó. Lập luận áp dụng cho cả lưới 11 và 16 mức. Cận trên là số lượt có giao với IAD-S. Cận dưới trên DEV_FIT32 đếm trực tiếp các lượt vừa được S/X kẹp vừa có giao IAD-S. Cận dưới trên FOCUS/vocal dùng hai số đếm riêng, cộng lại rồi trừ tổng số lượt và lấy tối thiểu bằng 0. Hai cận mô tả số lượt có thể ghép. CI95 của hiệu fidelity cần điểm tại các nghiệm blend.
+
+| Panel | w | Nguồn / cặp | PQ E3 | Cả hai đạt PQ trung bình | S/X kẹp | IAD-S có giao | Cận số lượt ghép cả hai | Tổng lượt |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| DEV_FIT32 | 0 | 32 / 224 | 7.63582 | Có | 7562 | 10000 | 7562–10000 | 10000 |
+| DEV_FIT32 | 0.25 | 32 / 224 | 7.61925 | Có | 9032 | 8701 | 8175–8701 | 10000 |
+| DEV_FIT32 | 0.5 | 32 / 224 | 7.57038 | Có | 9860 | 4965 | 4936–4965 | 10000 |
+| DEV_FIT32 | 0.75 | 32 / 224 | 7.52290 | Ngoài IAD-S | 9935 | 2147 | 2140–2147 | 10000 |
+| DEV_FIT32 | 1 | 32 / 224 | 7.46811 | Ngoài IAD-S | 9992 | 622 | 621–622 | 10000 |
+| FOCUS/vocal | 0 | 28 / 140 | 7.58095 | Có | 7037 | 10000 | 7037–10000 | 10000 |
+| FOCUS/vocal | 0.25 | 28 / 140 | 7.57027 | Có | 7619 | 7586 | 5205–7586 | 10000 |
+| FOCUS/vocal | 0.5 | 28 / 140 | 7.53410 | Có | 9162 | 5310 | 4472–5310 | 10000 |
+| FOCUS/vocal | 0.75 | 28 / 140 | 7.49720 | Ngoài IAD-S | 9520 | 3201 | 2721–3201 | 10000 |
+| FOCUS/vocal | 1 | 28 / 140 | 7.44071 | Ngoài IAD-S | 9915 | 1361 | 1276–1361 | 10000 |
+
+[Điểm hai đầu, miền PQ IAD-S và căn cứ của từng cận](../../outputs/lanes/c2/v34_joint_pq_support_bounds.csv)
 
 ## Hiệu ghép theo nguồn của E3 dùng đúng X
 
