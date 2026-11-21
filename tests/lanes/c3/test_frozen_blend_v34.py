@@ -237,6 +237,12 @@ class FrozenBlend(unittest.TestCase):
         common=dict(scope='test',n_sources=2,n_pairs=14,draws=5,seed=20261120)
         rows=check_conditioning(means,common,['a','b'],dict(reported=reports,donor_request_sha256='fixture'))
         self.assertEqual([r['k4_status'] for r in rows],['MATCH','MATCH'])
+        quality = dict(reports[0],metric='visqol',target_visqol=5.,positive_draws=2)
+        del quality['source_ids'], quality['both_fidelities_positive']
+        checked, = check_conditioning(means[:,:,:,:2],common,['a','b'],
+                                      dict(reported=[quality],donor_request_sha256='fixture'),('visqol',))
+        self.assertEqual((checked['k4_status'],checked['both_supported'],checked['positive_draws']),
+                         ('MATCH',2,2))
 
     def test_dft0_reference_uses_complete_sources_after_each_mask(self):
         with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):

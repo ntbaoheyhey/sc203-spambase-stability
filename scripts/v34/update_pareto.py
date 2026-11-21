@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 import math
 import os
 from pathlib import Path
@@ -25,6 +26,10 @@ WEIGHTS = (0, 250, 500, 750, 1000)
 PRACTICAL = [f"IAD_SONIC_w{w:04d}" for w in WEIGHTS]
 IAD_S = [f"IAD_S_SONIC_w{w:04d}" for w in WEIGHTS]
 SHUFFLE = [f"IAD_SHUFFLE_SONIC_w{w:04d}" for w in WEIGHTS]
+XBAND_MATCHED = Path("v34_xband_source_sensitivity/cosine_at_matched_pq.csv")
+STEMS_MATCHED = Path("v34_vocal_matched_controls/blend_grids_iads.csv")
+STEMS_FULL = STEMS_MATCHED.with_name("blend_grids_iads_full17.csv")
+SEPARATORS = {"htdemucs": "HTDemucs", "scnet_small": "SCNet-small", "melband_kj": "Mel-Band RoFormer"}
 LABELS = {
     "S": "S",
     "X": "X",
@@ -51,6 +56,13 @@ for i, arm in enumerate(ORACLE[1:], 1):
 def report_link(path):
     report_dir = Path(__file__).resolve().parents[2] / "docs" / "v34"
     return os.path.relpath(path.resolve(), report_dir)
+
+
+def optional_summary(path):
+    if not path.is_file():
+        return []
+    with path.open(newline="") as stream:
+        return list(csv.DictReader(stream))
 
 
 def value(row, arm):
@@ -267,8 +279,50 @@ def draw_eq_effects(axes, comparisons):
     axes[0].legend(loc="center right", fontsize=8, framealpha=0.95)
 
 
+def draw_matched_subsets(axes, xband, stem_panels):
+    error, recovery = axes
+    r = xband[0]
+    error.set_title(f"Xband · {r['n_sources']} nguồn, {r['n_pairs']} biến thể\nE3 trừ sai số IAD-S lớn nhất ở cùng PQ",
+                    loc="left", fontsize=11, weight="bold")
+    for r in xband:
+        w = float(r["target_w"])
+        if r["cosine_vs_max_control_conditional_lo"]:
+            error.vlines(w, float(r["cosine_vs_max_control_conditional_lo"]),
+                         float(r["cosine_vs_max_control_conditional_hi"]), color="#ad5136", lw=2)
+        if r["delta_cosine_vs_max_control"]:
+            error.scatter(w, float(r["delta_cosine_vs_max_control"]), color="#ad5136", zorder=3)
+    error.set_xticks([float(r["target_w"]) for r in xband],
+                     [f"{float(r['target_w']):g}\n{r['supported_draws']}/{r['draws']}" for r in xband])
+    error.set_xlabel("w của E3 · lượt có giao / lượt lấy mẫu")
+    error.set_ylabel("Δ sai số cosin (dương = xấu hơn)")
+    error.text(0.02, 0.98, "Điểm = giao trên mẫu gốc\nĐoạn = CI95 trên các lượt có giao",
+               transform=error.transAxes, va="top", fontsize=8)
+
+    recovery.set_title("Stem giọng · E3 trừ blend 16 mức\nTại PQ bản phối của E3 w=0,25",
+                       loc="left", fontsize=11, weight="bold")
+    for path, stems in stem_panels.items():
+        blend = [row for row in stems if row["blend_nodes"] == "16" and row["reference"] == "blend"
+                 and row["recovery_gain"] and row["conditional_lo_recovery"] and row["conditional_hi_recovery"]]
+        if not blend:
+            continue
+        offset, color, marker = (0.09, "#117c76", "o") if path == STEMS_FULL else (-0.09, "#617489", "s")
+        positions = [list(SEPARATORS).index(row["model"]) + offset for row in blend]
+        recovery.vlines(positions, [100 * float(row["conditional_lo_recovery"]) for row in blend],
+                        [100 * float(row["conditional_hi_recovery"]) for row in blend], color=color, lw=2)
+        recovery.scatter(positions, [100 * float(row["recovery_gain"]) for row in blend],
+                         color=color, marker=marker, zorder=3, label=f"{blend[0]['n_sources']} nguồn/{blend[0]['n_pairs']} cặp")
+    recovery.set_xticks(range(len(SEPARATORS)), [s.replace(" ", "\n") for s in SEPARATORS.values()])
+    recovery.set_xlim(-0.45, len(SEPARATORS) - 0.55)
+    recovery.set_ylabel("ΔR (điểm phần trăm)")
+    recovery.legend(fontsize=8, loc="upper left", ncol=2)
+    for ax in axes:
+        ax.axhline(0, lw=0.8, color="#525252")
+        ax.grid(axis="y", alpha=0.16)
+        ax.spines[["top", "right"]].set_visible(False)
+
+
 def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_name="lưới blend",
-         iads_range=None, eq_comparisons=None, conditioning=None, e2_rows=None):
+         iads_range=None, eq_comparisons=None, conditioning=None, e2_rows=None, *, xband=(), stems=()):
     panels = [(rows, n, f"{'Panel ban đầu' if n == 4 else 'DEV_FIT32'} · {n} nguồn")]
     if n != 32 and all(complete(full_rows, arm, 32) for arm in ("S", "X")):
         panels.insert(0, (full_rows, 32, "DEV_FIT32 · 32 nguồn"))
@@ -276,7 +330,8 @@ def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_nam
         panels.append((e2_rows, 4, "Panel ban đầu · 4 nguồn"))
 
     two_cohorts = len(panels) == 2
-    extra_rows = int(bool(blend_points)) + int(bool(eq_comparisons))
+    show_subsets = bool(xband and stems)
+    extra_rows = int(bool(blend_points)) + int(bool(eq_comparisons)) + int(show_subsets)
     header_gap = 0.21 if conditioning else 0
     height = (8.4 if two_cohorts else 5.1) + 3.4 * extra_rows + header_gap
     fig, axes = plt.subplots(len(panels) + extra_rows, 2, squeeze=False, figsize=(12, height))
@@ -298,6 +353,8 @@ def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_nam
                 ax.scatter(q, control, s=35, facecolor="white", edgecolor="#252525", zorder=6)
     if eq_comparisons:
         draw_eq_effects(axes[len(panels)], eq_comparisons)
+    if show_subsets:
+        draw_matched_subsets(axes[len(panels) + int(bool(eq_comparisons))], xband, stems)
     if blend_points:
         axes[-1, 1].sharex(axes[-1, 0])
         draw_blend_effects(axes[-1], blend_points, iads_range)
@@ -964,7 +1021,50 @@ def blend_grid_sensitivity(current, previous_file):
             "|---|---:|---:|---:|---:|---:|", *rows, "", f"[Hiệu và CI95 trên lưới 11]({report_link(previous_file)})"]
 
 
-def operating_point_controls(folder, paired, paired_file):
+def stem_grid_results(rows, path):
+    if not rows:
+        return []
+    panel = rows[0]
+    lines = [
+        "", f"### Phục hồi stem ở PQ khớp trên {panel['n_sources']} nguồn", "",
+        f"Tại w E3={float(panel['e3_w']):g}, PQ bản phối là {float(panel['target_mix_pq']):.5f} "
+        f"trên cùng {panel['n_sources']} nguồn/{panel['n_pairs']} cặp có đủ stem ở cả hai lưới. "
+        f"Panel bản phối có giọng gồm {panel['target_sources']} nguồn/{panel['target_pairs']} cặp. "
+        "ΔR dương khi E3 lấy lại nhiều hơn blend phần khoảng cách từ S đến stem sạch vượt sàn của bộ tách.", "",
+        "| Lưới blend | α tại PQ đích | Bộ tách | ΔR, điểm phần trăm [CI95 có điều kiện] | Lượt khớp blend / tổng |",
+        "|---:|---:|---|---:|---:|",
+    ]
+    for r in rows:
+        if r["reference"] != "blend":
+            continue
+        roots = json.loads(r["mean_crossing_intervals"])["blend"]
+        alpha = ", ".join(f"{a:.5f}" if a == b else f"{a:.5f}–{b:.5f}" for a, b in roots) or "—"
+        gain = f"{100 * float(r['recovery_gain']):+.2f}" if r["recovery_gain"] else "—"
+        ci = (f"[{100 * float(r['conditional_lo_recovery']):+.2f}, {100 * float(r['conditional_hi_recovery']):+.2f}]"
+              if r["conditional_lo_recovery"] else "[—]")
+        lines.append(f"| {r['blend_nodes']} | {alpha} | {SEPARATORS[r['model']]} | {gain} {ci} "
+                     f"| {r['supported_draws']} / {r['draws']} |")
+    lines.extend(("", f"CI95 lấy từ {panel['draws']} lượt bootstrap theo nguồn, giữ các lượt khớp blend."))
+    if panel["exact_ordered_draws"]:
+        lines.append(f"Bảng sau duyệt đủ {panel['exact_ordered_draws']} dãy có thứ tự lấy lại chính "
+                     f"{panel['n_sources']} nguồn. Mỗi dãy được đếm một lần.")
+        matched, total, closer = "exact_supported", "exact_ordered_draws", "exact_all_three_closer"
+    else:
+        lines.append("Bảng sau đếm trên cùng các lượt bootstrap theo nguồn.")
+        matched, total, closer = "supported_draws", "draws", "all_three_closer_draws"
+    lines.extend(("Cột cuối đếm trường hợp stem của E3 gần stem sạch hơn từng đối chứng ở cả ba bộ tách.", "",
+                  "| Lưới | Đối chứng tại PQ đích | Có giao / tất cả | Cả ba bộ tách / có giao |", "|---:|---|---:|---:|"))
+    for r in rows:
+        if r["model"] == "htdemucs" and r["reference"] in ("joint", "blend"):
+            label = "Blend và IAD-S" if r["reference"] == "joint" else "Blend"
+            lines.append(f"| {r['blend_nodes']} | {label} | {r[matched]} / {r[total]} | {r[closer]} / {r[matched]} |")
+    pq_range = json.loads(panel["pq_ranges"])["s_reencode"]
+    lines.extend(("", f"Miền PQ trung bình của IAD-S trên {panel['n_sources']} nguồn là [{pq_range[0]:.5f}, {pq_range[1]:.5f}]. "
+                  f"[PQ, khoảng cách stem, ΔR và số dãy của C2]({report_link(path)})"))
+    return lines
+
+
+def operating_point_controls(folder, paired, paired_file, stems):
     """Show the delivered practical checks at C2's exploratory strengths."""
     lines = []
     shuffle = folder / "v34_shuffle_matched_pq.csv"
@@ -994,28 +1094,29 @@ def operating_point_controls(folder, paired, paired_file):
             lines.append(f"| {scope} | {float(r['e3_w']):g} | {r['n_sources']} / {r['n_pairs']} "
                          f"| {float(r['target_pq']):.5f} | {r['metric']} | {point} | {ci} | {basis} |")
         lines.extend(("", links))
-    vocal = folder / "v34_vocal_operating_points.csv"
-    if vocal.is_file():
+    vocal_files = [p for p in (folder / "v34_vocal_operating_points_full17.csv",
+                               folder / "v34_vocal_operating_points.csv") if p.is_file()]
+    if vocal_files:
         lines.extend(("", "## Phần giọng phục hồi tại các điểm vận hành", "",
                       "R chia mức giảm khoảng cách đến stem C cho phần khoảng cách của S vượt sàn của cùng "
                       "separator. Các hiệu R và CI95 dưới đây tính bằng điểm phần trăm. PQ đo trên cả bản phối "
                       "của chính các nguồn đã có đủ stem, kể cả khi nhãn vocal của quần thể đích rộng hơn.", "",
                       "| E3 so với hệ tham chiếu | Separator | Nguồn / cặp | R E3 / R tham chiếu (%) | ΔR [CI95], điểm % | ΔPQ bản phối [CI95] |",
                       "|---|---|---:|---:|---:|---:|"))
-        models = {"htdemucs": "HTDemucs", "scnet_small": "SCNet-small", "melband_kj": "Mel-Band RoFormer"}
-        with vocal.open(newline="") as stream:
-            for r in csv.DictReader(stream):
+        for vocal in vocal_files:
+            for r in optional_summary(vocal):
                 w = float(r["e3_w"])
                 if (w, r["reference"]) not in ((0.25, "DFT0_SONIC"), (1, PRACTICAL[1])):
                     continue
                 ref = "DFT0 w=1" if r["reference"] == "DFT0_SONIC" else "E3 w=0,25"
                 lo, hi = r["recovery_gain_lo"], r["recovery_gain_hi"]
                 ci = f"[{100*float(lo):+.2f}, {100*float(hi):+.2f}]" if lo and hi else "[—]"
-                lines.append(f"| E3 w={w:g} trừ {ref} | {models[r['model']]} | {r['n_sources']} / {r['n_pairs']} "
+                lines.append(f"| E3 w={w:g} trừ {ref} | {SEPARATORS[r['model']]} | {r['n_sources']} / {r['n_pairs']} "
                              f"| {100*float(r['target_recovery']):.2f} / {100*float(r['reference_recovery']):.2f} "
                              f"| {100*float(r['recovery_gain']):+.2f} {ci} | {float(r['delta_pq']):+.5f} "
                              f"[{float(r['pq_lo']):+.5f}, {float(r['pq_hi']):+.5f}] |")
-        lines.extend(("", f"[Khoảng cách, tử, mẫu và CI95 ghép của C2]({report_link(vocal)})"))
+        lines.extend(("", " · ".join(f"[Điểm vận hành và CI95 trên {('17' if 'full17' in p.stem else '5')} nguồn]({report_link(p)})"
+                                     for p in vocal_files)))
     matched_vocals = folder / "v34_vocal_matched_controls"
     for filename, comparison in (("conditioning.csv", "IAD-S và shuffle"), ("blend_iads.csv", "blend và IAD-S")):
         path = matched_vocals / filename
@@ -1029,6 +1130,20 @@ def operating_point_controls(folder, paired, paired_file):
                           f"{r['draws_both']}/{r['draws']} lượt khớp cả {comparison} tại PQ đích {float(r['target_mix_pq']):.5f}. "
                           f"Duyệt mọi dãy lấy nguồn có thứ tự cho {r['exact_supported']}/{r['exact_ordered_draws']} "
                           f"dãy ghép được cả hai. [Khoảng cách và hiệu R so với {comparison}]({report_link(path)})"))
+    for path, rows in stems.items():
+        lines.extend(stem_grid_results(rows, folder / path))
+    conditioned = matched_vocals / "conditioning_full17.csv"
+    joint = [r for r in optional_summary(conditioned) if float(r["e3_w"]) == 0.25 and r["reference"] == "joint"]
+    if joint:
+        lines.extend(("", "### Phục hồi stem so với hai đối chứng đầu vào tại cùng PQ", "",
+                      "| Bộ tách | Nguồn / cặp | ΔR nhỏ hơn trước IAD-S và shuffle, điểm % [CI95] "
+                      "| Cùng khớp / tổng | Cả ba gần stem sạch hơn / cùng khớp |", "|---|---:|---:|---:|---:|"))
+        for r in joint:
+            lines.append(f"| {SEPARATORS[r['model']]} | {r['n_sources']} / {r['n_pairs']} "
+                         f"| {100 * float(r['recovery_gain']):+.2f} [{100 * float(r['conditional_lo_recovery']):+.2f}, "
+                         f"{100 * float(r['conditional_hi_recovery']):+.2f}] | {r['supported_draws']} / {r['draws']} "
+                         f"| {r['all_three_closer_draws']} / {r['supported_draws']} |")
+        lines.extend(("", f"[Đối chứng trên cùng các nguồn có giọng]({report_link(conditioned)})"))
     return lines
 
 
@@ -1053,12 +1168,23 @@ def focus_eq_operating_point(folder):
                              f"| {point} | {ci} |")
     if not lines:
         return []
-    return ["", "### E3 w=0,25 trừ DeepAFx-ST trên từng loại EQ", "",
+    report = ["", "### E3 w=0,25 trừ DeepAFx-ST trên từng loại EQ", "",
             "C2 so hai điểm vận hành đã đo. Xband có CI95 ghép trực tiếp theo nguồn. "
             "Với dark, C2 lấy hiệu của hai trung bình so với cùng S trên cùng tám nguồn. "
             "Hai CI95 riêng so với S được ghi trong CSV.", "",
             "| Lỗi đơn | Nguồn / cặp | Metric | Hiệu E3 trừ EQ | CI95 ghép |", "|---|---:|---|---:|---|",
             *lines, "", " · ".join(links)]
+    stems_path = folder / "vocal_distance_complete.csv"
+    stems = [r for r in optional_summary(stems_path) if r["arm"] == PRACTICAL[1] and r["scope"] in ("dark", "xband")]
+    if stems:
+        report.extend(("", "Khoảng cách stem đo trên các nguồn có giọng của từng lỗi đơn. Hiệu âm nghĩa là "
+                       "giọng tách từ DeepAFx-ST gần stem sạch hơn giọng tách từ E3.", "",
+                       "| Lỗi | Bộ tách | Nguồn / cặp | Khoảng cách EQ trừ E3 w=0,25 [CI95] |", "|---|---|---:|---:|"))
+        for r in stems:
+            report.append(f"| {r['scope']} | {SEPARATORS[r['model']]} | {r['n_sources']} / {r['n_pairs']} "
+                          f"| {float(r['eq_minus_arm']):+.5f} [{float(r['lo']):+.5f}, {float(r['hi']):+.5f}] |")
+        report.extend(("", f"[So sánh stem trên các biến thể EQ có giọng]({report_link(stems_path)})"))
+    return report
 
 
 def joint_conditioning_controls(path, full):
@@ -1196,7 +1322,6 @@ def matched_visqol(path):
 def vocal_recovery(path, *, clean_latent=False):
     if not path.is_file():
         return []
-    models = {"htdemucs": "HTDemucs", "scnet_small": "SCNet-small", "melband_kj": "Mel-Band RoFormer"}
     reference = "C_ORACLE_ROUNDTRIP" if clean_latent else "S"
     arms = ORACLE[1:] if clean_latent else PRACTICAL
     title = "E2 giữ cố định latent sạch E(C)" if clean_latent else "Mức phục hồi giọng của E3 so với S"
@@ -1207,15 +1332,15 @@ def vocal_recovery(path, *, clean_latent=False):
              "C3 tính R bằng tỉ số hai trung bình nguồn. Tử là mức giảm khoảng cách đến stem C, mẫu là phần "
              "khoảng cách của S vượt sàn theo cùng separator.")
     lines = ["", f"## {title}", "", description + " CI95 lấy mẫu lại nguồn và tính lại cả tỉ số.", "",
-             "| w | Separator | Nguồn đủ / đích | Tử | Mẫu | R (%) [CI95] | Lượt mẫu số thiếu |",
-             "|---:|---|---:|---:|---:|---|---:|"]
+             "| w | Separator | Nguồn đủ / đích | Cặp | Tử | Mẫu | R (%) [CI95] | Lượt mẫu số thiếu |",
+             "|---:|---|---:|---:|---:|---:|---|---:|"]
     with path.open(newline="") as stream:
         for r in csv.DictReader(stream):
-            if r["arm"] not in arms or r["reference_arm"] != reference or r["model"] not in models or not r["recovery"]:
+            if r["arm"] not in arms or r["reference_arm"] != reference or r["model"] not in SEPARATORS or not r["recovery"]:
                 continue
             ci = (f"[{100*float(r['recovery_lo']):.2f}, {100*float(r['recovery_hi']):.2f}]"
                   if r["recovery_lo"] and r["recovery_hi"] else "[—]")
-            lines.append(f"| {int(r['arm'][-4:])/1000:g} | {models[r['model']]} | {r['n_sources']} / {r['n_target']} "
+            lines.append(f"| {int(r['arm'][-4:])/1000:g} | {SEPARATORS[r['model']]} | {r['n_sources']} / {r['n_target']} | {r.get('n_pairs', '—')} "
                          f"| {float(r['numerator']):.5f} | {float(r['denominator']):.5f} "
                          f"| {100*float(r['recovery']):.2f} {ci} | {r['undefined_draws']} |")
     lines.extend(("", f"[Ước lượng R của C3 theo separator]({report_link(path)})"))
@@ -1354,7 +1479,7 @@ def focus_safeguards(folder, paired):
     return lines
 
 
-def xband_controls(folder, paired):
+def xband_controls(folder, paired, xband=()):
     """Show the paired xband contrast and C2's interpolation of the control means."""
     means_file = Path(__file__).resolve().parents[2] / "outputs/lanes/c2/v34_xband_iads_matched_means.csv"
     error_file = folder / "e3_type_errors.csv"
@@ -1434,6 +1559,30 @@ def xband_controls(folder, paired):
                 lines.append(f"| {float(row['w']):g} | {names[row['metric']]} | {row['n_sources']} / {row['n_pairs']} "
                              f"| {full} | {conditional} | {row['supported_draws']} / {row['draws']} | {row['missing_draws']} |")
         lines.extend(("", f"[Khoảng và độ phủ khi ghép PQ của C2]({report_link(intervals)})"))
+    if xband:
+        lines.extend(("", "### Sai số cosin ở cùng PQ", "",
+                      "E3 được so với sai số cosin **lớn nhất** của IAD-S trong các nghiệm khớp PQ. "
+                      "Hiệu dương nghĩa là E3 tái tạo phổ kém hơn IAD-S ở mọi nghiệm. "
+                      "Cả hai fidelity tăng khi Mel-SSIM và Multi-Mel-SNR đều cao hơn IAD-S ở mọi nghiệm. "
+                      "Điều kiện không kém hơn về xband của G1 so E3 với S.", "",
+                      "| w E3 | Nguồn / cặp | Δ sai số cosin [CI95 trên lượt có giao] | Có giao / tổng "
+                      "| Cả hai fidelity tăng | Sai số tăng | Cả ba cùng tăng |",
+                      "|---:|---:|---:|---:|---:|---:|---:|"))
+        for r in xband:
+            point = f"{float(r['delta_cosine_vs_max_control']):+.6f}" if r["delta_cosine_vs_max_control"] else "—"
+            ci = f"[{float(r['cosine_vs_max_control_conditional_lo']):+.6f}, {float(r['cosine_vs_max_control_conditional_hi']):+.6f}]"
+            lines.append(f"| {float(r['target_w']):g} | {r['n_sources']} / {r['n_pairs']} | {point} {ci} "
+                         f"| {r['supported_draws']} / {r['draws']} | {r['both_fidelities_higher_draws']} "
+                         f"| {r['higher_error_than_all_controls_draws']} | {r['both_fidelities_higher_and_error_higher_draws']} |")
+        lines.extend(("", f"[Sai số và fidelity trên cùng các lượt khớp IAD-S]({report_link(means_file.parent / XBAND_MATCHED)})"))
+        visqol = next((r for r in xband if float(r["target_w"]) == 0.25 and r.get("delta_visqol")), None)
+        if visqol:
+            path = (means_file.parent / XBAND_MATCHED).with_name("cosine_visqol_at_matched_pq.csv")
+            lines.extend(("", f"Ở w E3=0,25, hiệu ViSQOL so với IAD-S là {float(visqol['delta_visqol']):+.5f} MOS-LQO "
+                          f"[CI95 {float(visqol['visqol_conditional_lo']):+.5f}, {float(visqol['visqol_conditional_hi']):+.5f}]. "
+                          f"Trong {visqol['supported_draws']} lượt có giao, {visqol['all_three_fidelities_higher_draws']} lượt "
+                          f"có cả ba fidelity cao hơn. Trong đó {visqol['all_three_fidelities_higher_and_error_higher_draws']} "
+                          f"lượt cũng có sai số cosin lớn hơn ở mọi nghiệm. [ViSQOL trên cùng các lượt nguồn]({report_link(path)})"))
     return lines
 
 
@@ -1748,12 +1897,21 @@ def main():
     support_rows = read_blend_support(support_file)
     focus_support = matching_focus_support(blend_points, support_rows)
     conditioning_lines, conditioning_points = [], {}
+    c2_dir = base.parent.parent / "c2"
+    xband, stems = [], {}
     if dft_release:
         conditioning_lines, conditioning_points = joint_conditioning_controls(
-            base.parent.parent / "c2/v34_conditioning_joint_pq.csv", full)
+            c2_dir / "v34_conditioning_joint_pq.csv", full)
+        xband_file = (c2_dir / XBAND_MATCHED).with_name("cosine_visqol_at_matched_pq.csv")
+        xband = [r for r in optional_summary(xband_file if xband_file.is_file() else c2_dir / XBAND_MATCHED)
+                 if r["comparison"] == "matched_pq" and float(r["target_w"]) > 0]
+        for path in (STEMS_FULL, STEMS_MATCHED):
+            panel = [r for r in optional_summary(c2_dir / path) if float(r["e3_w"]) == 0.25]
+            if panel:
+                stems[path] = panel
     e2_rows = panels.get("DEV_FIT_E2_4")
     plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name,
-         iads_range, eq_comparisons, conditioning_points, e2_rows)
+         iads_range, eq_comparisons, conditioning_points, e2_rows, xband=xband, stems=stems)
     e3_w1 = [r for r in paired if r.get("scope") == "DEV_FIT32" and r.get("arm") == PRACTICAL[-1]]
     vs_s = {r["metric"]: r for r in e3_w1 if r["reference"] == "S" and r["n_sources"] == "32"
             and r["n_pairs"] == "224" and r["mean_delta"]}
@@ -2029,7 +2187,6 @@ def main():
     if paired:
         lines.extend(blend_endpoint_support(support_file, support_rows))
         lines.extend(common_lines)
-        c2_dir = base.parent.parent / "c2"
         focus_curves = c2_dir / "v34_focus_source_curves" if dft_release else None
         if common_lines and (not joint_file.is_file() or dft_release):
             lines.extend(joint_support_bounds(c2_dir / "v34_joint_pq_support_bounds.csv",
@@ -2038,7 +2195,7 @@ def main():
         if comparison_dir.name == "sc203-c3-v34-blend-checkpoint-summary-r1" or dft_release:
             lines.extend(vocal_mix_controls(c2_dir / "v34_vocal_mix_controls", grid))
         if dft_release:
-            lines.extend(operating_point_controls(c2_dir, paired, paired_file))
+            lines.extend(operating_point_controls(c2_dir, paired, paired_file, stems))
             lines.extend(conditioning_lines)
             if grid:
                 lines.extend(three_control_results(c2_dir / f"v34_blend{grid}_support_partition.csv", grid))
@@ -2054,14 +2211,17 @@ def main():
                     with shuffle_scalar.open(newline="") as stream:
                         shuffle_rows = list(csv.DictReader(stream))
                 lines.extend(conditioning_quality(shuffle_rows, shuffle_scalar, shuffle_fad, donor_swap=True))
-            lines.extend(vocal_recovery(base / "sc203-c3-v34-vocal-practical32-r1/vocal_summary.csv"))
+            vocal = base / "sc203-c3-v34-vocal-method32-resume-r2/vocal_summary.csv"
+            if not vocal.is_file():
+                vocal = base / "sc203-c3-v34-vocal-practical32-r1/vocal_summary.csv"
+            lines.extend(vocal_recovery(vocal))
             lines.extend(vocal_recovery(base / "sc203-c3-v34-vocal-oracle2-resume-r1/oracle_vocal_summary.csv",
                                         clean_latent=True))
         lines.extend(practical_comparisons(paired_file, paired))
         if match and int(match["n_sources"]) > 4:
             lines.extend(blend_design_results(c2_dir / "v34_blend_fidelity_intervals", focus_curves))
         lines.extend(focus_safeguards(comparison_dir, paired))
-        lines.extend(xband_controls(comparison_dir, paired))
+        lines.extend(xband_controls(comparison_dir, paired, xband))
     lines.extend(eq_lines)
     if dft_release:
         lines.extend(focus_eq_operating_point(base.parent.parent / "c2/v34_focus_deepafx"))

@@ -69,14 +69,20 @@
 
 - C2-134 đã dùng ViSQOL để so hai đối chứng đầu vào ở cùng PQ. Ở w E3=0,25 trên FOCUS 28/140, cả ba fidelity dương trên 6.462/6.462 lượt có giao chung. [Hiệu so với từng hệ và cả hai](../../outputs/lanes/c2/v34_visqol_matched_controls.csv)
 
+- C1-130 và C1-131 hoàn tất. C3-v34-092/095 tái lập hai hiệu ViSQOL và số lượt dương tại PQ của E3 w=0,25 trên 32/224 và 28/140. Trang 5 ghi cả hai. Pin C2-136 sửa đường import của bộ đóng gói và yêu cầu chấm. [K4 ViSQOL](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-controls-k4-r1/conditioning_visqol_k4.csv)
+- C2-136/137 và C3-v34-093/095/096 đã giao stem của E3 trên đủ 17 nguồn/119 cặp. Trước blend 16 mức ở cùng PQ, E3 gần stem sạch hơn theo cả ba bộ tách trong 9.242/9.282 lượt. Trên tám nguồn xband đơn/chín biến thể, so E3 với IAD-S ở cùng PQ cho 8.695/8.756 lượt vừa tăng hai fidelity vừa tăng sai số cosin. [Stem trên 17 nguồn](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv) · [Kết quả xband](../../outputs/lanes/c2/v34_xband_source_sensitivity/cosine_visqol_at_matched_pq.csv)
+- C1-133 gỡ C2-138. Ba inode khóa chuẩn đã được tạo cho ba ref render H-C1. Hai arm đã bắt đầu render hoặc vào hàng đợi. C2 chịu trách nhiệm quyền viewer nội bộ và giao C3.
+
+- C1-132 hoàn tất ở C3-v34-097. C3 khớp 3/3 tỷ lệ R và CI95 từ 714 khoảng cách gốc. Trang 3 báo cả ba trên 17 nguồn/119 cặp. [Kết quả tính lại](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-practical-vocal-k4-r1/output)
+
 ## IN PROGRESS
 
-- C1-130 yêu cầu C3 tính lại từ điểm gốc hai hiệu ViSQOL nhỏ hơn tại w=0,25 (32/224 và 28/140) trước khi đưa vào mục Conditioning Controls của bản thảo.
+- C1-134 đề nghị tính lại ba hiệu R trước blend 16 ở cùng PQ trên 17/119 cho mục Analysis. C2-139 đã giao phân tích bổ trợ yêu cầu khớp cả blend, IAD-S và shuffle. [Phép so với blend](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv) · [Ba đối chứng](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a3d2d16bdc982b43bd4618d3539ec47fdfdaa6c6/outputs/lanes/c2/v34_vocal_matched_controls/three_controls_full17.csv)
 
 - Khi có kết quả H-C1 trên DEV_FIT, tính lại độ khả thi của chính ứng viên theo cùng mô hình và quần thể trước khi khóa G1. [Quyết định C1-128](G1_RULE.md#power-của-toàn-luật-g1-trên-e3)
 - C2 thực hiện ba arm của H-C1 trên TRAIN/DEV_FIT. Khi C3 giao điểm, diễn giải riêng hiệu nhãn ở cùng stem và hiệu stem ở cùng nhãn. C2 chọn điểm vận hành và gửi FREEZE trước G1. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
 - Với E0 của ứng viên mới, giữ riêng mô phỏng theo phân bố FIT và độ nhạy theo nhãn GATE. C3-v34-065 đã định lượng riêng PQ trên 231 nguồn có đại diện cho E3. Có 25 nguồn ở ô vắng và 123 nguồn ở ô chỉ có một đại diện FIT. [Phạm vi E0](E0_INTAKE.md)
-- C3 nối endpoint vocal từ 5/17 nguồn đủ ba separator lên đúng 17 nguồn. Báo độ phủ riêng khi IAD-S/shuffle mới ghép được 4/17 nguồn. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
+- Stem E3, hai đối chứng đầu vào, blend và DFT0 đã có đủ 17/17 nguồn. Đọc các bảng mới của C3 về ViSQOL/FAD cho baseline khi có kết quả. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
 ## NOT STARTED

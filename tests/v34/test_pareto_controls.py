@@ -82,6 +82,16 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("8 / 9 | 12.84% | +0.00528", report)
         self.assertIn("Cả hai | +0.05096 [+0.02883, +0.08143] | Có điều kiện · 6462/10000 | 6462", report)
         self.assertIn("Cả hai | +0.03652 [+0.01587, +0.06484] | Có điều kiện · 8171/10000 | 8169", report)
+        self.assertIn("+0.003336 [+0.000351, +0.007620] | 8756 / 10000 | 8714 | 8737 | 8695", report)
+        self.assertIn("0.75 | 8 / 9 | — [+0.002355, +0.013282] | 2109 / 10000", report)
+        self.assertIn("16 | 0.13719 | SCNet-small | +4.12 [-1.17, +11.05] | 9420 / 10000", report)
+        self.assertIn("11 | Blend | 241 / 256 | 213 / 241", report)
+        self.assertIn("16 | Blend | 241 / 256 | 205 / 241", report)
+        self.assertIn("16 | Blend và IAD-S | 33 / 256 | 22 / 33", report)
+        self.assertIn("16 | Blend | 9282 / 10000 | 9242 / 9282", report)
+        self.assertIn("16 | Blend và IAD-S | 4825 / 10000 | 4800 / 4825", report)
+        self.assertIn("HTDemucs | 17 / 119 | +9.50 [+6.31, +11.65] | 4667 / 10000 | 4667 / 4667", report)
+        self.assertIn("0.25 | HTDemucs | 17 / 17 | 119 |", report)
 
     def test_grid_change_requires_same_draws_and_paired_endpoints(self):
         row = dict(scope="FOCUS_union", arm="IAD_SONIC_w0250", reference="BLEND_AT_MATCHED_PQ",

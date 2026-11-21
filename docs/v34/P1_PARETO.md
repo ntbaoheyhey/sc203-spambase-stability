@@ -432,6 +432,12 @@ R chia mức giảm khoảng cách đến stem C cho phần khoảng cách của
 
 | E3 so với hệ tham chiếu | Separator | Nguồn / cặp | R E3 / R tham chiếu (%) | ΔR [CI95], điểm % | ΔPQ bản phối [CI95] |
 |---|---|---:|---:|---:|---:|
+| E3 w=0.25 trừ DFT0 w=1 | HTDemucs | 17 / 119 | 9.34 / -7.31 | +16.65 [+10.41, +24.28] | +0.02827 [-0.14975, +0.18140] |
+| E3 w=0.25 trừ DFT0 w=1 | SCNet-small | 17 / 119 | 10.24 / -5.68 | +15.92 [+10.76, +21.67] | +0.02827 [-0.14975, +0.18140] |
+| E3 w=0.25 trừ DFT0 w=1 | Mel-Band RoFormer | 17 / 119 | 11.02 / -5.45 | +16.48 [+11.10, +22.82] | +0.02827 [-0.14975, +0.18140] |
+| E3 w=1 trừ E3 w=0,25 | HTDemucs | 17 / 119 | 18.09 / 9.34 | +8.75 [+4.22, +13.70] | -0.21146 [-0.32878, -0.07374] |
+| E3 w=1 trừ E3 w=0,25 | SCNet-small | 17 / 119 | 17.26 / 10.24 | +7.02 [+2.59, +11.38] | -0.21146 [-0.32878, -0.07374] |
+| E3 w=1 trừ E3 w=0,25 | Mel-Band RoFormer | 17 / 119 | 24.80 / 11.02 | +13.78 [+7.60, +22.21] | -0.21146 [-0.32878, -0.07374] |
 | E3 w=0.25 trừ DFT0 w=1 | HTDemucs | 5 / 35 | 14.66 / -19.76 | +34.42 [+20.96, +63.57] | -0.20115 [-0.62114, +0.07233] |
 | E3 w=0.25 trừ DFT0 w=1 | SCNet-small | 5 / 35 | 14.98 / -11.81 | +26.79 [+22.96, +31.07] | -0.20115 [-0.62114, +0.07233] |
 | E3 w=0.25 trừ DFT0 w=1 | Mel-Band RoFormer | 5 / 35 | 18.12 / -12.29 | +30.42 [+17.94, +49.21] | -0.20115 [-0.62114, +0.07233] |
@@ -439,11 +445,73 @@ R chia mức giảm khoảng cách đến stem C cho phần khoảng cách của
 | E3 w=1 trừ E3 w=0,25 | SCNet-small | 5 / 35 | 26.09 / 14.98 | +11.12 [-0.88, +20.40] | -0.28057 [-0.39841, -0.18098] |
 | E3 w=1 trừ E3 w=0,25 | Mel-Band RoFormer | 5 / 35 | 45.12 / 18.12 | +27.00 [+10.21, +56.22] | -0.28057 [-0.39841, -0.18098] |
 
-[Khoảng cách, tử, mẫu và CI95 ghép của C2](../../outputs/lanes/c2/v34_vocal_operating_points.csv)
+[Điểm vận hành và CI95 trên 17 nguồn](../../outputs/lanes/c2/v34_vocal_operating_points_full17.csv) · [Điểm vận hành và CI95 trên 5 nguồn](../../outputs/lanes/c2/v34_vocal_operating_points.csv)
 
 Ở w=0,25 trên 4 nguồn/28 cặp có đủ dữ liệu stem, 1216/10000 lượt khớp cả IAD-S và shuffle tại PQ đích 7.14652. Duyệt mọi dãy lấy nguồn có thứ tự cho 33/256 dãy ghép được cả hai. [Khoảng cách và hiệu R so với IAD-S và shuffle](../../outputs/lanes/c2/v34_vocal_matched_controls/conditioning.csv)
 
 Ở w=0,25 trên 2 nguồn/14 cặp có đủ dữ liệu stem, 0/10000 lượt khớp cả blend và IAD-S tại PQ đích 6.48617. Duyệt mọi dãy lấy nguồn có thứ tự cho 0/4 dãy ghép được cả hai. [Khoảng cách và hiệu R so với blend và IAD-S](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_iads.csv)
+
+### Phục hồi stem ở PQ khớp trên 17 nguồn
+
+Tại w E3=0.25, PQ bản phối là 7.23186 trên cùng 17 nguồn/119 cặp có đủ stem ở cả hai lưới. Panel bản phối có giọng gồm 17 nguồn/119 cặp. ΔR dương khi E3 lấy lại nhiều hơn blend phần khoảng cách từ S đến stem sạch vượt sàn của bộ tách.
+
+| Lưới blend | α tại PQ đích | Bộ tách | ΔR, điểm phần trăm [CI95 có điều kiện] | Lượt khớp blend / tổng |
+|---:|---:|---|---:|---:|
+| 11 | 0.11167 | HTDemucs | +4.69 [+2.30, +8.11] | 9162 / 10000 |
+| 11 | 0.11167 | SCNet-small | +4.90 [+2.53, +8.79] | 9162 / 10000 |
+| 11 | 0.11167 | Mel-Band RoFormer | +5.31 [+2.98, +9.34] | 9162 / 10000 |
+| 16 | 0.11227 | HTDemucs | +4.65 [+2.17, +7.33] | 9282 / 10000 |
+| 16 | 0.11227 | SCNet-small | +4.84 [+2.36, +7.77] | 9282 / 10000 |
+| 16 | 0.11227 | Mel-Band RoFormer | +5.22 [+2.72, +8.34] | 9282 / 10000 |
+
+CI95 lấy từ 10000 lượt bootstrap theo nguồn, giữ các lượt khớp blend.
+Bảng sau đếm trên cùng các lượt bootstrap theo nguồn.
+Cột cuối đếm trường hợp stem của E3 gần stem sạch hơn từng đối chứng ở cả ba bộ tách.
+
+| Lưới | Đối chứng tại PQ đích | Có giao / tất cả | Cả ba bộ tách / có giao |
+|---:|---|---:|---:|
+| 11 | Blend | 9162 / 10000 | 9131 / 9162 |
+| 11 | Blend và IAD-S | 4722 / 10000 | 4701 / 4722 |
+| 16 | Blend | 9282 / 10000 | 9242 / 9282 |
+| 16 | Blend và IAD-S | 4825 / 10000 | 4800 / 4825 |
+
+Miền PQ trung bình của IAD-S trên 17 nguồn là [7.22077, 7.28922]. [PQ, khoảng cách stem, ΔR và số dãy của C2](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv)
+
+### Phục hồi stem ở PQ khớp trên 4 nguồn
+
+Tại w E3=0.25, PQ bản phối là 7.14652 trên cùng 4 nguồn/28 cặp có đủ stem ở cả hai lưới. Panel bản phối có giọng gồm 17 nguồn/119 cặp. ΔR dương khi E3 lấy lại nhiều hơn blend phần khoảng cách từ S đến stem sạch vượt sàn của bộ tách.
+
+| Lưới blend | α tại PQ đích | Bộ tách | ΔR, điểm phần trăm [CI95 có điều kiện] | Lượt khớp blend / tổng |
+|---:|---:|---|---:|---:|
+| 11 | 0.13706 | HTDemucs | +6.36 [+2.82, +15.31] | 9420 / 10000 |
+| 11 | 0.13706 | SCNet-small | +4.34 [-0.47, +15.59] | 9420 / 10000 |
+| 11 | 0.13706 | Mel-Band RoFormer | +6.90 [+2.68, +17.55] | 9420 / 10000 |
+| 16 | 0.13719 | HTDemucs | +6.02 [+2.16, +11.42] | 9420 / 10000 |
+| 16 | 0.13719 | SCNet-small | +4.12 [-1.17, +11.05] | 9420 / 10000 |
+| 16 | 0.13719 | Mel-Band RoFormer | +6.09 [-0.28, +13.32] | 9420 / 10000 |
+
+CI95 lấy từ 10000 lượt bootstrap theo nguồn, giữ các lượt khớp blend.
+Bảng sau duyệt đủ 256 dãy có thứ tự lấy lại chính 4 nguồn. Mỗi dãy được đếm một lần.
+Cột cuối đếm trường hợp stem của E3 gần stem sạch hơn từng đối chứng ở cả ba bộ tách.
+
+| Lưới | Đối chứng tại PQ đích | Có giao / tất cả | Cả ba bộ tách / có giao |
+|---:|---|---:|---:|
+| 11 | Blend | 241 / 256 | 213 / 241 |
+| 11 | Blend và IAD-S | 33 / 256 | 22 / 33 |
+| 16 | Blend | 241 / 256 | 205 / 241 |
+| 16 | Blend và IAD-S | 33 / 256 | 22 / 33 |
+
+Miền PQ trung bình của IAD-S trên 4 nguồn là [7.21664, 7.33876]. [PQ, khoảng cách stem, ΔR và số dãy của C2](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads.csv)
+
+### Phục hồi stem so với hai đối chứng đầu vào tại cùng PQ
+
+| Bộ tách | Nguồn / cặp | ΔR nhỏ hơn trước IAD-S và shuffle, điểm % [CI95] | Cùng khớp / tổng | Cả ba gần stem sạch hơn / cùng khớp |
+|---|---:|---:|---:|---:|
+| HTDemucs | 17 / 119 | +9.50 [+6.31, +11.65] | 4667 / 10000 | 4667 / 4667 |
+| SCNet-small | 17 / 119 | +10.86 [+8.15, +13.42] | 4667 / 10000 | 4667 / 4667 |
+| Mel-Band RoFormer | 17 / 119 | +11.29 [+8.10, +14.75] | 4667 / 10000 | 4667 / 4667 |
+
+[Đối chứng trên cùng các nguồn có giọng](../../outputs/lanes/c2/v34_vocal_matched_controls/conditioning_full17.csv)
 
 ## E3 so với cả IAD-S và shuffle tại cùng PQ
 
@@ -587,44 +655,44 @@ Hai hiệu lấy shuffle trừ E3 đúng X trên cùng nguồn và biến thể.
 
 C3 tính R bằng tỉ số hai trung bình nguồn. Tử là mức giảm khoảng cách đến stem C, mẫu là phần khoảng cách của S vượt sàn theo cùng separator. CI95 lấy mẫu lại nguồn và tính lại cả tỉ số.
 
-| w | Separator | Nguồn đủ / đích | Tử | Mẫu | R (%) [CI95] | Lượt mẫu số thiếu |
-|---:|---|---:|---:|---:|---|---:|
-| 0 | HTDemucs | 5 / 17 | -0.00001 | 0.40523 | -0.00 [-0.01, 0.00] | 0 |
-| 0.25 | HTDemucs | 5 / 17 | 0.05940 | 0.40523 | 14.66 [9.26, 18.72] | 0 |
-| 0.5 | HTDemucs | 5 / 17 | 0.11378 | 0.40523 | 28.08 [15.43, 45.48] | 0 |
-| 0.75 | HTDemucs | 5 / 17 | 0.12567 | 0.40523 | 31.01 [18.88, 48.06] | 0 |
-| 1 | HTDemucs | 5 / 17 | 0.10572 | 0.40523 | 26.09 [9.18, 43.28] | 0 |
-| 0 | Mel-Band RoFormer | 5 / 17 | 0.00039 | 0.41396 | 0.09 [0.02, 0.25] | 0 |
-| 0.25 | Mel-Band RoFormer | 5 / 17 | 0.07502 | 0.41396 | 18.12 [13.46, 25.99] | 0 |
-| 0.5 | Mel-Band RoFormer | 5 / 17 | 0.14227 | 0.41396 | 34.37 [22.50, 53.68] | 0 |
-| 0.75 | Mel-Band RoFormer | 5 / 17 | 0.18426 | 0.41396 | 44.51 [26.13, 76.38] | 0 |
-| 1 | Mel-Band RoFormer | 5 / 17 | 0.18677 | 0.41396 | 45.12 [23.90, 79.52] | 0 |
-| 0 | SCNet-small | 5 / 17 | 0.00000 | 0.47539 | 0.00 [-0.00, 0.00] | 0 |
-| 0.25 | SCNet-small | 5 / 17 | 0.07120 | 0.47539 | 14.98 [10.11, 23.33] | 0 |
-| 0.5 | SCNet-small | 5 / 17 | 0.11840 | 0.47539 | 24.91 [15.46, 38.01] | 0 |
-| 0.75 | SCNet-small | 5 / 17 | 0.13406 | 0.47539 | 28.20 [15.79, 43.74] | 0 |
-| 1 | SCNet-small | 5 / 17 | 0.12404 | 0.47539 | 26.09 [9.92, 40.95] | 0 |
+| w | Separator | Nguồn đủ / đích | Cặp | Tử | Mẫu | R (%) [CI95] | Lượt mẫu số thiếu |
+|---:|---|---:|---:|---:|---:|---|---:|
+| 0 | HTDemucs | 17 / 17 | 119 | -0.00001 | 0.57698 | -0.00 [-0.01, 0.00] | 0 |
+| 0.25 | HTDemucs | 17 / 17 | 119 | 0.05388 | 0.57698 | 9.34 [6.97, 11.77] | 0 |
+| 0.5 | HTDemucs | 17 / 17 | 119 | 0.09477 | 0.57698 | 16.43 [11.86, 22.05] | 0 |
+| 0.75 | HTDemucs | 17 / 17 | 119 | 0.11216 | 0.57698 | 19.44 [14.06, 25.77] | 0 |
+| 1 | HTDemucs | 17 / 17 | 119 | 0.10435 | 0.57698 | 18.09 [11.95, 24.66] | 0 |
+| 0 | Mel-Band RoFormer | 17 / 17 | 119 | -0.00063 | 0.57287 | -0.11 [-0.39, 0.04] | 0 |
+| 0.25 | Mel-Band RoFormer | 17 / 17 | 119 | 0.06315 | 0.57287 | 11.02 [7.98, 14.37] | 0 |
+| 0.5 | Mel-Band RoFormer | 17 / 17 | 119 | 0.11360 | 0.57287 | 19.83 [14.30, 26.81] | 0 |
+| 0.75 | Mel-Band RoFormer | 17 / 17 | 119 | 0.14170 | 0.57287 | 24.73 [17.08, 34.83] | 0 |
+| 1 | Mel-Band RoFormer | 17 / 17 | 119 | 0.14208 | 0.57287 | 24.80 [16.35, 35.71] | 0 |
+| 0 | SCNet-small | 17 / 17 | 119 | 0.00000 | 0.58268 | 0.00 [-0.00, 0.00] | 0 |
+| 0.25 | SCNet-small | 17 / 17 | 119 | 0.05966 | 0.58268 | 10.24 [7.82, 12.99] | 0 |
+| 0.5 | SCNet-small | 17 / 17 | 119 | 0.09678 | 0.58268 | 16.61 [12.28, 21.59] | 0 |
+| 0.75 | SCNet-small | 17 / 17 | 119 | 0.10843 | 0.58268 | 18.61 [13.02, 24.76] | 0 |
+| 1 | SCNet-small | 17 / 17 | 119 | 0.10057 | 0.58268 | 17.26 [10.90, 23.78] | 0 |
 
-[Ước lượng R của C3 theo separator](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-practical32-r1/vocal_summary.csv)
+[Ước lượng R của C3 theo separator](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-method32-resume-r2/vocal_summary.csv)
 
 ## E2 giữ cố định latent sạch E(C)
 
 C3 giữ E(C) như nhau cho decoder gốc và E2. Tử là mức giảm khoảng cách từ giọng tách đến stem C so với vòng codec của C, mẫu là phần khoảng cách của vòng codec vượt sàn cùng separator. Bảng E2 dùng hai nguồn có giọng, 14 biến thể ghép cặp. CI95 lấy mẫu lại nguồn và tính lại cả tỉ số.
 
-| w | Separator | Nguồn đủ / đích | Tử | Mẫu | R (%) [CI95] | Lượt mẫu số thiếu |
-|---:|---|---:|---:|---:|---|---:|
-| 0.25 | HTDemucs | 2 / 2 | 0.03842 | 0.35037 | 10.97 [10.59, 12.11] | 0 |
-| 0.5 | HTDemucs | 2 / 2 | 0.06530 | 0.35037 | 18.64 [18.18, 20.03] | 0 |
-| 0.75 | HTDemucs | 2 / 2 | 0.08420 | 0.35037 | 24.03 [22.60, 28.38] | 0 |
-| 1 | HTDemucs | 2 / 2 | 0.09458 | 0.35037 | 26.99 [24.54, 34.43] | 0 |
-| 0.25 | Mel-Band RoFormer | 2 / 2 | 0.04681 | 0.37769 | 12.39 [10.83, 16.97] | 0 |
-| 0.5 | Mel-Band RoFormer | 2 / 2 | 0.08660 | 0.37769 | 22.93 [19.83, 31.98] | 0 |
-| 0.75 | Mel-Band RoFormer | 2 / 2 | 0.11419 | 0.37769 | 30.23 [26.20, 42.03] | 0 |
-| 1 | Mel-Band RoFormer | 2 / 2 | 0.13423 | 0.37769 | 35.54 [31.09, 48.53] | 0 |
-| 0.25 | SCNet-small | 2 / 2 | 0.03740 | 0.35860 | 10.43 [8.99, 16.00] | 0 |
-| 0.5 | SCNet-small | 2 / 2 | 0.06650 | 0.35860 | 18.54 [15.85, 28.99] | 0 |
-| 0.75 | SCNet-small | 2 / 2 | 0.08701 | 0.35860 | 24.26 [20.61, 38.44] | 0 |
-| 1 | SCNet-small | 2 / 2 | 0.09709 | 0.35860 | 27.07 [22.72, 43.96] | 0 |
+| w | Separator | Nguồn đủ / đích | Cặp | Tử | Mẫu | R (%) [CI95] | Lượt mẫu số thiếu |
+|---:|---|---:|---:|---:|---:|---|---:|
+| 0.25 | HTDemucs | 2 / 2 | 14 | 0.03842 | 0.35037 | 10.97 [10.59, 12.11] | 0 |
+| 0.5 | HTDemucs | 2 / 2 | 14 | 0.06530 | 0.35037 | 18.64 [18.18, 20.03] | 0 |
+| 0.75 | HTDemucs | 2 / 2 | 14 | 0.08420 | 0.35037 | 24.03 [22.60, 28.38] | 0 |
+| 1 | HTDemucs | 2 / 2 | 14 | 0.09458 | 0.35037 | 26.99 [24.54, 34.43] | 0 |
+| 0.25 | Mel-Band RoFormer | 2 / 2 | 14 | 0.04681 | 0.37769 | 12.39 [10.83, 16.97] | 0 |
+| 0.5 | Mel-Band RoFormer | 2 / 2 | 14 | 0.08660 | 0.37769 | 22.93 [19.83, 31.98] | 0 |
+| 0.75 | Mel-Band RoFormer | 2 / 2 | 14 | 0.11419 | 0.37769 | 30.23 [26.20, 42.03] | 0 |
+| 1 | Mel-Band RoFormer | 2 / 2 | 14 | 0.13423 | 0.37769 | 35.54 [31.09, 48.53] | 0 |
+| 0.25 | SCNet-small | 2 / 2 | 14 | 0.03740 | 0.35860 | 10.43 [8.99, 16.00] | 0 |
+| 0.5 | SCNet-small | 2 / 2 | 14 | 0.06650 | 0.35860 | 18.54 [15.85, 28.99] | 0 |
+| 0.75 | SCNet-small | 2 / 2 | 14 | 0.08701 | 0.35860 | 24.26 [20.61, 38.44] | 0 |
+| 1 | SCNet-small | 2 / 2 | 14 | 0.09709 | 0.35860 | 27.07 [22.72, 43.96] | 0 |
 
 [Ước lượng R của C3 theo separator](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-oracle2-resume-r1/oracle_vocal_summary.csv) · [C3 đã tính lại ba tỷ lệ và CI95 ở w=1 từ khoảng cách gốc](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv)
 
@@ -876,6 +944,21 @@ C2-116 lấy mẫu lại các nguồn, giữ nguyên các cặp của mỗi ngu�
 
 [Khoảng và độ phủ khi ghép PQ của C2](../../outputs/lanes/c2/v34_xband_source_sensitivity/matched_pq.csv)
 
+### Sai số cosin ở cùng PQ
+
+E3 được so với sai số cosin **lớn nhất** của IAD-S trong các nghiệm khớp PQ. Hiệu dương nghĩa là E3 tái tạo phổ kém hơn IAD-S ở mọi nghiệm. Cả hai fidelity tăng khi Mel-SSIM và Multi-Mel-SNR đều cao hơn IAD-S ở mọi nghiệm. Điều kiện không kém hơn về xband của G1 so E3 với S.
+
+| w E3 | Nguồn / cặp | Δ sai số cosin [CI95 trên lượt có giao] | Có giao / tổng | Cả hai fidelity tăng | Sai số tăng | Cả ba cùng tăng |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.25 | 8 / 9 | +0.003336 [+0.000351, +0.007620] | 8756 / 10000 | 8714 | 8737 | 8695 |
+| 0.5 | 8 / 9 | +0.006832 [+0.001376, +0.013837] | 7701 / 10000 | 7275 | 7701 | 7275 |
+| 0.75 | 8 / 9 | — [+0.002355, +0.013282] | 2109 / 10000 | 1925 | 2109 | 1925 |
+| 1 | 8 / 9 | — [+0.003712, +0.017897] | 3396 / 10000 | 2692 | 3396 | 2692 |
+
+[Sai số và fidelity trên cùng các lượt khớp IAD-S](../../outputs/lanes/c2/v34_xband_source_sensitivity/cosine_at_matched_pq.csv)
+
+Ở w E3=0,25, hiệu ViSQOL so với IAD-S là +0.05430 MOS-LQO [CI95 -0.01292, +0.15345]. Trong 8756 lượt có giao, 8156 lượt có cả ba fidelity cao hơn. Trong đó 8138 lượt cũng có sai số cosin lớn hơn ở mọi nghiệm. [ViSQOL trên cùng các lượt nguồn](../../outputs/lanes/c2/v34_xband_source_sensitivity/cosine_visqol_at_matched_pq.csv)
+
 ## Đối chứng EQ DeepAFx-ST trên dark và xband đơn lỗi
 
 Mỗi nguồn có trọng số bằng nhau sau khi chọn biến thể đơn lỗi. Bảng ghi số nguồn và số cặp có điểm trên số dự kiến của từng nhóm. Hình vẽ các hiệu trực tiếp khi PQ và cả hai fidelity đều đủ trên toàn panel dark/xband. Các đoạn quanh điểm là CI95 ghép theo nguồn.
@@ -933,6 +1016,19 @@ C2 so hai điểm vận hành đã đo. Xband có CI95 ghép trực tiếp theo 
 | dark | 8 / 8 | Sai số dark | -0.00505 | — |
 
 [Số đo xband](../../outputs/lanes/c2/v34_focus_deepafx/xband_paired.csv) · [Số đo dark](../../outputs/lanes/c2/v34_focus_deepafx/dark_mean_contrasts.csv)
+
+Khoảng cách stem đo trên các nguồn có giọng của từng lỗi đơn. Hiệu âm nghĩa là giọng tách từ DeepAFx-ST gần stem sạch hơn giọng tách từ E3.
+
+| Lỗi | Bộ tách | Nguồn / cặp | Khoảng cách EQ trừ E3 w=0,25 [CI95] |
+|---|---|---:|---:|
+| dark | HTDemucs | 6 / 6 | -0.10433 [-0.37079, +0.15772] |
+| dark | SCNet-small | 6 / 6 | -0.06412 [-0.28083, +0.17552] |
+| dark | Mel-Band RoFormer | 6 / 6 | -0.05887 [-0.27351, +0.15447] |
+| xband | HTDemucs | 3 / 3 | -0.10978 [-0.15926, -0.08023] |
+| xband | SCNet-small | 3 / 3 | -0.10620 [-0.17649, -0.05661] |
+| xband | Mel-Band RoFormer | 3 / 3 | -0.09496 [-0.11077, -0.07057] |
+
+[So sánh stem trên các biến thể EQ có giọng](../../outputs/lanes/c2/v34_focus_deepafx/vocal_distance_complete.csv)
 
 ## FAD-CLAP của E3 trên latent dự đoán
 

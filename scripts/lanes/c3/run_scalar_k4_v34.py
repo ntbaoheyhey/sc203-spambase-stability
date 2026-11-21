@@ -7,7 +7,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from devfit32_inputs_v34 import OUT, cohort
+from devfit32_inputs_v34 import E3_VISQOL_REF, OUT, cohort, e3_visqol_rows
 from kaggle_v34 import collect, program, submit
 
 
@@ -85,6 +85,28 @@ def original_s(members, lock):
     return rows
 
 
+def reported_visqol(pin):
+    raw = subprocess.check_output(['git','show',pin+':outputs/lanes/c2/v34_visqol_matched_controls.csv'],text=True)
+    reported = []
+    for scope in ('DEV_FIT32','FOCUS_union'):
+        rows = {r['reference']:r for r in csv.DictReader(io.StringIO(raw))
+                if r['scope']==scope and float(r['target_w'])==.25}
+        both = rows['both']
+        iads, shuffle = both['first_family'], both['second_family']
+        assert (both['target_family'],iads,shuffle)==('IAD_SONIC','IAD_S_SONIC','IAD_SHUFFLE_SONIC')
+        assert both['point_supported']=='True' and int(both['supported_draws'])==int(both['both_draws'])
+        roots = json.loads(both['mean_pq_roots'])
+        reported.append(dict(scope=scope,metric='visqol',n_sources=both['n_sources'],n_pairs=both['n_pairs'],
+                             draws=both['draws'],seed=both['seed'],target_pq=both['target_pq'],
+                             target_visqol=both['target_visqol'],both_supported=both['both_draws'],
+                             iads_only=both['first_only'],shuffle_only=both['second_only'],neither=both['neither'],
+                             positive_draws=both['positive_draws'],smaller_gap=both['delta_visqol'],
+                             e3_minus_iads=rows[iads]['delta_visqol'],e3_minus_shuffle=rows[shuffle]['delta_visqol'],
+                             conditional_lo=both['conditional_lo'],conditional_hi=both['conditional_hi'],
+                             iads_w_intervals=json.dumps(roots[iads]),shuffle_w_intervals=json.dumps(roots[shuffle])))
+    return reported
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('submit','collect'))
@@ -96,8 +118,13 @@ if __name__ == '__main__':
     check.add_argument('--dft0',action='store_true',help='Check the six direct w=0.25 contrasts from C1-117')
     check.add_argument('--oracle-vocal',action='store_true',help='Recompute the fixed E(C) vocal pilot requested by C1-119')
     check.add_argument('--conditioning',action='store_true',help='Check both matched conditioning controls for C1-121')
+    check.add_argument('--conditioning-visqol',action='store_true',help='Check matched ViSQOL for C1-130 and export the measured xband variants for C2-135')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.conditioning_visqol:
+            collect(args.owner,args.name,{'conditioning_visqol_k4.csv','xband_visqol_variants.csv'},
+                    'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         table = 'scalar_k4.csv'
         if args.post:table='post_k4.csv'
         if args.iad_s:table='iad_s_k4.csv'
@@ -108,25 +135,37 @@ if __name__ == '__main__':
     else:
         lock,members=cohort()
         original='vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
-        if args.conditioning:
-            pin='99b7368dda911b40b8dfe3b4282d0554fe44b66b'
+        if args.conditioning or args.conditioning_visqol:
+            pin=('cdf876435ac34d4d74039044a4f42344a5789419' if args.conditioning_visqol
+                 else '99b7368dda911b40b8dfe3b4282d0554fe44b66b')
             prefix=pin+':outputs/lanes/c2/'
-            reported=[]
-            for scope,filename in [('DEV_FIT32','v34_conditioning_joint_pq.csv'),
-                                   ('FOCUS_union','v34_focus_conditioning_joint_pq.csv')]:
-                table=subprocess.check_output(['git','show',prefix+filename],text=True)
-                reported.extend(r for r in csv.DictReader(io.StringIO(table))
-                                if r['scope']==scope and r['e3_w']=='0.25' and r['basis']=='paired_source_draws')
-            assert len(reported)==4
+            if args.conditioning_visqol:
+                reported=reported_visqol(pin)
+            else:
+                reported=[]
+                for scope,filename in [('DEV_FIT32','v34_conditioning_joint_pq.csv'),
+                                       ('FOCUS_union','v34_focus_conditioning_joint_pq.csv')]:
+                    table=subprocess.check_output(['git','show',prefix+filename],text=True)
+                    reported.extend(r for r in csv.DictReader(io.StringIO(table))
+                                    if r['scope']==scope and r['e3_w']=='0.25' and r['basis']=='paired_source_draws')
+                assert len(reported)==4
             raw=subprocess.check_output(['git','show',prefix+'requests/v34_shuffle_devfit32_full.json'])
             donor=json.loads((OUT/'devfit32_v34/sc203-c3-v34-shuffle-donor-r1/result.json').read_text())
             assert hashlib.sha256(raw).hexdigest()==donor['request_sha256'] and donor['split_lock']==lock
             control='cementtttt/sc203-c3-v34-iads-pq-fast32-r1'
-            shuffle='cementtttt/sc203-c3-v34-shuffle32-r1'
+            shuffle=('cementtttt/sc203-c3-v34-shuffle32-resume-r1' if args.conditioning_visqol
+                     else 'cementtttt/sc203-c3-v34-shuffle32-r1')
             spec=dict(lock=lock,members=members,original=original,control=control,shuffle=shuffle,
                       donor_request_sha256=donor['request_sha256'],reported=reported)
             worker=Path('src/lanes/c3/iad_s_k4_v34.py')
             kernels=[original,control,shuffle]
+            if args.conditioning_visqol:
+                direct=OUT/'devfit32_v34'/E3_VISQOL_REF.split('/')[1]
+                with (direct/'scores.jsonl').open() as stream:
+                    spec['e3_visqol']=e3_visqol_rows(stream,json.loads((direct/'result.json').read_text()),members,lock)
+                assert len(spec['e3_visqol'])==1120
+                spec['visqol_control']='cementtttt/sc203-c3-v34-iads-clap-visqol32-r1'
+                kernels.append(spec['visqol_control'])
         elif args.oracle_vocal:
             published = 'cementtttt/sc203-c3-v34-vocal-oracle2-resume-r1'
             prior = 'sc203-c3-v34-vocal-panel-r2'

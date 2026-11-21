@@ -324,6 +324,14 @@ order. The corresponding $C_v$ distances above floor were
 ($[31.1,48.5]\%$). These pointwise 95\% intervals resample
 the two tracks.
 
+% C1-132: sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv.
+With predicted latents on all 17 vocal development tracks
+(119 pairs), E3 at $w=0.25$ recovered $9.34\%$ of the excess
+vocal distance of $S$ above the separator floor with HTDemucs
+(95\% CI $[6.97,11.77]\%$), $10.24\%$ with SCNet-small
+($[7.82,12.99]\%$), and $11.02\%$ with Mel-Band RoFormer
+($[7.98,14.37]\%$). Each interval uses 10,000 track draws.
+
 % C3's independent check of both D3 arms against the original component scores.
 % outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv
 On two vocal development tracks (14 pairs), D3 restored and
@@ -610,14 +618,19 @@ $+0.561$ dB ($[0.396,0.753]$). These 95\% intervals use
 8,701 and 7,586 of 10,000 track draws with a match.
 
 % C1-121, sc203-c3-v34-conditioning-k4-r1/conditioning_k4.csv.
-When both IAD-$S$ and the fixed shuffle had to match that PQ,
-the smaller gain over the two controls had the same point estimate
-for each endpoint. On 32 tracks (224 pairs), its conditional 95\%
-intervals were $[0.0323,0.0475]$ Mel-SSIM and $[0.412,0.666]$ dB
-(8,171 draws). On FOCUS they were $[0.0267,0.0417]$ and
-$[0.379,0.743]$ dB (6,462 draws). Both gains were positive in
-every joint match. At $w=0.75$ and $1$, mean E3 PQ fell outside
-the IAD-$S$ curve on both panels.
+Requiring IAD-$S$ and the fixed shuffle to match that PQ gave the
+same point gains for the stronger control on each endpoint. On
+32 tracks (224 pairs), the conditional 95\% intervals were
+$[0.0323,0.0475]$ Mel-SSIM and $[0.412,0.666]$ dB (8,171 draws).
+On FOCUS they were $[0.0267,0.0417]$ and $[0.379,0.743]$ dB
+(6,462 draws). Both gains were positive in every joint match.
+% C1-130, sc203-c3-v34-visqol-controls-k4-r1/conditioning_visqol_k4.csv.
+The smaller ViSQOL gain was $+0.03652$ MOS-LQO
+($[0.01587,0.06484]$) on all tracks and $+0.05096$
+($[0.02883,0.08143]$) on FOCUS. It was positive in 8,169 of
+8,171 and all 6,462 joint matches, respectively.
+At $w=0.75$ and $1$, mean E3 PQ lay outside the IAD-$S$ curve
+on both panels.
 
 \clearpage
 \section{Confirmation, Listening, and Reporting}

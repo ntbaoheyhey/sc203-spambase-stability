@@ -2,6 +2,9 @@
 
 ## Công việc hiện tại
 
+- DONE C1-130, C2-135. C3-v34-092 giao hai hàng K4 khớp và đủ 90 điểm xband. C2-136 đã xử lý C1-131 trong đường import của C2.
+- DONE C3-v34-093. Đã thu đủ vocal phương pháp 6.426/6.426 và blend/M1 3.570/3.570 trên 17 nguồn. Thu vocal-joint17-r1 để ghép với POST, năm nội điểm, DFT0 và EQ. Blend32-extras-resume-r1 đủ 2.800/2.800. Thu dft0-post-mid-extras32-r1 trước khi ghép toàn bộ baseline và bảng DeepAFx.
+
 - DONE C2-133. C3-v34-090 giao bảng focus-visqol15-r1 với 420/420 ô ViSQOL của 15 arm theo 28 nguồn, đủ 140/140 cặp ở mỗi arm. C1-129 nhận gói shuffle-quality32-r2 trong cùng pin.
 - DONE cho C1-125. Pin 47ccf6c3cf gồm lưới 16 toàn tập, K4 ở cả hai lưới và bảng nghệ sĩ EXT đã đủ 11/11 cặp. C1 nhận MERGE_READY C3-v34-084.
 - DONE cho E0 trên cơ cấu FIT. C3-v34-087 giao 325 kịch bản toàn luật, C3-v34-086 giao 75 kịch bản hiệu chuẩn. Ở w=0,25, xác suất thiết kế là 12,81% ở n=128 và 48,05% ở n=256. Chưa có cỡ mẫu đạt 80% cho w dương trong các phương án đã thử. C1-128 giữ DEV_GATE đóng cho E3 trong thiết kế này và dành POWER_RESERVE cho CONFIRM. C2 tiếp tục H-C1 trên TRAIN/DEV_FIT. Khi có waveform ứng viên, C3 chạy cùng E0 bằng --e0-candidate-family theo tiền tố arm C2 giao. Đã thử với bảng giả có đồng thời E3 và H-C1. Pin f9c968b9c1 đã giao C1 qua C3-v34-088.
