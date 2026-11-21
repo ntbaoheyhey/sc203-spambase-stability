@@ -95,12 +95,25 @@ def covariance_rows(differences, arm, reference, metrics):
             for i,left in enumerate(metrics) for j,right in enumerate(metrics)]
 
 
-def practical_covariances(members, scores, focus, arms):
+def practical_covariances(members, scores, focus, arms, *, include_sd_ci=False):
     result = []
     for arm in arms:
         for ref,metrics in [('S', [*METRICS, 'kl']), ('S', ['visqol', 'kl']), ('DFT0_SONIC', METRICS)]:
             common = paired_matrix(members,scores,focus,[arm,ref],metrics)
-            result.extend(covariance_rows(common[:,0,:]-common[:,1,:],arm,ref,metrics))
+            diffs = common[:,0,:]-common[:,1,:]
+            block = covariance_rows(diffs,arm,ref,metrics)
+            if include_sd_ci and block:
+                n=len(diffs)
+                indices=np.random.default_rng(SEED).integers(n,size=(DRAWS,n))
+                sd=np.std(diffs,axis=0,ddof=1)
+                lo,hi=np.quantile(np.std(diffs[indices],axis=1,ddof=1),[.025,.975],axis=0)
+                for row in block:
+                    i,j=[metrics.index(row[k]) for k in ('metric_1','metric_2')]
+                    denom=sd[i]*sd[j]
+                    row.update(sd_1=sd[i],sd_1_lo=lo[i],sd_1_hi=hi[i],sd_2=sd[j],sd_2_lo=lo[j],sd_2_hi=hi[j],
+                               correlation=float(np.clip(row['covariance']/denom,-1.,1.)) if denom else None,
+                               sd_ci_draws=DRAWS,sd_ci_seed=SEED)
+            result.extend(block)
     return result
 
 

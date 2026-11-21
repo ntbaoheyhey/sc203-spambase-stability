@@ -257,6 +257,78 @@ class FrozenBlend(unittest.TestCase):
         self.assertEqual({r['arm'] for r in missing},set(selected))
         self.assertTrue(all(r['missing_embedding_cells']=='140' for r in missing))
 
+    def test_frozen_power_reproduces_every_scenario_for_the_selected_arm(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            import e0_focus_v34 as e0
+            import joint_power_v34 as joint
+        spec=dict(e0_candidate_family='IAD_PLABELS_VSTEM_SONIC',grid_points=16,lock='split',focus_pin='focus',rows={},data=[])
+        arm=e0.operating_grid(spec)[2]
+        coordinates=dict(e0.BLEND_ALPHA)
+        coordinates.update({arm:.62,'DFT0_SONIC':.58})
+        vectors={}
+        for i,n_pairs in enumerate([7]*17+[2]*10+[1]):
+            for j in range(n_pairs):
+                k=f'{i:02}-{j}'
+                label=list(joint.TYPE_ENDPOINTS)[i%4]
+                spec['rows'][k]=dict(source_id=f'{i:02}',types=[label],hidden_clipping=[False],vocal_label='vocal')
+                clean=np.asarray([i/30,(i%4)/4])
+                vectors[k,'C']=clean
+                for a,pq in coordinates.items():
+                    scores=dict(pq=pq,mel_ssim=.3+pq+i/1000,mmsnr=2*pq+j/100,visqol=3+pq/10,kl=.01)
+                    if a==arm:
+                        scores['mel_ssim']+=.1
+                        scores['mmsnr']+=1.
+                        scores['visqol']-=.25
+                    scores[joint.TYPE_ENDPOINTS[label]]=.001+pq/1000
+                    spec['data'].append([k,a,scores])
+                    if a in ('S',arm):
+                        vectors[k,a]=clean+np.asarray([pq/10,j/100])
+        margins={k:.003 for k in joint.TYPE_ENDPOINTS}
+        with TemporaryDirectory() as temp,patch.object(joint,'DRAWS',400),patch.object(joint,'PairedFAD') as model:
+            model.return_value.point.return_value=0.
+            out=Path(temp)
+            margin_file=out/'focus_type_margins.csv'
+            margin_file.write_text('type,ni_margin\n'+''.join(f'{k},{v}\n' for k,v in margins.items()))
+            joint.summarize(spec,vectors,out)
+            with (out/'joint_power.csv').open() as f:
+                full=[r for r in csv.DictReader(f) if r['arm']==arm]
+            frozen=dict(arm=arm,weight=.5,checkpoint_sha256='checkpoint',freeze_commit='freeze',type_margins=margins)
+            margin_file.unlink()
+            joint.summarize(dict(spec,frozen_power=frozen),vectors,out)
+            with (out/'joint_power.csv').open() as f:
+                selected=list(csv.DictReader(f))
+            with (out/'frozen_focus_covariance.csv').open() as f:
+                source_cov=list(csv.DictReader(f))
+            self.assertEqual(len(source_cov),29)
+            self.assertTrue(all(int(r['sd_ci_draws'])==10000 and r['sd_2_hi'] for r in source_cov))
+            partial=out/'partial'
+            partial.mkdir()
+            for _,_,values in spec['data']:
+                del values['visqol']
+            joint.summarize(dict(spec,frozen_power=frozen,scalar_power_only=True),{},partial)
+            self.assertFalse((partial/'joint_power.csv').exists())
+            with (partial/'frozen_scalar_power.csv').open() as f:
+                bounds=list(csv.DictReader(f))
+            with (partial/'frozen_focus_covariance.csv').open() as f:
+                self.assertEqual(len(list(csv.DictReader(f))),25)
+            with (partial/'frozen_trial_covariance.csv').open() as f:
+                trial_cov=list(csv.DictReader(f))
+            self.assertEqual(len(trial_cov),15*55)
+            self.assertTrue(all(r['common_draws']=='400' and r['trial_draws']=='400' for r in trial_cov))
+        self.assertEqual(len(full),65)
+        self.assertEqual(len(bounds),len(selected))
+        for baseline,observed,bound in zip(full,selected,bounds,strict=True):
+            self.assertTrue(all(observed.get(k)==v for k,v in baseline.items() if v))
+            self.assertEqual(observed['checkpoint_sha256'],'checkpoint')
+            self.assertEqual(observed['freeze_commit'],'freeze')
+            self.assertEqual(bound['excluded_tests'],'visqol,fad_clap')
+            self.assertNotIn('joint_power',bound)
+            for key in ('four_fidelity_passes','ten_test_passes','unsupported_fidelity_draws','n_pairs','n_sources_xband'):
+                self.assertEqual(observed[key],bound[key])
+            self.assertLessEqual(float(observed['joint_power']),float(bound['ten_test_upper_bound']))
+        plugin=next(r for r in selected if r['fidelity_scenario']=='FIT_PLUGIN')
+        self.assertEqual((plugin['four_fidelity_passes'],plugin['ten_test_passes'],float(plugin['joint_power'])),('400','400',0.))
+
     def test_conditioning_k4_keeps_all_crossings_and_counts_joint_signs(self):
         from src.lanes.c3.iad_s_k4_v34 import check_conditioning
         means=np.zeros((6,3,5,3))

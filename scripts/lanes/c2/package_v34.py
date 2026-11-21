@@ -23,6 +23,7 @@ WAVES = 'vanthinhh/sc203-c3-v33-stage-fit-r3'
 LATENTS = 'cementtttt/sc203-c3-v33-latent-fit-p001-r2'
 C3_PROBE_STATS_PIN = 'fcf9785f6768863e2c510d4fad1aee32c4f1309f'
 C2_PROMPT_VOCAL_RELEASE = '20a0783e9ca27de8b9af0ef89b47610d0acd067f'
+C2_ROUND2_FREEZE = '358a4e64bb7094e3f13d962421bdbb89daa95906'
 
 
 def sha(data):
@@ -81,6 +82,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         purpose = 'Compare prompt-vocal with both ablations on the same fixed TRAIN windows'
     elif entry == 'main_round2_selection':
         planned_sources, purpose = 28, 'Apply C2-141 to the prompt-vocal operating points on FOCUS'
+    elif entry == 'main_round2_reference':
+        planned_sources, purpose = 32, 'Compare the frozen prompt-vocal point with E3 at fixed strengths and matched PQ'
     else:
         planned_sources = 4
         purpose = 'TRAIN and DEV_FIT mechanics: ' + spec.get('smoke_kind','prompt_vocal')
@@ -165,15 +168,19 @@ def round2_probes(args):
                 output + 'result.json', [output + 'result.json', output + 'paired_train_probes.csv'], gpu=False)
 
 
-def round2_selection(args):
-    from select_round2_v35 import rows_for_rule
-
-    revision, job = args.operating_release
+def operating_release(revision, job):
     if Path(job).name != job or not job.startswith('sc203-c3-'):
         raise ValueError('Expected a released C3 DEV_FIT job directory')
     pin = subprocess.check_output(['git', 'rev-parse', '--verify', '--end-of-options', revision + '^{commit}'],
                                   cwd=ROOT, text=True).strip()
     root = 'outputs/lanes/c3/devfit32_v34/' + job
+    return pin, root
+
+
+def round2_selection(args):
+    from select_round2_v35 import rows_for_rule
+
+    pin, root = operating_release(*args.operating_release)
     files = {name: subprocess.check_output(['git', 'show', pin + ':' + root + '/' + name], cwd=ROOT, text=True)
              for name in ('operating_points.csv', 'operating_guards.csv')}
     path = 'outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json'
@@ -188,6 +195,30 @@ def round2_selection(args):
     output = 'round2-selection/result.json'
     package_job(args, spec, files, ['select_round2_v35.py'], 'main_round2_selection', [], 'DEV_FIT',
                 output, [output], gpu=False)
+
+
+def round2_reference(args):
+    pin, root = operating_release(*args.operating_release)
+    result_path = 'outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json'
+    selection = json.loads(subprocess.check_output(['git', 'show', C2_ROUND2_FREEZE + ':' + result_path], cwd=ROOT))
+    path = 'outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json'
+    request = json.loads(subprocess.check_output(['git', 'show', selection['request_commit'] + ':' + path], cwd=ROOT))
+    comparisons = request['requested_comparisons']
+    pairs = comparisons['reference']['per_strength']
+    source_table = 'round_two_source_arm_metric.csv'
+    files = {source_table: subprocess.check_output(['git', 'show', pin + ':' + root + '/' + source_table],
+                                                  cwd=ROOT, text=True)}
+    for name in ('devfit32_tables_v34.py', 'matched_power_v34.py', 'e0_focus_v34.py'):
+        files[name] = subprocess.check_output(['git', 'show', pin + ':src/lanes/c3/' + name], cwd=ROOT, text=True)
+    target = selection['selected_arm']
+    spec = dict(code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+                c3_commit=pin, c3_output=root, freeze_commit=C2_ROUND2_FREEZE, selected_arm=target,
+                selected_w=selection['selected_w'], seed=selection['seed'], draws=selection['draws'],
+                e3_grid=[pairs[arm] for arm in request['candidate_arms']], same_w_e3=pairs[target],
+                frozen_e3=comparisons['operating_point']['frozen_reference'])
+    result = 'round2-e3-reference/result.json'
+    package_job(args, spec, files, ['round2_reference_worker.py'], 'main_round2_reference', [], 'DEV_FIT',
+                result, [result], gpu=False)
 
 
 def add_separator_runtime(spec, mounts, workers):
@@ -366,7 +397,7 @@ if __name__ == '__main__':
     parser.add_argument('--claim-id', default='C1b')
     parser.add_argument('--resume-job')
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
-                                          'w0-reference','round2-probes','round2-selection'), default='render')
+                                          'w0-reference','round2-probes','round2-selection','round2-reference'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--x-source', choices=('x','s_reencode','shuffled'), default='x')
     parser.add_argument('--training-job')
@@ -382,8 +413,8 @@ if __name__ == '__main__':
         parser.error('Choose one --variant for --task train-round2')
     if (args.task == 'round2-probes') != bool(args.probe_jobs):
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
-    if (args.task == 'round2-selection') != bool(args.operating_release):
-        parser.error('Use --operating-release C3_REVISION C3_JOB with --task round2-selection')
+    if (args.task in ('round2-selection', 'round2-reference')) != bool(args.operating_release):
+        parser.error('Use --operating-release C3_REVISION C3_JOB for round2-selection or round2-reference')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
             parser.error('Allow time for a training checkpoint and output finalization')
@@ -396,5 +427,7 @@ if __name__ == '__main__':
         round2_probes(args)
     elif args.task == 'round2-selection':
         round2_selection(args)
+    elif args.task == 'round2-reference':
+        round2_reference(args)
     else:
         expand_render(args)

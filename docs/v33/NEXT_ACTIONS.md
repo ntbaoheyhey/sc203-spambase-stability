@@ -81,7 +81,7 @@
 - C1-135 hoàn tất ở C2-140. P1 đọc trực tiếp các hiệu R và 4.610/4.635 lượt thuận khi ba đối chứng cùng đạt PQ trên 17/119. Trên riêng xband 8/9, hai fidelity của E3 cùng cao hơn blend 16 ở 515/7.832 lượt khớp. [Stem trước ba đối chứng](../../outputs/lanes/c2/v34_vocal_matched_controls/three_controls_full17.csv) · [Xband trước blend](../../outputs/lanes/c2/v34_xband_source_sensitivity/blend_matched_pq.csv)
 
 - Bàn giao v35 đã vào đầu WAKE_READS. Đã đọc lại bốn nhánh, FOCUS, G1, P1 và D3. E3 vòng một FREEZE w=0,25 theo C2-141. C2-143 đã giao pin `1c7667a9ff` của FREEZE và quy tắc. C2-142 xác nhận khi đăng ký cách chọn chỉ có smoke kỹ thuật, probe TRAIN và kết quả E3 vòng một. Ứng viên vòng cuối là prompt-vocal, hai arm còn lại dành cho ablation.
-- P1 có số khớp, số thiếu và số thắng blend trên toàn bộ lượt nguồn. Khi có file E0 của H-C1 và C2 chốt điểm, P1 nhận chính xác CSV và tên arm qua `--candidate-e0 JOINT_POWER_CSV ARM`. [Luật chọn điểm trước khi xem số](STATS_PLAN.md#chọn-điểm-vòng-cuối-theo-c2-141) · [Điểm vận hành và power hiện có](../v34/P1_PARETO.md)
+- P1 có số khớp, số thiếu và số thắng blend trên toàn bộ lượt nguồn. Khi C3 giao mô phỏng toàn luật tại điểm H-C1 đã khóa, P1 nhận chính xác CSV và tên arm qua `--candidate-e0 JOINT_POWER_CSV ARM`. [Luật chọn điểm trước khi xem số](STATS_PLAN.md#chọn-điểm-vòng-cuối-theo-c2-141) · [Điểm vận hành và power hiện có](../v34/P1_PARETO.md)
 - Bản báo cáo thầy ở mốc P1 chỉ dùng ước lượng đã được kiểm độc lập, gồm vùng giọng lịch sử, D3 tạm thời, E3–DFT0, hai đối chứng đầu vào, blend toàn bản phối và stem. Bản thảo gom cập nhật theo mốc P1, G1 và CONFIRM. [Báo cáo hai phần](../v34/BAO_CAO_TIEN_DO_THAY.md)
 
 - C2-144/145 đã giao C3 bản render của ứng viên prompt-vocal ở năm mức w trên 32 nguồn DEV_FIT/224 cặp. Trong 1.120 đầu ra, 224 bản ở w=0 trùng PCM của E3. [Yêu cầu chấm DEV_FIT32, pin C2 `20a0783e9c`](../../outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json)
@@ -98,18 +98,21 @@
 
 - C3-v35-010 giao bảng H-C1 trên 32/224, 28/140 FOCUS và 17/119 bản phối có giọng. C2-147/148 chốt w=0,50 bằng nhánh mô tả theo C2-141. C3-v35-011 đã giao 75 kịch bản hiệu chuẩn blend. [FREEZE của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json) · [Điểm ghép của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_points.csv)
 
+- C1-142 hoàn tất ở C3-v35-013. Trên 28 nguồn/140 cặp, C3 đã kiểm lại H-C1 trừ E3 tại PQ 7,53381. Hai CI95 chứa 0. Phần II báo cáo thầy và kết luận bản thảo đã ghi số lượt có giao. [C3 tính lại H-C1 so với E3 tại cùng PQ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv)
+
+- C1-143 giữ G1 đóng cho H-C1 w=0,50, 0 lần mở. Với phân bố 28 nguồn FIT, cận trên từ bốn kiểm sau Holm và sáu kiểm bảo vệ dưới 80% ở cả năm cỡ mẫu. Mức cao nhất là 34,04% [CI95 MC 33,12% đến 34,97%] tại n=256. [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv) · [Quyết định](G1_RULE.md#cận-trên-power-của-h-c1-trước-cổng)
+
+- C3 đã giao 26 bảng cho 35 phương án, gồm POST, DFT0 và 16 mức blend trên 32 nguồn/224 cặp. P1 có các hiệu PQ, ViSQOL và FAD-CLAP trên cả ba panel. [Hiệu PQ và ViSQOL ghép theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_scores.csv) · [FAD-CLAP theo panel](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/fad32.csv)
+
 ## IN PROGRESS
 
-- C2-149 đã giao phép so H-C1 w=0,50 trước đường E3 ở cùng PQ. C1-142 đề nghị C3 kiểm lại hai hiệu và số lượt cùng thuận trên 28 nguồn/140 cặp trước khi cập nhật báo cáo thầy. [Phép so sau FREEZE](G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)
-
-
-- C3-v35-005 đã giao PQ D3 trên 15 nguồn/105 cặp. SEP_SM_V qua ngưỡng trung bình. Lượt HTDemucs còn trong hàng đợi lúc 16:38 UTC. C3 sẽ ghép điểm giọng với PQ và tính lại từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
+- C3-v35-005 đã giao PQ D3 trên 15 nguồn/105 cặp. SEP_SM_V qua ngưỡng trung bình. C3 ghi nhận lượt HTDemucs còn trong hàng đợi lúc 19:02 UTC ngày 21/11. C3 sẽ ghép điểm giọng với PQ và tính lại từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
-- C3 hoàn thiện E0 toàn luật cho checkpoint 5868c197dcaa ở w=0,50. C1 xét khả năng đạt mục tiêu 80% và tính khả thi của các panel trước khi khóa G1. [Hiệu chuẩn matched-PQ của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/932e2f0fb43a0a5fd9cc6ec274c0f6f9bf61b049/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv)
-- C3 hoàn tất ViSQOL, FAD-CLAP và endpoint stem H-C1 trên ba bộ tách. C2 giao hai ablation theo kế hoạch, C1 đọc hiệu của nhãn khi giữ stem và hiệu của stem khi giữ nhãn. [Kế hoạch ghép](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
+- C3 hoàn thiện power toàn luật của checkpoint 5868c197dcaa ở w=0,50 khi ViSQOL và FAD-CLAP đã có cùng nguồn. C1 đưa ước lượng vào P1 ở đúng arm. Quyết định trước cổng đã ghi ở C1-143. [Hiệu chuẩn dưới giả thuyết không](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv) · [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)
+- C3 hoàn tất ViSQOL, FAD-CLAP và endpoint stem H-C1 trên ba bộ tách. C2-150 đã xác nhận ba arm đủ 2.000 bước. C3 chấm hai bản ablation để C1 đọc hiệu của nhãn khi giữ stem và hiệu của stem khi giữ nhãn. Tám cửa sổ loss TRAIN và phân tích xband thăm dò C2-151 (8 nguồn/9 cặp) chưa trả lời hai phép so này. [Kế hoạch ghép](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
 - Với E0 của ứng viên mới, giữ riêng mô phỏng theo phân bố FIT và độ nhạy theo nhãn GATE. C3-v34-065 đã định lượng riêng PQ trên 231 nguồn có đại diện cho E3. Có 25 nguồn ở ô vắng và 123 nguồn ở ô chỉ có một đại diện FIT. [Phạm vi E0](E0_INTAKE.md)
-- Stem E3, hai đối chứng đầu vào, blend và DFT0 đã có đủ 17/17 nguồn. Đọc các bảng mới của C3 về ViSQOL/FAD cho baseline khi có kết quả. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
+- Stem E3, hai đối chứng đầu vào, blend và DFT0 đã có đủ 17/17 nguồn. C1 theo dõi phần điểm chất lượng và stem riêng của H-C1. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
 ## NOT STARTED

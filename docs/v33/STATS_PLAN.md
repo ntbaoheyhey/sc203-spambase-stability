@@ -1,6 +1,6 @@
 # Kế hoạch thống kê v34 trước DEV_GATE
 
-G1 còn ở DRAFT_E0_REQUIRED. C3 ước lượng trên DEV_FIT, C1 dùng E0 để chốt cỡ mẫu và commit luật trước lần chấm DEV_GATE đầu tiên. Các biên NI về chất lượng và bốn thuộc tính FOCUS đã có trong luật G1. C2/C4 freeze hệ và C3 pin scorer trước khi mở sự kiện. [Luật G1 hiện hành](G1_RULE.md)
+C1 đã xét năm cỡ mẫu cho E3 và H-C1 và giữ DEV_GATE đóng cho cả hai. Với H-C1 w=0,50, ngay cả cận trên từ mười điều kiện đã thấp hơn mục tiêu 80% trên phân bố FIT. Phần dưới ghi kế hoạch trước outcome, gồm bốn phép so chính và các biên không kém hơn. [Quyết định và giả định E0](G1_RULE.md#cận-trên-power-của-h-c1-trước-cổng)
 
 ## Đơn vị và estimand
 

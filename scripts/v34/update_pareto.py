@@ -1201,9 +1201,45 @@ def operating_point_summary(folders, out, frozen_panel_path=None):
         lines.extend(panel_lines)
     lines.extend(("", "#### Các biên chất lượng trên dữ liệu phát triển", "",
                   "C2 xét ước lượng điểm khi chọn mức w. Mỗi mức có tám điều kiện gồm PQ, ViSQOL, KL, FAD-CLAP "
-                  "và sai số trên bốn loại lỗi đơn. Kết luận G1 cần E0 của ứng viên và kiểm định trên DEV_GATE.",
+                  "và sai số trên bốn loại lỗi đơn. C1 dùng E0 để quyết định việc mở cổng. Verdict G1 cần điểm DEV_GATE.",
                   *guard_tables))
     return [*lines, "", " · ".join(links)]
+
+
+def scalar_power_bound(path, selection):
+    """Read the ten-test ceiling for the frozen candidate under the prespecified design."""
+    required = {"arm": selection["selected_arm"], "checkpoint_sha256": selection["checkpoint_sha256"],
+                "status": "EMPIRICAL_TEN_TEST_UPPER_BOUND", "fidelity_scenario": "ASSUMED_LARGE",
+                "guard_scenario": "ZERO", "resampling_population": "DEV_FIT_FOCUS_union",
+                "source_weights": "uniform", "n_fit": "28", "n_pairs": "140", "grid_points": "16",
+                "dft0_arm": "DFT0_SONIC", "dft0_w": "1", "draws": "10000", "seed": "20261120",
+                "full_gate_power_status": "PARTIAL_RULE_UPPER_BOUND", "excluded_tests": "visqol,fad_clap"}
+    design = {"assumed_matched_mel": 0.03, "assumed_dft_mel": 0.03, "assumed_matched_mmsnr": 0.5,
+              "assumed_dft_mmsnr": 0.5, "assumed_pq_vs_dft": 0, "assumed_other_guard_deltas": 0}
+    rows = [r for r in optional_summary(path) if all(r.get(k) == v for k, v in required.items())
+            and all(float(r[k]) == v for k, v in design.items())]
+    if not rows:
+        return []
+    sizes = [int(r["total"]) for r in rows]
+    if len(set(sizes)) != len(sizes):
+        raise ValueError("Duplicate design case in the ten-test power bound")
+    lines = ["", "### Cận trên power toàn luật của prompt-vocal ở điểm đã khóa", "",
+             "Mô phỏng dùng phân bố 28 nguồn FOCUS/140 cặp trên DEV_FIT. Hiệu thiết kế trước mỗi đối chứng là "
+             "+0,03 Mel-SSIM và +0,5 dB, với ΔPQ và các hiệu bảo vệ bằng 0. "
+             "Mỗi lượt qua toàn luật phải vượt bốn kiểm fidelity sau Holm, sáu kiểm không kém hơn "
+             "(PQ, KL và bốn sai số thuộc tính), cùng hai kiểm ViSQOL và FAD-CLAP. "
+             "CI95 Monte Carlo mô tả sai số mô phỏng của cận trên khi cố định phân bố FIT và bộ hiệu chuẩn.", "",
+             "| n giả lập | Qua bốn kiểm fidelity / 10.000 | Qua cả mười kiểm / 10.000 | Cận trên [CI95 MC] |",
+             "|---:|---:|---:|---:|"]
+    for r in sorted(rows, key=lambda row: int(row["total"])):
+        hits, four, total = int(r["ten_test_passes"]), int(r["four_fidelity_passes"]), int(r["draws"])
+        upper, lo, hi = (float(r[k]) for k in ("ten_test_upper_bound", "mc_lo", "mc_hi"))
+        if not (0 <= hits <= four <= total and math.isclose(hits / total, upper) and 0 <= lo <= upper <= hi <= 1):
+            raise ValueError("Invalid ten-test power bound at n=" + r["total"])
+        lines.append(f"| {r['total']} | {four} | {hits} | {upper:.2%} [{lo:.2%}, {hi:.2%}] |")
+    if set(sizes) == {64, 90, 128, 192, 256} and all(float(r["mc_hi"]) < .80 for r in rows):
+        lines.extend(("", "Cả năm cỡ mẫu đều có cận trên dưới 80% trong kịch bản thiết kế. C1 giữ DEV_GATE đóng."))
+    return [*lines, "", f"[Mô phỏng ứng viên đã khóa của C3]({report_link(path)})"]
 
 
 def design_power_summary(path, arm):
@@ -1258,7 +1294,9 @@ def design_power_summary(path, arm):
         conclusion = f"Cỡ mẫu nhỏ nhất đạt mục tiêu 80% theo mô hình FIT là {min(reached)} nguồn."
     else:
         conclusion = "Cả năm cỡ mẫu đều dưới mục tiêu 80% theo mô hình FIT."
-    lines.extend(("", conclusion + " C1 còn đối chiếu cơ cấu nhãn và khả năng bố trí các panel độc lập trước khi khóa n.",
+    if reached:
+        conclusion += " C1 còn đối chiếu cơ cấu nhãn và khả năng bố trí các panel độc lập trước khi khóa n."
+    lines.extend(("", conclusion,
                   "", f"[Mô phỏng của C3 trên từng cỡ mẫu]({report_link(path)}) · [Luật chọn n](../v33/G1_RULE.md)"))
     return lines
 
@@ -2170,6 +2208,38 @@ def post_panel_contrasts(path):
     return [*lines, "", f"[Hiệu ghép trên từng quần thể của C3]({report_link(path)})", ""]
 
 
+def baseline_quality_summary(folder):
+    scores_path, fad_path = folder / "focus_scores.csv", folder / "fad32.csv"
+    arms = {"POST": "POST", "DFT0_SONIC": "DFT0 w=1"}
+    panels = {"DEV_FIT32": ("DEV_FIT32", "32", "224"), "FOCUS_union": ("FOCUS/vocal", "28", "140"),
+              "vocal_panel": ("Bản phối có giọng", "17", "119")}
+    scalar = {(r["label"], r["arm"], r["metric"]): r for r in optional_summary(scores_path)
+              if r["stratum"] == "population" and r["reference"] == "S" and r["metric"] in ("pq", "visqol")
+              and r["arm"] in arms and r["label"] in panels}
+    fad = {(r["scope"], r["arm"]): r for r in optional_summary(fad_path)
+           if r["reference"] == "S" and r["status"] == "COMPLETE" and r["arm"] in arms and r["scope"] in panels}
+    rows = []
+    for scope, (panel, n, pairs) in panels.items():
+        for arm, label in arms.items():
+            pq, vi = (scalar.get((scope, arm, metric)) for metric in ("pq", "visqol"))
+            distance = fad.get((scope, arm))
+            if not all(r and (r["n"], r["n_pairs"]) == (n, pairs) for r in (pq, vi)):
+                continue
+            if not distance or (distance["n_sources"], distance["n_pairs"]) != (n, pairs):
+                continue
+            cells = [f"{float(r['mean']):+.5f} [{float(r['lo']):+.5f}, {float(r['hi']):+.5f}]"
+                     for r in (pq, vi, distance)]
+            rows.append(f"| {panel} | {label} | {n} / {pairs} | " + " | ".join(cells) + " |")
+    if not rows:
+        return []
+    return ["", "### Chất lượng POST và DFT0 trên các panel đủ điểm", "",
+             "Các hiệu lấy từng phương án trừ S trên cùng nguồn và biến thể. PQ và ViSQOL cao hơn là thuận lợi. "
+             "FAD-CLAP thấp hơn biểu thị phân bố embedding gần bản sạch hơn.", "",
+             "| Panel | Phương án | Nguồn / cặp | ΔPQ [CI95] | ΔViSQOL [CI95] | ΔFAD-CLAP [CI95] |",
+             "|---|---|---:|---:|---:|---:|", *rows, "",
+             f"[PQ và ViSQOL của C3]({report_link(scores_path)}) · [FAD-CLAP của C3]({report_link(fad_path)})"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
@@ -2207,9 +2277,12 @@ def main():
         for row in csv.DictReader(src):
             panels.setdefault(row["cohort"], {})[row["metric"]] = row
     base = Path(__file__).resolve().parents[2] / "outputs/lanes/c3/devfit32_v34"
+    allarms = args.csv.parent.name == "sc203-c3-v34-allarms-full32-r1"
     post_path = args.post_summary or base / "sc203-c3-v34-post4-complements-r1/post_summary.csv"
     post_lines = post_complement(panels, post_path)
     post_lines.extend(post_panel_contrasts(args.csv.with_name("focus_scores.csv")))
+    if allarms:
+        post_lines.extend(baseline_quality_summary(args.csv.parent))
     if args.paper_figure:
         plot_paper_oracle(panels["DEV_FIT_E2_4"], args.paper_figure)
     # E2 and the full cohort are distinct. Never draw a point with PQ from a subset.
@@ -2305,6 +2378,8 @@ def main():
     if joint_file.is_file():
         common_lines, iads_range = c3_joint_controls(joint_file, blend_points)
     eq_dir = args.eq_dir
+    if eq_dir is None and allarms:
+        eq_dir = args.csv.parent
     if eq_dir is None and (joint_file.is_file() or comparison_dir.name == "sc203-c3-v34-blend-checkpoint-summary-r1"):
         eq_dir = base / "sc203-c3-v34-deepafx-blend16-r1"
         if not (eq_dir / "focus_eq_summary.csv").is_file():
@@ -2330,7 +2405,7 @@ def main():
     if grid_sizes == {"16"} and dft_release and (e3_operating / "operating_points.csv").is_file():
         operating_dirs.insert(0, e3_operating)
     hc1_operating = base / "sc203-c3-v34-hc1-operating-focus-r1"
-    current_hc1 = (args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2" and grid_sizes == {"16"}
+    current_hc1 = ((allarms or args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2") and grid_sizes == {"16"}
                    and dft_release and (hc1_operating / "operating_points.csv").is_file())
     if current_hc1 and not args.operating_dir:
         operating_dirs.append(hc1_operating)
@@ -2433,8 +2508,29 @@ def main():
                     f"{point['joint_wins']}/{selected['draws']} lượt thắng cả hai fidelity trước blend và DFT0.")
             selection_lines = ["", "Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. Ở điểm đã khóa, "
                                "KL cũng vượt biên. Sáu trong tám chỉ số bảo vệ đã có điểm. ViSQOL và FAD-CLAP "
-                               "được chấm riêng. C1 cần E0 toàn luật cho đúng ứng viên trước khi khóa G1. "
+                               "được chấm riêng. "
                                f"[FREEZE theo quy tắc C2-141]({report_link(freeze)})"]
+            freeze_k4 = base / "sc203-c3-v34-hc1-frozen0500-k4-r1"
+            for filename, label in (("frozen_operating_k4.csv", "K4 điểm đã khóa"), ("frozen_guard_k4.csv", "K4 sáu chỉ số bảo vệ")):
+                path = freeze_k4 / filename
+                if path.is_file():
+                    selection_lines[-1] += f" · [{label}]({report_link(path)})"
+            checked_file = base / "sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv"
+            checked = {r["metric"]: r for r in optional_summary(checked_file)
+                       if (r.get("k4_status"), r["scope"], r["arm"], r["reference"], r["checkpoint_sha256"]) ==
+                       ("MATCH", "FOCUS_union", selected["selected_arm"], "E3_matched_PQ", selected["checkpoint_sha256"])}
+            if all(metric in checked for metric in ("mel_ssim", "mmsnr")):
+                mel, snr = checked["mel_ssim"], checked["mmsnr"]
+                selection_lines.extend(("", f"Trước E3 tại cùng PQ trên {mel['n_sources']} nguồn/{mel['n_pairs']} cặp FOCUS, "
+                    f"prompt-vocal đạt {float(mel['delta']):+.5f} Mel-SSIM "
+                    f"[{float(mel['conditional_lo']):+.5f}, {float(mel['conditional_hi']):+.5f}] và "
+                    f"{float(snr['delta']):+.5f} dB Multi-Mel-SNR "
+                    f"[{float(snr['conditional_lo']):+.5f}, {float(snr['conditional_hi']):+.5f}]. "
+                    f"CI95 dùng {mel['supported_draws']}/{mel['draws']} lượt có giao. "
+                    f"Cả hai hiệu dương trong {mel['joint_fidelity_wins']}/{mel['draws']} lượt. "
+                    f"[Phép so đã được C3 tính lại]({report_link(checked_file)})"))
+            selection_lines.extend(scalar_power_bound(
+                base / "sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv", selected))
     e0_lines = []
     if args.candidate_e0:
         path, arm = args.candidate_e0
@@ -2684,6 +2780,8 @@ def main():
         lines.extend(focus_eq_operating_point(c2_dir / "v34_focus_deepafx",
                                               base / "sc203-c3-v34-vocal-joint17-r1/vocal_focus_eq.csv"))
     fad = args.fad_summary
+    if fad is None and allarms:
+        fad = args.csv.with_name("fad32.csv")
     if fad is None:
         fad = base / "sc203-c3-v34-fad-k4-r1/fad_k4.csv"
         if not fad.is_file():

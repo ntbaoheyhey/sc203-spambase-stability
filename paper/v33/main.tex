@@ -384,13 +384,13 @@ secondary comparator on single-effect dark and multiband EQ.
 % POST source: C3 c1735e80fc69d4c74308a933b4131934afdfaf6b; result 4cfc9b7a.
 % C3-v34-054, independently recomputed from the original POST and S scores.
 % outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv
-On four development tracks (28 pairs), the frozen post-filter
+On the initial four development tracks (28 pairs), the post-filter
 changed Mel-SSIM by $-0.02665$ relative to $S$ (95\% CI
 $[-0.03322,-0.01881]$). Audiobox PQ increased by $0.01317$
 ($[0.00137,0.02424]$), while the ViSQOL difference was
 $-0.20421$ ($[-0.27424,-0.12168]$). LSD and raw KL worsened.
-The Multi-Mel-SNR interval included zero. These pointwise
-intervals resample tracks. Post-filter FAD remains pending.
+The Multi-Mel-SNR interval included zero. Intervals resample
+tracks. The full baseline panel now covers 32 tracks (224 pairs), including FAD.
 
 The exploratory blend grid uses
 \begin{equation}
@@ -484,11 +484,10 @@ compression and volume examples with the vocal panel. Each source
 receives equal weight. Other types are reported descriptively.
 The four primary contrasts compare two fidelity measures with
 matched-PQ blend and with DFT0. Quality non-inferiority also
-applies to DFT0. Blending alone improved on $S$ in the pilot.
-Projected power kept the gate closed for E3 at its frozen $w=0.25$.
-Attributing a gain over blending
-to $X$ also requires exceeding IAD-$S$ on both fidelity measures
-at the same target PQ on the same tracks. A shuffled-input control probes source correspondence.
+applies to DFT0. Power planning kept the gate closed for E3
+($w=0.25$) and prompt-vocal ($w=0.50$) at all five planned sizes.
+Attribution to $X$ requires gains over IAD-$S$ on both fidelity
+measures at matched PQ. Input shuffling tests source correspondence.
 
 The project permits four gate events at 0.0125 each and at most
 two G1 design rounds. We require fresh panels or a validated
@@ -646,9 +645,9 @@ Waveform and checkpoint hashes remain with the remote artifacts.
 
 Table~\ref{tab:cost} specifies the compute record for frozen systems.
 For batch rendering, we divide elapsed worker time by the total
-duration of the input excerpts, counting each excerpt once across
-shared outputs. The run record identifies cached inputs and device
-allocation.
+duration of unique input excerpts across shared outputs. The ratio gives
+batch cost per second of audio. Per-system inference latency requires a
+separate timed run. The record identifies cached inputs and devices.
 
 \begin{table}[ht]
 \centering
@@ -674,19 +673,12 @@ separately. Trainable counts parameters updated during adaptation.}
 \end{table}
 
 \subsection{Confirmation and Transfer}
-After the development decisions, one locked configuration is
-evaluated once on \splitname{Confirm}. The G3 assessment checks
-the prespecified consistency of direction and uncertainty with
-development. This is distinct from asserting a positive effect
-because two confidence intervals overlap. The exact confirmation
-contrasts and acceptance rule must be written before release.
-
-\splitname{EXT} tests transfer beyond the development catalog;
-its licensing and upstream exposure limitations are documented.
-The official test is permitted only once after the signed F8
-authorization, with system and scorer hashes fixed. Neither
-confirmation nor official results are used to choose a new
-method, operating point, or threshold.
+A single frozen configuration advances to \splitname{Confirm} after
+development. Before release, G3 specifies the contrasts, their
+expected direction and the uncertainty criterion. \splitname{EXT}
+assesses transfer subject to licensing and prior training exposure.
+A signed F8 authorizes one official test with fixed system and
+scorer hashes. Model and threshold choices use development data.
 
 \begin{table}[ht]
 \centering
@@ -702,9 +694,8 @@ Listening: vs.\ blend & \pending & \pending & \pending\\
 Listening: vs.\ strong & \pending & \pending & \pending\\
 \bottomrule
 \end{tabularx}
-\caption{T5. Empty confirmation, transfer, and listening results.
-No entries imply that participants have been recruited or that
-protected evaluations have been opened.}
+\caption{T5. Planned confirmation, transfer and listening tests.
+Dashes mark evaluations still to be conducted.}
 \label{tab:confirm}
 \end{table}
 
@@ -720,21 +711,17 @@ training, consent, and technical screening are part of the
 package. Two practice trials precede two seven-trial blocks:
 12 unique sources plus two repeats used only to describe reliability.
 
-The systems are $X$, $S$, frozen IAD, a frozen blend point, and
-the strongest eligible non-IAD baseline selected on development.
-A small separate pilot checks the interface, anchors, duration,
-and variance assumptions. It does not select model settings or
-examples. Recruitment and listening have not begun; the proposed
-sample size is a budget, not a demonstrated power guarantee.
+Listeners rate $X$, $S$, frozen IAD, frozen blend, and the best
+eligible non-IAD baseline on development. A separate pilot checks
+the interface, anchors, duration and variance assumptions.
+Recruitment has yet to begin. The proposed size reflects the budget.
 
-The primary contrasts are IAD against $S$, blend, and the strong
-baseline, with Holm adjustment. A model with listener and source
-effects and a two-way paired bootstrap are planned. Ratings are
-not independent replicates, and the product of listeners,
-sources, and systems is not the effective sample size.
-Screening is fixed before unblinding, with both eligible and
-screened analyses retained. Deviations from the assessor and
-environment requirements are described as MUSHRA-style testing.
+We compare IAD with $S$, blend and the strong baseline using Holm
+adjustment. A model with listener and source effects and a paired
+two-way bootstrap account for repeated ratings. Screening criteria
+are fixed before unblinding. Both eligible and screened analyses
+will be reported. Departures from the assessor or environment
+requirements will be documented as MUSHRA-style testing.
 
 \subsection{Limitations and Interpretation}
 The experiment covers one restorer and one codec. Synthetic
@@ -755,12 +742,14 @@ listener preference require human ratings.
 
 \section{Conclusion}
 IAD beat the matched blend at one oracle strength on four tracks.
-With predicted latents, full-strength E3 gained fidelity and lost
-PQ against $S$. Donor swaps raised clean-target error. At $w=0.25$,
-E3 improved both fidelity measures over DFT0 on both panels, with
-PQ intervals spanning zero. Against the frozen blend grid, both
-conditional gain intervals were positive on 32 tracks and spanned
-zero on FOCUS. Independent confirmation remains open.
+With predicted latents, full-strength E3 gained fidelity and lost PQ
+against $S$. Input swaps raised clean-target error. E3 at $w=0.25$
+improved both fidelities over DFT0 on both panels. Against matched
+blend, both gain intervals were positive on 32 tracks and spanned
+zero on FOCUS. On 28 FOCUS tracks (140 pairs), prompt-vocal at
+$w=0.50$ differed from E3 at matched PQ by $0.00278$ Mel-SSIM $[-0.02953,0.01377]$ and
+$0.01947$ dB Multi-Mel-SNR $[-0.02590,0.09652]$ (95\% intervals on 9,990 of 10,000 matched draws).
+Both intervals span zero. Independent confirmation remains open.
 
 \clearpage
 \bibliography{references}

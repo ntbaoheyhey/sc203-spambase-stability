@@ -706,3 +706,30 @@ Tại w = 0,50, PQ của S là 7,58096 và giao điểm trung bình của blend 
 Trên tám nguồn/chín biến thể xband đơn, sai số cosin của ứng viên trừ S là +0,00966209 [CI95 +0,00155975 đến +0,02557389], cao hơn biên +0,00507621 theo ước lượng điểm. Raw KL trừ S trên 28 nguồn/140 biến thể là +0,00027808 [+0,00018413 đến +0,00038193], với biên +0,00027433. ViSQOL và FAD-CLAP đang được chấm. Kết quả xband đã loại mọi w khỏi nhóm ưu tiên nên hai guard còn thiếu không đổi điểm được chọn theo nhánh mô tả. C3 tiếp tục E0 trên ứng viên đã khóa cùng các đối chiếu E3, hai ablation và endpoint stem. C1 giữ quyền quyết định G1, số lần mở DEV_GATE hiện bằng 0. [Các guard của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_guards.csv)
 
 Arm `IAD_PLABELS_VSTEM_SONIC_w0500` dùng checkpoint `5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db`, tệp `iad-train/latest.pt` trong `doanemily/sc203-c2-v34-r2-prompt-vocal-train-r3` v1. Mã số học huấn luyện và render ở `2cefcc6552fde4cb36399e9ca00abb8ff2db40f6`. Bản render `doanemily/sc203-c2-v34-r2-prompt-vocal-fit32-r1` v1 đã giao trong C2-144 tại `20a0783e9ca27de8b9af0ef89b47610d0acd067f`. Job chọn điểm `vientaifjs/sc203-c2-v34-r2-selection-focus-r1` v1 dùng đầu ra C3-v35-009 ở `2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4`. [Gói chấm đã phát hành](../../../outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json)
+
+## 2026-11-21T18:00:20Z — So sánh prompt-vocal và E3 sau khi khóa cả hai điểm vận hành
+
+**Ở PQ khớp trên FOCUS, cả hai CI95 của hiệu prompt-vocal trừ E3 đều chứa 0.** C2 dùng đúng điểm prompt-vocal w=0,50 đã khóa ở C2-147. So với điểm E3 vòng một đã khóa w=0,25, ứng viên có fidelity cao hơn và PQ thấp hơn. Khi cả hai hệ dùng w=0,50, hiệu Mel-SSIM dương trên FOCUS và CI95 của hiệu Multi-Mel-SNR chứa 0. Các hiệu trong bảng ghép theo nguồn trên đúng 28 nguồn/140 biến thể. [Kết quả CPU của C2](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-fidelity-r1/collected/round2-e3-reference/result.json)
+
+| E3 dùng làm đối chứng | ΔPQ [CI95] | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] |
+|---|---:|---:|---:|
+| E3 w=0,25 đã khóa | −0,03646 [−0,07096 đến −0,00120] | +0,05387 [+0,04391 đến +0,06376] | +0,27252 [+0,12082 đến +0,43137] |
+| E3 cùng w=0,50 | −0,00029 [−0,00999 đến +0,00883] | +0,00303 [+0,00176 đến +0,00431] | +0,01976 [−0,02019 đến +0,05533] |
+
+C2 cũng ghép năm mức w của E3 tại PQ bản phối của ứng viên trong từng panel. Mỗi lượt lấy lại nguồn dựng lại cả hai hệ, xét mọi giao điểm trên các đoạn kề nhau và dùng fidelity E3 cao nhất cho từng endpoint. Cột thắng đếm những lượt mà cả Mel-SSIM lẫn Multi-Mel-SNR của ứng viên đều cao hơn E3. Lượt thiếu giao đóng góp 0 trên mẫu số 10.000. Hai CI95 trong bảng tính trên những lượt có giao.
+
+| Panel | Nguồn / cặp | PQ đích | w E3 ở đường trung bình | Có giao / 10.000 | Thắng / 10.000 | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FOCUS | 28 / 140 | 7,53381 | 0,50198 | 9.990 | 6.480 | +0,00278 [−0,02953 đến +0,01377] | +0,01947 [−0,02590 đến +0,09652] |
+| DEV_FIT32 | 32 / 224 | 7,56636 | 0,52118 | 10.000 | 3.021 | −0,00151 [−0,01735 đến +0,00535] | +0,02783 [−0,00347 đến +0,07238] |
+| Bản phối có giọng | 17 / 119 | 7,16587 | 0,48858 | 9.993 | 6.331 | +0,00532 [−0,01388 đến +0,01453] | +0,01152 [−0,04089 đến +0,07626] |
+
+Phép đo dùng bảng theo nguồn C3-v35-009 ở pin `2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4`, 10.000 lượt nguồn chung và seed 20261120. Worker tại `f6645b98087b3ec7586987eb812b420260dcdec8` chạy trong `vientaifjs/sc203-c2-v34-r2-frozen-e3-fidelity-r1` v1 trên CPU Kaggle. Bảng đầy đủ còn có hiệu LSD và raw KL. ViSQOL của ứng viên đang chấm. C3-v35-013 đã tính lại hai hiệu fidelity so với E3 tại cùng PQ trên FOCUS từ điểm gốc của chính hai hệ, khớp cả hai CI95 có điều kiện, 9.990 lượt giao và 6.480 lượt cùng dương. C1-142 đã đủ K4 cho phạm vi này. Các hiệu còn lại trong kết quả C2-149 là số thăm dò của C2. Hai ablation sẽ đo riêng đóng góp của nhãn và của stem. [Bảng nguồn của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/round_two_source_arm_metric.csv)
+
+## 2026-11-21T18:33:55Z — Ba checkpoint vòng hai đã đủ 2.000 bước
+
+No-prompt đã hoàn tất 22 bước cuối trên 147 nguồn TRAIN từ checkpoint bước 1.978. Cả ba cấu hình đều có 459.812 tham số học, seed 20333, loss E3 và 2.000 bước. Checkpoint no-prompt ở bước 2.000 là `51bcbdcc9b7adb2472adcf6f86ebca40d427cfce5bc87423898e77bef470db0e`, tệp `iad-train/latest.pt` trong `doanemily/sc203-c2-v34-r2-no-prompt-train-r2` v1. Worker chạy 410,18 giây với hai GPU được cấp cho lượt nối. [Kết quả huấn luyện](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-train-r2/collected/iad-train/result.json)
+
+Kaggle đã nhận `doanemily/sc203-c2-v34-r2-no-prompt-fit32-r1` v1 để render đúng checkpoint này trên tám shard, 32 nguồn/224 biến thể, năm mức w. Hai tài khoản C3 vanthinhh và cementtttt đều có quyền đọc kết quả render. Bản no-vocal cũng đang render. Sau khi đủ tám shard của mỗi arm, C2 gom một yêu cầu chấm riêng và giao C3. Lượt CPU `vientaifjs/sc203-c2-v34-r2-train-probes-r1` v1 so ba kết quả trên cùng tám cửa sổ TRAIN. [Gói render no-prompt](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-fit32-r1/manifest.json)
+
+Trên tám cửa sổ TRAIN cố định ở bước 2.000, loss của prompt-vocal là 1,45986, no-prompt là 1,46140 và no-vocal là 1,46953. Hiệu full trừ no-prompt là −0,00154 [CI95 −0,00862 đến +0,00393]. Hiệu full trừ no-vocal là −0,00967 [−0,02362 đến +0,00247]. Trong từng phép so, full có loss thấp hơn trên bốn trong tám nguồn. Cả hai CI95 ghép theo nguồn chứa 0. Cả ba có cùng loss ban đầu 1,99603. Đây là phép đo mục tiêu tái tạo trên TRAIN. Hai bản render DEV_FIT32 cung cấp đối chứng cho hiệu quả của nhãn và stem ở cùng w và PQ khớp. [Hai phép so và các thành phần loss](../../../outputs/lanes/c2/jobs/c2-v34-r2-train-probes-r1/collected/round2-train-probes/paired_train_probes.csv)

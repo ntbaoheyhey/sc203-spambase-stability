@@ -44,7 +44,11 @@ def main(spec,out):
     for name,code in spec.pop('analysis_files').items():
         if Path(name).name!=name or not name.endswith('.py'):raise ValueError('Unexpected module name')
         (source_root/name).write_text(code)
-    if spec.get('blend_k4',{}).get('published') or spec.get('vocal_blend_k4'):
+    if spec.get('frozen_e3_k4'):
+        from frozen_operating_k4_v35 import verify_e3_reference
+        verify_e3_reference(spec,Path.cwd().parent/'input',out)
+        return
+    if spec.get('blend_k4',{}).get('published') or spec.get('vocal_blend_k4') or spec.get('frozen_scalar_k4'):
         from blend_k4_v34 import verify
         out.mkdir(exist_ok=True)
         verify(spec,Path.cwd().parent/'input',out)
@@ -73,6 +77,9 @@ def main(spec,out):
             if len(matches)!=1:raise ValueError('Missing or ambiguous batch '+ref)
             status_path=matches[0].parent/'result.json'
             status=json.loads(status_path.read_text()) if status_path.is_file() else {}
+            expected_plan = spec.get('expected_batch_plans', {}).get(ref)
+            if expected_plan and status.get('plan_id') != expected_plan:
+                raise ValueError('Component plan differs from the frozen run for '+ref)
             source=matches[0].open()
         seen=set()
         if status:
@@ -107,6 +114,9 @@ def main(spec,out):
     if spec.get('operating_points_only'):
         from operating_points_v35 import summarize
         summarize(spec,scores,embeddings,out,aliases)
+        if spec.get('frozen_quality_k4'):
+            from frozen_operating_k4_v35 import verify_quality
+            verify_quality(spec['frozen_quality_k4'],members,scores,embeddings,out)
         return
     if spec.get('focus_sources_only'):
         from e0_focus_v34 import population, write
@@ -120,6 +130,11 @@ def main(spec,out):
         profile_power(spec,scores,out)
         return
     spec['data']=[[k,a,v] for (k,a),v in scores.items()]
+    if spec.get('frozen_power'):
+        from joint_power_v34 import summarize as joint_power
+        out.mkdir(exist_ok=True)
+        joint_power(spec,embeddings,out)
+        return
     if spec.get('matched_null_only'):
         from joint_power_v34 import calibrate_matched_null
         calibrate_matched_null(spec, out)

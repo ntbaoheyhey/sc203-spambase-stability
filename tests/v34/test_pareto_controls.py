@@ -268,6 +268,28 @@ class ParetoControls(unittest.TestCase):
             self.assertEqual(quality([scalar], scalar_file, fad_file), [])
             self.assertEqual(quality([dict(scalar, seed="98")], scalar_file, fad_file, donor_swap=True), [])
 
+    def test_ten_test_power_is_only_a_ceiling_for_the_matching_freeze(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        release = base / "sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv"
+        rows = self.pareto.optional_summary(release)
+        selection = dict(selected_arm=rows[0]["arm"], checkpoint_sha256=rows[0]["checkpoint_sha256"])
+        report = "\n".join(self.pareto.scalar_power_bound(release, selection))
+        self.assertIn("| 256 | 9991 | 3404 | 34.04% [33.12%, 34.97%] |", report)
+        self.assertIn("C1 giữ DEV_GATE đóng", report)
+        self.assertEqual(self.pareto.scalar_power_bound(release, dict(selection, checkpoint_sha256="other")), [])
+        full_rule = self.pareto.design_power_summary(release, selection["selected_arm"])
+        self.assertEqual("\n".join(full_rule).count("Chưa có ước lượng"), 5)
+
+    def test_allarms_quality_uses_paired_complete_populations(self):
+        folder = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1"
+        report = "\n".join(self.pareto.baseline_quality_summary(folder))
+        self.assertIn("| DEV_FIT32 | POST | 32 / 224 | +0.02107", report)
+        self.assertIn("| -0.15143 [-0.18335, -0.12049] | +0.16941", report)
+        self.assertIn("| FOCUS/vocal | DFT0 w=1 | 28 / 140 | -0.09842", report)
+        self.assertIn("| Bản phối có giọng | POST | 17 / 119 |", report)
+        with TemporaryDirectory() as empty:
+            self.assertEqual(self.pareto.baseline_quality_summary(Path(empty)), [])
+
     def test_e0_uses_the_exact_declared_arm_and_prespecified_design(self):
         path = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv"
         report = "\n".join(self.pareto.design_power_summary(path, "IAD_SONIC_w0250"))

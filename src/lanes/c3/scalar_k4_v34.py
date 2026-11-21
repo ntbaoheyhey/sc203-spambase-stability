@@ -94,10 +94,12 @@ def check_post(spec, root, out):
         writer.writerows(rows)
 
 
-def read_component_batch(root, ref, lock, members, arms):
+def read_component_batch(root, ref, lock, members, arms, *, expected_plan=None):
     path=mounted(root,ref,'batch_v34/scores.jsonl')
     meta=json.loads((path.parent/'result.json').read_text())
     assert meta['status']=='COMPLETE' and meta['split_lock']==lock and not meta['failures']
+    if expected_plan is not None:
+        assert meta['plan_id']==expected_plan
     scores,seen={},set()
     with path.open() as stream:
         for line in stream:

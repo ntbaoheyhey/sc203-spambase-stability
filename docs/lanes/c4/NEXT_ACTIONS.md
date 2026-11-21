@@ -9,7 +9,7 @@ D3-v35 đã render và giao C3 đủ hai phương án trên 15 nguồn vocal. C3
 | DONE | Huấn luyện E3 | DFT0 có 78.122.626 tham số học, 2.000 bước, 147 nguồn, checkpoint a4ab42e15c0d. C2 và C3 đã có IAD thực dụng cùng panel. |
 | DONE | H0 và B1 | DFT0 đủ 224 cặp. POST gồm 28 cặp E2 và 196 cặp cohort, đủ 32 nguồn. C3-v34-061 đã trả điểm PQ/fidelity và hiệp phương sai cho DFT0. C3-v34-083/085 đã trả hiệu ghép BLEND và kết quả POST. |
 | DONE | Suy luận D3-v35 | Lượt r1 đã tạo đủ 105 waveform SEP_SM và 105 SEP_SM_V trên 15 nguồn/105 cặp. C4-v35-003 đã giao [gói chấm](../../../outputs/lanes/c4/requests/v35_d3_vocal15_full.json) cho C3. |
-| IN PROGRESS | Kết luận D3-v35 | C3 chấm vocal và PQ so với S. C4 áp luật lên d3_joint.csv và d3_joint_sources.csv, rồi giao C1 kết luận cùng kết quả tính lại độc lập của C3. [Luật và kết quả pilot](D3_VERDICT_v34.md) |
+| IN PROGRESS | Kết luận D3-v35 | C3 đã giao đủ PQ cho cả hai phương án. SEP_SM_V đạt ngưỡng PQ. Khi C3 giao điểm vocal, C4 áp luật lên d3_joint.csv và d3_joint_sources.csv rồi giao C1 kết luận cùng kết quả tính lại độc lập. [Hiệu PQ và CI95 trên 15 nguồn](D3_VERDICT_v34.md) |
 | DONE | H-C2 | SEPARATOR_NOTE_v34.md chọn HTDemucs chính và SCNet-small dự phòng. Thời gian có hai clip X đo trên T4, độ bền theo mức nén chưa có benchmark. |
 | DONE | B2 | DeepAFx-ST đã render 17/17 cặp EQ đơn trên 16 nguồn theo ngân sách định trước. C3-v34-096/099 đã trả điểm so S, X và M1 trên đủ panel, cùng kết quả ghép PQ với BLEND 16 mức. [Kết quả và độ phủ](STRONG_FOCUS_v34.md) |
 | DONE | FREEZE C4 | C4-v34-005 đã giao cho C1 và C3 commit 314f0566aa, checkpoint, lưới 16 mức α và cấu hình. G1 do C1 quản lý. |
@@ -19,5 +19,6 @@ D3-v35 đã render và giao C3 đủ hai phương án trên 15 nguồn vocal. C3
 | DONE | C1-128 đã quyết định dừng E3 trước DEV_GATE sau 325 kịch bản E0. Cổng vẫn ở 0 lần mở. |
 | DONE | C3-v34-096/100 đã giao 12.522 khoảng cách vocal. Trên 17 nguồn/119 cặp, E3 w=0,25 gần stem C hơn DFT0 và lấy lại nhiều hơn BLEND tại cùng PQ theo cả ba separator. |
 | DONE | Đã biết miền PQ cho EQ trên đủ 16 nguồn/17 cặp. PQ đích 7,72863 nằm ngoài đường BLEND 16 mức trung bình. Chỉ 39/10.000 lượt có giao. Bảng vocal EQ đã đủ chín nguồn/chín cặp. |
-| IN PROGRESS | C3 thu phần ViSQOL/CLAP còn lại cho DFT0, POST và năm nội điểm BLEND để hoàn tất các bảng chất lượng tương ứng. |
+| DONE | C3 đã thu đủ 3.108/3.108 thành phần ViSQOL/CLAP cho DFT0, POST và năm mức BLEND bổ sung trên 32 nguồn/224 cặp. Lượt `dft0-post-mid-extras32-resume-r1` giữ lại 2.956 thành phần và hoàn tất 152 thành phần còn thiếu, 0 lỗi. |
+| DONE | C3 đã tổng hợp 26 bảng trong lượt `allarms-full32-r1`. Có 35 phương án đủ PQ, ViSQOL, bộ điểm nhanh và FAD trên 32 nguồn/224 cặp. [So sánh ghép của POST và DFT0 với S](DECISIONS.md#chất-lượng-của-các-baseline-trên-dev_fit32) |
 | IN PROGRESS | C2 phụ trách H-C1 trên TRAIN/DEV_FIT. C1 quyết định việc đánh giá ứng viên vòng này khi C3 có bảng E0 tương ứng. |
