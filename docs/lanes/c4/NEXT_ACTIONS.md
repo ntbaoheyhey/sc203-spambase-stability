@@ -20,5 +20,5 @@ D3-v35 đã render và giao C3 đủ hai phương án trên 15 nguồn vocal. C3
 | DONE | C3-v34-096/100 đã giao 12.522 khoảng cách vocal. Trên 17 nguồn/119 cặp, E3 w=0,25 gần stem C hơn DFT0 và lấy lại nhiều hơn BLEND tại cùng PQ theo cả ba separator. |
 | DONE | Đã biết miền PQ cho EQ trên đủ 16 nguồn/17 cặp. PQ đích 7,72863 nằm ngoài đường BLEND 16 mức trung bình. Chỉ 39/10.000 lượt có giao. Bảng vocal EQ đã đủ chín nguồn/chín cặp. |
 | DONE | C3 đã thu đủ 3.108/3.108 thành phần ViSQOL/CLAP cho DFT0, POST và năm mức BLEND bổ sung trên 32 nguồn/224 cặp. Lượt `dft0-post-mid-extras32-resume-r1` giữ lại 2.956 thành phần và hoàn tất 152 thành phần còn thiếu, 0 lỗi. |
-| IN PROGRESS | C3 tổng hợp các điểm thành phần trong lượt `allarms-full32-r1`. C4 sẽ dùng các bảng ghép theo nguồn khi C3 giao kết quả. |
+| DONE | C3 đã tổng hợp 26 bảng trong lượt `allarms-full32-r1`. Có 35 phương án đủ PQ, ViSQOL, bộ điểm nhanh và FAD trên 32 nguồn/224 cặp. [So sánh ghép của POST và DFT0 với S](DECISIONS.md#chất-lượng-của-các-baseline-trên-dev_fit32) |
 | IN PROGRESS | C2 phụ trách H-C1 trên TRAIN/DEV_FIT. C1 quyết định việc đánh giá ứng viên vòng này khi C3 có bảng E0 tương ứng. |
