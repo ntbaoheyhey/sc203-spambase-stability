@@ -1,5 +1,5 @@
 C1-v34 · E3 trừ IAD-S có hiệu fidelity dương ở PQ của w=0,25. Mọi w dương còn thiếu CI95 vô điều kiện. G1 DRAFT_E0_REQUIRED, 0 lần mở.
-UTC 2026-11-21T00:46:48+00:00
+UTC 2026-11-21T01:12:52+00:00
 Đọc docs/v34/WAKE_READS.md. FOCUS khóa 0096927e26 cho dark, xband, comp, volume và panel vocal. Hợp 28/32 FIT, 256/300 GATE, 522/600 CONFIRM.
 C3-v34-042 và C2-112 đã tích hợp tại 9efad9352c. C3-v34-044 pin 464389a27e giao lần tính lại C1-106, 26/26 ước lượng khớp từ đầu ra gốc.
 DEV_FIT32 gồm 4 nguồn E2 và 28 nguồn bổ sung, 224 cặp từ danh mục huấn luyện SonicMaster. E3, IAD-S và shuffle mỗi hệ có 1.120 waveform.
@@ -15,5 +15,6 @@ C3-v34-044 đã tích hợp tại cca1f724f4. C2-113 pin bca25f976b cung cấp n
 G1 theo từng loại, giả định hiệu sai số thật bằng 0. Với SD của tám nguồn xband DEV_FIT, n cho power 80% là 41/88/113/156 theo bốn w dương. Có 84 nguồn xband GATE. Ở w=0,25, CI95 mô hình của SD cho n từ 20 đến 159.
 C2-115 tại 33880b7d62. Trên 8 nguồn xband/9 cặp, ở cùng w=0,25 E3 trừ IAD-S đạt +0,04945 Mel [0,03125 đến 0,06824], +0,45643 dB [0,02237 đến 1,00131] và +0,00343 sai số cosin [0,00050 đến 0,00860].
 C2-116 trên cùng 8 nguồn xband, E3 w=0,25 trừ IAD-S tại PQ khớp đạt +0,04905 Mel [CI95 0,02816 đến 0,06952] và +0,45516 dB [0,10034 đến 1,02223], có điều kiện trên 8.756/10.000 lượt. 1514378 đóng góp 84,9% tổng mức tăng sai số cosin so S.
+Trên 256 nguồn GATE đủ nhãn có thể chia 128/128, mỗi bên 42 xband và 53 nguồn vừa FOCUS vừa vocal. Ở w=0,25 và δ=0, cận power của riêng bốn phép NI theo loại là 75,8–81,9% mỗi panel theo mô hình t. Cỡ mẫu thực tế còn mở.
 NEXT nhận lưới blend đủ nguồn, DFT0 thực dụng và các endpoint chất lượng/vocal còn thiếu để tính power toàn luật. G1 DRAFT, 0 lần mở. C1-108 và C2-114 hoàn tất.
 END_REASON=ALL_WORK_BLOCKED_SEE_BLOCKED_MD

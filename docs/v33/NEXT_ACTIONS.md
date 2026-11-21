@@ -21,7 +21,7 @@
 
 - C2-113 đã giao phân tích shuffle theo nhãn và cập nhật mô tả hai đối chứng. Bảy cặp trùng nhãn vẫn dịch về nguồn cho ở w=1. CI95 của ΔMSE đến bản sạch đích trong nhóm này còn chứa 0. [Kết quả thăm dò của C2](../../outputs/lanes/c2/v34_shuffle_label_overlap.csv)
 
-- C1 đã tính cỡ mẫu cho từng phép NI theo loại từ SD thực dụng E3 trừ S. Trong mô hình sai số hai hệ ngang nhau, riêng xband cần 41/88/113/156 nguồn theo bốn w dương, so với 84 nguồn đủ điều kiện. Kết quả có ích cho chia panel và phân tích độ nhạy trước G1. [Phần lập kế hoạch G1](G1_RULE.md#cỡ-mẫu-cho-từng-điều-kiện-ni-theo-loại-lỗi)
+- C1 đã tính cỡ mẫu cho từng phép NI theo loại từ SD thực dụng E3 trừ S. Trong mô hình sai số hai hệ ngang nhau, riêng xband cần 41/88/113/156 nguồn theo bốn w dương, so với 84 nguồn đủ điều kiện. Trên manifest đã khóa, có thể chia hai panel 128 nguồn với 42 xband và 53 nguồn vừa FOCUS vừa vocal mỗi bên. Trong kịch bản δ=0 tại w=0,25, cận theo mô hình cho bốn phép NI là 75,8–81,9% mỗi panel. [Phép chia khả thi](G1_RULE.md#khả-năng-chia-hai-panel-128-nguồn) · [Phần lập kế hoạch G1](G1_RULE.md#cỡ-mẫu-cho-từng-điều-kiện-ni-theo-loại-lỗi)
 
 - C2-115 bổ sung phép so E3 trừ IAD-S trên tám nguồn xband đơn lỗi vào P1 và báo cáo. Ở cùng w=0,25, cả fidelity lẫn sai số phổ đều tăng. Bảng nội suy theo PQ hiện có ước lượng điểm cho w=0, 0,25 và 0,50. [Bảng xband của C2](../../outputs/lanes/c2/v34_xband_iads_matched_means.csv)
 

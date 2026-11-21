@@ -21,7 +21,7 @@ R của C3 so với S đo mức giảm sai khác giọng của toàn pipeline tr
 
 ## Suy luận và bảo vệ chất lượng
 
-Trước lần mở đầu, C3 lập panel event từ các source ID đủ điều kiện theo FOCUS_SHA. Dùng nhãn vocal và vector bốn cờ thuộc loại để cân bằng nguồn giữa các event; một nguồn xuất hiện trong một panel. Ghi seed/hash thứ tự trước outcome. Trên 256 nguồn có thể chia tối đa hai panel 128 nguồn bằng nhau nếu dùng hết cho G1. Ngay cả khi chia cân bằng, dark chỉ có 40 nguồn trên hai panel, volume có 54. Power cho một metric toàn hợp chưa bảo đảm NI bên trong từng loại hoặc chừa đủ panel cho G2. Chỉ xác lập số event, n và nhu cầu nguồn dự phòng sau khi tính đồng thời các điều kiện bằng E0, trước lần mở đầu.
+Trước lần mở đầu, C3 lập panel event từ các source ID đủ điều kiện theo FOCUS_SHA. Dùng nhãn vocal và vector bốn cờ thuộc loại để cân bằng nguồn giữa các event; một nguồn xuất hiện trong một panel. Ghi seed/hash thứ tự trước outcome. Phương án dùng hết 256 nguồn cho hai panel 128 có thể cân bằng đồng thời các nhãn đã khóa. Power cho một metric toàn hợp chưa bảo đảm NI bên trong từng loại hoặc chừa đủ panel cho G2. Chỉ xác lập số event, n và nhu cầu nguồn dự phòng sau khi tính đồng thời các điều kiện bằng E0, trước lần mở đầu. [Độ phủ theo từng panel](#khả-năng-chia-hai-panel-128-nguồn)
 
 Đối với bài toán lập kế hoạch, C1 chọn phương án làm việc có hiệu thật +0,03 Mel-SSIM và +0,5 dB Multi-Mel-SNR so với cả blend ở PQ khớp lẫn DFT0, chênh PQ với DFT0 bằng 0, các sai số thuộc tính và quality guard bằng nhau giữa hai hệ. Đây là vector hiệu để ước tính power, không là bốn ngưỡng mean để xử GO. C3 báo thêm kịch bản giảm một nửa hai hiệu fidelity và kịch bản PQ −0,025. Dùng cùng source draw và covariance giữa arms, tái tính FAD và phép ghép trong draw; phần nào chỉ dùng proxy phải ghi tên proxy. C1 sẽ chọn trước n nhỏ nhất khả thi đạt mục tiêu 80% cho cả luật ở kịch bản làm việc, báo sai số Monte Carlo và độ nhạy. Nếu không có n khả thi, xử lý thiết kế khi cổng còn đóng; không tăng n theo outcome.
 
@@ -112,11 +112,27 @@ Cỡ mẫu là số nguyên nhỏ nhất để phép t ghép một phía có pow
 
 Trong cùng mô hình, xác suất qua cả bốn điều kiện không thể vượt xác suất qua điều kiện khó nhất. Nếu dùng tất cả nguồn sẵn có của từng loại, ở w=0,50 cận này là 45,6% do dark, ở w=0,75 là 39,7% do dark và ở w=1 là 50,3% do xband. Các cận giả định δ=0 và SD điểm từ DEV_FIT. Phép mô phỏng G1 của C3 còn phải áp đúng cách lấy mẫu nguồn, ghép PQ, so DFT0 và các biên chất lượng.
 
-Ở w=0,25, nếu hai event độc lập mỗi event có đúng 42 nguồn xband, power của riêng phép NI xband là 81,9% mỗi event theo các giả định trên. Ước lượng SD chỉ dùng tám nguồn. Thay hai cận CI95 của SD vào cùng công thức cho n từ 20 đến 159 nguồn xband. Nguồn có thể đóng góp cho nhiều loại. Không cộng các n trong bảng để ấn định cỡ mẫu G1.
+Ở w=0,25, ước lượng SD của xband chỉ dùng tám nguồn. Thay hai cận CI95 của SD vào cùng công thức cho n từ 20 đến 159 nguồn xband. Nguồn có thể đóng góp cho nhiều loại. Không cộng các n trong bảng để ấn định cỡ mẫu G1.
 
 Kết quả cũng nhạy với khoảng cách từ hiệu thật đến biên. Ở w=0,25, C3 đo sai số cosin E3 trừ S là +0,004317 [CI95 bootstrap theo nguồn +0,000466 đến +0,011533] trên tám nguồn xband, chín cặp. Biên NI là +0,005076. Nếu giữ SD điểm và đặt δ đúng bằng mean DEV_FIT, power của riêng xband trên cả 84 nguồn là 5,9%. Đặt δ=0 như kịch bản thiết kế cho 98,9% trên cùng 84 nguồn. Hai giá trị là phân tích độ nhạy theo giả định. Các mức w=0,50, 0,75 và 1 đều cần nhiều hơn 84 nguồn xband ngay trong kịch bản δ=0 với SD điểm. C1 giữ G1 ở DRAFT cho tới khi có số ghép blend, DFT0 và mô phỏng toàn bộ luật. [Hiệu xband và CI95 của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
 
 Phân tích độ nhạy C2-116 cho biết vì sao SD của xband ở w=0,25 còn bất định. Cả tám nguồn đều có sai số cosin E3 trừ S dương, và nguồn 1514378 đóng góp 84,9% tổng các hiệu. Bỏ riêng nguồn này cho mean +0,000746 và SD 0,000578 trên bảy nguồn còn lại. Ở w=1, cùng phép bỏ này vẫn cho mean +0,007492, trên biên +0,005076. Nguồn đó là trường hợp EQ 12 dải duy nhất trong chín biến thể. Ước lượng chính và bảng cỡ mẫu giữ đủ tám nguồn, đúng mask đã khóa. Các phép bỏ từng nguồn mô tả độ nhạy của ước lượng. [Hiệu theo từng nguồn và các tập còn lại](../../outputs/lanes/c2/v34_xband_source_sensitivity/leave_one_source_out.csv)
+
+### Khả năng chia hai panel 128 nguồn
+
+Manifest tại commit khóa FOCUS có 256 nguồn DEV_GATE đủ điều kiện trên tổng số 300. Có thể chia chúng thành hai panel 128 nguồn rời nhau theo ID, đồng thời cân bằng bốn loại lỗi, nhãn vocal và phần giao giữa FOCUS với vocal. Bảng là một phương án về **số lượng**. C3 sẽ pin danh tính nguồn và seed trước khi mở event, sau khi C1 chốt cỡ mẫu theo E0. [Tiêu chí FOCUS đã khóa](../v34/FOCUS_v34.md) · [Manifest nhãn DEV_GATE](../../outputs/lanes/c3/splits_v33/DEV_GATE_rows.jsonl)
+
+| Panel minh họa | Hợp FOCUS/vocal | dark | xband | comp | volume | Có ít nhất một lỗi FOCUS | Có giọng | Vừa FOCUS vừa có giọng |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Panel 1 | 128 | 20 | 42 | 42 | 27 | 104 | 77 | 53 |
+| Panel 2 | 128 | 20 | 42 | 43 | 27 | 103 | 78 | 53 |
+| Tổng nguồn | 256 | 40 | 84 | 85 | 54 | 207 | 155 | 106 |
+
+Mỗi nguồn mang năm cờ. Bốn cờ lỗi ghi nguồn có ít nhất một biến thể đơn lỗi đúng mask, cờ thứ năm dùng nhãn vocal. Trên 23 tổ hợp có nguồn, 12 tổ hợp chứa số nguồn lẻ. Chia phần chẵn của từng tổ hợp cho hai bên cho 122 nguồn mỗi bên. Phân sáu trong 12 nguồn dư cho panel 1 và sáu nguồn còn lại cho panel 2 có 924 cách tính theo tổ hợp nhãn. Có 18 cách làm cho mọi tổng trong bảng chênh nhau tối đa một nguồn giữa hai panel, đồng thời từng tổ hợp cũng chênh tối đa một nguồn. Số 18 đếm các cách phân số dư khi phân biệt panel 1 và 2. Một nguồn có thể xuất hiện ở nhiều cột trong cùng hàng.
+
+Ở w=0,25, dùng mô hình t ghép, α một phía 0,0125, hiệu sai số thật bằng 0 và SD điểm từ DEV_FIT (dark/xband/comp/volume lần lượt 8/8/5/17 nguồn). Trong mỗi panel minh họa, power riêng của dark là 93,9%, xband 81,9%, comp và volume đều trên 99,9%. Gọi pᵢ là bốn xác suất riêng. Xác suất đạt đồng thời bốn phép NI nằm giữa max(0, 1 − Σ(1 − pᵢ)) và min(pᵢ), tức **75,8–81,9% mỗi panel** theo mô hình này. Hai cận cho phép các phép kiểm phụ thuộc nhau. Mục tiêu 80% nằm giữa hai cận. Các phép so fidelity, ghép PQ và điều kiện chất lượng bổ sung có thể làm giảm xác suất qua toàn luật. [SD ghép và CI95 quan sát trên DEV_FIT](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
+
+Nếu hai event dùng ít nhất 41 nguồn xband riêng mỗi event như kịch bản SD điểm, tối đa hai trong 84 nguồn xband còn lại cho lần đánh giá độc lập sau đó. Phương án 128/128 trong bảng dùng trọn 256 nguồn đủ điều kiện. Việc giữ nguồn dự phòng cho G2, chốt số event và chọn n vẫn phụ thuộc power toàn luật và độ bất định của SD.
 
 ### FAD của E3 trên DEV_FIT trước cổng
 
