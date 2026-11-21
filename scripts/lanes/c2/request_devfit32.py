@@ -7,7 +7,28 @@ from pathlib import Path
 import subprocess
 
 from dispatch_io_c2 import read_json, write_json
-from package_v34 import BASE_RENDER, C3_PIN, JOBS, OUT, ROOT, WAVES, cohort_release
+from package_v34 import BASE_RENDER, C3_PIN, JOBS, OUT, ROOT, ROUND2_VARIANTS, WAVES, cohort_release
+
+
+def round2_comparisons(arms):
+    """Name the matched ablations for the five-strength render of a round-two checkpoint."""
+    families = {variant: f'IAD_P{prompt.upper()}_V{vocal.upper()}_SONIC'
+                for variant, (prompt, vocal) in ROUND2_VARIANTS.items()}
+    if not any(arm.startswith('IAD_P') for arm in arms):
+        return None
+    suffixes = ('0000', '0250', '0500', '0750', '1000')
+    grids = {variant: [f'{family}_w{w}' for w in suffixes] for variant, family in families.items()}
+    matches = [variant for variant, grid in grids.items() if len(arms) == len(grid) and set(arms) == set(grid)]
+    if len(matches) != 1:
+        raise ValueError('Expected one complete round-two prompt/vocal strength grid')
+    return dict(variant=matches[0], target_grid=grids['prompt-vocal'],
+                controls={'H-C1': grids['no-prompt'], 'H-C2': grids['no-vocal']},
+                comparisons=['equal strength', 'matched whole-mix Audiobox PQ'],
+                pairing='Use identical sources, eligible variants, source weights and draws for the three grids.',
+                matched_control='Use all PQ roots and the best control fidelity per endpoint. Report missing support.',
+                single_xband='Keep original within-source denominators for the 9 single-xband and 131 other FOCUS '
+                             'variants. Report paired PQ, ViSQOL and xband cosine error.',
+                stats_plan=dict(path='docs/v33/STATS_PLAN.md', commit='c15b8b4f7c56edfdfc909c6ecfba92ff655c2dfd'))
 
 
 def matched_iad_s_request(paired_arms):
@@ -55,6 +76,7 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
     arms = first['candidate_arms']
     if len(arms) != 5:
         raise ValueError('Expected exactly five operating points')
+    round2 = round2_comparisons(arms)
     checkpoint = first['renderer_provenance']['checkpoint_sha256']
     for folder, path in parts:
         request = read_json(path)
@@ -80,6 +102,9 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
                 if (pin['sha256'] != canonical[role + '_flac_sha256']
                         or pin['pcm_float32_sha256'] != canonical[role + '_pcm_float32_sha256']):
                     raise ValueError('C/X differ between the original and full waveform stage for ' + key)
+            if round2:
+                for arm in arms:
+                    item['arms'][arm]['kernel_ref'] = renderer
             condition = item.get('conditioning', {})
             if condition.get('x_source') == 's_reencode' and (
                     condition.get('row_id') != key or condition.get('source_id') != canonical['source_id']):
@@ -109,9 +134,13 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
     comparisons = dict(unit='source', intervals='paired source bootstrap, retain support failures',
                        fidelity=['Mel-SSIM','Multi-Mel-SNR','ViSQOL','LSD'], quality=['Audiobox PQ','FAD-CLAP','KL'],
                        panels=['all 32','locked FOCUS','17 upstream vocal sources','every degradation type'])
+    if round2 and x_source != 'x':
+        raise ValueError('The round-two ablations use the correct degraded input')
     if x_source == 'x':
         comparisons['baselines'] = ['S','X','Cv_FLOAT','DFT0_SONIC','M1','BLEND at matched PQ']
-    else:
+    if round2:
+        comparisons['round2_ablation'] = round2
+    if x_source != 'x' or round2:
         if Path(correct_x_request).name != correct_x_request or not correct_x_request.endswith('.json'):
             raise ValueError('Expected a released correct-X request name')
         reference_path = OUT/'requests'/correct_x_request
@@ -120,6 +149,8 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
             raise ValueError('The comparison must use a correct-X reference')
         correct_items = {row['row_id']:row for row in reference['items']}
         correct_arms = {arm.rsplit('_w',1)[1]:arm for arm in reference['candidate_arms']}
+        if round2 and any(correct_arms.get(w) != 'IAD_SONIC_w'+w for w in ('0000','0250','0500','0750','1000')):
+            raise ValueError('Round-two scoring must pair with the original correct-X E3 grid')
         pairing = {arm:correct_arms[arm.rsplit('_w',1)[1]] for arm in arms}
         if set(correct_items) != set(joined) or reference['split_lock_sha256'] != release['split_lock_sha256']:
             raise ValueError('Correct-X request differs from the control cohort')
@@ -129,7 +160,14 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
             correct = correct_items[key]
             if correct['arms']['C'] != item['arms']['C'] or correct['arms']['X'] != item['arms']['X']:
                 raise ValueError('Correct-X target differs for '+key)
-            item['paired_correct_x'] = {arm:correct['arms'][other] for arm,other in pairing.items()}
+            paired_pins = {arm:correct['arms'][other] for arm,other in pairing.items()}
+            if round2:
+                for role in ('C', 'X'):
+                    item['arms'][role]['kernel_ref'] = WAVES
+                # The C3 vocal consumer also enrolls every paired reference. Reuse only equal PCM.
+                paired_pins = {arm: pin for arm, pin in paired_pins.items() if pin.get('pcm_float32_sha256')
+                               and item['arms'][arm].get('pcm_float32_sha256') == pin['pcm_float32_sha256']}
+            item['paired_correct_x'] = paired_pins
         comparisons['reference'] = dict(request=reference_path.relative_to(ROOT).as_posix(),
             sha256=sha256(reference_path.read_bytes()).hexdigest(), per_strength=pairing,
             raw_comparison_mounts=reference['kernel_sources'], reuse_existing_scores=True)
