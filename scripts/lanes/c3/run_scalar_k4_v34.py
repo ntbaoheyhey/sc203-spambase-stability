@@ -117,6 +117,7 @@ if __name__ == '__main__':
     check.add_argument('--post',action='store_true',help='Check both C1-110 POST contrasts from the original component records')
     check.add_argument('--dft0',action='store_true',help='Check the six direct w=0.25 contrasts from C1-117')
     check.add_argument('--oracle-vocal',action='store_true',help='Recompute the fixed E(C) vocal pilot requested by C1-119')
+    check.add_argument('--practical-vocal',action='store_true',help='Recompute the three E3 vocal recovery ratios at w=0.25 for C1-132')
     check.add_argument('--conditioning',action='store_true',help='Check both matched conditioning controls for C1-121')
     check.add_argument('--conditioning-visqol',action='store_true',help='Check matched ViSQOL for C1-130 and export the measured xband variants for C2-135')
     args=parser.parse_args()
@@ -130,6 +131,7 @@ if __name__ == '__main__':
         if args.iad_s:table='iad_s_k4.csv'
         if args.dft0:table='dft0_k4.csv'
         if args.oracle_vocal:table='oracle_vocal_k4.csv'
+        if args.practical_vocal:table='practical_vocal_k4.csv'
         if args.conditioning:table='conditioning_k4.csv'
         collect(args.owner,args.name,{table},'k4',OUT/'devfit32_v34'/args.name)
     else:
@@ -166,6 +168,30 @@ if __name__ == '__main__':
                 assert len(spec['e3_visqol'])==1120
                 spec['visqol_control']='cementtttt/sc203-c3-v34-iads-clap-visqol32-r1'
                 kernels.append(spec['visqol_control'])
+        elif args.practical_vocal:
+            published='cementtttt/sc203-c3-v34-vocal-method32-resume-r2'
+            pin='9354778c61c431836c958e0e5ac002f11c5c308f'
+            req=json.loads(subprocess.check_output(['git','show',pin+':outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json']))
+            assert req['split']=='DEV_FIT' and req['split_lock_sha256']==lock
+            arm='IAD_SONIC_w0250'
+            items={r['row_id']:dict(source_id=r['source_id'],pins={a:r['arms'][a]['sha256'] for a in ('C',arm)})
+                   for r in req['items'] if members[r['row_id']]['vocal_label']=='vocal'}
+            assert len(items)==119
+            for name in ('latent-fit4-r1','latent-fit-p001-r2'):
+                folder=OUT/'jobs'/('c3-v33-'+name)
+                for path in folder.glob('collected/c3-v33-latents/items/*/record.json'):
+                    row=json.loads(path.read_text())
+                    if row['row_id'] not in items:continue
+                    item=items[row['row_id']]
+                    files={f['name']:f['sha256'] for f in row['files']}
+                    assert item['source_id']==row['source_id'] and item['pins']['C']==files['C.flac']
+                    assert 'S' not in item['pins']
+                    item['pins']['S']=files['S.wav']
+            assert all('S' in item['pins'] for item in items.values())
+            models=json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())['models']
+            spec=dict(practical_vocal=published,items=items,models=models)
+            worker=Path('src/lanes/c3/scalar_k4_v34.py')
+            kernels=[published]
         elif args.oracle_vocal:
             published = 'cementtttt/sc203-c3-v34-vocal-oracle2-resume-r1'
             prior = 'sc203-c3-v34-vocal-panel-r2'

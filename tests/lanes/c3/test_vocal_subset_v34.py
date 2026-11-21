@@ -6,11 +6,40 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from src.lanes.c3.vocal_panel_v34 import main
-from src.lanes.c3.scalar_k4_v34 import check_oracle_vocal
+from src.lanes.c3.vocal_panel_v34 import main, summarize
+from src.lanes.c3.scalar_k4_v34 import check_oracle_vocal, check_vocal_recovery
 
 
 class VocalSubset(unittest.TestCase):
+    def test_practical_k4_uses_all_seventeen_sources_and_the_s_floor(self):
+        arm = 'IAD_SONIC_w0250'
+        model = 'synthetic'
+        items, records, panel = {}, [], []
+        for source in range(17):
+            for variant in range(7):
+                sid, key = str(source), f'{source}-{variant}'
+                pins = {'C':'clean-'+sid, 'S':'s-'+key, arm:'e3-'+key}
+                items[key] = dict(source_id=sid,pins=pins)
+                panel.append(dict(row_id=key,source_id=sid,arms=pins))
+                floor, excess = .5 + variant/50, 1. + source/10
+                for name, distance in [('S',floor+excess),(arm,floor+.75*excess)]:
+                    records.append(dict(row_id=key,source_id=sid,arm=name,model=model,
+                                        clean_sha=pins['C'],arm_sha=pins[name],distance=distance,
+                                        floor=floor,recipe='fixture'))
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            measured=root/'example/vocal_panel'
+            measured.mkdir(parents=True)
+            (measured/'distances.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in records))
+            summarize(records,[model],measured,panel)
+            check_vocal_recovery(dict(practical_vocal='owner/example',items=items,models=[model]),root,root)
+            with (root/'practical_vocal_k4.csv').open() as f:
+                row,=csv.DictReader(f)
+        self.assertEqual((row['status'],row['n_sources'],row['n_pairs'],row['raw_distance_rows']),
+                         ('MATCH','17','119','238'))
+        for k in ('recovery','recovery_lo','recovery_hi'):
+            self.assertAlmostEqual(float(row[k]),.25)
+
     def test_oracle_k4_resamples_numerator_and_denominator_together(self):
         ref, arm = 'C_ORACLE_ROUNDTRIP','IAD_ORACLE_w1000'
         models = ['first','second','third']

@@ -153,14 +153,16 @@ def check_dft0(spec,root,out):
         writer.writerows(rows)
 
 
-def check_oracle_vocal(spec, root, out):
-    ref, arm = 'C_ORACLE_ROUNDTRIP', 'IAD_ORACLE_w1000'
+def check_vocal_recovery(spec, root, out):
+    practical = 'practical_vocal' in spec
+    ref, arm = ('S','IAD_SONIC_w0250') if practical else ('C_ORACLE_ROUNDTRIP','IAD_ORACLE_w1000')
     items, models = spec['items'], spec['models']
     by_source = defaultdict(list)
     for key,item in sorted(items.items()):
         by_source[item['source_id']].append(key)
-    assert len(by_source)==2 and all(len(keys)==7 for keys in by_source.values())
-    path = mounted(root,spec['oracle_vocal'],'vocal_panel/distances.jsonl')
+    n = len(by_source)
+    assert n==(17 if practical else 2) and all(len(keys)==7 for keys in by_source.values())
+    path = mounted(root,spec['practical_vocal' if practical else 'oracle_vocal'],'vocal_panel/distances.jsonl')
     def measurements(records):
         slots = {}
         for r in records:
@@ -170,21 +172,21 @@ def check_oracle_vocal(spec, root, out):
             item = items[k]
             if (m not in models or item['source_id']!=r['source_id'] or item['pins']['C']!=r['clean_sha']
                     or item['pins'][a]!=r['arm_sha'] or (k,a,m) in slots):
-                raise ValueError('Unexpected raw E2 vocal distance')
+                raise ValueError('Unexpected raw vocal distance for '+arm)
             slots[k,a,m] = (r['distance'],r['floor'],r['recipe'])
         return slots
     with path.open() as stream:
         latest = measurements(map(json.loads,stream))
-    earlier = measurements(spec['prior_distances'])
+    earlier = measurements(spec.get('prior_distances',[]))
     assert all(latest.get(slot)==value for slot,value in earlier.items())
     raw = {**latest,**earlier}
     assert raw.keys()=={(k,a,m) for k in items for a in (ref,arm) for m in models}
     assert len({v[2] for v in raw.values()})==1
-    published = {r['model']:r for r in read_table(path.with_name('oracle_vocal_summary.csv'))
+    published = {r['model']:r for r in read_table(path.with_name('vocal_summary.csv' if practical else 'oracle_vocal_summary.csv'))
                  if r['arm']==arm and r['reference_arm']==ref}
     # Use source multiplicities to recompute the ratio of means on every draw.
-    draws = np.random.Generator(np.random.PCG64(SEED)).integers(2,size=(DRAWS,2))
-    counts = np.column_stack([(draws==i).sum(axis=1) for i in range(2)])
+    draws = np.random.Generator(np.random.PCG64(SEED)).integers(n,size=(DRAWS,n))
+    counts = np.column_stack([(draws==i).sum(axis=1) for i in range(n)])
     results = []
     fields = ('numerator','denominator','recovery')
     for model in models:
@@ -199,33 +201,39 @@ def check_oracle_vocal(spec, root, out):
             paired.append([math.fsum(num)/len(keys),math.fsum(den)/len(keys)])
         estimates = np.asarray(paired)
         num, den = estimates.mean(axis=0)
-        boot_num, boot_den = (counts @ estimates / 2).T
+        boot_num, boot_den = (counts @ estimates / n).T
         assert den>0 and np.isfinite(boot_num).all() and np.all(boot_den>0)
-        row = dict(model=model,arm=arm,reference_arm=ref,n_sources=2,n_pairs=len(items),
-                   original_rows=sum(m==model for _,_,m in earlier),
-                   additional_rows=sum(m==model for _,_,m in raw.keys()-earlier.keys()),draws=DRAWS,seed=SEED)
+        row = dict(model=model,arm=arm,reference_arm=ref,n_sources=n,n_pairs=len(items),draws=DRAWS,seed=SEED)
+        if practical:
+            row.update(raw_distance_rows=sum(m==model for _,_,m in raw),undefined_draws=int((boot_den<=0).sum()))
+        else:
+            row.update(original_rows=sum(m==model for _,_,m in earlier),
+                       additional_rows=sum(m==model for _,_,m in raw.keys()-earlier.keys()))
         for name,point,samples in zip(fields,(num,den,num/den),(boot_num,boot_den,boot_num/boot_den)):
             row[name] = point
             row[name+'_lo'],row[name+'_hi'] = np.percentile(samples,[2.5,97.5])
         report = published[model]
-        assert (int(report['n_sources']),int(report['n_pairs']),int(report['undefined_draws']))==(2,len(items),0)
+        assert (int(report['n_sources']),int(report['n_pairs']),int(report['undefined_draws']))==(n,len(items),0)
         compared = {k:k for k in (*fields,'recovery_lo','recovery_hi')}
         compared.update(numerator_lo='absolute_lo',numerator_hi='absolute_hi')
         row['max_abs_diff'] = max(abs(row[k]-float(report[v])) for k,v in compared.items())
         row['status'] = 'MATCH' if row['max_abs_diff']<=1e-12 else 'MISMATCH'
         results.append(row)
     out.mkdir(exist_ok=True)
-    with (out/'oracle_vocal_k4.csv').open('w',newline='') as stream:
+    with (out/('practical_vocal_k4.csv' if practical else 'oracle_vocal_k4.csv')).open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=results[0])
         writer.writeheader()
         writer.writerows(results)
 
 
+check_oracle_vocal = check_vocal_recovery
+
+
 def main(spec,out):
     root=Path.cwd().parent/'input'
     assert Path.cwd().parts == (Path.cwd().anchor, 'kaggle', 'working') and root.is_dir()
-    if 'oracle_vocal' in spec:
-        return check_oracle_vocal(spec,root,out)
+    if 'oracle_vocal' in spec or 'practical_vocal' in spec:
+        return check_vocal_recovery(spec,root,out)
     if 'post' in spec:
         return check_post(spec, root, out)
     if 'dft0' in spec:

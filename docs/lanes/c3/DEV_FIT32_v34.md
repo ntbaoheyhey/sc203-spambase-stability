@@ -367,6 +367,16 @@ Trên đủ 17 nguồn có giọng/119 cặp, E3 giảm sai khác stem vocal c�
 | SCNet-small | 10,24% [7,82% đến 12,99%] | 17,26% [10,90% đến 23,78%] |
 | Mel-Band RoFormer | 11,02% [7,98% đến 14,37%] | 24,80% [16,35% đến 35,71%] |
 
+C1-132 đã kiểm lại độc lập ba tỷ lệ ở w=0,25 từ 714 khoảng cách stem gốc. Dùng cùng 10.000 lượt nguồn cho tử và mẫu. Mẫu số dương trong mọi lượt với cả ba separator. Tỷ lệ và hai cận CI95 khớp ở cả ba model, sai khác tuyệt đối lớn nhất 6,39 × 10⁻¹⁶. [Tử số, mẫu số, tỷ lệ và CI95 theo separator](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv)
+
+Bảng ghép đủ 12.522 khoảng cách cho thấy ở w=0,25 stem E3 gần stem C hơn DFT0 trên 17 nguồn. Trong chín biến thể EQ đơn có giọng, stem DeepAFx gần C hơn S và xa C hơn M1 theo cả ba separator. Khoảng trong bảng là CI95 ghép theo nguồn. [E3 so với DFT0](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint17-r1/vocal_paired.csv) · [DeepAFx trên đúng chín biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint17-r1/vocal_focus_eq.csv)
+
+| Separator | d(E3) − d(DFT0), 17 nguồn/119 cặp | d(EQ) − d(S), 9/9 | d(EQ) − d(M1), 9/9 |
+|---|---:|---:|---:|
+| HTDemucs | −0,09606 [−0,13092 đến −0,06152] | −0,20050 [−0,37855 đến −0,01675] | +0,25061 [+0,08615 đến +0,40031] |
+| SCNet-small | −0,09274 [−0,12805 đến −0,05954] | −0,19894 [−0,36627 đến −0,01835] | +0,26081 [+0,08173 đến +0,42466] |
+| Mel-Band RoFormer | −0,09440 [−0,12518 đến −0,06430] | −0,20613 [−0,37886 đến −0,02815] | +0,25051 [+0,08601 đến +0,39375] |
+
 C2-135 có riêng 90 điểm ViSQOL của E3 và IAD-S trên tám nguồn/chín biến thể xband đơn. Bảng giữ số biến thể mỗi nguồn và liên kết của chín waveform trùng ở w=0. [ViSQOL theo biến thể xband](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-controls-k4-r1/xband_visqol_variants.csv)
 
 ## X hoán đổi và hai đối chứng ở cùng PQ
