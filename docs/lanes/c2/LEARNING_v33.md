@@ -25,3 +25,5 @@ Trên panel vocal, C3 đo PQ của bản phối và khoảng cách stem so với
 Trên cùng nguồn đích, thành công của hai phép ghép PQ riêng rẽ có thể rơi vào những lượt khác nhau. Ở w = 0,25 trên 32 nguồn, IAD-S khớp trong 8.701 lượt và shuffle trong 9.032 lượt. Chỉ 8.171 lượt ghép được cả hai. Hai đầu blend kẹp được PQ đích ở 8.170 lượt trong số này. [Ghi chú và phép thử](learn/conditioning_joint_pq.md)
 
 Trên các nguồn FOCUS, C3-v34-071 cho thấy cả 6.462 lượt ghép được IAD-S và shuffle ở w = 0,25 đều được S/X kẹp đích. Trên 32 nguồn, khi tăng w E3 từ 0,75 lên 1, cả ViSQOL và PQ giảm trên cùng 22 nguồn dù Mel-SSIM trung bình tăng. [Ghi chú về điểm vận hành](learn/visqol_operating_points.md) · [Ghi chú quy lợi ích cho X](learn/conditioning_joint_pq.md)
+
+Khi một loại lỗi làm giảm độ tin cậy của một điểm vận hành, tính phần đóng góp của nó vào hiệu fidelity theo trọng số nguồn của panel. Trên FOCUS, chín biến thể xband đơn chiếm 12,84% trọng số, trong khi phần lợi thế E3 còn lại vẫn dương ở cả hai fidelity tại PQ của w = 0,25. [Cách tính và phép thử](learn/xband_panel_contribution.md)

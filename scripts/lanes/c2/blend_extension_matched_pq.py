@@ -1,4 +1,4 @@
-"""Pair E3 with blend on completed DEV_FIT sources outside the original four-source cohort."""
+"""Pair E3 with blend at matched PQ on the extension cohort or a locked DEV_FIT panel."""
 import argparse
 import csv
 import json
@@ -133,6 +133,8 @@ def single_curve_estimates(target, controls, coordinates):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_scores', type=Path, help='C3 source_arm_metric.csv from the blend checkpoint')
+    parser.add_argument('--scope', choices=('extension', 'DEV_FIT32', 'FOCUS_union', 'vocal_panel'), default='extension',
+                        help='The extension excludes the four original sources. FOCUS requires its masked source table.')
     parser.add_argument('--c3-root', type=Path, default=ROOT, help='Checkout containing C3 numerical helpers')
     parser.add_argument('--blend-request', type=Path, help='C4 DEV_FIT request with blend_alpha for the scored grid')
     args = parser.parse_args()
@@ -142,11 +144,15 @@ def main():
 
     blend_arms, alpha = blend_grid(args.blend_request)
     arms = [f'IAD_SONIC_w{w:04d}' for w in STRENGTHS] + blend_arms
-    ids, counts, source = completed_sources(args.source_scores, arms, METRICS)
+    extension = args.scope == 'extension'
+    ids, counts, source = completed_sources(args.source_scores, arms, METRICS, include_pilot=not extension,
+                                           scope='DEV_FIT32' if extension else args.scope)
     n = len(ids)
     means = resampled_means(source, draws)
     controls = means[:, len(STRENGTHS):, :]
     grid = grid_columns(blend_arms, alpha)
+    if not extension:
+        grid.update(scope=args.scope, grid_points=len(alpha))
     rows = []
     for i, strength in enumerate(STRENGTHS):
         target = means[:, i, :]
