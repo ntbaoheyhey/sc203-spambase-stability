@@ -1,8 +1,8 @@
 # Phần còn lại của C4-v34
 
-C4 đã nhận các kết quả chính của C3 và ghi cả mặt bất lợi của từng baseline. C1-128 giữ DEV_GATE đóng cho E3. Phần C4 còn có thể diễn giải là bảng EQ ở PQ khớp với BLEND 16 mức, phần chất lượng bổ sung cho DFT0/POST/năm nội điểm, và các hiệu vocal ghép trên cùng biến thể. C3 đã lên kế hoạch tổng hợp các phép đo này. Bảng E3 của ba separator đã đủ 17 nguồn/119 cặp theo C3-v34-093. [Công việc](NEXT_ACTIONS.md) · [Đối chứng EQ](STRONG_FOCUS_v34.md) · [Quyết định](DECISIONS.md)
+C4 đã ghi kết quả trực tiếp, kết quả ở PQ khớp và endpoint vocal từ các bảng C3 giao. So sánh EQ với BLEND trên đủ 16 nguồn/17 cặp đã kết thúc với PQ đích ngoài miền đường trung bình. C1-128 giữ DEV_GATE đóng cho E3. [Kết quả EQ](STRONG_FOCUS_v34.md) · [Kết quả BLEND và vocal](DECISIONS.md)
 
-C4 tiếp tục khi C3 giao bảng bổ sung, khi có ví dụ cụ thể về lỗi waveform, hoặc khi C1 cần đầu ra baseline đã khóa cho ứng viên H-C1. [Cấu hình FREEZE](BASELINE_FREEZE_v34.md)
+Phần chất lượng còn mở là ViSQOL/CLAP của DFT0, POST và năm nội điểm BLEND. C3 đang thu phần này từ các waveform đã giao. C4 tiếp tục khi có kết quả bổ sung, một lỗi sử dụng waveform cụ thể hoặc yêu cầu baseline cho H-C1. [Công việc](NEXT_ACTIONS.md) · [FREEZE](BASELINE_FREEZE_v34.md)
 
 ## Lịch sử các phiên trước
 

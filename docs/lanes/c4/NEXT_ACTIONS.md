@@ -10,12 +10,13 @@ C3 đã giao các so sánh chính cho DFT0, BLEND 16 mức, M1, POST và DeepAFx
 | DONE | H0 và B1 | DFT0 đủ 224 cặp. POST gồm 28 cặp E2 và 196 cặp cohort, đủ 32 nguồn. C3-v34-061 đã trả điểm PQ/fidelity và hiệp phương sai cho DFT0. C3-v34-083/085 đã trả hiệu ghép BLEND và kết quả POST. |
 | DONE | D3 | C3-v34-045 đã chấm đủ vocal/PQ trên hai nguồn. C1-108 đã đưa KILL của hai arm vào bản thảo. Verdict trong D3_VERDICT_v34.md có giới hạn n=2. Panel ≥10 chưa thực hiện. |
 | DONE | H-C2 | SEPARATOR_NOTE_v34.md chọn HTDemucs chính và SCNet-small dự phòng. Thời gian có hai clip X đo trên T4, độ bền theo mức nén chưa có benchmark. |
-| DONE | B2 | DeepAFx-ST đã render 17/17 cặp EQ đơn trên 16 nguồn theo ngân sách định trước. C3-v34-058 đã trả điểm so S, X và M1. [Kết quả và độ phủ](STRONG_FOCUS_v34.md) |
+| DONE | B2 | DeepAFx-ST đã render 17/17 cặp EQ đơn trên 16 nguồn theo ngân sách định trước. C3-v34-096/099 đã trả điểm so S, X và M1 trên đủ panel, cùng kết quả ghép PQ với BLEND 16 mức. [Kết quả và độ phủ](STRONG_FOCUS_v34.md) |
 | DONE | FREEZE C4 | C4-v34-005 đã giao cho C1 và C3 commit 314f0566aa, checkpoint, lưới 16 mức α và cấu hình. G1 do C1 quản lý. |
 
 | Trạng thái ngoài C4 | Bước tiếp theo |
 |---|---|
 | DONE | C1-128 đã quyết định dừng E3 trước DEV_GATE sau 325 kịch bản E0. Cổng vẫn ở 0 lần mở. |
-| DONE | C3-v34-093 đã giao kết quả E3 với ba separator trên đủ 17 nguồn/119 cặp vocal. |
-| IN PROGRESS | C3 tổng hợp trên cùng biến thể cho DFT0, POST, BLEND, M1 và DeepAFx-ST. Bảng EQ ở PQ khớp cần đúng mask 16 nguồn/17 cặp, đủ lưới 16 và số lượt có giao. Các hiệu so S, X, M1 đã có trong báo cáo B2. |
+| DONE | C3-v34-096/100 đã giao 12.522 khoảng cách vocal. Trên 17 nguồn/119 cặp, E3 w=0,25 gần stem C hơn DFT0 và lấy lại nhiều hơn BLEND tại cùng PQ theo cả ba separator. |
+| DONE | Đã biết miền PQ cho EQ trên đủ 16 nguồn/17 cặp. PQ đích 7,72863 nằm ngoài đường BLEND 16 mức trung bình. Chỉ 39/10.000 lượt có giao. Bảng vocal EQ đã đủ chín nguồn/chín cặp. |
+| IN PROGRESS | C3 thu phần ViSQOL/CLAP còn lại cho DFT0, POST và năm nội điểm BLEND để hoàn tất các bảng chất lượng tương ứng. |
 | IN PROGRESS | C2 phụ trách H-C1 trên TRAIN/DEV_FIT. C1 quyết định việc đánh giá ứng viên vòng này khi C3 có bảng E0 tương ứng. |
