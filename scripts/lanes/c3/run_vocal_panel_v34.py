@@ -16,11 +16,13 @@ if __name__=='__main__':
     p.add_argument('--focus-eq-panel',action='store_true',help='Use only the nine vocal variants in the locked DeepAFx panel')
     p.add_argument('--summary-only',action='store_true',help='Join collected distance checkpoints on Kaggle CPU')
     p.add_argument('--focus-eq-table',action='store_true',help='Collect vocal contrasts for the DeepAFx panel')
+    p.add_argument('--source-table',action='store_true',help='Collect source-level distances and recovery components')
     args=p.parse_args()
     if args.action=='collect':
         files={'vocal_summary.csv','result.json'}
         if not args.summary_only:files.add('distances.jsonl')
         if args.focus_eq_table:files.add('vocal_focus_eq.csv')
+        if args.source_table:files.add('vocal_sources.csv')
         if args.paired_controls:files.add('vocal_paired.csv')
         collect(args.owner,args.name,files,'vocal_panel',OUT/'devfit32_v34'/args.name,include_failed=True,
                 optional_on_failure=() if args.summary_only else files-{'distances.jsonl'})

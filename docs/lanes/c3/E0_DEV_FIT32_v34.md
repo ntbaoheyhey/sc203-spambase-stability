@@ -99,3 +99,17 @@ Theo C1-115, cùng các lượt mô phỏng nguồn trên FOCUS, C3 xét ba gi�
 ## Độ phân tán của PQ giữa E3 và DFT0 thực dụng
 
 Trên FOCUS, SD ghép của PQ(E3) − PQ(DFT0) tăng từ 0,29220 ở w=0,25 lên 0,47078 ở w=1. Ở w=0,25, PQ chênh +0,08773 [CI95 −0,02695 đến 0,18534] trên 28 nguồn/140 cặp. Phương sai PQ của E3 và DFT0 lần lượt là 0,47975 và 0,46368, với hiệp phương sai 0,42903. Trên toàn bộ 32 nguồn/224 cặp, cùng w có SD 0,27517 và hiệp phương sai 0,40586. Các SD đo sau khi lấy trung bình đúng biến thể trong mỗi nguồn. Cỡ mẫu G1 còn phụ thuộc phép so với lưới blend 16 mức và xác suất qua đồng thời các điều kiện chất lượng. [Cả năm w trên hai panel](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e3_dft0_pq_covariance.csv)
+
+Trên 12 nguồn thực dụng có đủ lưới 11 mức và DFT0, C3 có thể ước lượng độ nhạy cho bốn phép so fidelity và một điều kiện PQ. Ở w=0,25, giả định E3 hơn cả hai đối chứng 0,03 Mel và 0,5 dB, với hiệu PQ E3 trừ DFT0 thật bằng 0. Với n mô phỏng 128 và 256, cả 10.000 lượt đều có giao và qua bốn phép so fidelity theo Holm. Khi thêm điều kiện PQ NI, tỷ lệ qua còn 31,28% và 53,07% (sai số chuẩn Monte Carlo 0,46 và 0,50 điểm phần trăm). Nếu hiệu PQ thật bằng −0,025, tỷ lệ tương ứng là 9,32% và 14,05%. Lượt pilot này giữ tọa độ E3 và miền blend theo 12 nguồn/55 cặp FIT, với độ phân tán của hiệu PQ lấy từ cùng các nguồn. ViSQOL, KL, FAD và bốn điều kiện theo loại chưa tham gia. Định cỡ G1 dùng toàn luật và lưới 16 mức. [Kịch bản power trên 12 nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/matched_power.csv)
+
+## Điều kiện PQ trên 231 nguồn có tổ hợp nhãn xuất hiện trong FIT
+
+Ở w=0,25, nếu ΔPQ thật bằng 0 thì cả ba giả định về phương sai trong ô đơn đều cần trên 231 nguồn để riêng PQ đạt power 80%. Trong 256 nguồn GATE đủ điều kiện, 231 nguồn thuộc 15 ô đã thấy trên 28 nguồn FIT. Có 123 trong 231 nguồn thuộc bảy ô mà FIT chỉ có một đại diện. SD gộp của ΔPQ trong các ô có lặp là 0,36730 với 13 bậc tự do. Tâm từng ô được giữ bằng trung bình FIT, sau khi cân trọng số theo số nguồn GATE có đại diện. Tâm hỗn hợp là +0,12273 điểm PQ.
+
+| SD giả định trong ô đơn | SD ΔPQ theo cơ cấu có đại diện | Power tại n=128 | Power tại n=231 | n mô hình cho 80% |
+|---|---:|---:|---:|---:|
+| 0 | 0,29098 | 37,6% | 63,9% | 325 |
+| 1 lần SD gộp | 0,39561 | 20,5% | 37,0% | 598 |
+| 2 lần SD gộp | 0,60993 | 9,3% | 15,8% | 1.417 |
+
+Bảng giữ ΔPQ thật bằng 0 và xét biên −0,05 với α một phía 0,0125. Khi SD ô đơn bằng SD gộp và n=128, giả định ΔPQ thật bằng −0,025 cho power 6,3%, còn giả định bằng tâm có trọng số +0,12273 cho 99,6%. Mô hình dùng kiểm t một phía với hai mômen của hỗn hợp nguồn độc lập. Độ tập trung của các trọng số FIT tương ứng 12,16 nguồn. Tất cả xác suất trong bảng là giá trị có điều kiện theo mô hình. Có 25 nguồn thuộc ô chưa có đại diện. Hiệu và độ phân tán ở các ô này, cũng như power của toàn luật G1, còn chưa xác định. [120 kịch bản](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-pq-profile-power-r1/dft0_pq_power.csv) · [Số nguồn, mean và CI95 ở từng ô có lặp](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-pq-profile-power-r1/dft0_pq_profiles.csv)

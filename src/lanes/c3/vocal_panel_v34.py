@@ -18,7 +18,7 @@ def summarize(records,models,out,panel,reference='S'):
         for arm in item['arms']:
             if arm!='C':
                 targets[arm][item['source_id']].add(item['row_id'])
-    summary=[]
+    summary,source_table=[],[]
     for model,arm in sorted((m,a) for m in models for a in targets):
         if reference == 'C_ORACLE_ROUNDTRIP' and not arm.startswith('IAD_ORACLE'):
             continue
@@ -26,13 +26,22 @@ def summarize(records,models,out,panel,reference='S'):
         pair_count = absolute_count = 0
         for sid,keys in sorted(targets[arm].items()):
             rows=grouped.get((model,arm,sid),{}); base=grouped.get((model,reference,sid),{})
-            if any(rows.get(k,{}).get('distance') is None for k in keys):continue
-            absolute.append(np.mean([rows[k]['distance'] for k in sorted(keys)]))
+            measured=[rows[k]['distance'] for k in sorted(keys) if rows.get(k,{}).get('distance') is not None]
+            candidate=np.mean(measured) if len(measured)==len(keys) else None
+            source=dict(source_id=sid,model=model,arm=arm,n_variants=len(keys),n_scored=len(measured),
+                        d_arm=candidate,d_reference=None,floor=None,numerator=None,denominator=None)
+            if reference=='S':
+                source_table.append(source)
+            if candidate is None:continue
+            absolute.append(candidate)
             absolute_count += len(keys)
             if not keys.issubset(base):continue
             raw=[[base[k]['distance'], rows[k]['distance'],base[k]['floor']] for k in sorted(keys)]
             if any(v is None for row in raw for v in row):continue
-            source_values.append(np.mean(raw,axis=0))
+            values=np.mean(raw,axis=0)
+            source_values.append(values)
+            source.update(d_reference=values[0],floor=values[2],numerator=values[0]-values[1],
+                          denominator=values[0]-values[2])
             pair_count += len(keys)
         n=len(source_values)
         line=dict(model=model,arm=arm,reference_arm=reference,n_sources=n,n_pairs=pair_count,
@@ -62,6 +71,9 @@ def summarize(records,models,out,panel,reference='S'):
         filename = 'vocal_summary.csv' if reference == 'S' else 'oracle_vocal_summary.csv'
         with (out/filename).open('w',newline='') as fp:
             w=csv.DictWriter(fp,fieldnames=summary[0]);w.writeheader();w.writerows(summary)
+    if source_table:
+        with (out/'vocal_sources.csv').open('w',newline='') as fp:
+            w=csv.DictWriter(fp,fieldnames=source_table[0]);w.writeheader();w.writerows(source_table)
 
 
 def summarize_controls(records,models,rows,out):
@@ -70,21 +82,25 @@ def summarize_controls(records,models,rows,out):
     by_source=defaultdict(list)
     for r in rows:
         by_source[r['source_id']].append(r['row_id'])
-    controls=sorted({a for r in rows for a in r['arms'] if a.startswith(('IAD_S_SONIC_w','IAD_SHUFFLE_SONIC_w'))})
-    if not controls:
+    arms={a for r in rows for a in r['arms']}
+    pairs=[('IAD_SONIC_w'+a.rsplit('_w',1)[1],a) for a in sorted(arms)
+           if a.startswith(('IAD_S_SONIC_w','IAD_SHUFFLE_SONIC_w'))]
+    if 'DFT0_SONIC' in arms:
+        pairs.extend((a,'DFT0_SONIC') for a in sorted(arms) if a.startswith('IAD_SONIC_w'))
+        if 'X' in arms:pairs.append(('DFT0_SONIC','X'))
+    if not pairs:
         return
     measured={(r['row_id'],r['arm'],r['model']):r for r in records}
     table=[]
     for model in models:
-        for control in controls:
-            target='IAD_SONIC_w'+control.rsplit('_w',1)[1]
+        for target,control in pairs:
             delta, ratio_inputs = [], []
             distance_pairs, recovery_pairs = 0, 0
             for sid,keys in sorted(by_source.items()):
-                pairs=[(measured.get((k,target,model),{}),measured.get((k,control,model),{})) for k in keys]
-                if any(a.get('distance') is None or b.get('distance') is None for a,b in pairs):
+                observations=[(measured.get((k,target,model),{}),measured.get((k,control,model),{})) for k in keys]
+                if any(a.get('distance') is None or b.get('distance') is None for a,b in observations):
                     continue
-                change=float(np.mean([a['distance']-b['distance'] for a,b in pairs]))
+                change=float(np.mean([a['distance']-b['distance'] for a,b in observations]))
                 delta.append(change)
                 distance_pairs+=len(keys)
                 base=[measured.get((k,'S',model),{}) for k in keys]

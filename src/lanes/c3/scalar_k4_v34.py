@@ -94,7 +94,7 @@ def check_post(spec, root, out):
         writer.writerows(rows)
 
 
-def read_practical_e3(root, ref, lock, members):
+def read_component_batch(root, ref, lock, members, arms):
     path=mounted(root,ref,'batch_v34/scores.jsonl')
     meta=json.loads((path.parent/'result.json').read_text())
     assert meta['status']=='COMPLETE' and meta['split_lock']==lock and not meta['failures']
@@ -103,14 +103,54 @@ def read_practical_e3(root, ref, lock, members):
         for line in stream:
             r=json.loads(line)
             key,arm,component=r['row_id'],r['arm'],r['component']
-            assert members[key]['source_id']==r['source_id'] and arm in ARMS and component in ('pq','fast')
+            assert members[key]['source_id']==r['source_id'] and arm in arms and component in ('pq','fast')
             assert r['plan_id']==meta['plan_id'] and (key,arm,component) not in seen
             seen.add((key,arm,component))
             result=scores.setdefault((key,arm),{})
             assert not result.keys() & r['values'].keys()
             result.update(r['values'])
-    assert len(seen)==meta['requested']==meta['complete']==2240 and len(scores)==1120
+    n=len(members)*len(arms)
+    assert len(seen)==meta['requested']==meta['complete']==2*n and len(scores)==n
+    assert all(all(math.isfinite(v[m]) for m in METRICS) for v in scores.values())
     return scores
+
+
+def read_practical_e3(root, ref, lock, members):
+    return read_component_batch(root,ref,lock,members,ARMS)
+
+
+def locked_focus(members):
+    singles={k for k,r in members.items() if len(r['types'])==1 and not r['hidden_clipping'][0]}
+    focus={k for k,r in members.items() if r['vocal_label']=='vocal'} | {
+        k for k in singles if members[k]['types'][0] in ('dark','xband','comp','volume')}
+    return singles,focus
+
+
+def check_dft0(spec,root,out):
+    members=spec['members']
+    arm,ref='IAD_SONIC_w0250','DFT0_SONIC'
+    scores=read_practical_e3(root,spec['original'],spec['lock'],members)
+    control=read_component_batch(root,spec['dft0'],spec['lock'],members,[ref])
+    baseline={k:control[k,ref] for k in members}
+    _,focus=locked_focus(members)
+    rows=[]
+    for scope,keys,expected in [('DEV_FIT32',set(members),(32,224)),('FOCUS_union',focus,(28,140))]:
+        for metric in METRICS:
+            stats=source_estimate(keys,members,scores,baseline,arm,metric,True)
+            assert (stats['n_sources'],stats['n_pairs'])==expected
+            rows.append(dict(scope=scope,arm=arm,reference=ref,metric=metric,**stats,draws=DRAWS,seed=SEED))
+    published=read_table(mounted(root,spec['published'],'devfit32/e3_paired.csv'))
+    for row in rows:
+        matches=[r for r in published if r['label']=='' and all(r[k]==row[k] for k in ('scope','arm','reference','metric'))]
+        original,=matches
+        same=original['coverage']=='FULL' and all(int(original[k])==row[k] for k in ('n_sources','n_pairs','draws','seed'))
+        error=max(abs(row[k]-float(original[f])) for k,f in [('mean','mean_delta'),('lo','lo'),('hi','hi')])
+        row.update(max_abs_difference=error,k4_status='MATCH' if same and error<=1e-10 else 'REVIEW')
+    out.mkdir(exist_ok=True)
+    with (out/'dft0_k4.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main(spec,out):
@@ -118,12 +158,12 @@ def main(spec,out):
     assert Path.cwd().parts == (Path.cwd().anchor, 'kaggle', 'working') and root.is_dir()
     if 'post' in spec:
         return check_post(spec, root, out)
+    if 'dft0' in spec:
+        return check_dft0(spec,root,out)
     members,s=spec['members'],spec['reference']
     scores=read_practical_e3(root,spec['original'],spec['lock'],members)
     all_keys=set(members)
-    singles={k for k,r in members.items() if len(r['types'])==1 and not r['hidden_clipping'][0]}
-    focus={k for k,r in members.items() if r['vocal_label']=='vocal'} | {
-        k for k in singles if members[k]['types'][0] in ('dark','xband','comp','volume')}
+    singles,focus=locked_focus(members)
     xband={k for k in singles if members[k]['types']==['xband']}
     rows=[]
     def add(scope,keys,arm,metric,vs_s):

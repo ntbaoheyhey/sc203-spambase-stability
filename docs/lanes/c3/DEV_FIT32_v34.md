@@ -230,3 +230,21 @@ Trong phép lặp độc lập S trên một biến thể của mỗi nguồn, M
 | Hợp FOCUS/vocal, 1 | 28 / 140 | +0,13564 [0,11414 đến 0,15728] | +1,474 [1,120 đến 1,851] | −0,04183 [−0,21542 đến 0,12614] |
 
 DFT0 trừ S trên 32 nguồn có Mel-SSIM +0,00665 [0,00001 đến 0,01300], Multi-Mel-SNR −0,523 dB [−0,697 đến −0,359] và Audiobox PQ −0,10065 [−0,17731 đến −0,01723]. DFT0 có PQ tuyệt đối 7,53519 [7,28869 đến 7,73391]. Các CI95 là khoảng percentile từ 10.000 lượt lấy mẫu nguồn với seed 20261120. [Hiệu E3 trừ DFT0 theo từng w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e3_paired.csv) · [Hiệu của DFT0 so với S](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e0_baseline_spread.csv) · [SD và hiệp phương sai PQ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e3_dft0_pq_covariance.csv)
+
+Theo C1-117, C3 tính lại từ hai batch thành phần gốc của E3 và DFT0. Sáu hiệu tại w=0,25 trên hai panel khớp cả số nguồn, số cặp và hai cận CI95. Sai khác tuyệt đối lớn nhất là 2,22 × 10⁻¹⁶. [Bảng dùng cho trang 4 bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-k4-r1/dft0_k4.csv)
+
+## Khoảng cách stem vocal của E3 thực dụng
+
+Trên năm nguồn đầu đã chấm đủ bảy biến thể, cả ba separator đều đo được phần sai khác vocal của S mà E3 lấy lại so với C. Ở w=1, ước lượng từ 26% đến 45% tùy separator. Mỗi tỷ lệ chia hiệu khoảng cách S trừ E3 cho phần khoảng cách của S vượt sàn, sau khi cân đều nguồn. Đây là proxy theo separator trên DEV_FIT đã thấy.
+
+| Separator | Nguồn / cặp | R ở w=0,25 [CI95] | R ở w=1 [CI95] | Tử số ở w=1 [CI95] | Mẫu số |
+|---|---:|---:|---:|---:|---:|
+| HTDemucs | 5 / 35 | 14,66% [9,26% đến 18,72%] | 26,09% [9,18% đến 43,28%] | 0,10572 [0,02732 đến 0,18412] | 0,40523 |
+| SCNet-small | 5 / 35 | 14,98% [10,11% đến 23,33%] | 26,09% [9,92% đến 40,95%] | 0,12404 [0,04005 đến 0,20804] | 0,47539 |
+| Mel-Band RoFormer | 5 / 35 | 18,12% [13,46% đến 25,99%] | 45,12% [23,90% đến 79,52%] | 0,18677 [0,09169 đến 0,28514] | 0,41396 |
+
+Ở w=1 trên bốn nguồn/28 cặp đã đủ cả đối chứng, d(E3 đúng X) trừ d(IAD-S) là −0,08899 [−0,17728 đến −0,02475] theo HTDemucs, −0,11717 [−0,21711 đến −0,02873] theo SCNet-small và −0,15779 [−0,23576 đến −0,08938] theo Mel-Band RoFormer. Âm nghĩa là stem E3 gần stem C hơn. CI95 dùng 10.000 lượt bootstrap theo nguồn, seed 20261120. Các tỷ lệ tại hai w trong bảng có mẫu số dương trong mọi lượt. Panel đích có 17 nguồn. [Tỷ lệ, khoảng cách và sàn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-practical32-r1/vocal_summary.csv) · [Hiệu E3 so với IAD-S và shuffle](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-practical32-r1/vocal_paired.csv)
+
+Khi ghép thêm 384 khoảng cách mới của C4 với checkpoint vocal thực dụng, năm nguồn/35 cặp có đủ E3 và DFT0. Ở w=0,25, hiệu d(E3) trừ d(DFT0) là −0,13946 [CI95 −0,17685 đến −0,09329] với HTDemucs, −0,12735 [−0,17091 đến −0,07664] với SCNet-small và −0,12591 [−0,15764 đến −0,07653] với Mel-Band RoFormer. Ở w=1, ba hiệu lần lượt là −0,18579 [−0,26855 đến −0,10302], −0,18019 [−0,26641 đến −0,09902] và −0,23766 [−0,35502 đến −0,13218]. [Hiệu theo separator và số nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_paired.csv)
+
+Trên ba trong chín nguồn EQ đã có cả tham chiếu, d(EQ) trừ d(M1) là +0,28661 [0,11572 đến 0,49154] với HTDemucs, +0,31257 [0,07859 đến 0,51994] với SCNet-small và +0,31718 [0,11209 đến 0,49015] với Mel-Band RoFormer. So với S, ba hiệu tương ứng là −0,25236 [−0,56528 đến 0,16020], −0,27950 [−0,41062 đến −0,04045] và −0,23696 [−0,47834 đến 0,16613]. Bootstrap lấy lại nguồn sau khi chọn đúng biến thể EQ. Khoảng cách riêng của EQ đã có đủ chín nguồn; với ba nguồn ghép, có lượt bootstrap mà mẫu số tỷ lệ phục hồi không dương. Bảng lưu số lượt đó và khoảng của hiệu khoảng cách. [DeepAFx so với từng đối chứng](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_focus_eq.csv) · [Khoảng cách và sàn từng nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_sources.csv) · [Độ phủ và mẫu số R](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_summary.csv)
