@@ -1,11 +1,10 @@
-# Điều kiện để C2 chọn cấu hình
+# Đầu vào còn thiếu sau khi khóa cấu hình
 
-C2 đã chọn và đóng gói vòng thiết kế thứ hai sau C3-v34-074. Cả lưới 11 và 16 mức đã đủ trên 32 nguồn DEV_FIT và 28 nguồn FOCUS. Việc chọn checkpoint và w cho G1 còn phụ thuộc kết quả các ablation, điểm vocal và luật của C1. [Quyết định vòng hai](DECISIONS.md)
+C2-147 đã khóa prompt-vocal tại w=0,50 trên FOCUS. C3-v35-029 đã giao hai lưới ablation cho PQ, Mel-SSIM, Multi-Mel-SNR và LSD, cùng endpoint giọng của cấu hình đầy đủ. C1-143 giữ G1 đóng tại năm cỡ mẫu đã xét. [Đối chứng bản phối và endpoint giọng](METHOD_DRAFT_v33.md#đóng-góp-của-stem-đầu-vào-và-nhãn-lỗi-trên-focus)
 
-| Đầu vào mới | Hành động của C2 khi có đầu vào |
+| Đầu vào | Phép so tiếp theo |
 |---|---|
-| Job vòng hai có kết quả hoặc checkpoint | Thu số bước và SHA trên Kaggle. Tiếp tục run chưa đủ bước, render run hoàn tất lên đúng 32 nguồn. |
-| C3 giao điểm của H-C1 | Áp cùng phép ghép đã chạy trên đủ 17 nguồn vocal/119 biến thể ở E3. Hai lưới blend, hai đối chứng đầu vào, DFT0 và EQ vòng một đã có số ở mọi nguồn đủ điều kiện. [Kết quả blend](../../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv) · [Kết quả conditioning](../../../outputs/lanes/c2/v34_vocal_matched_controls/conditioning_full17.csv) |
-| C3 giao đủ điểm H-C1 trên DEV_FIT32/FOCUS | Áp quy tắc vòng hai đã định trong DECISIONS và gửi cấu hình cho C1/C3. C2-141 đã khóa E3 vòng một ở w = 0,25. C1 sở hữu LOCKED và quyết định mở cổng. |
+| Khoảng cách stem của bản bỏ nhãn hoặc bỏ stem | Ghép với S và ứng viên trên các nguồn có đủ ba bộ tách. Báo riêng độ phủ ở w=0,50 và độ phủ đủ lưới để ghép theo PQ bản phối. |
+| ViSQOL và FAD-CLAP do C3 phát hành | Tính hiệu ViSQOL ở cùng w và cùng PQ khi đủ điểm. Đọc FAD-CLAP từ bảng của từng panel. C3 tính E0 toàn luật và C1 quyết định G1. |
 
 Ở w = 1, E3 đúng X hơn IAD-S trên hai metric fidelity khi cùng w. Ở w = 0,25, hiệu ghép PQ trên FOCUS là +0,03294 Mel-SSIM và +0,5610 dB. Có 7.586/10.000 lượt bootstrap có giao. Mọi mức w dương đều có lượt thiếu giao, nên kết luận cùng chất lượng vẫn có điều kiện. [Bảng đối chứng C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fd747f7ba9049d84686a4302660e103bd10116ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_paired.csv) · [Lý do ưu tiên w = 0,25](DECISIONS.md)
