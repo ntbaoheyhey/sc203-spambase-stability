@@ -9,7 +9,6 @@ from pathlib import Path
 import subprocess
 import zlib
 
-from account_pool_c2 import c2_guard
 from dispatch_io_c2 import read_json, write_json
 from frozen_training import read_spec
 
@@ -47,6 +46,8 @@ def bundle_files(folder):
 
 
 def package_job(args, spec, files, workers, entry, mounts, scope, result, collect, *, gpu=True, datasets=()):
+    from account_pool_c2 import c2_guard
+
     ref = args.account + '/sc203-' + args.job_id
     c2_guard(args.account, ref)
     folder = JOBS / args.job_id

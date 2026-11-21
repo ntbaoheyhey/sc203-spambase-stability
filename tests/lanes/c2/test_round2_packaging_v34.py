@@ -6,10 +6,10 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
-import package_v34 as pkg
+with patch.object(sys, 'path', [str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'), *sys.path]):
+    import package_v34 as pkg
 
 
 class RoundTwoPackages(unittest.TestCase):
@@ -19,7 +19,8 @@ class RoundTwoPackages(unittest.TestCase):
         self.jobs = Path(storage.name)
         for name in ('c2-iad-e3-r1', 'c2-v34-round2-smoke-r1', 'c2-v34-iads-train-r2'):
             (self.jobs/name).symlink_to(pkg.JOBS/name, target_is_directory=True)
-        for replacement in (patch.object(pkg, 'JOBS', self.jobs), patch.object(pkg, 'c2_guard')):
+        guard = SimpleNamespace(c2_guard=Mock())
+        for replacement in (patch.object(pkg, 'JOBS', self.jobs), patch.dict(sys.modules, account_pool_c2=guard)):
             replacement.start()
             self.addCleanup(replacement.stop)
 
