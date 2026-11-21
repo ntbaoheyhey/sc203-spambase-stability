@@ -109,15 +109,11 @@ def main():
     from devfit32_tables_v34 import DRAWS, SEED, stats
 
     if args.round2_results:
-        from package_v34 import ROUND2_VARIANTS
+        from sonic_training_contract import ROUND2_VARIANTS, validate_round2_result
         models = {}
-        for name, path in zip(('prompt-vocal', 'no-prompt', 'no-vocal'), args.round2_results):
+        for name, path in zip(ROUND2_VARIANTS, args.round2_results):
             result = json.loads(path.read_text())
-            arch = result['architecture']
-            if (result['status'] != 'COMPLETE' or result['no_x'] or result['x_source'] != 'x'
-                    or arch['trainable_parameters'] != 459812
-                    or (arch['prompt_mode'], arch['vocal_mode']) != ROUND2_VARIANTS[name]):
-                raise ValueError(f'Expected a completed {name} checkpoint')
+            validate_round2_result(name, result)
             models[name] = result
         contrasts = (('prompt-vocal', 'no-prompt'), ('prompt-vocal', 'no-vocal'))
     else:
@@ -126,8 +122,8 @@ def main():
                   'IAD-S': json.loads((IADS / 'result.json').read_text()),
                   'DFT0': json.loads((dft0 / 'result.json').read_text())['train_result']}
         contrasts = ROUND1_CONTRASTS
-    if any(r['step'] != 2000 or r['latent_source'] != 'sonic' or r['sources'] != 147 for r in models.values()):
-        raise ValueError('Expected completed E3 training on the 147-source release')
+        if any(r['step'] != 2000 or r['latent_source'] != 'sonic' or r['sources'] != 147 for r in models.values()):
+            raise ValueError('Expected completed E3 training on the 147-source release')
     outputs = [('paired_train_probes.csv', paired_probes(models, stats, SEED, DRAWS, contrasts))]
     if not args.round2_results:
         outputs.append(('online_loss_by_step.csv', online_losses(IAD / 'train.jsonl', dft0 / 'train.jsonl',

@@ -44,3 +44,5 @@ C2 đã giao E3 đúng X, IAD-S và IAD-shuffle trên cùng 32 nguồn DEV_FIT v
 Điều kiện để tiếp tục được ghi trong [BLOCKED.md](BLOCKED.md). Bảng run thuộc C2 có một dòng cho mỗi thí nghiệm. [RUNS.csv](../../../outputs/lanes/c2/RUNS.csv)
 
 Mỗi lần thức, đối soát các ref Kaggle hiện có. Khi đủ tám shard của từng arm, gom một yêu cầu chấm 32 nguồn/224 biến thể và gửi C3. Khi bản bỏ nhãn đạt 2.000 bước, render đúng checkpoint đã thu.
+
+Khi đủ ba kết quả huấn luyện ở bước 2.000, dùng tác vụ `round2-probes` của [packager](../../../scripts/lanes/c2/package_v34.py) trên CPU Kaggle. Truyền `--probe-jobs` theo thứ tự `c2-v34-r2-prompt-vocal-train-r3`, lượt no-prompt hoàn tất và `c2-v34-r2-no-vocal-train-r1`. Trên tám cửa sổ TRAIN cố định, worker ghép theo nguồn và tọa độ, rồi báo hiệu loss của ứng viên trừ từng ablation cùng CI95 cho loss tổng, L1 waveform và MR-STFT. C3 chấm riêng hiệu quả trên DEV_FIT.

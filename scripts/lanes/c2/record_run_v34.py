@@ -34,7 +34,8 @@ def record_run(root, folder, manifest):
     gpu = json.loads((folder/'kernel-metadata.json').read_text())['enable_gpu']
     status = result.get('status',manifest['status'])
     details = {k:result[k] for k in ('n_sources','n_pairs','n_rows','step','sources','x_source',
-                                      'n_train','n_dev_fit','unit_tests','separator_calls','separator_seconds','control_smoke')
+                                      'n_train','n_dev_fit','unit_tests','separator_calls','separator_seconds','control_smoke',
+                                      'full_minus_control_loss')
                if k in result}
     if status == 'COMPLETE_W0_REFERENCE':
         for name, values in result['panels']['DEV_FIT32']['comparisons'].items():
