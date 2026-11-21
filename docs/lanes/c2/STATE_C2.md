@@ -1,5 +1,5 @@
 # C2-v34
-UTC 2026-11-20T23:32:43Z
+UTC 2026-11-21T00:19:45Z
 DEV_FIT32 gồm 32 nguồn (224 cặp) thuộc danh mục SonicMaster đã thấy. Ba hệ đều có 1.120 waveform.
 C2-103 đã giao E3 đúng X, checkpoint 6794d3ff. C2-105 giao shuffle với cùng checkpoint và seed 20333.
 IAD-S đủ 2.000 bước trên 147 nguồn TRAIN, 229.856 tham số, checkpoint 3620ef3b. C2-108 giao render. PCM trùng E3 tại w = 0 trên 224 cặp.
@@ -9,7 +9,9 @@ C3-v34-039, tại w = 0,25 hai đầu blend kẹp PQ trong 9.032/10.000 lượt 
 C3-v34-024, shuffle ở w = 1 trên 32 nguồn có hệ số chiếu 0,671 [0,342 đến 1,132], ΔMSE tới C đích +0,00600 [0,00395 đến 0,00846].
 Trong 7 cặp trùng bộ nhãn lỗi thuộc 7 nguồn, cả 7 gần X cho hơn ở w = 1. ΔMSE tới X cho −0,04812 [−0,08421 đến −0,01727]. Tới C đích +0,00389 [−0,00318 đến +0,01223].
 C3 báo FAD so S PCM16 và so E3 ở w = 0. Trên FOCUS n = 28, FAD w = 1 trừ w = 0 là +0,05421 [0,00785 đến 0,09867].
-METHOD_DRAFT mô tả các đối chứng, miền PQ, cách tính endpoint vocal và ba cấu hình prompt/vocal. Kết quả phân nhóm shuffle ở v34_shuffle_label_overlap.csv.
-Vòng 2 đã có smoke prompt/vocal và feature matching. C2 ưu tiên xét w = 0,25 khi có blend đủ nguồn, cùng các lỗi FOCUS. G1 ở DRAFT_E0_REQUIRED, chưa mở cổng.
+C1 đã tích hợp bản Method và kết quả shuffle C2-113 tại 20f269a843. C1-107 nêu độ nhạy của biên xband theo SD từ 8 nguồn.
+Xband đơn ở cùng w = 0,25, E3 trừ IAD-S có Δ sai số cosin +0,00343 [0,00050 đến 0,00860], Mel +0,04945 [0,03125 đến 0,06824], Multi-Mel-SNR +0,4564 dB [0,0224 đến 1,0013].
+Trên đường trung bình xband (8 nguồn, 9 cặp), PQ 8,00146 cho hiệu E3 trừ IAD-S +0,04905 Mel và +0,45516 dB. C2-114 đề nghị xuất điểm theo nguồn để tính CI và số lượt giao.
+Nếu P1 đủ 32 nguồn cho thấy cần vòng hai, C2 ưu tiên H-C1 với loss E3 và so có nhãn/không prompt trên cùng stem. C2 xét w = 0,25 trước. G1 ở bản nháp, gate count 0.
 Đã đối soát 24 ref C2 trên bốn account. Tất cả đã kết thúc và được thu. Dispatcher 92833 dưới caffeinate 92834, lịch sc203-c2-t-th-c ACTIVE mỗi 15 phút.
 END_REASON=ALL_WORK_BLOCKED_SEE_BLOCKED_MD
