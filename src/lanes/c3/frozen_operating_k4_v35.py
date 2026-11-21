@@ -70,6 +70,69 @@ def verify_e3_reference(spec, root, out):
     write(out/'frozen_e3_reference_k4.csv',rows)
 
 
+def ablation_rows(means, prefix, family, published):
+    """Check every crossing on each draw, including draws whose mean-curve counterpart is absent."""
+    from iad_s_k4_v34 import strength_intervals
+
+    target, curve = means[:,0], means[:,1:]
+    differences = np.asarray([match_one(t,c) for t,c in zip(target,curve)])
+    keep = np.isfinite(differences[1:]).all(axis=1)
+    wins = int((keep & (differences[1:]>0).all(axis=1)).sum())
+    roots = strength_intervals(target[0,0],curve[0])
+    matched_ref = family+'_AT_MATCHED_PQ'
+    rows = []
+    counts = ('n_sources','n_pairs','seed','draws','status','coverage')
+    for j,metric in enumerate(METRICS[1:]):
+        lo,hi = bounds(differences[1:,j][keep])
+        row = dict(prefix,reference=matched_ref,metric=metric,status='SUPPORTED' if roots else 'OUTSIDE_SUPPORT',
+                   mean_delta=float(differences[0,j]) if roots else None,conditional_lo=lo,conditional_hi=hi,
+                   target_pq=target[0,0],mean_w_intervals=json.dumps(roots),supported_draws=int(keep.sum()),
+                   undefined_draws=int((~keep).sum()),joint_wins=wins)
+        check_fields(row,published[matched_ref,metric],counts+('supported_draws','undefined_draws','joint_wins'),
+                     ('mean_delta','conditional_lo','conditional_hi','target_pq'))
+        rows.append(row)
+    strength = prefix['arm'].rsplit('_w',1)[1]
+    grid_strengths = (0,250,500,750,1000)
+    same_w = family+'_w'+strength
+    fixed = target[:,0]-curve[:,grid_strengths.index(int(strength)),0]
+    lo,hi = bounds(fixed[1:])
+    row = dict(prefix,reference=same_w,metric='pq',status='FULL',mean_delta=fixed[0],lo=lo,hi=hi)
+    check_fields(row,published[same_w,'pq'],counts,('mean_delta','lo','hi'))
+    return [*rows,row]
+
+
+def verify_ablation_references(spec, root, out):
+    from blend_k4_v34 import panel_means
+    from scalar_k4_v34 import ARMS, mounted, read_component_batch, read_table
+
+    members,plan,lock = spec['members'],spec['frozen_ablation_k4'],spec['lock']
+    target = plan['arm']
+    raw = read_component_batch(root,spec['original'],lock,members,ARMS,expected_plan=spec['e3_plan'])
+    raw.update(read_component_batch(root,plan['batch'],lock,members,plan['batch_arms'],expected_plan=plan['plan_id']))
+    comparison = read_table(mounted(root,spec['published'],'devfit32/e3_paired.csv'))
+    reported = {(r['reference'],r['metric']):r for r in comparison
+                if r['scope']=='FOCUS_union' and not r['label'] and r['arm']==target}
+    _,focus = locked_focus(members)
+    rows = []
+    for control in spec['controls']:
+        family,ref = control['family'],control['ref']
+        grid = [f'{family}_w{w:04d}' for w in (0,250,500,750,1000)]
+        raw.update(read_component_batch(root,ref,lock,members,grid[1:],expected_plan=control['plan_id']))
+        manifest = json.loads(mounted(root,ref,'batch_v34/result.json').read_text())
+        aliases = {tuple(alias) for alias in manifest['pcm_aliases']}
+        assert aliases == {(key,grid[0],ARMS[0]) for key in members}
+        for key,alias,original in aliases:
+            raw[key,alias] = raw[key,original]
+        means,n = panel_means(focus,members,raw,grid,candidates=[target])
+        assert (n,len(focus),len(means))==(28,140,DRAWS+1)
+        prefix = dict(scope='FOCUS_union',coverage='FULL',arm=target,n_sources=n,n_pairs=len(focus),
+                      seed=SEED,draws=DRAWS,freeze_commit=plan['freeze_commit'],checkpoint_sha256=plan['checkpoint'],
+                      candidate_ref=plan['batch'],control_ref=ref,control_plan=control['plan_id'],published_ref=spec['published'])
+        rows.extend(ablation_rows(means,prefix,family,reported))
+    out.mkdir(exist_ok=True)
+    write(out/'frozen_ablation_k4.csv',rows)
+
+
 def verify_point(plan, raw, grid, scope, groups, sample, old, published_roots):
     arm = plan['arm']
     n = len(groups)

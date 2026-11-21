@@ -53,14 +53,27 @@ def submit(owner, name, source, kernels=(), datasets=(), gpu=False, timeout=1800
         print('Live capacity', cap['cpu'], 'CPU', cap['gpu'], 'GPU', hours, 'quota hours', flush=True)
         if cap['gpu' if gpu else 'cpu'] >= (2 if gpu else 5) or (gpu and hours < timeout / 3600):
             raise RuntimeError('Insufficient current capacity')
-        guard(owner, ref)
+        lease = guard(owner, ref)
+        # Inputs produced on another C3 account need a private viewer before Kaggle can mount them.
+        kernels = list(kernels)
+        same_lane_inputs = []
+        for input_ref in kernels:
+            producer, _, slug = input_ref.partition('/')
+            if producer != owner and producer in lease['leases']['C3'] and slug.startswith('sc203-c3-v34-'):
+                same_lane_inputs.append(input_ref)
+        if same_lane_inputs:
+            from account_pool_c3 import grant_inputs
+            grant_inputs([owner], kernels=same_lane_inputs)
+            # grant_inputs authenticates the producer using the SDK's process-wide client.
+            api = authenticate(owner)
+            guard(owner, ref)
         req = ApiSaveKernelRequest()
         req.slug, req.new_title, req.text = ref, name.replace('-', ' '), source
         req.language, req.kernel_type = 'python', 'script'
         req.is_private, req.enable_gpu, req.enable_tpu = True, gpu, False
         req.enable_internet = internet
         req.session_timeout_seconds = timeout
-        req.kernel_data_sources, req.dataset_data_sources = list(kernels), list(datasets)
+        req.kernel_data_sources, req.dataset_data_sources = kernels, list(datasets)
         req.competition_data_sources = []
         req.docker_image, req.docker_image_pinning_type = IMAGE, 'original'
         if gpu:

@@ -13,12 +13,12 @@ from matched_power_v34 import matched_fidelity
 from scalar_k4_v34 import ARMS, DRAWS, METRICS, SEED, mounted, read_component_batch, read_practical_e3, read_table
 
 
-def panel_means(keys, members, observations, grid):
+def panel_means(keys, members, observations, grid, *, candidates=ARMS):
     groups = defaultdict(list)
     for key in sorted(keys):
         groups[members[key]['source_id']].append(key)
     sources = sorted(groups)
-    arms = ARMS + grid
+    arms = [*candidates, *grid]
     values = np.empty((len(sources), len(arms), len(METRICS)))
     for i, sid in enumerate(sources):
         variants = groups[sid]

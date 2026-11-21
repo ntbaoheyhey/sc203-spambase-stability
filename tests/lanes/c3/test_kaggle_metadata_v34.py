@@ -4,11 +4,42 @@ import unittest
 from contextlib import nullcontext
 from importlib.util import find_spec
 from pathlib import Path
+from tempfile import TemporaryFile
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 
 class KaggleMetadataReads(unittest.TestCase):
+    @unittest.skipUnless(find_spec('kagglesdk'),'uses the pinned Kaggle SDK environment')
+    def test_cross_account_c3_input_is_private_and_save_runs_as_consumer(self):
+        root = Path(__file__).resolve().parents[3]
+        same_lane = 'producer/sc203-c3-v34-components'
+        sources = [same_lane,'consumer/sc203-c3-v34-own','producer/sc203-c3-v33-legacy','another/sc203-c2-render']
+        owner = 'consumer'
+        first, restored, service = Mock(), Mock(), Mock()
+        service.save_kernel.return_value = SimpleNamespace(error=None,invalid_kernel_sources=[],
+                invalid_dataset_sources=[],ref='private-result',version_number=1)
+        client = SimpleNamespace(kernels=SimpleNamespace(kernels_api_client=service))
+        restored.build_kaggle_client.return_value = nullcontext(client)
+        with patch.object(sys,'path',[str(root/'scripts/lanes/c3'),*sys.path]):
+            import kaggle_v34
+            with (TemporaryFile() as lock, patch.object(Path,'open',return_value=lock),
+                  patch.object(kaggle_v34,'guard',return_value={'leases':{'C3':['producer',owner]}}),
+                  patch.object(kaggle_v34,'exact_ref_before_submit',return_value=(None,{})),
+                  patch.object(kaggle_v34,'live_capacity',return_value={'cpu':0,'gpu':0}),
+                  patch.object(kaggle_v34,'quota',return_value={'available_hours':10}),
+                  patch.object(kaggle_v34,'authenticate',side_effect=[first,restored]) as auth,
+                  patch('account_pool_c3.grant_inputs') as grant):
+                kaggle_v34.submit(owner,'sc203-c3-v34-analysis','print(1)',kernels=iter(sources))
+        grant.assert_called_once_with([owner],kernels=[same_lane])
+        self.assertEqual([call.args for call in auth.call_args_list],[(owner,),(owner,)])
+        first.build_kaggle_client.assert_not_called()
+        request, = service.save_kernel.call_args.args
+        self.assertEqual(request.slug,owner+'/sc203-c3-v34-analysis')
+        self.assertEqual(request.text,'print(1)')
+        self.assertEqual(list(request.kernel_data_sources),sources)
+        self.assertTrue(request.is_private)
+
     def test_ranges_stop_before_the_first_embedding_value(self):
         root = Path(__file__).resolve().parents[3]
         with patch.object(sys,'path',[str(root/'scripts/lanes/c3'),*sys.path]):

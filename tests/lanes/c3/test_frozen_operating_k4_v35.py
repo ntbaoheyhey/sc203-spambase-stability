@@ -10,6 +10,26 @@ import numpy as np
 
 
 class FrozenOperatingK4(unittest.TestCase):
+    def test_ablation_point_outside_support_retains_conditional_draws_and_fixed_pq(self):
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            from frozen_operating_k4_v35 import ablation_rows
+        grid = [[0,4,0],[1,4,0],[0,0,4],[1,0,4],[0,0,0]]
+        targets = [[2,5,5],[.5,5,5],[2,5,5],[.5,3,5]]
+        means = np.array([[t,*grid] for t in targets])
+        prefix = dict(arm='full_w0500',n_sources=2,n_pairs=3,seed=1,draws=3,coverage='FULL')
+        ref = 'no_prompt_AT_MATCHED_PQ'
+        matched = dict(prefix,status='OUTSIDE_SUPPORT',mean_delta=None,target_pq=2.,
+                       supported_draws=2,undefined_draws=1,joint_wins=1)
+        old = {(ref,'mel_ssim'):dict(matched,conditional_lo=-.95,conditional_hi=.95),
+               (ref,'mmsnr'):dict(matched,conditional_lo=1.,conditional_hi=1.),
+               ('no_prompt_w0500','pq'):dict(prefix,status='FULL',mean_delta=2.,lo=.5,hi=1.925)}
+        rows = ablation_rows(means,prefix,'no_prompt',old)
+        self.assertEqual([r['k4_status'] for r in rows],['MATCH']*3)
+        self.assertEqual(rows[0]['mean_w_intervals'],'[]')
+        old[ref,'mel_ssim']['joint_wins']=2
+        self.assertEqual(ablation_rows(means,prefix,'no_prompt',old)[0]['k4_status'],'REVIEW')
+
     def test_e3_reference_uses_separate_fidelity_maxima_and_counts_unsupported_draws(self):
         modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
         with patch.object(sys,'path',[str(modules),*sys.path]),TemporaryDirectory() as temp:
