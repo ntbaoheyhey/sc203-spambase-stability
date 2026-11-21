@@ -4,7 +4,7 @@ from collections import Counter
 import numpy as np
 
 from devfit32_tables_v34 import draws
-from e0_focus_v34 import BLEND_ALPHA, TYPES, blend_grid, paired_matrix, population, write
+from e0_focus_v34 import BLEND_ALPHA, TYPES, blend_grid, operating_grid, paired_matrix, population, practical_families, write
 from matched_power_v34 import METRICS, crossing_fractions, matched_fidelity
 
 
@@ -79,12 +79,14 @@ def focus_source_rows(members,scores,focus,grid):
     for k in sorted(focus):
         groups.setdefault(members[k]['source_id'],[]).append(k)
     strengths = (0,250,500,750,1000)
-    families = ('IAD_SONIC','IAD_S_SONIC','IAD_SHUFFLE_SONIC')
+    families = ['IAD_SONIC','IAD_S_SONIC','IAD_SHUFFLE_SONIC']
+    families.extend(sorted(practical_families(arm for _,arm in scores) - set(families)))
     arms = grid + [f'{family}_w{w:04d}' for family in families for w in strengths]
     result = []
     for sid,keys in sorted(groups.items()):
         for arm in arms:
-            for metric in METRICS:
+            metrics = (*METRICS, 'visqol') if arm.startswith('IAD_') else METRICS
+            for metric in metrics:
                 values = [scores[k,arm][metric] for k in keys if scores.get((k,arm),{}).get(metric) is not None]
                 result.append(dict(scope='FOCUS_union',source_id=sid,arm=arm,metric=metric,n_variants=len(keys),
                                    n_eligible=len(values),value=np.mean(values) if values else None,
@@ -92,26 +94,28 @@ def focus_source_rows(members,scores,focus,grid):
     return result
 
 
-def dft0_pq_covariances(members,scores,focus):
+def dft0_pq_covariances(members,scores,focus,arms=None):
     results = []
+    arms = operating_grid({}) if arms is None else arms
     for scope,keys in [('DEV_FIT32',set(members)),('FOCUS_union',focus)]:
         groups = Counter(members[k]['source_id'] for k in keys)
-        for w in (0,250,500,750,1000):
-            arm = f'IAD_SONIC_w{w:04d}'
+        for arm in arms:
+            candidate = 'e3' if arm.startswith('IAD_SONIC_w') else 'candidate'
+            var_key, cov_key = 'variance_'+candidate, 'covariance_'+candidate+'_dft0'
             values,ids = paired_matrix(members,scores,keys,[arm,'DFT0_SONIC'],['pq'],return_sources=True)
             n = len(ids)
             row = dict(scope=scope,arm=arm,reference='DFT0_SONIC',dft0_w=1,n_sources=n,
                        n_pairs=sum(groups[s] for s in ids),target_sources=len(groups),target_pairs=len(keys),
-                       mean_delta=None,lo=None,hi=None,sd_delta=None,variance_e3=None,variance_dft0=None,
-                       covariance_e3_dft0=None,draws=0,seed=20261120)
+                       mean_delta=None,lo=None,hi=None,sd_delta=None,
+                       **{var_key:None,'variance_dft0':None,cov_key:None},draws=0,seed=20261120)
             if n:
                 diffs = values[:,0,0]-values[:,1,0]
                 row['mean_delta'] = float(diffs.mean())
                 if n>1:
                     cov = np.cov(values[:,:,0],rowvar=False,ddof=1)
                     lo,hi = np.quantile(diffs[draws(n)].mean(axis=1),[.025,.975])
-                    row.update(lo=lo,hi=hi,sd_delta=diffs.std(ddof=1),variance_e3=cov[0,0],
-                               variance_dft0=cov[1,1],covariance_e3_dft0=cov[0,1],draws=len(draws(n)))
+                    row.update(lo=lo,hi=hi,sd_delta=diffs.std(ddof=1),variance_dft0=cov[1,1],
+                               draws=len(draws(n)),**{var_key:cov[0,0],cov_key:cov[0,1]})
             results.append(row)
     return results
 
@@ -125,7 +129,7 @@ def summarize(spec, out):
     has_iad_s = any(a in declared for a in iad_s_grid)
     singles, vocal, focus = population(members)
     if spec.get('dft0_covariance'):
-        write(out/'e3_dft0_pq_covariance.csv',dft0_pq_covariances(members,scores,focus))
+        write(out/'e3_dft0_pq_covariance.csv',dft0_pq_covariances(members,scores,focus,operating_grid(spec)))
     scopes = [('DEV_FIT32', '', set(members)), ('FOCUS_union', '', focus), ('vocal_panel', '', vocal)]
     focus_locked = spec.get('focus_pin') == '0096927e2665a03bf21786d93b3a0c1c21c72ce6'
     if focus_locked:

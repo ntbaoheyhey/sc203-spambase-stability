@@ -1138,11 +1138,11 @@ def visqol_operating_points(path):
     return [*lines, "", f"[Bốn metric và năm mức w của C2]({report_link(path)})"]
 
 
-def iads_quality(paired, paired_file, fad_file):
+def conditioning_quality(paired, paired_file, fad_file, *, donor_swap=False):
     if not fad_file.is_file():
         return []
     scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
-    same_w = dict(zip(PRACTICAL, IAD_S))
+    same_w = dict(zip(SHUFFLE, PRACTICAL)) if donor_swap else dict(zip(PRACTICAL, IAD_S))
     keys = ("scope", "arm", "reference", "n_sources", "n_pairs", "seed", "draws")
     visqol = {tuple(r[k] for k in keys): r for r in paired if r["metric"] == "visqol"
               and r["reference"] == same_w.get(r["arm"]) and r["mean_delta"] and r["lo"] and r["hi"]}
@@ -1158,11 +1158,39 @@ def iads_quality(paired, paired_file, fad_file):
                             f"| {vi_mean} {vi_ci} | {fad_mean} {fad_ci} |")
     if not rows:
         return []
-    return ["", "## ViSQOL và FAD khi E3 và IAD-S dùng cùng w", "",
-            "Hai hiệu lấy E3 trừ IAD-S trên cùng nguồn và biến thể. ViSQOL cao hơn và FAD thấp hơn thuận lợi. "
-            "Mỗi lượt lấy lại nguồn dùng chung cho hai hệ, rồi tính lại FAD từ các embedding.", "",
+    contrast = "shuffle trừ E3 đúng X" if donor_swap else "E3 trừ IAD-S"
+    title = "ViSQOL và FAD khi hoán đổi X ở cùng w" if donor_swap else "ViSQOL và FAD khi E3 và IAD-S dùng cùng w"
+    note = " Hoán vị nguồn cho cố định ở seed 20333." if donor_swap else ""
+    return ["", f"## {title}", "",
+            f"Hai hiệu lấy {contrast} trên cùng nguồn và biến thể. ViSQOL cao hơn và FAD thấp hơn thuận lợi. "
+            f"Mỗi lượt lấy lại nguồn dùng chung cho hai hệ, rồi tính lại FAD từ các embedding.{note}", "",
             "| Panel | w | Nguồn / cặp | ΔViSQOL [CI95] | ΔFAD-CLAP [CI95] |", "|---|---:|---:|---|---|",
             *rows, "", f"[Hiệu ViSQOL của C3]({report_link(paired_file)}) · [Hiệu FAD của C3]({report_link(fad_file)})"]
+
+
+def matched_visqol(path):
+    if not path.is_file():
+        return []
+    panels = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
+    controls = {"IAD_S_SONIC": "IAD-S", "IAD_SHUFFLE_SONIC": "Shuffle", "both": "Cả hai"}
+    rows = []
+    with path.open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            if (row["scope"] not in panels or row["reference"] not in controls or row["target_family"] != "IAD_SONIC"
+                    or float(row["target_w"]) != 0.25):
+                continue
+            point, ci, basis = matched_estimate(row, "delta_visqol", "supported_draws")
+            rows.append(f"| {panels[row['scope']]} | {row['n_sources']} / {row['n_pairs']} | {float(row['target_pq']):.5f} "
+                        f"| {controls[row['reference']]} | {point} {ci} | {basis} | {row['positive_draws']} |")
+    if not rows:
+        return []
+    return ["", "## ViSQOL của E3 tại PQ khớp với các đối chứng đầu vào", "",
+            "Mỗi đường được ghép ở Audiobox PQ của E3 w=0,25. C2 lấy ViSQOL cao nhất của từng đối chứng "
+            "trên các nghiệm phù hợp. Hàng “Cả hai” lấy mức lợi nhỏ hơn trong từng lượt khớp đồng thời IAD-S "
+            "và shuffle. ViSQOL đo bản phối bằng điểm MOS-LQO so với bản sạch.", "",
+            "| Panel | Nguồn / cặp | PQ đích | Đối chứng | ΔViSQOL [CI95] | Lượt dùng cho CI95 | Lượt dương |",
+            "|---|---:|---:|---|---|---|---:|", *rows, "",
+            f"[Hiệu, nghiệm và độ phủ ở cả năm w]({report_link(path)})"]
 
 
 def vocal_recovery(path, *, clean_latent=False):
@@ -1409,7 +1437,7 @@ def xband_controls(folder, paired):
     return lines
 
 
-def fad_results(path, out):
+def fad_results(path, out, shuffle_file=None):
     """Show paired differences in distance to clean music for each delivered reference."""
     scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
     off = PRACTICAL[0]
@@ -1420,6 +1448,15 @@ def fad_results(path, out):
     if not results:
         return []
     references = [key for key in names if any(r[0] == key for r in results)]
+    if shuffle_file and shuffle_file.is_file():
+        same_w = dict(zip(SHUFFLE, PRACTICAL))
+        with shuffle_file.open(newline="") as src:
+            for row in csv.DictReader(src):
+                if (row["scope"] in scopes and row["reference"] == same_w.get(row["arm"])
+                        and row["status"] == "COMPLETE" and row["mean"] and row["lo"] and row["hi"]):
+                    results["shuffle_minus_e3", row["scope"], row["reference"]] = row
+        if any(key[0] == "shuffle_minus_e3" for key in results):
+            references.append("shuffle_minus_e3")
     headings = []
     for scope, name in scopes.items():
         row = next((v for (_, k, _), v in results.items() if k == scope), None)
@@ -1428,11 +1465,12 @@ def fad_results(path, out):
             pairs = row.get("target_pairs") or row["n_pairs"]
             name += f" · {n} nguồn, {pairs} cặp"
         headings.append(name)
-    fig, axes = plt.subplots(len(references), len(scopes), figsize=(11, 3.6 if len(references) == 1 else 6.3),
-                             sharey=True, squeeze=False)
+    fig, axes = plt.subplots(len(references), len(scopes), figsize=(11, 0.9 + 2.7 * len(references)),
+                             sharey="row" if "shuffle_minus_e3" in references else True, squeeze=False)
     fig.subplots_adjust(left=0.085, right=0.985, bottom=0.14, top=0.79 if len(references) == 1 else 0.86,
                         wspace=0.14, hspace=0.37)
-    fig.suptitle("FAD-CLAP của E3 theo hệ tham chiếu", x=0.085, ha="left", weight="bold")
+    title = "FAD-CLAP theo hệ so sánh" if "shuffle_minus_e3" in references else "FAD-CLAP của E3 theo hệ tham chiếu"
+    fig.suptitle(title, x=0.085, ha="left", weight="bold")
     fig.text(0.085, 0.875 if len(references) == 1 else 0.925,
              "Hiệu khoảng cách đến phân phối sạch. Thanh dọc là CI95 theo nguồn.", fontsize=9)
     lines = [
@@ -1446,7 +1484,7 @@ def fad_results(path, out):
         arms = PRACTICAL[1:] if reference == off else PRACTICAL
         strengths = [int(a[-4:]) / 1000 for a in arms]
         cells = {a: [] for a in arms}
-        color = "#185b60" if reference == "S" else "#644d88"
+        color = {"S": "#185b60", off: "#644d88", "shuffle_minus_e3": "#a13064"}[reference]
         for j, scope in enumerate(scopes):
             ax = axes[i, j]
             ax.axhline(0, color="#67737a", linewidth=0.8)
@@ -1477,14 +1515,16 @@ def fad_results(path, out):
             if i == 0:
                 ax.set_title(headings[j], fontsize=10, loc="left")
             if j == 0:
-                ax.set_ylabel(f"FAD E3 − {names[reference]}")
+                ylabel = "FAD shuffle − E3 đúng X" if reference == "shuffle_minus_e3" else f"FAD E3 − {names[reference]}"
+                ax.set_ylabel(ylabel)
             if i == len(references)-1:
                 ax.set_xlabel("Mức w")
             ax.set_xlim(-0.065, 1.065)
             ax.set_xticks([w/1000 for w in WEIGHTS], ["0", "0,25", "0,50", "0,75", "1"])
             ax.spines[["top", "right"]].set_visible(False)
-        for arm, x in zip(arms, strengths):
-            lines.append(f"| {names[reference]} | {x:g} | " + " | ".join(cells[arm]) + " |")
+        if reference != "shuffle_minus_e3":
+            for arm, x in zip(arms, strengths):
+                lines.append(f"| {names[reference]} | {x:g} | " + " | ".join(cells[arm]) + " |")
     figure = "P1_FAD_E3.png"
     fig.savefig(out / figure, dpi=160)
     plt.close(fig)
@@ -1499,6 +1539,9 @@ def fad_results(path, out):
                   "E3 w=0 dùng cùng renderer FLOAT với các mức w dương. S là tham chiếu PCM16. "
                   "Các panel chồng lấn theo nguồn. Cột bản phối có giọng dùng embedding của cả bản phối. "
                   f"[FAD-CLAP của C3]({report_link(path)}) · [Hai tham chiếu waveform tại w=0](../v33/PRECISION_AND_EXPORT.md)"])
+    if "shuffle_minus_e3" in references:
+        lines.extend(("", "Hàng cuối của hình lấy FAD của shuffle trừ FAD của E3 đúng X tại cùng w. "
+                      f"Mỗi hàng dùng chung thang dọc giữa ba panel. [Hiệu FAD của phép hoán đổi]({report_link(shuffle_file)})"))
     return lines
 
 
@@ -1676,8 +1719,11 @@ def main():
     grid_sizes = {r["grid_points"] for r in paired if r.get("reference") == "BLEND_AT_MATCHED_PQ"
                   and r.get("arm") in PRACTICAL and r.get("grid_points")}
     joint_dir = args.joint_dir or comparison_dir
-    if args.joint_dir is None and dft_release and grid_sizes == {"11"} and not (joint_dir / "e3_joint_controls.csv").is_file():
-        joint_dir = comparison_dir.parent / "sc203-c3-v34-shuffle-joint11-r1"
+    if args.joint_dir is None and dft_release and not (joint_dir / "e3_joint_controls.csv").is_file():
+        if grid_sizes == {"11"}:
+            joint_dir = comparison_dir.parent / "sc203-c3-v34-shuffle-joint11-r1"
+        elif grid_sizes == {"16"}:
+            joint_dir = base / "sc203-c3-v34-e3-blend16-full32-r1"
     support_file = joint_dir / "e3_pq_support.csv"
     grid_name = "lưới blend"
     common_lines, iads_range = [], None
@@ -1976,6 +2022,10 @@ def main():
             "",
             f"Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS]({report_link(focus_file)})",
         ]
+    shuffle_folder = base / "sc203-c3-v34-shuffle-quality32-r2"
+    if args.csv.parent.name == shuffle_folder.name:
+        shuffle_folder = args.csv.parent
+    shuffle_fad = shuffle_folder / "fad32.csv"
     if paired:
         lines.extend(blend_endpoint_support(support_file, support_rows))
         lines.extend(common_lines)
@@ -1994,7 +2044,16 @@ def main():
                 lines.extend(three_control_results(c2_dir / f"v34_blend{grid}_support_partition.csv", grid))
             lines.extend(xband_contributions(c2_dir / "v34_xband_panel_contribution.csv"))
             lines.extend(visqol_operating_points(c2_dir / "v34_visqol_operating_points.csv"))
-            lines.extend(iads_quality(paired, paired_file, comparison_dir.parent / "sc203-c3-v34-iads-e3-fad32-r1/fad32.csv"))
+            lines.extend(matched_visqol(c2_dir / "v34_visqol_matched_controls.csv"))
+            lines.extend(conditioning_quality(paired, paired_file, base / "sc203-c3-v34-iads-e3-fad32-r1/fad32.csv"))
+            shuffle_scalar = shuffle_folder / "e3_paired.csv"
+            if shuffle_fad.is_file() and shuffle_scalar.is_file():
+                if shuffle_scalar.resolve() == paired_file.resolve():
+                    shuffle_rows = paired
+                else:
+                    with shuffle_scalar.open(newline="") as stream:
+                        shuffle_rows = list(csv.DictReader(stream))
+                lines.extend(conditioning_quality(shuffle_rows, shuffle_scalar, shuffle_fad, donor_swap=True))
             lines.extend(vocal_recovery(base / "sc203-c3-v34-vocal-practical32-r1/vocal_summary.csv"))
             lines.extend(vocal_recovery(base / "sc203-c3-v34-vocal-oracle2-resume-r1/oracle_vocal_summary.csv",
                                         clean_latent=True))
@@ -2012,7 +2071,7 @@ def main():
         if not fad.is_file():
             fad = base / "sc203-c3-v34-e3-reference-fad32-r1/fad32.csv"
     if fad.is_file():
-        lines.extend(fad_results(fad, out))
+        lines.extend(fad_results(fad, out, shuffle_fad if dft_release else None))
     if args.donor_summary.is_file():
         lines.extend(donor_diagnostic(args.donor_summary))
     (out / "P1_PARETO.md").write_text("\n".join(lines) + "\n")

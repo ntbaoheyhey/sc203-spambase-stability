@@ -1,4 +1,4 @@
-Trong kịch bản thiết kế của C1, cả bốn mức w dương của E3 đều có xác suất qua toàn luật G1 dưới 80% ở cả năm cỡ mẫu đã thử. Ở w=0,25, xác suất là 12,81% [CI95 Monte Carlo 12,17% đến 13,48%] tại n=128 và 48,05% [47,07% đến 49,03%] tại n=256. C3 chưa đề xuất cỡ mẫu mở G1 cho E3 có bật adapter từ các phương án này.
+Trong kịch bản thiết kế của C1, cả bốn mức w dương của E3 đều có xác suất qua toàn luật G1 dưới 80% ở cả năm cỡ mẫu đã thử. Ở w=0,25, xác suất là 12,81% [CI95 Monte Carlo 12,17% đến 13,48%] tại n=128 và 48,05% [47,07% đến 49,03%] tại n=256. C1-128 quyết định giữ DEV_GATE đóng cho E3 trong thiết kế này. Số lần mở là 0.
 
 ## Xác suất qua toàn luật G1
 

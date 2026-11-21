@@ -50,7 +50,7 @@ def main(spec,out):
         verify(spec,Path.cwd().parent/'input',out)
         return
     from devfit32_tables_v34 import main as tables
-    from e0_focus_v34 import main as e0, blend_grid
+    from e0_focus_v34 import main as e0, blend_grid, practical_families
     from devfit32_fad_v34 import summarize as fad
     from fad_cutoff_diagnostic import point
     from matched_power_v34 import main as power
@@ -135,11 +135,7 @@ def main(spec,out):
         if spec.get('only_pq_support'):
             return
     if spec.get('run_e3') or spec.get('only_tables'):
-        families = {'IAD_SONIC'}
-        for _, arm in scores.keys() | aliases.keys() | embeddings.keys():
-            family, marker, strength = arm.rpartition('_w')
-            if arm.startswith('IAD') and not arm.startswith('IAD_ORACLE') and marker and strength.isdigit():
-                families.add(family)
+        families = {'IAD_SONIC'} | practical_families(arm for _,arm in scores.keys() | aliases.keys() | embeddings.keys())
         grid = [f'{family}_w{w:04d}' for family in sorted(families) for w in (0,250,500,750,1000)]
         spec['expected'] = list(dict.fromkeys([*spec['expected'], *grid]))
     def run_fad():

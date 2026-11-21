@@ -65,7 +65,13 @@
 
 - C3-v34-087 hoàn tất E0 toàn luật của E3, 325/325 kịch bản. C1-128 giữ cổng đóng. Bốn w dương đều dưới 80% ở mọi n đã xét, cao nhất 48,05% [CI95 MC 47,07% đến 49,03%] trong kịch bản thiết kế. [Toàn luật G1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv)
 
+- C3-v34-089 hoàn tất so sánh ViSQOL và FAD của shuffle với E3 trên 32/224, 28/140 FOCUS và 17/119 bản phối có giọng. Mỗi metric có đủ 15 hiệu cùng w và CI95 theo nguồn. [P1](../v34/P1_PARETO.md#visqol-và-fad-khi-hoán-đổi-x-ở-cùng-w) C3-v34-091 cũng giao đủ 420 ô ViSQOL theo nguồn cho C2-133 và phép thử chọn đúng họ arm H-C1 của harness E0. [Bảng FOCUS theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-focus-visqol15-r1/focus_source_arm_metric.csv)
+
+- C2-134 đã dùng ViSQOL để so hai đối chứng đầu vào ở cùng PQ. Ở w E3=0,25 trên FOCUS 28/140, cả ba fidelity dương trên 6.462/6.462 lượt có giao chung. [Hiệu so với từng hệ và cả hai](../../outputs/lanes/c2/v34_visqol_matched_controls.csv)
+
 ## IN PROGRESS
+
+- C1-130 yêu cầu C3 tính lại từ điểm gốc hai hiệu ViSQOL nhỏ hơn tại w=0,25 (32/224 và 28/140) trước khi đưa vào mục Conditioning Controls của bản thảo.
 
 - Khi có kết quả H-C1 trên DEV_FIT, tính lại độ khả thi của chính ứng viên theo cùng mô hình và quần thể trước khi khóa G1. [Quyết định C1-128](G1_RULE.md#power-của-toàn-luật-g1-trên-e3)
 - C2 thực hiện ba arm của H-C1 trên TRAIN/DEV_FIT. Khi C3 giao điểm, diễn giải riêng hiệu nhãn ở cùng stem và hiệu stem ở cùng nhãn. C2 chọn điểm vận hành và gửi FREEZE trước G1. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)

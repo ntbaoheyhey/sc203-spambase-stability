@@ -4,7 +4,7 @@ import csv
 import numpy as np
 
 from devfit32_fad_v34 import PairedFAD
-from e0_focus_v34 import FROZEN_BLENDS, population, write
+from e0_focus_v34 import FROZEN_BLENDS, operating_grid, population, write
 from matched_power_v34 import METRICS, cube, endpoints, matched_fidelity
 
 TYPE_ENDPOINTS = {
@@ -161,8 +161,7 @@ def calibrate_matched_null(spec, out):
     n_fit, n_pairs = len(groups), sum(map(len, groups))
     assert (n_fit, n_pairs) == (28, 140)
     rows = []
-    for strength in (0, 250, 500, 750, 1000):
-        arm = f'IAD_SONIC_w{strength:04d}'
+    for arm in operating_grid(spec):
         curve = cube(spec, arm, 'DFT0_SONIC')
         if curve.shape != (n_fit, 2+len(FROZEN_BLENDS), len(METRICS)) or not np.isfinite(curve).all():
             raise ValueError('Incomplete FOCUS scalar grid for '+arm)
@@ -199,8 +198,7 @@ def scalar_guard_power(spec, values, out):
     with (out/'focus_type_margins.csv').open() as stream:
         type_margins = {r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
     rows = []
-    for strength in (0,250,500,750,1000):
-        arm = f'IAD_SONIC_w{strength:04d}'
+    for arm in operating_grid(spec):
         contrasts = [('pq',arm,'DFT0_SONIC'),('kl','S',arm)]
         margin_values = [PQ_MARGIN,KL_MARGIN]
         vi_pairs = sum(all(values.get((k,a),{}).get('visqol') is not None for a in (arm,'S'))
@@ -258,7 +256,10 @@ def summarize(spec, vectors, out):
         margin={r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
     assert set(margin)==set(TYPE_ENDPOINTS)
     guard_margins=np.array([.02,KL_MARGIN,*[margin[k] for k in TYPE_ENDPOINTS],.02])
-    practical=sorted({a for _,a in values if a.startswith('IAD_SONIC_w')})
+    if 'e0_candidate_family' in spec:
+        practical = operating_grid(spec)
+    else:
+        practical = sorted({a for _,a in values if a.startswith('IAD_SONIC_w')}) or ['IAD_SONIC_PENDING']
     results=[]
     def save_results():
         for row in results:
@@ -274,10 +275,12 @@ def summarize(spec, vectors, out):
         tmp.replace(path)
     baseline_fad = {}
     with threadpool_limits(limits=1):
-        for arm in practical or ['IAD_SONIC_PENDING']:
+        for arm in practical:
             model, missing=joint_inputs(members,values,vectors,arm,'DFT0_SONIC')
             if model is None:
-                results.append(dict(arm=arm,status='NEED_COMMON_E3_DFT0_BLEND_AND_GUARDS',**missing))
+                status = ('NEED_COMMON_CANDIDATE_DFT0_BLEND_AND_GUARDS' if 'e0_candidate_family' in spec
+                          else 'NEED_COMMON_E3_DFT0_BLEND_AND_GUARDS')
+                results.append(dict(arm=arm,status=status,**missing))
                 continue
             curve,quality,type_diff,fad=model
             n=len(curve); original=curve.mean(axis=0)

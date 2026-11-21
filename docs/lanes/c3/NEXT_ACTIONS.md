@@ -2,9 +2,10 @@
 
 ## Công việc hiện tại
 
+- DONE C2-133. C3-v34-090 giao bảng focus-visqol15-r1 với 420/420 ô ViSQOL của 15 arm theo 28 nguồn, đủ 140/140 cặp ở mỗi arm. C1-129 nhận gói shuffle-quality32-r2 trong cùng pin.
 - DONE cho C1-125. Pin 47ccf6c3cf gồm lưới 16 toàn tập, K4 ở cả hai lưới và bảng nghệ sĩ EXT đã đủ 11/11 cặp. C1 nhận MERGE_READY C3-v34-084.
-- DONE cho E0 trên cơ cấu FIT. C3-v34-087 giao 325 kịch bản toàn luật, C3-v34-086 giao 75 kịch bản hiệu chuẩn. Ở w=0,25, xác suất thiết kế là 12,81% ở n=128 và 48,05% ở n=256. Chưa có cỡ mẫu đạt 80% cho w dương trong các phương án đã thử. Quyết định G1 và điểm vận hành thuộc C1/C2.
-- IN PROGRESS cho nhà máy điểm. Shuffle đã đủ 3.648/3.648 thành phần trên 32 nguồn. Ghép ViSQOL và FAD của shuffle với E3 cùng w. Thu các thành phần CLAP và ViSQOL đang chạy cho blend/M1, DFT0, POST và năm nội điểm. Dùng điểm đó cho bảng DeepAFx trên dark/xband.
+- DONE cho E0 trên cơ cấu FIT. C3-v34-087 giao 325 kịch bản toàn luật, C3-v34-086 giao 75 kịch bản hiệu chuẩn. Ở w=0,25, xác suất thiết kế là 12,81% ở n=128 và 48,05% ở n=256. Chưa có cỡ mẫu đạt 80% cho w dương trong các phương án đã thử. C1-128 giữ DEV_GATE đóng cho E3 trong thiết kế này và dành POWER_RESERVE cho CONFIRM. C2 tiếp tục H-C1 trên TRAIN/DEV_FIT. Khi có waveform ứng viên, C3 chạy cùng E0 bằng --e0-candidate-family theo tiền tố arm C2 giao. Đã thử với bảng giả có đồng thời E3 và H-C1. Pin f9c968b9c1 đã giao C1 qua C3-v34-088.
+- IN PROGRESS cho nhà máy điểm. Shuffle đã đủ 3.648/3.648 thành phần trên 32 nguồn. C3-v34-089 đã giao đủ 15 hiệu cùng w của mỗi metric ViSQOL và FAD cho shuffle so với E3. Thu các thành phần CLAP và ViSQOL đang chạy cho blend/M1, DFT0, POST và năm nội điểm. Dùng điểm đó cho bảng DeepAFx trên dark/xband.
 - IN PROGRESS cho vocal. C3-v34-085 đã giao kết quả tuyệt đối của POST và 2.142/2.142 khoảng cách POST/năm nội điểm trên 17 nguồn. Thu hai lượt phương pháp và blend/M1 đang chạy. Ghép các checkpoint trên Kaggle với `--summary-only --source-table --paired-controls --focus-eq-table`.
 - DONE cho đầu vào DEV_GATE, đủ 2.100 hàng trên 300 nguồn. G1 ở DRAFT và đã chấm 0 điểm. EXT có 94 bài đủ đoạn 30 giây và đã đối chiếu tên bài/nghệ sĩ. Còn quyền nghiên cứu của 54 bài DSD. MUSHRA giữ bản nháp P3.
 

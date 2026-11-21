@@ -5,7 +5,7 @@ import numpy as np
 from scipy.stats import nct, t
 
 from devfit32_tables_v34 import draws
-from e0_focus_v34 import TYPES, n_required, paired_matrix, population, write
+from e0_focus_v34 import TYPES, n_required, operating_grid, paired_matrix, population, write
 
 FLAGS = [*TYPES,'vocal']
 MARGIN, ALPHA = .05,.0125
@@ -72,8 +72,7 @@ def summarize(spec,scores,out):
         assert fit[tuple(int(row[k]) for k in FLAGS)]==int(row['dev_fit_sources'])
     assert len(gate)==len(spec['label_counts']) and sum(gate.values())==256 and sum(fit.values())==28
     cells,planning=[],[]
-    for w in (0,250,500,750,1000):
-        arm=f'IAD_SONIC_w{w:04d}'
+    for arm in operating_grid(spec):
         values,ids=paired_matrix(members,scores,focus,[arm,'DFT0_SONIC'],['pq'],return_sources=True)
         if set(ids)!=set(source_keys):
             raise ValueError('Incomplete paired FOCUS PQ for '+arm)

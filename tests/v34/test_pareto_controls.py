@@ -80,6 +80,8 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("9162/10000", report)
         self.assertIn("4722/10000", report)
         self.assertIn("8 / 9 | 12.84% | +0.00528", report)
+        self.assertIn("Cả hai | +0.05096 [+0.02883, +0.08143] | Có điều kiện · 6462/10000 | 6462", report)
+        self.assertIn("Cả hai | +0.03652 [+0.01587, +0.06484] | Có điều kiện · 8171/10000 | 8169", report)
 
     def test_grid_change_requires_same_draws_and_paired_endpoints(self):
         row = dict(scope="FOCUS_union", arm="IAD_SONIC_w0250", reference="BLEND_AT_MATCHED_PQ",
@@ -108,3 +110,22 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("Tất cả lượt có giao blend | 8422 | 230 | 308 | 8034", report)
         self.assertIn("Chỉ nhờ nội điểm, thiếu IAD-S | 420 | 187 | 148 | 202", report)
         self.assertEqual(self.pareto.three_control_results(partition, "11"), [])
+
+    def test_shuffle_quality_preserves_sign_and_requires_the_same_draws(self):
+        key = dict(scope="FOCUS_union", arm="IAD_SHUFFLE_SONIC_w0250", reference="IAD_SONIC_w0250",
+                   n_sources="28", n_pairs="140", seed="20261120", draws="10000")
+        scalar = dict(key, metric="visqol", mean_delta="-0.17", lo="-0.21", hi="-0.14")
+        fad = dict(key, status="COMPLETE", mean="0.07", lo="0.03", hi="0.12")
+        with TemporaryDirectory() as folder:
+            fad_file = Path(folder) / "fad32.csv"
+            scalar_file = Path(folder) / "e3_paired.csv"
+            with fad_file.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fad)
+                writer.writeheader()
+                writer.writerow(fad)
+            quality = self.pareto.conditioning_quality
+            report = "\n".join(quality([scalar], scalar_file, fad_file, donor_swap=True))
+            self.assertIn("-0.17000 [-0.21000, -0.14000] | +0.07000 [+0.03000, +0.12000]", report)
+            self.assertIn("shuffle trừ E3 đúng X", report)
+            self.assertEqual(quality([scalar], scalar_file, fad_file), [])
+            self.assertEqual(quality([dict(scalar, seed="98")], scalar_file, fad_file, donor_swap=True), [])

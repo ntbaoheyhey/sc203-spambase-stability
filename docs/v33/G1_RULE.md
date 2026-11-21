@@ -127,6 +127,18 @@ C2-126 đã ghép đồng thời **IAD-S và shuffle** ở PQ 7,61925 của E3 w
 
 Trên hợp FOCUS/vocal ở w=0,25, C2-128 có 6.462/10.000 lượt nguồn khớp được IAD-S và shuffle tại PQ 7,57027 của E3 (28 nguồn, 140 cặp). Có 1.124 lượt chỉ khớp IAD-S, 1.154 chỉ khớp shuffle và 1.260 thiếu cả hai. Hiệu nhỏ hơn so với hai đối chứng là +0,03294 Mel-SSIM [CI95 có điều kiện +0,02672 đến +0,04167] và +0,56102 dB Multi-Mel-SNR [+0,37912 đến +0,74322]. Cả 6.462 lượt đều có hai hiệu dương. S và X kẹp PQ ở tất cả 6.462 lượt đó, nên cả lưới blend 11 mức và lưới 16 mức có đúng 6.462 lượt cùng khớp cả ba đối chứng. Fidelity của blend mạnh nhất tại mỗi PQ vẫn cần các nội điểm. [Hiệu FOCUS và phân hoạch lượt nguồn](../../outputs/lanes/c2/v34_focus_conditioning_joint_pq.csv)
 
+### ViSQOL tại PQ của E3 trước hai đối chứng đầu vào
+
+C2-134 dùng 420 giá trị ViSQOL theo nguồn của C3-v34-090 cho FOCUS để ghép IAD-S và shuffle tại Audiobox PQ của E3 w=0,25. Tại cùng PQ, E3 hơn riêng IAD-S +0,05096 điểm ViSQOL MOS-LQO [CI95 có điều kiện +0,02823 đến +0,08136] trên 7.586/10.000 lượt, và hơn riêng shuffle +0,09273 [+0,07164 đến +0,12032] trên 7.616/10.000 lượt. Bảng dùng hiệu nhỏ hơn trước hai đường trên chính những lượt cả hai cùng đạt PQ đích. Hoán vị donor cố định ở seed 20333.
+
+| Panel | Nguồn / cặp | PQ đích | ΔViSQOL nhỏ hơn [CI95 có điều kiện] | Lượt có cả hai giao | Lượt dương ở cả Mel-SSIM, Multi-Mel-SNR và ViSQOL |
+|---|---:|---:|---|---:|---:|
+| DEV_FIT32 | 32 / 224 | 7,61925 | +0,03652 [+0,01587 đến +0,06484] | 8.171/10.000 | 8.169/8.171 |
+| FOCUS/vocal | 28 / 140 | 7,57027 | +0,05096 [+0,02883 đến +0,08143] | 6.462/10.000 | 6.462/6.462 |
+| Bản phối có giọng | 17 / 119 | 7,23186 | +0,04492 [+0,01867 đến +0,06448] | 4.667/10.000 | 4.666/4.667 |
+
+Cột cuối suy trực tiếp từ hai kết quả dùng cùng cách lấy mẫu nguồn, seed và điều kiện khớp PQ. Mọi lượt có hai giao đều dương ở cả Mel-SSIM và Multi-Mel-SNR trên từng panel. Vì thế số lượt dương đồng thời trên ba metric bằng số lượt còn dương ở ViSQOL. Trên FOCUS, 1.124 lượt chỉ khớp IAD-S, 1.154 lượt chỉ khớp shuffle và 1.260 lượt thiếu cả hai. Việc đòi thêm blend đưa ra một so sánh khác. Trong 6.462 lượt FOCUS, có 6.334 lượt còn dương trên cả hai fidelity chính trước cả ba đối chứng ở lưới 16. ViSQOL ở đây so với hai đối chứng đầu vào. [ViSQOL tại PQ khớp](../../outputs/lanes/c2/v34_visqol_matched_controls.csv) · [Hai fidelity trên 32/224 và 17/119](../../outputs/lanes/c2/v34_conditioning_joint_pq.csv) · [K4 trên DEV_FIT32 và FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-conditioning-k4-r1/conditioning_k4.csv)
+
 ### Ghép E3 với blend trên đủ nguồn
 
 C3-v34-074 hoàn tất lưới thăm dò 11 mức α. Tại w=0,25, hai đường trung bình cho đúng một nghiệm trên mỗi panel. Bảng báo E3 trừ blend, tối đa hóa fidelity của blend theo từng metric nếu một lượt có nhiều nghiệm. CI95 có điều kiện trên những lượt lấy lại nguồn có ít nhất một giao. Các panel chồng lấn, với các biến thể được chọn khác nhau theo mask.

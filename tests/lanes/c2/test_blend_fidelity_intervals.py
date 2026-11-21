@@ -187,6 +187,8 @@ class BlendCoordinates(unittest.TestCase):
             aggregate.write_text(header + 'population,FOCUS_union,ABSOLUTE,IAD_SHUFFLE_SONIC_w0250,pq,2,2,7.5\n')
             args = (root, ['IAD_SHUFFLE_SONIC_w0250'], ('pq',), {'a': 1, 'b': 1}, None)
             np.testing.assert_array_equal(focus_curve(*args), [[[7.5]]])
+            with self.assertRaisesRegex(ValueError, 'Incomplete FOCUS source scores'):
+                focus_curve(*args, require_sources=True)
             aggregate.write_text(header + 'population,FOCUS_union,ABSOLUTE,IAD_SHUFFLE_SONIC_w0250,pq,1,2,7\n')
             with self.assertRaisesRegex(ValueError, 'Incomplete FOCUS aggregate'):
                 focus_curve(*args)
