@@ -15,19 +15,22 @@ from xband_source_sensitivity import COSINE, FAMILIES, ROOT, SCORES, STRENGTHS, 
 DELTAS = ('mel_ssim', 'mmsnr', 'cosine_vs_min_control', 'cosine_vs_max_control')
 
 
-def summarize(means, coordinates, fractions):
+def summarize(means, coordinates, fractions, *, blend_coordinates=None):
     # Maximize each column at PQ roots. Negating error selects the minimum control error.
     names = DELTAS + (('visqol',) if means.shape[2] == 5 else ())
     extended = np.concatenate((means[:, :, :3], -means[:, :, 3:4], means[:, :, 3:]), axis=2)
-    targets, control = np.split(extended, 2, axis=1)
+    targets, control = np.split(extended, [len(coordinates)], axis=1)
+    control_grid = coordinates if blend_coordinates is None else blend_coordinates
     for i, strength in enumerate(coordinates):
         target = targets[:, i]
-        matched, chosen = matched_components(target[..., None], control[..., None], coordinates, fractions)
-        roots = mean_crossings(coordinates, control[0, :, 0], target[0, 0], crossing_fractions=fractions)
+        matched, chosen = matched_components(target[..., None], control[..., None], control_grid, fractions)
+        roots = mean_crossings(control_grid, control[0, :, 0], target[0, 0], crossing_fractions=fractions)
         if bool(roots) != bool(np.isfinite(chosen[0]).all()):
             raise ValueError('Control extrema and mean PQ crossings disagree')
-        same_w = target[:, 1:] - control[:, i, 1:]
-        for comparison, values in (('same_w', same_w), ('matched_pq', matched[:, :, 0])):
+        comparisons = [('matched_pq', matched[:, :, 0])]
+        if blend_coordinates is None:
+            comparisons.insert(0, ('same_w', target[:, 1:] - control[:, i, 1:]))
+        for comparison, values in comparisons:
             # Return target minus control in native units for both error bounds.
             delta = values.copy()
             delta[:, 2] *= -1
@@ -39,7 +42,8 @@ def summarize(means, coordinates, fractions):
             worse_everywhere = boot[:, 3] > 0
             point = np.isfinite(delta[0]).all()
             row = dict(comparison=comparison, target_w=strength, target_pq=target[0, 0],
-                       same_w_control_pq=control[0, i, 0], point_supported=bool(point),
+                       same_w_control_pq=control[0, i, 0] if blend_coordinates is None else None,
+                       point_supported=bool(point),
                        mean_pq_roots=json.dumps(roots) if comparison == 'matched_pq' else None,
                        draws=len(supported), supported_draws=len(boot), missing_draws=int((~supported).sum()),
                        both_fidelities_higher_draws=int(fidelity_up.sum()),
@@ -55,6 +59,16 @@ def summarize(means, coordinates, fractions):
                 row['delta_' + name] = delta[0, j] if point else None
                 row[name + '_conditional_lo'], row[name + '_conditional_hi'] = lo, hi
             yield row
+
+
+def measured_panel(path, arms, paired_matrix, metrics, visqol_path=None):
+    data, sources, counts = read_panel(path, paired_matrix, metrics, arms=arms)
+    if visqol_path:
+        values, ids, sizes = read_panel(visqol_path, paired_matrix, ('visqol',), arms=arms)
+        if ids != sources or sizes != counts:
+            raise ValueError('ViSQOL must use the same sources and variants as the locked xband panel')
+        data = np.concatenate((data, values), axis=2)
+    return data, sources, counts
 
 
 def main():
@@ -75,12 +89,8 @@ def main():
 
     arms = [f'{family}_w{w:04d}' for family in args.families for w in STRENGTHS]
     metrics = (*METRICS, COSINE, 'visqol') if args.with_visqol else (*METRICS, COSINE)
-    data, sources, counts = read_panel(args.scores or args.c3_root / SCORES, paired_matrix, metrics, arms=arms)
-    if args.visqol_scores:
-        values, ids, sizes = read_panel(args.visqol_scores, paired_matrix, ('visqol',), arms=arms)
-        if ids != sources or sizes != counts:
-            raise ValueError('ViSQOL must use the same sources and variants as the locked xband panel')
-        data = np.concatenate((data, values), axis=2)
+    data, sources, counts = measured_panel(args.scores or args.c3_root / SCORES, arms, paired_matrix,
+                                           metrics, args.visqol_scores)
     means = resampled_means(data, draws)
     cohort = dict(scope='locked_single_xband', n_sources=len(sources), n_pairs=sum(counts.values()),
                   target_family=args.families[0], control_family=args.families[1], seed=SEED)

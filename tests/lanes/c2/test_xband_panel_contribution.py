@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -7,9 +8,25 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
 from xband_panel_contribution import contrast_rows, matched_components, weighted_xband
 from xband_matched_error import summarize as xband_errors
+from xband_matched_blend import blend_from_eq
 
 
 class XbandPanelContribution(unittest.TestCase):
+    def test_absolute_blend_uses_eq_minus_reference_and_requires_all_masked_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'sources.csv'
+            base = ('scope,arm,reference,metric,source_id,n_variants,value\n'
+                    'xband,DEEPAFX_ST_EQ,absolute,pq,a,2,7.5\n'
+                    'xband,DEEPAFX_ST_EQ,S,pq,a,2,-.2\n')
+            path.write_text(base)
+            scores = blend_from_eq(path, ['a'], {'a':2}, ['S'], ('pq',))
+            np.testing.assert_allclose(scores, [[[7.7]]])
+            with self.assertRaisesRegex(ValueError, 'Missing xband EQ contrast'):
+                blend_from_eq(path, ['a'], {'a':2}, ['S','X'], ('pq',))
+            path.write_text(base + 'xband,DEEPAFX_ST_EQ,X,pq,a,1,.3\n')
+            with self.assertRaisesRegex(ValueError, 'Inconsistent xband support'):
+                blend_from_eq(path, ['a'], {'a':2}, ['S','X'], ('pq',))
+
     def test_error_extrema_and_fidelity_share_draws_across_multiple_crossings(self):
         # A flat matching segment spans both endpoint errors; a later crossing also qualifies.
         def crossings(target, curve):
