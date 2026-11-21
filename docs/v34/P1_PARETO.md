@@ -8,6 +8,30 @@ Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. �
 
 Trước E3 tại cùng PQ trên 28 nguồn/140 cặp FOCUS, prompt-vocal đạt +0.00278 Mel-SSIM [-0.02953, +0.01377] và +0.01947 dB Multi-Mel-SNR [-0.02590, +0.09652]. CI95 dùng 9990/10000 lượt có giao. Cả hai hiệu dương trong 6480/10000 lượt. [Phép so đã được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv)
 
+### Đóng góp của xband vào hiệu prompt-vocal trừ E3 trên FOCUS
+
+Ở PQ của prompt-vocal w=0,5, cả hai phần dùng nghiệm mạnh nhất của E3 trên toàn panel cho từng metric. Các biến thể được chia thành hai nhóm và giữ nguyên trọng số trong nguồn. Tổng hai đóng góp bằng hiệu panel. Một nguồn có thể góp biến thể cho cả hai nhóm. CI95 dùng các lượt nguồn ghép được PQ đích.
+
+| Metric | Toàn panel, nguồn / cặp | Xband, nguồn / cặp | Trọng số xband | Đóng góp xband [CI95] | Phần còn lại, nguồn / cặp | Đóng góp còn lại [CI95] | Lượt có giao / tổng |
+|---|---:|---:|---:|---|---:|---|---:|
+| mel_ssim | 28 / 140 | 8 / 9 | 12.84% | +0.00027 [-0.00712, +0.00205] | 27 / 131 | +0.00251 [-0.02204, +0.01239] | 9990 / 10000 |
+| mmsnr | 28 / 140 | 8 / 9 | 12.84% | +0.00877 [-0.00037, +0.04137] | 27 / 131 | +0.01070 [-0.04956, +0.08646] | 9990 / 10000 |
+
+C2 báo hai đóng góp ở mức thăm dò. Hai giới hạn của CI95 toàn panel được tính sau khi cộng hai thành phần trong từng lượt.
+
+[Phân rã ở cùng w và ở cùng PQ của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv)
+
+#### Khi ghép tại PQ riêng của xband
+
+C2 dựng lại đường PQ trên tám nguồn và chín biến thể xband đơn ở prompt-vocal w=0.5. Dấu gạch ở cột hiệu nghĩa là đường trung bình của đối chứng thiếu giao. CI95 chỉ dùng các lượt có giao. Mẫu số của số lượt cùng thắng gồm cả các lượt thiếu giao.
+
+| Đối chứng | PQ đích xband | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Có giao / tổng | Cùng tăng / tổng |
+|---|---:|---:|---:|---:|---:|
+| Blend 16 | 7.99359 | -0.09583 [-0.12755, +0.13838] | +2.87561 [+0.09465, +3.84357] | 7395/10000 | 837/10000 |
+| E3 | 7.99359 | — [-0.07918, +0.11467] | — [+0.02724, +0.50441] | 4024/10000 | 2652/10000 |
+
+[So với Blend 16 trên tám nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-fit8-r1/collected/round2-xband/full_vs_blend16.csv) · [So với E3 trên tám nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-fit8-r1/collected/round2-xband/full_vs_e3.csv)
+
 ### Cận trên power toàn luật của prompt-vocal ở điểm đã khóa
 
 Mô phỏng dùng phân bố 28 nguồn FOCUS/140 cặp trên DEV_FIT. Hiệu thiết kế trước mỗi đối chứng là +0,03 Mel-SSIM và +0,5 dB, với ΔPQ và các hiệu bảo vệ bằng 0. Mỗi lượt qua toàn luật phải vượt bốn kiểm fidelity sau Holm, sáu kiểm không kém hơn (PQ, KL và bốn sai số thuộc tính), cùng hai kiểm ViSQOL và FAD-CLAP. CI95 Monte Carlo mô tả sai số mô phỏng của cận trên khi cố định phân bố FIT và bộ hiệu chuẩn.
@@ -21,6 +45,19 @@ Mô phỏng dùng phân bố 28 nguồn FOCUS/140 cặp trên DEV_FIT. Hiệu th
 | 256 | 9991 | 3404 | 34.04% [33.12%, 34.97%] |
 
 Cả năm cỡ mẫu đều có cận trên dưới 80% trong kịch bản thiết kế. C1 giữ DEV_GATE đóng.
+
+C3 đã tính lại độc lập năm hàng thiết kế từ điểm từng biến thể. [Số lượt và CI95 Monte Carlo đã kiểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/frozen_design_power_k4.csv)
+
+#### Độ nhạy theo PQ và raw KL
+
+Mỗi ô ghi số lượt qua mười kiểm trên 10.000 lượt và cận trên power [CI95 Monte Carlo]. Trong một hàng, hiệu fidelity, đích PQ và các lượt lấy mẫu giữ cố định. Cột giữa thay riêng hiệu raw KL trừ S bằng trung bình FIT. Cột cuối dùng thêm trung bình FIT của bốn sai số thuộc tính.
+
+| n giả lập | ΔPQ trừ DFT0 | KL và thuộc tính trung tính | Chỉ KL theo FIT | KL và thuộc tính theo FIT |
+|---:|---:|---:|---:|---:|
+| 128 | 0 | 830 · 8.30% [7.78%, 8.86%] | 13 · 0.13% [0.08%, 0.22%] | 0 · 0.00% [0.00%, 0.0384%] |
+| 128 | -0.025 | 153 · 1.53% [1.31%, 1.79%] | 2 · 0.02% [0.01%, 0.07%] | 0 · 0.00% [0.00%, 0.0384%] |
+| 256 | 0 | 3404 · 34.04% [33.12%, 34.97%] | 29 · 0.29% [0.20%, 0.42%] | 0 · 0.00% [0.00%, 0.0384%] |
+| 256 | -0.025 | 859 · 8.59% [8.06%, 9.16%] | 5 · 0.05% [0.02%, 0.12%] | 0 · 0.00% [0.00%, 0.0384%] |
 
 [Mô phỏng ứng viên đã khóa của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)
 

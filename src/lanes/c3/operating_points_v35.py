@@ -130,7 +130,28 @@ def export_round_two_inputs(members, scores, aliases, out):
     write(out/'round_two_xband_variants.csv',variants)
 
 
-def summarize(spec, scores, vectors, out, aliases=None):
+def panel_fad_guard(prefix, groups, row):
+    """Use the same paired FOCUS FAD contrast that was calculated for the panel table."""
+    target = len(groups),sum(map(len,groups))
+    if (row['scope']!='FOCUS_union' or row['arm']!=prefix['arm'] or row['reference']!='S'
+            or row['design']!='paired_variants_equal_source' or row['seed']!=SEED
+            or (row['target_sources'],row['target_pairs'])!=target):
+        raise ValueError('FAD contrast does not match the FOCUS guard')
+    complete = row['status']=='COMPLETE'
+    if complete:
+        if ((row['n_sources'],row['n_pairs'])!=target or row['draws']!=DRAWS
+                or not np.isfinite([row['mean'],row['lo'],row['hi']]).all()):
+            raise ValueError('Incomplete paired FAD contrast marked complete')
+    elif (row['status']!='INSUFFICIENT_COMPLETE_SOURCES' or row['draws']!=0
+          or any(row[k] is not None for k in ('mean','lo','hi'))):
+        raise ValueError('Unexpected FAD coverage or estimate')
+    return dict(prefix,metric='fad_clap',reference='S',direction='upper',point_margin=.02,
+                target_sources=target[0],target_pairs=target[1],n_sources=row['n_sources'],n_pairs=row['n_pairs'],
+                planned_draws=DRAWS,supported_draws=row['draws'],delta=row['mean'],lo=row['lo'],hi=row['hi'],
+                point_pass=bool(row['mean']<.02) if complete else None,status='COMPLETE' if complete else 'MISSING')
+
+
+def summarize(spec, scores, vectors, out, aliases=None, *, panel_fad=None):
     members = spec['rows']
     grid = blend_grid(spec)
     assert len(grid) == 16
@@ -164,6 +185,7 @@ def summarize(spec, scores, vectors, out, aliases=None):
                      for g in groups] for label in TYPE_ENDPOINTS}
     counts = np.asarray([np.bincount(row,minlength=len(groups)) for row in draws(len(groups))])
     guards, fad_cache = [], {}
+    panel_rows = {} if panel_fad is None else {r['arm']:r for r in panel_fad if r['scope']=='FOCUS_union' and r['reference']=='S'}
     for arm in operating_grid(spec)[1:]:
         prefix = dict(scope='FOCUS_union', arm=arm, seed=SEED)
         for metric, ref, sense, margin in [('pq','DFT0_SONIC','lower',-PQ_MARGIN),
@@ -172,5 +194,7 @@ def summarize(spec, scores, vectors, out, aliases=None):
         for label, metric in TYPE_ENDPOINTS.items():
             guards.append(scalar_guard(dict(prefix,mask='locked_single_'+label),arm,'S',metric,'upper',spec['type_margins'][label],
                                        subset[label],scores,counts))
-        guards.append(fad_guard(prefix,arm,groups,vectors,counts,fad_cache))
+        guard = (fad_guard(prefix,arm,groups,vectors,counts,fad_cache) if panel_fad is None
+                 else panel_fad_guard(prefix,groups,panel_rows[arm]))
+        guards.append(guard)
     write(out/'operating_guards.csv',guards)

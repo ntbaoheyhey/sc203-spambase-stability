@@ -268,6 +268,18 @@ class ParetoControls(unittest.TestCase):
             self.assertEqual(quality([scalar], scalar_file, fad_file), [])
             self.assertEqual(quality([dict(scalar, seed="98")], scalar_file, fad_file, donor_swap=True), [])
 
+    def test_round_two_xband_uses_distinct_panel_and_subset_pq(self):
+        jobs = ROOT / "outputs/lanes/c2/jobs"
+        panel = jobs / "c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv"
+        subset = jobs / "c2-v34-r2-xband-fit8-r1/collected/round2-xband"
+        parts = "\n".join(self.pareto.xband_contributions(panel, prompt_vocal_weight=0.5))
+        self.assertIn("28 / 140 | 8 / 9 | 12.84% | +0.00027 [-0.00712, +0.00205] | 27 / 131", parts)
+        self.assertIn("+0.01070 [-0.04956, +0.08646] | 9990 / 10000", parts)
+        local = "\n".join(self.pareto.xband_at_own_pq(subset, 0.5))
+        self.assertIn("| E3 | 7.99359 | — [-0.07918, +0.11467]", local)
+        self.assertIn("| 4024/10000 | 2652/10000 |", local)
+        self.assertIn("| 7395/10000 | 837/10000 |", local)
+
     def test_ten_test_power_is_only_a_ceiling_for_the_matching_freeze(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34"
         release = base / "sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv"
@@ -276,6 +288,20 @@ class ParetoControls(unittest.TestCase):
         report = "\n".join(self.pareto.scalar_power_bound(release, selection))
         self.assertIn("| 256 | 9991 | 3404 | 34.04% [33.12%, 34.97%] |", report)
         self.assertIn("C1 giữ DEV_GATE đóng", report)
+        self.assertIn("frozen_design_power_k4.csv", report)
+        self.assertIn("| 256 | 0 | 3404 · 34.04% [33.12%, 34.97%] | 29 · 0.29% [0.20%, 0.42%] | 0 · 0.00% [0.00%, 0.0384%]", report)
+        self.assertIn("| 128 | -0.025 | 153 · 1.53%", report)
+        # A missing sensitivity cell cannot silently fall back to the neutral scenario.
+        with TemporaryDirectory() as folder:
+            partial = Path(folder) / "partial.csv"
+            with partial.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0])
+                writer.writeheader()
+                writer.writerows(row for row in rows if row["guard_scenario"] != "FIT_KL")
+            partial_report = "\n".join(self.pareto.scalar_power_bound(partial, selection))
+            self.assertIn("3404 | 34.04%", partial_report)
+            self.assertNotIn("Độ nhạy theo PQ và raw KL", partial_report)
+            self.assertNotIn("frozen_design_power_k4.csv", partial_report)
         self.assertEqual(self.pareto.scalar_power_bound(release, dict(selection, checkpoint_sha256="other")), [])
         full_rule = self.pareto.design_power_summary(release, selection["selected_arm"])
         self.assertEqual("\n".join(full_rule).count("Chưa có ước lượng"), 5)

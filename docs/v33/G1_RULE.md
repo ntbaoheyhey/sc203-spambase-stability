@@ -30,7 +30,11 @@ Trên FOCUS 28 nguồn/140 cặp tại PQ đo được của E3 w=0,25, cả Mel
 | 192 | 9.923 | 1.982 | 19,82 [19,05 đến 20,61] |
 | 256 | 9.991 | 3.404 | 34,04 [33,12 đến 34,97] |
 
+C3-v35-019 tính lại năm hàng thiết kế từ điểm gốc bằng ngưỡng hạng nguyên và khoảng Wilson. Cả hai số đếm và CI95 đều khớp ở cả năm n. [K4 độc lập của năm cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/frozen_design_power_k4.csv)
+
 Bốn kiểm fidelity so ứng viên với blend 16 mức tại PQ khớp và DFT0 w=1, dùng Holm ở α=0,0125. Sáu kiểm không kém hơn gồm PQ trước DFT0, raw KL và sai số dark, xband, comp, volume trước S. Mọi lượt qua toàn luật phải thuộc nhóm qua mười kiểm này và qua thêm ViSQOL cùng FAD-CLAP trên chính lượt đó. Khoảng Wilson chỉ lượng hóa sai số Monte Carlo ở phân bố FIT và bộ hiệu chuẩn đang dùng. Có 25/256 nguồn GATE thuộc các tổ hợp nhãn vắng ở FIT. [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv) · [Hiệu chuẩn dưới giả thuyết không](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv)
+
+Độ nhạy cho biết cận trên phụ thuộc vào các hiệu chất lượng giả định. Ở n=256, khi giữ hai hiệu fidelity thiết kế và ΔPQ=0, có 3.404/10.000 lượt qua cả mười kiểm nếu raw KL và bốn sai số thuộc tính đều trung tính. Thay riêng hiệu raw KL trừ S bằng +0,00027808 quan sát trên FIT còn 29/10.000 lượt, tức 0,29% [CI95 MC 0,20% đến 0,42%]. Nếu bốn sai số thuộc tính cũng lấy trung bình FIT thì có 0/10.000 lượt qua [CI95 MC 0% đến 0,0384%]. Trong kịch bản khác, giữ các hiệu bảo vệ trung tính nhưng đặt ΔPQ=−0,025 cho 859/10.000 lượt, tức 8,59% [8,06% đến 9,16%]. Các hàng dùng 28 nguồn FIT/140 cặp và cùng biên đã đăng ký. Việc thay đồng thời bốn sai số thuộc tính chỉ cho biết ảnh hưởng chung của nhóm. [Các hàng tại n=128 và 256](../v34/P1_PARETO.md#độ-nhạy-theo-pq-và-raw-kl) · [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)
 
 C1 kết thúc việc chọn cỡ mẫu cho lần FREEZE này. C3 tiếp tục ước lượng power toàn luật trên DEV_FIT khi có hai phép đo còn thiếu. Quyết định tiền cổng dùng 0 lần mở. Chỉ một verdict KILL trên DEV_GATE mới mở D2.
 

@@ -223,7 +223,11 @@ def verify(spec, root, out):
             raw.update(read_component_batch(root,frozen['batch'],spec['lock'],members,frozen['batch_arms'],
                                             expected_plan=frozen['plan_id']))
             raw.update(read_component_batch(root,frozen['fixed'],spec['lock'],members,['DFT0_SONIC']))
-            verify_frozen(frozen,members,raw,grid,out)
+            if spec.get('frozen_power_k4'):
+                from frozen_power_k4_v35 import verify_design_power
+                verify_design_power(spec,frozen,members,raw,grid,out)
+            else:
+                verify_frozen(frozen,members,raw,grid,out)
             return
         raw.update(read_practical_e3(root, plan['e3'], spec['lock'], members))
         if spec.get('vocal_blend_k4'):
@@ -300,6 +304,7 @@ def verify(spec, root, out):
     filenames=['vocal_blend_k4.csv' if spec.get('vocal_blend_k4') else 'e3_blend_k4.csv']
     if spec.get('mix_vocal_joint_k4'):filenames=['mix_vocal_joint_k4.csv']
     if spec.get('frozen_scalar_k4'):filenames=['frozen_operating_k4.csv','frozen_guard_k4.csv']
+    if spec.get('frozen_power_k4'):filenames=['frozen_design_power_k4.csv']
     for name in filenames:
         with (out/name).open('w', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=rows[0])

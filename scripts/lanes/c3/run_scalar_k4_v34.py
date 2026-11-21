@@ -178,6 +178,22 @@ def frozen_round_two_plan(lock):
                 points=published('operating_points'),roots=published('operating_crossings'),guards=published('operating_guards'))
 
 
+def reported_frozen_design(plan,lock):
+    pin='3cbfc3ab0151defbdd0c75c8de0c8f79a76f6500'
+    path='outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv'
+    table=subprocess.check_output(['git','show',pin+':'+path],text=True)
+    design=[r for r in csv.DictReader(io.StringIO(table)) if r['arm']==plan['arm']
+            and r['fidelity_scenario']=='ASSUMED_LARGE' and r['guard_scenario']=='ZERO' and float(r['assumed_pq_vs_dft'])==0]
+    assert len(design)==5 and {int(r['total']) for r in design}=={64,90,128,192,256}
+    for row in design:
+        assert row['status']=='EMPIRICAL_TEN_TEST_UPPER_BOUND' and row['source_weights']=='uniform'
+        assert row['split_lock']==lock and row['freeze_commit']==plan['freeze_commit'] and row['checkpoint_sha256']==plan['checkpoint']
+        assert (row['seed'],row['draws'],row['grid_points'],row['n_fit'],row['n_pairs'])==('20261120','10000','16','28','140')
+        for metric in ('raw_kl','dark_error','xband_error','comp_error','volume_error'):
+            assert float(row['assumed_'+metric+'_minus_s'])==0
+    return dict(commit=pin, rows={r['total']:r for r in design})
+
+
 def reported_visqol(pin):
     raw = subprocess.check_output(['git','show',pin+':outputs/lanes/c2/v34_visqol_matched_controls.csv'],text=True)
     reported = []

@@ -164,12 +164,21 @@ def main(spec,out):
             path, = (p for p in root.rglob('devfit32/fad_draws.npz') if slug in p.parts)
             prior.append(path)
         expected = [a for a in spec['expected'] if a.startswith('IAD') and not a.startswith('IAD_ORACLE')]
-        fad(embeddings,members,out,point,expected,prior_draws=prior,keep_draws=True)
+        return fad(embeddings,members,out,point,expected,prior_draws=prior,keep_draws=True)
     if spec.get('only_fad'):
         run_fad()
         return
     tables(spec,out)
     if spec.get('only_tables'):
+        return
+    if spec.get('round_two_profile'):
+        from e0_focus_v34 import operating_grid
+        from e3_comparisons_v34 import summarize as compare_arms
+        from frozen_operating_k4_v35 import verify_quality
+        from operating_points_v35 import summarize as operating_points
+        compare_arms(spec,out,target_arms=operating_grid(spec))
+        operating_points(spec,scores,embeddings,out,aliases,panel_fad=run_fad())
+        verify_quality(spec['frozen_quality_k4'],members,scores,embeddings,out)
         return
     e0(spec,out)
     power(spec,out)

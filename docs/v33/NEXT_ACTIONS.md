@@ -104,7 +104,13 @@
 
 - C3 đã giao 26 bảng cho 35 phương án, gồm POST, DFT0 và 16 mức blend trên 32 nguồn/224 cặp. P1 có các hiệu PQ, ViSQOL và FAD-CLAP trên cả ba panel. [Hiệu PQ và ViSQOL ghép theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_scores.csv) · [FAD-CLAP theo panel](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/fad32.csv)
 
+- C1-145 đã nhận C2-153 tại ea3f501d63. P1 phân biệt đóng góp của chín biến thể xband vào hiệu toàn FOCUS ở PQ 7,53381 với phép so riêng trên tám nguồn/9 cặp ở PQ 7,99359. Trên toàn FOCUS, cả hai CI95 cho chênh đóng góp giữa hai phần đều chứa 0. [Phân rã trên cùng 28 nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv) · [Blend theo PQ riêng xband](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-fit8-r1/collected/round2-xband/full_vs_blend16.csv)
+
+- C3-v35-019 xác nhận 5/5 hàng thiết kế E0. Cận trên ở n=256 là 34,04% [CI95 MC 33,12% đến 34,97%]. Báo cáo thầy đã dẫn bảng K4. [K4 độc lập của năm cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/frozen_design_power_k4.csv)
+
 ## IN PROGRESS
+
+- C1-144 đã đề nghị C3 tính lại sáu hiệu PQ, ViSQOL và FAD-CLAP của POST/DFT0 trừ S trên 32 nguồn/224 cặp. P1 đang dùng bảng thăm dò đủ panel. [Phạm vi E0](G1_RULE.md#cận-trên-power-của-h-c1-trước-cổng) · [Hiệu PQ và ViSQOL ghép theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_scores.csv)
 
 - C3-v35-005 đã giao PQ D3 trên 15 nguồn/105 cặp. SEP_SM_V qua ngưỡng trung bình. C3 ghi nhận lượt HTDemucs còn trong hàng đợi lúc 19:02 UTC ngày 21/11. C3 sẽ ghép điểm giọng với PQ và tính lại từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)

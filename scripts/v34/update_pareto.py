@@ -1206,23 +1206,42 @@ def operating_point_summary(folders, out, frozen_panel_path=None):
     return [*lines, "", " · ".join(links)]
 
 
+def ten_test_interval(row):
+    """Check the shared draw counts and render C3's Wilson interval for the ceiling."""
+    hits, four, draws = (int(row[key]) for key in ("ten_test_passes", "four_fidelity_passes", "draws"))
+    upper, lo, hi = (float(row[key]) for key in ("ten_test_upper_bound", "mc_lo", "mc_hi"))
+    if not (0 <= hits <= four <= draws and math.isclose(hits / draws, upper) and 0 <= lo <= upper <= hi <= 1):
+        raise ValueError("Invalid ten-test power bound at n=" + row["total"])
+    upper_limit = f"{hi:.4%}" if hits == 0 else f"{hi:.2%}"
+    return f"{upper:.2%} [{lo:.2%}, {upper_limit}]"
+
+
 def scalar_power_bound(path, selection):
-    """Read the ten-test ceiling for the frozen candidate under the prespecified design."""
+    """Read C3's design and sensitivity scenarios for the frozen candidate."""
     required = {"arm": selection["selected_arm"], "checkpoint_sha256": selection["checkpoint_sha256"],
                 "status": "EMPIRICAL_TEN_TEST_UPPER_BOUND", "fidelity_scenario": "ASSUMED_LARGE",
-                "guard_scenario": "ZERO", "resampling_population": "DEV_FIT_FOCUS_union",
-                "source_weights": "uniform", "n_fit": "28", "n_pairs": "140", "grid_points": "16",
-                "dft0_arm": "DFT0_SONIC", "dft0_w": "1", "draws": "10000", "seed": "20261120",
+                "resampling_population": "DEV_FIT_FOCUS_union", "source_weights": "uniform",
+                "n_fit": "28", "n_pairs": "140", "grid_points": "16", "dft0_arm": "DFT0_SONIC",
+                "dft0_w": "1", "draws": "10000", "seed": "20261120",
                 "full_gate_power_status": "PARTIAL_RULE_UPPER_BOUND", "excluded_tests": "visqol,fad_clap"}
-    design = {"assumed_matched_mel": 0.03, "assumed_dft_mel": 0.03, "assumed_matched_mmsnr": 0.5,
-              "assumed_dft_mmsnr": 0.5, "assumed_pq_vs_dft": 0, "assumed_other_guard_deltas": 0}
-    rows = [r for r in optional_summary(path) if all(r.get(k) == v for k, v in required.items())
-            and all(float(r[k]) == v for k, v in design.items())]
+    design = {"assumed_matched_mel": 0.03, "assumed_dft_mel": 0.03,
+              "assumed_matched_mmsnr": 0.5, "assumed_dft_mmsnr": 0.5}
+    scenarios = {}
+    for row in optional_summary(path):
+        if any(row.get(k) != v for k, v in required.items()) or any(float(row[k]) != v for k, v in design.items()):
+            continue
+        guard = row["guard_scenario"]
+        if guard == "ZERO" and float(row["assumed_other_guard_deltas"]) != 0:
+            continue
+        key = (int(row["total"]), float(row["assumed_pq_vs_dft"]), guard)
+        if key in scenarios:
+            raise ValueError(f"Duplicate ten-test power scenario: {key}")
+        scenarios[key] = row
+
+    sizes = (64, 90, 128, 192, 256)
+    rows = [scenarios[n, 0, "ZERO"] for n in sizes if (n, 0, "ZERO") in scenarios]
     if not rows:
         return []
-    sizes = [int(r["total"]) for r in rows]
-    if len(set(sizes)) != len(sizes):
-        raise ValueError("Duplicate design case in the ten-test power bound")
     lines = ["", "### Cận trên power toàn luật của prompt-vocal ở điểm đã khóa", "",
              "Mô phỏng dùng phân bố 28 nguồn FOCUS/140 cặp trên DEV_FIT. Hiệu thiết kế trước mỗi đối chứng là "
              "+0,03 Mel-SSIM và +0,5 dB, với ΔPQ và các hiệu bảo vệ bằng 0. "
@@ -1231,14 +1250,37 @@ def scalar_power_bound(path, selection):
              "CI95 Monte Carlo mô tả sai số mô phỏng của cận trên khi cố định phân bố FIT và bộ hiệu chuẩn.", "",
              "| n giả lập | Qua bốn kiểm fidelity / 10.000 | Qua cả mười kiểm / 10.000 | Cận trên [CI95 MC] |",
              "|---:|---:|---:|---:|"]
-    for r in sorted(rows, key=lambda row: int(row["total"])):
-        hits, four, total = int(r["ten_test_passes"]), int(r["four_fidelity_passes"]), int(r["draws"])
-        upper, lo, hi = (float(r[k]) for k in ("ten_test_upper_bound", "mc_lo", "mc_hi"))
-        if not (0 <= hits <= four <= total and math.isclose(hits / total, upper) and 0 <= lo <= upper <= hi <= 1):
-            raise ValueError("Invalid ten-test power bound at n=" + r["total"])
-        lines.append(f"| {r['total']} | {four} | {hits} | {upper:.2%} [{lo:.2%}, {hi:.2%}] |")
-    if set(sizes) == {64, 90, 128, 192, 256} and all(float(r["mc_hi"]) < .80 for r in rows):
+    for row in rows:
+        lines.append(f"| {row['total']} | {row['four_fidelity_passes']} | {row['ten_test_passes']} | {ten_test_interval(row)} |")
+    if len(rows) == len(sizes) and all(float(row["mc_hi"]) < .80 for row in rows):
         lines.extend(("", "Cả năm cỡ mẫu đều có cận trên dưới 80% trong kịch bản thiết kế. C1 giữ DEV_GATE đóng."))
+
+    k4_path = path.parent.parent / "sc203-c3-v34-hc1-design-power-k4-r1/frozen_design_power_k4.csv"
+    verified_sizes = {int(row["total"]) for row in optional_summary(k4_path)
+                      if row["arm"] == selection["selected_arm"] and row["checkpoint_sha256"] == selection["checkpoint_sha256"]
+                      and row["k4_status"] == "MATCH" and row["fidelity_scenario"] == "ASSUMED_LARGE"
+                      and row["guard_scenario"] == "ZERO" and float(row["assumed_pq_vs_dft"]) == 0}
+    if len(rows) == len(sizes) and verified_sizes == set(sizes):
+        lines.extend(("", "C3 đã tính lại độc lập năm hàng thiết kế từ điểm từng biến thể. "
+                      f"[Số lượt và CI95 Monte Carlo đã kiểm]({report_link(k4_path)})"))
+
+    guards = ("ZERO", "FIT_KL", "FIT_ALL")
+    comparisons = [(n, pq) for n in (128, 256) for pq in (0, -0.025)
+                   if all((n, pq, guard) in scenarios for guard in guards)]
+    if comparisons:
+        lines.extend(("", "#### Độ nhạy theo PQ và raw KL", "",
+                      "Mỗi ô ghi số lượt qua mười kiểm trên 10.000 lượt và cận trên power [CI95 Monte Carlo]. "
+                      "Trong một hàng, hiệu fidelity, đích PQ và các lượt lấy mẫu giữ cố định. "
+                      "Cột giữa thay riêng hiệu raw KL trừ S bằng trung bình FIT. "
+                      "Cột cuối dùng thêm trung bình FIT của bốn sai số thuộc tính.", "",
+                      "| n giả lập | ΔPQ trừ DFT0 | KL và thuộc tính trung tính | Chỉ KL theo FIT | KL và thuộc tính theo FIT |",
+                      "|---:|---:|---:|---:|---:|"))
+        for n, pq in comparisons:
+            cells = []
+            for guard in guards:
+                row = scenarios[n, pq, guard]
+                cells.append(f"{row['ten_test_passes']} · {ten_test_interval(row)}")
+            lines.append(f"| {n} | {pq:g} | " + " | ".join(cells) + " |")
     return [*lines, "", f"[Mô phỏng ứng viên đã khóa của C3]({report_link(path)})"]
 
 
@@ -1338,28 +1380,61 @@ def three_control_results(path, grid):
     return [*lines, "", f"[Phân hoạch và các hiệu của C2 ở cả năm w]({report_link(path)})"]
 
 
-def xband_contributions(path):
-    if not path.is_file():
+def xband_contributions(path, *, prompt_vocal_weight=None):
+    target, control, weight_field, weight = "E3", "IAD-S", "e3_w", 0.25
+    required = {"scope": "FOCUS_union", "comparison": "matched_pq"}
+    if prompt_vocal_weight is not None:
+        target, control, weight_field, weight = "prompt-vocal", "E3", "target_w", prompt_vocal_weight
+        required.update(target_family="IAD_PLABELS_VSTEM_SONIC", control_family="IAD_SONIC")
+    rows = [row for row in optional_summary(path) if all(row.get(k) == v for k, v in required.items())
+            and float(row[weight_field]) == weight and row["metric"] in METRICS[1:]]
+    if not rows:
         return []
-    lines = ["", "## Đóng góp của xband vào hiệu E3 trừ IAD-S trên FOCUS", "",
-             "Ở PQ của E3 w=0,25, cả hai phần dùng nghiệm mạnh nhất của IAD-S trên toàn panel cho từng "
+    w = f"{weight:g}".replace(".", ",")
+    heading = "###" if prompt_vocal_weight is not None else "##"
+    lines = ["", f"{heading} Đóng góp của xband vào hiệu {target} trừ {control} trên FOCUS", "",
+             f"Ở PQ của {target} w={w}, cả hai phần dùng nghiệm mạnh nhất của {control} trên toàn panel cho từng "
              "metric. Các biến thể được chia thành hai nhóm và giữ nguyên trọng số trong nguồn. "
              "Tổng hai đóng góp bằng hiệu panel. Một nguồn có thể góp biến thể cho cả hai nhóm. "
              "CI95 dùng các lượt nguồn ghép được PQ đích.", "",
              "| Metric | Toàn panel, nguồn / cặp | Xband, nguồn / cặp | Trọng số xband | Đóng góp xband [CI95] "
              "| Phần còn lại, nguồn / cặp | Đóng góp còn lại [CI95] | Lượt có giao / tổng |",
              "|---|---:|---:|---:|---|---:|---|---:|"]
-    with path.open(newline="") as stream:
-        for r in csv.DictReader(stream):
-            if (r["scope"] == "FOCUS_union" and r["comparison"] == "matched_pq" and float(r["e3_w"]) == 0.25
-                    and r["metric"] in METRICS[1:]):
-                cells = []
-                for part in ("xband_contribution", "remaining_contribution"):
-                    cells.append(f"{float(r[part]):+.5f} [{float(r[part+'_lo']):+.5f}, {float(r[part+'_hi']):+.5f}]")
-                lines.append(f"| {r['metric']} | {r['n_sources']} / {r['n_pairs']} | {r['xband_sources']} / {r['xband_pairs']} "
-                             f"| {100*float(r['xband_weight']):.2f}% | {cells[0]} | {r['remaining_sources']} / {r['remaining_pairs']} "
-                             f"| {cells[1]} | {r['supported_draws']} / {r['draws']} |")
+    for row in rows:
+        xband = operating_effect(row, "xband_contribution", "xband_contribution")
+        remainder = operating_effect(row, "remaining_contribution", "remaining_contribution")
+        lines.append(f"| {row['metric']} | {row['n_sources']} / {row['n_pairs']} | {row['xband_sources']} / {row['xband_pairs']} "
+                     f"| {100*float(row['xband_weight']):.2f}% | {xband} | {row['remaining_sources']} / {row['remaining_pairs']} "
+                     f"| {remainder} | {row['supported_draws']} / {row['draws']} |")
+    if prompt_vocal_weight is not None:
+        lines.extend(("", "C2 báo hai đóng góp ở mức thăm dò. Hai giới hạn của CI95 toàn panel được tính sau khi cộng hai thành phần trong từng lượt."))
     return [*lines, "", f"[Phân rã ở cùng w và ở cùng PQ của C2]({report_link(path)})"]
+
+
+def xband_at_own_pq(folder, weight):
+    """Use the eight-source target PQ and retain missing intersections on the mean curve."""
+    lines, links = [], []
+    required = {"scope": "locked_single_xband", "n_sources": "8", "n_pairs": "9",
+                "target_family": "IAD_PLABELS_VSTEM_SONIC", "comparison": "matched_pq"}
+    for filename, family, label in (("full_vs_blend16.csv", "blend", "Blend 16"), ("full_vs_e3.csv", "IAD_SONIC", "E3")):
+        path = folder / filename
+        for row in optional_summary(path):
+            if (any(row.get(k) != v for k, v in required.items())
+                    or row["control_family"] != family or float(row["target_w"]) != weight):
+                continue
+            mel = operating_effect(row, "delta_mel_ssim", "mel_ssim_conditional")
+            snr = operating_effect(row, "delta_mmsnr", "mmsnr_conditional")
+            lines.append(f"| {label} | {float(row['target_pq']):.5f} | {mel} | {snr} | {row['supported_draws']}/{row['draws']} "
+                         f"| {row['both_fidelities_higher_draws']}/{row['draws']} |")
+            links.append(f"[So với {label} trên tám nguồn]({report_link(path)})")
+    if not lines:
+        return []
+    return ["", "#### Khi ghép tại PQ riêng của xband", "",
+            f"C2 dựng lại đường PQ trên tám nguồn và chín biến thể xband đơn ở prompt-vocal w={weight:g}. "
+            "Dấu gạch ở cột hiệu nghĩa là đường trung bình của đối chứng thiếu giao. "
+            "CI95 chỉ dùng các lượt có giao. Mẫu số của số lượt cùng thắng gồm cả các lượt thiếu giao.", "",
+            "| Đối chứng | PQ đích xband | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Có giao / tổng | Cùng tăng / tổng |",
+            "|---|---:|---:|---:|---:|---:|", *lines, "", " · ".join(links)]
 
 
 def matched_control_rows(path, focus_name):
@@ -2529,6 +2604,12 @@ def main():
                     f"CI95 dùng {mel['supported_draws']}/{mel['draws']} lượt có giao. "
                     f"Cả hai hiệu dương trong {mel['joint_fidelity_wins']}/{mel['draws']} lượt. "
                     f"[Phép so đã được C3 tính lại]({report_link(checked_file)})"))
+            xband_jobs = c2_dir / "jobs"
+            selection_lines.extend(xband_contributions(
+                xband_jobs / "c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv",
+                prompt_vocal_weight=selected["selected_w"]))
+            selection_lines.extend(xband_at_own_pq(
+                xband_jobs / "c2-v34-r2-xband-fit8-r1/collected/round2-xband", selected["selected_w"]))
             selection_lines.extend(scalar_power_bound(
                 base / "sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv", selected))
     e0_lines = []
