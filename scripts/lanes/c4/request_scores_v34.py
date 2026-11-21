@@ -13,9 +13,9 @@ FIRST_LATENT = 'vanthinhh/sc203-c3-v33-latent-fit4-r1'
 
 
 def build(folder, midpoints=None):
-    job=read_json(folder/'manifest.json')
-    result=read_json(folder/'collected'/job['result_path'])
-    if job['status']!='COMPLETE' or not result['all_pass'] or result['kernel_ref']!=job['kernel_ref']:
+    result=read_json(folder/'collected/c4-v34/result.json')
+    if (result['status']!='COMPLETE_C4_DEV_FIT_RENDER' or not result['all_pass'] or
+            result['split']!='DEV_FIT' or result['kernel_ref'].split('/')[-1]!='sc203-'+folder.name):
         raise ValueError('A completed C4 render is required')
     arm=result['arm']
     new_label={'DFT0':'DFT0_SONIC','POST':'POST','FOCUS':'DEEPAFX_ST_EQ'}[arm]
@@ -62,10 +62,9 @@ def build(folder, midpoints=None):
     if arm=='POST':
         if midpoints is None:
             raise ValueError('The combined request requires the midpoints on DEV_FIT32')
-        midpoint_job=read_json(midpoints/'manifest.json')
-        mid=read_json(midpoints/'collected'/midpoint_job['result_path'])
-        if (midpoint_job['status']!='COMPLETE' or mid['status']!='COMPLETE_C4_BLEND_MIDPOINTS'
-                or not mid['all_pass'] or mid['n_outputs']!=1120 or mid['kernel_ref']!=midpoint_job['kernel_ref']):
+        mid=read_json(midpoints/'collected/c4-v34/result.json')
+        if (mid['status']!='COMPLETE_C4_BLEND_MIDPOINTS' or mid['split']!='DEV_FIT' or
+                not mid['all_pass'] or mid['n_outputs']!=1120 or mid['kernel_ref'].split('/')[-1]!='sc203-'+midpoints.name):
             raise ValueError('Incomplete blend midpoints')
         labels=[f'BLEND_A{a:03}' for a in mid['hundredths']]
         for row in mid['rows']:
@@ -101,7 +100,7 @@ if __name__=='__main__':
     check_local(ROOT)
     folder=job_folder(ROOT,args.folder)
     request=build(folder,job_folder(ROOT,args.midpoints) if args.midpoints else None)
-    arm=read_json(folder/'manifest.json')['authority']['arm'].lower()
+    arm=read_json(folder/'collected/c4-v34/result.json')['arm'].lower()
     output=OUT/'requests'/f'v34_{arm}_full.json'
     body=json.dumps(request,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n'
     if output.exists() and output.read_text()!=body:

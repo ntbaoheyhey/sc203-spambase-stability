@@ -9,3 +9,5 @@ Ba nguồn nội bộ đã đọc tại pin 5540148c349f32a6e8c93af0087fcb9392b4
 Giữ input1323000/support1320960, starts[0,880640], valid_samples[1320960,442360], tensor[2,64,645]. S_author_reference chỉ bắt buộc khi record thật khai báo. Mount private stage-fit-r3 và latent-fit-p001-r2, kiểm recipient/version/source trước package. Mac chỉ đọc JSON/source; numerical consumer và baseline execution ở Kaggle. Không thay 11 alpha hoặc M1 40 bước/lr0,05.
 
 Trong v34, ghép 28 và 196 cặp theo đúng thứ tự để tạo DEV_FIT32. Hai điểm BLEND liên tiếp ở vùng α từ 0 đến 0,5 cách nhau 0,05 sau đợt render bổ sung.
+
+Blau và Michaeli mô tả đánh đổi giữa độ trung thực và chất lượng cảm nhận. C4 giữ từng điểm BLEND đo được và các khoảng không giao khi so với IAD ở PQ khớp. [Bài CVPR 2018](https://arxiv.org/abs/1711.06077)

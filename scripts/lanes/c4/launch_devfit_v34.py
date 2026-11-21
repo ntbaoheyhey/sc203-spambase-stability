@@ -100,6 +100,34 @@ def focus_parts():
     return parts
 
 
+def resume_render(previous, arm, parts, ref):
+    folder=job_folder(ROOT,previous.parents[2])
+    parent=read_json(folder/'manifest.json')
+    if previous!=folder/'collected'/parent['result_path'] or parent['authority']['arm']!=arm:
+        raise ValueError('Resume requires the original C4 job result')
+    result=read_json(previous)
+    path=folder/'run.py'
+    if sha(path.read_bytes())!=parent['script_sha256']:
+        raise ValueError('Original executable differs from the submitted job')
+    payload=unpack(path)
+    spec=payload['spec']
+    done=result['completed']
+    planned=[(p['output'],p['ids'],p['sources']) for p in parts]
+    if (result['status']!='PARTIAL_CHECKPOINT' or result['all_pass'] or not done
+            or result['kernel_ref']!=parent['kernel_ref'] or result['arm']!=arm
+            or result['config_sha']!=spec['config_sha']
+            or planned!=[(p['output'],p['ids'],p['sources']) for p in spec['parts']]
+            or done!=[n for n,_,_ in planned[:len(done)]] or len(done)>=len(parts)):
+        raise ValueError('Partial source groups or frozen experiment differ')
+    pairs=[(i,s) for _,ids,sources in planned[:len(done)] for i,s in zip(ids,sources)]
+    if [(r['row_id'],r['source_id']) for r in result['rows']]!=pairs:
+        raise ValueError('Partial result has missing or reordered native waveform rows')
+    # Resume using the actual original worker, even after unrelated launcher edits.
+    spec.update(kernel_ref=ref,previous={k:result[k] for k in ('arm','config_sha','completed','rows')})
+    meta=read_json(folder/'kernel-metadata.json')
+    return spec,payload['files'],meta['kernel_sources'],parent['code_commit']
+
+
 def prepare(arm, owner, attempt, previous):
     first = 2 if arm=='POST' else 1
     label = {'DFT0':'dft0-fit32','POST':'post-fit28','FOCUS':'deepafx-eq16','MIDPOINTS':'blend-mid32'}[arm]
@@ -144,13 +172,12 @@ def prepare(arm, owner, attempt, previous):
     spec['source_hashes']={p:sha(body.encode()) for p,body in files.items()}
     spec['config_sha']=sha(json.dumps(spec,sort_keys=True).encode())
     spec['kernel_ref']=ref
-    if previous:
-        old=read_json(previous)
-        if old['status']!='PARTIAL_CHECKPOINT' or not old['completed'] or old['config_sha']!=spec['config_sha']:
-            raise ValueError('Expected a compatible nonempty partial result')
-        spec['previous']=old
-    script=build_source(files,spec,entrypoint)
     revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+    if previous:
+        if arm=='MIDPOINTS':
+            raise ValueError('CPU midpoint run has no GPU source-group checkpoint')
+        spec,files,mounts,revision=resume_render(previous,arm,parts,ref)
+    script=build_source(files,spec,entrypoint)
     meta=dict(id=ref,title=ref.split('/')[1],code_file='run.py',language='python',kernel_type='script',
               is_private=True,enable_gpu=(arm!='MIDPOINTS'),enable_internet=(arm=='FOCUS'),kernel_sources=mounts,dataset_sources=[])
     record=dict(account=owner,kernel_ref=ref,code_commit=revision,script_sha256=sha(script.encode()),
@@ -187,6 +214,12 @@ def submit(folder):
         m=read_json(path)
         existing,_=exact_ref_before_submit(owner,ref)
         if existing is not None:
+            from account_pool_c4 import metadata
+            remote=metadata(api,'kernel',ref)
+            if not remote['private'] or remote['source_sha256']!=m['script_sha256']:
+                raise ValueError('Existing reference has different code or visibility')
+            m.update(status=existing,version=remote['version'],kernel_id=remote['id'])
+            write_json(path,m)
             print(ref,existing,'already exists')
             return
         if m['status']!='PREPARED':
@@ -224,6 +257,8 @@ def submit(folder):
             raise RuntimeError('Unexpected saved reference; reconcile before any retry')
         write_json(path,m)
         print(ref,m['status'],m.get('invalid_kernel_sources',[]),flush=True)
+        if m['status']=='SUBMISSION_REJECTED':
+            raise RuntimeError('Kaggle rejected this private experiment')
 
 
 if __name__=='__main__':
