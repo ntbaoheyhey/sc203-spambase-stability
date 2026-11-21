@@ -93,10 +93,15 @@ def main(spec, out):
     inconsistent_pairs=set()
     reused_visqol=0
     if spec.get('resume'):
-        slug=spec['resume'].split('/')[1]
-        hits=[p for p in input_root.rglob('batch_v34/scores.jsonl') if slug in p.parts]
-        assert len(hits)==1,'Expected exactly one resume checkpoint'
-        with hits[0].open() as f,rows_path.open('w') as fp:
+        if 'scalar_resume' in spec:
+            from io import StringIO
+            prior = StringIO(spec['scalar_resume'])
+        else:
+            slug=spec['resume'].split('/')[1]
+            hits=[p for p in input_root.rglob('batch_v34/scores.jsonl') if slug in p.parts]
+            assert len(hits)==1,'Expected exactly one resume checkpoint'
+            prior = hits[0].open()
+        with prior as f,rows_path.open('w') as fp:
             for line in f:
                 r=json.loads(line)
                 slot = (r['row_id'],r['arm'],r['component'])

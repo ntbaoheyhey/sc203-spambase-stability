@@ -64,3 +64,16 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("-0.05479 [-0.07334, -0.03658] | 22 / 32", report)
         self.assertIn("35.54 [31.09, 48.53]", report)
         self.assertIn("R E3 / R tham chiếu", report)
+
+    def test_full_blend_grid_retains_oracle_panel_and_distinct_matching_counts(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1"
+        with TemporaryDirectory() as folder:
+            subprocess.run([sys.executable, str(ROOT / "scripts/v34/update_pareto.py"),
+                            str(base / "arm_summary.csv"), "--output", folder], cwd=ROOT, check=True)
+            report = (Path(folder) / "P1_PARETO.md").read_text()
+        self.assertIn("[-0.03210, +0.60376]", report.splitlines()[0])
+        self.assertIn("8241 / 10000", report)
+        self.assertIn("6708 / 10000 | 1533 | 878 | 881", report)
+        self.assertIn("6462 / 10000 | 1124 | 1154 | 1260", report)
+        self.assertIn("## Bốn nguồn E2 ban đầu", report)
+        self.assertIn("+0.05897 [+0.03490, +0.08418] | -0.00732 [-0.01759, +0.00245]", report)

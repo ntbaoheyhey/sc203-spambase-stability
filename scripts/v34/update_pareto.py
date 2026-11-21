@@ -268,10 +268,12 @@ def draw_eq_effects(axes, comparisons):
 
 
 def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_name="lưới blend",
-         iads_range=None, eq_comparisons=None, conditioning=None):
+         iads_range=None, eq_comparisons=None, conditioning=None, e2_rows=None):
     panels = [(rows, n, f"{'Panel ban đầu' if n == 4 else 'DEV_FIT32'} · {n} nguồn")]
     if n != 32 and all(complete(full_rows, arm, 32) for arm in ("S", "X")):
         panels.insert(0, (full_rows, 32, "DEV_FIT32 · 32 nguồn"))
+    if n == 32 and e2_rows and all(complete(e2_rows, arm, 4) for arm in ("S", "X")):
+        panels.append((e2_rows, 4, "Panel ban đầu · 4 nguồn"))
 
     two_cohorts = len(panels) == 2
     extra_rows = int(bool(blend_points)) + int(bool(eq_comparisons))
@@ -1032,10 +1034,11 @@ def iads_quality(paired, paired_file, fad_file):
         for fad in csv.DictReader(stream):
             vi = visqol.get(tuple(fad[k] for k in keys))
             if vi and fad["scope"] in scopes and fad["status"] == "COMPLETE":
-                v, f = (matched_estimate(row, field, "draws")[:2] for row, field in ((vi, "mean_delta"), (fad, "mean")))
+                vi_mean, vi_ci, _ = matched_estimate(vi, "mean_delta", "draws")
+                fad_mean, fad_ci, _ = matched_estimate(fad, "mean", "draws")
                 w = int(fad["arm"][-4:]) / 1000
                 rows.append(f"| {scopes[fad['scope']]} | {w:g} | {fad['n_sources']} / {fad['n_pairs']} "
-                            f"| {v[0]} {v[1]} | {f[0]} {f[1]} |")
+                            f"| {vi_mean} {vi_ci} | {fad_mean} {fad_ci} |")
     if not rows:
         return []
     return ["", "## ViSQOL và FAD khi E3 và IAD-S dùng cùng w", "",
@@ -1562,7 +1565,9 @@ def main():
     if dft_release:
         conditioning_lines, conditioning_points = joint_conditioning_controls(
             base.parent.parent / "c2/v34_conditioning_joint_pq.csv", full)
-    plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name, iads_range, eq_comparisons, conditioning_points)
+    e2_rows = panels.get("DEV_FIT_E2_4")
+    plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name,
+         iads_range, eq_comparisons, conditioning_points, e2_rows)
     e3_w1 = [r for r in paired if r.get("scope") == "DEV_FIT32" and r.get("arm") == PRACTICAL[-1]]
     vs_s = {r["metric"]: r for r in e3_w1 if r["reference"] == "S" and r["n_sources"] == "32"
             and r["n_pairs"] == "224" and r["mean_delta"]}
@@ -1620,7 +1625,7 @@ def main():
     quarter = {(r["scope"], r["metric"]): r for r in blend_points if r["arm"] == PRACTICAL[1]
                and r["n_sources"] == r["target_sources"] and r["n_pairs"] == r["target_pairs"]}
     headline_rows = []
-    if len(quarter) == 4:
+    if len(quarter) == 4 and len(grid_sizes) == 1:
         for scope, label in (("DEV_FIT32", "DEV_FIT32"), ("FOCUS_union", "FOCUS/vocal")):
             mel, snr = (quarter[scope, m] for m in METRICS[1:])
             mel_point, mel_ci, _ = matched_estimate(mel, "mean_delta", "supported_draws")
@@ -1651,8 +1656,8 @@ def main():
         *IAD_S, *SHUFFLE, "DFT0_ORACLE", *ORACLE,
     ]
     cohorts = [("DEV_FIT32", full, 32)]
-    if n != 32:
-        cohorts.append(("Bốn nguồn E2 ban đầu", rows, n))
+    if e2_rows:
+        cohorts.append(("Bốn nguồn E2 ban đầu", e2_rows, 4))
     for title, scores, count in cohorts:
         with_visqol = "visqol" in scores and any(
             format_cell(scores["visqol"], arm, count) != "—" for arm in base_arms

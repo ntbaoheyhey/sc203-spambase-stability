@@ -142,6 +142,30 @@ class FrozenBlend(unittest.TestCase):
         missing = rows['IAD_SONIC_w1000','ZERO']
         self.assertEqual((missing['n_visqol_pairs'],missing['n_tests'],missing['power_visqol']),('139','6',''))
 
+    def test_conditioning_k4_keeps_all_crossings_and_counts_joint_signs(self):
+        from src.lanes.c3.iad_s_k4_v34 import check_conditioning
+        means=np.zeros((6,3,5,3))
+        means[:,0,1]=[1.,5.,6.]
+        means[:,1,:,1:]=[4.,3.]
+        means[:,2,:,1:]=[2.,5.]
+        alternating=[0.,2.,0.,2.,0.]
+        for j in (1,2):
+            means[:,j,:,0]=alternating
+        means[2,2,:,0]=3.
+        means[3,1,:,0]=3.
+        means[4,1:,:,0]=3.
+        means[5,0,1,2]=4.
+        counts=dict(n_sources=2,n_pairs=14,draws=5,seed=20261120,both_supported=2,
+                    iads_only=1,shuffle_only=1,neither=1,both_fidelities_positive=1)
+        intervals='[[0.125,0.125],[0.375,0.375],[0.625,0.625],[0.875,0.875]]'
+        reports=[dict(counts,scope='test',source_ids='a b',metric=m,target_pq=1.,smaller_gap=1.,
+                      e3_minus_iads=a,e3_minus_shuffle=b,conditional_lo=lo,conditional_hi=hi,
+                      iads_w_intervals=intervals,shuffle_w_intervals=intervals)
+                 for m,a,b,lo,hi in [('mel_ssim',1.,3.,1.,1.),('mmsnr',3.,1.,-.95,.95)]]
+        common=dict(scope='test',n_sources=2,n_pairs=14,draws=5,seed=20261120)
+        rows=check_conditioning(means,common,['a','b'],dict(reported=reports,donor_request_sha256='fixture'))
+        self.assertEqual([r['k4_status'] for r in rows],['MATCH','MATCH'])
+
     def test_dft0_reference_uses_complete_sources_after_each_mask(self):
         with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
             import e0_focus_v34 as e0

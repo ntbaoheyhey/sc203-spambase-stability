@@ -1,10 +1,10 @@
-G1 DRAFT_E0_REQUIRED, 0 lần mở. E3 w=0,25 cao hơn cả IAD-S và shuffle ở PQ khớp trong 6.462/10.000 lượt trên FOCUS. Bảy điều kiện NI theo cơ cấu FIT đặt trần dưới 80% cho các mức w dương ở n=128 và 256.
-UTC 2026-11-21T05:53:06+00:00
+G1 DRAFT_E0_REQUIRED, 0 lần mở. E3 w=0,25 trừ blend 11 mức có hai CI95 dương trên 32 nguồn/224 cặp và hai CI95 chứa 0 trên FOCUS 28/140. Các khoảng có điều kiện trên các lượt khớp PQ.
+UTC 2026-11-21T06:56:17+00:00
 Đọc docs/v34/WAKE_READS.md. FOCUS khóa 0096927e26 cho dark, xband, comp, volume cùng panel vocal. Hợp 28/32 FIT, 256/300 GATE và 522/600 CONFIRM. DEV_FIT32 gồm 4 nguồn E2 và 28 nguồn bổ sung, đều thuộc danh mục huấn luyện SonicMaster.
-C4-v34-005 khóa 16 mức blend và DFT0 w=1 tại 314f0566aa. C2 xem w=0,25 trước trên DEV_FIT. C2 chưa FREEZE. C3 báo lúc 05:39 UTC đã thu 1.400 PQ blend/M1 trên 20 nguồn còn lại, đang tổng hợp lưới 11 mức và chấm năm α bổ sung.
+C4-v34-005 khóa 16 mức blend và DFT0 w=1 tại 314f0566aa. C2 xem w=0,25 trước trên DEV_FIT và chưa FREEZE. C3 đã thu điểm thành phần của năm α bổ sung.
 C2-128 (99b7368dda, gồm C2-126). FOCUS 28 nguồn/140 cặp, E3 w=0,25 trừ đối chứng mạnh hơn ở PQ 7,57027 đạt +0,03294 Mel [CI95 +0,02672 đến +0,04167], +0,56102 dB [+0,37912 đến +0,74322]. Khoảng có điều kiện trên 6.462 lượt khớp IAD-S và shuffle.
-FOCUS có 1.124 lượt chỉ IAD-S, 1.154 chỉ shuffle và 1.260 thiếu cả hai. Cả 6.462 lượt khớp hai đối chứng đều có hiệu dương và thêm giao blend trên cả hai lưới. Với riêng shuffle có 7.616/10.000 lượt. Cần fidelity tại mọi giao blend.
-Trên 32 nguồn/224 cặp, hai hiệu nhỏ hơn là +0,03883 Mel [CI95 +0,03228 đến +0,04746], +0,53714 dB [+0,41245 đến +0,66641]. Có 8.171/10.000 lượt ghép cả hai, 8.170–8.171 lượt có thêm blend. C1-121 yêu cầu C3 tính lại hai panel từ điểm gốc cho bài.
+FOCUS có 1.124 lượt chỉ IAD-S, 1.154 chỉ shuffle và 1.260 thiếu cả hai. Cả 6.462 lượt khớp hai đối chứng đều có hiệu dương và thêm giao blend trên cả hai lưới. Với riêng shuffle có 7.616/10.000 lượt. Còn hiệu trên lưới 16 đã khóa.
+Trên 32 nguồn/224 cặp, hai hiệu nhỏ hơn là +0,03883 Mel [CI95 +0,03228 đến +0,04746], +0,53714 dB [+0,41245 đến +0,66641]. Có 8.171/10.000 lượt ghép cả hai, 8.170–8.171 lượt có thêm blend. C3-v34-076 hoàn tất K4 C1-121. Cả hai panel có trong mục Conditioning Controls trang 5.
 C1-117 đã qua K4. E3 trừ DFT0 trên FOCUS là +0,03796 Mel [0,03013 đến 0,04562], +1,22691 dB [1,04095 đến 1,41909], +0,08773 PQ [−0,02695 đến 0,18534]. Bảng 2 trang 4 có cả 32/224 và 28/140.
 C3-v34-070/072 (e6f40417fa), C1-090/119 xong. Trên 2 nguồn có giọng/14 cặp giữ E(C) cố định, E2 w=1 phục hồi 26,99% [24,54% đến 34,43%], 27,07% [22,72% đến 43,96%] và 35,54% [31,09% đến 48,53%] khoảng cách của Cv sạch vượt sàn theo ba separator. Analysis trang 3, bài 6+1 trang.
 E3 thực dụng lấy S làm mốc. Trên 5/17 nguồn có giọng/35 cặp, R ở w=0,25 là 14,66%/14,98%/18,12%. ΔPQ với DFT0 là −0,20115 [−0,62114 đến +0,07233] trên năm nguồn, +0,02827 [−0,14975 đến +0,18140] trên cả 17. Hiệu điểm suy ra trên 12 nguồn còn lại là +0,12386.
@@ -12,7 +12,7 @@ ViSQOL E3 có đủ 1.120 điểm. Ở w=0,25, trên 32/224 điểm là 3,90421 
 C3-v34-073, bảy NI theo 28 nguồn/140 cặp FOCUS. Tại w=0,25 với mọi hiệu thật bằng 0, trần GO là 33,31% [CI95 MC 32,39% đến 34,24%] ở n=128 và 72,52% [71,64% đến 73,39%] ở n=256. Sáu hiệu so S lấy theo FIT, ΔPQ=0, trần còn 2,43% và 5,60%.
 Riêng PQ ở w=0,25, t ghép với SD FIT 0,29220 và δ=0 cần n=328 cho 80%, so với 256 nguồn GATE đủ điều kiện. C1-120 cho 39,5–39,9% ở hai panel n=128 và 71,2% ở n=256 khi gộp theo nhãn vocal. POWER_RESERVE dành cho CONFIRM.
 C3-v34-068 chuẩn bị đủ 2.100 đầu vào trên 300 nguồn GATE, 0 điểm. EXT đã stage 94/100, 0 điểm. OFFICIAL cần F8 có chữ ký. D3 KILL cả hai cách phối trên 2 nguồn/14 cặp.
-P1 hiện dùng e3-visqol-guard-power-r2 cho tọa độ, dft0-e0-scalar32-r1 cho hiệu và shuffle-joint11-r1 cho lưới 11. Hồ sơ ghép đã tích hợp của lưới này phủ 12/32 nguồn. C1-121 đã đề nghị đưa bảng r3 vào pin C3 kế tiếp.
-C3-v34-074/075 vừa giao lưới 11 đủ 32/224 và 28/140 cùng ViSQOL/FAD của IAD-S. Trên FOCUS, hai CI95 E3 trừ blend ở w=0,25 đều chứa 0 trên 8.241/10.000 lượt có giao. C1-122 yêu cầu K4 đúng lưới cho bài.
-NEXT Tích hợp P1 trên toàn lưới 11 khi có pin mới, tiếp nhận lưới 16, stem 17 nguồn, power toàn luật và FREEZE IAD. Chỉ mở G1 khi thiết kế được khóa trước outcome. Xem docs/v34/BLOCKED.md.
+C3-v34-074. Ở w=0,25 trên 32/224, E3 trừ blend 11 mức có +0,03885 Mel [CI95 +0,02957 đến +0,05005], +0,27523 dB [+0,10271 đến +0,57465], 9.123/10.000 lượt có giao. Trên 28/140 FOCUS, +0,03423 Mel [−0,00551 đến +0,04456], +0,26414 dB [−0,03210 đến +0,60376], 8.241 lượt. Khi ghép thêm IAD-S còn 6.708 lượt FOCUS.
+C3-v34-075. Trên 28/140, ở w=0,25 E3 trừ IAD-S có +0,05897 ViSQOL [CI95 +0,03490 đến +0,08418] và −0,00732 FAD [−0,01759 đến +0,00245]. P1 dùng e3-blend11-full32-r1 và iads-e3-fad32-r1.
+C3-v34-077 tại 24c7df3d83 giao các bảng 073–076. Trong 622 lượt FOCUS chỉ khớp blend nhờ nội điểm lưới 11, đúng 242 lượt cũng khớp IAD-S. C3-v34-078 hoàn tất C1-122, trang 4 ghi cả hai panel. Đã thu 2.632 thành phần PQ/fast cho POST và năm α mới. NEXT Bảng lưới 16, stem trên 17 nguồn, power toàn luật và FREEZE của C2.
 END_REASON=ACTIVE_WORK

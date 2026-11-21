@@ -227,3 +227,7 @@ Khi tất cả 32 nguồn có đủ PQ, một lượt tổng hợp có thể th�
 C3 thu đủ 1.120 điểm ViSQOL mặc dù manifest cuối chỉ ghi 1.100. Worker lỗi ngay khi nạp CLAP và Kaggle bỏ mount của phiên ERROR khỏi notebook tổng hợp. C3 đọc lại tệp scalar đã ghi, đối chiếu plan, nguồn, arm và thành phần, rồi đưa các điểm vào lượt CPU r2. CLAP của E3 đã đủ trên cùng 32 nguồn trong batch riêng. [Checkpoint ViSQOL](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-visqol-clap32-r1/scores.jsonl)
 
 Trong kịch bản lấy mẫu đều từ 28 nguồn FOCUS, C3 dùng cùng hai bộ 10.000 lượt nguồn và cùng phép kiểm một phía như mô phỏng toàn luật. Qua đồng thời PQ so với DFT0, KL thô và bốn sai số loại so với S là điều kiện cần. Khi đủ 140 cặp, C3 thêm ViSQOL so với S trong cùng lượt. Xác suất qua các điều kiện đã đo là trần cho xác suất GO của chính kịch bản đó. Khoảng Wilson mô tả sai số Monte Carlo khi giữ cố định mẫu FIT và bộ lượt hiệu chuẩn. [Mô phỏng E0](../../../src/lanes/c3/joint_power_v34.py)
+
+## Checkpoint blend của 20 nguồn bổ sung
+
+Kernel blend32-recovery-r1 kết thúc trước khi ghi result.json. Log của đúng phiên ghi đủ 1.400 PQ và ít nhất 1.100 ViSQOL. C3 đọc tệp scores.jsonl qua các khoảng byte của output riêng tư, nhận dạng component ở đầu mỗi hàng tiếp theo trước trường giá trị. Toàn bộ 526.886 byte chỉ chứa scalar, gồm 1.400 PQ và 1.142 ViSQOL khác nhau trên 20 nguồn. Luồng tổng hợp dùng nguyên hàng gốc. Lượt chấm bổ sung giữ nguyên plan và lấy lại 1.142 điểm ViSQOL. [Các hàng đã thu](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend32-recovery-r1/scalars.jsonl)

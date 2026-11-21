@@ -47,11 +47,10 @@ exceeded blending on both fidelity measures at matched predicted
 quality at one strength. With predicted latents held fixed on 32
 development tracks, swapping the degraded input between tracks moved
 the output toward the donor on average and increased clean-target
-error at all four positive strengths. Full-strength E3 improved fidelity
-over frozen restoration and lowered predicted quality. A control trained
-on the restored signal had lower fidelity at the matched quality of
-$w=0.25$, with intervals conditional on finding a quality match.
-Evaluation on the expanded blend grid is ongoing.
+error at all four positive strengths. At matched predicted quality on
+an 11-point blend grid, both fidelity gains at $w=0.25$ had positive
+conditional intervals on the 32 tracks. Both intervals included zero
+on the prespecified 28-track FOCUS/vocal panel.
 \end{abstract}
 
 \section{Introduction}
@@ -428,16 +427,10 @@ $-0.16773$ PQ ($[-0.26043,-0.06742]$). We assess blend
 crossings separately on the initial and expanded grids.
 
 \subsection{Matched-Quality Comparison}
-Each source draw gives a new IAD target PQ and blend curve.
-We interpolate every adjacent blend segment that brackets
-the target and take the highest matched fidelity for each metric,
-including the better endpoint of a flat matching segment.
-The two metrics can select different blend settings.
-
-We report how many draws have no crossing. Intervals computed
-from draws with a crossing are conditional on that match.
-A blend rendered at an interpolated setting on development
-data can measure the error of the linear approximation.
+Each track draw produces a new target PQ and blend curve. We
+interpolate every segment bracketing the target, including both
+ends of a flat match, and take the highest blend fidelity separately
+for each metric. We report matching counts and conditional intervals.
 
 \begin{figure}[ht]
 \centering
@@ -448,12 +441,19 @@ fall in the blend's mean PQ range.}
 \label{fig:frontier}
 \end{figure}
 
-On all four E2 sources, matched-PQ gains at $w=1$ were $+0.0622$
-Mel-SSIM (pointwise 95\% CI $[0.0144,0.1007]$) and $+4.83$ dB
-Multi-Mel-SNR ($[2.77,7.34]$). All 10,000 paired source draws
-had a blend match at this setting. At $w=0.5$ and $0.75$, 1,239
-and 34 draws lacked a crossing. For these settings, intervals
-conditional on a match cannot establish full-sample superiority.
+On four E2 tracks, all 10,000 draws matched at $w=1$. Gains
+were $+0.0622$ Mel-SSIM (95\% CI $[0.0144,0.1007]$) and
+$+4.83$ dB Multi-Mel-SNR ($[2.77,7.34]$). At $w=0.5$
+and $0.75$, 1,239 and 34 draws lacked a crossing.
+
+% C1-122: sc203-c3-v34-blend11-w025-k4-r1/e3_blend_k4.csv.
+Practical E3 at $w=0.25$ matched the 11-point blend at
+$\alpha=0.08554$ on 32 tracks (224 pairs). Gains were $+0.03885$
+Mel-SSIM ($[0.02957,0.05005]$) and $+0.275$ dB
+($[0.103,0.575]$), conditional on 9,123/10,000 matches.
+On the 28 FOCUS/vocal tracks (140 pairs), $\alpha=0.10532$ gave
+$+0.03423$ ($[-0.00551,0.04456]$) and $+0.264$ dB
+($[-0.032,0.604]$), with 8,241/10,000 matches.
 
 \subsection{Inference and Gate Status}
 We average variants within source using fixed weights. All arms
@@ -482,12 +482,10 @@ study. Gate outcomes remain blinded.
 \clearpage
 \section{Degradation Analysis and Ablations}
 \subsection{Preliminary Oracle Pilot}
-Table~\ref{tab:e2pilot} reports the complete prescribed nonzero
-$w$ sweep on four \splitname{Dev\_Fit} sources (28 paired variants).
-All arms use clean latents, raw alignment, and the same scoring
-support. Means average paired variants within source and then
-weight sources equally. The 10,000 source-bootstrap draws yield
-pointwise exploratory intervals; no operating point is selected.
+Table~\ref{tab:e2pilot} reports every prescribed positive $w$ on
+four \splitname{Dev\_Fit} tracks (28 pairs). All arms use clean
+latents, raw alignment and common scoring support. Pointwise
+intervals use 10,000 draws of equally weighted track means.
 
 \input{e2_pilot_table}
 
@@ -504,12 +502,10 @@ full scale. These diagnostics used raw waveforms without alignment,
 gain fitting, or exclusions.
 
 \subsection{Distributional Quality with Predicted Latents}
-We compared each E3 output's FAD-CLAP to clean music with the
-corresponding distance for two reference systems. The released
-$S$ uses PCM16, while $Y_0$ is rendered with the adapter off.
-An independent calculation from the original embeddings reproduced
-the contrasts against $S$. The same reconstructed draws supplied
-the paired contrasts against $Y_0$ (Table~\ref{tab:fad}).
+Table~\ref{tab:fad} compares FAD-CLAP to clean music across E3,
+the released PCM16 waveform $S$ and the adapter-off render $Y_0$.
+We recomputed both paired contrasts from the original embeddings
+using the same track draws.
 
 % C3-v34-033, vanthinhh/sc203-c3-v34-fad-k4-r1.
 % outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv
@@ -602,16 +598,22 @@ E3 minus IAD-$S$ was $+0.1373$ Mel-SSIM (95\% CI
 $[0.1202,0.1527]$), $+0.636$ dB Multi-Mel-SNR
 ($[0.384,0.903]$), and $-0.101$ PQ ($[-0.228,0.030]$).
 
-At the PQ of E3 at $w=0.25$, the paired gains over IAD-$S$ were
+At the PQ of E3 at $w=0.25$, gains over IAD-$S$ were
 $+0.0388$ Mel-SSIM ($[0.0323,0.0475]$) and $+0.537$ dB
-($[0.416,0.672]$). These pointwise 95\% intervals use the
-8,701 of 10,000 track-bootstrap draws with a match. On 28
-FOCUS/vocal tracks (140 pairs), gains were $+0.0329$
-($[0.0264,0.0417]$) and $+0.561$ dB ($[0.396,0.753]$),
-with matches in 7,586 of 10,000 draws.
-At $w=0.75$ and $1$ the mean target PQ fell outside the control
-curve on both panels. Every positive strength lacked an
-unconditional matched-PQ interval.
+($[0.416,0.672]$) on 32 tracks. On 28 FOCUS/vocal tracks
+(140 pairs), gains were $+0.0329$ ($[0.0264,0.0417]$) and
+$+0.561$ dB ($[0.396,0.753]$). These 95\% intervals use
+8,701 and 7,586 of 10,000 track draws with a match.
+
+% C1-121, sc203-c3-v34-conditioning-k4-r1/conditioning_k4.csv.
+When both IAD-$S$ and the fixed shuffle had to match that PQ,
+the smaller gain over the two controls had the same point estimate
+for each endpoint. On 32 tracks (224 pairs), its conditional 95\%
+intervals were $[0.0323,0.0475]$ Mel-SSIM and $[0.412,0.666]$ dB
+(8,171 draws). On FOCUS they were $[0.0267,0.0417]$ and
+$[0.379,0.743]$ dB (6,462 draws). Both gains were positive in
+every joint match. At $w=0.75$ and $1$, mean E3 PQ fell outside
+the IAD-$S$ curve on both panels.
 
 \clearpage
 \section{Confirmation, Listening, and Reporting}

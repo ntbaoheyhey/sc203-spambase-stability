@@ -51,26 +51,106 @@ def read_originals(root, spec):
     return scores
 
 
-def match_one(target, curve):
-    """Enumerate adjacent w segments, including descending and flat segments."""
-    candidates=[]
-    for left,right in zip(curve,curve[1:]):
+def crossing_segments(target_pq, curve):
+    for i,(left,right) in enumerate(zip(curve,curve[1:])):
         span=right[0]-left[0]
         if span==0:
-            if target[0]==left[0]:
-                candidates.extend((left[1:],right[1:]))
-        elif min(left[0],right[0])<=target[0]<=max(left[0],right[0]):
-            fraction=(target[0]-left[0])/span
-            candidates.append(left[1:]+fraction*(right[1:]-left[1:]))
+            if target_pq==left[0]:
+                yield i,0.,1.
+        elif min(left[0],right[0])<=target_pq<=max(left[0],right[0]):
+            fraction=(target_pq-left[0])/span
+            yield i,fraction,fraction
+
+
+def match_one(target, curve):
+    """Use the strongest fidelity separately for each endpoint across all crossings."""
+    candidates=[]
+    for i,lo,hi in crossing_segments(target[0],curve):
+        left,right=curve[i,1:],curve[i+1,1:]
+        candidates.append(left+lo*(right-left))
+        if hi!=lo:
+            candidates.append(right)
     if not candidates:
         return (np.nan,np.nan)
     return target[1:]-np.max(candidates,axis=0)
+
+
+def strength_intervals(target_pq, curve):
+    intervals = []
+    for i,lo,hi in crossing_segments(target_pq,curve):
+        left,right = (i+lo)/(len(curve)-1),(i+hi)/(len(curve)-1)
+        if intervals and left<=intervals[-1][1]:
+            intervals[-1][1] = max(right,intervals[-1][1])
+        else:
+            intervals.append([left,right])
+    return intervals
+
+
+def add_shuffle(root,spec,records):
+    path = mounted(root,spec['shuffle'],'batch_v34/scores.jsonl')
+    status = json.loads(path.with_name('result.json').read_text())
+    assert status['plan_id']=='cba123553f7686d02522d6f56755aba5d4dd1106a315dc913d1527a6b8f653c9'
+    assert status['split_lock']==spec['lock'] and not status['failures']
+    with path.open() as stream:
+        for r in map(json.loads,stream):
+            k,a,c = r['row_id'],r['arm'],r['component']
+            if not a.startswith('IAD_SHUFFLE_SONIC_w') or c not in ('pq','fast'):
+                continue
+            assert spec['members'][k]['source_id']==r['source_id'] and r['plan_id']==status['plan_id']
+            slot=records.setdefault((k,a),{})
+            for metric in (('pq',) if c=='pq' else METRICS[1:]):
+                value = r['values'][metric]
+                assert metric not in slot and math.isfinite(value)
+                slot[metric] = value
+    for k,a,original in status['pcm_aliases']:
+        assert a.replace('IAD_SHUFFLE_SONIC_w','IAD_SONIC_w')==original and (k,a) not in records
+        records[k,a] = records[k,original]
+    assert all(set(records[k,f'IAD_SHUFFLE_SONIC_w{w:04d}'])==set(METRICS) for k in spec['members'] for w in STRENGTHS)
+
+
+def check_conditioning(means, common, ids, spec):
+    target = means[:,0,1]
+    curves = means[:,1],means[:,2]
+    gaps = [np.asarray([match_one(t,c) for t,c in zip(target,curve)]) for curve in curves]
+    iad_ok, shuffle_ok = [np.isfinite(g[1:,0]) for g in gaps]
+    both = iad_ok & shuffle_ok
+    lower = np.minimum(gaps[0],gaps[1])
+    joint = lower[1:][both]
+    intervals = [strength_intervals(target[0,0],curve[0]) for curve in curves]
+    counts = dict(both_supported=int(both.sum()),iads_only=int((iad_ok & ~shuffle_ok).sum()),
+                  shuffle_only=int((shuffle_ok & ~iad_ok).sum()),neither=int((~iad_ok & ~shuffle_ok).sum()),
+                  both_fidelities_positive=int((joint>0).all(axis=1).sum()))
+    result=[]
+    for j,metric in enumerate(METRICS[1:]):
+        lo,hi=np.percentile(joint[:,j],[2.5,97.5])
+        row=dict(common,arm='IAD_SONIC_w0250',metric=metric,target_pq=target[0,0],**counts,
+                 e3_minus_iads=gaps[0][0,j],e3_minus_shuffle=gaps[1][0,j],smaller_gap=lower[0,j],
+                 conditional_lo=lo,conditional_hi=hi,
+                 iads_w_intervals=json.dumps(intervals[0]),shuffle_w_intervals=json.dumps(intervals[1]),
+                 donor_seed=20333,donor_request_sha256=spec['donor_request_sha256'])
+        expected=next(r for r in spec['reported'] if r['scope']==common['scope'] and r['metric']==metric)
+        equal = expected['source_ids'].split()==ids and all(int(expected[k])==row[k] for k in
+                ('n_sources','n_pairs','draws','seed',*counts))
+        differences = [abs(row[k]-float(expected[k])) for k in
+                       ('target_pq','e3_minus_iads','e3_minus_shuffle','smaller_gap','conditional_lo','conditional_hi')]
+        for key,actual in zip(('iads_w_intervals','shuffle_w_intervals'),intervals):
+            saved=json.loads(expected[key])
+            equal &= len(saved)==len(actual)
+            differences.extend(abs(a-b) for x,y in zip(saved,actual) for a,b in zip(x,y))
+        row['max_abs_difference']=max(differences)
+        row['k4_status']='MATCH' if equal and row['max_abs_difference']<=1e-10 else 'REVIEW'
+        result.append(row)
+    return result
 
 
 def main(spec,out):
     assert Path.cwd().parts==(Path.cwd().anchor,'kaggle','working')
     root=Path.cwd().parent/'input'
     records=read_originals(root,spec)
+    families = FAMILIES
+    if 'shuffle' in spec:
+        add_shuffle(root,spec,records)
+        families = (*FAMILIES,'IAD_SHUFFLE_SONIC')
     members=spec['members']
     focus={k for k,r in members.items() if r['vocal_label']=='vocal' or
            (r['types'] in (['dark'],['xband'],['comp'],['volume']) and not r['hidden_clipping'][0])}
@@ -79,10 +159,10 @@ def main(spec,out):
         ids=sorted({members[k]['source_id'] for k in eligible})
         n=len(ids)
         assert (n,len(eligible))==((32,224) if scope=='DEV_FIT32' else (28,140))
-        source=np.empty((n,2,len(STRENGTHS),len(METRICS)))
+        source=np.empty((n,len(families),len(STRENGTHS),len(METRICS)))
         for i,sid in enumerate(ids):
             keys=sorted(k for k in eligible if members[k]['source_id']==sid)
-            for f,family in enumerate(FAMILIES):
+            for f,family in enumerate(families):
                 for j,w in enumerate(STRENGTHS):
                     arm=f'{family}_w{w:04d}'
                     source[i,f,j]=[math.fsum(records[k,arm][m] for k in keys)/len(keys) for m in METRICS]
@@ -90,9 +170,12 @@ def main(spec,out):
         counts=np.zeros((DRAWS+1,n),dtype=np.int16)
         counts[0]=1
         np.add.at(counts[1:],(np.arange(DRAWS)[:,None],draws),1)
-        means=(counts @ source.reshape(n,-1) / n).reshape(DRAWS+1,2,len(STRENGTHS),len(METRICS))
+        means=(counts @ source.reshape(n,-1) / n).reshape(DRAWS+1,len(families),len(STRENGTHS),len(METRICS))
         assert np.array_equal(means[:,0,0],means[:,1,0])
         common=dict(scope=scope,n_sources=n,n_pairs=len(eligible),draws=DRAWS,seed=SEED)
+        if 'shuffle' in spec:
+            results.extend(check_conditioning(means,common,ids,spec))
+            continue
         direct=means[:,0,-1]-means[:,1,-1]
         for m,metric in enumerate(METRICS):
             lo,hi=np.percentile(direct[1:,m],[2.5,97.5])
@@ -113,6 +196,14 @@ def main(spec,out):
                                     target_pq=means[0,0,j,0],min_grid_pq=means[0,1,:,0].min(),
                                     max_grid_pq=means[0,1,:,0].max(),supported_draws=len(valid),
                                     undefined_draws=DRAWS-len(valid),estimate_status='SUPPORTED' if defined else 'OUTSIDE_SUPPORT'))
+    if 'shuffle' in spec:
+        assert len(results)==4
+        out.mkdir(exist_ok=True)
+        with (out/'conditioning_k4.csv').open('w',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=results[0])
+            writer.writeheader()
+            writer.writerows(results)
+        return
     assert len(results)==26
     # Use the earlier table only after recomputing all statistics and deciding support.
     with mounted(root,spec['published'],'devfit32/e3_paired.csv').open() as f:
