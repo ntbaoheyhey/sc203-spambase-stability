@@ -10,6 +10,12 @@ from dispatch_io_c2 import read_json, write_json
 from package_v34 import BASE_RENDER, C3_PIN, JOBS, OUT, ROOT, ROUND2_VARIANTS, WAVES, cohort_release
 
 
+# C2-141 froze round one. C2-142 registered the sole new candidate before scoring.
+FROZEN_E3_CHECKPOINT = '6794d3ffc3a7765340c016d1f430ad41f3dbba1ca36f8f125d6003c90b439563'
+PROMPT_VOCAL_CHECKPOINT = '5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db'
+C1_V35_PLAN = '97e0f0f5fa4bf9607c1dc6bce6d465d942d2f4d2'
+
+
 def round2_comparisons(arms):
     """Name the matched ablations for the five-strength render of a round-two checkpoint."""
     families = {variant: f'IAD_P{prompt.upper()}_V{vocal.upper()}_SONIC'
@@ -28,7 +34,7 @@ def round2_comparisons(arms):
                 matched_control='Use all PQ roots and the best control fidelity per endpoint. Report missing support.',
                 single_xband='Keep original within-source denominators for the 9 single-xband and 131 other FOCUS '
                              'variants. Report paired PQ, ViSQOL and xband cosine error.',
-                stats_plan=dict(path='docs/v33/STATS_PLAN.md', commit='c15b8b4f7c56edfdfc909c6ecfba92ff655c2dfd'))
+                stats_plan=dict(path='docs/v33/STATS_PLAN.md', commit=C1_V35_PLAN))
 
 
 def matched_iad_s_request(paired_arms):
@@ -78,6 +84,10 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
         raise ValueError('Expected exactly five operating points')
     round2 = round2_comparisons(arms)
     checkpoint = first['renderer_provenance']['checkpoint_sha256']
+    if round2:
+        is_full = round2['variant'] == 'prompt-vocal'
+        if is_full != (checkpoint == PROMPT_VOCAL_CHECKPOINT):
+            raise ValueError('C2-142 reserves the registered full checkpoint for the prompt-vocal arm')
     for folder, path in parts:
         request = read_json(path)
         provenance = request['renderer_provenance']
@@ -143,7 +153,9 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
         if round2['variant'] == 'prompt-vocal':
             comparisons['operating_point'] = dict(
                 decision='C2-141', panel='FOCUS_union', target_arms=round2['target_grid'][1:],
-                frozen_reference='IAD_SONIC_w0250', fixed_control='DFT0_SONIC', fixed_control_w=1,
+                frozen_reference='IAD_SONIC_w0250', frozen_reference_checkpoint_sha256=FROZEN_E3_CHECKPOINT,
+                fixed_control='DFT0_SONIC', fixed_control_w=1,
+                guard_plan=dict(path='docs/v33/G1_RULE.md', commit=C1_V35_PLAN),
                 matched_control='Blend X/S on the frozen 16-node grid at the target Audiobox PQ',
                 fidelity=['Mel-SSIM', 'Multi-Mel-SNR'], draws=10000, seed=20261120,
                 joint_wins='On each shared source draw, count one win only if each fidelity exceeds '
@@ -151,12 +163,16 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
                            'A missing crossing counts as zero wins and stays in the denominator.',
                 report='For each eligible strength return the mean target and S PQ, all mean-curve roots, '
                        'paired fidelity gaps, supported and missing draw counts, joint wins out of 10000, '
-                       'conditional intervals, and the G1 guard estimates for development selection.')
+                       'conditional intervals, and the guard estimates for development selection. Compare PQ '
+                       'to DFT0 and ViSQOL, paired-variant FAD-CLAP and raw KL to S. Measure each FOCUS '
+                       'attribute against S on its locked single-degradation subset.')
     if x_source != 'x' or round2:
         if Path(correct_x_request).name != correct_x_request or not correct_x_request.endswith('.json'):
             raise ValueError('Expected a released correct-X request name')
         reference_path = OUT/'requests'/correct_x_request
         reference = read_json(reference_path)
+        if round2 and reference.get('renderer_provenance', {}).get('checkpoint_sha256') != FROZEN_E3_CHECKPOINT:
+            raise ValueError('Round-two reference checkpoint differs from the E3 freeze in C2-141')
         if any(row.get('conditioning', {}).get('x_source', 'x') != 'x' for row in reference['items']):
             raise ValueError('The comparison must use a correct-X reference')
         correct_items = {row['row_id']:row for row in reference['items']}
