@@ -13,7 +13,10 @@ if __name__=='__main__':
     p.add_argument('--prior-fad',action='append',default=[],help='Reuse private panel draws for identical inputs')
     p.add_argument('--pq-support',action='store_true',help='Include same-cohort endpoint and full-grid PQ support counts')
     p.add_argument('--pq-support-only',action='store_true',help='Produce only E0 PQ support and available practical FOCUS covariance')
+    p.add_argument('--tables-only', action='store_true', help='Refresh the four core scalar tables after component collection')
     args=p.parse_args()
+    if args.tables_only and any((args.fad,args.fad_only,args.joint_power,args.noise_controls,args.pq_support,args.pq_support_only,args.e3)):
+        p.error('--tables-only produces the source, arm, baseline-type and baseline-spread tables')
     if args.pq_support_only:
         if args.fad or args.fad_only or args.joint_power or args.noise_controls or args.e3:
             p.error('--pq-support-only emits the two E0 tables')
@@ -34,6 +37,8 @@ if __name__=='__main__':
         if args.noise_controls:outputs.add('repeat_noise_32.csv')
         if args.pq_support:outputs.add('e3_pq_support.csv')
         if args.pq_support_only:outputs={'e3_pq_support.csv','e3_focus_covariance.csv'}
+        if args.tables_only:
+            outputs = TABLES
         collect(args.owner,args.name,{'fad32.csv'} if args.fad_only else outputs,'devfit32',OUT/'devfit32_v34'/args.name)
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
@@ -45,7 +50,7 @@ if __name__=='__main__':
             spec = inputs()
         spec.update(batches=args.batch,run_fad=args.fad,only_fad=args.fad_only,prior_fad=args.prior_fad,
                     run_joint_power=args.joint_power,run_e3=args.e3,
-                    run_pq_support=args.pq_support,only_pq_support=args.pq_support_only)
+                    run_pq_support=args.pq_support,only_pq_support=args.pq_support_only,only_tables=args.tables_only)
         kernels = list(dict.fromkeys([*args.batch,*args.prior_fad]))
         if args.prior_reference_clap:
             if not (args.fad or args.joint_power):

@@ -45,15 +45,32 @@ if __name__ == '__main__':
     parser.add_argument('action',choices=('submit','collect'))
     parser.add_argument('owner')
     parser.add_argument('name')
-    parser.add_argument('--iad-s',action='store_true',help='Check C1-106 against the original IAD-S and correct-X batches')
+    check = parser.add_mutually_exclusive_group()
+    check.add_argument('--iad-s',action='store_true',help='Check C1-106 against the original IAD-S and correct-X batches')
+    check.add_argument('--post',action='store_true',help='Check both C1-110 POST contrasts from the original component records')
     args=parser.parse_args()
     if args.action=='collect':
-        table='iad_s_k4.csv' if args.iad_s else 'scalar_k4.csv'
+        table = 'post_k4.csv' if args.post else ('iad_s_k4.csv' if args.iad_s else 'scalar_k4.csv')
         collect(args.owner,args.name,{table},'k4',OUT/'devfit32_v34'/args.name)
     else:
         lock,members=cohort()
         original='vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
-        if args.iad_s:
+        if args.post:
+            post = 'vanthinhh/sc203-c3-v34-post4-complements-r1'
+            ref = 'vanthinhh/sc203-c3-v33-reference28-full-r3'
+            items = {}
+            for i in range(1,5):
+                request = json.loads((OUT/'requests'/f'v33_post_p{i:03}_full.json').read_text())
+                assert request['split'] == 'DEV_FIT' and request['split_lock_sha256'] == lock
+                for row in request['items']:
+                    key = row['row_id']
+                    assert key not in items and row['source_id'] == members[key]['source_id']
+                    items[key] = {arm: row['arms'][arm]['sha256'] for arm in ('C','S','POST')}
+            assert len(items) == 28
+            spec = dict(lock=lock, members={k: members[k] for k in items}, items=items, post=post, reference=ref)
+            worker = Path('src/lanes/c3/scalar_k4_v34.py')
+            kernels = [post, ref]
+        elif args.iad_s:
             control='cementtttt/sc203-c3-v34-iads-pq-fast32-r1'
             published='vanthinhh/sc203-c3-v34-e3-iads-scalar32-r1'
             spec=dict(lock=lock,members=members,original=original,control=control,published=published)

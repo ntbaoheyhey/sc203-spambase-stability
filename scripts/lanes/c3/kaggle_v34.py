@@ -16,6 +16,7 @@ from live_capacity import live_capacity
 
 OUTPUT = Path('outputs/lanes/c3/devfit32_v34')
 TABLES = {'baseline_by_type.csv', 'source_arm_metric.csv', 'arm_summary.csv', 'e0_baseline_spread.csv'}
+REFERENCE_VISQOL = 'vanthinhh/sc203-c3-v34-reference-visqol-resume-r1'
 
 
 def program(worker, spec, destination='devfit32'):
@@ -87,7 +88,11 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
             dest = paths.get(entry.file_name)
             if dest is None:
                 continue
-            if Path(dest).name != dest or not (dest.endswith(('.csv','.json','.md')) or dest=='distances.jsonl'):
+            if dest == 'scores.jsonl' and ref == REFERENCE_VISQOL and root == 'batch_v34':
+                manifest = json.loads((target/'result.json').read_text())
+                if manifest['run_components'] != ['visqol'] or manifest['status'] != 'COMPLETE':
+                    raise ValueError('Expected the completed scalar-only reference ViSQOL checkpoint')
+            elif Path(dest).name != dest or not (dest.endswith(('.csv','.json','.md')) or dest=='distances.jsonl'):
                 raise ValueError('Only named result tables may be collected')
             data = requests.get(entry.url, timeout=90)
             data.raise_for_status()
@@ -114,6 +119,8 @@ if __name__ == '__main__':
         if args.name.startswith('sc203-c3-v34-post4-'):
             files.add('post_summary.csv')
         collect(args.owner, args.name, files, 'batch_v34', OUTPUT/args.name, include_failed=True)
+        if args.owner+'/'+args.name == REFERENCE_VISQOL and (OUTPUT/args.name/'result.json').is_file():
+            collect(args.owner,args.name,{'scores.jsonl'},'batch_v34',OUTPUT/args.name)
     elif args.action == 'collect':
         collect(args.owner, args.name)
     else:

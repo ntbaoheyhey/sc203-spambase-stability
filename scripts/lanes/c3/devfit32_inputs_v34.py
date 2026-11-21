@@ -113,16 +113,29 @@ def load_scores(extra_files=()):
     for key, clean in clean_hash.items():
         scores.setdefault((key, 'C'), {}).update(clean_by_hash.get(clean, {}))
     # The reference job completed its entire PQ and fast passes before ViSQOL setup failed.
-    checkpoint = OUT / 'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl'
-    if checkpoint.is_file():
+    checkpoints = (
+        ('sc203-c3-v34-reference32-r1', ('pq','fast'), 1204),
+        ('sc203-c3-v34-reference-visqol-resume-r1', ('visqol',), 812),
+    )
+    for name, components, expected_count in checkpoints:
+        checkpoint = OUT/'devfit32_v34'/name/'scores.jsonl'
+        if not checkpoint.is_file():
+            continue
         seen = set()
         plan_id = None
+        if components == ('visqol',):
+            result = json.loads(checkpoint.with_name('result.json').read_text())
+            assert result['status'] == 'COMPLETE' and result['complete'] == result['requested'] == expected_count
+            assert result['split_lock'] == lock and result['run_components'] == ['visqol']
+            plan_id = result['plan_id']
         with checkpoint.open() as fp:
             for line in fp:
                 row = json.loads(line)
                 key, arm, component = row['row_id'], row['arm'], row['component']
                 assert key in metadata and row['source_id'] == metadata[key]['source_id']
-                assert arm in ('C','X','S','Cv_FLOAT') and component in ('pq','fast')
+                assert arm in ('C','X','S','Cv_FLOAT') and component in components
+                if component == 'visqol':
+                    assert set(row['values']) == {'visqol'} and row['values']['visqol'] is not None
                 if (key,arm,component) in seen:
                     raise ValueError('Repeated reference checkpoint row')
                 seen.add((key,arm,component))
@@ -133,7 +146,7 @@ def load_scores(extra_files=()):
                     if value is not None:
                         assert math.isfinite(value)
                         output.setdefault(name,value)
-        assert len(seen) == 1204
+        assert len(seen) == expected_count
     for path in sorted((OUT/'devfit32_v34').glob('sc203-c3-v34-post4-*/result.json')):
         batch = json.loads(path.read_text())
         if 'post_scores' not in batch:
