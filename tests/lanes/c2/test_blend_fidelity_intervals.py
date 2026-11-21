@@ -14,7 +14,7 @@ from blend_fidelity_intervals import read_means, strict_intervals
 from blend_extension_matched_pq import completed_sources, mean_crossings
 from blend_grid_v34 import blend_grid, grid_columns, score_rows
 from compare_pq_controls_v34 import compare_controls, ordered_bootstrap_batches, support_counts
-from compare_condition_pq_v34 import focus_curve
+from compare_condition_pq_v34 import focus_curve, joint_rows
 
 
 class BlendCoordinates(unittest.TestCase):
@@ -109,6 +109,34 @@ class BlendCoordinates(unittest.TestCase):
         rows = compare_controls(np.ones((3, 2)), np.zeros((3, 2)), ['mel_ssim', 'mmsnr'])
         for row in rows:
             self.assertEqual((row['lo'], row['hi'], row['both_fidelities_positive']), (0., 0., 0))
+
+    def test_joint_conditioning_keeps_arm_order_and_distinguishes_missing_draws(self):
+        # Each control has a constant PQ curve within a draw.
+        def flat_gap(target, curve):
+            hit = target[:, 0] == curve[:, 0, 0]
+            return np.where(hit[:, None], target[:, 1:] - curve[:, 0, 1:], np.nan)
+
+        module = SimpleNamespace(METRICS=('pq', 'mel_ssim', 'mmsnr'), matched_fidelity=flat_gap)
+        means = np.zeros((5, 17, 3))
+        means[:, :5, 1:] = (1., 1.)
+        means[:, 5:10, 1:] = (.75, .25)  # IAD-S
+        means[:, 10:15, 1:] = (.5, .875)   # Shuffle
+        means[[2, 4], 10:15, 0] = 1.
+        means[[3, 4], 5:10, 0] = 1.
+        means[1, 15:, 0] = (1., 2.)  # Both conditioning controls match, but blend needs an interior crossing.
+        counts = {'a': 7, 'b': 7}
+        with patch.dict(sys.modules, {'matched_power_v34': module}):
+            mel, snr = joint_rows('DEV_FIT32', counts, means, 1)[:2]
+            point = joint_rows('FOCUS_union', counts, means[:1], 1)[0]
+        self.assertEqual((mel['e3_minus_iads'], mel['e3_minus_shuffle'], mel['smaller_gap']), (.25, .5, .25))
+        self.assertEqual((snr['e3_minus_iads'], snr['e3_minus_shuffle'], snr['smaller_gap']), (.75, .125, .125))
+        self.assertEqual([mel[k] for k in ('both_supported', 'iads_only', 'shuffle_only', 'neither')], [1] * 4)
+        self.assertEqual((mel['lo'], mel['conditional_lo']), (None, .25))
+        self.assertEqual((mel['three_support_lower'], mel['three_support_upper']), (0, 1))
+        self.assertEqual((point['basis'], point['draws'], point['seed']), ('panel_mean_only', 0, None))
+        self.assertEqual((point['three_point_status'], point['three_support_lower']), ('GUARANTEED', None))
+        self.assertIsNone(point['both_supported'])
+        self.assertEqual(point['smaller_gap'], .25)
 
     def test_endpoint_support_bounds_for_every_possible_interior(self):
         iads = np.array([True, True, True, False, False])

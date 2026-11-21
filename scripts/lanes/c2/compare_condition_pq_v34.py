@@ -1,4 +1,4 @@
-"""Compare correct-X E3 with one conditioning control at the same PQ on full DEV_FIT panels."""
+"""Compare correct-X E3 with individual or simultaneous conditioning controls at the same whole-mix PQ."""
 import argparse
 import csv
 import json
@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from blend_extension_matched_pq import ROOT, STRENGTHS, completed_sources, resampled_means, single_curve_estimates
+from compare_pq_controls_v34 import paired_curve_rows
 
 
 FAMILIES = {'shuffled': 'IAD_SHUFFLE_SONIC', 's_reencode': 'IAD_S_SONIC'}
@@ -50,38 +51,89 @@ def focus_curve(folder, arms, metrics, expected, draws):
     return means
 
 
+def joint_rows(scope, counts, means, seed):
+    n = len(STRENGTHS)
+    e3, iads, shuffle, blend_ends = np.split(means, (n, 2 * n, 3 * n), axis=1)
+    coordinates = np.array(STRENGTHS) / 1000
+    rows = paired_curve_rows(e3, iads, shuffle, coordinates, scope, sorted(counts), counts, seed,
+                             name='shuffle', axis='w')
+    target = e3[:, :, 0]
+
+    def brackets(curve):
+        quality = curve[:, :, 0]
+        return (quality.min(axis=1, keepdims=True) <= target) & (target <= quality.max(axis=1, keepdims=True))
+
+    both = brackets(iads) & brackets(shuffle)
+    # Interior blend nodes can add support beyond bracketing by the two endpoints.
+    ends_bracket = brackets(blend_ends)
+    guaranteed = both & ends_bracket
+    for row in rows:
+        i = STRENGTHS.index(round(1000 * row['e3_w']))
+        if both[0, i] != row['point_supported_by_both'] or int(both[1:, i].sum()) != row['both_supported']:
+            raise ValueError('Conditioning PQ ranges disagree with measured crossing support')
+        row['scope'] = scope
+        row['basis'] = 'paired_source_draws' if row['draws'] else 'panel_mean_only'
+        row['s_pq'], row['x_pq'] = blend_ends[0, :, 0]
+        row['blend_ends_bracket_point'] = bool(ends_bracket[0, i])
+        if not both[0, i]:
+            row['three_point_status'] = 'OUTSIDE_CONDITIONING'
+        elif guaranteed[0, i]:
+            row['three_point_status'] = 'GUARANTEED'
+        else:
+            row['three_point_status'] = 'INTERIOR_BLEND_PQ_NEEDED'
+        row['three_support_lower'] = int(guaranteed[1:, i].sum()) if row['draws'] else None
+        row['three_support_upper'] = row['both_supported'] if row['draws'] else None
+        if not row['draws']:
+            for key in ('both_supported', 'shuffle_only', 'iads_only', 'neither', 'both_fidelities_positive'):
+                row[key] = None
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tables', type=Path, help='C3 scalar export with source_arm_metric.csv and focus_scores.csv')
     parser.add_argument('--c3-root', type=Path, default=ROOT)
-    parser.add_argument('--x-source', choices=FAMILIES, required=True)
+    parser.add_argument('--x-source', choices=(*FAMILIES, 'both'), required=True)
     args = parser.parse_args()
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
     from e0_focus_v34 import population
     from matched_power_v34 import METRICS
 
-    family = FAMILIES[args.x_source]
-    arms = [f'{f}_w{w:04d}' for f in ('IAD_SONIC', family) for w in STRENGTHS]
+    joint = args.x_source == 'both'
+    control_keys = ('s_reencode', 'shuffled') if joint else (args.x_source,)
+    families = ['IAD_SONIC'] + [FAMILIES[key] for key in control_keys]
+    arms = [f'{family}_w{w:04d}' for family in families for w in STRENGTHS]
+    if joint:
+        arms.extend(('S', 'X'))
     ids, counts, data = completed_sources(args.tables / 'source_arm_metric.csv', arms, METRICS,
                                           include_pilot=True, require_all_blend_arms=False)
     if len(ids) != len(counts):
         raise ValueError('Incomplete full DEV_FIT32 conditioning grid')
     members = {r['row_id']: r for r in json.loads(REQUEST.read_text())['items']}
-    _, _, focus = population(members)
+    _, vocal, focus = population(members)
     focus_counts = Counter(members[k]['source_id'] for k in focus)
     panels = [('DEV_FIT32', counts, resampled_means(data, draws)),
               ('FOCUS_union', focus_counts, focus_curve(args.tables, arms, METRICS, focus_counts, draws))]
+    if joint:
+        vocal_counts = Counter(members[key]['source_id'] for key in vocal)
+        if any(counts[sid] != n for sid, n in vocal_counts.items()):
+            raise ValueError('Whole-source scores cannot represent a partial-source vocal mask')
+        vocal_data = data[[i for i, sid in enumerate(ids) if sid in vocal_counts]]
+        panels.append(('vocal_panel', vocal_counts, resampled_means(vocal_data, draws)))
     rows = []
     coordinates = np.array(STRENGTHS) / 1000
     for scope, sizes, means in panels:
+        if joint:
+            rows.extend(joint_rows(scope, sizes, means, SEED))
+            continue
         controls = means[:, len(STRENGTHS):]
         for i, w in enumerate(coordinates):
             target = means[:, i]
             hits, estimates = single_curve_estimates(target, controls, coordinates)
             for metric, estimate in estimates.items():
                 rows.append(dict(scope=scope, n_sources=len(sizes), n_pairs=sum(sizes.values()), e3_w=w,
-                                 reference=family, metric=metric, target_pq=target[0, 0],
+                                 reference=FAMILIES[args.x_source], metric=metric, target_pq=target[0, 0],
                                  min_control_pq=controls[0, :, 0].min(), max_control_pq=controls[0, :, 0].max(),
                                  mean_control_w_intervals=json.dumps(hits), **estimate,
                                  seed=SEED if estimate['draws'] else None))
