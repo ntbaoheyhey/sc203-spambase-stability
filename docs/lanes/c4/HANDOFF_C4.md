@@ -57,3 +57,7 @@ Cập nhật 2026-11-20T15:06:31.865386+00:00: p007 đã independently VERIFIED 
 C3-v34-058/061/083/085 đã giao kết quả chính của B2, H0, H-B và B1. STRONG_FOCUS_v34.md ghi cả các hiệu âm và n thực sự ghép được. DECISIONS.md ghi lưới 16, DFT0, M1, POST và C1-128. C3-v34-093 vừa giao E3 đủ 17 nguồn vocal. NEXT_ACTIONS.md và BLOCKED.md nêu các bảng bổ sung còn ở C3. C1 chưa mở G1 cho E3.
 
 C3-v34-096/099/100 đã bổ sung đủ chín nguồn EQ vocal, miền PQ của EQ trước BLEND 16 mức và đối chiếu vocal ở PQ khớp trên 17 nguồn/119 cặp. STRONG_FOCUS_v34.md và DECISIONS.md dùng các bảng đầy đủ. Lượt bổ sung ViSQOL/CLAP của DFT0, POST và năm nội điểm thuộc C3.
+
+## Handoff v35
+
+HANDOFF_v35.md có hiệu lực trong cùng chat. Kết quả D3 trên hai nguồn là pilot. Panel quyết định đã khóa toàn bộ 15 nguồn vocal của cohort mới theo inputs/v35/d3_vocal_panel.json, 105 cặp, hai arm. Xem NEXT_ACTIONS.md và D3_VERDICT_v34.md. C1/C3 nhận C4-v35-001.

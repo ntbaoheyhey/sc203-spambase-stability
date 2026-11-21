@@ -1,3 +1,4 @@
+docs/lanes/c4/HANDOFF_v35.md
 docs/lanes/c4/REQUEST_C4_v34.md
 
 Lịch sử: docs/lanes/c4/REQUEST_C4_v33.md

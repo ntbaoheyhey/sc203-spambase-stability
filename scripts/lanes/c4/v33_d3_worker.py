@@ -23,8 +23,14 @@ def main(spec):
     pin = json.loads(Path("src/lanes/c4/eval/separator_pins.json").read_text())
     bundle = json.loads(Path("src/lanes/c4/eval/separator_sources.json").read_text())
     _, runtime = prepare_runtime(pin, bundle)
-    from v33_model_runtime import setup_sm5, run_sm5
+    from v33_model_runtime import setup_sm5
     checkpoint, env = setup_sm5(pin["runtime_sha256"])
+    return render_prepared(spec, manifest, rows, pin, runtime, checkpoint, env, started, Path("c4-v33-d3"))
+
+
+def render_prepared(spec, manifest, rows, pin, runtime, checkpoint, env, started, out):
+    """Render with the original D3 numerical path in one isolated T4 process."""
+    from v33_model_runtime import run_sm5
     import numpy as np
     import soundfile as sf
     import torch
@@ -37,7 +43,7 @@ def main(spec):
     random.seed(0); np.random.seed(0); torch.manual_seed(0)
     assert torch.cuda.device_count() == 1 and "T4" in torch.cuda.get_device_name(0)
     separator = get_model("htdemucs").eval()
-    out = Path("c4-v33-d3"); out.mkdir(exist_ok=False)
+    out.mkdir(exist_ok=False)
     support = manifest["waveform"]["frames"]
     results = []
     for row in rows:

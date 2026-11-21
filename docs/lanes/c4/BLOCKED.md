@@ -1,8 +1,6 @@
-# Phần còn lại của C4-v34
+# Công việc C4-v35
 
-C4 đã ghi kết quả trực tiếp, kết quả ở PQ khớp và endpoint vocal từ các bảng C3 giao. So sánh EQ với BLEND trên đủ 16 nguồn/17 cặp đã kết thúc với PQ đích ngoài miền đường trung bình. C1-128 giữ DEV_GATE đóng cho E3. [Kết quả EQ](STRONG_FOCUS_v34.md) · [Kết quả BLEND và vocal](DECISIONS.md)
-
-Phần chất lượng còn mở là ViSQOL/CLAP của DFT0, POST và năm nội điểm BLEND. C3 đang thu phần này từ các waveform đã giao. C4 tiếp tục khi có kết quả bổ sung, một lỗi sử dụng waveform cụ thể hoặc yêu cầu baseline cho H-C1. [Công việc](NEXT_ACTIONS.md) · [FREEZE](BASELINE_FREEZE_v34.md)
+C4 đang thực hiện panel D3 cuối trên 15 nguồn vocal/105 cặp theo HANDOFF_v35. Những việc thuộc C4 và C3 được ghi trong [NEXT_ACTIONS](NEXT_ACTIONS.md). Bảng so sánh baseline D1 đã khóa ở 314f0566aa. Quyết định trước G1 và kết quả D3 là hai việc riêng. Hiện phần D3 thuộc phạm vi đã được Bảo giao trực tiếp.
 
 ## Lịch sử các phiên trước
 
