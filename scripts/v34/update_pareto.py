@@ -229,7 +229,8 @@ def draw_blend_effects(axes, points):
         ax.set_ylabel(f"Δ {label}")
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="both", alpha=0.16)
-    axes[0].legend(loc="upper right", fontsize=8, facecolor="white", edgecolor="none", framealpha=0.96)
+    axes[0].legend(loc="lower left", bbox_to_anchor=(0, 0.09), fontsize=8,
+                   facecolor="white", edgecolor="none", framealpha=0.96)
 
 
 def plot(rows, n, full_rows, path, blend_points=()):
@@ -473,6 +474,52 @@ def practical_comparisons(path, paired):
             "Một đoạn khác trên đường IAD-S có thể đạt cùng PQ với fidelity cao hơn. "
             "Phép ghép chọn giá trị cao nhất cho từng metric trong các đoạn có giao.",
         ))
+    return lines
+
+
+def blend_design_results(directory):
+    """Show C2's separated extension cohort and its full-cohort fixed-alpha diagnostic."""
+    extension = directory / "extension_matched_pq.csv"
+    regions = directory / "alpha_intervals.csv"
+    if not extension.is_file() or not regions.is_file():
+        return []
+    with extension.open(newline="") as src:
+        matched = [row for row in csv.DictReader(src) if float(row["e3_w"]) == 0.25 and row["delta"]]
+    with regions.open(newline="") as src:
+        intervals = [row for row in csv.DictReader(src) if float(row["e3_w"]) == 0.25 and row["interval"]]
+    if not matched or not intervals:
+        return []
+    lines = [
+        "", "## Blend ở w=0,25 trên các nguồn bổ sung và miền α trên toàn panel", "",
+        "C2-117 xét riêng các nguồn đã đủ lưới trong nhóm 28 nguồn bổ sung. "
+        "Bốn nguồn E2 ban đầu có kết quả riêng ở trên. Khoảng của hiệu ghép PQ có điều kiện khi thiếu lượt giao.", "",
+        "| Metric | Nguồn / cặp bổ sung | PQ đích | Hiệu E3 trừ blend [CI95] | Có giao / tổng | Thiếu giao |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    names = {"mel_ssim": "Mel-SSIM", "mmsnr": "Multi-Mel-SNR (dB)"}
+    for r in matched:
+        if r["metric"] in names:
+            lo, hi = r["lo"] or r["conditional_lo"], r["hi"] or r["conditional_hi"]
+            ci = f"[{float(lo):+.5f}, {float(hi):+.5f}]" if lo and hi else "[—]"
+            lines.append(f"| {names[r['metric']]} | {r['n_sources']} / {r['n_pairs']} | {float(r['target_pq']):.5f} "
+                         f"| {float(r['delta']):+.5f} {ci} | {r['supported_draws']} / {r['draws']} | {r['missing_draws']} |")
+    lines.extend((
+        "", f"[Hiệu và độ phủ trên các nguồn bổ sung]({report_link(extension)})", "",
+        "Trên đường fidelity trung bình của toàn panel, C2 tính miền α mà cả Mel-SSIM và Multi-Mel-SNR "
+        "của E3 đều cao hơn blend. Để hai hiệu điểm dương ở PQ khớp, cần có giao và mọi giao điểm PQ "
+        "trên cùng panel đều phải thuộc miền này.", "",
+        "| Panel | Nguồn / cặp | Miền α theo fidelity | CI95 cho biên mất ưu thế đầu tiên |",
+        "|---|---:|---|---|",
+    ))
+    for r in intervals:
+        lower = "≤" if r["start_included"] == "True" else "<"
+        upper = "≤" if r["end_included"] == "True" else "<"
+        bounds = f"{float(r['alpha_start']):g} {lower} α {upper} {float(r['alpha_end']):.5f}"
+        ci = (f"[{float(r['first_loss_lo']):.5f}, {float(r['first_loss_hi']):.5f}]"
+              if r["first_loss_lo"] and r["first_loss_hi"] else "—")
+        name = "FOCUS/vocal" if r["scope"] == "FOCUS_union" else r["scope"]
+        lines.append(f"| {name} | {r['n_sources']} / {r['n_pairs']} | {bounds} | {ci} |")
+    lines.extend(("", f"[Miền α của C2 trên từng panel]({report_link(regions)})"))
     return lines
 
 
@@ -1090,6 +1137,8 @@ def main():
     if paired:
         lines.extend(blend_endpoint_support(args.csv.with_name("e3_pq_support.csv")))
         lines.extend(practical_comparisons(paired_file, paired))
+        if match and int(match["n_sources"]) > 4:
+            lines.extend(blend_design_results(base.parent.parent / "c2/v34_blend_fidelity_intervals"))
         lines.extend(focus_safeguards(args.csv.parent, paired))
         lines.extend(xband_controls(args.csv.parent, paired))
     fad = args.fad_summary

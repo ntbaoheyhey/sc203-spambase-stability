@@ -351,6 +351,26 @@ CI95 trên lượt có giao chỉ mô tả phần bootstrap còn ghép được 
 
 Khi tắt adapter, E3 và IAD-S cho cùng PCM ở cùng w=0. Một đoạn khác trên đường IAD-S có thể đạt cùng PQ với fidelity cao hơn. Phép ghép chọn giá trị cao nhất cho từng metric trong các đoạn có giao.
 
+## Blend ở w=0,25 trên các nguồn bổ sung và miền α trên toàn panel
+
+C2-117 xét riêng các nguồn đã đủ lưới trong nhóm 28 nguồn bổ sung. Bốn nguồn E2 ban đầu có kết quả riêng ở trên. Khoảng của hiệu ghép PQ có điều kiện khi thiếu lượt giao.
+
+| Metric | Nguồn / cặp bổ sung | PQ đích | Hiệu E3 trừ blend [CI95] | Có giao / tổng | Thiếu giao |
+|---|---:|---:|---:|---:|---:|
+| Mel-SSIM | 8 / 56 | 7.70292 | +0.04608 [+0.03240, +0.06039] | 8440 / 10000 | 1560 |
+| Multi-Mel-SNR (dB) | 8 / 56 | 7.70292 | +0.37211 [+0.09696, +0.56639] | 8440 / 10000 | 1560 |
+
+[Hiệu và độ phủ trên các nguồn bổ sung](../../outputs/lanes/c2/v34_blend_fidelity_intervals/extension_matched_pq.csv)
+
+Trên đường fidelity trung bình của toàn panel, C2 tính miền α mà cả Mel-SSIM và Multi-Mel-SNR của E3 đều cao hơn blend. Để hai hiệu điểm dương ở PQ khớp, cần có giao và mọi giao điểm PQ trên cùng panel đều phải thuộc miền này.
+
+| Panel | Nguồn / cặp | Miền α theo fidelity | CI95 cho biên mất ưu thế đầu tiên |
+|---|---:|---|---|
+| DEV_FIT32 | 32 / 224 | 0 ≤ α < 0.29631 | [0.16069, 0.34238] |
+| FOCUS/vocal | 28 / 140 | 0 ≤ α < 0.23575 | — |
+
+[Miền α của C2 trên từng panel](../../outputs/lanes/c2/v34_blend_fidelity_intervals/alpha_intervals.csv)
+
 ## Sai số thuộc tính và chất lượng trên FOCUS
 
 Mỗi ô là hiệu E3 trừ S [CI95 pointwise] và số nguồn quan sát. Sai số thuộc tính và KL nhỏ hơn là tốt hơn. Hàng KL và ViSQOL dùng hợp FOCUS/vocal. Từng thuộc tính dùng các hàng đơn lỗi đã khóa. M là biên lập kế hoạch của G1 theo đơn vị tương ứng.
