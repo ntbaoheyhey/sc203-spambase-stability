@@ -1,11 +1,16 @@
 """Paired E3 contrasts on all DEV_FIT32 and on the locked FOCUS population."""
 from collections import Counter
+import json
 
 import numpy as np
 
 from devfit32_tables_v34 import draws
 from e0_focus_v34 import BLEND_ALPHA, TYPES, blend_grid, operating_grid, paired_matrix, population, practical_families, write
 from matched_power_v34 import METRICS, crossing_fractions, matched_fidelity
+
+PROMPT_VOCAL = 'IAD_PLABELS_VSTEM_SONIC'
+ABLATIONS = ('IAD_PNULL_VSTEM_SONIC', 'IAD_PLABELS_VNULL_SONIC')
+STRENGTHS = (0,250,500,750,1000)
 
 
 def correct_input_arm(arm):
@@ -27,13 +32,21 @@ def attribution_reference(arm, declared):
 
 
 def practical_references(arm, declared=None):
-    references = ['S', 'X', 'Cv_FLOAT', 'M1', 'DFT0_SONIC']
-    counterpart = attribution_reference(arm,declared)
-    if counterpart:
-        references.append(counterpart)
+    references = ['S', 'X', 'Cv_FLOAT', 'M1', 'DFT0_SONIC', *attribution_references(arm,declared)]
     family, marker, strength = arm.rpartition('_w')
     if marker and strength.isdigit() and strength != '0000':
         references.append(family+'_w0000')
+    return references
+
+
+def attribution_references(arm, declared):
+    counterpart = attribution_reference(arm, declared)
+    references = [counterpart] if counterpart else []
+    family, _, w = arm.rpartition('_w')
+    if family == PROMPT_VOCAL and w.isdigit():
+        for ref in ('IAD_SONIC_w0250', *(f'{ablation}_w{w}' for ablation in ABLATIONS)):
+            if ref not in references and (declared is None or ref in declared):
+                references.append(ref)
     return references
 
 
@@ -160,6 +173,11 @@ def summarize(spec, out):
             matched_controls = [('BLEND_AT_MATCHED_PQ', blend_grid(spec))]
             if has_iad_s and arm.startswith('IAD_SONIC_w') and scope in ('DEV_FIT32','FOCUS_union'):
                 matched_controls.append(('IAD_S_AT_MATCHED_PQ', iad_s_grid))
+            if arm.startswith(PROMPT_VOCAL+'_w') and scope in ('DEV_FIT32','FOCUS_union','vocal_panel'):
+                for family in ABLATIONS:
+                    curve = [f'{family}_w{w:04d}' for w in STRENGTHS]
+                    if any(a in declared for a in curve):
+                        matched_controls.append((family+'_AT_MATCHED_PQ',curve))
             for reference, grid in matched_controls:
                 data, sources = paired_matrix(members,scores,ids,[arm]+grid,METRICS,return_sources=True)
                 n = len(sources)
@@ -173,6 +191,9 @@ def summarize(spec, out):
                     estimates = matched_fidelity(sampled[:,0,:], sampled[:,1:,:])
                 else:
                     estimates = np.empty((0,2))
+                ablation_roots = None
+                if reference in (family+'_AT_MATCHED_PQ' for family in ABLATIONS) and n:
+                    ablation_roots = point_crossings({},means,grid,gaps,[w/1000 for w in STRENGTHS],'w')
                 if (spec.get('export_blend_crossings') and scope in ('DEV_FIT32','FOCUS_union')
                         and arm.startswith('IAD_SONIC_w') and reference=='BLEND_AT_MATCHED_PQ'):
                     prefix = dict(coverage(sources),grid_points=len(grid))
@@ -187,6 +208,12 @@ def summarize(spec, out):
                     ci = np.quantile(valid,[.025,.975]) if len(valid) else (None,None)
                     supported = bool(np.isfinite(gaps[j]))
                     boot_se = float(valid.std(ddof=1)) if len(valid)>1 else None
+                    details = {}
+                    if ablation_roots is not None:
+                        solutions = [dict(w_lo=r['w_lo'],w_hi=r['w_hi'],fidelity_at_w_lo=r[metric+'_at_lo'],
+                                          fidelity_at_w_hi=r[metric+'_at_hi'],attains_maximum=r['strongest_'+metric])
+                                     for r in ablation_roots if r['status'] in ('POINT','PLATEAU')]
+                        details['mean_control_crossings'] = json.dumps(solutions,separators=(',',':'))
                     rows.append(dict(coverage(sources), reference=reference, metric=metric,
                                      mean_delta=float(gaps[j]) if supported else None,
                                      grid_points=len(grid), target_pq=float(means[0,0,0]) if n else None,
@@ -198,7 +225,8 @@ def summarize(spec, out):
                                      bootstrap_se=boot_se if supported and missing==0 else None,
                                      conditional_se=boot_se,
                                      draws=len(estimates), supported_draws=len(valid), undefined_draws=missing, seed=20261120,
-                                     status='SUPPORTED' if supported else ('OUTSIDE_SUPPORT' if n else 'MISSING')))
+                                     status='SUPPORTED' if supported else ('OUTSIDE_SUPPORT' if n else 'MISSING'),
+                                     **details))
     write(out/'e3_paired.csv',rows or [dict(status='NO_PRACTICAL_ARM_SCORES_YET')])
     if spec.get('export_blend_crossings'):
         write(out/'e3_blend_crossings.csv',crossings or [dict(status='MISSING')])
@@ -217,10 +245,7 @@ def summarize(spec, out):
             eligible = Counter(members[k]['source_id'] for k in ids)
             target = len(eligible)
             for arm in arms:
-                references = ['S']
-                counterpart = attribution_reference(arm,declared)
-                if counterpart:
-                    references.append(counterpart)
+                references = ['S',*attribution_references(arm,declared)]
                 for reference in references:
                     data, sources = paired_matrix(members,scores,ids,[arm,reference],[metric],return_sources=True)
                     n = len(sources)
