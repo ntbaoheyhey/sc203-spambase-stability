@@ -294,18 +294,10 @@ class FrozenBlend(unittest.TestCase):
                 full=[r for r in csv.DictReader(f) if r['arm']==arm]
             frozen=dict(arm=arm,weight=.5,checkpoint_sha256='checkpoint',freeze_commit='freeze',type_margins=margins)
             margin_file.unlink()
-            joint.summarize(dict(spec,frozen_power=frozen),vectors,out)
-            with (out/'joint_power.csv').open() as f:
-                selected=list(csv.DictReader(f))
-            with (out/'frozen_focus_covariance.csv').open() as f:
-                source_cov=list(csv.DictReader(f))
-            self.assertEqual(len(source_cov),29)
-            self.assertTrue(all(int(r['sd_ci_draws'])==10000 and r['sd_2_hi'] for r in source_cov))
             partial=out/'partial'
             partial.mkdir()
-            for _,_,values in spec['data']:
-                del values['visqol']
-            joint.summarize(dict(spec,frozen_power=frozen,scalar_power_only=True),{},partial)
+            scalar_data=[[key,a,{k:v for k,v in values.items() if k!='visqol'}] for key,a,values in spec['data']]
+            joint.summarize(dict(spec,data=scalar_data,frozen_power=frozen,scalar_power_only=True),{},partial)
             self.assertFalse((partial/'joint_power.csv').exists())
             with (partial/'frozen_scalar_power.csv').open() as f:
                 bounds=list(csv.DictReader(f))
@@ -315,12 +307,24 @@ class FrozenBlend(unittest.TestCase):
                 trial_cov=list(csv.DictReader(f))
             self.assertEqual(len(trial_cov),15*55)
             self.assertTrue(all(r['common_draws']=='400' and r['trial_draws']=='400' for r in trial_cov))
+            published=dict(commit='published-scalar-run',rows=list(reversed(bounds)))
+            joint.summarize(dict(spec,frozen_power=frozen,published_scalar_power=published),vectors,out)
+            with (out/'joint_power.csv').open() as f:
+                selected=list(csv.DictReader(f))
+            with (out/'frozen_focus_covariance.csv').open() as f:
+                source_cov=list(csv.DictReader(f))
+            self.assertEqual(len(source_cov),29)
+            self.assertTrue(all(int(r['sd_ci_draws'])==10000 and r['sd_2_hi'] for r in source_cov))
         self.assertEqual(len(full),65)
         self.assertEqual(len(bounds),len(selected))
         for baseline,observed,bound in zip(full,selected,bounds,strict=True):
             self.assertTrue(all(observed.get(k)==v for k,v in baseline.items() if v))
             self.assertEqual(observed['checkpoint_sha256'],'checkpoint')
             self.assertEqual(observed['freeze_commit'],'freeze')
+            self.assertEqual((observed['scalar_bound_check'],observed['scalar_bound_commit']),('MATCH','published-scalar-run'))
+            self.assertEqual(observed['published_ten_test_passes'],bound['ten_test_passes'])
+            self.assertEqual(observed['published_four_fidelity_passes'],bound['four_fidelity_passes'])
+            self.assertAlmostEqual(int(observed['full_rule_passes'])/int(observed['draws']),float(observed['joint_power']))
             self.assertEqual(bound['excluded_tests'],'visqol,fad_clap')
             self.assertNotIn('joint_power',bound)
             for key in ('four_fidelity_passes','ten_test_passes','unsupported_fidelity_draws','n_pairs','n_sources_xband'):
@@ -328,6 +332,12 @@ class FrozenBlend(unittest.TestCase):
             self.assertLessEqual(float(observed['joint_power']),float(bound['ten_test_upper_bound']))
         plugin=next(r for r in selected if r['fidelity_scenario']=='FIT_PLUGIN')
         self.assertEqual((plugin['four_fidelity_passes'],plugin['ten_test_passes'],float(plugin['joint_power'])),('400','400',0.))
+        measured=dict(plugin,full_rule_passes=int(plugin['full_rule_passes']))
+        previous=next(r for r in bounds if joint.scenario_key(r)==joint.scenario_key(measured))
+        for changed in (dict(previous,ten_test_passes='399'),dict(previous,assumed_raw_kl_minus_s='.5')):
+            self.assertEqual(joint.compare_scalar_bound(measured,changed)['scalar_bound_check'],'REVIEW')
+        self.assertEqual(joint.compare_scalar_bound(dict(measured,full_rule_passes=401),previous)['scalar_bound_check'],'REVIEW')
+        self.assertEqual(joint.compare_scalar_bound(measured,None)['scalar_bound_check'],'MISSING_PUBLISHED_SCENARIO')
 
     def test_conditioning_k4_keeps_all_crossings_and_counts_joint_signs(self):
         from src.lanes.c3.iad_s_k4_v34 import check_conditioning

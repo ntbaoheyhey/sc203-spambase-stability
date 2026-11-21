@@ -2,7 +2,11 @@
 
 C3 đã nhận cả bản bỏ nhãn lỗi (`no-prompt`) và bản bỏ stem giọng (`no-vocal`). Mỗi bản đã render đủ năm mức w trên cùng 32 nguồn và 224 cặp. Cả hai khớp PCM của E3 tại w=0 cho từng cặp. Số đo mới phục vụ ước lượng đóng góp riêng của nhãn lỗi và stem so với hệ `prompt-vocal` đã khóa ở w=0,50.
 
-Tại 20:21 UTC ngày 21/11 (03:21 ngày 22/11 giờ Việt Nam), Kaggle báo cả tám job C3 đều RUNNING. Năm job mới gồm PQ/fast và CLAP/ViSQOL riêng cho từng ablation, cùng một job đo stem ở cả hai ablation. Ba job trước đó đang đo chất lượng bản phối của prompt-vocal, stem prompt-vocal trên 17 nguồn và stem D3 trên 15 nguồn. Kết luận D3 cần cận dưới CI95 vocal dương và ΔPQ trung bình ≥ −0,05 trên cùng phương án. SEP_SM_V đã đạt điều kiện PQ. [Hai hiệu PQ của D3](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix15-r1/d3_mix_paired.csv)
+C3-v35-021 đã giao verdict cuối **KILL cho D3** trên 15 nguồn vocal/105 cặp DEV_FIT. So với S, hiệu Multi-Mel-SNR vocal là +0,09050 dB [CI95 −0,39986 đến +0,52712] ở SEP_SM và −0,17638 dB [−0,96296 đến +0,43253] ở SEP_SM_V. Riêng SEP_SM_V đạt ngưỡng PQ trung bình. K4 khớp bốn hiệu, CI95 và 30 hàng theo nguồn. [Bảng D3 cho báo cáo thầy](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/SUMMARY.md)
+
+Năm job chấm hai ablation gồm PQ/fast và CLAP/ViSQOL cho từng bản, cùng một lượt đo stem trên 17 nguồn cho cả hai. Hai job còn lại của prompt-vocal đo chất lượng bản phối và stem. Mốc gần nhất ở STATE_C3.md.
+
+Bảng 4 theo C1-146 đã có K4 của mười lượt, gồm hai lần lỗi cấp GPU và lượt nối 22 bước cuối của no-prompt. Bốn lô render có tỷ số giây worker trên giây nhạc đầu vào 0,8330 (prompt-vocal), 0,7991 (no-prompt), 0,7900 (no-vocal) và 1,4392 (D3). [Thời gian và GPU-giờ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/SUMMARY.md)
 
 ViSQOL và FAD-CLAP của prompt-vocal là hai thước đo còn thiếu trong E0 toàn luật. C1-143 giữ G1 đóng ở cả năm cỡ mẫu. Trên FOCUS 28 nguồn/140 cặp, cận trên ở n=256 là 34,04% (CI95 Monte Carlo 33,12% đến 34,97%). DEV_GATE có 0 lần mở và 0 điểm. C1 đã tích hợp K4 của sáu hiệu chất lượng baseline vào báo cáo thầy tại `9cad01f5c0`. [K4 của E0](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/SUMMARY.md) · [K4 của baseline](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/SUMMARY.md)
 

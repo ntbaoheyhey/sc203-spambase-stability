@@ -257,6 +257,9 @@ if __name__=='__main__':
                 else:
                     spec['scalar_power_only'] = args.frozen_scalar_power
                     spec['frozen_power'] = dict(frozen,type_margins=type_margins)
+                    if args.frozen_joint_power:
+                        from run_scalar_k4_v34 import published_scalar_power
+                        spec['published_scalar_power'] = published_scalar_power(plan,spec['lock'])
             else:
                 if args.e0_candidate_family != family:
                     p.error('The quality K4 must use the family in the C2-147 freeze')
