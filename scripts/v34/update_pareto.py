@@ -936,7 +936,7 @@ def matched_blend_success(path):
                      f"| {float(r['target_pq']):.5f} | {matched}/{total} ({matched / total:.2%}) "
                      f"| {total - matched} | {wins}/{total} ({wins / total:.2%}) | {conditional} |")
     lines.extend(("", f"[Số đếm ghép theo nguồn và CI95 cho hai fidelity]({report_link(path)}) "
-                  "· [Số đếm FOCUS và cận DEV_FIT32 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)"))
+                  "· [Số đếm trực tiếp trên FOCUS và DEV_FIT32 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)"))
     return lines
 
 
@@ -948,21 +948,37 @@ def operating_effect(row, field, interval_field):
     return point
 
 
-def plot_joint_wins(groups, path):
-    labels = list(groups)
-    fig, ax = plt.subplots(figsize=(9, 2.1 + .48 * len(labels)), layout="constrained")
-    left = [0] * len(labels)
+def operating_counts(row):
+    total, matched, missed, blend, fixed, joint = (int(row[key]) for key in (
+        "draws", "supported_draws", "missing_crossings", "both_beat_blend", "both_beat_dft0", "joint_wins"))
+    if (total != 10000 or missed != total - matched or not 0 <= blend <= matched <= total
+            or not 0 <= fixed <= total or not max(0, blend + fixed - total) <= joint <= min(blend, fixed)):
+        raise ValueError(f"Inconsistent common-draw counts for {row['arm']}")
+    return total, matched, missed, blend, fixed, joint
+
+
+def plot_joint_wins(groups, path, panels=None):
+    sections = [("So với blend cùng PQ và DFT0 trên 28 nguồn FOCUS/vocal, 140 cặp", groups)]
+    if panels:
+        sections.append(("E3 ở điểm đã khóa w=0,25 trên ba panel phát triển", panels))
+    heights = [len(data) for _, data in sections]
+    fig, axes = plt.subplots(len(sections), 1, squeeze=False, sharex=True, height_ratios=heights,
+                             figsize=(9.7, 1.7 + .53 * sum(heights) + .5 * len(sections)), layout="constrained")
     categories = (("Thắng cả bốn phép so", "#237b73"), ("Thắng blend, trượt DFT0", "#8065a4"),
                   ("Có giao, trượt blend", "#e9b24e"), ("Thiếu giao PQ", "#c8cdd1"))
-    for i, (name, color) in enumerate(categories):
-        counts = [groups[label][i] for label in labels]
-        ax.barh(labels, counts, left=left, color=color, height=.62, label=name)
-        left = [start + count for start, count in zip(left, counts)]
-    ax.invert_yaxis()
-    ax.set(xlim=(0, 10000), xlabel="Lượt lấy lại nguồn", xticks=(0, 2500, 5000, 7500, 10000))
-    ax.set_title("So với blend cùng PQ và DFT0 trên 28 nguồn FOCUS/vocal, 140 cặp", loc="left")
-    ax.spines[["right", "top"]].set_visible(False)
-    ax.legend(loc="upper center", bbox_to_anchor=(.5, -.22), ncol=2, frameon=False)
+    for ax, (title, data) in zip(axes[:, 0], sections):
+        left = [0] * len(data)
+        for i, (name, color) in enumerate(categories):
+            counts = [parts[i] for parts in data.values()]
+            ax.barh(list(data), counts, left=left, color=color, height=.62, label=name)
+            left = [start + count for start, count in zip(left, counts)]
+        ax.invert_yaxis()
+        ax.set(xlim=(0, 10000), xticks=(0, 2500, 5000, 7500, 10000))
+        ax.set_title(title, loc="left", fontsize=12)
+        ax.spines[["right", "top"]].set_visible(False)
+    axes[-1, 0].set_xlabel("Lượt lấy lại nguồn")
+    handles, names = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, names, loc="outside lower center", ncol=2, frameon=False)
     fig.savefig(path, dpi=150, bbox_inches="tight", pad_inches=.12)
     plt.close(fig)
 
@@ -1052,7 +1068,47 @@ def operating_guard_summary(folder, points, labels):
     return lines
 
 
-def operating_point_summary(folders, out):
+def frozen_e3_panels(focus, path):
+    """Compare whole-mix fidelity on the three overlapping panels at the frozen strength."""
+    if not focus or not path or not path.is_file():
+        return [], {}
+    panels = {"DEV_FIT32": ("DEV_FIT32", "32", "224"), "FOCUS_union": ("FOCUS/vocal", "28", "140"),
+              "vocal_panel": ("Bản phối có giọng", "17", "119")}
+    rows = {"FOCUS_union": focus}
+    for row in optional_summary(path):
+        scope = row["scope"]
+        if row["arm"] == PRACTICAL[1] and scope in ("DEV_FIT32", "vocal_panel"):
+            if scope in rows:
+                raise ValueError(f"Duplicate frozen E3 row for {scope}")
+            rows[scope] = row
+    lines = ["", "### E3 ở w=0,25 trên ba panel", "",
+             "C3 chấm fidelity của toàn bản phối trong cả ba hàng. DEV_FIT32 bao gồm các nguồn ở hai panel còn lại. "
+             "FOCUS/vocal là quần thể đã khóa để C2 xét điểm H-C1. "
+             "Các CI95 trước blend dùng những lượt có giao PQ trong từng panel.", "",
+             "| Panel | Nguồn / cặp | Có giao | Thiếu giao | Thắng DFT0 | Thắng cả bốn / tổng "
+             "| ΔMel-SSIM trước blend [CI95] | ΔMulti-Mel-SNR trước blend, dB [CI95] |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    groups = {}
+    for scope, (name, n, pairs) in panels.items():
+        r = rows.get(scope)
+        if r is None:
+            lines.append(f"| {name} | {n} / {pairs} dự kiến | — | — | — | Chưa giao | — | — |")
+            continue
+        if (r["target_sources"], r["target_pairs"], r["seed"], r["planned_draws"]) != (n, pairs, "20261120", "10000"):
+            raise ValueError(f"Incompatible frozen E3 panel definition for {scope}")
+        if r["status"] in ("INCOMPLETE_PANEL", "INCOMPLETE_FOCUS"):
+            lines.append(f"| {name} | {r['n_sources']} / {r['n_pairs']} | — | — | — | Chưa đủ điểm | — | — |")
+            continue
+        if r["status"] not in ("SUPPORTED", "OUTSIDE_MEAN_CURVE") or (r["n_sources"], r["n_pairs"]) != (n, pairs):
+            raise ValueError(f"Invalid frozen E3 point or coverage for {scope}")
+        total, matched, missed, blend, fixed, joint = operating_counts(r)
+        mel, snr = (operating_effect(r, field, field + "_conditional") for field in ("blend_mel_ssim", "blend_mmsnr"))
+        lines.append(f"| {name} | {n} / {pairs} | {matched} | {missed} | {fixed} | {joint}/{total} | {mel} | {snr} |")
+        groups[f"{name} · {n}/{pairs}"] = (joint, blend - joint, matched - blend, missed)
+    return [*lines, "", f"[Hai panel C3 bổ sung trên DEV_FIT32 và bản phối có giọng]({report_link(path)})"], groups
+
+
+def operating_point_summary(folders, out, frozen_panel_path=None):
     """Report C3's common-draw counts and paired intervals on the locked FOCUS panel."""
     families = {"IAD_SONIC": "E3", "IAD_PLABELS_VSTEM_SONIC": "H-C1 prompt-vocal"}
     labels = {f"{family}_w{w:04d}": f"{name} w={w/1000:g}"
@@ -1097,11 +1153,7 @@ def operating_point_summary(folders, out):
         if r["status"] not in ("SUPPORTED", "OUTSIDE_MEAN_CURVE") or (
                 r["n_sources"], r["n_pairs"]) != (r["target_sources"], r["target_pairs"]):
             raise ValueError(f"Invalid FOCUS coverage or status for {arm}")
-        total, matched, missed, blend, fixed, joint = (int(r[key]) for key in (
-            "draws", "supported_draws", "missing_crossings", "both_beat_blend", "both_beat_dft0", "joint_wins"))
-        if (total != 10000 or missed != total - matched or not 0 <= blend <= matched <= total
-                or not 0 <= fixed <= total or not max(0, blend + fixed - total) <= joint <= min(blend, fixed)):
-            raise ValueError(f"Inconsistent common-draw counts for {arm}")
+        total, matched, missed, blend, fixed, joint = operating_counts(r)
         pq = f"{float(r['target_pq']):.5f}"
         if r["status"] == "OUTSIDE_MEAN_CURVE":
             pq += " (ngoài miền blend trung bình)"
@@ -1115,12 +1167,14 @@ def operating_point_summary(folders, out):
             effects.append(f"| {name} | {title} | {blend_effect} | {operating_effect(r, field, field)} |")
     if groups:
         figure = "P1_FOCUS_JOINT.png"
-        plot_joint_wins(groups, out / figure)
+        panel_lines, panel_groups = frozen_e3_panels(rows.get(PRACTICAL[1]), frozen_panel_path)
+        plot_joint_wins(groups, out / figure, panel_groups)
         lines.extend(("", f"![Số lượt thắng và số lượt thiếu giao ở từng mức w]({figure})", "",
                       "Các hiệu dưới đây dùng 28 nguồn/140 cặp. CI95 trước blend dùng các lượt có giao. "
                       "CI95 trước DFT0 dùng đủ 10.000 lượt.", "",
                       "| Hệ và w | Fidelity | Hiệu trước blend [CI95 có điều kiện] | Hiệu trước DFT0 [CI95] |",
                       "|---|---|---:|---:|", *effects))
+        lines.extend(panel_lines)
     lines.extend(("", "#### Các biên chất lượng trên dữ liệu phát triển", "",
                   "C2 xét ước lượng điểm khi chọn mức w. Mỗi mức có tám điều kiện gồm PQ, ViSQOL, KL, FAD-CLAP "
                   "và sai số trên bốn loại lỗi đơn. Kết luận G1 cần E0 của ứng viên và kiểm định trên DEV_GATE.",
@@ -2251,7 +2305,8 @@ def main():
     e3_operating = base / "sc203-c3-v34-operating-e3-focus-r1"
     if grid_sizes == {"16"} and dft_release and (e3_operating / "operating_points.csv").is_file():
         operating_dirs.insert(0, e3_operating)
-    operating_lines = operating_point_summary(operating_dirs, out)
+    operating_lines = operating_point_summary(operating_dirs, out,
+        base / "sc203-c3-v34-operating-e3-fit-vocal-r1/operating_points.csv")
     e2_rows = panels.get("DEV_FIT_E2_4")
     plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name,
          iads_range, eq_comparisons, conditioning_points, e2_rows, xband=xband, stems=stems)

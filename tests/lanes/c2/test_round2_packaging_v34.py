@@ -1,7 +1,10 @@
 """Exercise the private worker packager in a temporary directory outside the live job queue."""
 import ast
+import csv
+import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -88,3 +91,49 @@ class RoundTwoPackages(unittest.TestCase):
         self.assertNotIn('separator', spec)
         self.assertNotIn('install_vocal_runtime', functions)
         self.assertIn('doanemily/sc203-c2-v34-iads-train-r2', inputs['kernel_sources'])
+
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The probe worker uses NumPy')
+    def test_cpu_worker_pairs_three_completed_train_results_offline(self):
+        jobs = []
+        for arm, (variant, modes) in enumerate(pkg.ROUND2_VARIANTS.items(), 1):
+            job = 'c2-train-' + variant
+            jobs.append(job)
+            folder = self.jobs / job
+            output = folder / 'collected/iad-train'
+            output.mkdir(parents=True)
+            pkg.write_json(folder / 'manifest.json', dict(kernel_ref='owner/' + job, data_scope='POOL_TRAIN',
+                                                           result_path='iad-train/result.json'))
+            recipe = dict(seed=20333, probe_sources=8, manifest_sha256='manifest', latent_contract_sha256='latents',
+                          loss='reconstruction', lr=.001, frames=16, halo_frames=2, accumulation=4)
+            pkg.write_json(output / 'recipe.json', recipe)
+            rows = [dict(source_id=str(i), variant_id=str(i), chunk_index=0, start_sample=i, frames=16,
+                         loss=arm, wave_l1=arm / 4, mrstft=arm * 3 / 4) for i in range(8)]
+            result = dict(status='COMPLETE', step=2000, sources=147, x_source='x', no_x=False,
+                          latent_source='sonic', checkpoint_sha256=str(arm) * 64,
+                          architecture=dict(trainable_parameters=459812, prompt_mode=modes[0], vocal_mode=modes[1]),
+                          fixed_probe_before=dict(rows=rows), fixed_probe_after=dict(rows=list(reversed(rows))))
+            pkg.write_json(output / 'result.json', result)
+        args = SimpleNamespace(job_id='c2-v34-round2-probes-test', account='doanemily', claim_id='H-C1',
+                               timeout=600, probe_jobs=jobs)
+        no_prompt = self.jobs / jobs[1] / 'collected/iad-train/result.json'
+        saved = pkg.read_json(no_prompt)
+        pkg.write_json(no_prompt, dict(saved, status='RESUME_REQUIRED', step=1978))
+        with self.assertRaisesRegex(ValueError, 'completed 2,000-step no-prompt'):
+            pkg.round2_probes(args)
+        self.assertFalse((self.jobs / args.job_id).exists())
+        pkg.write_json(no_prompt, saved)
+        pkg.round2_probes(args)
+        folder = self.jobs / args.job_id
+        meta = pkg.read_json(folder / 'kernel-metadata.json')
+        self.assertTrue(meta['is_private'])
+        self.assertFalse(meta['enable_gpu'] or meta['enable_internet'] or meta['kernel_sources'] or meta['dataset_sources'])
+        subprocess.run([sys.executable, '-B', folder / 'run.py'], cwd=folder, check=True)
+        manifest = pkg.read_json(folder / 'manifest.json')
+        measured = pkg.read_json(folder / manifest['result_path'])
+        self.assertEqual(measured['full_minus_control_loss'], {'no-prompt': -1, 'no-vocal': -2})
+        self.assertEqual(measured['n_sources'], 8)
+        with (folder / 'round2-train-probes/paired_train_probes.csv').open(newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual({(row['reference'], row['metric']) for row in rows},
+                         {(ref, metric) for ref in ('no-prompt', 'no-vocal') for metric in ('loss', 'wave_l1', 'mrstft')})
+        self.assertTrue(all((row['n_windows'], row['draws']) == ('8', '10000') for row in rows))

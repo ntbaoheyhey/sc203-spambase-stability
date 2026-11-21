@@ -178,6 +178,26 @@ class ParetoControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "common-draw counts"):
                 self.pareto.operating_point_summary([folder], folder)
 
+    def test_frozen_e3_comparison_uses_the_matching_panel_and_strength(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        focus = self.pareto.optional_summary(base / "sc203-c3-v34-operating-e3-focus-r1/operating_points.csv")[0]
+        path = base / "sc203-c3-v34-operating-e3-fit-vocal-r1/operating_points.csv"
+        lines, groups = self.pareto.frozen_e3_panels(focus, path)
+        self.assertEqual(groups["DEV_FIT32 · 32/224"], (9295, 0, 12, 693))
+        self.assertEqual(groups["FOCUS/vocal · 28/140"], (8034, 0, 388, 1578))
+        self.assertEqual(groups["Bản phối có giọng · 17/119"], (8814, 0, 468, 718))
+        self.assertIn("+0.23319 [-0.03597, +0.52512]", "\n".join(lines))
+        with TemporaryDirectory() as tmp:
+            partial = Path(tmp) / "operating_points.csv"
+            rows = [r for r in self.pareto.optional_summary(path) if r["arm"] != focus["arm"] or r["scope"] == "DEV_FIT32"]
+            with partial.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0])
+                writer.writeheader()
+                writer.writerows(rows)
+            lines, groups = self.pareto.frozen_e3_panels(focus, partial)
+            self.assertNotIn("Bản phối có giọng · 17/119", groups)
+            self.assertIn("17 / 119 dự kiến", "\n".join(lines))
+
     def test_guard_coverage_and_fad_use_the_exact_arm_and_source_draws(self):
         source = ROOT / "outputs/lanes/c3/devfit32_v34"
         e3 = "IAD_SONIC_w0250"

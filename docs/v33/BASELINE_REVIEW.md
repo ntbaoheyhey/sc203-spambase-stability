@@ -1,5 +1,22 @@
 # Baseline DEV_FIT: giữ kết quả bất lợi và cohort riêng
 
+## Chất lượng bản phối D3 trên 15 nguồn có giọng
+
+Trên 15 nguồn DEV_FIT/105 cặp, chỉ SEP_SM_V đạt ngưỡng trung bình ΔPQ ≥ −0,05 so với S. Cả hai cách phối đều có tám nguồn đạt mức này khi xem từng bài. Nhóm đã đăng ký quyết định theo trung bình cân đều nguồn. Mỗi nguồn đóng góp bảy biến thể. CI95 dưới đây lấy trực tiếp từ 10.000 lượt bootstrap ghép theo nguồn của C3-v35-005. [Điểm toàn panel](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix15-r1/d3_mix_paired.csv) · [Hai hiệu PQ trong mỗi bài](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix15-r1/d3_mix_sources.csv)
+
+| Cách phối trừ S | Trung bình ΔPQ, 15 nguồn/105 cặp [CI95] | Số nguồn có ΔPQ ≥ −0,05 | Khoảng của 15 trung bình khi bỏ lần lượt một nguồn, 14 nguồn/98 cặp | Số lần trung bình ≥ −0,05 |
+|---|---:|---:|---:|---:|
+| SEP_SM | −0,05907 [−0,20245 đến +0,05894] | 8/15 | −0,09283 đến −0,00506 | 3/15 |
+| SEP_SM_V | −0,02858 [−0,08429 đến +0,02615] | 8/15 | −0,04028 đến −0,01284 | 15/15 |
+
+Phép xem độ nhạy được thực hiện sau khi có điểm PQ. Với mỗi bài, C1 lấy tổng của 15 hiệu PQ theo nguồn trừ hiệu của bài đó rồi chia cho 14. Hai đầu khoảng là giá trị nhỏ nhất và lớn nhất trong 15 phép tính. Quyết định D3 vẫn lấy đủ 15 nguồn đã khóa. [Mã dựng hình và tính độ nhạy](../../scripts/v34/plot_d3_pq.py)
+
+Cùng một tín hiệu giọng phục hồi được ghép với hai phần nền. SEP_SM_V có PQ cao hơn SEP_SM ở 8/15 nguồn. Trên nguồn 2153555, ΔPQ trước S là −0,81510 cho SEP_SM và −0,15384 cho SEP_SM_V. Trên nguồn 1085262, thứ tự đảo lại với +0,41363 và +0,09970. Hình nối hai phép đo của cùng một nguồn. Kết luận chung còn cần điểm giọng HTDemucs trên bản phối cuối và lần tính lại của C3. [Phép phối](../../src/lanes/c4/baselines/v33_transforms.py) · [Điểm theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix15-r1/d3_mix_sources.csv)
+
+![Hai hiệu PQ theo từng bài và CI95 của trung bình 15 nguồn](../v34/D3_PQ_15_SOURCES.png)
+
+## POST và các baseline phát triển trước đó
+
 POST tăng nhẹ điểm Audiobox PQ và giảm ViSQOL so với S trên bốn nguồn DEV_FIT ban đầu, 28 cặp. Mel-SSIM, LSD và KL cũng bất lợi. PQ tuyệt đối của POST là 7,38814 [CI95 6,45765 đến 8,15900], ViSQOL là 3,60673 [3,52080 đến 3,68778]. C3-v34-051 đã giao hai điểm và các hiệu cân đều theo nguồn. C3-v34-054 tính lại độc lập cả hai hiệu cùng CI95 từ điểm gốc. FAD của POST và 28 nguồn bổ sung còn mở. [K4 cho bản thảo](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv) · [PQ và ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
 
 | Metric, POST − S | n nguồn / cặp | Delta [CI95] |

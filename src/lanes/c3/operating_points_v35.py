@@ -1,4 +1,4 @@
-"""Observed FOCUS operating points and guard coverage for C2-141."""
+"""Paired operating points on DEV_FIT panels and the FOCUS selection guards for C2-141."""
 from collections import Counter
 
 import numpy as np
@@ -6,7 +6,7 @@ import numpy as np
 from devfit32_fad_v34 import PairedFAD
 from devfit32_tables_v34 import draws
 from e0_focus_v34 import DRAWS, SEED, blend_grid, operating_grid, paired_matrix, population, write
-from e3_comparisons_v34 import point_crossings
+from e3_comparisons_v34 import ABLATIONS, PROMPT_VOCAL, STRENGTHS, point_crossings
 from joint_power_v34 import KL_MARGIN, PQ_MARGIN, TYPE_ENDPOINTS
 from matched_power_v34 import METRICS, matched_fidelity
 
@@ -20,8 +20,9 @@ def interval(values):
 def fidelity_result(matrix, grid, prefix):
     """Columns are candidate, fixed DFT0, then the ordered frozen grid starting at S."""
     if prefix['n_sources'] != prefix['target_sources'] or prefix['n_pairs'] != prefix['target_pairs']:
-        row = dict(prefix, status='INCOMPLETE_FOCUS', planned_draws=DRAWS, draws=0, joint_wins=None)
-        return row, [dict(prefix, status='INCOMPLETE_FOCUS')]
+        status = 'INCOMPLETE_FOCUS' if prefix.get('scope','FOCUS_union') == 'FOCUS_union' else 'INCOMPLETE_PANEL'
+        row = dict(prefix, status=status, planned_draws=DRAWS, draws=0, joint_wins=None)
+        return row, [dict(prefix, status=status)]
     assert grid[0] == 'S' and matrix.shape == (prefix['n_sources'],len(grid)+2,len(METRICS))
     assert np.isfinite(matrix).all()
     source_draws = draws(len(matrix))
@@ -93,25 +94,78 @@ def fad_guard(prefix, arm, groups, vectors, counts, cache):
     return guard_result(prefix,'fad_clap','S','upper',.02,groups,complete,point,samples)
 
 
-def summarize(spec, scores, vectors, out):
+def export_round_two_inputs(members, scores, aliases, out):
+    """Export source means and original single-xband variants for C2's contribution analysis."""
+    singles, vocal, focus = population(members)
+    families = {a.rpartition('_w')[0] for _,a in scores}
+    arms = [('S',None),('DFT0_SONIC',None)]
+    for family in ('IAD_SONIC',PROMPT_VOCAL,*ABLATIONS):
+        if family in families:
+            arms.extend((f'{family}_w{w:04d}', w/1000) for w in STRENGTHS)
+    metrics = (*METRICS,'visqol','lsd','kl')
+    sources = []
+    for scope, keys in [('DEV_FIT32',members),('FOCUS_union',focus),('vocal_panel',vocal)]:
+        groups = {}
+        for key in sorted(keys):
+            groups.setdefault(members[key]['source_id'],[]).append(key)
+        for sid, group in sorted(groups.items()):
+            for arm, _ in arms:
+                for metric in metrics:
+                    values = [scores[k,arm][metric] for k in group if scores.get((k,arm),{}).get(metric) is not None]
+                    complete = len(values) == len(group)
+                    sources.append(dict(scope=scope,source_id=sid,arm=arm,metric=metric,n_variants=len(values),
+                                        n_eligible=len(group),complete=complete,value=np.mean(values) if complete else None))
+    xband = sorted(k for k in singles if members[k]['types']==['xband'])
+    counts = Counter(members[k]['source_id'] for k in xband)
+    assert len(xband)==9 and len(counts)==8
+    variants = []
+    for k in xband:
+        sid = members[k]['source_id']
+        for arm,w in arms:
+            values = scores.get((k,arm),{})
+            variants.append(dict(row_id=k,source_id=sid,arm=arm,w=w,n_variants=counts[sid],
+                                 pcm_alias_of=aliases.get((k,arm)),
+                                 **{m:values.get(m) for m in (*metrics,TYPE_ENDPOINTS['xband'])}))
+    write(out/'round_two_source_arm_metric.csv',sources)
+    write(out/'round_two_xband_variants.csv',variants)
+
+
+def summarize(spec, scores, vectors, out, aliases=None):
     members = spec['rows']
     grid = blend_grid(spec)
     assert len(grid) == 16
-    _,_,focus = population(members)
-    sizes = Counter(members[k]['source_id'] for k in focus)
-    assert (len(sizes),len(focus)) == (28,140)
-    groups = [sorted(k for k in focus if members[k]['source_id']==sid) for sid in sorted(sizes)]
+    _,vocal,focus = population(members)
+    masks = {'FOCUS_union':focus, 'DEV_FIT32':set(members), 'vocal_panel':vocal}
+    targets = {'FOCUS_union':(28,140), 'DEV_FIT32':(32,224), 'vocal_panel':(17,119)}
+    panels = spec.get('operating_panels') or ['FOCUS_union']
+    out.mkdir(exist_ok=True)
+    if spec.get('round_two_inputs'):
+        export_round_two_inputs(members,scores,aliases or {},out)
+    operating, roots = [], []
+    controls = ['DFT0_SONIC',*grid]
+    for scope in panels:
+        keys = masks[scope]
+        sizes = Counter(members[k]['source_id'] for k in keys)
+        assert (len(sizes),len(keys)) == targets[scope]
+        for arm in operating_grid(spec)[1:]:
+            matrix, ids = paired_matrix(members,scores,keys,[arm,*controls],METRICS,return_sources=True)
+            description = dict(scope=scope,arm=arm,seed=SEED,n_sources=len(ids),n_pairs=sum(sizes[i] for i in ids),
+                               target_sources=len(sizes),target_pairs=len(keys))
+            row, solutions = fidelity_result(matrix,grid,description)
+            operating.append(row)
+            roots.extend(solutions)
+    write(out/'operating_points.csv',operating)
+    write(out/'operating_crossings.csv',roots)
+    if 'FOCUS_union' not in panels:
+        return
+    source_ids = sorted({members[k]['source_id'] for k in focus})
+    groups = [sorted(k for k in focus if members[k]['source_id']==sid) for sid in source_ids]
     subset = {label:[[k for k in g if members[k]['types']==[label] and not members[k]['hidden_clipping'][0]]
                      for g in groups] for label in TYPE_ENDPOINTS}
     counts = np.asarray([np.bincount(row,minlength=len(groups)) for row in draws(len(groups))])
-    operating, roots, guards, fad_cache = [], [], [], {}
+    guards, fad_cache = [], {}
     for arm in operating_grid(spec)[1:]:
         prefix = dict(scope='FOCUS_union', arm=arm, seed=SEED)
-        matrix, ids = paired_matrix(members,scores,focus,[arm,'DFT0_SONIC',*grid],METRICS,return_sources=True)
-        row, solutions = fidelity_result(matrix,grid,dict(prefix,n_sources=len(ids),n_pairs=sum(sizes[i] for i in ids),
-                                                         target_sources=len(groups),target_pairs=len(focus)))
-        operating.append(row)
-        roots.extend(solutions)
         for metric, ref, sense, margin in [('pq','DFT0_SONIC','lower',-PQ_MARGIN),
                                             ('visqol','S','lower',-.02), ('kl','S','upper',KL_MARGIN)]:
             guards.append(scalar_guard(prefix,arm,ref,metric,sense,margin,groups,scores,counts))
@@ -119,7 +173,4 @@ def summarize(spec, scores, vectors, out):
             guards.append(scalar_guard(dict(prefix,mask='locked_single_'+label),arm,'S',metric,'upper',spec['type_margins'][label],
                                        subset[label],scores,counts))
         guards.append(fad_guard(prefix,arm,groups,vectors,counts,fad_cache))
-    out.mkdir(exist_ok=True)
-    write(out/'operating_points.csv',operating)
-    write(out/'operating_crossings.csv',roots)
     write(out/'operating_guards.csv',guards)

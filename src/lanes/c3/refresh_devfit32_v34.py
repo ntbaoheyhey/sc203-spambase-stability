@@ -106,7 +106,7 @@ def main(spec,out):
     apply_pcm_aliases(aliases, scores, embeddings)
     if spec.get('operating_points_only'):
         from operating_points_v35 import summarize
-        summarize(spec,scores,embeddings,out)
+        summarize(spec,scores,embeddings,out,aliases)
         return
     if spec.get('focus_sources_only'):
         from e0_focus_v34 import population, write

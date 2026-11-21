@@ -40,6 +40,18 @@ Các hiệu dưới đây dùng 28 nguồn/140 cặp. CI95 trước blend dùng 
 | E3 w=1 | Mel-SSIM | +0.06640 [+0.03512, +0.09492] | +0.13564 [+0.11414, +0.15728] |
 | E3 w=1 | Multi-Mel-SNR (dB) | -0.09874 [-0.50042, +0.33533] | +1.47409 [+1.12014, +1.85114] |
 
+### E3 ở w=0,25 trên ba panel
+
+C3 chấm fidelity của toàn bản phối trong cả ba hàng. DEV_FIT32 bao gồm các nguồn ở hai panel còn lại. FOCUS/vocal là quần thể đã khóa để C2 xét điểm H-C1. Các CI95 trước blend dùng những lượt có giao PQ trong từng panel.
+
+| Panel | Nguồn / cặp | Có giao | Thiếu giao | Thắng DFT0 | Thắng cả bốn / tổng | ΔMel-SSIM trước blend [CI95] | ΔMulti-Mel-SNR trước blend, dB [CI95] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | 9307 | 693 | 10000 | 9295/10000 | +0.03849 [+0.02957, +0.04832] | +0.24981 [+0.09602, +0.45670] |
+| FOCUS/vocal | 28 / 140 | 8422 | 1578 | 10000 | 8034/10000 | +0.03422 [-0.00446, +0.04403] | +0.26265 [-0.03767, +0.53758] |
+| Bản phối có giọng | 17 / 119 | 9282 | 718 | 10000 | 8814/10000 | +0.03696 [+0.01562, +0.04672] | +0.23319 [-0.03597, +0.52512] |
+
+[Hai panel C3 bổ sung trên DEV_FIT32 và bản phối có giọng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-fit-vocal-r1/operating_points.csv)
+
 #### Các biên chất lượng trên dữ liệu phát triển
 
 C2 xét ước lượng điểm khi chọn mức w. Mỗi mức có tám điều kiện gồm PQ, ViSQOL, KL, FAD-CLAP và sai số trên bốn loại lỗi đơn. Kết luận G1 cần E0 của ứng viên và kiểm định trên DEV_GATE.
@@ -92,7 +104,7 @@ Mỗi lượt lấy lại nguồn chỉ thành công khi blend đạt PQ của E
 | FOCUS/vocal | 0.75 | 28 / 140 | 7.49720 | 9771/10000 (97.71%) | 229 | 7372/10000 (73.72%) | 7372/9771 (75.45%) |
 | FOCUS/vocal | 1 | 28 / 140 | 7.44071 | 9997/10000 (99.97%) | 3 | 3633/10000 (36.33%) | 3633/9997 (36.34%) |
 
-[Số đếm ghép theo nguồn và CI95 cho hai fidelity](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Số đếm FOCUS và cận DEV_FIT32 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)
+[Số đếm ghép theo nguồn và CI95 cho hai fidelity](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Số đếm trực tiếp trên FOCUS và DEV_FIT32 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)
 
 ### Power E0 của điểm vận hành trước DEV_GATE
 

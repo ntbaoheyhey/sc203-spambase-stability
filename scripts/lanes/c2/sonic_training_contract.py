@@ -1,4 +1,18 @@
-"""Metadata-only admission contract for the first paired practical-latent round."""
+"""Training contracts for the practical-latent decoder experiments."""
+ROUND2_VARIANTS = {'prompt-vocal': ('labels', 'stem'), 'no-prompt': ('null', 'stem'),
+                   'no-vocal': ('labels', 'null')}
+
+
+def validate_round2_result(variant, result):
+    if (result['status'] != 'COMPLETE' or result['step'] != 2000 or result['sources'] != 147
+            or result['no_x'] or result['x_source'] != 'x' or result['latent_source'] != 'sonic'):
+        raise ValueError(f'Expected a completed 2,000-step {variant} checkpoint on 147 TRAIN sources')
+    arch = result['architecture']
+    if (arch['trainable_parameters'] != 459812
+            or (arch['prompt_mode'], arch['vocal_mode']) != ROUND2_VARIANTS[variant]):
+        raise ValueError(f'The checkpoint architecture differs from {variant}')
+
+
 def validate_shared(shared,release,smoke_recipe):
     if shared.get('phase')!='E3-round1' or shared.get('paired_owner')!='C4' or shared.get('design_round')!=1:
         raise ValueError('An explicit paired round-one E3 recipe is required')
