@@ -936,8 +936,106 @@ def matched_blend_success(path):
                      f"| {float(r['target_pq']):.5f} | {matched}/{total} ({matched / total:.2%}) "
                      f"| {total - matched} | {wins}/{total} ({wins / total:.2%}) | {conditional} |")
     lines.extend(("", f"[Số đếm ghép theo nguồn và CI95 cho hai fidelity]({report_link(path)}) "
-                  "· [Cận số lượt E3 vượt cả blend và DFT0 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)"))
+                  "· [Số đếm FOCUS và cận DEV_FIT32 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)"))
     return lines
+
+
+def operating_effect(row, field, interval_field):
+    point = f"{float(row[field]):+.5f}" if row.get(field) else "—"
+    lo, hi = row.get(interval_field + "_lo"), row.get(interval_field + "_hi")
+    if lo and hi:
+        return f"{point} [{float(lo):+.5f}, {float(hi):+.5f}]"
+    return point
+
+
+def plot_joint_wins(groups, path):
+    labels = list(groups)
+    fig, ax = plt.subplots(figsize=(9, 2.1 + .48 * len(labels)), layout="constrained")
+    left = [0] * len(labels)
+    categories = (("Thắng cả bốn phép so", "#237b73"), ("Thắng blend, trượt DFT0", "#8065a4"),
+                  ("Có giao, trượt blend", "#e9b24e"), ("Thiếu giao PQ", "#c8cdd1"))
+    for i, (name, color) in enumerate(categories):
+        counts = [groups[label][i] for label in labels]
+        ax.barh(labels, counts, left=left, color=color, height=.62, label=name)
+        left = [start + count for start, count in zip(left, counts)]
+    ax.invert_yaxis()
+    ax.set(xlim=(0, 10000), xlabel="Lượt lấy lại nguồn", xticks=(0, 2500, 5000, 7500, 10000))
+    ax.set_title("So với blend cùng PQ và DFT0 trên 28 nguồn FOCUS/vocal, 140 cặp", loc="left")
+    ax.spines[["right", "top"]].set_visible(False)
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, -.22), ncol=2, frameon=False)
+    fig.savefig(path, dpi=150, bbox_inches="tight", pad_inches=.12)
+    plt.close(fig)
+
+
+def operating_point_summary(folders, out):
+    """Report C3's common-draw counts and paired intervals on the locked FOCUS panel."""
+    families = {"IAD_SONIC": "E3", "IAD_PLABELS_VSTEM_SONIC": "H-C1 prompt-vocal"}
+    labels = {f"{family}_w{w:04d}": f"{name} w={w/1000:g}"
+              for family, name in families.items() for w in WEIGHTS[1:]}
+    rows, links = {}, []
+    for folder in dict.fromkeys(folder.resolve() for folder in folders):
+        path = folder / "operating_points.csv"
+        accepted = [r for r in optional_summary(path) if r["scope"] == "FOCUS_union" and r["arm"] in labels]
+        if not accepted:
+            raise ValueError(f"No FOCUS operating points for E3 or prompt-vocal in {path}")
+        for r in accepted:
+            arm = r["arm"]
+            if arm in rows or (r["seed"], r["target_sources"], r["target_pairs"], r["planned_draws"]) != (
+                    "20261120", "28", "140", "10000"):
+                raise ValueError(f"Duplicate or incompatible FOCUS operating point for {arm} in {path}")
+            rows[arm] = r
+        names = ", ".join(dict.fromkeys(families[r["arm"].rsplit("_w", 1)[0]] for r in accepted))
+        for filename, description in (("operating_points.csv", "Điểm và CI95"),
+                                      ("operating_crossings.csv", "Nghiệm PQ"),
+                                      ("operating_guards.csv", "Biên chất lượng và độ phủ")):
+            source = folder / filename
+            if source.is_file():
+                links.append(f"[{description}, {names}]({report_link(source)})")
+    if not rows:
+        return []
+    lines = ["", "### Số lượt thắng đồng thời trước blend và DFT0 trên FOCUS/vocal", "",
+             "C3 so Mel-SSIM và Multi-Mel-SNR với nghiệm blend mạnh nhất của từng metric ở cùng PQ và với DFT0 cố định. "
+             "Cả bốn hiệu phải dương trên cùng lượt nguồn. Mỗi lượt thiếu giao PQ vẫn nằm trong mẫu số và đóng góp 0 lượt thắng. "
+             "C2 còn xét các biên chất lượng khi chọn điểm phát triển.", "",
+             "| Hệ và w | Nguồn / cặp | PQ đích | Có giao | Thiếu giao | Thắng blend | Thắng DFT0 | Thắng cả bốn / tổng |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    effects, groups = [], {}
+    for arm, name in labels.items():
+        if arm not in rows:
+            continue
+        r = rows[arm]
+        coverage = f"{r['n_sources']} / {r['n_pairs']}"
+        if r["status"] == "INCOMPLETE_FOCUS":
+            lines.append(f"| {name} | {coverage} | — | — | — | — | — | Chưa đủ 28 nguồn/140 cặp |")
+            continue
+        if r["status"] not in ("SUPPORTED", "OUTSIDE_MEAN_CURVE") or (
+                r["n_sources"], r["n_pairs"]) != (r["target_sources"], r["target_pairs"]):
+            raise ValueError(f"Invalid FOCUS coverage or status for {arm}")
+        total, matched, missed, blend, fixed, joint = (int(r[key]) for key in (
+            "draws", "supported_draws", "missing_crossings", "both_beat_blend", "both_beat_dft0", "joint_wins"))
+        if (total != 10000 or missed != total - matched or not 0 <= blend <= matched <= total
+                or not 0 <= fixed <= total or not max(0, blend + fixed - total) <= joint <= min(blend, fixed)):
+            raise ValueError(f"Inconsistent common-draw counts for {arm}")
+        pq = f"{float(r['target_pq']):.5f}"
+        if r["status"] == "OUTSIDE_MEAN_CURVE":
+            pq += " (ngoài miền blend trung bình)"
+        lines.append(f"| {name} | {coverage} | {pq} | {matched} | {missed} | {blend} | {fixed} "
+                     f"| {joint}/{total} ({joint/total:.2%}) |")
+        groups[name] = (joint, blend - joint, matched - blend, missed)
+        for metric, title in (("mel_ssim", "Mel-SSIM"), ("mmsnr", "Multi-Mel-SNR (dB)")):
+            field = "blend_" + metric
+            blend_effect = operating_effect(r, field, field + "_conditional")
+            field = "dft0_" + metric
+            effects.append(f"| {name} | {title} | {blend_effect} | {operating_effect(r, field, field)} |")
+    if groups:
+        figure = "P1_FOCUS_JOINT.png"
+        plot_joint_wins(groups, out / figure)
+        lines.extend(("", f"![Số lượt thắng và số lượt thiếu giao ở từng mức w]({figure})", "",
+                      "Các hiệu dưới đây dùng 28 nguồn/140 cặp. CI95 trước blend dùng các lượt có giao. "
+                      "CI95 trước DFT0 dùng đủ 10.000 lượt.", "",
+                      "| Hệ và w | Fidelity | Hiệu trước blend [CI95 có điều kiện] | Hiệu trước DFT0 [CI95] |",
+                      "|---|---|---:|---:|", *effects))
+    return [*lines, "", " · ".join(links)]
 
 
 def design_power_summary(path, arm):
@@ -1927,6 +2025,8 @@ def main():
     parser.add_argument("--post-summary", type=Path, help="C3's four-source POST PQ and ViSQOL summary")
     parser.add_argument("--comparison-dir", type=Path, help="C3 summary directory containing e3_paired.csv")
     parser.add_argument("--joint-dir", type=Path, help="C3 directory with joint controls and blend support on the matching grid")
+    parser.add_argument("--operating-dir", type=Path, action="append", default=[],
+                        help="Add a C3 FOCUS operating_points.csv directory for the four paired fidelity contrasts.")
     parser.add_argument("--eq-dir", type=Path, help="C3 summary directory for the single-effect FOCUS EQ comparator")
     parser.add_argument("--candidate-e0", nargs=2, metavar=("JOINT_POWER_CSV", "ARM"),
                         help="Show C3's full-rule power at this exact candidate arm and operating strength.")
@@ -2056,6 +2156,11 @@ def main():
             panel = [r for r in optional_summary(c2_dir / path) if float(r["e3_w"]) == 0.25]
             if panel:
                 stems[path] = panel
+    operating_dirs = list(args.operating_dir)
+    e3_operating = base / "sc203-c3-v34-operating-e3-focus-r1"
+    if grid_sizes == {"16"} and dft_release and (e3_operating / "operating_points.csv").is_file():
+        operating_dirs.insert(0, e3_operating)
+    operating_lines = operating_point_summary(operating_dirs, out)
     e2_rows = panels.get("DEV_FIT_E2_4")
     plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name,
          iads_range, eq_comparisons, conditioning_points, e2_rows, xband=xband, stems=stems)
@@ -2155,6 +2260,7 @@ def main():
           if headline_rows else []),
         f"![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới]({fig_name})",
         "",
+        *operating_lines,
         *(matched_blend_success(c2_dir / "v34_blend16_support_partition.csv") if grid_sizes == {"16"} else []),
         *e0_lines,
         *sensitivity,

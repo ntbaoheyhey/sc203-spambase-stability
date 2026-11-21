@@ -147,6 +147,36 @@ class ParetoControls(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.pareto.matched_blend_success(path)
 
+    def test_operating_points_use_joint_counts_and_preserve_incomplete_support(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1"
+        with (base / "operating_points.csv").open(newline="") as stream:
+            template = next(csv.DictReader(stream))
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / "operating_points.csv"
+            outside = dict(template, arm="IAD_PLABELS_VSTEM_SONIC_w0250", status="OUTSIDE_MEAN_CURVE",
+                           supported_draws="5200", missing_crossings="4800", both_beat_blend="4100",
+                           both_beat_dft0="5800", joint_wins="1700", joint_win_rate="0.17",
+                           blend_mel_ssim="", blend_mmsnr="")
+            partial = dict(outside, arm="IAD_PLABELS_VSTEM_SONIC_w0500", status="INCOMPLETE_FOCUS",
+                           n_sources="12", n_pairs="61", draws="0", joint_wins="")
+            def write_rows(rows):
+                with path.open("w", newline="") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=template)
+                    writer.writeheader()
+                    writer.writerows(rows)
+
+            write_rows([outside, partial])
+            report = "\n".join(self.pareto.operating_point_summary([base, folder], folder))
+            self.assertIn("8422 | 1578 | 8034 | 10000 | 8034/10000 (80.34%)", report)
+            self.assertIn("ngoài miền blend trung bình) | 5200 | 4800 | 4100 | 5800 | 1700/10000 (17.00%)", report)
+            self.assertIn("| H-C1 prompt-vocal w=0.25 | Mel-SSIM | — [-0.00446, +0.04403] | +0.03796 [+0.03013, +0.04562]", report)
+            self.assertIn("| 12 / 61 | — | — | — | — | — | Chưa đủ 28 nguồn/140 cặp |", report)
+            self.assertTrue((folder / "P1_FOCUS_JOINT.png").is_file())
+            write_rows([dict(outside, joint_wins="4101")])
+            with self.assertRaisesRegex(ValueError, "common-draw counts"):
+                self.pareto.operating_point_summary([folder], folder)
+
     def test_shuffle_quality_preserves_sign_and_requires_the_same_draws(self):
         key = dict(scope="FOCUS_union", arm="IAD_SHUFFLE_SONIC_w0250", reference="IAD_SONIC_w0250",
                    n_sources="28", n_pairs="140", seed="20261120", draws="10000")

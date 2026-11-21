@@ -16,16 +16,18 @@ Trên FOCUS 28 nguồn/140 cặp tại PQ đo được của E3 w=0,25, cả Mel
 
 ### Cận số lượt E3 vượt cả blend và DFT0
 
-Ở điểm E3 đã khóa (w=0,25), C1 có thể giới hạn số lượt mà cả Mel-SSIM lẫn Multi-Mel-SNR đều cao hơn cả hai đối chứng. Mỗi panel có 10.000 lượt nguồn. C2 và C3 sắp xếp nguồn theo ID rồi dùng cùng hàm lấy mẫu với seed 20261120. Lượt không có giao blend được tính là thất bại. [Phân hoạch của C2](../../scripts/lanes/c2/blend_support_partition.py) · [Các hiệu trực tiếp của C3](../../src/lanes/c3/e3_comparisons_v34.py)
+Trước khi C3 đếm trực tiếp ở điểm E3 đã khóa (w=0,25), C1-139 suy ra hai cận cho số lượt mà cả Mel-SSIM lẫn Multi-Mel-SNR cao hơn cả blend và DFT0. Mỗi panel có 10.000 lượt nguồn. C2 và C3 sắp xếp nguồn theo ID rồi dùng cùng hàm lấy mẫu với seed 20261120. Lượt không có giao blend được tính là thất bại. [Phân hoạch của C2](../../scripts/lanes/c2/blend_support_partition.py) · [Các hiệu trực tiếp của C3](../../src/lanes/c3/e3_comparisons_v34.py)
 
-| Panel thăm dò | Nguồn / cặp | E3 trừ DFT0, ΔMel [CI95] | E3 trừ DFT0, ΔSNR (dB) [CI95] | Thắng blend ở cả hai fidelity / tổng | Cận số lượt thắng bốn phép so / tổng |
-|---|---:|---:|---:|---:|---:|
-| FOCUS/vocal | 28 / 140 | +0,03796 [+0,03013 đến +0,04562] | +1,22691 [+1,04095 đến +1,41909] | 8.034/10.000 | 7.534–8.034 / 10.000 |
-| DEV_FIT32 | 32 / 224 | +0,04279 [+0,03491 đến +0,05115] | +1,10376 [+0,94112 đến +1,27091] | 9.295/10.000 | 9.045–9.295 / 10.000 |
+| Panel thăm dò | Nguồn / cặp | E3 trừ DFT0, ΔMel [CI95] | E3 trừ DFT0, ΔSNR (dB) [CI95] | Thắng blend ở cả hai fidelity / tổng | Cận C1-139 / tổng | Đếm trực tiếp của C3 / tổng |
+|---|---:|---:|---:|---:|---:|---:|
+| FOCUS/vocal | 28 / 140 | +0,03796 [+0,03013 đến +0,04562] | +1,22691 [+1,04095 đến +1,41909] | 8.034/10.000 | 7.534–8.034 / 10.000 | 8.034 / 10.000 |
+| DEV_FIT32 | 32 / 224 | +0,04279 [+0,03491 đến +0,05115] | +1,10376 [+0,94112 đến +1,27091] | 9.295/10.000 | 9.045–9.295 / 10.000 | Chưa giao |
 
 Phân vị 2,5% của 10.000 giá trị được nội suy giữa hạng 250 và 251 khi xếp tăng dần. Nếu phân vị này dương thì có nhiều nhất 250 lượt có hiệu bằng 0 hoặc âm. Trên FOCUS, cả hai cận dưới trước DFT0 đều dương, nên khi thêm DFT0 có thể mất tối đa 500 trong 8.034 lượt đã thắng blend. Trên DEV_FIT32, hiệu SNR trước DFT0 dương trên từng nguồn, nhỏ nhất +0,29622 dB sau khi trung bình bảy biến thể. Vì mọi trung bình lấy lại nguồn đều dương ở SNR, chỉ điều kiện Mel có thể loại lượt, tối đa 250 trong 9.295 lượt. [Điểm theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/source_arm_metric.csv) · [CI95 DFT0 đã tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-k4-r1/dft0_k4.csv) · [Số lượt thắng blend](../../outputs/lanes/c2/v34_blend16_support_partition.csv)
 
-Cột cuối giới hạn số lượt có cả bốn hiệu dương. Vị trí của số đếm thực tế trong khoảng này phụ thuộc vào các lượt thất bại trước DFT0 có trùng với nhóm đã thắng blend hay không. Với prompt-vocal, C2-141 yêu cầu C3 đếm trực tiếp giao của cả bốn điều kiện trên từng lượt để xếp điểm phát triển. Quyết định mở G1 còn dùng các kiểm định, guard và E0 cho ứng viên mà C2 chọn.
+C3-v35-003 đếm trực tiếp trên 28 nguồn/140 cặp FOCUS. Ở w=0,25, E3 vượt DFT0 ở cả hai fidelity trong toàn bộ 10.000 lượt. Trong 1.966 lượt không thắng cả bốn phép so, 1.578 lượt thiếu giao PQ và 388 lượt có giao nhưng có ít nhất một hiệu trước blend bằng 0 hoặc âm. Hai CI95 trước blend đều chứa 0 khi tính trên 8.422 lượt có giao. [Số đếm của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv)
+
+Ở w=0,50, E3 thắng cả bốn phép so trên 9.191/10.000 lượt. Hai ước lượng điểm vượt biên bảo vệ. Trên 28 nguồn/140 cặp, KL trừ S tăng +0,000312 [CI95 +0,000217 đến +0,000413], so với biên +0,000274. Trên 8 nguồn/9 cặp xband đơn, sai số cosin trừ S tăng +0,00777 [CI95 +0,00145 đến +0,02030], so với biên +0,00508. Cả hai CI95 bao gồm biên tương ứng. C2 đã khóa E3 ở w=0,25 trước phép đếm này. Với H-C1, C2 dùng số đếm trên các lượt chung cùng các guard để chọn w, sau đó C3 mới ước lượng power toàn luật cho ứng viên. [Hiệu và biên theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv)
 
 ## Quần thể và điểm vận hành
 

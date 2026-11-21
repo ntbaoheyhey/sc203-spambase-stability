@@ -14,6 +14,34 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 ![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới](P1_PARETO.png)
 
 
+### Số lượt thắng đồng thời trước blend và DFT0 trên FOCUS/vocal
+
+C3 so Mel-SSIM và Multi-Mel-SNR với nghiệm blend mạnh nhất của từng metric ở cùng PQ và với DFT0 cố định. Cả bốn hiệu phải dương trên cùng lượt nguồn. Mỗi lượt thiếu giao PQ vẫn nằm trong mẫu số và đóng góp 0 lượt thắng. C2 còn xét các biên chất lượng khi chọn điểm phát triển.
+
+| Hệ và w | Nguồn / cặp | PQ đích | Có giao | Thiếu giao | Thắng blend | Thắng DFT0 | Thắng cả bốn / tổng |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E3 w=0.25 | 28 / 140 | 7.57027 | 8422 | 1578 | 8034 | 10000 | 8034/10000 (80.34%) |
+| E3 w=0.5 | 28 / 140 | 7.53410 | 9565 | 435 | 9191 | 10000 | 9191/10000 (91.91%) |
+| E3 w=0.75 | 28 / 140 | 7.49720 | 9771 | 229 | 7372 | 10000 | 7372/10000 (73.72%) |
+| E3 w=1 | 28 / 140 | 7.44071 | 9997 | 3 | 3633 | 10000 | 3633/10000 (36.33%) |
+
+![Số lượt thắng và số lượt thiếu giao ở từng mức w](P1_FOCUS_JOINT.png)
+
+Các hiệu dưới đây dùng 28 nguồn/140 cặp. CI95 trước blend dùng các lượt có giao. CI95 trước DFT0 dùng đủ 10.000 lượt.
+
+| Hệ và w | Fidelity | Hiệu trước blend [CI95 có điều kiện] | Hiệu trước DFT0 [CI95] |
+|---|---|---:|---:|
+| E3 w=0.25 | Mel-SSIM | +0.03422 [-0.00446, +0.04403] | +0.03796 [+0.03013, +0.04562] |
+| E3 w=0.25 | Multi-Mel-SNR (dB) | +0.26265 [-0.03767, +0.53758] | +1.22691 [+1.04095, +1.41909] |
+| E3 w=0.5 | Mel-SSIM | +0.06726 [+0.04133, +0.08621] | +0.08880 [+0.07338, +0.10440] |
+| E3 w=0.5 | Multi-Mel-SNR (dB) | +0.25037 [-0.02125, +0.59364] | +1.47967 [+1.22720, +1.76054] |
+| E3 w=0.75 | Mel-SSIM | +0.07944 [+0.04948, +0.10711] | +0.12040 [+0.10059, +0.14030] |
+| E3 w=0.75 | Multi-Mel-SNR (dB) | +0.10244 [-0.20765, +0.48748] | +1.51705 [+1.21412, +1.84935] |
+| E3 w=1 | Mel-SSIM | +0.06640 [+0.03512, +0.09492] | +0.13564 [+0.11414, +0.15728] |
+| E3 w=1 | Multi-Mel-SNR (dB) | -0.09874 [-0.50042, +0.33533] | +1.47409 [+1.12014, +1.85114] |
+
+[Điểm và CI95, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv) · [Nghiệm PQ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv)
+
 ### Lượt khớp PQ và lượt E3 thắng blend trên toàn bộ mẫu lặp
 
 Mỗi lượt lấy lại nguồn chỉ thành công khi blend đạt PQ của E3 và E3 cao hơn blend ở cả Mel-SSIM lẫn Multi-Mel-SNR. Lượt thiếu giao đóng góp 0 vào số thành công trên tổng số lượt. Cột cuối mô tả các lượt có giao. C2 xếp điểm H-C1 bằng phép so bổ sung với DFT0 trên chính các lượt đó.
@@ -31,7 +59,7 @@ Mỗi lượt lấy lại nguồn chỉ thành công khi blend đạt PQ của E
 | FOCUS/vocal | 0.75 | 28 / 140 | 7.49720 | 9771/10000 (97.71%) | 229 | 7372/10000 (73.72%) | 7372/9771 (75.45%) |
 | FOCUS/vocal | 1 | 28 / 140 | 7.44071 | 9997/10000 (99.97%) | 3 | 3633/10000 (36.33%) | 3633/9997 (36.34%) |
 
-[Số đếm ghép theo nguồn và CI95 cho hai fidelity](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Cận số lượt E3 vượt cả blend và DFT0 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)
+[Số đếm ghép theo nguồn và CI95 cho hai fidelity](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Số đếm FOCUS và cận DEV_FIT32 ở w=0,25](../v33/G1_RULE.md#cận-số-lượt-e3-vượt-cả-blend-và-dft0)
 
 ### Power E0 của điểm vận hành trước DEV_GATE
 

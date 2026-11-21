@@ -1,6 +1,6 @@
 # Bản đồ claim → thí nghiệm → ô paper
 
-Trên lưới blend 16 mức đã khóa, hai CI95 của E3 trừ blend tại w=0,25 đều dương trên 32 nguồn/224 cặp và đều chứa 0 trên hợp FOCUS/vocal 28/140. Các khoảng dùng lần lượt 9.307 và 8.422 lượt có giao trên 10.000. C1-128 giữ G1 đóng cho E3 sau mô phỏng toàn luật. C2 tiếp tục H-C1 trên TRAIN/DEV_FIT. [Kết quả theo đúng mask](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv) · [Thiết kế vòng hai](../lanes/c2/IAD_DESIGN.md)
+Trên lưới blend 16 mức đã khóa, hai CI95 của E3 trừ blend tại w=0,25 đều dương trên 32 nguồn/224 cặp và đều chứa 0 trên hợp FOCUS/vocal 28/140. Các khoảng dùng lần lượt 9.307 và 8.422 lượt có giao trên 10.000. C3-v35-003 đếm 8.034/10.000 lượt E3 cùng thắng hai fidelity trước cả blend và DFT0 trên FOCUS. C1-128 giữ G1 đóng cho E3 sau mô phỏng toàn luật. C2 tiếp tục H-C1 trên TRAIN/DEV_FIT. [Đếm trực tiếp trên FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv) · [Kết quả theo đúng mask](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv) · [Thiết kế vòng hai](../lanes/c2/IAD_DESIGN.md)
 
 | ID / claim hoặc điều kiện | Thí nghiệm / dữ liệu | Ô bảng/hình | Lane chịu trách nhiệm | Trạng thái |
 |---|---|---|---|---|

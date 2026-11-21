@@ -85,6 +85,13 @@ def summarize_controls(records,models,rows,out):
     arms={a for r in rows for a in r['arms']}
     pairs=[('IAD_SONIC_w'+a.rsplit('_w',1)[1],a) for a in sorted(arms)
            if a.startswith(('IAD_S_SONIC_w','IAD_SHUFFLE_SONIC_w'))]
+    for candidate in sorted(arms):
+        if candidate.startswith('IAD_PLABELS_VSTEM_SONIC_w'):
+            weight = candidate.rsplit('_w', 1)[1]
+            for family in ('IAD_SONIC','IAD_PNULL_VSTEM_SONIC','IAD_PLABELS_VNULL_SONIC'):
+                reference = family+'_w'+weight
+                if reference in arms:
+                    pairs.append((candidate, reference))
     if 'DFT0_SONIC' in arms:
         pairs.extend((a,'DFT0_SONIC') for a in sorted(arms) if a.startswith('IAD_SONIC_w'))
         if 'X' in arms:pairs.append(('DFT0_SONIC','X'))

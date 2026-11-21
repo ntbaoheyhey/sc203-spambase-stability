@@ -104,6 +104,10 @@ def main(spec,out):
         else:
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
     apply_pcm_aliases(aliases, scores, embeddings)
+    if spec.get('operating_points_only'):
+        from operating_points_v35 import summarize
+        summarize(spec,scores,embeddings,out)
+        return
     if spec.get('focus_sources_only'):
         from e0_focus_v34 import population, write
         from e3_comparisons_v34 import focus_source_rows

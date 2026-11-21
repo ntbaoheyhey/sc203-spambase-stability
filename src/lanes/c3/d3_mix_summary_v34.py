@@ -19,10 +19,11 @@ def summarize(spec, rows_path, out):
     keys=defaultdict(list)
     for k,r in spec['membership'].items():
         keys[r['source_id']].append(k)
-    assert len(keys)==2 and all(len(group)==7 for group in keys.values())
+    target = len(keys)
+    assert target >= 2 and all(len(group)==7 for group in keys.values())
     source_rows, summary=[],[]
     for arm in ('SEP_SM','SEP_SM_V'):
-        for metric in ('pq','visqol','mel_ssim','mmsnr','lsd','kl'):
+        for metric in spec.get('mix_metrics', ('pq','visqol','mel_ssim','mmsnr','lsd','kl')):
             diffs=[]
             for sid,group in sorted(keys.items()):
                 complete=[k for k in group if metric in values[k][arm] and metric in values[k]['S']]
@@ -35,12 +36,12 @@ def summarize(spec, rows_path, out):
                     diffs.append(value)
             n=len(diffs)
             lo,hi=None,None
-            if n==2:
+            if n==target:
                 draw=np.random.default_rng(20261120).integers(n,size=(10000,n))
                 lo,hi=np.percentile(np.asarray(diffs)[draw].mean(axis=1),[2.5,97.5])
-            summary.append(dict(arm=arm,reference='S',metric=metric,n_sources=n,target_sources=2,
-                                n_pairs=7*n,target_pairs=14,delta=float(np.mean(diffs)) if n else None,
-                                lo=lo,hi=hi,draws=10000 if n==2 else 0,seed=20261120))
+            summary.append(dict(arm=arm,reference='S',metric=metric,n_sources=n,target_sources=target,
+                                n_pairs=7*n,target_pairs=len(spec['membership']),delta=float(np.mean(diffs)) if n else None,
+                                lo=lo,hi=hi,draws=10000 if n==target else 0,seed=20261120))
     for name,table in [('d3_mix_sources.csv',source_rows),('d3_mix_paired.csv',summary)]:
         with (out/name).open('w',newline='') as f:
             writer=csv.DictWriter(f,fieldnames=table[0])

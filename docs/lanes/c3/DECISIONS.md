@@ -241,3 +241,9 @@ C1-128 đã chốt E0 cho E3. DEV_GATE tiếp tục đóng trong thiết kế n�
 ## Thu đủ endpoint vocal thực dụng
 
 C3 dùng toàn bộ 17 nguồn/119 cặp cho báo cáo vocal thực dụng và giữ checkpoint năm nguồn làm lịch sử. Mỗi separator có khoảng cách tới cùng stem C và sàn riêng. C3-v34-094 báo 46,65 GPU-giờ đã đo ở các worker v34. Lần ghép 12.522 khoảng cách dùng CPU. Trong khoảng gián đoạn sau khi gửi K4 ViSQOL lúc khoảng 08:30 UTC, phần mã K4 đã vượt hạn push 60 phút. C3 thu các ref gốc tại lần thức sau và đã push cả mã lẫn bảng kết quả ở 5fc9c311ac.
+
+## Vòng hai theo C2-141 và panel quyết định D3
+
+C3 đếm trực tiếp bốn hiệu dương trên cùng lượt nguồn FOCUS. Mỗi lượt thiếu giao PQ đóng góp 0 vào mẫu số 10.000. Bảng giao C2 ghi mọi nghiệm trên đường trung bình, lấy blend mạnh nhất cho mỗi fidelity, tách CI95 có điều kiện tại các lượt khớp và CI95 toàn bộ cho DFT0 cố định. Các guard theo loại dùng cùng lượt nguồn rồi cân lại các nguồn có biến thể đúng loại. C2 áp quy tắc chọn w đã ghi trước.
+
+D3 dùng 15 nguồn của manifest C4 và bảy biến thể mỗi nguồn. C3 khớp được 105 PQ của S với waveform và support gốc. Panel này có 0 hàng S trong job vocal gốc của pilot, nên phép đo HTDemucs chấm S cùng hai arm trên cả 105 cặp. Hai phép đo PQ và vocal có thể chạy song song. Lượt CPU ghép bảng chính từ số đo đã xuất, sau đó tính riêng từ từng bản ghi PQ và HTDemucs gốc để so cả 30 hàng theo nguồn, bốn hiệu tổng hợp, CI95 và verdict.

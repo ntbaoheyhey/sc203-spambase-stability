@@ -88,13 +88,15 @@
 
 - C4-v35-003/004 hoàn tất một lượt render D3 trên 15 nguồn vocal khác pilot. Hai cách phối cùng đủ 105 cặp. C4 đã thu 210 bản render và giao C3 trong một gói. [Panel](../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json) · [Gói chấm D3](../../outputs/lanes/c4/requests/v35_d3_vocal15_full.json)
 
+- C3-v35-003 hoàn tất số đếm trực tiếp cho mốc E3 trên FOCUS 28 nguồn/140 cặp. P1 đọc điểm, CI95 và số lượt đồng thời ở từng w từ gói của C3. Khi C3 giao bảng prompt-vocal, thêm thư mục đó bằng `--operating-dir` để đặt hai hệ trên cùng hình. [Số đếm của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv) · [Bảng và hình P1](../v34/P1_PARETO.md)
+
 ## IN PROGRESS
 
-- C3 chấm hai cách phối D3 so với S trên đủ 15 nguồn/105 cặp và tính lại từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
+- C3 đã nộp cả hai lượt PQ và HTDemucs cho D3 trên 15 nguồn/105 cặp. C3 sẽ ghép hai cách phối với S và tính lại từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
 - Khi có kết quả H-C1 trên DEV_FIT, tính lại độ khả thi của chính ứng viên theo cùng mô hình và quần thể trước khi khóa G1. [Quyết định C1-128](G1_RULE.md#power-của-toàn-luật-g1-trên-e3)
-- C3 báo hai job chấm prompt-vocal đang chạy trên DEV_FIT32. Trên FOCUS/vocal, ở mỗi w dương, đếm lượt thắng cả Mel-SSIM và Multi-Mel-SNR trước cả blend 16 khớp PQ lẫn DFT0 w=1 trên cùng 10.000 lượt nguồn. Ghi cả độ phủ và các guard theo C2-141. C2 tiếp tục hai ablation, sau đó chọn điểm vận hành và gửi FREEZE. C1 sẽ diễn giải riêng tác dụng của nhãn ở cùng stem và của stem ở cùng nhãn. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
+- C3 đã nộp hai job bản phối cho prompt-vocal trên 32/224 và một job vocal ba separator trên 17/119. Trên FOCUS/vocal, ở mỗi w dương, đếm lượt thắng cả Mel-SSIM và Multi-Mel-SNR trước cả blend 16 khớp PQ lẫn DFT0 w=1 trên cùng 10.000 lượt nguồn. Ghi cả độ phủ và các guard theo C2-141. C2 tiếp tục hai ablation, sau đó chọn điểm vận hành và gửi FREEZE. C1 sẽ diễn giải riêng tác dụng của nhãn ở cùng stem và của stem ở cùng nhãn. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
 - Với E0 của ứng viên mới, giữ riêng mô phỏng theo phân bố FIT và độ nhạy theo nhãn GATE. C3-v34-065 đã định lượng riêng PQ trên 231 nguồn có đại diện cho E3. Có 25 nguồn ở ô vắng và 123 nguồn ở ô chỉ có một đại diện FIT. [Phạm vi E0](E0_INTAKE.md)
 - Stem E3, hai đối chứng đầu vào, blend và DFT0 đã có đủ 17/17 nguồn. Đọc các bảng mới của C3 về ViSQOL/FAD cho baseline khi có kết quả. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.

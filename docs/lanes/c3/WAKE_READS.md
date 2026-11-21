@@ -1,7 +1,9 @@
+HANDOFF_v35.md
 REQUEST_C3_v34.md
 
-1. Đọc REQUEST_C3_v34.md, STATE_C3.md và ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md mỗi lần thức, sau compaction hoặc khoảng trống 15 phút, trước khi tiêu GPU và trước khi báo số.
+1. Đọc HANDOFF_v35.md trước REQUEST_C3_v34.md, rồi đọc STATE_C3.md, NEXT_ACTIONS.md và ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md mỗi lần thức, sau compaction hoặc khoảng trống 15 phút, trước khi tiêu GPU và trước khi báo số.
 2. Kiểm tra STOP, STOP_ALL, STOP_C3 và dung lượng đĩa theo K0.
 3. Đọc NEXT_ACTIONS.md, HANDOFF_C3.md, DECISIONS.md và lease hiện hành. REQUEST_C3_v33.md là tài liệu lịch sử.
 4. Đối soát ref Kaggle và kết quả trước khi submit. Duy trì một dispatcher C3 dưới caffeinate -i và dùng lại automation C3.
 5. Làm theo thứ tự v34, dùng đúng 32 nguồn DEV_FIT để so cặp. Giữ bảng IAD theo loại đến khi C1 khóa FOCUS. Dữ liệu DEV_GATE, CONFIRM, OFFICIAL và test60 tuân theo quy tắc trong REQUEST_C3_v34.md.
+6. Theo v35, đọc SELF_REVIEW và gửi C1 một dòng ý kiến. K4 áp dụng cho các số vào bài và báo cáo thầy. Bảng D3 hai nguồn là pilot cho tới khi có kết quả panel đã khóa. Lịch 15 phút trong chat này phụ trách các lần tự thức.

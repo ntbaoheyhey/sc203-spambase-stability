@@ -27,10 +27,24 @@ if __name__=='__main__':
     p.add_argument('--matched-null-only', action='store_true', help='Calibrate the matched PQ tests on the uniform FOCUS source distribution')
     p.add_argument('--e0-candidate-family', help='Use this delivered arm family for E0 power, PQ support and covariance (default IAD_SONIC)')
     p.add_argument('--focus-sources-only', action='store_true', help='Refresh the masked per-source PQ and fidelity table')
+    p.add_argument('--operating-points-only',action='store_true',help='Evaluate C2-141 on the locked FOCUS population')
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
+    if args.operating_points_only:
+        supported = {'action','owner','name','batch','operating_points_only','e0_candidate_family',
+                     'grid_points','prior_reference_clap'}
+        if any(value for flag,value in vars(args).items() if flag not in supported):
+            p.error('--operating-points-only produces only operating points, crossings and guards')
+        if not args.e0_candidate_family or args.grid_points == 11:
+            p.error('C2-141 requires a named candidate family and the frozen 16-knot grid')
+        args.grid_points = 16
+        if args.action == 'submit':
+            controls = ['vanthinhh/sc203-c3-v34-e3-pq-fast32-r2','vanthinhh/sc203-c3-v34-dft0-pq-fast32-r1',
+                        'vanthinhh/sc203-c3-v34-blend32-r1',BLEND_RECOVERY,
+                        'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1']
+            args.batch = list(dict.fromkeys([*controls,*args.batch]))
     if args.vocal_blend_k4:
         if args.grid_points==11 or args.blend_k4_w0250_from:
             p.error('The vocal K4 uses the frozen 16-knot blend')
@@ -110,6 +124,8 @@ if __name__=='__main__':
         if args.matched_null_only:outputs={'matched_null_calibration.csv'}
         if args.fad_only:
             outputs = {'fad32.csv'}
+        if args.operating_points_only:
+            outputs = {'operating_points.csv','operating_crossings.csv','operating_guards.csv'}
         collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
                 include_failed=args.joint_power,
                 optional_on_failure=outputs - {'joint_power.csv'} if args.joint_power else ())
@@ -136,6 +152,11 @@ if __name__=='__main__':
         spec['dft0_covariance'] = args.dft0_covariance
         spec['scalar_guard_power'] = args.scalar_guard_power
         spec['matched_null_only'] = args.matched_null_only
+        if args.operating_points_only:
+            spec['operating_points_only'] = True
+            path = OUT/'devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/focus_type_margins.csv'
+            with path.open() as stream:
+                spec['type_margins'] = {r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
         if args.e0_candidate_family:
             spec['e0_candidate_family'] = args.e0_candidate_family
         spec['focus_sources_only'] = args.focus_sources_only
@@ -148,11 +169,12 @@ if __name__=='__main__':
         spec['transported_scores'] = transported
         kernels = list(dict.fromkeys(ref for ref in [*args.batch,*args.prior_fad] if ref not in transported))
         if args.prior_reference_clap:
-            if not (args.fad or args.joint_power or args.focus_eq_only or args.include_focus_eq):
+            if not (args.fad or args.joint_power or args.focus_eq_only or args.include_focus_eq or args.operating_points_only):
                 p.error('--prior-reference-clap is used with --fad or --joint-power')
             spec['prior_clap'] = prior_reference_clap()
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
+        if args.operating_points_only:names+=('operating_points_v35',)
         if args.pq_support:names+=('pq_support_v34',)
         if args.focus_eq_only or args.include_focus_eq:names+=('focus_eq_v34',)
         if args.pq_profile_only:names+=('dft0_pq_power_v34',)
@@ -170,4 +192,5 @@ if __name__=='__main__':
             names+=('blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
         submit(args.owner,args.name,program(Path('src/lanes/c3/refresh_devfit32_v34.py'),spec,'devfit32'),
-               kernels=kernels,timeout=43200 if args.joint_power else (32400 if args.fad else 1800))
+               kernels=kernels,timeout=43200 if args.joint_power else (32400 if args.fad else
+                       (10800 if args.operating_points_only and args.prior_reference_clap else 1800)))
