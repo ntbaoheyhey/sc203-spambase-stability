@@ -28,6 +28,12 @@ Phép kiểm sai số nội suy trên DEV_FIT dùng tối đa một điểm blen
 
 Khi PQ đích nằm ngoài miền của toàn bộ lưới, hiệu tại PQ khớp để trống. Báo số lượt không có giao trên tổng số lượt, cùng CI có điều kiện nếu có. Phép so thiếu support được xử lý theo nhánh hành động của G1_RULE. C3 hiệu chuẩn suy luận cho toàn phép ghép trước LOCKED. [Bảng hiệu và độ phủ](../v34/P1_PARETO.md)
 
+## Hai phép so đã định cho H-C1 trên DEV_FIT
+
+C2-130 chọn ba cấu hình vòng hai trước khi có kết quả đánh giá. Để đo tác dụng của nhãn lỗi, lấy prompt-vocal trừ no-prompt trên cùng stem HTDemucs. Để đo tác dụng của nhánh giọng, lấy prompt-vocal trừ no-vocal với cùng đầu vào nhãn. Ba arm có cùng số tham số, loss E3, ngân sách và cách lấy mẫu TRAIN. Mỗi hiệu mô tả tác dụng khi yếu tố còn lại đang bật. Tương tác nhãn × stem cần thêm cấu hình tắt cả hai, nên hai hiệu hiện có chỉ giải đáp hai câu hỏi trên. [Thiết kế của C2](../lanes/c2/IAD_DESIGN.md)
+
+Báo các hiệu tại cùng w để thấy cả thay đổi PQ và fidelity, rồi ghép đường đối chứng tại PQ của cấu hình đầy đủ theo quy tắc mọi nghiệm ở trên. Giữ cặp theo nguồn, mask FOCUS 28/140 và các lượt lấy mẫu chung trên DEV_FIT32. Bảng xband tách đóng góp của 9 biến thể xband khỏi 131 biến thể còn lại với trọng số nguồn ban đầu. Kèm ΔPQ, ΔViSQOL và sai số cosin xband để người đọc thấy việc chép lại lỗi bên cạnh thay đổi fidelity. Các phép so này phục vụ thiết kế trên DEV_FIT. GATE_OPEN_COUNT vẫn bằng 0. [Phân rã hiệu của E3](../../outputs/lanes/c2/v34_xband_panel_contribution.csv)
+
 ## E0 và cỡ mẫu
 
 C3 cung cấp SD của paired source contrasts, covariance giữa endpoints, độ ổn định scorer/embedding, phân bố theo nhóm và missingness trên DEV_FIT. Ước tính ban đầu n = ceil(((z_(1-alpha)+z_(1-beta))*SD/delta)^2), beta=0,2; xác nhận bằng mô phỏng cluster trên E0 cho toàn quy tắc AND, NI và multiplicity. Với alpha-spending/Holm dùng mức bảo thủ tương ứng, không dùng n của kiểm một metric không điều chỉnh. Nếu n cần vượt panel dự kiến, chỉnh panel trước lần gate đầu tiên bằng nguồn chưa mở outcome; không tăng n sau khi thấy gate để cứu p.

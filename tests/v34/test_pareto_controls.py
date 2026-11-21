@@ -77,3 +77,26 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("6462 / 10000 | 1124 | 1154 | 1260", report)
         self.assertIn("## Bốn nguồn E2 ban đầu", report)
         self.assertIn("+0.05897 [+0.03490, +0.08418] | -0.00732 [-0.01759, +0.00245]", report)
+        self.assertIn("9162/10000", report)
+        self.assertIn("4722/10000", report)
+        self.assertIn("8 / 9 | 12.84% | +0.00528", report)
+
+    def test_grid_change_requires_same_draws_and_paired_endpoints(self):
+        row = dict(scope="FOCUS_union", arm="IAD_SONIC_w0250", reference="BLEND_AT_MATCHED_PQ",
+                   grid_points="11", mean_delta="0.1", target_pq="7.5", n_sources="28", n_pairs="140",
+                   draws="10", supported_draws="7", seed="42")
+        old = [dict(row, metric=metric) for metric in ("mel_ssim", "mmsnr")]
+        new = {(r["scope"], r["metric"]): dict(r, grid_points="16", supported_draws="8", mean_delta="0.09")
+               for r in old}
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "e3_paired.csv"
+            with path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=old[0])
+                writer.writeheader()
+                writer.writerows(old)
+            self.assertIn("7 → 8 / 10 | +1", "\n".join(self.pareto.blend_grid_sensitivity(new, path)))
+            for changed in (dict(seed="43"), dict(supported_draws="9"), dict(target_pq="7.6")):
+                other = dict(new)
+                key = ("FOCUS_union", "mmsnr")
+                other[key] = dict(other[key], **changed)
+                self.assertEqual(self.pareto.blend_grid_sensitivity(other, path), [])

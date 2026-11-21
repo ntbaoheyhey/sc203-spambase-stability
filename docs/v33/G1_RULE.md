@@ -2,6 +2,8 @@
 
 G1 đánh giá IAD thực dụng trên hợp FOCUS và panel vocal, với hai đối chứng chính là đường blend X/S tại PQ khớp và DFT0. Số lần mở DEV_GATE hiện bằng **0**. Phần thiết kế dưới đây có hiệu lực trước outcome. Nhãn LOCKED chỉ được ghi khi có E0 DEV_FIT32 để chọn n và biên NI, bằng commit trước khi C3 mở DEV_GATE.
 
+Ở w=0,25, lưới 16 mức đã qua K4 trên 32/224 và 28/140. Cả hai khoảng của hiệu E3 trừ blend trên FOCUS chứa 0 ở những lượt khớp PQ. C1 giữ cổng đóng cho thiết kế E3 ở n=128/256 theo kịch bản trung tính trên FIT; C2 đã chuyển sang H-C1 trên TRAIN/DEV_FIT. [Kết quả lưới đã khóa](#kết-quả-trên-lưới-16-mức-đã-khóa) · [Quyết định thiết kế](#quyết-định-thiết-kế-trước-lần-mở-đầu)
+
 ## Quần thể và điểm vận hành
 
 FOCUS đã khóa tại `0096927e2665a03bf21786d93b3a0c1c21c72ce6`. Bốn loại là dark, xband, comp, volume. Lấy hợp hàng đơn lỗi đủ điều kiện với tất cả các hàng của nguồn có nhãn vocal. Khử trùng hàng, trung bình trong nguồn rồi cân đều nguồn. Có 256 nguồn đủ điều kiện trong DEV_GATE và 522 trong CONFIRM. Đây là số có thể lấy, chưa ấn định số đem chấm. Mười lăm loại ngoài FOCUS được báo trong bảng đủ 19 loại. Chúng không có quyền đổi verdict. Panel vocal có phân tích riêng theo ba separator. [Quy tắc chọn và đếm](../v34/FOCUS_v34.md)
@@ -66,6 +68,12 @@ CI95 theo nguồn, 10.000 draw, seed 20261120. Các giá trị này theo đơn v
 Với hiệu IAD − S thật bằng 0, xấp xỉ chuẩn cho riêng một phép NI cho thấy SD ghép phải không quá M × √n / (z₀,₉₈₇₅ + z₀,₈₀) mới có power xấp xỉ 80%. Ngay cả khi dùng hết nguồn DEV_GATE của từng loại, các trần SD lần lượt là dark 0.00361 (n≤40), xband 0.01509 (n≤84), comp 0.00780 (n≤85), volume 0.02213 (n≤54). Panel tách cho vòng hai làm các trần thấp hơn. Những số này là điều kiện lập kế hoạch từ biên và độ phủ, chưa phải SD quan sát của IAD hoặc joint power.
 
 Ở G1, cận trên một phía của sai số IAD trừ sai số S phải nhỏ hơn M trên từng loại. Chỉ đưa bốn loại đã khóa vào luật AND. PQ và ViSQOL có thang riêng, FAD cần toàn bộ embedding theo nguồn; không dùng cùng công thức phần trăm để gộp chúng. [Scorer SonicMaster dùng trong C3](../../src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py)
+
+### Quyết định thiết kế trước lần mở đầu
+
+Ở phiên bản E3 hiện tại, C1 loại phương án mở G1 ngay với n=128 hoặc n=256 theo kịch bản thiết kế trung tính dựa trên cơ cấu FIT. Bảy điều kiện NI đã đặt trần dưới 80% tại mọi w dương; phép t riêng PQ ở w=0,25 cần 328 nguồn khi dùng SD điểm FOCUS 0,29220. Đây là quyết định về khả năng của thiết kế trước khi có outcome GATE. H-C1 của C2 là vòng phát triển trên TRAIN/DEV_FIT, với số lần mở gate bằng 0. [Trần bảy NI](#khả-năng-đạt-đồng-thời-bảy-điều-kiện-không-kém-hơn)
+
+Khi C2 giao ứng viên vòng hai, dùng lại quần thể, estimand, biên và kịch bản làm việc đã định để tính E0 cho chính ứng viên. Với hai panel nguồn độc lập, cỡ mẫu đã chọn cho hai lần mở phải cộng lại không quá 256, và mỗi phép NI theo loại phải có đủ nguồn trong từng panel. Trong kịch bản PQ trung tính, σ ghép cần ở mức 0,18166 hoặc thấp hơn để phép PQ riêng đạt 80% ở n=128. Một ứng viên còn phải qua kiểm tra chung bốn fidelity, PQ và toàn bộ safeguard trong thiết kế có thể thực hiện. C2/C4 giữ quyền chọn hệ số và FREEZE. [Kế hoạch H-C1](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
 
 ## Hành động sau mỗi kết cục
 
@@ -132,12 +140,27 @@ Hai CI95 theo lượt có giao đều dương trên toàn DEV_FIT32. Trên FOCUS
 
 **Khi nào IAD-S còn ghép được trong các lượt blend có giao?** Ở w=0,25, lấy số lượt cùng ghép blend và IAD-S của C3 trừ số lượt mà hai đầu S/X đã kẹp PQ và IAD-S có giao của C2. Hai bảng dùng cùng quần thể, mask và 10.000 lượt nguồn (seed 20261120). Phần chênh đếm chính xác các lượt có giao với IAD-S mà blend chỉ đạt PQ nhờ nội điểm. Đây là số đếm trên các lượt mô phỏng đã giao.
 
-| Panel | Nguồn / cặp | Có giao IAD-S trong các lượt hai đầu blend kẹp PQ | Có giao IAD-S trong các lượt chỉ nội điểm blend đạt PQ | Số lượt có cả blend và IAD-S trên lưới 16 có thể đạt |
+| Panel | Nguồn / cặp | Có giao IAD-S trong các lượt hai đầu blend kẹp PQ | Có giao IAD-S trong các lượt chỉ nội điểm blend đạt PQ | Cận trước khi có nội điểm của lưới 16 |
 |---|---:|---:|---:|---:|
 | DEV_FIT32 | 32 / 224 | 8.175/9.032 (90,51%) | (8.225 − 8.175)/91 = 50/91 (54,95%) | 8.225–8.701 trên 10.000 |
 | FOCUS/vocal | 28 / 140 | 6.466/7.619 (84,87%) | (6.708 − 6.466)/622 = 242/622 (38,91%) | 6.708–7.586 trên 10.000 |
 
 Đòi IAD-S cũng khớp làm mất 380/622 lượt FOCUS chỉ giao blend nhờ nội điểm. Điều này mô tả sự thay đổi thành phần lượt nguồn. Dữ liệu tổng hợp chưa tách riêng đóng góp của từng nhóm vào độ rộng CI95. Cột cuối áp dụng khi dùng cùng điểm tại 11 nút cũ, cùng lượt nguồn và nội suy tuyến tính từng đoạn. Chèn thêm nút giữa hai đầu kẹp PQ vẫn để lại ít nhất một nghiệm, còn số lượt IAD-S có nghiệm đặt cận trên. Vị trí nghiệm và fidelity tốt nhất có thể thay đổi. [Lượt hai đầu trên 32 nguồn](../../outputs/lanes/c2/v34_joint_pq_support_bounds.csv) · [Lượt hai đầu trên FOCUS](../../outputs/lanes/c2/v34_focus_source_curves/pq_support_bounds.csv) · [Giao blend và IAD-S](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_joint_controls.csv) · [Nghiệm nhờ nội điểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_pq_support.csv)
+
+### Kết quả trên lưới 16 mức đã khóa
+
+C3-v34-081 đã ghép đủ 16 mức ở đúng năm w trên 32 nguồn (224 cặp) và FOCUS 28 nguồn (140 cặp). Ở w=0,25, các hiệu điểm trên FOCUS đều dương và cả hai CI95 đều chứa 0. Bảng lấy E3 trừ fidelity cao nhất của blend trên các nghiệm đạt PQ đích cho từng metric. Các khoảng dùng số lượt có giao ghi ở cột cuối.
+
+| Panel | PQ đích / α | Δ Mel-SSIM [CI95] | Δ Multi-Mel-SNR, dB [CI95] | Có giao / thiếu (10.000 lượt) |
+|---|---|---|---|---:|
+| DEV_FIT32, 32 / 224 | 7,61925 / 0,09079 | +0,03849 [+0,02957 đến +0,04832] | +0,24981 [+0,09602 đến +0,45670] | 9.307 / 693 |
+| FOCUS/vocal, 28 / 140 | 7,57027 / 0,10564 | +0,03422 [−0,00446 đến +0,04403] | +0,26265 [−0,03767 đến +0,53758] | 8.422 / 1.578 |
+
+Mỗi đường blend trung bình có một nghiệm ở từng w trên cả hai panel. Khi thêm năm α, số lượt có giao tăng 184 trên DEV_FIT32, trong đó 125 lượt cũng khớp IAD-S. Trên FOCUS, hai số tăng là 181 và 141. Phép ghép chung với IAD-S hiện dùng 8.350 lượt trên 32/224 và 6.849 lượt trên 28/140. Tại FOCUS, hiệu nhỏ hơn trước hai đối chứng là +0,03294 Mel [CI95 +0,01996 đến +0,04066] và +0,26265 dB [+0,00930 đến +0,54714]. Trên toàn lưới 16, CI95 của hiệu Multi-Mel-SNR so với riêng blend vẫn chứa 0 ở cả bốn w dương trên FOCUS. [C3, hiệu tại PQ khớp](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv) · [Nghiệm theo α](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_blend_crossings.csv) · [Có thêm IAD-S](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_joint_controls.csv)
+
+Tại cùng PQ trung bình của E3 w=0,25, có thể so cả ba đối chứng bằng cách lấy giá trị nhỏ nhất của các hiệu điểm đã giao. Trên 32/224, blend đặt mức so cao nhất ở cả Mel lẫn Multi-Mel-SNR, cho hiệu +0,03849 và +0,24981 dB. Trên FOCUS 28/140, IAD-S đặt mức so cao nhất ở Mel (+0,03294) và blend ở Multi-Mel-SNR (+0,26265 dB). Đây là hiệu điểm. CI95 cho ba đối chứng cùng lúc cần phân bố của chính hiệu nhỏ nhất trong những lượt có đủ ba giao. [IAD-S và shuffle trên DEV_FIT32](../../outputs/lanes/c2/v34_conditioning_joint_pq.csv) · [Cùng phép so trên FOCUS](../../outputs/lanes/c2/v34_focus_conditioning_joint_pq.csv)
+
+C1-125 hoàn tất ở C3-v34-083. C3 tính lại từ PQ/fast gốc và khớp cả bốn hàng trên lưới 16, mọi nghiệm, hai hiệu fidelity, hai cận CI95 và các lượt có/thiếu giao. Bảng 2 trang 4 báo cả hai lưới đã qua K4. [Kiểm tra lưới 11](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend11-w025-k4-r1/e3_blend_k4.csv) · [Kiểm tra lưới 16](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv)
 
 ### Cỡ mẫu cho từng điều kiện NI theo loại lỗi
 
@@ -266,6 +289,18 @@ Theo mô phỏng C3-v34-073, cả bốn mức w dương đều có xác suất q
 Tại w=0,25, nếu giữ ΔPQ thật bằng 0 nhưng đặt sáu hiệu còn lại bằng trung bình FIT, xác suất qua cả bảy giảm xuống 2,43% [CI95 MC 2,15% đến 2,75%] ở n=128 và 5,60% [5,17% đến 6,07%] ở n=256. Riêng xband qua 7,06% và 8,47%. Tại w=0,50, nếu chỉ KL lấy hiệu FIT và các hiệu khác bằng 0, cả hai cỡ mẫu đều có 0/10.000 lượt qua bảy điều kiện (cận trên CI95 MC khoảng 0,0384%).
 
 **Quyết định trước cổng.** Trong cùng mô hình, mọi lượt GO phải qua cả bảy điều kiện. Thêm giao blend, bốn phép so fidelity và FAD chỉ có thể hạ xác suất. Ở w=0,25, ngay cận trên MC tại n=256 trong kịch bản trung tính cũng chỉ là 73,39%. C1 giữ G1 ở DRAFT và chưa chọn một trong hai cỡ mẫu. Các khoảng MC mô tả sai số mô phỏng khi coi phân bố FIT là cố định. Việc chuyển sang cơ cấu nhãn GATE, nhất là 25 nguồn ở ô vắng tại FIT, còn phụ thuộc giả định riêng. [Bảng xác suất và CI95 Monte Carlo của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-visqol-guard-power-r3/e0_scalar_guard_power.csv) · [Cơ cấu FOCUS đã khóa](../v34/FOCUS_v34.md)
+
+### Mục tiêu PQ trong mô phỏng power
+
+Trên đường trung bình của 28 nguồn FOCUS (140 cặp), E3 w=0,25 có PQ 7,57027 và DFT0 w=1 có PQ 7,48254. Trong mô phỏng của C3, giả định một ΔPQ thật so với DFT0 sẽ dịch tọa độ chất lượng của E3 trước khi tìm lại nghiệm blend trong từng lượt. C1 nội suy các trung bình đã giao ở 16 nút để chỉ rõ các kịch bản đang xét.
+
+| ΔPQ E3 trừ DFT0 | PQ đích trên đường trung bình | α khớp trên đường trung bình |
+|---|---:|---:|
+| +0,08773, theo FIT | 7,57027 | 0,10564 |
+| 0, kịch bản thiết kế | 7,48254 | 0,40722 |
+| −0,025, độ nhạy | 7,45754 | 0,48594 |
+
+Ba α là nghiệm nội suy tại các tọa độ giả định, dùng các trung bình theo nguồn đã giao. Mô phỏng đặt hiệu fidelity thật theo từng kịch bản rồi tái lập phép khớp trong mỗi lượt. Tỷ lệ 8.422/10.000 lượt có giao đo ở PQ quan sát của E3 trên DEV_FIT. Power ở n=128 hoặc 256 dùng cỡ mẫu và tọa độ PQ tương ứng. [Các điểm trung bình ở FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/focus_scores.csv) · [Phép dịch PQ trong mô phỏng](../../src/lanes/c3/joint_power_v34.py)
 
 ### FAD của E3 trên DEV_FIT trước cổng
 

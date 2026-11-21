@@ -55,11 +55,15 @@
 
 - C3-v34-074 hoàn tất phần lưới 11 của C1-105/113/114 trên 32/224 và 28/140. C3-v34-075 có ViSQOL và FAD của E3 trừ IAD-S cho cả năm w. C1-121 đã được tính lại từ điểm gốc theo C3-v34-076, cho cả hai panel và hai fidelity tại PQ của E3 w=0,25. [Blend lưới 11](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv) · [K4 điều kiện](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-conditioning-k4-r1/conditioning_k4.csv) · [FAD](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-e3-fad32-r1/fad32.csv)
 
+- C2-130 giao H-C1, phân rã hiệu FOCUS thành xband và phần còn lại, cùng phép so blend 11 trên 17 nguồn vocal/119 bản phối. C3-v34-080 xác nhận quyền viewer doanemily cho wheels (C1-124). [C2](../../outputs/lanes/c2/v34_xband_panel_contribution.csv) · [Bản phối trên 17 nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/blend11_full_panel.csv)
+- C3-v34-081 hoàn tất C1-113/114 trên lưới blend đã khóa. So với lưới 11 ở w=0,25, lưới 16 thêm 184 lượt có nghiệm trên 32 nguồn và 181 trên 28 nguồn FOCUS. Trên FOCUS, cả hai CI95 ở w=0,25 và CI95 Multi-Mel-SNR ở mọi w dương vẫn chứa 0. [Kết quả lưới 16](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv)
+
+- C3-v34-083/084 hoàn tất C1-125 và giao K4 cả hai lưới ở pin 47ccf6c3cf. Bảng 2 trang 4, abstract và conclusion ghi kết quả có điều kiện trên 32/224 và 28/140. C3-v34-082 giải quyết 11/11 cặp trùng tên EXT–TRAIN ở mức metadata. [K4 16 mức](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv) · [Phạm vi EXT](EXT_SCOPE.md)
+
 ## IN PROGRESS
 
-- Với blend, C4 đã giao waveform 16 mức trên 224 cặp. C3 đã thu các thành phần PQ/fast còn thiếu. Cần bảng đối chiếu hai lưới trên cùng lượt nguồn và mọi nghiệm. C1-122 đã tính lại cả bốn hiệu của lưới 11, được trích ở trang 4. [Lưới 11 trên hai panel](G1_RULE.md#ghép-e3-với-blend-trên-đủ-nguồn)
 - C1-118 đã lượng hóa lý do chưa chọn n cho G1. Tại w=0,25 nếu δPQ=0 và dùng SD ghép của 28 nguồn, riêng PQ cần 328 nguồn. C3 tiếp tục mô phỏng toàn luật trên lưới 16, gồm ViSQOL, FAD, KL và bốn điều kiện theo loại. [Phần lập kế hoạch](G1_RULE.md#cỡ-mẫu-cho-pq-khi-đã-có-dft0-thực-dụng)
-- C2 đã ưu tiên xem w=0,25 trên DEV_FIT, xét thiết kế H-C1 nếu đi tiếp với vòng sửa. C4 đã FREEZE các baseline. C2 còn phải khóa IAD trước G1. C3-v34-075 đã giao ViSQOL và FAD cùng w cho IAD-S. Các phép đo stem đang mở rộng. [P1](../v34/P1_PARETO.md)
+- C2 thực hiện ba arm của H-C1 trên TRAIN/DEV_FIT. Khi C3 giao điểm, diễn giải riêng hiệu nhãn ở cùng stem và hiệu stem ở cùng nhãn. C2 chọn điểm vận hành và gửi FREEZE trước G1. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
 - Với power theo nhãn GATE, C3-v34-065 đã định lượng riêng PQ trên 231 nguồn được đại diện. Có 25 nguồn ở ô vắng và 123 ở ô chỉ có một đại diện FIT. Báo rõ quần thể và mô hình vay mượn cho ô thưa. [Phạm vi E0](E0_INTAKE.md)
 - C3 nối endpoint vocal từ 5/17 nguồn đủ ba separator lên đúng 17 nguồn. Báo độ phủ riêng khi IAD-S/shuffle mới ghép được 4/17 nguồn. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.

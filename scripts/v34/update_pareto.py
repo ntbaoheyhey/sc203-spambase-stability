@@ -769,7 +769,7 @@ def joint_support_bounds(path, focus_path=None):
     statuses = {"JOINT_CROSSING_GUARANTEED": "Có", "OUTSIDE_IADS": "Ngoài IAD-S",
                 "INTERIOR_PQ_NEEDED": "Cần PQ nội điểm"}
     lines = [
-        "", "### Cận số lượt ghép được cả hai đối chứng trên toàn panel", "",
+        "", "### Cận số lượt khớp blend và IAD-S khi chỉ dùng hai đầu S/X", "",
         "Nếu PQ đích nằm giữa S và X, đường blend liên tục theo α phải đạt PQ đó. "
         "Lập luận áp dụng cho cả lưới 11 và 16 mức. Cận trên là số lượt có giao với IAD-S. "
         "Cận dưới trên DEV_FIT32 đếm trực tiếp các lượt vừa được S/X kẹp vừa có giao IAD-S. "
@@ -832,7 +832,47 @@ def vocal_mix_controls(directory):
               "matched_controls": "Hai đối chứng trên các nguồn đủ lưới", "exact_support": "Kết quả duyệt mọi dãy nguồn"}
     links = [f"[{label}]({report_link(directory / (name + '.csv'))})" for name, label in labels.items()]
     lines.extend(("", " · ".join(links)))
+    blend_tables = (("blend11_full_panel.csv", "Blend", "delta", "supported_draws"),
+                    ("blend11_iads_full_panel.csv", "Blend và IAD-S", "smaller_gap", "both_supported"))
+    for name, label, field, count in blend_tables:
+        path = directory / name
+        if path.is_file():
+            lines.extend(("", f"**{label} tại PQ của E3 w=0,25 trên lưới 11 mức.** "
+                          "Hai hiệu đo trên cả bản phối của các nguồn có giọng.", "",
+                          "| Nguồn / cặp | PQ E3 | Metric | Hiệu | CI95 | Lượt dùng cho CI95 |",
+                          "|---:|---:|---|---:|---|---|"))
+            with path.open(newline="") as stream:
+                for r in csv.DictReader(stream):
+                    if r["scope"] == "vocal_panel" and float(r["e3_w"]) == 0.25 and r["metric"] in METRICS[1:]:
+                        point, ci, basis = matched_estimate(r, field, count)
+                        lines.append(f"| {r['n_sources']} / {r['n_pairs']} | {float(r['target_pq']):.5f} "
+                                     f"| {r['metric']} | {point} | {ci} | {basis} |")
+            lines.extend(("", f"[Mọi mức w và số lượt giao của C2]({report_link(path)})"))
     return lines
+
+
+def xband_contributions(path):
+    if not path.is_file():
+        return []
+    lines = ["", "## Đóng góp của xband vào hiệu E3 trừ IAD-S trên FOCUS", "",
+             "Ở PQ của E3 w=0,25, cả hai phần dùng nghiệm mạnh nhất của IAD-S trên toàn panel cho từng "
+             "metric. Các biến thể được chia thành hai nhóm và giữ nguyên trọng số trong nguồn. "
+             "Tổng hai đóng góp bằng hiệu panel. Một nguồn có thể góp biến thể cho cả hai nhóm. "
+             "CI95 dùng các lượt nguồn ghép được PQ đích.", "",
+             "| Metric | Toàn panel, nguồn / cặp | Xband, nguồn / cặp | Trọng số xband | Đóng góp xband [CI95] "
+             "| Phần còn lại, nguồn / cặp | Đóng góp còn lại [CI95] | Lượt có giao / tổng |",
+             "|---|---:|---:|---:|---|---:|---|---:|"]
+    with path.open(newline="") as stream:
+        for r in csv.DictReader(stream):
+            if (r["scope"] == "FOCUS_union" and r["comparison"] == "matched_pq" and float(r["e3_w"]) == 0.25
+                    and r["metric"] in METRICS[1:]):
+                cells = []
+                for part in ("xband_contribution", "remaining_contribution"):
+                    cells.append(f"{float(r[part]):+.5f} [{float(r[part+'_lo']):+.5f}, {float(r[part+'_hi']):+.5f}]")
+                lines.append(f"| {r['metric']} | {r['n_sources']} / {r['n_pairs']} | {r['xband_sources']} / {r['xband_pairs']} "
+                             f"| {100*float(r['xband_weight']):.2f}% | {cells[0]} | {r['remaining_sources']} / {r['remaining_pairs']} "
+                             f"| {cells[1]} | {r['supported_draws']} / {r['draws']} |")
+    return [*lines, "", f"[Phân rã ở cùng w và ở cùng PQ của C2]({report_link(path)})"]
 
 
 def matched_control_rows(path, focus_name):
@@ -845,6 +885,44 @@ def matched_control_rows(path, focus_name):
                     rows[row["scope"], float(row["e3_w"]), row["metric"]] = row
             links.append(f"[{label}]({report_link(table)})")
     return rows.values(), " · ".join(links)
+
+
+def blend_grid_sensitivity(current, previous_file):
+    """Compare the point estimates and match counts on the two nested blend grids."""
+    if not previous_file.is_file():
+        return []
+    with previous_file.open(newline="") as stream:
+        previous = {(r["scope"], r["metric"]): r for r in csv.DictReader(stream)
+                    if r["arm"] == PRACTICAL[1] and r["reference"] == "BLEND_AT_MATCHED_PQ" and r["grid_points"] == "11"}
+    rows = []
+    for scope, label in (("DEV_FIT32", "DEV_FIT32"), ("FOCUS_union", "FOCUS/vocal")):
+        differences = []
+        sample = None
+        for metric in METRICS[1:]:
+            new = current.get((scope, metric))
+            old = previous.get((scope, metric))
+            if not new or not old or not new["mean_delta"] or not old["mean_delta"]:
+                break
+            if (new["grid_points"] != "16" or any(new[k] != old[k] for k in ("n_sources", "n_pairs", "seed", "draws"))
+                    or not math.isclose(float(new["target_pq"]), float(old["target_pq"]), abs_tol=1e-9, rel_tol=0)):
+                break
+            counts = (new["n_sources"], new["n_pairs"], new["draws"], int(old["supported_draws"]), int(new["supported_draws"]))
+            if sample is not None and counts != sample:
+                break
+            sample = counts
+            differences.append(float(new["mean_delta"]) - float(old["mean_delta"]))
+        if len(differences) == 2:
+            sources, pairs, draws, earlier, later = sample
+            rows.append(f"| {label} | {sources} / {pairs} | {earlier} → {later} / {draws} "
+                        f"| {later-earlier:+d} | {differences[0]:+.6f} | {differences[1]:+.5f} |")
+    if not rows:
+        return []
+    return ["", "### Độ nhạy khi tăng từ 11 lên 16 mức blend", "",
+            "Tại w=0,25, hai lưới dùng cùng PQ đích, nguồn và lượt lấy mẫu. Hai cột cuối lấy hiệu điểm "
+            "E3 trừ blend trên lưới 16 trừ hiệu điểm trên lưới 11. Bảng báo độ thay đổi của ước lượng điểm. "
+            "CI95 của từng lưới dùng các lượt có giao của chính lưới đó.", "",
+            "| Panel | Nguồn / cặp | Lượt có giao 11 → 16 | Lượt tăng thêm | Thay đổi ΔMel-SSIM | Thay đổi ΔMulti-Mel-SNR, dB |",
+            "|---|---:|---:|---:|---:|---:|", *rows, "", f"[Hiệu và CI95 trên lưới 11]({report_link(previous_file)})"]
 
 
 def operating_point_controls(folder, paired, paired_file):
@@ -988,7 +1066,7 @@ def joint_conditioning_controls(path, full):
             plot_points = metrics
     lines.extend(("", "Cận dưới của cột cuối đếm các lượt khớp cả hai đối chứng điều kiện và được S/X kẹp PQ. "
                   "Cận trên là số lượt khớp IAD-S và shuffle. Khi hai cận bằng nhau, bảng ghi số lượt chính xác. "
-                  "Fidelity của blend tại nghiệm cần điểm nội lưới.", "", links))
+                  "Các bảng so với blend báo fidelity tại nghiệm theo độ phủ của từng lưới.", "", links))
     return lines, plot_points
 
 
@@ -1431,6 +1509,28 @@ def post_complement(panels, path):
     return lines
 
 
+def post_panel_contrasts(path):
+    if not path.is_file():
+        return []
+    panels = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal"}
+    measures = {"pq": "Audiobox PQ", "mel_ssim": "Mel-SSIM", "mmsnr": "Multi-Mel-SNR (dB)",
+                "visqol": "ViSQOL", "lsd": "LSD", "kl": "KL"}
+    with path.open(newline="") as stream:
+        rows = [r for r in csv.DictReader(stream) if r["stratum"] == "population" and r["label"] in panels
+                and r["arm"] == "POST" and r["reference"] == "S" and r["metric"] in measures and r["mean"]]
+    if not any(r["metric"] == "pq" and r["n"] == r["eligible_sources"] for r in rows):
+        return []
+    lines = ["## POST trừ S trên DEV_FIT32 và FOCUS", "",
+             "Số nguồn và số cặp có điểm được ghi trên tổng số đủ điều kiện. "
+             "Mỗi CI95 dùng các nguồn có đủ cả POST và S cho phép đo đó.", "",
+             "| Panel | Metric | Nguồn | Cặp | Hiệu [CI95] |", "|---|---|---:|---:|---|"]
+    for r in rows:
+        ci = f"[{float(r['lo']):+.5f}, {float(r['hi']):+.5f}]" if r["lo"] and r["hi"] else "—"
+        lines.append(f"| {panels[r['label']]} | {measures[r['metric']]} | {r['n']}/{r['eligible_sources']} "
+                     f"| {r['n_pairs']}/{r['eligible_pairs']} | {float(r['mean']):+.5f} {ci} |")
+    return [*lines, "", f"[Hiệu ghép trên từng quần thể của C3]({report_link(path)})", ""]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
@@ -1464,6 +1564,7 @@ def main():
     base = Path(__file__).resolve().parents[2] / "outputs/lanes/c3/devfit32_v34"
     post_path = args.post_summary or base / "sc203-c3-v34-post4-complements-r1/post_summary.csv"
     post_lines = post_complement(panels, post_path)
+    post_lines.extend(post_panel_contrasts(args.csv.with_name("focus_scores.csv")))
     if args.paper_figure:
         plot_paper_oracle(panels["DEV_FIT_E2_4"], args.paper_figure)
     # E2 and the full cohort are distinct. Never draw a point with PQ from a subset.
@@ -1638,6 +1739,14 @@ def main():
         lead = (f"Ở PQ khớp trên {grid_name}, E3 w=0,25 trừ blend đạt {a} dB Multi-Mel-SNR {ci_a} trên "
                 f"{full_snr['n_sources']} nguồn DEV_FIT32 và {b} dB {ci_b} trên {focus_snr['n_sources']} nguồn FOCUS "
                 "(CI95 theo nguồn ở các lượt có giao).")
+    sensitivity = (blend_grid_sensitivity(quarter, base / "sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv")
+                   if grid_sizes == {"16"} else [])
+    headline_source = f"[Hiệu ghép và miền PQ của C3]({report_link(paired_file)})"
+    if headline_rows:
+        knots = next(iter(grid_sizes))
+        checked = base / f"sc203-c3-v34-blend{knots}-w025-k4-r1/e3_blend_k4.csv"
+        if checked.is_file():
+            headline_source += f" · [Phép tính lại từ PQ và fidelity gốc ở w=0,25]({report_link(checked)})"
     lines = [
         lead,
         "",
@@ -1646,9 +1755,11 @@ def main():
         "Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở.",
         "",
         *(["| E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |",
-           "|---|---:|---|---|---:|", *headline_rows, "", f"[Hiệu ghép và miền PQ của C3]({report_link(paired_file)})", ""]
+           "|---|---:|---|---|---:|", *headline_rows, "", headline_source, ""]
           if headline_rows else []),
         f"![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới]({fig_name})",
+        "",
+        *sensitivity,
         "",
     ]
     base_arms = [
@@ -1839,6 +1950,7 @@ def main():
         if dft_release:
             lines.extend(operating_point_controls(c2_dir, paired, paired_file))
             lines.extend(conditioning_lines)
+            lines.extend(xband_contributions(c2_dir / "v34_xband_panel_contribution.csv"))
             lines.extend(visqol_operating_points(c2_dir / "v34_visqol_operating_points.csv"))
             lines.extend(iads_quality(paired, paired_file, comparison_dir.parent / "sc203-c3-v34-iads-e3-fad32-r1/fad32.csv"))
             lines.extend(vocal_recovery(base / "sc203-c3-v34-vocal-practical32-r1/vocal_summary.csv"))

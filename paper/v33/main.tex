@@ -48,7 +48,7 @@ quality at one strength. With predicted latents held fixed on 32
 development tracks, swapping the degraded input between tracks moved
 the output toward the donor on average and increased clean-target
 error at all four positive strengths. At matched predicted quality on
-an 11-point blend grid, both fidelity gains at $w=0.25$ had positive
+the frozen 16-point blend grid, both fidelity gains at $w=0.25$ had positive
 conditional intervals on the 32 tracks. Both intervals included zero
 on the prespecified 28-track FOCUS/vocal panel.
 \end{abstract}
@@ -409,14 +409,21 @@ $w$ & Audiobox PQ & Mel-SSIM & MMSNR (dB)\\
 \multicolumn{4}{c}{E3 ($w=0.25$) minus practical DFT0 ($w=1$)}\\[2pt]
 All & \scoreci{+0.084}{-0.016}{0.171} & \scoreci{+0.0428}{0.0349}{0.0512} & \scoreci{+1.104}{0.941}{1.271}\\[1pt]
 Focus & \scoreci{+0.088}{-0.027}{0.185} & \scoreci{+0.0380}{0.0301}{0.0456} & \scoreci{+1.227}{1.041}{1.419}\\[1pt]
+\midrule
+% C1-122 and C1-125: independent checks from original component scores.
+\multicolumn{4}{c}{E3 ($w=0.25$) minus blend at matched PQ}\\[1pt]
+Panel & Knots / matches & $\Delta$Mel-SSIM & $\Delta$MMSNR (dB)\\
+All & 11 / 9,123 & \scoreci{+0.0389}{0.0296}{0.0500} & \scoreci{+0.275}{0.103}{0.575}\\[1pt]
+Focus & 11 / 8,241 & \scoreci{+0.0342}{-0.0055}{0.0446} & \scoreci{+0.264}{-0.032}{0.604}\\[1pt]
+All & 16 / 9,307 & \scoreci{+0.0385}{0.0296}{0.0483} & \scoreci{+0.250}{0.096}{0.457}\\[1pt]
+Focus & 16 / 8,422 & \scoreci{+0.0342}{-0.0045}{0.0440} & \scoreci{+0.263}{-0.038}{0.538}\\[1pt]
 \bottomrule
 \end{tabular}
 \endgroup
-\caption{Practical E3 scores and paired differences from DFT0.
-The full panel has 32 tracks (224 pairs) and the FOCUS/vocal
-subset has 28 (140 pairs). Brackets give pointwise
-95\% intervals from 10,000 paired track draws.
-MMSNR denotes Multi-Mel-SNR.}
+\caption{Absolute E3 scores use 32 tracks (224 pairs). Contrasts
+use these tracks or the FOCUS/vocal subset (28 tracks, 140 pairs).
+Brackets give pointwise 95\% intervals. Blend intervals use the
+indicated matches out of 10,000 draws. MMSNR is Multi-Mel-SNR.}
 \label{tab:primary}
 \end{table}
 
@@ -446,14 +453,11 @@ were $+0.0622$ Mel-SSIM (95\% CI $[0.0144,0.1007]$) and
 $+4.83$ dB Multi-Mel-SNR ($[2.77,7.34]$). At $w=0.5$
 and $0.75$, 1,239 and 34 draws lacked a crossing.
 
-% C1-122: sc203-c3-v34-blend11-w025-k4-r1/e3_blend_k4.csv.
-Practical E3 at $w=0.25$ matched the 11-point blend at
-$\alpha=0.08554$ on 32 tracks (224 pairs). Gains were $+0.03885$
-Mel-SSIM ($[0.02957,0.05005]$) and $+0.275$ dB
-($[0.103,0.575]$), conditional on 9,123/10,000 matches.
-On the 28 FOCUS/vocal tracks (140 pairs), $\alpha=0.10532$ gave
-$+0.03423$ ($[-0.00551,0.04456]$) and $+0.264$ dB
-($[-0.032,0.604]$), with 8,241/10,000 matches.
+At $w=0.25$, practical E3 reached PQ 7.61925 on all 32 tracks
+and 7.57027 on FOCUS. The corresponding blend coefficients were
+0.09079 and 0.10564 on the frozen grid (0.08554 and 0.10532 on
+the 11-point grid). Both FOCUS intervals included zero on each
+grid (Table~\ref{tab:primary}).
 
 \subsection{Inference and Gate Status}
 We average variants within source using fixed weights. All arms
@@ -730,14 +734,13 @@ inform the planned safeguards. Perceived vocal artifacts and
 listener preference require human ratings.
 
 \section{Conclusion}
-IAD exceeded blending at matched PQ at one strength on four
-clean-latent tracks. On 32 predicted-latent tracks, full-strength
-E3 gained fidelity and lost PQ against $S$. Swapping inputs raised
-clean-target error. Limited PQ overlap with IAD-$S$ leaves the
-benefit specific to $X$ unresolved. At $w=0.25$, E3 gained on
-both fidelity measures against practical DFT0 on the full and
-FOCUS/vocal panels. Both PQ intervals spanned zero.
-The expanded blend grid and independent confirmation remain open.
+IAD beat the matched blend at one oracle strength on four tracks.
+With predicted latents, full-strength E3 gained fidelity and lost
+PQ against $S$. Donor swaps raised clean-target error. At $w=0.25$,
+E3 improved both fidelity measures over DFT0 on both panels, with
+PQ intervals spanning zero. Against the frozen blend grid, both
+conditional gain intervals were positive on 32 tracks and spanned
+zero on FOCUS. Independent confirmation remains open.
 
 \clearpage
 \bibliography{references}

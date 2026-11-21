@@ -1,4 +1,4 @@
-Ở PQ khớp trên lưới 11 mức, E3 w=0,25 trừ blend đạt +0.27523 dB Multi-Mel-SNR [+0.10271, +0.57465] trên 32 nguồn DEV_FIT32 và +0.26414 dB [-0.03210, +0.60376] trên 28 nguồn FOCUS (CI95 theo nguồn ở các lượt có giao).
+Ở PQ khớp trên lưới 16 mức, E3 w=0,25 trừ blend đạt +0.24981 dB Multi-Mel-SNR [+0.09602, +0.45670] trên 32 nguồn DEV_FIT32 và +0.26265 dB [-0.03767, +0.53758] trên 28 nguồn FOCUS (CI95 theo nguồn ở các lượt có giao).
 
 # P1 · Đường biên fidelity–quality
 
@@ -6,12 +6,24 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 
 | E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |
 |---|---:|---|---|---:|
-| DEV_FIT32 | 32 / 224 | +0.03885 [+0.02957, +0.05005] | +0.27523 [+0.10271, +0.57465] | 9123 / 10000 |
-| FOCUS/vocal | 28 / 140 | +0.03423 [-0.00551, +0.04456] | +0.26414 [-0.03210, +0.60376] | 8241 / 10000 |
+| DEV_FIT32 | 32 / 224 | +0.03849 [+0.02957, +0.04832] | +0.24981 [+0.09602, +0.45670] | 9307 / 10000 |
+| FOCUS/vocal | 28 / 140 | +0.03422 [-0.00446, +0.04403] | +0.26265 [-0.03767, +0.53758] | 8422 / 10000 |
 
-[Hiệu ghép và miền PQ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv)
+[Hiệu ghép và miền PQ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv) · [Phép tính lại từ PQ và fidelity gốc ở w=0,25](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv)
 
 ![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới](P1_PARETO.png)
+
+
+### Độ nhạy khi tăng từ 11 lên 16 mức blend
+
+Tại w=0,25, hai lưới dùng cùng PQ đích, nguồn và lượt lấy mẫu. Hai cột cuối lấy hiệu điểm E3 trừ blend trên lưới 16 trừ hiệu điểm trên lưới 11. Bảng báo độ thay đổi của ước lượng điểm. CI95 của từng lưới dùng các lượt có giao của chính lưới đó.
+
+| Panel | Nguồn / cặp | Lượt có giao 11 → 16 | Lượt tăng thêm | Thay đổi ΔMel-SSIM | Thay đổi ΔMulti-Mel-SNR, dB |
+|---|---:|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | 9123 → 9307 / 10000 | +184 | -0.000367 | -0.02543 |
+| FOCUS/vocal | 28 / 140 | 8241 → 8422 / 10000 | +181 | -0.000005 | -0.00149 |
+
+[Hiệu và CI95 trên lưới 11](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv)
 
 ## DEV_FIT32
 
@@ -24,10 +36,15 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 | IAD thực dụng w=0.75 | 32 | 7.523 [7.277, 7.746] | 0.763 [0.744, 0.780] | 6.113 [5.510, 6.699] | 3.959 [3.877, 4.035] |
 | IAD thực dụng w=1 | 32 | 7.468 [7.215, 7.700] | 0.775 [0.756, 0.792] | 6.004 [5.390, 6.601] | 3.936 [3.851, 4.015] |
 | S | 32 | 7.636 [7.391, 7.840] | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] | 3.822 [3.745, 3.897] |
+| Blend α=0.05 | 32 | 7.632 [7.393, 7.834] | 0.634 [0.612, 0.658] | 5.584 [4.937, 6.215] | — |
 | Blend α=0.1 | 32 | 7.616 [7.381, 7.818] | 0.642 [0.619, 0.665] | 5.727 [5.077, 6.373] | — |
+| Blend α=0.15 | 32 | 7.595 [7.361, 7.797] | 0.650 [0.628, 0.673] | 5.819 [5.173, 6.469] | — |
 | Blend α=0.2 | 32 | 7.572 [7.338, 7.776] | 0.659 [0.636, 0.681] | 5.881 [5.247, 6.529] | — |
+| Blend α=0.25 | 32 | 7.548 [7.317, 7.755] | 0.667 [0.645, 0.689] | 5.924 [5.298, 6.565] | — |
 | Blend α=0.3 | 32 | 7.525 [7.294, 7.732] | 0.676 [0.654, 0.697] | 5.953 [5.331, 6.590] | — |
+| Blend α=0.35 | 32 | 7.502 [7.273, 7.712] | 0.685 [0.663, 0.705] | 5.971 [5.353, 6.602] | — |
 | Blend α=0.4 | 32 | 7.478 [7.250, 7.692] | 0.693 [0.672, 0.713] | 5.980 [5.359, 6.616] | — |
+| Blend α=0.45 | 32 | 7.454 [7.224, 7.670] | 0.702 [0.681, 0.721] | 5.981 [5.352, 6.616] | — |
 | Blend α=0.5 | 32 | 7.431 [7.200, 7.649] | 0.710 [0.690, 0.729] | 5.975 [5.342, 6.617] | — |
 | Blend α=0.6 | 32 | 7.381 [7.145, 7.605] | 0.726 [0.706, 0.744] | 5.943 [5.294, 6.611] | — |
 | Blend α=0.7 | 32 | 7.326 [7.082, 7.558] | 0.739 [0.720, 0.757] | 5.886 [5.205, 6.584] | — |
@@ -36,6 +53,7 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 | X | 32 | 7.049 [6.784, 7.299] | 0.784 [0.765, 0.802] | 9.271 [7.722, 10.863] | 3.669 [3.537, 3.793] |
 | Cv(X) | 32 | 6.970 [6.674, 7.248] | 0.567 [0.544, 0.591] | 3.131 [2.573, 3.696] | 3.272 [3.141, 3.395] |
 | M1 | 32 | 7.607 [7.397, 7.791] | 0.749 [0.725, 0.773] | 9.420 [7.926, 10.960] | — |
+| POST | 32 | 7.657 [7.410, 7.863] | 0.609 [0.586, 0.633] | 5.218 [4.586, 5.836] | — |
 | DFT0 thực dụng | 32 | 7.535 [7.289, 7.734] | 0.636 [0.618, 0.656] | 4.846 [4.271, 5.380] | — |
 | IAD-S w=0 | 32 | 7.636 [7.391, 7.840] | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] | 3.822 [3.745, 3.897] |
 | IAD-S w=0.25 | 32 | 7.653 [7.412, 7.850] | 0.637 [0.615, 0.659] | 5.421 [4.787, 6.035] | 3.854 [3.779, 3.927] |
@@ -59,10 +77,15 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 | IAD thực dụng w=0.75 | 4 | 7.135 [5.945, 8.089] | 0.776 [0.739, 0.820] | 7.031 [6.347, 7.854] | 3.984 [3.889, 4.052] |
 | IAD thực dụng w=1 | 4 | 7.072 [5.866, 8.046] | 0.793 [0.755, 0.838] | 7.082 [6.363, 7.839] | 3.935 [3.815, 4.001] |
 | S | 4 | 7.375 [6.456, 8.135] | 0.619 [0.580, 0.659] | 5.628 [4.147, 6.900] | 3.811 [3.783, 3.841] |
+| Blend α=0.05 | 4 | 7.362 [6.423, 8.128] | 0.624 [0.581, 0.668] | 5.967 [4.453, 7.388] | — |
 | Blend α=0.1 | 4 | 7.328 [6.350, 8.115] | 0.635 [0.586, 0.683] | 6.184 [4.716, 7.625] | 3.817 [3.798, 3.837] |
+| Blend α=0.15 | 4 | 7.285 [6.265, 8.103] | 0.646 [0.594, 0.698] | 6.298 [4.924, 7.638] | — |
 | Blend α=0.2 | 4 | 7.243 [6.203, 8.089] | 0.658 [0.603, 0.712] | 6.341 [5.083, 7.586] | 3.848 [3.842, 3.853] |
+| Blend α=0.25 | 4 | 7.207 [6.165, 8.075] | 0.669 [0.613, 0.724] | 6.339 [5.185, 7.492] | — |
 | Blend α=0.3 | 4 | 7.172 [6.138, 8.060] | 0.678 [0.622, 0.735] | 6.309 [5.251, 7.367] | 3.872 [3.829, 3.912] |
+| Blend α=0.35 | 4 | 7.139 [6.111, 8.045] | 0.688 [0.632, 0.744] | 6.261 [5.298, 7.224] | — |
 | Blend α=0.4 | 4 | 7.108 [6.081, 8.029] | 0.697 [0.641, 0.752] | 6.199 [5.329, 7.069] | 3.887 [3.790, 3.967] |
+| Blend α=0.45 | 4 | 7.078 [6.047, 8.012] | 0.705 [0.651, 0.759] | 6.125 [5.347, 6.904] | — |
 | Blend α=0.5 | 4 | 7.048 [6.011, 7.993] | 0.713 [0.661, 0.765] | 6.041 [5.354, 6.728] | 3.894 [3.734, 4.016] |
 | Blend α=0.6 | 4 | 6.983 [5.934, 7.947] | 0.728 [0.681, 0.776] | 5.839 [5.343, 6.334] | 3.893 [3.663, 4.058] |
 | Blend α=0.7 | 4 | 6.911 [5.840, 7.888] | 0.743 [0.697, 0.784] | 5.582 [5.289, 5.899] | 3.889 [3.579, 4.094] |
@@ -90,7 +113,7 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 | IAD oracle w=0.75 | 4 | 7.217 [6.058, 8.068] | 0.730 [0.699, 0.766] | 11.057 [8.998, 13.245] | 4.106 [4.056, 4.160] |
 | IAD oracle w=1 | 4 | 7.146 [5.934, 8.053] | 0.748 [0.718, 0.785] | 11.098 [9.010, 13.286] | 4.089 [4.066, 4.112] |
 
-Điểm w=0 của E2 là D(E(C)). Cv(X) là D(E(X)). Dấu gạch biểu thị metric thiếu dữ liệu trên quần thể đang xét. Các điểm tọa độ tuyệt đối cần đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cùng nguồn và cặp. C là mốc sạch tự tham chiếu trong bảng. [Bảng điểm và độ phủ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/arm_summary.csv)
+Điểm w=0 của E2 là D(E(C)). Cv(X) là D(E(X)). Dấu gạch biểu thị metric thiếu dữ liệu trên quần thể đang xét. Các điểm tọa độ tuyệt đối cần đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cùng nguồn và cặp. C là mốc sạch tự tham chiếu trong bảng. [Bảng điểm và độ phủ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/arm_summary.csv)
 
 ## Bộ hậu lọc POST trên bốn nguồn E2
 
@@ -103,17 +126,38 @@ C3 cân đều bốn nguồn, mỗi nguồn có bảy biến thể. Các khoản
 
 [Điểm POST và các hiệu ghép của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
 
-## Nội suy theo trung bình trên panel 32 nguồn (11 mức blend)
+## POST trừ S trên DEV_FIT32 và FOCUS
+
+Số nguồn và số cặp có điểm được ghi trên tổng số đủ điều kiện. Mỗi CI95 dùng các nguồn có đủ cả POST và S cho phép đo đó.
+
+| Panel | Metric | Nguồn | Cặp | Hiệu [CI95] |
+|---|---|---:|---:|---|
+| DEV_FIT32 | Mel-SSIM | 32/32 | 224/224 | -0.02105 [-0.02527, -0.01697] |
+| DEV_FIT32 | Multi-Mel-SNR (dB) | 32/32 | 224/224 | -0.15181 [-0.26867, -0.04766] |
+| DEV_FIT32 | LSD | 32/32 | 224/224 | +4.80355 [+3.53244, +6.16635] |
+| DEV_FIT32 | KL | 32/32 | 224/224 | +0.00026 [+0.00017, +0.00037] |
+| DEV_FIT32 | Audiobox PQ | 32/32 | 224/224 | +0.02107 [+0.01165, +0.03276] |
+| DEV_FIT32 | ViSQOL | 4/32 | 28/224 | -0.20421 [-0.27424, -0.12168] |
+| FOCUS/vocal | Mel-SSIM | 28/28 | 140/140 | -0.02061 [-0.02522, -0.01622] |
+| FOCUS/vocal | Multi-Mel-SNR (dB) | 28/28 | 140/140 | -0.15900 [-0.30345, -0.03011] |
+| FOCUS/vocal | LSD | 28/28 | 140/140 | +4.77394 [+3.43879, +6.25430] |
+| FOCUS/vocal | KL | 28/28 | 140/140 | +0.00023 [+0.00014, +0.00033] |
+| FOCUS/vocal | Audiobox PQ | 28/28 | 140/140 | +0.02097 [+0.01098, +0.03316] |
+| FOCUS/vocal | ViSQOL | 4/28 | 18/140 | -0.19910 [-0.26175, -0.12406] |
+
+[Hiệu ghép trên từng quần thể của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/focus_scores.csv)
+
+## Nội suy theo trung bình trên panel 32 nguồn (16 mức blend)
 
 Trên 32 nguồn DEV_FIT32, 4/5 điểm IAD thực dụng nằm trong miền PQ của blend có trung bình cao hơn ở cả Mel-SSIM và Multi-Mel-SNR.
 
 | Điểm DEV_FIT32 (n=32) | PQ mục tiêu | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |
 |---|---:|---:|---:|
-| IAD thực dụng w=0 | 7.636 | -0.0000 | -0.000 |
-| IAD thực dụng w=0.25 | 7.619 | +0.0389 | +0.275 |
+| IAD thực dụng w=0 | 7.636 | -0.0000 | -0.001 |
+| IAD thực dụng w=0.25 | 7.619 | +0.0385 | +0.250 |
 | IAD thực dụng w=0.5 | 7.570 | +0.0737 | +0.257 |
 | IAD thực dụng w=0.75 | 7.523 | +0.0858 | +0.159 |
-| IAD thực dụng w=1 | 7.468 | +0.0782 | +0.025 |
+| IAD thực dụng w=1 | 7.468 | +0.0782 | +0.024 |
 
 Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày toàn bộ các mức w có thể ghép. Đường nội suy nối các cấu hình đã chấm; nó không tạo waveform ở alpha trung gian. M1 và DFT0 trên hình là các điểm đo trực tiếp.
 
@@ -126,7 +170,7 @@ Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày
 | Mel-SSIM | -0.1540 [-0.1745, -0.1320] |
 | Multi-Mel-SNR (dB) | -3.9016 [-5.5768, -2.2049] |
 
-[Hiệu ghép theo nguồn do C3 tính](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e0_baseline_spread.csv)
+[Hiệu ghép theo nguồn do C3 tính](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e0_baseline_spread.csv)
 
 ## Đối chiếu M1 và DFT0
 
@@ -157,34 +201,34 @@ Bảng riêng này dùng hợp các biến thể FOCUS và panel vocal. C3 khóa
 
 | Điểm | n nguồn | Metric | Hiệu trung bình | CI95 | Draw thiếu giao |
 |---|---:|---|---:|---|---:|
-| IAD oracle w=0.5 | 4 | mel_ssim | +0.0601 | — | 5919 |
-| IAD oracle w=0.5 | 4 | mmsnr | +4.7295 | — | 5919 |
-| IAD oracle w=0.75 | 4 | mel_ssim | +0.0588 | — | 6659 |
-| IAD oracle w=0.75 | 4 | mmsnr | +4.9106 | — | 6659 |
-| IAD oracle w=1 | 4 | mel_ssim | +0.0497 | — | 7677 |
-| IAD oracle w=1 | 4 | mmsnr | +5.1109 | — | 7677 |
-| IAD-shuffle w=0 | 28 | mel_ssim | -0.0000 | — | 4808 |
-| IAD-shuffle w=0 | 28 | mmsnr | -0.0006 | — | 4808 |
+| IAD oracle w=0.5 | 4 | mel_ssim | +0.0607 | — | 7033 |
+| IAD oracle w=0.5 | 4 | mmsnr | +4.7178 | — | 7033 |
+| IAD oracle w=0.75 | 4 | mel_ssim | +0.0591 | — | 8178 |
+| IAD oracle w=0.75 | 4 | mmsnr | +4.9071 | — | 8178 |
+| IAD oracle w=1 | 4 | mel_ssim | +0.0498 | — | 9070 |
+| IAD oracle w=1 | 4 | mmsnr | +5.1047 | — | 9070 |
+| IAD-shuffle w=0 | 28 | mel_ssim | -0.0000 | — | 6376 |
+| IAD-shuffle w=0 | 28 | mmsnr | -0.0026 | — | 6376 |
 | IAD-shuffle w=0.25 | 28 | mel_ssim | -0.1636 | — | 8235 |
 | IAD-shuffle w=0.25 | 28 | mmsnr | -0.8952 | — | 8235 |
-| IAD thực dụng w=0 | 28 | mel_ssim | -0.0000 | — | 4808 |
-| IAD thực dụng w=0 | 28 | mmsnr | -0.0006 | — | 4808 |
-| IAD thực dụng w=0.25 | 28 | mel_ssim | +0.0342 | — | 4800 |
-| IAD thực dụng w=0.25 | 28 | mmsnr | +0.2641 | — | 4800 |
-| IAD thực dụng w=0.5 | 28 | mel_ssim | +0.0671 | — | 3542 |
-| IAD thực dụng w=0.5 | 28 | mmsnr | +0.2536 | — | 3542 |
-| IAD thực dụng w=0.75 | 28 | mel_ssim | +0.0795 | — | 4802 |
-| IAD thực dụng w=0.75 | 28 | mmsnr | +0.1070 | — | 4802 |
+| IAD thực dụng w=0 | 28 | mel_ssim | -0.0000 | — | 6376 |
+| IAD thực dụng w=0 | 28 | mmsnr | -0.0026 | — | 6376 |
+| IAD thực dụng w=0.25 | 28 | mel_ssim | +0.0342 | — | 5593 |
+| IAD thực dụng w=0.25 | 28 | mmsnr | +0.2626 | — | 5593 |
+| IAD thực dụng w=0.5 | 28 | mel_ssim | +0.0673 | — | 6257 |
+| IAD thực dụng w=0.5 | 28 | mmsnr | +0.2504 | — | 6257 |
+| IAD thực dụng w=0.75 | 28 | mel_ssim | +0.0794 | — | 7088 |
+| IAD thực dụng w=0.75 | 28 | mmsnr | +0.1024 | — | 7088 |
 | IAD thực dụng w=1 | 28 | mel_ssim | +0.0664 | — | 5241 |
 | IAD thực dụng w=1 | 28 | mmsnr | -0.0987 | — | 5241 |
-| IAD-S w=0 | 28 | mel_ssim | -0.0000 | — | 4808 |
-| IAD-S w=0 | 28 | mmsnr | -0.0006 | — | 4808 |
-| IAD-S w=0.75 | 28 | mel_ssim | -0.0048 | — | 7369 |
-| IAD-S w=0.75 | 28 | mmsnr | -0.4083 | — | 7369 |
-| IAD-S w=1 | 28 | mel_ssim | -0.0258 | — | 7724 |
-| IAD-S w=1 | 28 | mmsnr | -0.6878 | — | 7724 |
+| IAD-S w=0 | 28 | mel_ssim | -0.0000 | — | 6376 |
+| IAD-S w=0 | 28 | mmsnr | -0.0026 | — | 6376 |
+| IAD-S w=0.75 | 28 | mel_ssim | -0.0048 | — | 8780 |
+| IAD-S w=0.75 | 28 | mmsnr | -0.4204 | — | 8780 |
+| IAD-S w=1 | 28 | mel_ssim | -0.0257 | — | 8943 |
+| IAD-S w=1 | 28 | mmsnr | -0.6899 | — | 8943 |
 
-Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/matched_pq.csv)
+Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/matched_pq.csv)
 
 ## Miền PQ của blend trên cùng panel
 
@@ -192,18 +236,18 @@ Trong mỗi lượt bootstrap theo nguồn, C3 đếm PQ của E3 nằm giữa h
 
 | Quần thể | w | Nguồn / cặp | Giữa hai đầu / tổng lượt | Dưới cả hai | Trên cả hai | Nguồn / cặp đủ lưới | Chỉ giao ở nội điểm | Không giao toàn lưới |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| DEV_FIT32 | 0 | 32 / 224 | 7562 / 10000 | 0 | 2438 | 32 / 224 | 0 | 2438 |
-| DEV_FIT32 | 0.25 | 32 / 224 | 9032 / 10000 | 0 | 968 | 32 / 224 | 91 | 877 |
-| DEV_FIT32 | 0.5 | 32 / 224 | 9860 / 10000 | 0 | 140 | 32 / 224 | 46 | 94 |
-| DEV_FIT32 | 0.75 | 32 / 224 | 9935 / 10000 | 0 | 65 | 32 / 224 | 25 | 40 |
-| DEV_FIT32 | 1 | 32 / 224 | 9992 / 10000 | 0 | 8 | 32 / 224 | 5 | 3 |
-| FOCUS/vocal | 0 | 28 / 140 | 7037 / 10000 | 2 | 2961 | 28 / 140 | 67 | 2896 |
-| FOCUS/vocal | 0.25 | 28 / 140 | 7619 / 10000 | 0 | 2381 | 28 / 140 | 622 | 1759 |
-| FOCUS/vocal | 0.5 | 28 / 140 | 9162 / 10000 | 0 | 838 | 28 / 140 | 382 | 456 |
-| FOCUS/vocal | 0.75 | 28 / 140 | 9520 / 10000 | 0 | 480 | 28 / 140 | 245 | 235 |
-| FOCUS/vocal | 1 | 28 / 140 | 9915 / 10000 | 0 | 85 | 28 / 140 | 81 | 4 |
+| DEV_FIT32 | 0 | 32 / 224 | 7562 / 10000 | 0 | 2438 | 32 / 224 | 6 | 2432 |
+| DEV_FIT32 | 0.25 | 32 / 224 | 9032 / 10000 | 0 | 968 | 32 / 224 | 275 | 693 |
+| DEV_FIT32 | 0.5 | 32 / 224 | 9860 / 10000 | 0 | 140 | 32 / 224 | 59 | 81 |
+| DEV_FIT32 | 0.75 | 32 / 224 | 9935 / 10000 | 0 | 65 | 32 / 224 | 27 | 38 |
+| DEV_FIT32 | 1 | 32 / 224 | 9992 / 10000 | 0 | 8 | 32 / 224 | 6 | 2 |
+| FOCUS/vocal | 0 | 28 / 140 | 7037 / 10000 | 2 | 2961 | 28 / 140 | 185 | 2778 |
+| FOCUS/vocal | 0.25 | 28 / 140 | 7619 / 10000 | 0 | 2381 | 28 / 140 | 803 | 1578 |
+| FOCUS/vocal | 0.5 | 28 / 140 | 9162 / 10000 | 0 | 838 | 28 / 140 | 403 | 435 |
+| FOCUS/vocal | 0.75 | 28 / 140 | 9520 / 10000 | 0 | 480 | 28 / 140 | 251 | 229 |
+| FOCUS/vocal | 1 | 28 / 140 | 9915 / 10000 | 0 | 85 | 28 / 140 | 82 | 3 |
 
-Các cột nội điểm và không giao dùng toàn quần thể của hàng. Dấu gạch chỉ số đếm chưa có. Điểm fidelity của blend tại PQ đích còn phụ thuộc vị trí và giá trị của các giao điểm. [Số đếm ghép theo nguồn của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_pq_support.csv)
+Các cột nội điểm và không giao dùng toàn quần thể của hàng. Dấu gạch chỉ số đếm chưa có. Điểm fidelity của blend tại PQ đích còn phụ thuộc vị trí và giá trị của các giao điểm. [Số đếm ghép theo nguồn của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_pq_support.csv)
 
 ### Giao điểm trên các nguồn có đủ lưới blend
 
@@ -211,18 +255,18 @@ C3 dựng lại PQ đích, hai đầu S và X và cả đường blend trên đ�
 
 | Panel | w | Nguồn / cặp đủ lưới | S/X kẹp PQ | Chỉ có giao nhờ nội điểm | Có giao / tổng | Thiếu giao | Có ≥2 nghiệm α | Có đoạn phẳng tại PQ đích |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| DEV_FIT32 | 0 | 32 / 224 | 7562 | 0 | 7562 / 10000 | 2438 | 0 | 0 |
-| DEV_FIT32 | 0.25 | 32 / 224 | 9032 | 91 | 9123 / 10000 | 877 | 91 | 0 |
-| DEV_FIT32 | 0.5 | 32 / 224 | 9860 | 46 | 9906 / 10000 | 94 | 46 | 0 |
-| DEV_FIT32 | 0.75 | 32 / 224 | 9935 | 25 | 9960 / 10000 | 40 | 25 | 0 |
-| DEV_FIT32 | 1 | 32 / 224 | 9992 | 5 | 9997 / 10000 | 3 | 5 | 0 |
-| FOCUS/vocal | 0 | 28 / 140 | 7037 | 67 | 7104 / 10000 | 2896 | 67 | 0 |
-| FOCUS/vocal | 0.25 | 28 / 140 | 7619 | 622 | 8241 / 10000 | 1759 | 622 | 0 |
-| FOCUS/vocal | 0.5 | 28 / 140 | 9162 | 382 | 9544 / 10000 | 456 | 383 | 0 |
-| FOCUS/vocal | 0.75 | 28 / 140 | 9520 | 245 | 9765 / 10000 | 235 | 245 | 0 |
-| FOCUS/vocal | 1 | 28 / 140 | 9915 | 81 | 9996 / 10000 | 4 | 81 | 0 |
+| DEV_FIT32 | 0 | 32 / 224 | 7562 | 6 | 7568 / 10000 | 2432 | 6 | 0 |
+| DEV_FIT32 | 0.25 | 32 / 224 | 9032 | 275 | 9307 / 10000 | 693 | 275 | 0 |
+| DEV_FIT32 | 0.5 | 32 / 224 | 9860 | 59 | 9919 / 10000 | 81 | 59 | 0 |
+| DEV_FIT32 | 0.75 | 32 / 224 | 9935 | 27 | 9962 / 10000 | 38 | 27 | 0 |
+| DEV_FIT32 | 1 | 32 / 224 | 9992 | 6 | 9998 / 10000 | 2 | 6 | 0 |
+| FOCUS/vocal | 0 | 28 / 140 | 7037 | 185 | 7222 / 10000 | 2778 | 185 | 0 |
+| FOCUS/vocal | 0.25 | 28 / 140 | 7619 | 803 | 8422 / 10000 | 1578 | 803 | 0 |
+| FOCUS/vocal | 0.5 | 28 / 140 | 9162 | 403 | 9565 / 10000 | 435 | 404 | 0 |
+| FOCUS/vocal | 0.75 | 28 / 140 | 9520 | 251 | 9771 / 10000 | 229 | 251 | 0 |
+| FOCUS/vocal | 1 | 28 / 140 | 9915 | 82 | 9997 / 10000 | 3 | 82 | 0 |
 
-[Điểm giao và độ phủ trên đúng tập có đủ lưới](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_pq_support.csv)
+[Điểm giao và độ phủ trên đúng tập có đủ lưới](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_pq_support.csv)
 
 ## E3 so với blend và IAD-S trên cùng lượt lấy mẫu nguồn
 
@@ -230,45 +274,45 @@ C3 khớp hai đường với cùng PQ đích trên các nguồn và biến th�
 
 | Panel | Mức α | w | Nguồn · cặp | PQ E3 | Giao trên cả hai đường trung bình | Cả hai / tổng | Chỉ blend | Chỉ IAD-S | Thiếu cả hai |
 |---|---:|---:|---:|---:|---|---:|---:|---:|---:|
-| DEV_FIT32 | 11 | 0 | 32/32 · 224/224 | 7.63582 | Có | 7562 / 10000 | 0 | 2438 | 0 |
-| DEV_FIT32 | 11 | 0.25 | 32/32 · 224/224 | 7.61925 | Có | 8225 / 10000 | 898 | 476 | 401 |
-| DEV_FIT32 | 11 | 0.5 | 32/32 · 224/224 | 7.57038 | Có | 4948 / 10000 | 4958 | 17 | 77 |
-| DEV_FIT32 | 11 | 0.75 | 32/32 · 224/224 | 7.52290 | Ngoài miền chung | 2145 / 10000 | 7815 | 2 | 38 |
-| DEV_FIT32 | 11 | 1 | 32/32 · 224/224 | 7.46811 | Ngoài miền chung | 621 / 10000 | 9376 | 1 | 2 |
-| FOCUS/vocal | 11 | 0 | 28/28 · 140/140 | 7.58095 | Có | 7104 / 10000 | 0 | 2896 | 0 |
-| FOCUS/vocal | 11 | 0.25 | 28/28 · 140/140 | 7.57027 | Có | 6708 / 10000 | 1533 | 878 | 881 |
-| FOCUS/vocal | 11 | 0.5 | 28/28 · 140/140 | 7.53410 | Có | 5220 / 10000 | 4324 | 90 | 366 |
-| FOCUS/vocal | 11 | 0.75 | 28/28 · 140/140 | 7.49720 | Ngoài miền chung | 3186 / 10000 | 6579 | 15 | 220 |
-| FOCUS/vocal | 11 | 1 | 28/28 · 140/140 | 7.44071 | Ngoài miền chung | 1360 / 10000 | 8636 | 1 | 3 |
+| DEV_FIT32 | 16 | 0 | 32/32 · 224/224 | 7.63582 | Có | 7568 / 10000 | 0 | 2432 | 0 |
+| DEV_FIT32 | 16 | 0.25 | 32/32 · 224/224 | 7.61925 | Có | 8350 / 10000 | 957 | 351 | 342 |
+| DEV_FIT32 | 16 | 0.5 | 32/32 · 224/224 | 7.57038 | Có | 4957 / 10000 | 4962 | 8 | 73 |
+| DEV_FIT32 | 16 | 0.75 | 32/32 · 224/224 | 7.52290 | Ngoài miền chung | 2146 / 10000 | 7816 | 1 | 37 |
+| DEV_FIT32 | 16 | 1 | 32/32 · 224/224 | 7.46811 | Ngoài miền chung | 622 / 10000 | 9376 | 0 | 2 |
+| FOCUS/vocal | 16 | 0 | 28/28 · 140/140 | 7.58095 | Có | 7222 / 10000 | 0 | 2778 | 0 |
+| FOCUS/vocal | 16 | 0.25 | 28/28 · 140/140 | 7.57027 | Có | 6849 / 10000 | 1573 | 737 | 841 |
+| FOCUS/vocal | 16 | 0.5 | 28/28 · 140/140 | 7.53410 | Có | 5236 / 10000 | 4329 | 74 | 361 |
+| FOCUS/vocal | 16 | 0.75 | 28/28 · 140/140 | 7.49720 | Ngoài miền chung | 3188 / 10000 | 6583 | 13 | 216 |
+| FOCUS/vocal | 16 | 1 | 28/28 · 140/140 | 7.44071 | Ngoài miền chung | 1361 / 10000 | 8636 | 0 | 3 |
 
 Mỗi hiệu là E3 trừ fidelity cao nhất của hai đối chứng tại các nghiệm khớp PQ cho metric đó. Dấu gạch ở cột hiệu biểu thị thiếu ước lượng điểm. CI95 có điều kiện dùng riêng các lượt có cả hai nghiệm.
 
 | Panel | Mức α | w | Nguồn · cặp | Metric | Hiệu | CI95 | Lượt dùng cho CI95 |
 |---|---:|---:|---:|---|---:|---|---|
-| DEV_FIT32 | 11 | 0 | 32/32 · 224/224 | Mel-SSIM | -0.01044 | [-0.01529, -0.00002] | Có điều kiện · 7562/10000 |
-| DEV_FIT32 | 11 | 0 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | -0.05412 | [-0.39428, -0.00010] | Có điều kiện · 7562/10000 |
-| DEV_FIT32 | 11 | 0.25 | 32/32 · 224/224 | Mel-SSIM | +0.03883 | [+0.02960, +0.04637] | Có điều kiện · 8225/10000 |
-| DEV_FIT32 | 11 | 0.25 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | +0.27523 | [+0.10509, +0.56757] | Có điều kiện · 8225/10000 |
-| DEV_FIT32 | 11 | 0.5 | 32/32 · 224/224 | Mel-SSIM | +0.07366 | [+0.06048, +0.08940] | Có điều kiện · 4948/10000 |
-| DEV_FIT32 | 11 | 0.5 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | +0.25726 | [+0.08689, +0.47783] | Có điều kiện · 4948/10000 |
-| DEV_FIT32 | 11 | 0.75 | 32/32 · 224/224 | Mel-SSIM | — | [+0.06847, +0.10801] | Có điều kiện · 2145/10000 |
-| DEV_FIT32 | 11 | 0.75 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | — | [-0.02333, +0.40659] | Có điều kiện · 2145/10000 |
-| DEV_FIT32 | 11 | 1 | 32/32 · 224/224 | Mel-SSIM | — | [+0.05152, +0.10218] | Có điều kiện · 621/10000 |
-| DEV_FIT32 | 11 | 1 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | — | [-0.17615, +0.27357] | Có điều kiện · 621/10000 |
-| FOCUS/vocal | 11 | 0 | 28/28 · 140/140 | Mel-SSIM | -0.00985 | [-0.07673, -0.00001] | Có điều kiện · 7104/10000 |
-| FOCUS/vocal | 11 | 0 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | -0.02948 | [-0.69376, -0.00006] | Có điều kiện · 7104/10000 |
-| FOCUS/vocal | 11 | 0.25 | 28/28 · 140/140 | Mel-SSIM | +0.03294 | [+0.01990, +0.04070] | Có điều kiện · 6708/10000 |
-| FOCUS/vocal | 11 | 0.25 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | +0.26414 | [+0.01612, +0.60530] | Có điều kiện · 6708/10000 |
-| FOCUS/vocal | 11 | 0.5 | 28/28 · 140/140 | Mel-SSIM | +0.06711 | [+0.04376, +0.08751] | Có điều kiện · 5220/10000 |
-| FOCUS/vocal | 11 | 0.5 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | +0.25360 | [+0.00002, +0.62899] | Có điều kiện · 5220/10000 |
-| FOCUS/vocal | 11 | 0.75 | 28/28 · 140/140 | Mel-SSIM | — | [+0.04653, +0.11213] | Có điều kiện · 3186/10000 |
-| FOCUS/vocal | 11 | 0.75 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | — | [-0.15665, +0.55982] | Có điều kiện · 3186/10000 |
-| FOCUS/vocal | 11 | 1 | 28/28 · 140/140 | Mel-SSIM | — | [+0.02515, +0.10068] | Có điều kiện · 1360/10000 |
-| FOCUS/vocal | 11 | 1 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | — | [-0.45081, +0.48213] | Có điều kiện · 1360/10000 |
+| DEV_FIT32 | 16 | 0 | 32/32 · 224/224 | Mel-SSIM | -0.01044 | [-0.01573, -0.00004] | Có điều kiện · 7568/10000 |
+| DEV_FIT32 | 16 | 0 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | -0.05412 | [-0.40677, -0.00026] | Có điều kiện · 7568/10000 |
+| DEV_FIT32 | 16 | 0.25 | 32/32 · 224/224 | Mel-SSIM | +0.03849 | [+0.02960, +0.04602] | Có điều kiện · 8350/10000 |
+| DEV_FIT32 | 16 | 0.25 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | +0.24981 | [+0.09796, +0.46002] | Có điều kiện · 8350/10000 |
+| DEV_FIT32 | 16 | 0.5 | 32/32 · 224/224 | Mel-SSIM | +0.07366 | [+0.06054, +0.08912] | Có điều kiện · 4957/10000 |
+| DEV_FIT32 | 16 | 0.5 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | +0.25690 | [+0.08310, +0.46742] | Có điều kiện · 4957/10000 |
+| DEV_FIT32 | 16 | 0.75 | 32/32 · 224/224 | Mel-SSIM | — | [+0.06831, +0.10787] | Có điều kiện · 2146/10000 |
+| DEV_FIT32 | 16 | 0.75 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | — | [-0.02615, +0.40078] | Có điều kiện · 2146/10000 |
+| DEV_FIT32 | 16 | 1 | 32/32 · 224/224 | Mel-SSIM | — | [+0.05153, +0.10283] | Có điều kiện · 622/10000 |
+| DEV_FIT32 | 16 | 1 | 32/32 · 224/224 | Multi-Mel-SNR (dB) | — | [-0.17897, +0.27319] | Có điều kiện · 622/10000 |
+| FOCUS/vocal | 16 | 0 | 28/28 · 140/140 | Mel-SSIM | -0.00985 | [-0.07631, -0.00002] | Có điều kiện · 7222/10000 |
+| FOCUS/vocal | 16 | 0 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | -0.02948 | [-0.69462, -0.00013] | Có điều kiện · 7222/10000 |
+| FOCUS/vocal | 16 | 0.25 | 28/28 · 140/140 | Mel-SSIM | +0.03294 | [+0.01996, +0.04066] | Có điều kiện · 6849/10000 |
+| FOCUS/vocal | 16 | 0.25 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | +0.26265 | [+0.00930, +0.54714] | Có điều kiện · 6849/10000 |
+| FOCUS/vocal | 16 | 0.5 | 28/28 · 140/140 | Mel-SSIM | +0.06726 | [+0.04346, +0.08743] | Có điều kiện · 5236/10000 |
+| FOCUS/vocal | 16 | 0.5 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | +0.25037 | [-0.00289, +0.62357] | Có điều kiện · 5236/10000 |
+| FOCUS/vocal | 16 | 0.75 | 28/28 · 140/140 | Mel-SSIM | — | [+0.04653, +0.11228] | Có điều kiện · 3188/10000 |
+| FOCUS/vocal | 16 | 0.75 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | — | [-0.15910, +0.55747] | Có điều kiện · 3188/10000 |
+| FOCUS/vocal | 16 | 1 | 28/28 · 140/140 | Mel-SSIM | — | [+0.02515, +0.10097] | Có điều kiện · 1361/10000 |
+| FOCUS/vocal | 16 | 1 | 28/28 · 140/140 | Multi-Mel-SNR (dB) | — | [-0.45062, +0.48207] | Có điều kiện · 1361/10000 |
 
-[Hiệu và số lượt từ C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_joint_controls.csv) · [Nghiệm α và w trên các đường trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_joint_control_crossings.csv)
+[Hiệu và số lượt từ C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_joint_controls.csv) · [Nghiệm α và w trên các đường trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_joint_control_crossings.csv)
 
-### Cận số lượt ghép được cả hai đối chứng trên toàn panel
+### Cận số lượt khớp blend và IAD-S khi chỉ dùng hai đầu S/X
 
 Nếu PQ đích nằm giữa S và X, đường blend liên tục theo α phải đạt PQ đó. Lập luận áp dụng cho cả lưới 11 và 16 mức. Cận trên là số lượt có giao với IAD-S. Cận dưới trên DEV_FIT32 đếm trực tiếp các lượt vừa được S/X kẹp vừa có giao IAD-S. C2-122 cũng đã đếm trực tiếp trên các nguồn và biến thể FOCUS/vocal trong cùng lượt. Hai cận mô tả số lượt có thể ghép. CI95 của hiệu fidelity cần điểm tại các nghiệm blend.
 
@@ -316,6 +360,24 @@ Trên các nguồn có đủ điểm nội bộ của blend, C2 đã đếm giao
 
 [IAD-S trên panel có giọng](../../outputs/lanes/c2/v34_vocal_mix_controls/iads_matched.csv) · [Cận số lượt trên toàn panel](../../outputs/lanes/c2/v34_vocal_mix_controls/support_bounds.csv) · [Hai đối chứng trên các nguồn đủ lưới](../../outputs/lanes/c2/v34_vocal_mix_controls/matched_controls.csv) · [Kết quả duyệt mọi dãy nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/exact_support.csv)
 
+**Blend tại PQ của E3 w=0,25 trên lưới 11 mức.** Hai hiệu đo trên cả bản phối của các nguồn có giọng.
+
+| Nguồn / cặp | PQ E3 | Metric | Hiệu | CI95 | Lượt dùng cho CI95 |
+|---:|---:|---|---:|---|---|
+| 17 / 119 | 7.23186 | mel_ssim | +0.03700 | [+0.01574, +0.04717] | Có điều kiện · 9162/10000 |
+| 17 / 119 | 7.23186 | mmsnr | +0.23730 | [-0.02699, +0.59249] | Có điều kiện · 9162/10000 |
+
+[Mọi mức w và số lượt giao của C2](../../outputs/lanes/c2/v34_vocal_mix_controls/blend11_full_panel.csv)
+
+**Blend và IAD-S tại PQ của E3 w=0,25 trên lưới 11 mức.** Hai hiệu đo trên cả bản phối của các nguồn có giọng.
+
+| Nguồn / cặp | PQ E3 | Metric | Hiệu | CI95 | Lượt dùng cho CI95 |
+|---:|---:|---|---:|---|---|
+| 17 / 119 | 7.23186 | mel_ssim | +0.03700 | [+0.01952, +0.04473] | Có điều kiện · 4722/10000 |
+| 17 / 119 | 7.23186 | mmsnr | +0.23730 | [-0.03363, +0.60147] | Có điều kiện · 4722/10000 |
+
+[Mọi mức w và số lượt giao của C2](../../outputs/lanes/c2/v34_vocal_mix_controls/blend11_iads_full_panel.csv)
+
 ## E3 đúng X và shuffle
 
 C3 ghép hai bản phối ở cùng w. Hiệu trong bảng đầu lấy shuffle trừ E3 đúng X.
@@ -335,7 +397,7 @@ C3 ghép hai bản phối ở cùng w. Hiệu trong bảng đầu lấy shuffle 
 | FOCUS/vocal | 1 | 28 / 140 | mmsnr | -2.90406 [-3.48176, -2.35761] |
 | FOCUS/vocal | 1 | 28 / 140 | pq | -0.88835 [-1.25055, -0.55522] |
 
-[Hiệu cùng w của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv)
+[Hiệu cùng w của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv)
 
 C2 ghép lại ở PQ của E3. Bảng sau lấy E3 đúng X trừ shuffle. Mỗi CI95 có điều kiện đi kèm số lượt đạt PQ đích trên tổng số lượt lấy lại nguồn.
 
@@ -405,9 +467,20 @@ Trong mỗi lượt lấy lại nguồn, C2 tìm mọi nghiệm của từng đ�
 | Bản phối có giọng | 0.75 | 17 / 119 | 7.09540 | — [+0.10141, +0.13168] | — [+0.44120, +1.02706] | 939 / 10000 | 10 | 9007 | 44 | 908–939 / 10000 |
 | Bản phối có giọng | 1 | 17 / 119 | 7.02039 | — [+0.10888, +0.13991] | — [+0.25560, +0.92181] | 386 / 10000 | 2 | 9606 | 6 | 378–386 / 10000 |
 
-Cận dưới của cột cuối đếm các lượt khớp cả hai đối chứng điều kiện và được S/X kẹp PQ. Cận trên là số lượt khớp IAD-S và shuffle. Khi hai cận bằng nhau, bảng ghi số lượt chính xác. Fidelity của blend tại nghiệm cần điểm nội lưới.
+Cận dưới của cột cuối đếm các lượt khớp cả hai đối chứng điều kiện và được S/X kẹp PQ. Cận trên là số lượt khớp IAD-S và shuffle. Khi hai cận bằng nhau, bảng ghi số lượt chính xác. Các bảng so với blend báo fidelity tại nghiệm theo độ phủ của từng lưới.
 
 [Các panel của C2](../../outputs/lanes/c2/v34_conditioning_joint_pq.csv) · [FOCUS theo nguồn](../../outputs/lanes/c2/v34_focus_conditioning_joint_pq.csv)
+
+## Đóng góp của xband vào hiệu E3 trừ IAD-S trên FOCUS
+
+Ở PQ của E3 w=0,25, cả hai phần dùng nghiệm mạnh nhất của IAD-S trên toàn panel cho từng metric. Các biến thể được chia thành hai nhóm và giữ nguyên trọng số trong nguồn. Tổng hai đóng góp bằng hiệu panel. Một nguồn có thể góp biến thể cho cả hai nhóm. CI95 dùng các lượt nguồn ghép được PQ đích.
+
+| Metric | Toàn panel, nguồn / cặp | Xband, nguồn / cặp | Trọng số xband | Đóng góp xband [CI95] | Phần còn lại, nguồn / cặp | Đóng góp còn lại [CI95] | Lượt có giao / tổng |
+|---|---:|---:|---:|---|---:|---|---:|
+| mel_ssim | 28 / 140 | 8 / 9 | 12.84% | +0.00528 [+0.00161, +0.01041] | 27 / 131 | +0.02766 [+0.01992, +0.03704] | 7586 / 10000 |
+| mmsnr | 28 / 140 | 8 / 9 | 12.84% | +0.04279 [-0.00070, +0.09352] | 27 / 131 | +0.51823 [+0.34732, +0.71727] | 7586 / 10000 |
+
+[Phân rã ở cùng w và ở cùng PQ của C2](../../outputs/lanes/c2/v34_xband_panel_contribution.csv)
 
 ## ViSQOL và PQ khi tăng hệ số w của E3
 
@@ -444,7 +517,7 @@ Hai hiệu lấy E3 trừ IAD-S trên cùng nguồn và biến thể. ViSQOL cao
 | Bản phối có giọng | 0.75 | 17 / 119 | +0.09171 [+0.05304, +0.12752] | -0.07974 [-0.12829, -0.03086] |
 | Bản phối có giọng | 1 | 17 / 119 | +0.06964 [+0.02951, +0.10887] | -0.10478 [-0.16928, -0.04203] |
 
-[Hiệu ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv) · [Hiệu FAD của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-e3-fad32-r1/fad32.csv)
+[Hiệu ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv) · [Hiệu FAD của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-e3-fad32-r1/fad32.csv)
 
 ## Mức phục hồi giọng của E3 so với S
 
@@ -509,8 +582,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | DEV_FIT32 | 0 | IAD-S, w=0 | Mel-SSIM | 32/32 · 224/224 | +0.0000 [+0.0000, +0.0000] | — | — |
 | DEV_FIT32 | 0 | IAD-S, w=0 | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.0000 [+0.0000, +0.0000] | — | — |
 | DEV_FIT32 | 0 | IAD-S, w=0 | Audiobox PQ | 32/32 · 224/224 | +0.0000 [+0.0000, +0.0000] | — | — |
-| DEV_FIT32 | 0 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | -0.0000 [—] | [-0.0153, -0.0000] | 2438 / 10000 |
-| DEV_FIT32 | 0 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | -0.0004 [—] | [-0.3943, -0.0000] | 2438 / 10000 |
+| DEV_FIT32 | 0 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | -0.0000 [—] | [-0.0157, -0.0000] | 2432 / 10000 |
+| DEV_FIT32 | 0 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | -0.0010 [—] | [-0.4068, -0.0000] | 2432 / 10000 |
 | DEV_FIT32 | 0 | IAD-S, PQ khớp | Mel-SSIM | 32/32 · 224/224 | -0.0104 [-0.0129, +0.0000] | — | 0 / 10000 |
 | DEV_FIT32 | 0 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | -0.0541 [-0.1178, +0.0000] | — | 0 / 10000 |
 | DEV_FIT32 | 0.25 | S | Mel-SSIM | 32/32 · 224/224 | +0.0494 [+0.0420, +0.0571] | — | — |
@@ -525,8 +598,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | DEV_FIT32 | 0.25 | IAD-S, w=0.25 | Mel-SSIM | 32/32 · 224/224 | +0.0423 [+0.0353, +0.0499] | — | — |
 | DEV_FIT32 | 0.25 | IAD-S, w=0.25 | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.5291 [+0.3996, +0.6747] | — | — |
 | DEV_FIT32 | 0.25 | IAD-S, w=0.25 | Audiobox PQ | 32/32 · 224/224 | -0.0337 [-0.0792, +0.0058] | — | — |
-| DEV_FIT32 | 0.25 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0389 [—] | [+0.0296, +0.0500] | 877 / 10000 |
-| DEV_FIT32 | 0.25 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.2752 [—] | [+0.1027, +0.5746] | 877 / 10000 |
+| DEV_FIT32 | 0.25 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0385 [—] | [+0.0296, +0.0483] | 693 / 10000 |
+| DEV_FIT32 | 0.25 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.2498 [—] | [+0.0960, +0.4567] | 693 / 10000 |
 | DEV_FIT32 | 0.25 | IAD-S, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0388 [—] | [+0.0323, +0.0475] | 1299 / 10000 |
 | DEV_FIT32 | 0.25 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.5371 [—] | [+0.4155, +0.6720] | 1299 / 10000 |
 | DEV_FIT32 | 0.5 | S | Mel-SSIM | 32/32 · 224/224 | +0.1034 [+0.0901, +0.1161] | — | — |
@@ -541,8 +614,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | DEV_FIT32 | 0.5 | IAD-S, w=0.5 | Mel-SSIM | 32/32 · 224/224 | +0.0930 [+0.0803, +0.1050] | — | — |
 | DEV_FIT32 | 0.5 | IAD-S, w=0.5 | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.7133 [+0.5301, +0.9171] | — | — |
 | DEV_FIT32 | 0.5 | IAD-S, w=0.5 | Audiobox PQ | 32/32 · 224/224 | -0.0708 [-0.1547, +0.0125] | — | — |
-| DEV_FIT32 | 0.5 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0737 [—] | [+0.0606, +0.0877] | 94 / 10000 |
-| DEV_FIT32 | 0.5 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.2573 [—] | [+0.0796, +0.4679] | 94 / 10000 |
+| DEV_FIT32 | 0.5 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0737 [—] | [+0.0607, +0.0874] | 81 / 10000 |
+| DEV_FIT32 | 0.5 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.2569 [—] | [+0.0749, +0.4588] | 81 / 10000 |
 | DEV_FIT32 | 0.5 | IAD-S, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0953 [—] | [+0.0801, +0.1053] | 5035 / 10000 |
 | DEV_FIT32 | 0.5 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.7721 [—] | [+0.5515, +0.9114] | 5035 / 10000 |
 | DEV_FIT32 | 0.75 | S | Mel-SSIM | 32/32 · 224/224 | +0.1329 [+0.1168, +0.1479] | — | — |
@@ -557,8 +630,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | DEV_FIT32 | 0.75 | IAD-S, w=0.75 | Mel-SSIM | 32/32 · 224/224 | +0.1222 [+0.1067, +0.1365] | — | — |
 | DEV_FIT32 | 0.75 | IAD-S, w=0.75 | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.7071 [+0.4888, +0.9455] | — | — |
 | DEV_FIT32 | 0.75 | IAD-S, w=0.75 | Audiobox PQ | 32/32 · 224/224 | -0.0857 [-0.1996, +0.0295] | — | — |
-| DEV_FIT32 | 0.75 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0858 [—] | [+0.0694, +0.1029] | 40 / 10000 |
-| DEV_FIT32 | 0.75 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.1591 [—] | [-0.0524, +0.3907] | 40 / 10000 |
+| DEV_FIT32 | 0.75 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0858 [—] | [+0.0693, +0.1030] | 38 / 10000 |
+| DEV_FIT32 | 0.75 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.1587 [—] | [-0.0547, +0.3881] | 38 / 10000 |
 | DEV_FIT32 | 0.75 | IAD-S, PQ khớp | Mel-SSIM | 32/32 · 224/224 | Ngoài miền PQ | [+0.1053, +0.1360] | 7853 / 10000 |
 | DEV_FIT32 | 0.75 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | Ngoài miền PQ | [+0.4592, +0.9053] | 7853 / 10000 |
 | DEV_FIT32 | 1 | S | Mel-SSIM | 32/32 · 224/224 | +0.1452 [+0.1277, +0.1614] | — | — |
@@ -573,8 +646,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | DEV_FIT32 | 1 | IAD-S, w=1 | Mel-SSIM | 32/32 · 224/224 | +0.1373 [+0.1202, +0.1527] | — | — |
 | DEV_FIT32 | 1 | IAD-S, w=1 | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.6364 [+0.3842, +0.9027] | — | — |
 | DEV_FIT32 | 1 | IAD-S, w=1 | Audiobox PQ | 32/32 · 224/224 | -0.1012 [-0.2281, +0.0296] | — | — |
-| DEV_FIT32 | 1 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0782 [—] | [+0.0588, +0.0964] | 3 / 10000 |
-| DEV_FIT32 | 1 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.0252 [—] | [-0.2264, +0.2976] | 3 / 10000 |
+| DEV_FIT32 | 1 | Blend, PQ khớp | Mel-SSIM | 32/32 · 224/224 | +0.0782 [—] | [+0.0588, +0.0965] | 2 / 10000 |
+| DEV_FIT32 | 1 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | +0.0236 [—] | [-0.2275, +0.2957] | 2 / 10000 |
 | DEV_FIT32 | 1 | IAD-S, PQ khớp | Mel-SSIM | 32/32 · 224/224 | Ngoài miền PQ | [+0.1153, +0.1451] | 9378 / 10000 |
 | DEV_FIT32 | 1 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 32/32 · 224/224 | Ngoài miền PQ | [+0.2599, +0.7896] | 9378 / 10000 |
 | FOCUS/vocal | 0 | S | Mel-SSIM | 28/28 · 140/140 | -0.0000 [-0.0000, +0.0000] | — | — |
@@ -589,8 +662,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | FOCUS/vocal | 0 | IAD-S, w=0 | Mel-SSIM | 28/28 · 140/140 | +0.0000 [+0.0000, +0.0000] | — | — |
 | FOCUS/vocal | 0 | IAD-S, w=0 | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.0000 [+0.0000, +0.0000] | — | — |
 | FOCUS/vocal | 0 | IAD-S, w=0 | Audiobox PQ | 28/28 · 140/140 | +0.0000 [+0.0000, +0.0000] | — | — |
-| FOCUS/vocal | 0 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | -0.0000 [—] | [-0.0767, -0.0000] | 2896 / 10000 |
-| FOCUS/vocal | 0 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | -0.0006 [—] | [-0.6938, -0.0000] | 2896 / 10000 |
+| FOCUS/vocal | 0 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | -0.0000 [—] | [-0.0763, -0.0000] | 2778 / 10000 |
+| FOCUS/vocal | 0 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | -0.0026 [—] | [-0.6946, -0.0000] | 2778 / 10000 |
 | FOCUS/vocal | 0 | IAD-S, PQ khớp | Mel-SSIM | 28/28 · 140/140 | -0.0099 [-0.0123, +0.0000] | — | 0 / 10000 |
 | FOCUS/vocal | 0 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | -0.0295 [-0.1161, +0.0000] | — | 0 / 10000 |
 | FOCUS/vocal | 0.25 | S | Mel-SSIM | 28/28 · 140/140 | +0.0429 [+0.0350, +0.0509] | — | — |
@@ -605,8 +678,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | FOCUS/vocal | 0.25 | IAD-S, w=0.25 | Mel-SSIM | 28/28 · 140/140 | +0.0361 [+0.0286, +0.0437] | — | — |
 | FOCUS/vocal | 0.25 | IAD-S, w=0.25 | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.5416 [+0.3717, +0.7528] | — | — |
 | FOCUS/vocal | 0.25 | IAD-S, w=0.25 | Audiobox PQ | 28/28 · 140/140 | -0.0270 [-0.0797, +0.0183] | — | — |
-| FOCUS/vocal | 0.25 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0342 [—] | [-0.0055, +0.0446] | 1759 / 10000 |
-| FOCUS/vocal | 0.25 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.2641 [—] | [-0.0321, +0.6038] | 1759 / 10000 |
+| FOCUS/vocal | 0.25 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0342 [—] | [-0.0045, +0.0440] | 1578 / 10000 |
+| FOCUS/vocal | 0.25 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.2626 [—] | [-0.0377, +0.5376] | 1578 / 10000 |
 | FOCUS/vocal | 0.25 | IAD-S, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0329 [—] | [+0.0264, +0.0417] | 2414 / 10000 |
 | FOCUS/vocal | 0.25 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.5610 [—] | [+0.3963, +0.7531] | 2414 / 10000 |
 | FOCUS/vocal | 0.5 | S | Mel-SSIM | 28/28 · 140/140 | +0.0937 [+0.0769, +0.1107] | — | — |
@@ -621,8 +694,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | FOCUS/vocal | 0.5 | IAD-S, w=0.5 | Mel-SSIM | 28/28 · 140/140 | +0.0839 [+0.0675, +0.1003] | — | — |
 | FOCUS/vocal | 0.5 | IAD-S, w=0.5 | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.7985 [+0.5394, +1.1237] | — | — |
 | FOCUS/vocal | 0.5 | IAD-S, w=0.5 | Audiobox PQ | 28/28 · 140/140 | -0.0528 [-0.1520, +0.0421] | — | — |
-| FOCUS/vocal | 0.5 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0671 [—] | [+0.0415, +0.0862] | 456 / 10000 |
-| FOCUS/vocal | 0.5 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.2536 [—] | [-0.0170, +0.5995] | 456 / 10000 |
+| FOCUS/vocal | 0.5 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0673 [—] | [+0.0413, +0.0862] | 435 / 10000 |
+| FOCUS/vocal | 0.5 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.2504 [—] | [-0.0212, +0.5936] | 435 / 10000 |
 | FOCUS/vocal | 0.5 | IAD-S, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0855 [—] | [+0.0676, +0.1002] | 4690 / 10000 |
 | FOCUS/vocal | 0.5 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.8547 [—] | [+0.5523, +1.1289] | 4690 / 10000 |
 | FOCUS/vocal | 0.75 | S | Mel-SSIM | 28/28 · 140/140 | +0.1253 [+0.1037, +0.1468] | — | — |
@@ -637,8 +710,8 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | FOCUS/vocal | 0.75 | IAD-S, w=0.75 | Mel-SSIM | 28/28 · 140/140 | +0.1153 [+0.0942, +0.1362] | — | — |
 | FOCUS/vocal | 0.75 | IAD-S, w=0.75 | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.8628 [+0.5580, +1.2226] | — | — |
 | FOCUS/vocal | 0.75 | IAD-S, w=0.75 | Audiobox PQ | 28/28 · 140/140 | -0.0604 [-0.1929, +0.0716] | — | — |
-| FOCUS/vocal | 0.75 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0795 [—] | [+0.0496, +0.1071] | 235 / 10000 |
-| FOCUS/vocal | 0.75 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.1070 [—] | [-0.2043, +0.4889] | 235 / 10000 |
+| FOCUS/vocal | 0.75 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0794 [—] | [+0.0495, +0.1071] | 229 / 10000 |
+| FOCUS/vocal | 0.75 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.1024 [—] | [-0.2076, +0.4875] | 229 / 10000 |
 | FOCUS/vocal | 0.75 | IAD-S, PQ khớp | Mel-SSIM | 28/28 · 140/140 | Ngoài miền PQ | [+0.0932, +0.1350] | 6799 / 10000 |
 | FOCUS/vocal | 0.75 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | Ngoài miền PQ | [+0.5314, +1.2050] | 6799 / 10000 |
 | FOCUS/vocal | 1 | S | Mel-SSIM | 28/28 · 140/140 | +0.1405 [+0.1169, +0.1640] | — | — |
@@ -653,12 +726,12 @@ Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstr
 | FOCUS/vocal | 1 | IAD-S, w=1 | Mel-SSIM | 28/28 · 140/140 | +0.1333 [+0.1103, +0.1559] | — | — |
 | FOCUS/vocal | 1 | IAD-S, w=1 | Multi-Mel-SNR (dB) | 28/28 · 140/140 | +0.8647 [+0.5222, +1.2592] | — | — |
 | FOCUS/vocal | 1 | IAD-S, w=1 | Audiobox PQ | 28/28 · 140/140 | -0.0809 [-0.2259, +0.0674] | — | — |
-| FOCUS/vocal | 1 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0664 [—] | [+0.0351, +0.0947] | 4 / 10000 |
-| FOCUS/vocal | 1 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | -0.0987 [—] | [-0.5004, +0.3360] | 4 / 10000 |
+| FOCUS/vocal | 1 | Blend, PQ khớp | Mel-SSIM | 28/28 · 140/140 | +0.0664 [—] | [+0.0351, +0.0949] | 3 / 10000 |
+| FOCUS/vocal | 1 | Blend, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | -0.0987 [—] | [-0.5004, +0.3353] | 3 / 10000 |
 | FOCUS/vocal | 1 | IAD-S, PQ khớp | Mel-SSIM | 28/28 · 140/140 | Ngoài miền PQ | [+0.1053, +0.1512] | 8639 / 10000 |
 | FOCUS/vocal | 1 | IAD-S, PQ khớp | Multi-Mel-SNR (dB) | 28/28 · 140/140 | Ngoài miền PQ | [+0.4129, +1.2121] | 8639 / 10000 |
 
-CI95 trên lượt có giao chỉ mô tả phần bootstrap còn ghép được khi thiếu giao. Số lượt thiếu giao chỉ áp dụng cho phép ghép PQ. [Hiệu ghép, độ phủ và miền PQ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv)
+CI95 trên lượt có giao chỉ mô tả phần bootstrap còn ghép được khi thiếu giao. Số lượt thiếu giao chỉ áp dụng cho phép ghép PQ. [Hiệu ghép, độ phủ và miền PQ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv)
 
 Khi tắt adapter, E3 và IAD-S cho cùng PCM ở cùng w=0. Một đoạn khác trên đường IAD-S có thể đạt cùng PQ với fidelity cao hơn. Phép ghép chọn giá trị cao nhất cho từng metric trong các đoạn có giao.
 
@@ -695,7 +768,7 @@ Mỗi ô là hiệu E3 trừ S [CI95 pointwise] và số nguồn quan sát. Sai 
 | comp | +0.002607 | +0.000000 [-0.000000, +0.000000] (n=5) | -0.001943 [-0.003256, -0.000543] (n=5) | -0.003147 [-0.006328, +0.000035] (n=5) | -0.004098 [-0.009761, +0.001566] (n=5) | -0.004717 [-0.012440, +0.003006] (n=5) |
 | volume | +0.009284 | -0.000000 [-0.000000, +0.000000] (n=17) | -0.000594 [-0.001763, +0.000451] (n=17) | -0.001890 [-0.004698, +0.000761] (n=17) | -0.001947 [-0.006068, +0.002490] (n=17) | +0.001337 [-0.005311, +0.008395] (n=17) |
 
-Biên áp dụng cho cận trên, riêng ViSQOL dùng cận dưới. Ô trống biểu thị phép đo còn thiếu. FAD-CLAP có bảng riêng. [Sai số thuộc tính của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_type_errors.csv) · [Các biên theo loại](../../outputs/lanes/c3/devfit32_v34/focus_type_margins.csv) · [Luật G1](../v33/G1_RULE.md)
+Biên áp dụng cho cận trên, riêng ViSQOL dùng cận dưới. Ô trống biểu thị phép đo còn thiếu. FAD-CLAP có bảng riêng. [Sai số thuộc tính của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_type_errors.csv) · [Các biên theo loại](../../outputs/lanes/c3/devfit32_v34/focus_type_margins.csv) · [Luật G1](../v33/G1_RULE.md)
 
 ## Đối chứng IAD-S trên xband đơn lỗi
 
@@ -708,7 +781,7 @@ Hiệu cùng w=0,25 là E3 đúng X trừ IAD-S trên cùng các nguồn và bi�
 | Audiobox PQ | 8 / 9 | -0.00372 [-0.02519, +0.01816] |
 | Sai số cosin xband | 8 / 9 | +0.00343 [+0.00050, +0.00860] |
 
-[Hiệu cùng w của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv) · [Sai số cosin theo mask đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_type_errors.csv)
+[Hiệu cùng w của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv) · [Sai số cosin theo mask đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_type_errors.csv)
 
 C2-115 nội suy các trung bình trên đường IAD-S để khớp PQ của E3. Các hàng dưới đây ghi vị trí khớp và hiệu điểm trên toàn bộ nhóm xband.
 

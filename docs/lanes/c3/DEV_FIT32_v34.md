@@ -1,10 +1,60 @@
-Ở cùng Audiobox PQ trên lưới blend 11 mức, E3 tăng cả Mel-SSIM và Multi-Mel-SNR ở w=0,25 và w=0,50 trên 32 nguồn DEV_FIT. Hai cận dưới CI95 có điều kiện đều dương. Trên 28 nguồn FOCUS, CI95 của hiệu Multi-Mel-SNR chứa 0 ở cả bốn mức w dương.
+Trên lưới blend 16 mức đã khóa, E3 tăng cả Mel-SSIM và Multi-Mel-SNR tại cùng Audiobox PQ ở w=0,25 và w=0,50 trên 32 nguồn DEV_FIT, với cả hai cận dưới CI95 có điều kiện đều dương. Trên 28 nguồn FOCUS, CI95 của hiệu Multi-Mel-SNR chứa 0 ở cả bốn w dương.
+
+## Lưới blend 16 mức đã khóa
+
+Ở w=0,25, trên 32 nguồn/224 cặp, E3 trừ blend cho Mel-SSIM +0,03849 [0,02957 đến 0,04832] và Multi-Mel-SNR +0,24981 dB [0,09602 đến 0,45670]. Trên 28 nguồn/140 cặp FOCUS, các hiệu là +0,03422 [−0,00446 đến 0,04403] và +0,26265 dB [−0,03767 đến 0,53758]. CI95 dùng 9.307/10.000 lượt có giao trên toàn tập và 8.422/10.000 trên FOCUS. Các nguồn DEV_FIT đã xuất hiện trong tập huấn luyện của SonicMaster. [Bảng hiệu theo nguồn và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv)
+
+C4 khóa năm α bổ sung 0,05, 0,15, 0,25, 0,35 và 0,45 trước khi chấm. C3 áp cùng mask và cùng lượt nguồn như lưới 11, lấy trung bình các biến thể trong từng nguồn rồi dựng lại toàn bộ đường trong từng lượt. Tại mỗi giao PQ, C3 chọn fidelity mạnh nhất riêng cho từng endpoint. Cả mười đường trung bình có đúng một nghiệm. Ở w=0,25, lưới 16 có thêm 184 lượt được hỗ trợ trên toàn tập và 181 lượt trên FOCUS so với lưới 11. So với chỉ dùng hai đầu S/X, nội điểm bổ sung lần lượt 275 và 803 lượt. [Mọi giao, fidelity và nghiệm mạnh nhất](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_blend_crossings.csv) · [Độ phủ và các lượt nhiều nghiệm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_pq_support.csv)
+
+C1-125 đã đối chiếu từ điểm PQ và fidelity gốc. Cả bốn hàng tại w=0,25 khớp PQ đích, toàn bộ nghiệm α, fidelity mạnh nhất ở từng endpoint, hiệu E3 trừ blend, hai cận CI95 có điều kiện và số lượt có hoặc thiếu giao. Sai khác tuyệt đối lớn nhất là 5,76 × 10⁻¹⁴. [Bảng K4 lưới 16](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv)
+
+<details><summary>Đủ năm mức w ở lưới 16</summary>
+
+| Panel, nguồn/cặp | w | PQ đích | α | Mel / dB của blend tại giao | ΔMel [CI95] | ΔSNR, dB [CI95] | Có / thiếu giao |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DEV_FIT, 32/224 | 0,00 | 7,63582 | 0,00023 | 0,62972 / 5,3706 | −0,00002 [−0,01570 đến −0,00000096] | −0,00099 [−0,40677 đến −0,00003] | 7.568 / 2.432 |
+| DEV_FIT, 32/224 | 0,25 | 7,61925 | 0,09079 | 0,64066 / 5,7004 | +0,03849 [+0,02957 đến +0,04832] | +0,24981 [+0,09602 đến +0,45670] | 9.307 / 693 |
+| DEV_FIT, 32/224 | 0,50 | 7,57038 | 0,20271 | 0,65939 / 5,8836 | +0,07366 [+0,06067 đến +0,08738] | +0,25690 [+0,07487 đến +0,45878] | 9.919 / 81 |
+| DEV_FIT, 32/224 | 0,75 | 7,52290 | 0,30500 | 0,67681 / 5,9547 | +0,08581 [+0,06935 đến +0,10300] | +0,15866 [−0,05466 đến +0,38808] | 9.962 / 38 |
+| DEV_FIT, 32/224 | 1,00 | 7,46811 | 0,42152 | 0,69675 / 5,9802 | +0,07819 [+0,05884 đến +0,09648] | +0,02358 [−0,22749 đến +0,29573] | 9.998 / 2 |
+| FOCUS, 28/140 | 0,00 | 7,58095 | 0,00078 | 0,63432 / 5,9911 | −0,00004 [−0,07631 đến −0,00000093] | −0,00264 [−0,69462 đến −0,00004] | 7.222 / 2.778 |
+| FOCUS, 28/140 | 0,25 | 7,57027 | 0,10564 | 0,64291 / 6,3065 | +0,03422 [−0,00446 đến +0,04403] | +0,26265 [−0,03767 đến +0,53758] | 8.422 / 1.578 |
+| FOCUS, 28/140 | 0,50 | 7,53410 | 0,23491 | 0,66071 / 6,5715 | +0,06726 [+0,04133 đến +0,08621] | +0,25037 [−0,02125 đến +0,59364] | 9.565 / 435 |
+| FOCUS, 28/140 | 0,75 | 7,49720 | 0,36002 | 0,68013 / 6,7569 | +0,07944 [+0,04948 đến +0,10711] | +0,10244 [−0,20765 đến +0,48748] | 9.771 / 229 |
+| FOCUS, 28/140 | 1,00 | 7,44071 | 0,53559 | 0,70840 / 6,9151 | +0,06640 [+0,03512 đến +0,09492] | −0,09874 [−0,50042 đến +0,33533] | 9.997 / 3 |
+
+</details>
+
+Khi yêu cầu có giao với cả blend và IAD-S ở w=0,25, FOCUS còn 6.849 lượt. Hiệu nhỏ hơn trước hai đối chứng là +0,03294 Mel [0,01996 đến 0,04066] và +0,26265 dB [0,00930 đến 0,54714]. CI95 này mô tả nhóm có giao chung. Trên DEV_FIT32, miền PQ trung bình của blend là [7,04944 đến 7,63584] và của IAD-S là [7,56926 đến 7,65297]. Trên FOCUS, hai miền lần lượt là [7,10253 đến 7,58096] và [7,52165 đến 7,59730]. Ở w=0,75 và 1, PQ của E3 nằm ngoài miền trung bình IAD-S của cả hai panel. [Miền chung và bốn nhóm lượt bootstrap](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_joint_controls.csv) · [Nghiệm của từng đối chứng](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_joint_control_crossings.csv)
+
+<details><summary>So đồng thời với blend 16 mức và IAD-S</summary>
+
+| Panel, nguồn/cặp | w E3 | w IAD-S ở giao | Cả hai / chỉ blend / chỉ IAD-S / thiếu cả hai | Hiệu Mel nhỏ hơn [CI95] | Hiệu SNR nhỏ hơn, dB [CI95] |
+|---|---:|---:|---:|---:|---:|
+| DEV_FIT, 32/224 | 0,00 | 0,00000, 0,54094 | 7.568 / 0 / 2.432 / 0 | −0,01044 [−0,01573 đến −0,00004] | −0,05412 [−0,40677 đến −0,00026] |
+| DEV_FIT, 32/224 | 0,25 | 0,66807 | 8.350 / 957 / 351 / 342 | +0,03849 [+0,02960 đến +0,04602] | +0,24981 [+0,09796 đến +0,46002] |
+| DEV_FIT, 32/224 | 0,50 | 0,99284 | 4.957 / 4.962 / 8 / 73 | +0,07366 [+0,06054 đến +0,08912] | +0,25690 [+0,08310 đến +0,46742] |
+| DEV_FIT, 32/224 | 0,75 | ngoài miền | 2.146 / 7.816 / 1 / 37 | chưa xác định [+0,06831 đến +0,10787] | chưa xác định [−0,02615 đến +0,40078] |
+| DEV_FIT, 32/224 | 1,00 | ngoài miền | 622 / 9.376 / 0 / 2 | chưa xác định [+0,05153 đến +0,10283] | chưa xác định [−0,17897 đến +0,27319] |
+| FOCUS, 28/140 | 0,00 | 0,00000, 0,55085 | 7.222 / 0 / 2.778 / 0 | −0,00985 [−0,07631 đến −0,00002] | −0,02948 [−0,69462 đến −0,00013] |
+| FOCUS, 28/140 | 0,25 | 0,64210 | 6.849 / 1.573 / 737 / 841 | +0,03294 [+0,01996 đến +0,04066] | +0,26265 [+0,00930 đến +0,54714] |
+| FOCUS, 28/140 | 0,50 | 0,91351 | 5.236 / 4.329 / 74 / 361 | +0,06726 [+0,04346 đến +0,08743] | +0,25037 [−0,00289 đến +0,62357] |
+| FOCUS, 28/140 | 0,75 | ngoài miền | 3.188 / 6.583 / 13 / 216 | chưa xác định [+0,04653 đến +0,11228] | chưa xác định [−0,15910 đến +0,55747] |
+| FOCUS, 28/140 | 1,00 | ngoài miền | 1.361 / 8.636 / 0 / 3 | chưa xác định [+0,02515 đến +0,10097] | chưa xác định [−0,45062 đến +0,48207] |
+
+</details>
+
+[Bảng nguồn × arm × metric](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/source_arm_metric.csv) · [Bảng FOCUS 2.604 hàng đủ biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/focus_source_arm_metric.csv) · [Trung bình và CI95 theo arm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/arm_summary.csv)
 
 ## Lưới blend 11 mức đã đủ 32 nguồn
+
+Ở cùng Audiobox PQ trên lưới blend 11 mức, E3 tăng cả Mel-SSIM và Multi-Mel-SNR ở w=0,25 và w=0,50 trên 32 nguồn DEV_FIT. Hai cận dưới CI95 có điều kiện đều dương. Trên 28 nguồn FOCUS, CI95 của hiệu Multi-Mel-SNR chứa 0 ở cả bốn mức w dương.
 
 Ở w=0,25, E3 trừ blend trên 32 nguồn/224 cặp có Mel-SSIM +0,03885 [0,02957 đến 0,05005] và Multi-Mel-SNR +0,27523 dB [0,10271 đến 0,57465]. Trên FOCUS (28 nguồn/140 cặp), các hiệu là +0,03423 [−0,00551 đến 0,04456] và +0,26414 dB [−0,03210 đến 0,60376]. Hai khoảng FOCUS dùng 8.241/10.000 lượt dựng lại đường có giao. DEV_FIT là dữ liệu SonicMaster đã thấy khi huấn luyện. [Hiệu và độ phủ ở mọi w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_paired.csv)
 
 C3 lấy trung bình các biến thể đủ điều kiện trong từng nguồn. Mỗi lượt bootstrap ghép lấy lại cùng các nguồn cho E3 và tất cả điểm lưới. C3 xét mọi đoạn α, rồi chọn fidelity cao nhất của blend riêng cho từng endpoint. Mỗi đường trung bình có một nghiệm ở từng w. Trên FOCUS tại w=0,25, các nội điểm bổ sung 622 lượt mà hai đầu S/X chưa kẹp được PQ. Các bảng dưới dùng CI95 percentile có điều kiện trên những lượt có giao, seed 20261120. [Mọi giao và fidelity ở hai đầu nghiệm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_blend_crossings.csv) · [Miền PQ, lượt nhiều nghiệm và lượt thiếu giao](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend11-full32-r1/e3_pq_support.csv)
+
+C3 đã tính lại số ở w=0,25 từ điểm từng biến thể của E3 và blend cho C1-122. Cả bốn hàng trên hai panel khớp PQ đích, nghiệm α, fidelity mạnh nhất, hiệu ghép, hai cận CI95 và số lượt có/thiếu giao. Sai khác lớn nhất là 1,04 × 10⁻¹³. [K4 của lưới 11](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend11-w025-k4-r1/e3_blend_k4.csv)
 
 <details><summary>Điểm ghép blend ở cả năm mức w</summary>
 

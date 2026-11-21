@@ -48,19 +48,24 @@ def member_keys(policy):
     return {b['role']:{json.dumps(m,sort_keys=True) for m in b.get('members',[])}
         for b in data.get('bindings',[])}
 
+WHEELS_REF = 'lquangnhtt/sc203-v25-analysis-wheels'
+
+
 def validate_output_audience(record, kind, ref, recipients):
     """Only current C2/C4 viewers may receive a C3 v33 output release."""
     assert record['version'] >= 3 and record['authority'] == 'C1'
     assert kind in {'kernel', 'dataset'}
     owner, slug = ref.split('/')
     assert owner in record['leases']['C3'], 'Output owner is not leased to C3'
-    # C1-087 names these two retained v25 resources and one internal reader.
-    legacy_demucs = {
-        ('kernel', 'lquangnhtt/sc203-v25-t6-vocals-train198-r1'),
-        ('dataset', 'lquangnhtt/sc203-v25-analysis-wheels'),
+    # C1-124 extends the C1-087 wheels grant for the no-prompt ablation.
+    legacy_readers = {
+        ('kernel', 'lquangnhtt/sc203-v25-t6-vocals-train198-r1'): {'sirvesta128'},
+        ('dataset', WHEELS_REF): {'sirvesta128', 'doanemily'},
     }
-    if (kind, ref) in legacy_demucs:
-        assert set(recipients) == {'sirvesta128'} and 'sirvesta128' in record['leases']['C2']
+    if (kind, ref) in legacy_readers:
+        assert set(recipients) <= legacy_readers[kind,ref] & set(record['leases']['C2'])
+        if 'doanemily' in recipients:
+            assert record['version'] >= 4
     else:
         assert slug.startswith('sc203-c3-v33-'), 'Not a C3 v33 output'
     audience = set(record['leases']['C2']) | set(record['leases']['C4'])
@@ -90,6 +95,8 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
             internal_v34 = (not output_release and kind == 'kernel'
                             and owner in lease['leases']['C3']
                             and ref.startswith(owner + '/sc203-c3-v34-'))
+            wheels_release_v34 = output_release and kind=='dataset' and ref==WHEELS_REF and 'doanemily' in recipients
+            save_legacy_record = not (internal_v34 or wheels_release_v34)
             if internal_v34:
                 # C3 owns these new outputs and serializes sharing within its own worktree.
                 shared = ROOT / '.qa/c3/v34-output-sharing.lock'
@@ -120,7 +127,7 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
                         change=SetIamPolicyRequest();change.resource_id=rid
                         change.policy=IamPolicy.from_dict(dict(bindings=[b for b in bindings if b['role']!='CANONICAL_ROLE_VIEWER']+[viewer]))
                         # Persist intent; never repeat an ambiguous write without readback.
-                        if not internal_v34:
+                        if save_legacy_record:
                             write_json(directory/(key+'-intent.json'),record)
                         current_lease = c3_guard()
                         assert current_lease == lease, 'Lease changed during permission preparation'
@@ -140,7 +147,7 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
                 assert recipients-{owner} <= names
                 record.update(status='PRIVATE_VIEWERS_VERIFIED',after=after_meta,
                               output_release=output_release,lease_version=lease['version'])
-                if not internal_v34:
+                if save_legacy_record:
                     write_json(directory/(key+'.json'),record)
                 receipts.append(record)
     return receipts
