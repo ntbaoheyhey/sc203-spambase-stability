@@ -48,6 +48,10 @@ def main(spec,out):
         from frozen_operating_k4_v35 import verify_e3_reference
         verify_e3_reference(spec,Path.cwd().parent/'input',out)
         return
+    if spec.get('baseline_quality_k4'):
+        from baseline_quality_k4_v35 import verify_baseline_quality
+        verify_baseline_quality(spec,Path.cwd().parent/'input',out)
+        return
     if spec.get('blend_k4',{}).get('published') or spec.get('vocal_blend_k4') or spec.get('frozen_scalar_k4'):
         from blend_k4_v34 import verify
         out.mkdir(exist_ok=True)

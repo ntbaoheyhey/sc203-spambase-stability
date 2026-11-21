@@ -2,6 +2,8 @@
 
 ## Vòng hai và D3 theo HANDOFF v35
 
+- **Đã hoàn tất C1-144.** K4 trên toàn DEV_FIT32 (32 nguồn/224 cặp) khớp sáu hiệu và CI95 của POST và DFT0 w=1 trừ S. Sai khác lớn nhất dưới 2 × 10⁻¹⁵. [Bảng PQ, ViSQOL và FAD-CLAP cho báo cáo thầy](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/SUMMARY.md)
+
 - **K4 cho báo cáo thầy đã xong đối với E0 từng phần.** C1 đã tích hợp C3-v35-017 tại 5d7bccc572. Phép tính từ điểm gốc khớp 5/5 cỡ mẫu, cả hai số đếm và khoảng Wilson. [Bảng kiểm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/SUMMARY.md)
 
 - **C1-143 quyết định giữ G1 đóng** cho C2-147 trong các cỡ mẫu 64, 90, 128, 192 và 256. C3-v35-018 giao pin 3cbfc3ab0151defbdd0c75c8de0c8f79a76f6500 và 53 đường dẫn trên base tích hợp 7be2765ac06809bb0d583b94c7b9485b7c095de5. C3 tiếp tục các phép đo còn thiếu trên DEV_FIT.
