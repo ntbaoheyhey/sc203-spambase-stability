@@ -53,14 +53,54 @@ def prepare(owner):
                 demucs_checkpoints=separators['demucs_checkpoints']), sorted(kernels), separators['dataset_sources']
 
 
+def prepare_k4():
+    """Read S component scores before any source averaging."""
+    lock, members = cohort()
+    request = json.loads((OUT/'requests/d3_paired_full_vocal_plan_v33.json').read_text())
+    assert request['split'] == 'DEV_FIT' and request['split_lock_sha256'] == lock
+    items = {row['row_id']: row for row in request['items']}
+    assert len(items) == 14 and all(members[k]['source_id'] == row['source_id'] for k, row in items.items())
+    reference = {k: {} for k in items}
+    for metric, relative in (
+        ('pq', 'c3-v33-reference28-full-r3/collected/c3-v33-devfit-scores/result.json'),
+        ('vocal_mmsnr', 'c3-v33-reference28-vocal-r2/collected/c3-v33-vocal/result.json'),
+    ):
+        batch = json.loads((OUT/'jobs'/relative).read_text())
+        assert batch['status'] == 'COMPLETE' and batch['split_lock_sha256'] == lock
+        for row in batch['rows']:
+            key = row['row_id']
+            if key not in items or row['arm'] != 'S':
+                continue
+            assert metric not in reference[key] and row['source_id'] == items[key]['source_id']
+            assert row['score_support'] == [0, 1320960] and row['split'] == 'DEV_FIT'
+            assert all(row['audio_pins'][role]['sha256'] == items[key]['arms'][role]['sha256'] for role in ('C','S','X'))
+            if metric == 'pq':
+                reference[key][metric] = row['audiobox']['PQ']
+            else:
+                reference[key][metric] = row['vocal']['mmsnr']['value']
+                reference[key]['clean_vocal_sha256'] = row['vocal']['clean_vocal_pcm_sha256']
+    assert all(set(s) == {'pq', 'vocal_mmsnr', 'clean_vocal_sha256'} for s in reference.values())
+    refs = ['vanthinhh/sc203-c3-v34-d3-mix-r1', 'vanthinhh/sc203-c3-v34-d3-vocal-r1']
+    return dict(lock=lock, items=items, reference=reference, mix=refs[0], vocal=refs[1]), refs
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('submit','collect'))
     parser.add_argument('owner')
     parser.add_argument('name')
     parser.add_argument('--resume')
+    parser.add_argument('--k4', action='store_true', help='Recompute four D3 effects from the original component records on CPU')
     args=parser.parse_args()
-    if args.action=='collect':
+    if args.k4:
+        if args.resume:
+            parser.error('--resume applies to vocal scoring')
+        if args.action == 'collect':
+            collect(args.owner,args.name,{'d3_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+        else:
+            spec,kernels=prepare_k4()
+            submit(args.owner,args.name,program(Path('src/lanes/c3/d3_k4_v34.py'),spec,'k4'),kernels,timeout=900)
+    elif args.action=='collect':
         collect(args.owner,args.name,{'result.json','d3_vocal_variants.csv','d3_joint_sources.csv','d3_joint.csv'},
                 'd3_vocal',OUT/'devfit32_v34'/args.name,include_failed=True)
     else:

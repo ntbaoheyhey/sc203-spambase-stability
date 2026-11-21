@@ -324,18 +324,27 @@ SCNet-small & $-0.004$ & $[-0.074,\ 0.064]$\\
 Mel-Band RoFormer & $+0.022$ & $[-0.043,\ 0.086]$\\
 \bottomrule
 \end{tabularx}
-\caption{Historical vocal localization, raw whole clips.
-Each row uses the same 48 vocal sources. The comparison does
-not estimate the fraction of perceived robotic voice.}
+\caption{Historical localization on the same 48 vocal sources.
+Distances use extracted vocals over whole clips.}
 \label{tab:audit}
 \end{table}
 
-The chunk audit found that removing a redundant final chunk
-changed tail quality on 64 training sources. Adding the same
-stopping rule to PR5 at the tested duration gave an identical
-schedule. IAD and its controls therefore share chunk boundaries,
-scored support, precision, and gain. The historical panel is
-reserved for this analysis.
+% C3's independent check of both D3 arms against the original component scores.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv
+On two vocal development tracks (14 pairs), D3 restored and
+remixed both stems. Relative to $S$, mixture PQ changed by $+0.043$
+(95\% CI $[-0.074,0.160]$) and HTDemucs vocal Multi-Mel-SNR by
+$-1.375$ dB ($[-2.212,-0.537]$). Mixing the restored vocal
+into $S$ in place of its vocal gave $+0.135$ PQ ($[0.019,0.252]$) and $-1.679$ dB
+($[-3.122,-0.237]$). Both met the mean PQ margin of $-0.05$.
+Each track-bootstrap interval spans the two effects. Both variants stopped
+because the lower bound on vocal gain fell below zero.
+
+Removing a redundant final chunk changed tail quality on 64
+training sources. At the tested duration, the same stopping rule
+left the PR5 schedule intact. IAD and its controls share chunk
+boundaries, scored support, precision, and gain. We reserve the
+historical panel for this analysis.
 
 \subsection{Metrics and Evaluator Status}
 We measure fidelity with Mel-SSIM, Multi-Mel-SNR, ViSQOL,
@@ -345,14 +354,9 @@ corruption copied from $X$. Primary scores use raw alignment.
 Aligned scores serve as a sensitivity check.
 
 Reference checks cover 28 items from four sources and eight
-fast/full-prefix comparisons. On 32 tracks (224 pairs), PQ and
-fidelity cover $C$, $X$, $D(E(X))$, $S$, E3, and IAD-$S$.
-At $w=1$, E3 minus $S$ was $+0.14525$ Mel-SSIM (95\% CI
-$[0.12772,0.16138]$), $+0.6341$ dB Multi-Mel-SNR
-($[0.3018,0.9785]$), and $-0.16773$ PQ ($[-0.26043,-0.06742]$).
-The full panel still lacks interior blend PQ scores.
+fast/full-prefix comparisons. PQ and fidelity cover $C$, $X$,
+$D(E(X))$, $S$, E3, and IAD-$S$ on 32 tracks (224 pairs).
 
-D3 compares mixture PQ and vocal-stem Multi-Mel-SNR against $S$.
 For IAD, vocal recovery is mean $[d(S)-d(Y)]$ over mean
 $[d(S)-F]$, where $d$ is distance to the estimated clean vocal
 and $F$ is the separator floor. We report clean codec distance.
@@ -409,6 +413,12 @@ pointwise 95\% intervals from 10,000 paired source draws. MMSNR
 denotes Multi-Mel-SNR.}
 \label{tab:primary}
 \end{table}
+
+On the same 32 tracks (224 pairs), E3 minus $S$ at $w=1$ was
+$+0.14525$ Mel-SSIM (95\% CI $[0.12772,0.16138]$),
+$+0.6341$ dB Multi-Mel-SNR ($[0.3018,0.9785]$), and
+$-0.16773$ PQ ($[-0.26043,-0.06742]$). The full panel
+still lacks interior blend PQ scores.
 
 \subsection{Matched-Quality Comparison}
 For each source bootstrap draw, we recompute the predicted
@@ -714,8 +724,8 @@ pairs), raw KL increased over $S$ by $0.000595$ at $w=0.75$
 margin of $0.00027433$. On eight single-effect multiband EQ
 tracks (nine pairs), cosine error increased by $0.01442$
 ($[0.00451,0.02921]$) at $w=1$. These development intervals
-inform the planned safeguards. Listener preference requires
-human ratings.
+inform the planned safeguards. Perceived vocal artifacts and
+listener preference require human ratings.
 
 \section{Conclusion}
 IAD exceeded blending at matched PQ at one strength on four
