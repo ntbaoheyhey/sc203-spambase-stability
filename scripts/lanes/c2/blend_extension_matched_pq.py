@@ -8,39 +8,49 @@ from pathlib import Path
 
 import numpy as np
 
+from blend_grid_v34 import blend_grid, grid_columns, score_rows
+
 
 ROOT = Path(__file__).resolve().parents[3]
 C2_OUTPUT = ROOT / 'outputs/lanes/c2'
 STRENGTHS = (0, 250, 500, 750, 1000)
 
 
-def completed_sources(table, arms, metrics):
+def completed_sources(table, arms, metrics, *, include_pilot=False):
     request = json.loads((C2_OUTPUT / 'requests/v34_e3_iad_devfit32_full.json').read_text())
     if request['split'] != 'DEV_FIT' or request['gate_eligible']:
         raise ValueError('Expected the exploratory E3 DEV_FIT request')
     members = {r['row_id']: r['source_id'] for r in request['items']}
-    pilot = json.loads((C2_OUTPUT / 'devfit4_coverage_v33.json').read_text())
-    original = {members[key] for key in pilot['canonical_row_ids']}
-    counts = Counter(sid for sid in members.values() if sid not in original)
+    counts = Counter(members.values())
+    if not include_pilot:
+        pilot = json.loads((C2_OUTPUT / 'devfit4_coverage_v33.json').read_text())
+        for sid in {members[key] for key in pilot['canonical_row_ids']}:
+            del counts[sid]
     scores = {}
-    with table.open(newline='') as stream:
-        for row in csv.DictReader(stream):
-            sid, arm, metric = row['source_id'], row['arm'], row['metric']
-            if sid not in counts or arm not in arms or metric not in metrics:
-                continue
-            if (not row['value'] or int(row['n_eligible']) != counts[sid]
-                    or int(row['n_variants']) != counts[sid]):
-                continue
-            key = sid, arm, metric
-            value = float(row['value'])
-            if key in scores or not np.isfinite(value):
-                raise ValueError(f'Invalid or duplicate score for {key}')
-            scores[key] = value
+    for row in score_rows(table, arms):
+        sid, arm, metric = row['source_id'], row['arm'], row['metric']
+        if sid not in counts or metric not in metrics:
+            continue
+        if (not row['value'] or int(row['n_eligible']) != counts[sid]
+                or int(row['n_variants']) != counts[sid]):
+            continue
+        key = sid, arm, metric
+        value = float(row['value'])
+        if key in scores or not np.isfinite(value):
+            raise ValueError(f'Invalid or duplicate score for {key}')
+        scores[key] = value
     selected = sorted(sid for sid in counts if all((sid, a, k) in scores for a in arms for k in metrics))
     if not selected:
-        raise ValueError('No additional source has a complete PQ and fidelity grid')
+        raise ValueError('No source in the requested cohort has a complete PQ and fidelity grid')
     matrix = np.array([[[scores[sid, arm, k] for k in metrics] for arm in arms] for sid in selected])
     return selected, counts, matrix
+
+
+def resampled_means(source, draws):
+    point = source.mean(axis=0, keepdims=True)
+    if len(source) == 1:
+        return point
+    return np.concatenate((point, source[draws(len(source))].mean(axis=1)))
 
 
 def mean_crossings(alpha, curve_pq, target):
@@ -66,19 +76,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_scores', type=Path, help='C3 source_arm_metric.csv from the blend checkpoint')
     parser.add_argument('--c3-root', type=Path, default=ROOT, help='Checkout containing C3 numerical helpers')
+    parser.add_argument('--blend-request', type=Path, help='C4 DEV_FIT request with blend_alpha for the scored grid')
     args = parser.parse_args()
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
-    from matched_power_v34 import GRID, METRICS, matched_fidelity
+    from matched_power_v34 import METRICS, matched_fidelity
 
-    arms = [f'IAD_SONIC_w{w:04d}' for w in STRENGTHS] + GRID
+    blend_arms, alpha = blend_grid(args.blend_request)
+    arms = [f'IAD_SONIC_w{w:04d}' for w in STRENGTHS] + blend_arms
     ids, counts, source = completed_sources(args.source_scores, arms, METRICS)
     n = len(ids)
-    means = source.mean(axis=0, keepdims=True)
-    if n > 1:
-        means = np.concatenate((means, source[draws(n)].mean(axis=1)))
+    means = resampled_means(source, draws)
     controls = means[:, len(STRENGTHS):, :]
-    alpha = np.arange(len(GRID)) / (len(GRID) - 1)
+    grid = grid_columns(blend_arms, alpha)
     rows = []
     for i, strength in enumerate(STRENGTHS):
         target = means[:, i, :]
@@ -100,7 +110,7 @@ def main():
                              lo=lo if full_ci else None, hi=hi if full_ci else None,
                              conditional_lo=lo, conditional_hi=hi, supported_draws=int(valid.sum()),
                              missing_draws=int((~valid).sum()), draws=len(boot),
-                             seed=SEED if len(boot) else None, source_ids=' '.join(ids)))
+                             seed=SEED if len(boot) else None, source_ids=' '.join(ids), **grid))
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator='\n')
     writer.writeheader()
     writer.writerows(rows)
