@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'scripts/lanes/c4'),str(ROOT)]
 from d3_panel_v35 import inputs, PILOT, prior_rows, RESULT, score_request
 from package_c4 import unpack
+from d3_verdict_v35 import decide
 
 
 class FinalD3Panel(unittest.TestCase):
@@ -60,6 +61,21 @@ class FinalD3Panel(unittest.TestCase):
             model['rows']=[rows[0],copy.copy(rows[0])]
             p.write_text(json.dumps(model))
             with self.assertRaises(ValueError):prior_rows(p,'original',self.panel)
+
+    def test_final_verdict_thresholds_and_incomplete_panels(self):
+        per_source=[dict(arm=a,reference='S',source_id=s,n_vocal_pairs='7',
+                         mix_pq_delta='-0.05',vocal_mmsnr_delta='0.3')
+                    for a in self.panel['arms'] for s in self.panel['source_ids']]
+        base=dict(reference='S',n_sources='15',target_sources='15',n_pairs='105',
+                  draws='10000',seed='20261120',mix_pq_delta='-0.05',pq_lo='-0.1',pq_hi='0.1',
+                  vocal_mmsnr_delta='0.3',vocal_lo='0.000001',vocal_hi='0.4')
+        rows=[dict(base,arm='SEP_SM'),dict(base,arm='SEP_SM_V',vocal_lo='0')]
+        verdict,arms=decide(self.panel,rows,per_source)
+        self.assertEqual((verdict,arms['SEP_SM'][0],arms['SEP_SM_V'][0]),('GO','GO','KILL'))
+        self.assertEqual(decide(self.panel,[dict(rows[0],mix_pq_delta='-0.050001'),rows[1]],per_source)[0],'KILL')
+        for bad in (dict(rows[0],n_sources='2',n_pairs='14'),dict(rows[0],vocal_lo='NaN')):
+            with self.assertRaises(ValueError):decide(self.panel,[bad,rows[1]],per_source)
+        with self.assertRaises(ValueError):decide(self.panel,rows,per_source[:-1])
 
 
 if __name__=='__main__':
