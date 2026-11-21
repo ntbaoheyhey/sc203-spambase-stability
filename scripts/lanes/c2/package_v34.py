@@ -22,6 +22,7 @@ C3_PIN = 'a99d3003627b1c4c4ebfed32b5bed1f661c405bc'
 WAVES = 'vanthinhh/sc203-c3-v33-stage-fit-r3'
 LATENTS = 'cementtttt/sc203-c3-v33-latent-fit-p001-r2'
 C3_PROBE_STATS_PIN = 'fcf9785f6768863e2c510d4fad1aee32c4f1309f'
+C2_PROMPT_VOCAL_RELEASE = '20a0783e9ca27de8b9af0ef89b47610d0acd067f'
 
 
 def sha(data):
@@ -78,6 +79,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
     elif entry == 'main_round2_probes':
         planned_sources = spec['probe_sources']
         purpose = 'Compare prompt-vocal with both ablations on the same fixed TRAIN windows'
+    elif entry == 'main_round2_selection':
+        planned_sources, purpose = 28, 'Apply C2-141 to the prompt-vocal operating points on FOCUS'
     else:
         planned_sources = 4
         purpose = 'TRAIN and DEV_FIT mechanics: ' + spec.get('smoke_kind','prompt_vocal')
@@ -160,6 +163,31 @@ def round2_probes(args):
     output = 'round2-train-probes/'
     package_job(args, spec, files, ['round2_probe_worker.py'], 'main_round2_probes', [], 'POOL_TRAIN',
                 output + 'result.json', [output + 'result.json', output + 'paired_train_probes.csv'], gpu=False)
+
+
+def round2_selection(args):
+    from select_round2_v35 import rows_for_rule
+
+    revision, job = args.operating_release
+    if Path(job).name != job or not job.startswith('sc203-c3-'):
+        raise ValueError('Expected a released C3 DEV_FIT job directory')
+    pin = subprocess.check_output(['git', 'rev-parse', '--verify', '--end-of-options', revision + '^{commit}'],
+                                  cwd=ROOT, text=True).strip()
+    root = 'outputs/lanes/c3/devfit32_v34/' + job
+    files = {name: subprocess.check_output(['git', 'show', pin + ':' + root + '/' + name], cwd=ROOT, text=True)
+             for name in ('operating_points.csv', 'operating_guards.csv')}
+    path = 'outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json'
+    request = json.loads(subprocess.check_output(['git', 'show', C2_PROMPT_VOCAL_RELEASE + ':' + path], cwd=ROOT))
+    rule = request['requested_comparisons']['operating_point']
+    if not any(rows_for_rule(files['operating_points.csv'], rule)):
+        raise ValueError('The C3 release contains no FOCUS operating points for the registered candidate')
+    spec = dict(code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+                c3_commit=pin, c3_output=root, rule=rule,
+                request_commit=C2_PROMPT_VOCAL_RELEASE,
+                checkpoint_sha256=request['renderer_provenance']['checkpoint_sha256'])
+    output = 'round2-selection/result.json'
+    package_job(args, spec, files, ['select_round2_v35.py'], 'main_round2_selection', [], 'DEV_FIT',
+                output, [output], gpu=False)
 
 
 def add_separator_runtime(spec, mounts, workers):
@@ -338,12 +366,14 @@ if __name__ == '__main__':
     parser.add_argument('--claim-id', default='C1b')
     parser.add_argument('--resume-job')
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
-                                          'w0-reference','round2-probes'), default='render')
+                                          'w0-reference','round2-probes','round2-selection'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--x-source', choices=('x','s_reencode','shuffled'), default='x')
     parser.add_argument('--training-job')
     parser.add_argument('--probe-jobs', nargs=3, metavar=('FULL', 'NO_PROMPT', 'NO_VOCAL'),
                         help='Completed training job IDs for the paired round-two TRAIN probe comparison')
+    parser.add_argument('--operating-release', nargs=2, metavar=('C3_REVISION', 'C3_JOB'),
+                        help='C3 revision and DEV_FIT output directory containing the operating-point and guard CSVs')
     parser.add_argument('--render-devices',type=int,choices=(1,2),default=1)
     args = parser.parse_args()
     if not args.job_id.startswith('c2-v34-') or Path(args.job_id).name != args.job_id:
@@ -352,6 +382,8 @@ if __name__ == '__main__':
         parser.error('Choose one --variant for --task train-round2')
     if (args.task == 'round2-probes') != bool(args.probe_jobs):
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
+    if (args.task == 'round2-selection') != bool(args.operating_release):
+        parser.error('Use --operating-release C3_REVISION C3_JOB with --task round2-selection')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
             parser.error('Allow time for a training checkpoint and output finalization')
@@ -362,5 +394,7 @@ if __name__ == '__main__':
         w0_reference(args)
     elif args.task == 'round2-probes':
         round2_probes(args)
+    elif args.task == 'round2-selection':
+        round2_selection(args)
     else:
         expand_render(args)
