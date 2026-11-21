@@ -477,6 +477,8 @@ Cột cuối đếm trường hợp stem của E3 gần stem sạch hơn từng 
 
 Miền PQ trung bình của IAD-S trên 17 nguồn là [7.22077, 7.28922]. [PQ, khoảng cách stem, ΔR và số dãy của C2](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv)
 
+[Ba hiệu R và số lượt trên lưới 16 tính lại từ PQ và khoảng cách gốc](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv)
+
 ### Phục hồi stem ở PQ khớp trên 4 nguồn
 
 Tại w E3=0.25, PQ bản phối là 7.14652 trên cùng 4 nguồn/28 cặp có đủ stem ở cả hai lưới. Panel bản phối có giọng gồm 17 nguồn/119 cặp. ΔR dương khi E3 lấy lại nhiều hơn blend phần khoảng cách từ S đến stem sạch vượt sàn của bộ tách.
@@ -503,15 +505,25 @@ Cột cuối đếm trường hợp stem của E3 gần stem sạch hơn từng 
 
 Miền PQ trung bình của IAD-S trên 4 nguồn là [7.21664, 7.33876]. [PQ, khoảng cách stem, ΔR và số dãy của C2](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads.csv)
 
-### Phục hồi stem so với hai đối chứng đầu vào tại cùng PQ
+### Phục hồi stem so với IAD-S và shuffle tại cùng PQ
 
-| Bộ tách | Nguồn / cặp | ΔR nhỏ hơn trước IAD-S và shuffle, điểm % [CI95] | Cùng khớp / tổng | Cả ba gần stem sạch hơn / cùng khớp |
+| Bộ tách | Nguồn / cặp | ΔR nhỏ nhất trước IAD-S và shuffle, điểm % [CI95] | Cùng khớp / tổng | Cả ba gần stem sạch hơn / cùng khớp |
 |---|---:|---:|---:|---:|
 | HTDemucs | 17 / 119 | +9.50 [+6.31, +11.65] | 4667 / 10000 | 4667 / 4667 |
 | SCNet-small | 17 / 119 | +10.86 [+8.15, +13.42] | 4667 / 10000 | 4667 / 4667 |
 | Mel-Band RoFormer | 17 / 119 | +11.29 [+8.10, +14.75] | 4667 / 10000 | 4667 / 4667 |
 
-[Đối chứng trên cùng các nguồn có giọng](../../outputs/lanes/c2/v34_vocal_matched_controls/conditioning_full17.csv)
+[Độ phủ và hiệu R trước IAD-S và shuffle](../../outputs/lanes/c2/v34_vocal_matched_controls/conditioning_full17.csv)
+
+### Phục hồi stem so với blend 16, IAD-S và shuffle tại cùng PQ
+
+| Bộ tách | Nguồn / cặp | ΔR nhỏ nhất trước blend 16, IAD-S và shuffle, điểm % [CI95] | Cùng khớp / tổng | Cả ba gần stem sạch hơn / cùng khớp |
+|---|---:|---:|---:|---:|
+| HTDemucs | 17 / 119 | +4.65 [+1.99, +7.47] | 4635 / 10000 | 4610 / 4635 |
+| SCNet-small | 17 / 119 | +4.84 [+2.22, +7.86] | 4635 / 10000 | 4610 / 4635 |
+| Mel-Band RoFormer | 17 / 119 | +5.22 [+2.55, +8.44] | 4635 / 10000 | 4610 / 4635 |
+
+[Độ phủ và hiệu R trước blend 16, IAD-S và shuffle](../../outputs/lanes/c2/v34_vocal_matched_controls/three_controls_full17.csv)
 
 ## E3 so với cả IAD-S và shuffle tại cùng PQ
 
@@ -673,7 +685,15 @@ C3 tính R bằng tỉ số hai trung bình nguồn. Tử là mức giảm kho�
 | 0.75 | SCNet-small | 17 / 17 | 119 | 0.10843 | 0.58268 | 18.61 [13.02, 24.76] | 0 |
 | 1 | SCNet-small | 17 / 17 | 119 | 0.10057 | 0.58268 | 17.26 [10.90, 23.78] | 0 |
 
-[Ước lượng R của C3 theo separator](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-method32-resume-r2/vocal_summary.csv)
+[Ước lượng R của C3 theo separator](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint17-r1/vocal_summary.csv) · [Ba R ở w=0,25 tính lại từ khoảng cách gốc trên 17 nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv)
+
+| Bộ tách | Nguồn / cặp | Khoảng cách stem E3 w=0,25 trừ DFT0 w=1 [CI95] |
+|---|---:|---:|
+| HTDemucs | 17 / 119 | -0.09606 [-0.13092, -0.06152] |
+| SCNet-small | 17 / 119 | -0.09274 [-0.12805, -0.05954] |
+| Mel-Band RoFormer | 17 / 119 | -0.09440 [-0.12518, -0.06430] |
+
+[Khoảng cách đến stem sạch trên cùng các nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint17-r1/vocal_paired.csv)
 
 ## E2 giữ cố định latent sạch E(C)
 
@@ -959,6 +979,21 @@ E3 được so với sai số cosin **lớn nhất** của IAD-S trong các nghi
 
 Ở w E3=0,25, hiệu ViSQOL so với IAD-S là +0.05430 MOS-LQO [CI95 -0.01292, +0.15345]. Trong 8756 lượt có giao, 8156 lượt có cả ba fidelity cao hơn. Trong đó 8138 lượt cũng có sai số cosin lớn hơn ở mọi nghiệm. [ViSQOL trên cùng các lượt nguồn](../../outputs/lanes/c2/v34_xband_source_sensitivity/cosine_visqol_at_matched_pq.csv)
 
+### E3 trừ blend tại PQ của riêng các nguồn xband
+
+C2 khớp blend với PQ của E3 w=0,25 trên các biến thể xband đơn. Mỗi CI95 dùng các lượt có giao. Hai fidelity trong cột cuối là Mel-SSIM và Multi-Mel-SNR.
+
+| Lưới | Nguồn / cặp | PQ đích | α tại PQ đích | Metric | Hiệu [CI95] | Có giao / tổng | Hai fidelity tăng / có giao |
+|---:|---:|---:|---:|---|---:|---:|---:|
+| 11 | 8 / 9 | 8.00146 | 0.86447 | Mel-SSIM | -0.15948 [-0.20747, +0.05691] | 7832 / 10000 | 517 / 7832 |
+| 11 | 8 / 9 | 8.00146 | 0.86447 | Multi-Mel-SNR (dB) | +2.36405 [-0.09428, +3.55101] | 7832 / 10000 | 517 / 7832 |
+| 11 | 8 / 9 | 8.00146 | 0.86447 | ViSQOL | -0.01571 [-0.21297, +0.21260] | 7832 / 10000 | 517 / 7832 |
+| 16 | 8 / 9 | 8.00146 | 0.86447 | Mel-SSIM | -0.15948 [-0.20747, +0.05743] | 7832 / 10000 | 515 / 7832 |
+| 16 | 8 / 9 | 8.00146 | 0.86447 | Multi-Mel-SNR (dB) | +2.36405 [-0.10355, +3.55101] | 7832 / 10000 | 515 / 7832 |
+| 16 | 8 / 9 | 8.00146 | 0.86447 | ViSQOL | — | 7832 / 10000 | 515 / 7832 |
+
+[Hai lưới blend và cả năm mức w trên xband](../../outputs/lanes/c2/v34_xband_source_sensitivity/blend_matched_pq.csv)
+
 ## Đối chứng EQ DeepAFx-ST trên dark và xband đơn lỗi
 
 Mỗi nguồn có trọng số bằng nhau sau khi chọn biến thể đơn lỗi. Bảng ghi số nguồn và số cặp có điểm trên số dự kiến của từng nhóm. Hình vẽ các hiệu trực tiếp khi PQ và cả hai fidelity đều đủ trên toàn panel dark/xband. Các đoạn quanh điểm là CI95 ghép theo nguồn.
@@ -987,18 +1022,22 @@ Mỗi nguồn có trọng số bằng nhau sau khi chọn biến thể đơn l�
 | dark/xband | EQ trừ M1 | Multi-Mel-SNR (dB) | 16/16 · 17/17 | -9.32657 | [-14.98085, -4.35994] | Toàn bộ · 10000 |
 | dark/xband | EQ trừ M1 | LSD | 16/16 · 17/17 | +0.96420 | [-0.25402, +2.16039] | Toàn bộ · 10000 |
 | dark/xband | EQ trừ M1 | KL thô | 16/16 · 17/17 | +0.00057 | [-0.00039, +0.00153] | Toàn bộ · 10000 |
-| dark/xband | EQ trừ M1 | Audiobox PQ | 7/16 · 8/17 | -0.21596 | [-0.30066, -0.13709] | Toàn bộ · 10000 |
-| dark/xband | EQ trừ M1 | ViSQOL | 7/16 · 8/17 | -0.18532 | [-0.26032, -0.11257] | Toàn bộ · 10000 |
-| dark/xband | EQ trừ blend ở PQ khớp (11 mức) | Mel-SSIM | 7/16 · 8/17 | — | [+0.07432, +0.21004] | Có điều kiện · 48/10000 |
-| dark/xband | EQ trừ blend ở PQ khớp (11 mức) | Multi-Mel-SNR (dB) | 7/16 · 8/17 | — | [-8.42309, -3.34111] | Có điều kiện · 48/10000 |
+| dark/xband | EQ trừ M1 | Audiobox PQ | 16/16 · 17/17 | -0.16790 | [-0.23485, -0.10938] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | ViSQOL | 16/16 · 17/17 | -0.23023 | [-0.30524, -0.15889] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ blend ở PQ khớp (16 mức) | Mel-SSIM | 16/16 · 17/17 | — | [+0.16066, +0.24330] | Có điều kiện · 39/10000 |
+| dark/xband | EQ trừ blend ở PQ khớp (16 mức) | Multi-Mel-SNR (dB) | 16/16 · 17/17 | — | [-7.30632, -3.86647] | Có điều kiện · 39/10000 |
 | dark | EQ trừ S | Sai số dark | 8/8 · 8/8 | +0.00481 | [-0.00220, +0.01170] | Toàn bộ · 10000 |
+| dark | EQ trừ blend ở PQ khớp (16 mức) | Mel-SSIM | 8/8 · 8/8 | — | [+0.08277, +0.28276] | Có điều kiện · 656/10000 |
+| dark | EQ trừ blend ở PQ khớp (16 mức) | Multi-Mel-SNR (dB) | 8/8 · 8/8 | — | [-12.97344, -2.56532] | Có điều kiện · 656/10000 |
 | xband | EQ trừ S | Sai số cosin xband | 8/8 · 9/9 | +0.11611 | [+0.05460, +0.17873] | Toàn bộ · 10000 |
+| xband | EQ trừ blend ở PQ khớp (16 mức) | Mel-SSIM | 8/8 · 9/9 | — | [+0.05989, +0.26960] | Có điều kiện · 93/10000 |
+| xband | EQ trừ blend ở PQ khớp (16 mức) | Multi-Mel-SNR (dB) | 8/8 · 9/9 | — | [-4.68983, -1.37508] | Có điều kiện · 93/10000 |
 | dark/xband | Điểm EQ | FAD-CLAP | 16/16 · 17/17 | +0.15450 | [+0.11557, +0.21099] | Toàn bộ · 10000 |
 | dark/xband | EQ trừ S | FAD-CLAP | 16/16 · 17/17 | -0.30741 | [-0.39432, -0.22924] | Toàn bộ · 10000 |
 | dark/xband | EQ trừ X | FAD-CLAP | 16/16 · 17/17 | +0.02160 | [-0.00515, +0.05235] | Toàn bộ · 10000 |
-| dark/xband | EQ trừ M1 | FAD-CLAP | 7/16 · 8/17 | +0.05377 | [+0.02110, +0.09593] | Toàn bộ · 10000 |
+| dark/xband | EQ trừ M1 | FAD-CLAP | 16/16 · 17/17 | +0.06100 | [+0.03515, +0.09578] | Toàn bộ · 10000 |
 
-[Điểm, hiệu ghép và miền PQ của EQ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv) · [FAD-CLAP trên đúng nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_fad.csv)
+[Điểm, hiệu ghép và miền PQ của EQ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-blend16-r1/focus_eq_summary.csv) · [FAD-CLAP trên đúng nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-blend16-r1/focus_eq_fad.csv)
 
 ### E3 w=0,25 trừ DeepAFx-ST trên từng loại EQ
 
@@ -1029,6 +1068,19 @@ Khoảng cách stem đo trên các nguồn có giọng của từng lỗi đơn.
 | xband | Mel-Band RoFormer | 3 / 3 | -0.09496 [-0.11077, -0.07057] |
 
 [So sánh stem trên các biến thể EQ có giọng](../../outputs/lanes/c2/v34_focus_deepafx/vocal_distance_complete.csv)
+
+Trên toàn bộ các biến thể EQ có giọng, hiệu âm cho biết stem của EQ gần stem sạch hơn hệ tham chiếu.
+
+| Bộ tách | Hệ tham chiếu | Nguồn / cặp | Khoảng cách EQ trừ tham chiếu [CI95] |
+|---|---|---:|---:|
+| HTDemucs | S | 9 / 9 | -0.20050 [-0.37855, -0.01675] |
+| HTDemucs | M1 | 9 / 9 | +0.25061 [+0.08615, +0.40031] |
+| SCNet-small | S | 9 / 9 | -0.19894 [-0.36627, -0.01835] |
+| SCNet-small | M1 | 9 / 9 | +0.26081 [+0.08173, +0.42466] |
+| Mel-Band RoFormer | S | 9 / 9 | -0.20613 [-0.37886, -0.02815] |
+| Mel-Band RoFormer | M1 | 9 / 9 | +0.25051 [+0.08601, +0.39375] |
+
+[Khoảng cách EQ trước S và M1 trên các nguồn có giọng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint17-r1/vocal_focus_eq.csv)
 
 ## FAD-CLAP của E3 trên latent dự đoán
 

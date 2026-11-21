@@ -73,11 +73,14 @@
 - C2-136/137 và C3-v34-093/095/096 đã giao stem của E3 trên đủ 17 nguồn/119 cặp. Trước blend 16 mức ở cùng PQ, E3 gần stem sạch hơn theo cả ba bộ tách trong 9.242/9.282 lượt. Trên tám nguồn xband đơn/chín biến thể, so E3 với IAD-S ở cùng PQ cho 8.695/8.756 lượt vừa tăng hai fidelity vừa tăng sai số cosin. [Stem trên 17 nguồn](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv) · [Kết quả xband](../../outputs/lanes/c2/v34_xband_source_sensitivity/cosine_visqol_at_matched_pq.csv)
 - C1-133 gỡ C2-138. Ba inode khóa chuẩn đã được tạo cho ba ref render H-C1. Hai arm đã bắt đầu render hoặc vào hàng đợi. C2 chịu trách nhiệm quyền viewer nội bộ và giao C3.
 
-- C1-132 hoàn tất ở C3-v34-097. C3 khớp 3/3 tỷ lệ R và CI95 từ 714 khoảng cách gốc. Trang 3 báo cả ba trên 17 nguồn/119 cặp. [Kết quả tính lại](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-practical-vocal-k4-r1/output)
+- C1-132 hoàn tất ở C3-v34-097. C3 khớp 3/3 tỷ lệ R và CI95 từ 714 khoảng cách gốc. Trang 3 báo cả ba trên 17 nguồn/119 cặp. [Kết quả tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv)
+
+- C1-134 hoàn tất ở C3-v34-100/101. Ba hiệu R trước blend 16, PQ đích, α, các CI95, số lượt có giao và số lượt thuận cả ba bộ tách đã qua K4 cho 17/119 và có ở trang 3. [K4 so với blend](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv)
+- C3-v34-099/101 giao EQ đủ 16 nguồn/17 cặp. PQ đích ngoài miền blend trên cả nhóm, với 39/10.000 lượt có giao. [DeepAFx toàn panel](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-blend16-r1/focus_eq_summary.csv)
+
+- C1-135 hoàn tất ở C2-140. P1 đọc trực tiếp các hiệu R và 4.610/4.635 lượt thuận khi ba đối chứng cùng đạt PQ trên 17/119. Trên riêng xband 8/9, hai fidelity của E3 cùng cao hơn blend 16 ở 515/7.832 lượt khớp. [Stem trước ba đối chứng](../../outputs/lanes/c2/v34_vocal_matched_controls/three_controls_full17.csv) · [Xband trước blend](../../outputs/lanes/c2/v34_xband_source_sensitivity/blend_matched_pq.csv)
 
 ## IN PROGRESS
-
-- C1-134 đề nghị tính lại ba hiệu R trước blend 16 ở cùng PQ trên 17/119 cho mục Analysis. C2-139 đã giao phân tích bổ trợ yêu cầu khớp cả blend, IAD-S và shuffle. [Phép so với blend](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv) · [Ba đối chứng](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a3d2d16bdc982b43bd4618d3539ec47fdfdaa6c6/outputs/lanes/c2/v34_vocal_matched_controls/three_controls_full17.csv)
 
 - Khi có kết quả H-C1 trên DEV_FIT, tính lại độ khả thi của chính ứng viên theo cùng mô hình và quần thể trước khi khóa G1. [Quyết định C1-128](G1_RULE.md#power-của-toàn-luật-g1-trên-e3)
 - C2 thực hiện ba arm của H-C1 trên TRAIN/DEV_FIT. Khi C3 giao điểm, diễn giải riêng hiệu nhãn ở cùng stem và hiệu stem ở cùng nhãn. C2 chọn điểm vận hành và gửi FREEZE trước G1. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)

@@ -127,6 +127,10 @@ C2-126 đã ghép đồng thời **IAD-S và shuffle** ở PQ 7,61925 của E3 w
 
 Trên hợp FOCUS/vocal ở w=0,25, C2-128 có 6.462/10.000 lượt nguồn khớp được IAD-S và shuffle tại PQ 7,57027 của E3 (28 nguồn, 140 cặp). Có 1.124 lượt chỉ khớp IAD-S, 1.154 chỉ khớp shuffle và 1.260 thiếu cả hai. Hiệu nhỏ hơn so với hai đối chứng là +0,03294 Mel-SSIM [CI95 có điều kiện +0,02672 đến +0,04167] và +0,56102 dB Multi-Mel-SNR [+0,37912 đến +0,74322]. Cả 6.462 lượt đều có hai hiệu dương. S và X kẹp PQ ở tất cả 6.462 lượt đó, nên cả lưới blend 11 mức và lưới 16 mức có đúng 6.462 lượt cùng khớp cả ba đối chứng. Fidelity của blend mạnh nhất tại mỗi PQ vẫn cần các nội điểm. [Hiệu FOCUS và phân hoạch lượt nguồn](../../outputs/lanes/c2/v34_focus_conditioning_joint_pq.csv)
 
+### Giọng hát trên 17 nguồn DEV_FIT
+
+Ở PQ 7,23186 của E3 w=0,25 trên 17 nguồn có giọng/119 cặp, blend 16 khớp ở α=0,11227. Mức phục hồi R của E3 cao hơn blend lần lượt +4,65 [CI95 +2,17 đến +7,33], +4,84 [+2,36 đến +7,77] và +5,22 [+2,72 đến +8,34] điểm phần trăm theo HTDemucs, SCNet-small và Mel-Band RoFormer. Các khoảng lấy 9.282/10.000 lượt có giao. Ở 4.825 lượt cùng khớp IAD-S, có 4.800 lượt cả ba bộ tách cho stem E3 gần stem sạch hơn cả hai đối chứng. C3-v34-100 đã tái lập cả ba hiệu và các số đếm cho trang 3. Đây là kết quả thăm dò về stem trên panel vocal. [K4 C1-134](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv) Phép so chính của G1 vẫn dùng Mel-SSIM và Multi-Mel-SNR trên hợp FOCUS/vocal. [Ước lượng theo từng bộ tách](../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv)
+
 ### ViSQOL tại PQ của E3 trước hai đối chứng đầu vào
 
 C2-134 dùng 420 giá trị ViSQOL theo nguồn của C3-v34-090 cho FOCUS để ghép IAD-S và shuffle tại Audiobox PQ của E3 w=0,25. Tại cùng PQ, E3 hơn riêng IAD-S +0,05096 điểm ViSQOL MOS-LQO [CI95 có điều kiện +0,02823 đến +0,08136] trên 7.586/10.000 lượt, và hơn riêng shuffle +0,09273 [+0,07164 đến +0,12032] trên 7.616/10.000 lượt. Bảng dùng hiệu nhỏ hơn trước hai đường trên chính những lượt cả hai cùng đạt PQ đích. Hoán vị donor cố định ở seed 20333.
