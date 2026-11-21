@@ -59,7 +59,7 @@ def curve_roots(means, coordinates):
     return roots
 
 
-def point_crossings(prefix, means, grid, gaps, coordinates=None, parameter='alpha'):
+def point_crossings(prefix, means, grid, gaps, coordinates=None, parameter='alpha',metric_names=METRICS[1:]):
     if means is None:
         return [dict(prefix,status='MISSING')]
     if coordinates is None:
@@ -79,7 +79,7 @@ def point_crossings(prefix, means, grid, gaps, coordinates=None, parameter='alph
         left, right = grid[k:k+2]
         row = dict(prefix,status='PLATEAU' if lo<hi else 'POINT',target_pq=means[0,0,0],left=left,right=right)
         row[parameter+'_lo'],row[parameter+'_hi'] = lo,hi
-        for j,m in enumerate(METRICS[1:]):
+        for j,m in enumerate(metric_names):
             f = np.interp([lo,hi],coordinates[k:k+2],means[0,k+1:k+3,j+1])
             row[m+'_at_lo'],row[m+'_at_hi'] = f
             row['strongest_'+m] = bool(np.isclose(f.max(),best[j],rtol=0,atol=1e-12))

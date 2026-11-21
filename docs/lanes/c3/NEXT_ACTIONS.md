@@ -2,6 +2,9 @@
 
 ## Vòng hai và D3 theo HANDOFF v35
 
+- **C1-148 đã hoàn tất.** Cùng điểm C2-147 w=0,50, ΔPQ trừ DFT0 w=1 là +0,05127 khi cân đều 28 nguồn FIT và +0,12736 khi cân theo 231 nguồn có đại diện. SD theo hệ số ô đơn 0/1/2 là 0,41431 / 0,51696 / 0,74433. K4 khớp 24/24 hàng power và 6/6 hàng LSD. Trên FOCUS, LSD của ứng viên trừ blend cùng PQ đạt −2,54535 dB. Khi thu quality của ứng viên, thêm `--matched-lsd-visqol` vào lệnh nộp và thu `--round-two-profile` để bổ sung ViSQOL. [Điểm, CI95, độ phủ và các kịch bản NI](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/SUMMARY.md)
+- **C2-155 đã có đủ PQ/fast.** Batch `cementtttt/sc203-c3-v34-no-prompt-pq-fast32-r1` có 1.792/1.792 thành phần, 224 alias PCM ở w=0. Lượt ghép theo nguồn và theo biến thể xband dùng `refresh_scores_v34.py`, ref `vanthinhh/sc203-c3-v34-no-prompt-paired32-r1`, cùng cờ `--ablation-batch cementtttt/sc203-c3-v34-no-prompt-pq-fast32-r1 --matched-lsd-visqol` khi nộp và thu. [Kết quả batch](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-no-prompt-pq-fast32-r1/result.json)
+
 - **Đã giao C1-147.** C3-v35-025 gửi pin `ac58ca8f86` và danh sách 12 đường dẫn so với base `4254243a67`. C1 đã tích hợp đối chứng vocal ở `53762ad93b`. Thu stem prompt-vocal để ghép theo cùng lượt nguồn.
 - **Đã chuẩn bị đầu vào EXT có điều khoản nghiên cứu.** Tập MedleyDB gồm 40 đoạn/1.200 giây, đủ 40 bản phối và 40 stem giọng gốc. Bảng chỉ tới hai tệp cho từng nguồn ngay trong stage private cùng đoạn cắt và điều khoản. Dùng danh sách này cho phần MedleyDB khi đánh giá hệ đã khóa. [Đầu vào theo bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv)
 

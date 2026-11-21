@@ -119,6 +119,11 @@ def main(spec,out):
         else:
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
     apply_pcm_aliases(aliases, scores, embeddings)
+    if spec.get('matched_spectral'):
+        from matched_spectral_v35 import summarize as spectral
+        spectral(spec,scores,out)
+        if spec['matched_spectral']['only']:
+            return
     if spec.get('frozen_vocal_controls'):
         from frozen_vocal_controls_v35 import summarize
         summarize(spec,scores,out)
