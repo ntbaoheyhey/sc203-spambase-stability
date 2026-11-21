@@ -1,6 +1,6 @@
 # Việc tiếp theo của C2-v34
 
-C2 đã huấn luyện, render và giao cả ba hệ E3 đúng X, IAD-S và IAD-shuffle trên cùng 32 nguồn DEV_FIT. Quyết định dùng vòng thiết kế còn lại phụ thuộc vào phần đường Pareto và các đối chứng mà C3/C4 đang hoàn thiện.
+C2 đã giao E3 đúng X, IAD-S và IAD-shuffle trên cùng 32 nguồn DEV_FIT và đã chọn H-C1 cho vòng thiết kế thứ hai. C2 tiếp tục từ checkpoint của từng cấu hình để giao bản render cho C3.
 
 | Trạng thái | Hạng mục |
 |---|---|
@@ -30,8 +30,9 @@ C2 đã huấn luyện, render và giao cả ba hệ E3 đúng X, IAD-S và IAD-
 | DONE | Phân rã đóng góp xband đơn vào hiệu E3 trừ IAD-S với trọng số nguồn của từng panel. Ở w = 0,25 trên FOCUS tại cùng PQ, chín biến thể xband đơn đóng góp +0,00528 Mel và +0,04279 dB. 131 biến thể còn lại đóng góp +0,02766 Mel và +0,51823 dB trong 7.586 lượt có giao. [Chi tiết và CI95](../../../outputs/lanes/c2/v34_xband_panel_contribution.csv) |
 | DONE | Lưới 11 mức đủ DEV_FIT32, FOCUS và panel bản phối 17 nguồn vocal. Trên FOCUS, cả bốn w dương có CI95 có điều kiện SNR so blend chứa 0. [Đọc năm w và quyết định](DECISIONS.md) |
 | DONE | C3-v34-081/083 đã giao lưới 16 đủ 32 nguồn và FOCUS. Trên FOCUS tại w=0,25, 8.422 lượt ghép được blend, 6.849 còn ghép được IAD-S và 6.462 còn ghép được cả shuffle. [Các nhóm lượt trên lưới 16](../../../outputs/lanes/c2/v34_blend16_support_partition.csv) |
-| IN PROGRESS (C1/C3) | Mô phỏng toàn luật G1 và mở rộng stem vocal thực dụng, đối chứng còn thiếu. |
+| DONE đối với E3 | C3-v34-087 đã giao 325 kịch bản toàn luật trên FOCUS. C1-128 giữ DEV_GATE đóng cho E3 trong thiết kế này. C3 sẽ tính lại E0 cho ứng viên H-C1 khi có đầu ra. Phần stem vocal thực dụng còn đang mở rộng. |
 | IN PROGRESS (C2) | Vòng hai đã chọn H-C1. Chạy prompt-vocal, no-prompt và no-vocal với recipe E3. Thu hoặc resume đúng checkpoint, render năm w × 224 cặp cho từng cấu hình rồi giao C3. C2-129 đã gỡ quyền wheels của no-prompt. Sau hai lần sirvesta128 nhận 0 CUDA, C1-126 cho phép dùng doanemily cho cấu hình đầy đủ. Kaggle đã nhận r3. [Lý do chọn và ablation](DECISIONS.md) |
 | NOT STARTED | FREEZE. Khi C1 khóa G1 và đã chọn ứng viên trên DEV_FIT32, giao C1/C3 commit, SHA256 checkpoint và w vận hành. |
+| DONE | C3-v34-089/090 đã cung cấp điểm để ghép ViSQOL tại cùng PQ cho cả ba panel. Trên FOCUS 28 nguồn/140 cặp ở w E3 = 0,25, mức lợi nhỏ hơn so IAD-S và shuffle là +0,05096 MOS-LQO [CI95 có điều kiện 0,02883 đến 0,08143] trong 6.462/10.000 lượt có giao chung. [Bảng đủ năm mức w](../../../outputs/lanes/c2/v34_visqol_matched_controls.csv) |
 
 Điều kiện để tiếp tục được ghi trong [BLOCKED.md](BLOCKED.md). Bảng run thuộc C2 có một dòng cho mỗi thí nghiệm. [RUNS.csv](../../../outputs/lanes/c2/RUNS.csv)
