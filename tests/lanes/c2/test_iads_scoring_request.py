@@ -55,12 +55,12 @@ class MatchedControl(unittest.TestCase):
             release = dict(rows=cohort, split_lock_sha256='split')
             spec = dict(api='v1', scorer_commit='scorer', gate_eligible=False, split='DEV_FIT',
                         split_lock_sha256='split', candidate_arms=arms, items=items,
-                        renderer_provenance={'checkpoint_sha256':'round2'})
+                        renderer_provenance={'checkpoint_sha256': requests.PROMPT_VOCAL_CHECKPOINT})
             (folder/'manifest.json').write_text(json.dumps({'kernel_ref':'owner/render'}))
             (folder/'collected/iad-render-runtime/progress.json').write_text(json.dumps(
                 {'segments':[{'scoring_request':'part.json'}]}))
             ref = dict(spec, candidate_arms=original, items=originals, kernel_sources=['owner/round1'],
-                       renderer_provenance={'checkpoint_sha256':'round1'})
+                       renderer_provenance={'checkpoint_sha256': requests.FROZEN_E3_CHECKPOINT})
             (out/'requests/e3.json').write_text(json.dumps(ref))
             def build_part(part):
                 (folder/'collected/part.json').write_text(json.dumps(part))
@@ -78,6 +78,9 @@ class MatchedControl(unittest.TestCase):
             self.assertEqual(comparison['round2_ablation']['target_grid'], arms)
             selection = comparison['operating_point']
             self.assertEqual(selection['target_arms'], arms[1:])
+            self.assertEqual(selection['frozen_reference_checkpoint_sha256'], requests.FROZEN_E3_CHECKPOINT)
+            self.assertEqual(selection['guard_plan'], {'path': 'docs/v33/G1_RULE.md', 'commit': requests.C1_V35_PLAN})
+            self.assertEqual(comparison['round2_ablation']['stats_plan']['commit'], selection['guard_plan']['commit'])
             self.assertEqual((selection['decision'], selection['panel'], selection['draws'], selection['seed']),
                              ('C2-141', 'FOCUS_union', 10000, 20261120))
             self.assertEqual((selection['fixed_control'], selection['fixed_control_w']), ('DFT0_SONIC', 1))
@@ -88,6 +91,17 @@ class MatchedControl(unittest.TestCase):
                     names = dict(zip(arms, control_grid))
                     control_items = [dict(item, arms={names.get(k, k): v for k, v in item['arms'].items()})
                                      for item in items]
-                    control = build_part(dict(spec, candidate_arms=control_grid, items=control_items))
+                    control_part = dict(spec, candidate_arms=control_grid, items=control_items)
+                    with self.assertRaisesRegex(ValueError, 'C2-142'):
+                        build_part(control_part)
+                    control_provenance = {'checkpoint_sha256': ('5' if contrast == 'H-C1' else '6') * 64}
+                    control = build_part(dict(control_part, renderer_provenance=control_provenance))
                     self.assertNotIn('operating_point', control['requested_comparisons'])
                     self.assertEqual(control['requested_comparisons']['round2_ablation']['target_grid'], arms)
+
+            wrong_checkpoint = {'checkpoint_sha256': '9' * 64}
+            with self.assertRaisesRegex(ValueError, 'C2-142'):
+                build_part(dict(spec, renderer_provenance=wrong_checkpoint))
+            (out/'requests/e3.json').write_text(json.dumps(dict(ref, renderer_provenance=wrong_checkpoint)))
+            with self.assertRaisesRegex(ValueError, 'C2-141'):
+                build_part(spec)
