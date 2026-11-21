@@ -27,11 +27,13 @@
 
 - C3-v34-045 đóng hai biến thể D3 theo luật thăm dò. ΔPQ trung bình đạt biên ở cả hai cấu hình. ΔMulti-Mel-SNR giọng giảm ở cả hai nguồn với cả hai cách phối. C3-v34-046 cũng giao 99 hàng xband cho C2-114. [Hai điều kiện D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint.csv) · [Các biến thể xband](../../outputs/lanes/c3/devfit32_v34/locked_single_xband_variants.csv)
 
+- C2-114 và C2-116 đã hoàn tất phần ghép PQ theo nguồn trên xband đơn. P1 báo CI95 và số lượt có hoặc thiếu giao ở năm w. Báo cáo và G1 dùng phép bỏ từng nguồn để diễn giải độ bất định của SD, giữ đủ tám nguồn trong phân tích chính. [Bảng ghép](../../outputs/lanes/c2/v34_xband_source_sensitivity/matched_pq.csv) · [Bảng độ nhạy](../../outputs/lanes/c2/v34_xband_source_sensitivity/leave_one_source_out.csv)
+
 ## IN PROGRESS
 
 - Với blend, C3 giao PQ của các nội điểm trên cùng 32 nguồn (28 nguồn trong hợp FOCUS). C1 bổ sung số lượt chỉ giao ở nội điểm, số lượt mất giao và khoảng của hiệu fidelity khi có đủ lưới. Hiện chỉ bốn nguồn có đủ 11 mức. [Số đếm từ hai đầu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
 - Với DFT0 thực dụng, cần C4 giao đầu ra và C3 giao phép so trực tiếp với E3 trên cùng mask. Với E3 trừ S, C3 đã giao hiệp phương sai bốn metric trên 28 nguồn. Cỡ mẫu và chia panel G1 còn cần hiệu chuẩn ghép PQ, các điều kiện chất lượng và power toàn luật. Bốn biên theo loại đã có. Mô phỏng oracle trên bốn nguồn chỉ ước lượng power một phần. [Luật G1](G1_RULE.md)
-- Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2 có bảng từng biến thể xband cho C2-114 để ước lượng độ bất định lúc ghép PQ. C2 ưu tiên thử H-C1 nếu kết quả blend dẫn đến vòng hai. C2/C4 phụ trách FREEZE. [P1](../v34/P1_PARETO.md)
+- Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2 ưu tiên thử H-C1 nếu kết quả blend dẫn đến vòng hai. C2/C4 phụ trách FREEZE. [P1](../v34/P1_PARETO.md)
 - D3 đã có verdict trong báo cáo thầy. C1-108 chỉ còn lần tính lại độc lập của C3 để đưa bốn hiệu D3 cùng CI95 vào bài. Endpoint vocal chính của IAD cần kết quả ba separator. EXT tiếp tục theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

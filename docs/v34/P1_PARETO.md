@@ -362,7 +362,7 @@ Hiệu cùng w=0,25 là E3 đúng X trừ IAD-S trên cùng các nguồn và bi�
 
 [Hiệu cùng w của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_paired.csv) · [Sai số cosin theo mask đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
 
-C2-115 nội suy các trung bình trên đường IAD-S để khớp PQ của E3. Bảng này cung cấp ước lượng điểm. Để có CI95 và số lượt khớp PQ cho riêng xband, cần dựng lại đường đối chứng trong từng lượt lấy mẫu nguồn.
+C2-115 nội suy các trung bình trên đường IAD-S để khớp PQ của E3. Các hàng dưới đây ghi vị trí khớp và hiệu điểm trên toàn bộ nhóm xband.
 
 | w của E3 | Nguồn / cặp | PQ đích | w của IAD-S tại PQ đích | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |
 |---:|---:|---:|---:|---:|---:|
@@ -373,6 +373,23 @@ C2-115 nội suy các trung bình trên đường IAD-S để khớp PQ của E3
 | 1 | 8 / 9 | 8.02753 | Ngoài miền PQ | — | — |
 
 [Điểm ghép theo trung bình của C2](../../outputs/lanes/c2/v34_xband_iads_matched_means.csv) · [Bốn metric theo từng biến thể xband của C3](../../outputs/lanes/c3/devfit32_v34/locked_single_xband_variants.csv)
+
+C2-116 lấy mẫu lại các nguồn, giữ nguyên các cặp của mỗi nguồn được chọn, rồi dựng lại PQ đích và mọi đoạn của đường IAD-S. Khi PQ đích của toàn nhóm nằm ngoài miền, một số lượt lấy mẫu vẫn có thể tìm được điểm giao.
+
+| w của E3 | Metric | Nguồn / cặp | CI95 đầy đủ | CI95 có điều kiện trên lượt có giao | Có giao / tổng | Thiếu giao |
+|---:|---|---:|---:|---:|---:|---:|
+| 0 | Mel-SSIM | 8 / 9 | [-0.01057, +0.00000] | — | 10000 / 10000 | 0 |
+| 0 | Multi-Mel-SNR (dB) | 8 / 9 | [-0.10144, +0.00000] | — | 10000 / 10000 | 0 |
+| 0.25 | Mel-SSIM | 8 / 9 | — | [+0.02816, +0.06952] | 8756 / 10000 | 1244 |
+| 0.25 | Multi-Mel-SNR (dB) | 8 / 9 | — | [+0.10034, +1.02223] | 8756 / 10000 | 1244 |
+| 0.5 | Mel-SSIM | 8 / 9 | — | [+0.08057, +0.15369] | 7701 / 10000 | 2299 |
+| 0.5 | Multi-Mel-SNR (dB) | 8 / 9 | — | [-0.10133, +1.25614] | 7701 / 10000 | 2299 |
+| 0.75 | Mel-SSIM | 8 / 9 | — | [+0.12037, +0.20344] | 2109 / 10000 | 7891 |
+| 0.75 | Multi-Mel-SNR (dB) | 8 / 9 | — | [-0.22065, +1.22497] | 2109 / 10000 | 7891 |
+| 1 | Mel-SSIM | 8 / 9 | — | [+0.15048, +0.23069] | 3396 / 10000 | 6604 |
+| 1 | Multi-Mel-SNR (dB) | 8 / 9 | — | [-0.45460, +1.14653] | 3396 / 10000 | 6604 |
+
+[Khoảng và độ phủ khi ghép PQ của C2](../../outputs/lanes/c2/v34_xband_source_sensitivity/matched_pq.csv)
 
 ## FAD-CLAP của E3 trên latent dự đoán
 

@@ -41,6 +41,8 @@ C3-v34-045/047 tại d1053c37f1 đã khép lại probe D3 trên hai nguồn. C�
 
 Bản thảo có 6 trang nội dung và 1 trang tài liệu/đạo đức tại cca1f724f4. C2-113 (bca25f976b) bổ sung nhóm shuffle trùng nhãn trên bảy nguồn vào báo cáo nội bộ. Việc chọn vòng hai còn phụ thuộc phép so với blend đủ nguồn. [Ước lượng theo nhóm nhãn](../../outputs/lanes/c2/v34_shuffle_label_overlap.csv)
 
+C2-116 đã tính CI95 ghép PQ cho tám nguồn xband. Ở w=0,25, 8.756/10.000 lượt tìm được điểm giao. Một nguồn chiếm 84,9% tổng mức tăng sai số cosin so S. Phân tích chính giữ đủ tám nguồn. [Ước lượng có điều kiện](../../outputs/lanes/c2/v34_xband_source_sensitivity/matched_pq.csv)
+
 ### Các mốc v34 trước đó
 
 Đọc docs/v34/WAKE_READS.md. Bản hiện hành của FOCUS khóa tại 0096927e26, P1 đã có oracle n=4 so với blend ở PQ khớp và bảng fidelity n=32. C1-084 giải phóng bảng IAD theo loại. G1 đã sửa quần thể, comparator và quy nguyên nhân; chưa đủ E0 để khóa n/NI. C4-117 và C3-v34-004 đã tích hợp, không lặp các receipt v33. C1-086 dành cho lần tính lại của C3 trước khi đưa số vào paper. Xem NEXT_ACTIONS cho việc còn làm và nguồn số.
