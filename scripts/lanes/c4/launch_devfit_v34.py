@@ -82,20 +82,44 @@ def decoder(spec, files):
     return [*train['kernel_sources'],parent['kernel_ref'],WAVE,*(r for r,_ in latents)]
 
 
+def focus_parts():
+    parts = []
+    all_rows = []
+    for segment in segments(1):
+        bundle = read_json(BASE/f"devfit_p{segment['index']:03}_references.json")
+        for row in bundle['items']:
+            if len(row['types'])==1 and row['types'][0] in {'dark','xband'} and not row['hidden_clipping'][0]:
+                all_rows.append(dict(row_id=row['row_id'],source_id=row['source_id'],
+                                     X=row['arms']['X'],S=row['arms']['S']))
+    if len(all_rows)!=17 or len({r['source_id'] for r in all_rows})!=16:
+        raise ValueError('Expected the locked single dark/xband mask')
+    for i in range(0,len(all_rows),4):
+        rows=all_rows[i:i+4]
+        parts.append(dict(index=1+i//4,inputs=rows,ids=[r['row_id'] for r in rows],
+                          sources=[r['source_id'] for r in rows]))
+    return parts
+
+
 def prepare(arm, owner, attempt, previous):
     first = 1 if arm=='DFT0' else 2
-    job = f"c4-v34-{arm.lower()}-fit{32 if first==1 else 28}-r{attempt}"
+    label = {'DFT0':'dft0-fit32','POST':'post-fit28','FOCUS':'deepafx-eq16'}[arm]
+    job = f'c4-v34-{label}-r{attempt}'
     ref = owner+'/sc203-'+job
     c4_guard(owner,ref)
     folder = OUT/'jobs'/job
     if folder.exists():
         raise FileExistsError('Existing job folder; use submit to reconcile it')
-    spec = dict(arm=arm, parts=segments(first), timeout_s=3600, part_margin_s=660)
+    parts = focus_parts() if arm=='FOCUS' else segments(first)
+    spec = dict(arm=arm, parts=parts, timeout_s=1800 if arm=='FOCUS' else 3600, part_margin_s=660)
     files = {}
     for part in spec['parts']:
         part['output'] = f"c4-v34-{arm.lower()}-p{part['index']:03}"
     if arm=='DFT0':
         mounts=decoder(spec,files)
+    elif arm=='FOCUS':
+        path=SCRIPTS/'strong_focus_v34.py'
+        files[str(path)]=path.read_text()
+        mounts=['vanthinhh/sc203-c3-v33-latent-fit4-r1',LATENT]
     else:
         previous_post=OUT/'jobs/c4-v33-post-p001-r1'
         files.update(unpack(previous_post/'run.py')['files'])
@@ -118,12 +142,13 @@ def prepare(arm, owner, attempt, previous):
     script=build_source(files,spec,'devfit_render_v34')
     revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     meta=dict(id=ref,title=ref.split('/')[1],code_file='run.py',language='python',kernel_type='script',
-              is_private=True,enable_gpu=True,enable_internet=False,kernel_sources=mounts,dataset_sources=[])
+              is_private=True,enable_gpu=True,enable_internet=(arm=='FOCUS'),kernel_sources=mounts,dataset_sources=[])
     record=dict(account=owner,kernel_ref=ref,code_commit=revision,script_sha256=sha(script.encode()),
                 status='PREPARED',start_utc=None,end_utc=None,timeout_s=spec['timeout_s'],
                 result_path='c4-v34/result.json',collect_paths=['c4-v34/result.json'],
                 collect_roots=['c4-v34'],study='C4',authority=dict(phase='v34-dev-fit',arm=arm,split='DEV_FIT'),
-                claim_id='H0' if arm=='DFT0' else 'B1',n_sources=4*len(spec['parts']))
+                claim_id={'DFT0':'H0','POST':'B1','FOCUS':'B2'}[arm],
+                n_sources=len({s for part in parts for s in part['sources']}))
     staging=Path(tempfile.mkdtemp(dir=Path('.qa/c4'),prefix=job+'-'))
     (staging/'run.py').write_text(script)
     write_json(staging/'kernel-metadata.json',meta)
@@ -167,7 +192,7 @@ def submit(folder):
         request=ApiSaveKernelRequest()
         request.slug,request.new_title=ref,meta['title']
         request.text,request.language,request.kernel_type=source,'python','script'
-        request.is_private,request.enable_gpu,request.enable_internet=True,True,False
+        request.is_private,request.enable_gpu,request.enable_internet=True,True,meta['enable_internet']
         request.machine_shape='NvidiaTeslaT4'
         request.docker_image,request.docker_image_pinning_type=IMAGE,'original'
         request.kernel_data_sources=meta['kernel_sources']
@@ -192,7 +217,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='action',required=True)
     make=sub.add_parser('prepare')
-    make.add_argument('arm',choices=['DFT0','POST'])
+    make.add_argument('arm',choices=['DFT0','POST','FOCUS'])
     make.add_argument('owner')
     make.add_argument('--attempt',type=int,default=1)
     make.add_argument('--previous',type=Path)

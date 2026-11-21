@@ -9,6 +9,6 @@ DFT0 E3 đã huấn luyện đủ 2.000 bước trên 147 nguồn TRAIN. Ưu ti�
 | DONE | Huấn luyện E3 | DFT0 có 78.122.626 tham số học, 2.000 bước, 147 nguồn, checkpoint a4ab42e15c0d. C2 và C3 đã có IAD thực dụng cùng panel. |
 | IN PROGRESS | H0 và B1 | Render DFT0 trên 32 nguồn. POST đã có 28 cặp E2 và điểm PQ/ViSQOL. Render thêm 196 cặp với cùng Apollo trên S. Gửi hai yêu cầu chấm gộp. |
 | DONE | D3 | C3-v34-045 đã chấm đủ vocal/PQ trên hai nguồn. C1-108 đã đưa KILL của hai arm vào bản thảo. Verdict trong D3_VERDICT_v34.md có giới hạn n=2. Panel ≥10 chưa thực hiện. |
-| IN PROGRESS | H-C2 | AT2 đã có. Đối chiếu weight, thời gian chạy và bằng chứng trên audio méo rồi gửi ghi chú separator cho C2. |
+| DONE | H-C2 | SEPARATOR_NOTE_v34.md chọn HTDemucs chính và SCNet-small dự phòng. Thời gian có hai clip X đo trên T4, độ bền theo mức nén chưa có benchmark. |
 | IN PROGRESS | B2 | C1 đã khóa dark, xband, comp, volume và panel vocal ở 0096927e26. Chọn hệ thực sự phù hợp cơ chế, viết ngân sách trước khi chạy và ghi cả thất bại. |
 | NOT STARTED | FREEZE C4 | Khóa cấu hình và lưới thực nghiệm trước G1. C1 vẫn giữ gate count 0. |

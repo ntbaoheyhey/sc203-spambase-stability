@@ -87,8 +87,13 @@ def main(spec):
             subprocess.run([sys.executable, __file__, str(job)], check=True,
                            env=dict(os.environ, CUDA_VISIBLE_DEVICES='0'))
             return read('post-rows.json')
-    else:
+    elif spec['arm'] == 'FOCUS':
+        from strong_focus_v34 import focus_renderer
+        run = focus_renderer(spec)
+    elif spec['arm'] == 'DFT0':
         run = dft0_renderer(spec)
+    else:
+        raise ValueError('Unexpected DEV_FIT arm')
     directory = Path('c4-v34'); directory.mkdir(exist_ok=True)
     path = directory/'result.json'
     result = dict(status='PARTIAL_CHECKPOINT', all_pass=False, arm=spec['arm'], split='DEV_FIT',
