@@ -14,6 +14,41 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 ![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới](P1_PARETO.png)
 
 
+### Lượt khớp PQ và lượt E3 thắng blend trên toàn bộ mẫu lặp
+
+Mỗi lượt lấy lại nguồn chỉ thành công khi blend đạt PQ của E3 và E3 cao hơn blend ở cả Mel-SSIM lẫn Multi-Mel-SNR. Lượt thiếu giao đóng góp 0 vào số thành công trên tổng số lượt. Cột cuối mô tả các lượt có giao. C2 xếp điểm H-C1 bằng phép so bổ sung với DFT0 trên chính các lượt đó.
+
+| Panel | w E3 | Nguồn / cặp | PQ đích | Có giao / tổng | Thiếu giao | Thắng / tổng | Thắng / có giao |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DEV_FIT32 | 0 | 32 / 224 | 7.63582 | 7568/10000 (75.68%) | 2432 | 3/10000 (0.03%) | 3/7568 (0.04%) |
+| DEV_FIT32 | 0.25 | 32 / 224 | 7.61925 | 9307/10000 (93.07%) | 693 | 9295/10000 (92.95%) | 9295/9307 (99.87%) |
+| DEV_FIT32 | 0.5 | 32 / 224 | 7.57038 | 9919/10000 (99.19%) | 81 | 9889/10000 (98.89%) | 9889/9919 (99.70%) |
+| DEV_FIT32 | 0.75 | 32 / 224 | 7.52290 | 9962/10000 (99.62%) | 38 | 9215/10000 (92.15%) | 9215/9962 (92.50%) |
+| DEV_FIT32 | 1 | 32 / 224 | 7.46811 | 9998/10000 (99.98%) | 2 | 5650/10000 (56.50%) | 5650/9998 (56.51%) |
+| FOCUS/vocal | 0 | 28 / 140 | 7.58095 | 7222/10000 (72.22%) | 2778 | 7/10000 (0.07%) | 7/7222 (0.10%) |
+| FOCUS/vocal | 0.25 | 28 / 140 | 7.57027 | 8422/10000 (84.22%) | 1578 | 8034/10000 (80.34%) | 8034/8422 (95.39%) |
+| FOCUS/vocal | 0.5 | 28 / 140 | 7.53410 | 9565/10000 (95.65%) | 435 | 9191/10000 (91.91%) | 9191/9565 (96.09%) |
+| FOCUS/vocal | 0.75 | 28 / 140 | 7.49720 | 9771/10000 (97.71%) | 229 | 7372/10000 (73.72%) | 7372/9771 (75.45%) |
+| FOCUS/vocal | 1 | 28 / 140 | 7.44071 | 9997/10000 (99.97%) | 3 | 3633/10000 (36.33%) | 3633/9997 (36.34%) |
+
+[Số đếm ghép theo nguồn và CI95 cho hai fidelity](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Luật G1 trước outcome](../v33/G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)
+
+### Power E0 của điểm vận hành trước DEV_GATE
+
+Cấu hình `IAD_SONIC_w0250`. Mô hình dùng phân bố nguồn FOCUS/vocal của DEV_FIT, hiệu thiết kế +0,03 Mel-SSIM và +0,5 dB trước mỗi đối chứng, ΔPQ=0 và các guard trung tính. CI95 dưới đây biểu diễn sai số Monte Carlo khi mô phỏng toàn luật G1.
+
+| n mô phỏng | Nguồn FIT | Lượt mô phỏng | Lượt không xác định | Power GO [CI95 Monte Carlo] |
+|---:|---:|---:|---:|---:|
+| 64 | 28 | 10000 | 0 | 1.56% [1.34%, 1.82%] |
+| 90 | 28 | 10000 | 0 | 4.08% [3.71%, 4.49%] |
+| 128 | 28 | 10000 | 0 | 12.81% [12.17%, 13.48%] |
+| 192 | 28 | 10000 | 0 | 29.48% [28.59%, 30.38%] |
+| 256 | 28 | 10000 | 0 | 48.05% [47.07%, 49.03%] |
+
+Cả năm cỡ mẫu đều dưới mục tiêu 80% theo mô hình FIT. C1 còn đối chiếu cơ cấu nhãn và khả năng bố trí các panel độc lập trước khi khóa n.
+
+[Mô phỏng của C3 trên từng cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv) · [Luật chọn n](../v33/G1_RULE.md)
+
 ### Độ nhạy khi tăng từ 11 lên 16 mức blend
 
 Tại w=0,25, hai lưới dùng cùng PQ đích, nguồn và lượt lấy mẫu. Hai cột cuối lấy hiệu điểm E3 trừ blend trên lưới 16 trừ hiệu điểm trên lưới 11. Bảng báo độ thay đổi của ước lượng điểm. CI95 của từng lưới dùng các lượt có giao của chính lưới đó.

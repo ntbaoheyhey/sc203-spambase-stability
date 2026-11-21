@@ -200,11 +200,11 @@ full decoder while retaining the frozen encoder and restorer. Its
 not a parameter-matched ablation. This comparison tests
 whether gains can be explained by decoder adaptation alone.
 
-Prompt-conditioned reliability gates and features of a separated
-vocal are later extensions. They are not present in the first IAD
-design. A separator output is an estimated feature, never a clean
-stem label. Their contribution must be isolated by removing each
-component under matched training conditions.
+The second-round candidate gates residuals with degradation labels
+and encodes the vocal estimated by HTDemucs from $X$. Two matched
+training ablations zero either the label vector or the vocal input
+while retaining the other. These comparisons isolate each component
+with its partner active.
 
 \subsection{Closest-Work Comparison}
 \begin{table}[ht]
@@ -344,9 +344,10 @@ stems with D3 changed mixture PQ by $+0.043$ (95\% CI
 $[-0.074,0.160]$) and HTDemucs vocal Multi-Mel-SNR by
 $-1.375$ dB ($[-2.212,-0.537]$) relative to $S$. Replacing
 only the vocal in $S$ gave $+0.135$ PQ ($[0.019,0.252]$)
-and $-1.679$ dB ($[-3.122,-0.237]$). The intervals span the
-two track effects. Both variants met the mean PQ margin of
-$-0.05$ and stopped because the vocal lower bound fell below zero.
+and $-1.679$ dB ($[-3.122,-0.237]$). Both met the $-0.05$
+mean PQ margin and missed the vocal criterion. This pilot verdict
+is provisional. One follow-up uses the same systems and rule on
+15 other vocal development tracks (105 pairs).
 
 Removing a redundant final chunk changed tail quality on 64
 training sources. The same rule preserved the PR5 schedule at
@@ -446,10 +447,10 @@ $-0.16773$ PQ ($[-0.26043,-0.06742]$). We assess blend
 crossings separately on the initial and expanded grids.
 
 \subsection{Matched-Quality Comparison}
-Each track draw produces a new target PQ and blend curve. We
-interpolate every segment bracketing the target, including both
-ends of a flat match, and take the highest blend fidelity separately
-for each metric. We report matching counts and conditional intervals.
+Each track draw yields a target PQ and blend curve. We interpolate
+all crossings, including both ends of flat matches, and take the
+highest blend fidelity per metric. We report coverage and conditional
+intervals. A draw without a crossing counts as a gate failure.
 
 \begin{figure}[ht]
 \centering
@@ -480,11 +481,10 @@ We recompute FAD from the resampled embedding distributions.
 G1 uses the union of single-effect dark EQ, multiband EQ,
 compression and volume examples with the vocal panel. Each source
 receives equal weight. Other types are reported descriptively.
-At a frozen practical operating point, the four primary contrasts
-are two fidelity measures against the matched-PQ blend and against
-DFT0. Quality non-inferiority also applies to DFT0. Gains over
-$S$ alone were attainable by blending in the development pilot.
-Development-based power estimates kept the gate closed for E3.
+The four primary contrasts compare two fidelity measures with
+matched-PQ blend and with DFT0. Quality non-inferiority also
+applies to DFT0. Blending alone improved on $S$ in the pilot.
+Projected power kept the gate closed for E3 at its frozen $w=0.25$.
 Attributing a gain over blending
 to $X$ also requires exceeding IAD-$S$ on both fidelity measures
 at the same target PQ on the same tracks. A shuffled-input control probes source correspondence.

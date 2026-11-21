@@ -2,6 +2,9 @@
 
 C1 dùng E0 của C3 để ấn định n và khóa luật G1-v34 trước DEV_GATE. C3 giao từng endpoint khi có kết quả trên mask FOCUS/vocal đã khóa. Luật G1 đã ghi các biên NI về chất lượng và bốn thuộc tính FOCUS. [Luật G1](G1_RULE.md)
 
+
+Trong v35, E3 đã FREEZE ở w=0,25 theo C2-141 và có E0 toàn luật. Cỡ mẫu nhỏ nhất đạt power thiết kế 80% trong số 64, 90, 128, 192 và 256 không tồn tại cho E3. Khi C3 giao E0 vòng cuối, C1 truyền đúng đường dẫn `joint_power.csv` và đúng arm cùng w mà C2 đã chọn qua tùy chọn `--candidate-e0 JOINT_POWER_CSV ARM` của P1. Bảng dùng hàng ASSUMED_LARGE / ZERO, ΔPQ=0, lưới 16 và DFT0 w=1 trên 28 nguồn FIT của hợp FOCUS. Các hàng ứng với cấu hình thiếu, PQ giả định ngoài miền, kịch bản plug-in và power từng điều kiện được phân biệt. C1 đối chiếu kết quả theo cơ cấu GATE và nguồn cho từng lần mở trước khi khóa n. [Cách đọc power và độ phủ](G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)
+
 | Gói thông tin | Nội dung tối thiểu để C1 quyết định |
 |---|---|
 | Dữ liệu và đơn vị | Ghi split, phiên bản scorer, arm, n nguồn và n cặp đủ điều kiện. Dùng hợp biến thể đơn FOCUS đã lọc hidden clipping với các nguồn vocal. Cân đều nguồn sau khi gộp các biến thể đủ điều kiện. Báo thiếu dữ liệu theo arm, quần thể chính và các panel mô tả. |

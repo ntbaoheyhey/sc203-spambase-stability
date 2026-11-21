@@ -1,4 +1,4 @@
-# Việc tiếp theo C1-v34
+# Việc tiếp theo C1 · bàn giao v35
 
 ## DONE
 
@@ -25,7 +25,7 @@
 
 - C2-115 bổ sung phép so E3 trừ IAD-S trên tám nguồn xband đơn lỗi vào P1 và báo cáo. Ở cùng w=0,25, cả fidelity lẫn sai số phổ đều tăng. Bảng nội suy theo PQ hiện có ước lượng điểm cho w=0, 0,25 và 0,50. [Bảng xband của C2](../../outputs/lanes/c2/v34_xband_iads_matched_means.csv)
 
-- C3-v34-045 đóng hai biến thể D3 theo luật thăm dò. ΔPQ trung bình đạt biên ở cả hai cấu hình. ΔMulti-Mel-SNR giọng giảm ở cả hai nguồn với cả hai cách phối. C3-v34-046 cũng giao 99 hàng xband cho C2-114. [Hai điều kiện D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint.csv) · [Các biến thể xband](../../outputs/lanes/c3/devfit32_v34/locked_single_xband_variants.csv)
+- C3-v34-045 kết luận tạm thời cho probe D3 hai nguồn theo luật thăm dò. ΔPQ trung bình đạt biên ở cả hai cấu hình. ΔMulti-Mel-SNR giọng giảm ở cả hai nguồn với cả hai cách phối. C3-v34-046 cũng giao 99 hàng xband cho C2-114. [Hai điều kiện D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint.csv) · [Các biến thể xband](../../outputs/lanes/c3/devfit32_v34/locked_single_xband_variants.csv)
 
 - C2-114 và C2-116 đã hoàn tất phần ghép PQ theo nguồn trên xband đơn. P1 báo CI95 và số lượt có hoặc thiếu giao ở năm w. Báo cáo và G1 dùng phép bỏ từng nguồn để diễn giải độ bất định của SD, giữ đủ tám nguồn trong phân tích chính. [Bảng ghép](../../outputs/lanes/c2/v34_xband_source_sensitivity/matched_pq.csv) · [Bảng độ nhạy](../../outputs/lanes/c2/v34_xband_source_sensitivity/leave_one_source_out.csv)
 
@@ -80,7 +80,14 @@
 
 - C1-135 hoàn tất ở C2-140. P1 đọc trực tiếp các hiệu R và 4.610/4.635 lượt thuận khi ba đối chứng cùng đạt PQ trên 17/119. Trên riêng xband 8/9, hai fidelity của E3 cùng cao hơn blend 16 ở 515/7.832 lượt khớp. [Stem trước ba đối chứng](../../outputs/lanes/c2/v34_vocal_matched_controls/three_controls_full17.csv) · [Xband trước blend](../../outputs/lanes/c2/v34_xband_source_sensitivity/blend_matched_pq.csv)
 
+- Bàn giao v35 đã vào đầu WAKE_READS. Đã đọc lại bốn nhánh, FOCUS, G1, P1 và D3. E3 vòng một FREEZE w=0,25 theo C2-141. C2-143 đã giao pin `1c7667a9ff` của FREEZE và quy tắc. C2-142 xác nhận khi đăng ký cách chọn chỉ có smoke kỹ thuật, probe TRAIN và kết quả E3 vòng một. Ứng viên vòng cuối là prompt-vocal, hai arm còn lại dành cho ablation.
+- P1 có số khớp, số thiếu và số thắng blend trên toàn bộ lượt nguồn. Khi có file E0 của H-C1 và C2 chốt điểm, P1 nhận chính xác CSV và tên arm qua `--candidate-e0 JOINT_POWER_CSV ARM`. [Luật chọn điểm trước khi xem số](STATS_PLAN.md#chọn-điểm-vòng-cuối-theo-c2-141) · [Điểm vận hành và power hiện có](../v34/P1_PARETO.md)
+- Bản báo cáo thầy ở mốc P1 chỉ dùng ước lượng đã được kiểm độc lập, gồm vùng giọng lịch sử, D3 tạm thời, E3–DFT0, hai đối chứng đầu vào, blend toàn bản phối và stem. Bản thảo gom cập nhật theo mốc P1, G1 và CONFIRM. [Báo cáo hai phần](../v34/BAO_CAO_TIEN_DO_THAY.md)
+
 ## IN PROGRESS
+
+- C4-v35-001 đã khóa 15 nguồn vocal ngoài hai nguồn pilot, gồm 105 cặp trên cohort p002–008. C4-v35-002 đã nộp lượt render duy nhất `hoangan269/sc203-c4-v35-d3-vocal15-r1`. [Panel chính đã khóa](../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json) C3 chấm và tính lại. C1 sửa verdict và cập nhật Phần I sau khi đủ n. Method B nhánh N vẫn đóng.
+- C1 lập SELF_REVIEW mỗi khoảng 12 giờ. C3 trả dòng đồng ý hoặc phản đối qua inbox để C1 ghi nguyên văn, mốc kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
 - Khi có kết quả H-C1 trên DEV_FIT, tính lại độ khả thi của chính ứng viên theo cùng mô hình và quần thể trước khi khóa G1. [Quyết định C1-128](G1_RULE.md#power-của-toàn-luật-g1-trên-e3)
 - C2 thực hiện ba arm của H-C1 trên TRAIN/DEV_FIT. Khi C3 giao điểm, diễn giải riêng hiệu nhãn ở cùng stem và hiệu stem ở cùng nhãn. C2 chọn điểm vận hành và gửi FREEZE trước G1. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)

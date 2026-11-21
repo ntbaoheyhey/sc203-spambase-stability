@@ -1,6 +1,6 @@
 # Venue, xếp hạng và hạn nộp — kiểm 20/11/2026
 
-Chưa chọn venue cuối vì chưa biết HCMUS dùng bảng/phiên bản nào. Không quy đổi CORE, CCF và SCImago thành một thứ hạng chung; không coi absence hoặc fetch failure là hạng thấp. Kết quả tra trực tiếp có thay đổi đáng chú ý: portal hiện dùng **ICORE2026**, ICASSP được ghi **Multiconference**, trong khi bản CORE2023 là B.
+Theo bàn giao v35, ISMIR 2027 là đích chính. Bảo còn xác nhận bảng và phiên bản HCMUS dùng cho yêu cầu A*/A. Không quy đổi CORE, CCF và SCImago thành một thứ hạng chung; không coi absence hoặc fetch failure là hạng thấp. Kết quả tra trực tiếp có thay đổi đáng chú ý: portal hiện dùng **ICORE2026**, ICASSP được ghi **Multiconference**, trong khi bản CORE2023 là B.
 
 | Venue | CORE/ICORE | CCF | SCImago / giới hạn xác minh |
 |---|---|---|---|
@@ -28,3 +28,5 @@ Kiểm bổ sung 20/11: SCImago vẫn trả 403 khi mở trực tiếp, nhưng c
 C1 tự kiểm ít nhất ba mục: record ICORE của ACM MM/ICASSP và cả hai deadline trực tiếp trên site tổ chức. Venue phù hợp chuyên môn phải xét cùng novelty, baseline, listening evidence, thời gian và yêu cầu trường; chưa có hành động submission/publication hoặc đăng ký.
 
 Cập nhật 21/11/2026. C1 đọc lại trực tiếp hai trang ban tổ chức 2027 và hai record ICORE sau thẻ AT6. ISMIR và WASPAA vẫn ghi hạn dự kiến. Chưa có căn cứ từ các trang này để điền múi giờ hoặc gọi format 6+N của ISMIR 2026 là quy định 2027. [Phần đã đối chiếu của AT6](../lanes/c1/ag_import/AT6_VENUES_v34.md)
+
+Ngày 21/11/2026 C1 đọc lại mục Important dates của ban tổ chức. Hạn abstract 09/03/2027 và hạn bài đầy đủ 16/03/2027 đều được ghi là dự kiến. Hội nghị diễn ra tại London từ 06 đến 10/09/2027. [Ban tổ chức ISMIR 2027](https://ismir2027.ismir.net/) · [Đầu mối xác nhận xếp hạng](../v35/BLOCKED_FOR_BAO.md)

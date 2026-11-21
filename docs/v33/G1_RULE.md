@@ -1,8 +1,18 @@
-# G1 v34 · DRAFT_E0_REQUIRED
+# G1 v35 · DRAFT_E0_REQUIRED
 
 G1 đánh giá IAD thực dụng trên hợp FOCUS và panel vocal, với hai đối chứng chính là đường blend X/S tại PQ khớp và DFT0. Số lần mở DEV_GATE hiện bằng **0**. Phần thiết kế dưới đây có hiệu lực trước outcome. Nhãn LOCKED chỉ được ghi khi có E0 DEV_FIT32 để chọn n và biên NI, bằng commit trước khi C3 mở DEV_GATE.
 
 Ở w=0,25, lưới 16 mức đã qua K4 trên 32/224 và 28/140. Cả hai khoảng của hiệu E3 trừ blend trên FOCUS chứa 0 ở những lượt khớp PQ. E0 đã hoàn tất 325 kịch bản. C1 giữ cổng đóng cho E3 vì cả bốn w dương đều dưới 80% ở mọi n đã xét. Ở w=0,25, tỷ lệ GO theo kịch bản thiết kế là 12,81% tại n=128 và 48,05% tại n=256. C2 tiếp tục H-C1 trên TRAIN/DEV_FIT. [Power toàn luật](#power-của-toàn-luật-g1-trên-e3) [Kết quả lưới đã khóa](#kết-quả-trên-lưới-16-mức-đã-khóa) · [Quyết định thiết kế](#quyết-định-thiết-kế-trước-lần-mở-đầu)
+
+## Quyết định trước outcome theo bàn giao v35
+
+E0 của E3 đủ để quyết định giữ cổng đóng. C2-141 đã khóa E3 vòng một tại w=0,25 với checkpoint `6794d3ff`; C4 đã khóa blend 16 mức và DFT0 w=1. Tập cỡ mẫu khả thi của E3 rỗng theo tiêu chí power toàn luật 80% đã định. Số lần mở vẫn bằng 0. E3 ở w này làm mốc phát triển cho vòng cuối. [Quyết định E0 cho E3](#power-của-toàn-luật-g1-trên-e3)
+
+Với ứng viên `prompt-vocal`, C3 dùng đúng hợp FOCUS/vocal đã khóa, lưới blend 16, DFT0 cố định, các biên NI và mô hình power đã công bố. C1 khóa n nhỏ nhất khả thi đạt mục tiêu power toàn luật cùng danh sách panel và hiệu chuẩn cho chính ứng viên, trước khi mở bất kỳ outcome DEV_GATE nào. C2 giữ quyền chọn w theo C2-141 trên DEV_FIT và giao FREEZE. Khi E0 của ứng viên chưa cho n khả thi, trạng thái sự kiện vẫn là DRAFT_E0_REQUIRED. Cả LOCKED của C1 và FREEZE của hệ/đối chứng phải có trước khi C3 chấm. [Hai phép ablation đã định](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit) · [Hồ sơ E0](E0_INTAKE.md)
+
+**Mọi lượt bootstrap mất giao PQ tính là không thành công.** Trên mỗi lượt C3 tính lại PQ đích, mọi giao điểm trên 16 nút theo thứ tự α và đối chứng mạnh nhất riêng cho từng fidelity. Nếu đường trung bình thiếu giao, hiệu khớp PQ bỏ trống và điều kiện GO về blend chưa đạt. Nếu một lượt thiếu giao, lượt đó đóng góp 0 vào số lượt vượt đối chứng, đồng thời vẫn nằm trong mẫu số B. Báo số có giao/B, số thiếu giao/B, số vừa có giao vừa thắng/B và CI95 hiệu trên các lượt có giao. Dùng cùng chỉ số nguồn cho cả hai fidelity, blend, DFT0 và các guard. Trong hiệu chuẩn null, mỗi lượt mất giao tính về phía bất lợi trước Holm theo cách C3 đã thử trên E0. GO vẫn cần bốn kiểm superiority và toàn bộ NI. [Hiệu chuẩn và cận p do thiếu giao](#hiệu-chuẩn-hai-phép-kiểm-blend-khi-thiếu-giao) · [Cài đặt của C3](../../src/lanes/c3/joint_power_v34.py)
+
+Trên FOCUS 28 nguồn/140 cặp tại PQ đo được của E3 w=0,25, cả Mel-SSIM và Multi-Mel-SNR vượt blend trong 8.034/8.422 lượt có giao (95,39%). Tính 1.578 lượt thiếu giao là không thành công cho 8.034/10.000 (80,34%). Đây là tần suất thắng hai thước đo trước blend khi lấy lại các nguồn FIT đã quan sát. Power toàn G1 còn đòi bốn kiểm superiority, mọi NI và hiệu chuẩn dưới giả thuyết không trên panel giả lập cỡ n. Ở n=256, xác suất theo kịch bản thiết kế là 48,05% [CI95 Monte Carlo 47,07% đến 49,03%]. Hai con số trả lời hai câu hỏi khác nhau khi C2 xếp điểm phát triển và khi C1 chọn n. [Phân hoạch của C2](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Mô phỏng toàn luật của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv)
 
 ## Quần thể và điểm vận hành
 
@@ -10,7 +20,7 @@ FOCUS đã khóa tại `0096927e2665a03bf21786d93b3a0c1c21c72ce6`. Bốn loại 
 
 C4-v34-008 đã giao cho C3 các waveform của blend 16 mức, M1 và POST trên đủ 32 nguồn DEV_FIT, 224 cặp. C4-v34-007 đã giao DFT0 trên cùng các cặp. DeepAFx-ST có 17 cặp trên 16 nguồn. Cả ba yêu cầu chấm thuộc DEV_FIT. [Lưới α và POST](../../outputs/lanes/c4/requests/v34_post_full.json) · [DFT0](../../outputs/lanes/c4/requests/v34_dft0_full.json) · [EQ trên FOCUS](../../outputs/lanes/c4/requests/v34_focus_full.json)
 
-C4 đã khóa các đối chứng ở `314f0566aa` trước khi chấm năm mức blend mới. Lưới cho G1 gồm 16 mức α, từ 0 đến 0,50 cách 0,05 rồi 0,60, 0,70, 0,80, 0,90 và 1. DFT0_SONIC dùng latent dự đoán, tắt X, cố định w=1 và checkpoint `a4ab42e15c0d`. M1 dùng 40 bước Adam với tốc độ học 0,05. POST dùng Apollo cấu hình 2 trên S. DeepAFx-ST Jamendo là đối chứng phụ cho dark/xband đơn lỗi. C2 còn phải khóa checkpoint, commit và w vận hành của IAD. C3 pin harness, support, membership từng sự kiện, endpoint và phiên bản FOCUS. Các nguồn của split nội bộ thuộc danh mục huấn luyện SonicMaster. [Cấu hình C4-v34-005](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/314f0566aab60d1fef38d19a3b8d8a14ba8e7362/docs/lanes/c4/BASELINE_FREEZE_v34.md)
+C4 đã khóa các đối chứng ở `314f0566aa` trước khi chấm năm mức blend mới. Lưới cho G1 gồm 16 mức α, từ 0 đến 0,50 cách 0,05 rồi 0,60, 0,70, 0,80, 0,90 và 1. DFT0_SONIC dùng latent dự đoán, tắt X, cố định w=1 và checkpoint `a4ab42e15c0d`. M1 dùng 40 bước Adam với tốc độ học 0,05. POST dùng Apollo cấu hình 2 trên S. DeepAFx-ST Jamendo là đối chứng phụ cho dark/xband đơn lỗi. C2-141 đã khóa E3 vòng một. Với ứng viên vòng cuối, C2 giao riêng checkpoint, commit và w đã chọn. C3 pin harness, support, membership từng sự kiện, endpoint và phiên bản FOCUS. Các nguồn của split nội bộ thuộc danh mục huấn luyện SonicMaster. [Cấu hình C4-v34-005](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/314f0566aab60d1fef38d19a3b8d8a14ba8e7362/docs/lanes/c4/BASELINE_FREEZE_v34.md)
 
 ## So sánh chính
 
@@ -79,7 +89,7 @@ Khi C2 giao ứng viên vòng hai, dùng lại quần thể, estimand, biên và
 
 | Kết cục | Điều kiện áp dụng sau khi luật đã khóa | Hành động |
 |---|---|---|
-| GO | Cả bốn superiority đồng thời đạt sau Holm, match PQ xác định và các điều kiện NI chất lượng/loại FOCUS đều đạt. | Sang P2, đánh giá ablation và tương tác đã định trước. Chỉ dùng câu chữ quy X khi qua IAD-S. |
+| GO | Cả bốn superiority đồng thời đạt sau Holm, match PQ xác định và các điều kiện NI chất lượng/loại FOCUS đều đạt. | Sang G2 để đánh giá Pareto theo loại FOCUS và panel vocal, cùng các ablation đã định, sau đó CONFIRM một lần. Chỉ dùng câu chữ quy X khi qua IAD-S. |
 | ITERATE, tối đa một lần | Vòng đầu chưa GO, tất cả điểm ước lượng quality/thuộc tính còn trong biên NI và không có harm đã xác nhận. Nếu blend có giao: cả hai mean fidelity so với blend dương, ít nhất một đạt +0,015 Mel-SSIM hoặc +0,25 dB và ít nhất một mean so với DFT0 dương. Nếu không xác định được hiệu tại PQ khớp: cả hai mean so với DFT0 dương, ít nhất một đạt cùng mức nửa hiệu thiết kế. Trường hợp CI NI còn rộng được ghi là chưa đủ chính xác. | C2/C4 sửa trên DEV_FIT, freeze lại. C3 dùng panel độc lập đã pin trước. Không chọn w hoặc alpha từ DEV_GATE. |
 | KILL → D2 | Đủ điều kiện áp luật mà không thuộc GO/ITERATE, có harm vượt biên theo luật, hoặc vòng sửa vẫn chưa GO. | C1 soạn D2_PLAN với ít nhất hai mô hình khác. Sự cố hạ tầng trước outcome được khắc phục riêng, số đã lộ vẫn tính là một lần mở. |
 
@@ -391,4 +401,4 @@ C3-v34-017 đã dựng lại đường blend và áp Holm trong 10.000 thí nghi
 
 Ở nhánh KILL vì thiếu bằng chứng, báo nguyên CI và lý do dừng phát triển D1; chỉ gọi là harm khi cả cận phù hợp vượt biên theo hướng bất lợi. Kết cục thiếu support không tự sinh thêm lần thử hoặc điều chỉnh sau khi nhìn số.
 
-FOCUS_SHA=`0096927e2665a03bf21786d93b3a0c1c21c72ce6`. SPLIT_SHA=`6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571`. Bốn biên NI theo loại đã có số. Các biên chất lượng đã có số. E0/PQ đủ nguồn, n theo joint-GO và hiệu chuẩn suy luận cho matched-PQ còn mở. Các freeze hệ thống thuộc bước mở event. [Nhật ký cổng](GATE_LOG.md)
+FOCUS_SHA=`0096927e2665a03bf21786d93b3a0c1c21c72ce6`. SPLIT_SHA=`6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571`. Bốn biên NI theo loại đã có số. Các biên chất lượng đã có số. E0 E3 đã chốt tập n khả thi rỗng theo C1-128. N cho ứng viên vòng cuối phụ thuộc E0 riêng và hiệu chuẩn trên chính ứng viên. Các freeze hệ thống thuộc bước mở event. [Nhật ký cổng](GATE_LOG.md)

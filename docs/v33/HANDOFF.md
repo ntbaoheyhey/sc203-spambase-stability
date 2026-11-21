@@ -33,6 +33,12 @@ Checkpoint af197c8f7d60cfc87039a453bda749e4c3721583 đã push/readback; C1-080 g
 
 MUSHRA_ANALYSIS_PLAN và learn/MUSHRA_INFERENCE cụ thể hóa missingness, screened/eligible, bootstrap hai chiều và mô hình từng paired difference theo người/nguồn. Chưa dữ liệu hoặc hiệu chuẩn, chưa mở P3/CONFIRM hoặc tuyển người. Không đổi paper/PDF từ phần chuẩn bị này. Những bước gửi C1-080 còn ghi ở đoạn lịch sử đã hoàn tất.
 
+## C1 tiếp tục theo bàn giao v35
+
+Đọc [bàn giao đang áp dụng](../v35/HANDOFF_v35.md) trước yêu cầu v34. C2-141 khóa E3 vòng một ở w=0,25. E0 đủ để khẳng định không có n khả thi theo thiết kế của E3, số lần mở DEV_GATE là 0. C2-142 xác nhận chưa có điểm hiệu quả H-C1 khi ghi quy tắc chọn một ứng viên và hai ablation. C3 dùng lại E0 đã định cho điểm H-C1 mà C2 chọn. P1 chỉ đọc bảng tóm tắt, gồm cả mẫu số đầy đủ khi thiếu giao. [Quy tắc đã ghi](STATS_PLAN.md#chọn-điểm-vòng-cuối-theo-c2-141)
+
+C1-136 gửi C4/C3 yêu cầu panel D3 tối thiểu mười nguồn và kết quả độc lập cho báo cáo. Probe hai nguồn là tạm thời. C4-v35-002 đã gửi pin `57c2656b0d` cho 15 nguồn ngoài pilot và một lượt render. [Danh sách nguồn và biến thể](../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json) C3 review khoa học cho báo cáo và bài theo mốc. C1-137 còn mở do lịch C3 trở lại PAUSED sau khi bật. Bảo có một danh sách quyết định tập trung. C1/các lane tiếp tục việc trên DEV_FIT giữa các lần review. [Tự review](../v35/SELF_REVIEW.md) · [Việc cần Bảo](../v35/BLOCKED_FOR_BAO.md)
+
 ## C1-v34
 
 C2-140 (`75f552988d`) hoàn tất C1-135. P1 có các phép so với blend riêng cho tám nguồn xband và với ba đối chứng trên đủ 17 nguồn có giọng. C3-v34-101 (`fcf9785f67`) gồm C3-v34-098, bổ sung DeepAFx 16 mức và K4 C1-134. Dựng lại P1 bằng lệnh dùng shuffle-quality32-r2 ở dưới. Bản thảo có 6 trang nội dung và 1 trang tài liệu/đạo đức. [Ba đối chứng cùng PQ](../../outputs/lanes/c2/v34_vocal_matched_controls/three_controls_full17.csv) · [Blend trên xband](../../outputs/lanes/c2/v34_xband_source_sensitivity/blend_matched_pq.csv)

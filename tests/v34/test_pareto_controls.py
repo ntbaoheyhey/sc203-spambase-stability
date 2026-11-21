@@ -126,6 +126,27 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("Chỉ nhờ nội điểm, thiếu IAD-S | 420 | 187 | 148 | 202", report)
         self.assertEqual(self.pareto.three_control_results(partition, "11"), [])
 
+    def test_missing_crossings_count_as_failed_draws_in_the_development_summary(self):
+        base = dict(scope="FOCUS_union", grid_points="16", group="any_blend", comparison="e3_minus_blend",
+                    metric="mel_ssim", target_pq="7", n_sources="3", n_pairs="12", draws="10")
+        def row(w, matched, wins):
+            return dict(base, e3_w=w, group_draws=matched, blend_supported=matched, both_fidelities_positive=wins)
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "partition.csv"
+            rows = [row("0.25", 6, 6), row("0.5", 9, 8), row("0.75", 0, 0)]
+            with path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0])
+                writer.writeheader()
+                writer.writerows(rows)
+            report = "\n".join(self.pareto.matched_blend_success(path))
+            self.assertIn("6/10 (60.00%) | 4 | 6/10 (60.00%) | 6/6 (100.00%)", report)
+            self.assertIn("9/10 (90.00%) | 1 | 8/10 (80.00%) | 8/9 (88.89%)", report)
+            self.assertIn("0/10 (0.00%) | 10 | 0/10 (0.00%) | —", report)
+            with path.open("a", newline="") as stream:
+                csv.DictWriter(stream, fieldnames=rows[0]).writerow(row("1", 6, 7))
+            with self.assertRaises(ValueError):
+                self.pareto.matched_blend_success(path)
+
     def test_shuffle_quality_preserves_sign_and_requires_the_same_draws(self):
         key = dict(scope="FOCUS_union", arm="IAD_SHUFFLE_SONIC_w0250", reference="IAD_SONIC_w0250",
                    n_sources="28", n_pairs="140", seed="20261120", draws="10000")
@@ -144,3 +165,30 @@ class ParetoControls(unittest.TestCase):
             self.assertIn("shuffle trừ E3 đúng X", report)
             self.assertEqual(quality([scalar], scalar_file, fad_file), [])
             self.assertEqual(quality([dict(scalar, seed="98")], scalar_file, fad_file, donor_swap=True), [])
+
+    def test_e0_uses_the_exact_declared_arm_and_prespecified_design(self):
+        path = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv"
+        report = "\n".join(self.pareto.design_power_summary(path, "IAD_SONIC_w0250"))
+        self.assertIn("128 | 28 | 10000 | 0 | 12.81% [12.17%, 13.48%]", report)
+        self.assertIn("256 | 28 | 10000 | 0 | 48.05% [47.07%, 49.03%]", report)
+        self.assertIn("Cả năm cỡ mẫu đều dưới mục tiêu", report)
+        candidate = "\n".join(self.pareto.design_power_summary(path, "IAD_PLABELS_VSTEM_SONIC_w0250"))
+        self.assertEqual(candidate.count("Chưa có ước lượng"), 5)
+        self.assertNotIn("48.05%", candidate)
+        with path.open(newline="") as stream:
+            template = next(csv.DictReader(stream))
+        template.update(arm="H-C1_w0250", joint_power="0.84", mc_lo="0.83", mc_hi="0.85")
+        with TemporaryDirectory() as folder:
+            synthetic = Path(folder) / "joint_power.csv"
+            rows = [dict(template, total=n) for n in (64, 90, 128, 192, 256)]
+            def report_rows(data):
+                with synthetic.open("w", newline="") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=template)
+                    writer.writeheader()
+                    writer.writerows(data)
+                return "\n".join(self.pareto.design_power_summary(synthetic, "H-C1_w0250"))
+            self.assertIn("đạt mục tiêu 80% theo mô hình FIT là 64 nguồn", report_rows(rows))
+            partial = [dict(rows[0], n_fit="5"), dict(rows[1], guard_scenario="FIT_ALL"), *rows[2:]]
+            self.assertEqual(report_rows(partial).count("Chưa có ước lượng"), 2)
+            outside = dict(rows[0], status="ASSUMED_PQ_OUTSIDE_FOCUS_BLEND_SUPPORT", fidelity_scenario="ASSUMED")
+            self.assertIn("PQ giả định ngoài miền blend", report_rows([outside, *rows[1:]]))

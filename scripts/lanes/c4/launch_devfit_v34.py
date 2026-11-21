@@ -201,7 +201,8 @@ def submit(folder):
     owner,ref=m['account'],m['kernel_ref']
     c4_guard(owner,ref)
     meta=read_json(folder/'kernel-metadata.json')
-    if (m['authority'].get('phase')!='v34-dev-fit' or m['authority']['split']!='DEV_FIT'
+    if (m['authority'].get('phase') not in ('v34-dev-fit','v35-d3') or m['authority']['split']!='DEV_FIT'
+            or (m['authority']['phase']=='v35-d3' and m['authority']['arm']!='D3')
             or not meta['is_private'] or meta['id']!=ref):
         raise ValueError('Expected a private C4 DEV_FIT package')
     source=(folder/'run.py').read_text()

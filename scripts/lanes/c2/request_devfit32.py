@@ -140,6 +140,18 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
         comparisons['baselines'] = ['S','X','Cv_FLOAT','DFT0_SONIC','M1','BLEND at matched PQ']
     if round2:
         comparisons['round2_ablation'] = round2
+        if round2['variant'] == 'prompt-vocal':
+            comparisons['operating_point'] = dict(
+                decision='C2-141', panel='FOCUS_union', target_arms=round2['target_grid'][1:],
+                frozen_reference='IAD_SONIC_w0250', fixed_control='DFT0_SONIC', fixed_control_w=1,
+                matched_control='Blend X/S on the frozen 16-node grid at the target Audiobox PQ',
+                fidelity=['Mel-SSIM', 'Multi-Mel-SNR'], draws=10000, seed=20261120,
+                joint_wins='On each shared source draw, count one win only if each fidelity exceeds '
+                           'both DFT0 and the best blend for that fidelity over all PQ crossings. '
+                           'A missing crossing counts as zero wins and stays in the denominator.',
+                report='For each eligible strength return the mean target and S PQ, all mean-curve roots, '
+                       'paired fidelity gaps, supported and missing draw counts, joint wins out of 10000, '
+                       'conditional intervals, and the G1 guard estimates for development selection.')
     if x_source != 'x' or round2:
         if Path(correct_x_request).name != correct_x_request or not correct_x_request.endswith('.json'):
             raise ValueError('Expected a released correct-X request name')

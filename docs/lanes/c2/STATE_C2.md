@@ -1,6 +1,6 @@
-# C2-v34
-UTC 2026-11-21T13:43:19Z
-C1 đã tích hợp C2-137 (78abe7cd27) tại 2ffbc27277. E3, IAD-S và shuffle có 1.120 waveform mỗi hệ trên 32 nguồn/224 biến thể ở năm w.
+# C2 theo v34 và HANDOFF_v35
+UTC 2026-11-21T14:21:50Z
+C1 đã tích hợp C2-140 (75f552988d). E3, IAD-S và shuffle có 1.120 waveform mỗi hệ trên 32 nguồn/224 biến thể. C2-141 khóa E3 vòng một tại w=0,25, checkpoint 6794d3ff, gói 9354778c61.
 E3 6794d3ff và IAD-S 3620ef3b có 229.856 tham số học, 2.000 bước/147 TRAIN. DFT0 a4ab42e15c0d tại w=1 có 78.122.626 tham số học.
 Lưới blend 16 mức ở w E3=0,25 trên DEV_FIT32. E3 trừ blend +0,03849 Mel [0,02957 đến 0,04832] và +0,24981 dB [0,09602 đến 0,45670], 9.307/10.000 lượt có giao.
 Trên FOCUS 28/140, α=0,10564, ΔMel +0,03422 [−0,00446 đến 0,04403], ΔMulti-Mel-SNR +0,26265 dB [−0,03767 đến 0,53758], 8.422/10.000 lượt có giao. 803 lượt chỉ giao nội điểm.
@@ -11,9 +11,9 @@ C3-v34-100 xác nhận K4 của hiệu R so blend. Stem E3 đã ghép đủ 17/1
 Khi ghép cả blend 16, IAD-S và shuffle trên 17 nguồn có giọng ở w=0,25, có 4.635 lượt khớp cả ba. Trong 4.610 lượt, stem E3 gần C hơn ở mọi đối chứng và cả ba bộ tách.
 Ở 8 nguồn/9 biến thể xband đơn và PQ của E3 w=0,25, so IAD-S có 8.756 lượt khớp. Trong 8.695 lượt, cả hai fidelity tăng và sai số cosin của E3 cao hơn qua mọi nghiệm IAD-S. So với blend 16 tại cùng PQ riêng của xband, chỉ 515/7.832 lượt có cả hai fidelity cao hơn, hai CI95 chứa 0.
 C2-135 đủ ViSQOL xband 8 nguồn/9 cặp. Ở w E3=0,25 trên 8.756 lượt ghép IAD-S, ΔViSQOL +0,05430 [−0,01292 đến 0,15345]. Trong 8.138 lượt, cả ba fidelity và sai số cosin cùng tăng.
-C2 đã chọn H-C1 cho vòng hai. Ba cấu hình full, bỏ nhãn và bỏ vocal giữ loss E3, 459.812 tham số, 147 TRAIN, 2.000 bước, seed 20333, checkpoint mỗi 50 bước.
+Vòng hai có một ứng viên full và hai ablation, 459.812 tham số, 147 TRAIN, 2.000 bước, seed 20333. DECISIONS v35 đã ghi quy tắc Pareto, lượt thiếu giao, cách xử lý hòa trước khi C3 có điểm H-C1.
 H-C1. Prompt-vocal-r3 và no-vocal-r1 đủ 2.000 bước, 147 TRAIN và 459.812 tham số. SHA256 lần lượt 5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db và 738b5e3d9b332129109c76981aca4310a52f1441d458ab862e05bd61ae46b2e1.
 No-prompt-r1 có 1.978 bước tại 8592d9ff78fd. Đã nộp no-prompt-train-r2 để hoàn tất. Render prompt-vocal-fit32-r1 và no-vocal-fit32-r1 đều đã được Kaggle nhận, tám shard × 5 w mỗi arm.
 Hai ref prompt-vocal cũ trên sirvesta128 có 0 CUDA và 0 bước. Khi job kết thúc, thu kết quả nhỏ, nối từ checkpoint nếu cần, render năm w cho từng arm trên tám shard DEV_FIT32. C3 chấm, gồm hai ablation cùng w và tại cùng PQ.
-C1-128 giữ DEV_GATE đóng cho E3, 0 lần mở. Theo C3-v34-087, power ở w=0,25 là 12,81% tại n=128 và 48,05% tại n=256. C3 áp lại E0 sau khi chấm ứng viên H-C1.
+C1-128 giữ DEV_GATE của E3 đóng, 0 lần mở. Gói chấm của ứng viên yêu cầu C3 trả số lượt thắng chung theo C2-141. Scheduler app 15 phút tiếp tục thu và bàn giao trong cùng chat.
 END_REASON=ACTIVE_WORK

@@ -912,6 +912,91 @@ def vocal_mix_controls(directory, grid=None):
     return lines
 
 
+def matched_blend_success(path):
+    rows = [r for r in optional_summary(path) if r["grid_points"] == "16" and r["group"] == "any_blend"
+            and r["comparison"] == "e3_minus_blend" and r["metric"] == "mel_ssim"
+            and r["scope"] in ("DEV_FIT32", "FOCUS_union")]
+    if not rows:
+        return []
+    lines = ["", "### Lượt khớp PQ và lượt E3 thắng blend trên toàn bộ mẫu lặp", "",
+             "Mỗi lượt lấy lại nguồn chỉ thành công khi blend đạt PQ của E3 và E3 cao hơn blend ở cả "
+             "Mel-SSIM lẫn Multi-Mel-SNR. Lượt thiếu giao đóng góp 0 vào số thành công trên tổng số lượt. "
+             "Cột cuối mô tả các lượt có giao. C2 xếp điểm H-C1 bằng phép so bổ sung với DFT0 trên chính các lượt đó.", "",
+             "| Panel | w E3 | Nguồn / cặp | PQ đích | Có giao / tổng | Thiếu giao | Thắng / tổng | Thắng / có giao |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for r in sorted(rows, key=lambda row: (row["scope"], float(row["e3_w"]))):
+        total = int(r["draws"])
+        matched = int(r["blend_supported"])
+        wins = int(r["both_fidelities_positive"])
+        if not total or int(r["group_draws"]) != matched or not 0 <= wins <= matched <= total:
+            raise ValueError("Invalid joint success counts for " + r["scope"] + " at w=" + r["e3_w"])
+        conditional = f"{wins}/{matched} ({wins / matched:.2%})" if matched else "—"
+        panel = "FOCUS/vocal" if r["scope"] == "FOCUS_union" else r["scope"]
+        lines.append(f"| {panel} | {float(r['e3_w']):g} | {r['n_sources']} / {r['n_pairs']} "
+                     f"| {float(r['target_pq']):.5f} | {matched}/{total} ({matched / total:.2%}) "
+                     f"| {total - matched} | {wins}/{total} ({wins / total:.2%}) | {conditional} |")
+    lines.extend(("", f"[Số đếm ghép theo nguồn và CI95 cho hai fidelity]({report_link(path)}) "
+                  "· [Luật G1 trước outcome](../v33/G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)"))
+    return lines
+
+
+def design_power_summary(path, arm):
+    """Read the prespecified full-rule scenario at one supplied operating point."""
+    if not path.is_file():
+        return []
+    sizes = (64, 90, 128, 192, 256)
+    required = {"arm": arm, "grid_points": "16", "dft0_arm": "DFT0_SONIC", "dft0_w": "1",
+                "resampling_population": "DEV_FIT_FOCUS_union", "source_weights": "uniform"}
+    by_size = {}
+    outside = set()
+    for r in optional_summary(path):
+        if any(r.get(key) != expected for key, expected in required.items()) or not r.get("assumed_pq_vs_dft"):
+            continue
+        if float(r["assumed_pq_vs_dft"]) != 0 or int(r["total"]) not in sizes:
+            continue
+        n = int(r["total"])
+        if r["status"] == "ASSUMED_PQ_OUTSIDE_FOCUS_BLEND_SUPPORT" and r["fidelity_scenario"] == "ASSUMED":
+            outside.add(n)
+            continue
+        if (r["status"], r["fidelity_scenario"], r["guard_scenario"]) != ("EMPIRICAL_FULL_RULE_SCENARIO", "ASSUMED_LARGE", "ZERO"):
+            continue
+        if r.get("n_fit") != "28":
+            continue
+        if n in by_size:
+            raise ValueError(f"Duplicate full-rule design scenario for {arm} at n={n}")
+        by_size[n] = r
+    lines = ["", "### Power E0 của điểm vận hành trước DEV_GATE", "",
+             f"Cấu hình `{arm}`. Mô hình dùng phân bố nguồn FOCUS/vocal của DEV_FIT, "
+             "hiệu thiết kế +0,03 Mel-SSIM và +0,5 dB trước mỗi đối chứng, ΔPQ=0 và các guard trung tính. "
+             "CI95 dưới đây biểu diễn sai số Monte Carlo khi mô phỏng toàn luật G1.", "",
+             "| n mô phỏng | Nguồn FIT | Lượt mô phỏng | Lượt không xác định | Power GO [CI95 Monte Carlo] |",
+             "|---:|---:|---:|---:|---:|"]
+    reached = []
+    for n in sizes:
+        r = by_size.get(n)
+        if r is None:
+            reason = "PQ giả định ngoài miền blend" if n in outside else "Chưa có ước lượng"
+            lines.append(f"| {n} | — | — | — | {reason} |")
+            continue
+        power = float(r["joint_power"])
+        lo, hi = float(r["mc_lo"]), float(r["mc_hi"])
+        if not 0 <= lo <= power <= hi <= 1 or not 0 <= int(r["undefined_draws"]) <= int(r["draws"]):
+            raise ValueError(f"Invalid E0 power or draw counts for {arm} at n={n}")
+        if power >= 0.80:
+            reached.append(n)
+        lines.append(f"| {n} | {r['n_fit']} | {r['draws']} | {r['undefined_draws']} "
+                     f"| {power:.2%} [{lo:.2%}, {hi:.2%}] |")
+    if len(by_size) != len(sizes):
+        conclusion = "E0 của điểm này còn thiếu ước lượng trong lưới cỡ mẫu đã định."
+    elif reached:
+        conclusion = f"Cỡ mẫu nhỏ nhất đạt mục tiêu 80% theo mô hình FIT là {min(reached)} nguồn."
+    else:
+        conclusion = "Cả năm cỡ mẫu đều dưới mục tiêu 80% theo mô hình FIT."
+    lines.extend(("", conclusion + " C1 còn đối chiếu cơ cấu nhãn và khả năng bố trí các panel độc lập trước khi khóa n.",
+                  "", f"[Mô phỏng của C3 trên từng cỡ mẫu]({report_link(path)}) · [Luật chọn n](../v33/G1_RULE.md)"))
+    return lines
+
+
 def three_control_results(path, grid):
     if not path.is_file():
         return []
@@ -1843,7 +1928,11 @@ def main():
     parser.add_argument("--comparison-dir", type=Path, help="C3 summary directory containing e3_paired.csv")
     parser.add_argument("--joint-dir", type=Path, help="C3 directory with joint controls and blend support on the matching grid")
     parser.add_argument("--eq-dir", type=Path, help="C3 summary directory for the single-effect FOCUS EQ comparator")
+    parser.add_argument("--candidate-e0", nargs=2, metavar=("JOINT_POWER_CSV", "ARM"),
+                        help="Show C3's full-rule power at this exact candidate arm and operating strength.")
     args = parser.parse_args()
+    if args.candidate_e0 and not Path(args.candidate_e0[0]).is_file():
+        parser.error(f"Missing candidate E0 summary: {args.candidate_e0[0]}")
     panels = {}
     with args.csv.open(newline="") as src:
         for row in csv.DictReader(src):
@@ -2048,6 +2137,12 @@ def main():
         checked = base / f"sc203-c3-v34-blend{knots}-w025-k4-r1/e3_blend_k4.csv"
         if checked.is_file():
             headline_source += f" · [Phép tính lại từ PQ và fidelity gốc ở w=0,25]({report_link(checked)})"
+    e0_lines = []
+    if args.candidate_e0:
+        path, arm = args.candidate_e0
+        e0_lines = design_power_summary(Path(path), arm)
+    elif grid_sizes == {"16"} and dft_release:
+        e0_lines = design_power_summary(base / "sc203-c3-v34-joint-power16-r1/joint_power.csv", PRACTICAL[1])
     lines = [
         lead,
         "",
@@ -2060,6 +2155,8 @@ def main():
           if headline_rows else []),
         f"![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới]({fig_name})",
         "",
+        *(matched_blend_success(c2_dir / "v34_blend16_support_partition.csv") if grid_sizes == {"16"} else []),
+        *e0_lines,
         *sensitivity,
         "",
     ]

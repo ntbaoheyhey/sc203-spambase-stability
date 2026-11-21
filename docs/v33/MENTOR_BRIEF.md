@@ -1,5 +1,7 @@
 # Brief cho anh Minh Quân và thầy Triết
 
+Báo cáo hai phần hiện hành theo bàn giao v35 tập hợp các kết quả đã qua C3, gồm D3 tạm thời trên hai nguồn và panel quyết định 15 nguồn. [Báo cáo cho thầy Triết và anh Minh Quân](../v34/BAO_CAO_TIEN_DO_THAY.md)
+
 Nhóm tiếp tục D1 vì đã có tín hiệu fidelity thăm dò từ latent sạch, nhưng chưa chứng minh hiệu quả phục hồi thực tế. Trong E2, IAD và no-X DFT0 cùng hoàn tất 400 bước/64 nguồn TRAIN. Trên bốn nguồn DEV_FIT/28 cặp, tại w = 1, IAD−DFT0 Mel-SSIM tăng 0,067781 (CI95 [0,051202; 0,084360]); Multi-Mel-SNR tăng 0,6663 dB nhưng CI95 [−0,0463; 1,3185] cắt 0. Đây là một điểm của lưới đã định trước, không phải w được chọn. Bảng đầy đủ có cả LSD/KL bất lợi; PQ/FAD và E3 chưa đủ, chưa kết luận Pareto hoặc GO. [E2 và giới hạn](E2_REVIEW.md).
 
 Động cơ lịch sử vẫn là khả năng lấy lại thông tin từ input: codec chiếm 97,87% phần sụt Mel-SSIM trong phép phân rã trên 100 nguồn TRAIN (CI95 [97,20%; 98,46%]). Tỷ lệ này không phải tổn hại cảm nhận hoặc trần toán học. [Bằng chứng](../v22/PHASE_R_FINAL.md).

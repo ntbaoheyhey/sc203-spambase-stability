@@ -34,6 +34,14 @@ C2-130 chọn ba cấu hình vòng hai trước khi có kết quả đánh giá.
 
 Báo các hiệu tại cùng w để thấy cả thay đổi PQ và fidelity, rồi ghép đường đối chứng tại PQ của cấu hình đầy đủ theo quy tắc mọi nghiệm ở trên. Giữ cặp theo nguồn, mask FOCUS 28/140 và các lượt lấy mẫu chung trên DEV_FIT32. Bảng xband tách đóng góp của 9 biến thể xband khỏi 131 biến thể còn lại với trọng số nguồn ban đầu. Kèm ΔPQ, ΔViSQOL và sai số cosin xband để người đọc thấy việc chép lại lỗi bên cạnh thay đổi fidelity. Các phép so này phục vụ thiết kế trên DEV_FIT. GATE_OPEN_COUNT vẫn bằng 0. [Phân rã hiệu của E3](../../outputs/lanes/c2/v34_xband_panel_contribution.csv)
 
+### Chọn điểm vòng cuối theo C2-141
+
+Trước khi có điểm H-C1, C2 đăng ký một ứng viên mới là prompt-vocal tại C2-141/142, giao ở pin C2-143. [Quyết định của C2](../lanes/c2/DECISIONS.md) No-prompt và no-vocal là hai ablation để đo phần đóng góp của nhãn và của stem. E3 vòng một đã FREEZE tại w=0,25. C2 xét bốn w dương và báo w=0 làm mốc. Các điểm có giao trên đường trung bình của FOCUS được xét Pareto theo ba đại lượng gồm PQ ứng viên và hai hiệu trước blend khớp PQ. Một điểm bị trội khi một điểm khác ít nhất bằng ở cả ba đại lượng và cao hơn ở ít nhất một đại lượng.
+
+C2 ưu tiên các điểm Pareto có hai hiệu dương trước cả blend và DFT0, đồng thời các ước lượng guard nằm phía cho phép của các biên G1. Các guard còn thiếu được chấm trên DEV_FIT trước khi xác lập đủ điều kiện. Trong nhóm ưu tiên, C2 chọn số lượt mà cả hai fidelity đều cao hơn cả hai đối chứng trên cùng lượt nguồn là lớn nhất. Nếu bằng nhau, lấy PQ gần S nhất trên FOCUS, rồi lấy w nhỏ hơn. Khi nhóm ưu tiên rỗng, xếp các điểm Pareto còn giao theo cùng thứ tự và ghi điều kiện thiếu hoặc bất lợi. Khi mọi điểm trung bình đều thiếu giao, ghi kết quả ngoài miền cho cả đường. [Các biên và luật cổng](G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)
+
+Mỗi điểm báo tỷ lệ khớp trên 10.000 lượt, số lượt thuận trên cả 10.000 và CI95 có điều kiện. Đếm thắng bốn phép so cần bảng ghép của C3 trên cùng lượt. Các số đếm chỉ so với blend trong P1 giải thích độ phủ và giúp đọc đánh đổi trong giai đoạn phát triển. C3 dùng E0 riêng để đánh giá khả năng qua toàn luật của ứng viên được C2 chọn.
+
 ## E0 và cỡ mẫu
 
 C3 cung cấp SD của paired source contrasts, covariance giữa endpoints, độ ổn định scorer/embedding, phân bố theo nhóm và missingness trên DEV_FIT. Ước tính ban đầu n = ceil(((z_(1-alpha)+z_(1-beta))*SD/delta)^2), beta=0,2; xác nhận bằng mô phỏng cluster trên E0 cho toàn quy tắc AND, NI và multiplicity. Với alpha-spending/Holm dùng mức bảo thủ tương ứng, không dùng n của kiểm một metric không điều chỉnh. Nếu n cần vượt panel dự kiến, chỉnh panel trước lần gate đầu tiên bằng nguồn chưa mở outcome; không tăng n sau khi thấy gate để cứu p.

@@ -13,3 +13,7 @@ C4 trực tiếp kiểm nguồn vì Antigravity/A4 chưa khả dụng. Các ghi 
 Ba kết luận kiểm trực tiếp thay A4: Apollo README có configuration 2 tại pin đã dùng; AudioGAR code tách cache/train/eval và có weights theo model nên không cắm chung vào SonicMaster; Demucs mặc định rescale lúc export có thể phá tổng stem. Đây là nguồn và suy luận, chưa phải kết quả khoa học SC203.
 
 - Precision: learn/precision_tf32.md; ba nguồn primary, T4/Turing so với TF32/Ampere; không suy numerical parity từ cờ.
+
+## D3-v35
+
+Panel cuối đếm theo nguồn, giữ đủ bảy biến thể mỗi nguồn và một verdict cho hai arm đã định. [Sổ học D3](learn/d3_vocal_panel_v35.md). Lịch ISMIR 2027 trên trang chính thức ghi nộp abstract ngày 09/03/2027 và full paper ngày 16/03/2027. [ISMIR 2027](https://ismir2027.ismir.net/)

@@ -1,5 +1,5 @@
-E3 tiếp tục dừng trước DEV_GATE theo C1-128. G1 DRAFT_E0_REQUIRED, 0 lần mở. H-C1 đang ở bước render/chấm DEV_FIT.
-UTC 2026-11-21T13:48:04+00:00
+G1 DRAFT_E0_REQUIRED, 0 lần mở. C2-141 đã FREEZE E3 vòng một ở w=0,25. E0 cho tập n khả thi rỗng. Vòng cuối có một ứng viên prompt-vocal cùng hai ablation.
+UTC 2026-11-21T14:31:20+00:00
 FOCUS khóa ở 0096927e26 cho dark, xband, comp, volume cùng panel vocal. Hợp gồm 28/32 nguồn FIT, 256/300 GATE và 522/600 CONFIRM. Cả 32 nguồn FIT đều thuộc danh mục huấn luyện SonicMaster.
 E0 E3 đủ 325 kịch bản. Cả bốn w dương dưới 80% ở n=64/90/128/192/256. Theo phân bố FIT, w=0,25 đạt 12,81% [CI95 MC 12,17 đến 13,48%] ở n=128 và 48,05% [47,07 đến 49,03%] ở n=256. Có 25 nguồn GATE có tổ hợp nhãn vắng trong FIT.
 C4 đã khóa blend 16 và DFT0 w=1. Trên 32/224, E3 w=0,25 trừ blend tại PQ khớp +0,03849 Mel [CI95 +0,02957 đến +0,04832], +0,24981 dB [+0,09602 đến +0,45670], 9.307/10.000 lượt.
@@ -11,6 +11,7 @@ C2-137 (78abe7cd27). Trên 17/119, E3 ở PQ 7,23186 trừ blend 16 (α=0,11227)
 Bốn nguồn/28 cặp ban đầu có 9.420/10.000 lượt khớp blend. Duyệt 256 dãy có thứ tự, 241 dãy khớp mỗi lưới, 213/241 thuận cả ba bộ tách ở lưới 11 và 205/241 ở lưới 16. Chỉ 33 dãy khớp thêm IAD-S, 22 dãy thuận.
 DFT0 lúc đầu ghép năm nguồn/35 cặp. C3-v34-096 và C2-137 đã đủ 17/119. Các hiệu R E3 trừ DFT0 w=1 là +16,65/+15,92/+16,48 điểm phần trăm, CI95 dương cả ba. PQ trừ DFT0 +0,02827 [−0,14975 đến +0,18140].
 C3-v34-099 có 39/10.000 lượt khớp blend ở PQ của DeepAFx trên 16 nguồn/17 cặp, thiếu nghiệm ở PQ trung bình.
-C1-131 đã đóng. H-C1 có hai checkpoint 2.000 bước/147 TRAIN (prompt-vocal và no-vocal). No-prompt nối từ 1.978. C1-133 đã tạo đủ ba inode cho C2-138. C2 chọn điểm hoạt động, gửi FREEZE khi có kết quả. C3 chạy E0 theo ứng viên.
-D3 KILL cả hai cách phối trên 2 nguồn/14 cặp. EXT đã stage 94/100 và có 0 điểm. OFFICIAL cần F8 có chữ ký. POWER_RESERVE chỉ dùng trước CONFIRM. Xem docs/v34/BLOCKED.md.
-END_REASON=ALL_WORK_BLOCKED_SEE_BLOCKED_MD
+C2-142 xác nhận chưa xem điểm hiệu quả H-C1 trên DEV_FIT khi ghi quy tắc. C1-131 đã đóng. H-C1 có hai checkpoint 2.000 bước/147 TRAIN (prompt-vocal và no-vocal). No-prompt nối từ 1.978. C1-133 đã tạo đủ ba inode cho C2-138. C2 chọn điểm hoạt động, gửi FREEZE khi có kết quả. C3 chạy E0 theo ứng viên.
+D3 hai nguồn/14 cặp là tạm thời theo HANDOFF v35. C4-v35-001/002 khóa 15 nguồn vocal khác pilot/105 cặp, đã nộp một lượt D3. C3 chấm và kiểm độc lập. EXT chỉ đánh giá, OFFICIAL cần F8, POWER_RESERVE dành cho CONFIRM.
+Đọc docs/v35/HANDOFF_v35.md đầu tiên. C1 đã gửi SELF_REVIEW 01:52–13:52 UTC cho C3 qua C1-137. Lịch C3 trở lại PAUSED sau khi bật, đã ghi BLOCKED_FOR_BAO. C3 độc lập kiểm số bài và báo cáo cho thầy trước khi trích.
+END_REASON=ACTIVE_WORK
