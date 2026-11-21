@@ -36,13 +36,17 @@ C3 lấy PQ của E3 đúng X tại từng w làm đích. Với IAD-S, C3 nội 
 
 C3 cân đều nguồn sau khi lấy trung bình các biến thể đủ điều kiện trong mỗi nguồn. Ngoài toàn bộ DEV_FIT32, hợp FOCUS/vocal đã khóa gồm các hàng đơn lỗi đủ tiêu chí của dark, xband, comp, volume và bảy biến thể của mỗi nguồn có vocal. Mỗi hàng chỉ góp một lần, tổng cộng 140 cặp trên 28 nguồn. C3 báo thêm sai số thuộc tính theo từng lỗi, KL thô, FAD-CLAP và ViSQOL khi có điểm. [Định nghĩa FOCUS](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/0096927e2665a03bf21786d93b3a0c1c21c72ce6/docs/v34/FOCUS_v34.md)
 
-Ở PQ của E3, hiệu E3 trừ đối chứng hiện có độ phủ khác nhau. Các khoảng dưới đây là CI95 pointwise. Hai hàng IAD-S có khoảng tính trên các lượt giao. Ở w = 0,75 và 1, PQ trung bình của E3 nằm ngoài miền PQ trung bình của IAD-S trên cả hai panel. [Bảng IAD-S từ output gốc](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/464389a27efff1e26d68d098591a48c2d2677cde/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv) · [Bảng blend của E3 thực dụng](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/524682e76635d2d71937fd7a06ec5ab2a60a5058/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
+Ở PQ của E3, hiệu E3 trừ đối chứng hiện có độ phủ khác nhau. Các khoảng dưới đây là CI95 pointwise. Với mỗi hàng có dưới 10.000 lượt giao, CI95 có điều kiện trên các lượt có giao. Ở w = 0,75 và 1, PQ trung bình của E3 nằm ngoài miền PQ trung bình của IAD-S trên DEV_FIT32 và trên hợp FOCUS/vocal đủ 28 nguồn. [Bảng IAD-S từ output gốc](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/464389a27efff1e26d68d098591a48c2d2677cde/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv) · [Bảng blend của E3 thực dụng](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/524682e76635d2d71937fd7a06ec5ab2a60a5058/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv) · [Bảng blend trên 12 nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/452f9246847ec13f625497141f6262cc13301092/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_paired.csv) · [Phân tích riêng các nguồn bổ sung](../../../outputs/lanes/c2/v34_blend_fidelity_intervals/extension_matched_pq.csv)
 
 | Đối chứng và tập nguồn | w của E3 | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / 10.000 |
 |---|---:|---:|---:|---:|---:|
 | IAD-S, DEV_FIT32 | 0,25 | 32 / 224 | +0,03883 [0,03228 đến 0,04746] | +0,53714 [0,41553 đến 0,67202] | 8.701 |
 | IAD-S, FOCUS/vocal | 0,25 | 28 / 140 | +0,03294 [0,02645 đến 0,04165] | +0,56102 [0,39634 đến 0,75309] | 7.586 |
-| Blend, bốn nguồn đủ lưới | 1 | 4 / 28 | +0,08678 [0,02799 đến 0,13583] | +0,9772 [0,2823 đến 1,8864] | 10.000 |
+| Blend, bốn nguồn ban đầu | 1 | 4 / 28 | +0,08678 [0,02799 đến 0,13583] | +0,9772 [0,2823 đến 1,8864] | 10.000 |
+| Blend, các nguồn hiện đủ lưới | 0,25 | 12 / 84 | +0,04220 [0,03046 đến 0,05848] | +0,30022 [0,09959 đến 0,75732] | 9.419 |
+| Blend, FOCUS/vocal hiện đủ lưới | 0,25 | 12 / 55 | +0,03367 [0,01634 đến 0,04492] | +0,29292 [0,02897 đến 0,64602] | 9.248 |
+| Blend, riêng các nguồn bổ sung hiện đủ lưới | 0,25 | 8 / 56 | +0,04608 [0,03240 đến 0,06039] | +0,37211 [0,09696 đến 0,56639] | 8.440 |
+| Blend, các nguồn hiện đủ lưới | 1 | 12 / 84 | +0,10071 [0,06713 đến 0,12978] | +0,35526 [−0,11261 đến +0,89540] | 9.999 |
 
 Trên 32 nguồn, hai đầu S và X đã kẹp PQ của E3 tại w = 0,25 trong 9.032 lượt bootstrap. Trên FOCUS/vocal, số lượt là 7.619. Đây là cận dưới cho số lượt có ít nhất một giao điểm khi đủ lưới blend. Các giá trị fidelity tại giao điểm phụ thuộc vào các nội điểm của đường blend. [Số lượt theo cả năm w](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fd747f7ba9049d84686a4302660e103bd10116ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
 
