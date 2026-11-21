@@ -1,4 +1,13 @@
-KILL tạm thời trên hai nguồn pilot. Kết luận cuối của D3 phụ thuộc vào điểm của toàn bộ 15 nguồn vocal đã khóa trong cohort DEV_FIT mới. [Panel quyết định](../../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json)
+Trên 15 nguồn vocal DEV_FIT đã khóa, SEP_SM_V đạt điều kiện chất lượng bản phối và SEP_SM dưới ngưỡng. Kết luận chung của D3 còn mở đến khi có điểm vocal và phép tính lại độc lập của C3. [Panel quyết định](../../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json)
+
+## Chất lượng bản phối trên 15 nguồn
+
+| Phương án so với S | Nguồn / cặp | Δ Audiobox PQ trung bình [CI95] | Điều kiện trung bình ≥ −0,05 |
+|---|---:|---:|---|
+| SEP_SM | 15 / 105 | −0,05907 [−0,20245 đến +0,05894] | Dưới ngưỡng |
+| SEP_SM_V | 15 / 105 | −0,02858 [−0,08429 đến +0,02615] | Đạt |
+
+C3-v35-005 đã giao đủ 210 điểm PQ mới và ghép với 105 điểm S trên cùng waveform và đoạn chấm. Theo các giá trị trước làm tròn, chỉ SEP_SM_V còn có thể đạt đồng thời hai điều kiện. C4 sẽ báo hiệu vocal và CI95 của cả hai phương án. [Bảng PQ ghép của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/4fb3ac1f3fcb475833c89703479de1eab862553c/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix15-r1/d3_mix_paired.csv)
 
 ## Phép so trên panel quyết định
 
@@ -10,7 +19,7 @@ C3 tách lại giọng từ từng bản phối cuối rồi đo Multi-Mel-SNR s
 
 C3 lấy trung bình bảy hiệu ghép trong mỗi nguồn, rồi cân đều 15 nguồn. CI95 của mỗi chỉ số dùng 10.000 lượt bootstrap ghép theo nguồn với seed 20261120. Một phương án đạt GO khi cận dưới CI95 của ΔMulti-Mel-SNR vocal lớn hơn 0 dB và trung bình ΔPQ đạt ít nhất −0,05. D3 đạt GO khi ít nhất một phương án đạt cả hai điều kiện. C3 tính lại từ đầu ra gốc trước khi C1 đưa kết luận vào báo cáo thầy. [Luật đã khóa](../../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json)
 
-## Kết quả pilot trên hai nguồn E2
+## KILL tạm thời trên hai nguồn pilot E2
 
 SEP_SM và SEP_SM_V đều làm giảm Multi-Mel-SNR của stem vocal so với S trên cả hai nguồn pilot. Cả hai đạt điều kiện PQ của bản phối.
 

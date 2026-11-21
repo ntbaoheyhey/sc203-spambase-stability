@@ -9,7 +9,7 @@ D3-v35 đã render và giao C3 đủ hai phương án trên 15 nguồn vocal. C3
 | DONE | Huấn luyện E3 | DFT0 có 78.122.626 tham số học, 2.000 bước, 147 nguồn, checkpoint a4ab42e15c0d. C2 và C3 đã có IAD thực dụng cùng panel. |
 | DONE | H0 và B1 | DFT0 đủ 224 cặp. POST gồm 28 cặp E2 và 196 cặp cohort, đủ 32 nguồn. C3-v34-061 đã trả điểm PQ/fidelity và hiệp phương sai cho DFT0. C3-v34-083/085 đã trả hiệu ghép BLEND và kết quả POST. |
 | DONE | Suy luận D3-v35 | Lượt r1 đã tạo đủ 105 waveform SEP_SM và 105 SEP_SM_V trên 15 nguồn/105 cặp. C4-v35-003 đã giao [gói chấm](../../../outputs/lanes/c4/requests/v35_d3_vocal15_full.json) cho C3. |
-| IN PROGRESS | Kết luận D3-v35 | C3 chấm vocal và PQ so với S. C4 áp luật lên d3_joint.csv và d3_joint_sources.csv, rồi giao C1 kết luận cùng kết quả tính lại độc lập của C3. [Luật và kết quả pilot](D3_VERDICT_v34.md) |
+| IN PROGRESS | Kết luận D3-v35 | C3 đã giao đủ PQ cho cả hai phương án. SEP_SM_V đạt ngưỡng PQ. Khi C3 giao điểm vocal, C4 áp luật lên d3_joint.csv và d3_joint_sources.csv rồi giao C1 kết luận cùng kết quả tính lại độc lập. [Hiệu PQ và CI95 trên 15 nguồn](D3_VERDICT_v34.md) |
 | DONE | H-C2 | SEPARATOR_NOTE_v34.md chọn HTDemucs chính và SCNet-small dự phòng. Thời gian có hai clip X đo trên T4, độ bền theo mức nén chưa có benchmark. |
 | DONE | B2 | DeepAFx-ST đã render 17/17 cặp EQ đơn trên 16 nguồn theo ngân sách định trước. C3-v34-096/099 đã trả điểm so S, X và M1 trên đủ panel, cùng kết quả ghép PQ với BLEND 16 mức. [Kết quả và độ phủ](STRONG_FOCUS_v34.md) |
 | DONE | FREEZE C4 | C4-v34-005 đã giao cho C1 và C3 commit 314f0566aa, checkpoint, lưới 16 mức α và cấu hình. G1 do C1 quản lý. |
