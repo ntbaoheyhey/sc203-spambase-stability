@@ -46,6 +46,8 @@ C2 đã giao E3 đúng X, IAD-S và IAD-shuffle trên cùng 32 nguồn DEV_FIT v
 
 C2-149 đã giao kết quả so với E3 cho C1/C3. C3-v35-016 đã tính lại hai hiệu trên FOCUS tại cùng PQ và xác nhận 6.480/10.000 lượt cùng dương, với 9.990 lượt giao. Các panel và đối chứng khác có số thăm dò trong kết quả C2. Hai ablation cần điểm ghép ở cùng w và tại PQ của ứng viên. [Đối chiếu ở ba panel](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-fidelity-r1/collected/round2-e3-reference/result.json)
 
-Mỗi lần thức, đối soát hai ref render đã nộp. Khi một arm đủ tám shard, dùng request_devfit32.py để gom một yêu cầu toàn DEV_FIT32 và gửi C3 kèm commit đã push. Nếu worker trả kết quả từng phần, nối từ các shard đã hoàn tất.
+Khi một bản render đủ tám shard, C2 ghép yêu cầu DEV_FIT32 bằng `request_devfit32.py` và gửi C3 kèm commit đã push. Chương trình đối chiếu checkpoint với đúng nhánh huấn luyện trong C2-150. Nếu worker trả kết quả từng phần, nối từ các shard đã hoàn tất.
+
+Khi C3 giao điểm của một ablation, chạy tác vụ CPU `round2-source-pairs` với `--control no-prompt` hoặc `--control no-vocal` và `--operating-release` của C3. Tác vụ lấy điểm của bản đầy đủ ở w=0,50 từ bản phát hành dùng để khóa ứng viên. Bảng theo từng nguồn ghi hiệu ở cùng w và ở điểm đối chứng khớp PQ trung bình của panel. Mỗi chỉ số dùng nghiệm cho fidelity đối chứng cao nhất. Nếu một panel còn thiếu điểm, tác vụ báo số nguồn và biến thể ghép được ở cùng w. Phép so tại PQ khớp cần lưới đủ năm mức trên chính panel đó. [Chương trình ghép theo nguồn](../../../scripts/lanes/c2/round2_reference_worker.py)
 
 Đã hoàn tất vòng TRAIN và cả hai phép so trên tám cửa sổ cố định. Loss full trừ no-prompt và full trừ no-vocal đều có CI95 chứa 0. Hai bản render DEV_FIT32 đang chạy để C3 đo riêng đóng góp của nhãn và stem. [Kết quả probe](../../../outputs/lanes/c2/jobs/c2-v34-r2-train-probes-r1/collected/round2-train-probes/paired_train_probes.csv)

@@ -94,7 +94,10 @@ class MatchedControl(unittest.TestCase):
                     control_part = dict(spec, candidate_arms=control_grid, items=control_items)
                     with self.assertRaisesRegex(ValueError, 'C2-142'):
                         build_part(control_part)
-                    control_provenance = {'checkpoint_sha256': ('5' if contrast == 'H-C1' else '6') * 64}
+                    variant, other = ('no-prompt', 'no-vocal') if contrast == 'H-C1' else ('no-vocal', 'no-prompt')
+                    with self.assertRaisesRegex(ValueError, 'C2-150'):
+                        build_part(dict(control_part, renderer_provenance={'checkpoint_sha256': requests.ROUND2_CHECKPOINTS[other]}))
+                    control_provenance = {'checkpoint_sha256': requests.ROUND2_CHECKPOINTS[variant]}
                     control = build_part(dict(control_part, renderer_provenance=control_provenance))
                     self.assertNotIn('operating_point', control['requested_comparisons'])
                     self.assertEqual(control['requested_comparisons']['round2_ablation']['target_grid'], arms)

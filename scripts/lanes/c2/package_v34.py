@@ -87,6 +87,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         planned_sources, purpose = 28, 'Apply C2-141 to the prompt-vocal operating points on FOCUS'
     elif entry == 'main_round2_reference':
         planned_sources, purpose = 32, 'Compare the frozen prompt-vocal point with E3 at fixed strengths and matched PQ'
+    elif entry == 'main_round2_source_pairs':
+        planned_sources, purpose = 32, 'Pair frozen prompt-vocal with ' + spec['control'] + ' by source at equal strength and matched panel PQ'
     elif entry == 'main_round2_xband':
         planned_sources, purpose = 8, 'Compare xband fidelity and cosine error at matched PQ against E3 and frozen blend'
     elif entry == 'main_round2_xband_panel':
@@ -204,7 +206,7 @@ def round2_selection(args):
                 output, [output], gpu=False)
 
 
-def round2_reference(args):
+def round2_reference(args, *, control=None):
     pin, root = operating_release(*args.operating_release)
     result_path = 'outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json'
     selection = json.loads(subprocess.check_output(['git', 'show', C2_ROUND2_FREEZE + ':' + result_path], cwd=ROOT))
@@ -223,6 +225,29 @@ def round2_reference(args):
                 selected_w=selection['selected_w'], seed=selection['seed'], draws=selection['draws'],
                 e3_grid=[pairs[arm] for arm in request['candidate_arms']], same_w_e3=pairs[target],
                 frozen_e3=comparisons['operating_point']['frozen_reference'])
+    if control is not None:
+        grids = comparisons['round2_ablation']['controls']
+        target_grid = comparisons['round2_ablation']['target_grid']
+        grid = grids[{'no-prompt': 'H-C1', 'no-vocal': 'H-C2'}[control]]
+        # C3 can deliver one control before the other or in a separate score release.
+        target_pin, target_root = selection['c3_commit'], selection['c3_output']
+        files['target.csv'] = subprocess.check_output(
+            ['git', 'show', target_pin + ':' + target_root + '/' + source_table], cwd=ROOT, text=True)
+        same_w = grid[target_grid.index(target)]
+        coverage = {'mel_ssim': set(), 'mmsnr': set()}
+        for row in csv.DictReader(io.StringIO(files[source_table])):
+            if (row['arm'] == same_w and row['metric'] in coverage and row['complete'] == 'True'
+                    and row['value'] and row['n_variants'] == row['n_eligible']):
+                coverage[row['metric']].add((row['scope'], row['source_id']))
+        if not coverage['mel_ssim'].intersection(coverage['mmsnr']):
+            raise ValueError(f'The {control} score release lacks scores at the frozen strength')
+        spec.update(control=control, control_grid=grid, same_w_control=same_w,
+                    target_release=[target_pin, target_root])
+        folder = 'round2-source-pairs/'
+        result = folder + 'result.json'
+        package_job(args, spec, files, ['round2_reference_worker.py'], 'main_round2_source_pairs', [], 'DEV_FIT',
+                    result, [result, folder + 'paired_sources.csv'], gpu=False)
+        return
     result = 'round2-e3-reference/result.json'
     package_job(args, spec, files, ['round2_reference_worker.py'], 'main_round2_reference', [], 'DEV_FIT',
                 result, [result], gpu=False)
@@ -482,9 +507,11 @@ if __name__ == '__main__':
     parser.add_argument('--claim-id', default='C1b')
     parser.add_argument('--resume-job')
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
-                                          'w0-reference','round2-probes','round2-selection','round2-reference',
+                                          'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
                                           'round2-xband','round2-xband-panel'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
+    parser.add_argument('--control', choices=('no-prompt', 'no-vocal'),
+                        help='Source-paired reference for the frozen prompt-vocal operating point')
     parser.add_argument('--x-source', choices=('x','s_reencode','shuffled'), default='x')
     parser.add_argument('--training-job')
     parser.add_argument('--probe-jobs', nargs=3, metavar=('FULL', 'NO_PROMPT', 'NO_VOCAL'),
@@ -497,9 +524,11 @@ if __name__ == '__main__':
         parser.error('Expected a C2 v34 job ID')
     if (args.task == 'train-round2') != bool(args.variant):
         parser.error('Choose one --variant for --task train-round2')
+    if (args.task == 'round2-source-pairs') != bool(args.control):
+        parser.error('Choose one --control for --task round2-source-pairs')
     if (args.task == 'round2-probes') != bool(args.probe_jobs):
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
-    if (args.task in ('round2-selection', 'round2-reference', 'round2-xband', 'round2-xband-panel')) != bool(args.operating_release):
+    if (args.task in ('round2-selection', 'round2-reference', 'round2-source-pairs', 'round2-xband', 'round2-xband-panel')) != bool(args.operating_release):
         parser.error('Supply --operating-release C3_REVISION C3_JOB for a round-two operating table analysis')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
@@ -513,8 +542,8 @@ if __name__ == '__main__':
         round2_probes(args)
     elif args.task == 'round2-selection':
         round2_selection(args)
-    elif args.task == 'round2-reference':
-        round2_reference(args)
+    elif args.task in ('round2-reference', 'round2-source-pairs'):
+        round2_reference(args, control=args.control)
     elif args.task in ('round2-xband', 'round2-xband-panel'):
         round2_xband(args, panel=args.task == 'round2-xband-panel')
     else:

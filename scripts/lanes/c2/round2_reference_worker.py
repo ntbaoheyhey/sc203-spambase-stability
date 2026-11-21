@@ -14,7 +14,7 @@ CORE_METRICS = ('pq', 'mel_ssim', 'mmsnr')
 DIRECT_METRICS = (*CORE_METRICS, 'lsd', 'kl', 'visqol')
 
 
-def read_source_scores(body, arms):
+def read_source_scores(body, arms, *, require_all_panels=True):
     counts = {scope: {} for scope in PANEL_SIZES}
     scores = {scope: {} for scope in PANEL_SIZES}
     for row in csv.DictReader(io.StringIO(body)):
@@ -34,7 +34,7 @@ def read_source_scores(body, arms):
                 raise ValueError('Invalid complete source score: ' + str(key))
         scores[scope][key] = value
     for scope, panel in counts.items():
-        if (len(panel), sum(panel.values())) != PANEL_SIZES[scope]:
+        if require_all_panels and (len(panel), sum(panel.values())) != PANEL_SIZES[scope]:
             raise ValueError('Expected the complete released panel for ' + scope)
     return counts, scores
 
@@ -53,6 +53,42 @@ def direct_contrast(target, reference, metric, ids, counts, scores, stats):
     return dict(coverage, status='COMPLETE', delta=estimate['mean'], lo=estimate['lo'], hi=estimate['hi'])
 
 
+def matched_panel(matrix, grid, draws, match, crossings):
+    """Match the panel PQ on each shared source draw and retain the point-estimate roots."""
+    means = np.concatenate([matrix.mean(axis=0, keepdims=True), matrix[draws(len(matrix))].mean(axis=1)])
+    candidate, curve = means[:, 0], means[:, 1:]
+    gaps = match(candidate, curve)
+    keep = np.isfinite(gaps[1:]).all(axis=1)
+    supported = gaps[1:][keep]
+    strengths = [int(arm.rsplit('_w', 1)[1]) / 1000 for arm in grid]
+    intervals = []
+    # Each metric can attain its best control at a different crossing of the panel PQ.
+    best = np.full(len(CORE_METRICS) - 1, -np.inf)
+    locations = [None] * len(best)
+    for segment, lower, upper in crossings(candidate[:1], curve[:1]):
+        if not np.isfinite(lower[0]):
+            continue
+        left, right = strengths[segment:segment + 2]
+        start, end = (left + (right - left) * f for f in (lower[0], upper[0]))
+        if intervals and start == intervals[-1][1]:
+            intervals[-1][1] = end
+        else:
+            intervals.append([start, end])
+        for fraction in (lower[0], upper[0]):
+            scores = (1 - fraction) * curve[0, segment, 1:] + fraction * curve[0, segment + 1, 1:]
+            for k in np.flatnonzero(scores > best):
+                best[k] = scores[k]
+                locations[k] = (segment, fraction, left + (right - left) * fraction)
+    result = dict(target_pq=candidate[0, 0], mean_crossings_w=intervals, draws=len(keep),
+                  supported_draws=int(keep.sum()), missing_crossings=int((~keep).sum()),
+                  joint_fidelity_wins=int(np.all(supported > 0, axis=1).sum()))
+    for k, metric in enumerate(CORE_METRICS[1:]):
+        lo, hi = np.quantile(supported[:, k], [.025, .975]) if len(supported) else (None, None)
+        result[metric] = dict(delta=gaps[0, k] if np.isfinite(gaps[0, k]) else None,
+                              conditional_lo=lo, conditional_hi=hi)
+    return result, locations
+
+
 def compare_points(spec, body, draws, stats, match, crossings):
     target, grid = spec['selected_arm'], spec['e3_grid']
     counts, scores = read_source_scores(body, {target, *grid})
@@ -69,49 +105,32 @@ def compare_points(spec, body, draws, stats, match, crossings):
                             for arm in [target, *grid]] for sid in ids])
         if not np.isfinite(matrix).all():
             raise ValueError('Matched E3 requires complete paired PQ and fidelity on ' + scope)
-        means = np.concatenate([matrix.mean(axis=0, keepdims=True), matrix[draws(len(ids))].mean(axis=1)])
-        candidate, curve = means[:, 0], means[:, 1:]
-        gaps = match(candidate, curve)
-        keep = np.isfinite(gaps[1:]).all(axis=1)
-        supported = gaps[1:][keep]
-        strengths = [int(arm.rsplit('_w', 1)[1]) / 1000 for arm in grid]
-        roots = []
-        for k, lower, upper in crossings(candidate[:1], curve[:1]):
-            if np.isfinite(lower[0]):
-                left, width = strengths[k], strengths[k + 1] - strengths[k]
-                start, end = left + width * lower[0], left + width * upper[0]
-                if roots and start == roots[-1][1]:
-                    roots[-1][1] = end
-                else:
-                    roots.append([start, end])
-        matched = dict(target_pq=candidate[0, 0], mean_crossings_e3_w=roots, draws=len(keep),
-                       supported_draws=int(keep.sum()), missing_crossings=int((~keep).sum()),
-                       joint_fidelity_wins=int(np.all(supported > 0, axis=1).sum()))
-        for k, metric in enumerate(CORE_METRICS[1:]):
-            lo, hi = np.quantile(supported[:, k], [.025, .975]) if len(supported) else (None, None)
-            matched[metric] = dict(delta=gaps[0, k] if np.isfinite(gaps[0, k]) else None,
-                                   conditional_lo=lo, conditional_hi=hi)
+        matched, _ = matched_panel(matrix, grid, draws, match, crossings)
+        matched['mean_crossings_e3_w'] = matched.pop('mean_crossings_w')
         result[scope] = dict(n_sources=len(ids), n_pairs=sum(count.values()), direct=direct, matched_e3=matched)
     return result
 
 
+def load_source_statistics(root, spec, files):
+    for name in ('devfit32_tables_v34.py', 'matched_power_v34.py', 'e0_focus_v34.py'):
+        (root / name).write_text(files[name])
+    sys.path.insert(0, str(root))
+    from devfit32_tables_v34 import DRAWS, SEED, draws, stats
+    from matched_power_v34 import crossing_fractions, matched_fidelity
+    if (DRAWS, SEED) != (spec['draws'], spec['seed']):
+        raise ValueError('C3 source draws differ from the frozen selection')
+    return draws, stats, matched_fidelity, crossing_fractions
+
+
 def main_round2_reference(spec, files):
     with tempfile.TemporaryDirectory(dir=Path.cwd()) as tmp:
-        root = Path(tmp)
-        for name in ('devfit32_tables_v34.py', 'matched_power_v34.py', 'e0_focus_v34.py'):
-            (root / name).write_text(files[name])
-        sys.path.insert(0, str(root))
-        from devfit32_tables_v34 import DRAWS, SEED, draws, stats
-        from matched_power_v34 import crossing_fractions, matched_fidelity
-        if (DRAWS, SEED) != (spec['draws'], spec['seed']):
-            raise ValueError('C3 source draws differ from the frozen selection')
-        panels = compare_points(spec, files['round_two_source_arm_metric.csv'], draws, stats,
-                                matched_fidelity, crossing_fractions)
+        methods = load_source_statistics(Path(tmp), spec, files)
+        panels = compare_points(spec, files['round_two_source_arm_metric.csv'], *methods)
     focus = panels['FOCUS_union']['direct']['frozen_e3']['metrics']
     result = dict(status='COMPLETE_ROUND2_E3_REFERENCE', selected_w=spec['selected_w'],
                   selected_arm=spec['selected_arm'], freeze_commit=spec['freeze_commit'],
                   c3_commit=spec['c3_commit'], c3_output=spec['c3_output'], e3_grid=spec['e3_grid'],
-                  draws=DRAWS, seed=SEED,
+                  draws=spec['draws'], seed=spec['seed'],
                   n_sources=32, n_pairs=224, panels=panels,
                   focus_minus_frozen_e3={k: focus[k]['delta'] for k in CORE_METRICS})
     out = Path('round2-e3-reference')
@@ -119,3 +138,86 @@ def main_round2_reference(spec, files):
     temp = out / 'result.json.tmp'
     temp.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
     temp.replace(out / 'result.json')
+
+
+def compare_sources(spec, files, draws, stats, match, crossings):
+    target, grid = spec['selected_arm'], spec['control_grid']
+    target_counts, target_values = read_source_scores(files['target.csv'], {target})
+    control_counts, control_values = read_source_scores(files['round_two_source_arm_metric.csv'], set(grid),
+                                                       require_all_panels=False)
+    same_w = grid.index(spec['same_w_control'])
+    panels, rows = {}, []
+    for scope, count in target_counts.items():
+        if any(count.get(sid) != n for sid, n in control_counts[scope].items()):
+            raise ValueError('Target and control disagree on source ID or eligible variant count on ' + scope)
+        ids = sorted(count)
+        values = {**target_values[scope], **control_values[scope]}
+        matrix = np.array([[[values.get((sid, arm, metric), np.nan) for metric in CORE_METRICS]
+                            for arm in [target, *grid]] for sid in ids])
+        if not np.isfinite(matrix[:, 0]).all():
+            raise ValueError('Incomplete frozen target on ' + scope)
+        complete_grid = np.isfinite(matrix).all(axis=(1, 2))
+        if complete_grid.all():
+            matched, locations = matched_panel(matrix, grid, draws, match, crossings)
+            matched['status'] = 'COMPLETE' if matched['mean_crossings_w'] else 'NO_PANEL_PQ_CROSSING'
+        else:
+            matched = dict(status='INCOMPLETE_CONTROL_GRID', target_pq=matrix[:, 0, 0].mean())
+            locations = [None, None]
+        matched['complete_grid_sources'] = int(complete_grid.sum())
+        matched['complete_grid_pairs'] = sum(count[sid] for sid, complete in zip(ids, complete_grid) if complete)
+        fixed = {m: direct_contrast(target, grid[same_w], m, ids, count, values, stats) for m in CORE_METRICS}
+        for mode, positions, summary in [
+            ('same_w', [(same_w, 0., spec['selected_w'])] * 2, fixed),
+            ('matched_panel_pq', locations, matched),
+        ]:
+            deltas = np.full((len(ids), 2), np.nan)
+            for k, position in enumerate(positions):
+                if position is None:
+                    continue
+                segment, fraction, _ = position
+                curve = matrix[:, 1:, k + 1]
+                # The fixed-strength point can be the last control knot.
+                control = curve[:, segment] if fraction == 0 else (
+                    (1 - fraction) * curve[:, segment] + fraction * curve[:, segment + 1])
+                deltas[:, k] = matrix[:, 0, k + 1] - control
+                estimate = summary[CORE_METRICS[k + 1]]['delta']
+                if estimate is not None and not np.isclose(deltas[:, k].mean(), estimate, atol=1e-12, rtol=1e-12):
+                    raise ValueError('Source differences do not sum to the paired panel contrast')
+            measured = np.isfinite(deltas).all(axis=1)
+            summary['evaluated_sources'] = int(measured.sum())
+            summary['evaluated_pairs'] = sum(count[sid] for sid, ok in zip(ids, measured) if ok)
+            summary['both_higher_sources'] = int((deltas[measured] > 0).all(axis=1).sum()) if measured.any() else None
+            for sid, pair in zip(ids, deltas):
+                row = dict(scope=scope, source_id=sid, n_variants=count[sid], control=spec['control'],
+                           comparison=mode, target_w=spec['selected_w'], panel_target_pq=matched['target_pq'])
+                for k, metric in enumerate(CORE_METRICS[1:]):
+                    row['control_w_' + metric] = positions[k][2] if positions[k] is not None else None
+                    row['delta_' + metric] = pair[k] if np.isfinite(pair[k]) else None
+                rows.append(row)
+        panels[scope] = dict(n_sources=len(ids), n_pairs=sum(count.values()), same_w=fixed, matched_panel_pq=matched)
+    return panels, rows
+
+
+def main_round2_source_pairs(spec, files):
+    out = Path.cwd() / 'round2-source-pairs'
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        root = Path(tmp)
+        methods = load_source_statistics(root, spec, files)
+        panels, rows = compare_sources(spec, files, *methods)
+        stage = root / 'results'
+        stage.mkdir()
+        with (stage / 'paired_sources.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0])
+            writer.writeheader()
+            writer.writerows(rows)
+        focus = panels['FOCUS_union']
+        measured = panels['DEV_FIT32']['same_w']
+        result = dict(status='COMPLETE_ROUND2_SOURCE_PAIRS', n_sources=measured['evaluated_sources'],
+                      n_pairs=measured['evaluated_pairs'], panels=panels,
+                      control=spec['control'], selected_arm=spec['selected_arm'], selected_w=spec['selected_w'],
+                      control_grid=spec['control_grid'], freeze_commit=spec['freeze_commit'],
+                      target_release=spec['target_release'], control_release=[spec['c3_commit'], spec['c3_output']],
+                      draws=spec['draws'], seed=spec['seed'], focus_both_higher_sources={
+                          mode: focus[mode]['both_higher_sources'] for mode in ('same_w', 'matched_panel_pq')})
+        (stage / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+        stage.rename(out)
