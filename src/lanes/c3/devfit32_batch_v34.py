@@ -77,6 +77,9 @@ def main(spec, out):
     if spec.get('panel')=='D3_DEV_FIT2':
         assert sources=={'1492585','1683638'} and len(rows)==14
         assert all(set(r['arms'])=={'S','SEP_SM','SEP_SM_V'} for r in rows.values())
+    elif spec.get('panel') == 'POST_DEV_FIT_E2_4':
+        assert sources == {'1184762','1290444','1492585','1683638'} and len(rows) == 28
+        assert active == {'pq','visqol'} and all(set(r['arms']) == {'POST'} for r in rows.values())
     else:
         assert len(rows)==224 and len(sources)==32
     planned={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
@@ -202,4 +205,7 @@ def main(spec, out):
     print(save_progress(),len(finished),len(failures),flush=True)
     if spec.get('panel')=='D3_DEV_FIT2':
         from src.lanes.c3.d3_mix_summary_v34 import summarize
+        summarize(spec, rows_path, out)
+    if spec.get('panel') == 'POST_DEV_FIT_E2_4':
+        from src.lanes.c3.post4_summary_v34 import summarize
         summarize(spec, rows_path, out)

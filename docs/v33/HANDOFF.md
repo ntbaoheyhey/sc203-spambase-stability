@@ -35,13 +35,15 @@ MUSHRA_ANALYSIS_PLAN và learn/MUSHRA_INFERENCE cụ thể hóa missingness, scr
 
 ## C1-v34
 
-Mốc hiện hành sau C3-v34-044. Đọc STATE_C1, NEXT_ACTIONS và inbox để tiếp tục. Hai pin C3-v34-042 và C2-112 đã tích hợp tại 9efad9352c. C3-v34-043 đã hoàn tất C1-106 ở pin 464389a27e. Mục Conditioning Controls báo hiệu E3 trừ IAD-S ở cùng w=1 và tại PQ của E3 w=0,25, cùng CI95 có điều kiện và độ phủ trên cả hai panel. Các kết quả cũ mô tả IAD-S đang chấm thuộc các lần giao trước. [Đối chứng đã tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv)
+Mốc IAD-S ở C3-v34-044. Đọc STATE_C1, NEXT_ACTIONS và inbox để tiếp tục. Hai pin C3-v34-042 và C2-112 đã tích hợp tại 9efad9352c. C3-v34-043 đã hoàn tất C1-106 ở pin 464389a27e. Mục Conditioning Controls báo hiệu E3 trừ IAD-S ở cùng w=1 và tại PQ của E3 w=0,25, cùng CI95 có điều kiện và độ phủ trên cả hai panel. Các kết quả cũ mô tả IAD-S đang chấm thuộc các lần giao trước. [Đối chứng đã tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv)
 
 C3-v34-045/047 tại d1053c37f1 đã khép lại probe D3 trên hai nguồn. Cả hai cách phối đạt ngưỡng PQ trung bình và giảm Multi-Mel-SNR giọng ở từng nguồn. Hai biến thể cùng nhận KILL. C3-v34-048/049 tại 10acb25c63 đã hoàn tất C1-108. Cả bốn hiệu D3, hai cận CI95 và quyết định đều được tái lập. Kết quả D3 có ở trang 3 của bản thảo 6+1 trang. [K4 D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv) C3-v34-046 giao bảng từng biến thể xband cho C2-114, sau C2-115 ở 1486941795. Phép so blend đủ 32 nguồn, DFT0 và power toàn luật G1 vẫn mở. [Kết quả D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint.csv) · [Các phụ thuộc](../v34/BLOCKED.md)
 
 Bản thảo có 6 trang nội dung và 1 trang tài liệu/đạo đức tại cca1f724f4. C2-113 (bca25f976b) bổ sung nhóm shuffle trùng nhãn trên bảy nguồn vào báo cáo nội bộ. Việc chọn vòng hai còn phụ thuộc phép so với blend đủ nguồn. [Ước lượng theo nhóm nhãn](../../outputs/lanes/c2/v34_shuffle_label_overlap.csv)
 
 C2-116 đã tính CI95 ghép PQ cho tám nguồn xband. Ở w=0,25, 8.756/10.000 lượt tìm được điểm giao. Một nguồn chiếm 84,9% tổng mức tăng sai số cosin so S. Phân tích chính giữ đủ tám nguồn. [Ước lượng có điều kiện](../../outputs/lanes/c2/v34_xband_source_sensitivity/matched_pq.csv)
+
+C3-v34-053 tại 452f924684 giao ba kết quả. E3 trừ blend đã ghép được 12 nguồn. Ở w=1, CI95 có điều kiện cho Multi-Mel-SNR chứa 0 trên hai panel. POST đã có PQ và ViSQOL trên bốn nguồn, C1-110 dành cho bài. E0 có 25/256 nguồn GATE ở ô vắng trong FIT và 123 nguồn ở ô có một đại diện. G1 vẫn DRAFT, 0 lần mở. [Bảng P1 hiện hành](../v34/P1_PARETO.md) · [Độ phủ nhãn](../../outputs/lanes/c3/devfit32_v34/e0_label_profile_support.csv)
 
 ### Các mốc v34 trước đó
 

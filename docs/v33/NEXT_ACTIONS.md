@@ -31,11 +31,15 @@
 
 - C1-108 hoàn tất ở C3-v34-048/049. Mục Analysis của bản thảo báo bốn hiệu D3 đã được tính lại độc lập cùng CI95 và quyết định cho hai biến thể. PDF gồm sáu trang nội dung và một trang tài liệu/đạo đức. [K4 D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv)
 
+- C3-v34-050/051/052 đã giao độ phủ nhãn E0, POST trên bốn nguồn và các hiệu E3 trừ blend trên 12 nguồn. P1 có tọa độ POST đúng cohort và biểu đồ hiệu ghép trên 84 cặp toàn tập con, 55 cặp FOCUS/vocal. Mọi w có lượt thiếu giao. [Hiệu ghép blend](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_paired.csv) · [POST](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv) · [Độ phủ nhãn](../../outputs/lanes/c3/devfit32_v34/e0_label_profile_support.csv)
+
 ## IN PROGRESS
 
-- Với blend, C3 giao PQ của các nội điểm trên cùng 32 nguồn (28 nguồn trong hợp FOCUS). C1 bổ sung số lượt chỉ giao ở nội điểm, số lượt mất giao và khoảng của hiệu fidelity khi có đủ lưới. Hiện chỉ bốn nguồn có đủ 11 mức. [Số đếm từ hai đầu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
+- Với blend, C3 giao PQ của các nội điểm trên cùng 32 nguồn (28 nguồn trong hợp FOCUS). C1 bổ sung số lượt chỉ giao ở nội điểm, số lượt mất giao và khoảng của hiệu fidelity khi có đủ lưới. Hiện 12/32 nguồn có đủ 11 mức, gồm 12/28 nguồn FOCUS. C3 đang bổ sung 20 nguồn còn thiếu. [Số đếm từ hai đầu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
 - Với DFT0 thực dụng, cần C4 giao đầu ra và C3 giao phép so trực tiếp với E3 trên cùng mask. Với E3 trừ S, C3 đã giao hiệp phương sai bốn metric trên 28 nguồn. Cỡ mẫu và chia panel G1 còn cần hiệu chuẩn ghép PQ, các điều kiện chất lượng và power toàn luật. Bốn biên theo loại đã có. Mô phỏng oracle trên bốn nguồn chỉ ước lượng power một phần. [Luật G1](G1_RULE.md)
 - Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2 ưu tiên thử H-C1 nếu kết quả blend dẫn đến vòng hai. C2/C4 phụ trách FREEZE. [P1](../v34/P1_PARETO.md)
+- Với power theo nhãn GATE, C3-v34-050 có 25 nguồn ở ô vắng và 123 ở ô chỉ có một đại diện FIT. Báo rõ quần thể và mô hình vay mượn cho ô thưa. [Phạm vi E0](E0_INTAKE.md)
+- C1-110 đã yêu cầu tính lại hai hiệu POST trừ S cho bài. Báo cáo nội bộ và P1 đã dùng điểm do C3 giao.
 - Endpoint vocal chính của IAD cần kết quả ba separator. EXT tiếp tục theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

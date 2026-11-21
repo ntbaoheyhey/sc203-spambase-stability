@@ -110,7 +110,10 @@ if __name__ == '__main__':
     parser.add_argument('name')
     args = parser.parse_args()
     if args.action == 'collect-batch':
-        collect(args.owner, args.name, {'result.json'}, 'batch_v34', OUTPUT/args.name, include_failed=True)
+        files = {'result.json'}
+        if args.name.startswith('sc203-c3-v34-post4-'):
+            files.add('post_summary.csv')
+        collect(args.owner, args.name, files, 'batch_v34', OUTPUT/args.name, include_failed=True)
     elif args.action == 'collect':
         collect(args.owner, args.name)
     else:

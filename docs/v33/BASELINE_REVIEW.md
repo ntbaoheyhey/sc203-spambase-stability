@@ -1,6 +1,6 @@
 # Baseline DEV_FIT: giữ kết quả bất lợi và cohort riêng
 
-POST làm giảm Mel-SSIM và làm xấu LSD/raw KL trên bốn nguồn đã chấm; chưa có PQ/FAD để kết luận về đánh đổi fidelity–quality. C1 kiểm metadata nguồn và bảng C3 đã tính trên Kaggle, không tính lại metric hoặc bootstrap trên Mac.
+POST tăng nhẹ điểm Audiobox PQ và giảm ViSQOL so với S trên bốn nguồn DEV_FIT ban đầu, 28 cặp. Mel-SSIM, LSD và KL cũng bất lợi. PQ tuyệt đối của POST là 7,38814 [CI95 6,45765 đến 8,15900], ViSQOL là 3,60673 [3,52080 đến 3,68778]. C3-v34-051 đã giao hai điểm và các hiệu nguồn-cân-đều. FAD của POST và 28 nguồn bổ sung còn mở. [PQ và ViSQOL của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
 
 | Metric, POST − S | n nguồn / cặp | Delta [CI95] |
 |---|---:|---|
@@ -8,6 +8,8 @@ POST làm giảm Mel-SSIM và làm xấu LSD/raw KL trên bốn nguồn đã ch�
 | mmsnr | 4 / 28 | -0.2067321 [-0.4209877; 0.0193824] |
 | lsd | 4 / 28 | 5.732565 [4.715449; 7.39682] |
 | kl | 4 / 28 | 0.0002574524 [0.000102236; 0.0004126688] |
+| Audiobox PQ | 4 / 28 | +0,01317 [+0,00137 đến +0,02424] |
+| ViSQOL | 4 / 28 | −0,20421 [−0,27424 đến −0,12168] |
 
 CI percentile theo nguồn, 10.000 draw/seed 20261120, pointwise và chỉ thăm dò. MMSNR CI cắt 0; không dùng bảng này để chọn baseline hoặc thay verdict gate. Giữ 320 bảng/604 dòng theo nguồn và 56 score bindings. Các bảng theo loại/nhóm/vocal giữ n/missingness; nhóm chồng lấn không tạo thêm quan sát độc lập.
 

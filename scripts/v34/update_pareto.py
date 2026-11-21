@@ -196,30 +196,68 @@ def draw_panel(axes, rows, n, title):
     return handles
 
 
-def plot(rows, n, full_rows, path):
+def draw_blend_effects(axes, points):
+    for ax, metric, label in zip(axes, METRICS[1:], ("Mel-SSIM", "Multi-Mel-SNR (dB)")):
+        ax.axhline(0, color="#555b60", lw=0.9, ls="--")
+        for scope, name, color, marker in [
+            ("DEV_FIT32", "DEV_FIT", "#165987", "o"),
+            ("FOCUS_union", "FOCUS/vocal", "#a14622", "^"),
+        ]:
+            group = sorted((r for r in points if r["scope"] == scope and r["metric"] == metric),
+                           key=lambda r: r["arm"])
+            if not group:
+                continue
+            coverage = {(r["n_sources"], r["n_pairs"]) for r in group}
+            population = "độ phủ theo w"
+            if len(coverage) == 1:
+                sources, pairs = coverage.pop()
+                population = f"{sources} nguồn/{pairs} cặp"
+            for i, row in enumerate(group):
+                x, y = float(row["target_pq"]), float(row["mean_delta"])
+                lo, hi = row["lo"] or row.get("conditional_lo"), row["hi"] or row.get("conditional_hi")
+                if lo and hi:
+                    ax.vlines(x, float(lo), float(hi), color=color, lw=1.25, alpha=0.8)
+                    ax.plot([x, x], [float(lo), float(hi)], ls="none", marker="_", color=color)
+                ax.plot(x, y, ls="none", marker=marker, color=color,
+                        markerfacecolor="white" if int(row.get("undefined_draws") or 0) else color,
+                        label=f"{name} · {population}" if i == 0 else None)
+                if scope == "DEV_FIT32" and row["arm"] in (PRACTICAL[1], PRACTICAL[-1]):
+                    ax.annotate(f"w={int(row['arm'][-4:])/1000:g}", (x, y), xytext=(5, 7),
+                                textcoords="offset points", fontsize=8, color=color)
+        ax.set_title(f"E3 trừ blend tại cùng PQ · {label}", loc="left", fontsize=11, weight="bold")
+        ax.set_xlabel("Audiobox PQ của E3 trên các nguồn đủ lưới")
+        ax.set_ylabel(f"Δ {label}")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="both", alpha=0.16)
+    axes[0].legend(loc="upper right", fontsize=8, facecolor="white", edgecolor="none", framealpha=0.96)
+
+
+def plot(rows, n, full_rows, path, blend_points=()):
     panels = [(rows, n, f"{'Panel ban đầu' if n == 4 else 'DEV_FIT32'} · {n} nguồn")]
     if n != 32 and all(complete(full_rows, arm, 32) for arm in ("S", "X")):
         panels.insert(0, (full_rows, 32, "DEV_FIT32 · 32 nguồn"))
 
     two_cohorts = len(panels) == 2
-    fig, axes = plt.subplots(
-        len(panels),
-        2,
-        squeeze=False,
-        figsize=(12, 8.4 if two_cohorts else 5.1),
-        sharex=True,
-        sharey="col",
-    )
+    height = (8.4 if two_cohorts else 5.1) + (3.4 if blend_points else 0)
+    fig, axes = plt.subplots(len(panels) + bool(blend_points), 2, squeeze=False, figsize=(12, height))
     handles = {}
-    for axis_row, (data, size, title) in zip(axes, panels):
+    for i, (axis_row, (data, size, title)) in enumerate(zip(axes, panels)):
+        for j, ax in enumerate(axis_row):
+            if i or j:
+                ax.sharex(axes[0, 0])
+            if i:
+                ax.sharey(axes[0, j])
         for handle in draw_panel(axis_row, data, size, title):
             handles[handle.get_label()] = handle
+    if blend_points:
+        axes[-1, 1].sharex(axes[-1, 0])
+        draw_blend_effects(axes[-1], blend_points)
 
     fig.subplots_adjust(
         left=0.075,
         right=0.98,
-        top=0.865 if two_cohorts else 0.79,
-        bottom=0.17 if two_cohorts else 0.25,
+        top=1 - 1.14 / height,
+        bottom=1.58 / height if blend_points else 1.43 / height,
         wspace=0.25,
         hspace=0.53,
     )
@@ -233,21 +271,22 @@ def plot(rows, n, full_rows, path):
     )
     fig.text(
         0.073,
-        0.923 if two_cohorts else 0.895,
-        "Mỗi điểm dùng cùng nguồn cho cả hai tọa độ. Các đoạn ngang và dọc là CI95 theo nguồn.",
+        0.985 - 0.52 / height,
+        "Tọa độ tuyệt đối dùng cùng nguồn cho PQ và fidelity. Các đoạn ngang và dọc là CI95 theo nguồn.",
         fontsize=10,
     )
     fig.legend(
         handles=handles.values(),
         loc="lower center",
-        bbox_to_anchor=(0.5, 0.055),
+        bbox_to_anchor=(0.5, 0.46 / height),
         ncol=min(6, len(handles)),
         frameon=False,
     )
     fig.text(
         0.073,
-        0.023,
-        "Đường nối theo thứ tự hệ số đã chấm. C là mốc sạch tự tham chiếu, các giá trị được ghi trong bảng.",
+        0.19 / height,
+        ("Hàng cuối dùng hiệu E3 trừ blend. Điểm rỗng có lượt thiếu giao. CI95 tại đó chỉ dùng các lượt ghép được."
+         if blend_points else "Đường nối theo thứ tự hệ số đã chấm. Tọa độ của bản sạch C có trong bảng."),
         fontsize=9,
     )
     fig.savefig(path, dpi=165, facecolor="white")
@@ -693,6 +732,52 @@ def fad_results(path, out):
     return lines
 
 
+def post_complement(panels, path):
+    """Add the separately delivered POST scores to the four-track E2 cohort."""
+    pilot = panels.get("DEV_FIT_E2_4")
+    if not pilot or not path.is_file():
+        return []
+    with path.open(newline="") as src:
+        scores = {
+            (r["metric"], r["reference"]): r for r in csv.DictReader(src)
+            if r["scope"] == "DEV_FIT_E2_4" and r["arm"] == "POST"
+            and r["n_sources"] == r["target_sources"] == "4" and r["n_pairs"] == "28"
+            and r["metric"] in {"pq", "visqol"} and r["reference"] in {"absolute", "S"}
+            and all(r[k] for k in ("mean", "lo", "hi"))
+        }
+    if not scores:
+        return []
+    absolute_pq = scores.get(("pq", "absolute"))
+    if absolute_pq and "pq" in pilot:
+        pq = pilot["pq"]
+        if not (value(pq, "POST") and pq.get("POST_n") == "4" and pq.get("POST_pairs") == "28"):
+            for field in ("mean", "lo", "hi"):
+                pq[f"POST_{field}"] = absolute_pq[field]
+            pq["POST_n"], pq["POST_pairs"] = absolute_pq["n_sources"], absolute_pq["n_pairs"]
+    lines = [
+        "## Bộ hậu lọc POST trên bốn nguồn E2", "",
+        "C3 cân đều bốn nguồn, mỗi nguồn có bảy biến thể. Các khoảng là CI95 pointwise theo nguồn. "
+        "PQ của POST thuộc cùng bốn nguồn đã có Mel-SSIM và Multi-Mel-SNR.", "",
+        "| Chỉ số | Nguồn / cặp | POST [CI95] | POST trừ S [CI95] |",
+        "|---|---:|---:|---:|",
+    ]
+    for metric, label in (("pq", "Audiobox PQ"), ("visqol", "ViSQOL")):
+        if not any((metric, ref) in scores for ref in ("absolute", "S")):
+            continue
+        cells = []
+        for ref in ("absolute", "S"):
+            row = scores.get((metric, ref))
+            if row:
+                fmt = ".5f" if ref == "absolute" else "+.5f"
+                mean, lo, hi = (format(float(row[key]), fmt) for key in ("mean", "lo", "hi"))
+                cells.append(f"{mean} [{lo}, {hi}]")
+            else:
+                cells.append("—")
+        lines.append(f"| {label} | 4 / 28 | " + " | ".join(cells) + " |")
+    lines.extend(("", f"[Điểm POST và các hiệu ghép của C3]({report_link(path)})", ""))
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
@@ -714,11 +799,15 @@ def main():
         type=Path,
         help="C3's completed paired FAD analysis, delivered separately from the scalar scores",
     )
+    parser.add_argument("--post-summary", type=Path, help="C3's four-source POST PQ and ViSQOL summary")
     args = parser.parse_args()
     panels = {}
     with args.csv.open(newline="") as src:
         for row in csv.DictReader(src):
             panels.setdefault(row["cohort"], {})[row["metric"]] = row
+    base = Path(__file__).resolve().parents[2] / "outputs/lanes/c3/devfit32_v34"
+    post_path = args.post_summary or base / "sc203-c3-v34-post4-complements-r1/post_summary.csv"
+    post_lines = post_complement(panels, post_path)
     if args.paper_figure:
         plot_paper_oracle(panels["DEV_FIT_E2_4"], args.paper_figure)
     # E2 and the full cohort are distinct. Never draw a point with PQ from a subset.
@@ -752,7 +841,6 @@ def main():
     fig_name = "P1_PARETO.png"
     out = args.output
     out.mkdir(exist_ok=True, parents=True)
-    plot(rows, n, full, out / fig_name)
     positive = sum(ms > 0 and snr > 0 for _, _, ms, snr in contrasts)
     panel_name = "của panel ban đầu" if cohort == "DEV_FIT_E2_4" else "DEV_FIT32"
     conclusion = (
@@ -772,6 +860,10 @@ def main():
     if paired_file.is_file():
         with paired_file.open(newline="") as src:
             paired = list(csv.DictReader(src))
+    blend_points = [r for r in paired if r.get("scope") in ("DEV_FIT32", "FOCUS_union")
+                    and r.get("reference") == "BLEND_AT_MATCHED_PQ" and r.get("arm") in PRACTICAL
+                    and r.get("metric") in METRICS[1:] and r.get("mean_delta") and r.get("target_pq")]
+    plot(rows, n, full, out / fig_name, blend_points)
     e3_w1 = [r for r in paired if r.get("scope") == "DEV_FIT32" and r.get("arm") == PRACTICAL[-1]]
     vs_s = {r["metric"]: r for r in e3_w1 if r["reference"] == "S" and r["n_sources"] == "32"
             and r["n_pairs"] == "224" and r["mean_delta"]}
@@ -802,6 +894,20 @@ def main():
             f"{control_match['supported_draws']}/{control_match['draws']} lượt bootstrap, "
             f"còn tại w=1 phép so với blend đủ lưới trên {match['n_sources']}/{match['target_sources']} nguồn."
         )
+    w1 = {r["metric"]: r for r in blend_points if r["scope"] == "DEV_FIT32" and r["arm"] == PRACTICAL[-1]}
+    if all(k in w1 for k in METRICS[1:]) and int(w1["mel_ssim"]["n_sources"]) > 4:
+        mel, snr = w1["mel_ssim"], w1["mmsnr"]
+        shared = all(mel.get(k) == snr.get(k) for k in ("n_sources", "n_pairs", "supported_draws", "draws"))
+        bounds = [(r["lo"] or r.get("conditional_lo"), r["hi"] or r.get("conditional_hi")) for r in (mel, snr)]
+        if shared and all(lo and hi for lo, hi in bounds) and snr.get("supported_draws") and snr.get("draws"):
+            interval = "CI95 có điều kiện" if int(snr["supported_draws"]) < int(snr["draws"]) else "CI95"
+            mel_ci, snr_ci = [f"[{float(lo):+.5f}, {float(hi):+.5f}]" for lo, hi in bounds]
+            lead = (
+                f"Trên {snr['n_sources']}/{snr['target_sources']} nguồn DEV_FIT32 đủ lưới ở w=1, "
+                f"E3 trừ blend tại PQ khớp đạt {float(mel['mean_delta']):+.5f} Mel-SSIM {mel_ci} và "
+                f"{float(snr['mean_delta']):+.5f} dB Multi-Mel-SNR {snr_ci} "
+                f"({interval} theo nguồn, {snr['supported_draws']}/{snr['draws']} lượt có giao)."
+            )
     lines = [
         lead,
         "",
@@ -809,7 +915,7 @@ def main():
         "",
         "Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở.",
         "",
-        f"![PQ và hai thước đo fidelity, mỗi hàng ghi số nguồn đủ cả hai tọa độ]({fig_name})",
+        f"![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới]({fig_name})",
         "",
     ]
     base_arms = [
@@ -818,7 +924,7 @@ def main():
     ]
     cohorts = [("DEV_FIT32", full, 32)]
     if n != 32:
-        cohorts.append(("Bốn nguồn có đủ lưới blend", rows, n))
+        cohorts.append(("Bốn nguồn E2 ban đầu", rows, n))
     for title, scores, count in cohorts:
         lines.extend([
             f"## {title}", "",
@@ -835,7 +941,8 @@ def main():
         "Hình hiển thị các arm đủ cả ba tọa độ. C là mốc sạch tự tham chiếu trong bảng. "
         f"[Bảng điểm và độ phủ của C3]({report_link(args.csv)})",
         "",
-        "## Khoảng cách với blend tại PQ khớp",
+        *post_lines,
+        f"## Nội suy theo trung bình trên panel {n} nguồn",
         "",
         *([conclusion, ""] if lead != conclusion else []),
         f"| Điểm {panel_name} (n={n}) | PQ mục tiêu | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |",
@@ -987,7 +1094,6 @@ def main():
         lines.extend(xband_controls(args.csv.parent, paired))
     fad = args.fad_summary
     if fad is None:
-        base = Path(__file__).resolve().parents[2] / "outputs/lanes/c3/devfit32_v34"
         fad = base / "sc203-c3-v34-fad-k4-r1/fad_k4.csv"
         if not fad.is_file():
             fad = base / "sc203-c3-v34-e3-reference-fad32-r1/fad32.csv"

@@ -17,7 +17,8 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
     lock, membership = cohort()
     if run_components and (not resume or not set(run_components)<=set(components)):
         raise ValueError('A component-only recovery needs the original resume plan and a subset of its components')
-    have = {(k,a):v for k,a,v in load_scores()['data']}
+    saved = load_scores()
+    have = {(k,a):v for k,a,v in saved['data']}
     kernels = {ASSETS}
     datasets = {WHEELS}
     candidates = {}
@@ -33,7 +34,11 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
         raise ValueError('Targeted mount recovery is supported for the blend grid')
     repair_rows = set()
     identified_refs = set()
+    post_reference = {}
     def add(key, arm, pin, clean, x):
+        if arm == 'POST' and key in saved['post_pins']:
+            if saved['post_pins'][key] != (pin['sha256'], clean['sha256']):
+                raise ValueError('Stored POST scores refer to different waveform files for '+key)
         value = {s: pin[s] for s in ('path','sha256')}
         row = candidates.setdefault(key, {'clean':clean, 'x':x, 'arms':{}})
         old = row['arms'].setdefault(arm,value)
@@ -60,6 +65,16 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
             base = OUT/'requests'
             requests = [base/'v33_blend_m1_p001_fast.json', *sorted(base.glob('c4_v33_blend_m1_p00[2-8]_fast.json'))]
             assert len(requests)==8
+        if mode == 'post4':
+            if requests or list(components) != ['pq','visqol']:
+                raise ValueError('The four-source POST pilot uses its delivered requests and only PQ and ViSQOL')
+            requests = [OUT/'requests'/f'v33_post_p{i:03}_full.json' for i in range(1,5)]
+            if saved['post_pins'] and not resume:
+                raise ValueError('Use the published POST scores or resume the original partial run')
+            path = OUT/'jobs/c3-v33-reference28-full-r3/collected/c3-v33-devfit-scores/result.json'
+            original = json.loads(path.read_text())
+            assert original['split_lock_sha256'] == lock and original['status'] == 'COMPLETE'
+            post_reference = {r['row_id']: r for r in original['rows'] if r['arm'] == 'S'}
         for p in requests:
             r = json.loads(p.read_text())
             assert r['split_lock_sha256'] == lock and r.get('split') == 'DEV_FIT'
@@ -73,7 +88,15 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
             for item in r['items']:
                 key=item['row_id']; assert key in membership and item['source_id']==membership[key]['source_id']
                 pins=item['arms']
+                if mode == 'post4':
+                    s_row = post_reference[key]
+                    assert s_row['source_id'] == item['source_id'] and s_row['score_support'] == [0,1320960]
+                    assert all(s_row['audio_pins'][a]['sha256'] == pins[a]['sha256'] for a in ('C','S','X'))
+                    assert have[key,'S']['pq'] == s_row['audiobox']['PQ']
+                    assert have[key,'S']['visqol'] == s_row['visqol']['value']
                 for arm in r['candidate_arms']:
+                    if mode == 'post4' and arm != 'POST':
+                        continue
                     if mode == 'blend' and arm in ('S','X'):
                         continue
                     add(key,arm,pins[arm],pins['C'],pins['X'])
@@ -85,6 +108,10 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
                         pcm_aliases[key,arm] = original
     if repair_refs != identified_refs:
         raise ValueError('Unknown component source in recovery request')
+    if mode == 'post4':
+        pilot = set(post_reference)
+        assert len(pilot) == 28 and set(candidates) == pilot
+        membership = {key: membership[key] for key in sorted(pilot)}
     if set(candidates) != set(membership):
         raise ValueError('Merged render inputs must cover exactly 32 sources / 224 variants')
     if mode == 'requests':
@@ -120,6 +147,10 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
                 pin['components'] = [c for c in ('pq', 'fast') if c in components]
                 continue
             observed=have.get((key,arm),{})
+            if mode == 'post4':
+                # Keep the original plan when resuming. The remote worker skips saved slots.
+                pin['components'] = list(components)
+                continue
             pin['components']=[c for c in components if (c=='clap' and (key,arm,pin['sha256']) not in prior_vectors) or
                                (c=='fast' and any(m not in observed for m in FAST)) or
                                (c in ('pq','visqol') and c not in observed)]
@@ -129,6 +160,11 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
     files+=['src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py']
     spec=dict(account=account, split_lock=lock, membership=membership, rows=candidates,
               asset_ref=ASSETS, components=components, repair_refs=sorted(repair_refs), files={p:Path(p).read_text() for p in files})
+    if mode == 'post4':
+        spec['panel'] = 'POST_DEV_FIT_E2_4'
+        spec['reference_s'] = {k: {m: have[k,'S'][m] for m in components} for k in membership}
+        for path in ('src/lanes/c3/post4_summary_v34.py','src/lanes/c3/devfit32_tables_v34.py'):
+            spec['files'][path] = Path(path).read_text()
     if pcm_aliases:
         spec['pcm_aliases'] = sorted([key, arm, original] for (key, arm), original in pcm_aliases.items())
     spec['plan_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
@@ -148,9 +184,9 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('owner')
     parser.add_argument('name')
-    parser.add_argument('mode', choices=('reference','blend','requests'))
+    parser.add_argument('mode', choices=('reference','blend','requests','post4'))
     parser.add_argument('--request',type=Path,action='append',default=[])
-    parser.add_argument('--components',nargs='+',choices=('pq','fast','visqol','clap'),default=['pq','fast'])
+    parser.add_argument('--components',nargs='+',choices=('pq','fast','visqol','clap'))
     parser.add_argument('--noise-controls',action='store_true')
     parser.add_argument('--include-reference-clap',action='store_true')
     parser.add_argument('--resume')
@@ -159,7 +195,8 @@ if __name__ == '__main__':
     parser.add_argument('--repair-ref',action='append',default=[])
     parser.add_argument('--seconds',type=int,default=21600)
     args=parser.parse_args()
-    source, kernels, datasets=make_batch(args.mode,args.owner,args.request,args.components,args.resume,
+    components = args.components or (['pq','visqol'] if args.mode == 'post4' else ['pq','fast'])
+    source, kernels, datasets=make_batch(args.mode,args.owner,args.request,components,args.resume,
                                          args.repair_ref,args.seconds,args.noise_controls,args.include_reference_clap,
                                          args.run_components)
     submit(args.owner,args.name,source,kernels,datasets,timeout=args.seconds)
