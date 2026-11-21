@@ -10,6 +10,8 @@ Bảng 4 theo C1-146 đã có K4 của mười lượt, gồm hai lần lỗi c�
 
 ViSQOL và FAD-CLAP của prompt-vocal là hai thước đo còn thiếu trong E0 toàn luật. C1-143 giữ G1 đóng ở cả năm cỡ mẫu. Trên FOCUS 28 nguồn/140 cặp, cận trên ở n=256 là 34,04% (CI95 Monte Carlo 33,12% đến 34,97%). DEV_GATE có 0 lần mở và 0 điểm. C1 đã tích hợp K4 của sáu hiệu chất lượng baseline vào báo cáo thầy tại `9cad01f5c0`. [K4 của E0](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/SUMMARY.md) · [K4 của baseline](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/SUMMARY.md)
 
+C1 đã tích hợp đối chứng giọng ở `53762ad93b` theo yêu cầu C1-147. Phần EXT có chỉ mục cho 40 bản phối và 40 stem giọng gốc của MedleyDB, với tổng thời lượng đoạn cắt 1.200 giây. [Hồ sơ EXT](EXT_v34.md)
+
 Các ref, cờ thu và lệnh ghép từng ablation nằm trong [NEXT_ACTIONS](NEXT_ACTIONS.md#hai-ablation-trên-dev_fit32). [STATE_C3](STATE_C3.md) ghi mốc kiểm gần nhất. Quy tắc vận hành của C3 nằm trong [HANDOFF v35](HANDOFF_v35.md) và [REQUEST v34](REQUEST_C3_v34.md).
 
 ## Lịch sử C3-v33
