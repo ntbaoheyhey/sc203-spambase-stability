@@ -6,11 +6,40 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from src.lanes.c3.vocal_panel_v34 import main, summarize
+from src.lanes.c3.vocal_panel_v34 import main, summarize, summarize_controls
 from src.lanes.c3.scalar_k4_v34 import check_oracle_vocal, check_vocal_recovery
 
 
 class VocalSubset(unittest.TestCase):
+    def test_round_two_pairs_each_delivered_strength_with_its_e3_reference(self):
+        candidate = 'IAD_PLABELS_VSTEM_SONIC_w'
+        e3 = 'IAD_SONIC_w'
+        no_prompt, no_vocal = 'IAD_PNULL_VSTEM_SONIC_w0250', 'IAD_PLABELS_VNULL_SONIC_w0250'
+        values = {'S': 5., no_prompt:3., no_vocal:3., e3+'0000': 4., candidate+'0000': 4.,
+                  e3+'0250': 3., candidate+'0250': 2., candidate+'1000': 1.}
+        rows, records = [], []
+        for sid in ('A', 'B'):
+            for variant in range(7):
+                key = f'{sid}-{variant}'
+                rows.append(dict(row_id=key, source_id=sid, arms=values))
+                for arm, value in values.items():
+                    records.append(dict(row_id=key, source_id=sid, model='fixture',
+                                        arm=arm, distance=value, floor=1.))
+        with TemporaryDirectory() as tmp:
+            summarize_controls(records, ['fixture'], rows, Path(tmp))
+            with (Path(tmp)/'vocal_paired.csv').open() as stream:
+                results = {(r['arm'], r['reference_arm'], r['metric']): r for r in csv.DictReader(stream)}
+        expected = {(candidate+w, e3+w, metric) for w in ('0000','0250')
+                    for metric in ('distance_delta','recovery_delta')}
+        expected.update((candidate+'0250', control, metric) for control in (no_prompt,no_vocal)
+                        for metric in ('distance_delta','recovery_delta'))
+        self.assertEqual(set(results), expected)
+        for (arm, _, metric), row in results.items():
+            self.assertEqual((row['n_sources'], row['n_pairs'], row['draws']), ('2','14','10000'))
+            value = 0. if arm.endswith('0000') else (-1. if metric == 'distance_delta' else .25)
+            for field in ('mean','lo','hi'):
+                self.assertAlmostEqual(float(row[field]), value)
+
     def test_practical_k4_uses_all_seventeen_sources_and_the_s_floor(self):
         arm = 'IAD_SONIC_w0250'
         model = 'synthetic'

@@ -1,0 +1,125 @@
+"""Observed FOCUS operating points and guard coverage for C2-141."""
+from collections import Counter
+
+import numpy as np
+
+from devfit32_fad_v34 import PairedFAD
+from devfit32_tables_v34 import draws
+from e0_focus_v34 import DRAWS, SEED, blend_grid, operating_grid, paired_matrix, population, write
+from e3_comparisons_v34 import point_crossings
+from joint_power_v34 import KL_MARGIN, PQ_MARGIN, TYPE_ENDPOINTS
+from matched_power_v34 import METRICS, matched_fidelity
+
+
+def interval(values):
+    if not len(values):
+        return None, None
+    return tuple(float(x) for x in np.quantile(values, [.025,.975]))
+
+
+def fidelity_result(matrix, grid, prefix):
+    """Columns are candidate, fixed DFT0, then the ordered frozen grid starting at S."""
+    if prefix['n_sources'] != prefix['target_sources'] or prefix['n_pairs'] != prefix['target_pairs']:
+        row = dict(prefix, status='INCOMPLETE_FOCUS', planned_draws=DRAWS, draws=0, joint_wins=None)
+        return row, [dict(prefix, status='INCOMPLETE_FOCUS')]
+    assert grid[0] == 'S' and matrix.shape == (prefix['n_sources'],len(grid)+2,len(METRICS))
+    assert np.isfinite(matrix).all()
+    source_draws = draws(len(matrix))
+    means = np.concatenate([matrix.mean(axis=0, keepdims=True), matrix[source_draws].mean(axis=1)])
+    target, fixed, curve = means[:,0], means[:,1], means[:,2:]
+    gaps = matched_fidelity(target, curve)
+    fixed_gaps = target[:,1:] - fixed[:,1:]
+    supported = np.isfinite(gaps[1:]).all(axis=1)
+    blend_wins = supported & (gaps[1:] > 0).all(axis=1)
+    fixed_wins = (fixed_gaps[1:] > 0).all(axis=1)
+    wins = int((blend_wins & fixed_wins).sum())
+    roots = point_crossings(prefix, np.concatenate([target[:1,None,:],curve[:1]],axis=1),grid,gaps[0])
+    point_ok = np.isfinite(gaps[0]).all()
+    row = dict(prefix, status='SUPPORTED' if point_ok else 'OUTSIDE_MEAN_CURVE', target_pq=target[0,0],
+               s_pq=curve[0,0,0], dft0_pq=fixed[0,0], mean_pq_roots=sum(r['status'] in ('POINT','PLATEAU') for r in roots),
+               planned_draws=DRAWS, draws=len(supported), supported_draws=int(supported.sum()),
+               missing_crossings=int((~supported).sum()), both_beat_blend=int(blend_wins.sum()),
+               both_beat_dft0=int(fixed_wins.sum()), joint_wins=wins, joint_win_rate=wins/len(supported))
+    for j, metric in enumerate(METRICS[1:]):
+        blend_key, fixed_key = 'blend_'+metric, 'dft0_'+metric
+        row[blend_key] = float(gaps[0,j]) if point_ok else None
+        row[blend_key+'_conditional_lo'], row[blend_key+'_conditional_hi'] = interval(gaps[1:,j][supported])
+        row[fixed_key] = fixed_gaps[0,j]
+        row[fixed_key+'_lo'], row[fixed_key+'_hi'] = interval(fixed_gaps[1:,j])
+        row[fixed_key+'_conditional_lo'], row[fixed_key+'_conditional_hi'] = interval(fixed_gaps[1:,j][supported])
+    return row, roots
+
+
+def guard_result(prefix, metric, reference, sense, margin, groups, complete, values, samples):
+    target = [g for g in groups if g]
+    row = dict(prefix, metric=metric, reference=reference, direction=sense, point_margin=margin,
+               target_sources=len(target), target_pairs=sum(map(len,target)), n_sources=len(complete),
+               n_pairs=sum(len(groups[i]) for i in complete), delta=None, lo=None, hi=None,
+               supported_draws=0, planned_draws=DRAWS, point_pass=None, status='MISSING')
+    if len(complete) == len(target) and target:
+        finite = samples[np.isfinite(samples)]
+        lo, hi = interval(finite)
+        row.update(delta=values, lo=lo, hi=hi, supported_draws=len(finite),
+                   point_pass=bool(values > margin if sense=='lower' else values < margin), status='COMPLETE')
+    return row
+
+
+def scalar_guard(prefix, arm, reference, metric, sense, margin, groups, scores, counts):
+    changes = np.full(len(groups), np.nan)
+    for i,keys in enumerate(groups):
+        if keys and all(scores.get((k,a),{}).get(metric) is not None for k in keys for a in (arm,reference)):
+            changes[i] = np.mean([scores[k,arm][metric]-scores[k,reference][metric] for k in keys])
+    complete = np.flatnonzero(np.isfinite(changes))
+    denom = counts @ np.isfinite(changes).astype(float)
+    samples = np.divide(counts @ np.nan_to_num(changes), denom, out=np.full(len(counts),np.nan), where=denom>0)
+    point = changes[complete].mean() if len(complete) else None
+    return guard_result(prefix,metric,reference,sense,margin,groups,complete,point,samples)
+
+
+def fad_guard(prefix, arm, groups, vectors, counts, cache):
+    from threadpoolctl import threadpool_limits
+    complete = [i for i,g in enumerate(groups) if all((k,a) in vectors for k in g for a in ('C','S',arm))]
+    point, samples = None, np.array([])
+    if len(complete) == len(groups):
+        clean = [vectors[g[0],'C'] for g in groups]
+        assert all(np.array_equal(clean[i],vectors[k,'C']) for i,g in enumerate(groups) for k in g)
+        with threadpool_limits(limits=1):
+            for a in ('S',arm):
+                if a not in cache:
+                    model = PairedFAD([[vectors[k,a] for k in g] for g in groups],clean)
+                    cache[a] = (model.point(np.ones(len(groups))), np.asarray([model.point(c) for c in counts]))
+        point = cache[arm][0] - cache['S'][0]
+        samples = cache[arm][1] - cache['S'][1]
+    return guard_result(prefix,'fad_clap','S','upper',.02,groups,complete,point,samples)
+
+
+def summarize(spec, scores, vectors, out):
+    members = spec['rows']
+    grid = blend_grid(spec)
+    assert len(grid) == 16
+    _,_,focus = population(members)
+    sizes = Counter(members[k]['source_id'] for k in focus)
+    assert (len(sizes),len(focus)) == (28,140)
+    groups = [sorted(k for k in focus if members[k]['source_id']==sid) for sid in sorted(sizes)]
+    subset = {label:[[k for k in g if members[k]['types']==[label] and not members[k]['hidden_clipping'][0]]
+                     for g in groups] for label in TYPE_ENDPOINTS}
+    counts = np.asarray([np.bincount(row,minlength=len(groups)) for row in draws(len(groups))])
+    operating, roots, guards, fad_cache = [], [], [], {}
+    for arm in operating_grid(spec)[1:]:
+        prefix = dict(scope='FOCUS_union', arm=arm, seed=SEED)
+        matrix, ids = paired_matrix(members,scores,focus,[arm,'DFT0_SONIC',*grid],METRICS,return_sources=True)
+        row, solutions = fidelity_result(matrix,grid,dict(prefix,n_sources=len(ids),n_pairs=sum(sizes[i] for i in ids),
+                                                         target_sources=len(groups),target_pairs=len(focus)))
+        operating.append(row)
+        roots.extend(solutions)
+        for metric, ref, sense, margin in [('pq','DFT0_SONIC','lower',-PQ_MARGIN),
+                                            ('visqol','S','lower',-.02), ('kl','S','upper',KL_MARGIN)]:
+            guards.append(scalar_guard(prefix,arm,ref,metric,sense,margin,groups,scores,counts))
+        for label, metric in TYPE_ENDPOINTS.items():
+            guards.append(scalar_guard(dict(prefix,mask='locked_single_'+label),arm,'S',metric,'upper',spec['type_margins'][label],
+                                       subset[label],scores,counts))
+        guards.append(fad_guard(prefix,arm,groups,vectors,counts,fad_cache))
+    out.mkdir(exist_ok=True)
+    write(out/'operating_points.csv',operating)
+    write(out/'operating_crossings.csv',roots)
+    write(out/'operating_guards.csv',guards)

@@ -74,8 +74,12 @@ def main(spec, out):
     members=spec['membership']; rows=spec['rows']
     assert set(rows)==set(members)
     sources={v['source_id'] for v in members.values()}
-    if spec.get('panel')=='D3_DEV_FIT2':
-        assert sources=={'1492585','1683638'} and len(rows)==14
+    d3 = spec.get('panel') in ('D3_DEV_FIT2','D3_DEV_FIT')
+    if d3:
+        if 'd3_roster' in spec:
+            assert {k:v['source_id'] for k,v in members.items()} == spec['d3_roster']
+        else:
+            assert sources=={'1492585','1683638'} and len(rows)==14
         assert all(set(r['arms'])=={'S','SEP_SM','SEP_SM_V'} for r in rows.values())
     elif spec.get('panel') == 'POST_DEV_FIT_E2_4':
         assert sources == {'1184762','1290444','1492585','1683638'} and len(rows) == 28
@@ -127,7 +131,7 @@ def main(spec, out):
         result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
                     complete=len(finished),failures=failures,plan_id=spec['plan_id'],split_lock=spec['split_lock'],
                     wall_s=time.monotonic()-started)
-        if spec.get('panel')=='D3_DEV_FIT2':
+        if d3:
             result.update(panel=spec['panel'],n_sources=len(sources),n_pairs=len(rows))
         if spec.get('pcm_aliases'):
             result['pcm_aliases'] = spec['pcm_aliases']
@@ -212,7 +216,7 @@ def main(spec, out):
             save_progress()
             del model,cache
     print(save_progress(),len(finished),len(failures),flush=True)
-    if spec.get('panel')=='D3_DEV_FIT2':
+    if d3:
         from src.lanes.c3.d3_mix_summary_v34 import summarize
         summarize(spec, rows_path, out)
     if spec.get('panel') == 'POST_DEV_FIT_E2_4':
