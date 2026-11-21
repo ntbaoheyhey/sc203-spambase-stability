@@ -1,8 +1,10 @@
-Ở PQ khớp trên lưới 16 mức, E3 w=0,25 trừ blend đạt +0.24981 dB Multi-Mel-SNR [+0.09602, +0.45670] trên 32 nguồn DEV_FIT32 và +0.26265 dB [-0.03767, +0.53758] trên 28 nguồn FOCUS (CI95 theo nguồn ở các lượt có giao).
+C2 đã khóa prompt-vocal w=0,5 theo nhánh mô tả trên FOCUS (28 nguồn/140 cặp). Ở điểm đó, 9363/10000 lượt thắng cả hai fidelity trước blend và DFT0.
 
 # P1 · Đường biên fidelity–quality
 
 Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở. [Thiết kế và quyết định trước cổng](../v33/G1_RULE.md)
+
+Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. Ở điểm đã khóa, KL cũng vượt biên. Sáu trong tám chỉ số bảo vệ đã có điểm. ViSQOL và FAD-CLAP được chấm riêng. C1 cần E0 toàn luật cho đúng ứng viên trước khi khóa G1. [FREEZE theo quy tắc C2-141](../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json)
 
 | E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |
 |---|---:|---|---|---:|
@@ -24,6 +26,10 @@ C3 so Mel-SSIM và Multi-Mel-SNR với nghiệm blend mạnh nhất của từng
 | E3 w=0.5 | 28 / 140 | 7.53410 | 9565 | 435 | 9191 | 10000 | 9191/10000 (91.91%) |
 | E3 w=0.75 | 28 / 140 | 7.49720 | 9771 | 229 | 7372 | 10000 | 7372/10000 (73.72%) |
 | E3 w=1 | 28 / 140 | 7.44071 | 9997 | 3 | 3633 | 10000 | 3633/10000 (36.33%) |
+| H-C1 prompt-vocal w=0.25 | 28 / 140 | 7.57044 | 8955 | 1045 | 8447 | 10000 | 8447/10000 (84.47%) |
+| H-C1 prompt-vocal w=0.5 | 28 / 140 | 7.53381 | 9768 | 232 | 9363 | 10000 | 9363/10000 (93.63%) |
+| H-C1 prompt-vocal w=0.75 | 28 / 140 | 7.48563 | 9942 | 58 | 6646 | 10000 | 6646/10000 (66.46%) |
+| H-C1 prompt-vocal w=1 | 28 / 140 | 7.41664 | 10000 | 0 | 2908 | 10000 | 2908/10000 (29.08%) |
 
 ![Số lượt thắng và số lượt thiếu giao ở từng mức w](P1_FOCUS_JOINT.png)
 
@@ -39,6 +45,14 @@ Các hiệu dưới đây dùng 28 nguồn/140 cặp. CI95 trước blend dùng 
 | E3 w=0.75 | Multi-Mel-SNR (dB) | +0.10244 [-0.20765, +0.48748] | +1.51705 [+1.21412, +1.84935] |
 | E3 w=1 | Mel-SSIM | +0.06640 [+0.03512, +0.09492] | +0.13564 [+0.11414, +0.15728] |
 | E3 w=1 | Multi-Mel-SNR (dB) | -0.09874 [-0.50042, +0.33533] | +1.47409 [+1.12014, +1.85114] |
+| H-C1 prompt-vocal w=0.25 | Mel-SSIM | +0.03398 [-0.01196, +0.04370] | +0.03764 [+0.02994, +0.04521] |
+| H-C1 prompt-vocal w=0.25 | Multi-Mel-SNR (dB) | +0.27405 [-0.07235, +0.56606] | +1.23684 [+1.04943, +1.42642] |
+| H-C1 prompt-vocal w=0.5 | Mel-SSIM | +0.07014 [+0.03734, +0.08959] | +0.09183 [+0.07604, +0.10758] |
+| H-C1 prompt-vocal w=0.5 | Multi-Mel-SNR (dB) | +0.26838 [-0.02743, +0.62657] | +1.49943 [+1.23288, +1.79311] |
+| H-C1 prompt-vocal w=0.75 | Mel-SSIM | +0.07766 [+0.04328, +0.10500] | +0.12461 [+0.10471, +0.14472] |
+| H-C1 prompt-vocal w=0.75 | Multi-Mel-SNR (dB) | +0.05809 [-0.26403, +0.43513] | +1.51718 [+1.18718, +1.86904] |
+| H-C1 prompt-vocal w=1 | Mel-SSIM | +0.05866 [+0.02889, +0.08628] | +0.13877 [+0.11759, +0.16023] |
+| H-C1 prompt-vocal w=1 | Multi-Mel-SNR (dB) | -0.16973 [-0.61187, +0.40236] | +1.43593 [+1.05191, +1.84325] |
 
 ### E3 ở w=0,25 trên ba panel
 
@@ -85,7 +99,44 @@ Các dòng dưới có ước lượng điểm ngoài biên hoặc CI95 chạm h
 
 [FAD-CLAP ghép E3 với S trên cùng 28 nguồn và 140 cặp](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
 
-[Điểm và CI95, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv) · [Nghiệm PQ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv)
+| Hệ và w | Đã đo / 8 | Điểm trong biên / đã đo | Điểm ngoài biên | Còn thiếu |
+|---|---:|---:|---|---|
+| H-C1 prompt-vocal w=0.25 | 6/8 | 5/6 | xband | ViSQOL (0/28 nguồn), FAD-CLAP (0/28 nguồn) |
+| H-C1 prompt-vocal w=0.5 | 6/8 | 4/6 | KL, xband | ViSQOL (0/28 nguồn), FAD-CLAP (0/28 nguồn) |
+| H-C1 prompt-vocal w=0.75 | 6/8 | 4/6 | KL, xband | ViSQOL (0/28 nguồn), FAD-CLAP (0/28 nguồn) |
+| H-C1 prompt-vocal w=1 | 6/8 | 3/6 | PQ, KL, xband | ViSQOL (0/28 nguồn), FAD-CLAP (0/28 nguồn) |
+
+Các dòng dưới có ước lượng điểm ngoài biên hoặc CI95 chạm hay vượt biên. PQ dùng hiệu so với DFT0, các chỉ số còn lại dùng hiệu so với S. C3 lấy lại cùng 28 nguồn FOCUS cho mọi chỉ số. Với mỗi thuộc tính, CI95 dùng các lượt có ít nhất một nguồn mang lỗi đơn tương ứng.
+
+| Hệ và w | Chỉ số | Nguồn / cặp | Hiệu [CI95] | Phía trong biên | Lượt dùng cho CI95 |
+|---|---|---:|---:|---:|---:|
+| H-C1 prompt-vocal w=0.25 | dark | 8 / 8 | +0.000682 [-0.000452, +0.002345] | < +0.001759 | 10000/10000 |
+| H-C1 prompt-vocal w=0.25 | xband | 8 / 9 | +0.005292 [+0.000483, +0.015317] | < +0.005076 | 9998/10000 |
+| H-C1 prompt-vocal w=0.5 | PQ | 28 / 140 | +0.051267 [-0.082261, +0.173393] | > -0.050000 | 10000/10000 |
+| H-C1 prompt-vocal w=0.5 | KL | 28 / 140 | +0.000278 [+0.000184, +0.000382] | < +0.000274 | 10000/10000 |
+| H-C1 prompt-vocal w=0.5 | xband | 8 / 9 | +0.009662 [+0.001560, +0.025574] | < +0.005076 | 9998/10000 |
+| H-C1 prompt-vocal w=0.75 | PQ | 28 / 140 | +0.003091 [-0.159474, +0.156532] | > -0.050000 | 10000/10000 |
+| H-C1 prompt-vocal w=0.75 | KL | 28 / 140 | +0.000534 [+0.000371, +0.000723] | < +0.000274 | 10000/10000 |
+| H-C1 prompt-vocal w=0.75 | dark | 8 / 8 | +0.000123 [-0.001722, +0.002145] | < +0.001759 | 10000/10000 |
+| H-C1 prompt-vocal w=0.75 | xband | 8 / 9 | +0.013089 [+0.002823, +0.031475] | < +0.005076 | 9998/10000 |
+| H-C1 prompt-vocal w=1 | PQ | 28 / 140 | -0.065907 [-0.239572, +0.100862] | > -0.050000 | 10000/10000 |
+| H-C1 prompt-vocal w=1 | KL | 28 / 140 | +0.000778 [+0.000563, +0.001020] | < +0.000274 | 10000/10000 |
+| H-C1 prompt-vocal w=1 | dark | 8 / 8 | +0.000705 [-0.000753, +0.002751] | < +0.001759 | 10000/10000 |
+| H-C1 prompt-vocal w=1 | xband | 8 / 9 | +0.016242 [+0.004156, +0.036469] | < +0.005076 | 9998/10000 |
+| H-C1 prompt-vocal w=1 | volume | 17 / 18 | +0.003282 [-0.003288, +0.010139] | < +0.009284 | 10000/10000 |
+
+[Điểm và CI95, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv) · [Nghiệm PQ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv) · [Điểm và CI95, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_points.csv) · [Nghiệm PQ, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_guards.csv)
+
+### Bản phối và stem giọng trên cùng lượt nguồn
+
+E3 w=0,25 trên 17 nguồn có giọng/119 cặp. Bản phối đạt khi cả hai fidelity vượt cả blend cùng PQ và DFT0. Giọng đạt khi stem E3 gần stem tách từ bản sạch hơn blend theo cả ba bộ tách.
+
+| Trên 10.000 lượt | Giọng đạt | Giọng chưa đạt |
+|---|---:|---:|
+| Bản phối đạt | 8812 | 2 |
+| Bản phối chưa đạt | 430 | 756 |
+
+Cả hai phép đo cùng có giao PQ ở 9282 lượt và cùng thiếu giao ở 718 lượt. [Kiểm độc lập từ các điểm gốc](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv)
 
 ### Lượt khớp PQ và lượt E3 thắng blend trên toàn bộ mẫu lặp
 

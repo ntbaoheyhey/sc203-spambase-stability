@@ -1108,6 +1108,30 @@ def frozen_e3_panels(focus, path):
     return [*lines, "", f"[Hai panel C3 bổ sung trên DEV_FIT32 và bản phối có giọng]({report_link(path)})"], groups
 
 
+def mix_vocal_joint_k4(path):
+    rows = [r for r in optional_summary(path) if r.get("k4_status") == "MATCH" and
+            (r["scope"], r["arm"], r["fixed_control"], r["dft0_w"], r["blend_nodes"], r["n_sources"],
+             r["n_pairs"], r["draws"], r["seed"]) ==
+            ("vocal_panel", PRACTICAL[1], "DFT0_SONIC", "1", "16", "17", "119", "10000", "20261120")]
+    if not rows:
+        return []
+    row, = rows
+    both, mix, stem, neither = (int(row[k]) for k in ("both", "mix_only", "stem_only", "neither"))
+    support = [int(row[k]) for k in ("both_supported", "mix_only_supported", "stem_only_supported", "neither_supported")]
+    if (min(both, mix, stem, neither) < 0 or both + mix + stem + neither != 10000
+            or both + mix != int(row["mix_wins"]) or both + stem != int(row["stem_wins"])
+            or sum(support) != 10000 or min(support) < 0 or both > support[0] or neither < support[3]
+            or int(row["draw_mismatches"]) != 0):
+        raise ValueError("Inconsistent verified mixture and vocal counts")
+    return ["", "### Bản phối và stem giọng trên cùng lượt nguồn", "",
+            "E3 w=0,25 trên 17 nguồn có giọng/119 cặp. Bản phối đạt khi cả hai fidelity vượt cả blend cùng PQ "
+            "và DFT0. Giọng đạt khi stem E3 gần stem tách từ bản sạch hơn blend theo cả ba bộ tách.", "",
+            "| Trên 10.000 lượt | Giọng đạt | Giọng chưa đạt |",
+            "|---|---:|---:|", f"| Bản phối đạt | {both} | {mix} |", f"| Bản phối chưa đạt | {stem} | {neither} |",
+            "", f"Cả hai phép đo cùng có giao PQ ở {row['both_supported']} lượt và cùng thiếu giao ở "
+            f"{row['neither_supported']} lượt. [Kiểm độc lập từ các điểm gốc]({report_link(path)})"]
+
+
 def operating_point_summary(folders, out, frozen_panel_path=None):
     """Report C3's common-draw counts and paired intervals on the locked FOCUS panel."""
     families = {"IAD_SONIC": "E3", "IAD_PLABELS_VSTEM_SONIC": "H-C1 prompt-vocal"}
@@ -2305,8 +2329,16 @@ def main():
     e3_operating = base / "sc203-c3-v34-operating-e3-focus-r1"
     if grid_sizes == {"16"} and dft_release and (e3_operating / "operating_points.csv").is_file():
         operating_dirs.insert(0, e3_operating)
+    hc1_operating = base / "sc203-c3-v34-hc1-operating-focus-r1"
+    current_hc1 = (args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2" and grid_sizes == {"16"}
+                   and dft_release and (hc1_operating / "operating_points.csv").is_file())
+    if current_hc1 and not args.operating_dir:
+        operating_dirs.append(hc1_operating)
     operating_lines = operating_point_summary(operating_dirs, out,
         base / "sc203-c3-v34-operating-e3-fit-vocal-r1/operating_points.csv")
+    if operating_lines:
+        operating_lines.extend(mix_vocal_joint_k4(
+            base / "sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv"))
     e2_rows = panels.get("DEV_FIT_E2_4")
     plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name,
          iads_range, eq_comparisons, conditioning_points, e2_rows, xband=xband, stems=stems)
@@ -2388,6 +2420,21 @@ def main():
         checked = base / f"sc203-c3-v34-blend{knots}-w025-k4-r1/e3_blend_k4.csv"
         if checked.is_file():
             headline_source += f" · [Phép tính lại từ PQ và fidelity gốc ở w=0,25]({report_link(checked)})"
+    selection_lines = []
+    freeze = c2_dir / "jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+    if current_hc1 and freeze.is_file():
+        selected = json.loads(freeze.read_text())
+        if (selected["scope"], selected["status"], selected["selection_basis"], selected["c3_output"].split("/")[-1]) == (
+                "FOCUS_union", "COMPLETE_ROUND2_SELECTION", "DESCRIPTIVE_FALLBACK", hc1_operating.name):
+            point = selected["points"][selected["selected_arm"]]
+            w = f"{selected['selected_w']:g}".replace(".", ",")
+            lead = (f"C2 đã khóa prompt-vocal w={w} theo nhánh mô tả trên FOCUS "
+                    f"({selected['n_sources']} nguồn/{selected['n_pairs']} cặp). Ở điểm đó, "
+                    f"{point['joint_wins']}/{selected['draws']} lượt thắng cả hai fidelity trước blend và DFT0.")
+            selection_lines = ["", "Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. Ở điểm đã khóa, "
+                               "KL cũng vượt biên. Sáu trong tám chỉ số bảo vệ đã có điểm. ViSQOL và FAD-CLAP "
+                               "được chấm riêng. C1 cần E0 toàn luật cho đúng ứng viên trước khi khóa G1. "
+                               f"[FREEZE theo quy tắc C2-141]({report_link(freeze)})"]
     e0_lines = []
     if args.candidate_e0:
         path, arm = args.candidate_e0
@@ -2400,6 +2447,7 @@ def main():
         "# P1 · Đường biên fidelity–quality",
         "",
         "Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở. [Thiết kế và quyết định trước cổng](../v33/G1_RULE.md)",
+        *selection_lines,
         "",
         *(["| E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |",
            "|---|---:|---|---|---:|", *headline_rows, "", headline_source, ""]

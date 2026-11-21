@@ -198,6 +198,23 @@ class ParetoControls(unittest.TestCase):
             self.assertNotIn("Bản phối có giọng · 17/119", groups)
             self.assertIn("17 / 119 dự kiến", "\n".join(lines))
 
+    def test_report_uses_the_joint_mix_and_stem_count_only_after_k4(self):
+        release = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv"
+        report = "\n".join(self.pareto.mix_vocal_joint_k4(release))
+        self.assertIn("| Bản phối đạt | 8812 | 2 |", report)
+        self.assertIn("| Bản phối chưa đạt | 430 | 756 |", report)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "mix_vocal_joint_k4.csv"
+            path.write_text("k4_status\nREVIEW\n")
+            self.assertEqual(self.pareto.mix_vocal_joint_k4(path), [])
+            row, = self.pareto.optional_summary(release)
+            with path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=row)
+                writer.writeheader()
+                writer.writerow(dict(row, both=row["mix_wins"]))
+            with self.assertRaisesRegex(ValueError, "mixture and vocal counts"):
+                self.pareto.mix_vocal_joint_k4(path)
+
     def test_guard_coverage_and_fad_use_the_exact_arm_and_source_draws(self):
         source = ROOT / "outputs/lanes/c3/devfit32_v34"
         e3 = "IAD_SONIC_w0250"

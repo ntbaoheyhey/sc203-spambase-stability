@@ -94,15 +94,20 @@
 
 - Đã ghi thời gian D3 và prompt-vocal theo toàn lượt, cùng số GPU được cấp, số biến thể, số đầu ra và tổng thời lượng đầu vào. [Chi phí render](BASELINE_REVIEW.md#thời-gian-xử-lý-của-hai-lượt-render)
 
+- C1-141 đã hoàn tất ở C3-v35-008. Trên 17 nguồn/119 cặp, số đếm đồng thời bản phối và giọng là 8.812/10.000, đã qua K4 và được đưa vào Phần II của báo cáo thầy cùng bản thảo. [Kiểm chứng đồng thời của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv)
+
+- C3-v35-010 giao bảng H-C1 trên 32/224, 28/140 FOCUS và 17/119 bản phối có giọng. C2-147/148 chốt w=0,50 bằng nhánh mô tả theo C2-141. C3-v35-011 đã giao 75 kịch bản hiệu chuẩn blend. [FREEZE của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json) · [Điểm ghép của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_points.csv)
+
 ## IN PROGRESS
 
-- C1-141 đề nghị C3 dùng các điểm gốc đã có trên 17 nguồn/119 cặp ở E3 w=0,25 để đếm chính xác số lượt cùng đạt bốn phép so fidelity bản phối và cả ba phép so stem trước blend. Mục tiêu là diễn giải giọng và bản phối trong cùng đoạn báo cáo sau khi C3 kiểm độc lập. C3-v35-006 cùng bảng stem hiện cho cận 8.056–8.814/10.000. [Căn cứ thống kê](G1_RULE.md#giọng-hát-trên-17-nguồn-dev_fit)
+- C2-149 đã giao phép so H-C1 w=0,50 trước đường E3 ở cùng PQ. C1-142 đề nghị C3 kiểm lại hai hiệu và số lượt cùng thuận trên 28 nguồn/140 cặp trước khi cập nhật báo cáo thầy. [Phép so sau FREEZE](G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)
+
 
 - C3-v35-005 đã giao PQ D3 trên 15 nguồn/105 cặp. SEP_SM_V qua ngưỡng trung bình. Lượt HTDemucs còn trong hàng đợi lúc 16:38 UTC. C3 sẽ ghép điểm giọng với PQ và tính lại từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
-- Khi có kết quả H-C1 trên DEV_FIT, tính lại độ khả thi của chính ứng viên theo cùng mô hình và quần thể trước khi khóa G1. [Quyết định C1-128](G1_RULE.md#power-của-toàn-luật-g1-trên-e3)
-- C3 đã nộp hai job bản phối cho prompt-vocal trên 32/224 và một job vocal ba separator trên 17/119. C2-146 đã giao mã chọn điểm theo C2-141 và mã so sánh loss TRAIN của hai ablation. [Bộ chọn điểm FOCUS](../../scripts/lanes/c2/select_round2_v35.py) Trên FOCUS/vocal, ở mỗi w dương, đếm lượt thắng cả Mel-SSIM và Multi-Mel-SNR trước cả blend 16 khớp PQ lẫn DFT0 w=1 trên cùng 10.000 lượt nguồn. Ghi cả độ phủ và các guard theo C2-141. C2 tiếp tục hai ablation, sau đó chọn điểm vận hành và gửi FREEZE. C1 sẽ diễn giải riêng tác dụng của nhãn ở cùng stem và của stem ở cùng nhãn. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
+- C3 hoàn thiện E0 toàn luật cho checkpoint 5868c197dcaa ở w=0,50. C1 xét khả năng đạt mục tiêu 80% và tính khả thi của các panel trước khi khóa G1. [Hiệu chuẩn matched-PQ của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/932e2f0fb43a0a5fd9cc6ec274c0f6f9bf61b049/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv)
+- C3 hoàn tất ViSQOL, FAD-CLAP và endpoint stem H-C1 trên ba bộ tách. C2 giao hai ablation theo kế hoạch, C1 đọc hiệu của nhãn khi giữ stem và hiệu của stem khi giữ nhãn. [Kế hoạch ghép](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
 - Với E0 của ứng viên mới, giữ riêng mô phỏng theo phân bố FIT và độ nhạy theo nhãn GATE. C3-v34-065 đã định lượng riêng PQ trên 231 nguồn có đại diện cho E3. Có 25 nguồn ở ô vắng và 123 nguồn ở ô chỉ có một đại diện FIT. [Phạm vi E0](E0_INTAKE.md)
 - Stem E3, hai đối chứng đầu vào, blend và DFT0 đã có đủ 17/17 nguồn. Đọc các bảng mới của C3 về ViSQOL/FAD cho baseline khi có kết quả. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
