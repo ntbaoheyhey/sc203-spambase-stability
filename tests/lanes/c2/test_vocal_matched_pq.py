@@ -1,12 +1,18 @@
+import csv
+import io
 import json
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
-from compare_vocal_matched_pq import E3, MODELS, best_stem_distances, round2_grids, summarize
+from compare_vocal_matched_pq import E3, MODELS, best_stem_distances, main, round2_grids, summarize
 from request_devfit32 import round2_comparisons
 
 
@@ -24,6 +30,53 @@ def linear_solutions(target, curve):
 
 
 class VocalMatchedPQ(unittest.TestCase):
+    def test_single_ablation_cli_uses_frozen_target_and_multi_panel_pq_export(self):
+        target = [a.replace('IAD_SONIC', 'IAD_PLABELS_VSTEM_SONIC') for a in E3]
+        plan = round2_comparisons(target)
+        control = plan['controls']['H-C2']
+        items = [dict(source_id=str(s), row_id=f'{s}-{i}', vocal_label='vocal' if s < 2 else 'instrumental')
+                 for s in range(32) for i in range(7)]
+        arms = ['S', target[2], *control]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            request, stems, scores = (root / n for n in ('request.json', 'distances.jsonl', 'scores.csv'))
+            request.write_text(json.dumps(dict(split='DEV_FIT', gate_eligible=False, n_pairs=224, items=items,
+                                               candidate_arms=target, requested_comparisons={'round2_ablation': plan})))
+            with stems.open('w') as stream:
+                for item in items[:14]:
+                    for model in MODELS:
+                        for arm, distance in zip(arms, [4, 2, 3, 3.25, 3.5, 3.75, 4]):
+                            row = dict(source_id=item['source_id'], row_id=item['row_id'], model=model, arm=arm,
+                                       distance=distance, floor=1 if arm == 'S' else None,
+                                       clean_sha=item['row_id'], recipe='fixed')
+                            stream.write(json.dumps(row) + '\n')
+            with scores.open('w', newline='') as stream:
+                writer = csv.writer(stream)
+                writer.writerow(('scope', 'source_id', 'arm', 'metric', 'n_variants', 'n_eligible', 'value'))
+                for scope in ('vocal_panel', 'DEV_FIT32', 'FOCUS_union'):
+                    for source in range(2):
+                        for arm, q in zip(arms, [0, .5 + source, 0, .25, .5, .75, 1]):
+                            writer.writerow((scope, source, arm, 'pq', 7, 7, q))
+            argv = ['compare_vocal_matched_pq.py', '--distances', str(stems), '--source-scores', str(scores),
+                    '--round2-request', str(request), '--controls', 'H-C2', '--target-w', '0.5', '--exact-support']
+            samples = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+            modules = dict(devfit32_tables_v34=SimpleNamespace(SEED=1, draws=lambda n: samples),
+                           matched_power_v34=SimpleNamespace(crossing_fractions=linear_solutions))
+            body = io.StringIO()
+            with patch.object(sys, 'argv', argv), patch.object(sys, 'path', sys.path.copy()), \
+                    patch.dict(sys.modules, modules), redirect_stdout(body):
+                main()
+        rows = list(csv.DictReader(io.StringIO(body.getvalue())))
+        self.assertEqual(len(rows), 2 * len(MODELS))
+        self.assertEqual({r['reference'] for r in rows}, {'H-C2'})
+        self.assertEqual({(r['n_sources'], r['n_pairs'], r['target_w']) for r in rows}, {('2', '14', '0.5')})
+        for row in rows:
+            fixed = row['comparison'] == 'same_w'
+            self.assertEqual(int(row['exact_supported']), 4 if fixed else 3)
+            self.assertEqual(int(row['supported_draws']), 4 if fixed else 3)
+            self.assertAlmostEqual(float(row['control_mix_pq']), .5 if fixed else 1.)
+            self.assertAlmostEqual(float(row['recovery_gain']), .5 if fixed else 2/3)
+
     def test_ablation_request_preserves_full_target_and_rejects_swapped_controls(self):
         arms = [arm.replace('IAD_SONIC', 'IAD_PNULL_VSTEM_SONIC') for arm in E3]
         comparison = round2_comparisons(arms)

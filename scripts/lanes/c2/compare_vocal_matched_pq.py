@@ -1,4 +1,4 @@
-"""Match vocal stem distances at E3's whole-mix PQ on a common, complete DEV_FIT vocal cohort."""
+"""Compare decoder stem recovery on common DEV_FIT vocal sources at matched whole-mix PQ."""
 import argparse
 import csv
 import json
@@ -13,7 +13,7 @@ from blend_extension_matched_pq import ROOT, STRENGTHS, mean_crossings
 from blend_grid_v34 import blend_grid
 from compare_condition_pq_v34 import FAMILIES
 from compare_pq_controls_v34 import ordered_bootstrap_batches
-from compare_vocal_operating_points import E3, MODELS, measured_panel
+from compare_vocal_operating_points import E3, MODELS, REQUEST, measured_panel
 
 
 def best_stem_distances(target, curve, fractions):
@@ -29,28 +29,32 @@ def best_stem_distances(target, curve, fractions):
     return best
 
 
-def distance_gains(means, target_index, curves, fractions):
+def distance_gains(means, target_index, curves, fractions, fixed_control=None):
     target = means[:, target_index]
     gains = {name: best_stem_distances(target, means[:, columns], fractions) - target[:, 1:]
              for name, (columns, _) in curves.items()}
-    # Requiring every control propagates a missing crossing as NaN.
-    gains['joint'] = np.minimum.reduce(list(gains.values()))
+    if len(curves) > 1:
+        # Requiring every control propagates a missing crossing as NaN.
+        gains['joint'] = np.minimum.reduce(list(gains.values()))
+    if fixed_control is not None:
+        gains['same_w'] = means[:, fixed_control, 1:] - target[:, 1:]
     return gains
 
 
-def exact_counts(sample, target_columns, curves, fractions):
+def exact_counts(sample, target_columns, curves, fractions, fixed_controls=None):
     n = len(sample)
-    totals = {(i, name): [0, 0] for i in target_columns for name in (*curves, 'joint')}
-    compositions = {key: set() for key in totals}
+    fixed_controls = fixed_controls or {}
+    totals, compositions = {}, {}
     for indices in ordered_bootstrap_batches(n):
         means = sample[indices].mean(axis=1)
         sorted_indices = np.sort(indices, axis=1)
         for i in target_columns:
-            for name, gain in distance_gains(means, i, curves, fractions).items():
+            for name, gain in distance_gains(means, i, curves, fractions, fixed_controls.get(i)).items():
                 valid = np.isfinite(gain).all(axis=1)
-                totals[i, name][0] += int(valid.sum())
-                totals[i, name][1] += int((valid & (gain > 0).all(axis=1)).sum())
-                compositions[i, name].update(map(tuple, sorted_indices[valid]))
+                counts = totals.setdefault((i, name), [0, 0])
+                counts[0] += int(valid.sum())
+                counts[1] += int((valid & (gain > 0).all(axis=1)).sum())
+                compositions.setdefault((i, name), set()).update(map(tuple, sorted_indices[valid]))
     return {key: (*counts, len(compositions[key])) for key, counts in totals.items()}
 
 
@@ -66,13 +70,21 @@ def summarize(panel, arms, curves, indices, seed, fractions, exact=False, target
     s_index = arms.index('S')
     excess = means(distances[:, :, s_index] - floors)
     target_columns = [arms.index(arm) for arm in target_arms]
-    counts = exact_counts(sample, target_columns, curves, fractions) if exact else {}
+    names = tuple(curves)
+    fixed_controls = {}
+    if len(names) == 1 and names[0] in ('H-C1', 'H-C2'):
+        columns, coordinates = curves[names[0]]
+        by_strength = dict(zip(coordinates, columns))
+        for arm, column in zip(target_arms, target_columns):
+            strength = int(arm.rsplit('_w', 1)[1]) / 1000
+            fixed_controls[column] = by_strength[strength]
+    counts = exact_counts(sample, target_columns, curves, fractions, fixed_controls) if exact else {}
     grid = {name: dict(zip((arms[j] for j in columns), map(float, coordinates)))
             for name, (columns, coordinates) in curves.items()}
-    names = tuple(curves)
     rows = []
-    for w, i in zip(STRENGTHS, target_columns):
-        gains = distance_gains(values, i, curves, fractions)
+    for arm, i in zip(target_arms, target_columns):
+        w = int(arm.rsplit('_w', 1)[1])
+        gains = distance_gains(values, i, curves, fractions, fixed_controls.get(i))
         hits = {}
         bounds = {}
         for name, (columns, coords) in curves.items():
@@ -82,17 +94,17 @@ def summarize(panel, arms, curves, indices, seed, fractions, exact=False, target
             if bool(hits[name]) != np.isfinite(gains[name][0]).all():
                 raise ValueError(f'Inconsistent mean support for {name}')
         support = np.column_stack([np.isfinite(gains[name][1:]).all(axis=1) for name in names])
-        labels = dict(first_control=names[0], second_control=names[1])
+        labels = dict(zip(('first_control', 'second_control', 'third_control'), names))
+        coverage = {}
         if len(names) == 2:
             first, second = support.T
             coverage = dict(draws_both=int((first & second).sum()), draws_first_only=int((first & ~second).sum()),
                             draws_second_only=int((~first & second).sum()), draws_neither=int((~first & ~second).sum()))
-        else:
-            labels['third_control'] = names[2]
+        elif len(names) == 3:
             counts_by_pattern = {''.join(map(str, bits)): int(np.all(support == bits, axis=1).sum())
                                  for bits in product((0, 1), repeat=len(names))}
             coverage = dict(draws_all=int(support.all(axis=1).sum()), support_patterns=json.dumps(counts_by_pattern))
-        operating_point = (dict(e3_w=w / 1000) if tuple(target_arms) == E3 else
+        operating_point = (dict(e3_w=w / 1000) if arm in E3 else
                            dict(target_family=target_arms[0].rsplit('_w', 1)[0], target_w=w / 1000))
         common = dict(n_sources=len(sources), n_pairs=pairs, target_sources=target_n, target_pairs=target_pairs,
                       **labels, **operating_point, target_mix_pq=values[0, i, 0],
@@ -112,7 +124,7 @@ def summarize(panel, arms, curves, indices, seed, fractions, exact=False, target
                 ratio_draws_ok = len(den) > 0 and not bad and excess[0, m] > 0
                 rlo, rhi = np.quantile(distances_boot / den, [.025, .975]) if ratio_draws_ok else (None, None)
                 full = point and len(valid) > 0 and valid.all()
-                rows.append(dict(**common, model=model, reference=name, point_supported=point,
+                row = dict(**common, model=model, reference=name, point_supported=point,
                     e3_distance=values[0, i, m + 1], s_distance=values[0, s_index, m + 1],
                     mean_floor=floors[:, m].mean(),
                     matched_control_distance=values[0, i, m + 1] + gain[0, m] if point else None,
@@ -127,7 +139,17 @@ def summarize(panel, arms, curves, indices, seed, fractions, exact=False, target
                     exact_ordered_draws=len(sources) ** len(sources) if exact else None,
                     exact_supported=ordered, exact_all_three_closer=positive,
                     exact_total_compositions=comb(2 * len(sources) - 1, len(sources)) if exact else None,
-                    exact_supported_compositions=compositions))
+                    exact_supported_compositions=compositions)
+                if len(names) == 1:
+                    row['reference'] = names[0]
+                    row['comparison'] = 'same_w' if name == 'same_w' else 'matched_pq'
+                    row['target_distance'] = row.pop('e3_distance')
+                    row['control_distance'] = row.pop('matched_control_distance')
+                    row['control_mix_pq'] = values[0, i, 0] if point else None
+                    if name == 'same_w':
+                        row['control_mix_pq'] = values[0, fixed_controls[i], 0]
+                        row['mean_crossing_intervals'] = None
+                rows.append(row)
     return rows
 
 
@@ -148,12 +170,14 @@ def main():
     parser.add_argument('--source-scores', type=Path, required=True, help='C3 source_arm_metric.csv for whole-mix PQ')
     parser.add_argument('--controls', nargs='+', required=True, choices=(*FAMILIES, 'blend', 'H-C1', 'H-C2'))
     parser.add_argument('--round2-request', type=Path, help='Use the full and ablation grids in a C2 DEV_FIT32 request')
+    parser.add_argument('--target-w', type=float, choices=[w / 1000 for w in STRENGTHS],
+                        help='Use this target strength with the measured control grid')
     parser.add_argument('--blend-request', type=Path, help='C4 request with coordinates for a refined blend grid')
     parser.add_argument('--exact-support', action='store_true', help='Also enumerate ordered resamples of a small cohort')
     parser.add_argument('--c3-root', type=Path, default=ROOT)
     args = parser.parse_args()
-    if len(args.controls) not in (2, 3) or len(set(args.controls)) != len(args.controls):
-        parser.error('Choose two or three distinct control curves')
+    if len(args.controls) > 3 or len(set(args.controls)) != len(args.controls):
+        parser.error('Choose one to three distinct control curves')
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
     from matched_power_v34 import crossing_fractions
@@ -164,6 +188,8 @@ def main():
         target_arms, decoder_grids = round2_grids(json.loads(args.round2_request.read_text()))
     if any(name != 'blend' and name not in decoder_grids for name in args.controls):
         parser.error('The control curves must belong to the requested design round')
+    if args.target_w is not None:
+        target_arms = [arm for arm in target_arms if int(arm.rsplit('_w', 1)[1]) == round(args.target_w * 1000)]
     arms = ['S', *target_arms]
     curves = {}
     for name in args.controls:
@@ -174,7 +200,8 @@ def main():
             coordinates = np.array(STRENGTHS) / 1000
         arms.extend(a for a in selected if a not in arms)
         curves[name] = ([arms.index(a) for a in selected], coordinates)
-    panel = measured_panel([(path, set(arms)) for path in args.distances], args.source_scores, arms)
+    panel = measured_panel([(path, set(arms)) for path in args.distances], args.source_scores, arms,
+                           request_path=args.round2_request or REQUEST)
     n = len(panel[0])
     rows = summarize(panel, arms, curves, draws(n) if n > 1 else [], SEED, crossing_fractions,
                      args.exact_support, target_arms)
