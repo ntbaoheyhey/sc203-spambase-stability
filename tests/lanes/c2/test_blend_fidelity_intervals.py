@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
+from itertools import product
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -12,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2')
 from blend_fidelity_intervals import strict_intervals
 from blend_extension_matched_pq import completed_sources, mean_crossings
 from blend_grid_v34 import blend_grid, grid_columns, score_rows
-from compare_pq_controls_v34 import compare_controls, support_counts
+from compare_pq_controls_v34 import compare_controls, ordered_bootstrap_batches, support_counts
 
 
 class BlendCoordinates(unittest.TestCase):
@@ -77,6 +78,32 @@ class BlendCoordinates(unittest.TestCase):
         self.assertAlmostEqual(mel['conditional_lo'], np.quantile([.05, -.1], .025))
         self.assertAlmostEqual(snr['conditional_hi'], .1)
 
+    def test_crossings_from_current_scorer_preserve_distinct_neighbouring_roots(self):
+        def fractions(target, curve):
+            for j, (left, right) in enumerate(zip(curve[0, :-1, 0], curve[0, 1:, 0])):
+                if left != right:
+                    f = (target[0, 0] - left) / (right - left)
+                    v = np.array([f if 0 <= f <= 1 else np.nan])
+                    yield j, v, v
+                else:
+                    hit = left == target[0, 0]
+                    yield j, np.array([0. if hit else np.nan]), np.array([1. if hit else np.nan])
+        grid = [0., .5, 1.]
+        self.assertEqual(mean_crossings(grid, [7., 7., 7.], np.nextafter(7., np.inf), crossing_fractions=fractions), [])
+        hits = mean_crossings(grid, [0., 1. + 1e-13, 0.], 1., crossing_fractions=fractions)
+        self.assertEqual(len(hits), 2)
+        self.assertLess(hits[0][1], hits[1][0])
+        self.assertLess(hits[1][0] - hits[0][1], 1e-12)
+        self.assertEqual(mean_crossings(grid, [1., 1., 1.], 1., crossing_fractions=fractions), [[0., 1.]])
+
+    def test_exact_batches_include_every_order_at_bounded_size(self):
+        for n in (1, 3, 4):
+            batches = list(ordered_bootstrap_batches(n, batch_size=5))
+            self.assertLessEqual(max(map(len, batches)), 5)
+            self.assertEqual(list(map(tuple, np.concatenate(batches))), list(product(range(n), repeat=n)))
+        with self.assertRaisesRegex(ValueError, 'exact-enumeration'):
+            next(ordered_bootstrap_batches(17))
+
     def test_equal_waveforms_give_no_strict_joint_gain(self):
         rows = compare_controls(np.ones((3, 2)), np.zeros((3, 2)), ['mel_ssim', 'mmsnr'])
         for row in rows:
@@ -103,9 +130,11 @@ class BlendCoordinates(unittest.TestCase):
             (root / 'requests/v34_e3_iad_devfit32_full.json').write_text(json.dumps(request))
             table = root / 'scores.csv'
             header = 'source_id,arm,metric,n_variants,n_eligible,value'
-            focus = SimpleNamespace(population=lambda rows: (set(), set(), {'a2','b1'}))
+            focus = SimpleNamespace(population=lambda rows: (set(), {'a1','a2'}, {'a2','b1'}))
             with patch('blend_extension_matched_pq.C2_OUTPUT', root), patch.dict(sys.modules, {'e0_focus_v34': focus}):
                 table.write_text(header+'\na,S,pq,2,2,8\n')
+                ids, counts, _ = completed_sources(table, ['S'], ['pq'], include_pilot=True, scope='vocal_panel')
+                self.assertEqual((ids, dict(counts)), (['a'], {'a': 2}))
                 with self.assertRaisesRegex(ValueError, 'scope=FOCUS_union'):
                     completed_sources(table, ['S'], ['pq'], include_pilot=True, scope='FOCUS_union')
                 table.write_text('scope,'+header+'\nDEV_FIT32,a,S,pq,2,2,8\nFOCUS_union,a,S,pq,1,1,7\n'

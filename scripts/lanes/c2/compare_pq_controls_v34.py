@@ -3,6 +3,8 @@ import argparse
 import csv
 import json
 import sys
+from itertools import islice, product
+from math import comb
 from pathlib import Path
 
 import numpy as np
@@ -74,14 +76,16 @@ def endpoint_bounds(e3, iads, ends, scope, sources, counts, seed):
 
 
 def matched_rows(e3, iads, blend, alpha, scope, sources, counts, seed):
+    import matched_power_v34
     from matched_power_v34 import METRICS, matched_fidelity
 
     rows = []
+    fractions = getattr(matched_power_v34, 'crossing_fractions', None)
     for i, strength in enumerate(STRENGTHS):
         target = e3[:, i]
         pq = target[0, 0]
-        blend_hits = mean_crossings(alpha, blend[0, :, 0], pq)
-        iads_hits = mean_crossings(np.array(STRENGTHS) / 1000, iads[0, :, 0], pq)
+        blend_hits = mean_crossings(alpha, blend[0, :, 0], pq, crossing_fractions=fractions)
+        iads_hits = mean_crossings(np.array(STRENGTHS) / 1000, iads[0, :, 0], pq, crossing_fractions=fractions)
         blend_gaps = matched_fidelity(target, blend)
         iads_gaps = matched_fidelity(target, iads)
         if (bool(blend_hits) != np.isfinite(blend_gaps[0]).all()
@@ -101,14 +105,62 @@ def matched_rows(e3, iads, blend, alpha, scope, sources, counts, seed):
     return rows
 
 
+def ordered_bootstrap_batches(n, batch_size=512):
+    """Preserve the source addition order used by the C3 bootstrap, including floating-point ties."""
+    if n < 1 or batch_size < 1:
+        raise ValueError('A positive cohort and batch size are required')
+    if n ** n > 1_000_000:
+        raise ValueError(f'{n ** n:,} ordered draws exceed the local exact-enumeration limit. '
+                         'Omit --exact-support to use the source bootstrap draws.')
+    samples = product(range(n), repeat=n)
+    while batch := list(islice(samples, batch_size)):
+        yield np.asarray(batch, dtype=np.intp)
+
+
+def exact_joint_rows(sample, scope, sources, counts, grid_points):
+    """Evaluate both curves on every ordered resample of a small complete cohort."""
+    from matched_power_v34 import matched_fidelity
+
+    n = len(sources)
+    totals = np.zeros((len(STRENGTHS), 5), dtype=np.int64)
+    supported_compositions = [set() for _ in STRENGTHS]
+    boundaries = [len(STRENGTHS), 2 * len(STRENGTHS)]
+    for indices in ordered_bootstrap_batches(n):
+        e3, iads, blend = np.split(sample[indices].mean(axis=1), boundaries, axis=1)
+        for i in range(len(STRENGTHS)):
+            blend_gaps = matched_fidelity(e3[:, i], blend)
+            iads_gaps = matched_fidelity(e3[:, i], iads)
+            blend_hit = np.isfinite(blend_gaps).all(axis=1)
+            iads_hit = np.isfinite(iads_gaps).all(axis=1)
+            both = blend_hit & iads_hit
+            positive = both & (np.minimum(blend_gaps, iads_gaps) > 0).all(axis=1)
+            totals[i] += (both.sum(), (blend_hit & ~iads_hit).sum(), (~blend_hit & iads_hit).sum(),
+                          (~(blend_hit | iads_hit)).sum(), positive.sum())
+            supported_compositions[i].update(map(tuple, np.sort(indices[both], axis=1)))
+
+    total = n ** n
+    if not np.all(totals[:, :4].sum(axis=1) == total):
+        raise ValueError('Support counts do not exhaust the ordered bootstrap samples')
+    rows = []
+    for i, strength in enumerate(STRENGTHS):
+        joint, blend_only, iads_only, neither, positive = totals[i]
+        rows.append(dict(scope=scope, n_sources=n, n_pairs=sum(counts[sid] for sid in sources),
+                         grid_points=grid_points, e3_w=strength / 1000, total_compositions=comb(2 * n - 1, n),
+                         total_ordered_samples=total, joint_compositions=len(supported_compositions[i]),
+                         joint_ordered_samples=joint, blend_only=blend_only, iads_only=iads_only, neither=neither,
+                         both_fidelities_positive=positive, joint_fraction=joint / total))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_scores', type=Path, help='C3 source_arm_metric.csv or a scoped source table')
     parser.add_argument('--c3-root', type=Path, default=ROOT)
-    parser.add_argument('--scope', choices=('DEV_FIT32', 'FOCUS_union'), default='DEV_FIT32',
-                        help='FOCUS requires scores averaged within source on the locked FOCUS rows')
-    parser.add_argument('--support-bounds', action='store_true',
-                        help='Use only PQ of E3, IAD-S, S and X to bound joint support')
+    parser.add_argument('--scope', choices=('DEV_FIT32', 'FOCUS_union', 'vocal_panel'), default='DEV_FIT32',
+                        help='FOCUS uses scoped source means. The vocal panel selects entire sources from the full table.')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--support-bounds', action='store_true', help='Bound joint support using only endpoint and IAD PQ')
+    mode.add_argument('--exact-support', action='store_true', help='Enumerate all ordered bootstrap samples for a small complete cohort')
     parser.add_argument('--blend-request', type=Path, help='C4 DEV_FIT request specifying the blend coordinates')
     args = parser.parse_args()
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
@@ -125,12 +177,15 @@ def main():
     sources, counts, sample = completed_sources(args.source_scores, e3_arms + iads_arms + blend_arms, metrics,
                                                 include_pilot=True, scope=args.scope,
                                                 require_all_blend_arms=not args.support_bounds)
-    boundaries = [len(e3_arms), len(e3_arms) + len(iads_arms)]
-    e3, iads, blend = np.split(resampled_means(sample, draws), boundaries, axis=1)
-    if args.support_bounds:
-        rows = endpoint_bounds(e3, iads, blend, args.scope, sources, counts, SEED)
+    if args.exact_support:
+        rows = exact_joint_rows(sample, args.scope, sources, counts, len(blend_arms))
     else:
-        rows = matched_rows(e3, iads, blend, alpha, args.scope, sources, counts, SEED)
+        boundaries = [len(e3_arms), len(e3_arms) + len(iads_arms)]
+        e3, iads, blend = np.split(resampled_means(sample, draws), boundaries, axis=1)
+        if args.support_bounds:
+            rows = endpoint_bounds(e3, iads, blend, args.scope, sources, counts, SEED)
+        else:
+            rows = matched_rows(e3, iads, blend, alpha, args.scope, sources, counts, SEED)
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator='\n')
     writer.writeheader()
     writer.writerows(rows)
