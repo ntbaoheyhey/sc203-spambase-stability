@@ -104,6 +104,48 @@ class OperatingPoints(unittest.TestCase):
         row,_ = self.worker.fidelity_result(matrix,['S','X'],dict(prefix,target_pairs=9))
         self.assertEqual((row['status'],row['joint_wins']),('INCOMPLETE_FOCUS',None))
 
+    def test_secondary_mix_panels_use_their_own_sources_and_guards_stay_on_focus(self):
+        members, scores = {}, {}
+        spec = dict(rows=members,grid_points=16,type_margins={k:.01 for k in self.worker.TYPE_ENDPOINTS})
+        grid = self.worker.blend_grid(spec)
+        for i in range(32):
+            for j in range(7):
+                key = f'{i}-{j}'
+                single = 17<=i<28 and (j==0 or (j==1 and i<27))
+                members[key] = dict(source_id=str(i),vocal_label='vocal' if i<17 else 'instrumental',
+                                    types=['dark' if single else 'noise'],hidden_clipping=[False])
+                for index,arm in enumerate(grid):
+                    scores[key,arm] = dict(pq=index/15,mel_ssim=0.,mmsnr=0.)
+                scores[key,'DFT0_SONIC'] = dict(pq=.5,mel_ssim=0.,mmsnr=0.)
+                delta = 1. if i<17 else -2.
+                for arm in self.worker.operating_grid(spec)[1:]:
+                    scores[key,arm] = dict(pq=.5,mel_ssim=delta,mmsnr=delta)
+        def read(path):
+            with path.open() as f:
+                return list(csv.DictReader(f))
+        with TemporaryDirectory() as tmp, patch.object(self.worker,'draws',lambda n:np.tile(np.arange(n),(3,1))):
+            root = Path(tmp)
+            self.worker.summarize(dict(spec,operating_panels=['DEV_FIT32','vocal_panel']),scores,{},root/'extra')
+            table = read(root/'extra/operating_points.csv')
+            self.assertEqual(len(table),8)
+            by_scope={r['scope']:r for r in table if r['arm']=='IAD_SONIC_w0250'}
+            self.assertEqual((by_scope['DEV_FIT32']['n_sources'],by_scope['DEV_FIT32']['n_pairs'],
+                              by_scope['DEV_FIT32']['joint_wins']),('32','224','0'))
+            self.assertEqual((by_scope['vocal_panel']['n_sources'],by_scope['vocal_panel']['n_pairs'],
+                              by_scope['vocal_panel']['joint_wins']),('17','119','3'))
+            self.assertFalse((root/'extra/operating_guards.csv').exists())
+            self.worker.summarize(dict(spec,operating_panels=['FOCUS_union','vocal_panel']),scores,{},root/'both')
+            self.worker.summarize(spec,scores,{},root/'default')
+            focus = read(root/'default/operating_points.csv')
+            self.assertEqual([r for r in read(root/'both/operating_points.csv') if r['scope']=='FOCUS_union'],focus)
+            self.assertEqual((focus[0]['n_sources'],focus[0]['n_pairs']),('28','140'))
+            self.assertEqual(read(root/'both/operating_guards.csv'),read(root/'default/operating_guards.csv'))
+            del scores['31-0','IAD_SONIC_w0250']['mmsnr']
+            self.worker.summarize(dict(spec,operating_panels=['DEV_FIT32','vocal_panel']),scores,{},root/'partial')
+            partial = {r['scope']:r for r in read(root/'partial/operating_points.csv') if r['arm']=='IAD_SONIC_w0250'}
+            self.assertEqual((partial['DEV_FIT32']['status'],partial['DEV_FIT32']['joint_wins']),('INCOMPLETE_PANEL',''))
+            self.assertEqual(partial['vocal_panel']['status'],'SUPPORTED')
+
     def test_type_guard_keeps_source_draws_and_reports_incomplete_coverage(self):
         groups = [['a','b'],[],['c']]
         scores = {(k,a):{'attr':v} for k,u in zip('abc',[.25,.75,1.5]) for a,v in [('arm',u),('S',0.)]}

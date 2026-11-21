@@ -28,21 +28,26 @@ if __name__=='__main__':
     p.add_argument('--e0-candidate-family', help='Use this delivered arm family for E0 power, PQ support and covariance (default IAD_SONIC)')
     p.add_argument('--focus-sources-only', action='store_true', help='Refresh the masked per-source PQ and fidelity table')
     p.add_argument('--operating-points-only',action='store_true',help='Evaluate C2-141 on the locked FOCUS population')
+    p.add_argument('--operating-panel',action='append',choices=('FOCUS_union','DEV_FIT32','vocal_panel'),
+                   help='Repeat to include descriptive whole-mix contrasts on additional DEV_FIT panels')
     p.add_argument('--round-two-inputs',action='store_true',help='Include source means and original xband variants for C2')
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
-    if args.round_two_inputs and not args.operating_points_only:
-        p.error('--round-two-inputs accompanies the C2-141 operating-point tables')
+    if (args.round_two_inputs or args.operating_panel) and not args.operating_points_only:
+        p.error('--round-two-inputs and --operating-panel accompany the C2-141 operating-point tables')
     if args.operating_points_only:
         supported = {'action','owner','name','batch','operating_points_only','e0_candidate_family',
-                     'grid_points','prior_reference_clap','round_two_inputs'}
+                     'grid_points','prior_reference_clap','round_two_inputs','operating_panel'}
         if any(value for flag,value in vars(args).items() if flag not in supported):
             p.error('--operating-points-only produces only operating points, crossings and guards')
         if not args.e0_candidate_family or args.grid_points == 11:
             p.error('C2-141 requires a named candidate family and the frozen 16-knot grid')
         args.grid_points = 16
+        args.operating_panel = list(dict.fromkeys(args.operating_panel or ['FOCUS_union']))
+        if args.prior_reference_clap and 'FOCUS_union' not in args.operating_panel:
+            p.error('The operating FAD guard is defined on FOCUS_union')
         if args.action == 'submit':
             controls = ['vanthinhh/sc203-c3-v34-e3-pq-fast32-r2','vanthinhh/sc203-c3-v34-dft0-pq-fast32-r1',
                         'vanthinhh/sc203-c3-v34-blend32-r1',BLEND_RECOVERY,
@@ -128,7 +133,9 @@ if __name__=='__main__':
         if args.fad_only:
             outputs = {'fad32.csv'}
         if args.operating_points_only:
-            outputs = {'operating_points.csv','operating_crossings.csv','operating_guards.csv'}
+            outputs = {'operating_points.csv','operating_crossings.csv'}
+            if 'FOCUS_union' in args.operating_panel:
+                outputs.add('operating_guards.csv')
             if args.round_two_inputs:
                 outputs.update(('round_two_source_arm_metric.csv','round_two_xband_variants.csv'))
         collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
@@ -159,6 +166,7 @@ if __name__=='__main__':
         spec['matched_null_only'] = args.matched_null_only
         if args.operating_points_only:
             spec['operating_points_only'] = True
+            spec['operating_panels'] = args.operating_panel
             spec['round_two_inputs'] = args.round_two_inputs
             path = OUT/'devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/focus_type_margins.csv'
             with path.open() as stream:
