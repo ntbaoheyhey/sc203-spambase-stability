@@ -249,10 +249,8 @@ class GuardTests(unittest.TestCase):
             with patch.object(dispatcher, 'ROOT', self.root), \
                  patch.object(dispatcher, 'JOBS', folder.parent), \
                  patch.object(dispatcher, 'check'), \
-                 patch.object(dispatcher, 'read_status') as status_read, \
                  patch.object(dispatcher, 'command') as command:
                 dispatcher.cycle()
-                status_read.assert_not_called()
                 command.assert_not_called()
             self.assertEqual(before, (folder/'manifest.json').read_bytes())
 

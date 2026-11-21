@@ -232,16 +232,19 @@ def round2_reference(args, *, control=None, stem_releases=()):
                 e3_grid=[pairs[arm] for arm in request['candidate_arms']], same_w_e3=pairs[target],
                 frozen_e3=comparisons['operating_point']['frozen_reference'])
     if control is not None:
-        grids = comparisons['round2_ablation']['controls']
-        target_grid = comparisons['round2_ablation']['target_grid']
-        claim = ABLATION_CLAIMS[control]
-        grid = grids[claim]
+        plan = comparisons['round2_ablation']
+        target_grid = plan['target_grid']
+        if control == 'e3':
+            reference, grid = 'E3', spec['e3_grid']
+        else:
+            reference = ABLATION_CLAIMS[control]
+            grid = plan['controls'][reference]
         # C3 can deliver one control before the other or in a separate score release.
         target_pin, target_root = selection['c3_commit'], selection['c3_output']
         files['target.csv'] = subprocess.check_output(
             ['git', 'show', target_pin + ':' + target_root + '/' + source_table], cwd=ROOT, text=True)
         same_w = grid[target_grid.index(target)]
-        spec.update(control=control, contrast=claim, control_grid=grid, same_w_control=same_w,
+        spec.update(control=control, contrast=reference, control_grid=grid, same_w_control=same_w,
                     target_release=[target_pin, target_root])
         if stem_releases:
             package_round2_stem(args, spec, files, request, stem_releases)
@@ -297,7 +300,7 @@ def reuse_w0_stems(control_request, off_arm, e3_rows, measured, anchors):
 
 
 def package_round2_stem(args, spec, source_files, request, stem_releases):
-    """Embed only published mix PQ and measured stem distances for the requested ablation."""
+    """Embed published mix PQ and measured stem distances for the requested decoder reference."""
     def released(pin, path):
         return subprocess.check_output(['git', 'show', pin + ':' + path], cwd=ROOT, text=True)
 
@@ -345,13 +348,13 @@ def package_round2_stem(args, spec, source_files, request, stem_releases):
             if (key not in vocal_rows or vocal_rows[key] != row['source_id']
                     or model not in models or row['distance'] is None):
                 continue
-            if arm == E3_OFF_ARM:
-                e3_rows.append(row)
-            elif arm in arms and (arm != 'S' or row.get('floor') is not None):
+            if arm in arms and (arm != 'S' or row.get('floor') is not None):
                 measured.add((key, arm, model))
                 distance_rows.append(line)
                 if arm == 'S':
                     anchors.add((key, model, row['clean_sha'], row['recipe']))
+            elif arm == E3_OFF_ARM:
+                e3_rows.append(row)
 
     off_arm, = [arm for arm in grid if arm.endswith('_w0000')]
     spec['w0_reuse'] = dict(source_arm=E3_OFF_ARM, control_arm=off_arm, distances=0, variants=0,
@@ -641,7 +644,7 @@ if __name__ == '__main__':
                                           'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
                                           'round2-xband','round2-xband-panel','round2-stem'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
-    parser.add_argument('--control', choices=ABLATION_CLAIMS,
+    parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3'),
                         help='Source-paired reference for the frozen prompt-vocal operating point')
     parser.add_argument('--stem-release', action='append', nargs=2, metavar=('C3_REVISION', 'C3_JOB'),
                         help='C3 DEV_FIT release containing distances.jsonl (repeat for separate score batches)')
@@ -654,7 +657,7 @@ if __name__ == '__main__':
     parser.add_argument('--render-devices',type=int,choices=(1,2),default=1)
     args = parser.parse_args()
     if args.claim_id is None:
-        args.claim_id = ABLATION_CLAIMS.get(args.control, 'C1b')
+        args.claim_id = dict(ABLATION_CLAIMS, e3='H-C1').get(args.control, 'C1b')
     if not args.job_id.startswith('c2-v34-') or Path(args.job_id).name != args.job_id:
         parser.error('Expected a C2 v34 job ID')
     if (args.task == 'train-round2') != bool(args.variant):

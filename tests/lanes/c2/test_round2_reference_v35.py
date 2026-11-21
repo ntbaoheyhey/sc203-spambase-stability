@@ -107,12 +107,22 @@ class FrozenReferenceComparison(unittest.TestCase):
         pin = '2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4'
         control_job = 'sc203-c3-stem-control-fixture'
         target_job = 'sc203-c3-stem-target-fixture'
+        e3_job = 'sc203-c3-stem-e3-fixture'
         git_output = subprocess.check_output
 
         def read_fixture(command, **options):
             if command[:2] == ['git', 'show']:
                 key = command[2]
                 part = 'control' if control_job in key else 'target'
+                if key.endswith(':scripts/lanes/c2/compare_vocal_matched_pq.py'):
+                    return (pkg.SCRIPTS / 'compare_vocal_matched_pq.py').read_text()
+                if e3_job in key:
+                    if key.endswith('/round_two_source_arm_metric.csv'):
+                        return pq['control'].replace('IAD_PLABELS_VNULL_SONIC_w', 'IAD_SONIC_w')
+                    if key.endswith('/distances.jsonl'):
+                        positive = [line.replace('IAD_PLABELS_VNULL_SONIC_w', 'IAD_SONIC_w')
+                                    for line in stems['control'].splitlines() if json.loads(line)['arm'] != grid[0]]
+                        return '\n'.join([stems['target'], *positive])
                 if key.endswith('/round_two_source_arm_metric.csv'):
                     return pq[part]
                 if key.endswith('sc203-c3-stem-fixed-only-fixture/distances.jsonl'):
@@ -142,6 +152,8 @@ class FrozenReferenceComparison(unittest.TestCase):
                 args.job_id = 'c2-v34-stem-conflict-fixture'
                 pkg.round2_reference(args, control='no-vocal', stem_releases=[
                     (pin, control_job), (pin, 'sc203-c3-stem-conflict-fixture'), (pin, target_job)])
+                args.job_id, args.operating_release = 'c2-v34-stem-e3-fixture', (pin, e3_job)
+                pkg.round2_reference(args, control='e3', stem_releases=[(pin, e3_job)])
             folder = jobs / 'c2-v34-stem-fixture'
             meta = pkg.read_json(folder / 'kernel-metadata.json')
             self.assertTrue(meta['is_private'])
@@ -171,6 +183,15 @@ class FrozenReferenceComparison(unittest.TestCase):
             conflict = pkg.read_json(folder / 'round2-stem/result.json')
             self.assertEqual((conflict['n_sources'], conflict['matched_grid_sources']), (3, 1))
             self.assertEqual((conflict['w0_reuse']['distances'], conflict['w0_reuse']['ambiguous_distances']), (13, 1))
+            folder = jobs / 'c2-v34-stem-e3-fixture'
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
+            e3 = pkg.read_json(folder / 'round2-stem/result.json')
+            self.assertEqual((e3['control'], e3['n_sources'], e3['matched_grid_sources']), ('e3', 3, 2))
+            self.assertEqual(e3['w0_reuse']['distances'], 0)
+            with (folder / 'round2-stem/paired_stems.csv').open() as f:
+                e3_rows = list(csv.DictReader(f))
+            self.assertEqual({r['reference'] for r in e3_rows}, {'E3'})
+            self.assertEqual({r['comparison'] for r in e3_rows}, {'same_w', 'same_w_on_matched_sources', 'matched_pq'})
 
     @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The numerical worker uses NumPy')
     def test_packaged_job_keeps_pairing_roots_and_missing_support(self):
