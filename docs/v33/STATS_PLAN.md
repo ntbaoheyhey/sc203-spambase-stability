@@ -20,7 +20,9 @@ Dự án có tối đa bốn sự kiện DEV_GATE, với alpha tối đa 0,0125 
 
 ## So đường biên tại PQ khớp
 
-C2 freeze một w cho G1. C4 freeze lưới blend gồm 11 alpha từ 0 đến 1, bước 0,1, cùng cách render. Ở điểm ước lượng và trong từng lượt bootstrap nguồn, tính lại PQ của E3 và toàn bộ lưới. Xét mọi đoạn nối hai alpha kề nhau có giao với PQ đích. Nội suy tuyến tính tại mỗi giao điểm. Với từng endpoint, lấy fidelity cao nhất của blend trong tất cả các giao điểm, rồi lấy E3 trừ giá trị đó. Hai endpoint có thể đạt cực đại ở hai alpha khác nhau. Đoạn phẳng đúng PQ đích dùng đầu mút có fidelity cao hơn cho từng endpoint.
+C2 khóa một w vận hành cho G1. C4-v34-005 đã khóa lưới 16 mức α từ 0 tới 0,50 cách 0,05, sau đó từ 0,60 tới 1 cách 0,10. Các bảng thăm dò C3-v34-052 và 056 dùng 11 mức cách 0,10. Khi có điểm mới, ghi rõ lưới, số nguồn và số cặp của mỗi kết quả. Ở điểm ước lượng và trong từng lượt bootstrap nguồn, tính lại PQ của E3 và toàn bộ lưới. Xét mọi đoạn nối hai alpha kề nhau có giao với PQ đích. Nội suy tuyến tính tại mỗi giao điểm. Với từng endpoint, lấy fidelity cao nhất của blend trong tất cả các giao điểm, rồi lấy E3 trừ giá trị đó. Hai endpoint có thể đạt cực đại ở hai alpha khác nhau. Đoạn phẳng đúng PQ đích dùng đầu mút có fidelity cao hơn cho từng endpoint.
+
+Khi so lưới 11 và 16 mức trên cùng nguồn, cùng lượt bootstrap, cùng PQ đích và cùng giá trị tại 11 nút cũ, khoảng từ PQ thấp nhất đến cao nhất của lưới 16 mức chứa toàn bộ khoảng của lưới 11 mức. Do nội suy liên tục theo α, mọi lượt có ít nhất một nghiệm trên lưới cũ vẫn có giao trên lưới mới. Vị trí nghiệm và hai hiệu fidelity phải tính lại. Quan hệ về số lượt này chỉ áp dụng khi giữ đúng cohort cùng các lượt lấy mẫu.
 
 Phép kiểm sai số nội suy trên DEV_FIT dùng tối đa một điểm blend thực mỗi vòng thiết kế và hai điểm tổng theo thiết kế đã ghi. C2 chọn w, C4 xác định điểm blend để render, C3 chấm và báo chênh với giá trị nội suy. Dùng lại đầu mút đã đo khi phù hợp. Nếu không xác định được một alpha cho phép đo đó, ghi rõ lý do. CI tại alpha cố định mô tả sai số của phép đo này.
 

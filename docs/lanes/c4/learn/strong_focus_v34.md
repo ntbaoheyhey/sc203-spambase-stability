@@ -1,0 +1,5 @@
+DeepAFx-ST cho phép kiểm tra liệu tham số EQ dự đoán từ X và S có giữ được nội dung gốc trên hai loại lỗi EQ hay không. X và S phải được công bố là hai đầu vào.
+
+- Bài của Steinmetz, Bryan và Reiss học điều khiển hiệu ứng từ tín hiệu cần xử lý và tín hiệu mang phong cách đích. Checkpoint Jamendo phù hợp với vật liệu nhạc. [Bài báo](https://arxiv.org/abs/2207.08759)
+- Repo phát hành encoder, controller, processor và checkpoint. Đường công bố có thể dùng cùng bộ tham số cho hai kênh. Chỉ đường analysis dùng 24 kHz, còn DSP nhận sample rate lúc áp dụng. Đường inference thí dụ lấy đoạn năm giây và chuẩn hóa peak. [Mã system](https://github.com/adobe-research/DeepAFx-ST/blob/49bd0c88f3a0ad8b9c45f88200b4caa74952c43d/deepafx_st/system.py) · [Release](https://github.com/adobe-research/DeepAFx-ST/releases/tag/v0.1.0)
+- Apollo được tác giả thiết kế để sửa nhạc qua codec MP3. Thẻ AT3 không đủ căn cứ để gọi compressor của FOCUS là codec hoặc gọi bộ lọc EQ hữu hạn là cắt băng. C4 giữ Apollo trên S trong POST và chọn DeepAFx-ST cho B2. [Repo Apollo](https://github.com/JusperLee/Apollo)

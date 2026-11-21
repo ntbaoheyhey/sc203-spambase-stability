@@ -9,6 +9,16 @@ import numpy as np
 
 
 class PQSupport(unittest.TestCase):
+    def test_shared_knot_is_one_alpha_and_flat_segment_has_many(self):
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys, 'path', [str(modules), *sys.path]):
+            import pq_support_v34 as checker
+        grid = np.array([[0,1,2], [0,1,1], [0,2,0], [0,1,0]], dtype=float)
+        endpoints = np.column_stack(([1,1,1,2], grid[:,0], grid[:,-1]))
+        result = checker.complete_grid_counts(endpoints[:,:,None],grid[:,:,None],np.arange(4)[:,None])
+        self.assertEqual(result, dict(draws=4, between_ends=2, supported=3, interior_only=1,
+                                      missing=1, multiple_alpha=2, flat=1))
+
     def test_endpoint_and_interior_counts_keep_the_same_sources(self):
         modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
         with patch.object(sys, 'path', [str(modules), *sys.path]):
@@ -43,6 +53,9 @@ class PQSupport(unittest.TestCase):
                 self.assertEqual(len(rows),10)
                 for row in rows:
                     strength = row['arm'][-4:]
+                    self.assertEqual(int(row['grid_subset_draws']), 4)
+                    self.assertEqual(int(row['grid_subset_interior_only']), 4 if strength in ('0500','0750') else 0)
+                    self.assertEqual(int(row['grid_subset_missing']), 4 if strength=='1000' else 0)
                     self.assertEqual(int(row['n_sources']),32 if row['scope']=='DEV_FIT32' else 28)
                     self.assertEqual(int(row['endpoint_supported_draws']),4 if strength in ('0000','0250') else 0)
                     if strength=='0000':

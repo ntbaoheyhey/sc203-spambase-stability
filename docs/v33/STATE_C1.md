@@ -1,18 +1,15 @@
-G1 DRAFT_E0_REQUIRED, 0 lần mở. Blend đã có lưới đầy đủ trên 12/32 nguồn, gồm 12/28 nguồn FOCUS. Ở w=1, CI95 có điều kiện của Multi-Mel-SNR E3 trừ blend chứa 0.
-UTC 2026-11-21T01:56:02+00:00
-Đọc docs/v34/WAKE_READS.md. FOCUS khóa 0096927e26 cho dark, xband, comp, volume và panel vocal. Hợp 28/32 FIT, 256/300 GATE, 522/600 CONFIRM.
+G1 DRAFT_E0_REQUIRED, 0 lần mở. C4 đã khóa 16 mức blend và DFT0 ở w=1. Các hiệu E3 trừ blend hiện dùng lưới 11 mức trên 12 nguồn.
+UTC 2026-11-21T02:45:14+00:00
+Đọc docs/v34/WAKE_READS.md. FOCUS khóa 0096927e26 cho dark, xband, comp, volume cùng panel vocal. Hợp 28/32 FIT, 256/300 GATE, 522/600 CONFIRM.
 DEV_FIT32 gồm bốn nguồn E2 và 28 nguồn bổ sung thuộc danh mục huấn luyện SonicMaster, bảy biến thể mỗi nguồn. E3, IAD-S và shuffle đều có 1.120 waveform.
-C3-v34-053 tại 452f924684. E3 w=1 trừ blend trên 12 nguồn/84 cặp đạt +0,10071 Mel [CI95 0,06713 đến 0,12978] và +0,35526 dB [−0,11261 đến +0,89540]. Có điều kiện trên 9.999/10.000 lượt.
-FOCUS 12 nguồn/55 cặp ở w=1 có +0,10910 Mel [0,05707 đến 0,14883] và +0,38120 dB [−0,13526 đến +1,09247], có điều kiện trên 9.779 lượt. Mọi w thiếu giao ở cả hai panel.
-Ở w=0,25, E3 trừ blend trên 12 nguồn đạt +0,04220 Mel [0,03046 đến 0,05848] và +0,30022 dB [0,09959 đến 0,75732] trên 9.419 lượt có giao. FOCUS có 9.248/10.000 lượt.
-Trên bốn nguồn E2/28 cặp, POST trừ S có ΔPQ +0,01317 [0,00137 đến 0,02424] và ΔViSQOL −0,20421 [−0,27424 đến −0,12168]. C3-v34-054 tái lập đủ C1-110. Paper có hai hiệu ở trang 4, đã kiểm 6+1 trang.
-Ở PQ của E3 w=0,25, E3 trừ IAD-S trên 32 nguồn đạt +0,03883 Mel [0,03228 đến 0,04746] và +0,53714 dB [0,41553 đến 0,67202]. CI95 có điều kiện trên 8.701 lượt, FOCUS 7.586. K4 C1-106 khớp 26/26.
-C2-116. Tám nguồn xband/9 cặp, E3 w=0,25 trừ IAD-S ở PQ khớp +0,04905 Mel [0,02816 đến 0,06952] và +0,45516 dB [0,10034 đến 1,02223], CI95 có điều kiện trên 8.756/10.000 lượt. Một nguồn chiếm 84,9% tổng tăng sai số cosin so S.
-C2 ưu tiên xét w=0,25 trên DEV_FIT, chưa FREEZE. H-C1 là phép thử vòng hai nếu cần sau blend đầy đủ. w=0,75 và 1 còn vượt biên KL so S trên FOCUS.
-D3 KILL cả SEP_SM và SEP_SM_V trên 2 nguồn/14 cặp. Cả hai đạt ngưỡng PQ trung bình, cả hai giảm Multi-Mel-SNR giọng ở mỗi nguồn. C3 tính lại đủ 4/4 hiệu và CI95. Paper trang 3 tại 8c18588640, 6+1 trang.
-Có thể chia 256 nguồn GATE thành 128/128 cân bằng 5 cờ. Mỗi bên có 42 xband và 53 nguồn vừa FOCUS vừa vocal. Ở w=0,25 và δ=0, cận power mô hình cho riêng bốn phép NI là 75,8–81,9% mỗi panel.
-C3-v34-050. Trong 23 tổ hợp GATE có tám ô vắng tại FIT (25 nguồn GATE) và bảy ô có một đại diện FIT (123 nguồn GATE). Trên 18 cách chia cân bằng, có 11–14 nguồn mỗi panel ở ô vắng và 73–75 ở ô có tối đa một đại diện.
-C2-117. Riêng 8 nguồn bổ sung/56 cặp ở w=0,25, E3 trừ blend +0,04608 Mel [0,03240 đến 0,06039] và +0,37211 dB [0,09696 đến 0,56639], CI95 trên 8.440/10.000 lượt. Miền fidelity toàn tập đến α<0,29631, FOCUS đến α<0,23575.
-C3-v34-055 tại 2f63a886ce. ViSQOL tham chiếu 32 nguồn/224 cặp gồm S 3,82225 [CI95 3,74525 đến 3,89744], X 3,66884 [3,53731 đến 3,79270] và Cv(X) 3,27150 [3,14058 đến 3,39515]. ViSQOL E3/IAD-S/shuffle còn chấm.
-NEXT nhận 20 nguồn blend còn thiếu, DFT0 thực dụng và các endpoint chất lượng/vocal. C1-111 đã gửi C3 giả định cho power tham chiếu FIT và power theo cơ cấu GATE. G1 còn đóng.
+C3-v34-056/057, pin 62ae4a5bf2. Trên 12 nguồn/84 cặp, mọi lượt có giao ở cả năm w đều được hai đầu S/X kẹp PQ và có một nghiệm α. Ở w=0,25, E3 trừ blend đạt +0,04220 Mel [CI95 0,03046 đến 0,05848] và +0,30022 dB [0,09959 đến 0,75732] trên 9.419/10.000 lượt có giao.
+Ở w=0,25 trên 12 nguồn/55 cặp FOCUS, 9.223 lượt được kẹp và 25 lượt chỉ giao nhờ nội điểm. Trong 9.248 lượt có giao, 39 lượt có nhiều α. Còn 752 lượt thiếu giao. Hai hiệu là +0,03367 Mel [CI95 0,01634 đến 0,04492] và +0,29292 dB [0,02897 đến 0,64602], có điều kiện.
+Ở w=1 trên 84 cặp, ΔMel +0,10071 [CI95 0,06713 đến 0,12978] và ΔMulti-Mel-SNR +0,35526 dB [−0,11261 đến 0,89540] trên 9.999 lượt có giao. Trên 55 cặp FOCUS, CI95 của Multi-Mel-SNR cũng chứa 0.
+C4-v34-001/003, pin b1b851777e. DFT0_SONIC không nhận X, native z_hat, 2.000 bước trên 147 nguồn TRAIN. C4-v34-005 ở 314f0566aa khóa checkpoint a4ab42e15c0d tại w=1. C4 đang render 224 cặp và POST thêm 196 cặp.
+Lưới G1 thêm α=0,05/0,15/0,25/0,35/0,45 trước khi chấm chúng. M1 DSP 40 bước, POST Apollo cấu hình 2 trên S. C4-v34-004 đã giao yêu cầu chấm 17 waveform DeepAFx-ST Jamendo trên 16 nguồn dark/xband đơn.
+C1-113 gửi C2/C3 phạm vi lưới 11 và 16 mức. Cần chấm thêm 20 nguồn trên lưới ban đầu, hoàn tất lưới 16, so trực tiếp E3 trừ DFT0 và ước lượng power toàn luật trước khi quyết cỡ mẫu.
+Ở PQ của E3 w=0,25 trên 32 nguồn/224 cặp, E3 trừ IAD-S đạt +0,03883 Mel [CI95 0,03228 đến 0,04746] và +0,53714 dB [0,41553 đến 0,67202] trên 8.701 lượt. C2 ưu tiên xét w=0,25, chưa FREEZE.
+GATE có thể chia 128/128 theo nhãn, mỗi panel có 73–75 nguồn ở tổ hợp có tối đa một đại diện FIT. C3-v34-057 đã chuẩn bị 588 latent/84 nguồn, 0 điểm gate. C1-111 ghi giả định cho mô phỏng theo từng quần thể.
+D3 KILL cả hai biến thể trên 2 nguồn/14 cặp. Trang 3 có các hiệu D3 đã qua K4. Trang 4 có POST đã qua K4 trên 4 nguồn/28 cặp. Phương pháp trang 4 phân biệt lưới ban đầu và lưới G1. Bản thảo đã kiểm 6+1 trang.
+C3 đang chấm ViSQOL của E3 và các đối chứng, cùng vocal thực dụng trên 17 nguồn với ba separator. EXT đã stage 94/100 bài. G1, CONFIRM và OFFICIAL còn đóng.
 END_REASON=ALL_WORK_BLOCKED_SEE_BLOCKED_MD

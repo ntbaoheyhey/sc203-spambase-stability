@@ -8,7 +8,7 @@ from pathlib import Path
 def append(lane, message_id, kind, body):
     assert lane in {"C1", "C2", "C3"}
     assert message_id.startswith("C4-") and "\n" not in message_id
-    assert kind in {"INFO", "ACK", "REJECT", "FINDING", "MERGE_READY", "FREEZE", "CHANGE_REQUEST"}
+    assert kind in {"INFO", "ACK", "REJECT", "FINDING", "MERGE_READY", "FREEZE", "CHANGE_REQUEST", "REQUEST"}
     marker = f"FROM C4 TO {lane} ID {message_id} TYPE {kind}"
     path = Path.home() / "Documents/ChatGPT/sc203-lanes" / f"INBOX_{lane}.md"
     with path.open("a+") as stream:

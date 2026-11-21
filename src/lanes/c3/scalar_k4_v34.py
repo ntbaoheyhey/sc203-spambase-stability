@@ -94,15 +94,10 @@ def check_post(spec, root, out):
         writer.writerows(rows)
 
 
-def main(spec,out):
-    root=Path.cwd().parent/'input'
-    assert Path.cwd().parts == (Path.cwd().anchor, 'kaggle', 'working') and root.is_dir()
-    if 'post' in spec:
-        return check_post(spec, root, out)
-    members,s=spec['members'],spec['reference']
-    path=mounted(root,spec['original'],'batch_v34/scores.jsonl')
+def read_practical_e3(root, ref, lock, members):
+    path=mounted(root,ref,'batch_v34/scores.jsonl')
     meta=json.loads((path.parent/'result.json').read_text())
-    assert meta['status']=='COMPLETE' and meta['split_lock']==spec['lock'] and not meta['failures']
+    assert meta['status']=='COMPLETE' and meta['split_lock']==lock and not meta['failures']
     scores,seen={},set()
     with path.open() as stream:
         for line in stream:
@@ -115,6 +110,16 @@ def main(spec,out):
             assert not result.keys() & r['values'].keys()
             result.update(r['values'])
     assert len(seen)==meta['requested']==meta['complete']==2240 and len(scores)==1120
+    return scores
+
+
+def main(spec,out):
+    root=Path.cwd().parent/'input'
+    assert Path.cwd().parts == (Path.cwd().anchor, 'kaggle', 'working') and root.is_dir()
+    if 'post' in spec:
+        return check_post(spec, root, out)
+    members,s=spec['members'],spec['reference']
+    scores=read_practical_e3(root,spec['original'],spec['lock'],members)
     all_keys=set(members)
     singles={k for k,r in members.items() if len(r['types'])==1 and not r['hidden_clipping'][0]}
     focus={k for k,r in members.items() if r['vocal_label']=='vocal'} | {

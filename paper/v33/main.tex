@@ -367,9 +367,9 @@ Unsupported denominators leave the ratio undefined.
 \subsection{Baselines and Operating Points}
 The baseline set contains degraded input $X$, input-codec reconstruction
 $X_v$, frozen restoration $S$, the SM5 implementation comparator,
-DSP projection M1, a post-filter, DFT0, and an applicable strong
-restoration baseline. Scope, budget, and failures must be specified
-before gate evaluation.
+DSP projection M1, the Apollo post-filter on $S$, and practical
+DFT0 at $w=1$. DeepAFx-ST with its Jamendo checkpoint is a
+secondary comparator on single-effect dark and multiband EQ.
 
 % POST source: C3 c1735e80fc69d4c74308a933b4131934afdfaf6b; result 4cfc9b7a.
 % C3-v34-054, independently recomputed from the original POST and S scores.
@@ -382,15 +382,15 @@ $-0.20421$ ($[-0.27424,-0.12168]$). LSD and raw KL worsened.
 The Multi-Mel-SNR interval included zero. These pointwise
 intervals resample tracks. Post-filter FAD remains pending.
 
-For waveform blending,
+The exploratory blend grid uses
 \begin{equation}
 B_\alpha=(1-\alpha)S+\alpha X,\quad
 \alpha\in\{0,0.1,\ldots,1\}.
 \end{equation}
 IAD initially uses $w\in\{0,0.25,0.5,0.75,1\}$.
-Neither sweep is assumed monotonic in quality or fidelity.
-One IAD operating point is selected on development data and
-frozen before a gate. The entire measured curve is retained.
+The frozen gate grid adds $\alpha=0.05,0.15,0.25,0.35,0.45$.
+We retain every crossing and freeze one practical IAD strength
+on development data before gate evaluation.
 
 % C3-v34-034, sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv.
 \begin{table}[ht]

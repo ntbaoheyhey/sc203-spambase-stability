@@ -1,4 +1,4 @@
-Trên 12/32 nguồn DEV_FIT32 đủ lưới ở w=1, E3 trừ blend tại PQ khớp đạt +0.10071 Mel-SSIM [+0.06713, +0.12978] và +0.35526 dB Multi-Mel-SNR [-0.11261, +0.89540] (CI95 có điều kiện theo nguồn, 9999/10000 lượt có giao).
+Trên 12/32 nguồn DEV_FIT32 đủ lưới 11 mức ở w=1, E3 trừ blend tại PQ khớp đạt +0.10071 Mel-SSIM [+0.06713, +0.12978] và +0.35526 dB Multi-Mel-SNR [-0.11261, +0.89540] (CI95 có điều kiện theo nguồn, 9999/10000 lượt có giao).
 
 # P1 · Đường biên fidelity–quality
 
@@ -84,7 +84,7 @@ C3 cân đều bốn nguồn, mỗi nguồn có bảy biến thể. Các khoản
 
 [Điểm POST và các hiệu ghép của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
 
-## Nội suy theo trung bình trên panel 4 nguồn
+## Nội suy theo trung bình trên panel 4 nguồn (11 mức blend)
 
 Trên 4 nguồn của panel ban đầu, 4/5 điểm IAD thực dụng nằm trong miền PQ của blend có trung bình cao hơn ở cả Mel-SSIM và Multi-Mel-SNR.
 
@@ -178,7 +178,28 @@ Trong mỗi lượt bootstrap theo nguồn, C3 đếm PQ của E3 nằm giữa h
 | FOCUS/vocal | 0.75 | 28 / 140 | 9520 / 10000 | 0 | 480 | 12 / 55 | — | — |
 | FOCUS/vocal | 1 | 28 / 140 | 9915 / 10000 | 0 | 85 | 12 / 55 | — | — |
 
-Các cột nội điểm và không giao dùng toàn quần thể của hàng. Dấu gạch chỉ số đếm chưa có. Điểm fidelity của blend tại PQ đích còn phụ thuộc vị trí và giá trị của các giao điểm. [Số đếm ghép theo nguồn của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_pq_support.csv)
+Các cột nội điểm và không giao dùng toàn quần thể của hàng. Dấu gạch chỉ số đếm chưa có. Điểm fidelity của blend tại PQ đích còn phụ thuộc vị trí và giá trị của các giao điểm. [Số đếm ghép theo nguồn của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend12-support-r1/e3_pq_support.csv)
+
+### Giao điểm trên các nguồn có đủ lưới blend
+
+C3 dựng lại PQ đích, hai đầu S và X và cả đường blend trên đúng nguồn và cặp ghi ở từng hàng. Lượt được hai đầu kẹp và lượt chỉ có giao nhờ nội điểm cộng thành tổng có giao. Cột nhiều nghiệm đếm một lượt khi có ít nhất hai giá trị α khác nhau. Một nút chung của hai đoạn kề được tính một lần. Các lượt có nhiều nghiệm nằm trong tổng có giao.
+
+| Panel | w | Nguồn / cặp đủ lưới | S/X kẹp PQ | Chỉ có giao nhờ nội điểm | Có giao / tổng | Thiếu giao | Có ≥2 nghiệm α | Có đoạn phẳng tại PQ đích |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DEV_FIT32 | 0 | 12 / 84 | 7230 | 0 | 7230 / 10000 | 2770 | 0 | 0 |
+| DEV_FIT32 | 0.25 | 12 / 84 | 9419 | 0 | 9419 / 10000 | 581 | 0 | 0 |
+| DEV_FIT32 | 0.5 | 12 / 84 | 9911 | 0 | 9911 / 10000 | 89 | 0 | 0 |
+| DEV_FIT32 | 0.75 | 12 / 84 | 9959 | 0 | 9959 / 10000 | 41 | 0 | 0 |
+| DEV_FIT32 | 1 | 12 / 84 | 9999 | 0 | 9999 / 10000 | 1 | 0 | 0 |
+| FOCUS/vocal | 0 | 12 / 55 | 6320 | 251 | 6571 / 10000 | 3429 | 253 | 0 |
+| FOCUS/vocal | 0.25 | 12 / 55 | 9223 | 25 | 9248 / 10000 | 752 | 39 | 0 |
+| FOCUS/vocal | 0.5 | 12 / 55 | 9446 | 32 | 9478 / 10000 | 522 | 36 | 0 |
+| FOCUS/vocal | 0.75 | 12 / 55 | 9143 | 8 | 9151 / 10000 | 849 | 9 | 0 |
+| FOCUS/vocal | 1 | 12 / 55 | 9762 | 17 | 9779 / 10000 | 221 | 23 | 0 |
+
+[Điểm giao và độ phủ trên đúng tập có đủ lưới](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend12-support-r1/e3_pq_support.csv)
+
+C3-v34-056 dùng 11 mức α cách nhau 0,10. Lưới C4 đã khóa cho G1 có thêm năm mức 0,05, 0,15, 0,25, 0,35 và 0,45. [Cấu hình lưới G1](../v33/G1_RULE.md)
 
 ## Hiệu ghép theo nguồn của E3 dùng đúng X
 

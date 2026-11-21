@@ -18,6 +18,20 @@ Trên DEV_FIT32 và FOCUS, PQ trung bình của E3 nằm giữa PQ của S và X
 
 Trên riêng 12 nguồn đã có đủ lưới, tại w=1 có 9.999/10.000 lượt giao trên 84 cặp và 9.779/10.000 trên 55 cặp FOCUS. Trong cả hai trường hợp, CI95 có điều kiện của hiệu Multi-Mel-SNR chứa 0. Các số đếm này và cận dưới trên toàn cohort dùng hai tập lấy mẫu khác nhau. [Kết quả theo quần thể thực có đủ lưới](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_paired.csv)
 
+### Vai trò của các điểm α ở giữa trên 12 nguồn
+
+Trên 84 cặp của 12 nguồn đủ lưới, ở cả năm mức w, mọi lượt ghép được đều đã nằm giữa PQ của S và X. Mỗi lượt có giao cho đúng một α. Khi giới hạn cùng 12 nguồn vào 55 cặp FOCUS, các điểm α ở giữa khôi phục thêm lượt có giao. Ở w=0,25, có 25 lượt như vậy, đưa độ phủ lên 9.248/10.000. Ở w=1, có thêm 17 lượt, đưa độ phủ lên 9.779/10.000.
+
+| w | Nằm giữa S/X | Chỉ giao nhờ nội điểm | Không giao | Ít nhất hai α có thể khớp | SE có điều kiện, Mel-SSIM | SE có điều kiện, dB |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0,00 | 6.320 | 251 | 3.429 | 253 | 0,01135 | 0,1296 |
+| 0,25 | 9.223 | 25 | 752 | 39 | 0,01248 | 0,1780 |
+| 0,50 | 9.446 | 32 | 522 | 36 | 0,01254 | 0,2023 |
+| 0,75 | 9.143 | 8 | 849 | 9 | 0,01756 | 0,2559 |
+| 1,00 | 9.762 | 17 | 221 | 23 | 0,02432 | 0,3144 |
+
+Ba cột đầu sau w chia hết 10.000 lượt. Cột nhiều α đếm riêng các lượt có ít nhất hai nghiệm α khác nhau. Một nghiệm đúng tại nút chung của hai đoạn kề chỉ tính một lần. Cả hai panel đều có 0 lượt đích trùng đoạn phẳng. SE là độ lệch chuẩn của hiệu fidelity trong các lượt có giao, dùng cùng nguồn và dựng lại đường trong mỗi lượt. [Bảng hỗ trợ cho cả hai panel](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend12-support-r1/e3_pq_support.csv) · [Sai số chuẩn và CI95 của hiệu ghép](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_paired.csv)
+
 ## Các sai số của E3 đã đo trên DEV_FIT
 
 Trên FOCUS (28 nguồn, 140 cặp), KL thô của E3 trừ S là +0,000595 [0,000433 đến 0,000775] ở w=0,75 và +0,000825 [0,000610 đến 0,001058] ở w=1. Trên các biến thể đơn của xband, sai số cosin trung bình tăng theo w và đạt +0,01442 [0,00451 đến 0,02921] ở w=1. Bảng ghi hiệu sai số E3 trừ S và CI95 pointwise từ 10.000 draw theo nguồn, seed 20261120. Các biên vận hành dùng cho cận một phía của phép thử đã định ở G1. [Điểm ghép cho từng lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_type_errors.csv) · [Kiểm lại các số dùng trong bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv)

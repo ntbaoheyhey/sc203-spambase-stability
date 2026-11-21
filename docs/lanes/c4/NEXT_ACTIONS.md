@@ -1,12 +1,14 @@
-# C4-v33: bước tiếp theo
+# Công việc C4 trên DEV_FIT32
 
-1. Đọc REQUEST/WAKE/STATE/inbox/lease. Kiểm STOP, đĩa, remote và dispatcher. Dùng explicit refspec để cập nhật origin/lane/c3-verify và origin/research-v5-panel; remote.origin.fetch hiện chỉ main. Antigravity vắng, C4 tự làm.
-2. Intake p002–006 đã push c54895ed60; p007 từ c440717b đã verified tiếp: tổng 2.016 rows/168 cặp/24 nguồn mới, đã verified private/source/result/request/audio. P008 cần immutable COMPLETE rồi intake; cohort tổng28/196 tách E2 n4. Summary do C3 chạy theo nguồn trên Kaggle; intake_v33_cohort_summary.py đã chuẩn bị AST-only, chưa outcome/CI/PQ/Pareto hoặc alpha selection.
-3. C2-095 đã sửa: verifier phân biệt E2/E3, kiểm đúng ba mount và28 native latent descriptors. Sáu metadata checks PASS, numerical/admission sources không đổi. Push fix và báo C2, sau đó chỉ chạy verifier thật khi render E3 COMPLETE.
-4. E3 cùng ref vyonle/sc203-c4-v33-dft0-e3-r1 privatev1 RUNNING; recipea571502d/fresh2000/147/server14400/trainer14220/reserve8/20. Chỉ exact-own checkpoint resume. Chỉ builder E3-round1 sau VERIFIED COMPLETE2000/147; không render partial hoặc duplicate save.
-5. D3 bounded plan b2b61147 đã review nguyên14items/42main+42vocal vàba timing bindings. C1-080 đã allocated2GPUh riêng, consumed0/remaining2 trong cùng reservation C1-v33-D3-full-vocal-r1; chờ CPU union audit PASS và final package/C1 single-save approval; main2700/vocal600/parent3300/server3600, haiT4. Không mượn C2-086. C3 sở hữu scorer/save; áp luật GO/KILL chỉ khi đủ paired vocal/PQ n2.
-6. FAD reference prospective intake đã có, chỉ AST trước outcome; nhận immutable pin/result hash rồi đối chiếu84bindings/9tables/11subsets vàprimary paired_variants. Giữ clean-dedup/source-mean riêng. Không tải vectors hoặc tính statistics tại Mac.
-7. Theo BLEND full-s1 và C3 E2 full-vocal, giữ partial/missingness nếu không đủ; C4 không save thay. POST summary và diagnostic đã verified, không thay Apollo2/align/gain hoặc suy nghe sạch từ lag0.
-8. C4-109 exact4768cd92/28paths đã C1 merge78dc204d33. Chốt delta mới sau intake với fresh integrationbase/exact paths; chỉ C1 merge. Push sau mỗi kết quả, không stage v33_training_budget.lock hoặc timestamp collector vô nghĩa.
-9. Automation cùngID đã cập nhật qua app14:54:23Z, ACTIVE15phút/currentchat; last actual delivery13:01:44Z, chưa xác định nguyên nhân deferral. Không tạo trùng/rawDB write. Kiểm delivery thực tiếp theo.
-10. FREEZE trước DEV_GATE; CONFIRM một lần; OFFICIAL cầnF8. Mac chỉsource/metadata/bảng nhỏ; không nghe/audio/model/metric/statistics.
+DFT0 E3 đã huấn luyện đủ 2.000 bước trên 147 nguồn TRAIN. Ưu tiên là render checkpoint này trên đúng 224 cặp và hoàn thành POST trên 196 cặp cohort.
+
+| Trạng thái | Hạng mục | Phạm vi và hành động |
+|---|---|---|
+| DONE | Split, G0, E0 và E2 | Dùng kết quả C3 và luật C1. G0 là DIFFERENTIATE. E2 chỉ là thí nghiệm oracle trên bốn nguồn. |
+| DONE | BLEND và M1 | Tám shard, 32 nguồn, 224 cặp, 11 mức α và một M1 cho tổng cộng 2.688 waveform. C3 đã xử lý quyền của p002–006. |
+| DONE | Huấn luyện E3 | DFT0 có 78.122.626 tham số học, 2.000 bước, 147 nguồn, checkpoint a4ab42e15c0d. C2 và C3 đã có IAD thực dụng cùng panel. |
+| IN PROGRESS | H0 và B1 | Render DFT0 trên 32 nguồn. POST đã có 28 cặp E2 và điểm PQ/ViSQOL. Render thêm 196 cặp với cùng Apollo trên S. Gửi hai yêu cầu chấm gộp. |
+| DONE | D3 | C3-v34-045 đã chấm đủ vocal/PQ trên hai nguồn. C1-108 đã đưa KILL của hai arm vào bản thảo. Verdict trong D3_VERDICT_v34.md có giới hạn n=2. Panel ≥10 chưa thực hiện. |
+| DONE | H-C2 | SEPARATOR_NOTE_v34.md chọn HTDemucs chính và SCNet-small dự phòng. Thời gian có hai clip X đo trên T4, độ bền theo mức nén chưa có benchmark. |
+| IN PROGRESS | B2 | C1 đã khóa dark, xband, comp, volume và panel vocal ở 0096927e26. Chọn hệ thực sự phù hợp cơ chế, viết ngân sách trước khi chạy và ghi cả thất bại. |
+| NOT STARTED | FREEZE C4 | Khóa cấu hình và lưới thực nghiệm trước G1. C1 vẫn giữ gate count 0. |

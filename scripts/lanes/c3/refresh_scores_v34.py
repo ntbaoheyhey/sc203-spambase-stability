@@ -14,7 +14,13 @@ if __name__=='__main__':
     p.add_argument('--pq-support',action='store_true',help='Include same-cohort endpoint and full-grid PQ support counts')
     p.add_argument('--pq-support-only',action='store_true',help='Produce only E0 PQ support and available practical FOCUS covariance')
     p.add_argument('--tables-only', action='store_true', help='Refresh the four core scalar tables after component collection')
+    p.add_argument('--blend-k4', action='store_true', help='Also check the full matched blend from original variant records for the paper')
     args=p.parse_args()
+    e3_original = 'vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
+    if args.blend_k4:
+        args.e3 = args.pq_support = True
+        if args.action == 'submit' and e3_original not in args.batch:
+            args.batch.append(e3_original)
     if args.tables_only and any((args.fad,args.fad_only,args.joint_power,args.noise_controls,args.pq_support,args.pq_support_only,args.e3)):
         p.error('--tables-only produces the source, arm, baseline-type and baseline-spread tables')
     if args.pq_support_only:
@@ -36,6 +42,7 @@ if __name__=='__main__':
         if args.e3:outputs.update(('e3_paired.csv','e3_type_errors.csv'))
         if args.noise_controls:outputs.add('repeat_noise_32.csv')
         if args.pq_support:outputs.add('e3_pq_support.csv')
+        if args.blend_k4:outputs.add('e3_blend_k4.csv')
         if args.pq_support_only:outputs={'e3_pq_support.csv','e3_focus_covariance.csv'}
         if args.tables_only:
             outputs = TABLES
@@ -59,6 +66,11 @@ if __name__=='__main__':
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
         if args.pq_support:names+=('pq_support_v34',)
+        if args.blend_k4:
+            from run_scalar_k4_v34 import original_blend_grid
+            spec['blend_k4'] = dict(e3=e3_original, grid=original_blend_grid(spec['rows'],spec['lock']),
+                                    blend_batches=[ref for ref in args.batch if ref != e3_original])
+            names+=('blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
         submit(args.owner,args.name,program(Path('src/lanes/c3/refresh_devfit32_v34.py'),spec,'devfit32'),
                kernels=kernels,timeout=43200 if args.joint_power else (32400 if args.fad else 1800))

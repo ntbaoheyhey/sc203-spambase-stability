@@ -13,6 +13,9 @@ from matplotlib.lines import Line2D
 
 METRICS = ("pq", "mel_ssim", "mmsnr")
 BLEND = ["S", *(f"BLEND_{i:02d}" for i in range(1, 10)), "X"]
+MIDPOINTS = {f"BLEND_A{i:03d}": i / 100 for i in (5, 15, 25, 35, 45)}
+BLEND_ALPHA = {arm: i / 10 for i, arm in enumerate(BLEND)} | MIDPOINTS
+GATE_BLEND = sorted(BLEND_ALPHA, key=BLEND_ALPHA.__getitem__)
 ORACLE = [
     "C_ORACLE_ROUNDTRIP",
     *(f"IAD_ORACLE_w{i:04d}" for i in (250, 500, 750, 1000)),
@@ -38,8 +41,8 @@ for family, name in [
 ]:
     for w, arm in zip(WEIGHTS, family):
         LABELS[arm] = f"{name} w={w/1000:g}"
-for i, arm in enumerate(BLEND[1:-1], 1):
-    LABELS[arm] = f"Blend α={i / 10:g}"
+for arm in GATE_BLEND[1:-1]:
+    LABELS[arm] = f"Blend α={BLEND_ALPHA[arm]:g}"
 for i, arm in enumerate(ORACLE[1:], 1):
     LABELS[arm] = f"IAD oracle w={i / 4:g}"
 
@@ -110,8 +113,9 @@ def controls(rows):
 
 
 def draw_panel(axes, rows, n, title):
+    blend = GATE_BLEND if any(complete(rows, arm, n) for arm in MIDPOINTS) else BLEND
     families = [
-        (BLEND, "#16726c", "o"),
+        (blend, "#16726c", "o"),
         (ORACLE, "#b64c21", "D"),
         (["M1"], "#2a5391", "^"),
         (["Cv_FLOAT"], "#6e558b", "s"),
@@ -233,7 +237,7 @@ def draw_blend_effects(axes, points):
                    facecolor="white", edgecolor="none", framealpha=0.96)
 
 
-def plot(rows, n, full_rows, path, blend_points=()):
+def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_name="lưới blend"):
     panels = [(rows, n, f"{'Panel ban đầu' if n == 4 else 'DEV_FIT32'} · {n} nguồn")]
     if n != 32 and all(complete(full_rows, arm, 32) for arm in ("S", "X")):
         panels.insert(0, (full_rows, 32, "DEV_FIT32 · 32 nguồn"))
@@ -283,13 +287,15 @@ def plot(rows, n, full_rows, path, blend_points=()):
         ncol=min(6, len(handles)),
         frameon=False,
     )
-    fig.text(
-        0.073,
-        0.19 / height,
-        ("Hàng cuối dùng hiệu E3 trừ blend. Điểm rỗng có lượt thiếu giao. CI95 tại đó chỉ dùng các lượt ghép được."
-         if blend_points else "Đường nối theo thứ tự hệ số đã chấm. Tọa độ của bản sạch C có trong bảng."),
-        fontsize=9,
-    )
+    note = ("Hàng cuối dùng hiệu E3 trừ blend. Điểm rỗng có lượt thiếu giao. CI95 tại đó chỉ dùng các lượt ghép được."
+            if blend_points else "Đường nối theo thứ tự hệ số đã chấm. Tọa độ của bản sạch C có trong bảng.")
+    if focus_support:
+        draws = f"{int(focus_support['grid_subset_draws']):,}".replace(",", ".")
+        bracketed = f"{int(focus_support['grid_subset_endpoint_supported']):,}".replace(",", ".")
+        note += (f"\nFOCUS/vocal, {grid_name}, w=0,25 ({focus_support['n_full_grid_sources']} nguồn, "
+                 f"{focus_support['n_full_grid_pairs']} cặp). Trong {draws} lượt, "
+                 f"{bracketed} lượt có PQ giữa S và X, {focus_support['grid_subset_interior_only']} lượt chỉ giao nhờ nội điểm.")
+    fig.text(0.073, (0.08 if focus_support else 0.19) / height, note, fontsize=9, va="bottom")
     fig.savefig(path, dpi=165, facecolor="white")
     plt.close(fig)
 
@@ -523,15 +529,37 @@ def blend_design_results(directory):
     return lines
 
 
-def blend_endpoint_support(path):
-    """Report the observed endpoint counts and any counts C3 obtained on a complete grid."""
+def read_blend_support(path):
     if not path.is_file():
         return []
-    scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal"}
     with path.open(newline="") as src:
-        rows = [r for r in csv.DictReader(src) if r.get("scope") in scopes and r.get("arm") in PRACTICAL]
+        return [r for r in csv.DictReader(src)
+                if r.get("scope") in {"DEV_FIT32", "FOCUS_union"} and r.get("arm") in PRACTICAL]
+
+
+def matching_focus_support(points, rows):
+    """Annotate the figure only when both fidelity endpoints use the reported draws."""
+    effects = [r for r in points if r["scope"] == "FOCUS_union" and r["arm"] == PRACTICAL[1]]
+    if {r["metric"] for r in effects} != set(METRICS[1:]):
+        return None
+    keys = ("n_sources", "n_pairs", "supported_draws", "draws", "seed")
+    coverage = {tuple(r.get(k) for k in keys) for r in effects}
+    subset_keys = ("n_full_grid_sources", "n_full_grid_pairs", "grid_subset_supported", "grid_subset_draws", "seed")
+    for row in rows:
+        if (row["scope"] == "FOCUS_union" and row["arm"] == PRACTICAL[1]
+                and row.get("grid_subset_interior_only") and row.get("grid_subset_endpoint_supported")
+                and coverage == {tuple(row.get(k) for k in subset_keys)}):
+            return row
+    return None
+
+
+def blend_endpoint_support(path, rows=None):
+    """Report full-panel endpoint counts and crossings within the measured grid subset."""
+    if rows is None:
+        rows = read_blend_support(path)
     if not rows:
         return []
+    scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal"}
     lines = [
         "", "## Miền PQ của blend trên cùng panel", "",
         "Trong mỗi lượt bootstrap theo nguồn, C3 đếm PQ của E3 nằm giữa hai đầu S và X, kể cả bằng đầu mút. "
@@ -551,6 +579,29 @@ def blend_endpoint_support(path):
     lines.extend(("", "Các cột nội điểm và không giao dùng toàn quần thể của hàng. Dấu gạch chỉ số đếm chưa có. "
                   "Điểm fidelity của blend tại PQ đích còn phụ thuộc vị trí và giá trị của các giao điểm. "
                   f"[Số đếm ghép theo nguồn của C3]({report_link(path)})"))
+    subset = [r for r in rows if int(r.get("grid_subset_draws") or 0) > 0]
+    if subset:
+        lines.extend((
+            "", "### Giao điểm trên các nguồn có đủ lưới blend", "",
+            "C3 dựng lại PQ đích, hai đầu S và X và cả đường blend trên đúng nguồn và cặp ghi ở từng hàng. "
+            "Lượt được hai đầu kẹp và lượt chỉ có giao nhờ nội điểm cộng thành tổng có giao. "
+            "Cột nhiều nghiệm đếm một lượt khi có ít nhất hai giá trị α khác nhau. "
+            "Một nút chung của hai đoạn kề được tính một lần. Các lượt có nhiều nghiệm nằm trong tổng có giao.", "",
+            "| Panel | w | Nguồn / cặp đủ lưới | S/X kẹp PQ | Chỉ có giao nhờ nội điểm | Có giao / tổng "
+            "| Thiếu giao | Có ≥2 nghiệm α | Có đoạn phẳng tại PQ đích |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ))
+        for row in subset:
+            w = int(row["arm"][-4:]) / 1000
+            counts = [row.get("grid_subset_" + k) or "—" for k in
+                      ("endpoint_supported", "interior_only", "supported", "missing", "multiple_alpha", "flat_target")]
+            lines.append(f"| {scopes[row['scope']]} | {w:g} | {row['n_full_grid_sources']} / {row['n_full_grid_pairs']} "
+                         f"| {counts[0]} | {counts[1]} | {counts[2]} / {row['grid_subset_draws']} "
+                         f"| {counts[3]} | {counts[4]} | {counts[5]} |")
+        lines.extend(("", f"[Điểm giao và độ phủ trên đúng tập có đủ lưới]({report_link(path)})"))
+        if path.parent.name == "sc203-c3-v34-blend12-support-r1":
+            lines.extend(("", "C3-v34-056 dùng 11 mức α cách nhau 0,10. Lưới C4 đã khóa cho G1 có thêm "
+                          "năm mức 0,05, 0,15, 0,25, 0,35 và 0,45. [Cấu hình lưới G1](../v33/G1_RULE.md)"))
     return lines
 
 
@@ -867,14 +918,15 @@ def main():
     else:
         n, cohort = 4, "DEV_FIT_E2_4"
     rows = panels[cohort]
-    available = all(complete(rows, a, n) for a in BLEND)
+    blend = GATE_BLEND if all(complete(rows, arm, n) for arm in MIDPOINTS) else BLEND
+    available = all(complete(rows, arm, n) for arm in blend)
     contrasts = []
     curve = PRACTICAL if any(complete(rows, arm, n) for arm in PRACTICAL) else ORACLE
     method = "IAD thực dụng" if curve == PRACTICAL else "IAD oracle"
     for arm in curve:
         if available and complete(rows, arm, n):
             q = value(rows["pq"], arm)[0]
-            ref = interpolate(rows, q)
+            ref = interpolate(rows, q, blend)
             if ref is not None:
                 contrasts.append(
                     (
@@ -918,7 +970,16 @@ def main():
     blend_points = [r for r in paired if r.get("scope") in ("DEV_FIT32", "FOCUS_union")
                     and r.get("reference") == "BLEND_AT_MATCHED_PQ" and r.get("arm") in PRACTICAL
                     and r.get("metric") in METRICS[1:] and r.get("mean_delta") and r.get("target_pq")]
-    plot(rows, n, full, out / fig_name, blend_points)
+    support_file = comparison_dir / "e3_pq_support.csv"
+    grid_name = "lưới blend"
+    if comparison_dir.name == "sc203-c3-v34-blend-checkpoint-summary-r1":
+        grid_name = "lưới 11 mức"
+        detailed = comparison_dir.parent / "sc203-c3-v34-blend12-support-r1/e3_pq_support.csv"
+        if detailed.is_file():
+            support_file = detailed
+    support_rows = read_blend_support(support_file)
+    focus_support = matching_focus_support(blend_points, support_rows)
+    plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name)
     e3_w1 = [r for r in paired if r.get("scope") == "DEV_FIT32" and r.get("arm") == PRACTICAL[-1]]
     vs_s = {r["metric"]: r for r in e3_w1 if r["reference"] == "S" and r["n_sources"] == "32"
             and r["n_pairs"] == "224" and r["mean_delta"]}
@@ -958,7 +1019,7 @@ def main():
             interval = "CI95 có điều kiện" if int(snr["supported_draws"]) < int(snr["draws"]) else "CI95"
             mel_ci, snr_ci = [f"[{float(lo):+.5f}, {float(hi):+.5f}]" for lo, hi in bounds]
             lead = (
-                f"Trên {snr['n_sources']}/{snr['target_sources']} nguồn DEV_FIT32 đủ lưới ở w=1, "
+                f"Trên {snr['n_sources']}/{snr['target_sources']} nguồn DEV_FIT32 đủ {grid_name} ở w=1, "
                 f"E3 trừ blend tại PQ khớp đạt {float(mel['mean_delta']):+.5f} Mel-SSIM {mel_ci} và "
                 f"{float(snr['mean_delta']):+.5f} dB Multi-Mel-SNR {snr_ci} "
                 f"({interval} theo nguồn, {snr['supported_draws']}/{snr['draws']} lượt có giao)."
@@ -974,7 +1035,7 @@ def main():
         "",
     ]
     base_arms = [
-        "C", *PRACTICAL, *BLEND, "Cv_FLOAT", "M1", "POST", "DFT0_SONIC",
+        "C", *PRACTICAL, *GATE_BLEND, "Cv_FLOAT", "M1", "POST", "DFT0_SONIC",
         *IAD_S, *SHUFFLE, "DFT0_ORACLE", *ORACLE,
     ]
     cohorts = [("DEV_FIT32", full, 32)]
@@ -1003,7 +1064,7 @@ def main():
         f"[Bảng điểm và độ phủ của C3]({report_link(args.csv)})",
         "",
         *post_lines,
-        f"## Nội suy theo trung bình trên panel {n} nguồn",
+        f"## Nội suy theo trung bình trên panel {n} nguồn ({len(blend)} mức blend)",
         "",
         *([conclusion, ""] if lead != conclusion else []),
         f"| Điểm {panel_name} (n={n}) | PQ mục tiêu | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |",
@@ -1149,7 +1210,7 @@ def main():
             f"Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS]({report_link(focus_file)})",
         ]
     if paired:
-        lines.extend(blend_endpoint_support(comparison_dir / "e3_pq_support.csv"))
+        lines.extend(blend_endpoint_support(support_file, support_rows))
         lines.extend(practical_comparisons(paired_file, paired))
         if match and int(match["n_sources"]) > 4:
             lines.extend(blend_design_results(base.parent.parent / "c2/v34_blend_fidelity_intervals"))

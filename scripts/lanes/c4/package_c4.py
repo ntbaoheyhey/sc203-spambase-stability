@@ -26,6 +26,21 @@ def unpack(path):
     raise ValueError('No pinned package payload')
 
 
+def build_source(files, spec, entrypoint):
+    blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
+    code=('import base64,hashlib,json,sys,zlib\nfrom pathlib import Path\nBLOB='+repr(blob)+'\n'
+          'if __name__=="__main__":\n'
+          '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
+          '    for n,s in b["files"].items():\n'
+          '        p=Path(n);assert not p.is_absolute() and ".." not in p.parts\n'
+          '        assert hashlib.sha256(s.encode()).hexdigest()==b["spec"]["source_hashes"][n]\n'
+          '        p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)\n'
+          '    sys.path[:0]=[str(Path.cwd()/"scripts/lanes/c4"),str(Path.cwd())]\n'
+          '    from '+entrypoint+' import main\n    main(b["spec"])\n')
+    ast.parse(code)
+    return code
+
+
 def package(name, account, files, spec, inputs, *, phase, result_root,
             entrypoint, kernels=(), datasets=(), gpu=False, internet=False, authority=None):
     check_local(ROOT)
@@ -43,17 +58,7 @@ def package(name, account, files, spec, inputs, *, phase, result_root,
     commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     spec=dict(spec,job=name,account=account,kernel_ref=ref,code_commit=commit,
               source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
-    blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
-    code=('import base64,hashlib,json,sys,zlib\nfrom pathlib import Path\nBLOB='+repr(blob)+'\n'
-          'if __name__=="__main__":\n'
-          '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
-          '    for n,s in b["files"].items():\n'
-          '        p=Path(n);assert not p.is_absolute() and ".." not in p.parts\n'
-          '        assert hashlib.sha256(s.encode()).hexdigest()==b["spec"]["source_hashes"][n]\n'
-          '        p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)\n'
-          '    sys.path[:0]=[str(Path.cwd()/"scripts/lanes/c4"),str(Path.cwd())]\n'
-          '    from '+entrypoint+' import main\n    main(b["spec"])\n')
-    ast.parse(code)
+    code=build_source(files,spec,entrypoint)
     folder=Path('outputs/lanes/c4/jobs')/name
     folder.mkdir(parents=True,exist_ok=False)
     (folder/'run.py').write_text(code)
