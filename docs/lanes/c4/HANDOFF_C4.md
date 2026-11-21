@@ -62,4 +62,6 @@ C3-v34-096/099/100 đã bổ sung đủ chín nguồn EQ vocal, miền PQ của 
 
 HANDOFF_v35.md có hiệu lực trong cùng chat. Kết quả D3 trên hai nguồn là pilot. Panel quyết định đã khóa toàn bộ 15 nguồn vocal của cohort mới theo outputs/lanes/c4/inputs/v35/d3_vocal_panel.json, 105 cặp, hai arm. Xem NEXT_ACTIONS.md và D3_VERDICT_v34.md. C1/C3 nhận C4-v35-001.
 
-Lúc 15:32:46 UTC ngày 21/11, collector đã thu kết quả r1 và gửi C4-v35-003 cho C3. Gói outputs/lanes/c4/requests/v35_d3_vocal15_full.json ghi đủ 210 waveform trên 105 cặp. RUNS.csv ghi 2,518576 GPU-giờ. Khi C3 trả d3_joint.csv và d3_joint_sources.csv, dùng scripts/lanes/c4/d3_verdict_v35.py trên hai bảng đó và ghi verdict trong D3_VERDICT_v34.md. C3 tính lại từ đầu ra gốc trước báo cáo thầy.
+Lúc 15:32:46 UTC ngày 21/11, collector đã thu kết quả r1 và gửi C4-v35-003 cho C3. Gói outputs/lanes/c4/requests/v35_d3_vocal15_full.json ghi đủ 210 waveform trên 105 cặp. RUNS.csv ghi 2,518576 GPU-giờ cho lượt suy luận.
+
+D3 đã đóng với KILL cho cả SEP_SM và SEP_SM_V. C3-v35-021 đã giao điểm ghép đủ 15 nguồn/105 cặp và kiểm độc lập cả bốn hiệu cùng CI95. C4 áp luật trên các giá trị trước làm tròn trong `d3_joint.csv` và `d3_joint_sources.csv` của `vanthinhh/sc203-c3-v34-d3-joint15-k4-r1` v1. C1 dùng [kết luận cuối](D3_VERDICT_v34.md) cho báo cáo thầy. Các kết quả của hai nguồn E2 nằm ở mục pilot.

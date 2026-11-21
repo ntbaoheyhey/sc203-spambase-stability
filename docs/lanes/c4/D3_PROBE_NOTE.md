@@ -1,6 +1,6 @@
 # Ghi chép suy luận D3 trên hai nguồn pilot
 
-C3 đã chấm xong 14 cặp của hai nguồn dưới đây. Cả hai phương án nhận KILL trong pilot. Panel quyết định của v35 gồm 15 nguồn vocal khác. Các số đo pilot, tình trạng chấm panel quyết định và kết luận của C4 được cập nhật ở [D3_VERDICT_v34.md](D3_VERDICT_v34.md).
+C3 đã chấm xong 14 cặp của hai nguồn dưới đây. Cả hai phương án nhận KILL trong pilot. Panel quyết định của v35 gồm 15 nguồn vocal khác và cũng cho KILL sau phép tính lại độc lập C3-v35-021. [Kết quả của từng panel](D3_VERDICT_v34.md)
 
 ## Ghi chép v33 trước khi C3 giao điểm vocal và PQ
 

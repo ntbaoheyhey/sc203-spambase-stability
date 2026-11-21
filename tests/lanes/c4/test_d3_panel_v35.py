@@ -67,6 +67,7 @@ class FinalD3Panel(unittest.TestCase):
 
     def test_collector_hands_off_once_and_skips_a_partial(self):
         from d3_panel_v35 import REQUEST
+        from record_run import record
 
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -102,6 +103,11 @@ class FinalD3Panel(unittest.TestCase):
             result.update(status='COMPLETE_C4_D3_V35', all_pass=True, rows=rows)
             path.write_text(json.dumps(result))
             self.assertTrue(hand_off_completed_render(folder, manifest))
+            with ledger.open(newline='') as stream:
+                saved, = csv.DictReader(stream)
+            reviewed = saved['key_result'] + ' Quyết định D3 đã được C3 kiểm độc lập.'
+            record(folder, saved['purpose'], saved['configuration'], saved['dataset'],
+                   reviewed, gpu_hours=saved['gpu_hours'])
             self.assertTrue(hand_off_completed_render(folder, manifest))
 
         request = json.loads(REQUEST.read_text())
@@ -113,6 +119,7 @@ class FinalD3Panel(unittest.TestCase):
             run, = csv.DictReader(stream)
         self.assertEqual((run['kaggle_ref'], run['n_sources'], run['gpu_hours']), (ref, '14', '1.5'))
         self.assertIn('98 cặp mới', run['key_result'])
+        self.assertEqual(run['key_result'], reviewed)
 
     def test_final_verdict_thresholds_and_incomplete_panels(self):
         per_source=[dict(arm=a,reference='S',source_id=s,n_vocal_pairs='7',

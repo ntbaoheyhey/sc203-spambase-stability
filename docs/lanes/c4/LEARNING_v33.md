@@ -16,4 +16,4 @@ Ba kết luận kiểm trực tiếp thay A4: Apollo README có configuration 2 
 
 ## D3-v35
 
-Panel cuối đếm theo nguồn, giữ đủ bảy biến thể mỗi nguồn và một verdict cho hai arm đã định. [Sổ học D3](learn/d3_vocal_panel_v35.md). Lịch ISMIR 2027 trên trang chính thức ghi nộp abstract ngày 09/03/2027 và full paper ngày 16/03/2027. [ISMIR 2027](https://ismir2027.ismir.net/)
+D3 đã đóng với KILL cho cả hai phương án trên đủ 15 nguồn/105 cặp. C3 đã kiểm độc lập cả hai hiệu vocal và hai hiệu PQ so với S. [Kết luận cuối](D3_VERDICT_v34.md). [Sổ học D3](learn/d3_vocal_panel_v35.md). Lịch ISMIR 2027 trên trang chính thức ghi nộp abstract ngày 09/03/2027 và full paper ngày 16/03/2027. [ISMIR 2027](https://ismir2027.ismir.net/)
