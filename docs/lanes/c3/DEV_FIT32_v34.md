@@ -149,4 +149,6 @@ C3 thu đủ 42/42 hàng vocal, gồm 28 điểm mới và 14 điểm S có cùn
 
 Trên 14 cặp của 1492585 và 1683638, cả hai arm D3 có PQ trung bình cao hơn S và ViSQOL của bản phối thấp hơn S. SEP_SM có ΔPQ +0,04298 [CI95 −0,07421 đến +0,16018] và ΔViSQOL −0,12496 [−0,20924 đến −0,04067]. SEP_SM_V có ΔPQ +0,13517 [+0,01860 đến +0,25174] và ΔViSQOL −0,09238 [−0,16745 đến −0,01731]. Các hiệu lấy arm trừ S, cân đều hai nguồn sau khi trung bình bảy biến thể. Với hai nguồn và 10.000 draw, hai cận CI95 percentile trùng với hai hiệu theo nguồn.
 
+Theo C1-108, C3 tính lại bốn hiệu và hai cận CI95 từ các điểm PQ và vocal gốc theo biến thể, ghép với hàng S cùng nguồn và cùng stem sạch. Cả bốn kết quả và hai điều kiện của mỗi quyết định đều khớp. Sai khác tuyệt đối lớn nhất là 4,44 × 10⁻¹⁶. [K4 D3 cho bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv)
+
 C3 đã chấm đủ 84 thành phần PQ, CLAP và ViSQOL của 28 waveform D3, dùng lại 42 hàng fast và các tham chiếu S khớp nguyên tệp. Các vector CLAP ở lại trên Kaggle. [Mười hai hiệu của bản phối](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv) · [Các hiệu theo từng nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_sources.csv)
