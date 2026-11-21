@@ -1,6 +1,8 @@
-# Phần còn lại sau khi giao baseline v34
+# Phần còn lại của C4-v34
 
-C4 đã hoàn tất các job và bàn giao các yêu cầu chấm. C3 cần trả điểm ghép DFT0/IAD, BLEND 16 mức, M1, POST và DeepAFx-ST. C1 dùng điểm đó để tính power và quyết định G1. Tín hiệu tiếp tục là bảng mới, lỗi cụ thể khi C3 dùng output, hoặc yêu cầu của C1 trước sự kiện cổng. Xem [các việc đã giao](NEXT_ACTIONS.md) và [FREEZE](BASELINE_FREEZE_v34.md).
+C4 đã ghi kết quả trực tiếp, kết quả ở PQ khớp và endpoint vocal từ các bảng C3 giao. So sánh EQ với BLEND trên đủ 16 nguồn/17 cặp đã kết thúc với PQ đích ngoài miền đường trung bình. C1-128 giữ DEV_GATE đóng cho E3. [Kết quả EQ](STRONG_FOCUS_v34.md) · [Kết quả BLEND và vocal](DECISIONS.md)
+
+Phần chất lượng còn mở là ViSQOL/CLAP của DFT0, POST và năm nội điểm BLEND. C3 đang thu phần này từ các waveform đã giao. C4 tiếp tục khi có kết quả bổ sung, một lỗi sử dụng waveform cụ thể hoặc yêu cầu baseline cho H-C1. [Công việc](NEXT_ACTIONS.md) · [FREEZE](BASELINE_FREEZE_v34.md)
 
 ## Lịch sử các phiên trước
 

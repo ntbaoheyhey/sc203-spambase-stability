@@ -104,3 +104,39 @@ C4 dùng kết quả vocal/PQ đã chấm của C3. C1-108 đã đóng hai cấu
 C4 khóa trước khi render năm α bổ sung 0,05, 0,15, 0,25, 0,35 và 0,45. Trên 12 nguồn đã đủ 11 mức, C3 ghi các giao điểm E3 tại α xấp xỉ 0,00006, 0,1275, 0,1993, 0,2660 và 0,4124. Năm mức mới chia đôi các khoảng từ 0 đến 0,5 trên toàn bộ 224 cặp, gồm cả khoảng nối 0,3–0,4. Ngân sách cố định là 1.120 waveform, một lượt CPU, không thêm mức sau khi xem score. C3 sẽ đo PQ của chính các waveform này và nội suy theo thứ tự α, với CI bootstrap lại theo nguồn và ghi số draw thiếu giao. Ngoài miền có giao, hiệu fidelity tại PQ khớp không xác định. [Bảng C3](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/matched_pq.csv)
 
 RUNS.csv đã gộp hai cặp dòng v33 trùng ID cho E2a DFT0 và D3 p001-r2. Mỗi cặp ghi cùng commit và cùng job ở thời điểm mới submit và khi hoàn tất. Dòng kết quả cuối giữ đường dẫn gốc. Lịch sử lúc submit còn ở ddc0f72a61.
+
+## Ngày 21/11/2026 · Kết quả trên lưới đã khóa và quyết định trước G1
+
+C4 đã dùng điểm C3 giao cho H0, H-B, B1 và B2. Tại w=0,25, E3 có lợi về fidelity so với BLEND ở PQ khớp trên toàn DEV_FIT32. Trên FOCUS, cả hai CI95 có điều kiện đều chứa 0. Năm nội điểm mới tăng số lượt có giao từ 9.123 lên 9.307 trên DEV_FIT32 và từ 8.241 lên 8.422 trên FOCUS. C3 dựng lại đường từng lượt bootstrap và dùng fidelity lớn nhất tại các giao riêng cho từng metric.
+
+| Panel, nguồn/cặp | PQ đích | α khớp | E3 trừ BLEND, Mel-SSIM [CI95] | E3 trừ BLEND, Multi-Mel-SNR (dB) [CI95] | Lượt có giao/tổng |
+|---|---:|---:|---:|---:|---:|
+| DEV_FIT32, 32/224 | 7,61925 | 0,09079 | +0,03849 [+0,02957 đến +0,04832] | +0,24981 [+0,09602 đến +0,45670] | 9.307/10.000 |
+| FOCUS/vocal, 28/140 | 7,57027 | 0,10564 | +0,03422 [−0,00446 đến +0,04403] | +0,26265 [−0,03767 đến +0,53758] | 8.422/10.000 |
+
+CI95 trong bảng chỉ dùng các lượt có giao PQ. Bảng dùng cận đã được C3-v34-083 đính chính. [Kết quả ghép PQ của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/47ccf6c3cf108a5d6a3d0ad5a2c93e9f4f030929/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv)
+
+Các so sánh dưới đây dùng các điểm vận hành đo trực tiếp trên cùng 28 nguồn/140 cặp FOCUS. Với DFT0 và M1, E3 dùng w=0,25. DFT0 dùng no-X ở w=1. C3 cân đều nguồn và báo CI95 pointwise.
+
+| Hiệu trên FOCUS | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR (dB) [CI95] | ΔAudiobox PQ [CI95] |
+|---|---:|---:|---:|
+| E3 trừ DFT0 | +0,03796 [+0,03013 đến +0,04562] | +1,227 [+1,041 đến +1,419] | +0,08773 [−0,02695 đến +0,18534] |
+| E3 trừ M1 | −0,1108 [−0,1407 đến −0,0820] | −9,2986 [−15,1107 đến −4,2325] | +0,0042 [−0,0861 đến +0,0930] |
+| POST trừ S | −0,02061 [−0,02522 đến −0,01622] | −0,15900 [−0,30345 đến −0,03011] | +0,02097 [+0,01098 đến +0,03316] |
+
+M1 là đối chứng quan trọng vì đạt fidelity cao ở điểm đo trực tiếp. Độ lệch chuẩn của hiệu PQ E3 trừ DFT0 là 0,29220 trên FOCUS và 0,27517 trên toàn DEV_FIT32. Trên 32 nguồn/224 cặp, hiệu POST trừ S là ΔPQ +0,02107 [+0,01165 đến +0,03276], ΔMel-SSIM −0,02105 [−0,02527 đến −0,01697], ΔMulti-Mel-SNR −0,15181 dB [−0,26867 đến −0,04766]. [Hiệp phương sai E3/DFT0](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/def722cff7ad43bc2cec9ce668db7978340880b9/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e3_dft0_pq_covariance.csv) · [Hiệu ghép trực tiếp, đủ năm w](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/47ccf6c3cf108a5d6a3d0ad5a2c93e9f4f030929/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/e3_paired.csv) · [POST và S](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/47ccf6c3cf108a5d6a3d0ad5a2c93e9f4f030929/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/focus_scores.csv)
+
+C1-128 giữ DEV_GATE đóng cho E3. Với thiết kế toàn luật trên cơ cấu FOCUS DEV_FIT, cả bốn w dương đều dưới mục tiêu power 80% ở năm cỡ mẫu đã xét. Tại w=0,25, power thiết kế là 12,81% [CI95 Monte Carlo 12,17% đến 13,48%] cho n=128 và 48,05% [47,07% đến 49,03%] cho n=256. Số lần mở G1 bằng 0. C2 tiếp tục H-C1 trên TRAIN/DEV_FIT. C4 giữ nguyên FREEZE 314f0566aa và KILL của D3. [Quyết định C1 và giả định mô phỏng](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e1b47f82c5c45eef2ade479217dae736f23c5e9f/docs/v33/G1_RULE.md) · [Mô phỏng của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/f9c968b9c1dfb399dac898bcaca976dfa5e23cac/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv)
+
+
+### Endpoint vocal trên đủ 17 nguồn
+
+Tại w=0,25, stem E3 gần stem C hơn DFT0 trực tiếp theo cả ba separator trên 17 nguồn/119 cặp. Tại cùng PQ bản phối với BLEND 16 mức, E3 lấy lại thêm từ 4,65 đến 5,22 điểm phần trăm của phần chênh lệch stem S vượt sàn. Các số mô tả endpoint do separator xác định trên DEV_FIT.
+
+| Separator | d(E3) − d(DFT0) [CI95] | E3 trừ BLEND ở PQ khớp, hiệu recovery (điểm phần trăm) [CI95 có điều kiện] |
+|---|---:|---:|
+| HTDemucs | −0,09606 [−0,13092 đến −0,06152] | +4,65 [+2,17 đến +7,33] |
+| SCNet-small | −0,09274 [−0,12805 đến −0,05954] | +4,84 [+2,36 đến +7,77] |
+| Mel-Band RoFormer | −0,09440 [−0,12518 đến −0,06430] | +5,22 [+2,72 đến +8,34] |
+
+DFT0 ở w=1. PQ bản phối của E3 trên panel vocal là 7,23186, khớp BLEND tại α=0,11227. Bảng recovery dùng 9.282/10.000 lượt có giao PQ. Có 718 lượt thiếu giao, và trong 9.242 lượt có giao E3 gần stem C hơn BLEND đồng thời ở cả ba separator. C3-v34-096/100 đã giao hai phép so sánh này. [Hiệu trực tiếp so DFT0](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/799188d584da6fb06953b217f37f1061cfe92f20/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint17-r1/vocal_paired.csv) · [Recovery so BLEND ở PQ khớp](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fcf9785f6768863e2c510d4fad1aee32c4f1309f/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv)
