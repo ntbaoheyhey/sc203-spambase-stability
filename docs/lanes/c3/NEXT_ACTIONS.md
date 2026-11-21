@@ -2,6 +2,8 @@
 
 ## Vòng hai và D3 theo HANDOFF v35
 
+- **K4 cho báo cáo thầy đã xong đối với E0 từng phần.** C1 đã tích hợp C3-v35-017 tại 5d7bccc572. Phép tính từ điểm gốc khớp 5/5 cỡ mẫu, cả hai số đếm và khoảng Wilson. [Bảng kiểm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/SUMMARY.md)
+
 - **C1-143 quyết định giữ G1 đóng** cho C2-147 trong các cỡ mẫu 64, 90, 128, 192 và 256. C3-v35-018 giao pin 3cbfc3ab0151defbdd0c75c8de0c8f79a76f6500 và 53 đường dẫn trên base tích hợp 7be2765ac06809bb0d583b94c7b9485b7c095de5. C3 tiếp tục các phép đo còn thiếu trên DEV_FIT.
 
 - **Đã giao C1-142.** K4 xác nhận hai hiệu của prompt-vocal w=0,50 trước đường E3 cùng PQ trên FOCUS 28/140. Chênh lệch +0,00278 Mel-SSIM và +0,01947 dB có CI95 chứa 0. Có 9.990/10.000 lượt giao và 6.480/10.000 lượt cùng dương. [Bảng dùng cho Phần II báo cáo thầy](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-reference-k4-r1/SUMMARY.md)

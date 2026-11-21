@@ -23,6 +23,7 @@ if __name__=='__main__':
     p.add_argument('--vocal-blend-k4', action='store_true', help='Check C1-134 on 17 vocal sources from original distance and PQ records')
     p.add_argument('--mix-vocal-joint-k4',action='store_true',help='Recompute C1-141 from paired original mix and stem records')
     p.add_argument('--frozen-scalar-k4',action='store_true',help='Check the C2-147 frozen arm against its published PQ/fast tables')
+    p.add_argument('--frozen-power-k4',action='store_true',help='Recompute the five E0 design bounds selected for the progress report')
     p.add_argument('--frozen-quality-k4',action='store_true',help='Also recompute the two C2-147 quality guards from variant measurements')
     p.add_argument('--frozen-joint-power',metavar='QUALITY_BATCH',action='append',
                    help='Run the full E0 design for C2-147. Repeat for separate same-plan quality checkpoints.')
@@ -68,9 +69,11 @@ if __name__=='__main__':
         if args.frozen_joint_power:
             args.prior_reference_clap = True
             args.batch.extend(['cementtttt/sc203-c3-v34-e3-reference-clap32-r1',*quality_batches])
-    if args.frozen_scalar_k4:
-        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','frozen_scalar_k4'}):
-            p.error('--frozen-scalar-k4 uses the released C2-147 arm and original component batches')
+    frozen_check = args.frozen_scalar_k4 or args.frozen_power_k4
+    if frozen_check:
+        mode='frozen_power_k4' if args.frozen_power_k4 else 'frozen_scalar_k4'
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name',mode}):
+            p.error('The frozen K4 uses the released C2-147 arm and original component batches')
         args.grid_points, args.blend_k4 = 16, True
         args.batch = ['vanthinhh/sc203-c3-v34-blend32-r1',BLEND_RECOVERY,'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1']
     if args.mix_vocal_joint_k4:
@@ -127,7 +130,7 @@ if __name__=='__main__':
     e3_original = 'vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
     if args.blend_k4:
         args.e3 = args.pq_support = True
-        if args.action == 'submit' and not args.frozen_scalar_k4 and e3_original not in args.batch:
+        if args.action == 'submit' and not frozen_check and e3_original not in args.batch:
             args.batch.append(e3_original)
     if args.blend_crossings:
         args.e3 = args.pq_support = True
@@ -178,6 +181,7 @@ if __name__=='__main__':
         if args.vocal_blend_k4:outputs={'vocal_blend_k4.csv'}
         if args.mix_vocal_joint_k4:outputs={'mix_vocal_joint_k4.csv'}
         if args.frozen_scalar_k4:outputs={'frozen_operating_k4.csv','frozen_guard_k4.csv'}
+        if args.frozen_power_k4:outputs={'frozen_design_power_k4.csv'}
         if args.frozen_joint_power or args.frozen_scalar_power:
             outputs={'frozen_scalar_power.csv' if args.frozen_scalar_power else 'joint_power.csv',
                      'frozen_focus_covariance.csv','frozen_trial_covariance.csv'}
@@ -202,7 +206,7 @@ if __name__=='__main__':
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')
-        if args.fad_only or args.blend_k4_w0250_from or args.vocal_blend_k4 or args.frozen_scalar_k4:
+        if args.fad_only or args.blend_k4_w0250_from or args.vocal_blend_k4 or frozen_check:
             lock, rows = cohort()
             spec = dict(lock=lock, rows=rows, data=[], expected=[])
         else:
@@ -281,13 +285,17 @@ if __name__=='__main__':
         if args.blend_k4:
             from run_scalar_k4_v34 import original_blend_grid
             s_metrics = ()
-            if args.frozen_scalar_k4:
+            if frozen_check:
                 from run_scalar_k4_v34 import frozen_round_two_plan
                 plan = frozen_round_two_plan(spec['lock'])
                 spec['frozen_scalar_k4'] = plan
                 s_metrics = set(plan['limits'])-{'pq'}
                 kernels.extend((plan['batch'],plan['fixed']))
                 names+=('frozen_operating_k4_v35',)
+                if args.frozen_power_k4:
+                    from run_scalar_k4_v34 import reported_frozen_design
+                    spec['frozen_power_k4']=reported_frozen_design(plan,spec['lock'])
+                    names+=('frozen_power_k4_v35',)
             spec['blend_k4'] = dict(e3=e3_original, grid=original_blend_grid(spec['rows'],spec['lock'],s_metrics),
                                     blend_batches=[ref for ref in args.batch if ref != e3_original])
             if args.vocal_blend_k4:
