@@ -101,6 +101,24 @@ class OperatingPoints(unittest.TestCase):
             self.assertEqual(len(read('operating_points')),12)
             self.assertTrue(read('round_two_source_arm_metric'))
             self.assertTrue(read('round_two_xband_variants'))
+            # A quality release may contain just one of the two ablations.
+            control = worker.ABLATIONS[1]
+            added = []
+            for key,arm,values in spec['data']:
+                if arm in targets:
+                    name = arm.replace(worker.PROMPT_VOCAL,control)
+                    added.append([key,name,dict(values)])
+                    vec[key,name] = vec[key,arm] + .03
+            ablation = dict(spec,analysis_files={},round_two_profile=False,ablation_contrasts=True,
+                            data=[*spec['data'],*added])
+            out = Path(temp)/'ablation'
+            with chdir(working):
+                refresh.main(ablation,out)
+            control_fad = [r for r in read('fad32') if r['arm']==frozen and r['reference']==control+'_w0500']
+            self.assertEqual({(r['scope'],r['n_sources'],r['n_pairs']) for r in control_fad},
+                             {('DEV_FIT32','32','224'),('FOCUS_union','28','140'),('vocal_panel','17','119')})
+            self.assertEqual(len({r['label'] for r in read('iad_by_type_private') if r['arm']==control+'_w0500'
+                                  and r['metric']=='visqol' and r['stratum']=='type'}),19)
 
     def test_partial_panel_fad_guard_keeps_observed_coverage(self):
         worker=self.worker
@@ -116,7 +134,7 @@ class OperatingPoints(unittest.TestCase):
                 worker.panel_fad_guard(prefix,groups,dict(base,**override))
 
     def test_round_two_uses_each_control_curve_and_exports_original_xband_weights(self):
-        from e3_comparisons_v34 import ABLATIONS, PROMPT_VOCAL, STRENGTHS, practical_references, summarize
+        from e3_comparisons_v34 import ABLATIONS, PROMPT_VOCAL, STRENGTHS, practical_references
         target = PROMPT_VOCAL+'_w0250'
         first, second = ABLATIONS
         members, scores, aliases = {}, {}, {}
@@ -131,8 +149,8 @@ class OperatingPoints(unittest.TestCase):
                 members[key] = dict(source_id=str(source),types=[label],hidden_clipping=[source==0 and j==0],
                                     vocal_label='vocal' if source<17 else 'instrumental')
                 common = {'visqol':1.+j/10, 'attr.xband.cosine_abs_error_after':.2}
-                scores[key,target] = dict(common,pq=1.,mel_ssim=5.,mmsnr=10.)
                 for i,strength in enumerate(STRENGTHS):
+                    scores[key,f'{PROMPT_VOCAL}_w{strength:04d}'] = dict(common,pq=1.,mel_ssim=5.,mmsnr=10.)
                     arm = f'{first}_w{strength:04d}'
                     if (source,j,strength) != (0,0,500):
                         scores[key,arm] = dict(common,pq=(0.,2.,0.,1.,0.)[i],
@@ -142,12 +160,30 @@ class OperatingPoints(unittest.TestCase):
                     scores[key,f'{second}_w{strength:04d}'] = values
                 scores[key,'IAD_SONIC_w0250'] = dict(common,pq=1.,mel_ssim=4.,mmsnr=8.)
                 aliases[key,first+'_w0000'] = 'IAD_SONIC_w0000'
+                scores[key,'IAD_SONIC_w0000'] = scores.pop((key,first+'_w0000'))
         def read(path):
             with path.open() as stream:
                 return list(csv.DictReader(stream))
-        with TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            self.worker.export_round_two_inputs(members,scores,aliases,root)
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with TemporaryDirectory() as tmp, patch.object(sys,'path',[str(modules),*sys.path]):
+            from refresh_devfit32_v34 import main as refresh
+            work = Path(tmp)/'working'
+            work.mkdir()
+            root = work/'tables'
+            batch = Path(tmp)/'input/control/batch_v34'
+            batch.mkdir(parents=True)
+            (batch/'scores.jsonl').write_text('')
+            (batch/'result.json').write_text(json.dumps(dict(status='COMPLETE',requested=0,complete=0,
+                plan_id='alias-only',split_lock='fixture',pcm_aliases=[[k,a,v] for (k,a),v in aliases.items()])))
+            spec = dict(rows=members,data=[[k,a,v] for (k,a),v in scores.items()],lock='fixture',analysis_files={},
+                        batches=['fixture/control'],ablation_contrasts=True,e0_candidate_family=PROMPT_VOCAL,
+                        grid_points=16,focus_pin='0096927e2665a03bf21786d93b3a0c1c21c72ce6')
+            def sample_sources(n):
+                return np.random.default_rng(23).integers(n,size=(8,n))
+            with chdir(work), patch('e3_comparisons_v34.draws',sample_sources):
+                refresh(spec,root)
+            self.assertEqual({p.name for p in root.iterdir()}, {'round_two_source_arm_metric.csv',
+                             'round_two_xband_variants.csv','e3_paired.csv','e3_type_errors.csv'})
             source_table = read(root/'round_two_source_arm_metric.csv')
             full = next(r for r in source_table if (r['scope'],r['source_id'],r['arm'],r['metric'])==
                         ('DEV_FIT32','17',target,'visqol'))
@@ -164,8 +200,6 @@ class OperatingPoints(unittest.TestCase):
             self.assertNotIn('0-0',{r['row_id'] for r in variants})
             self.assertEqual({r['pcm_alias_of'] for r in variants if r['arm']==first+'_w0000'}, {'IAD_SONIC_w0000'})
             # The source missing the middle knot contributes to the direct contrast only.
-            with patch('e3_comparisons_v34.draws',lambda n:np.random.default_rng(23).integers(n,size=(8,n))):
-                summarize(dict(rows=members,data=[[k,a,v] for (k,a),v in scores.items()]),root)
             paired = {(r['reference'],r['metric']):r for r in read(root/'e3_paired.csv')
                       if r['scope']=='FOCUS_union' and r['arm']==target}
             self.assertEqual(paired[first+'_w0250','mel_ssim']['n_sources'],'28')
@@ -178,8 +212,18 @@ class OperatingPoints(unittest.TestCase):
             self.assertEqual([r['w_lo'] for r in snr_roots],[.125,.375,.75])
             self.assertEqual([r['w_lo'] for r in snr_roots if r['attains_maximum']],[.375])
             self.assertEqual([r['w_lo'] for r in mel_roots if r['attains_maximum']],[.75])
+            self.assertEqual((matched['joint_wins'],matched['joint_supported_draws'],matched['draws']),('8','8','8'))
             self.assertEqual(paired[second+'_AT_MATCHED_PQ','mel_ssim']['supported_draws'],'0')
+            unsupported = paired[second+'_AT_MATCHED_PQ','mel_ssim']
+            self.assertEqual((unsupported['joint_wins'],unsupported['joint_supported_draws'],unsupported['draws']),('0','0','8'))
             self.assertEqual(json.loads(paired[second+'_AT_MATCHED_PQ','mel_ssim']['mean_control_crossings']),[])
+            one_control = dict(spec,analysis_files={},data=[r for r in spec['data'] if not r[1].startswith(second+'_w')])
+            with chdir(work), patch('e3_comparisons_v34.draws',sample_sources):
+                refresh(one_control,work/'first')
+            single = {r['reference']:r for r in read(work/'first/e3_paired.csv')
+                      if r['scope']=='FOCUS_union' and r['arm']==target and r['metric']=='mmsnr'}
+            self.assertEqual(single[first+'_AT_MATCHED_PQ'],matched)
+            self.assertNotIn(second+'_AT_MATCHED_PQ',single)
         refs = practical_references(PROMPT_VOCAL+'_w0500')
         self.assertTrue({'IAD_SONIC_w0250','IAD_SONIC_w0500',first+'_w0500',second+'_w0500'} <= set(refs))
         self.assertEqual(practical_references(target).count('IAD_SONIC_w0250'),1)

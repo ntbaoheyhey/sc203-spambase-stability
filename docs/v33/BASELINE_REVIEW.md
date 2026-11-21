@@ -11,9 +11,13 @@ Trên 15 nguồn DEV_FIT/105 cặp, chỉ SEP_SM_V đạt ngưỡng trung bình 
 
 Phép xem độ nhạy được thực hiện sau khi có điểm PQ. Với mỗi bài, C1 lấy tổng của 15 hiệu PQ theo nguồn trừ hiệu của bài đó rồi chia cho 14. Hai đầu khoảng là giá trị nhỏ nhất và lớn nhất trong 15 phép tính. Quyết định D3 vẫn lấy đủ 15 nguồn đã khóa. [Mã dựng hình và tính độ nhạy](../../scripts/v34/plot_d3_pq.py)
 
-Cùng một tín hiệu giọng phục hồi được ghép với hai phần nền. SEP_SM_V có PQ cao hơn SEP_SM ở 8/15 nguồn. Trên nguồn 2153555, ΔPQ trước S là −0,81510 cho SEP_SM và −0,15384 cho SEP_SM_V. Trên nguồn 1085262, thứ tự đảo lại với +0,41363 và +0,09970. Hình nối hai phép đo của cùng một nguồn. Kết luận chung còn cần điểm giọng HTDemucs trên bản phối cuối và lần tính lại của C3. [Phép phối](../../src/lanes/c4/baselines/v33_transforms.py) · [Điểm theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix15-r1/d3_mix_sources.csv)
+Cùng một tín hiệu giọng phục hồi được ghép với hai phần nền. SEP_SM_V có PQ cao hơn SEP_SM ở 8/15 nguồn. Trên nguồn 2153555, ΔPQ trước S là −0,81510 cho SEP_SM và −0,15384 cho SEP_SM_V. Trên nguồn 1085262, thứ tự đảo lại với +0,41363 và +0,09970. Hình nối hai phép đo của cùng một nguồn. C4 đã áp cả hai điều kiện với điểm giọng đã kiểm của C3. [Phép phối](../../src/lanes/c4/baselines/v33_transforms.py) · [Điểm theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix15-r1/d3_mix_sources.csv)
 
 ![Hai hiệu PQ theo từng bài và CI95 của trung bình 15 nguồn](../v34/D3_PQ_15_SOURCES.png)
+
+### Quyết định cuối D3 trên 15 nguồn
+
+C4-v35-006/007 đã đóng D3. Trên 15 nguồn/105 cặp, SEP_SM trừ S đạt +0,09050 dB Multi-Mel-SNR giọng HTDemucs [CI95 −0,39986 đến +0,52712], SEP_SM_V đạt −0,17638 dB [−0,96296 đến +0,43253]. Hai cận dưới đều thấp hơn 0 dB. Chỉ SEP_SM_V đạt ngưỡng trung bình ΔPQ ≥ −0,05. C3-v35-021 kiểm lại bốn hiệu và 30 hàng theo nguồn. Quyết định này đóng phép thử tách rồi phục hồi. Quyết định G1 cho IAD thuộc cổng riêng và vẫn có 0 lần mở. [Bốn hiệu D3 được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Hiệu ghép theo từng bài](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_joint_sources.csv) · [Luật của C4](../lanes/c4/D3_VERDICT_v34.md)
 
 ### Thời gian xử lý của hai lượt render
 
@@ -38,7 +42,7 @@ C2-156 đã giao cả ba lượt render, mỗi lượt có 1.120 waveform từ n
 | Bỏ nhãn (no-prompt) | 8,129610 | 5.369,99 | 2,983329 | 0,7991 |
 | Bỏ stem (no-vocal) | 7,202626 | 5.308,74 | 2,949300 | 0,7900 |
 
-No-prompt dùng 7,901735 GPU-giờ tới bước 1.978 và 0,227875 cho lần nối. Hai lượt khởi động prompt-vocal chưa được cấp GPU ghi nhận 0 GPU-giờ. Thời gian render bao gồm nạp dữ liệu và xuất tệp. Mỗi cấu hình có một lần đo toàn lô. Độ trễ ở một w cụ thể còn cần phép đo riêng. C1-146 yêu cầu C3 kiểm các số chi phí cho Bảng 4. [Lịch sử TRAIN và render](../../outputs/lanes/c2/RUNS.csv) · [Worker bỏ nhãn](../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-fit32-r1/collected/iad-render-runtime/result.json) · [Worker bỏ stem](../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-fit32-r1/collected/iad-render-runtime/result.json)
+No-prompt dùng 7,901735 GPU-giờ tới bước 1.978 và 0,227875 cho lần nối. Hai lượt khởi động prompt-vocal chưa được cấp GPU ghi nhận 0 GPU-giờ. Thời gian render bao gồm nạp dữ liệu và xuất tệp. Mỗi cấu hình có một lần đo toàn lô. Độ trễ ở một w cụ thể còn cần phép đo riêng. C1-146 hoàn tất. C3 đối chiếu mười lượt từ số đo worker và GPU được cấp, gồm cả các lượt cấp phát lỗi và lần nối. Bảng 4 của bản thảo ghi các số đo cho ba cấu hình cùng D3. [Bốn cấu hình trong Bảng 4](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv) · [Mười lượt chạy đã đối chiếu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/cost_attempts.csv) · [Lịch sử TRAIN và render](../../outputs/lanes/c2/RUNS.csv) · [Worker bỏ nhãn](../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-fit32-r1/collected/iad-render-runtime/result.json) · [Worker bỏ stem](../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-fit32-r1/collected/iad-render-runtime/result.json)
 
 ## So POST và DFT0 với S trên toàn bộ DEV_FIT32
 

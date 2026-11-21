@@ -1,4 +1,18 @@
-# Current handoff: C3-v33 P0
+# Bàn giao C3 · Vòng hai trên DEV_FIT32
+
+C3 đã nhận cả bản bỏ nhãn lỗi (`no-prompt`) và bản bỏ stem giọng (`no-vocal`). Mỗi bản đã render đủ năm mức w trên cùng 32 nguồn và 224 cặp. Cả hai khớp PCM của E3 tại w=0 cho từng cặp. Số đo mới phục vụ ước lượng đóng góp riêng của nhãn lỗi và stem so với hệ `prompt-vocal` đã khóa ở w=0,50.
+
+C3-v35-021 đã giao verdict cuối **KILL cho D3** trên 15 nguồn vocal/105 cặp DEV_FIT. So với S, hiệu Multi-Mel-SNR vocal là +0,09050 dB [CI95 −0,39986 đến +0,52712] ở SEP_SM và −0,17638 dB [−0,96296 đến +0,43253] ở SEP_SM_V. Riêng SEP_SM_V đạt ngưỡng PQ trung bình. K4 khớp bốn hiệu, CI95 và 30 hàng theo nguồn. [Bảng D3 cho báo cáo thầy](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/SUMMARY.md)
+
+Năm job chấm hai ablation gồm PQ/fast và CLAP/ViSQOL cho từng bản, cùng một lượt đo stem trên 17 nguồn cho cả hai. Hai job còn lại của prompt-vocal đo chất lượng bản phối và stem. Mốc gần nhất ở STATE_C3.md.
+
+Bảng 4 theo C1-146 đã có K4 của mười lượt, gồm hai lần lỗi cấp GPU và lượt nối 22 bước cuối của no-prompt. Bốn lô render có tỷ số giây worker trên giây nhạc đầu vào 0,8330 (prompt-vocal), 0,7991 (no-prompt), 0,7900 (no-vocal) và 1,4392 (D3). [Thời gian và GPU-giờ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/SUMMARY.md)
+
+ViSQOL và FAD-CLAP của prompt-vocal là hai thước đo còn thiếu trong E0 toàn luật. C1-143 giữ G1 đóng ở cả năm cỡ mẫu. Trên FOCUS 28 nguồn/140 cặp, cận trên ở n=256 là 34,04% (CI95 Monte Carlo 33,12% đến 34,97%). DEV_GATE có 0 lần mở và 0 điểm. C1 đã tích hợp K4 của sáu hiệu chất lượng baseline vào báo cáo thầy tại `9cad01f5c0`. [K4 của E0](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/SUMMARY.md) · [K4 của baseline](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/SUMMARY.md)
+
+Các ref, cờ thu và lệnh ghép từng ablation nằm trong [NEXT_ACTIONS](NEXT_ACTIONS.md#hai-ablation-trên-dev_fit32). [STATE_C3](STATE_C3.md) ghi mốc kiểm gần nhất. Quy tắc vận hành của C3 nằm trong [HANDOFF v35](HANDOFF_v35.md) và [REQUEST v34](REQUEST_C3_v34.md).
+
+## Lịch sử C3-v33
 
 Active at 2026-11-20T15:02:18.423668+00:00. Current user continuation governs. Antigravity is unavailable; C3 works directly. Existing current-chat heartbeat is ACTIVE every15 minutes; no new delivery observed. Latest pushed559cd1a1f8850e22906ff37c36344979bc6f2414; new p007 checkpoint follows.
 

@@ -82,7 +82,7 @@
 
 - Bàn giao v35 đã vào đầu WAKE_READS. Đã đọc lại bốn nhánh, FOCUS, G1, P1 và D3. E3 vòng một FREEZE w=0,25 theo C2-141. C2-143 đã giao pin `1c7667a9ff` của FREEZE và quy tắc. C2-142 xác nhận khi đăng ký cách chọn chỉ có smoke kỹ thuật, probe TRAIN và kết quả E3 vòng một. Ứng viên vòng cuối là prompt-vocal, hai arm còn lại dành cho ablation.
 - P1 có số khớp, số thiếu và số thắng blend trên toàn bộ lượt nguồn. Khi C3 giao mô phỏng toàn luật tại điểm H-C1 đã khóa, P1 nhận chính xác CSV và tên arm qua `--candidate-e0 JOINT_POWER_CSV ARM`. [Luật chọn điểm trước khi xem số](STATS_PLAN.md#chọn-điểm-vòng-cuối-theo-c2-141) · [Điểm vận hành và power hiện có](../v34/P1_PARETO.md)
-- Bản báo cáo thầy ở mốc P1 chỉ dùng ước lượng đã được kiểm độc lập, gồm vùng giọng lịch sử, D3 tạm thời, E3–DFT0, hai đối chứng đầu vào, blend toàn bản phối và stem. Bản thảo gom cập nhật theo mốc P1, G1 và CONFIRM. [Báo cáo hai phần](../v34/BAO_CAO_TIEN_DO_THAY.md)
+- Bản báo cáo thầy ở mốc P1 chỉ dùng ước lượng đã được kiểm độc lập, gồm vùng giọng lịch sử, pilot và panel quyết định của D3, E3–DFT0, hai đối chứng đầu vào, blend toàn bản phối và stem. Bản thảo gom cập nhật theo mốc P1, G1 và CONFIRM. [Báo cáo hai phần](../v34/BAO_CAO_TIEN_DO_THAY.md)
 
 - C2-144/145 đã giao C3 bản render của ứng viên prompt-vocal ở năm mức w trên 32 nguồn DEV_FIT/224 cặp. Trong 1.120 đầu ra, 224 bản ở w=0 trùng PCM của E3. [Yêu cầu chấm DEV_FIT32, pin C2 `20a0783e9c`](../../outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json)
 
@@ -112,12 +112,12 @@
 
 - C2-156 đã bàn giao đủ hai ablation trên 32 nguồn/224 biến thể. Mỗi cấu hình có 1.120 waveform ở năm w. C3 đã nhận cả hai yêu cầu. P1 đã thử luồng nhận hai chỉ số chất lượng và power toàn luật ở đúng checkpoint, đồng thời giữ bảng E3. [Bỏ nhãn](../../outputs/lanes/c2/requests/v34_r2_no_prompt_devfit32_full.json) · [Bỏ stem](../../outputs/lanes/c2/requests/v34_r2_no_vocal_devfit32_full.json) · [Cách đọc E0](E0_INTAKE.md)
 
+- C4-v35-006/007 đã đóng D3 trên 15 nguồn/105 cặp. C3-v35-021 xác nhận cận dưới CI95 của ΔMulti-Mel-SNR giọng là −0,39986 và −0,96296 dB. Chỉ SEP_SM_V đạt ngưỡng PQ. Phần I báo cáo thầy và trang 3 ghi kết quả panel cuối, tách khỏi pilot 2/14. [Bốn hiệu D3 được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Verdict](../lanes/c4/D3_VERDICT_v34.md)
+
+- C1-146 đã hoàn tất ở C3-v35-022/023. Bảng 4 trang 6 báo GPU-giờ TRAIN, GPU-giờ render và giây worker trên mỗi giây đầu vào cho ba cấu hình IAD và D3. Mỗi cấu hình có một thời gian toàn lô. [Bốn cấu hình trong Bảng 4](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv) · [Mười lượt chạy đã đối chiếu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/cost_attempts.csv)
+
 ## IN PROGRESS
 
-- C1-146 đề nghị C3 kiểm độc lập chi phí TRAIN và render từ số đo worker gốc cho Bảng 4. [Ba cấu hình và mẫu số](BASELINE_REVIEW.md#chi-phí-của-ba-cấu-hình-vòng-hai)
-
-
-- C3-v35-005 đã giao PQ D3 trên 15 nguồn/105 cặp. SEP_SM_V qua ngưỡng trung bình. Lúc 20:32 UTC ngày 21/11, C3 đã thu 315/315 điểm giọng HTDemucs, đủ ba arm trên mỗi cặp. C3 đang ghép theo nguồn với PQ và tính lại bốn hiệu từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
 - C3 hoàn thiện power toàn luật của checkpoint 5868c197dcaa ở w=0,50 khi ViSQOL và FAD-CLAP đã có cùng nguồn. C1 đưa ước lượng vào P1 ở đúng arm. Quyết định trước cổng đã ghi ở C1-143. [Hiệu chuẩn dưới giả thuyết không](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv) · [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)

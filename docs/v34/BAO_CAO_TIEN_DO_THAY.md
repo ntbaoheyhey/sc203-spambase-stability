@@ -1,4 +1,4 @@
-E3 phục hồi phần giọng tốt hơn cách trộn trực tiếp ở cùng chất lượng bản phối trên 17 nguồn có giọng. Trên toàn bản phối của 28 nguồn FOCUS/vocal, khoảng tin cậy của cả hai hiệu fidelity so với blend vẫn chứa 0. Ở vòng cuối, so prompt-vocal với E3 tại cùng PQ trên 28 nguồn cũng cho hai khoảng chứa 0. Cả hai hệ đã khóa đều chưa đủ power để mở G1 theo mô hình phát triển. [Phép so giọng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv) · [Phép so bản phối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv)
+Tách rồi phục hồi chưa đạt tiêu chí cải thiện giọng trên 15 bài DEV_FIT có giọng (105 cặp). Nhóm đã đóng D3. Ở hướng giải mã có nhìn đầu vào, E3 cải thiện khoảng cách stem trước blend cùng PQ trên 17 bài có giọng, nhưng hai CI95 fidelity của bản phối trên 28 bài FOCUS đều chứa 0. G1 vẫn đóng. [Bốn hiệu D3 được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Phép so stem của E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv)
 
 # Báo cáo tiến độ cho thầy Triết và anh Minh Quân
 
@@ -20,12 +20,23 @@ Với cả ba bộ tách, cả A lẫn B đều vượt sàn F. Các CI95 của 
 
 HTDemucs tách lại giọng từ từng bản phối cuối. Nhóm đo Multi-Mel-SNR so với giọng HTDemucs tách từ bản sạch C. Vì bộ tách nhận cả bản phối, thay phần nền có thể làm đổi điểm giọng dù hai cách phối dùng chung tín hiệu giọng đã phục hồi. Audiobox PQ chấm toàn bản phối. Hai hiệu đều so với S trên cùng biến thể lỗi. Để đi tiếp, hiệu PQ trung bình phải đạt ít nhất −0,05 và cận dưới CI95 của hiệu Multi-Mel-SNR giọng phải lớn hơn 0 dB. [Phép tách và chấm giọng](../../src/lanes/c3/eval/vocal_worker_v33.py)
 
+**C4 đóng D3 theo luật đã định (KILL).** Nhóm áp luật trên 15 bài có giọng đã khóa trước, bảy biến thể mỗi bài (105 cặp), sau một lượt render cho hai cách phối. C3 tính lại cả bốn hiệu từ điểm gốc bằng 10.000 lượt lấy lại bài. Hai nguồn đã dùng cho pilot nằm ngoài panel này.
+
+| Cách phối trừ S · 15 bài / 105 cặp | ΔMulti-Mel-SNR giọng HTDemucs, dB [CI95] | ΔAudiobox PQ bản phối [CI95] | Kết quả theo luật |
+|---|---:|---:|---|
+| SEP_SM | +0,09050 [−0,39986 đến +0,52712] | −0,05907 [−0,20245 đến +0,05894] | Trượt cả điều kiện giọng và ngưỡng PQ |
+| SEP_SM_V | −0,17638 [−0,96296 đến +0,43253] | −0,02858 [−0,08429 đến +0,02615] | Đạt ngưỡng PQ, trượt điều kiện giọng |
+
+Ở SEP_SM, ước lượng điểm của giọng dương, song khoảng tin cậy còn bao gồm cả suy giảm. Ở SEP_SM_V, giữ phần nền của S giúp trung bình PQ nằm trong ngưỡng đã định, song cận dưới của hiệu giọng cũng thấp hơn 0 dB. Vì vậy cả hai cách phối đều thiếu bằng chứng cải thiện giọng theo tiêu chí của thử nghiệm. [Bốn hiệu D3 được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Quyết định của C4](../lanes/c4/D3_VERDICT_v34.md)
+
+Pilot trước đó cho các hiệu dưới đây. Hai bài này được báo riêng để giữ rõ cơ sở chọn phép đo và cỡ mẫu của quyết định cuối.
+
 | D3 trừ S · thăm dò, 2 nguồn có giọng / 14 cặp | Δ Multi-Mel-SNR giọng HTDemucs, dB [CI95] | Δ Audiobox PQ bản phối [CI95] |
 |---|---:|---:|
 | SEP_SM | −1,375 [−2,212 đến −0,537] | +0,043 [−0,074 đến +0,160] |
 | SEP_SM_V | −1,679 [−3,122 đến −0,237] | +0,135 [+0,019 đến +0,252] |
 
-Cả hai cách phối đạt điều kiện về PQ và đều làm giảm chỉ số giọng trên hai nguồn. **Kết luận trên hai nguồn là tạm thời.** C4 đã hoàn tất một lượt suy luận trên 15 nguồn có giọng khác hai nguồn pilot. C3 đã nhận đủ 105 bản SEP_SM và 105 bản SEP_SM_V để so với S trên cùng 105 cặp. C3 đã chấm xong PQ của cả hai cách phối. Kết luận trên 15 nguồn còn cần điểm giọng và lần tính lại cả bốn hiệu từ đầu ra gốc. D3 đạt GO nếu ít nhất một cách phối thỏa cả hai điều kiện trên panel 15 nguồn. [Bốn hiệu đã kiểm trên hai nguồn pilot](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv) · [Panel đã khóa](../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json) · [Hai cách phối đã giao C3](../../outputs/lanes/c4/requests/v35_d3_vocal15_full.json)
+Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã kiểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv)
 
 **Khoanh vùng loại lỗi.** Theo đề nghị của thầy, nhóm khóa bốn loại trước khi xem kết quả IAD theo loại. Dark và xband kiểm biến dạng âm sắc, compression kiểm thay đổi dải động, volume kiểm thay đổi mức âm. Nhóm lấy hợp các biến thể đơn thuộc bốn loại với panel có giọng, bỏ các hàng trùng và cân đều theo nguồn. Hợp DEV_FIT có 28 nguồn/140 cặp. [Tiêu chí và thành phần FOCUS đã khóa](FOCUS_v34.md)
 

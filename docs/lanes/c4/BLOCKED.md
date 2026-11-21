@@ -1,6 +1,6 @@
 # Công việc C4-v35
 
-C4 đang thực hiện panel D3 cuối trên 15 nguồn vocal/105 cặp theo HANDOFF_v35. Những việc thuộc C4 và C3 được ghi trong [NEXT_ACTIONS](NEXT_ACTIONS.md). Bảng so sánh baseline D1 đã khóa ở 314f0566aa. Quyết định trước G1 và kết quả D3 là hai việc riêng. Hiện phần D3 thuộc phạm vi đã được Bảo giao trực tiếp.
+C4 đã đóng D3 sau panel 15 nguồn vocal/105 cặp. C3-v35-021 đã hoàn tất kiểm độc lập và C4 chốt KILL cho cả hai phương án. Các baseline D1 đã khóa ở 314f0566aa. [Kết luận D3](D3_VERDICT_v34.md) · [Trạng thái các hạng mục](NEXT_ACTIONS.md)
 
 ## Lịch sử các phiên trước
 

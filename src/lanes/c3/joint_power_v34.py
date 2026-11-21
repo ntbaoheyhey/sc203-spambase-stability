@@ -1,5 +1,6 @@
 """Plan the complete G1 AND rule on observed practical E3, blended and DFT0 outputs."""
 import csv
+from math import isclose
 
 import numpy as np
 
@@ -24,6 +25,24 @@ def trial_counts(n_sources, n_planned):
     rng = np.random.default_rng(np.random.SeedSequence([SEED, n_planned]))
     p = np.full(n_sources, 1/n_sources)
     return [rng.multinomial(n_planned, p, size=DRAWS) for _ in range(2)]
+
+
+def scenario_key(row):
+    pq = 'FIT_PLUGIN' if row['fidelity_scenario']=='FIT_PLUGIN' else float(row['assumed_pq_vs_dft'])
+    return row['arm'], int(row['total']), row['fidelity_scenario'], row['guard_scenario'], pq
+
+
+def compare_scalar_bound(row, published):
+    if published is None:
+        return dict(scalar_bound_check='MISSING_PUBLISHED_SCENARIO')
+    counts = ('seed','draws','n_fit','unsupported_fidelity_draws','four_fidelity_passes','ten_test_passes')
+    same_counts = all(int(row[k])==int(published[k]) for k in counts)
+    same_effects = all(row.get(k) is not None and isclose(float(row[k]),float(v),rel_tol=1e-10,abs_tol=1e-12)
+                       for k,v in published.items() if k.startswith('assumed_') and v not in ('',None))
+    four, ten = int(published['four_fidelity_passes']), int(published['ten_test_passes'])
+    nested = 0 <= row['full_rule_passes'] <= ten <= four <= int(published['draws'])
+    return dict(published_four_fidelity_passes=four, published_ten_test_passes=ten,
+                scalar_bound_check='MATCH' if same_counts and same_effects and nested else 'REVIEW')
 
 
 def focus_groups(members):
@@ -278,6 +297,12 @@ def summarize(spec, vectors, out):
     members=spec['rows']; values={(k,a):v for k,a,v in spec['data']}
     frozen = spec.get('frozen_power')
     scalar_only = bool(spec.get('scalar_power_only'))
+    published = spec.get('published_scalar_power')
+    bounds = {}
+    if published:
+        bounds = {scenario_key(row): row for row in published['rows']}
+        if len(bounds) != len(published['rows']):
+            raise ValueError('Duplicate scenario in the published scalar power table')
     if scalar_only and not frozen:
         raise ValueError('The partial E0 must use the frozen operating point')
     coverage = {}
@@ -406,6 +431,11 @@ def summarize(spec, vectors, out):
                             assert np.array_equal(ten,passed)
                         else:
                             row['joint_power']=rate
+                            if frozen:
+                                row['full_rule_passes']=int(passed.sum())
+                                if published:
+                                    row['scalar_bound_commit']=published['commit']
+                                    row.update(compare_scalar_bound(row,bounds.get(scenario_key(row))))
                         results.append(row)
                 save_results()
                 print('G1 joint power',arm,total,flush=True)

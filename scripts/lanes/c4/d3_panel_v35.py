@@ -177,6 +177,7 @@ def hand_off_completed_render(folder, manifest):
         claim_id='D3', n_sources=len({row['source_id'] for row in produced}),
         gpu_hours=round(result['gpu_h'], 6),
         gpu_hours_basis=f"Thời gian worker × {result['allocated_gpus']} T4 được cấp",
+        preserve_result_details=True,
     )
     message = (
         f"C4 đã thu đủ {waveforms} waveform của {pairs} cặp trên {request['n_sources']} nguồn vocal "

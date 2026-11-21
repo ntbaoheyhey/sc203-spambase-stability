@@ -9,7 +9,8 @@ FIELDS = ['id', 'purpose', 'configuration', 'commit', 'dataset', 'key_result', '
           'claim_id', 'n_sources', 'kaggle_ref', 'result_path', 'gpu_hours_basis']
 
 
-def record(folder, purpose, configuration, dataset, key_result, *, claim_id=None, n_sources=None, gpu_hours=None, gpu_hours_basis=None):
+def record(folder, purpose, configuration, dataset, key_result, *, claim_id=None,
+           n_sources=None, gpu_hours=None, gpu_hours_basis=None, preserve_result_details=False):
     folder = Path(folder)
     assert folder.parent == Path('outputs/lanes/c4/jobs')
     manifest = json.loads((folder/'manifest.json').read_text())
@@ -27,7 +28,11 @@ def record(folder, purpose, configuration, dataset, key_result, *, claim_id=None
         matching = [i for i, old in enumerate(rows) if old['id'] == row['id']]
         assert len(matching) <= 1
         if matching:
-            rows[matching[0]].update(row)
+            prior = rows[matching[0]]
+            # A later scoring verdict can extend the original render summary.
+            if preserve_result_details and prior['key_result'].startswith(key_result + ' '):
+                row['key_result'] = prior['key_result']
+            prior.update(row)
         else:
             rows.append(row)
         stream.seek(0); stream.truncate()

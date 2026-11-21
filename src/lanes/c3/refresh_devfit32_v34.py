@@ -172,6 +172,19 @@ def main(spec,out):
     if spec.get('only_fad'):
         run_fad()
         return
+    if spec.get('ablation_contrasts'):
+        from e0_focus_v34 import operating_grid
+        from e3_comparisons_v34 import ABLATIONS, summarize as compare_arms
+        from operating_points_v35 import export_round_two_inputs
+        if not practical_families(arm for _,arm in scores).intersection(ABLATIONS):
+            raise ValueError('The supplied batches contain no scored round-two ablation')
+        out.mkdir(exist_ok=True)
+        export_round_two_inputs(members,scores,aliases,out)
+        compare_arms(spec,out,target_arms=operating_grid(spec))
+        if spec.get('run_fad'):
+            tables(spec,out)
+            run_fad()
+        return
     tables(spec,out)
     if spec.get('only_tables'):
         return
