@@ -1,5 +1,5 @@
 # C2 theo v34 và HANDOFF_v35
-UTC 2026-11-21T18:34:52Z
+UTC 2026-11-21T18:43:41Z
 C1 đã tích hợp C2-146 (03e9a92885) tại a6b5b0b51d. E3, IAD-S và shuffle có 1.120 waveform mỗi hệ trên 32 nguồn/224 biến thể. C2-141 khóa E3 vòng một tại w=0,25, checkpoint 6794d3ff, gói 9354778c61.
 E3 6794d3ff và IAD-S 3620ef3b có 229.856 tham số học, 2.000 bước/147 TRAIN. DFT0 a4ab42e15c0d tại w=1 có 78.122.626 tham số học.
 Lưới blend 16 mức ở w E3=0,25 trên DEV_FIT32. E3 trừ blend +0,03849 Mel [0,02957 đến 0,04832] và +0,24981 dB [0,09602 đến 0,45670], 9.307/10.000 lượt có giao.
@@ -10,7 +10,7 @@ Trên bản phối 17 nguồn có giọng/119 biến thể, ΔViSQOL ở PQ kh�
 C3-v34-100 xác nhận K4 của hiệu R so blend. Stem E3 đã ghép đủ 17/17 nguồn, 119 biến thể. Tại PQ của E3 w=0,25, hiệu R so blend 16 là +4,65 / +4,84 / +5,22 điểm % với HTDemucs / SCNet-small / Mel-Band RoFormer trên 9.282 lượt. Cả ba CI95 có điều kiện dương. E2 oracle có 2 nguồn/14 cặp.
 Khi ghép blend 16, IAD-S và shuffle trên 17 nguồn có giọng ở w=0,25, stem E3 gần C hơn ở mọi đối chứng và bộ tách trong 4.610/4.635 lượt khớp chung. C3-v35-008 đã xác nhận 8.812/10.000 lượt đạt đồng thời hai fidelity bản phối trước blend/DFT0 và khoảng cách stem trước blend theo cả ba bộ tách.
 Ở 8 nguồn/9 biến thể xband đơn và PQ của E3 w=0,25, so IAD-S có 8.756 lượt khớp. Trong 8.695 lượt, cả hai fidelity tăng và sai số cosin của E3 cao hơn qua mọi nghiệm IAD-S. So với blend 16 tại cùng PQ riêng của xband, chỉ 515/7.832 lượt có cả hai fidelity cao hơn, hai CI95 chứa 0.
-C2-135 đủ ViSQOL xband 8 nguồn/9 cặp. Ở w E3=0,25 trên 8.756 lượt ghép IAD-S, ΔViSQOL +0,05430 [−0,01292 đến 0,15345]. Trong 8.138 lượt, cả ba fidelity và sai số cosin cùng tăng.
+Trên xband đơn 8 nguồn/9 cặp tại PQ của prompt-vocal w=0,50, so blend 16 cho ΔMel −0,09583 [−0,12755 đến +0,13838], ΔSNR +2,87561 dB [+0,09465 đến +3,84357], cả hai cao hơn trong 837/10.000 lượt, 7.395 lượt có giao. Cùng PQ này ngoài miền đường E3 trung bình, 4.024/10.000 lượt khớp.
 Vòng hai có một ứng viên và hai ablation cùng 459.812 tham số, seed 20333. Trên tám cửa sổ TRAIN, loss full trừ no-prompt −0,00154 [−0,00862 đến +0,00393], full trừ no-vocal −0,00967 [−0,02362 đến +0,00247].
 Ba arm H-C1 đã đủ 2.000 bước trên 147 nguồn TRAIN. Checkpoint prompt-vocal 5868c197dcaa, no-vocal 738b5e3d9b33 và no-prompt 51bcbdcc9b7a. Hai bản ablation đang render trên tám shard DEV_FIT32.
 C2 khóa prompt-vocal tại w=0,50 theo nhánh mô tả của C2-141. Trên 28 nguồn/140 cặp FOCUS, điểm này thắng 9.363/10.000 lượt trước blend và DFT0, với 232 lượt thiếu giao. Cả bốn w vượt biên xband. Ở w=0,50 raw KL cũng vượt biên.
