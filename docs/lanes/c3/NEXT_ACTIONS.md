@@ -2,6 +2,8 @@
 
 ## Vòng hai và D3 theo HANDOFF v35
 
+- **C1-151 đã khớp 4/4 số đếm theo bài.** So với bỏ stem, 22/28 bài FOCUS tăng cả hai fidelity và 28/28 giảm LSD. So với bỏ nhãn có 8/28 và 1/28. Mỗi bài dùng nghiệm mạnh nhất của panel gốc tại PQ 7,53381. [Hai hàng K4](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv)
+
 - **C1-150 đã khớp đủ 10/10 hàng** ở cùng w=0,50. Bản đầy đủ có sai số xband và comp cao hơn bản bỏ nhãn, tám CI95 còn lại chứa 0. [Các hiệu, cỡ mẫu và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-attribute-ablations-k4-r1/SUMMARY.md)
 - **Đã phân rã C1-149 theo nguồn có giọng và nhạc cụ.** Trước bản bỏ stem, cả hai nhóm đóng góp dương vào Mel-SSIM và Multi-Mel-SNR bản phối ở cùng PQ toàn FOCUS. Trước bản bỏ nhãn, cả bốn khoảng chứa 0. [Tám đóng góp và trung bình trong nhóm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-vocal-strata-r1/SUMMARY.md)
 

@@ -101,6 +101,58 @@ def ablation_rows(means, prefix, family, published):
     return [*rows,row]
 
 
+def song_differences_at_panel_pq(values):
+    """Use the strongest panel control separately for Mel-SSIM, Multi-Mel-SNR and LSD."""
+    from iad_s_k4_v34 import crossing_segments
+
+    if not np.isfinite(values).all():
+        raise ValueError('Incomplete paired source grid')
+    panel=values.mean(axis=0)
+    target,curve=panel[0],panel[1:]
+    roots=sorted({(i,f) for i,lo,hi in crossing_segments(target[0],curve) for f in (lo,hi)})
+    if not roots:
+        return target[0],None,None
+    scores=np.array([(1-f)*curve[i,1:]+f*curve[i+1,1:] for i,f in roots])
+    selected=np.argmax(scores*np.array([1,1,-1]),axis=0)
+    weights=[];differences=[]
+    for j,index in enumerate(selected,start=1):
+        i,f=roots[index]
+        weights.append((i+f)/(len(curve)-1))
+        control=(1-f)*values[:,i+1,j]+f*values[:,i+2,j]
+        differences.append(values[:,0,j]-control)
+    return target[0],weights,np.column_stack(differences)
+
+
+def verify_source_counts(raw,members,focus,target,grid,report):
+    groups=defaultdict(list)
+    for key in sorted(focus):
+        groups[members[key]['source_id']].append(key)
+    ids=sorted(groups)
+    metrics=(*METRICS,'lsd')
+    values=np.array([[[math.fsum(raw[key,arm][m] for key in groups[sid])/len(groups[sid])
+                       for m in metrics] for arm in [target,*grid]] for sid in ids])
+    pq,weights,delta=song_differences_at_panel_pq(values)
+    family=grid[0].rsplit('_w',1)[0]
+    previous=report['controls'][family]
+    old={r['source_id']:r for r in previous['rows']}
+    assert set(old)==set(ids) and (len(ids),len(focus))==(28,140)
+    assert all(int(old[s]['n_variants'])==len(groups[s]) for s in ids)
+    row=dict(scope='FOCUS_union',arm=target,reference=family,n_sources=len(ids),n_pairs=len(focus),
+             target_pq=pq,c2_report_commit=report['commit'])
+    if delta is None:
+        return dict(row,status='NO_PANEL_PQ_CROSSING',both_higher_sources=None,lower_lsd_sources=None,k4_status='REVIEW')
+    prior_deltas=np.array([[float(old[s]['delta_'+m]) for m in metrics[1:]] for s in ids])
+    prior_weights=np.array([[float(old[s]['control_w_'+m]) for m in metrics[1:]] for s in ids])
+    both=int(np.all(delta[:,:2]>0,axis=1).sum())
+    lower_lsd=int((delta[:,2]<0).sum())
+    mismatched=int(np.any(np.sign(delta)!=np.sign(prior_deltas),axis=1).sum())
+    error=max(abs(pq-previous['target_pq']),np.max(np.abs(delta-prior_deltas)),
+              np.max(np.abs(np.asarray(weights)-prior_weights)))
+    agrees=(both==previous['both'] and lower_lsd==previous['lower_lsd'] and mismatched==0 and error<=1e-10)
+    return dict(row,status='SUPPORTED',both_higher_sources=both,lower_lsd_sources=lower_lsd,
+                sign_mismatched_sources=mismatched,max_abs_difference=error,k4_status='MATCH' if agrees else 'REVIEW')
+
+
 def verify_ablation_references(spec, root, out):
     from blend_k4_v34 import panel_means
     from scalar_k4_v34 import ARMS, mounted, read_component_batch, read_table
@@ -109,9 +161,11 @@ def verify_ablation_references(spec, root, out):
     target = plan['arm']
     raw = read_component_batch(root,spec['original'],lock,members,ARMS,expected_plan=spec['e3_plan'])
     raw.update(read_component_batch(root,plan['batch'],lock,members,plan['batch_arms'],expected_plan=plan['plan_id']))
-    comparison = read_table(mounted(root,spec['published'],'devfit32/e3_paired.csv'))
-    reported = {(r['reference'],r['metric']):r for r in comparison
-                if r['scope']=='FOCUS_union' and not r['label'] and r['arm']==target}
+    source_counts=spec.get('source_count_report')
+    if not source_counts:
+        comparison = read_table(mounted(root,spec['published'],'devfit32/e3_paired.csv'))
+        reported = {(r['reference'],r['metric']):r for r in comparison
+                    if r['scope']=='FOCUS_union' and not r['label'] and r['arm']==target}
     _,focus = locked_focus(members)
     rows = []
     for control in spec['controls']:
@@ -123,6 +177,9 @@ def verify_ablation_references(spec, root, out):
         assert aliases == {(key,grid[0],ARMS[0]) for key in members}
         for key,alias,original in aliases:
             raw[key,alias] = raw[key,original]
+        if source_counts:
+            rows.append(verify_source_counts(raw,members,focus,target,grid,source_counts))
+            continue
         means,n = panel_means(focus,members,raw,grid,candidates=[target])
         assert (n,len(focus),len(means))==(28,140,DRAWS+1)
         prefix = dict(scope='FOCUS_union',coverage='FULL',arm=target,n_sources=n,n_pairs=len(focus),
@@ -130,7 +187,8 @@ def verify_ablation_references(spec, root, out):
                       candidate_ref=plan['batch'],control_ref=ref,control_plan=control['plan_id'],published_ref=spec['published'])
         rows.extend(ablation_rows(means,prefix,family,reported))
     out.mkdir(exist_ok=True)
-    write(out/'frozen_ablation_k4.csv',rows)
+    filename='frozen_ablation_source_counts.csv' if source_counts else 'frozen_ablation_k4.csv'
+    write(out/filename,rows)
 
 
 def verify_ablation_attributes(spec, root, out):

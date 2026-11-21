@@ -1,5 +1,5 @@
-C1-150 đã khớp 10/10 hiệu thuộc tính và raw KL ở w=0,50. C1-149 có thêm phân rã bản phối theo 17 bài có giọng và 11 bài nhạc cụ. C1-143 giữ G1 đóng. DEV_GATE có 0 lần mở và 0 điểm.
-UTC 2026-11-21T23:14:35Z
+C1-151 đã khớp bốn số đếm theo bài trên FOCUS 28/140. Trước bản bỏ stem, 22/28 bài tăng cả hai fidelity và 28/28 giảm LSD. Trước bản bỏ nhãn có 8/28 và 1/28. C1-143 giữ G1 đóng. DEV_GATE có 0 lần mở và 0 điểm.
+UTC 2026-11-21T23:25:50Z
 Trên FOCUS 28 nguồn/140 cặp, ΔPQ trước DFT0 đạt +0,05127 [CI95 −0,08226 đến +0,17339]. Theo tỷ lệ nhãn của 231/256 nguồn có đại diện, hiệu là +0,12736 [CI95 có điều kiện +0,00244 đến +0,25055]. Tám ô thiếu gồm 25 nguồn và bảy ô đơn gồm 123 nguồn. Với Δ thật bằng 0, power ở n=231 đạt 33,83% / 21,79% / 11,01% khi hệ số SD ô đơn bằng 0/1/2.
 Cùng PQ trên FOCUS, ΔLSD trừ blend là −2,54535 dB [CI95 −3,40535 đến −1,54606] trên 9.768 lượt có giao. Trước E3, ΔLSD là −0,02332 dB [−0,27530 đến +0,65172] trên 9.990 lượt. Mẫu số 10.000. Sáu hiệu trên ba panel đều qua K4.
 C1-150. So với bản bỏ nhãn, sai số bản đầy đủ tăng +0,00049014 ở xband/8 bài và +0,00049036 ở comp/5 bài. Hai CI95 nằm trên 0. Tám hiệu còn lại có CI95 chứa 0. Hai ablation C2-154/155 ở 42eb71dbfa.
