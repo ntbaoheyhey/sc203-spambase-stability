@@ -3,6 +3,7 @@ import argparse
 import ast
 import base64
 import csv
+from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -88,6 +89,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         planned_sources, purpose = 32, 'Compare the frozen prompt-vocal point with E3 at fixed strengths and matched PQ'
     elif entry == 'main_round2_xband':
         planned_sources, purpose = 8, 'Compare xband fidelity and cosine error at matched PQ against E3 and frozen blend'
+    elif entry == 'main_round2_xband_panel':
+        planned_sources, purpose = 32, 'Partition panel fidelity gaps into single-xband and remaining variants'
     else:
         planned_sources = 4
         purpose = 'TRAIN and DEV_FIT mechanics: ' + spec.get('smoke_kind','prompt_vocal')
@@ -225,7 +228,7 @@ def round2_reference(args):
                 result, [result], gpu=False)
 
 
-def round2_xband(args):
+def round2_xband(args, *, panel=False):
     pin, source = operating_release(*args.operating_release)
     code = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     baseline = 'a984b754dca266ba3de8b162374bf0d2d71e4d9c'
@@ -235,8 +238,10 @@ def round2_xband(args):
         return subprocess.check_output(['git', 'show', commit + ':' + path], cwd=ROOT, text=True)
 
     files = {}
-    for name in ('xband_matched_error', 'xband_matched_blend', 'xband_panel_contribution',
-                 'xband_source_sensitivity', 'blend_extension_matched_pq', 'blend_grid_v34', 'compare_focus_eq_v34'):
+    programs = ['xband_panel_contribution', 'xband_source_sensitivity', 'blend_extension_matched_pq', 'blend_grid_v34']
+    if not panel:
+        programs.extend(('xband_matched_error', 'xband_matched_blend', 'compare_focus_eq_v34'))
+    for name in programs:
         path = 'scripts/lanes/c2/' + name + '.py'
         files[path] = released(code, path)
     for name in ('devfit32_tables_v34', 'e0_focus_v34', 'matched_power_v34'):
@@ -244,11 +249,17 @@ def round2_xband(args):
         files[path] = released(pin, path)
     request_path = 'outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json'
     request = json.loads(released(C2_PROMPT_VOCAL_RELEASE, request_path))
-    files[request_path] = json.dumps(dict(items=[{k: row[k] for k in ('row_id', 'source_id', 'split', 'types',
-                                                                      'hidden_clipping')} for row in request['items']]))
-    grid = json.loads(released(blend, 'outputs/lanes/c4/requests/v34_post_full.json'))
-    files['blend.json'] = json.dumps({k: grid[k] for k in ('split', 'gate_eligible', 'candidate_arms', 'blend_alpha')})
-    files['eq.csv'] = released(baseline, 'outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_eq_sources.csv')
+    member_fields = ('row_id', 'source_id', 'split', 'types', 'hidden_clipping', 'vocal_label')
+    files[request_path] = json.dumps(dict(split=request['split'], gate_eligible=request['gate_eligible'],
+                                          items=[{k: row[k] for k in member_fields} for row in request['items']]))
+    if panel:
+        files['panel.csv'] = released(pin, source + '/round_two_source_arm_metric.csv')
+        panel_counts = Counter((r['arm'], r['scope'], r['metric']) for r in csv.DictReader(io.StringIO(files['panel.csv']))
+                               if r['complete'] == 'True' and r['value'] and r['n_variants'] == r['n_eligible'])
+    else:
+        grid = json.loads(released(blend, 'outputs/lanes/c4/requests/v34_post_full.json'))
+        files['blend.json'] = json.dumps({k: grid[k] for k in ('split', 'gate_eligible', 'candidate_arms', 'blend_alpha')})
+        files['eq.csv'] = released(baseline, 'outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_eq_sources.csv')
     files['xband.csv'] = released(pin, source + '/round_two_xband_variants.csv')
     rows = list(csv.DictReader(io.StringIO(files['xband.csv'])))
     by_arm = {}
@@ -261,9 +272,13 @@ def round2_xband(args):
     selected = json.loads(released(C2_ROUND2_FREEZE, 'outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json'))
 
     def covered(arms, metrics):
-        return all(len(by_arm.get(arm, [])) == 9 and all(r[m] for r in by_arm[arm] for m in metrics) for arm in arms)
+        band_complete = all(len(by_arm.get(arm, [])) == 9 and all(r[m] for r in by_arm[arm] for m in metrics) for arm in arms)
+        if not panel or not band_complete:
+            return band_complete
+        return all(panel_counts[arm, scope, m] == n for scope, n in [('FOCUS_union', 28), ('DEV_FIT32', 32)]
+                   for arm in arms for m in metrics)
 
-    metrics = ('pq', 'mel_ssim', 'mmsnr', 'attr.xband.cosine_abs_error_after')
+    metrics = ('pq', 'mel_ssim', 'mmsnr') if panel else ('pq', 'mel_ssim', 'mmsnr', 'attr.xband.cosine_abs_error_after')
     if not covered(full_grid + e3_grid, metrics):
         raise ValueError('The full candidate and E3 need their scored five-strength xband grids')
     target = full_grid[0].rsplit('_w', 1)[0]
@@ -272,18 +287,23 @@ def round2_xband(args):
                         ('no_vocal', plan['round2_ablation']['controls']['H-C2'])]:
         if covered(arms, metrics):
             comparisons.append(dict(name='full_vs_' + label, target=target, control=arms[0].rsplit('_w', 1)[0],
-                                    w=selected['selected_w'], visqol=covered(full_grid + arms, ('visqol',))))
+                                    w=selected['selected_w'], visqol=not panel and covered(full_grid + arms, ('visqol',))))
         else:
             unavailable.append(label)
-    for label, arms, w in [('full', full_grid, selected['selected_w']),
-                           ('e3', e3_grid, int(plan['operating_point']['frozen_reference'].rsplit('_w', 1)[1]) / 1000)]:
-        comparisons.append(dict(name=label + '_vs_blend16', target=arms[0].rsplit('_w', 1)[0], control='blend',
-                                w=w, visqol=covered(arms, ('visqol',))))
-    spec = dict(code_commit=code, score_commit=pin, score_output=source, baseline_commit=baseline,
-                blend_commit=blend, freeze_commit=C2_ROUND2_FREEZE, comparisons=comparisons, unavailable_controls=unavailable)
-    output = 'round2-xband/result.json'
-    collect = [output] + ['round2-xband/' + c['name'] + '.csv' for c in comparisons]
-    package_job(args, spec, files, ['round2_xband_worker.py'], 'main_round2_xband', [], 'DEV_FIT', output, collect, gpu=False)
+    spec = dict(code_commit=code, score_commit=pin, score_output=source, freeze_commit=C2_ROUND2_FREEZE,
+                comparisons=comparisons, unavailable_controls=unavailable)
+    if panel:
+        folder, entry = 'round2-xband-panel', 'main_round2_xband_panel'
+    else:
+        folder, entry = 'round2-xband', 'main_round2_xband'
+        spec.update(baseline_commit=baseline, blend_commit=blend)
+        for label, arms, w in [('full', full_grid, selected['selected_w']),
+                               ('e3', e3_grid, int(plan['operating_point']['frozen_reference'].rsplit('_w', 1)[1]) / 1000)]:
+            comparisons.append(dict(name=label + '_vs_blend16', target=arms[0].rsplit('_w', 1)[0], control='blend',
+                                    w=w, visqol=covered(arms, ('visqol',))))
+    output = folder + '/result.json'
+    collect = [output] + [folder + '/' + c['name'] + '.csv' for c in comparisons]
+    package_job(args, spec, files, ['round2_xband_worker.py'], entry, [], 'DEV_FIT', output, collect, gpu=False)
 
 
 def add_separator_runtime(spec, mounts, workers):
@@ -462,7 +482,8 @@ if __name__ == '__main__':
     parser.add_argument('--claim-id', default='C1b')
     parser.add_argument('--resume-job')
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
-                                          'w0-reference','round2-probes','round2-selection','round2-reference','round2-xband'), default='render')
+                                          'w0-reference','round2-probes','round2-selection','round2-reference',
+                                          'round2-xband','round2-xband-panel'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--x-source', choices=('x','s_reencode','shuffled'), default='x')
     parser.add_argument('--training-job')
@@ -478,7 +499,7 @@ if __name__ == '__main__':
         parser.error('Choose one --variant for --task train-round2')
     if (args.task == 'round2-probes') != bool(args.probe_jobs):
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
-    if (args.task in ('round2-selection', 'round2-reference', 'round2-xband')) != bool(args.operating_release):
+    if (args.task in ('round2-selection', 'round2-reference', 'round2-xband', 'round2-xband-panel')) != bool(args.operating_release):
         parser.error('Supply --operating-release C3_REVISION C3_JOB for a round-two operating table analysis')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
@@ -494,7 +515,7 @@ if __name__ == '__main__':
         round2_selection(args)
     elif args.task == 'round2-reference':
         round2_reference(args)
-    elif args.task == 'round2-xband':
-        round2_xband(args)
+    elif args.task in ('round2-xband', 'round2-xband-panel'):
+        round2_xband(args, panel=args.task == 'round2-xband-panel')
     else:
         expand_render(args)

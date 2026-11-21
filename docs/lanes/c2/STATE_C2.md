@@ -1,6 +1,6 @@
 # C2 theo v34 và HANDOFF_v35
-UTC 2026-11-21T18:43:41Z
-C1 đã tích hợp C2-146 (03e9a92885) tại a6b5b0b51d. E3, IAD-S và shuffle có 1.120 waveform mỗi hệ trên 32 nguồn/224 biến thể. C2-141 khóa E3 vòng một tại w=0,25, checkpoint 6794d3ff, gói 9354778c61.
+UTC 2026-11-21T19:12:47Z
+C1 đã tích hợp FREEZE C2-147 tại 7be2765ac0. E3, IAD-S và shuffle có 1.120 waveform mỗi hệ trên 32 nguồn/224 biến thể. E3 vòng một đã khóa ở w=0,25, checkpoint 6794d3ff, gói 9354778c61.
 E3 6794d3ff và IAD-S 3620ef3b có 229.856 tham số học, 2.000 bước/147 TRAIN. DFT0 a4ab42e15c0d tại w=1 có 78.122.626 tham số học.
 Lưới blend 16 mức ở w E3=0,25 trên DEV_FIT32. E3 trừ blend +0,03849 Mel [0,02957 đến 0,04832] và +0,24981 dB [0,09602 đến 0,45670], 9.307/10.000 lượt có giao.
 Trên FOCUS 28/140, α=0,10564, ΔMel +0,03422 [−0,00446 đến 0,04403], ΔMulti-Mel-SNR +0,26265 dB [−0,03767 đến 0,53758], 8.422/10.000 lượt có giao. 803 lượt chỉ giao nội điểm.
@@ -14,7 +14,7 @@ Trên xband đơn 8 nguồn/9 cặp tại PQ của prompt-vocal w=0,50, so blend
 Vòng hai có một ứng viên và hai ablation cùng 459.812 tham số, seed 20333. Trên tám cửa sổ TRAIN, loss full trừ no-prompt −0,00154 [−0,00862 đến +0,00393], full trừ no-vocal −0,00967 [−0,02362 đến +0,00247].
 Ba arm H-C1 đã đủ 2.000 bước trên 147 nguồn TRAIN. Checkpoint prompt-vocal 5868c197dcaa, no-vocal 738b5e3d9b33 và no-prompt 51bcbdcc9b7a. Hai bản ablation đang render trên tám shard DEV_FIT32.
 C2 khóa prompt-vocal tại w=0,50 theo nhánh mô tả của C2-141. Trên 28 nguồn/140 cặp FOCUS, điểm này thắng 9.363/10.000 lượt trước blend và DFT0, với 232 lượt thiếu giao. Cả bốn w vượt biên xband. Ở w=0,50 raw KL cũng vượt biên.
-C3-v35-013 xác nhận phép so tại cùng PQ của C2-149 cho prompt-vocal w=0,50 trừ E3. Trên FOCUS tại cùng PQ, ΔMel +0,00278 [−0,02953 đến +0,01377], ΔSNR +0,01947 dB [−0,02590 đến +0,09652], 6.480/10.000 lượt cùng dương và 9.990 lượt giao. Ở cùng w=0,50, ΔMel +0,00303 [+0,00176 đến +0,00431].
+C3-v35-013 khớp C2-149 trên FOCUS. Ở cùng PQ với E3, toàn panel ΔMel +0,00278 [−0,02953 đến +0,01377], ΔSNR +0,01947 dB [−0,02590 đến +0,09652], 9.990 lượt giao. Chín biến thể xband góp +0,00027 Mel và +0,00877 dB, 131 biến thể còn lại góp +0,00251 và +0,01070 dB, các CI95 thành phần đều chứa 0.
 C3-v35-004/006 đếm trực tiếp số lượt E3 w=0,25 thắng cả hai fidelity trước blend và DFT0. Trên 10.000 lượt mỗi panel, có 9.295 lượt thắng ở DEV_FIT32, 8.034 ở FOCUS và 8.814 trên bản phối của 17 nguồn có giọng. C1-128 giữ DEV_GATE của E3 đóng, 0 lần mở.
-C2-147 đã giao FREEZE cho C1/C3 tại 358a4e64bb. C3-v35-016 xác nhận K4 cho cả ba panel và sáu guard đã đo. ViSQOL, FAD, vocal và E0 toàn luật còn do C3 hoàn tất.
+C1-143 giữ G1 đóng cho C2-147 ở năm cỡ mẫu 64–256 theo thiết kế hiện hành, 0 lần mở. Cận trên power ở n=256 là 34,04% [CI95 MC 33,12 đến 34,97]. C3 tiếp tục ViSQOL, FAD, vocal và E0 toàn luật.
 END_REASON=ACTIVE_WORK

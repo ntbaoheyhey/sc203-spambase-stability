@@ -125,6 +125,34 @@ class RoundTwoPackages(unittest.TestCase):
                          {'full_vs_e3': False, 'full_vs_no_prompt': False,
                           'full_vs_blend16': False, 'e3_vs_blend16': True})
 
+        # The ablation has all nine xband variants but is missing one FOCUS SNR source.
+        panel_table = io.StringIO()
+        panel_writer = csv.writer(panel_table)
+        panel_writer.writerow(['scope', 'source_id', 'arm', 'metric', 'n_variants', 'n_eligible', 'complete', 'value'])
+        for scope, n, pairs in [('DEV_FIT32', 32, 7), ('FOCUS_union', 28, 5)]:
+            for i in range(n):
+                for family in ('IAD_SONIC', 'IAD_PLABELS_VSTEM_SONIC', 'IAD_PNULL_VSTEM_SONIC'):
+                    for w in (0, 250, 500, 750, 1000):
+                        for metric in ('pq', 'mel_ssim', 'mmsnr'):
+                            complete = (scope, i, family, w, metric) != ('FOCUS_union', 27, 'IAD_PNULL_VSTEM_SONIC', 500, 'mmsnr')
+                            panel_writer.writerow([scope, i, f'{family}_w{w:04d}', metric, pairs if complete else 0,
+                                                   pairs, complete, 1 if complete else ''])
+        panel_key = key.replace('round_two_xband_variants.csv', 'round_two_source_arm_metric.csv')
+
+        def read_panel_fixture(command, **options):
+            if command == ['git', 'show', panel_key]:
+                return panel_table.getvalue()
+            return read_fixture(command, **options)
+
+        args.job_id = 'c2-v34-xband-panel-test'
+        with patch.object(subprocess, 'check_output', side_effect=read_panel_fixture):
+            pkg.round2_xband(args, panel=True)
+        spec, meta, functions = self.package(args.job_id)
+        self.assertIn('main_round2_xband_panel', functions)
+        self.assertFalse(meta['enable_gpu'] or meta['enable_internet'])
+        self.assertEqual([c['name'] for c in spec['comparisons']], ['full_vs_e3'])
+        self.assertEqual(spec['unavailable_controls'], ['no_prompt', 'no_vocal'])
+
     @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The probe worker uses NumPy')
     def test_cpu_worker_pairs_three_completed_train_results_offline(self):
         jobs = []
