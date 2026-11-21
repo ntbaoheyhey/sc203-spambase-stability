@@ -1,5 +1,5 @@
 # C2-v34
-UTC 2026-11-21T13:21:51Z
+UTC 2026-11-21T13:26:20Z
 C1 đã tích hợp C2-134 (cdf876435a) tại e1b47f82c5. E3, IAD-S và shuffle có 1.120 waveform mỗi hệ trên 32 nguồn/224 biến thể ở năm w.
 E3 6794d3ff và IAD-S 3620ef3b có 229.856 tham số học, 2.000 bước/147 TRAIN. DFT0 a4ab42e15c0d tại w=1 có 78.122.626 tham số học.
 Lưới blend 16 mức ở w E3=0,25 trên DEV_FIT32. E3 trừ blend +0,03849 Mel [0,02957 đến 0,04832] và +0,24981 dB [0,09602 đến 0,45670], 9.307/10.000 lượt có giao.
@@ -8,6 +8,7 @@ Trên FOCUS tại PQ của E3 w=0,25, mức lợi nhỏ hơn so IAD-S và shuffl
 C3-v34-092 xác nhận K4. Ở cùng PQ ấy, mức lợi ViSQOL nhỏ hơn so hai đối chứng trên 32 nguồn là +0,03652 MOS-LQO [0,01587 đến 0,06484], 8.171/10.000 lượt. Trên FOCUS là +0,05096 [0,02883 đến 0,08143], dương trong cả 6.462 lượt khớp chung.
 Trên bản phối 17 nguồn có giọng/119 biến thể, ΔViSQOL ở PQ khớp là +0,04492 [0,01867 đến 0,06448], 4.667/10.000 lượt. CI95 tính trên các lượt có giao.
 Stem E3 đã ghép đủ 17/17 nguồn, 119 biến thể. Tại PQ của E3 w=0,25, hiệu R so blend 16 là +4,65 / +4,84 / +5,22 điểm % với HTDemucs / SCNet-small / Mel-Band RoFormer trên 9.282 lượt. Cả ba CI95 có điều kiện dương. E2 oracle có 2 nguồn/14 cặp.
+Khi ghép cả blend 16, IAD-S và shuffle trên 17 nguồn có giọng ở w=0,25, có 4.635 lượt khớp cả ba. Trong 4.610 lượt, stem E3 gần C hơn ở mọi đối chứng và cả ba bộ tách.
 Ở 8 nguồn/9 biến thể xband đơn và PQ của E3 w=0,25, so IAD-S có 8.756 lượt khớp. Trong 8.695 lượt, cả hai fidelity tăng và sai số cosin của E3 cao hơn qua mọi nghiệm IAD-S.
 C2-135 đủ ViSQOL xband 8 nguồn/9 cặp. Ở w E3=0,25 trên 8.756 lượt ghép IAD-S, ΔViSQOL +0,05430 [−0,01292 đến 0,15345]. Trong 8.138 lượt, cả ba fidelity và sai số cosin cùng tăng.
 C2 đã chọn H-C1 cho vòng hai. Ba cấu hình full, bỏ nhãn và bỏ vocal giữ loss E3, 459.812 tham số, 147 TRAIN, 2.000 bước, seed 20333, checkpoint mỗi 50 bước.

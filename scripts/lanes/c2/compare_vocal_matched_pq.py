@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import sys
+from itertools import product
 from math import comb
 from pathlib import Path
 
@@ -32,9 +33,8 @@ def distance_gains(means, target_index, curves, fractions):
     target = means[:, target_index]
     gains = {name: best_stem_distances(target, means[:, columns], fractions) - target[:, 1:]
              for name, (columns, _) in curves.items()}
-    # A joint contrast requires both controls. A missing crossing propagates as NaN.
-    first, second = gains.values()
-    gains['joint'] = np.minimum(first, second)
+    # Requiring every control propagates a missing crossing as NaN.
+    gains['joint'] = np.minimum.reduce(list(gains.values()))
     return gains
 
 
@@ -54,7 +54,7 @@ def exact_counts(sample, target_columns, curves, fractions):
     return {key: (*counts, len(compositions[key])) for key, counts in totals.items()}
 
 
-def summarize(panel, arms, curves, indices, seed, fractions, exact=False):
+def summarize(panel, arms, curves, indices, seed, fractions, exact=False, target_arms=E3):
     sources, pairs, target_n, target_pairs, (distances, floors, pq) = panel
     sample = np.concatenate((pq[:, :, None], distances.transpose(0, 2, 1)), axis=2)
 
@@ -65,7 +65,7 @@ def summarize(panel, arms, curves, indices, seed, fractions, exact=False):
     values = means(sample)
     s_index = arms.index('S')
     excess = means(distances[:, :, s_index] - floors)
-    target_columns = [arms.index(arm) for arm in E3]
+    target_columns = [arms.index(arm) for arm in target_arms]
     counts = exact_counts(sample, target_columns, curves, fractions) if exact else {}
     grid = {name: dict(zip((arms[j] for j in columns), map(float, coordinates)))
             for name, (columns, coordinates) in curves.items()}
@@ -81,12 +81,23 @@ def summarize(panel, arms, curves, indices, seed, fractions, exact=False):
             bounds[name] = [float(curve_pq.min()), float(curve_pq.max())]
             if bool(hits[name]) != np.isfinite(gains[name][0]).all():
                 raise ValueError(f'Inconsistent mean support for {name}')
-        first, second = (np.isfinite(gains[name][1:]).all(axis=1) for name in names)
+        support = np.column_stack([np.isfinite(gains[name][1:]).all(axis=1) for name in names])
+        labels = dict(first_control=names[0], second_control=names[1])
+        if len(names) == 2:
+            first, second = support.T
+            coverage = dict(draws_both=int((first & second).sum()), draws_first_only=int((first & ~second).sum()),
+                            draws_second_only=int((~first & second).sum()), draws_neither=int((~first & ~second).sum()))
+        else:
+            labels['third_control'] = names[2]
+            counts_by_pattern = {''.join(map(str, bits)): int(np.all(support == bits, axis=1).sum())
+                                 for bits in product((0, 1), repeat=len(names))}
+            coverage = dict(draws_all=int(support.all(axis=1).sum()), support_patterns=json.dumps(counts_by_pattern))
+        operating_point = (dict(e3_w=w / 1000) if tuple(target_arms) == E3 else
+                           dict(target_family=target_arms[0].rsplit('_w', 1)[0], target_w=w / 1000))
         common = dict(n_sources=len(sources), n_pairs=pairs, target_sources=target_n, target_pairs=target_pairs,
-                      first_control=names[0], second_control=names[1], e3_w=w / 1000, target_mix_pq=values[0, i, 0],
+                      **labels, **operating_point, target_mix_pq=values[0, i, 0],
                       control_grid=json.dumps(grid), pq_ranges=json.dumps(bounds), mean_crossing_intervals=json.dumps(hits),
-                      draws_both=int((first & second).sum()), draws_first_only=int((first & ~second).sum()),
-                      draws_second_only=int((~first & second).sum()), draws_neither=int((~first & ~second).sum()),
+                      **coverage,
                       draws=len(indices), seed=seed if len(indices) else None, source_ids=' '.join(sources))
         for name, gain in gains.items():
             point = bool(np.isfinite(gain[0]).all())
@@ -120,34 +131,53 @@ def summarize(panel, arms, curves, indices, seed, fractions, exact=False):
     return rows
 
 
+def round2_grids(request):
+    from request_devfit32 import round2_comparisons
+
+    expected = round2_comparisons(request['candidate_arms'])
+    declared = request.get('requested_comparisons', {}).get('round2_ablation', {})
+    if (request['split'] != 'DEV_FIT' or request['gate_eligible'] or request['n_pairs'] != 224 or not expected
+            or any(declared.get(k) != expected[k] for k in ('target_grid', 'controls'))):
+        raise ValueError('Expected the planned full and ablation grids from a C2 DEV_FIT32 request')
+    return declared['target_grid'], declared['controls']
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--distances', type=Path, nargs='+', required=True, help='C3 measured vocal distances JSONL')
     parser.add_argument('--source-scores', type=Path, required=True, help='C3 source_arm_metric.csv for whole-mix PQ')
-    parser.add_argument('--controls', nargs=2, required=True, choices=(*FAMILIES, 'blend'))
+    parser.add_argument('--controls', nargs='+', required=True, choices=(*FAMILIES, 'blend', 'H-C1', 'H-C2'))
+    parser.add_argument('--round2-request', type=Path, help='Use the full and ablation grids in a C2 DEV_FIT32 request')
     parser.add_argument('--blend-request', type=Path, help='C4 request with coordinates for a refined blend grid')
     parser.add_argument('--exact-support', action='store_true', help='Also enumerate ordered resamples of a small cohort')
     parser.add_argument('--c3-root', type=Path, default=ROOT)
     args = parser.parse_args()
-    if len(set(args.controls)) < 2:
-        parser.error('Choose two distinct control curves')
+    if len(args.controls) not in (2, 3) or len(set(args.controls)) != len(args.controls):
+        parser.error('Choose two or three distinct control curves')
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
     from matched_power_v34 import crossing_fractions
 
-    arms = ['S', *E3]
+    target_arms = E3
+    decoder_grids = {name: [f'{family}_w{w:04d}' for w in STRENGTHS] for name, family in FAMILIES.items()}
+    if args.round2_request:
+        target_arms, decoder_grids = round2_grids(json.loads(args.round2_request.read_text()))
+    if any(name != 'blend' and name not in decoder_grids for name in args.controls):
+        parser.error('The control curves must belong to the requested design round')
+    arms = ['S', *target_arms]
     curves = {}
     for name in args.controls:
         if name == 'blend':
             selected, coordinates = blend_grid(args.blend_request)
         else:
-            selected = [f'{FAMILIES[name]}_w{w:04d}' for w in STRENGTHS]
+            selected = decoder_grids[name]
             coordinates = np.array(STRENGTHS) / 1000
         arms.extend(a for a in selected if a not in arms)
         curves[name] = ([arms.index(a) for a in selected], coordinates)
     panel = measured_panel([(path, set(arms)) for path in args.distances], args.source_scores, arms)
     n = len(panel[0])
-    rows = summarize(panel, arms, curves, draws(n) if n > 1 else [], SEED, crossing_fractions, args.exact_support)
+    rows = summarize(panel, arms, curves, draws(n) if n > 1 else [], SEED, crossing_fractions,
+                     args.exact_support, target_arms)
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator='\n')
     writer.writeheader()
     writer.writerows(rows)
