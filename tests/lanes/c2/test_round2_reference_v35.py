@@ -34,6 +34,41 @@ def synthetic_table():
 
 
 class FrozenReferenceComparison(unittest.TestCase):
+    def test_w0_stem_reuse_requires_the_identical_registered_waveform_and_separator(self):
+        off = 'IAD_PNULL_VSTEM_SONIC_w0000'
+        control = dict(sha256='control-wav', pcm_float32_sha256='samples')
+        item = dict(row_id='r', source_id='song', arms={'C': {'sha256': 'clean'}, off: control},
+                    paired_correct_x={off: dict(sha256='e3-wav', pcm_float32_sha256='samples')})
+        plan = dict(reuse_existing_scores=True, per_strength={off: pkg.E3_OFF_ARM})
+        request = dict(items=[item], requested_comparisons={'reference': plan})
+        row = dict(row_id='r', source_id='song', arm=pkg.E3_OFF_ARM, model='htdemucs',
+                   clean_sha='clean', arm_sha='e3-wav', recipe='separator', distance=.4)
+        anchors = {('r', 'htdemucs', 'clean', 'separator')}
+
+        def reuse(*rows, direct=()):
+            return pkg.reuse_w0_stems(request, off, rows, set(direct), anchors)
+
+        aliases, conflicts = reuse(row, row)
+        self.assertEqual(conflicts, 0)
+        alias, = aliases
+        self.assertEqual((alias['arm'], alias['arm_sha'], alias['measured_arm'], alias['measured_arm_sha'],
+                          alias['distance']), (off, 'control-wav', pkg.E3_OFF_ARM, 'e3-wav', .4))
+        for field, value in [('arm', 'IAD_SONIC_w0250'), ('clean_sha', 'other-clean'), ('arm_sha', 'other-wav'),
+                             ('source_id', 'different-song'), ('row_id', 'other-variant'), ('recipe', 'other-recipe'),
+                             ('model', 'scnet_small'), ('distance', float('nan')), ('distance', None)]:
+            with self.subTest(field=field, value=value):
+                self.assertEqual(reuse(dict(row, **{field: value})), ([], 0))
+        self.assertEqual(reuse(row, direct=[('r', off, 'htdemucs')]), ([], 0))
+        self.assertEqual(reuse(row, dict(row, distance=.8), row), ([], 1))
+        plan['reuse_existing_scores'] = False
+        self.assertEqual(reuse(row), ([], 0))
+        plan['reuse_existing_scores'] = True
+        plan['per_strength'][off] = 'IAD_SONIC_w0250'
+        self.assertEqual(reuse(row), ([], 0))
+        plan['per_strength'][off] = pkg.E3_OFF_ARM
+        control['pcm_float32_sha256'] = 'different-samples'
+        self.assertEqual(reuse(row), ([], 0))
+
     @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The numerical worker uses NumPy')
     def test_offline_stem_package_accepts_separate_pq_and_distance_releases(self):
         request = pkg.read_json(pkg.OUT / 'requests/v34_r2_prompt_vocal_devfit32_full.json')
@@ -54,11 +89,20 @@ class FrozenReferenceComparison(unittest.TestCase):
                         writer.writerow([scope, sid, arm, 'pq', 7, 7, True, quality])
                     for item in (r for r in vocal if r['source_id'] == sid):
                         for model in ('htdemucs', 'scnet_small', 'melband_kj'):
+                            if part == 'control' and index == 0 and arm == grid[0] and model != 'htdemucs':
+                                continue
                             if index == 2 and arm == grid[-1] and model == 'melband_kj':
                                 continue
                             d = (4 if arm == 'S' else 2) if part == 'target' else 3 + j / 4
-                            distances.append(json.dumps(dict(row_id=item['row_id'], source_id=sid, model=model, arm=arm,
-                                clean_sha=item['row_id'], recipe='fixture', distance=d, floor=1 if arm=='S' else None)))
+                            record = dict(row_id=item['row_id'], source_id=sid, model=model, arm=arm,
+                                          clean_sha=item['arms']['C']['sha256'], recipe='fixture',
+                                          distance=d, floor=1 if arm=='S' else None)
+                            distances.append(json.dumps(record))
+                            if arm == 'S':
+                                e3 = item['paired_correct_x'][plan['target_grid'][0]]
+                                off_distance = 3 if index == 0 and model != 'htdemucs' else 9
+                                distances.append(json.dumps(dict(record, arm=pkg.E3_OFF_ARM, arm_sha=e3['sha256'],
+                                                                 distance=off_distance, floor=None)))
             pq[part], stems[part] = stream.getvalue(), '\n'.join(distances)
         pin = '2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4'
         control_job = 'sc203-c3-stem-control-fixture'
@@ -73,6 +117,11 @@ class FrozenReferenceComparison(unittest.TestCase):
                     return pq[part]
                 if key.endswith('sc203-c3-stem-fixed-only-fixture/distances.jsonl'):
                     return '\n'.join(s for s in stems['control'].splitlines() if json.loads(s)['arm'] == grid[2])
+                if key.endswith('sc203-c3-stem-conflict-fixture/distances.jsonl'):
+                    records = map(json.loads, stems['target'].splitlines())
+                    conflict = next(r for r in records if r['arm'] == pkg.E3_OFF_ARM and r['source_id'] == ids[0]
+                                    and r['model'] == 'scnet_small')
+                    return json.dumps(dict(conflict, distance=8))
                 if key.endswith('/distances.jsonl'):
                     return stems[part]
             return git_output(command, **options)
@@ -90,6 +139,9 @@ class FrozenReferenceComparison(unittest.TestCase):
                 args.job_id = 'c2-v34-stem-fixed-only-fixture'
                 pkg.round2_reference(args, control='no-vocal',
                                      stem_releases=[(pin, target_job), (pin, 'sc203-c3-stem-fixed-only-fixture')])
+                args.job_id = 'c2-v34-stem-conflict-fixture'
+                pkg.round2_reference(args, control='no-vocal', stem_releases=[
+                    (pin, control_job), (pin, 'sc203-c3-stem-conflict-fixture'), (pin, target_job)])
             folder = jobs / 'c2-v34-stem-fixture'
             meta = pkg.read_json(folder / 'kernel-metadata.json')
             self.assertTrue(meta['is_private'])
@@ -99,6 +151,7 @@ class FrozenReferenceComparison(unittest.TestCase):
             self.assertEqual((result['n_sources'], result['n_pairs'], result['eligible_sources'], result['eligible_pairs']),
                              (3, 21, 17, 119))
             self.assertEqual(result['matched_grid_sources'], 2)
+            self.assertEqual((result['w0_reuse']['distances'], result['w0_reuse']['variants']), (14, 7))
             self.assertEqual(result['coverage']['same_w_on_matched_sources']['n_pairs'], 14)
             self.assertEqual((result['draws'], result['selected_w'], result['control']), (10000, .5, 'no-vocal'))
             self.assertTrue(all(v == .5 for v in result['recovery_gain']['same_w'].values()))
@@ -111,7 +164,13 @@ class FrozenReferenceComparison(unittest.TestCase):
             subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
             partial = pkg.read_json(folder / 'round2-stem/result.json')
             self.assertEqual((partial['n_sources'], partial['matched_grid_sources']), (3, 0))
+            self.assertEqual(partial['w0_reuse']['distances'], 63)
             self.assertEqual(set(partial['recovery_gain']), {'same_w'})
+            folder = jobs / 'c2-v34-stem-conflict-fixture'
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
+            conflict = pkg.read_json(folder / 'round2-stem/result.json')
+            self.assertEqual((conflict['n_sources'], conflict['matched_grid_sources']), (3, 1))
+            self.assertEqual((conflict['w0_reuse']['distances'], conflict['w0_reuse']['ambiguous_distances']), (13, 1))
 
     @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The numerical worker uses NumPy')
     def test_packaged_job_keeps_pairing_roots_and_missing_support(self):

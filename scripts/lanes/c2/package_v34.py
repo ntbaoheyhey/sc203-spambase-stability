@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import hashlib
 import io
 import json
+from math import isfinite
 from pathlib import Path
 import subprocess
 import zlib
@@ -27,6 +28,8 @@ LATENTS = 'cementtttt/sc203-c3-v33-latent-fit-p001-r2'
 C3_PROBE_STATS_PIN = 'fcf9785f6768863e2c510d4fad1aee32c4f1309f'
 C2_PROMPT_VOCAL_RELEASE = '20a0783e9ca27de8b9af0ef89b47610d0acd067f'
 C2_ROUND2_FREEZE = '358a4e64bb7094e3f13d962421bdbb89daa95906'
+C2_ABLATION_RELEASE = '42eb71dbfa68bf430a00efe6f7a508f742b2b1c9'
+E3_OFF_ARM = 'IAD_SONIC_w0000'
 ABLATION_CLAIMS = {'no-prompt': 'H-C1', 'no-vocal': 'H-C2'}
 
 
@@ -260,6 +263,39 @@ def round2_reference(args, *, control=None, stem_releases=()):
                 result, [result], gpu=False)
 
 
+def reuse_w0_stems(control_request, off_arm, e3_rows, measured, anchors):
+    """Reuse an E3 measurement only for its delivered PCM-identical off output."""
+    reference = control_request.get('requested_comparisons', {}).get('reference', {})
+    if (not off_arm.endswith('_w0000') or not reference.get('reuse_existing_scores')
+            or reference.get('per_strength', {}).get(off_arm) != E3_OFF_ARM):
+        return [], 0
+    pins = {}
+    for item in control_request['items']:
+        original = item.get('paired_correct_x', {}).get(off_arm)
+        output = item['arms'].get(off_arm, {})
+        pcm = output.get('pcm_float32_sha256')
+        if pcm and original and original.get('pcm_float32_sha256') == pcm:
+            pins[item['source_id'], item['row_id'], item['arms']['C']['sha256'], original['sha256']] = output
+
+    reused, ambiguous = {}, set()
+    for row in e3_rows:
+        key, model = row['row_id'], row['model']
+        pin = pins.get((row['source_id'], key, row['clean_sha'], row.get('arm_sha')))
+        if (pin is None or row['arm'] != E3_OFF_ARM or not row.get('recipe')
+                or row['distance'] is None or not isfinite(row['distance'])
+                or (key, off_arm, model) in measured
+                or (key, model, row['clean_sha'], row['recipe']) not in anchors):
+            continue
+        alias = dict(row, arm=off_arm, arm_sha=pin['sha256'], pcm_float32_sha256=pin['pcm_float32_sha256'],
+                     measured_arm=E3_OFF_ARM, measured_arm_sha=row['arm_sha'])
+        cell = key, model
+        previous = reused.setdefault(cell, alias)
+        if (previous['distance'], previous['recipe']) != (row['distance'], row['recipe']):
+            ambiguous.add(cell)
+    # An ambiguous optional knot does not invalidate measured positive-strength pairs.
+    return [row for cell, row in reused.items() if cell not in ambiguous], len(ambiguous)
+
+
 def package_round2_stem(args, spec, source_files, request, stem_releases):
     """Embed only published mix PQ and measured stem distances for the requested ablation."""
     def released(pin, path):
@@ -299,16 +335,38 @@ def package_round2_stem(args, spec, source_files, request, stem_releases):
 
     models = ('htdemucs', 'scnet_small', 'melband_kj')
     measured, distance_rows, pins = set(), [], []
+    e3_rows, anchors = [], set()
     for revision, job in stem_releases:
         pin, root = operating_release(revision, job)
         pins.append([pin, root])
         for line in released(pin, root + '/distances.jsonl').splitlines():
             row = json.loads(line)
             key, arm, model = row['row_id'], row['arm'], row['model']
-            if (key in vocal_rows and row['source_id'] == vocal_rows[key] and arm in arms and model in models
-                    and row['distance'] is not None and (arm != 'S' or row.get('floor') is not None)):
+            if (key not in vocal_rows or vocal_rows[key] != row['source_id']
+                    or model not in models or row['distance'] is None):
+                continue
+            if arm == E3_OFF_ARM:
+                e3_rows.append(row)
+            elif arm in arms and (arm != 'S' or row.get('floor') is not None):
                 measured.add((key, arm, model))
                 distance_rows.append(line)
+                if arm == 'S':
+                    anchors.add((key, model, row['clean_sha'], row['recipe']))
+
+    off_arm, = [arm for arm in grid if arm.endswith('_w0000')]
+    spec['w0_reuse'] = dict(source_arm=E3_OFF_ARM, control_arm=off_arm, distances=0, variants=0,
+                            ambiguous_distances=0)
+    if any((row['row_id'], off_arm, row['model']) not in measured for row in e3_rows):
+        control_name = spec['control'].replace('-', '_')
+        control_path = f'outputs/lanes/c2/requests/v34_r2_{control_name}_devfit32_full.json'
+        control_request = json.loads(released(C2_ABLATION_RELEASE, control_path))
+        reused, ambiguous = reuse_w0_stems(control_request, off_arm, e3_rows, measured, anchors)
+        for row in reused:
+            measured.add((row['row_id'], off_arm, row['model']))
+            distance_rows.append(json.dumps(row, allow_nan=False))
+        spec['w0_reuse'].update(distances=len(reused), variants=len({row['row_id'] for row in reused}),
+                                ambiguous_distances=ambiguous, request=[C2_ABLATION_RELEASE, control_path])
+
     def covered_sources(wanted):
         return sum(all((sid, arm) in pq_keys for arm in wanted)
                    and all((key, arm, model) in measured for key in keys for arm in wanted for model in models)

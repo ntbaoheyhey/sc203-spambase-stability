@@ -67,5 +67,7 @@ def main_round2_stem(spec, files):
                       recovery_gain={
                           mode: {r['model']: r['recovery_gain'] for r in rows if r['comparison'] == mode}
                           for mode in sorted(modes)})
+        if 'w0_reuse' in spec:
+            result['w0_reuse'] = spec['w0_reuse']
         (stage / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
         stage.rename(output)
