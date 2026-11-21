@@ -28,6 +28,18 @@ D3 dùng bản phối S đã có sẵn, tách giọng từ X và S rồi dùng c
 
 Prompt-vocal xuất cả năm mức w trong tám nhóm nguồn trên hai T4. Các phép chấm của C3 có lượt chạy riêng. Mỗi hàng là một lần đo cho toàn bộ công việc ghi ở hàng đó. Chi phí tăng thêm của từng cách phối, độ trễ ở một mức w cố định và CI95 giữa các lần chạy còn thiếu số đo. [Thời gian worker prompt-vocal](../../outputs/lanes/c2/jobs/c2-v34-r2-prompt-vocal-fit32-r1/collected/iad-render-runtime/result.json) · [Các đoạn đầu vào](../../outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json) · [Các lần render của C2](../lanes/c2/METHOD_DRAFT_v33.md#chi-phí-render-trên-dev_fit32)
 
+### Chi phí của ba cấu hình vòng hai
+
+C2-156 đã giao cả ba lượt render, mỗi lượt có 1.120 waveform từ năm mức w trên cùng 32 bài DEV_FIT/224 biến thể. Mỗi cấu hình học 459.812 tham số trong 2.000 bước trên 147 bài TRAIN. Bảng tách chi phí huấn luyện khỏi chi phí xuất âm thanh. Hai T4 xử lý mỗi lượt render, với 6.720 giây âm thanh đầu vào duy nhất.
+
+| Cấu hình | GPU-giờ TRAIN | Giây worker render | GPU-giờ render | Giây worker / giây đầu vào |
+|---|---:|---:|---:|---:|
+| Nhãn và stem (prompt-vocal) | 7,562305 | 5.597,85 | 3,109919 | 0,8330 |
+| Bỏ nhãn (no-prompt) | 8,129610 | 5.369,99 | 2,983329 | 0,7991 |
+| Bỏ stem (no-vocal) | 7,202626 | 5.308,74 | 2,949300 | 0,7900 |
+
+No-prompt dùng 7,901735 GPU-giờ tới bước 1.978 và 0,227875 cho lần nối. Hai lượt khởi động prompt-vocal chưa được cấp GPU ghi nhận 0 GPU-giờ. Thời gian render bao gồm nạp dữ liệu và xuất tệp. Mỗi cấu hình có một lần đo toàn lô. Độ trễ ở một w cụ thể còn cần phép đo riêng. C1-146 yêu cầu C3 kiểm các số chi phí cho Bảng 4. [Lịch sử TRAIN và render](../../outputs/lanes/c2/RUNS.csv) · [Worker bỏ nhãn](../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-fit32-r1/collected/iad-render-runtime/result.json) · [Worker bỏ stem](../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-fit32-r1/collected/iad-render-runtime/result.json)
+
 ## So POST và DFT0 với S trên toàn bộ DEV_FIT32
 
 C3 đã giao 26 bảng cho 35 phương án trên 32 nguồn/224 cặp. POST có PQ cao hơn S, trong khi ViSQOL thấp hơn và FAD-CLAP cao hơn. DFT0 w=1 bất lợi so với S trên cả ba phép đo. Các CI95 lấy lại nguồn ghép cặp. FAD-CLAP thấp hơn ứng với phân bố embedding gần nhạc sạch hơn.

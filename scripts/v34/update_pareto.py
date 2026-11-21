@@ -1206,6 +1206,46 @@ def operating_point_summary(folders, out, frozen_panel_path=None):
     return [*lines, "", " · ".join(links)]
 
 
+def frozen_quality_summary(folder, selection):
+    """Report the independently checked ViSQOL and FAD results for the selected checkpoint."""
+    path = folder / "frozen_quality_k4.csv"
+    required = {"scope": "FOCUS_union", "reference": "S", "arm": selection["selected_arm"],
+                "checkpoint_sha256": selection["checkpoint_sha256"], "seed": str(selection["seed"]),
+                "planned_draws": str(selection["draws"]), "target_sources": str(selection["n_sources"]),
+                "target_pairs": str(selection["n_pairs"])}
+    measures = {"visqol": ("ViSQOL", "lower", -.02), "fad_clap": ("FAD-CLAP", "upper", .02)}
+    rows = {}
+    for row in optional_summary(path):
+        metric = row["metric"]
+        if metric not in measures or any(row.get(k) != v for k, v in required.items()):
+            continue
+        if float(row.get("weight") or -1) != selection["selected_w"]:
+            continue
+        label, direction, margin = measures[metric]
+        if row["direction"] != direction or float(row["point_margin"]) != margin:
+            raise ValueError(f"Unexpected quality margin for {metric} in {path}")
+        if metric in rows:
+            raise ValueError(f"Duplicate frozen quality result for {metric} in {path}")
+        coverage = f"{row['n_sources']}/{row['target_sources']} · {row['n_pairs']}/{row['target_pairs']}"
+        effect, state = "—", {"PENDING_QUALITY": "Chưa đủ điểm", "REVIEW": "Cần đối chiếu"}.get(row["k4_status"], row["k4_status"])
+        if row["k4_status"] == "MATCH":
+            if (row["status"], row["n_sources"], row["n_pairs"], row["supported_draws"]) != (
+                    "COMPLETE", required["target_sources"], required["target_pairs"], required["planned_draws"]):
+                raise ValueError(f"Incomplete matched quality result for {metric} in {path}")
+            effect = f"{float(row['delta']):+.5f} [{float(row['lo']):+.5f}, {float(row['hi']):+.5f}]"
+            state = "Khớp"
+        sign = ">" if direction == "lower" else "<"
+        rows[metric] = f"| {label} | {coverage} | {effect} | {sign} {margin:+.2f} | {state} |"
+    if not rows:
+        return []
+    return ["", "### ViSQOL và FAD-CLAP của điểm prompt-vocal đã khóa", "",
+            "Hai hiệu lấy ứng viên trừ S trên FOCUS/vocal. CI95 dùng cùng các lượt lấy lại bài. "
+            "ViSQOL cao hơn và FAD-CLAP thấp hơn là thuận lợi.", "",
+            "| Chỉ số | Nguồn · cặp có điểm / đủ điều kiện | Hiệu [CI95] đã kiểm | Phía trong biên | K4 |",
+            "|---|---:|---:|---:|---|", *(rows[m] for m in measures if m in rows), "",
+            f"[Kết quả tính lại của C3 tại đúng checkpoint]({report_link(path)})"]
+
+
 def ten_test_interval(row):
     """Check the shared draw counts and render C3's Wilson interval for the ceiling."""
     hits, four, draws = (int(row[key]) for key in ("ten_test_passes", "four_fidelity_passes", "draws"))
@@ -1284,52 +1324,82 @@ def scalar_power_bound(path, selection):
     return [*lines, "", f"[Mô phỏng ứng viên đã khóa của C3]({report_link(path)})"]
 
 
-def design_power_summary(path, arm):
-    """Read the prespecified full-rule scenario at one supplied operating point."""
+def design_power_summary(path, arm, *, selection=None):
+    """Read C3's full-rule design at one strength. Bind a frozen candidate to its selected weights."""
     if not path.is_file():
         return []
     sizes = (64, 90, 128, 192, 256)
     required = {"arm": arm, "grid_points": "16", "dft0_arm": "DFT0_SONIC", "dft0_w": "1",
                 "resampling_population": "DEV_FIT_FOCUS_union", "source_weights": "uniform"}
-    by_size = {}
-    outside = set()
-    for r in optional_summary(path):
+    source = optional_summary(path)
+    if selection is not None:
+        if arm != selection["selected_arm"]:
+            raise ValueError(f"Expected the frozen arm {selection['selected_arm']}, received {arm}")
+        required.update(checkpoint_sha256=selection["checkpoint_sha256"], seed=str(selection["seed"]),
+                        draws=str(selection["draws"]), n_pairs=str(selection["n_pairs"]))
+        source = [r for r in source if all(r.get(k) == expected for k, expected in required.items())
+                  and float(r.get("weight") or -1) == selection["selected_w"]]
+        if not source:
+            raise ValueError(f"No rows for the frozen checkpoint and strength of {arm} in {path}")
+        if all(r.get("status") == "EMPIRICAL_TEN_TEST_UPPER_BOUND" for r in source):
+            raise ValueError("--candidate-e0 requires C3's full-rule joint_power.csv")
+    design = {}
+    if selection:
+        design = {"assumed_matched_mel": .03, "assumed_dft_mel": .03, "assumed_matched_mmsnr": .5,
+                  "assumed_dft_mmsnr": .5, "assumed_other_guard_deltas": 0,
+                  "assumed_visqol_minus_s": 0, "assumed_fad_minus_s": 0}
+    by_size, outside = {}, set()
+    for r in source:
         if any(r.get(key) != expected for key, expected in required.items()) or not r.get("assumed_pq_vs_dft"):
             continue
-        if float(r["assumed_pq_vs_dft"]) != 0 or int(r["total"]) not in sizes:
-            continue
         n = int(r["total"])
+        if float(r["assumed_pq_vs_dft"]) != 0 or n not in sizes:
+            continue
         if r["status"] == "ASSUMED_PQ_OUTSIDE_FOCUS_BLEND_SUPPORT" and r["fidelity_scenario"] == "ASSUMED":
             outside.add(n)
             continue
         if (r["status"], r["fidelity_scenario"], r["guard_scenario"]) != ("EMPIRICAL_FULL_RULE_SCENARIO", "ASSUMED_LARGE", "ZERO"):
             continue
-        if r.get("n_fit") != "28":
+        if r.get("n_fit") != "28" or any(float(r.get(k) or "nan") != v for k, v in design.items()):
             continue
         if n in by_size:
             raise ValueError(f"Duplicate full-rule design scenario for {arm} at n={n}")
         by_size[n] = r
-    lines = ["", "### Power E0 của điểm vận hành trước DEV_GATE", "",
+
+    heading = "Power toàn luật của prompt-vocal ở điểm đã khóa" if selection else "Power E0 của điểm vận hành trước DEV_GATE"
+    lines = ["", f"### {heading}", "",
              f"Cấu hình `{arm}`. Mô hình dùng phân bố nguồn FOCUS/vocal của DEV_FIT, "
              "hiệu thiết kế +0,03 Mel-SSIM và +0,5 dB trước mỗi đối chứng, ΔPQ=0 và các guard trung tính. "
-             "CI95 dưới đây biểu diễn sai số Monte Carlo khi mô phỏng toàn luật G1.", "",
-             "| n mô phỏng | Nguồn FIT | Lượt mô phỏng | Lượt không xác định | Power GO [CI95 Monte Carlo] |",
-             "|---:|---:|---:|---:|---:|"]
+             "CI95 dưới đây biểu diễn sai số Monte Carlo khi mô phỏng toàn luật G1.", ""]
+    if selection:
+        lines.extend((f"C3 lấy lại {selection['n_sources']} nguồn/{selection['n_pairs']} cặp. Các cột đếm dùng cùng "
+                      f"{selection['draws']} lượt ở mỗi cỡ mẫu. Toàn luật bổ sung ViSQOL và FAD-CLAP vào mười kiểm.", "",
+                      "| n mô phỏng | Qua bốn kiểm fidelity | Qua mười kiểm | Qua toàn luật | Lượt không xác định | Power GO [CI95 Monte Carlo] |",
+                      "|---:|---:|---:|---:|---:|---:|"))
+    else:
+        lines.extend(("| n mô phỏng | Nguồn FIT | Lượt mô phỏng | Lượt không xác định | Power GO [CI95 Monte Carlo] |",
+                      "|---:|---:|---:|---:|---:|"))
     reached = []
     for n in sizes:
         r = by_size.get(n)
         if r is None:
             reason = "PQ giả định ngoài miền blend" if n in outside else "Chưa có ước lượng"
-            lines.append(f"| {n} | — | — | — | {reason} |")
+            lines.append(f"| {n} | " + ("— | " * (4 if selection else 3)) + reason + " |")
             continue
-        power = float(r["joint_power"])
-        lo, hi = float(r["mc_lo"]), float(r["mc_hi"])
-        if not 0 <= lo <= power <= hi <= 1 or not 0 <= int(r["undefined_draws"]) <= int(r["draws"]):
+        power, lo, hi = (float(r[k]) for k in ("joint_power", "mc_lo", "mc_hi"))
+        draws, undefined = int(r["draws"]), int(r["undefined_draws"])
+        if not (0 <= lo <= power <= hi <= 1 and 0 <= undefined <= draws):
             raise ValueError(f"Invalid E0 power or draw counts for {arm} at n={n}")
-        if power >= 0.80:
+        if power >= .80:
             reached.append(n)
-        lines.append(f"| {n} | {r['n_fit']} | {r['draws']} | {r['undefined_draws']} "
-                     f"| {power:.2%} [{lo:.2%}, {hi:.2%}] |")
+        counts = f"{r['n_fit']} | {draws}"
+        if selection:
+            four, ten = (int(r[k]) for k in ("four_fidelity_passes", "ten_test_passes"))
+            full = round(power * draws)
+            if not (0 <= full <= ten <= four <= draws and full <= draws - undefined and math.isclose(full, power * draws)):
+                raise ValueError(f"Inconsistent four-test, ten-test and full-rule counts for {arm} at n={n}")
+            counts = f"{four} | {ten} | {full}"
+        lines.append(f"| {n} | {counts} | {undefined} | {power:.2%} [{lo:.2%}, {hi:.2%}] |")
     if len(by_size) != len(sizes):
         conclusion = "E0 của điểm này còn thiếu ước lượng trong lưới cỡ mẫu đã định."
     elif reached:
@@ -2360,6 +2430,18 @@ def main():
             panels.setdefault(row["cohort"], {})[row["metric"]] = row
     base = Path(__file__).resolve().parents[2] / "outputs/lanes/c3/devfit32_v34"
     allarms = args.csv.parent.name == "sc203-c3-v34-allarms-full32-r1"
+    c2_dir = base.parent.parent / "c2"
+    freeze = c2_dir / "jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+    selected = json.loads(freeze.read_text()) if freeze.is_file() else None
+    candidate_power, candidate_arm = [], None
+    if args.candidate_e0:
+        power_file, candidate_arm = args.candidate_e0
+        family = candidate_arm.rsplit("_w", 1)[0]
+        bound_selection = selected if selected and family == selected["selected_arm"].rsplit("_w", 1)[0] else None
+        try:
+            candidate_power = design_power_summary(Path(power_file), candidate_arm, selection=bound_selection)
+        except ValueError as exc:
+            parser.error(str(exc))
     post_path = args.post_summary or base / "sc203-c3-v34-post4-complements-r1/post_summary.csv"
     post_lines = post_complement(panels, post_path)
     post_lines.extend(post_panel_contrasts(args.csv.with_name("focus_scores.csv")))
@@ -2470,7 +2552,6 @@ def main():
     support_rows = read_blend_support(support_file)
     focus_support = matching_focus_support(blend_points, support_rows)
     conditioning_lines, conditioning_points = [], {}
-    c2_dir = base.parent.parent / "c2"
     xband, stems = [], {}
     if dft_release:
         conditioning_lines, conditioning_points = joint_conditioning_controls(
@@ -2489,8 +2570,14 @@ def main():
     hc1_operating = base / "sc203-c3-v34-hc1-operating-focus-r1"
     current_hc1 = ((allarms or args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2") and grid_sizes == {"16"}
                    and dft_release and (hc1_operating / "operating_points.csv").is_file())
+    profile = base / "sc203-c3-v34-hc1-operating-quality32-k4-r1"
+    quality_lines = []
+    if current_hc1 and selected:
+        for folder in dict.fromkeys(args.operating_dir or [profile]):
+            if (folder / "operating_points.csv").is_file() and (folder / "operating_guards.csv").is_file():
+                quality_lines.extend(frozen_quality_summary(folder, selected))
     if current_hc1 and not args.operating_dir:
-        operating_dirs.append(hc1_operating)
+        operating_dirs.append(profile if quality_lines else hc1_operating)
     operating_lines = operating_point_summary(operating_dirs, out,
         base / "sc203-c3-v34-operating-e3-fit-vocal-r1/operating_points.csv")
     if operating_lines:
@@ -2578,9 +2665,7 @@ def main():
         if checked.is_file():
             headline_source += f" · [Phép tính lại từ PQ và fidelity gốc ở w=0,25]({report_link(checked)})"
     selection_lines = []
-    freeze = c2_dir / "jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
-    if current_hc1 and freeze.is_file():
-        selected = json.loads(freeze.read_text())
+    if current_hc1 and selected:
         if (selected["scope"], selected["status"], selected["selection_basis"], selected["c3_output"].split("/")[-1]) == (
                 "FOCUS_union", "COMPLETE_ROUND2_SELECTION", "DESCRIPTIVE_FALLBACK", hc1_operating.name):
             point = selected["points"][selected["selected_arm"]]
@@ -2597,6 +2682,7 @@ def main():
                 path = freeze_k4 / filename
                 if path.is_file():
                     selection_lines[-1] += f" · [{label}]({report_link(path)})"
+            selection_lines.extend(quality_lines)
             checked_file = base / "sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv"
             checked = {r["metric"]: r for r in optional_summary(checked_file)
                        if (r.get("k4_status"), r["scope"], r["arm"], r["reference"], r["checkpoint_sha256"]) ==
@@ -2620,11 +2706,9 @@ def main():
             selection_lines.extend(scalar_power_bound(
                 base / "sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv", selected))
     e0_lines = []
-    if args.candidate_e0:
-        path, arm = args.candidate_e0
-        e0_lines = design_power_summary(Path(path), arm)
-    elif grid_sizes == {"16"} and dft_release:
+    if grid_sizes == {"16"} and dft_release and candidate_arm != PRACTICAL[1]:
         e0_lines = design_power_summary(base / "sc203-c3-v34-joint-power16-r1/joint_power.csv", PRACTICAL[1])
+    e0_lines.extend(candidate_power)
     lines = [
         lead,
         "",

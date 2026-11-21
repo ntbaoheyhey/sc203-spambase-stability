@@ -69,7 +69,7 @@ def measured_panel(distance_inputs, pq_path, arms, request_path=REQUEST):
         raise ValueError('Whole-source PQ cannot be used for a partial-source vocal mask')
 
     records = measured_distances(distance_inputs, vocal)
-    pq = {}
+    pq_by_scope = defaultdict(dict)
     with pq_path.open(newline='') as stream:
         for r in csv.DictReader(stream):
             sid, arm = r['source_id'], r['arm']
@@ -77,10 +77,17 @@ def measured_panel(distance_inputs, pq_path, arms, request_path=REQUEST):
                 continue
             if int(r['n_variants']) != counts[sid] or int(r['n_eligible']) != counts[sid]:
                 continue
-            if (sid, arm) in pq:
-                raise ValueError(f'Duplicate PQ on {sid}, {arm}')
-            pq[sid, arm] = float(r['value'])
+            scope = r.get('scope') or 'DEV_FIT32'
+            if (sid, arm) in pq_by_scope[scope]:
+                raise ValueError(f'Duplicate PQ on {sid}, {arm} in {scope}')
+            pq_by_scope[scope][sid, arm] = float(r['value'])
 
+    # C3's joint export contains the same vocal source in several panels. All
+    # retained rows cover every variant of the source; prefer the vocal panel.
+    pq = {}
+    scope_order = {'DEV_FIT32': 1, 'vocal_panel': 2}
+    for scope in sorted(pq_by_scope, key=lambda name: scope_order.get(name, 0)):
+        pq.update(pq_by_scope[scope])
     sources, distances, floors, qualities = [], [], [], []
     for sid, keys in sorted(vocal.items()):
         if any((sid, arm) not in pq for arm in arms):

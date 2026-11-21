@@ -13,6 +13,12 @@ from package_v34 import BASE_RENDER, C3_PIN, JOBS, OUT, ROOT, ROUND2_VARIANTS, W
 # C2-141 froze round one. C2-142 registered the sole new candidate before scoring.
 FROZEN_E3_CHECKPOINT = '6794d3ffc3a7765340c016d1f430ad41f3dbba1ca36f8f125d6003c90b439563'
 PROMPT_VOCAL_CHECKPOINT = '5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db'
+# C2-150 released all three completed TRAIN checkpoints at 25b087b840.
+ROUND2_CHECKPOINTS = {
+    'prompt-vocal': PROMPT_VOCAL_CHECKPOINT,
+    'no-prompt': '51bcbdcc9b7adb2472adcf6f86ebca40d427cfce5bc87423898e77bef470db0e',
+    'no-vocal': '738b5e3d9b332129109c76981aca4310a52f1441d458ab862e05bd61ae46b2e1',
+}
 C1_V35_PLAN = '97e0f0f5fa4bf9607c1dc6bce6d465d942d2f4d2'
 
 
@@ -84,10 +90,8 @@ def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full
         raise ValueError('Expected exactly five operating points')
     round2 = round2_comparisons(arms)
     checkpoint = first['renderer_provenance']['checkpoint_sha256']
-    if round2:
-        is_full = round2['variant'] == 'prompt-vocal'
-        if is_full != (checkpoint == PROMPT_VOCAL_CHECKPOINT):
-            raise ValueError('C2-142 reserves the registered full checkpoint for the prompt-vocal arm')
+    if round2 and checkpoint != ROUND2_CHECKPOINTS[round2['variant']]:
+        raise ValueError('C2-142/C2-150 checkpoint differs for ' + round2['variant'])
     for folder, path in parts:
         request = read_json(path)
         provenance = request['renderer_provenance']

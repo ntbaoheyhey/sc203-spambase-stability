@@ -110,10 +110,14 @@
 
 - C1-144 hoàn tất. C3 tính lại sáu hiệu POST và DFT0 trước S từ điểm gốc trên 32 nguồn/224 cặp. Bảng 2 trang 4 và Phần II của báo cáo thầy ghi cả sáu CI95. Trang 6 trình bày cận trên power 34,04% [CI95 MC 33,12% đến 34,97%] cho H-C1 trong kịch bản thiết kế ở n=256. [Sáu hiệu chất lượng được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/baseline_quality_k4.csv) · [Cận trên power ở năm cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/frozen_design_power_k4.csv)
 
+- C2-156 đã bàn giao đủ hai ablation trên 32 nguồn/224 biến thể. Mỗi cấu hình có 1.120 waveform ở năm w. C3 đã nhận cả hai yêu cầu. P1 đã thử luồng nhận hai chỉ số chất lượng và power toàn luật ở đúng checkpoint, đồng thời giữ bảng E3. [Bỏ nhãn](../../outputs/lanes/c2/requests/v34_r2_no_prompt_devfit32_full.json) · [Bỏ stem](../../outputs/lanes/c2/requests/v34_r2_no_vocal_devfit32_full.json) · [Cách đọc E0](E0_INTAKE.md)
+
 ## IN PROGRESS
 
+- C1-146 đề nghị C3 kiểm độc lập chi phí TRAIN và render từ số đo worker gốc cho Bảng 4. [Ba cấu hình và mẫu số](BASELINE_REVIEW.md#chi-phí-của-ba-cấu-hình-vòng-hai)
 
-- C3-v35-005 đã giao PQ D3 trên 15 nguồn/105 cặp. SEP_SM_V qua ngưỡng trung bình. Lúc 19:52 UTC ngày 21/11, C3 xác nhận lượt giọng D3 còn trong hàng đợi. C3 sẽ ghép điểm giọng với PQ và tính lại từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
+
+- C3-v35-005 đã giao PQ D3 trên 15 nguồn/105 cặp. SEP_SM_V qua ngưỡng trung bình. Lúc 20:32 UTC ngày 21/11, C3 đã thu 315/315 điểm giọng HTDemucs, đủ ba arm trên mỗi cặp. C3 đang ghép theo nguồn với PQ và tính lại bốn hiệu từ kết quả gốc. C4 áp luật trước đó cho từng cách phối. C1 cập nhật kết luận và CI95 trong Phần I khi có bảng điểm và verdict. [Luật D3 và trạng thái panel](../lanes/c4/D3_VERDICT_v34.md)
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
 - C3 hoàn thiện power toàn luật của checkpoint 5868c197dcaa ở w=0,50 khi ViSQOL và FAD-CLAP đã có cùng nguồn. C1 đưa ước lượng vào P1 ở đúng arm. Quyết định trước cổng đã ghi ở C1-143. [Hiệu chuẩn dưới giả thuyết không](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv) · [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)

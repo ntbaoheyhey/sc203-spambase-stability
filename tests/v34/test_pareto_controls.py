@@ -1,5 +1,6 @@
 import csv
 import importlib.util
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -8,6 +9,13 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def write_csv(path, rows):
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 @unittest.skipUnless(importlib.util.find_spec("matplotlib"), "P1 uses matplotlib")
@@ -227,12 +235,6 @@ class ParetoControls(unittest.TestCase):
         guards = [r for r in self.pareto.optional_summary(source / "sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv")
                   if r["arm"] == e3]
 
-        def write_csv(path, rows):
-            with path.open("w", newline="") as stream:
-                writer = csv.DictWriter(stream, fieldnames=rows[0])
-                writer.writeheader()
-                writer.writerows(rows)
-
         with TemporaryDirectory() as tmp:
             folder = Path(tmp) / "operating"
             folder.mkdir()
@@ -316,6 +318,78 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("baseline_quality_k4.csv", report)
         with TemporaryDirectory() as empty:
             self.assertEqual(self.pareto.baseline_quality_summary(Path(empty)), [])
+
+    def test_candidate_e0_preserves_e3_and_checks_the_frozen_point_before_writing(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        scalar = base / "sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv"
+        selected = json.loads((ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json").read_text())
+        arm = selected["selected_arm"]
+        observed = next(row for row in self.pareto.optional_summary(scalar)
+                        if (row["total"], row["fidelity_scenario"], row["guard_scenario"]) == ("256", "ASSUMED_LARGE", "ZERO")
+                        and float(row["assumed_pq_vs_dft"]) == 0)
+        # This test supplies a synthetic full-rule count. Experimental outputs are never modified.
+        simulated = dict(observed, status="EMPIRICAL_FULL_RULE_SCENARIO", excluded_tests="",
+                         assumed_visqol_minus_s=0, assumed_fad_minus_s=0, joint_power=.17, mc_lo=.16, mc_hi=.18)
+        with TemporaryDirectory() as tmp:
+            path, out = Path(tmp) / "joint_power.csv", Path(tmp) / "report"
+            profile = Path(tmp) / "operating"
+            profile.mkdir()
+            original = base / "sc203-c3-v34-hc1-operating-focus-r1"
+            (profile / "operating_points.csv").write_bytes((original / "operating_points.csv").read_bytes())
+            guards = self.pareto.optional_summary(original / "operating_guards.csv")
+            k4 = []
+            for row in guards:
+                if row["arm"] == arm and row["metric"] in ("visqol", "fad_clap"):
+                    row.update(delta=0, lo=-.01, hi=.01, n_sources=28, n_pairs=140,
+                               status="COMPLETE", point_pass=True, supported_draws=10000)
+                    k4.append(dict(row, weight=selected["selected_w"], checkpoint_sha256=selected["checkpoint_sha256"],
+                                   k4_status="MATCH"))
+            write_csv(profile / "operating_guards.csv", guards)
+            write_csv(profile / "frozen_quality_k4.csv", k4)
+            command = [sys.executable, str(ROOT / "scripts/v34/update_pareto.py"),
+                       str(base / "sc203-c3-v34-allarms-full32-r1/arm_summary.csv"), "--output", str(out),
+                       "--operating-dir", str(profile), "--candidate-e0", str(path), arm]
+            write_csv(path, [dict(simulated, checkpoint_sha256="different")])
+            failed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn("frozen checkpoint", failed.stderr)
+            self.assertFalse(out.exists())
+            with self.assertRaisesRegex(ValueError, "full-rule joint_power"):
+                self.pareto.design_power_summary(scalar, arm, selection=selected)
+            write_csv(path, [dict(simulated, joint_power=.35, mc_lo=.34, mc_hi=.36)])
+            with self.assertRaisesRegex(ValueError, "ten-test and full-rule"):
+                self.pareto.design_power_summary(path, arm, selection=selected)
+            write_csv(path, [simulated])
+            subprocess.run(command, cwd=ROOT, check=True)
+            report = (out / "P1_PARETO.md").read_text()
+            self.assertIn("| 256 | 28 | 10000 | 0 | 48.05%", report)
+            self.assertIn("| 256 | 9991 | 3404 | 1700 | 0 | 17.00% [16.00%, 18.00%]", report)
+            self.assertIn("Power toàn luật của prompt-vocal ở điểm đã khóa", report)
+            self.assertIn("| H-C1 prompt-vocal w=0.5 | 8/8 | 6/8 |", report)
+            self.assertIn("| FAD-CLAP | 28/28 · 140/140 | +0.00000 [-0.01000, +0.01000] | < +0.02 | Khớp |", report)
+
+    def test_frozen_quality_distinguishes_partial_reviewed_and_matched_metrics(self):
+        selection = dict(selected_arm="IAD_PLABELS_VSTEM_SONIC_w0500", selected_w=.5,
+                         checkpoint_sha256="fixture", n_sources=28, n_pairs=140, seed=20261120, draws=10000)
+        vi = dict(scope="FOCUS_union", reference="S", arm=selection["selected_arm"], checkpoint_sha256="fixture",
+                  weight=.5, seed=20261120, planned_draws=10000, target_sources=28, target_pairs=140,
+                  n_sources=28, n_pairs=140, status="COMPLETE", metric="visqol", direction="lower",
+                  point_margin=-.02, delta=.01, lo=-.03, hi=.04, k4_status="MATCH", supported_draws=10000)
+        fad = dict(vi, metric="fad_clap", direction="upper", point_margin=.02, status="MISSING",
+                   n_sources=8, n_pairs=40, k4_status="PENDING_QUALITY", supported_draws=0)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / "frozen_quality_k4.csv"
+            write_csv(path, [vi, fad])
+            report = "\n".join(self.pareto.frozen_quality_summary(folder, selection))
+            self.assertIn("| ViSQOL | 28/28 · 140/140 | +0.01000 [-0.03000, +0.04000] | > -0.02 | Khớp |", report)
+            self.assertIn("| FAD-CLAP | 8/28 · 40/140 | — | < +0.02 | Chưa đủ điểm |", report)
+            self.assertEqual(self.pareto.frozen_quality_summary(folder, dict(selection, checkpoint_sha256="other")), [])
+            write_csv(path, [dict(vi, k4_status="REVIEW")])
+            self.assertIn("— | > -0.02 | Cần đối chiếu", "\n".join(self.pareto.frozen_quality_summary(folder, selection)))
+            write_csv(path, [dict(vi, n_sources=27)])
+            with self.assertRaisesRegex(ValueError, "Incomplete matched quality"):
+                self.pareto.frozen_quality_summary(folder, selection)
 
     def test_e0_uses_the_exact_declared_arm_and_prespecified_design(self):
         path = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv"
