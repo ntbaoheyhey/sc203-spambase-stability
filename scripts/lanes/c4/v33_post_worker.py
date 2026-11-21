@@ -35,7 +35,7 @@ def main(spec):
     chunk, overlap, padding = upstream.resolve_chunking(config["chunk_seconds"], config["overlap_seconds"], config["chunk_pad_seconds"])
     model = upstream.look2hear.models.BaseModel.from_pretrain(str(checkpoint),
                                                             sr=44100, win=20, feature_dim=256, layer=6).to("cuda:0").eval()
-    out = Path("c4-v33-post"); out.mkdir(exist_ok=False)
+    out = Path(spec.get("output_dir", "c4-v33-post")); out.mkdir(exist_ok=False)
     rows = []; support = manifest["waveform"]["frames"]
     for row in manifest["rows"]:
         source_pin = row["inputs"]["S"]
