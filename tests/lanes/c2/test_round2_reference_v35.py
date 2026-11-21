@@ -35,6 +35,85 @@ def synthetic_table():
 
 class FrozenReferenceComparison(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The numerical worker uses NumPy')
+    def test_offline_stem_package_accepts_separate_pq_and_distance_releases(self):
+        request = pkg.read_json(pkg.OUT / 'requests/v34_r2_prompt_vocal_devfit32_full.json')
+        plan = request['requested_comparisons']['round2_ablation']
+        target, grid = plan['target_grid'][2], plan['controls']['H-C2']
+        vocal = [r for r in request['items'] if r['vocal_label'] == 'vocal']
+        ids = sorted({r['source_id'] for r in vocal})[:3]
+        pq, stems = {}, {}
+        for part, arms in [('target', ['S', target]), ('control', grid)]:
+            stream = io.StringIO()
+            writer = csv.writer(stream)
+            writer.writerow(['scope','source_id','arm','metric','n_variants','n_eligible','complete','value'])
+            distances = []
+            for index, sid in enumerate(ids):
+                for j, arm in enumerate(arms):
+                    quality = (0 if arm == 'S' else .5 + index) if part == 'target' else j / 4
+                    for scope in ('DEV_FIT32', 'vocal_panel'):
+                        writer.writerow([scope, sid, arm, 'pq', 7, 7, True, quality])
+                    for item in (r for r in vocal if r['source_id'] == sid):
+                        for model in ('htdemucs', 'scnet_small', 'melband_kj'):
+                            if index == 2 and arm == grid[-1] and model == 'melband_kj':
+                                continue
+                            d = (4 if arm == 'S' else 2) if part == 'target' else 3 + j / 4
+                            distances.append(json.dumps(dict(row_id=item['row_id'], source_id=sid, model=model, arm=arm,
+                                clean_sha=item['row_id'], recipe='fixture', distance=d, floor=1 if arm=='S' else None)))
+            pq[part], stems[part] = stream.getvalue(), '\n'.join(distances)
+        pin = '2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4'
+        control_job = 'sc203-c3-stem-control-fixture'
+        target_job = 'sc203-c3-stem-target-fixture'
+        git_output = subprocess.check_output
+
+        def read_fixture(command, **options):
+            if command[:2] == ['git', 'show']:
+                key = command[2]
+                part = 'control' if control_job in key else 'target'
+                if key.endswith('/round_two_source_arm_metric.csv'):
+                    return pq[part]
+                if key.endswith('sc203-c3-stem-fixed-only-fixture/distances.jsonl'):
+                    return '\n'.join(s for s in stems['control'].splitlines() if json.loads(s)['arm'] == grid[2])
+                if key.endswith('/distances.jsonl'):
+                    return stems[part]
+            return git_output(command, **options)
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            jobs = Path(tmp)
+            args = SimpleNamespace(operating_release=(pin, control_job), job_id='c2-v34-stem-fixture',
+                                   account='vientaifjs', claim_id='H-C2', timeout=600)
+            guard = SimpleNamespace(c2_guard=lambda account, ref: None)
+            with patch.object(pkg, 'JOBS', jobs), patch.dict(sys.modules, account_pool_c2=guard), \
+                    patch.object(subprocess, 'check_output', side_effect=read_fixture):
+                with self.assertRaisesRegex(ValueError, 'No shared vocal source'):
+                    pkg.round2_reference(args, control='no-vocal', stem_releases=[(pin, target_job)])
+                pkg.round2_reference(args, control='no-vocal', stem_releases=[(pin, target_job), (pin, control_job)])
+                args.job_id = 'c2-v34-stem-fixed-only-fixture'
+                pkg.round2_reference(args, control='no-vocal',
+                                     stem_releases=[(pin, target_job), (pin, 'sc203-c3-stem-fixed-only-fixture')])
+            folder = jobs / 'c2-v34-stem-fixture'
+            meta = pkg.read_json(folder / 'kernel-metadata.json')
+            self.assertTrue(meta['is_private'])
+            self.assertFalse(meta['enable_gpu'] or meta['enable_internet'] or meta['kernel_sources'] or meta['dataset_sources'])
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
+            result = pkg.read_json(folder / 'round2-stem/result.json')
+            self.assertEqual((result['n_sources'], result['n_pairs'], result['eligible_sources'], result['eligible_pairs']),
+                             (3, 21, 17, 119))
+            self.assertEqual(result['matched_grid_sources'], 2)
+            self.assertEqual(result['coverage']['same_w_on_matched_sources']['n_pairs'], 14)
+            self.assertEqual((result['draws'], result['selected_w'], result['control']), (10000, .5, 'no-vocal'))
+            self.assertTrue(all(v == .5 for v in result['recovery_gain']['same_w'].values()))
+            self.assertTrue(all(abs(v-2/3) < 1e-12 for v in result['recovery_gain']['matched_pq'].values()))
+            with (folder / 'round2-stem/paired_stems.csv').open() as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(len(rows), 9)
+            self.assertTrue(all(r['reference'] == 'H-C2' for r in rows))
+            folder = jobs / 'c2-v34-stem-fixed-only-fixture'
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
+            partial = pkg.read_json(folder / 'round2-stem/result.json')
+            self.assertEqual((partial['n_sources'], partial['matched_grid_sources']), (3, 0))
+            self.assertEqual(set(partial['recovery_gain']), {'same_w'})
+
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The numerical worker uses NumPy')
     def test_packaged_job_keeps_pairing_roots_and_missing_support(self):
         pin = '2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4'
         job = 'sc203-c3-synthetic'
