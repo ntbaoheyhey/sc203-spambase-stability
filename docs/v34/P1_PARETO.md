@@ -137,7 +137,23 @@ Mỗi hiệu lấy prompt-vocal w=0.5 trừ hệ bỏ một đầu vào. So vớ
 | Bản phối có giọng (17/119) | Bỏ nhãn, giữ stem | -0.00739 [-0.01504, -0.00140] | +0.00269 [+0.00221, +0.00316] | +0.00508 [-0.00371, +0.01428] |
 | Bản phối có giọng (17/119) | Bỏ stem, giữ nhãn | +0.03315 [+0.02080, +0.04533] | +0.00411 [+0.00233, +0.00599] | -0.03102 [-0.06343, -0.00223] |
 
-Ở cùng PQ, C3 tìm mọi giao điểm trên năm mức w của riêng từng hệ bỏ đầu vào và lấy fidelity cao nhất cho từng chỉ số. Hiệu điểm để trống nếu đường trung bình thiếu giao. CI95 dùng các lượt có giao. Số lượt cả hai hiệu cùng dương dùng toàn bộ lượt lấy lại bài.
+#### Sai số theo loại lỗi và KL khi thêm từng đầu vào
+
+Cả hai hệ trong mỗi phép so đều dùng w=0.5. Hiệu dương nghĩa là sai số thuộc tính hoặc KL tăng ở bản đầy đủ. Mỗi loại lỗi dùng các biến thể đơn đã khóa. CI95 riêng từng chỉ số lấy lại bài trong chính nhóm đó. KL dùng hợp FOCUS/vocal. Nếu chỉ một phần nhóm có điểm, ô ghi số bài/cặp đã dùng.
+
+| Chỉ số | Bài / cặp đích | Thêm nhãn khi giữ stem [CI95] | Thêm stem khi giữ nhãn [CI95] |
+|---|---:|---:|---:|
+| dark | 8 / 8 | +0.0001459 [-0.0005072, +0.0007845] | -0.0000922 [-0.0005840, +0.0004193] |
+| xband (sai số cosin) | 8 / 9 | +0.0004901 [+0.0000923, +0.0011721] | +0.0004553 [-0.0004495, +0.0015134] |
+| comp | 5 / 7 | +0.0004904 [+0.0003544, +0.0006374] | -0.0002094 [-0.0011525, +0.0005719] |
+| volume | 17 / 18 | +0.0003128 [-0.0001905, +0.0008032] | +0.0008780 [-0.0002862, +0.0022534] |
+| KL thô | 28 / 140 | +0.0000063 [-0.0000115, +0.0000195] | +0.0000072 [-0.0000162, +0.0000325] |
+
+C3 đã tính lại 10/10 hiệu và CI95 từ điểm gốc. Luật G1 dùng hệ tham chiếu S cho bốn sai số và KL. [Sai số trên các biến thể đơn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_type_errors.csv) · [KL ghép trên FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_paired.csv) · [Kiểm độc lập C1-150](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-attribute-ablations-k4-r1/frozen_ablation_attributes_k4.csv) · [Luật G1](../v33/G1_RULE.md)
+
+#### Fidelity của bản phối ở cùng PQ
+
+C3 tìm mọi giao điểm trên năm mức w của riêng từng hệ bỏ đầu vào và lấy fidelity cao nhất cho từng chỉ số. Hiệu điểm để trống nếu đường trung bình thiếu giao. CI95 dùng các lượt có giao. Số lượt cả hai hiệu cùng dương dùng toàn bộ lượt lấy lại bài.
 
 | Panel | Bài / cặp | Đối chứng | PQ đích | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Có giao / tổng | Thiếu giao | Cùng dương / tổng |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
@@ -170,6 +186,75 @@ Hiệu lấy LSD của H-C1 trừ LSD của đối chứng. Giá trị âm nghĩ
 | Bản phối có giọng | 17 / 119 | Bỏ stem, giữ nhãn | -0.56616 [-1.09920, -0.35705] | 9751 / 10000 | 249 | 9738 / 10000 |
 
 [Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/matched_lsd_visqol.csv)
+
+### Đóng góp của bài có giọng và bài nhạc cụ vào fidelity bản phối
+
+Các hiệu đều dùng PQ của toàn FOCUS. C3 chọn nghiệm riêng cho từng chỉ số trên toàn panel, rồi dùng chính nghiệm đó trong cả hai nhóm. Đóng góp giữ trọng số của nhóm trong FOCUS. Trung bình trong nhóm chia đóng góp cho tỷ trọng bài của nhóm trên từng lượt. Hai đóng góp cộng lại cho hiệu toàn FOCUS đã được kiểm ở C1-149. Các CI95 dùng lượt có giao PQ. Trung bình trong nhóm còn cần lượt lấy lại có ít nhất một bài thuộc nhóm ấy.
+
+| Đối chứng | Chỉ số | Nhóm (bài/cặp) | Đóng góp vào FOCUS [CI95] | Trung bình trong nhóm [CI95] | Có giao / tổng | Lượt cho trung bình nhóm |
+|---|---|---|---:|---:|---:|---:|
+| Bỏ nhãn, giữ stem | mel_ssim | Có giọng (17/119) | -0.00018 [-0.00958, +0.00150] | -0.00029 [-0.01647, +0.00249] | 10000 / 10000 | 10000 |
+| Bỏ nhãn, giữ stem | mel_ssim | Nhạc cụ (11/21) | -0.00024 [-0.00882, +0.00125] | -0.00061 [-0.02115, +0.00294] | 10000 / 10000 | 10000 |
+| Bỏ nhãn, giữ stem | mmsnr | Có giọng (17/119) | +0.00566 [-0.00149, +0.04081] | +0.00933 [-0.00252, +0.06680] | 10000 / 10000 | 10000 |
+| Bỏ nhãn, giữ stem | mmsnr | Nhạc cụ (11/21) | +0.00042 [-0.02264, +0.01028] | +0.00107 [-0.05677, +0.02653] | 10000 / 10000 | 10000 |
+| Bỏ stem, giữ nhãn | mel_ssim | Có giọng (17/119) | +0.01664 [+0.00893, +0.03339] | +0.02740 [+0.01690, +0.05380] | 9537 / 10000 | 9537 |
+| Bỏ stem, giữ nhãn | mel_ssim | Nhạc cụ (11/21) | +0.00860 [+0.00323, +0.02169] | +0.02188 [+0.01066, +0.05021] | 9537 / 10000 | 9537 |
+| Bỏ stem, giữ nhãn | mmsnr | Có giọng (17/119) | +0.04360 [+0.00570, +0.10176] | +0.07181 [+0.01006, +0.17053] | 9537 / 10000 | 9537 |
+| Bỏ stem, giữ nhãn | mmsnr | Nhạc cụ (11/21) | +0.06615 [+0.01142, +0.18182] | +0.16837 [+0.03473, +0.43668] | 9537 / 10000 | 9537 |
+
+FOCUS lấy cả bảy biến thể của bài có giọng và chỉ lấy các biến thể đơn đã chọn ở bài nhạc cụ. Hai nhóm vì vậy cũng khác cơ cấu lỗi. [Phân rã bản phối của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-vocal-strata-r1/ablation_vocal_strata.csv)
+
+### Bao nhiêu bài cải thiện ở điểm vận hành của panel?
+
+C2 áp w của bản đầy đủ và nghiệm đối chứng mạnh nhất của từng chỉ số trên toàn panel cho từng bài. Mỗi bài đóng góp một lần. Hai cột fidelity đếm bài có cả Mel-SSIM và Multi-Mel-SNR cùng tăng. Hai cột LSD đếm bài có phổ gần bản sạch hơn.
+
+| Panel (bài/cặp) | Đối chứng | Cả hai fidelity tăng, cùng w | LSD giảm, cùng w | Cả hai fidelity tăng, cùng PQ panel | LSD giảm, cùng PQ panel |
+|---|---|---:|---:|---:|---:|
+| FOCUS/vocal (28/140) | Bỏ nhãn, giữ stem | 16 / 28 | 19 / 28 | 8 / 28 | 1 / 28 |
+| DEV_FIT32 (32/224) | Bỏ nhãn, giữ stem | 17 / 32 | 21 / 32 | 17 / 32 | 1 / 32 |
+| Bản phối có giọng (17/119) | Bỏ nhãn, giữ stem | 10 / 17 | 12 / 17 | 7 / 17 | 0 / 17 |
+| FOCUS/vocal (28/140) | Bỏ stem, giữ nhãn | 12 / 28 | 20 / 28 | 22 / 28 | 28 / 28 |
+| DEV_FIT32 (32/224) | Bỏ stem, giữ nhãn | 14 / 32 | 24 / 32 | 25 / 32 | 32 / 32 |
+| Bản phối có giọng (17/119) | Bỏ stem, giữ nhãn | 4 / 17 | 12 / 17 | 14 / 17 | 17 / 17 |
+
+[Kết quả theo bài trước hệ bỏ nhãn, giữ stem](../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-source-pairs-r1/collected/round2-source-pairs/paired_sources.csv) · [Kết quả theo bài trước hệ bỏ stem, giữ nhãn](../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-source-pairs-r1/collected/round2-source-pairs/paired_sources.csv)
+
+C1-151 hoàn tất. C3 tính lại bốn số đếm ở cùng PQ trên FOCUS từ điểm gốc. Dấu của ba chỉ số khớp theo từng bài và đối chứng. [Kiểm độc lập C1-151](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv)
+
+![Hiệu của từng bài FOCUS tại PQ của panel](P1_ABLATION_SOURCES.png)
+
+Mỗi chấm là một bài ở nghiệm của panel gốc. Hai hình dùng chung thang đo. Góc trên bên phải chứa các bài có cả hai fidelity cao hơn đối chứng. Trong C1-149, mỗi lượt bootstrap dựng lại nghiệm và so sánh trung bình trên các bài được lấy lại.
+
+#### Phần đóng góp của xband tại PQ toàn FOCUS
+
+C2 tách 9 biến thể xband đơn (8 bài) khỏi 131 biến thể còn lại (27 bài). Có 7 bài góp vào cả hai phần. Xband chiếm 12.84% trọng số khi cân đều 28 bài. Mỗi chỉ số dùng cùng nghiệm PQ toàn panel và trọng số ban đầu cho cả hai phần. C2 tính CI95 của hiệu giữa hai đóng góp trên các lượt cùng có giao.
+
+| Đối chứng | Chỉ số | PQ toàn FOCUS | Đóng góp xband [CI95] | Đóng góp còn lại [CI95] | Còn lại trừ xband [CI95] | Có giao / tổng |
+|---|---|---:|---:|---:|---:|---:|
+| Bỏ nhãn, giữ stem | mel_ssim | 7.53381 | -0.00017 [-0.00425, +0.00053] | -0.00026 [-0.01432, +0.00218] | -0.00009 [-0.00976, +0.00180] | 10000 / 10000 |
+| Bỏ nhãn, giữ stem | mmsnr | 7.53381 | +0.00082 [-0.00202, +0.01314] | +0.00526 [-0.00961, +0.02142] | +0.00444 [-0.01482, +0.01685] | 10000 / 10000 |
+| Bỏ stem, giữ nhãn | mel_ssim | 7.53381 | +0.00412 [+0.00123, +0.01049] | +0.02111 [+0.01158, +0.04360] | +0.01699 [+0.00708, +0.03758] | 9537 / 10000 |
+| Bỏ stem, giữ nhãn | mmsnr | 7.53381 | +0.00601 [-0.01064, +0.02381] | +0.10373 [+0.03456, +0.25194] | +0.09771 [+0.02771, +0.24617] | 9537 / 10000 |
+
+[Phân rã của C2 trước hệ bỏ nhãn, giữ stem](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel/full_vs_no_prompt.csv) · [Phân rã của C2 trước hệ bỏ stem, giữ nhãn](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel/full_vs_no_vocal.csv)
+
+#### Hai ablation tại PQ riêng của xband
+
+C2 dựng lại đường PQ trên tám nguồn và chín biến thể xband đơn ở prompt-vocal w=0.5. Dấu gạch ở cột hiệu nghĩa là đường trung bình của đối chứng thiếu giao. CI95 chỉ dùng các lượt có giao. Mẫu số của số lượt cùng thắng gồm cả các lượt thiếu giao.
+
+| Đối chứng | PQ đích xband | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Có giao / tổng | Cùng tăng / tổng |
+|---|---:|---:|---:|---:|---:|
+| Bỏ nhãn, giữ stem | 7.99359 | +0.00385 [-0.07418, +0.03758] | -0.00655 [-0.04051, +0.30884] | 6123/10000 | 1243/10000 |
+| Bỏ stem, giữ nhãn | 7.99359 | -0.01273 [-0.06874, +0.09582] | +0.09620 [-0.02106, +0.49002] | 9327/10000 | 1346/10000 |
+
+Khi nhiều w của đối chứng cùng đạt PQ xband, C2 báo sai số cosin của bản đầy đủ trừ cả giá trị nhỏ nhất lẫn lớn nhất trong các nghiệm. Các CI95 dùng các lượt có giao. Cột cuối đếm lượt tăng cả hai fidelity đồng thời có sai số cosin cao hơn ở mọi nghiệm đối chứng.
+
+| Đối chứng | Hiệu trước sai số nhỏ nhất [CI95] | Hiệu trước sai số lớn nhất [CI95] | Sai số cao hơn mọi nghiệm / tổng | Cả hai fidelity tăng và sai số cao hơn / tổng |
+|---|---:|---:|---:|---:|
+| Bỏ nhãn, giữ stem | +0.00052 [-0.00471, +0.01445] | +0.00048 [-0.00530, +0.00166] | 4002/10000 | 1105/10000 |
+| Bỏ stem, giữ nhãn | +0.00408 [-0.00207, +0.01283] | -0.00077 [-0.00559, +0.00259] | 1957/10000 | 1216/10000 |
+
+[So với Bỏ nhãn, giữ stem trên tám nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_no_prompt.csv) · [So với Bỏ stem, giữ nhãn trên tám nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_no_vocal.csv)
 
 ## Đường biên và các điểm vận hành
 

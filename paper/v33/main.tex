@@ -206,8 +206,12 @@ the vocal input with labels present gained $0.0252$ Mel-SSIM
 ($[0.039,0.259]$). Adding labels with the vocal input present
 gave $-0.0004$ $[-0.0185,0.0026]$ and $0.006$~dB
 $[-0.007,0.032]$. Intervals use 9,537 and 10,000 matched
-track draws, respectively. Both effects were positive in 9,515
-and 4,405 of all 10,000 draws.
+track draws. Both fidelities increased on 9,515 and 4,405
+of all 10,000 draws, respectively. At the original panel match,
+adding vocal input improved both fidelities on 22 of 28 tracks
+and reduced LSD on all 28. Adding labels did so on eight tracks
+and one track, respectively.
+% C1-151: sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv.
 
 \subsection{Closest-Work Comparison}
 \begin{table}[ht]
@@ -215,22 +219,21 @@ and 4,405 of all 10,000 draws.
 \renewcommand{\thetable}{R}
 \begin{tabularx}{\columnwidth}{@{}l Y@{}}
 \toprule
-Precedent & Shared idea; distinction to test\\
+Precedent & Shared idea and distinction to test\\
 \midrule
-FlashSR & Multilevel waveform features in a music SR vocoder;
-IAD tests heterogeneous degradation and frozen Oobleck.\\
-DisCoder & Music decoder adaptation and encoder skips;
-IAD supplies degraded $X$ beside predicted latents.\\
-AudioGAR & Decoder adaptation with a frozen generator;
-IAD must beat adaptation without access to $X$.\\
-BaME & Degraded-phase conditioning with reliability control;
-IAD studies music features and task-specific safeguards.\\
-StableSR & Controllable decoder feature conditioning in images;
-audio transfer alone is not the novelty claim.\\
+FlashSR & Music SR vocoder with waveform features. IAD tests
+heterogeneous errors with frozen Oobleck.\\
+DisCoder & Decoder adaptation and encoder skips. IAD supplies
+$X$ alongside predicted latents.\\
+AudioGAR & Frozen generator and adapted decoder. DFT0 measures
+adaptation alone.\\
+BaME & Reliability-weighted phase input. IAD tests music
+features and degradation safeguards.\\
+StableSR & Controllable decoder conditioning in images.
+IAD tests this idea in music restoration.\\
 \bottomrule
 \end{tabularx}
-\caption{Architectural precedents from Section 2.
-The distinctions are hypotheses, not measured advantages.}
+\caption{Architectural precedents and hypotheses tested here.}
 \label{tab:related}
 \end{table}
 
@@ -645,12 +648,11 @@ on both panels.
 \section{Confirmation, Listening, and Reporting}
 \subsection{Compute and Reproducibility Record}
 % C1-146, sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv and cost_attempts.csv.
-All render batches in Table~\ref{tab:cost} ran on two T4s.
-Each adapter trained for 2,000 steps on 147 tracks. The no-prompt
-total includes the restart after step 1,978. Two prompt-vocal
-launches received no GPU allocation. The last column divides
-elapsed render time by unique input duration. Measuring latency
-at a single setting requires a separate timed run.
+Each adapter trained for 2,000 steps on 147 tracks. Table~\ref{tab:cost}
+includes the no-prompt restart after step 1,978. Two prompt-vocal
+launches received no GPU. All render batches used two T4s. Ratios
+divide elapsed batch time by unique input duration. Single-setting
+latency requires a separate run.
 
 \begin{table}[ht]
 \centering
@@ -719,24 +721,20 @@ Dashes mark evaluations still to be conducted.}
 \subsection{Planned Human Study}
 We plan a MUSHRA study~\cite{mushra} using webMUSHRA~\cite{webmushra}
 with 24 eligible external adult listeners and 12 ten-second excerpts.
-A fixed metadata rule selects distinct confirmation tracks before outcomes. A public
-reference, hidden reference, and 3.5/7 kHz low-pass anchors
-accompany blinded systems. Randomization, calibration,
-training, consent, and technical screening are part of the
-package. Two practice trials precede two seven-trial blocks:
-12 unique sources plus two repeats used only to describe reliability.
+A fixed metadata rule selects distinct confirmation tracks before
+outcomes. Listeners rate blinded $X$, $S$, frozen IAD, blend and
+the best eligible development baseline with public and hidden
+references and 3.5/7 kHz low-pass anchors. Consent, calibration,
+training and technical screening precede two practice trials and
+14 randomized trials in two blocks. Two repeats measure reliability.
+A pilot checks interface, anchors, duration and variance before
+recruitment. The budget sets the proposed size.
 
-Listeners rate $X$, $S$, frozen IAD, frozen blend, and the best
-eligible non-IAD baseline on development. A separate pilot checks
-the interface, anchors, duration and variance assumptions.
-Recruitment has yet to begin. The proposed size reflects the budget.
-
-We compare IAD with $S$, blend and the strong baseline using Holm
-adjustment. A model with listener and source effects and a paired
-two-way bootstrap account for repeated ratings. Screening criteria
-are fixed before unblinding. Both eligible and screened analyses
-will be reported. Departures from the assessor or environment
-requirements will be documented as MUSHRA-style testing.
+Holm adjustment covers the three IAD contrasts. Listener and source
+effects and a paired two-way bootstrap account for repeated ratings.
+We fix screening before unblinding and report eligible and screened
+analyses. We document assessor or environment deviations as
+MUSHRA-style testing.
 
 \subsection{Limitations and Interpretation}
 This study covers one restorer and one codec. Synthetic errors
@@ -751,6 +749,13 @@ margin of $0.00027433$. On eight single-effect multiband EQ
 tracks (nine pairs), cosine error increased by $0.01442$
 ($[0.00451,0.02921]$) at $w=1$. Assessing perceived vocal
 artifacts and preference requires human ratings.
+
+% C1-150: sc203-c3-v34-hc1-attribute-ablations-k4-r1/frozen_ablation_attributes_k4.csv.
+At equal $w=0.50$, adding labels raised multiband EQ cosine
+error by $0.490$ $[0.092,1.172]$ (eight tracks, nine pairs)
+and compression error by $0.490$ $[0.354,0.637]$ (five tracks,
+seven pairs), in units of $10^{-3}$. The other eight pointwise
+95\% intervals across four attribute errors and raw KL spanned zero.
 
 \section{Conclusion}
 IAD beat matched blend at one strength in the four-track oracle

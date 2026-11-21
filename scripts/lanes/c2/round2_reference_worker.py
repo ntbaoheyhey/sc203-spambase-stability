@@ -12,6 +12,8 @@ import numpy as np
 PANEL_SIZES = {'DEV_FIT32': (32, 224), 'FOCUS_union': (28, 140), 'vocal_panel': (17, 119)}
 CORE_METRICS = ('pq', 'mel_ssim', 'mmsnr')
 DIRECT_METRICS = (*CORE_METRICS, 'lsd', 'kl', 'visqol')
+SPECTRAL_METRICS = ('lsd', 'visqol')
+FIDELITY_DIRECTION = {'mel_ssim': 1, 'mmsnr': 1, 'lsd': -1, 'visqol': 1}
 
 
 def read_source_scores(body, arms, *, require_all_panels=True):
@@ -53,9 +55,12 @@ def direct_contrast(target, reference, metric, ids, counts, scores, stats):
     return dict(coverage, status='COMPLETE', delta=estimate['mean'], lo=estimate['lo'], hi=estimate['hi'])
 
 
-def matched_panel(matrix, grid, draws, match, crossings):
+def matched_panel(matrix, grid, draws, match, crossings, metrics=CORE_METRICS[1:]):
     """Match the panel PQ on each shared source draw and retain the point-estimate roots."""
     means = np.concatenate([matrix.mean(axis=0, keepdims=True), matrix[draws(len(matrix))].mean(axis=1)])
+    # The C3 kernel maximizes control fidelity at each crossing. Return all effects in raw metric units.
+    signs = np.array([FIDELITY_DIRECTION[metric] for metric in metrics])
+    means[:, :, 1:] *= signs
     candidate, curve = means[:, 0], means[:, 1:]
     gaps = match(candidate, curve)
     keep = np.isfinite(gaps[1:]).all(axis=1)
@@ -63,7 +68,7 @@ def matched_panel(matrix, grid, draws, match, crossings):
     strengths = [int(arm.rsplit('_w', 1)[1]) / 1000 for arm in grid]
     intervals = []
     # Each metric can attain its best control at a different crossing of the panel PQ.
-    best = np.full(len(CORE_METRICS) - 1, -np.inf)
+    best = np.full(len(metrics), -np.inf)
     locations = [None] * len(best)
     for segment, lower, upper in crossings(candidate[:1], curve[:1]):
         if not np.isfinite(lower[0]):
@@ -82,9 +87,9 @@ def matched_panel(matrix, grid, draws, match, crossings):
     result = dict(target_pq=candidate[0, 0], mean_crossings_w=intervals, draws=len(keep),
                   supported_draws=int(keep.sum()), missing_crossings=int((~keep).sum()),
                   joint_fidelity_wins=int(np.all(supported > 0, axis=1).sum()))
-    for k, metric in enumerate(CORE_METRICS[1:]):
-        lo, hi = np.quantile(supported[:, k], [.025, .975]) if len(supported) else (None, None)
-        result[metric] = dict(delta=gaps[0, k] if np.isfinite(gaps[0, k]) else None,
+    for k, metric in enumerate(metrics):
+        lo, hi = np.quantile(signs[k] * supported[:, k], [.025, .975]) if len(supported) else (None, None)
+        result[metric] = dict(delta=signs[k] * gaps[0, k] if np.isfinite(gaps[0, k]) else None,
                               conditional_lo=lo, conditional_hi=hi)
     return result, locations
 
@@ -140,37 +145,66 @@ def main_round2_reference(spec, files):
     temp.replace(out / 'result.json')
 
 
+def match_complete_grid(matrix, grid, metrics, counts, draws, match, crossings):
+    """Pair a metric group only on a fully scored panel, recording its own coverage."""
+    target_ready = np.isfinite(matrix[:, 0]).all(axis=1)
+    control_ready = np.isfinite(matrix[:, 1:]).all(axis=(1, 2))
+    complete = target_ready & control_ready
+    if complete.all():
+        result, locations = matched_panel(matrix, grid, draws, match, crossings, metrics)
+        result['status'] = 'COMPLETE' if result['mean_crossings_w'] else 'NO_PANEL_PQ_CROSSING'
+    else:
+        status = 'INCOMPLETE_CONTROL_GRID' if target_ready.all() else 'INCOMPLETE_PAIRED_GRID'
+        result = dict(status=status, target_pq=matrix[:, 0, 0].mean())
+        locations = [None] * len(metrics)
+    result['target_score_sources'] = int(target_ready.sum())
+    result['control_grid_sources'] = int(control_ready.sum())
+    result['complete_grid_sources'] = int(complete.sum())
+    result['complete_grid_pairs'] = sum(n for n, ok in zip(counts, complete) if ok)
+    return result, locations
+
+
 def compare_sources(spec, files, draws, stats, match, crossings):
     target, grid = spec['selected_arm'], spec['control_grid']
     target_counts, target_values = read_source_scores(files['target.csv'], {target})
-    control_counts, control_values = read_source_scores(files['round_two_source_arm_metric.csv'], set(grid),
+    control_counts, control_values = read_source_scores(files['round_two_source_arm_metric.csv'], {target, *grid},
                                                        require_all_panels=False)
     same_w = grid.index(spec['same_w_control'])
+    metrics = (*CORE_METRICS, *SPECTRAL_METRICS)
     panels, rows = {}, []
     for scope, count in target_counts.items():
         if any(count.get(sid) != n for sid, n in control_counts[scope].items()):
             raise ValueError('Target and control disagree on source ID or eligible variant count on ' + scope)
         ids = sorted(count)
-        values = {**target_values[scope], **control_values[scope]}
-        matrix = np.array([[[values.get((sid, arm, metric), np.nan) for metric in CORE_METRICS]
+        values = target_values[scope].copy()
+        supplemental = {metric: 0 for metric in SPECTRAL_METRICS}
+        for key, value in control_values[scope].items():
+            _, arm, metric = key
+            if arm != target:
+                values[key] = value
+            elif metric in supplemental and np.isfinite(value) and not np.isfinite(values.get(key, np.nan)):
+                values[key] = value
+                supplemental[metric] += 1
+        matrix = np.array([[[values.get((sid, arm, metric), np.nan) for metric in metrics]
                             for arm in [target, *grid]] for sid in ids])
-        if not np.isfinite(matrix[:, 0]).all():
+        core = matrix[:, :, :len(CORE_METRICS)]
+        if not np.isfinite(core[:, 0]).all():
             raise ValueError('Incomplete frozen target on ' + scope)
-        complete_grid = np.isfinite(matrix).all(axis=(1, 2))
-        if complete_grid.all():
-            matched, locations = matched_panel(matrix, grid, draws, match, crossings)
-            matched['status'] = 'COMPLETE' if matched['mean_crossings_w'] else 'NO_PANEL_PQ_CROSSING'
-        else:
-            matched = dict(status='INCOMPLETE_CONTROL_GRID', target_pq=matrix[:, 0, 0].mean())
-            locations = [None, None]
-        matched['complete_grid_sources'] = int(complete_grid.sum())
-        matched['complete_grid_pairs'] = sum(count[sid] for sid, complete in zip(ids, complete_grid) if complete)
-        fixed = {m: direct_contrast(target, grid[same_w], m, ids, count, values, stats) for m in CORE_METRICS}
+        counts = [count[sid] for sid in ids]
+        matched, locations = match_complete_grid(core, grid, CORE_METRICS[1:], counts, draws, match, crossings)
+        for j, metric in enumerate(SPECTRAL_METRICS, start=len(CORE_METRICS)):
+            detail, chosen = match_complete_grid(matrix[:, :, [0, j]], grid, (metric,), counts, draws, match, crossings)
+            delta = detail.pop(metric, dict(delta=None, conditional_lo=None, conditional_hi=None))
+            if 'joint_fidelity_wins' in detail:
+                detail['favorable_draws'] = detail.pop('joint_fidelity_wins')
+            matched[metric] = {**delta, **detail}
+            locations.extend(chosen)
+        fixed = {m: direct_contrast(target, grid[same_w], m, ids, count, values, stats) for m in metrics}
         for mode, positions, summary in [
-            ('same_w', [(same_w, 0., spec['selected_w'])] * 2, fixed),
+            ('same_w', [(same_w, 0., spec['selected_w'])] * (len(metrics) - 1), fixed),
             ('matched_panel_pq', locations, matched),
         ]:
-            deltas = np.full((len(ids), 2), np.nan)
+            deltas = np.full((len(ids), len(positions)), np.nan)
             for k, position in enumerate(positions):
                 if position is None:
                     continue
@@ -180,21 +214,29 @@ def compare_sources(spec, files, draws, stats, match, crossings):
                 control = curve[:, segment] if fraction == 0 else (
                     (1 - fraction) * curve[:, segment] + fraction * curve[:, segment + 1])
                 deltas[:, k] = matrix[:, 0, k + 1] - control
-                estimate = summary[CORE_METRICS[k + 1]]['delta']
+                estimate = summary[metrics[k + 1]]['delta']
                 if estimate is not None and not np.isclose(deltas[:, k].mean(), estimate, atol=1e-12, rtol=1e-12):
                     raise ValueError('Source differences do not sum to the paired panel contrast')
-            measured = np.isfinite(deltas).all(axis=1)
+            primary = deltas[:, :len(CORE_METRICS) - 1]
+            measured = np.isfinite(primary).all(axis=1)
             summary['evaluated_sources'] = int(measured.sum())
             summary['evaluated_pairs'] = sum(count[sid] for sid, ok in zip(ids, measured) if ok)
-            summary['both_higher_sources'] = int((deltas[measured] > 0).all(axis=1).sum()) if measured.any() else None
+            summary['both_higher_sources'] = int((primary[measured] > 0).all(axis=1).sum()) if measured.any() else None
+            for k, metric in enumerate(SPECTRAL_METRICS, start=len(CORE_METRICS) - 1):
+                observed = np.isfinite(deltas[:, k])
+                summary[metric]['evaluated_sources'] = int(observed.sum())
+                summary[metric]['evaluated_pairs'] = sum(n for n, ok in zip(counts, observed) if ok)
+                favorable = FIDELITY_DIRECTION[metric] * deltas[observed, k] > 0
+                summary[metric]['favorable_sources'] = int(favorable.sum()) if observed.any() else None
             for sid, pair in zip(ids, deltas):
                 row = dict(scope=scope, source_id=sid, n_variants=count[sid], control=spec['control'],
                            comparison=mode, target_w=spec['selected_w'], panel_target_pq=matched['target_pq'])
-                for k, metric in enumerate(CORE_METRICS[1:]):
+                for k, metric in enumerate(metrics[1:]):
                     row['control_w_' + metric] = positions[k][2] if positions[k] is not None else None
                     row['delta_' + metric] = pair[k] if np.isfinite(pair[k]) else None
                 rows.append(row)
-        panels[scope] = dict(n_sources=len(ids), n_pairs=sum(count.values()), same_w=fixed, matched_panel_pq=matched)
+        panels[scope] = dict(n_sources=len(ids), n_pairs=sum(count.values()), same_w=fixed, matched_panel_pq=matched,
+                             target_sources_supplemented=supplemental)
     return panels, rows
 
 

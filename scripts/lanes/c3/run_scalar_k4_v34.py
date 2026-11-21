@@ -218,6 +218,28 @@ def frozen_round_two_plan(lock):
                 points=published('operating_points'),roots=published('operating_crossings'),guards=published('operating_guards'))
 
 
+def reported_ablation_source_counts(plan):
+    pin='d4dc84e27790f25ec29214982c9807624c39a759'
+    reports={}
+    for name in ('no-vocal','no-prompt'):
+        folder=f'outputs/lanes/c2/jobs/c2-v34-r2-{name}-source-pairs-r1/collected/round2-source-pairs/'
+        def read(filename):
+            return subprocess.check_output(['git','show',pin+':'+folder+filename],text=True)
+        result=json.loads(read('result.json'))
+        assert result['status']=='COMPLETE_ROUND2_SOURCE_PAIRS' and result['selected_arm']==plan['arm']
+        assert result['freeze_commit']==plan['freeze_commit'] and result['selected_w']==plan['weight'] and result['control']==name
+        family=result['control_grid'][0].rsplit('_w',1)[0]
+        assert result['control_grid']==[f'{family}_w{w:04d}' for w in (0,250,500,750,1000)]
+        point=result['panels']['FOCUS_union']['matched_panel_pq']
+        source_rows=[r for r in csv.DictReader(io.StringIO(read('paired_sources.csv')))
+                     if r['scope']=='FOCUS_union' and r['comparison']=='matched_panel_pq']
+        assert len({r['source_id'] for r in source_rows})==len(source_rows)==point['evaluated_sources']==28
+        assert sum(int(r['n_variants']) for r in source_rows)==point['evaluated_pairs']==140
+        reports[family]=dict(target_pq=point['target_pq'],both=point['both_higher_sources'],
+                             lower_lsd=point['lsd']['favorable_sources'],rows=source_rows)
+    return dict(commit=pin,controls=reports)
+
+
 def published_scalar_power(plan,lock):
     pin='3cbfc3ab0151defbdd0c75c8de0c8f79a76f6500'
     path='outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv'
@@ -281,10 +303,25 @@ if __name__ == '__main__':
     check.add_argument('--frozen-e3-k4',type=Path,metavar='C2_RESULT',help='Check the two C1-142 FOCUS contrasts against the C2-149 result')
     check.add_argument('--frozen-ablation-k4',metavar='PAIRED_BATCH',
                        help='Recompute the six C1-149 FOCUS contrasts from the original variant batches')
+    check.add_argument('--ablation-attributes-k4',metavar='PAIRED_BATCH',
+                       help='Recompute the ten C1-150 same-weight attribute-error and raw KL contrasts')
+    check.add_argument('--ablation-source-counts-k4',action='store_true',
+                       help='Recompute C1-151 per-song signs at the strongest FOCUS crossings for Mel, SNR and LSD')
+    check.add_argument('--ablation-vocal-strata',action='store_true',
+                       help='Partition the C1-149 FOCUS fidelity effects at the pooled crossings by upstream vocal label')
     check.add_argument('--frozen-vocal-target',action='append',metavar='VOCAL_BATCH',
                        help='Compare the measured C2-147 stems with matched blend. Repeat for partial checkpoints.')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.ablation_source_counts_k4:
+            collect(args.owner,args.name,{'frozen_ablation_source_counts.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
+        if args.ablation_attributes_k4:
+            collect(args.owner,args.name,{'frozen_ablation_attributes_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
+        if args.ablation_vocal_strata:
+            collect(args.owner,args.name,{'ablation_vocal_strata.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.frozen_ablation_k4:
             collect(args.owner,args.name,{'frozen_ablation_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
             raise SystemExit(0)
@@ -330,10 +367,21 @@ if __name__ == '__main__':
             spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
             kernels=[control,*refs]
-        elif args.frozen_ablation_k4:
+        elif args.ablation_vocal_strata:
+            freeze=frozen_round_two_plan(lock)
+            source_ref='cementtttt/sc203-c3-v34-ablations-paired32-r2'
+            k4_ref='cementtttt/sc203-c3-v34-hc1-ablations-k4-r1'
+            names=('ablation_vocal_strata_v35','e0_focus_v34','iad_s_k4_v34','scalar_k4_v34')
+            spec=dict(members=members,ablation_vocal_strata=dict(arm=freeze['arm'],freeze_commit=freeze['freeze_commit'],
+                      source_ref=source_ref,k4_ref=k4_ref),
+                      analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
+            kernels=[source_ref,k4_ref]
+            worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
+        elif args.frozen_ablation_k4 or args.ablation_attributes_k4 or args.ablation_source_counts_k4:
             from guard_c3 import guard
-            published = args.frozen_ablation_k4
-            guard(published.split('/')[0], published)
+            published = args.frozen_ablation_k4 or args.ablation_attributes_k4
+            if published:
+                guard(published.split('/')[0], published)
             plan = frozen_round_two_plan(lock)
             def plan_for(ref, count):
                 status = json.loads((OUT/'devfit32_v34'/ref.split('/')[1]/'result.json').read_text())
@@ -345,10 +393,18 @@ if __name__ == '__main__':
                                 ('IAD_PLABELS_VNULL_SONIC','vanthinhh/sc203-c3-v34-no-vocal-pq-fast32-r1')]:
                 controls.append(dict(family=family,ref=ref,plan_id=plan_for(ref,1792)))
             names = ('frozen_operating_k4_v35','blend_k4_v34','matched_power_v34','iad_s_k4_v34','scalar_k4_v34','e0_focus_v34')
-            spec = dict(lock=lock,members=members,original=original,e3_plan=plan_for(original,2240),
-                        frozen_ablation_k4=plan,controls=controls,published=published,
+            spec = dict(lock=lock,members=members,controls=controls,published=published,
                         analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
-            kernels = [original,plan['batch'],published,*(c['ref'] for c in controls)]
+            kernels = [plan['batch'],*(c['ref'] for c in controls)]
+            if published:
+                kernels.append(published)
+            if args.frozen_ablation_k4 or args.ablation_source_counts_k4:
+                spec.update(frozen_ablation_k4=plan,original=original,e3_plan=plan_for(original,2240))
+                kernels.append(original)
+                if args.ablation_source_counts_k4:
+                    spec['source_count_report']=reported_ablation_source_counts(plan)
+            else:
+                spec['ablation_attributes_k4']=plan
             worker = Path('src/lanes/c3/refresh_devfit32_v34.py')
         elif args.frozen_e3_k4:
             plan = frozen_round_two_plan(lock)

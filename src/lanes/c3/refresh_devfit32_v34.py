@@ -56,6 +56,14 @@ def main(spec,out):
         from frozen_operating_k4_v35 import verify_ablation_references
         verify_ablation_references(spec,Path.cwd().parent/'input',out)
         return
+    if spec.get('ablation_attributes_k4'):
+        from frozen_operating_k4_v35 import verify_ablation_attributes
+        verify_ablation_attributes(spec,Path.cwd().parent/'input',out)
+        return
+    if spec.get('ablation_vocal_strata'):
+        from ablation_vocal_strata_v35 import summarize
+        summarize(spec,Path.cwd().parent/'input',out)
+        return
     if spec.get('baseline_quality_k4'):
         from baseline_quality_k4_v35 import verify_baseline_quality
         verify_baseline_quality(spec,Path.cwd().parent/'input',out)

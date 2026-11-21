@@ -471,6 +471,25 @@ class ParetoControls(unittest.TestCase):
         self.assertEqual(self.pareto.frozen_spectral_comparisons(spectral, operating, other), [])
         self.assertEqual(self.pareto.frozen_pq_profile(power, other), [])
 
+    def test_component_errors_keep_the_single_type_mask_and_partial_denominator(self):
+        arm = "IAD_PLABELS_VSTEM_SONIC_w0500"
+        refs = [family + "_w0500" for family in self.pareto.ABLATION_LABELS]
+        selection = dict(selected_arm=arm, selected_w=.5, seed=20261120, draws=10000)
+        row = dict(scope="locked_single", label="xband", metric="attr.xband.cosine_abs_error_after", arm=arm,
+                   reference=refs[0], seed="20261120", draws="10000", target_sources="8", target_pairs="9",
+                   n_sources="4", n_pairs="5", delta_error="0.0003", lo="-0.0001", hi="0.0007")
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / "e3_type_errors.csv"
+            write_csv(path, [row, dict(row, scope="type"), dict(row, metric="attr.xband.euclidean_abs_error_after"),
+                             dict(row, reference="S"), dict(row, arm=refs[0])])
+            def render():
+                return "\n".join(self.pareto.ablation_error_table(folder / "e3_paired.csv", selection, refs, {}))
+            self.assertIn("xband (sai số cosin) | 8 / 9 | +0.0003000 [-0.0001000, +0.0007000] (4 / 5) | —", render())
+            write_csv(path, [row, row])
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                render()
+
     def test_published_round_two_panel_uses_the_verified_counts_for_each_model(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1"
         with TemporaryDirectory() as tmp:
@@ -487,6 +506,14 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("+11.67 [+8.79, +16.25]", report)
         self.assertIn("| 9537 / 10000 | 463 | 9515 / 10000 |", report)
         self.assertIn("Kiểm độc lập C1-149", report)
+        self.assertIn("Kiểm độc lập C1-150", report)
+        self.assertIn("Kiểm độc lập C1-151", report)
+        self.assertIn("| FOCUS/vocal (28/140) | Bỏ nhãn, giữ stem | 16 / 28 | 19 / 28 | 8 / 28 | 1 / 28 |", report)
+        self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem, giữ nhãn | 12 / 28 | 20 / 28 | 22 / 28 | 28 / 28 |", report)
+        self.assertIn("| Bỏ stem, giữ nhãn | mmsnr | 7.53381 | +0.00601 [-0.01064, +0.02381]", report)
+        self.assertIn("| Bỏ stem, giữ nhãn | 7.99359 | -0.01273 [-0.06874, +0.09582]", report)
+        self.assertIn("| Bỏ stem, giữ nhãn | mel_ssim | Có giọng (17/119) | +0.01664 [+0.00893, +0.03339] | +0.02740", report)
+        self.assertIn("P1_ABLATION_SOURCES.png", report)
 
     def test_candidate_e0_preserves_e3_and_checks_the_frozen_point_before_writing(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34"

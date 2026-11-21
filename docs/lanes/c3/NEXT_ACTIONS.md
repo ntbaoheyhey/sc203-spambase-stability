@@ -2,6 +2,11 @@
 
 ## Vòng hai và D3 theo HANDOFF v35
 
+- **C1-151 đã khớp 4/4 số đếm theo bài.** So với bỏ stem, 22/28 bài FOCUS tăng cả hai fidelity và 28/28 giảm LSD. So với bỏ nhãn có 8/28 và 1/28. Mỗi bài dùng nghiệm mạnh nhất của panel gốc tại PQ 7,53381. [Hai hàng K4](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv)
+
+- **C1-150 đã khớp đủ 10/10 hàng** ở cùng w=0,50. Bản đầy đủ có sai số xband và comp cao hơn bản bỏ nhãn, tám CI95 còn lại chứa 0. [Các hiệu, cỡ mẫu và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-attribute-ablations-k4-r1/SUMMARY.md)
+- **Đã phân rã C1-149 theo nguồn có giọng và nhạc cụ.** Trước bản bỏ stem, cả hai nhóm đóng góp dương vào Mel-SSIM và Multi-Mel-SNR bản phối ở cùng PQ toàn FOCUS. Trước bản bỏ nhãn, cả bốn khoảng chứa 0. [Tám đóng góp và trung bình trong nhóm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-vocal-strata-r1/SUMMARY.md)
+
 - **C1-148 đã hoàn tất.** Cùng điểm C2-147 w=0,50, ΔPQ trừ DFT0 w=1 là +0,05127 khi cân đều 28 nguồn FIT và +0,12736 khi cân theo 231 nguồn có đại diện. SD theo hệ số ô đơn 0/1/2 là 0,41431 / 0,51696 / 0,74433. K4 khớp 24/24 hàng power và 6/6 hàng LSD. Trên FOCUS, LSD của ứng viên trừ blend cùng PQ đạt −2,54535 dB. Khi thu quality của ứng viên, thêm `--matched-lsd-visqol` vào lệnh nộp và thu `--round-two-profile` để bổ sung ViSQOL. [Điểm, CI95, độ phủ và các kịch bản NI](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/SUMMARY.md)
 - **Đã có năm bảng PQ/fast của C2-154/155.** Mỗi ablation đủ năm w trên 32/224, FOCUS 28/140, bản phối vocal 17/119 và xband 8/9. Lượt CPU chung r2 đã trả 10.164 hàng source–arm–metric và 198 hàng biến thể xband. Hai lượt ghép trước r2 lỗi trước khi sinh bảng. Quyền viewer nội bộ và nội dung chương trình gửi lên đã được sửa. C1-149 đã khớp 6/6 hiệu ở w=0,50 từ điểm từng biến thể. [Sáu hàng K4](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/SUMMARY.md) [Bảng của hai ablation](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/SUMMARY.md)
 

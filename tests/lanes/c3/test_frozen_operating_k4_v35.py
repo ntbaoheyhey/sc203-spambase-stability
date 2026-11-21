@@ -10,6 +10,98 @@ import numpy as np
 
 
 class FrozenOperatingK4(unittest.TestCase):
+    def test_identical_totals_cannot_hide_swapped_song_signs(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            from frozen_operating_k4_v35 import verify_source_counts
+        target='full_w0500'
+        grid=[f'control_w{w:04d}' for w in (0,250,500,750,1000)]
+        raw,members,old={},{},[]
+        for i in range(28):
+            sid=f's{i:02d}'
+            mel,lsd=(6.,3.) if i%2==0 else (1.,2.)
+            for variant in range(5):
+                key=f'{sid}-{variant}';members[key]={'source_id':sid}
+                raw[key,target]=dict(pq=1.,mel_ssim=mel,mmsnr=4.,lsd=lsd)
+                for arm,pq in zip(grid,(0,2,0,2,0)):
+                    raw[key,arm]=dict(pq=pq,mel_ssim=4.,mmsnr=3.,lsd=2.5)
+            old.append(dict(source_id=sid,n_variants=5,delta_mel_ssim=mel-4,delta_mmsnr=1.,delta_lsd=lsd-2.5,
+                            control_w_mel_ssim=.125,control_w_mmsnr=.125,control_w_lsd=.125))
+        report=dict(commit='pin',controls={'control':dict(rows=old,target_pq=1.,both=14,lower_lsd=14)})
+        checked=verify_source_counts(raw,members,members,target,grid,report)
+        self.assertEqual((checked['both_higher_sources'],checked['lower_lsd_sources'],checked['k4_status']),(14,14,'MATCH'))
+        old[0]['delta_mel_ssim'],old[1]['delta_mel_ssim']=old[1]['delta_mel_ssim'],old[0]['delta_mel_ssim']
+        changed=verify_source_counts(raw,members,members,target,grid,report)
+        self.assertEqual((changed['sign_mismatched_sources'],changed['k4_status']),(2,'REVIEW'))
+
+    def test_song_signs_use_endpoint_specific_panel_crossings(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            from frozen_operating_k4_v35 import song_differences_at_panel_pq
+        values=np.zeros((2,6,4))
+        values[:,0,:]=[[.5,14,7,4],[1.5,7,12,1]]
+        values[:,1:,0]=[0,2,0,2,0]
+        values[:,1:3,1]=[[12,12],[8,8]]
+        values[:,3:5,2]=[[6,6],[12,12]]
+        values[:,1:,3]=[8,4,0,8,8]
+        pq,w,delta=song_differences_at_panel_pq(values)
+        self.assertEqual(pq,1.)
+        np.testing.assert_allclose(w,[.125,.625,.375])
+        np.testing.assert_allclose(delta,[[2,1,2],[-1,0,-1]])
+        self.assertEqual(int((delta[:,:2]>0).all(axis=1).sum()),1)
+        self.assertEqual(int((delta[:,2]<0).sum()),1)
+        values[:,0,0]=4.
+        self.assertEqual(song_differences_at_panel_pq(values),(4.,None,None))
+
+    def test_fixed_attributes_pair_by_source_within_each_locked_mask(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            import frozen_operating_k4_v35 as k4
+            import scalar_k4_v34 as scalar
+        metrics={label:f'attr.{label}.abs_error_after' for label in ('dark','comp','volume')}
+        metrics['xband']='attr.xband.cosine_abs_error_after'
+        samples={'dark':(8,8),'xband':(8,9),'comp':(5,7),'volume':(17,18)}
+        members={}
+        for label,(n,count) in samples.items():
+            for i in range(count):
+                members[f'{label}-{i}']=dict(source_id=f's{i%n:02d}',types=[label],hidden_clipping=[False],vocal_label='instrumental')
+        for i in range(98):
+            members[f'mix-{i}']=dict(source_id=f's{i%28:02d}',types=['dark','volume'],hidden_clipping=[False],vocal_label='vocal')
+        members['hidden']=dict(source_id='extra',types=['xband'],hidden_clipping=[True],vocal_label='instrumental')
+        target='full_w0500'
+        two=['no_prompt','no_stem']
+        raw={};reports={'attr':[],'kl':[]}
+        for family,offset in [('full',0),('no_prompt',-1),('no_stem',2)]:
+            raw[family]={(k,family+'_w0500'):{m:(i+offset if family=='full' else offset) for m in ['kl',*metrics.values()]}
+                         for i,k in enumerate(members)}
+        for family in two:
+            ref=family+'_w0500'
+            for label,metric in [*metrics.items(),('','kl')]:
+                groups={}
+                for k,item in members.items():
+                    if k=='hidden' or (label and item['types']!=[label]):continue
+                    groups.setdefault(item['source_id'],[]).append(raw['full'][k,target][metric]-raw[family][k,ref][metric])
+                delta=np.array([np.mean(groups[sid]) for sid in sorted(groups)])
+                boot=np.random.default_rng(scalar.SEED).choice(delta,(scalar.DRAWS,len(delta))).mean(axis=1)
+                lo,hi=np.quantile(boot,[.025,.975])
+                row=dict(scope='locked_single' if label else 'FOCUS_union',label=label,metric=metric,reference=ref,arm=target,
+                         n_sources=len(groups),n_pairs=sum(map(len,groups.values())),draws=scalar.DRAWS,seed=scalar.SEED,lo=lo,hi=hi)
+                row['delta_error' if label else 'mean_delta']=delta.mean()
+                reports['attr' if label else 'kl'].append(row)
+        plan=dict(arm=target,batch='full',batch_arms=[target],plan_id='full',limits={m:{'label':l} for l,m in metrics.items()},
+                  checkpoint='ck',freeze_commit='freeze')
+        spec=dict(members=members,lock='fit',published='paired',ablation_attributes_k4=plan,
+                  controls=[dict(family=f,ref=f,plan_id=f) for f in two])
+        with TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            with (patch.object(scalar,'read_component_batch',side_effect=lambda root,ref,*a,**k:raw[ref]),
+                  patch.object(scalar,'mounted',side_effect=lambda root,ref,path:path),
+                  patch.object(scalar,'read_table',side_effect=lambda path:reports['attr' if 'type_errors' in path else 'kl'])):
+                k4.verify_ablation_attributes(spec,out,out)
+            with (out/'frozen_ablation_attributes_k4.csv').open() as f: rows=list(csv.DictReader(f))
+        self.assertEqual(len(rows),10)
+        self.assertTrue(all(r['k4_status']=='MATCH' for r in rows))
+
     def test_ablation_point_outside_support_retains_conditional_draws_and_fixed_pq(self):
         modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
         with patch.object(sys,'path',[str(modules),*sys.path]):

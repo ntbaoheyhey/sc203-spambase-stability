@@ -89,9 +89,11 @@ Trên bốn nguồn vocal/28 biến thể đủ khoảng cách của cả hai l�
 
 ## Điều kiện nhãn lỗi, stem giọng và điểm vận hành
 
-Ứng viên vòng hai `prompt-vocal` dùng nhãn lỗi để điều chỉnh lượng thông tin đưa vào decoder từ bản phối X. Ở tầng l, một lớp tuyến tính và sigmoid biến vector 19 nhãn đa trị thành hệ số gₗ. Nhánh thứ hai tách giọng từ toàn bộ X bằng HTDemucs, cắt stem cùng tọa độ với X rồi lấy đặc trưng bằng cùng encoder Oobleck đóng băng. Gọi rₗ và vₗ là hai phần hiệu chỉnh do adapter bản phối và adapter giọng tạo ra. Decoder cập nhật trạng thái thành hₗ + w(gₗrₗ + vₗ). Nhãn lỗi và bản phối X là hai đầu vào khi triển khai. [Mã decoder](../../../src/lanes/c2/iad/model.py) · [Cách tạo nhãn và stem](../../../src/lanes/c2/iad/round2.py)
+Ứng viên vòng hai `prompt-vocal` dùng nhãn lỗi để điều chỉnh lượng thông tin đưa vào decoder từ bản phối X. Với mỗi biến thể, chúng tôi bật một phần tử trong vector 19 chiều cho từng loại lỗi ghi trong metadata tạo X. Ở tầng l, một lớp tuyến tính và sigmoid biến vector này thành hệ số gₗ. Nhánh thứ hai tách giọng từ toàn bộ X bằng HTDemucs, cắt stem cùng tọa độ với X rồi lấy đặc trưng bằng cùng encoder Oobleck đóng băng. Gọi rₗ và vₗ là hai phần hiệu chỉnh do adapter bản phối và adapter giọng tạo ra. Decoder cập nhật trạng thái thành hₗ + w(gₗrₗ + vₗ). Khi suy luận, hệ nhận các nhãn lỗi cùng với bản phối X. [Mã decoder](../../../src/lanes/c2/iad/model.py) · [Cách tạo nhãn và stem](../../../src/lanes/c2/iad/round2.py)
 
 Ba cấu hình dùng cùng loss tái tạo E3, 459.812 tham số học, 147 nguồn TRAIN, seed 20333 và ngân sách 2.000 bước. Trong `no-prompt`, vector nhãn bằng 0 nên cổng học một bias riêng cho từng tầng. Trong `no-vocal`, encoder nhận waveform bằng 0 ở nhánh giọng. Hiệu full trừ `no-prompt` đo đóng góp của nhãn khi đã có stem. Hiệu full trừ `no-vocal` đo đóng góp của stem khi đã có nhãn. Giao thức ghép cùng biến thể cho từng phép so ở cùng w và tại PQ khớp. [Thiết kế ablation](IAD_DESIGN.md) · [Smoke trên hai nguồn TRAIN và hai nguồn DEV_FIT](../../../outputs/lanes/c2/jobs/c2-v34-round2-smoke-r1/collected/iad-round2-smoke/result.json)
+
+Trong thí nghiệm D3, C4 dùng HTDemucs để đánh giá hai cách phối lại đầu ra SonicMaster trên 15 nguồn DEV_FIT có giọng (105 biến thể). So với S, hiệu Multi-Mel-SNR của giọng là +0,09050 dB [CI95 −0,39986 đến +0,52712] khi phục hồi riêng giọng và nhạc đệm rồi cộng lại. Khi chỉ thay phần giọng trong S, hiệu là −0,17638 dB [−0,96296 đến +0,43253]. Phương án thay giọng đạt ngưỡng PQ trung bình của bản phối. Cận dưới CI95 của cả hai hiệu vocal đều dưới 0 dB, nên C4 đóng D3 theo luật đã khóa. Trong H-C2, đại lượng cần ước lượng là thay đổi do đưa stem vào decoder. C2 dùng hai cấu hình đã render cùng 17 nguồn có giọng (119 biến thể). [Verdict D3 của C4](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/04b29f3a2ce7f6a8623f5665591752e0c2a8ef3f/docs/lanes/c4/D3_VERDICT_v34.md) · [C3 tính lại từ điểm gốc](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/67cfa646aeca9b94049be4d943cf143b6fc8ccb8/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/SUMMARY.md)
 
 Ở w=0,50 của bản đầy đủ, chúng tôi báo cả hiệu trung bình và số nguồn cải thiện đồng thời Mel-SSIM và Multi-Mel-SNR. Chúng tôi khớp PQ trung bình của panel sau khi cân đều các nguồn. Với mỗi chỉ số fidelity, mọi nguồn dùng chung nghiệm cho điểm đối chứng cao nhất trên đường PQ của panel. Hai chỉ số có thể chọn hai nghiệm khác nhau. Khoảng tin cậy của hiệu trung bình dùng các lượt lấy mẫu lại theo nguồn có giao PQ, mỗi lượt tính lại nghiệm. Bảng theo nguồn ghi số biến thể đủ điểm và mức w dùng cho từng chỉ số. [Phép ghép theo nguồn](../../../scripts/lanes/c2/round2_reference_worker.py)
 
@@ -115,11 +117,31 @@ So với đường E3 vòng một tại cùng PQ trên FOCUS (28 nguồn/140 bi�
 
 Chúng tôi cũng đã thử kỹ thuật feature matching bằng loss L1 giữa các đặc trưng mà một critic đóng băng trích từ bản phục hồi và bản sạch. Smoke dùng critic 132.915 tham số, hai bước học critic và hai bước học adapter trên hai nguồn TRAIN, với kiểm tra đường suy luận trên hai nguồn DEV_FIT. [Thiết kế loss](learn/perceptual_loss_v34.md) · [Kết quả smoke của critic](../../../outputs/lanes/c2/jobs/c2-v34-feature-smoke-r1/collected/iad-feature-smoke/result.json)
 
+Ở w=0,50, C3 đo thêm khoảng cách phổ log (LSD) của bản phối. Trong mỗi lượt lấy mẫu lại theo nguồn, C3 lấy LSD thấp nhất của đối chứng trong tất cả các nghiệm khớp PQ. Bảng ghi LSD của `prompt-vocal` trừ LSD của đối chứng, tính bằng dB. Số âm cho biết phổ của ứng viên gần bản sạch hơn theo thước đo này. Các CI95 dùng những lượt có giao. C3 đã xác nhận độc lập cả sáu hiệu. [LSD, các nghiệm PQ và độ phủ](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/97387e63d2caf4352ecff190544d224ba4f35fd0/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/matched_lsd_visqol.csv)
+
+| Panel (nguồn / biến thể) | ΔLSD so với blend [CI95] | Lượt giao blend / 10.000 | ΔLSD so với E3 [CI95] | Lượt giao E3 / 10.000 |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 (32 / 224) | −3,05148 [−3,88293 đến −2,21071] | 9.973 | +0,02572 [−0,11056 đến +0,36467] | 10.000 |
+| FOCUS (28 / 140) | −2,54535 [−3,40535 đến −1,54606] | 9.768 | −0,02332 [−0,27530 đến +0,65172] | 9.990 |
+| Bản phối có giọng (17 / 119) | −3,21775 [−4,29902 đến −1,96259] | 9.950 | −0,08885 [−0,27115 đến +0,37082] | 9.993 |
+
+Trên cả ba panel, ứng viên có LSD thấp hơn blend ở mọi lượt có giao. Cả ba CI95 của hiệu so với E3 đều chứa 0. Trên FOCUS, khi cân đều 28 nguồn, PQ bản phối của ứng viên trừ PQ của DFT0 cố định ở w=1 là +0,05127 điểm [CI95 −0,08226 đến +0,17339]. [Kết quả C3-v35-027](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/97387e63d2caf4352ecff190544d224ba4f35fd0/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/SUMMARY.md)
+
 ## Chi phí render trên DEV_FIT32
 
 C4 đo thời gian HTDemucs là 1,61 và 1,59 giây cho hai clip X TRAIN dài khoảng 30 giây, với FP32 trên một T4. SCNet-small là phương án dự phòng cho nhánh đầu vào. [Phép đo thời gian và các bộ tách](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b1b851777e888d74a0c8c237def62cbbb6fe394e/docs/lanes/c4/SEPARATOR_NOTE_v34.md)
 
-Để tạo 1.120 waveform từ 224 clip dài 30 giây ở năm mức w, hai worker E3 dùng tổng cộng 7.080,77 giây, tương ứng 3,934 GPU-giờ theo số thiết bị được cấp. Worker shuffle dùng 6.897,97 giây cho cùng lưới, tương ứng 3,832 GPU-giờ. IAD-S dùng hai T4 xử lý song song các nhóm nguồn độc lập và hoàn tất trong 3.803,07 giây (2,113 GPU-giờ). Ứng viên prompt-vocal chạy tám nhóm nguồn trên hai T4, render 1.120 waveform trong 5.597,85 giây (3,110 GPU-giờ). Với mỗi biến thể đầu vào tính một lần, tổng thời lượng đầu vào là 6.720 giây. Lượt render chung năm mức w dùng 0,8330 giây worker cho mỗi giây nhạc đầu vào, gồm nạp dữ liệu và xuất waveform. Đo tốc độ tại một w vận hành cần giữ cùng cách phân lịch giữa các hệ. [Bảng run C2](../../../outputs/lanes/c2/RUNS.csv) · [Chi phí theo thời lượng đầu vào](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/63b51e85e49076489c0c0f8698db7ee55ed872d1/docs/v33/BASELINE_REVIEW.md#thời-gian-xử-lý-của-hai-lượt-render)
+Để tạo 1.120 waveform từ 224 clip dài 30 giây ở năm mức w, hai worker E3 dùng tổng cộng 7.080,77 giây, tương ứng 3,934 GPU-giờ theo số thiết bị được cấp. Worker shuffle dùng 6.897,97 giây cho cùng lưới, tương ứng 3,832 GPU-giờ. IAD-S dùng hai T4 xử lý song song các nhóm nguồn độc lập và hoàn tất trong 3.803,07 giây (2,113 GPU-giờ). [Bảng run C2](../../../outputs/lanes/c2/RUNS.csv)
+
+Cả ba cấu hình vòng hai học 2.000 bước trên 147 nguồn TRAIN. Mỗi cấu hình render 1.120 waveform trong một lượt trên hai T4, dùng cùng 32 nguồn DEV_FIT, 224 biến thể và năm mức w. Cột cuối chia thời gian worker cho 6.720 giây nhạc đầu vào, tính mỗi biến thể 30 giây một lần. Phép đo bao gồm nạp dữ liệu, xử lý và xuất tệp cho cả năm mức. [Quy ước tính thời lượng](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/63b51e85e49076489c0c0f8698db7ee55ed872d1/docs/v33/BASELINE_REVIEW.md#thời-gian-xử-lý-của-hai-lượt-render)
+
+| Cấu hình | Huấn luyện (GPU-giờ) | Render (giây worker) | Render (GPU-giờ) | Giây worker / giây nhạc | Kết quả render |
+|---|---:|---:|---:|---:|---|
+| Nhãn lỗi và stem giọng | 7,562 | 5.597,85 | 3,110 | 0,8330 | [Bản đầy đủ](../../../outputs/lanes/c2/jobs/c2-v34-r2-prompt-vocal-fit32-r1/collected/iad-render-runtime/result.json) |
+| Bỏ nhãn lỗi | 8,130 | 5.369,99 | 2,983 | 0,7991 | [No-prompt](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-fit32-r1/collected/iad-render-runtime/result.json) |
+| Bỏ stem giọng | 7,203 | 5.308,74 | 2,949 | 0,7900 | [No-vocal](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-fit32-r1/collected/iad-render-runtime/result.json) |
+
+Bản bỏ nhãn dùng 7,901735 GPU-giờ tới bước 1.978 và 0,227875 GPU-giờ để hoàn tất 22 bước cuối. Hai lần khởi động bản đầy đủ gặp lỗi cấp GPU ghi nhận 0 GPU-giờ. C3 đã tính lại cả 10 lượt của ba cấu hình IAD và D3 từ đầu ra worker. Số GPU-giờ khớp sổ chạy khi làm tròn đến sáu chữ số thập phân. Mỗi hàng trong bảng IAD có một lượt render. Đo tốc độ ở riêng w=0,50 cần cùng cách phân lịch giữa các hệ. [Chi phí từng lượt huấn luyện](../../../outputs/lanes/c2/RUNS.csv) · [Bảng chi phí được C3 kiểm độc lập](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/67cfa646aeca9b94049be4d943cf143b6fc8ccb8/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/SUMMARY.md)
 
 Lưới 11 mức đủ toàn bộ 32 nguồn/224 cặp cho E3 w = 0,25 trừ blend +0,03885 Mel-SSIM [0,02957 đến 0,05005] và +0,27523 dB Multi-Mel-SNR [0,10271 đến 0,57465] trên 9.123/10.000 lượt có giao. Trên FOCUS 28 nguồn/140 cặp, hai hiệu là +0,03423 [−0,00551 đến 0,04456] và +0,26414 dB [−0,03210 đến 0,60376] trên 8.241 lượt. Vòng thiết kế thứ hai so cổng nhãn với ablation bỏ nhãn ở cùng stem, và so stem HTDemucs với nhánh vocal nhận tín hiệu 0 ở cùng cổng. [Kết quả 11 nút](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-e3-blend11-full32-r1/output)
 
@@ -130,3 +152,118 @@ Trên FOCUS ở w = 0,25, 622/8.241 lượt ghép được blend 11 mức chỉ 
 Trên 17 nguồn có giọng/119 biến thể đã chấm đủ, tại cùng PQ của E3 w = 0,25, E3 tăng phần phục hồi R so với blend 16 mức. Hiệu lần lượt là +4,65 điểm phần trăm [CI95 có điều kiện 2,17 đến 7,33] theo HTDemucs, +4,84 [2,36 đến 7,77] theo SCNet-small và +5,22 [2,72 đến 8,34] theo Mel-Band RoFormer. Có 9.282/10.000 lượt nguồn khớp được PQ bản phối. Khi so đồng thời với IAD-S và shuffle, mức lợi nhỏ hơn của E3 lần lượt là +9,50 [6,31 đến 11,65], +10,86 [8,15 đến 13,42] và +11,29 [8,10 đến 14,75] điểm phần trăm trên 4.667 lượt có cả hai giao điểm. Các phép so dùng separator cố định để đo khoảng cách stem tới bản sạch trên DEV_FIT. [Blend ở PQ khớp](../../../outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv) · [Hai đối chứng đầu vào](../../../outputs/lanes/c2/v34_vocal_matched_controls/conditioning_full17.csv)
 
 Trên cùng 17 nguồn/119 biến thể, E3 ở w = 0,25 có **8.812/10.000 lượt bootstrap** đồng thời cải thiện bản phối và stem giọng. Ở các lượt này, cả Mel-SSIM và Multi-Mel-SNR của bản phối đều cao hơn cả blend tại PQ khớp lẫn DFT0 tại w = 1. Đồng thời, stem E3 gần stem sạch hơn blend tại PQ khớp theo cả ba bộ tách. Có hai lượt chỉ đạt tiêu chí bản phối, 430 lượt chỉ đạt tiêu chí stem và 756 lượt trượt cả hai, gồm 718 lượt thiếu giao PQ. C3 đã tính lại phép ghép từ điểm gốc của từng biến thể. [Kết quả độc lập trên cùng lượt lấy mẫu nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/04cc7ec01e129a8fcadae9855d0ac9ffbb073529/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv)
+
+Ở PQ bản phối của ứng viên vòng hai đã khóa tại w=0,50, blend X/S thu hẹp 7,84% đến 9,74% phần sai khác giọng của S vượt sàn bộ tách. Phép đo dùng đủ 17 nguồn có giọng, mỗi nguồn có bảy biến thể. PQ đích trên panel này là 7,16587. Đường blend 16 mức có một nghiệm trên đường trung bình ở α=0,24284. [Điểm của đối chứng theo từng bộ tách](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/ac58ca8f8656bbdc2b3ed354d8f1f3f8036827ca/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv)
+
+| Bộ tách (17 nguồn / 119 biến thể) | Khoảng cách từ stem của blend đến stem sạch | Phần sai khác vượt sàn của S mà blend thu hẹp [CI95 có điều kiện] |
+|---|---:|---:|
+| HTDemucs | 0,97143 | 7,84% [1,96% đến 13,70%] |
+| SCNet-small | 0,96437 | 9,29% [3,37% đến 15,86%] |
+| Mel-Band RoFormer | 0,95552 | 9,74% [3,79% đến 16,58%] |
+
+Trên cùng 17 nguồn và 119 biến thể, ứng viên phục hồi thêm 9,80 đến 12,19 điểm phần trăm lỗi giọng so với blend ở cùng PQ bản phối. Phục hồi thêm bằng [d(blend,C) − d(ứng viên,C)] / [d(S,C) − F], với F là sàn của bộ tách. Trong từng lượt lấy lại nguồn, mỗi bộ tách dùng nghiệm PQ cho khoảng cách của blend đến stem sạch nhỏ nhất. CI95 của ứng viên dùng đủ 10.000 lượt, CI95 của hiệu dùng 9.950 lượt có giao. [Kết quả được C3 tính lại từ khoảng cách gốc](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv)
+
+| Bộ tách | Phần lỗi vượt sàn mà ứng viên phục hồi, % [CI95] | Phục hồi thêm so với blend, điểm phần trăm [CI95] |
+|---|---:|---:|
+| HTDemucs | 19,51 [13,94 đến 27,11] | +11,67 [+8,79 đến +16,25] |
+| SCNet-small | 19,09 [13,95 đến 25,20] | +9,80 [+6,62 đến +13,58] |
+| Mel-Band RoFormer | 21,93 [15,85 đến 29,69] | +12,19 [+9,82 đến +15,44] |
+
+Stem ứng viên gần bản sạch hơn blend theo cả ba bộ tách trong toàn bộ 9.950 lượt có giao. Trong 10.000 lượt, 8.880 lượt đồng thời đạt tiêu chí giọng và tiêu chí bản phối, 1.070 lượt chỉ đạt tiêu chí giọng và 50 lượt thiếu giao. Tiêu chí bản phối yêu cầu cả Mel-SSIM và Multi-Mel-SNR cao hơn cả blend ở cùng PQ và DFT0 cố định. [Số lượt ghép hai tiêu chí](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_mix_vocal_joint.csv)
+
+## Đóng góp của stem đầu vào và nhãn lỗi trên FOCUS
+
+Ở PQ 7,53381 của cấu hình đầy đủ tại w=0,50, thêm stem khi giữ nhãn làm tăng cả hai fidelity của bản phối trên 28 nguồn/140 biến thể. Khi giữ stem và thêm nhãn, cả hai CI95 đều chứa 0. Mỗi hàng dưới đây là bản đầy đủ trừ đối chứng. Hai fidelity dùng nghiệm mạnh nhất riêng cho mỗi chỉ số trên đường trung bình và trên từng lượt lấy lại nguồn. CI95 tại PQ khớp dùng những lượt có giao. Số lượt cả hai hiệu dương dùng mẫu số 10.000, kể cả lượt thiếu giao. [Sáu hiệu C3 đã tính lại từ bốn batch gốc](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
+
+| Đối chứng | w đối chứng tại PQ đích | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / lượt cả hai hiệu dương |
+|---|---:|---:|---:|---:|
+| Bỏ stem, giữ nhãn | 0,39662 | +0,02523 [+0,01511 đến +0,05184] | +0,10974 [+0,03850 đến +0,25929] | 9.537 / 9.515 |
+| Bỏ nhãn, giữ stem | 0,52448 | −0,00042 [−0,01849 đến +0,00260] | +0,00608 [−0,00670 đến +0,03222] | 10.000 / 4.405 |
+
+Khi cố định w=0,50 cho cả hai hệ, thêm stem làm PQ tăng 0,01983 còn thêm nhãn làm PQ giảm 0,00445. Bảng sau dùng cùng 28 nguồn/140 biến thể. Ở PQ khớp, LSD của bản đầy đủ giảm 0,58431 dB trước đối chứng bỏ stem [CI95 có điều kiện −1,23462 đến −0,34629 cho hiệu có dấu] và tăng 0,04986 dB trước đối chứng bỏ nhãn [−0,01220 đến +0,42087]. LSD thấp hơn nghĩa là phổ gần bản sạch hơn. [Hiệu ở cùng w](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_paired.csv) · [LSD ở cùng PQ](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/matched_lsd_visqol.csv)
+
+| Đối chứng tại w=0,50 | ΔPQ [CI95] | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] |
+|---|---:|---:|---:|
+| Bỏ stem, giữ nhãn | +0,01983 [+0,01032 đến +0,02991] | +0,00377 [+0,00257 đến +0,00502] | −0,00047 [−0,02748 đến +0,02510] |
+| Bỏ nhãn, giữ stem | −0,00445 [−0,00944 đến −0,00056] | +0,00279 [+0,00217 đến +0,00344] | +0,00738 [+0,00016 đến +0,01543] |
+
+### Hiệu trên từng nguồn nhạc
+
+Ở PQ 7,53381 của toàn FOCUS, 22/28 nguồn tăng cả Mel-SSIM lẫn Multi-Mel-SNR khi thêm stem vào mô hình có nhãn. Khi thêm nhãn vào mô hình có stem, số tương ứng là 8/28. Để tính từng hiệu, chúng tôi lấy w đối chứng tại giao điểm của đường PQ trung bình của panel rồi áp w đó cho từng nguồn. Mỗi nguồn đóng góp một hiệu, sau khi lấy trung bình các biến thể đủ điều kiện của chính nguồn đó. Các số đếm dưới đây mô tả nguồn nhạc thực tế. Hai phép so có đủ điểm chính và LSD trên cả ba panel. [Hiệu theo nguồn khi thêm stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-source-pairs-r1/collected/round2-source-pairs/paired_sources.csv) · [Hiệu theo nguồn khi thêm nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-source-pairs-r1/collected/round2-source-pairs/paired_sources.csv)
+
+| Panel (nguồn / biến thể) | Đối chứng | Nguồn tăng cả hai fidelity ở w=0,50 | Nguồn tăng cả hai fidelity ở cùng PQ panel | Nguồn giảm LSD ở cùng PQ panel |
+|---|---|---:|---:|---:|
+| DEV_FIT32 (32 / 224) | Bỏ stem | 14/32 | 25/32 | 32/32 |
+| DEV_FIT32 (32 / 224) | Bỏ nhãn | 17/32 | 17/32 | 1/32 |
+| FOCUS (28 / 140) | Bỏ stem | 12/28 | 22/28 | 28/28 |
+| FOCUS (28 / 140) | Bỏ nhãn | 16/28 | 8/28 | 1/28 |
+| Bản phối có giọng (17 / 119) | Bỏ stem | 4/17 | 14/17 | 17/17 |
+| Bản phối có giọng (17 / 119) | Bỏ nhãn | 10/17 | 7/17 | 0/17 |
+
+Trên 17 nguồn có giọng, hiệu Multi-Mel-SNR của **bản phối** khi thêm stem đổi dấu theo phép so. Ở cùng w=0,50, hiệu là −0,03102 dB [CI95 −0,06343 đến −0,00223]. Ở cùng PQ của panel này, đối chứng khớp ở w=0,40423 và hiệu là +0,06424 dB [+0,00749 đến +0,13831] trên 9.751 lượt có giao. Hai bảng theo nguồn cũng ghi độ phủ ViSQOL. Tại bản phát hành này, số nguồn có cặp ViSQOL ở w đã khóa bằng 0 cho cả hai đối chứng. [Hiệu, CI95 và độ phủ cho bản bỏ stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-source-pairs-r1/collected/round2-source-pairs/result.json) · [Bản bỏ nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-source-pairs-r1/collected/round2-source-pairs/result.json)
+
+### Phần đóng góp của nguồn có giọng và nguồn nhạc cụ
+
+Khi giữ nhãn và thêm stem đầu vào, cả 17 nguồn có giọng lẫn 11 nguồn nhạc cụ đều đóng góp dương vào hiệu Mel-SSIM và Multi-Mel-SNR của bản phối trên FOCUS. C3 giữ PQ chung 7,53381 của 28 nguồn/140 biến thể. Cả bảy biến thể của mỗi nguồn có giọng đều vào FOCUS. Các nguồn nhạc cụ chỉ góp 21 biến thể đơn đủ điều kiện, nên hai nhóm khác nhau cả về giọng lẫn cơ cấu lỗi. Sau khi lấy trung bình trong từng nguồn, mỗi nguồn có cùng trọng số. Trong mỗi lượt bootstrap, C3 dùng cùng một giao điểm cho hai nhóm đối với từng chỉ số. Trọng số của mỗi nhóm bằng tỷ lệ nguồn thuộc nhóm trong lượt đó. Hai thành phần cộng thành hiệu toàn FOCUS trước khi làm tròn. [Bảng theo nhãn nguồn và các khoảng tin cậy của C3](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-hc1-ablation-vocal-strata-r1/output)
+
+| Đối chứng ở PQ toàn FOCUS | Chỉ số | Đóng góp của 17 nguồn có giọng / 119 biến thể [CI95] | Đóng góp của 11 nguồn nhạc cụ / 21 biến thể [CI95] |
+|---|---|---:|---:|
+| Bỏ stem | Mel-SSIM | +0,01664 [+0,00893 đến +0,03339] | +0,00860 [+0,00323 đến +0,02169] |
+| Bỏ stem | Multi-Mel-SNR, dB | +0,04360 [+0,00570 đến +0,10176] | +0,06615 [+0,01142 đến +0,18182] |
+| Bỏ nhãn | Mel-SSIM | −0,00018 [−0,00958 đến +0,00150] | −0,00024 [−0,00882 đến +0,00125] |
+| Bỏ nhãn | Multi-Mel-SNR, dB | +0,00566 [−0,00149 đến +0,04081] | +0,00042 [−0,02264 đến +0,01028] |
+
+Trước bản bỏ stem, hiệu Multi-Mel-SNR trung bình *trong nhóm* là +0,07181 dB [CI95 +0,01006 đến +0,17053] ở các nguồn có giọng và +0,16837 dB [+0,03473 đến +0,43668] ở nguồn nhạc cụ. Cả hai vẫn dùng nghiệm PQ của toàn FOCUS. CI95 của các hiệu trước bản bỏ stem dùng 9.537/10.000 lượt có giao. Khi giữ stem và thêm nhãn, cả 10.000 lượt có giao và cả bốn CI95 của đóng góp đều chứa 0. Phép so stem giọng với blend trên 17 nguồn dùng PQ riêng 7,16587 của panel có giọng. [Endpoint giọng của ứng viên tại PQ riêng của panel](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/SUMMARY.md)
+
+### Raw KL của bản phối ở cùng w
+
+Trên FOCUS, raw KL của cấu hình đầy đủ tại w=0,50 cao hơn S. Hiệu trước từng ablation nhỏ hơn, và cả hai CI95 đều chứa 0. Raw KL đo độ lệch của phân bố phổ mel so với bản sạch theo công thức SonicMaster. Giá trị thấp hơn là thuận lợi. Cột đầu so cấu hình đầy đủ với S. Hai cột sau giữ w=0,50 ở cả hai mô hình và lần lượt đo tác dụng của stem khi đã có nhãn, hoặc của nhãn khi đã có stem. Mọi giá trị và CI95 trong bảng dùng đơn vị **10⁻⁶ raw KL**. Mỗi khoảng lấy riêng 10.000 lượt bootstrap theo nguồn. [Các hiệu ghép của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_paired.csv)
+
+| Panel hoặc loại lỗi | Nguồn / biến thể | Đầy đủ trừ S [CI95] | Đầy đủ trừ bỏ stem [CI95] | Đầy đủ trừ bỏ nhãn [CI95] |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | +238,30 [+181,11 đến +296,94] | −1,17 [−17,31 đến +16,53] | +6,09 [−9,70 đến +16,97] |
+| FOCUS | 28 / 140 | +278,08 [+184,13 đến +381,93] | +7,24 [−16,24 đến +32,51] | +6,34 [−11,50 đến +19,52] |
+| Bản phối có giọng | 17 / 119 | +279,19 [+220,69 đến +339,88] | +0,12 [−24,27 đến +28,28] | +9,66 [+0,06 đến +18,12] |
+| comp đơn | 5 / 7 | +27,95 [−20,26 đến +74,32] | −8,67 [−44,60 đến +36,63] | −9,43 [−18,03 đến −0,82] |
+| dark đơn | 8 / 8 | +97,11 [−86,19 đến +256,49] | +51,99 [−12,67 đến +120,63] | −0,50 [−17,23 đến +15,28] |
+| volume đơn | 17 / 18 | +16,93 [−55,71 đến +83,42] | −23,77 [−40,03 đến −7,72] | −3,12 [−24,88 đến +11,08] |
+| xband đơn | 8 / 9 | +823,10 [+362,74 đến +1274,10] | +65,58 [−9,22 đến +150,05] | +25,17 [−46,00 đến +76,71] |
+
+Trên FOCUS 28 nguồn/140 biến thể, C1 áp biên trên +274,33 × 10⁻⁶ cho hiệu so với S. Ước lượng điểm +278,08 × 10⁻⁶ vượt biên và CI95 bao trùm biên. Hai phép so với ablation ở cùng w còn chịu chênh lệch PQ giữa các mô hình. Trên tám nguồn/chín biến thể xband đơn, hiệu so với S đạt +823,10 × 10⁻⁶, còn hai CI95 của hiệu ablation đều chứa 0. [Biên và đối chứng đã khóa trên FOCUS](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_guards.csv)
+
+### Sai số theo loại lỗi ở cùng cường độ
+
+Trên biến thể chỉ có một loại lỗi, thêm nhãn khi có stem làm tăng sai số nén và sai số cosin xband ở w=0,50. Bảng ghi hiệu sai số của cấu hình đầy đủ trừ từng đối chứng. Giá trị dương nghĩa là còn nhiều sai số hơn theo thước đo của loại lỗi đó. Mỗi CI95 được tính riêng theo nguồn. [Sai số theo loại lỗi, các hàng `locked_single`](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_type_errors.csv)
+
+| Loại lỗi đơn | Nguồn / biến thể | Δsai số so với bỏ stem [CI95] | Δsai số so với bỏ nhãn [CI95] |
+|---|---:|---:|---:|
+| comp | 5 / 7 | −0,00021 [−0,00115 đến +0,00057] | +0,00049 [+0,00035 đến +0,00064] |
+| dark | 8 / 8 | −0,00009 [−0,00058 đến +0,00042] | +0,00015 [−0,00051 đến +0,00078] |
+| volume | 17 / 18 | +0,00088 [−0,00029 đến +0,00225] | +0,00031 [−0,00019 đến +0,00080] |
+| xband (sai số cosin) | 8 / 9 | +0,00046 [−0,00045 đến +0,00151] | +0,00049 [+0,00009 đến +0,00117] |
+
+Trên năm nguồn/bảy biến thể chỉ bị nén (`comp`), Mel-SSIM và Multi-Mel-SNR của bản đầy đủ đều tăng ở w=0,50. So với bản bỏ stem, hai hiệu là +0,00912 [CI95 +0,00519 đến +0,01268] và +0,09492 dB [+0,07225 đến +0,11759]. So với bản bỏ nhãn, hai hiệu là +0,00647 [+0,00526 đến +0,00769] và +0,01579 dB [+0,01020 đến +0,02093]. Với `dark` và `xband` đơn, CI95 của hiệu Multi-Mel-SNR ở cùng w chứa 0 trước cả hai đối chứng. [Các hiệu fidelity theo loại đơn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_paired.csv)
+
+### Đóng góp của xband tại PQ của toàn FOCUS
+
+Phần lớn mức tăng fidelity khi thêm stem xuất hiện ở 131 biến thể ngoài nhóm xband đơn. Để phân rã hiệu ở PQ 7,53381 của toàn FOCUS, chúng tôi giữ nguyên mẫu số biến thể trong từng nguồn, cân đều 28 nguồn và dùng cùng nghiệm đối chứng cho hai phần của mỗi chỉ số. Chín biến thể xband đơn thuộc tám nguồn chiếm 12,84% trọng số. 131 biến thể còn lại thuộc 27 nguồn và gồm cả các biến thể nhiều lỗi. Hai phần cộng thành hiệu toàn panel trước khi làm tròn. [Phân rã theo từng panel và w so với bản bỏ stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel/full_vs_no_vocal.csv) · [Bản bỏ nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel/full_vs_no_prompt.csv)
+
+| Đối chứng tại PQ 7,53381 | Chỉ số | Đóng góp của 9 biến thể xband đơn [CI95] | Đóng góp của 131 biến thể còn lại [CI95] | Lượt có giao / 10.000 |
+|---|---|---:|---:|---:|
+| Bỏ stem | Mel-SSIM | +0,00412 [+0,00123 đến +0,01049] | +0,02111 [+0,01158 đến +0,04360] | 9.537 |
+| Bỏ stem | Multi-Mel-SNR, dB | +0,00601 [−0,01064 đến +0,02381] | +0,10373 [+0,03456 đến +0,25194] | 9.537 |
+| Bỏ nhãn | Mel-SSIM | −0,00017 [−0,00425 đến +0,00053] | −0,00026 [−0,01432 đến +0,00218] | 10.000 |
+| Bỏ nhãn | Multi-Mel-SNR, dB | +0,00082 [−0,00202 đến +0,01314] | +0,00526 [−0,00961 đến +0,02142] | 10.000 |
+
+Trước đối chứng bỏ stem, phần còn lại trừ phần xband đạt +0,01699 Mel-SSIM [CI95 có điều kiện +0,00708 đến +0,03758] và +0,09771 dB Multi-Mel-SNR [+0,02771 đến +0,24617]. Khi giữ w=0,50 ở cả hai hệ, hai phần của hiệu SNR mang dấu ngược nhau. Xband đóng góp +0,00597 dB [+0,00071 đến +0,01221] và phần còn lại −0,00644 dB [−0,03249 đến +0,01822], cho hiệu toàn panel −0,00047 dB. [Hai cách so ở điểm đã khóa](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel/full_vs_no_vocal.csv)
+
+### Xband đơn tại PQ riêng của tám nguồn
+
+Nếu chỉ xét chín biến thể xband đơn của tám nguồn, PQ đích của cấu hình đầy đủ là **7,99359** tại w=0,50. Cả hai đường đối chứng trung bình có hai nghiệm. Trong từng lượt, mỗi fidelity dùng nghiệm cho đối chứng mạnh nhất theo chỉ số đó. CI95 của cả hai hiệu đều chứa 0 trước mỗi đối chứng. Hiệu trên tám nguồn có trọng số đều trong tập con này. [Đối chứng bỏ stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_no_vocal.csv) · [Đối chứng bỏ nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_no_prompt.csv)
+
+| Đối chứng (8 nguồn / 9 biến thể) | Hai w ở PQ riêng của xband | ΔMel-SSIM [CI95 có điều kiện] | ΔMulti-Mel-SNR, dB [CI95 có điều kiện] | Có giao / cả hai hiệu dương, trên 10.000 lượt |
+|---|---|---:|---:|---:|
+| Bỏ stem | 0,28439 và 0,58365 | −0,01273 [−0,06874 đến +0,09582] | +0,09620 [−0,02106 đến +0,49002] | 9.327 / 1.346 |
+| Bỏ nhãn | 0,49824 và 0,50045 | +0,00385 [−0,07418 đến +0,03758] | −0,00655 [−0,04051 đến +0,30884] | 6.123 / 1.243 |
+
+Trong 1.216 lượt trước bản bỏ stem và 1.105 lượt trước bản bỏ nhãn, bản đầy đủ tăng cả hai fidelity đồng thời có sai số cosin cao hơn tại mọi nghiệm đối chứng. Mỗi số dùng mẫu số 10.000 lượt theo nguồn. Cả phép phân rã tại PQ toàn FOCUS và phép so tại PQ riêng của xband đều là kết quả thăm dò sau khi khóa ứng viên. [Số lượt theo từng đối chứng](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/result.json)

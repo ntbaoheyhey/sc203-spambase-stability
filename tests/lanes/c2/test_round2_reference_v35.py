@@ -169,10 +169,21 @@ class FrozenReferenceComparison(unittest.TestCase):
                         'DEV_FIT32', '3', 'IAD_SONIC_w0500', 'mmsnr'):
                     row.update(value='', n_variants=6, complete=False)
                 row['arm'] = row['arm'].replace('IAD_SONIC', 'IAD_PLABELS_VNULL_SONIC')
+                strength = int(row['arm'].rsplit('_w', 1)[1]) / 1000
+                if row['metric'] == 'pq':
+                    writers['control'].writerow(dict(row, metric='lsd', value=2 + strength))
+                if row['metric'] == 'visqol' and not (
+                        row['scope'] == 'DEV_FIT32' and row['source_id'] == '3' and strength == 1):
+                    row.update(value=3 + strength, n_variants=row['n_eligible'], complete=True)
                 writers['control'].writerow(row)
             else:
                 if row['source_id'] == '0' and row['metric'] in ('mel_ssim', 'mmsnr'):
                     row['value'] = '.1'
+                if row['metric'] == 'pq':
+                    writers['target'].writerow(dict(row, metric='lsd', value=1.5 + .5 * (int(row['source_id']) % 2)))
+                if row['metric'] == 'visqol':
+                    # ViSQOL for the frozen candidate arrived alongside the later ablation scores.
+                    writers['control'].writerow(dict(row, value=3.8, complete=True, n_variants=row['n_eligible']))
                 writers['target'].writerow(row)
 
         pin = '2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4'
@@ -206,9 +217,21 @@ class FrozenReferenceComparison(unittest.TestCase):
             self.assertIsNone(partial['same_w']['mmsnr']['delta'])
             self.assertEqual(partial['matched_panel_pq']['status'], 'INCOMPLETE_CONTROL_GRID')
             self.assertEqual(partial['matched_panel_pq']['complete_grid_sources'], 31)
+            self.assertEqual(partial['matched_panel_pq']['lsd']['status'], 'COMPLETE')
+            self.assertEqual(partial['matched_panel_pq']['visqol']['complete_grid_sources'], 31)
+            focus = result['panels']['FOCUS_union']
+            self.assertEqual(focus['target_sources_supplemented'], {'lsd': 0, 'visqol': 28})
+            self.assertAlmostEqual(focus['same_w']['lsd']['delta'], -.75)
+            lsd = focus['matched_panel_pq']['lsd']
+            self.assertAlmostEqual(lsd['delta'], -.5)
+            self.assertLess(lsd['conditional_lo'], lsd['delta'])
+            self.assertLess(lsd['delta'], lsd['conditional_hi'])
+            self.assertEqual((lsd['favorable_sources'], lsd['favorable_draws']), (28, 10000))
+            self.assertAlmostEqual(focus['matched_panel_pq']['visqol']['conditional_hi'], .05)
             missing = result['panels']['vocal_panel']['matched_panel_pq']
             self.assertEqual((missing['supported_draws'], missing['evaluated_sources']), (0, 0))
             self.assertIsNone(missing['both_higher_sources'])
+            self.assertIsNone(missing['lsd']['favorable_sources'])
             with (output / 'paired_sources.csv').open() as stream:
                 rows = list(csv.DictReader(stream))
             self.assertEqual(len(rows), 2 * (32 + 28 + 17))
@@ -217,5 +240,8 @@ class FrozenReferenceComparison(unittest.TestCase):
             self.assertEqual((first['control_w_mel_ssim'], first['control_w_mmsnr']), ('0.75', '0.25'))
             self.assertAlmostEqual(float(first['delta_mel_ssim']), -.65)
             self.assertAlmostEqual(float(first['delta_mmsnr']), -.65)
+            self.assertEqual((first['control_w_lsd'], first['control_w_visqol']), ('0.25', '0.75'))
+            self.assertAlmostEqual(float(first['delta_lsd']), -.75)
+            self.assertAlmostEqual(float(first['delta_visqol']), .05)
             self.assertTrue(all(r['delta_mel_ssim'] == r['delta_mmsnr'] == '' for r in rows
                                 if r['scope'] == 'vocal_panel' and r['comparison'] == 'matched_panel_pq'))

@@ -31,6 +31,9 @@ STEMS_MATCHED = Path("v34_vocal_matched_controls/blend_grids_iads.csv")
 STEMS_FULL = STEMS_MATCHED.with_name("blend_grids_iads_full17.csv")
 SEPARATORS = {"htdemucs": "HTDemucs", "scnet_small": "SCNet-small", "melband_kj": "Mel-Band RoFormer"}
 ABLATION_LABELS = {"IAD_PNULL_VSTEM_SONIC": "Bỏ nhãn, giữ stem", "IAD_PLABELS_VNULL_SONIC": "Bỏ stem, giữ nhãn"}
+ABLATION_SLUGS = {"IAD_PNULL_VSTEM_SONIC": "no-prompt", "IAD_PLABELS_VNULL_SONIC": "no-vocal"}
+FOCUS_TYPE_ERRORS = {"attr.dark.abs_error_after": "dark", "attr.xband.cosine_abs_error_after": "xband",
+                     "attr.comp.abs_error_after": "comp", "attr.volume.abs_error_after": "volume"}
 LABELS = {
     "S": "S",
     "X": "X",
@@ -986,9 +989,7 @@ def plot_joint_wins(groups, path, panels=None):
 
 def operating_guard_summary(folder, points, labels):
     """Read the eight pointwise guards and show which intervals reach their margin."""
-    metrics = {"pq": "PQ", "visqol": "ViSQOL", "kl": "KL", "fad_clap": "FAD-CLAP",
-               "attr.dark.abs_error_after": "dark", "attr.xband.cosine_abs_error_after": "xband",
-               "attr.comp.abs_error_after": "comp", "attr.volume.abs_error_after": "volume"}
+    metrics = {"pq": "PQ", "visqol": "ViSQOL", "kl": "KL", "fad_clap": "FAD-CLAP", **FOCUS_TYPE_ERRORS}
     arms = {r["arm"] for r in points}
     guards = {}
     for r in optional_summary(folder / "operating_guards.csv"):
@@ -1490,12 +1491,15 @@ def xband_contributions(path, *, prompt_vocal_weight=None):
     return [*lines, "", f"[Phân rã ở cùng w và ở cùng PQ của C2]({report_link(path)})"]
 
 
-def xband_at_own_pq(folder, weight):
+def xband_at_own_pq(folder, weight, *, ablations=False):
     """Use the eight-source target PQ and retain missing intersections on the mean curve."""
-    lines, links = [], []
+    lines, errors, links = [], [], []
     required = {"scope": "locked_single_xband", "n_sources": "8", "n_pairs": "9",
                 "target_family": "IAD_PLABELS_VSTEM_SONIC", "comparison": "matched_pq"}
-    for filename, family, label in (("full_vs_blend16.csv", "blend", "Blend 16"), ("full_vs_e3.csv", "IAD_SONIC", "E3")):
+    controls = ([(f"full_vs_{slug.replace('-', '_')}.csv", family, ABLATION_LABELS[family])
+                 for family, slug in ABLATION_SLUGS.items()] if ablations else
+                [("full_vs_blend16.csv", "blend", "Blend 16"), ("full_vs_e3.csv", "IAD_SONIC", "E3")])
+    for filename, family, label in controls:
         path = folder / filename
         for row in optional_summary(path):
             if (any(row.get(k) != v for k, v in required.items())
@@ -1505,15 +1509,29 @@ def xband_at_own_pq(folder, weight):
             snr = operating_effect(row, "delta_mmsnr", "mmsnr_conditional")
             lines.append(f"| {label} | {float(row['target_pq']):.5f} | {mel} | {snr} | {row['supported_draws']}/{row['draws']} "
                          f"| {row['both_fidelities_higher_draws']}/{row['draws']} |")
+            if ablations:
+                best = operating_effect(row, "delta_cosine_vs_min_control", "cosine_vs_min_control_conditional")
+                worst = operating_effect(row, "delta_cosine_vs_max_control", "cosine_vs_max_control_conditional")
+                errors.append(f"| {label} | {best} | {worst} | {row['higher_error_than_all_controls_draws']}/{row['draws']} | "
+                              f"{row['both_fidelities_higher_and_error_higher_draws']}/{row['draws']} |")
             links.append(f"[So với {label} trên tám nguồn]({report_link(path)})")
     if not lines:
         return []
-    return ["", "#### Khi ghép tại PQ riêng của xband", "",
+    heading = "#### Hai ablation tại PQ riêng của xband" if ablations else "#### Khi ghép tại PQ riêng của xband"
+    report = ["", heading, "",
             f"C2 dựng lại đường PQ trên tám nguồn và chín biến thể xband đơn ở prompt-vocal w={weight:g}. "
             "Dấu gạch ở cột hiệu nghĩa là đường trung bình của đối chứng thiếu giao. "
             "CI95 chỉ dùng các lượt có giao. Mẫu số của số lượt cùng thắng gồm cả các lượt thiếu giao.", "",
             "| Đối chứng | PQ đích xband | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Có giao / tổng | Cùng tăng / tổng |",
-            "|---|---:|---:|---:|---:|---:|", *lines, "", " · ".join(links)]
+            "|---|---:|---:|---:|---:|---:|", *lines]
+    if errors:
+        report.extend(("", "Khi nhiều w của đối chứng cùng đạt PQ xband, C2 báo sai số cosin của bản đầy đủ "
+                       "trừ cả giá trị nhỏ nhất lẫn lớn nhất trong các nghiệm. Các CI95 dùng các lượt có giao. "
+                       "Cột cuối đếm lượt tăng cả hai fidelity đồng thời có sai số cosin cao hơn ở mọi nghiệm đối chứng.", "",
+                       "| Đối chứng | Hiệu trước sai số nhỏ nhất [CI95] | Hiệu trước sai số lớn nhất [CI95] | "
+                       "Sai số cao hơn mọi nghiệm / tổng | Cả hai fidelity tăng và sai số cao hơn / tổng |",
+                       "|---|---:|---:|---:|---:|", *errors))
+    return [*report, "", " · ".join(links)]
 
 
 def matched_control_rows(path, focus_name):
@@ -1566,8 +1584,8 @@ def blend_grid_sensitivity(current, previous_file):
             "|---|---:|---:|---:|---:|---:|", *rows, "", f"[Hiệu và CI95 trên lưới 11]({report_link(previous_file)})"]
 
 
-def effect_interval(row, point, low, high, *, percent=False):
-    factor, spec = (100, "+.2f") if percent else (1, "+.5f")
+def effect_interval(row, point, low, high, *, percent=False, digits=5):
+    factor, spec = (100, "+.2f") if percent else (1, f"+.{digits}f")
     value = format(factor * float(row[point]), spec) if row[point] else "—"
     if row[low] and row[high]:
         return f"{value} [{format(factor * float(row[low]), spec)}, {format(factor * float(row[high]), spec)}]"
@@ -1578,14 +1596,18 @@ def stem_recovery_interval(row, point_field="recovery_gain"):
     return effect_interval(row, point_field, "conditional_lo_recovery", "conditional_hi_recovery", percent=True)
 
 
+def frozen_panel_points(operating_path, selection):
+    return {r["scope"]: r for r in optional_summary(operating_path)
+            if r["arm"] == selection["selected_arm"] and r["checkpoint_sha256"] == selection["checkpoint_sha256"]
+            and r["k4_status"] == "MATCH"}
+
+
 def frozen_spectral_comparisons(path, operating_path, selection, *, ablations=False):
     """Read C3's matched log-spectral distances on the complete panels of the frozen system."""
     panels = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
     controls = ({family: (label, "5") for family, label in ABLATION_LABELS.items()} if ablations
                 else {"BLEND": ("Blend", "16"), "IAD_SONIC": ("E3", "5")})
-    frozen = {r["scope"]: r for r in optional_summary(operating_path)
-              if r["arm"] == selection["selected_arm"] and r["checkpoint_sha256"] == selection["checkpoint_sha256"]
-              and r["k4_status"] == "MATCH"}
+    frozen = frozen_panel_points(operating_path, selection)
     table = []
     for row in optional_summary(path):
         scope, reference = row["scope"], row["reference"]
@@ -1647,6 +1669,241 @@ def plot_frozen_ablations(cells, selection, path):
     plt.close(fig)
 
 
+def fixed_source_interval(row, field="mean_delta", *, digits=5):
+    if not row:
+        return "—"
+    effect = effect_interval(row, field, "lo", "hi", digits=digits)
+    if (row["n_sources"], row["n_pairs"]) != (row["target_sources"], row["target_pairs"]):
+        effect += f" ({row['n_sources']} / {row['n_pairs']})"
+    return effect
+
+
+def ablation_xband_components(folder, selection):
+    """Display additive contributions at the full FOCUS target, retaining the source weights and shared roots."""
+    rows, links, rosters = [], [], set()
+    for family, slug in ABLATION_SLUGS.items():
+        path = folder / f"full_vs_{slug.replace('-', '_')}.csv"
+        required = dict(scope="FOCUS_union", comparison="matched_pq", control_family=family,
+                        target_family=selection["selected_arm"].rpartition("_w")[0], n_sources=str(selection["n_sources"]),
+                        n_pairs=str(selection["n_pairs"]), draws=str(selection["draws"]), seed=str(selection["seed"]))
+        for r in optional_summary(path):
+            if (any(r.get(k) != v for k, v in required.items()) or float(r["target_w"]) != selection["selected_w"]
+                    or r["metric"] not in METRICS[1:]):
+                continue
+            xband = operating_effect(r, "xband_contribution", "xband_contribution")
+            rest = operating_effect(r, "remaining_contribution", "remaining_contribution")
+            contrast = operating_effect(r, "remaining_minus_xband", "remaining_minus_xband")
+            rosters.add((int(r["xband_sources"]), int(r["xband_pairs"]), int(r["remaining_sources"]),
+                         int(r["remaining_pairs"]), float(r["xband_weight"])))
+            rows.append(f"| {ABLATION_LABELS[family]} | {r['metric']} | {float(r['target_pq']):.5f} | "
+                        f"{xband} | {rest} | {contrast} | {r['supported_draws']} / {r['draws']} |")
+            if r["metric"] == "mel_ssim":
+                links.append(f"[Phân rã của C2 trước hệ {ABLATION_LABELS[family].lower()}]({report_link(path)})")
+    if not rows:
+        return []
+    if len(rosters) != 1:
+        raise ValueError("Inconsistent xband and remaining FOCUS rosters across the ablations")
+    (xn, xp, rn, rp, share), = rosters
+    overlap = xn + rn - selection["n_sources"]
+    if xp + rp != selection["n_pairs"] or not 0 <= overlap <= min(xn, rn) or not 0 <= share <= 1:
+        raise ValueError("Invalid source or variant counts in the xband partition")
+    return ["", "#### Phần đóng góp của xband tại PQ toàn FOCUS", "",
+            f"C2 tách {xp} biến thể xband đơn ({xn} bài) khỏi {rp} biến thể còn lại ({rn} bài). Có {overlap} bài "
+            f"góp vào cả hai phần. Xband chiếm {share:.2%} trọng số khi cân đều {selection['n_sources']} bài. Mỗi chỉ số dùng cùng "
+            "nghiệm PQ toàn panel và trọng số ban đầu cho cả hai phần. C2 tính CI95 của hiệu giữa hai đóng góp "
+            "trên các lượt cùng có giao.", "",
+            "| Đối chứng | Chỉ số | PQ toàn FOCUS | Đóng góp xband [CI95] | Đóng góp còn lại [CI95] | "
+            "Còn lại trừ xband [CI95] | Có giao / tổng |",
+            "|---|---|---:|---:|---:|---:|---:|", *rows, "", " · ".join(links)]
+
+
+def ablation_vocal_groups(path, selection, operating_path):
+    """Read contributions to the FOCUS mean separately from estimates averaged within each song group."""
+    frozen = frozen_panel_points(operating_path, selection).get("FOCUS_union")
+    if not frozen:
+        return []
+    required = dict(arm=selection["selected_arm"], freeze_commit=frozen["freeze_commit"], seed=frozen["seed"],
+                    focus_sources=frozen["n_sources"], focus_pairs=frozen["n_pairs"], draws=frozen["draws"], focus_k4="MATCH")
+    groups = {"vocal": "Có giọng", "instrumental": "Nhạc cụ"}
+    rows = []
+    for r in optional_summary(path):
+        if (r.get("control") not in ABLATION_LABELS or r.get("metric") not in METRICS[1:] or r.get("label") not in groups
+                or any(r.get(k) != v for k, v in required.items())):
+            continue
+        if not math.isclose(float(r["target_pq"]), float(frozen["target_pq"]), rel_tol=0, abs_tol=1e-10):
+            raise ValueError("Vocal and instrumental contributions use a different FOCUS PQ")
+        contribution = operating_effect(r, "contribution", "contribution")
+        within = operating_effect(r, "within_delta", "within")
+        rows.append(f"| {ABLATION_LABELS[r['control']]} | {r['metric']} | {groups[r['label']]} "
+                    f"({r['source_count']}/{r['pair_count']}) | {contribution} | {within} | "
+                    f"{r['supported_draws']} / {r['draws']} | {r['within_draws']} |")
+    if not rows:
+        return []
+    return ["", "### Đóng góp của bài có giọng và bài nhạc cụ vào fidelity bản phối", "",
+            "Các hiệu đều dùng PQ của toàn FOCUS. C3 chọn nghiệm riêng cho từng chỉ số trên toàn panel, "
+            "rồi dùng chính nghiệm đó trong cả hai nhóm. Đóng góp giữ trọng số của nhóm trong FOCUS. "
+            "Trung bình trong nhóm chia đóng góp cho tỷ trọng bài của nhóm trên từng lượt. "
+            "Hai đóng góp cộng lại cho hiệu toàn FOCUS đã được kiểm ở C1-149. Các CI95 dùng lượt có giao PQ. "
+            "Trung bình trong nhóm còn cần lượt lấy lại có ít nhất một bài thuộc nhóm ấy.", "",
+            "| Đối chứng | Chỉ số | Nhóm (bài/cặp) | Đóng góp vào FOCUS [CI95] | Trung bình trong nhóm [CI95] | "
+            "Có giao / tổng | Lượt cho trung bình nhóm |", "|---|---|---|---:|---:|---:|---:|", *rows, "",
+            "FOCUS lấy cả bảy biến thể của bài có giọng và chỉ lấy các biến thể đơn đã chọn ở bài nhạc cụ. "
+            f"Hai nhóm vì vậy cũng khác cơ cấu lỗi. [Phân rã bản phối của C3]({report_link(path)})"]
+
+
+def ablation_source_counts(jobs, selection, operating_path, out):
+    """Use C2's per-track effects at the panel match and keep track counts separate from draw counts."""
+    table, links, points, focus_counts = [], [], {}, {}
+    frozen = frozen_panel_points(operating_path, selection)
+    if "FOCUS_union" not in frozen:
+        return []
+    for family, slug in ABLATION_SLUGS.items():
+        folder = jobs / f"c2-v34-r2-{slug}-source-pairs-r1/collected/round2-source-pairs"
+        summary = folder / "result.json"
+        if not summary.is_file():
+            continue
+        result = json.loads(summary.read_text())
+        key = (result["status"], result["control"], result["selected_arm"], result["selected_w"], result["seed"])
+        if (key != ("COMPLETE_ROUND2_SOURCE_PAIRS", slug, selection["selected_arm"], selection["selected_w"], selection["seed"])
+                or result["freeze_commit"] != frozen["FOCUS_union"]["freeze_commit"]):
+            continue
+        for scope, label in (("FOCUS_union", "FOCUS/vocal"), ("DEV_FIT32", "DEV_FIT32"), ("vocal_panel", "Bản phối có giọng")):
+            panel = result["panels"][scope]
+            cells = []
+            for mode in ("same_w", "matched_panel_pq"):
+                r = panel[mode]
+                both, n = r["both_higher_sources"], r["evaluated_sources"]
+                cells.append(f"{both} / {n}" if both is not None and n else "—")
+                lsd = r["lsd"]
+                cells.append(f"{lsd['favorable_sources']} / {lsd['evaluated_sources']}"
+                             if lsd["favorable_sources"] is not None and lsd["evaluated_sources"] else "—")
+            table.append(f"| {label} ({panel['n_sources']}/{panel['n_pairs']}) | {ABLATION_LABELS[family]} | "
+                         + " | ".join(cells) + " |")
+        source_file = folder / "paired_sources.csv"
+        links.append(f"[Kết quả theo bài trước hệ {ABLATION_LABELS[family].lower()}]({report_link(source_file)})")
+        focus = result["panels"]["FOCUS_union"]["matched_panel_pq"]
+        focus_counts[family] = (focus["both_higher_sources"], focus["lsd"]["favorable_sources"])
+        values = {}
+        for row in optional_summary(source_file):
+            if (row["scope"], row["comparison"], row["control"]) != ("FOCUS_union", "matched_panel_pq", slug):
+                continue
+            if (float(row["target_w"]) != selection["selected_w"] or not row["delta_mel_ssim"] or not row["delta_mmsnr"]):
+                continue
+            if row["source_id"] in values or not math.isclose(float(row["panel_target_pq"]), focus["target_pq"], abs_tol=1e-10):
+                raise ValueError(f"Incompatible FOCUS source rows for {slug}")
+            values[row["source_id"]] = (float(row["delta_mel_ssim"]), float(row["delta_mmsnr"]))
+        if values:
+            count = sum(mel > 0 and snr > 0 for mel, snr in values.values())
+            if len(values) != focus["evaluated_sources"] or count != focus["both_higher_sources"]:
+                raise ValueError(f"Source-level fidelity counts differ from the {slug} summary")
+            points[family] = sorted(values.values())
+    if not table:
+        return []
+    lines = ["", "### Bao nhiêu bài cải thiện ở điểm vận hành của panel?", "",
+             "C2 áp w của bản đầy đủ và nghiệm đối chứng mạnh nhất của từng chỉ số trên toàn panel cho từng bài. "
+             "Mỗi bài đóng góp một lần. Hai cột fidelity đếm bài có cả Mel-SSIM và Multi-Mel-SNR cùng tăng. "
+             "Hai cột LSD đếm bài có phổ gần bản sạch hơn.", "",
+             "| Panel (bài/cặp) | Đối chứng | Cả hai fidelity tăng, cùng w | LSD giảm, cùng w | "
+             "Cả hai fidelity tăng, cùng PQ panel | LSD giảm, cùng PQ panel |",
+             "|---|---|---:|---:|---:|---:|", *table, "", " · ".join(links)]
+    k4_path = operating_path.parent.parent / "sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv"
+    checked = set()
+    for r in optional_summary(k4_path):
+        ref = r["reference"]
+        if (ref not in focus_counts or r["arm"] != selection["selected_arm"] or r["scope"] != "FOCUS_union"
+                or (r["n_sources"], r["n_pairs"]) != (frozen["FOCUS_union"]["n_sources"], frozen["FOCUS_union"]["n_pairs"])
+                or r["k4_status"] != "MATCH"):
+            continue
+        if (int(r["sign_mismatched_sources"]) or not math.isclose(float(r["target_pq"]), float(frozen["FOCUS_union"]["target_pq"]), abs_tol=1e-10)
+                or (int(r["both_higher_sources"]), int(r["lower_lsd_sources"])) != focus_counts[ref]):
+            raise ValueError("The FOCUS source counts differ from C3's independent recomputation")
+        checked.add(ref)
+    if checked == ABLATION_LABELS.keys():
+        lines.extend(("", "C1-151 hoàn tất. C3 tính lại bốn số đếm ở cùng PQ trên FOCUS từ điểm gốc. "
+                      f"Dấu của ba chỉ số khớp theo từng bài và đối chứng. [Kiểm độc lập C1-151]({report_link(k4_path)})"))
+    if points:
+        figure = "P1_ABLATION_SOURCES.png"
+        fig, axes = plt.subplots(1, len(points), figsize=(4.2 * len(points), 3.5), sharex=True, sharey=True, squeeze=False)
+        for ax, (family, values) in zip(axes[0], points.items()):
+            xs, ys = zip(*values)
+            ax.axhline(0, color="#818a90", lw=.9)
+            ax.axvline(0, color="#818a90", lw=.9)
+            ax.scatter(xs, ys, color="#176a67", edgecolor="white", linewidth=.45, s=33, alpha=.85)
+            ax.set_title(ABLATION_LABELS[family], fontsize=11)
+            ax.set_xlabel("ΔMel-SSIM")
+            ax.spines[["right", "top"]].set_visible(False)
+        axes[0, 0].set_ylabel("ΔMulti-Mel-SNR, dB")
+        fig.suptitle("Hiệu của bản đầy đủ trên từng bài ở cùng PQ toàn FOCUS")
+        fig.tight_layout()
+        fig.savefig(out / figure, dpi=150, bbox_inches="tight", pad_inches=.14)
+        plt.close(fig)
+        lines.extend(("", f"![Hiệu của từng bài FOCUS tại PQ của panel]({figure})", "",
+                      "Mỗi chấm là một bài ở nghiệm của panel gốc. Hai hình dùng chung thang đo. "
+                      "Góc trên bên phải chứa các bài có cả hai fidelity cao hơn đối chứng. "
+                      "Trong C1-149, mỗi lượt bootstrap dựng lại nghiệm và so sánh trung bình trên các bài được lấy lại."))
+    return lines
+
+
+def ablation_error_table(path, selection, fixed_refs, paired):
+    """Show source-paired fixed-strength contrasts for the four locked attributes and raw KL."""
+    attr_path = path.with_name("e3_type_errors.csv")
+    results = {}
+    for r in optional_summary(attr_path):
+        metric, ref = r.get("metric"), r.get("reference")
+        if (metric not in FOCUS_TYPE_ERRORS or r.get("scope") != "locked_single" or r.get("label") != FOCUS_TYPE_ERRORS[metric]
+                or ref not in fixed_refs or r.get("arm") != selection["selected_arm"] or r.get("seed") != str(selection["seed"])):
+            continue
+        n = int(r["n_sources"])
+        if not n:
+            continue
+        if (not 0 < n <= int(r["target_sources"]) or not n <= int(r["n_pairs"]) <= int(r["target_pairs"])
+                or int(r["draws"]) != (selection["draws"] if n > 1 else 0)):
+            raise ValueError(f"Inconsistent source coverage for {metric} and {ref}")
+        if (metric, ref) in results:
+            raise ValueError(f"Duplicate fixed-strength error contrast for {metric} and {ref}")
+        results[metric, ref] = r
+    links = [f"[Sai số trên các biến thể đơn]({report_link(attr_path)})"] if results else []
+    for ref in fixed_refs:
+        if ("FOCUS_union", ref, "kl") in paired:
+            results["kl", ref] = paired["FOCUS_union", ref, "kl"]
+    if any(("kl", ref) in results for ref in fixed_refs):
+        links.append(f"[KL ghép trên FOCUS]({report_link(path)})")
+    if not results:
+        return []
+    table = []
+    for metric, name in {**FOCUS_TYPE_ERRORS, "kl": "KL thô"}.items():
+        rows = [results.get((metric, ref)) for ref in fixed_refs]
+        sizes = {(r["target_sources"], r["target_pairs"]) for r in rows if r}
+        if not sizes:
+            continue
+        if len(sizes) != 1:
+            raise ValueError(f"Different target panels for the fixed-strength {metric} contrasts")
+        (n, pairs), = sizes
+        field = "mean_delta" if metric == "kl" else "delta_error"
+        effects = [fixed_source_interval(r, field, digits=7) for r in rows]
+        label = "xband (sai số cosin)" if name == "xband" else name
+        table.append(f"| {label} | {n} / {pairs} | " + " | ".join(effects) + " |")
+    k4_path = path.parent.parent / "sc203-c3-v34-hc1-attribute-ablations-k4-r1/frozen_ablation_attributes_k4.csv"
+    confirmed = {(r["metric"], r["reference"], r["n_sources"], r["n_pairs"]) for r in optional_summary(k4_path)
+                 if r["arm"] == selection["selected_arm"] and r["checkpoint_sha256"] == selection["checkpoint_sha256"]
+                 and r["seed"] == str(selection["seed"]) and r["k4_status"] == "MATCH"
+                 and Path(r["published_ref"]).name == path.parent.name}
+    reported = {(m, ref, r["n_sources"], r["n_pairs"]) for (m, ref), r in results.items()}
+    verification = (f"C3 đã tính lại {len(reported)}/{len(reported)} hiệu và CI95 từ điểm gốc. "
+                    if reported <= confirmed else "")
+    if verification:
+        links.append(f"[Kiểm độc lập C1-150]({report_link(k4_path)})")
+    return ["", "#### Sai số theo loại lỗi và KL khi thêm từng đầu vào", "",
+            f"Cả hai hệ trong mỗi phép so đều dùng w={selection['selected_w']:g}. Hiệu dương nghĩa là "
+            "sai số thuộc tính hoặc KL tăng ở bản đầy đủ. Mỗi loại lỗi dùng các biến thể đơn đã khóa. "
+            "CI95 riêng từng chỉ số lấy lại bài trong chính nhóm đó. KL dùng hợp FOCUS/vocal. "
+            "Nếu chỉ một phần nhóm có điểm, ô ghi số bài/cặp đã dùng.", "",
+            "| Chỉ số | Bài / cặp đích | Thêm nhãn khi giữ stem [CI95] | Thêm stem khi giữ nhãn [CI95] |",
+            "|---|---:|---:|---:|", *table, "",
+            verification + "Luật G1 dùng hệ tham chiếu S cho bốn sai số và KL. "
+            + " · ".join([*links, "[Luật G1](../v33/G1_RULE.md)"])]
+
+
 def frozen_ablations(path, selection):
     """Read fixed-strength and matched-PQ comparisons for C2's two trained ablations."""
     panels = {"FOCUS_union": ("FOCUS/vocal", selection["n_sources"], selection["n_pairs"]),
@@ -1657,7 +1914,7 @@ def frozen_ablations(path, selection):
     cells = {}
     for row in optional_summary(path):
         scope, ref, metric = row.get("scope"), row.get("reference"), row.get("metric")
-        if (scope not in panels or ref not in refs or metric not in METRICS or row.get("arm") != arm
+        if (scope not in panels or ref not in refs or metric not in (*METRICS, "visqol", "kl") or row.get("arm") != arm
                 or row.get("seed") != str(selection["seed"]) or not int(row["n_sources"])):
             continue
         _, size, pairs = panels[scope]
@@ -1671,19 +1928,13 @@ def frozen_ablations(path, selection):
             raise ValueError(f"Duplicate ablation contrast for {key}")
         cells[key] = row
     same_w, matched_pq = [], []
+    fixed_refs = [family + suffix for family in ABLATION_LABELS]
+    fixed_metrics = (*METRICS, "visqol") if any(ref in fixed_refs and metric == "visqol" for _, ref, metric in cells) else METRICS
     for scope, (panel, size, pairs) in panels.items():
         for family, label in ABLATION_LABELS.items():
-            fixed = [cells.get((scope, family + suffix, metric)) for metric in METRICS]
+            fixed = [cells.get((scope, family + suffix, metric)) for metric in fixed_metrics]
             if any(fixed):
-                effects = []
-                for r in fixed:
-                    if not r:
-                        effects.append("—")
-                        continue
-                    effect = effect_interval(r, "mean_delta", "lo", "hi")
-                    if (int(r["n_sources"]), int(r["n_pairs"])) != (size, pairs):
-                        effect += f" ({r['n_sources']} / {r['n_pairs']})"
-                    effects.append(effect)
+                effects = [fixed_source_interval(r) for r in fixed]
                 same_w.append(f"| {panel} ({size}/{pairs}) | {label} | " + " | ".join(effects) + " |")
             ref = family + "_AT_MATCHED_PQ"
             mel, snr = (cells.get((scope, ref, metric)) for metric in METRICS[1:])
@@ -1701,7 +1952,8 @@ def frozen_ablations(path, selection):
             counts = f"{support} / {draws} | {missing} | {wins} / {draws}" if draws else "— | — | —"
             matched_pq.append(f"| {panel} | {mel['n_sources']} / {mel['n_pairs']} | {label} | "
                               f"{float(mel['target_pq']):.5f} | {effects[0]} | {effects[1]} | {counts} |")
-    if not same_w and not matched_pq:
+    errors = ablation_error_table(path, selection, fixed_refs, cells)
+    if not same_w and not matched_pq and not errors:
         return [], {}
     lines = ["", "### Đóng góp của nhãn lỗi và nhánh giọng ở điểm đã khóa", "",
              f"Mỗi hiệu lấy prompt-vocal w={selection['selected_w']:g} trừ hệ bỏ một đầu vào. "
@@ -1709,10 +1961,13 @@ def frozen_ablations(path, selection):
     if same_w:
         lines.extend(("", "Ở cùng w, mỗi ô ghi hiệu [CI95 theo bài]. Nếu chỉ một phần panel có điểm, "
                       "số bài/cặp dùng cho ô đó nằm trong ngoặc.", "",
-                      "| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB |",
-                      "|---|---|---:|---:|---:|", *same_w))
+                      "| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB |"
+                      + (" ΔViSQOL |" if "visqol" in fixed_metrics else ""),
+                      "|---|---|" + "---:|" * len(fixed_metrics), *same_w))
+    lines.extend(errors)
     if matched_pq:
-        lines.extend(("", "Ở cùng PQ, C3 tìm mọi giao điểm trên năm mức w của riêng từng hệ bỏ đầu vào và lấy fidelity "
+        lines.extend(("", "#### Fidelity của bản phối ở cùng PQ", "",
+                      "C3 tìm mọi giao điểm trên năm mức w của riêng từng hệ bỏ đầu vào và lấy fidelity "
                       "cao nhất cho từng chỉ số. Hiệu điểm để trống nếu đường trung bình thiếu giao. CI95 dùng các lượt "
                       "có giao. Số lượt cả hai hiệu cùng dương dùng toàn bộ lượt lấy lại bài.", "",
                       "| Panel | Bài / cặp | Đối chứng | PQ đích | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | "
@@ -1722,7 +1977,9 @@ def frozen_ablations(path, selection):
                   if scope == "FOCUS_union" and metric in METRICS[1:]
                   and (int(r["n_sources"]), int(r["n_pairs"])) == (selection["n_sources"], selection["n_pairs"])
                   and (r["mean_delta"] or r.get("conditional_lo"))}
-    return [*lines, "", f"[Hiệu theo nguồn và mọi nghiệm của đường trung bình do C3 giao]({report_link(path)})"], full_focus
+    if same_w or matched_pq:
+        lines.extend(("", f"[Hiệu theo nguồn và mọi nghiệm của đường trung bình do C3 giao]({report_link(path)})"))
+    return lines, full_focus
 
 
 def frozen_pq_profile(path, selection):
@@ -3098,6 +3355,16 @@ def main():
         if ablation_lines:
             selection_lines.extend(frozen_spectral_comparisons(ablation_dir / "matched_lsd_visqol.csv",
                 base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv", selected, ablations=True))
+        if current_hc1 and selected:
+            jobs = c2_dir / "jobs"
+            frozen_mixture = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+            selection_lines.extend(ablation_vocal_groups(
+                base / "sc203-c3-v34-hc1-ablation-vocal-strata-r1/ablation_vocal_strata.csv", selected, frozen_mixture))
+            selection_lines.extend(ablation_source_counts(jobs, selected, frozen_mixture, out))
+            selection_lines.extend(ablation_xband_components(
+                jobs / "c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel", selected))
+            selection_lines.extend(xband_at_own_pq(
+                jobs / "c2-v34-r2-ablations-xband-r1/collected/round2-xband", selected["selected_w"], ablations=True))
     e0_lines = []
     if grid_sizes == {"16"} and dft_release and candidate_arm != PRACTICAL[1]:
         e0_lines = design_power_summary(base / "sc203-c3-v34-joint-power16-r1/joint_power.csv", PRACTICAL[1])

@@ -124,7 +124,12 @@
 
 - C3-v35-028 hoàn tất C1-149. Ở cùng PQ trên 28 bài FOCUS/140 cặp, H-C1 vượt hệ bỏ stem ở cả hai fidelity (9.515/10.000 lượt cùng dương, 9.537 lượt giao). Trước hệ bỏ nhãn, cả hai CI95 chứa 0 (4.405/10.000 lượt cùng dương). Trên 17 bài có giọng/119 cặp, C3 hoàn tất phép ghép của C1-147. Có 8.880/10.000 lượt cùng đạt điều kiện bản phối và giọng, 50 lượt thiếu giao. P1, Phần II và bản thảo đã có các kết quả theo nguồn. [Ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv) · [Giọng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Số lượt đạt](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_mix_vocal_joint.csv)
 
+- C1-150 đã kiểm đủ bốn thuộc tính theo mask đơn và KL trên FOCUS cho cả hai ablation ở w=0,50. C2-158/159 giao hiệu theo từng bài, phân rã xband ở PQ toàn FOCUS và phép so tại PQ riêng của xband. C3-v35-030 giao thêm đóng góp của bài có giọng và bài nhạc cụ trên cùng nghiệm FOCUS. [Hiệu thuộc tính đã kiểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-attribute-ablations-k4-r1/frozen_ablation_attributes_k4.csv) · [Tám hàng phân nhóm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-vocal-strata-r1/ablation_vocal_strata.csv)
+
+- C1-151 hoàn tất ở C3-v35-032. Trên FOCUS 28 bài/140 cặp, C3 xác nhận bốn số đếm ở PQ panel và dấu theo từng bài của C2-158. P1, báo cáo cho thầy và trang 2 của bài đã có kết quả. [Số bài tăng cả hai fidelity và giảm LSD](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv)
+
 ## IN PROGRESS
+
 
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
