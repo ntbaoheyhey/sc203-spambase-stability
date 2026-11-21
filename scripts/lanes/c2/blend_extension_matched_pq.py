@@ -16,18 +16,30 @@ C2_OUTPUT = ROOT / 'outputs/lanes/c2'
 STRENGTHS = (0, 250, 500, 750, 1000)
 
 
-def completed_sources(table, arms, metrics, *, include_pilot=False):
+def completed_sources(table, arms, metrics, *, include_pilot=False, scope='DEV_FIT32',
+                      require_all_blend_arms=True):
     request = json.loads((C2_OUTPUT / 'requests/v34_e3_iad_devfit32_full.json').read_text())
     if request['split'] != 'DEV_FIT' or request['gate_eligible']:
         raise ValueError('Expected the exploratory E3 DEV_FIT request')
-    members = {r['row_id']: r['source_id'] for r in request['items']}
-    counts = Counter(members.values())
+    members = {r['row_id']: r for r in request['items']}
+    if scope == 'FOCUS_union':
+        from e0_focus_v34 import population
+        _, _, eligible = population(members)
+    elif scope == 'DEV_FIT32':
+        eligible = members.keys()
+    else:
+        raise ValueError(f'Unknown DEV_FIT population {scope}')
+    counts = Counter(members[key]['source_id'] for key in eligible)
     if not include_pilot:
         pilot = json.loads((C2_OUTPUT / 'devfit4_coverage_v33.json').read_text())
-        for sid in {members[key] for key in pilot['canonical_row_ids']}:
-            del counts[sid]
+        for sid in {members[key]['source_id'] for key in pilot['canonical_row_ids']}:
+            counts.pop(sid, None)
     scores = {}
-    for row in score_rows(table, arms):
+    for row in score_rows(table, arms, require_all_blend_arms=require_all_blend_arms):
+        if scope == 'FOCUS_union' and 'scope' not in row:
+            raise ValueError('FOCUS requires source means explicitly marked scope=FOCUS_union')
+        if (row.get('scope') or 'DEV_FIT32') != scope:
+            continue
         sid, arm, metric = row['source_id'], row['arm'], row['metric']
         if sid not in counts or metric not in metrics:
             continue

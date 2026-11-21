@@ -29,14 +29,14 @@ def blend_grid(request_path=None):
     return arms, np.array([weights[arm] for arm in arms], dtype=float)
 
 
-def score_rows(path, arms):
+def score_rows(path, arms, *, require_all_blend_arms=True):
     selected = set(arms)
     with path.open(newline='') as stream:
         for row in csv.DictReader(stream):
             arm = row['arm']
             if arm in selected:
                 yield row
-            elif arm.startswith('BLEND_'):
+            elif require_all_blend_arms and arm.startswith('BLEND_'):
                 raise ValueError(f'Missing coordinate for scored arm {arm}. Supply its C4 --blend-request.')
 
 
