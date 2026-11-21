@@ -24,6 +24,7 @@ if __name__=='__main__':
     p.add_argument('--dft0-covariance', action='store_true', help='Report both PQ variances, their covariance and the paired E3-DFT0 SD')
     p.add_argument('--scalar-guard-power', action='store_true', help='Bound full-rule power with the available FOCUS noninferiority tests')
     p.add_argument('--matched-null-only', action='store_true', help='Calibrate the matched PQ tests on the uniform FOCUS source distribution')
+    p.add_argument('--e0-candidate-family', help='Use this delivered arm family for E0 power, PQ support and covariance (default IAD_SONIC)')
     p.add_argument('--focus-sources-only', action='store_true', help='Refresh the masked per-source PQ and fidelity table')
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
@@ -128,6 +129,8 @@ if __name__=='__main__':
         spec['dft0_covariance'] = args.dft0_covariance
         spec['scalar_guard_power'] = args.scalar_guard_power
         spec['matched_null_only'] = args.matched_null_only
+        if args.e0_candidate_family:
+            spec['e0_candidate_family'] = args.e0_candidate_family
         spec['focus_sources_only'] = args.focus_sources_only
         if args.pq_profile_only:
             with (OUT/'devfit32_v34/e0_label_profile_support.csv').open() as f:

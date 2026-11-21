@@ -59,7 +59,8 @@ def main(spec,out):
     out.mkdir(exist_ok=True)
     records=[]
     all_arms={a for k,a,v in spec['data']}
-    for arm in sorted(a for a in all_arms if a.startswith(('IAD_ORACLE_w','IAD_SONIC_w'))):
+    practical_prefix = spec.get('e0_candidate_family','IAD_SONIC') + '_w'
+    for arm in sorted(a for a in all_arms if a.startswith(('IAD_ORACLE_w',practical_prefix))):
         ctrl='DFT0_ORACLE' if arm.startswith('IAD_ORACLE') else 'DFT0_SONIC'
         sample=cube(spec,arm,ctrl);nfit=len(sample)
         if nfit<2:

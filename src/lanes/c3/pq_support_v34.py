@@ -5,7 +5,7 @@ from collections import Counter
 import numpy as np
 
 from devfit32_tables_v34 import draws
-from e0_focus_v34 import BLENDS, blend_grid, paired_matrix, population, practical_covariances, write
+from e0_focus_v34 import BLENDS, blend_grid, operating_grid, paired_matrix, population, practical_covariances, write
 
 
 def bracketed(target, left, right):
@@ -37,7 +37,7 @@ def complete_grid_counts(endpoints, grid, indices):
 def summarize(spec, out, *, include_covariance=False):
     members = spec['rows']
     scores = {(key, arm): values for key, arm, values in spec['data']}
-    arms = [f'IAD_SONIC_w{w:04d}' for w in (0,250,500,750,1000)]
+    arms = operating_grid(spec)
     _, _, focus = population(members)
     results = []
     for scope, keys in [('DEV_FIT32', set(members)), ('FOCUS_union', focus)]:

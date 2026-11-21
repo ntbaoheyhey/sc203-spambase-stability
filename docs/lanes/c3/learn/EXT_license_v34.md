@@ -14,4 +14,8 @@ Danh mục đính chính của SigSep ghi nhận âm nhạc cụ lọt vào stem
 
 Trong bản phát hành SonicMaster, source_id là ID Jamendo. Tên nghệ sĩ của một ID có thể được đọc từ trang track hoặc từ trường artist_name trong phần metadata gốc JamendoMaxCaps. C3 đối chiếu ID và tên với TRAIN phát hành rồi ghi liên kết cho từng kết quả. Với bản ghi lịch sử DISCO còn kiểm được thời lượng 216 giây. [Định nghĩa ID của SonicMaster](https://huggingface.co/datasets/amaai-lab/SonicMasterDataset/blob/04cc0dd51ff748b41373308d9ee152796c840233/README.md) · [Cấu trúc metadata JamendoMaxCaps](https://huggingface.co/datasets/amaai-lab/JamendoMaxCaps/blob/13090d785d071dcd617636deaa4a9775936ac995/README.md) · [Bảng ứng viên và trang nguồn](../../../../outputs/lanes/c3/ext_v34/candidate_artists_v34.csv)
 
+SigSep ghi rằng nhóm SiSEC đã nhận quyền từ Mike Senior để làm DSD100. Trang phát hành dẫn người dùng đến thư viện Mixing Secrets để xác định quyền cho mục đích của từng dự án. Hồ sơ của SC203 còn thiếu thỏa thuận nghiên cứu cho 54 bài DSD đã stage. [Nguồn và quyền sử dụng DSD100](https://sigsep.github.io/datasets/dsd100.html) · [FAQ của thư viện multitrack](https://www.cambridge-mt.com/ms3/mtk-faq/)
+
+Khi trang Jamendo của một ID trả HTTP 404, có thể tra bản ghi của nhà cung cấp Jamendo trong Openverse. Trường `foreign_landing_url` nối được chính xác ID 1333793, còn `creator_url` cho biết artist ID 428682. Tên bài và thời lượng 311 giây khớp thông tin phát hành của TRAIN. [Bản ghi Openverse cho Slingshot Miracle](https://api.openverse.org/v1/audio/7b021c49-0fad-4d03-991c-30fec76b02e2/)
+
 [Kết quả staging và đối chiếu TRAIN trên 94 nguồn EXT](../EXT_v34.md)

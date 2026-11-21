@@ -57,4 +57,10 @@ Lượt vocal thực dụng đầu thu 2.886 khoảng cách. Phần phục hồi
 
 ## C3-v34 · lưới 16 và C1-125
 
-C1-125 đã có K4 lưới 16 tại w=0,25, 4/4 hàng khớp từ điểm gốc. C3-v34-083 đã giao cho C1/C2/C4 và đính chính hai chữ số làm tròn trong C3-v34-081. C3-v34-082 ghi nguồn Openverse cho ứng viên EXT cuối cùng. Shuffle đã đủ 3.648/3.648 thành phần trên 32 nguồn. Thu tiếp mô phỏng toàn luật joint-power16-r1, hai batch bổ sung cho baseline và ba lượt vocal. [K4 lưới 16](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv) · [Bảng đối chiếu nghệ sĩ](../../../outputs/lanes/c3/ext_v34/candidate_artists_v34.csv)
+C1-125 đã có K4 lưới 16 tại w=0,25, 4/4 hàng khớp từ điểm gốc. C3-v34-083 đã giao cho C1/C2/C4 và đính chính hai chữ số làm tròn trong C3-v34-081. C3-v34-082 ghi nguồn Openverse cho ứng viên EXT cuối cùng. Shuffle đã đủ 3.648/3.648 thành phần trên 32 nguồn. C3-v34-085 đã giao đủ 2.142 khoảng cách POST/năm nội điểm. [K4 lưới 16](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv) · [Bảng đối chiếu nghệ sĩ](../../../outputs/lanes/c3/ext_v34/candidate_artists_v34.csv)
+
+## E0 sau quyết định C1-128
+
+C1 giữ DEV_GATE đóng cho E3 trong thiết kế đã xét. Pin f9c968b9c1 chứa 325 kịch bản toàn luật và 75 kịch bản hiệu chuẩn trên FOCUS 28 nguồn/140 cặp. Trong kịch bản thiết kế, E3 w=0,25 có power 12,81% [CI95 MC 12,17% đến 13,48%] ở n=128 và 48,05% [47,07% đến 49,03%] ở n=256. [Bảng power](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv) · [Hiệu chuẩn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-matched-null16-r1/matched_null_calibration.csv)
+
+C3-v34-089 đã giao đủ 15 hiệu ViSQOL và 15 hiệu FAD của shuffle so với E3 cùng w trên ba panel. H-C1 dùng tên arm C2 đặt trong request DEV_FIT32. Khi có điểm và embedding của prompt-vocal, dùng `--e0-candidate-family IAD_PLABELS_VSTEM_SONIC`. Hai họ ablation là `IAD_PNULL_VSTEM_SONIC` và `IAD_PLABELS_VNULL_SONIC`. Phép thử bằng dữ liệu giả đã phân biệt điểm H-C1 với E3 khi cả hai cùng có mặt.

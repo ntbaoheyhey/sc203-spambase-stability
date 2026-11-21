@@ -14,6 +14,21 @@ SEED=20261120
 DRAWS=10000
 
 
+def operating_grid(spec):
+    """Use the five delivered strengths of the candidate named for this E0 run."""
+    family = spec.get('e0_candidate_family', 'IAD_SONIC')
+    return [f'{family}_w{w:04d}' for w in (0, 250, 500, 750, 1000)]
+
+
+def practical_families(arms):
+    families = set()
+    for arm in arms:
+        family, marker, strength = arm.rpartition('_w')
+        if marker and strength.isdigit() and arm.startswith('IAD') and not arm.startswith('IAD_ORACLE'):
+            families.add(family)
+    return families
+
+
 def blend_grid(spec):
     points = spec.get('grid_points', 11)
     if points == 11:
@@ -140,7 +155,7 @@ def main(spec,out):
                           paired_sd=sd,true_distance_from_null=effect,alpha=alpha,power=.8,
                           planned_n=n_required(sd,effect,alpha),available_gate_sources=256))
     # Preserve the observed fast block while complementary ViSQOL or DFT0 is incomplete.
-    practical = sorted(a for a in all_arms if a.startswith('IAD_SONIC_w'))
+    practical = sorted(a for a in all_arms if a.startswith(spec.get('e0_candidate_family','IAD_SONIC')+'_w'))
     covs.extend(practical_covariances(rows,scores,focus,practical))
     for r in spec['pq_repeats']:
         noise.append(r)

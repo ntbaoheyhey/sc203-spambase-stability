@@ -55,6 +55,8 @@ class FrozenBlend(unittest.TestCase):
         from src.lanes.c3.refresh_devfit32_v34 import apply_pcm_aliases
         scores['a','IAD_SHUFFLE_SONIC_w0250'] = {'pq':3.}
         scores['b','IAD_SHUFFLE_SONIC_w0250'] = {'pq':100.}
+        scores['a','IAD_SONIC_w0000']['visqol'] = 3.6
+        scores['b','IAD_SONIC_w0000']['visqol'] = 1.5
         alias = {(k,'IAD_SHUFFLE_SONIC_w0000'):'IAD_SONIC_w0000' for k in members}
         apply_pcm_aliases(alias,scores,{})
         shuffle = {(r['source_id'],r['arm']):r for r in c.focus_source_rows(members,scores,focus,['S','X'])
@@ -63,6 +65,16 @@ class FrozenBlend(unittest.TestCase):
         self.assertEqual(shuffle['s1','IAD_SHUFFLE_SONIC_w0000']['value'],1.)
         self.assertEqual(shuffle['s1','IAD_SHUFFLE_SONIC_w0250']['value'],3.)
         self.assertEqual(shuffle['s2','IAD_SHUFFLE_SONIC_w0250']['n_eligible'],0)
+        visqol_rows = [r for r in c.focus_source_rows(members,scores,focus,['S','X'])
+                       if r['metric']=='visqol']
+        self.assertEqual(len(visqol_rows),2*15)
+        quality = next(r for r in visqol_rows if r['source_id']=='s1' and r['arm']=='IAD_SHUFFLE_SONIC_w0000')
+        self.assertEqual((quality['n_variants'],quality['n_eligible'],quality['value']),(1,1,3.6))
+        candidate = 'IAD_PLABELS_VSTEM_SONIC_w0250'
+        scores['a',candidate] = {'visqol':4.1}
+        extra = [r for r in c.focus_source_rows(members,scores,focus,['S','X'])
+                 if r['arm']==candidate and r['metric']=='visqol']
+        self.assertEqual([(r['source_id'],r['value']) for r in extra],[('s1',4.1),('s2',None)])
         row=next(r for r in c.dft0_pq_covariances(members,scores,focus) if r['scope']=='FOCUS_union')
         self.assertEqual((row['n_sources'],row['n_pairs'],row['mean_delta'],row['sd_delta']),(2,2,1.,0.))
         self.assertEqual(row['covariance_e3_dft0'],2.)
@@ -161,6 +173,46 @@ class FrozenBlend(unittest.TestCase):
         outside = matched_null_result(null,trial,np.full(2,np.nan))
         self.assertEqual(outside['status'],'ASSUMED_PQ_OUTSIDE_FOCUS_BLEND_SUPPORT')
         self.assertNotIn('holm_any_rate',outside)
+
+    def test_round_two_e0_uses_the_requested_family_even_when_e3_scores_exist(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            import e0_focus_v34 as e0
+            import joint_power_v34 as joint
+        spec = dict(e0_candidate_family='IAD_PLABELS_VSTEM_SONIC', grid_points=16, rows={}, data=[])
+        selected = e0.operating_grid(spec)
+        original = e0.operating_grid({})
+        pq = {arm:e0.BLEND_ALPHA[arm] for arm in e0.FROZEN_BLENDS}
+        pq.update(dict.fromkeys(original, .2))
+        pq.update(dict.fromkeys(selected, .8))
+        pq['DFT0_SONIC'] = .45
+        vectors = {}
+        for source in range(28):
+            count = 7 if source < 17 else (1 if source == 27 else 2)
+            for variant in range(count):
+                key = f'{source:02}-{variant}'
+                spec['rows'][key] = dict(source_id=str(source), types=['dark'], hidden_clipping=[False],
+                                         vocal_label='vocal' if source < 17 else 'instrumental')
+                for arm, value in pq.items():
+                    spec['data'].append([key, arm, dict(pq=value, mel_ssim=.1+value, mmsnr=2*value)])
+                for arm in ('C','S',*original):
+                    vectors[key,arm] = np.zeros(2)
+        with TemporaryDirectory() as directory, patch.object(joint,'DRAWS',20):
+            out = Path(directory)
+            joint.calibrate_matched_null(spec,out)
+            with (out/'matched_null_calibration.csv').open() as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual({r['arm'] for r in rows},set(selected))
+            self.assertEqual(len(rows),75)
+            for r in rows:
+                expected = {'FIT_PLUGIN':.8,'ZERO':.45,'MINUS_0_025':.425}[r['pq_scenario']]
+                self.assertAlmostEqual(float(r['target_pq']),expected)
+            (out/'focus_type_margins.csv').write_text('type,ni_margin\n'+''.join(
+                kind+',0.01\n' for kind in joint.TYPE_ENDPOINTS))
+            joint.summarize(spec,vectors,out)
+            with (out/'joint_power.csv').open() as f:
+                missing = list(csv.DictReader(f))
+        self.assertEqual({r['arm'] for r in missing},set(selected))
+        self.assertTrue(all(r['missing_embedding_cells']=='140' for r in missing))
 
     def test_conditioning_k4_keeps_all_crossings_and_counts_joint_signs(self):
         from src.lanes.c3.iad_s_k4_v34 import check_conditioning

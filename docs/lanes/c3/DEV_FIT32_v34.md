@@ -361,6 +361,21 @@ Trên bảy nguồn có đủ lưới blend 11 mức, tám biến thể cho PQ t
 | Hợp FOCUS/vocal, w=0,25 | 28 / 140 | −0,09906 [−0,11825 đến −0,08142] | −0,613 [−0,854 đến −0,426] | −0,22373 [−0,38922 đến −0,07682] |
 | Hợp FOCUS/vocal, w=1 | 28 / 140 | −0,37653 [−0,40862 đến −0,34413] | −2,904 [−3,482 đến −2,358] | −0,88835 [−1,25055 đến −0,55522] |
 
+Ở cùng w, hoán đổi X làm giảm ViSQOL và tăng FAD-CLAP trên cả ba panel tại cả bốn w dương. Cả 12 khoảng của từng metric đều nằm về phía bất lợi. Các CI95 là khoảng riêng cho từng w, tính với cùng 10.000 lượt nguồn và một hoán vị donor cố định (seed 20333). So sánh FAD dùng chênh lệch của hai khoảng cách tới C, tính lại trên toàn panel trong mỗi lượt. Tại w=0, cả hai hiệu và các cận đều bằng 0 ở ba panel.
+
+| Panel | Nguồn / cặp | w | ΔViSQOL, shuffle trừ E3 [CI95] | ΔFAD-CLAP, shuffle trừ E3 [CI95] |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | 0,25 | −0,15664 [−0,18736 đến −0,13008] | +0,04177 [+0,02327 đến +0,07522] |
+| DEV_FIT32 | 32 / 224 | 1,00 | −0,64989 [−0,70655 đến −0,59285] | +0,17388 [+0,16174 đến +0,27922] |
+| FOCUS | 28 / 140 | 0,25 | −0,16988 [−0,20621 đến −0,13843] | +0,06649 [+0,03451 đến +0,11913] |
+| FOCUS | 28 / 140 | 1,00 | −0,65613 [−0,74196 đến −0,58139] | +0,19127 [+0,17777 đến +0,30197] |
+| Nguồn có giọng | 17 / 119 | 0,25 | −0,14652 [−0,17456 đến −0,11910] | +0,05186 [+0,02319 đến +0,09096] |
+| Nguồn có giọng | 17 / 119 | 1,00 | −0,63270 [−0,69223 đến −0,57002] | +0,22923 [+0,18802 đến +0,35804] |
+
+Hai bảng ghi đủ năm w cùng các đối chứng. [ViSQOL ghép theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-quality32-r2/e3_paired.csv) · [FAD-CLAP ghép trên ba panel](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-quality32-r2/fad32.csv)
+
+Bảng theo nguồn đã bổ sung 420 giá trị ViSQOL cho E3, IAD-S và shuffle ở năm w. Mỗi arm dùng đủ 140 biến thể của 28 nguồn FOCUS. Ba arm có ViSQOL trùng nhau trên từng nguồn khi w=0. [Bảng nguồn FOCUS đủ PQ, Mel-SSIM, Multi-Mel-SNR và ViSQOL của 15 arm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-focus-visqol15-r1/focus_source_arm_metric.csv)
+
 Trong phép lặp độc lập S trên một biến thể của mỗi nguồn, Mel, Multi-Mel-SNR, LSD và KL trùng ở 32/32 nguồn. PQ trùng ở 21/32, sai khác tuyệt đối lớn nhất là 0,00000525 điểm. [Hiệu ghép mọi w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_paired.csv) · [Sai số theo loại](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_type_errors.csv) · [Phép đo S lặp](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/repeat_noise_32.csv)
 
 Ở w=0,25 trên 12 nguồn FOCUS hiện đủ 11 mức blend, 55 biến thể cho PQ đích 7,57706. Đường blend giao tại α=0,12749. Miền IAD-S của cùng 12 nguồn là [7,58945 đến 7,63824], nên chưa xác định được hiệu điểm đồng thời. Trong 10.000 lượt lấy mẫu chung, 3.957 lượt có cả hai giao, 5.291 chỉ có blend, 455 chỉ có IAD-S và 297 thiếu cả hai. Trên 3.957 lượt có cả hai giao, CI95 có điều kiện của hiệu nhỏ hơn so với hai đối chứng là [0,00810 đến 0,04140] cho Mel và [−0,01064 đến 0,62778] dB cho Multi-Mel-SNR. Nếu dùng cả bảy biến thể của mỗi nguồn, bốn nhóm lượt trên 84 cặp lần lượt là 4.089, 5.330, 409 và 172. [Hai đối chứng trên cùng nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_joint_controls.csv) · [Các nghiệm trên đường trung bình](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_joint_control_crossings.csv) · [Bảng nguồn đúng mask FOCUS](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/focus_source_arm_metric.csv)
