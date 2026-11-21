@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
-from compare_vocal_operating_points import ARMS, MODELS, read_panel, summarize
+from compare_vocal_operating_points import ARMS, MODELS, measured_panel, read_panel, summarize
 
 
 class VocalOperatingPoints(unittest.TestCase):
@@ -65,6 +65,10 @@ class VocalOperatingPoints(unittest.TestCase):
             sources, pairs, target_n, target_pairs, values = read_panel(*inputs, pq, req)
             self.assertEqual((sources, pairs, target_n, target_pairs), (['a'], 2, 2, 3))
             np.testing.assert_allclose(values[0], 2.)
+            selected = ('IAD_SONIC_w0250', 'S')
+            panel = measured_panel([(inputs[0], set(selected))], pq, selected, req)
+            self.assertEqual((panel[0], panel[1]), (['a', 'b'], 3))
+            np.testing.assert_allclose(panel[-1][1], .25)
             populate(wrong_clean=True)
             with self.assertRaisesRegex(ValueError, 'Common clean'):
                 read_panel(*inputs, pq, req)
