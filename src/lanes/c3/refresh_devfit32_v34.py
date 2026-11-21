@@ -44,7 +44,7 @@ def main(spec,out):
     for name,code in spec.pop('analysis_files').items():
         if Path(name).name!=name or not name.endswith('.py'):raise ValueError('Unexpected module name')
         (source_root/name).write_text(code)
-    if spec.get('blend_k4',{}).get('published'):
+    if spec.get('blend_k4',{}).get('published') or spec.get('vocal_blend_k4'):
         from blend_k4_v34 import verify
         out.mkdir(exist_ok=True)
         verify(spec,Path.cwd().parent/'input',out)

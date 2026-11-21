@@ -348,7 +348,9 @@ Trên 16 nguồn DEV_FIT có 17 biến thể EQ đơn, DeepAFx-ST tăng Mel-SSIM
 | Sai số dark so X | 8 / 8 | −0,04603 [−0,08058 đến −0,01497] |
 | Sai số cosine xband so S | 8 / 9 | +0,11611 [0,05460 đến 0,17873] |
 
-Trên bảy nguồn có đủ lưới blend 11 mức, tám biến thể cho PQ trung bình của EQ là 7,61746. Mục tiêu nằm ngoài miền của đường blend trung bình. Chỉ 48/10.000 lượt lấy mẫu nguồn có giao, nên hiệu điểm tại PQ khớp chưa xác định. Panel xband có 0/10.000 lượt giao trên bốn nguồn đủ lưới. CI95 của các hiệu trực tiếp dùng 10.000 lượt lấy mẫu nguồn, seed 20261120. Chín biến thể EQ có vocal đang được chấm riêng bằng ba separator. Dữ liệu DEV_FIT lấy từ các nguồn SonicMaster đã thấy khi huấn luyện. [So sánh ghép và độ phủ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv) · [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_sources.csv) · [FAD-CLAP](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_fad.csv)
+Trên lưới 16 mức và đủ 16 nguồn/17 cặp, PQ trung bình của EQ là 7,72863, nằm ngoài miền của đường blend trung bình. Có 39/10.000 lượt lấy lại nguồn có giao. Hai panel dark (8 nguồn/8 cặp) và xband (8 nguồn/9 cặp) cũng thiếu giao trên đường trung bình, lần lượt có 656 và 93 lượt có giao. So trực tiếp với M1 trên đủ 16 nguồn, EQ có ΔPQ −0,16790 [CI95 −0,23485 đến −0,10938], ΔViSQOL −0,23023 [−0,30524 đến −0,15889] và ΔFAD-CLAP +0,06100 [0,03515 đến 0,09578]. [So sánh theo panel và độ phủ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-blend16-r1/focus_eq_summary.csv) · [FAD theo panel](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-blend16-r1/focus_eq_fad.csv)
+
+Ở checkpoint trước đó, trên bảy nguồn có đủ lưới blend 11 mức, tám biến thể cho PQ trung bình của EQ là 7,61746. Mục tiêu nằm ngoài miền của đường blend trung bình. Chỉ 48/10.000 lượt lấy mẫu nguồn có giao, nên hiệu điểm tại PQ khớp chưa xác định. Panel xband có 0/10.000 lượt giao trên bốn nguồn đủ lưới. CI95 của các hiệu trực tiếp dùng 10.000 lượt lấy mẫu nguồn, seed 20261120. Chín biến thể EQ có vocal đang được chấm riêng bằng ba separator. Dữ liệu DEV_FIT lấy từ các nguồn SonicMaster đã thấy khi huấn luyện. [So sánh ghép và độ phủ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv) · [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_sources.csv) · [FAD-CLAP](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_fad.csv)
 
 ## ViSQOL ở cùng PQ và vocal trên cả 17 nguồn
 
@@ -368,6 +370,14 @@ Trên đủ 17 nguồn có giọng/119 cặp, E3 giảm sai khác stem vocal c�
 | Mel-Band RoFormer | 11,02% [7,98% đến 14,37%] | 24,80% [16,35% đến 35,71%] |
 
 C1-132 đã kiểm lại độc lập ba tỷ lệ ở w=0,25 từ 714 khoảng cách stem gốc. Dùng cùng 10.000 lượt nguồn cho tử và mẫu. Mẫu số dương trong mọi lượt với cả ba separator. Tỷ lệ và hai cận CI95 khớp ở cả ba model, sai khác tuyệt đối lớn nhất 6,39 × 10⁻¹⁶. [Tử số, mẫu số, tỷ lệ và CI95 theo separator](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv)
+
+Trên 17 nguồn/119 cặp, stem E3 ở w=0,25 gần stem sạch hơn blend trên đường trung bình theo cả ba separator khi khớp Audiobox PQ của bản phối. Với PQ đích 7,23186, nghiệm α trên lưới 16 là 0,11227. Mỗi lượt lấy lại nguồn dùng toàn bộ giao, chọn khoảng cách blend nhỏ nhất riêng theo separator rồi chia hiệu khoảng cách cho phần lỗi của S vượt sàn. Trong 9.282/10.000 lượt có giao, 9.242 lượt cho khoảng cách E3 nhỏ hơn ở cả ba separator. K4 C1-134 đã khớp cả ba hàng từ PQ và khoảng cách gốc. [Bảng K4 vocal so với blend](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv)
+
+| Separator | R của E3 trừ R của blend, điểm phần trăm [CI95 trên các lượt có giao] |
+|---|---:|
+| HTDemucs | +4,65 [2,17 đến 7,33] |
+| SCNet-small | +4,84 [2,36 đến 7,77] |
+| Mel-Band RoFormer | +5,22 [2,72 đến 8,34] |
 
 Bảng ghép đủ 12.522 khoảng cách cho thấy ở w=0,25 stem E3 gần stem C hơn DFT0 trên 17 nguồn. Trong chín biến thể EQ đơn có giọng, stem DeepAFx gần C hơn S và xa C hơn M1 theo cả ba separator. Khoảng trong bảng là CI95 ghép theo nguồn. [E3 so với DFT0](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint17-r1/vocal_paired.csv) · [DeepAFx trên đúng chín biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint17-r1/vocal_focus_eq.csv)
 
@@ -424,7 +434,7 @@ DFT0 trừ S trên 32 nguồn có Mel-SSIM +0,00665 [0,00001 đến 0,01300], Mu
 
 Theo C1-117, C3 tính lại từ hai batch thành phần gốc của E3 và DFT0. Sáu hiệu tại w=0,25 trên hai panel khớp cả số nguồn, số cặp và hai cận CI95. Sai khác tuyệt đối lớn nhất là 2,22 × 10⁻¹⁶. [Bảng dùng cho trang 4 bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-k4-r1/dft0_k4.csv)
 
-## Khoảng cách stem vocal của E3 thực dụng
+## Checkpoint vocal thực dụng trước khi đủ 17 nguồn
 
 Trên năm nguồn đầu đã chấm đủ bảy biến thể, cả ba separator đều đo được phần sai khác vocal của S mà E3 lấy lại so với C. Ở w=1, ước lượng từ 26% đến 45% tùy separator. Mỗi tỷ lệ chia hiệu khoảng cách S trừ E3 cho phần khoảng cách của S vượt sàn, sau khi cân đều nguồn. Đây là proxy theo separator trên DEV_FIT đã thấy.
 

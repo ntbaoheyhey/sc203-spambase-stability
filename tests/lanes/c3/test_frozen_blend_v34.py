@@ -41,6 +41,21 @@ class FrozenBlend(unittest.TestCase):
         means[0,0,0]+=5e-13
         self.assertTrue(np.isnan(c.matched_fidelity(means[:,0],means[:,1:])).all())
 
+    def test_vocal_gain_uses_the_closest_blend_at_each_separator_and_keeps_missing_draws(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            from blend_k4_v34 import vocal_matched_gains
+        # The two inner knots have equal PQ. Each separator can prefer a different end.
+        panel = [[1.,-.3,-.3,-.3], [0.,-.9,-.8,-.7], [1.,-.4,-.7,-.8],
+                 [1.,-.5,-.4,-.2], [2.,-.6,-.5,-.5]]
+        means=np.array([panel,panel])
+        means[1,0,0]=3.
+        gaps,den,recovery,valid=vocal_matched_gains(means,np.array([[.1,.2,.3]]*2))
+        np.testing.assert_array_equal(valid,[True,False])
+        np.testing.assert_allclose(gaps[0],[.1,.1,-.1])
+        np.testing.assert_allclose(den[0],[.8,.6,.4])
+        np.testing.assert_allclose(recovery[0],[.125,1/6,-.25])
+        self.assertTrue(np.isnan(recovery[1]).all())
+
     def test_focus_counts_and_paired_pq_covariance(self):
         c=self.compare
         members={'a':{'source_id':'s1'},'b':{'source_id':'s1'},'c':{'source_id':'s2'}}

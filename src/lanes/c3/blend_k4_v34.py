@@ -47,6 +47,76 @@ def mean_crossings(target, curve, grid, metric_index):
     return intervals,best,strongest
 
 
+def vocal_matched_gains(means, floors):
+    """Columns after PQ are minus the stem distances. The strongest crossing minimizes distance."""
+    gaps=np.asarray([match_one(draw[0],draw[1:]) for draw in means])
+    denominators=-means[:,1,1:]-floors
+    supported=np.isfinite(gaps).all(axis=1)
+    assert np.array_equal(supported,np.isfinite(gaps).any(axis=1))
+    recovery=np.divide(gaps,denominators,out=np.full_like(gaps,np.nan),where=denominators>0)
+    return gaps,denominators,recovery,supported
+
+
+def verify_vocal_blend(spec,raw,grid,out):
+    plan=spec['vocal_blend_k4']
+    models,arm=plan['models'],plan['arm']
+    assert len(grid)==16 and grid[0]=='S' and all(BLEND_ALPHA[a]==plan['alpha'][a] for a in grid)
+    distances={(k,a,m):(d,f) for k,a,m,d,f in plan['distances']}
+    groups=defaultdict(list)
+    for key,member in sorted(spec['rows'].items()):
+        if member['vocal_label']=='vocal':
+            groups[member['source_id']].append(key)
+    ids=sorted(groups)
+    n=len(ids)
+    assert n==17 and all(len(keys)==7 for keys in groups.values())
+    arms=[arm,*grid]
+    cube=np.empty((n,len(arms),1+len(models)))
+    floors=np.empty((n,len(models)))
+    for i,sid in enumerate(ids):
+        keys=groups[sid]
+        for j,name in enumerate(arms):
+            cube[i,j,0]=math.fsum(raw[k,name]['pq'] for k in keys)/len(keys)
+            cube[i,j,1:]=[-math.fsum(distances[k,name,m][0] for k in keys)/len(keys) for m in models]
+        floors[i]=[math.fsum(distances[k,'S',m][1] for k in keys)/len(keys) for m in models]
+    assert np.isfinite(cube).all() and np.isfinite(floors).all()
+    sampled=np.random.Generator(np.random.PCG64(SEED)).integers(n,size=(DRAWS,n))
+    counts=np.vstack((np.ones(n,dtype=int),np.column_stack([(sampled==i).sum(axis=1) for i in range(n)])))
+    means=(counts @ cube.reshape(n,-1)/n).reshape(DRAWS+1,len(arms),1+len(models))
+    gaps,den,recovery,ok=vocal_matched_gains(means,counts @ floors/n)
+    valid=ok[1:]
+    support=int(valid.sum())
+    assert ok[0] and support and np.all(den[ok]>0)
+    all_closer=int((gaps[1:][valid]>0).all(axis=1).sum())
+    expected={r['model']:r for r in plan['reported']}
+    rows=[]
+    for j,model in enumerate(models):
+        intervals,best,matched=mean_crossings(means[0,0],means[0,1:],grid,j+1)
+        lo,hi=np.percentile(recovery[1:,j][valid],[2.5,97.5])
+        d_lo,d_hi=np.percentile(gaps[1:,j][valid],[2.5,97.5])
+        row=dict(model=model,arm=arm,reference='blend',n_sources=n,n_pairs=sum(map(len,groups.values())),
+                 blend_nodes=len(grid),target_mix_pq=means[0,0,0],alpha_intervals=json.dumps(intervals),
+                 strongest_alpha_intervals=json.dumps(best),e3_distance=-means[0,0,j+1],
+                 matched_control_distance=-matched,denominator=den[0,j],distance_gain=gaps[0,j],
+                 conditional_lo_distance=d_lo,conditional_hi_distance=d_hi,recovery_gain=recovery[0,j],
+                 conditional_lo_recovery=lo,conditional_hi_recovery=hi,draws=DRAWS,seed=SEED,
+                 supported_draws=support,missing_draws=DRAWS-support,all_three_closer_draws=all_closer,
+                 undefined_den_on_supported_draws=int((den[1:,j][valid]<=0).sum()))
+        saved=expected[model]
+        equal=saved['point_supported']=='True' and saved['source_ids'].split()==ids
+        equal &= all(int(saved[field])==row[field] for field in ('n_sources','n_pairs','blend_nodes','draws','seed',
+                     'supported_draws','missing_draws','all_three_closer_draws','undefined_den_on_supported_draws'))
+        roots=json.loads(saved['mean_crossing_intervals'])['blend']
+        equal &= len(roots)==len(intervals)
+        errors=[abs(a-b) for x,y in zip(roots,intervals) for a,b in zip(x,y)]
+        errors.extend(abs(row[k]-float(saved[k])) for k in ('target_mix_pq','e3_distance','matched_control_distance',
+                      'denominator','distance_gain','conditional_lo_distance','conditional_hi_distance',
+                      'recovery_gain','conditional_lo_recovery','conditional_hi_recovery'))
+        row.update(max_abs_difference=max(errors),k4_status='MATCH' if equal and max(errors)<=1e-10 else 'REVIEW')
+        rows.append(row)
+    with (out/'vocal_blend_k4.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+
+
 def verify(spec, root, out):
     members, plan = spec['rows'], spec['blend_k4']
     raw = {(k,a): dict(v) for k,a,v in plan['grid']}
@@ -98,6 +168,9 @@ def verify(spec, root, out):
                      affected_sources=len({members[k]['source_id'] for k,_,_ in missing}))]
     else:
         raw.update(read_practical_e3(root, plan['e3'], spec['lock'], members))
+        if spec.get('vocal_blend_k4'):
+            verify_vocal_blend(spec,raw,grid,out)
+            return
         focus = {k for k,r in members.items() if r['vocal_label'] == 'vocal' or
                  (r['types'] in (['dark'],['xband'],['comp'],['volume']) and not r['hidden_clipping'][0])}
         rows = []
@@ -164,7 +237,8 @@ def verify(spec, root, out):
             r.update(max_abs_difference=error, k4_status='MATCH' if same and error<=1e-10 else 'REVIEW')
     for row in rows:
         row['grid_points'] = len(grid)
-    with (out/'e3_blend_k4.csv').open('w', newline='') as f:
+    filename='vocal_blend_k4.csv' if spec.get('vocal_blend_k4') else 'e3_blend_k4.csv'
+    with (out/filename).open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)

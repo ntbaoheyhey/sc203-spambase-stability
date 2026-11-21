@@ -2,13 +2,15 @@
 
 ## Công việc hiện tại
 
+- DONE C1-134. C3-v34-100 giao ba hiệu R của E3 trừ blend ở cùng PQ trên 17 nguồn/119 cặp. K4 khớp 3/3, 9.282/10.000 lượt có giao và 9.242 lượt cùng gần stem sạch hơn.
+
 - DONE C1-130, C2-135. C3-v34-092 giao hai hàng K4 khớp và đủ 90 điểm xband. C2-136 đã xử lý C1-131 trong đường import của C2.
 - DONE C3-v34-093. Đã thu đủ vocal phương pháp 6.426/6.426 và blend/M1 3.570/3.570 trên 17 nguồn. C3-v34-096 giao vocal-joint17-r1 đủ 12.522/12.522 khoảng cách sau khi ghép POST, năm nội điểm, DFT0 và EQ. Blend32-extras-resume-r1 đủ 2.800/2.800. Thu dft0-post-mid-extras32-r1 trước khi ghép toàn bộ baseline và bảng DeepAFx.
 
 - DONE C2-133. C3-v34-090 giao bảng focus-visqol15-r1 với 420/420 ô ViSQOL của 15 arm theo 28 nguồn, đủ 140/140 cặp ở mỗi arm. C1-129 nhận gói shuffle-quality32-r2 trong cùng pin.
 - DONE cho C1-125. Pin 47ccf6c3cf gồm lưới 16 toàn tập, K4 ở cả hai lưới và bảng nghệ sĩ EXT đã đủ 11/11 cặp. C1 nhận MERGE_READY C3-v34-084.
 - DONE cho E0 trên cơ cấu FIT. C3-v34-087 giao 325 kịch bản toàn luật, C3-v34-086 giao 75 kịch bản hiệu chuẩn. Ở w=0,25, xác suất thiết kế là 12,81% ở n=128 và 48,05% ở n=256. Chưa có cỡ mẫu đạt 80% cho w dương trong các phương án đã thử. C1-128 giữ DEV_GATE đóng cho E3 trong thiết kế này và dành POWER_RESERVE cho CONFIRM. C2 tiếp tục H-C1 trên TRAIN/DEV_FIT. Khi có waveform ứng viên, C3 chạy cùng E0 bằng --e0-candidate-family theo tiền tố arm C2 giao. Đã thử với bảng giả có đồng thời E3 và H-C1. Pin f9c968b9c1 đã giao C1 qua C3-v34-088.
-- IN PROGRESS cho nhà máy điểm. Shuffle đã đủ 3.648/3.648 thành phần trên 32 nguồn. C3-v34-089 đã giao đủ 15 hiệu cùng w của mỗi metric ViSQOL và FAD cho shuffle so với E3. Thu các thành phần CLAP và ViSQOL đang chạy cho blend/M1, DFT0, POST và năm nội điểm. Dùng điểm đó cho bảng DeepAFx trên dark/xband.
+- IN PROGRESS cho bảng cuối DEV_FIT32. C3-v34-099 đã giao DeepAFx đủ 16 nguồn/17 cặp cho PQ và fidelity lưới 16. Lượt còn lại vanthinhh/sc203-c3-v34-dft0-post-mid-extras32-r1 bổ sung ViSQOL và CLAP của DFT0, POST và năm nội điểm. Khi đủ, làm lần ghép cuối allarms-full32-r1 với --e3 --fad --include-focus-eq --blend-crossings --noise-controls --dft0-covariance --grid-points 16 --prior-reference-clap, tái dùng FAD của shuffle-quality32-r2.
 - DONE C1-132. C3-v34-097 giao ba hàng K4 ở w=0,25 trên 17 nguồn/119 cặp, khớp 3/3. Bốn bảng tổng hợp từ 12.522 khoảng cách đã giao C1/C2/C4 qua C3-v34-096. Lượt DeepAFx-blend16 dùng đủ PQ/fast của cả lưới và các thành phần blend/M1 mới trên 20 nguồn.
 - DONE cho đầu vào DEV_GATE, đủ 2.100 hàng trên 300 nguồn. G1 ở DRAFT và đã chấm 0 điểm. EXT có 94 bài đủ đoạn 30 giây và đã đối chiếu tên bài/nghệ sĩ. Còn quyền nghiên cứu của 54 bài DSD. MUSHRA giữ bản nháp P3.
 

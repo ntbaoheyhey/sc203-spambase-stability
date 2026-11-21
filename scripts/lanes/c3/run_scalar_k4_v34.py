@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import subprocess
 from pathlib import Path
 
@@ -83,6 +84,47 @@ def original_s(members, lock):
                 rows[k]['pq'] = row['values']['pq']
     assert rows.keys()==members.keys() and all('pq' in values for values in rows.values())
     return rows
+
+
+def original_matched_vocal(members,lock):
+    """Transport the original stem-distance scalars, bound to C2/C4 waveform digests."""
+    def original(ref):
+        return json.loads(subprocess.check_output(['git','show',ref]))
+    c4=original('86c5e7ee047df24a8929167afbcd9d2ec99a7e58:outputs/lanes/c4/requests/v34_post_full.json')
+    c2=original('9354778c61c431836c958e0e5ac002f11c5c308f:outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json')
+    assert c4['split_lock_sha256']==c2['split_lock_sha256']==lock
+    keys={k for k,r in members.items() if r['vocal_label']=='vocal'}
+    target='IAD_SONIC_w0250'
+    pins={r['row_id']:{a:r['arms'][a]['sha256'] for a in ('C',*c4['blend_alpha'])}
+          for r in c4['items'] if r['row_id'] in keys}
+    for r in c2['items']:
+        if r['row_id'] in keys:
+            item=pins[r['row_id']]
+            assert item['C']==r['arms']['C']['sha256']
+            item[target]=r['arms'][target]['sha256']
+    models=json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())['models']
+    values={}; recipes=set()
+    for slug in ('vocal-method32-resume-r2','vocal-blend-m132-resume-r1','vocal-post-mid32-r1'):
+        folder=OUT/'devfit32_v34'/('sc203-c3-v34-'+slug)
+        with (folder/'distances.jsonl').open() as f:
+            for r in map(json.loads,f):
+                k,a,m=r['row_id'],r['arm'],r['model']
+                if k not in keys or a not in pins[k] or a=='C':
+                    continue
+                assert members[k]['source_id']==r['source_id'] and m in models
+                assert r['arm_sha']==pins[k][a] and r['clean_sha']==pins[k]['C'] and (k,a,m) not in values
+                assert math.isfinite(r['distance']) and math.isfinite(r['floor'])
+                values[k,a,m]=[r['distance'],r['floor']]
+                recipes.add(r['recipe'])
+    assert len(recipes)==1 and len(keys)==119 and len(c4['blend_alpha'])==16
+    assert values.keys()=={(k,a,m) for k in keys for a in (*c4['blend_alpha'],target) for m in models}
+    pin='78abe7cd2753c291bf42ea5524189172962aae17'
+    data=subprocess.check_output(['git','show',pin+':outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv'],text=True)
+    reports=[r for r in csv.DictReader(io.StringIO(data)) if r['blend_nodes']=='16' and
+             r['reference']=='blend' and float(r['e3_w'])==.25]
+    assert len(reports)==3 and {r['model'] for r in reports}==set(models)
+    return dict(models=models,arm=target,alpha=c4['blend_alpha'],reported=reports,
+                distances=[[*key,*v] for key,v in values.items()])
 
 
 def reported_visqol(pin):
