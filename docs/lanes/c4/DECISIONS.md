@@ -98,3 +98,7 @@ Pin giao score/review đúng là c54895ed60. C4-115 đã sửa HEAD cũ trong C4
 ## 2026-11-21T02:09:51Z
 
 C4 dùng kết quả vocal/PQ đã chấm của C3. C1-108 đã đóng hai cấu hình D3 ở n=2 trước khi mở panel lớn. C4 ghi lại cỡ mẫu thực tế và dành GPU cho DFT0, POST. Trong khoảng gián đoạn trước khi người dùng gửi lại v34, dispatcher chỉ thu kết quả. DFT0 đủ 2.000 bước; không huấn luyện lại.
+
+## Lưới BLEND bổ sung trên DEV_FIT32
+
+C4 khóa trước khi render năm α bổ sung 0,05, 0,15, 0,25, 0,35 và 0,45. Trên 12 nguồn đã đủ 11 mức, C3 ghi các giao điểm E3 tại α xấp xỉ 0,00006, 0,1275, 0,1993, 0,2660 và 0,4124. Năm mức mới chia đôi các khoảng từ 0 đến 0,5 trên toàn bộ 224 cặp, gồm cả khoảng nối 0,3–0,4. Ngân sách cố định là 1.120 waveform, một lượt CPU, không thêm mức sau khi xem score. C3 sẽ đo PQ của chính các waveform này và nội suy theo thứ tự α, với CI bootstrap lại theo nguồn và ghi số draw thiếu giao. Ngoài miền có giao, hiệu fidelity tại PQ khớp không xác định. [Bảng C3](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/matched_pq.csv)

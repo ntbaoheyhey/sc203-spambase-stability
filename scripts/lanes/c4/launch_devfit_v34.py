@@ -101,8 +101,8 @@ def focus_parts():
 
 
 def prepare(arm, owner, attempt, previous):
-    first = 1 if arm=='DFT0' else 2
-    label = {'DFT0':'dft0-fit32','POST':'post-fit28','FOCUS':'deepafx-eq16'}[arm]
+    first = 2 if arm=='POST' else 1
+    label = {'DFT0':'dft0-fit32','POST':'post-fit28','FOCUS':'deepafx-eq16','MIDPOINTS':'blend-mid32'}[arm]
     job = f'c4-v34-{label}-r{attempt}'
     ref = owner+'/sc203-'+job
     c4_guard(owner,ref)
@@ -114,7 +114,17 @@ def prepare(arm, owner, attempt, previous):
     files = {}
     for part in spec['parts']:
         part['output'] = f"c4-v34-{arm.lower()}-p{part['index']:03}"
-    if arm=='DFT0':
+    entrypoint='devfit_render_v34'
+    if arm=='MIDPOINTS':
+        entrypoint='blend_midpoints_v34'
+        spec['hundredths']=[5,15,25,35,45]
+        first_native=read_json(BASE/'dft0_e3_renderer_delivery.json')['native_inputs']
+        expanded=release_hash(LATENT,'c3-v33-latents')
+        for part in parts:
+            part['latent_sha']=first_native['latent_result_sha256'] if part['index']==1 else expanded
+            files[part['manifest']]=Path(part['manifest']).read_text()
+        mounts=[first_native['latent_source']['ref'],LATENT]
+    elif arm=='DFT0':
         mounts=decoder(spec,files)
     elif arm=='FOCUS':
         path=SCRIPTS/'strong_focus_v34.py'
@@ -128,7 +138,7 @@ def prepare(arm, owner, attempt, previous):
         for part in spec['parts']:
             files[part['manifest']]=Path(part['manifest']).read_text()
         mounts=[LATENT,'hoangan269/sc203-c4-apollo-smoke-r2']
-    for name in ('devfit_render_v34.py','sonicmaster_cli_worker.py'):
+    for name in (entrypoint+'.py','sonicmaster_cli_worker.py'):
         path=SCRIPTS/name
         files[str(path)]=path.read_text()
     spec['source_hashes']={p:sha(body.encode()) for p,body in files.items()}
@@ -139,15 +149,15 @@ def prepare(arm, owner, attempt, previous):
         if old['status']!='PARTIAL_CHECKPOINT' or not old['completed'] or old['config_sha']!=spec['config_sha']:
             raise ValueError('Expected a compatible nonempty partial result')
         spec['previous']=old
-    script=build_source(files,spec,'devfit_render_v34')
+    script=build_source(files,spec,entrypoint)
     revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     meta=dict(id=ref,title=ref.split('/')[1],code_file='run.py',language='python',kernel_type='script',
-              is_private=True,enable_gpu=True,enable_internet=(arm=='FOCUS'),kernel_sources=mounts,dataset_sources=[])
+              is_private=True,enable_gpu=(arm!='MIDPOINTS'),enable_internet=(arm=='FOCUS'),kernel_sources=mounts,dataset_sources=[])
     record=dict(account=owner,kernel_ref=ref,code_commit=revision,script_sha256=sha(script.encode()),
                 status='PREPARED',start_utc=None,end_utc=None,timeout_s=spec['timeout_s'],
                 result_path='c4-v34/result.json',collect_paths=['c4-v34/result.json'],
                 collect_roots=['c4-v34'],study='C4',authority=dict(phase='v34-dev-fit',arm=arm,split='DEV_FIT'),
-                claim_id={'DFT0':'H0','POST':'B1','FOCUS':'B2'}[arm],
+                claim_id={'DFT0':'H0','POST':'B1','FOCUS':'B2','MIDPOINTS':'H-B'}[arm],
                 n_sources=len({s for part in parts for s in part['sources']}))
     staging=Path(tempfile.mkdtemp(dir=Path('.qa/c4'),prefix=job+'-'))
     (staging/'run.py').write_text(script)
@@ -184,7 +194,9 @@ def submit(folder):
         active=live_capacity(owner,api)
         available=quota(api)['available_hours']
         print(ref,'GPU sessions',active['gpu'],'CPU sessions',active['cpu'],'quota hours',available,flush=True)
-        if active['gpu']>=2 or m['timeout_s']>available*3600:
+        gpu=meta['enable_gpu']
+        if (active['gpu' if gpu else 'cpu'] >= (2 if gpu else 5) or
+                (gpu and m['timeout_s']>available*3600)):
             raise RuntimeError('Kaggle session limit or insufficient session time')
         check_local(ROOT)
         c4_guard(owner,ref)
@@ -192,8 +204,9 @@ def submit(folder):
         request=ApiSaveKernelRequest()
         request.slug,request.new_title=ref,meta['title']
         request.text,request.language,request.kernel_type=source,'python','script'
-        request.is_private,request.enable_gpu,request.enable_internet=True,True,meta['enable_internet']
-        request.machine_shape='NvidiaTeslaT4'
+        request.is_private,request.enable_gpu,request.enable_internet=True,gpu,meta['enable_internet']
+        if gpu:
+            request.machine_shape='NvidiaTeslaT4'
         request.docker_image,request.docker_image_pinning_type=IMAGE,'original'
         request.kernel_data_sources=meta['kernel_sources']
         request.dataset_data_sources=meta['dataset_sources']
@@ -217,7 +230,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='action',required=True)
     make=sub.add_parser('prepare')
-    make.add_argument('arm',choices=['DFT0','POST','FOCUS'])
+    make.add_argument('arm',choices=['DFT0','POST','FOCUS','MIDPOINTS'])
     make.add_argument('owner')
     make.add_argument('--attempt',type=int,default=1)
     make.add_argument('--previous',type=Path)

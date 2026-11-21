@@ -12,7 +12,7 @@ C2_REFERENCE_PIN = '1dd0b5c401bbfc6281997ce9b2f57cf546b3ca55'
 FIRST_LATENT = 'vanthinhh/sc203-c3-v33-latent-fit4-r1'
 
 
-def build(folder):
+def build(folder, midpoints=None):
     job=read_json(folder/'manifest.json')
     result=read_json(folder/'collected'/job['result_path'])
     if job['status']!='COMPLETE' or not result['all_pass'] or result['kernel_ref']!=job['kernel_ref']:
@@ -59,26 +59,48 @@ def build(folder):
             raise ValueError('Duplicate or mismatched render '+r['row_id'])
         item['arms'][new_label]=dict(r['output'],kernel_ref=r['kernel_ref'])
         mounts.append(r['kernel_ref'])
+    if arm=='POST':
+        if midpoints is None:
+            raise ValueError('The combined request requires the midpoints on DEV_FIT32')
+        midpoint_job=read_json(midpoints/'manifest.json')
+        mid=read_json(midpoints/'collected'/midpoint_job['result_path'])
+        if (midpoint_job['status']!='COMPLETE' or mid['status']!='COMPLETE_C4_BLEND_MIDPOINTS'
+                or not mid['all_pass'] or mid['n_outputs']!=1120 or mid['kernel_ref']!=midpoint_job['kernel_ref']):
+            raise ValueError('Incomplete blend midpoints')
+        labels=[f'BLEND_A{a:03}' for a in mid['hundredths']]
+        for row in mid['rows']:
+            target=items[row['row_id']]
+            if row['source_id']!=target['source_id'] or set(row['outputs'])!=set(labels):
+                raise ValueError('Midpoint source or arm mismatch')
+            for label,pin in row['outputs'].items():
+                target['arms'][label]=dict(pin,kernel_ref=mid['kernel_ref'])
+        mounts.append(mid['kernel_ref'])
+        arms.extend(labels)
     expected=[i for p in (focus_parts() if arm=='FOCUS' else segments(1)) for i in p['ids']]
     rows=[items[i] for i in expected]
     if len(set(expected))!=len(rows) or any(set(r['arms'])!={'C','X',*arms} for r in rows):
         raise ValueError('Incomplete paired arm coverage')
-    return dict(schema='c3-v33-devfit-v1',split='DEV_FIT',profile='full',gate_eligible=False,
+    request=dict(schema='c3-v33-devfit-v1',split='DEV_FIT',profile='full',gate_eligible=False,
                 requested_harness_commit=SCORER,split_lock_sha256=shared['split_lock_sha256'],
                 candidate_arms=arms,kernel_sources=list(dict.fromkeys(mounts)),dataset_sources=[],
                 n_sources=len({r['source_id'] for r in rows}),n_pairs=len(rows),items=rows,
                 requested_statistics='Use existing scores. Equal-source paired fidelity and PQ, FAD-CLAP, KL, '
                     'vocal endpoint and type metrics. Report observed counts, missingness and pointwise CI95. '
                     'DFT0 practical pairs with E3 for the G1 power calculation on DEV_FIT only.')
+    if arm=='POST':
+        request['blend_alpha']={'S':0,'X':1,**{f'BLEND_{i:02}':i/10 for i in range(1,10)},
+                                **{name:a/100 for name,a in zip(labels,mid['hundredths'])}}
+    return request
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder',type=Path)
+    parser.add_argument('--midpoints',type=Path)
     args=parser.parse_args()
     check_local(ROOT)
     folder=job_folder(ROOT,args.folder)
-    request=build(folder)
+    request=build(folder,job_folder(ROOT,args.midpoints) if args.midpoints else None)
     arm=read_json(folder/'manifest.json')['authority']['arm'].lower()
     output=OUT/'requests'/f'v34_{arm}_full.json'
     body=json.dumps(request,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n'
