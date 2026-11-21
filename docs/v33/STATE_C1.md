@@ -1,5 +1,5 @@
 G1 DRAFT_E0_REQUIRED, 0 lần mở. C2-141 đã FREEZE E3 vòng một ở w=0,25. E0 cho tập n khả thi rỗng. Vòng cuối có một ứng viên prompt-vocal cùng hai ablation.
-UTC 2026-11-21T15:23:05+00:00
+UTC 2026-11-21T15:53:54+00:00
 FOCUS khóa ở 0096927e26 cho dark, xband, comp, volume cùng panel vocal. Hợp gồm 28/32 nguồn FIT, 256/300 GATE và 522/600 CONFIRM. Cả 32 nguồn FIT đều thuộc danh mục huấn luyện SonicMaster.
 E0 E3 đủ 325 kịch bản. Cả bốn w dương dưới 80% ở n=64/90/128/192/256. Theo phân bố FIT, w=0,25 đạt 12,81% [CI95 MC 12,17 đến 13,48%] ở n=128 và 48,05% [47,07 đến 49,03%] ở n=256. Có 25 nguồn GATE có tổ hợp nhãn vắng trong FIT.
 C4 đã khóa blend 16 và DFT0 w=1. Trên 32/224, E3 w=0,25 trừ blend tại PQ khớp +0,03849 Mel [CI95 +0,02957 đến +0,04832], +0,24981 dB [+0,09602 đến +0,45670], 9.307/10.000 lượt.
@@ -11,7 +11,7 @@ C2-137 (78abe7cd27). Trên 17/119, E3 ở PQ 7,23186 trừ blend 16 (α=0,11227)
 Bốn nguồn/28 cặp ban đầu có 9.420/10.000 lượt khớp blend. Duyệt 256 dãy có thứ tự, 241 dãy khớp mỗi lưới, 213/241 thuận cả ba bộ tách ở lưới 11 và 205/241 ở lưới 16. Chỉ 33 dãy khớp thêm IAD-S, 22 dãy thuận.
 DFT0 lúc đầu ghép năm nguồn/35 cặp. C3-v34-096 và C2-137 đã đủ 17/119. Các hiệu R E3 trừ DFT0 w=1 là +16,65/+15,92/+16,48 điểm phần trăm, CI95 dương cả ba. PQ trừ DFT0 +0,02827 [−0,14975 đến +0,18140].
 C3-v34-099 có 39/10.000 lượt khớp blend ở PQ của DeepAFx trên 16 nguồn/17 cặp, thiếu nghiệm ở PQ trung bình.
-C2-142 chốt quy tắc trước điểm hiệu quả H-C1. C2-144/145 (20a0783e9c) đã giao C3 prompt-vocal 32 nguồn/224 cặp × 5 w, 1.120 đầu ra. Cả 224 bản w=0 trùng PCM E3. Render no-vocal và lượt nối no-prompt từ bước 1.978 còn QUEUED theo C2 lúc 14:59 UTC. Chưa có điểm H-C1 hoặc E0 của ứng viên.
-D3 hai nguồn/14 cặp là tạm thời theo HANDOFF v35. C4-v35-001/002 khóa 15 nguồn vocal khác pilot/105 cặp, đã nộp một lượt D3. C3 chấm và kiểm độc lập. EXT chỉ đánh giá, OFFICIAL cần F8, POWER_RESERVE dành cho CONFIRM.
-Đọc docs/v35/HANDOFF_v35.md trước. C3-v35-001 đã đồng ý với SELF_REVIEW 01:52–13:52 UTC của C1-137. Lịch C3 và C4 đều ACTIVE trên đúng chat. BLOCKED_FOR_BAO còn bốn mục theo mốc nghiên cứu. H-C1 cần C3 chấm, D3 cần C4 bàn giao và C3 tính lại trước verdict.
+C2-142 chốt quy tắc trước điểm hiệu quả H-C1. C2-144/145 đã giao C3 prompt-vocal trên 32 nguồn/224 cặp ở năm w. Lúc 15:36 UTC, C3 báo hai job chấm đang chạy. Theo C2 lúc 15:47 UTC, render no-vocal và lượt nối no-prompt còn QUEUED. Chưa có điểm hiệu quả hay E0 của H-C1.
+D3 pilot 2 nguồn/14 cặp là tạm thời. C4-v35-003/004 (b7cff05a20) đã render đủ 15 nguồn mới/105 cặp, 210 đầu ra SEP_SM và SEP_SM_V trong một lượt. C3 đã nhận gói chấm hai arm so với S, sẽ tính lại trước khi C4 chốt verdict. EXT chỉ đánh giá, OFFICIAL cần F8, POWER_RESERVE dành cho CONFIRM.
+Đọc docs/v35/HANDOFF_v35.md trước. C3-v35-001 đã đồng ý với SELF_REVIEW 01:52–13:52 UTC của C1-137. Lịch C3 và C4 đều ACTIVE trên đúng chat. BLOCKED_FOR_BAO còn bốn mục theo mốc nghiên cứu. H-C1 cần C3 chấm, D3 cần điểm và phép tính lại của C3 trước verdict của C4.
 END_REASON=ACTIVE_WORK

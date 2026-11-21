@@ -16,14 +16,14 @@ Mốc P1 trên 32 nguồn phát triển, cập nhật ngày 21/11/2026. C3 đã 
 
 Với cả ba bộ tách, cả A lẫn B đều vượt sàn F. Các CI95 của A − B đều chứa 0. Phép đo cho thấy giọng thay đổi ở cả hai công đoạn và chưa xác định được công đoạn nào trội hơn. Kết luận này lấy từ phân tích lịch sử đã khóa và được C3 kiểm độc lập. [Kiểm chứng của C3](../v32/C3_TEST60_INTAKE.md)
 
-**Tách rồi phục hồi có giúp giọng hát không?** Nhánh N của Method B đã đóng theo luật khoanh vùng. Với thử nghiệm D3, nhóm phục hồi hai stem rồi phối lại (SEP_SM), hoặc chỉ thay giọng trong S bằng stem giọng đã phục hồi (SEP_SM_V). D3 so mỗi cách phối với S trên cùng nguồn. Để đi tiếp, PQ trung bình của bản phối phải đạt biên −0,05 và cận dưới CI95 của hiệu Multi-Mel-SNR giọng phải lớn hơn 0.
+**Tách rồi phục hồi có giúp giọng hát không?** Nhánh N của Method B đã đóng theo luật khoanh vùng. Với thử nghiệm D3, nhóm phục hồi hai stem rồi phối lại (SEP_SM), hoặc chỉ thay giọng trong S bằng stem giọng đã phục hồi (SEP_SM_V). D3 so mỗi cách phối với S trên cùng nguồn. Để đi tiếp, hiệu PQ trung bình so với S phải đạt ít nhất −0,05 và cận dưới CI95 của hiệu Multi-Mel-SNR giọng phải lớn hơn 0 dB.
 
 | D3 trừ S · thăm dò, 2 nguồn có giọng / 14 cặp | Δ Multi-Mel-SNR giọng HTDemucs, dB [CI95] | Δ Audiobox PQ bản phối [CI95] |
 |---|---:|---:|
 | SEP_SM | −1,375 [−2,212 đến −0,537] | +0,043 [−0,074 đến +0,160] |
 | SEP_SM_V | −1,679 [−3,122 đến −0,237] | +0,135 [+0,019 đến +0,252] |
 
-Cả hai cách phối đạt điều kiện về PQ và đều làm giảm chỉ số giọng trên hai nguồn. **Kết luận D3 hiện là tạm thời.** C4 đã khóa một lần chạy trên 15 nguồn có giọng khác hai nguồn pilot, gồm 105 cặp. Hai cấu hình và luật đánh giá giữ đúng như pilot. C3 tính lại kết quả trước khi nhóm chốt verdict. [Panel đã khóa](../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json) [Bốn hiệu đã được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv) · [Bàn giao v35](../v35/HANDOFF_v35.md)
+Cả hai cách phối đạt điều kiện về PQ và đều làm giảm chỉ số giọng trên hai nguồn. **Kết luận trên hai nguồn là tạm thời.** C4 đã hoàn tất một lượt suy luận trên 15 nguồn có giọng khác hai nguồn pilot. C3 đã nhận đủ 105 bản SEP_SM và 105 bản SEP_SM_V để so với S trên cùng 105 cặp. C3 sẽ chấm giọng và PQ rồi tính lại từ đầu ra gốc. D3 đạt GO nếu ít nhất một cách phối thỏa cả hai điều kiện trên panel 15 nguồn. [Bốn hiệu đã kiểm trên hai nguồn pilot](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv) · [Panel đã khóa](../../outputs/lanes/c4/inputs/v35/d3_vocal_panel.json) · [Hai cách phối đã giao C3](../../outputs/lanes/c4/requests/v35_d3_vocal15_full.json)
 
 **Khoanh vùng loại lỗi.** Theo đề nghị của thầy, nhóm khóa bốn loại trước khi xem kết quả IAD theo loại. Dark và xband kiểm biến dạng âm sắc, compression kiểm thay đổi dải động, volume kiểm thay đổi mức âm. Nhóm lấy hợp các biến thể đơn thuộc bốn loại với panel có giọng, bỏ các hàng trùng và cân đều theo nguồn. Hợp DEV_FIT có 28 nguồn/140 cặp. [Tiêu chí và thành phần FOCUS đã khóa](FOCUS_v34.md)
 

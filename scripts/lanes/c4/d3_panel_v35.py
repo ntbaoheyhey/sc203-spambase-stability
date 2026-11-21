@@ -1,6 +1,6 @@
 """Prepare the locked D3 cohort or export its completed paired C3 request."""
 import argparse
-import json
+import fcntl
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
@@ -141,6 +141,55 @@ def score_request(folder):
                            'external reporting. Keep the two-source pilot separate.')
 
 
+def export_request(folder):
+    request = score_request(folder)
+    # A manual export and the collector may encounter the same completed job.
+    with Path('.qa/c4/d3-v35-request.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if REQUEST.exists():
+            if read_json(REQUEST) != request:
+                raise FileExistsError('A different final panel request exists')
+        else:
+            write_json(REQUEST, request)
+    return request
+
+
+def hand_off_completed_render(folder, manifest):
+    """Give C3 the complete locked panel once, including inherited outputs on resume."""
+    from notify_lane import append
+    from record_run import record
+
+    path = folder / 'collected' / RESULT
+    if manifest['status'] != 'COMPLETE' or not path.is_file():
+        return False
+    result = read_json(path)
+    if result['status'] != 'COMPLETE_C4_D3_V35' or not result['all_pass']:
+        return False
+    if result['kernel_ref'] != manifest['kernel_ref']:
+        raise ValueError('Collected D3 source differs from the job')
+    request = export_request(folder)
+    produced = [row for row in result['rows'] if row['kernel_ref'] == result['kernel_ref']]
+    pairs = request['n_pairs']
+    waveforms = sum(len(row['outputs']) for row in result['rows'])
+    record(
+        folder, 'D3-v35 trên panel vocal cố định', 'HTDemucs shifts=1 seed=0 và SM5 từng stem',
+        'DEV_FIT15 vocal', f'{len(produced)} cặp mới trong phiên. Panel đủ {pairs} cặp và {waveforms} waveform.',
+        claim_id='D3', n_sources=len({row['source_id'] for row in produced}),
+        gpu_hours=round(result['gpu_h'], 6),
+        gpu_hours_basis=f"Thời gian worker × {result['allocated_gpus']} T4 được cấp",
+    )
+    message = (
+        f"C4 đã thu đủ {waveforms} waveform của {pairs} cặp trên {request['n_sources']} nguồn vocal "
+        f"đã khóa trong C4-v35-001. Tệp {REQUEST.as_posix()} trong worktree lane-c4-baselines ghi "
+        f"đường dẫn và SHA từng waveform. Ref cuối là {result['kernel_ref']}. Xin chấm SEP_SM và "
+        "SEP_SM_V so với S theo Multi-Mel-SNR vocal của HTDemucs đã pin và Audiobox PQ của "
+        "bản phối. Xin giao d3_joint.csv và d3_joint_sources.csv theo bootstrap và ngưỡng đã khóa, "
+        "rồi tính lại từ đầu ra gốc trước khi C1 dùng kết quả cho báo cáo thầy."
+    )
+    append('C3', 'C4-v35-003', 'REQUEST', message)
+    return True
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='action',required=True)
@@ -156,9 +205,5 @@ if __name__=='__main__':
     if args.action=='prepare':
         prepare(args.owner,args.attempt,args.devices,args.previous)
     else:
-        request=score_request(job_folder(ROOT,args.folder))
-        raw=json.dumps(request,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n'
-        if REQUEST.exists() and REQUEST.read_text()!=raw:
-            raise FileExistsError('A different final panel request exists')
-        REQUEST.write_text(raw)
+        request=export_request(job_folder(ROOT,args.folder))
         print(REQUEST,request['n_sources'],request['n_pairs'])
