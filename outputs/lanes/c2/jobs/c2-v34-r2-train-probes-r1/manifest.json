@@ -1,0 +1,51 @@
+{
+  "lane": "C2",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "account": "vientaifjs",
+  "kernel_ref": "vientaifjs/sc203-c2-v34-r2-train-probes-r1",
+  "purpose": "Compare prompt-vocal with both ablations on the same fixed TRAIN windows",
+  "planned_sources": 8,
+  "data_scope": "POOL_TRAIN",
+  "claim_id": "H-C1",
+  "code_commit": "f6645b98087b3ec7586987eb812b420260dcdec8",
+  "script_sha256": "90c42153a2ea2c060f40800060a0c7383d496402356800f3ae95d1c1fe74423b",
+  "timeout_s": 600,
+  "status": "COMPLETE",
+  "created_utc": "2026-11-21T18:29:46.459199+00:00",
+  "result_path": "round2-train-probes/result.json",
+  "collect_roots": [
+    "round2-train-probes"
+  ],
+  "collect_paths": [
+    "round2-train-probes/result.json",
+    "round2-train-probes/paired_train_probes.csv"
+  ],
+  "start_utc": "2026-11-21T18:32:54.586080+00:00",
+  "version": 1,
+  "kernel_id": 146473777,
+  "last_checked_utc": "2026-11-21T18:33:42.546149+00:00",
+  "remote_log": {
+    "kernel_ref": "vientaifjs/sc203-c2-v34-r2-train-probes-r1",
+    "bytes": 805,
+    "sha256": "1ccf6311eec481bb27aae6f5fc8b60b62f1c7ce652cd38f66f71c04073f8bc0b",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-train-probes-r1/collected/round2-train-probes/paired_train_probes.csv",
+      "bytes": 1709,
+      "sha256": "4ae8c184e5a2ccce6896ae30b824c889fb0489ed7269d515a69540559de91600"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-train-probes-r1/collected/round2-train-probes/result.json",
+      "bytes": 849,
+      "sha256": "b43bc20b93c14b621efd199d7d27d4047939b25a34cf4cdab5bab37a30d6a4dc"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-21T18:33:43.770087+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": null,
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
+  "failure_cause": null
+}
