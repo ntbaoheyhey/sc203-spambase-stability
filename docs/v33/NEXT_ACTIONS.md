@@ -23,11 +23,13 @@
 
 - C1 đã tính cỡ mẫu cho từng phép NI theo loại từ SD thực dụng E3 trừ S. Trong mô hình sai số hai hệ ngang nhau, riêng xband cần 41/88/113/156 nguồn theo bốn w dương, so với 84 nguồn đủ điều kiện. Kết quả có ích cho chia panel và phân tích độ nhạy trước G1. [Phần lập kế hoạch G1](G1_RULE.md#cỡ-mẫu-cho-từng-điều-kiện-ni-theo-loại-lỗi)
 
+- C2-115 bổ sung phép so E3 trừ IAD-S trên tám nguồn xband đơn lỗi vào P1 và báo cáo. Ở cùng w=0,25, cả fidelity lẫn sai số phổ đều tăng. Bảng nội suy theo PQ hiện có ước lượng điểm cho w=0, 0,25 và 0,50. [Bảng xband của C2](../../outputs/lanes/c2/v34_xband_iads_matched_means.csv)
+
 ## IN PROGRESS
 
 - Với blend, C3 giao PQ của các nội điểm trên cùng 32 nguồn (28 nguồn trong hợp FOCUS). C1 bổ sung số lượt chỉ giao ở nội điểm, số lượt mất giao và khoảng của hiệu fidelity khi có đủ lưới. Hiện chỉ bốn nguồn có đủ 11 mức. [Số đếm từ hai đầu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
 - Với DFT0 thực dụng, cần C4 giao đầu ra và C3 giao phép so trực tiếp với E3 trên cùng mask. Với E3 trừ S, C3 đã giao hiệp phương sai bốn metric trên 28 nguồn. Cỡ mẫu và chia panel G1 còn cần hiệu chuẩn ghép PQ, các điều kiện chất lượng và power toàn luật. Bốn biên theo loại đã có. Mô phỏng oracle trên bốn nguồn chỉ ước lượng power một phần. [Luật G1](G1_RULE.md)
-- Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2/C4 phụ trách FREEZE. [P1](../v34/P1_PARETO.md)
+- Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2 có bảng từng biến thể xband cho C2-114 để ước lượng độ bất định lúc ghép PQ. C2 ưu tiên thử H-C1 nếu kết quả blend dẫn đến vòng hai. C2/C4 phụ trách FREEZE. [P1](../v34/P1_PARETO.md)
 - D3 còn cần cận dưới CI95 của ΔMulti-Mel-SNR trên stem vocal của hai nguồn. Endpoint vocal chính của IAD cần kết quả ba separator. EXT tiếp tục theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

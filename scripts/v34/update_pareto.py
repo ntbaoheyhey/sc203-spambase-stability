@@ -517,6 +517,63 @@ def focus_safeguards(folder, paired):
     return lines
 
 
+def xband_controls(folder, paired):
+    """Show the paired xband contrast and C2's interpolation of the control means."""
+    means_file = Path(__file__).resolve().parents[2] / "outputs/lanes/c2/v34_xband_iads_matched_means.csv"
+    error_file = folder / "e3_type_errors.csv"
+    arm, control = "IAD_SONIC_w0250", "IAD_S_SONIC_w0250"
+
+    def same_setting(row):
+        return (row.get("scope") == "locked_single" and row.get("label") == "xband"
+                and row.get("arm") == arm and row.get("reference") == control)
+
+    direct = {r["metric"]: r for r in paired if same_setting(r)}
+    if not direct or not means_file.is_file():
+        return []
+    if error_file.is_file():
+        with error_file.open(newline="") as src:
+            direct.update((r["metric"], r) for r in csv.DictReader(src) if same_setting(r))
+    lines = [
+        "", "## Đối chứng IAD-S trên xband đơn lỗi", "",
+        "Hiệu cùng w=0,25 là E3 đúng X trừ IAD-S trên cùng các nguồn và biến thể. "
+        "Hai chỉ số fidelity tăng khi gần bản sạch hơn. Sai số cosin tăng khi thuộc tính phổ sai lệch nhiều hơn.", "",
+        "| Phép đo ở cùng w=0,25 | Nguồn / cặp | Hiệu [CI95 theo nguồn] |",
+        "|---|---:|---:|",
+    ]
+    for metric, label, field in [
+        ("mel_ssim", "Mel-SSIM", "mean_delta"), ("mmsnr", "Multi-Mel-SNR (dB)", "mean_delta"),
+        ("pq", "Audiobox PQ", "mean_delta"),
+        ("attr.xband.cosine_abs_error_after", "Sai số cosin xband", "delta_error"),
+    ]:
+        r = direct.get(metric)
+        if r and r.get(field):
+            ci = f"[{float(r['lo']):+.5f}, {float(r['hi']):+.5f}]" if r["lo"] and r["hi"] else "[—]"
+            lines.append(f"| {label} | {r['n_sources']} / {r['n_pairs']} | {float(r[field]):+.5f} {ci} |")
+    lines += [
+        "", f"[Hiệu cùng w của C3]({report_link(folder / 'e3_paired.csv')})"
+        + (f" · [Sai số cosin theo mask đã khóa]({report_link(error_file)})" if error_file.is_file() else ""),
+        "", "C2-115 nội suy các trung bình trên đường IAD-S để khớp PQ của E3. "
+        "Bảng này cung cấp ước lượng điểm. Để có CI95 và số lượt khớp PQ cho riêng xband, "
+        "cần dựng lại đường đối chứng trong từng lượt lấy mẫu nguồn.", "",
+        "| w của E3 | Nguồn / cặp | PQ đích | w của IAD-S tại PQ đích | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |",
+        "|---:|---:|---:|---:|---:|---:|",
+    ]
+    with means_file.open(newline="") as src:
+        for r in csv.DictReader(src):
+            if (r["stratum"], r["label"]) != ("locked_single", "xband"):
+                continue
+            if r["point_status"] == "IN_SUPPORT":
+                values = (f"{float(r['matched_iads_w']):.5f} | {float(r['delta_mel_ssim']):+.5f}"
+                          f" | {float(r['delta_mmsnr_db']):+.5f}")
+            else:
+                status = "Ngoài miền PQ" if r["point_status"] == "OUTSIDE_SUPPORT" else r["point_status"]
+                values = f"{status} | — | —"
+            lines.append(f"| {float(r['e3_w']):g} | {r['n_sources']} / {r['n_pairs']} "
+                         f"| {float(r['e3_pq']):.5f} | {values} |")
+    lines.extend(("", f"[Điểm ghép theo trung bình của C2]({report_link(means_file)})"))
+    return lines
+
+
 def fad_results(path, out):
     """Show paired differences in distance to clean music for each delivered reference."""
     scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
@@ -901,6 +958,7 @@ def main():
         lines.extend(blend_endpoint_support(args.csv.with_name("e3_pq_support.csv")))
         lines.extend(practical_comparisons(paired_file, paired))
         lines.extend(focus_safeguards(args.csv.parent, paired))
+        lines.extend(xband_controls(args.csv.parent, paired))
     fad = args.fad_summary
     if fad is None:
         base = Path(__file__).resolve().parents[2] / "outputs/lanes/c3/devfit32_v34"

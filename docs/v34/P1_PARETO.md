@@ -349,6 +349,31 @@ Mỗi ô là hiệu E3 trừ S [CI95 pointwise] và số nguồn quan sát. Sai 
 
 Biên áp dụng cho cận trên, riêng ViSQOL dùng cận dưới. Ô trống biểu thị phép đo còn thiếu. FAD-CLAP có bảng riêng. [Sai số thuộc tính của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv) · [Các biên theo loại](../../outputs/lanes/c3/devfit32_v34/focus_type_margins.csv) · [Luật G1](../v33/G1_RULE.md)
 
+## Đối chứng IAD-S trên xband đơn lỗi
+
+Hiệu cùng w=0,25 là E3 đúng X trừ IAD-S trên cùng các nguồn và biến thể. Hai chỉ số fidelity tăng khi gần bản sạch hơn. Sai số cosin tăng khi thuộc tính phổ sai lệch nhiều hơn.
+
+| Phép đo ở cùng w=0,25 | Nguồn / cặp | Hiệu [CI95 theo nguồn] |
+|---|---:|---:|
+| Mel-SSIM | 8 / 9 | +0.04945 [+0.03125, +0.06824] |
+| Multi-Mel-SNR (dB) | 8 / 9 | +0.45643 [+0.02237, +1.00131] |
+| Audiobox PQ | 8 / 9 | -0.00372 [-0.02519, +0.01816] |
+| Sai số cosin xband | 8 / 9 | +0.00343 [+0.00050, +0.00860] |
+
+[Hiệu cùng w của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_paired.csv) · [Sai số cosin theo mask đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
+
+C2-115 nội suy các trung bình trên đường IAD-S để khớp PQ của E3. Bảng này cung cấp ước lượng điểm. Để có CI95 và số lượt khớp PQ cho riêng xband, cần dựng lại đường đối chứng trong từng lượt lấy mẫu nguồn.
+
+| w của E3 | Nguồn / cặp | PQ đích | w của IAD-S tại PQ đích | Δ Mel-SSIM | Δ Multi-Mel-SNR (dB) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 8 / 9 | 8.01274 | 0.00000 | +0.00000 | +0.00000 |
+| 0.25 | 8 / 9 | 8.00146 | 0.28454 | +0.04905 | +0.45516 |
+| 0.5 | 8 / 9 | 8.00324 | 0.26803 | +0.11943 | +0.51045 |
+| 0.75 | 8 / 9 | 8.03412 | Ngoài miền PQ | — | — |
+| 1 | 8 / 9 | 8.02753 | Ngoài miền PQ | — | — |
+
+[Điểm ghép theo trung bình của C2](../../outputs/lanes/c2/v34_xband_iads_matched_means.csv)
+
 ## FAD-CLAP của E3 trên latent dự đoán
 
 Mỗi hiệu lấy FAD của E3 đến phân phối sạch trừ FAD của hệ tham chiếu đến cùng phân phối. C3 cân đều nguồn và chia trọng số cho các biến thể đủ điều kiện trong từng nguồn. Cả hai FAD được tính lại trong mỗi lượt bootstrap. CI95 pointwise dùng 10.000 lượt theo nguồn, seed 20261120.
