@@ -1,5 +1,6 @@
 """Refresh tables after a group of completed private multi-source scoring batches."""
 import argparse
+import csv
 from pathlib import Path
 from kaggle_v34 import program,submit,collect,TABLES
 from run_focus_v34 import inputs,TABLES as FOCUS_TABLES
@@ -18,6 +19,7 @@ if __name__=='__main__':
     p.add_argument('--grid-points', choices=(11,16), type=int, help='Use the original 11 knots or the frozen 16 knots')
     p.add_argument('--blend-crossings', action='store_true', help='Export every mean-curve alpha solution and retain every draw on Kaggle')
     p.add_argument('--dft0-covariance', action='store_true', help='Report both PQ variances, their covariance and the paired E3-DFT0 SD')
+    p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     args=p.parse_args()
     if args.joint_power and args.grid_points == 11:
@@ -33,6 +35,9 @@ if __name__=='__main__':
         args.e3 = args.pq_support = True
     if args.dft0_covariance:
         args.e3 = True
+    if args.pq_profile_only and any((args.fad,args.fad_only,args.joint_power,args.noise_controls,args.pq_support,
+                                     args.pq_support_only,args.e3,args.tables_only,args.focus_eq_only)):
+        p.error('--pq-profile-only produces the two marginal DFT0 PQ planning tables')
     if args.tables_only and any((args.fad,args.fad_only,args.joint_power,args.noise_controls,args.pq_support,args.pq_support_only,args.e3)):
         p.error('--tables-only produces the source, arm, baseline-type and baseline-spread tables')
     if args.focus_eq_only and any((args.fad,args.fad_only,args.joint_power,args.noise_controls,args.pq_support,args.pq_support_only,args.e3,args.tables_only)):
@@ -66,6 +71,8 @@ if __name__=='__main__':
             outputs = TABLES
         if args.focus_eq_only:
             outputs = {'focus_eq_summary.csv','focus_eq_sources.csv','focus_eq_fad.csv'}
+        if args.pq_profile_only:
+            outputs = {'dft0_pq_profiles.csv','dft0_pq_power.csv'}
         collect(args.owner,args.name,{'fad32.csv'} if args.fad_only else outputs,'devfit32',OUT/'devfit32_v34'/args.name)
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
@@ -82,6 +89,9 @@ if __name__=='__main__':
         spec['grid_points'] = args.grid_points
         spec['export_blend_crossings'] = args.blend_crossings
         spec['dft0_covariance'] = args.dft0_covariance
+        if args.pq_profile_only:
+            with (OUT/'devfit32_v34/e0_label_profile_support.csv').open() as f:
+                spec['label_counts'] = list(csv.DictReader(f))
         kernels = list(dict.fromkeys([*args.batch,*args.prior_fad]))
         if args.prior_reference_clap:
             if not (args.fad or args.joint_power or args.focus_eq_only):
@@ -91,6 +101,7 @@ if __name__=='__main__':
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
         if args.pq_support:names+=('pq_support_v34',)
         if args.focus_eq_only:names+=('focus_eq_v34',)
+        if args.pq_profile_only:names+=('dft0_pq_power_v34',)
         if args.blend_crossings:names+=('joint_controls_v34',)
         if args.blend_k4:
             from run_scalar_k4_v34 import original_blend_grid

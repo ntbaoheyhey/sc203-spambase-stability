@@ -1,5 +1,6 @@
 """Small SC203-only Kaggle access helpers; credentials never enter artifacts."""
 import contextlib
+from functools import partial
 import io
 import json
 import os
@@ -37,9 +38,23 @@ def authenticate(account):
     return api
 
 
+@contextlib.contextmanager
+def metadata_client(api):
+    """Bound network reads on this authenticated SDK connection only."""
+    with api.build_kaggle_client() as client:
+        # The pinned SDK creates its requests session on entry and omits a timeout in send().
+        session = client.http_client()._session
+        original = session.send
+        session.send = partial(original, timeout=(10, 35))
+        try:
+            yield client
+        finally:
+            session.send = original
+
+
 def quota(api):
     from kagglesdk.kernels.types.kernels_api_service import ApiGetAcceleratorQuotaStatisticsRequest
-    with api.build_kaggle_client() as client:
+    with metadata_client(api) as client:
         q = client.kernels.kernels_api_client.get_accelerator_quota_statistics(
             ApiGetAcceleratorQuotaStatisticsRequest()).gpu_quota
     return {"used_hours": q.time_used.total_seconds() / 3600,

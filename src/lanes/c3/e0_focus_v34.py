@@ -1,6 +1,6 @@
 """Locked FOCUS membership, E0 dispersion and PQ matching on Kaggle."""
 import csv
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 
@@ -97,7 +97,8 @@ def main(spec,out):
     selected=['mel_ssim','mmsnr','lsd','kl','pq','visqol']
     labels=sorted({t for r in rows.values() for t in r['types']})
     strata={('locked_single',lab):{k for k in single if rows[k]['types']==[lab]} for lab in labels}
-    strata.update({('population','FOCUS_union'):focus,('population','vocal_panel'):vocal})
+    strata.update({('population','DEV_FIT32'):set(rows),('population','FOCUS_union'):focus,
+                   ('population','vocal_panel'):vocal})
     result,covs,sizes,matched,noise=[],[],[],[],[]
     out.mkdir(exist_ok=True)
     draws_by_n={}
@@ -106,18 +107,24 @@ def main(spec,out):
             draws_by_n[n]=np.random.default_rng(SEED).integers(n,size=(DRAWS,n))
         return draws_by_n[n]
     for (kind,label),ids in strata.items():
+        sizes=Counter(rows[k]['source_id'] for k in ids)
         for a in all_arms:
+            refs=(None,)
+            if a in ('S','Cv_FLOAT','C_ORACLE_ROUNDTRIP','X'):
+                refs=(None,'C')
+            elif a in ('DFT0_SONIC','POST'):
+                refs=(None,'S','X')
             for metric in selected:
-                for ref in (None,'C') if a in ('S','Cv_FLOAT','C_ORACLE_ROUNDTRIP','X') else (None,):
+                for ref in refs:
                     arms=[a] if ref is None else [a,ref]
-                    mat=paired_matrix(rows,scores,ids,arms,[metric])
+                    mat,sources=paired_matrix(rows,scores,ids,arms,[metric],return_sources=True)
                     x=mat[:,0,0]
                     if ref: x=x-mat[:,1,0]
                     n=len(x)
                     ci=np.quantile(x[draws(n)].mean(axis=1),[.025,.975]) if n>1 else [None,None]
-                    result.append(dict(stratum=kind,label=label,eligible_sources=len({rows[k]['source_id'] for k in ids}),
+                    result.append(dict(stratum=kind,label=label,eligible_sources=len(sizes),
                         eligible_pairs=len(ids),arm=a,reference=ref or 'ABSOLUTE',metric=metric,n=n,
-                        mean=float(x.mean()) if n else None,lo=ci[0],hi=ci[1]))
+                        n_pairs=sum(sizes[s] for s in sources),mean=float(x.mean()) if n else None,lo=ci[0],hi=ci[1]))
     for a in grid[1:]:
         for metrics in (METRICS[:2],METRICS):
             m=paired_matrix(rows,scores,focus,[a,'S'],metrics)

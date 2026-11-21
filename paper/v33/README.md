@@ -4,7 +4,7 @@
 
 Sáu trang nội dung dành lần lượt cho luận điểm/prior art, phương pháp, dữ liệu/audit, frontier/G1, ablation/loại lỗi, và confirm/listening/chi phí. References cùng ethics/AI usage ở trang bổ sung. Ngắt trang cố ý giữ phân bổ chỗ của scaffold; sẽ dàn lại khi có số thật.
 
-T0 là protocol có số nguồn đã ACK. Table P báo đủ bốn mức w khác 0 của pilot E2 trên 4 nguồn / 28 cặp, với Mel-SSIM và Multi-Mel-SNR delta so với DFT0 cùng CI95 pointwise. Prose giữ kết quả LSD/raw KL bất lợi và giới hạn tham số không bằng nhau. Bảng 2 báo PQ, Mel-SSIM và Multi-Mel-SNR của E3 trên 32 nguồn ở đủ năm mức w. Bảng Q báo FAD trên 28 nguồn FOCUS/vocal với hai hệ tham chiếu S và E3 w=0. Bảng 3 báo cả năm mức w của IAD-shuffle trên 32 nguồn dùng latent dự đoán. Hai cột ΔMSE nhân 1.000 để dễ đọc. Hình 1 mô tả phương pháp, Hình 2 vẽ đường E2 và blend trên bốn nguồn. Dấu gạch dài trong các bảng chỉ phép đo còn thiếu.
+T0 là protocol có số nguồn đã ACK. Table P báo đủ bốn mức w khác 0 của pilot E2 trên 4 nguồn / 28 cặp, với Mel-SSIM và Multi-Mel-SNR delta so với DFT0 cùng CI95 pointwise. Prose giữ kết quả LSD/raw KL bất lợi và giới hạn tham số không bằng nhau. Bảng 2 báo PQ, Mel-SSIM và Multi-Mel-SNR của E3 trên 32 nguồn ở đủ năm mức w. Phần dưới của bảng báo ba hiệu E3 w=0,25 trừ DFT0 w=1 trên đủ 32 nguồn và trên 28 nguồn FOCUS/vocal, với CI95 của từng hiệu. [Bảng đã qua K4](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-k4-r1/dft0_k4.csv) Bảng Q báo FAD trên 28 nguồn FOCUS/vocal với hai hệ tham chiếu S và E3 w=0. Bảng 3 báo cả năm mức w của IAD-shuffle trên 32 nguồn dùng latent dự đoán. Hai cột ΔMSE nhân 1.000 để dễ đọc. Hình 1 mô tả phương pháp, Hình 2 vẽ đường E2 và blend trên bốn nguồn. Dấu gạch dài trong các bảng chỉ phép đo còn thiếu.
 
 ## Nguồn và phạm vi
 

@@ -1,4 +1,4 @@
-Trên 32 nguồn DEV_FIT, E3 ở w = 1 tăng Mel-SSIM và Multi-Mel-SNR so với S, đồng thời giảm Audiobox PQ. Ở cùng PQ với blend, 12 nguồn đã đủ lưới. Tại w = 1, E3 tăng 0,10071 Mel-SSIM và 0,355 dB Multi-Mel-SNR. CI95 có điều kiện của Multi-Mel-SNR là [−0,113 đến +0,895] dB trên 9.999/10.000 lượt có giao. Phép so đủ 32 nguồn còn thiếu 20 nguồn.
+Trên 28 nguồn FOCUS, E3 ở w=0,25 vượt DFT0 cố định w=1 về Mel-SSIM và Multi-Mel-SNR. Với blend ở cùng Audiobox PQ, hiện có 12 nguồn đủ lưới 11 mức. Ở w=1 trên 12 nguồn/84 cặp, E3 trừ blend có Mel-SSIM +0,10071 [CI95 0,06713 đến 0,12978] và Multi-Mel-SNR +0,355 dB [−0,113 đến 0,895] trên 9.999/10.000 lượt có giao.
 
 ## E3 thực dụng trên DEV_FIT32
 
@@ -202,3 +202,49 @@ Trên 16 nguồn DEV_FIT có 17 biến thể EQ đơn, DeepAFx-ST tăng Mel-SSIM
 | Sai số cosine xband so S | 8 / 9 | +0,11611 [0,05460 đến 0,17873] |
 
 Trên bảy nguồn có đủ lưới blend 11 mức, tám biến thể cho PQ trung bình của EQ là 7,61746. Mục tiêu nằm ngoài miền của đường blend trung bình. Chỉ 48/10.000 lượt lấy mẫu nguồn có giao, nên hiệu điểm tại PQ khớp chưa xác định. Panel xband có 0/10.000 lượt giao trên bốn nguồn đủ lưới. CI95 của các hiệu trực tiếp dùng 10.000 lượt lấy mẫu nguồn, seed 20261120. Chín biến thể EQ có vocal đang được chấm riêng bằng ba separator. Dữ liệu DEV_FIT lấy từ các nguồn SonicMaster đã thấy khi huấn luyện. [So sánh ghép và độ phủ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv) · [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_sources.csv) · [FAD-CLAP](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_fad.csv)
+
+## X hoán đổi và hai đối chứng ở cùng PQ
+
+Ở w=1 trên đủ 32 nguồn, hoán đổi X theo seed 20333 làm giảm cả Mel-SSIM, Multi-Mel-SNR và Audiobox PQ so với E3 nhận đúng X. Trên FOCUS, hiệu cũng âm ở cả ba metric. Bảng dùng trung bình các biến thể đủ điều kiện trong từng nguồn, rồi lấy lại nguồn 10.000 lần với seed 20261120.
+
+| Shuffle trừ E3 đúng X | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | ΔPQ [CI95] |
+|---|---:|---:|---:|---:|
+| Toàn DEV_FIT32, w=0,25 | 32 / 224 | −0,09673 [−0,11060 đến −0,08401] | −0,517 [−0,638 đến −0,405] | −0,13593 [−0,22810 đến −0,04543] |
+| Toàn DEV_FIT32, w=1 | 32 / 224 | −0,37338 [−0,39566 đến −0,35007] | −2,498 [−2,857 đến −2,134] | −0,75321 [−1,01140 đến −0,51536] |
+| Hợp FOCUS/vocal, w=0,25 | 28 / 140 | −0,09906 [−0,11825 đến −0,08142] | −0,613 [−0,854 đến −0,426] | −0,22373 [−0,38922 đến −0,07682] |
+| Hợp FOCUS/vocal, w=1 | 28 / 140 | −0,37653 [−0,40862 đến −0,34413] | −2,904 [−3,482 đến −2,358] | −0,88835 [−1,25055 đến −0,55522] |
+
+Trong phép lặp độc lập S trên một biến thể của mỗi nguồn, Mel, Multi-Mel-SNR, LSD và KL trùng ở 32/32 nguồn. PQ trùng ở 21/32, sai khác tuyệt đối lớn nhất là 0,00000525 điểm. [Hiệu ghép mọi w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_paired.csv) · [Sai số theo loại](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_type_errors.csv) · [Phép đo S lặp](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/repeat_noise_32.csv)
+
+Ở w=0,25 trên 12 nguồn FOCUS hiện đủ 11 mức blend, 55 biến thể cho PQ đích 7,57706. Đường blend giao tại α=0,12749. Miền IAD-S của cùng 12 nguồn là [7,58945 đến 7,63824], nên chưa xác định được hiệu điểm đồng thời. Trong 10.000 lượt lấy mẫu chung, 3.957 lượt có cả hai giao, 5.291 chỉ có blend, 455 chỉ có IAD-S và 297 thiếu cả hai. Trên 3.957 lượt có cả hai giao, CI95 có điều kiện của hiệu nhỏ hơn so với hai đối chứng là [0,00810 đến 0,04140] cho Mel và [−0,01064 đến 0,62778] dB cho Multi-Mel-SNR. Nếu dùng cả bảy biến thể của mỗi nguồn, bốn nhóm lượt trên 84 cặp lần lượt là 4.089, 5.330, 409 và 172. [Hai đối chứng trên cùng nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_joint_controls.csv) · [Các nghiệm trên đường trung bình](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_joint_control_crossings.csv) · [Bảng nguồn đúng mask FOCUS](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/focus_source_arm_metric.csv)
+
+## E3 so với decoder DFT0 cố định
+
+Ở w=0,25, E3 có Mel-SSIM và Multi-Mel-SNR cao hơn DFT0 trên cả hai panel DEV_FIT. Khoảng PQ hai phía bao gồm 0. DFT0 dùng checkpoint no-X ở bước 2.000 trên 147 nguồn TRAIN và w=1 như C4 đã khóa.
+
+| Panel và w của E3 | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | ΔPQ [CI95] |
+|---|---:|---:|---:|---:|
+| Toàn DEV_FIT32, 0,25 | 32 / 224 | +0,04279 [0,03491 đến 0,05115] | +1,104 [0,941 đến 1,271] | +0,08406 [−0,01573 đến 0,17067] |
+| Toàn DEV_FIT32, 1 | 32 / 224 | +0,13859 [0,12314 đến 0,15323] | +1,157 [0,874 đến 1,442] | −0,06708 [−0,21699 đến 0,08027] |
+| Hợp FOCUS/vocal, 0,25 | 28 / 140 | +0,03796 [0,03013 đến 0,04562] | +1,227 [1,041 đến 1,419] | +0,08773 [−0,02695 đến 0,18534] |
+| Hợp FOCUS/vocal, 1 | 28 / 140 | +0,13564 [0,11414 đến 0,15728] | +1,474 [1,120 đến 1,851] | −0,04183 [−0,21542 đến 0,12614] |
+
+DFT0 trừ S trên 32 nguồn có Mel-SSIM +0,00665 [0,00001 đến 0,01300], Multi-Mel-SNR −0,523 dB [−0,697 đến −0,359] và Audiobox PQ −0,10065 [−0,17731 đến −0,01723]. DFT0 có PQ tuyệt đối 7,53519 [7,28869 đến 7,73391]. Các CI95 là khoảng percentile từ 10.000 lượt lấy mẫu nguồn với seed 20261120. [Hiệu E3 trừ DFT0 theo từng w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e3_paired.csv) · [Hiệu của DFT0 so với S](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e0_baseline_spread.csv) · [SD và hiệp phương sai PQ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e3_dft0_pq_covariance.csv)
+
+Theo C1-117, C3 tính lại từ hai batch thành phần gốc của E3 và DFT0. Sáu hiệu tại w=0,25 trên hai panel khớp cả số nguồn, số cặp và hai cận CI95. Sai khác tuyệt đối lớn nhất là 2,22 × 10⁻¹⁶. [Bảng dùng cho trang 4 bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-k4-r1/dft0_k4.csv)
+
+## Khoảng cách stem vocal của E3 thực dụng
+
+Trên năm nguồn đầu đã chấm đủ bảy biến thể, cả ba separator đều đo được phần sai khác vocal của S mà E3 lấy lại so với C. Ở w=1, ước lượng từ 26% đến 45% tùy separator. Mỗi tỷ lệ chia hiệu khoảng cách S trừ E3 cho phần khoảng cách của S vượt sàn, sau khi cân đều nguồn. Đây là proxy theo separator trên DEV_FIT đã thấy.
+
+| Separator | Nguồn / cặp | R ở w=0,25 [CI95] | R ở w=1 [CI95] | Tử số ở w=1 [CI95] | Mẫu số |
+|---|---:|---:|---:|---:|---:|
+| HTDemucs | 5 / 35 | 14,66% [9,26% đến 18,72%] | 26,09% [9,18% đến 43,28%] | 0,10572 [0,02732 đến 0,18412] | 0,40523 |
+| SCNet-small | 5 / 35 | 14,98% [10,11% đến 23,33%] | 26,09% [9,92% đến 40,95%] | 0,12404 [0,04005 đến 0,20804] | 0,47539 |
+| Mel-Band RoFormer | 5 / 35 | 18,12% [13,46% đến 25,99%] | 45,12% [23,90% đến 79,52%] | 0,18677 [0,09169 đến 0,28514] | 0,41396 |
+
+Ở w=1 trên bốn nguồn/28 cặp đã đủ cả đối chứng, d(E3 đúng X) trừ d(IAD-S) là −0,08899 [−0,17728 đến −0,02475] theo HTDemucs, −0,11717 [−0,21711 đến −0,02873] theo SCNet-small và −0,15779 [−0,23576 đến −0,08938] theo Mel-Band RoFormer. Âm nghĩa là stem E3 gần stem C hơn. CI95 dùng 10.000 lượt bootstrap theo nguồn, seed 20261120. Các tỷ lệ tại hai w trong bảng có mẫu số dương trong mọi lượt. Panel đích có 17 nguồn. [Tỷ lệ, khoảng cách và sàn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-practical32-r1/vocal_summary.csv) · [Hiệu E3 so với IAD-S và shuffle](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-practical32-r1/vocal_paired.csv)
+
+Khi ghép thêm 384 khoảng cách mới của C4 với checkpoint vocal thực dụng, năm nguồn/35 cặp có đủ E3 và DFT0. Ở w=0,25, hiệu d(E3) trừ d(DFT0) là −0,13946 [CI95 −0,17685 đến −0,09329] với HTDemucs, −0,12735 [−0,17091 đến −0,07664] với SCNet-small và −0,12591 [−0,15764 đến −0,07653] với Mel-Band RoFormer. Ở w=1, ba hiệu lần lượt là −0,18579 [−0,26855 đến −0,10302], −0,18019 [−0,26641 đến −0,09902] và −0,23766 [−0,35502 đến −0,13218]. [Hiệu theo separator và số nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_paired.csv)
+
+Trên ba trong chín nguồn EQ đã có cả tham chiếu, d(EQ) trừ d(M1) là +0,28661 [0,11572 đến 0,49154] với HTDemucs, +0,31257 [0,07859 đến 0,51994] với SCNet-small và +0,31718 [0,11209 đến 0,49015] với Mel-Band RoFormer. So với S, ba hiệu tương ứng là −0,25236 [−0,56528 đến 0,16020], −0,27950 [−0,41062 đến −0,04045] và −0,23696 [−0,47834 đến 0,16613]. Bootstrap lấy lại nguồn sau khi chọn đúng biến thể EQ. Khoảng cách riêng của EQ đã có đủ chín nguồn; với ba nguồn ghép, có lượt bootstrap mà mẫu số tỷ lệ phục hồi không dương. Bảng lưu số lượt đó và khoảng của hiệu khoảng cách. [DeepAFx so với từng đối chứng](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_focus_eq.csv) · [Khoảng cách và sàn từng nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_sources.csv) · [Độ phủ và mẫu số R](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_summary.csv)

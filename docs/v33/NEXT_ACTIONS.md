@@ -45,13 +45,17 @@
 
 - C2-121 đã giao phép ghép IAD-S trên 17 nguồn có giọng và độ hiếm giao của cả hai đối chứng trên sáu nguồn đủ blend. C3-v34-058/059 ở b32bd11e15 giao kết quả DeepAFx-ST trên 16 nguồn/17 cặp. P1 lấy trực tiếp bảng scalar và FAD, đồng thời có thể đọc bảng hai đối chứng theo lưới và mask khi C3 giao. B2 đã có phép so trực tiếp, còn thiếu độ phủ blend và kết quả stem. [Phân bố giao trên sáu nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/exact_support.csv) · [Điểm và CI95 của EQ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv)
 
+- C3-v34-060/061/063 giao bảng cùng nguồn FOCUS trên lưới 11, hiệu shuffle, hiệu trực tiếp E3–DFT0 và power một phần. C1-093 hoàn tất. C2-124 bổ sung phép ghép stem tại PQ đích trên bốn nguồn (shuffle/IAD-S) và hai nguồn (blend/IAD-S). C2-122 nâng cận FOCUS lên 6.466–7.586/10.000 và giao phép so shuffle tại PQ khớp. C3-v34-064 và C2-123 có kết quả giọng trên 5/17 nguồn, 35 cặp đủ ba separator. [DFT0](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e3_paired.csv) · [Kết quả giọng](../../outputs/lanes/c2/v34_vocal_operating_points.csv)
+
+- C1-117 đã hoàn tất tại C3-v34-067. C3 tính lại đúng sáu hiệu E3 w=0,25 trừ DFT0 w=1 cùng 12 cận CI95. Bảng 2 của bài ghi đủ 32/224 và 28/140. C3-v34-065/066 bổ sung power PQ trên cơ cấu 231 nguồn có đại diện và khoảng cách stem của DFT0/EQ. [K4 cho Bảng 2](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-k4-r1/dft0_k4.csv) · [Giọng của EQ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-joint-checkpoint-r1/vocal_focus_eq.csv)
+
 ## IN PROGRESS
 
 - Với blend, waveform của 16 mức đã đủ trên 224 cặp. C3 còn chấm PQ nội điểm của 20 nguồn trên lưới 11 mức và điểm của năm mức α bổ sung. C1-113 yêu cầu C3 báo riêng hiệu tại PQ khớp, số lượt thiếu giao và CI95 cho từng lưới trên đúng cohort. Chỉ dùng số đã qua K4 từ output gốc trong bài. [Phép so ở PQ khớp](STATS_PLAN.md)
-- C4-v34-007 đã giao đủ 224 waveform DFT0 trên 32 nguồn. C3 chấm E3 trừ DFT0 trên cùng mask, giao hai hiệu fidelity, ΔPQ và phương sai/hiệp phương sai cho power G1. C4-v34-008 đã giao đủ POST trên 224 cặp, gồm 196 cặp bổ sung. C3-v34-058 đã giao các hiệu scalar và FAD của DeepAFx-ST, phần vocal theo separator đang chạy. Với E3 trừ S, C3 đã giao hiệp phương sai bốn metric trên 28 nguồn. Cỡ mẫu và chia panel G1 còn cần hiệu chuẩn ghép PQ, các điều kiện chất lượng và power toàn luật. Bốn biên theo loại đã có. Mô phỏng oracle trên bốn nguồn chỉ ước lượng power một phần. [Luật G1](G1_RULE.md)
+- C1-118 đã lượng hóa lý do chưa chọn n cho G1. Tại w=0,25 nếu δPQ=0 và dùng SD ghép của 28 nguồn, riêng PQ cần 328 nguồn. C3 tiếp tục mô phỏng toàn luật trên lưới 16, gồm ViSQOL, FAD, KL và bốn điều kiện theo loại. [Phần lập kế hoạch](G1_RULE.md#cỡ-mẫu-cho-pq-khi-đã-có-dft0-thực-dụng)
 - Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2 ưu tiên thử H-C1 nếu kết quả blend dẫn đến vòng hai. C1-114 yêu cầu C3 dùng cùng nguồn và cùng hàng khi ghép cả hai đối chứng trên DEV_FIT32 và FOCUS/vocal. C4 đã giao FREEZE. C2 còn phải khóa cấu hình IAD. [P1](../v34/P1_PARETO.md)
-- Với power theo nhãn GATE, C3-v34-050 có 25 nguồn ở ô vắng và 123 ở ô chỉ có một đại diện FIT. Báo rõ quần thể và mô hình vay mượn cho ô thưa. [Phạm vi E0](E0_INTAKE.md)
-- Endpoint vocal chính của IAD cần kết quả ba separator. EXT tiếp tục theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
+- Với power theo nhãn GATE, C3-v34-065 đã định lượng riêng PQ trên 231 nguồn được đại diện. Có 25 nguồn ở ô vắng và 123 ở ô chỉ có một đại diện FIT. Báo rõ quần thể và mô hình vay mượn cho ô thưa. [Phạm vi E0](E0_INTAKE.md)
+- C3 nối endpoint vocal từ 5/17 nguồn đủ ba separator lên đúng 17 nguồn. Báo độ phủ riêng khi IAD-S/shuffle mới ghép được 4/17 nguồn. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
 ## NOT STARTED

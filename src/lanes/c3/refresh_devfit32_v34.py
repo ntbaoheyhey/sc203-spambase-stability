@@ -89,6 +89,10 @@ def main(spec,out):
         else:
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
     apply_pcm_aliases(aliases, scores, embeddings)
+    if 'label_counts' in spec:
+        from dft0_pq_power_v34 import summarize as profile_power
+        profile_power(spec,scores,out)
+        return
     spec['data']=[[k,a,v] for (k,a),v in scores.items()]
     if spec.get('grid_points') == 16 and 'baseline' in spec:
         grid = blend_grid(spec)

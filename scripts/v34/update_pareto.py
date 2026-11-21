@@ -159,6 +159,9 @@ def draw_panel(axes, rows, n, title):
                 if n == 32 and arm == PRACTICAL[-1]:
                     ax.annotate("w=1", (x, y), xytext=(-12, 12), textcoords="offset points",
                                 ha="right", color=color, fontsize=8)
+                if n == 32 and arm == "DFT0_SONIC":
+                    ax.annotate("DFT0", (x, y), xytext=(-9, -15), textcoords="offset points",
+                                ha="right", color=color, fontsize=8)
                 if arm in {"S", "X"}:
                     ax.annotate(
                         arm,
@@ -517,7 +520,7 @@ def practical_comparisons(path, paired):
     return lines
 
 
-def blend_design_results(directory):
+def blend_design_results(directory, focus_curves=None):
     """Show C2's separated extension cohort and its full-cohort fixed-alpha diagnostic."""
     extension = directory / "extension_matched_pq.csv"
     regions = directory / "alpha_intervals.csv"
@@ -527,6 +530,13 @@ def blend_design_results(directory):
         matched = [row for row in csv.DictReader(src) if float(row["e3_w"]) == 0.25 and row["delta"]]
     with regions.open(newline="") as src:
         intervals = [row for row in csv.DictReader(src) if float(row["e3_w"]) == 0.25 and row["interval"]]
+    focus_regions = focus_curves / "alpha_intervals.csv" if focus_curves else None
+    if focus_regions and focus_regions.is_file():
+        with focus_regions.open(newline="") as src:
+            updated = [r for r in csv.DictReader(src) if r["scope"] == "FOCUS_union"
+                       and float(r["e3_w"]) == 0.25 and r["interval"]]
+        if updated:
+            intervals = [r for r in intervals if r["scope"] != "FOCUS_union"] + updated
     if not matched or not intervals:
         return []
     lines = [
@@ -560,6 +570,8 @@ def blend_design_results(directory):
         name = "FOCUS/vocal" if r["scope"] == "FOCUS_union" else r["scope"]
         lines.append(f"| {name} | {r['n_sources']} / {r['n_pairs']} | {bounds} | {ci} |")
     lines.extend(("", f"[Miền α của C2 trên từng panel]({report_link(regions)})"))
+    if focus_regions and focus_regions.is_file():
+        lines[-1] += f" · [Biên và CI95 từ các nguồn đã áp mask FOCUS]({report_link(focus_regions)})"
     return lines
 
 
@@ -720,12 +732,24 @@ def c3_joint_controls(path, blend_points):
     return lines, iads_range
 
 
-def joint_support_bounds(path):
+def joint_support_bounds(path, focus_path=None):
     """Read the full-panel bounds that use IAD-S and the two blend endpoints."""
     if not path.is_file():
         return []
     with path.open(newline="") as src:
         rows = list(csv.DictReader(src))
+    paired_focus = False
+    if focus_path and focus_path.is_file():
+        with focus_path.open(newline="") as src:
+            updated = [r for r in csv.DictReader(src) if r["scope"] == "FOCUS_union"
+                       and r["bound_basis"] == "PAIRED_SOURCE_DRAWS"]
+        if updated:
+            fields = ("scope", "arm", "n_sources", "n_pairs", "draws", "seed")
+            replacements = {tuple(r[k] for k in fields): r for r in updated}
+            target_keys = {tuple(r[k] for k in fields) for r in rows if r["scope"] == "FOCUS_union"}
+            paired_focus = bool(target_keys) and replacements.keys() >= target_keys
+            if paired_focus:
+                rows = [replacements.get(tuple(r[k] for k in fields), r) for r in rows]
     if not rows:
         return []
     statuses = {"JOINT_CROSSING_GUARANTEED": "Có", "OUTSIDE_IADS": "Ngoài IAD-S",
@@ -735,8 +759,9 @@ def joint_support_bounds(path):
         "Nếu PQ đích nằm giữa S và X, đường blend liên tục theo α phải đạt PQ đó. "
         "Lập luận áp dụng cho cả lưới 11 và 16 mức. Cận trên là số lượt có giao với IAD-S. "
         "Cận dưới trên DEV_FIT32 đếm trực tiếp các lượt vừa được S/X kẹp vừa có giao IAD-S. "
-        "Cận dưới trên FOCUS/vocal dùng hai số đếm riêng, cộng lại rồi trừ tổng số lượt và lấy tối thiểu bằng 0. "
-        "Hai cận mô tả số lượt có thể ghép. CI95 của hiệu fidelity cần điểm tại các nghiệm blend.", "",
+        + ("C2-122 cũng đã đếm trực tiếp trên các nguồn và biến thể FOCUS/vocal trong cùng lượt. "
+           if paired_focus else "Trên FOCUS/vocal, cận từ hai số biên bằng tổng hai số trừ tổng số lượt, lấy tối thiểu bằng 0. ")
+        + "Hai cận mô tả số lượt có thể ghép. CI95 của hiệu fidelity cần điểm tại các nghiệm blend.", "",
         "| Panel | w | Nguồn / cặp | PQ E3 | Cả hai đạt PQ trung bình | S/X kẹp | IAD-S có giao | Cận số lượt ghép cả hai | Tổng lượt |",
         "|---|---:|---:|---:|---|---:|---:|---:|---:|",
     ]
@@ -746,6 +771,8 @@ def joint_support_bounds(path):
                      f"| {float(row['target_pq']):.5f} | {statuses[row['point_status']]} | {row['s_x_bracketed']} "
                      f"| {row['iads_supported']} | {row['joint_lower']}–{row['joint_upper']} | {row['draws']} |")
     lines.extend(("", f"[Điểm hai đầu, miền PQ IAD-S và căn cứ của từng cận]({report_link(path)})"))
+    if paired_focus:
+        lines[-1] += f" · [Cận FOCUS từ các lượt chung của C2-122]({report_link(focus_path)})"
     return lines
 
 
@@ -794,6 +821,124 @@ def vocal_mix_controls(directory):
     return lines
 
 
+def operating_point_controls(folder, paired, paired_file):
+    """Show the delivered practical checks at C2's exploratory strengths."""
+    lines = []
+    shuffle = folder / "v34_shuffle_matched_pq.csv"
+    if shuffle.is_file():
+        lines.extend(("", "## E3 đúng X và shuffle", "",
+                      "C3 ghép hai bản phối ở cùng w. Hiệu trong bảng đầu lấy shuffle trừ E3 đúng X.", "",
+                      "| Panel | w | Nguồn / cặp | Metric | Hiệu [CI95] |",
+                      "|---|---:|---:|---|---:|"))
+        for r in paired:
+            if (r["scope"] not in ("DEV_FIT32", "FOCUS_union") or r["metric"] not in METRICS
+                    or r["arm"] not in (SHUFFLE[1], SHUFFLE[-1])
+                    or r["reference"] != PRACTICAL[SHUFFLE.index(r["arm"])] or not r["mean_delta"]):
+                continue
+            scope = "FOCUS/vocal" if r["scope"] == "FOCUS_union" else r["scope"]
+            point, ci, _ = matched_estimate(r, "mean_delta", "supported_draws")
+            lines.append(f"| {scope} | {int(r['arm'][-4:])/1000:g} | {r['n_sources']} / {r['n_pairs']} "
+                         f"| {r['metric']} | {point} {ci} |")
+        lines.extend(("", f"[Hiệu cùng w của C3]({report_link(paired_file)})", "",
+                      "C2 ghép lại ở PQ của E3. Bảng sau lấy E3 đúng X trừ shuffle. FOCUS dùng đường trung bình "
+                      "khi thiếu bảng shuffle theo từng nguồn đã áp mask.", "",
+                      "| Panel | w E3 | Nguồn / cặp | PQ E3 | Metric | Hiệu | CI95 | Lượt dùng cho CI95 |",
+                      "|---|---:|---:|---:|---|---:|---|---|"))
+        with shuffle.open(newline="") as stream:
+            for r in csv.DictReader(stream):
+                scope = "FOCUS/vocal" if r["scope"] == "FOCUS_union" else r["scope"]
+                point, ci, basis = matched_estimate(r, "delta", "supported_draws")
+                lines.append(f"| {scope} | {float(r['e3_w']):g} | {r['n_sources']} / {r['n_pairs']} "
+                             f"| {float(r['target_pq']):.5f} | {r['metric']} | {point} | {ci} | {basis} |")
+        lines.extend(("", f"[Phép ghép PQ với shuffle của C2]({report_link(shuffle)})"))
+    vocal = folder / "v34_vocal_operating_points.csv"
+    if vocal.is_file():
+        lines.extend(("", "## Phần giọng phục hồi tại các điểm vận hành", "",
+                      "R chia mức giảm khoảng cách đến stem C cho phần khoảng cách của S vượt sàn của cùng "
+                      "separator. Các hiệu R và CI95 dưới đây tính bằng điểm phần trăm. PQ đo trên cả bản phối "
+                      "của chính các nguồn đã có đủ stem, kể cả khi nhãn vocal của quần thể đích rộng hơn.", "",
+                      "| E3 so với hệ tham chiếu | Separator | Nguồn / cặp | R E3 / R tham chiếu (%) | ΔR [CI95], điểm % | ΔPQ bản phối [CI95] |",
+                      "|---|---|---:|---:|---:|---:|"))
+        models = {"htdemucs": "HTDemucs", "scnet_small": "SCNet-small", "melband_kj": "Mel-Band RoFormer"}
+        with vocal.open(newline="") as stream:
+            for r in csv.DictReader(stream):
+                w = float(r["e3_w"])
+                if (w, r["reference"]) not in ((0.25, "DFT0_SONIC"), (1, PRACTICAL[1])):
+                    continue
+                ref = "DFT0 w=1" if r["reference"] == "DFT0_SONIC" else "E3 w=0,25"
+                lo, hi = r["recovery_gain_lo"], r["recovery_gain_hi"]
+                ci = f"[{100*float(lo):+.2f}, {100*float(hi):+.2f}]" if lo and hi else "[—]"
+                lines.append(f"| E3 w={w:g} trừ {ref} | {models[r['model']]} | {r['n_sources']} / {r['n_pairs']} "
+                             f"| {100*float(r['target_recovery']):.2f} / {100*float(r['reference_recovery']):.2f} "
+                             f"| {100*float(r['recovery_gain']):+.2f} {ci} | {float(r['delta_pq']):+.5f} "
+                             f"[{float(r['pq_lo']):+.5f}, {float(r['pq_hi']):+.5f}] |")
+        lines.extend(("", f"[Khoảng cách, tử, mẫu và CI95 ghép của C2]({report_link(vocal)})"))
+    matched_vocals = folder / "v34_vocal_matched_controls"
+    for filename, comparison in (("conditioning.csv", "IAD-S và shuffle"), ("blend_iads.csv", "blend và IAD-S")):
+        path = matched_vocals / filename
+        if not path.is_file():
+            continue
+        with path.open(newline="") as stream:
+            selected = [r for r in csv.DictReader(stream) if float(r["e3_w"]) == 0.25 and r["reference"] == "joint"]
+        if selected:
+            r = selected[0]
+            lines.extend(("", f"Ở w=0,25 trên {r['n_sources']} nguồn/{r['n_pairs']} cặp có đủ dữ liệu stem, "
+                          f"{r['draws_both']}/{r['draws']} lượt khớp cả {comparison} tại PQ đích {float(r['target_mix_pq']):.5f}. "
+                          f"Duyệt mọi dãy lấy nguồn có thứ tự cho {r['exact_supported']}/{r['exact_ordered_draws']} "
+                          f"dãy ghép được cả hai. [Khoảng cách và hiệu R so với {comparison}]({report_link(path)})"))
+    return lines
+
+
+def focus_eq_operating_point(folder):
+    lines = []
+    names = {"pq": "Audiobox PQ", "mel_ssim": "Mel-SSIM", "mmsnr": "Multi-Mel-SNR (dB)",
+             "attr.xband.cosine_abs_error_after": "Sai số cosin xband", "attr.dark.abs_error_after": "Sai số dark"}
+    links = []
+    for effect, filename in (("xband", "xband_paired.csv"), ("dark", "dark_mean_contrasts.csv")):
+        path = folder / filename
+        if not path.is_file():
+            continue
+        links.append(f"[Số đo {effect}]({report_link(path)})")
+        with path.open(newline="") as stream:
+            for r in csv.DictReader(stream):
+                if r["arm"] != PRACTICAL[1] or r["metric"] not in names:
+                    continue
+                value = r.get("delta", r.get("candidate_minus_eq"))
+                point = f"{float(value):+.5f}" if value else "—"
+                ci = f"[{float(r['lo']):+.5f}, {float(r['hi']):+.5f}]" if r.get("lo") and r.get("hi") else "—"
+                lines.append(f"| {effect} | {r['n_sources']} / {r['n_pairs']} | {names[r['metric']]} "
+                             f"| {point} | {ci} |")
+    if not lines:
+        return []
+    return ["", "### E3 w=0,25 trừ DeepAFx-ST trên từng loại EQ", "",
+            "C2 so hai điểm vận hành đã đo. Xband có CI95 ghép trực tiếp theo nguồn. "
+            "Với dark, C2 lấy hiệu của hai trung bình so với cùng S trên cùng tám nguồn. "
+            "Hai CI95 riêng so với S được ghi trong CSV.", "",
+            "| Lỗi đơn | Nguồn / cặp | Metric | Hiệu E3 trừ EQ | CI95 ghép |", "|---|---:|---|---:|---|",
+            *lines, "", " · ".join(links)]
+
+
+def vocal_recovery(path):
+    if not path.is_file():
+        return []
+    models = {"htdemucs": "HTDemucs", "scnet_small": "SCNet-small", "melband_kj": "Mel-Band RoFormer"}
+    lines = ["", "## Mức phục hồi giọng của E3 so với S", "",
+             "C3 tính R bằng tỉ số hai trung bình nguồn. Tử là mức giảm khoảng cách đến stem C, mẫu là phần "
+             "khoảng cách của S vượt sàn theo cùng separator. CI95 lấy mẫu lại nguồn và tính lại cả tỉ số.", "",
+             "| w | Separator | Nguồn đủ / đích | Tử | Mẫu | R (%) [CI95] | Lượt mẫu số thiếu |",
+             "|---:|---|---:|---:|---:|---|---:|"]
+    with path.open(newline="") as stream:
+        for r in csv.DictReader(stream):
+            if r["arm"] not in PRACTICAL or r["reference_arm"] != "S" or r["model"] not in models or not r["recovery"]:
+                continue
+            ci = (f"[{100*float(r['recovery_lo']):.2f}, {100*float(r['recovery_hi']):.2f}]"
+                  if r["recovery_lo"] and r["recovery_hi"] else "[—]")
+            lines.append(f"| {int(r['arm'][-4:])/1000:g} | {models[r['model']]} | {r['n_sources']} / {r['n_target']} "
+                         f"| {float(r['numerator']):.5f} | {float(r['denominator']):.5f} "
+                         f"| {100*float(r['recovery']):.2f} {ci} | {r['undefined_draws']} |")
+    return [*lines, "", f"[Ước lượng R của C3 theo separator]({report_link(path)})"]
+
+
 def read_blend_support(path):
     if not path.is_file():
         return []
@@ -809,10 +954,12 @@ def matching_focus_support(points, rows):
         return None
     keys = ("n_sources", "n_pairs", "supported_draws", "draws", "seed")
     coverage = {tuple(r.get(k) for k in keys) for r in effects}
+    grids = {r.get("grid_points") for r in effects}
     subset_keys = ("n_full_grid_sources", "n_full_grid_pairs", "grid_subset_supported", "grid_subset_draws", "seed")
     for row in rows:
         if (row["scope"] == "FOCUS_union" and row["arm"] == PRACTICAL[1]
                 and row.get("grid_subset_interior_only") and row.get("grid_subset_endpoint_supported")
+                and (not row.get("grid_points") or grids == {row["grid_points"]})
                 and coverage == {tuple(row.get(k) for k in subset_keys)}):
             return row
     return None
@@ -1165,6 +1312,7 @@ def main():
     )
     parser.add_argument("--post-summary", type=Path, help="C3's four-source POST PQ and ViSQOL summary")
     parser.add_argument("--comparison-dir", type=Path, help="C3 summary directory containing e3_paired.csv")
+    parser.add_argument("--joint-dir", type=Path, help="C3 directory with joint controls and blend support on the matching grid")
     parser.add_argument("--eq-dir", type=Path, help="C3 summary directory for the single-effect FOCUS EQ comparator")
     args = parser.parse_args()
     panels = {}
@@ -1237,7 +1385,11 @@ def main():
     blend_points = [r for r in paired if r.get("scope") in ("DEV_FIT32", "FOCUS_union")
                     and r.get("reference") == "BLEND_AT_MATCHED_PQ" and r.get("arm") in PRACTICAL
                     and r.get("metric") in METRICS[1:] and r.get("mean_delta") and r.get("target_pq")]
-    support_file = comparison_dir / "e3_pq_support.csv"
+    dft_release = comparison_dir.name == "sc203-c3-v34-dft0-e0-scalar32-r1"
+    joint_dir = args.joint_dir or comparison_dir
+    if args.joint_dir is None and dft_release:
+        joint_dir = comparison_dir.parent / "sc203-c3-v34-shuffle-joint11-r1"
+    support_file = joint_dir / "e3_pq_support.csv"
     grid_name = "lưới blend"
     common_lines, iads_range = [], None
     if comparison_dir.name == "sc203-c3-v34-blend-checkpoint-summary-r1":
@@ -1251,7 +1403,9 @@ def main():
                   and r.get("arm") in PRACTICAL and r.get("grid_points")}
     if len(grid_sizes) == 1:
         grid_name = f"lưới {next(iter(grid_sizes))} mức"
-    joint_file = comparison_dir / "e3_joint_controls.csv"
+    joint_file = joint_dir / "e3_joint_controls.csv"
+    if args.joint_dir and not joint_file.is_file():
+        parser.error(f"Missing e3_joint_controls.csv in {args.joint_dir}")
     if joint_file.is_file():
         common_lines, iads_range = c3_joint_controls(joint_file, blend_points)
     eq_dir = args.eq_dir
@@ -1305,6 +1459,16 @@ def main():
                 f"{float(snr['mean_delta']):+.5f} dB Multi-Mel-SNR {snr_ci} "
                 f"({interval} theo nguồn, {snr['supported_draws']}/{snr['draws']} lượt có giao)."
             )
+    dft = {r["metric"]: r for r in paired if r["scope"] == "DEV_FIT32" and r["arm"] == PRACTICAL[1]
+           and r["reference"] == "DFT0_SONIC" and r["n_sources"] == r["target_sources"]
+           and r["n_pairs"] == r["target_pairs"] and r.get("mean_delta")}
+    blend_at_quarter = next((r for r in blend_points if r["scope"] == "DEV_FIT32"
+                             and r["arm"] == PRACTICAL[1] and r["metric"] == "mel_ssim"), None)
+    if all(k in dft for k in METRICS) and blend_at_quarter:
+        lead = (f"Ở w=0,25 trên {dft['pq']['n_sources']} nguồn DEV_FIT32, E3 trừ DFT0 thực dụng đạt "
+                f"{float(dft['mel_ssim']['mean_delta']):+.5f} Mel-SSIM và {float(dft['mmsnr']['mean_delta']):+.5f} dB "
+                f"Multi-Mel-SNR, còn phép so với blend ở cùng PQ trên {grid_name} có "
+                f"{blend_at_quarter['n_sources']}/{blend_at_quarter['target_sources']} nguồn.")
     lines = [
         lead,
         "",
@@ -1493,16 +1657,24 @@ def main():
     if paired:
         lines.extend(blend_endpoint_support(support_file, support_rows))
         lines.extend(common_lines)
-        if common_lines and not joint_file.is_file():
-            lines.extend(joint_support_bounds(base.parent.parent / "c2/v34_joint_pq_support_bounds.csv"))
-        if comparison_dir.name == "sc203-c3-v34-blend-checkpoint-summary-r1":
-            lines.extend(vocal_mix_controls(base.parent.parent / "c2/v34_vocal_mix_controls"))
+        c2_dir = base.parent.parent / "c2"
+        focus_curves = c2_dir / "v34_focus_source_curves" if dft_release else None
+        if common_lines and (not joint_file.is_file() or dft_release):
+            lines.extend(joint_support_bounds(c2_dir / "v34_joint_pq_support_bounds.csv",
+                                             focus_curves / "pq_support_bounds.csv" if focus_curves else None))
+        if comparison_dir.name == "sc203-c3-v34-blend-checkpoint-summary-r1" or dft_release:
+            lines.extend(vocal_mix_controls(c2_dir / "v34_vocal_mix_controls"))
+        if dft_release:
+            lines.extend(operating_point_controls(c2_dir, paired, paired_file))
+            lines.extend(vocal_recovery(base / "sc203-c3-v34-vocal-practical32-r1/vocal_summary.csv"))
         lines.extend(practical_comparisons(paired_file, paired))
         if match and int(match["n_sources"]) > 4:
-            lines.extend(blend_design_results(base.parent.parent / "c2/v34_blend_fidelity_intervals"))
+            lines.extend(blend_design_results(c2_dir / "v34_blend_fidelity_intervals", focus_curves))
         lines.extend(focus_safeguards(comparison_dir, paired))
         lines.extend(xband_controls(comparison_dir, paired))
     lines.extend(eq_lines)
+    if dft_release:
+        lines.extend(focus_eq_operating_point(base.parent.parent / "c2/v34_focus_deepafx"))
     fad = args.fad_summary
     if fad is None:
         fad = base / "sc203-c3-v34-fad-k4-r1/fad_k4.csv"

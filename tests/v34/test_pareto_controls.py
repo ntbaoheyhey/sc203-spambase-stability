@@ -1,6 +1,8 @@
 import csv
 import importlib.util
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -43,3 +45,17 @@ class ParetoControls(unittest.TestCase):
             self.assertTrue(any("— | [+0.00000, +0.20000] | Có điều kiện · 2/10" in line for line in lines))
             for changed in (dict(point, grid_points="11"), dict(point, n_pairs="55"), dict(point, seed="17")):
                 self.assertIsNone(self.pareto.c3_joint_controls(path, [changed])[1])
+
+    def test_practical_dft0_release_combines_only_the_matching_joint_grid(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        summary = base / "sc203-c3-v34-dft0-e0-scalar32-r1/arm_summary.csv"
+        with TemporaryDirectory() as folder:
+            subprocess.run([sys.executable, str(ROOT / "scripts/v34/update_pareto.py"), str(summary),
+                            "--output", folder], cwd=ROOT, check=True)
+            report = (Path(folder) / "P1_PARETO.md").read_text()
+        self.assertIn("DFT0 thực dụng | 32 |", report)
+        self.assertIn("Ngoài miền chung | 3957 / 10000 | 5291 | 455 | 297", report)
+        self.assertIn("6466–7586 | 10000", report)
+        self.assertIn("IAD-shuffle w=0.25 | 32 |", report)
+        self.assertIn("FOCUS/vocal | 0.25 | 28 / 140 | 7.57027 | mel_ssim | +0.04541 | — | —", report)
+        self.assertIn("R E3 / R tham chiếu", report)

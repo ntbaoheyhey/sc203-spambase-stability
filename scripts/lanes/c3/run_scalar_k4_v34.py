@@ -89,9 +89,13 @@ if __name__ == '__main__':
     check = parser.add_mutually_exclusive_group()
     check.add_argument('--iad-s',action='store_true',help='Check C1-106 against the original IAD-S and correct-X batches')
     check.add_argument('--post',action='store_true',help='Check both C1-110 POST contrasts from the original component records')
+    check.add_argument('--dft0',action='store_true',help='Check the six direct w=0.25 contrasts from C1-117')
     args=parser.parse_args()
     if args.action=='collect':
-        table = 'post_k4.csv' if args.post else ('iad_s_k4.csv' if args.iad_s else 'scalar_k4.csv')
+        table = 'scalar_k4.csv'
+        if args.post:table='post_k4.csv'
+        if args.iad_s:table='iad_s_k4.csv'
+        if args.dft0:table='dft0_k4.csv'
         collect(args.owner,args.name,{table},'k4',OUT/'devfit32_v34'/args.name)
     else:
         lock,members=cohort()
@@ -111,6 +115,12 @@ if __name__ == '__main__':
             spec = dict(lock=lock, members={k: members[k] for k in items}, items=items, post=post, reference=ref)
             worker = Path('src/lanes/c3/scalar_k4_v34.py')
             kernels = [post, ref]
+        elif args.dft0:
+            control='vanthinhh/sc203-c3-v34-dft0-pq-fast32-r1'
+            published='vanthinhh/sc203-c3-v34-dft0-e0-scalar32-r1'
+            spec=dict(lock=lock,members=members,original=original,dft0=control,published=published)
+            worker=Path('src/lanes/c3/scalar_k4_v34.py')
+            kernels=[original,control,published]
         elif args.iad_s:
             control='cementtttt/sc203-c3-v34-iads-pq-fast32-r1'
             published='vanthinhh/sc203-c3-v34-e3-iads-scalar32-r1'

@@ -1,6 +1,8 @@
+import csv
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import numpy as np
@@ -30,7 +32,7 @@ class FrozenBlend(unittest.TestCase):
         np.testing.assert_allclose([r['alpha_lo'] for r in rows],[.025,.075])
         self.assertEqual([r['strongest_mel_ssim'] for r in rows],[True,False])
         self.assertEqual([r['strongest_mmsnr'] for r in rows],[False,True])
-        # Bounded plateau above 0.5 spans two original tenths and has no duplicate endpoint rows.
+        # A plateau above 0.5 uses the original tenth spacing and has no duplicate endpoint rows.
         means[0,1:,0]=0
         means[0,12:14,0]=1
         gaps=c.matched_fidelity(means[:,0],means[:,1:])[0]
@@ -95,3 +97,19 @@ class FrozenBlend(unittest.TestCase):
         self.assertEqual(params['assumed_raw_kl_minus_s'],.00031)
         self.assertEqual(params['assumed_xband_error_minus_s'],.008)
         np.testing.assert_allclose(effects[:5],[.03,.4,.02,.1,.025])
+
+    def test_dft0_reference_uses_complete_sources_after_each_mask(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            import e0_focus_v34 as e0
+        members={k:dict(source_id=k[0],types=['dark']) for k in ('a0','a1','b0')}
+        data=[[k,a,{'pq':v}] for k in members for a,v in [('S',1.),('X',2.),('DFT0_SONIC',3.)]
+              if (k,a)!=('a0','DFT0_SONIC')]
+        spec=dict(rows=members,data=data,expected=['S','X','DFT0_SONIC'],pq_repeats=[])
+        with TemporaryDirectory() as tmp, patch.object(e0,'population',return_value=(set(members),set(),{'a1','b0'})):
+            e0.main(spec,Path(tmp))
+            with (Path(tmp)/'focus_scores.csv').open() as f:
+                paired={r['label']:r for r in csv.DictReader(f)
+                        if r['stratum']=='population' and r['arm']=='DFT0_SONIC' and r['reference']=='X' and r['metric']=='pq'}
+            self.assertEqual((paired['DEV_FIT32']['n'],paired['DEV_FIT32']['n_pairs']),('1','1'))
+            self.assertEqual((paired['FOCUS_union']['n'],paired['FOCUS_union']['n_pairs']),('2','2'))
+            self.assertEqual(float(paired['FOCUS_union']['lo']),1.)
