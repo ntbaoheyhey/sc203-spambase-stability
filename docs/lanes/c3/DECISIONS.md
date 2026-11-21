@@ -256,6 +256,10 @@ K4 của hai chỉ số chất lượng dùng các số đo gốc của từng b
 
 ### Power của các phép so đã đo ở w=0,50
 
+C1-143 ngày 21/11 lúc 18:46 UTC quyết định giữ G1 đóng cho C2-147 ở cả năm cỡ mẫu đã định, dựa trên cận trên từ mười điều kiện. C3-v35-018 đã gửi pin 3cbfc3ab01 và danh sách thay đổi trên base 7be2765ac0. C3 tiếp tục đo ViSQOL và FAD-CLAP để hoàn chỉnh E0 trên FOCUS và hồ sơ C2-144. [Bảng cận trên](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/SUMMARY.md)
+
+Lượt tổng hợp C2-144 dùng lại điểm đã đo và các lượt bootstrap FAD của baseline khi đầu vào trùng khớp. Nó giao FAD trên ba panel, điểm theo 19 loại và 5 nhóm, hiệu trước các đối chứng và hai hàng K4 ở w đã khóa. Hàng guard FAD dùng cùng hiệu và CI trên FOCUS trong fad32.csv. K4 tính lại riêng bằng SVD từ embedding gốc. Power toàn luật dùng job riêng với hai bộ lượt nguồn ở từng cỡ mẫu thiết kế.
+
 Theo hồ sơ E0 của C1, C3 tính riêng xác suất cả bốn phép so fidelity qua Holm. Cùng một lượt nguồn phải vượt thêm sáu kiểm định NI đã có số để góp vào cận trên của power toàn luật. Sáu điều kiện là PQ so với DFT0, raw KL và bốn sai số thuộc tính so với S. Khi có ViSQOL và FAD-CLAP, hai điều kiện đó áp trên chính các lượt này. Các lượt thiếu giao hoặc thiếu nguồn đúng loại được xử lý theo từng phép kiểm và giữ trong mẫu số 10.000. Hai xác suất được ghi riêng trong kết quả toàn luật để đối chiếu theo kịch bản.
 
 C3 dùng đủ năm cỡ mẫu, giả định fidelity và ΔPQ, biên, seed và checkpoint của C2-147. CI95 Wilson mô tả sai số Monte Carlo có điều kiện trên bộ lượt hiệu chuẩn. Bảng hiệp phương sai theo nguồn cung cấp SD ghép và CI95 bootstrap cho SD. Bảng mô phỏng ghi SD, covariance và correlation của các ước lượng trên cùng tập lượt kiểm tra đủ endpoint ở từng n và ΔPQ. Hiệu ứng giả định cộng hằng số trong cùng một khối. C3 ghi số lượt đủ ở mỗi khối, nguồn và cặp theo từng loại ở bảng power.

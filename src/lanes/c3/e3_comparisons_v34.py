@@ -133,11 +133,14 @@ def dft0_pq_covariances(members,scores,focus,arms=None):
     return results
 
 
-def summarize(spec, out):
+def summarize(spec, out, *, target_arms=None):
     members = spec['rows']
     scores = {(key, arm): values for key, arm, values in spec['data']}
     declared = set(spec.get('expected', ())) | {arm for _,arm in scores}
-    arms = sorted(arm for arm in declared if arm.startswith('IAD') and not arm.startswith('IAD_ORACLE'))
+    practical = {arm for arm in declared if arm.startswith('IAD') and not arm.startswith('IAD_ORACLE')}
+    if target_arms is not None and not set(target_arms)<=practical:
+        raise ValueError('A requested practical arm is absent from the scoring plan')
+    arms = sorted(practical if target_arms is None else set(target_arms))
     iad_s_grid = [f'IAD_S_SONIC_w{w:04d}' for w in (0,250,500,750,1000)]
     has_iad_s = any(a in declared for a in iad_s_grid)
     singles, vocal, focus = population(members)

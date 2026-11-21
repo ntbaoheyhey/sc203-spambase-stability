@@ -2,6 +2,7 @@ import csv
 import json
 import sys
 import unittest
+from contextlib import ExitStack, chdir
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -16,6 +17,103 @@ class OperatingPoints(unittest.TestCase):
         with patch.object(sys,'path',[str(modules),*sys.path]):
             import operating_points_v35
         cls.worker = operating_points_v35
+
+    def test_combined_profile_returns_all_masks_and_reuses_the_focus_fad_draws(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]),TemporaryDirectory() as temp,ExitStack() as stack:
+            import devfit32_fad_v34 as fad
+            import devfit32_tables_v34 as tables
+            import e3_comparisons_v34 as comparisons
+            import frozen_operating_k4_v35 as k4
+            import refresh_devfit32_v34 as refresh
+            worker=self.worker
+            spec=dict(lock='fixture',grid_points=16,focus_pin='0096927e2665a03bf21786d93b3a0c1c21c72ce6',
+                      e0_candidate_family=worker.PROMPT_VOCAL,rows={},data=[],analysis_files={},batches=[],
+                      baseline=['S','X','Cv_FLOAT','M1','DFT0_SONIC'],expected=[],run_e3=True,run_fad=True,
+                      round_two_profile=True,round_two_inputs=True,operating_panels=['FOCUS_union','DEV_FIT32','vocal_panel'],
+                      type_margins={k:.01 for k in worker.TYPE_ENDPOINTS},metrics=['mel_ssim','mmsnr','lsd','kl','pq','visqol'])
+            targets=worker.operating_grid(spec)
+            frozen=targets[2]
+            spec['frozen_quality_k4']=dict(arm=frozen,weight=.5,checkpoint_sha256='fixture',freeze_commit='fixture')
+            coordinates=dict(comparisons.BLEND_ALPHA)
+            coordinates.update(C=1.,M1=.2,Cv_FLOAT=.4,DFT0_SONIC=.55)
+            for i,(a,b) in enumerate(zip(worker.operating_grid({}),targets)):
+                coordinates[a]=coordinates[b]=.4+.08*i
+            vec={}
+            for i in range(32):
+                for j in range(7):
+                    k=f'{i:02}-{j}'
+                    label=f'noise{(7*i+j)%15}'
+                    if (17<=i<25 and j==0) or (i==17 and j==1):label='xband'
+                    if 25<=i<28 and j<4:label='dark'
+                    if i<2 and j==0:label=('comp','volume')[i]
+                    spec['rows'][k]=dict(source_id=f'{i:02}',vocal_label='vocal' if i<17 else 'instrumental',
+                                         hidden_clipping=[False],types=[label],groups=[f'group{(i+j)%5}'])
+                    clean=np.array([i/32.,(i%5)/5.,(i%2)/2.])
+                    for arm,x in coordinates.items():
+                        v=dict(pq=x,mel_ssim=.35+x*.1+j/100,mmsnr=3+x+j/10,visqol=3+x/5,lsd=.2,kl=.001)
+                        v[worker.TYPE_ENDPOINTS.get(label,'attr.'+label+'.abs_error_after')]=.01+x/100
+                        spec['data'].append([k,arm,v])
+                        vec[k,arm]=clean if arm=='C' else clean+[x/10,j/100,(i%3)/100]
+                    if i<4:
+                        spec['data'].append([k,'DFT0_ORACLE',{'pq':.5}])
+            reps=5
+            def draws(n):
+                return np.random.default_rng(20261120).integers(n,size=(reps,n))
+            for module in (tables,comparisons,worker):
+                stack.enter_context(patch.object(module,'draws',draws))
+            for module,name in ((worker,'DRAWS'),(k4,'DRAWS'),(fad,'BOOTSTRAP_DRAWS')):
+                stack.enter_context(patch.object(module,name,reps))
+            stack.enter_context(patch.object(refresh,'read_prior_clap',return_value=vec))
+            stack.enter_context(patch.object(worker,'fad_guard',side_effect=AssertionError('Repeated FOCUS FAD')))
+            # Two terminal component checkpoints hold different observations of the frozen arm.
+            saved={k:v.pop('visqol') for k,arm,v in spec['data'] if arm==frozen and k in ('00-0','00-1')}
+            for key,value in saved.items():
+                ref='fixture/quality-'+key
+                folder=Path(temp)/'input'/ref.split('/')[1]/'batch_v34'
+                folder.mkdir(parents=True)
+                (folder/'result.json').write_text(json.dumps(dict(status='COMPLETE',requested=1,complete=1,
+                    split_lock=spec['lock'],plan_id='same-quality-plan')))
+                (folder/'scores.jsonl').write_text(json.dumps(dict(row_id=key,arm=frozen,source_id='00',component='visqol',
+                    plan_id='same-quality-plan',values=dict(visqol=value)))+'\n')
+                spec['batches'].append(ref)
+            spec['expected_batch_plans']=dict.fromkeys(spec['batches'],'same-quality-plan')
+            out=Path(temp)/'tables'
+            working=Path(temp)/'working'
+            working.mkdir()
+            with chdir(working):
+                refresh.main(spec,out)
+            def read(name):
+                with (out/(name+'.csv')).open() as f:return list(csv.DictReader(f))
+            by_type=[r for r in read('iad_by_type_private') if r['arm']==frozen and r['metric']=='visqol']
+            self.assertEqual(len({r['label'] for r in by_type if r['stratum']=='type'}),19)
+            self.assertEqual(len({r['label'] for r in by_type if r['stratum']=='group'}),5)
+            self.assertEqual({r['arm'] for r in read('e3_paired')},set(targets))
+            self.assertEqual({r['arm'] for r in read('e3_type_errors')},set(targets))
+            contrasts=[r for r in read('fad32') if r['arm'] in targets and r['reference']=='S']
+            self.assertEqual(len(contrasts),15)
+            self.assertEqual({(r['scope'],r['n_sources'],r['n_pairs']) for r in contrasts},
+                             {('FOCUS_union','28','140'),('DEV_FIT32','32','224'),('vocal_panel','17','119')})
+            focus,=(r for r in contrasts if r['arm']==frozen and r['scope']=='FOCUS_union')
+            guard,=(r for r in read('operating_guards') if r['arm']==frozen and r['metric']=='fad_clap')
+            self.assertEqual((focus['mean'],focus['lo'],focus['hi']),(guard['delta'],guard['lo'],guard['hi']))
+            self.assertEqual([r['k4_status'] for r in read('frozen_quality_k4')],['MATCH','MATCH'])
+            self.assertEqual(len(read('operating_points')),12)
+            self.assertTrue(read('round_two_source_arm_metric'))
+            self.assertTrue(read('round_two_xband_variants'))
+
+    def test_partial_panel_fad_guard_keeps_observed_coverage(self):
+        worker=self.worker
+        prefix=dict(scope='FOCUS_union',arm='candidate',seed=worker.SEED)
+        groups=[['a','b'],['c'],['d']]
+        base=dict(prefix,reference='S',target_sources=3,target_pairs=4,n_sources=2,n_pairs=3,draws=0,
+                  design='paired_variants_equal_source',mean=None,lo=None,hi=None,status='INSUFFICIENT_COMPLETE_SOURCES')
+        guard=worker.panel_fad_guard(prefix,groups,base)
+        self.assertEqual((guard['status'],guard['n_sources'],guard['n_pairs'],guard['supported_draws']),('MISSING',2,3,0))
+        self.assertIsNone(guard['point_pass'])
+        for override in (dict(reference='X'),dict(target_pairs=5),dict(draws=10),dict(status='COMPLETE'),dict(mean=.01)):
+            with self.assertRaises(ValueError):
+                worker.panel_fad_guard(prefix,groups,dict(base,**override))
 
     def test_round_two_uses_each_control_curve_and_exports_original_xband_weights(self):
         from e3_comparisons_v34 import ABLATIONS, PROMPT_VOCAL, STRENGTHS, practical_references, summarize
