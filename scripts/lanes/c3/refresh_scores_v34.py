@@ -19,6 +19,7 @@ if __name__=='__main__':
     p.add_argument('--tables-only', action='store_true', help='Refresh the four core scalar tables after component collection')
     p.add_argument('--blend-k4', action='store_true', help='Also check the full matched blend from original variant records for the paper')
     p.add_argument('--vocal-blend-k4', action='store_true', help='Check C1-134 on 17 vocal sources from original distance and PQ records')
+    p.add_argument('--mix-vocal-joint-k4',action='store_true',help='Recompute C1-141 from paired original mix and stem records')
     p.add_argument('--blend-k4-w0250-from', help='Only check w=0.25 against the published paired table and all its mean crossings')
     p.add_argument('--grid-points', choices=(11,16), type=int, help='Use the original 11 knots or the frozen 16 knots')
     p.add_argument('--blend-crossings', action='store_true', help='Export every mean-curve alpha solution and retain every draw on Kaggle')
@@ -35,6 +36,13 @@ if __name__=='__main__':
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
+    if args.mix_vocal_joint_k4:
+        if any(value for name,value in vars(args).items()
+               if name not in {'action','owner','name','mix_vocal_joint_k4'}):
+            p.error('--mix-vocal-joint-k4 uses the frozen E3, DFT0 and 16-knot blend inputs')
+        args.vocal_blend_k4 = True
+        if args.action=='submit':
+            args.batch = ['vanthinhh/sc203-c3-v34-blend32-r1',BLEND_RECOVERY,'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1']
     if (args.round_two_inputs or args.operating_panel) and not args.operating_points_only:
         p.error('--round-two-inputs and --operating-panel accompany the C2-141 operating-point tables')
     if args.operating_points_only:
@@ -129,6 +137,7 @@ if __name__=='__main__':
             outputs = {'dft0_pq_profiles.csv','dft0_pq_power.csv'}
         if args.blend_k4_w0250_from:outputs={'e3_blend_k4.csv'}
         if args.vocal_blend_k4:outputs={'vocal_blend_k4.csv'}
+        if args.mix_vocal_joint_k4:outputs={'mix_vocal_joint_k4.csv'}
         if args.matched_null_only:outputs={'matched_null_calibration.csv'}
         if args.fad_only:
             outputs = {'fad32.csv'}
@@ -200,6 +209,11 @@ if __name__=='__main__':
             if args.vocal_blend_k4:
                 from run_scalar_k4_v34 import original_matched_vocal
                 spec['vocal_blend_k4']=original_matched_vocal(spec['rows'],spec['lock'])
+                if args.mix_vocal_joint_k4:
+                    from run_scalar_k4_v34 import published_mix_stem_margins
+                    dft0 = 'vanthinhh/sc203-c3-v34-dft0-pq-fast32-r1'
+                    spec['mix_vocal_joint_k4'] = dict(dft0=dft0, reported=published_mix_stem_margins())
+                    kernels.append(dft0)
             if args.blend_k4_w0250_from:
                 spec['blend_k4'].update(published=args.blend_k4_w0250_from,selected_arm='IAD_SONIC_w0250')
                 kernels.append(args.blend_k4_w0250_from)

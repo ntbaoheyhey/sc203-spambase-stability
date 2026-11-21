@@ -22,7 +22,7 @@ def crossing_fractions(iad, curve):
 
 def matched_fidelity(iad, curve):
     """Return observed fidelity gaps against the strongest crossing for each endpoint."""
-    best = np.full((len(iad), 2), -np.inf)
+    best = np.full(iad[:,1:].shape, -np.inf)
     for k, lower, upper in crossing_fractions(iad,curve):
         inside = np.isfinite(lower)
         left, right = curve[inside,k,1:], curve[inside,k+1,1:]

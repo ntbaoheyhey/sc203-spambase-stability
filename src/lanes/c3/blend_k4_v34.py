@@ -9,7 +9,8 @@ import numpy as np
 
 from e0_focus_v34 import BLEND_ALPHA, blend_grid
 from iad_s_k4_v34 import crossing_segments, match_one
-from scalar_k4_v34 import ARMS, DRAWS, METRICS, SEED, mounted, read_practical_e3, read_table
+from matched_power_v34 import matched_fidelity
+from scalar_k4_v34 import ARMS, DRAWS, METRICS, SEED, mounted, read_component_batch, read_practical_e3, read_table
 
 
 def panel_means(keys, members, observations, grid):
@@ -55,6 +56,40 @@ def vocal_matched_gains(means, floors):
     assert np.array_equal(supported,np.isfinite(gaps).any(axis=1))
     recovery=np.divide(gaps,denominators,out=np.full_like(gaps,np.nan),where=denominators>0)
     return gaps,denominators,recovery,supported
+
+
+def mix_stem_counts(mix, fixed, stems, sampled, stem_gaps, stem_support):
+    """Cross the two published definitions and audit their draw-level alignment."""
+    n = len(mix)
+    assert fixed.shape==(n,2) and mix.shape[:2]==stems.shape[:2] and stems.shape[2]==4
+    assert np.array_equal(mix[:,:,0],stems[:,:,0])
+    # The mixture pipeline averages the resampled sources directly. The stem
+    # pipeline supplies its independent loop over PQ crossings on the same source IDs.
+    means = mix[sampled].mean(axis=1)
+    gaps = matched_fidelity(means[:,0],means[:,1:])
+    mix_support = np.isfinite(gaps).all(axis=1)
+    fixed_win = (means[:,0,1:] > fixed[sampled].mean(axis=1)).all(axis=1)
+    a = mix_support & (gaps>0).all(axis=1) & fixed_win
+    b = stem_support & (stem_gaps>0).all(axis=1)
+    assert len(sampled)==len(a)==len(b)
+    # Reverse the two implementations for K4, including how sources are averaged.
+    counts = np.column_stack([(sampled==i).sum(axis=1) for i in range(n)])
+    check_means = (counts @ mix.reshape(n,-1)/n).reshape(means.shape)
+    check_gaps = np.asarray([match_one(draw[0],draw[1:]) for draw in check_means])
+    check_mix_support = np.isfinite(check_gaps).all(axis=1)
+    check_a = check_mix_support & (check_gaps>0).all(axis=1) & (check_means[:,0,1:] > counts@fixed/n).all(axis=1)
+    stem_means = stems[sampled].mean(axis=1)
+    check_stems = matched_fidelity(stem_means[:,0],stem_means[:,1:])
+    check_stem_support = np.isfinite(check_stems).all(axis=1)
+    check_b = check_stem_support & (check_stems>0).all(axis=1)
+    mismatches = (a!=check_a) | (b!=check_b) | (mix_support!=check_mix_support) | (stem_support!=check_stem_support)
+    return dict(both=int((a & b).sum()),mix_only=int((a & ~b).sum()),stem_only=int((~a & b).sum()),
+                neither=int((~a & ~b).sum()),mix_wins=int(a.sum()),stem_wins=int(b.sum()),
+                mix_supported=int(mix_support.sum()),stem_supported=int(stem_support.sum()),
+                both_supported=int((mix_support & stem_support).sum()),
+                mix_only_supported=int((mix_support & ~stem_support).sum()),
+                stem_only_supported=int((~mix_support & stem_support).sum()),
+                neither_supported=int((~mix_support & ~stem_support).sum()),draw_mismatches=int(mismatches.sum()))
 
 
 def verify_vocal_blend(spec,raw,grid,out):
@@ -115,6 +150,21 @@ def verify_vocal_blend(spec,raw,grid,out):
         rows.append(row)
     with (out/'vocal_blend_k4.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+    if spec.get('mix_vocal_joint_k4'):
+        mix = np.asarray([[[math.fsum(raw[k,a][m] for k in groups[sid])/len(groups[sid]) for m in METRICS]
+                           for a in [*arms,'DFT0_SONIC']] for sid in ids])
+        assert np.isfinite(mix).all()
+        joint = mix_stem_counts(mix[:,:-1],mix[:,-1,1:],cube,sampled,gaps[1:],valid)
+        published = spec['mix_vocal_joint_k4']['reported']
+        match = (all(r['k4_status']=='MATCH' for r in rows) and joint['draw_mismatches']==0
+                 and all(joint[k]==v for k,v in published.items()))
+        assert sum(joint[k] for k in ('both','mix_only','stem_only','neither'))==DRAWS
+        assert sum(joint[k] for k in ('both_supported','mix_only_supported','stem_only_supported','neither_supported'))==DRAWS
+        row = dict(scope='vocal_panel',arm=arm,fixed_control='DFT0_SONIC',dft0_w=1,blend_nodes=len(grid),
+                   models=' '.join(models),n_sources=n,n_pairs=sum(map(len,groups.values())),draws=DRAWS,seed=SEED,
+                   **joint,**{'reported_'+k:v for k,v in published.items()},k4_status='MATCH' if match else 'REVIEW')
+        with (out/'mix_vocal_joint_k4.csv').open('w',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=row);writer.writeheader();writer.writerow(row)
 
 
 def verify(spec, root, out):
@@ -169,6 +219,8 @@ def verify(spec, root, out):
     else:
         raw.update(read_practical_e3(root, plan['e3'], spec['lock'], members))
         if spec.get('vocal_blend_k4'):
+            if spec.get('mix_vocal_joint_k4'):
+                raw.update(read_component_batch(root,spec['mix_vocal_joint_k4']['dft0'],spec['lock'],members,['DFT0_SONIC']))
             verify_vocal_blend(spec,raw,grid,out)
             return
         focus = {k for k,r in members.items() if r['vocal_label'] == 'vocal' or
@@ -238,6 +290,7 @@ def verify(spec, root, out):
     for row in rows:
         row['grid_points'] = len(grid)
     filename='vocal_blend_k4.csv' if spec.get('vocal_blend_k4') else 'e3_blend_k4.csv'
+    if spec.get('mix_vocal_joint_k4'):filename='mix_vocal_joint_k4.csv'
     with (out/filename).open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=rows[0])
         writer.writeheader()

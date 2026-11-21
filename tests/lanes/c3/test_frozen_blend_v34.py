@@ -56,6 +56,34 @@ class FrozenBlend(unittest.TestCase):
         np.testing.assert_allclose(recovery[0],[.125,1/6,-.25])
         self.assertTrue(np.isnan(recovery[1]).all())
 
+    def test_joint_mix_stem_counts_keep_ties_missing_crossings_and_pairing(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            from blend_k4_v34 import mix_stem_counts, vocal_matched_gains
+        # A plateau gives the strongest Mel and SNR at opposite ends.
+        mix = np.tile([[1.,4.,5.],[0.,0.,0.],[1.,1.,4.],[1.,3.,1.],[0.,0.,0.]],(5,1,1))
+        stems = np.tile([[1.,-.5,-.5,-1.],[0.,-4.,-4.,-4.],[1.,-2.,-1.,-3.],
+                         [1.,-1.,-3.,-2.],[0.,-4.,-4.,-4.]],(5,1,1))
+        fixed = np.zeros((5,2))
+        stems[1,0,1] = -1.       # Stem tie, mixture wins.
+        fixed[2,0] = 5.          # DFT0 beats the mixture, stems win.
+        mix[3,0,1] = 3.          # Mel tie and stem tie.
+        stems[3,0,1] = -1.
+        mix[4,0,0] = stems[4,0,0] = 2.  # Unmatched draw remains in the denominator.
+        indices = np.repeat(np.arange(5)[:,None],5,axis=1)
+        stem_gaps,_,_,ok = vocal_matched_gains(stems,np.zeros((5,3)))
+        result = mix_stem_counts(mix,fixed,stems,indices,stem_gaps,ok)
+        self.assertEqual([result[k] for k in ('both','mix_only','stem_only','neither')],[1,1,1,2])
+        self.assertEqual([result[k] for k in ('mix_wins','stem_wins','both_supported','neither_supported')],[2,2,4,1])
+        self.assertEqual(result['draw_mismatches'],0)
+        # Equal marginal totals cannot establish which source draw the two events share.
+        shifted = mix_stem_counts(mix,fixed,stems,indices,stem_gaps[[3,1,2,0,4]],ok)
+        self.assertEqual((shifted['stem_wins'],shifted['both'],shifted['draw_mismatches']),(2,0,2))
+        changed_support = ok.copy()
+        changed_support[2] = False
+        differing = mix_stem_counts(mix,fixed,stems,indices,stem_gaps,changed_support)
+        self.assertEqual((differing['both_supported'],differing['mix_only_supported'],differing['draw_mismatches']),
+                         (3,1,1))
+
     def test_focus_counts_and_paired_pq_covariance(self):
         c=self.compare
         members={'a':{'source_id':'s1'},'b':{'source_id':'s1'},'c':{'source_id':'s2'}}

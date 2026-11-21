@@ -127,6 +127,24 @@ def original_matched_vocal(members,lock):
                 distances=[[*key,*v] for key,v in values.items()])
 
 
+def published_mix_stem_margins():
+    """Read the two previously released counts independently of the draw intersection."""
+    def release(commit, path):
+        csv_text = subprocess.check_output(['git','show',commit+':outputs/lanes/c3/devfit32_v34/'+path],text=True)
+        return list(csv.DictReader(io.StringIO(csv_text)))
+    arm='IAD_SONIC_w0250'
+    mix, = (r for r in release('75721af00ee96409c7fde8165050964016439bfe',
+            'sc203-c3-v34-operating-e3-fit-vocal-r1/operating_points.csv') if r['arm']==arm and r['scope']=='vocal_panel')
+    stems = release('fcf9785f6768863e2c510d4fad1aee32c4f1309f','sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv')
+    assert len(stems)==3 and len({r['model'] for r in stems})==3 and all(r['k4_status']=='MATCH' for r in stems)
+    assert all(r['arm']==arm and (r['n_sources'],r['n_pairs'],r['draws'],r['seed'])==
+               ('17','119','10000','20261120') for r in [mix,*stems])
+    stem_count, = {int(r['all_three_closer_draws']) for r in stems}
+    stem_support, = {int(r['supported_draws']) for r in stems}
+    return dict(mix_wins=int(mix['joint_wins']),stem_wins=stem_count,
+                mix_supported=int(mix['supported_draws']),stem_supported=stem_support)
+
+
 def reported_visqol(pin):
     raw = subprocess.check_output(['git','show',pin+':outputs/lanes/c2/v34_visqol_matched_controls.csv'],text=True)
     reported = []
