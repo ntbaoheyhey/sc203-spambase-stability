@@ -10,6 +10,33 @@ FAST = ('mel_ssim', 'mmsnr', 'lsd', 'kl')
 METRICS = (*FAST, 'pq', 'visqol', 'vocal_mmsnr_htdemucs')
 BASE = ['C', 'X', 'Cv_FLOAT', 'C_ORACLE_ROUNDTRIP', 'S', *[f'BLEND_{i:02}' for i in range(1, 10)], 'M1', 'POST']
 ORACLE = [f'IAD_ORACLE_w{i:04}' for i in (250, 500, 750, 1000)] + ['DFT0_ORACLE']
+E3_VISQOL_REF = 'vanthinhh/sc203-c3-v34-e3-visqol-clap32-r1'
+E3_VISQOL_PLAN = 'c1c74ebbf7de511f514beec65174b00d50e9bef359350fa2bc9c7ba6dd1969bf'
+
+
+def e3_visqol_rows(lines, manifest, members, split_lock):
+    """Read the scalar pass flushed before the original E3 worker reached CLAP."""
+    strengths = {f'IAD_SONIC_w{w:04d}' for w in (0,250,500,750,1000)}
+    target = len(members) * len(strengths)
+    if (manifest['status'] != 'PARTIAL' or manifest['plan_id'] != E3_VISQOL_PLAN
+            or manifest['split_lock'] != split_lock or manifest['requested'] != 2*target):
+        raise ValueError('Unexpected E3 ViSQOL checkpoint')
+    values = {}
+    for line in lines:
+        row = json.loads(line)
+        key, arm = row['row_id'], row['arm']
+        if (set(row) != {'row_id','source_id','arm','plan_id','component','values'}
+                or key not in members or row['source_id'] != members[key]['source_id'] or arm not in strengths
+                or row['plan_id'] != E3_VISQOL_PLAN or row['component'] != 'visqol'
+                or set(row['values']) != {'visqol'} or (key,arm) in values):
+            raise ValueError('Unexpected or repeated E3 ViSQOL row')
+        value = row['values']['visqol']
+        if value is not None and not math.isfinite(value):
+            raise ValueError('Nonfinite E3 ViSQOL score')
+        values[key,arm] = value
+    if not manifest['complete'] <= len(values) <= target:
+        raise ValueError('Flushed E3 ViSQOL rows disagree with the progress checkpoint')
+    return [[key,arm,v] for (key,arm),v in values.items() if v is not None]
 
 
 def prior_reference_clap():

@@ -79,7 +79,8 @@ def focus_source_rows(members,scores,focus,grid):
     for k in sorted(focus):
         groups.setdefault(members[k]['source_id'],[]).append(k)
     strengths = (0,250,500,750,1000)
-    arms = grid + [f'{family}_w{w:04d}' for family in ('IAD_SONIC','IAD_S_SONIC') for w in strengths]
+    families = ('IAD_SONIC','IAD_S_SONIC','IAD_SHUFFLE_SONIC')
+    arms = grid + [f'{family}_w{w:04d}' for family in families for w in strengths]
     result = []
     for sid,keys in sorted(groups.items()):
         for arm in arms:

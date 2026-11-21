@@ -155,6 +155,20 @@ K4 dựng lại đường blend trong mỗi draw trên bốn nguồn E2. Với w
 
 FAD-CLAP trên bốn nguồn E2 là mô tả cohort nhỏ. Thiết kế chính dùng đủ 28 biến thể và lặp vector sạch cho đúng biến thể. FAD của S là 0,4499 [0,3543, 0,5497]. Hiệu Cv_FLOAT trừ S là +0,3114 [0,0738, 0,5776]. C3 khôi phục các functional đã lưu từ job trước. [Điểm và hai phân tích độ nhạy](../../../outputs/lanes/c3/devfit32_v34/fad_e2_reference.csv)
 
+## Vocal E2 khi giữ cố định latent sạch
+
+Trên cả hai nguồn E2 có giọng hát, cả ba separator đều đo được vocal gần C hơn khi bật adapter ở cùng latent E(C). Ở w=1, tỷ lệ thu hồi phần khoảng cách của Cv sạch vượt sàn là 26,99% với HTDemucs, 27,07% với SCNet-small và 35,54% với Mel-Band RoFormer. Mỗi nguồn có bảy biến thể. C3 tái dùng 180 khoảng cách, đo thêm 30 và thu đủ 210/210.
+
+| Separator ở w=1 | Nguồn / cặp | d(Cv sạch) − d(E2) [CI95] | d(Cv sạch) − sàn [CI95] | Tỷ lệ thu hồi [CI95] |
+|---|---:|---:|---:|---:|
+| HTDemucs | 2 / 14 | 0,09458 [0,05985 đến 0,12931] | 0,35037 [0,17382 đến 0,52692] | 26,99% [24,54% đến 34,43%] |
+| SCNet-small | 2 / 14 | 0,09709 [0,06463 đến 0,12955] | 0,35860 [0,14703 đến 0,57018] | 27,07% [22,72% đến 43,96%] |
+| Mel-Band RoFormer | 2 / 14 | 0,13423 [0,09349 đến 0,17498] | 0,37769 [0,19265 đến 0,56272] | 35,54% [31,09% đến 48,53%] |
+
+C3 đã tính lại tử số, mẫu số, tỷ lệ và các CI95 từ 24 khoảng cách gốc cùng bốn khoảng cách bổ sung cho mỗi separator. Cả ba hàng khớp bảng pilot, sai khác lớn nhất 2,78 × 10⁻¹⁶. [Phép kiểm độc lập cho C1-119](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv)
+
+Tỷ lệ là thương của hai trung bình theo nguồn. Ở cả bốn mức w, mẫu số dương trong cả 10.000 lượt bootstrap ghép, seed 20261120. Với hai nguồn, các cận percentile chỉ phản ánh hai nguồn quan sát. Phép đo dựa trên stem do separator tách, trên dữ liệu SonicMaster đã thấy khi huấn luyện. Endpoint thực dụng của E3 dùng latent dự đoán và so với S. [Đủ bốn mức w và ba separator](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-oracle2-resume-r1/oracle_vocal_summary.csv)
+
 ## POST trên bốn nguồn có waveform
 
 Trên bốn nguồn E2 của DEV_FIT32, POST tăng nhẹ Audiobox PQ và giảm ViSQOL so với S. Cả 28 cặp đều có đủ hai thành phần mới. Mỗi nguồn đóng góp trung bình bảy biến thể. CI95 lấy mẫu theo nguồn 10.000 lần với seed 20261120.

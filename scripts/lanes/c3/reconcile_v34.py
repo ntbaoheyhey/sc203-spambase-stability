@@ -28,15 +28,18 @@ def inventory(owner):
         row = json.loads(path.read_text())
         if row.get('account') == owner:
             manifests[row['kernel_ref']] = row
-    collected_refs = set()
+    collected_refs, logged_failures = set(), set()
     runs = Path('outputs/lanes/c3/RUNS.csv')
     if runs.exists():
         with runs.open(newline='') as stream:
             for row in csv.DictReader(stream):
                 result = row.get('result_path')
+                ref = row.get('kaggle_ref')
+                if result == f'https://www.kaggle.com/code/{ref}/log':
+                    logged_failures.add(ref)
                 if result and Path(result).is_file():
-                    collected_refs.add(row.get('kaggle_ref'))
-    active, pending, unreadable = {}, [], {}
+                    collected_refs.add(ref)
+    active, pending, failed_uncollected, unreadable = {}, [], {}, {}
     for ref in sorted(refs):
         try:
             state = read_only_retry(lambda: api.kernels_status(ref)).status.name
@@ -47,11 +50,15 @@ def inventory(owner):
         if state == 'COMPLETE':
             if ref not in collected_refs and not manifests.get(ref, {}).get('end_utc'):
                 pending.append(ref)
-        elif state not in {'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}:
+        elif state in {'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}:
+            if ref.startswith(prefix+'v34-') and ref not in collected_refs and ref not in logged_failures:
+                failed_uncollected[ref] = state
+        else:
             active[ref] = state
         time.sleep(0.8)
     print(json.dumps(dict(owner=owner, total=len(refs), active=active,
-                          complete_to_collect=pending, unreadable=unreadable)), flush=True)
+                          complete_to_collect=pending, failed_to_check=failed_uncollected,
+                          unreadable=unreadable)), flush=True)
 
 
 if __name__ == '__main__':

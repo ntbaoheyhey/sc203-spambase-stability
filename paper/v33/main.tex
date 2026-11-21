@@ -51,7 +51,7 @@ error at all four positive strengths. Full-strength E3 improved fidelity
 over frozen restoration and lowered predicted quality. A control trained
 on the restored signal had lower fidelity at the matched quality of
 $w=0.25$, with intervals conditional on finding a quality match.
-The full-panel comparison with blending remains open.
+Evaluation on the expanded blend grid is ongoing.
 \end{abstract}
 
 \section{Introduction}
@@ -235,13 +235,11 @@ The distinctions are hypotheses, not measured advantages.}
 \clearpage
 \section{Data, Pipeline, and Measurement}
 \subsection{Source-Disjoint Evaluation}
-The split is defined by music source, not by degraded variant,
-window, or stem. All variants of a source remain together.
-The accepted manifest excludes 4,758 protected historical sources,
-including earlier development and confirmation cohorts.
-Table~\ref{tab:protocol} records the current protocol, not results.
-The training manifests of 5,000 and 20,000 items share an exact
-5,000-item prefix within the eligible source pool.
+All variants, windows and stems of a track share one partition
+(Table~\ref{tab:protocol}). The manifest excludes 4,758 protected
+historical sources, including prior development and confirmation
+cohorts. The first 5,000 items of the 20,000-item training
+manifest form the smaller training manifest.
 
 \setcounter{table}{-1}
 \begin{table}[ht]
@@ -254,47 +252,35 @@ Pool\_Train & 18,261 & Adapter training\\
 Dev\_Fit & 150 & Exploration and E0\\
 Dev\_Gate & 300 & Gated evaluation only\\
 Confirm & 600 & One locked evaluation\\
-Power reserve & 600 & Closed; no allocation yet\\
+Power reserve & 600 & Reserved for Confirm planning\\
 EXT & \pending & External evaluation only\\
 Official & \pending & Signed authorization required\\
 \bottomrule
 \end{tabularx}
-\caption{T0. Current source allocation. Counts do not imply
-that evaluation has run or that each event has adequate power.
-Fresh event panels and E0-based power remain unresolved.}
+\caption{T0. Source allocation. Event size depends on E0 power
+estimates and the number of eligible tracks.}
 \label{tab:protocol}
 \end{table}
 
-The 19 types are represented within five degradation groups using
-hierarchical balancing and seven variants per source. Nominal
-coverage does not guarantee useful precision within each type:
-the current equalization strata have only three anchor sources per
-type in development and six per type in the gate pool.
-The E0 analysis must assess the actual source counts and variance
-before a gate or type-level conclusion.
+Hierarchical balancing assigns seven variants per source across
+19 types in five groups. Each equalization type has only three
+development anchors and six gate anchors. E0 uses eligible
+source counts and variance to assess precision.
 
-All these sources originate from the SonicMaster training catalog.
-Source-disjoint adapter splits therefore do not imply that the
-frozen restorer has never seen their music. External evaluation is
-restricted to licensed, evaluation-only material. Even there,
-absence from all upstream training corpora cannot be asserted
-without provenance.
+Internal splits draw from SonicMaster's training catalog.
+External evaluation uses licensed material. Overlap with other
+upstream training corpora remains uncertain.
 
 \subsection{Canonical Rendering}
-The common pipeline is the author PR5 configuration: FP32,
-autocast disabled, and both matmul and cuDNN TF32 flags enabled.
-The runtime records hardware and library versions explicitly.
-The baseline $S$ is the author's PCM16 waveform reloaded for
-evaluation. Blending, projection, and probes consume that same
-endpoint and export FLOAT. An internal FLOAT decoder output is
-labeled separately.
+We use the authors' PR5 configuration (FP32, autocast off,
+matmul and cuDNN TF32 enabled) and record hardware and library
+versions. Blending, projection and probes use the reloaded PCM16
+waveform $S$ and export FLOAT. We label internal FLOAT decoder
+outputs separately.
 
-At 44.1 kHz, the retained stereo waveform has 1,323,000 frames.
-The default scoring interval is $[0,1{,}320{,}960)$, shared by all
-arms and references. Full processing precedes the scoring crop.
-Full-song tests additionally report continuous-track and boundary
-behavior; repetition of short clips is not evidence of long-form
-restoration.
+All arms process 1,323,000 stereo frames at 44.1 kHz before
+scoring the shared interval $[0,1{,}320{,}960)$. Full-song tests
+add continuous-track and boundary measurements.
 
 
 \subsection{Analysis of the Codec, Vocal Stages, and Chunking}
@@ -329,6 +315,16 @@ Distances use extracted vocals over whole clips.}
 \label{tab:audit}
 \end{table}
 
+% C1-119: sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv.
+On two vocal development tracks (14 pairs), E2 and $C_v$ shared
+the clean latent $E(C)$. At $w=1$, vocal distance fell by
+0.0946, 0.0971 and 0.1342 in Table~\ref{tab:audit}'s separator
+order. The corresponding $C_v$ distances above floor were
+0.3504, 0.3586 and 0.3777. Recovery was 27.0\%
+($[24.5,34.4]\%$), 27.1\% ($[22.7,44.0]\%$) and 35.5\%
+($[31.1,48.5]\%$). These pointwise 95\% intervals resample
+the two tracks.
+
 % C3's independent check of both D3 arms against the original component scores.
 % outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv
 On two vocal development tracks (14 pairs), D3 restored and
@@ -357,10 +353,11 @@ Reference checks cover 28 items from four sources and eight
 fast/full-prefix comparisons. PQ and fidelity cover $C$, $X$,
 $D(E(X))$, $S$, E3, and IAD-$S$ on 32 tracks (224 pairs).
 
-For IAD, vocal recovery is mean $[d(S)-d(Y)]$ over mean
+For practical E3 output $Y$, vocal recovery is mean $[d(S)-d(Y)]$ over mean
 $[d(S)-F]$, where $d$ is distance to the estimated clean vocal
-and $F$ is the separator floor. We report clean codec distance.
-Unsupported denominators leave the ratio undefined.
+and $F$ is the separator floor. For E2 we replace $S$ with
+$C_v$ in both terms. Unsupported denominators leave the ratio
+undefined.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
@@ -427,8 +424,8 @@ MMSNR denotes Multi-Mel-SNR.}
 On the same 32 tracks (224 pairs), E3 minus $S$ at $w=1$ was
 $+0.14525$ Mel-SSIM (95\% CI $[0.12772,0.16138]$),
 $+0.6341$ dB Multi-Mel-SNR ($[0.3018,0.9785]$), and
-$-0.16773$ PQ ($[-0.26043,-0.06742]$). The full panel
-still lacks interior blend PQ scores.
+$-0.16773$ PQ ($[-0.26043,-0.06742]$). We assess blend
+crossings separately on the initial and expanded grids.
 
 \subsection{Matched-Quality Comparison}
 Each source draw gives a new IAD target PQ and blend curve.
@@ -738,7 +735,7 @@ clean-target error. Limited PQ overlap with IAD-$S$ leaves the
 benefit specific to $X$ unresolved. At $w=0.25$, E3 gained on
 both fidelity measures against practical DFT0 on the full and
 FOCUS/vocal panels. Both PQ intervals spanned zero.
-The full-panel matched-blend comparison remains open.
+The expanded blend grid and independent confirmation remain open.
 
 \clearpage
 \bibliography{references}

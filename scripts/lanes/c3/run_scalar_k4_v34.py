@@ -90,17 +90,34 @@ if __name__ == '__main__':
     check.add_argument('--iad-s',action='store_true',help='Check C1-106 against the original IAD-S and correct-X batches')
     check.add_argument('--post',action='store_true',help='Check both C1-110 POST contrasts from the original component records')
     check.add_argument('--dft0',action='store_true',help='Check the six direct w=0.25 contrasts from C1-117')
+    check.add_argument('--oracle-vocal',action='store_true',help='Recompute the fixed E(C) vocal pilot requested by C1-119')
     args=parser.parse_args()
     if args.action=='collect':
         table = 'scalar_k4.csv'
         if args.post:table='post_k4.csv'
         if args.iad_s:table='iad_s_k4.csv'
         if args.dft0:table='dft0_k4.csv'
+        if args.oracle_vocal:table='oracle_vocal_k4.csv'
         collect(args.owner,args.name,{table},'k4',OUT/'devfit32_v34'/args.name)
     else:
         lock,members=cohort()
         original='vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
-        if args.post:
+        if args.oracle_vocal:
+            published = 'cementtttt/sc203-c3-v34-vocal-oracle2-resume-r1'
+            prior = 'sc203-c3-v34-vocal-panel-r2'
+            req = json.loads((OUT/'requests/iad_e2_p001_fast_v33.json').read_text())
+            assert req['split']=='DEV_FIT' and req['split_lock_sha256']==lock
+            arms = ('C_ORACLE_ROUNDTRIP','IAD_ORACLE_w1000')
+            items = {r['row_id']:dict(source_id=r['source_id'],
+                                      pins={a:r['arms'][a]['sha256'] for a in ('C',*arms)})
+                     for r in req['items'] if members[r['row_id']]['vocal_label']=='vocal'}
+            with (OUT/'devfit32_v34'/prior/'distances.jsonl').open() as stream:
+                earlier = [r for r in map(json.loads,stream) if r['row_id'] in items and r['arm'] in arms]
+            models = json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())['models']
+            spec = dict(oracle_vocal=published,prior_distances=earlier,models=models,items=items)
+            worker = Path('src/lanes/c3/scalar_k4_v34.py')
+            kernels = [published]
+        elif args.post:
             post = 'vanthinhh/sc203-c3-v34-post4-complements-r1'
             ref = 'vanthinhh/sc203-c3-v33-reference28-full-r3'
             items = {}

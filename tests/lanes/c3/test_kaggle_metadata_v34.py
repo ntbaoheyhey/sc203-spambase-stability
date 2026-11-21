@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from contextlib import nullcontext
@@ -8,6 +9,22 @@ from unittest.mock import Mock, patch
 
 
 class KaggleMetadataReads(unittest.TestCase):
+    def test_failed_e3_checkpoint_keeps_flushed_scalar_rows(self):
+        root = Path(__file__).resolve().parents[3]
+        with patch.object(sys,'path',[str(root/'scripts/lanes/c3'),*sys.path]):
+            from devfit32_inputs_v34 import E3_VISQOL_PLAN, e3_visqol_rows
+        members = {'a':{'source_id':'s'}}
+        manifest = dict(plan_id=E3_VISQOL_PLAN, status='PARTIAL', split_lock='lock', requested=10, complete=1)
+        first = dict(row_id='a',source_id='s',arm='IAD_SONIC_w0250',plan_id=E3_VISQOL_PLAN,
+                     component='visqol',values={'visqol':4.})
+        second = dict(first,arm='IAD_SONIC_w0500')
+        rows = e3_visqol_rows(map(json.dumps,(first,second)),manifest,members,'lock')
+        self.assertEqual(rows,[['a','IAD_SONIC_w0250',4.],['a','IAD_SONIC_w0500',4.]])
+        for bad in (first,dict(second,component='clap'),dict(second,values={'clap':[2.]}),
+                    dict(second,extra=[1.]),dict(second,source_id='other')):
+            with self.assertRaises(ValueError):
+                e3_visqol_rows(map(json.dumps,(first,bad)),manifest,members,'lock')
+
     def test_timeout_is_scoped_to_the_read_connection(self):
         root=Path(__file__).resolve().parents[3]
         with patch.object(sys,'path',[str(root/'scripts/lanes/c3'),*sys.path]):

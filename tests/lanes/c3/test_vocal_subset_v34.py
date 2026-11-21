@@ -1,12 +1,51 @@
 import csv
+import json
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from src.lanes.c3.vocal_panel_v34 import main
+from src.lanes.c3.scalar_k4_v34 import check_oracle_vocal
 
 
 class VocalSubset(unittest.TestCase):
+    def test_oracle_k4_resamples_numerator_and_denominator_together(self):
+        ref, arm = 'C_ORACLE_ROUNDTRIP','IAD_ORACLE_w1000'
+        models = ['first','second','third']
+        items, records = {}, []
+        for sid,base,candidate in [('A',3.,2.5),('B',7.,4.)]:
+            for j in range(7):
+                k = sid+str(j)
+                pins = {'C':'clean'+sid,ref:'ref'+k,arm:'arm'+k}
+                items[k] = dict(source_id=sid,pins=pins)
+                for model in models:
+                    for a,d in ((ref,base),(arm,candidate)):
+                        records.append(dict(row_id=k,arm=a,model=model,source_id=sid,clean_sha=pins['C'],
+                                            arm_sha=pins[a],distance=d,floor=1.,recipe='synthetic'))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            panel = root/'example'/'vocal_panel'
+            panel.mkdir(parents=True)
+            (panel/'distances.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in records))
+            reports = [dict(model=m,arm=arm,reference_arm=ref,n_sources=2,n_pairs=14,undefined_draws=0,
+                            numerator=1.75,denominator=4.,recovery=.4375,absolute_lo=.5,absolute_hi=3.,
+                            recovery_lo=.25,recovery_hi=.5) for m in models]
+            with (panel/'oracle_vocal_summary.csv').open('w',newline='') as stream:
+                writer=csv.DictWriter(stream,fieldnames=reports[0])
+                writer.writeheader()
+                writer.writerows(reports)
+            prior=[r for r in records if not r['row_id'].endswith('6')]
+            check_oracle_vocal(dict(oracle_vocal='owner/example',items=items,models=models,prior_distances=prior),
+                               root,root/'out')
+            with (root/'out/oracle_vocal_k4.csv').open() as stream:
+                rows=list(csv.DictReader(stream))
+            self.assertEqual(len(rows),3)
+            for r in rows:
+                self.assertEqual((r['status'],r['original_rows'],r['additional_rows']),('MATCH','24','4'))
+                self.assertEqual((float(r['denominator_lo']),float(r['denominator_hi'])),(2.,6.))
+
     def test_reference_with_other_variants_joins_only_on_the_eq_panel(self):
         rows, distances = [], []
         model = 'synthetic'
@@ -25,7 +64,15 @@ class VocalSubset(unittest.TestCase):
                                           floor=.5 if arm=='S' else .6))
         with TemporaryDirectory() as temp:
             out=Path(temp)
-            main(dict(rows=rows,pin={'models':[model]},recipe='recipe',resume_rows=distances,summary_only=True),out)
+            scripts=Path(__file__).resolve().parents[3]/'scripts/lanes/c3'
+            with patch.object(sys,'path',[str(scripts),*sys.path]):
+                from run_vocal_panel_v34 import compact_resume
+            lookup={r['row_id']:r for r in rows}
+            packed=compact_resume(distances+distances[:1],lookup,[model],'recipe')
+            self.assertEqual(len(packed),len(distances))
+            with self.assertRaises(ValueError):
+                compact_resume([dict(distances[0],arm_sha='changed')],lookup,[model],'recipe')
+            main(dict(rows=rows,pin={'models':[model]},recipe='recipe',resume_compact=packed,summary_only=True),out)
             with (out/'vocal_summary.csv').open() as f:
                 eq=next(r for r in csv.DictReader(f) if r['arm']=='DEEPAFX_ST_EQ')
             self.assertEqual((eq['n_arm_sources'],eq['n_target'],eq['n_sources'],eq['n_pairs']),('9','9','8','8'))

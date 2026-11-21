@@ -99,7 +99,7 @@ def main(spec,out):
     strata={('locked_single',lab):{k for k in single if rows[k]['types']==[lab]} for lab in labels}
     strata.update({('population','DEV_FIT32'):set(rows),('population','FOCUS_union'):focus,
                    ('population','vocal_panel'):vocal})
-    result,covs,sizes,matched,noise=[],[],[],[],[]
+    result,covs,planning,matched,noise=[],[],[],[],[]
     out.mkdir(exist_ok=True)
     draws_by_n={}
     def draws(n):
@@ -107,7 +107,7 @@ def main(spec,out):
             draws_by_n[n]=np.random.default_rng(SEED).integers(n,size=(DRAWS,n))
         return draws_by_n[n]
     for (kind,label),ids in strata.items():
-        sizes=Counter(rows[k]['source_id'] for k in ids)
+        pairs_by_source=Counter(rows[k]['source_id'] for k in ids)
         for a in all_arms:
             refs=(None,)
             if a in ('S','Cv_FLOAT','C_ORACLE_ROUNDTRIP','X'):
@@ -122,9 +122,9 @@ def main(spec,out):
                     if ref: x=x-mat[:,1,0]
                     n=len(x)
                     ci=np.quantile(x[draws(n)].mean(axis=1),[.025,.975]) if n>1 else [None,None]
-                    result.append(dict(stratum=kind,label=label,eligible_sources=len(sizes),
+                    result.append(dict(stratum=kind,label=label,eligible_sources=len(pairs_by_source),
                         eligible_pairs=len(ids),arm=a,reference=ref or 'ABSOLUTE',metric=metric,n=n,
-                        n_pairs=sum(sizes[s] for s in sources),mean=float(x.mean()) if n else None,lo=ci[0],hi=ci[1]))
+                        n_pairs=sum(pairs_by_source[s] for s in sources),mean=float(x.mean()) if n else None,lo=ci[0],hi=ci[1]))
     for a in grid[1:]:
         for metrics in (METRICS[:2],METRICS):
             m=paired_matrix(rows,scores,focus,[a,'S'],metrics)
@@ -136,7 +136,7 @@ def main(spec,out):
                 alpha=.0125 if m1=='pq' else .0125/4
                 effects={'mel_ssim':[.03,.045], 'mmsnr':[.5,.75], 'pq':[.025,.05,.075]}[m1]
                 for effect in effects:
-                    sizes.append(dict(population='FOCUS_union',variance_proxy=a+'-S',n_fit=len(m),metric=m1,
+                    planning.append(dict(population='FOCUS_union',variance_proxy=a+'-S',n_fit=len(m),metric=m1,
                           paired_sd=sd,true_distance_from_null=effect,alpha=alpha,power=.8,
                           planned_n=n_required(sd,effect,alpha),available_gate_sources=256))
     # Preserve the observed fast block while complementary ViSQOL or DFT0 is incomplete.
@@ -181,7 +181,7 @@ def main(spec,out):
                            minimum_grid_pq=point[1:,2].min(),maximum_grid_pq=point[1:,2].max()))
     write(out/'focus_scores.csv',result)
     write(out/'focus_covariance.csv',covs)
-    write(out/'focus_planning.csv',sizes)
+    write(out/'focus_planning.csv',planning)
     write(out/'matched_pq.csv',[dict(r,grid_points=len(grid)) for r in matched])
     write(out/'pq_repeatability.csv',noise)
     print('FOCUS complete',len(result),len(covs),len(matched),flush=True)

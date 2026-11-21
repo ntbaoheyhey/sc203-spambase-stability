@@ -23,6 +23,8 @@ R của C3 so với S đo mức giảm sai khác giọng của toàn pipeline tr
 
 C2-121 xét fidelity của cả bản phối trên 17 nguồn có giọng (119 cặp DEV_FIT). Ở w=0,25, PQ đích 7,23186 có giao với cả hai đường trung bình. E3 trừ IAD-S đạt +0,04066 Mel-SSIM [CI95 +0,03282 đến +0,04658] và +0,59327 dB [+0,42194 đến +0,74366], có điều kiện trên 5.225/10.000 lượt. Cận số lượt cùng khớp blend và IAD-S là 4.459–5.225. Riêng sáu nguồn đủ 11 mức blend (42 cặp), chỉ 13/46.656 dãy lấy nguồn có cả hai giao. Endpoint phục hồi giọng dùng khoảng cách của stem và sàn của từng separator theo định nghĩa trên. [Đối chứng IAD-S trên bản phối có giọng](../../outputs/lanes/c2/v34_vocal_mix_controls/iads_matched.csv) · [Cận trên 17 nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/support_bounds.csv) · [Phân bố trên sáu nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/exact_support.csv)
 
+C1-090 đã hoàn tất ở C3-v34-070. Trên hai nguồn E2 có giọng, 14 cặp, giữ nguyên E(C) và dùng Cv sạch làm tham chiếu. Tại w=1, R là 26,99% [CI95 24,54% đến 34,43%] với HTDemucs, 27,07% [22,72% đến 43,96%] với SCNet-small và 35,54% [31,09% đến 48,53%] với Mel-Band RoFormer. Mỗi tỷ lệ mô tả phần khoảng cách giọng vượt sàn của vòng codec sạch được lấy lại trên hai nguồn. Câu chữ về hệ thực dụng tiếp tục dựa trên phép đo với latent dự đoán, S và hai đối chứng điều kiện. [Tử, mẫu và khoảng theo nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-oracle2-resume-r1/oracle_vocal_summary.csv)
+
 ## Suy luận và bảo vệ chất lượng
 
 Trước lần mở đầu, C3 lập panel event từ các source ID đủ điều kiện theo FOCUS_SHA. Dùng nhãn vocal và vector bốn cờ thuộc loại để cân bằng nguồn giữa các event; một nguồn xuất hiện trong một panel. Ghi seed/hash thứ tự trước outcome. Phương án dùng hết 256 nguồn cho hai panel 128 có thể cân bằng đồng thời các nhãn đã khóa. Power cho một metric toàn hợp chưa bảo đảm NI bên trong từng loại hoặc chừa đủ panel cho G2. Chỉ xác lập số event, n và nhu cầu nguồn dự phòng sau khi tính đồng thời các điều kiện bằng E0, trước lần mở đầu. [Độ phủ theo từng panel](#khả-năng-chia-hai-panel-128-nguồn)
@@ -112,6 +114,10 @@ C2-118 đánh giá liệu ưu thế trước blend có thể quy cho X bằng c�
 C2-120 đã xét riêng hai panel đầy đủ. Ở w=0,25, PQ E3 nằm trong miền IAD-S và giữa S và X trên cả 32 nguồn/224 cặp lẫn 28 nguồn FOCUS/vocal/140 cặp. Tính liên tục theo α bảo đảm có ít nhất một giao điểm trên đường blend trung bình của mỗi panel cho cả hai lưới. Trên 32 nguồn, 8.175 lượt được S/X kẹp và cùng có giao với IAD-S. Trong 8.701 lượt có giao với IAD-S, nội điểm blend còn có thể thêm tối đa 526 lượt. Trên FOCUS, có 7.619 lượt được S/X kẹp và 7.586 lượt có giao IAD-S. Từ hai số biên, cận bao hàm–loại trừ ban đầu là 5.205. C2-122 đã ghép đúng các lượt sau khi áp mask FOCUS và đếm trực tiếp 6.466 lượt vừa được S/X kẹp vừa có giao IAD-S. Khoảng hiện tại là 6.466–7.586 trên 10.000 lượt. [Cận FOCUS theo từng lượt](../../outputs/lanes/c2/v34_focus_source_curves/pq_support_bounds.csv) Ít nhất 1.299 lượt toàn DEV_FIT32 và 2.414 lượt FOCUS thiếu giao chung. Ngay khi có đầy đủ nội điểm blend, CI95 có điều kiện vẫn phải ghi số lượt dùng. C1-114 còn thiếu hiệu fidelity tốt nhất của đối chứng tại các nghiệm và bốn số đếm thực trên từng lưới. [Cận theo từng w](../../outputs/lanes/c2/v34_joint_pq_support_bounds.csv)
 
 Trên đúng 12 nguồn/55 cặp FOCUS đủ 11 mức, C3-v34-060 đo PQ E3 7,57706 tại w=0,25, blend khớp tại α=0,12749 và miền IAD-S bắt đầu ở 7,58945. Hiệu điểm trước cả hai đối chứng chưa xác định. Bốn nhóm trong 10.000 lượt gồm 3.957 có cả hai giao, 5.291 chỉ blend, 455 chỉ IAD-S và 297 thiếu cả hai. Trên 3.957 lượt có giao chung, CI95 của hiệu nhỏ hơn là [+0,00810 đến +0,04140] Mel và [−0,01064 đến +0,62778] dB. Việc giữ đúng các biến thể FOCUS ảnh hưởng đến cả hai độ phủ và khoảng của Multi-Mel-SNR. [Phép ghép nguồn của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-joint11-r1/e3_joint_controls.csv)
+
+C2-126 đã ghép đồng thời **IAD-S và shuffle** ở PQ 7,61925 của E3 w=0,25 trên 32 nguồn/224 cặp. Hiệu nhỏ hơn so với hai đối chứng là +0,03883 Mel [CI95 có điều kiện +0,03228 đến +0,04746] và +0,53714 dB [+0,41245 đến +0,66641]. Cả 8.171 lượt có hai giao đều dương trên cả hai fidelity. Trong tổng 10.000 lượt, còn 530 lượt chỉ giao IAD-S, 861 chỉ giao shuffle và 438 thiếu cả hai. Trong 8.171 lượt có hai giao, 8.170 còn được S/X kẹp PQ. Cận đếm khi đòi thêm giao blend là 8.170–8.171 cho cả hai lưới. Kết quả này thu hẹp phần bất định về sự tồn tại giao điểm. Biên độ hiệu E3 trừ blend trên đủ nguồn vẫn cần fidelity tại các nghiệm. [Đối chứng cùng nguồn và cận ba đường](../../outputs/lanes/c2/v34_conditioning_joint_pq.csv)
+
+Trên hợp FOCUS/vocal ở w=0,25, C2-128 có 6.462/10.000 lượt nguồn khớp được IAD-S và shuffle tại PQ 7,57027 của E3 (28 nguồn, 140 cặp). Có 1.124 lượt chỉ khớp IAD-S, 1.154 chỉ khớp shuffle và 1.260 thiếu cả hai. Hiệu nhỏ hơn so với hai đối chứng là +0,03294 Mel-SSIM [CI95 có điều kiện +0,02672 đến +0,04167] và +0,56102 dB Multi-Mel-SNR [+0,37912 đến +0,74322]. Cả 6.462 lượt đều có hai hiệu dương. S và X kẹp PQ ở tất cả 6.462 lượt đó, nên cả lưới blend 11 mức và lưới 16 mức có đúng 6.462 lượt cùng khớp cả ba đối chứng. Fidelity của blend mạnh nhất tại mỗi PQ vẫn cần các nội điểm. [Hiệu FOCUS và phân hoạch lượt nguồn](../../outputs/lanes/c2/v34_focus_conditioning_joint_pq.csv)
 
 ### Cỡ mẫu cho từng điều kiện NI theo loại lỗi
 
@@ -207,6 +213,37 @@ C3-v34-065 đã tính độ nhạy của riêng PQ tại w=0,25 cho 231/256 ngu�
 | 2 | 0,60993 | 9,3% | 15,8% | 1.417 |
 
 Với SD tổ hợp đơn bằng SD gộp và n=128, giả định ΔPQ thật −0,025 cho power 6,3%. Lấy tâm hiệu đã tái trọng số +0,12273 cho 99,6%. Mô hình xấp xỉ phân bố chuẩn khớp hai mômen, lấy các nguồn độc lập và bỏ qua hiệu chỉnh tổng thể hữu hạn. Mức tập trung trọng số tương ứng 12,16 nguồn hiệu dụng trên 28 nguồn FIT quan sát. Cả ba cỡ mẫu đều vượt 231 trong kịch bản δ=0. Hai mươi lăm nguồn thuộc tổ hợp vắng ở FIT vẫn nằm ngoài phạm vi tính này. Power cho toàn cơ cấu GATE và cho toàn luật còn mở. [Phép tính PQ theo kịch bản và quần thể](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-pq-profile-power-r1/dft0_pq_power.csv)
+
+### Độ nhạy theo nhãn có giọng của điều kiện PQ
+
+Kiểm tra này dùng những nguồn đã đo PQ trong DEV_FIT. Ở w=0,25, ΔPQ E3 trừ DFT0 trên 5 nguồn có đủ stem (35 cặp) là −0,20115 [CI95 −0,62114 đến +0,07233]. Trên đủ 17 nguồn có giọng (119 cặp), hiệu là +0,02827 [−0,14975 đến +0,18140]. Mỗi nguồn có cùng trọng số. Vì thế hiệu điểm của 12 nguồn còn lại (84 cặp) bằng (17 × 0,02826571 − 5 × (−0,20115476))/12 = +0,12386. Hai CI95 đã giao dùng các cohort chồng lấn. Khoảng cho riêng 12 nguồn chưa có trong những bảng này. PQ của cả 17 nguồn đã đo, còn độ phủ của R phải tính theo các nguồn có đủ stem. [Hiệu PQ của C3 trên 17 và 28 nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-e0-scalar32-r1/e3_paired.csv) · [Năm nguồn có đủ stem trong phép so của C2](../../outputs/lanes/c2/v34_vocal_operating_points.csv)
+
+Trên hợp FOCUS/vocal có thêm 11 nguồn nhạc không giọng, 21 biến thể đủ điều kiện. Từ trung bình của toàn bộ 28 nguồn (+0,08773) và 17 nguồn có giọng, hiệu điểm của 11 nguồn này là +0,17962. SD ghép của ΔPQ là 0,35765 trên nhóm có giọng và 0,10283 trên nhóm không giọng. Để tính SD thứ hai, lấy tổng bình phương lệch của toàn bộ 28 nguồn (27 × SD²) trừ tổng bình phương trong nhóm có giọng và trừ tổng bình phương giữa hai nhóm, sau đó chia cho 10 rồi lấy căn. Sự khác biệt quan sát còn gắn với mask: nguồn có giọng dùng bảy biến thể, nguồn không giọng chỉ dùng các biến thể đơn lỗi FOCUS. [Mask và cách cân nguồn](../v34/FOCUS_v34.md)
+
+**Kịch bản chỉ phân tầng theo nhãn vocal.** Giả sử trong mỗi nhóm có giọng và không giọng, SD của hiệu PQ ở GATE bằng SD tương ứng trên FIT. Các nguồn độc lập và phân phối chuẩn trong nhóm. Giữ cố định số nguồn của mỗi nhóm theo phương án hai panel đã nêu. Khi lấy trung bình đều nguồn, SE² = (nᵥ·SDᵥ² + nᵢ·SDᵢ²)/n². Bảng dùng các SD điểm như đã biết. Với δPQ thật bằng 0, power của kiểm chuẩn một phía là Φ(0,05/SE − z₀,₉₈₇₅). Phép tính bỏ qua hiệu chỉnh tổng thể hữu hạn.
+
+| Có giọng / không giọng | Tổng n | SE của ΔPQ | Xác suất qua riêng PQ khi δ=0 | δ tối thiểu cho 80% |
+|---|---:|---:|---:|---:|
+| 77 / 51 | 128 | 0,02518 | 39,9% | +0,02763 |
+| 78 / 50 | 128 | 0,02532 | 39,5% | +0,02807 |
+| 155 / 101 | 256 | 0,01786 | 71,2% | +0,00505 |
+
+Tỷ lệ có giọng chỉ đổi từ 17/28 (60,7%) ở FIT sang 155/256 (60,5%) ở GATE. Giữ các trung bình nhóm của FIT cho tâm tái trọng số +0,08798. Nhóm có giọng đóng góp 94,9% của phương sai trung bình theo mô hình ở n=256. Ngay với số nguồn từng nhóm cố định và SD coi như đã biết, kịch bản δ=0 vẫn dưới 80%. Việc gộp theo vocal giả định các tổ hợp bốn lỗi bên trong nhóm có thể dùng chung độ phân tán FIT. Các kết quả của C3 trên 231 nguồn có đại diện tiếp tục mô tả độ nhạy khi giữ đủ năm cờ. Power toàn luật còn phụ thuộc các endpoint khác và lưới blend 16 mức.
+
+### Khả năng đạt đồng thời bảy điều kiện không kém hơn
+
+Theo mô phỏng C3-v34-073, cả bốn mức w dương đều có xác suất qua bảy điều kiện dưới mục tiêu 80% ở hai cỡ mẫu được xét. C3 lấy mẫu đều từ 28 nguồn FOCUS/vocal của DEV_FIT (140 cặp), dùng chung lượt nguồn cho PQ so với DFT0 w=1 và cho ViSQOL, KL cùng bốn sai số thuộc tính so với S. Bảng đặt cả bảy hiệu thật bằng 0, với α một phía 0,0125 cho từng phép kiểm. Mỗi ô ghi tỷ lệ qua đủ bảy điều kiện trên 10.000 lượt và CI95 Monte Carlo.
+
+| w E3 | n giả lập 128 | n giả lập 256 |
+|---:|---:|---:|
+| 0,25 | 33,31% [32,39% đến 34,24%] | 72,52% [71,64% đến 73,39%] |
+| 0,50 | 1,04% [0,86% đến 1,26%] | 23,57% [22,75% đến 24,41%] |
+| 0,75 | 0,12% [0,07% đến 0,21%] | 6,05% [5,60% đến 6,53%] |
+| 1 | 0,44% [0,33% đến 0,59%] | 4,11% [3,74% đến 4,52%] |
+
+Tại w=0,25, nếu giữ ΔPQ thật bằng 0 nhưng đặt sáu hiệu còn lại bằng trung bình FIT, xác suất qua cả bảy giảm xuống 2,43% [CI95 MC 2,15% đến 2,75%] ở n=128 và 5,60% [5,17% đến 6,07%] ở n=256. Riêng xband qua 7,06% và 8,47%. Tại w=0,50, nếu chỉ KL lấy hiệu FIT và các hiệu khác bằng 0, cả hai cỡ mẫu đều có 0/10.000 lượt qua bảy điều kiện (cận trên CI95 MC khoảng 0,0384%).
+
+**Quyết định trước cổng.** Trong cùng mô hình, mọi lượt GO phải qua cả bảy điều kiện. Thêm giao blend, bốn phép so fidelity và FAD chỉ có thể hạ xác suất. Ở w=0,25, ngay cận trên MC tại n=256 trong kịch bản trung tính cũng chỉ là 73,39%. C1 giữ G1 ở DRAFT và chưa chọn một trong hai cỡ mẫu. Các khoảng MC mô tả sai số mô phỏng khi coi phân bố FIT là cố định. Việc chuyển sang cơ cấu nhãn GATE, nhất là 25 nguồn ở ô vắng tại FIT, còn phụ thuộc giả định riêng. Nguồn số là bảng `e0_scalar_guard_power.csv` của C3 ở `sc203-c3-v34-e3-visqol-guard-power-r3`. [Cơ cấu FOCUS đã khóa](../v34/FOCUS_v34.md)
 
 ### FAD của E3 trên DEV_FIT trước cổng
 

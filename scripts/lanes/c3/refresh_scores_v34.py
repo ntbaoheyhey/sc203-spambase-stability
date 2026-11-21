@@ -1,10 +1,11 @@
 """Refresh tables after a group of completed private multi-source scoring batches."""
 import argparse
 import csv
+import json
 from pathlib import Path
 from kaggle_v34 import program,submit,collect,TABLES
 from run_focus_v34 import inputs,TABLES as FOCUS_TABLES
-from devfit32_inputs_v34 import OUT, cohort, prior_reference_clap
+from devfit32_inputs_v34 import E3_VISQOL_REF, OUT, cohort, e3_visqol_rows, prior_reference_clap
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=('submit','collect'));p.add_argument('owner');p.add_argument('name')
@@ -19,9 +20,17 @@ if __name__=='__main__':
     p.add_argument('--grid-points', choices=(11,16), type=int, help='Use the original 11 knots or the frozen 16 knots')
     p.add_argument('--blend-crossings', action='store_true', help='Export every mean-curve alpha solution and retain every draw on Kaggle')
     p.add_argument('--dft0-covariance', action='store_true', help='Report both PQ variances, their covariance and the paired E3-DFT0 SD')
+    p.add_argument('--scalar-guard-power', action='store_true', help='Bound full-rule power with the available FOCUS noninferiority tests')
+    p.add_argument('--focus-sources-only', action='store_true', help='Refresh the masked per-source PQ and fidelity table')
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     args=p.parse_args()
+    if args.focus_sources_only and any((args.e3,args.fad,args.noise_controls,args.joint_power,args.blend_crossings,
+            args.blend_k4,args.scalar_guard_power,args.dft0_covariance,args.pq_support,args.pq_support_only,
+            args.tables_only,args.fad_only,args.pq_profile_only,args.focus_eq_only)):
+        p.error('--focus-sources-only produces the FOCUS source table')
+    if args.scalar_guard_power and any((args.tables_only,args.fad_only,args.pq_profile_only,args.pq_support_only,args.focus_eq_only)):
+        p.error('--scalar-guard-power is part of a regular scalar refresh')
     if args.joint_power and args.grid_points == 11:
         p.error('C1-113 requires the frozen 16-point grid for full-rule power')
     if args.grid_points is None:
@@ -66,6 +75,8 @@ if __name__=='__main__':
             outputs.update(('e3_blend_crossings.csv','focus_source_arm_metric.csv',
                             'e3_joint_controls.csv','e3_joint_control_crossings.csv'))
         if args.dft0_covariance:outputs.add('e3_dft0_pq_covariance.csv')
+        if args.scalar_guard_power:outputs.add('e0_scalar_guard_power.csv')
+        if args.focus_sources_only:outputs={'focus_source_arm_metric.csv'}
         if args.pq_support_only:outputs={'e3_pq_support.csv','e3_focus_covariance.csv'}
         if args.tables_only:
             outputs = TABLES
@@ -82,6 +93,11 @@ if __name__=='__main__':
             spec = dict(lock=lock, rows=rows, data=[], expected=[])
         else:
             spec = inputs()
+            original = OUT/'devfit32_v34'/E3_VISQOL_REF.split('/')[1]
+            if (original/'scores.jsonl').is_file():
+                with (original/'scores.jsonl').open() as stream:
+                    spec['e3_visqol'] = e3_visqol_rows(stream,json.loads((original/'result.json').read_text()),
+                                                       spec['rows'],spec['lock'])
         spec.update(batches=args.batch,run_fad=args.fad,only_fad=args.fad_only,prior_fad=args.prior_fad,
                     run_joint_power=args.joint_power,run_e3=args.e3,
                     run_pq_support=args.pq_support,only_pq_support=args.pq_support_only,only_tables=args.tables_only)
@@ -89,6 +105,8 @@ if __name__=='__main__':
         spec['grid_points'] = args.grid_points
         spec['export_blend_crossings'] = args.blend_crossings
         spec['dft0_covariance'] = args.dft0_covariance
+        spec['scalar_guard_power'] = args.scalar_guard_power
+        spec['focus_sources_only'] = args.focus_sources_only
         if args.pq_profile_only:
             with (OUT/'devfit32_v34/e0_label_profile_support.csv').open() as f:
                 spec['label_counts'] = list(csv.DictReader(f))
