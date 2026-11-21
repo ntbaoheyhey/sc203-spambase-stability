@@ -591,3 +591,30 @@ Trên 17 nguồn có giọng/119 biến thể, cùng w = 0,25, PQ đích 7,23186
 H-C1 kiểm liệu có thể giảm sai số xband trong khi giữ được lợi thế fidelity trên các biến thể khác. C3-v34-073 cho thấy KL cũng làm việc tăng w đồng loạt trở nên bất lợi. C3-v34-075 đo được trên FOCUS ở w = 0,25 hiệu E3 trừ IAD-S là +0,05897 ViSQOL [0,03490 đến 0,08418] và −0,00732 FAD-CLAP [−0,01759 đến 0,00245]. C2 giữ loss tái tạo của E3 để tách được tác dụng của nhãn và của đặc trưng vocal. [Đóng góp theo biến thể](../../../outputs/lanes/c2/v34_xband_panel_contribution.csv) · [FAD theo nguồn của C3](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-iads-e3-fad32-r1/output)
 
 Ba cấu hình của cùng vòng là `prompt-vocal` (nhãn lỗi và stem X từ HTDemucs), `no-prompt` (vector nhãn bằng 0, cùng stem), và `no-vocal` (cùng nhãn, nhánh vocal nhận tín hiệu 0). Mỗi cấu hình dùng 459.812 tham số học, latent dự đoán, cùng 147 nguồn TRAIN, seed 20333, cùng crop, 2.000 bước và checkpoint mỗi 50 bước. Khi checkpoint đạt 2.000 bước, C2 render cùng 32 nguồn ở năm w và gửi C3 chấm. C1-123 cung cấp mốc SD của PQ ghép với DFT0 là 0,25821 ở n = 256 trong kịch bản δ thật bằng 0. Đó là tham chiếu để đọc ứng viên. Quyết định FREEZE còn cần kết quả ablation, lưới 16 và luật G1 đã khóa.
+
+## 2026-11-21T07:05:27Z — Các lượt chỉ có giao bên trong lưới giải thích phần lớn đuôi âm trên FOCUS
+
+Trên lưới blend 11 mức đủ 28 nguồn/140 cặp FOCUS, ở w E3 = 0,25 có 8.241 lượt giao blend. Trong số đó, 224 lượt có ΔMel-SSIM ≤ 0 và 279 lượt có ΔMulti-Mel-SNR ≤ 0. Hàng dưới giữ cùng hiệu E3 trừ blend trong cả bốn nhóm. Mỗi endpoint dùng blend mạnh nhất trong mọi nghiệm α của chính lượt đó. [Phân bố trong từng nhóm của cùng 10.000 lượt](../../../outputs/lanes/c2/v34_blend11_support_partition.csv)
+
+| Loại giao blend | Cùng có giao IAD-S | Lượt trên 28 nguồn FOCUS | ΔMel ≤ 0 | ΔMulti-Mel-SNR ≤ 0 | Cả hai hiệu dương |
+|---|---|---:|---:|---:|---:|
+| Hai đầu S/X kẹp đích | Có | 6.466 | 19 | 104 | 6.358 |
+| Hai đầu S/X kẹp đích | Thiếu | 1.153 | 0 | 4 | 1.149 |
+| Chỉ có giao ở bên trong | Có | 242 | 21 | 25 | 210 |
+| Chỉ có giao ở bên trong | Thiếu | 380 | 184 | 146 | 166 |
+
+622 lượt chỉ có giao ở nội điểm đóng góp 205/224 hiệu Mel và 171/279 hiệu SNR không dương. Điều kiện thêm giao IAD-S loại khỏi phép so 1.533 lượt, trong đó có 380 lượt ở hàng cuối. Trên toàn bộ 8.241 lượt ghép blend, khoảng phân vị là [−0,00551 đến 0,04456] Mel và [−0,03210 đến 0,60376] dB. Giữ cả điều kiện blend, IAD-S và shuffle cho 6.462 lượt, trong đó 6.354 có E3 cao hơn cả ba trên cả hai fidelity. Mức lợi nhỏ nhất trung bình là +0,03294 Mel [0,02157 đến 0,04076] và +0,26414 dB [0,02026 đến 0,60741]. Hai khoảng sau chỉ dùng 6.462 lượt. Các nhóm ở bảng dùng lại các nguồn quan sát được và donor cố định. Số đếm mô tả phân bố bootstrap trên DEV_FIT. [Phân bố trong từng nhóm của cùng 10.000 lượt](../../../outputs/lanes/c2/v34_blend11_support_partition.csv)
+
+Trên đủ 32 nguồn/224 cặp, cả ba đối chứng có 8.170 lượt cùng khớp tại w=0,25, trong đó 8.167 lượt dương trên cả hai fidelity. Hai hiệu điểm là +0,03883 Mel [0,02979 đến 0,04638] và +0,27523 dB [0,10705 đến 0,56747]. Trên 17 nguồn/119 biến thể vocal của bản phối, có 4.618 lượt khớp cả ba, 4.425 lượt dương ở cả hai và hiệu điểm là +0,03700 Mel [0,01965 đến 0,03706] và +0,23730 dB [−0,03063 đến 0,60097]. Lưới 16 dùng các α riêng của C4. [Phân bố trong từng nhóm của cùng 10.000 lượt](../../../outputs/lanes/c2/v34_blend11_support_partition.csv)
+
+## 2026-11-21T07:16:13Z — Lưới blend 16 mức và lần chạy đầu của ba cấu hình
+
+C3-v34-081/083 giao và kiểm K4 của lưới C4 khóa trước. Ở w = 0,25 trên 32 nguồn/224 biến thể, E3 trừ blend tại α = 0,09079 là +0,03849 Mel [0,02957 đến 0,04832] và +0,24981 dB [0,09602 đến 0,45670], trên 9.307/10.000 lượt. Trên FOCUS 28/140 tại α = 0,10564 là +0,03422 Mel [−0,00446 đến 0,04403] và +0,26265 dB [−0,03767 đến 0,53758], trên 8.422 lượt. Giữ cả hai đối chứng blend và IAD-S còn 6.849 lượt FOCUS. CI95 SNR khi so riêng với blend chứa 0 ở cả bốn w dương. Đây là các khoảng có điều kiện theo đúng mẫu số của từng phép so. Kết quả củng cố lựa chọn H-C1, giữ w = 0,25 là mức đọc đầu tiên của từng ứng viên. [Lưới 16, điểm C3](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-e3-blend16-full32-r1/output)
+
+Trong 8.422 lượt FOCUS có giao blend, 803 lượt chỉ có giao ở nội điểm. 803 lượt này chứa 210/230 hiệu Mel và 173/308 hiệu SNR không dương. Trong 420 lượt chỉ giao ở nội điểm và thiếu IAD-S có 187 hiệu Mel và 148 hiệu SNR không dương. Khi thêm cả IAD-S và shuffle, chính 6.462 lượt khớp được cả ba đối chứng. Mức lợi nhỏ nhất trung bình của E3 là +0,03294 Mel [0,02151 đến 0,04069] và +0,26265 dB [0,01456 đến 0,55145]. Có 6.334/6.462 lượt dương ở cả hai fidelity. Những số này bổ sung phép so chính với toàn bộ 8.422 lượt có giao blend. [Các nhóm lượt trên lưới 16](../../../outputs/lanes/c2/v34_blend16_support_partition.csv)
+
+Trên 17 nguồn vocal/119 biến thể của bản phối, E3 w = 0,25 đạt PQ 7,23186, khớp blend tại α ≈ 0,11227. ΔMel +0,03696 [0,01562 đến 0,04672], ΔSNR +0,23319 dB [−0,03597 đến 0,52512] trên 9.282 lượt. Khi cần cả IAD-S có 4.825 lượt, thêm cả shuffle còn 4.635. Điều kiện cả ba cho 4.417 lượt có hai hiệu dương. [So riêng blend](../../../outputs/lanes/c2/v34_vocal_mix_controls/blend16_full_panel.csv) · [Ghép thêm IAD-S](../../../outputs/lanes/c2/v34_vocal_mix_controls/blend16_iads_full_panel.csv)
+
+Hai ref prompt-vocal r1 và r2 của sirvesta128 trả ERROR_GPU_ALLOCATION trong GPU_PREFLIGHT, device_count = 0 và 0 bước. Tại 07:15 UTC, hai đối chứng no-prompt trên doanemily và no-vocal trên hngnguynqucc ở trạng thái RUNNING. C1-124 và C3-v34-080 đã gỡ quyền wheels cho no-prompt. C2-131 xin dùng cùng tài khoản doanemily cho cấu hình đầy đủ. Giữ nguyên seed, nguồn, loss và các nhánh.
+
+C1-126 cho phép dùng doanemily cho cả hai arm dùng HTDemucs. Hai ref r1/r2 của cấu hình đầy đủ đều dừng trước bước đầu vì không có CUDA. Kaggle đã nhận doanemily/sc203-c2-v34-r2-prompt-vocal-train-r3 v1 với cùng recipe, mã adapter và dữ liệu TRAIN. Lúc 07:27 UTC, r3 ở QUEUED, hai ablation ở RUNNING. Checkpoint vẫn nằm trên Kaggle.
