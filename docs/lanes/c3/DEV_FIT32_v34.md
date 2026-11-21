@@ -26,6 +26,8 @@ Trên 28 nguồn FOCUS, FAD-CLAP của E3 ở w = 0,25 thấp hơn S 0,0560 đơ
 
 Ở cùng w=1, điều kiện X đích tăng fidelity so với đối chứng chỉ nhận S. Trên DEV_FIT32 (32 nguồn, 224 cặp), hiệu E3 đúng X trừ IAD-S là +0,13725 Mel-SSIM [CI95 0,12024 đến 0,15271], +0,6364 dB Multi-Mel-SNR [0,3842 đến 0,9027] và −0,1012 PQ [−0,2281 đến +0,0296]. Trên FOCUS, lỗi cosin xband ở w=1 tăng +0,01238 [0,00454 đến 0,02280] trên tám nguồn/chín cặp có lỗi đơn. Các hiệu cùng w ở mức 0 bằng 0 vì hai arm dùng cùng PCM ở cả 224 cặp. [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/source_arm_metric.csv) · [So sánh từng loại lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
 
+Bảng xband cho C2 giữ chín biến thể lỗi xband đơn của tám nguồn, sau khi loại các hàng có clipping ẩn. Mỗi biến thể có bốn điểm gốc cho S, năm mức E3 đúng X và năm mức IAD-S. Nguồn 1184762 đóng góp hai biến thể, bảy nguồn còn lại mỗi nguồn một biến thể. Khi tính hiệu và CI95 theo nguồn, hai biến thể của 1184762 được lấy trung bình trước. Chín hàng IAD-S ở w=0 dùng PCM của E3 cùng mức và có cột chỉ rõ hàng gốc. [99 hàng xband theo biến thể](../../../outputs/lanes/c3/devfit32_v34/locked_single_xband_variants.csv)
+
 | w | ΔMel-SSIM cùng w, FOCUS (28 / 140) | ΔMulti-Mel-SNR (dB) | ΔAudiobox PQ |
 |---:|---:|---:|---:|
 | 0,00 | 0,0000 [0,0000 đến 0,0000] | 0,000 [0,000 đến 0,000] | 0,0000 [0,0000 đến 0,0000] |
@@ -136,6 +138,15 @@ FAD-CLAP trên bốn nguồn E2 là mô tả cohort nhỏ. Thiết kế chính d
 
 ## Probe D3 trên hai nguồn vocal
 
-Trên 14 cặp của 1492585 và 1683638, cả hai arm D3 có PQ trung bình cao hơn S và ViSQOL của bản phối thấp hơn S. SEP_SM có ΔPQ +0,04298 [CI95 −0,07421 đến +0,16018] và ΔViSQOL −0,12496 [−0,20924 đến −0,04067]. SEP_SM_V có ΔPQ +0,13517 [+0,01860 đến +0,25174] và ΔViSQOL −0,09238 [−0,16745 đến −0,01731]. Các hiệu lấy arm trừ S, cân đều hai nguồn sau khi trung bình bảy biến thể. Với hai nguồn và 10.000 draw, hai cận CI95 percentile trùng với hai hiệu theo nguồn. Quyết định cho probe còn cần Multi-Mel-SNR của stem vocal đã tách.
+Cả SEP_SM và SEP_SM_V đều nhận KILL theo luật thăm dò đã định trên hai nguồn vocal. Cả hai đạt điều kiện PQ trung bình của bản phối (hiệu so với S ≥ −0,05). Multi-Mel-SNR của stem vocal tách bằng HTDemucs lại giảm ở cả hai nguồn cho từng arm. Khoảng tin cậy lấy mẫu theo nguồn, 10.000 lượt, seed 20261120.
+
+| Arm trừ S | Nguồn / cặp | ΔPQ bản phối [CI95] | ΔMulti-Mel-SNR vocal, dB [CI95] |
+|---|---:|---:|---:|
+| SEP_SM | 2 / 14 | +0,04298 [−0,07421 đến +0,16018] | −1,37471 [−2,21197 đến −0,53746] |
+| SEP_SM_V | 2 / 14 | +0,13517 [+0,01860 đến +0,25174] | −1,67941 [−3,12169 đến −0,23713] |
+
+C3 thu đủ 42/42 hàng vocal, gồm 28 điểm mới và 14 điểm S có cùng digest của stem sạch. Kết luận này áp dụng cho hai nguồn DEV_FIT mà mô hình đã thấy. Tham chiếu vocal do HTDemucs tách từ C. [Bảng quyết định](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint.csv) · [Bảng theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint_sources.csv) · [Bảng theo biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_vocal_variants.csv)
+
+Trên 14 cặp của 1492585 và 1683638, cả hai arm D3 có PQ trung bình cao hơn S và ViSQOL của bản phối thấp hơn S. SEP_SM có ΔPQ +0,04298 [CI95 −0,07421 đến +0,16018] và ΔViSQOL −0,12496 [−0,20924 đến −0,04067]. SEP_SM_V có ΔPQ +0,13517 [+0,01860 đến +0,25174] và ΔViSQOL −0,09238 [−0,16745 đến −0,01731]. Các hiệu lấy arm trừ S, cân đều hai nguồn sau khi trung bình bảy biến thể. Với hai nguồn và 10.000 draw, hai cận CI95 percentile trùng với hai hiệu theo nguồn.
 
 C3 đã chấm đủ 84 thành phần PQ, CLAP và ViSQOL của 28 waveform D3, dùng lại 42 hàng fast và các tham chiếu S khớp nguyên tệp. Các vector CLAP ở lại trên Kaggle. [Mười hai hiệu của bản phối](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv) · [Các hiệu theo từng nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_sources.csv)
