@@ -1,5 +1,5 @@
 C1-v34 · E3 trừ IAD-S có hiệu fidelity dương ở PQ của w=0,25. Mọi w dương còn thiếu CI95 vô điều kiện. G1 DRAFT_E0_REQUIRED, 0 lần mở.
-UTC 2026-11-20T23:48:44+00:00
+UTC 2026-11-21T00:01:13+00:00
 Đọc docs/v34/WAKE_READS.md. FOCUS khóa 0096927e26 cho dark, xband, comp, volume và panel vocal. Hợp 28/32 FIT, 256/300 GATE, 522/600 CONFIRM.
 C3-v34-042 và C2-112 đã tích hợp tại 9efad9352c. C3-v34-044 pin 464389a27e giao lần tính lại C1-106, 26/26 ước lượng khớp từ đầu ra gốc.
 DEV_FIT32 gồm 4 nguồn E2 và 28 nguồn bổ sung, 224 cặp từ danh mục huấn luyện SonicMaster. E3, IAD-S và shuffle mỗi hệ có 1.120 waveform.
@@ -12,5 +12,6 @@ D3 thăm dò hai nguồn, 14 cặp. ΔPQ bản phối so S của SEP_SM là +0,0
 Paper 6+1 trang. Mục Conditioning Controls báo CI95 và độ phủ IAD-S. K4 scalar E3, FAD và shuffle đã có trước đó. Báo cáo thầy đã cập nhật D3, M1, IAD-S và blend.
 Để khóa G1 cần blend toàn panel, DFT0 thực dụng, các guard còn thiếu và power toàn luật. C3 đã giao covariance E3 trừ S cho bốn metric trên FOCUS. EXT stage 94/100, chưa có điểm.
 C3-v34-044 đã tích hợp tại cca1f724f4. C2-113 pin bca25f976b cung cấp nhóm shuffle cùng nhãn (7 nguồn), ΔMSE tới X cho ở w=1 là −0,04812 [−0,08421 đến −0,01727], tới C đích +0,00389 [−0,00318 đến +0,01223].
+G1 theo từng loại, giả định hiệu sai số thật bằng 0. Với SD của tám nguồn xband DEV_FIT, n cho power 80% là 41/88/113/156 theo bốn w dương. Có 84 nguồn xband GATE. Ở w=0,25, CI95 mô hình của SD cho n từ 20 đến 159.
 NEXT tiếp nhận PQ của nội điểm blend, DFT0, ViSQOL/FAD đối chứng và vocal khi lane sở hữu giao. Các phụ thuộc nằm trong docs/v34/BLOCKED.md.
 END_REASON=ALL_WORK_BLOCKED_SEE_BLOCKED_MD

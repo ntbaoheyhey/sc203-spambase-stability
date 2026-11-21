@@ -21,6 +21,8 @@
 
 - C2-113 đã giao phân tích shuffle theo nhãn và cập nhật mô tả hai đối chứng. Bảy cặp trùng nhãn vẫn dịch về nguồn cho ở w=1. CI95 của ΔMSE đến bản sạch đích trong nhóm này còn chứa 0. [Kết quả thăm dò của C2](../../outputs/lanes/c2/v34_shuffle_label_overlap.csv)
 
+- C1 đã tính cỡ mẫu cho từng phép NI theo loại từ SD thực dụng E3 trừ S. Trong mô hình sai số hai hệ ngang nhau, riêng xband cần 41/88/113/156 nguồn theo bốn w dương, so với 84 nguồn đủ điều kiện. Kết quả có ích cho chia panel và phân tích độ nhạy trước G1. [Phần lập kế hoạch G1](G1_RULE.md#cỡ-mẫu-cho-từng-điều-kiện-ni-theo-loại-lỗi)
+
 ## IN PROGRESS
 
 - Với blend, C3 giao PQ của các nội điểm trên cùng 32 nguồn (28 nguồn trong hợp FOCUS). C1 bổ sung số lượt chỉ giao ở nội điểm, số lượt mất giao và khoảng của hiệu fidelity khi có đủ lưới. Hiện chỉ bốn nguồn có đủ 11 mức. [Số đếm từ hai đầu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)

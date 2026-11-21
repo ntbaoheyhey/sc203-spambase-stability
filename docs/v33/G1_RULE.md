@@ -97,6 +97,25 @@ Trên 28 nguồn FOCUS/vocal, cận dưới CI95 pointwise của KL thô trừ S
 
 Đối chứng IAD-S kiểm phần thông tin X còn thêm được sau phục hồi qua S. Ở PQ của E3 w=0,25 trên FOCUS, hiệu E3 trừ IAD-S là +0,03294 Mel-SSIM [CI95 +0,02645 đến +0,04165] và +0,56102 dB [+0,39634 đến +0,75309]. Hai khoảng có điều kiện trên 7.586/10.000 lượt ghép được. Ở w=0,75 và 1, PQ trung bình nằm ngoài miền đối chứng trên cả hai quần thể. Mọi w dương đều có lượt thiếu giao. Điều kiện quy lợi ích cho X vẫn chưa đạt. C2 ưu tiên xét w=0,25 trên DEV_FIT và chưa gửi FREEZE. G1 giữ DRAFT_E0_REQUIRED, số lần mở bằng 0. [Đối chứng được C3 tính lại từ output gốc](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv)
 
+### Cỡ mẫu cho từng điều kiện NI theo loại lỗi
+
+Trong kịch bản sai số trung bình thật của E3 bằng S, số nguồn xband đặt giới hạn chặt nhất trong bốn phép NI theo loại tại w=0,25. C1 dùng SD của hiệu sai số ghép theo nguồn do C3 giao cho từng w, chỉ lấy hàng `locked_single`, tham chiếu S và đúng metric trong bảng biên M. Với xband, metric đã khóa là sai số cosin. Cỡ mẫu bên dưới đếm **nguồn có đúng loại lỗi**, khác với số nguồn trong toàn bộ hợp FOCUS/vocal. [Hiệu và SD thực dụng trên DEV_FIT](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv) · [Biên NI](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/focus_type_margins.csv) · [Số nguồn từng loại](../v34/FOCUS_v34.md)
+
+| Loại | DEV_FIT nguồn / cặp | SD tại w=0,25 [CI95 theo mô hình] | Nguồn có sẵn ở DEV_GATE | n cho 80% tại w=0,25 | w=0,50 | w=0,75 | w=1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| dark | 8 / 8 | 0,001935 [0,001279–0,003938] | 40 | 15 | **82** | **94** | 14 |
+| xband | 8 / 9 | 0,010113 [0,006686–0,020582] | 84 | 41 | **88** | **113** | **156** |
+| comp | 5 / 7 | 0,001715 [0,001028–0,004929] | 85 | 7 | 27 | 75 | **137** |
+| volume | 17 / 18 | 0,002377 [0,001770–0,003617] | 54 | 4 | 7 | 13 | 27 |
+
+Cỡ mẫu là số nguyên nhỏ nhất để phép t ghép một phía có power 80% tại α = 0,0125. Trong mô hình lập kế hoạch, hiệu sai số của các nguồn độc lập có phân phối chuẩn với trung bình δ và SD σ. Dùng phân phối t không tâm với n−1 bậc tự do, tham số không tâm √n (M−δ)/σ. Bảng dùng δ=0 và thay σ bằng SD quan sát. CI95 của σ dùng phân phối χ² với số nguồn DEV_FIT trừ một bậc tự do. Các giá trị in đậm vượt toàn bộ số nguồn hiện có của loại tương ứng. [Hàm tính cỡ mẫu của E0](../../src/lanes/c3/e0_focus_v34.py) · [Khoảng tin cậy của SD theo mô hình chuẩn](https://www.itl.nist.gov/div898/handbook/prc/section2/prc231.htm)
+
+Trong cùng mô hình, xác suất qua cả bốn điều kiện không thể vượt xác suất qua điều kiện khó nhất. Nếu dùng tất cả nguồn sẵn có của từng loại, ở w=0,50 cận này là 45,6% do dark, ở w=0,75 là 39,7% do dark và ở w=1 là 50,3% do xband. Các cận giả định δ=0 và SD điểm từ DEV_FIT. Phép mô phỏng G1 của C3 còn phải áp đúng cách lấy mẫu nguồn, ghép PQ, so DFT0 và các biên chất lượng.
+
+Ở w=0,25, nếu hai event độc lập mỗi event có đúng 42 nguồn xband, power của riêng phép NI xband là 81,9% mỗi event theo các giả định trên. Ước lượng SD chỉ dùng tám nguồn. Thay hai cận CI95 của SD vào cùng công thức cho n từ 20 đến 159 nguồn xband. Nguồn có thể đóng góp cho nhiều loại. Không cộng các n trong bảng để ấn định cỡ mẫu G1.
+
+Kết quả cũng nhạy với khoảng cách từ hiệu thật đến biên. Ở w=0,25, C3 đo sai số cosin E3 trừ S là +0,004317 [CI95 bootstrap theo nguồn +0,000466 đến +0,011533] trên tám nguồn xband, chín cặp. Biên NI là +0,005076. Nếu giữ SD điểm và đặt δ đúng bằng mean DEV_FIT, power của riêng xband trên cả 84 nguồn là 5,9%. Đặt δ=0 như kịch bản thiết kế cho 98,9% trên cùng 84 nguồn. Hai giá trị là phân tích độ nhạy theo giả định. Các mức w=0,50, 0,75 và 1 đều cần nhiều hơn 84 nguồn xband ngay trong kịch bản δ=0 với SD điểm. C1 giữ G1 ở DRAFT cho tới khi có số ghép blend, DFT0 và mô phỏng toàn bộ luật. [Hiệu xband và CI95 của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-iads-scalar32-r1/e3_type_errors.csv)
+
 ### FAD của E3 trên DEV_FIT trước cổng
 
 Trên hợp FOCUS/vocal (28 nguồn, 140 cặp), CI95 pointwise của FAD-CLAP E3 trừ S ở w=1 là [−0,03004 đến +0,03590], với hiệu +0,00227. Cận trên vượt biên lập kế hoạch +0,02. Khi adapter tắt (w=0), hiệu đã là −0,05193 [−0,07717 đến −0,02179] giữa E3 FLOAT và S PCM16. Với mỗi lượt bootstrap, C3 lấy cùng nguồn để tính lại cả hai FAD, chia đều trọng số của nguồn cho những biến thể đủ điều kiện. Đây là số thăm dò của DEV_FIT. Quyết định G1 dùng cận một phía và toàn bộ luật trên panel gate sau freeze. C3-v34-033 đã tái lập đủ 15 hiệu so với S. Trong cùng lượt tính độc lập, hiệu w=1 trừ w=0 của E3 là +0,05421 [CI95 +0,00785 đến +0,09867] trên hợp FOCUS. Mốc này đo thay đổi khi bật adapter. Biên G1 vẫn áp cho E3 trừ S. [Hai hệ tham chiếu FAD](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv) [FAD theo năm mức w và ba quần thể](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
