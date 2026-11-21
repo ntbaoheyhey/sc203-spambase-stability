@@ -372,7 +372,7 @@ C2-115 nội suy các trung bình trên đường IAD-S để khớp PQ của E3
 | 0.75 | 8 / 9 | 8.03412 | Ngoài miền PQ | — | — |
 | 1 | 8 / 9 | 8.02753 | Ngoài miền PQ | — | — |
 
-[Điểm ghép theo trung bình của C2](../../outputs/lanes/c2/v34_xband_iads_matched_means.csv)
+[Điểm ghép theo trung bình của C2](../../outputs/lanes/c2/v34_xband_iads_matched_means.csv) · [Bốn metric theo từng biến thể xband của C3](../../outputs/lanes/c3/devfit32_v34/locked_single_xband_variants.csv)
 
 ## FAD-CLAP của E3 trên latent dự đoán
 

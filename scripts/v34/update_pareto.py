@@ -570,7 +570,11 @@ def xband_controls(folder, paired):
                 values = f"{status} | — | —"
             lines.append(f"| {float(r['e3_w']):g} | {r['n_sources']} / {r['n_pairs']} "
                          f"| {float(r['e3_pq']):.5f} | {values} |")
-    lines.extend(("", f"[Điểm ghép theo trung bình của C2]({report_link(means_file)})"))
+    sources = f"[Điểm ghép theo trung bình của C2]({report_link(means_file)})"
+    variants = folder.parent / "locked_single_xband_variants.csv"
+    if variants.is_file():
+        sources += f" · [Bốn metric theo từng biến thể xband của C3]({report_link(variants)})"
+    lines.extend(("", sources))
     return lines
 
 

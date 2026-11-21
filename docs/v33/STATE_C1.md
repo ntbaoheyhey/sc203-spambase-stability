@@ -1,5 +1,5 @@
 C1-v34 · E3 trừ IAD-S có hiệu fidelity dương ở PQ của w=0,25. Mọi w dương còn thiếu CI95 vô điều kiện. G1 DRAFT_E0_REQUIRED, 0 lần mở.
-UTC 2026-11-21T00:31:30+00:00
+UTC 2026-11-21T00:34:35+00:00
 Đọc docs/v34/WAKE_READS.md. FOCUS khóa 0096927e26 cho dark, xband, comp, volume và panel vocal. Hợp 28/32 FIT, 256/300 GATE, 522/600 CONFIRM.
 C3-v34-042 và C2-112 đã tích hợp tại 9efad9352c. C3-v34-044 pin 464389a27e giao lần tính lại C1-106, 26/26 ước lượng khớp từ đầu ra gốc.
 DEV_FIT32 gồm 4 nguồn E2 và 28 nguồn bổ sung, 224 cặp từ danh mục huấn luyện SonicMaster. E3, IAD-S và shuffle mỗi hệ có 1.120 waveform.
@@ -8,11 +8,11 @@ Tại PQ của w=0,25, E3 trừ IAD-S trên 32 nguồn đạt +0,03883 Mel [0,03
 Trên FOCUS (28 nguồn/140 cặp), hai hiệu là +0,03294 Mel [0,02645 đến 0,04165] và +0,56102 dB [0,39634 đến 0,75309], CI95 có điều kiện trên 7.586/10.000 lượt.
 Ở w=0,75 và 1, PQ trung bình nằm ngoài miền IAD-S trên cả hai quần thể. C2 ưu tiên xét w=0,25 trên DEV_FIT, chưa FREEZE.
 Blend đủ lưới trên bốn nguồn. Ở w=1, PQ đích nằm giữa S và X ở 9.992/10.000 lượt toàn tập và 9.915/10.000 lượt FOCUS. P1 có số đếm cho cả năm w.
-D3 thăm dò hai nguồn, 14 cặp. ΔPQ bản phối so S của SEP_SM là +0,04298 [−0,07421 đến +0,16018], SEP_SM_V là +0,13517 [+0,01860 đến +0,25174]. Cả hai đạt ngưỡng mean −0,05. Còn thiếu cận dưới CI95 trên stem vocal.
+D3 KILL cả SEP_SM lẫn SEP_SM_V trên 2 nguồn/14 cặp. Cả hai đạt điều kiện ΔPQ trung bình. ΔMulti-Mel-SNR giọng so với S lần lượt −1,37471 dB [CI95 −2,21197 đến −0,53746] và −1,67941 dB [−3,12169 đến −0,23713]. C1-108 yêu cầu lần tính lại cho bài.
 Paper 6+1 trang. Mục Conditioning Controls báo CI95 và độ phủ IAD-S. K4 scalar E3, FAD và shuffle đã có trước đó. Báo cáo thầy đã cập nhật D3, M1, IAD-S và blend.
 Để khóa G1 cần blend toàn panel, DFT0 thực dụng, các guard còn thiếu và power toàn luật. C3 đã giao covariance E3 trừ S cho bốn metric trên FOCUS. EXT stage 94/100, chưa có điểm.
 C3-v34-044 đã tích hợp tại cca1f724f4. C2-113 pin bca25f976b cung cấp nhóm shuffle cùng nhãn (7 nguồn), ΔMSE tới X cho ở w=1 là −0,04812 [−0,08421 đến −0,01727], tới C đích +0,00389 [−0,00318 đến +0,01223].
 G1 theo từng loại, giả định hiệu sai số thật bằng 0. Với SD của tám nguồn xband DEV_FIT, n cho power 80% là 41/88/113/156 theo bốn w dương. Có 84 nguồn xband GATE. Ở w=0,25, CI95 mô hình của SD cho n từ 20 đến 159.
 C2-115 tại 33880b7d62. Trên 8 nguồn xband/9 cặp, ở cùng w=0,25 E3 trừ IAD-S đạt +0,04945 Mel [0,03125 đến 0,06824], +0,45643 dB [0,02237 đến 1,00131] và +0,00343 sai số cosin [0,00050 đến 0,00860]. CI95 khi khớp PQ xband còn mở.
-NEXT tích hợp C3-v34-047 cho verdict D3 và bảng từng biến thể xband (C2-114). C1-108 yêu cầu lần tính lại D3 cho bài.
-END_REASON=ACTIVE_WORK
+NEXT nhận lần tính lại D3 cho bài, hiệu xband khi ghép PQ, lưới blend đủ nguồn, DFT0 thực dụng và các endpoint còn thiếu. C3-v34-046 đã giao 99 hàng của 8 nguồn/9 cặp cho C2-114. Chi tiết ở docs/v34/BLOCKED.md.
+END_REASON=ALL_WORK_BLOCKED_SEE_BLOCKED_MD

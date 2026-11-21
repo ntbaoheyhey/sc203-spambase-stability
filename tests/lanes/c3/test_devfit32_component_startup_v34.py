@@ -98,6 +98,25 @@ class ComponentStartup(unittest.TestCase):
                     recovered = json.loads((working/'recovered'/'result.json').read_text())
                     self.assertEqual((recovered['complete'],recovered['requested'],recovered['status']), (1,1,'COMPLETE'))
                     self.assertEqual((working/'recovered'/'scores.jsonl').read_text(),measured[2])
+                    other_wave = b'different reference'
+                    (root/'input'/'render'/'other').write_bytes(other_wave)
+                    other = dict(path='render/other',sha256=hashlib.sha256(other_wave).hexdigest())
+                    additional = dict(rows)
+                    for key, clean in [('0-1',pin),('0-2',other)]:
+                        additional[key] = dict(clean=clean,x=pin,arms={'fixture':dict(pin,components=['visqol'])})
+                    visqol = Mock(return_value={'value':3.25})
+                    extra = SimpleNamespace(Extras=lambda *args: SimpleNamespace(visqol=visqol))
+                    with patch.dict(sys.modules, {'ablation_metrics':extra}), patch.object(
+                            modules['src.lanes.c3.eval.scorer_v33'],'Scorer',return_value=SimpleNamespace(engine=None)):
+                        batch.main(dict(spec,rows=additional,resume='fixture/previous',run_components=['visqol']),
+                                   working/'reused')
+                    reuse = json.loads((working/'reused'/'result.json').read_text())
+                    self.assertEqual((reuse['complete'],reuse['inherited_components'],
+                                      reuse['new_rows_reusing_identical_visqol_pair']), (3,1,1))
+                    self.assertEqual(visqol.call_count,1)
+                    added=[json.loads(line)['values']['visqol']
+                           for line in (working/'reused'/'scores.jsonl').read_text().splitlines()]
+                    self.assertEqual(added,[4.,4.,3.25])
                     interrupted = working/'interrupted'
                     with patch.object(batch, 'load_quality_model', side_effect=[pq, RuntimeError('CLAP startup')]):
                         with self.assertRaisesRegex(RuntimeError, 'CLAP startup'):

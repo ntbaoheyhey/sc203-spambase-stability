@@ -1,4 +1,4 @@
-Trên tập khoanh vùng lịch sử, cả đường qua VAE lẫn bước phục hồi latent đều làm thay đổi giọng hát vượt sàn đo của ba bộ tách. Kết quả này dẫn nhóm tới một thử nghiệm ở decoder. Trên 32 nguồn DEV_FIT, E3 đạt fidelity cao hơn đối chứng dùng S khi cả hai cùng chạy ở w=1. Lợi ích riêng của X ở cùng chất lượng cảm nhận dự đoán vẫn chưa xác lập vì hai hệ chỉ ghép được PQ trong một phần lượt lấy mẫu.
+Trên tập khoanh vùng lịch sử, cả đường qua VAE lẫn bước phục hồi latent đều làm thay đổi giọng hát vượt sàn đo của ba bộ tách. Trên hai nguồn DEV_FIT có giọng, cả hai cách tách rồi phục hồi D3 đều giảm Multi-Mel-SNR của giọng so với SonicMaster và dừng theo luật thử nghiệm. Trên 32 nguồn DEV_FIT, E3 đạt fidelity cao hơn đối chứng dùng S khi cả hai cùng chạy ở w=1. Lợi ích riêng của X ở cùng chất lượng cảm nhận dự đoán vẫn chưa xác lập vì hai hệ chỉ ghép được PQ trong một phần lượt lấy mẫu.
 
 # Báo cáo tiến độ gửi thầy Triết và anh Minh Quân
 
@@ -16,14 +16,14 @@ Cập nhật sáng 21/11/2026, giờ Việt Nam. G1 của phương pháp mới c
 
 Khoảng cách được đo giữa hai giọng do cùng một mô hình tách. Cả A và B đều vượt F ở cả ba bộ tách. CI95 của A − B đều chứa 0, nên phép đo chưa xác định được tầng trội. Thiết kế này cũng chưa cho phép nói VAE gây đúng một nửa cảm giác “robot”.
 
-**Tách giọng rồi phục hồi có giúp không?** Method B đi theo nhánh N của luật đã đăng ký do phép khoanh vùng chưa xác định được tầng trội. Nhóm đóng nhánh trước khi fit ứng viên. Trong phép thử D3, SEP_SM phục hồi riêng giọng và nhạc đệm rồi cộng lại. SEP_SM_V thay phần giọng của S bằng giọng phục hồi riêng. C3 đã chấm bản phối trên cùng 14 cặp thuộc hai nguồn vocal của DEV_FIT. [Kết quả Method B](../lanes/c2/NEGATIVE_REPORT.md) · [Thiết kế D3](../lanes/c4/BASELINE_PLAN_v33.md)
+**Tách giọng rồi phục hồi có giúp không?** Method B đi theo nhánh N của luật đã đăng ký do phép khoanh vùng chưa xác định được tầng trội. Nhóm đóng nhánh trước khi fit ứng viên. Trong phép thử D3, SEP_SM phục hồi riêng giọng và nhạc đệm rồi cộng lại. SEP_SM_V thay phần giọng của S bằng giọng phục hồi riêng. C3 đã so bản phối và giọng do HTDemucs tách với SonicMaster trên 14 cặp thuộc hai nguồn vocal của DEV_FIT. Mỗi nguồn có bảy biến thể. [Kết quả Method B](../lanes/c2/NEGATIVE_REPORT.md) · [Thiết kế D3](../lanes/c4/BASELINE_PLAN_v33.md)
 
-| D3 thăm dò, hiệu bản phối trừ S | Nguồn / cặp | Δ Audiobox PQ [CI95] | Δ ViSQOL [CI95] |
-|---|---:|---:|---:|
-| SEP_SM | 2 / 14 | +0,04298 [−0,07421 đến +0,16018] | −0,12496 [−0,20924 đến −0,04067] |
-| SEP_SM_V | 2 / 14 | +0,13517 [+0,01860 đến +0,25174] | −0,09238 [−0,16745 đến −0,01731] |
+| D3 thăm dò, hiệu so với S | Nguồn / cặp | Δ Multi-Mel-SNR giọng, dB [CI95] | Δ Audiobox PQ bản phối [CI95] | Δ ViSQOL bản phối [CI95] | Quyết định |
+|---|---:|---:|---:|---:|---|
+| SEP_SM | 2 / 14 | −1,37471 [−2,21197 đến −0,53746] | +0,04298 [−0,07421 đến +0,16018] | −0,12496 [−0,20924 đến −0,04067] | KILL |
+| SEP_SM_V | 2 / 14 | −1,67941 [−3,12169 đến −0,23713] | +0,13517 [+0,01860 đến +0,25174] | −0,09238 [−0,16745 đến −0,01731] | KILL |
 
-Cả hai biến thể đạt điều kiện về **PQ trung bình** của bản phối (ΔPQ ≥ −0,05). ViSQOL giảm ở cả hai nguồn với cả hai cách phối. Với hai đơn vị lấy mẫu độc lập, hai cận CI95 pointwise chính là hai hiệu theo nguồn. Luật D3 còn yêu cầu cận dưới CI95 của ΔMulti-Mel-SNR trên stem vocal lớn hơn 0. C3 chưa giao phép đo stem này. [Hiệu ghép D3 của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv)
+Luật D3 yêu cầu đồng thời ΔPQ trung bình của bản phối ≥ −0,05 và cận dưới CI95 của ΔMulti-Mel-SNR giọng > 0. Cả hai cách phối đạt điều kiện PQ. Với mỗi cách phối, chỉ số của giọng giảm ở cả hai nguồn, nên cả hai nhận **KILL**. C3 lấy mẫu lại theo nguồn 10.000 lượt. Với hai nguồn độc lập, hai cận CI95 pointwise bằng hai hiệu quan sát theo nguồn. Kết luận áp dụng cho hai cấu hình D3 trên probe này. Hướng IAD tiếp tục theo G1. [Hai điều kiện D3 của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint.csv) · [Hiệu trên từng nguồn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint_sources.csv) · [ViSQOL của bản phối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv)
 
 **Tập trung vào vài loại lỗi.** Nhóm khóa bốn loại trước khi đọc kết quả IAD theo loại. Dark và xband kiểm phần âm sắc giọng còn trong hỗn hợp; compression kiểm diễn biến cường độ giọng và nền; volume kiểm khả năng giữ chi tiết khi mức âm tuyệt đối mơ hồ. Nhóm giữ thêm panel giọng hát theo nhãn nguồn. Trong DEV_FIT32 có 26 nguồn mang lỗi FOCUS và 17 nguồn có giọng; hợp có 28 nguồn. Trong DEV_GATE và CONFIRM, hợp tương ứng có 256 và 522 nguồn đủ điều kiện theo manifest. Đây là số nguồn có sẵn, chưa phải cỡ mẫu đã chấm. [FOCUS và lý do loại các lỗi khác](FOCUS_v34.md)
 
