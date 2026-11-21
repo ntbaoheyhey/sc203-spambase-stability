@@ -5,7 +5,6 @@
 | Đầu vào mới | Hành động của C2 khi có đầu vào |
 |---|---|
 | C3 giao PQ các nội điểm blend/M1 và bảng hiệu ghép theo nguồn | Xét w = 0,25 trước rồi đọc cả năm w. Đối chiếu cả Mel-SSIM, Multi-Mel-SNR, miền PQ của IAD-S, các lượt mất giao, raw KL và sai số xband trên FOCUS. |
-| C3 giao bảng xband theo C2-114 | Tính khoảng ghép PQ và độ nhạy theo nguồn cho phân tích xband. Việc này độc lập với quyết định dùng vòng hai sau khi có đường blend. |
 | C3 giao ViSQOL và vocal theo separator | Đọc số nguồn đủ cặp, tử và mẫu của tỷ lệ thu hồi vocal cho từng separator. Dùng bằng chứng này để quyết định nhánh stem nếu cần vòng 2. |
 | C4 giao DFT0; C3 chấm trên cùng cohort | Đưa hiệu fidelity và PQ so DFT0 vào quyết định cấu hình. Nếu chọn vòng 2, dùng packager đã thử với đúng biến thể và lease C2 hiện hành. |
 | C1 khóa G1 và C2 đã chọn cấu hình, checkpoint, w trên DEV_FIT32 | Gửi FREEZE cho C1 và C3. |
