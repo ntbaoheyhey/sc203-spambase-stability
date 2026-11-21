@@ -45,6 +45,21 @@ Trên FOCUS (28 nguồn, 140 cặp), KL thô của E3 trừ S là +0,000595 [0,0
 | 1,00 | −0,00018 [−0,00152 đến 0,00093] | 0,01442 [0,00451 đến 0,02921] | −0,00472 [−0,01244 đến 0,00301] | 0,00134 [−0,00531 đến 0,00840] |
 | Biên trên | 0,00176 | 0,00508 | 0,00261 | 0,00928 |
 
+## Xác suất qua đồng thời bảy điều kiện không kém hơn
+
+Ở w=0,25, khi giả định mọi hiệu thật bằng 0 và lấy mẫu đều theo cơ cấu DEV_FIT, xác suất qua cả bảy điều kiện là 33,31% với 128 nguồn và 72,52% với 256 nguồn. Đây là trần cho xác suất GO trong cùng kịch bản. GO còn yêu cầu giao PQ với blend, bốn phép kiểm fidelity và FAD.
+
+C3 dùng 28 nguồn FOCUS/140 cặp, giữ cùng một nguồn cho các arm và endpoint trong mỗi lượt. Bảy điều kiện gồm PQ của E3 so với DFT0 w=1, ViSQOL, KL thô và bốn sai số loại của E3 so với S. Mỗi lượt ước lượng lại trung bình của từng loại trên các nguồn đủ điều kiện. Phép kiểm dùng α một phía 0,0125. Hai bộ 10.000 lượt dành cho hiệu chuẩn và mô phỏng, seed 20261120. Khoảng trong bảng là CI95 Wilson cho sai số Monte Carlo khi giữ cố định dữ liệu FIT và bộ lượt hiệu chuẩn.
+
+| w | Giả định cho sáu hiệu so với S, ΔPQ so với DFT0 bằng 0 | n=128, xác suất qua cả bảy [CI95 MC] | n=256, xác suất qua cả bảy [CI95 MC] |
+|---:|---|---:|---:|
+| 0,25 | Tất cả bằng 0 | 33,31% [32,39% đến 34,24%] | 72,52% [71,64% đến 73,39%] |
+| 0,25 | Dùng các trung bình đã đo trên FIT | 2,43% [2,15% đến 2,75%] | 5,60% [5,17% đến 6,07%] |
+| 0,50 | Tất cả bằng 0 | 1,04% [0,86% đến 1,26%] | 23,57% [22,75% đến 24,41%] |
+| 0,50 | Chỉ KL dùng trung bình FIT, năm hiệu còn lại bằng 0 | 0/10.000 [0% đến 0,0384%] | 0/10.000 [0% đến 0,0384%] |
+
+Ở w=0,25 với các trung bình so S lấy từ FIT, hiệu sai số xband là +0,00432, gần biên +0,00508. Xác suất qua riêng xband là 7,06% và 8,47% ở hai cỡ mẫu. Riêng PQ đạt 45,24% và 73,62% trong mô phỏng thực nghiệm. C1-118 dùng mô hình t ghép cho phép tính riêng PQ. Cơ cấu nhãn của DEV_GATE và các endpoint còn lại cần được xét trong mô phỏng toàn luật. G1 vẫn ở DRAFT. [Đủ 70 hàng theo w, cỡ mẫu, giả định và từng điều kiện](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-visqol-guard-power-r3/e0_scalar_guard_power.csv)
+
 ## Kịch bản PQ ban đầu
 
 Mốc 90 nguồn trong kịch bản ban đầu áp dụng riêng cho PQ với các giả định dưới đây.

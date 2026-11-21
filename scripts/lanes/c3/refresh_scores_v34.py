@@ -6,6 +6,7 @@ from pathlib import Path
 from kaggle_v34 import program,submit,collect,TABLES
 from run_focus_v34 import inputs,TABLES as FOCUS_TABLES
 from devfit32_inputs_v34 import E3_VISQOL_REF, OUT, cohort, e3_visqol_rows, prior_reference_clap
+from recover_blend_scalars_v34 import REF as BLEND_RECOVERY, TARGET as BLEND_SCALARS
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=('submit','collect'));p.add_argument('owner');p.add_argument('name')
@@ -17,6 +18,7 @@ if __name__=='__main__':
     p.add_argument('--pq-support-only',action='store_true',help='Produce only E0 PQ support and available practical FOCUS covariance')
     p.add_argument('--tables-only', action='store_true', help='Refresh the four core scalar tables after component collection')
     p.add_argument('--blend-k4', action='store_true', help='Also check the full matched blend from original variant records for the paper')
+    p.add_argument('--blend-k4-w0250-from', help='Only check w=0.25 against the published paired table and all its mean crossings')
     p.add_argument('--grid-points', choices=(11,16), type=int, help='Use the original 11 knots or the frozen 16 knots')
     p.add_argument('--blend-crossings', action='store_true', help='Export every mean-curve alpha solution and retain every draw on Kaggle')
     p.add_argument('--dft0-covariance', action='store_true', help='Report both PQ variances, their covariance and the paired E3-DFT0 SD')
@@ -25,6 +27,8 @@ if __name__=='__main__':
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     args=p.parse_args()
+    if args.blend_k4_w0250_from:
+        args.blend_k4 = True
     if args.focus_sources_only and any((args.e3,args.fad,args.noise_controls,args.joint_power,args.blend_crossings,
             args.blend_k4,args.scalar_guard_power,args.dft0_covariance,args.pq_support,args.pq_support_only,
             args.tables_only,args.fad_only,args.pq_profile_only,args.focus_eq_only)):
@@ -84,11 +88,12 @@ if __name__=='__main__':
             outputs = {'focus_eq_summary.csv','focus_eq_sources.csv','focus_eq_fad.csv'}
         if args.pq_profile_only:
             outputs = {'dft0_pq_profiles.csv','dft0_pq_power.csv'}
+        if args.blend_k4_w0250_from:outputs={'e3_blend_k4.csv'}
         collect(args.owner,args.name,{'fad32.csv'} if args.fad_only else outputs,'devfit32',OUT/'devfit32_v34'/args.name)
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')
-        if args.fad_only:
+        if args.fad_only or args.blend_k4_w0250_from:
             lock, rows = cohort()
             spec = dict(lock=lock, rows=rows, data=[], expected=[])
         else:
@@ -110,7 +115,11 @@ if __name__=='__main__':
         if args.pq_profile_only:
             with (OUT/'devfit32_v34/e0_label_profile_support.csv').open() as f:
                 spec['label_counts'] = list(csv.DictReader(f))
-        kernels = list(dict.fromkeys([*args.batch,*args.prior_fad]))
+        transported = {}
+        if BLEND_RECOVERY in args.batch and BLEND_SCALARS.is_file():
+            transported[BLEND_RECOVERY] = BLEND_SCALARS.read_text()
+        spec['transported_scores'] = transported
+        kernels = list(dict.fromkeys(ref for ref in [*args.batch,*args.prior_fad] if ref not in transported))
         if args.prior_reference_clap:
             if not (args.fad or args.joint_power or args.focus_eq_only):
                 p.error('--prior-reference-clap is used with --fad or --joint-power')
@@ -125,6 +134,9 @@ if __name__=='__main__':
             from run_scalar_k4_v34 import original_blend_grid
             spec['blend_k4'] = dict(e3=e3_original, grid=original_blend_grid(spec['rows'],spec['lock']),
                                     blend_batches=[ref for ref in args.batch if ref != e3_original])
+            if args.blend_k4_w0250_from:
+                spec['blend_k4'].update(published=args.blend_k4_w0250_from,selected_arm='IAD_SONIC_w0250')
+                kernels.append(args.blend_k4_w0250_from)
             names+=('blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
         submit(args.owner,args.name,program(Path('src/lanes/c3/refresh_devfit32_v34.py'),spec,'devfit32'),

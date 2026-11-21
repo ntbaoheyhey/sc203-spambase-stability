@@ -9,6 +9,26 @@ from unittest.mock import Mock, patch
 
 
 class KaggleMetadataReads(unittest.TestCase):
+    def test_ranges_stop_before_the_first_embedding_value(self):
+        root = Path(__file__).resolve().parents[3]
+        with patch.object(sys,'path',[str(root/'scripts/lanes/c3'),*sys.path]):
+            from recover_blend_scalars_v34 import scalar_prefix
+        def line(component,value):
+            row=dict(row_id='1234567_deg1',source_id='1234567',arm='BLEND_01',component=component,
+                     plan_id='a'*64,values={component:value})
+            return (json.dumps(row)+'\n').encode()
+        scalar = line('pq',2.25)*4 + line('visqol',3.6)*5
+        vector = line('clap',[1.25]*512)
+        blob = scalar+vector
+        first_vector_value = len(scalar)+vector.index(b'[1.25')
+        def read(start,end):
+            self.assertLessEqual(end,first_vector_value)
+            return blob[start:end]
+        self.assertEqual(scalar_prefix(read,len(blob),6,160,95),(scalar,len(vector)))
+        self.assertEqual(scalar_prefix(lambda s,e:scalar[s:e],len(scalar),6,160,95),(scalar,0))
+        partial = scalar + line('visqol',3.5)[:70]
+        self.assertEqual(scalar_prefix(lambda s,e:partial[s:e],len(partial),6,160,95),(scalar,70))
+
     def test_failed_e3_checkpoint_keeps_flushed_scalar_rows(self):
         root = Path(__file__).resolve().parents[3]
         with patch.object(sys,'path',[str(root/'scripts/lanes/c3'),*sys.path]):

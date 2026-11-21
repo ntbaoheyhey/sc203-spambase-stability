@@ -1,6 +1,10 @@
 """Launch the C1-103 check using original per-variant E3 and S scores."""
 import argparse
+import csv
+import hashlib
+import io
 import json
+import subprocess
 from pathlib import Path
 
 from devfit32_inputs_v34 import OUT, cohort
@@ -91,6 +95,7 @@ if __name__ == '__main__':
     check.add_argument('--post',action='store_true',help='Check both C1-110 POST contrasts from the original component records')
     check.add_argument('--dft0',action='store_true',help='Check the six direct w=0.25 contrasts from C1-117')
     check.add_argument('--oracle-vocal',action='store_true',help='Recompute the fixed E(C) vocal pilot requested by C1-119')
+    check.add_argument('--conditioning',action='store_true',help='Check both matched conditioning controls for C1-121')
     args=parser.parse_args()
     if args.action=='collect':
         table = 'scalar_k4.csv'
@@ -98,11 +103,31 @@ if __name__ == '__main__':
         if args.iad_s:table='iad_s_k4.csv'
         if args.dft0:table='dft0_k4.csv'
         if args.oracle_vocal:table='oracle_vocal_k4.csv'
+        if args.conditioning:table='conditioning_k4.csv'
         collect(args.owner,args.name,{table},'k4',OUT/'devfit32_v34'/args.name)
     else:
         lock,members=cohort()
         original='vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
-        if args.oracle_vocal:
+        if args.conditioning:
+            pin='99b7368dda911b40b8dfe3b4282d0554fe44b66b'
+            prefix=pin+':outputs/lanes/c2/'
+            reported=[]
+            for scope,filename in [('DEV_FIT32','v34_conditioning_joint_pq.csv'),
+                                   ('FOCUS_union','v34_focus_conditioning_joint_pq.csv')]:
+                table=subprocess.check_output(['git','show',prefix+filename],text=True)
+                reported.extend(r for r in csv.DictReader(io.StringIO(table))
+                                if r['scope']==scope and r['e3_w']=='0.25' and r['basis']=='paired_source_draws')
+            assert len(reported)==4
+            raw=subprocess.check_output(['git','show',prefix+'requests/v34_shuffle_devfit32_full.json'])
+            donor=json.loads((OUT/'devfit32_v34/sc203-c3-v34-shuffle-donor-r1/result.json').read_text())
+            assert hashlib.sha256(raw).hexdigest()==donor['request_sha256'] and donor['split_lock']==lock
+            control='cementtttt/sc203-c3-v34-iads-pq-fast32-r1'
+            shuffle='cementtttt/sc203-c3-v34-shuffle32-r1'
+            spec=dict(lock=lock,members=members,original=original,control=control,shuffle=shuffle,
+                      donor_request_sha256=donor['request_sha256'],reported=reported)
+            worker=Path('src/lanes/c3/iad_s_k4_v34.py')
+            kernels=[original,control,shuffle]
+        elif args.oracle_vocal:
             published = 'cementtttt/sc203-c3-v34-vocal-oracle2-resume-r1'
             prior = 'sc203-c3-v34-vocal-panel-r2'
             req = json.loads((OUT/'requests/iad_e2_p001_fast_v33.json').read_text())

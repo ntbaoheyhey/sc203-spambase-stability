@@ -6,6 +6,7 @@ from pathlib import Path
 
 from devfit32_inputs_v34 import FAST, OUT, cohort, load_scores, prior_reference_clap
 from kaggle_v34 import program, submit
+from recover_blend_scalars_v34 import REF as BLEND_RECOVERY, PLAN as BLEND_PLAN, TARGET as BLEND_SCALARS
 
 KINDS = {'C': 'C.flac', 'X': 'X.flac', 'S': 'S.wav', 'Cv_FLOAT': 'Cv_FLOAT.wav'}
 ASSETS = 'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'
@@ -203,7 +204,12 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
         if not resume.startswith(account+'/sc203-c3-v34-'):
             raise ValueError('Resume must refer to an earlier C3 run on this account')
         spec['resume']=resume
-        kernels.add(resume)
+        if resume == BLEND_RECOVERY and BLEND_SCALARS.is_file():
+            if spec['plan_id'] != BLEND_PLAN:
+                raise ValueError('Blend scalar checkpoint belongs to a different plan')
+            spec['scalar_resume'] = BLEND_SCALARS.read_text()
+        else:
+            kernels.add(resume)
     source=program(Path('src/lanes/c3/devfit32_batch_v34.py'),spec,'batch_v34')
     return source,sorted(kernels),sorted(datasets)
 

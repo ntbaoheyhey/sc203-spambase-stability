@@ -98,6 +98,11 @@ class ComponentStartup(unittest.TestCase):
                     recovered = json.loads((working/'recovered'/'result.json').read_text())
                     self.assertEqual((recovered['complete'],recovered['requested'],recovered['status']), (1,1,'COMPLETE'))
                     self.assertEqual((working/'recovered'/'scores.jsonl').read_text(),measured[2])
+                    batch.main(dict(spec,resume='fixture/unavailable',scalar_resume=''.join(measured[:3]),
+                                    run_components=['visqol']),working/'from_scalars')
+                    scalar_result=json.loads((working/'from_scalars/result.json').read_text())
+                    self.assertEqual((scalar_result['inherited_components'],scalar_result['complete']), (1,1))
+                    self.assertEqual((working/'from_scalars/scores.jsonl').read_text(),measured[2])
                     other_wave = b'different reference'
                     (root/'input'/'render'/'other').write_bytes(other_wave)
                     other = dict(path='render/other',sha256=hashlib.sha256(other_wave).hexdigest())

@@ -1,4 +1,5 @@
 """Merge available private component results on Kaggle and refresh the public-facing CSVs."""
+import io
 import json
 import math
 import sys
@@ -43,6 +44,11 @@ def main(spec,out):
     for name,code in spec.pop('analysis_files').items():
         if Path(name).name!=name or not name.endswith('.py'):raise ValueError('Unexpected module name')
         (source_root/name).write_text(code)
+    if spec.get('blend_k4',{}).get('published'):
+        from blend_k4_v34 import verify
+        out.mkdir(exist_ok=True)
+        verify(spec,Path.cwd().parent/'input',out)
+        return
     from devfit32_tables_v34 import main as tables
     from e0_focus_v34 import main as e0, blend_grid
     from devfit32_fad_v34 import summarize as fad
@@ -58,11 +64,16 @@ def main(spec,out):
     root=Path.cwd().parent/'input'
     embeddings=read_prior_clap(root, spec.get('prior_clap', {}), members, spec['lock'])
     for ref in spec['batches']:
-        slug=ref.split('/')[1]
-        matches=[p for p in root.rglob('batch_v34/scores.jsonl') if slug in p.parts]
-        if len(matches)!=1:raise ValueError('Missing or ambiguous batch '+ref)
-        status_path=matches[0].parent/'result.json'
-        status=json.loads(status_path.read_text()) if status_path.is_file() else {}
+        if ref in spec.get('transported_scores',{}):
+            source = io.StringIO(spec['transported_scores'][ref])
+            status = {}
+        else:
+            slug=ref.split('/')[1]
+            matches=[p for p in root.rglob('batch_v34/scores.jsonl') if slug in p.parts]
+            if len(matches)!=1:raise ValueError('Missing or ambiguous batch '+ref)
+            status_path=matches[0].parent/'result.json'
+            status=json.loads(status_path.read_text()) if status_path.is_file() else {}
+            source=matches[0].open()
         seen=set()
         if status:
             assert status['split_lock']==spec['lock'] and status['status'] in ('COMPLETE','PARTIAL')
@@ -71,7 +82,7 @@ def main(spec,out):
                 if aliases.setdefault((key,arm),original) != original:
                     raise ValueError('Conflicting identical-PCM reference for '+key+' '+arm)
         plan_id=status.get('plan_id')
-        with matches[0].open() as f:
+        with source as f:
             for line in f:
                 r=json.loads(line);k=r['row_id'];a=r['arm'];component=r['component']
                 if plan_id is None:plan_id=r['plan_id']

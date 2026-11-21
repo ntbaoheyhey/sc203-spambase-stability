@@ -1,7 +1,7 @@
 # Công việc C3-v34
 
 - DONE. Đã khóa split theo nguồn, gom DEV_FIT32, giao baseline 19 loại và năm nhóm, bảng nguồn × arm × metric, E0 theo mask FOCUS, bốn biên NI, K4 oracle E2 tại PQ khớp và pilot power. C, X, Cv_FLOAT, S có PQ trên cả 224 cặp. Gói PQ tham chiếu ban đầu nằm trong `outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/`.
-- IN PROGRESS. E3 PQ/fast r2 đã thu 2.240/2.240 và e3-scalar32-r1 đã thu đủ 15 bảng. Kết quả ghép blend hiện có 12 nguồn/84 cặp. Đã thu `blend32-r1` và summary, đã thu đủ 1.120 ViSQOL E3 từ `e3-visqol-clap32-r1`. Đã thu năm bảng của e3-visqol-guard-power-r2. Biến đếm cặp trong E0 trùng tên với bảng cỡ mẫu. R3 giữ nguyên dữ liệu và có phép thử riêng cho hồi quy này. Đã đủ CLAP E3 trong batch riêng. Thu tiếp `blend32-recovery-r1` của cementtttt. Có checkpoint ở cả session ERROR thì giữ từng thành phần đã ghi. E3 PQ/fast r1 đã thu, có 0 điểm. Reference32-r1 đã ghép đủ 1.204 bản ghi.
+- DONE lưới 11. E3 PQ/fast đủ 2.240 thành phần. e3-blend11-full32-r1 đã giao C1-105/113/114 trên cả 32 nguồn và 28 nguồn FOCUS. Có 20 bảng, gồm mọi giao trung bình, số lượt thiếu, bảng nguồn sau mask và hiệu nhỏ hơn khi ghép thêm IAD-S. E3 ViSQOL đủ 1.120 điểm và E0 bảy NI đã giao C3-v34-073. Lưới 16 phụ thuộc POST/năm nội điểm.
 - IN PROGRESS. C2-105 ở 1771d7feed bổ sung IAD-shuffle trên cùng 224 cặp. Đã thu đủ `shuffle-donor-r1` của cementtttt. K4 cho C1-099 đã khớp cả 15 contrast trên 32 nguồn trong `sc203-c3-v34-donor-k4-r1/donor_k4.csv`. Đã thu `shuffle32-r1` với 2.496/3.648 thành phần. Lượt resume cùng plan giữ toàn bộ điểm đã ghi và chấm phần thiếu. Ghép shuffle, hai đường đối chứng và S lặp trong shuffle-joint11-r1. Ghép E3 đúng X từng w, dùng lại điểm ở các cặp có PCM đồng nhất. Phép chiếu nguồn cho và hai hiệu MSE dùng support stereo [0, 1320960). Giao bảng theo nguồn và CI95.
 - IN PROGRESS. Dùng `refresh_scores_v34.py --e3` để xuất bảng paired và bảng loại khi có kết quả. Đường blend dùng đủ alpha trên cùng nguồn, dựng lại từng draw và ghi số draw thiếu giao. Đã thu đủ 1.904 embedding mới của `e3-reference-clap32-r1`. Đã thu `e3-reference-fad32-r1`, đủ FAD năm w cho cả ba panel. Các đợt tiếp theo có thể dùng `--prior-fad` để giữ draw của arm đã chấm trên cùng panel. Khi đủ embedding, tính FAD trên vanthinhh bằng `--fad --prior-reference-clap`. Thu `--noise-controls` khi đã ghép shuffle32-r1. Tính FAD trên toàn cohort, FOCUS và các bản phối vocal bằng cùng draw cho hai arm. C2-108 đã giao IAD-S. Khi có điểm, ghép thêm E3 đúng X với cả đường IAD-S cùng PQ ở DEV_FIT32 và FOCUS theo dd9f0456d7. Tính joint-GO sau khi có DFT0 và các guard. Các mốc 90 và 256 chưa phải cỡ mẫu G1.
 - IN PROGRESS. Endpoint vocal ba separator đã pin. Vocal-practical32-r1 đã thu 2.886/9.996 khoảng cách. Nối phần còn thiếu trong hai lượt rời nhau trên cùng 17 nguồn: E3/IAD-S/shuffle/tham chiếu có 4.560 ô mới sau khi giữ 1.866; lưới blend 11 mức/M1 có 2.550 ô mới sau khi giữ 1.020. Đầu mút S/X do lượt phương pháp đảm trách. p004 đã trả suất GPU. Lượt phục hồi blend/M1 vanthinhh/sc203-c3-v34-vocal-blend-m132-resume-r1 và lượt phương pháp cementtttt/sc203-c3-v34-vocal-method32-resume-r2 đều đã được Kaggle nhận. Mỗi lượt dùng --resume cementtttt/sc203-c3-v34-vocal-practical32-r1. DFT0/EQ đã thu đủ 384; dùng vocal-joint-checkpoint-r1 để ghép với các tham chiếu đã đo. Lượt vocal-post-mid32-r1 chấm 2.142 ô mới của C4-v34-008.
@@ -11,7 +11,7 @@
 
 - DONE. C1-100 đã nhận C3-v34-033, đủ 27 hàng từ embedding gốc. Đã thu `sc203-c3-v34-fad-k4-r1` trên vanthinhh, gồm 15 hiệu E3 trừ S và 12 hiệu ở w dương trừ E3 cùng renderer tại w=0. Worker dùng SVD của ma trận feature đã trừ trung bình và cân trọng số, cùng draw của nguồn cho cả hai arm. C2-110 bổ sung chẩn đoán 1683638_deg7 với ba waveform off, S FLOAT và S PCM16 trong cùng model CLAP và support.
 
-- IN PROGRESS. Các đối chứng IAD-S về PQ và điểm nhanh đã hoàn thành. Thu iads-clap-visqol32-r1, ghép các vector để tính FAD và tiếp tục endpoint vocal ba separator cùng 17 nguồn.
+- IN PROGRESS. Các đối chứng IAD-S về PQ và điểm nhanh đã hoàn thành. IAD-S CLAP/ViSQOL đã đủ 1.792/1.792 thành phần mới. Đã thu iads-e3-fad32-r1, đủ 15/15 hiệu E3 đúng X trừ IAD-S cùng w trên ba panel. Trong lần tổng hợp hai lưới, ghép cả batch iads-clap-visqol32-r1 để có ViSQOL theo từng nguồn.
 
 - DONE. C1-102/C2-110 đã có kết quả trên hai clip chẩn đoán trong `sc203-c3-v34-clap-export-probe-r1/clap_probe.csv`. C1-103 đã kiểm lại 21/21 kết quả từ scalar gốc trong `sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv`. C3-v34-033 báo K4 FAD và C3-v34-034 báo K4 scalar.
 
@@ -31,7 +31,7 @@
 
 - DONE phần POST trên bốn nguồn E2. Đã thu 56/56 PQ và ViSQOL, 0 lỗi. post_summary.csv có tọa độ tuyệt đối và hiệu so S cùng CI95 trên bốn nguồn/28 cặp. result.json giữ scalar cho từng biến thể và digest C/POST để chấm tiếp trên cohort mở rộng. Còn thiếu waveform của 28 nguồn.
 
-- IN PROGRESS. Blend32-r1 đã trả 1.960/6.160 thành phần. Cả 4.200 lỗi là thiếu tệp ở 140 cặp của năm shard đang được blend32-recovery-r1 xử lý. Đã thu result.json. Đã thu 16 bảng blend-checkpoint-summary-r1. Có đủ lưới trên 12 nguồn DEV_FIT và 12 nguồn FOCUS, lần lượt 84 và 55 cặp. Ở w=1 cả hai CI95 có điều kiện cho hiệu Multi-Mel-SNR chứa 0. Bước kế tiếp là ghép thêm checkpoint recovery của 20 nguồn, giữ tách số lượt thiếu giao trên từng panel.
+- DONE phần PQ blend gốc. 1.960 thành phần của blend32-r1 cùng 1.400 PQ và 1.142 ViSQOL của blend32-recovery-r1 đã được ghép trong e3-blend11-full32-r1. Bảng 12 nguồn trước đó vẫn là checkpoint lịch sử.
 
 - IN PROGRESS. C1-109 bổ sung kịch bản hai panel 128 nguồn cho E0. Trong 23 tổ hợp nhãn DEV_GATE, tám tổ hợp (25 nguồn) vắng ở DEV_FIT và bảy tổ hợp (123 nguồn) chỉ có một đại diện. Dùng e0_label_profile_support.csv để công khai phạm vi giả định khi mô phỏng cùng blend, DFT0 và toàn bộ guard. Chưa chọn membership hoặc n cho G1.
 
@@ -39,9 +39,9 @@
 
 - DONE. reference-post-tables-r1 đã ghép 896 điểm ViSQOL tham chiếu và 56 điểm POST vào bốn bảng scalar chính, giữ đủ năm mức của E3 và IAD-S cùng 12 nguồn có PQ blend. K4 C1-110 đã giao qua C3-v34-054. Theo C1-111, kịch bản power lấy mẫu đều 28 nguồn là tham chiếu DEV_FIT. Các ô có đại diện bao phủ 231/256 nguồn GATE. Power toàn cơ cấu GATE còn phụ thuộc mô hình và độ nhạy cho các ô vắng hoặc đơn.
 
-- DONE phần 12 nguồn của C1-105. Số lượt chỉ được nội điểm blend hỗ trợ và số lượt nhiều nghiệm α tại từng w nằm trong blend12-support-r1/e3_pq_support.csv. Khi có 20 nguồn còn thiếu, chạy lại phép đếm trên toàn hai quần thể cùng bảng matched fidelity.
+- DONE C1-105 trên cả 32 nguồn/224 cặp và 28 nguồn/140 cặp FOCUS. e3_pq_support.csv của e3-blend11-full32-r1 ghi số lượt chỉ giao nhờ nội điểm, lượt nhiều nghiệm và lượt thiếu giao ở năm w.
 
-- IN PROGRESS. Theo C1-113/114 và C2-119, dùng refresh_scores_v34.py --e3 --blend-crossings --grid-points 11 khi đủ PQ của recovery; dùng --grid-points 16 với năm điểm mới. Ghép E3, IAD-S và cả hai batch blend gốc. Bảng focus_source_arm_metric.csv giữ từng nguồn sau mask; e3_joint_controls.csv ghép đồng thời hai đường trên cùng draw. Dùng --dft0-covariance với DFT0 PQ/fast. Chỉ thêm --blend-k4 cho lưới thực sự trích trong bài. Mô phỏng toàn luật dùng lưới 16 và DFT0 w=1.
+- IN PROGRESS lưới 16. C3-v34-074 đã giao C1-113/114 cho đủ lưới 11. Khi năm nội điểm đủ PQ/fast, chạy refresh_scores_v34.py --e3 --blend-crossings --grid-points 16 với các batch có điểm và blend32-recovery-r1. C1-122 đã chọn kết quả w=0,25 trên lưới 11 để K4. Toàn luật dùng 16 mức, DFT0 w=1, ViSQOL E3 và E3/reference CLAP private.
 
 - IN PROGRESS. C4-v34-004 đã thu 68/68 thành phần của DeepAFx-ST EQ. Lượt deepafx-eq16-summary-r1 dừng trước khi có bảng vì sai owner của CLAP. Đã thu deepafx-eq16-summary-r2 và giao kết quả bản phối cho C1/C4 qua C3-v34-058. Lượt tổng hợp lại sẽ thêm recovery cùng năm nội điểm mới. FAD dùng cementtttt/sc203-c3-v34-e3-reference-clap32-r1 cùng --prior-reference-clap. Phần vocal bổ sung chấm riêng DFT0 và chín biến thể EQ rồi ghép lại khoảng cách cũ theo nguồn, biến thể, separator và digest. Bổ sung POST và năm mức blend mới khi còn suất GPU.
 
@@ -56,3 +56,9 @@
 - DONE. C2-127 đã giao qua C3-v34-071. Bảng focus-shuffle-sources-r1/focus_source_arm_metric.csv có 2.184 hàng trên 28 nguồn sau mask, gồm 420 hàng mới của năm w shuffle. Mỗi w đủ 140/140 biến thể. Cả 84 giá trị w=0 trùng E3 đúng X.
 
 - DONE. C1-119 đã kiểm lại pilot oracle E2 w=1 từ khoảng cách gốc trên cả hai nguồn/14 cặp. Cả ba separator khớp tử số, mẫu số, R và hai cận của hiệu và tỷ lệ. Bảng oracle_vocal_k4.csv bổ sung CI95 của mẫu số. Pin gồm cả oracle_vocal_summary.csv.
+
+- IN PROGRESS. Trên 20 nguồn khôi phục blend/M1, sc203-c3-v34-blend32-extras-resume-r1 dùng lại 1.142 điểm ViSQOL và chấm 1.400 CLAP cùng 258 ViSQOL còn thiếu. Dữ liệu PQ đã vào lượt tổng hợp 11 mức.
+
+- DONE. C1-121 đã giao K4 hai đối chứng điều kiện qua C3-v34-076. Cả bốn hàng trên 32 nguồn và 28 nguồn FOCUS khớp số C2-126/128. conditioning_k4.csv giữ các nghiệm, CI95, số lượt có giao chung và số lượt cả hai hiệu dương. Pin tiếp theo gồm cả bảng r3 C3-v34-073.
+
+- IN PROGRESS. C1-122 chọn lưới 11 để trích kết quả ở w=0,25. Dùng vanthinhh/sc203-c3-v34-blend11-w025-k4-r1 để đối chiếu PQ đích, mọi nghiệm α, giao mạnh nhất của mỗi fidelity, hiệu ghép, CI95 có điều kiện và số lượt có/thiếu giao trên cả hai panel với bảng đã công bố. Lưới 16 tiếp tục riêng.

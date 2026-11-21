@@ -64,6 +64,32 @@ class PracticalBlendK4(unittest.TestCase):
             with (root/'e3_blend_k4.csv').open() as f:
                 result=list(csv.DictReader(f))
             self.assertEqual([r['k4_status'] for r in result],['REVIEW'] + ['MATCH']*19)
+            portable = dict(spec,transported_scores={'owner/blend':(root/'blend/batch_v34/scores.jsonl').read_text()})
+            verifier.verify(portable,root,root)
+            with (root/'e3_blend_k4.csv').open() as f:
+                self.assertEqual(list(csv.DictReader(f)),result)
+            paper=root/'paper/devfit32'
+            paper.mkdir(parents=True)
+            (paper/'e3_paired.csv').write_bytes((root/'e3_paired.csv').read_bytes())
+            published=[]
+            for scope in ('DEV_FIT32','FOCUS_union'):
+                for alpha,mel,snr in [(.05,1.,2.),(.15,4.,0.)]:
+                    published.append(dict(scope=scope,label='',arm='IAD_SONIC_w0250',alpha_lo=alpha,alpha_hi=alpha,
+                                          strongest_mel_ssim=mel==4.,strongest_mmsnr=snr==2.,mel_ssim_at_lo=mel,
+                                          mel_ssim_at_hi=mel,mmsnr_at_lo=snr,mmsnr_at_hi=snr))
+            targeted=dict(portable,blend_k4=dict(spec['blend_k4'],published='owner/paper',selected_arm='IAD_SONIC_w0250'))
+            for first_alpha,expected in [(.05,'MATCH'),(.06,'REVIEW')]:
+                published[0].update(alpha_lo=first_alpha,alpha_hi=first_alpha)
+                with (paper/'e3_blend_crossings.csv').open('w',newline='') as f:
+                    writer=csv.DictWriter(f,fieldnames=published[0])
+                    writer.writeheader()
+                    writer.writerows(published)
+                verifier.verify(targeted,root,root)
+                with (root/'e3_blend_k4.csv').open() as f:
+                    checks=list(csv.DictReader(f))
+                self.assertEqual([r['k4_status'] for r in checks],[expected,expected,'MATCH','MATCH'])
+                self.assertAlmostEqual(json.loads(checks[0]['strongest_alpha_intervals'])[0][0],.15)
+                self.assertAlmostEqual(json.loads(checks[1]['strongest_alpha_intervals'])[0][0],.05)
             repeat = root/'repeat/batch_v34'
             repeat.mkdir(parents=True)
             spec['blend_k4']['blend_batches'].append('owner/repeat')

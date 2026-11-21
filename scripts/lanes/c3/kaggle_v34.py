@@ -12,7 +12,7 @@ from dispatch_io import exact_ref_before_submit
 from guard_c3 import guard
 from job_c3 import IMAGE
 from kaggle_access import authenticate, output_pages, quota
-from live_capacity import live_capacity
+from live_capacity import live_capacity, read_only_retry
 from devfit32_inputs_v34 import E3_VISQOL_REF, cohort, e3_visqol_rows
 
 OUTPUT = Path('outputs/lanes/c3/devfit32_v34')
@@ -78,7 +78,7 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
     ref = owner + '/' + name
     guard(owner, ref)
     api = authenticate(owner)
-    state = api.kernels_status(ref).status.name
+    state = read_only_retry(lambda:api.kernels_status(ref)).status.name
     print(ref,state,flush=True)
     terminal = {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'} if include_failed else {'COMPLETE'}
     if state not in terminal:
@@ -104,8 +104,12 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
                     raise ValueError('E3 terminal log does not establish failure before CLAP scoring')
             elif Path(dest).name != dest or not (dest.endswith(('.csv','.json','.md')) or dest=='distances.jsonl'):
                 raise ValueError('Only named result tables may be collected')
-            data = requests.get(entry.url, timeout=90)
-            data.raise_for_status()
+            try:
+                data = requests.get(entry.url, timeout=90)
+                data.raise_for_status()
+            except requests.RequestException as error:
+                status = getattr(getattr(error,'response',None),'status_code',None)
+                raise RuntimeError(f'Cannot collect {dest} from {ref} ({type(error).__name__}, HTTP {status})') from None
             if dest == 'scores.jsonl' and ref == E3_VISQOL_REF:
                 split_lock, members = cohort()
                 manifest = json.loads((target/'result.json').read_text())
@@ -133,6 +137,9 @@ if __name__ == '__main__':
     parser.add_argument('name')
     args = parser.parse_args()
     if args.action == 'collect-batch':
+        from recover_blend_scalars_v34 import REF as blend_recovery, main as recover_scalars
+        if args.owner+'/'+args.name==blend_recovery and recover_scalars():
+            raise SystemExit(0)
         files = {'result.json'}
         if args.name.startswith('sc203-c3-v34-post4-'):
             files.add('post_summary.csv')

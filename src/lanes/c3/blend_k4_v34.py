@@ -1,13 +1,14 @@
 """Check the full-cohort practical matched-blend estimates from original component records."""
 import csv
+import io
 import json
 import math
 from collections import defaultdict
 
 import numpy as np
 
-from e0_focus_v34 import blend_grid
-from iad_s_k4_v34 import match_one
+from e0_focus_v34 import BLEND_ALPHA, blend_grid
+from iad_s_k4_v34 import crossing_segments, match_one
 from scalar_k4_v34 import ARMS, DRAWS, METRICS, SEED, mounted, read_practical_e3, read_table
 
 
@@ -31,20 +32,40 @@ def panel_means(keys, members, observations, grid):
     return (counts @ values.reshape(n,-1) / n).reshape(DRAWS+1,len(arms),len(METRICS)), n
 
 
+def mean_crossings(target, curve, grid, metric_index):
+    """Preserve all crossing intervals and the strongest matching blend for this metric."""
+    candidates = {}
+    for i,left,right in crossing_segments(target[0],curve):
+        width = BLEND_ALPHA[grid[i+1]]-BLEND_ALPHA[grid[i]]
+        a,b = BLEND_ALPHA[grid[i]]+left*width,BLEND_ALPHA[grid[i]]+right*width
+        start,end = curve[i,metric_index],curve[i+1,metric_index]
+        candidates[a,b]=max(start+left*(end-start),start+right*(end-start))
+    plateaus = [(a,b) for a,b in candidates if a<b]
+    intervals = sorted((a,b) for a,b in candidates if a<b or not any(x<=a<=y for x,y in plateaus))
+    strongest = max(candidates.values(),default=None)
+    best = [p for p in intervals if abs(candidates[p]-strongest)<=1e-12]
+    return intervals,best,strongest
+
+
 def verify(spec, root, out):
     members, plan = spec['rows'], spec['blend_k4']
     raw = {(k,a): dict(v) for k,a,v in plan['grid']}
     grid = blend_grid(spec)
     conflicts = {}
     for ref in plan['blend_batches']:
-        path = mounted(root,ref,'batch_v34/scores.jsonl')
-        result_path = path.with_name('result.json')
-        meta = json.loads(result_path.read_text()) if result_path.is_file() else {}
+        if ref in spec.get('transported_scores',{}):
+            source = io.StringIO(spec['transported_scores'][ref])
+            meta = {}
+        else:
+            path = mounted(root,ref,'batch_v34/scores.jsonl')
+            result_path = path.with_name('result.json')
+            meta = json.loads(result_path.read_text()) if result_path.is_file() else {}
+            source = path.open()
         if meta:
             assert meta['split_lock'] == spec['lock'] and meta['status'] in ('COMPLETE','PARTIAL')
         plan_id = meta.get('plan_id')
         seen = set()
-        with path.open() as stream:
+        with source as stream:
             for line in stream:
                 r = json.loads(line)
                 component = r['component']
@@ -85,6 +106,8 @@ def verify(spec, root, out):
             assert (n,len(keys)) == ((32,224) if scope == 'DEV_FIT32' else (28,140))
             curves = means[:,len(ARMS):]
             for j, arm in enumerate(ARMS):
+                if plan.get('selected_arm',arm)!=arm:
+                    continue
                 targets = means[:,j]
                 gaps = np.asarray([match_one(t,c) for t,c in zip(targets,curves)])
                 valid = np.isfinite(gaps[1:,0])
@@ -101,15 +124,37 @@ def verify(spec, root, out):
                                      lo=lo if defined and support==DRAWS else None, hi=hi if defined and support==DRAWS else None,
                                      supported_draws=support, undefined_draws=DRAWS-support,
                                      point_status='SUPPORTED' if defined else 'OUTSIDE_SUPPORT'))
+                    if plan.get('published'):
+                        roots,best,fidelity=mean_crossings(targets[0],curves[0],grid,m+1)
+                        rows[-1].update(alpha_intervals=json.dumps(roots),strongest_alpha_intervals=json.dumps(best),
+                                        strongest_blend_fidelity=fidelity)
         # The exploratory table is opened only after all independent estimates and intervals exist.
-        primary = {(r['scope'],r['arm'],r['metric']):r for r in read_table(out/'e3_paired.csv')
+        table = mounted(root,plan['published'],'devfit32/e3_paired.csv') if plan.get('published') else out/'e3_paired.csv'
+        primary = {(r['scope'],r['arm'],r['metric']):r for r in read_table(table)
                    if not r['label'] and r['reference']=='BLEND_AT_MATCHED_PQ'}
+        published_crossings=read_table(table.with_name('e3_blend_crossings.csv')) if plan.get('published') else []
         for r in rows:
             original = primary[r['scope'],r['arm'],r['metric']]
             same = (original['status'] == r['point_status'] and original['coverage'] == 'FULL'
                     and int(original.get('grid_points', 11)) == len(grid))
             same &= all(int(original[k])==r[k] for k in ('n_sources','n_pairs','draws','seed','supported_draws','undefined_draws'))
             errors = []
+            if plan.get('published'):
+                matches=[x for x in published_crossings if x['scope']==r['scope'] and x['arm']==r['arm']
+                         and not x['label'] and x.get('alpha_lo')]
+                field='strongest_'+r['metric']
+                for key,groups in [('alpha_intervals',matches),
+                                   ('strongest_alpha_intervals',[x for x in matches if x[field]=='True'])]:
+                    saved=sorted((float(x['alpha_lo']),float(x['alpha_hi'])) for x in groups)
+                    computed=json.loads(r[key])
+                    same &= len(saved)==len(computed)
+                    errors.extend(abs(a-b) for x,y in zip(saved,computed) for a,b in zip(x,y))
+                if matches:
+                    strongest=max(float(x[r['metric']+'_at_'+side]) for x in matches for side in ('lo','hi'))
+                    if r['strongest_blend_fidelity'] is None:
+                        same=False
+                    else:
+                        errors.append(abs(r['strongest_blend_fidelity']-strongest))
             for field in ('mean_delta','lo','hi','conditional_lo','conditional_hi','target_pq','min_grid_pq','max_grid_pq'):
                 if r[field] is None or original[field] == '':
                     same &= r[field] is None and original[field] == ''
