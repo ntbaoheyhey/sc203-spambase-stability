@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import math
 import os
 from pathlib import Path
 
@@ -200,7 +201,7 @@ def draw_panel(axes, rows, n, title):
     return handles
 
 
-def draw_blend_effects(axes, points):
+def draw_blend_effects(axes, points, iads_range=None):
     for ax, metric, label in zip(axes, METRICS[1:], ("Mel-SSIM", "Multi-Mel-SNR (dB)")):
         ax.axhline(0, color="#555b60", lw=0.9, ls="--")
         for scope, name, color, marker in [
@@ -228,6 +229,11 @@ def draw_blend_effects(axes, points):
                 if scope == "DEV_FIT32" and row["arm"] in (PRACTICAL[1], PRACTICAL[-1]):
                     ax.annotate(f"w={int(row['arm'][-4:])/1000:g}", (x, y), xytext=(5, 7),
                                 textcoords="offset points", fontsize=8, color=color)
+        if iads_range:
+            domain = [float(iads_range[k]) for k in ("iads_min_pq", "iads_max_pq")]
+            ax.plot(domain, [0.94, 0.94], transform=ax.get_xaxis_transform(), scaley=False,
+                    color="#664499", lw=2.5, marker="|", ms=8,
+                    label=f"Miền PQ trung bình IAD-S · {iads_range['n_sources']} nguồn/{iads_range['n_pairs']} cặp")
         ax.set_title(f"E3 trừ blend tại cùng PQ · {label}", loc="left", fontsize=11, weight="bold")
         ax.set_xlabel("Audiobox PQ của E3 trên các nguồn đủ lưới")
         ax.set_ylabel(f"Δ {label}")
@@ -237,7 +243,7 @@ def draw_blend_effects(axes, points):
                    facecolor="white", edgecolor="none", framealpha=0.96)
 
 
-def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_name="lưới blend"):
+def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_name="lưới blend", iads_range=None):
     panels = [(rows, n, f"{'Panel ban đầu' if n == 4 else 'DEV_FIT32'} · {n} nguồn")]
     if n != 32 and all(complete(full_rows, arm, 32) for arm in ("S", "X")):
         panels.insert(0, (full_rows, 32, "DEV_FIT32 · 32 nguồn"))
@@ -256,7 +262,7 @@ def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_nam
             handles[handle.get_label()] = handle
     if blend_points:
         axes[-1, 1].sharex(axes[-1, 0])
-        draw_blend_effects(axes[-1], blend_points)
+        draw_blend_effects(axes[-1], blend_points, iads_range)
 
     fig.subplots_adjust(
         left=0.075,
@@ -277,7 +283,7 @@ def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_nam
     fig.text(
         0.073,
         0.985 - 0.52 / height,
-        "Tọa độ tuyệt đối dùng cùng nguồn cho PQ và fidelity. Các đoạn ngang và dọc là CI95 theo nguồn.",
+        "Các ô tọa độ tuyệt đối dùng cùng nguồn cho cả hai trục. Các đoạn quanh điểm là CI95 theo nguồn.",
         fontsize=10,
     )
     fig.legend(
@@ -289,6 +295,9 @@ def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_nam
     )
     note = ("Hàng cuối dùng hiệu E3 trừ blend. Điểm rỗng có lượt thiếu giao. CI95 tại đó chỉ dùng các lượt ghép được."
             if blend_points else "Đường nối theo thứ tự hệ số đã chấm. Tọa độ của bản sạch C có trong bảng.")
+    if iads_range:
+        note = ("Hàng cuối vẽ hiệu E3 trừ blend. Điểm rỗng có CI95 theo các lượt ghép được. "
+                "Đoạn tím ở phía trên biểu thị miền PQ trung bình của IAD-S.")
     if focus_support:
         draws = f"{int(focus_support['grid_subset_draws']):,}".replace(",", ".")
         bracketed = f"{int(focus_support['grid_subset_endpoint_supported']):,}".replace(",", ".")
@@ -527,6 +536,57 @@ def blend_design_results(directory):
         lines.append(f"| {name} | {r['n_sources']} / {r['n_pairs']} | {bounds} | {ci} |")
     lines.extend(("", f"[Miền α của C2 trên từng panel]({report_link(regions)})"))
     return lines
+
+
+def common_pq_results(path, blend_points, grid_nodes):
+    """Show C2's two-control diagnostic only alongside the corresponding matched-blend release."""
+    if not path.is_file():
+        return [], None
+    comparisons = {(int(r["arm"][-4:]) / 1000, r["metric"]): r for r in blend_points
+                   if r["scope"] == "DEV_FIT32" and r["arm"] in PRACTICAL}
+    by_strength = {}
+    with path.open(newline="") as src:
+        for row in csv.DictReader(src):
+            strength = float(row["e3_w"])
+            metric = row["metric"]
+            paired = comparisons.get((strength, metric))
+            if (not paired or int(row["blend_nodes"]) != grid_nodes
+                    or any(row[k] != paired[k] for k in ("n_sources", "n_pairs", "draws", "seed"))
+                    or not math.isclose(float(row["target_pq"]), float(paired["target_pq"]), abs_tol=1e-8)
+                    or int(row["both_supported"]) + int(row["blend_only"]) != int(paired["supported_draws"])):
+                return [], None
+            by_strength.setdefault(strength, {})[metric] = row
+    if not by_strength or any(set(metrics) != set(METRICS[1:]) for metrics in by_strength.values()):
+        return [], None
+    lines = [
+        "", "## Blend và IAD-S tại PQ của E3 trên cùng nguồn", "",
+        f"C2 dùng lưới blend {grid_nodes} mức và năm mức w của IAD-S. "
+        "Mỗi lượt bootstrap lấy cùng nguồn và biến thể cho E3 và hai đối chứng. "
+        "Bốn cột số lượt từ “Cả hai” đến “Thiếu cả hai” cộng lại thành tổng. "
+        "Cột cuối đếm các lượt E3 cao hơn cả hai đối chứng trên cả Mel-SSIM và Multi-Mel-SNR.", "",
+        "| w | Nguồn / cặp | PQ E3 | Hai đường khớp ở PQ trung bình | Cả hai / tổng | Chỉ blend | Chỉ IAD-S | Thiếu cả hai | Bốn hiệu dương / số lượt khớp cả hai |",
+        "|---:|---:|---:|---|---:|---:|---:|---:|---:|",
+    ]
+    for w, metrics in sorted(by_strength.items()):
+        row = metrics["mel_ssim"]
+        point = "Có" if row["point_supported_by_both"] == "True" else "Không"
+        both = row["both_supported"]
+        positive = f"{row['both_fidelities_positive']} / {both}" if int(both) else "—"
+        lines.append(f"| {w:g} | {row['n_sources']} / {row['n_pairs']} | {float(row['target_pq']):.5f} | {point} "
+                     f"| {both} / {row['draws']} | {row['blend_only']} | {row['iads_only']} | {row['neither']} | {positive} |")
+    focus = by_strength.get(0.25, {})
+    mel, snr = focus.get("mel_ssim"), focus.get("mmsnr")
+    if mel and snr:
+        lines.extend(("", f"Ở w=0,25, PQ đích là {float(mel['target_pq']):.5f}. "
+                      f"Miền PQ của đường IAD-S trung bình trên cùng {mel['n_sources']} nguồn là "
+                      f"[{float(mel['iads_min_pq']):.5f}, {float(mel['iads_max_pq']):.5f}]."))
+        if all(r["conditional_lo"] and r["conditional_hi"] for r in (mel, snr)):
+            lines.append(f"Trong {mel['both_supported']}/{mel['draws']} lượt ghép được cả hai, "
+                         "với mỗi metric C2 lấy hiệu nhỏ hơn giữa E3 trừ blend và E3 trừ IAD-S. "
+                         f"CI95 mô tả có điều kiện là [{float(mel['conditional_lo']):+.5f}, {float(mel['conditional_hi']):+.5f}] "
+                         f"Mel-SSIM và [{float(snr['conditional_lo']):+.5f}, {float(snr['conditional_hi']):+.5f}] dB Multi-Mel-SNR.")
+    lines.extend(("", f"[Miền PQ, nghiệm trên đường trung bình và số lượt của C2]({report_link(path)})"))
+    return lines, mel
 
 
 def read_blend_support(path):
@@ -972,14 +1032,17 @@ def main():
                     and r.get("metric") in METRICS[1:] and r.get("mean_delta") and r.get("target_pq")]
     support_file = comparison_dir / "e3_pq_support.csv"
     grid_name = "lưới blend"
+    common_lines, iads_range = [], None
     if comparison_dir.name == "sc203-c3-v34-blend-checkpoint-summary-r1":
         grid_name = "lưới 11 mức"
+        common_lines, iads_range = common_pq_results(base.parent.parent / "c2/v34_blend_iads_common_pq.csv",
+                                                    blend_points, 11)
         detailed = comparison_dir.parent / "sc203-c3-v34-blend12-support-r1/e3_pq_support.csv"
         if detailed.is_file():
             support_file = detailed
     support_rows = read_blend_support(support_file)
     focus_support = matching_focus_support(blend_points, support_rows)
-    plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name)
+    plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name, iads_range)
     e3_w1 = [r for r in paired if r.get("scope") == "DEV_FIT32" and r.get("arm") == PRACTICAL[-1]]
     vs_s = {r["metric"]: r for r in e3_w1 if r["reference"] == "S" and r["n_sources"] == "32"
             and r["n_pairs"] == "224" and r["mean_delta"]}
@@ -1211,6 +1274,7 @@ def main():
         ]
     if paired:
         lines.extend(blend_endpoint_support(support_file, support_rows))
+        lines.extend(common_lines)
         lines.extend(practical_comparisons(paired_file, paired))
         if match and int(match["n_sources"]) > 4:
             lines.extend(blend_design_results(base.parent.parent / "c2/v34_blend_fidelity_intervals"))

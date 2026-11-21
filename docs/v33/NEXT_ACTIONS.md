@@ -37,11 +37,13 @@
 
 - C3-v34-056/057 đã giao số giao và số nghiệm trên 12 nguồn đủ 11 mức blend. Ở w=0,25 trên 55 cặp FOCUS, 9.223 lượt được kẹp và 25 lượt chỉ giao nhờ nội điểm. DFT0 thực dụng đã huấn luyện đủ 2.000 bước trên 147 nguồn TRAIN. C4-v34-005 khóa lưới blend 16 mức, DFT0 w=1, M1, POST và DeepAFx-ST phụ. [Số đếm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend12-support-r1/e3_pq_support.csv) · [Cấu hình C4](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/314f0566aab60d1fef38d19a3b8d8a14ba8e7362/docs/lanes/c4/BASELINE_FREEZE_v34.md)
 
+- C2-118 (`a0ca041b12`) đã ghép đồng thời E3, blend 11 mức và IAD-S trên 12 nguồn/84 cặp. Ở w=0,25, PQ trung bình của E3 nằm ngoài miền IAD-S trên các nguồn này. C2 cũng giao loss tái tạo của E3, DFT0 và IAD-S trên tám cửa sổ TRAIN. [Hai đối chứng](../../outputs/lanes/c2/v34_blend_iads_common_pq.csv) · [Loss theo nguồn](../../outputs/lanes/c2/v34_practical_dft0_train/paired_train_probes.csv)
+
 ## IN PROGRESS
 
 - Với blend, hoàn tất lưới 11 mức trên 20 nguồn còn thiếu rồi bổ sung năm mức α đã khóa. C1-113 yêu cầu C3 báo riêng hiệu tại PQ khớp, số lượt thiếu giao và CI95 cho từng lưới trên đúng cohort. Chỉ dùng số đã qua K4 từ output gốc trong bài. [Phép so ở PQ khớp](STATS_PLAN.md)
 - C4-v34-007 đã giao đủ 224 waveform DFT0 trên 32 nguồn. C3 chấm E3 trừ DFT0 trên cùng mask, giao hai hiệu fidelity, ΔPQ và phương sai/hiệp phương sai cho power G1. POST đang render thêm 196 cặp. C3 đã nhận yêu cầu chấm 17 cặp DeepAFx-ST trên 16 nguồn. Với E3 trừ S, C3 đã giao hiệp phương sai bốn metric trên 28 nguồn. Cỡ mẫu và chia panel G1 còn cần hiệu chuẩn ghép PQ, các điều kiện chất lượng và power toàn luật. Bốn biên theo loại đã có. Mô phỏng oracle trên bốn nguồn chỉ ước lượng power một phần. [Luật G1](G1_RULE.md)
-- Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2 ưu tiên thử H-C1 nếu kết quả blend dẫn đến vòng hai. C4 đã giao FREEZE. C2 còn phải khóa cấu hình IAD. [P1](../v34/P1_PARETO.md)
+- Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2 ưu tiên thử H-C1 nếu kết quả blend dẫn đến vòng hai. C1-114 yêu cầu C3 dùng cùng nguồn và cùng hàng khi ghép cả hai đối chứng trên DEV_FIT32 và FOCUS/vocal. C4 đã giao FREEZE. C2 còn phải khóa cấu hình IAD. [P1](../v34/P1_PARETO.md)
 - Với power theo nhãn GATE, C3-v34-050 có 25 nguồn ở ô vắng và 123 ở ô chỉ có một đại diện FIT. Báo rõ quần thể và mô hình vay mượn cho ô thưa. [Phạm vi E0](E0_INTAKE.md)
 - Endpoint vocal chính của IAD cần kết quả ba separator. EXT tiếp tục theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.

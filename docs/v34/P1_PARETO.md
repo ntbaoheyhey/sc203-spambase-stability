@@ -201,6 +201,23 @@ C3 dựng lại PQ đích, hai đầu S và X và cả đường blend trên đ�
 
 C3-v34-056 dùng 11 mức α cách nhau 0,10. Lưới C4 đã khóa cho G1 có thêm năm mức 0,05, 0,15, 0,25, 0,35 và 0,45. [Cấu hình lưới G1](../v33/G1_RULE.md)
 
+## Blend và IAD-S tại PQ của E3 trên cùng nguồn
+
+C2 dùng lưới blend 11 mức và năm mức w của IAD-S. Mỗi lượt bootstrap lấy cùng nguồn và biến thể cho E3 và hai đối chứng. Bốn cột số lượt từ “Cả hai” đến “Thiếu cả hai” cộng lại thành tổng. Cột cuối đếm các lượt E3 cao hơn cả hai đối chứng trên cả Mel-SSIM và Multi-Mel-SNR.
+
+| w | Nguồn / cặp | PQ E3 | Hai đường khớp ở PQ trung bình | Cả hai / tổng | Chỉ blend | Chỉ IAD-S | Thiếu cả hai | Bốn hiệu dương / số lượt khớp cả hai |
+|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 0 | 12 / 84 | 7.60065 | Có | 7230 / 10000 | 0 | 2770 | 0 | 0 / 7230 |
+| 0.25 | 12 / 84 | 7.57133 | Không | 4089 / 10000 | 5330 | 409 | 172 | 4088 / 4089 |
+| 0.5 | 12 / 84 | 7.53173 | Không | 2706 / 10000 | 7205 | 16 | 73 | 2706 / 2706 |
+| 0.75 | 12 / 84 | 7.48183 | Không | 1415 / 10000 | 8544 | 7 | 34 | 1415 / 1415 |
+| 1 | 12 / 84 | 7.42056 | Không | 464 / 10000 | 9535 | 0 | 1 | 463 / 464 |
+
+Ở w=0,25, PQ đích là 7.57133. Miền PQ của đường IAD-S trung bình trên cùng 12 nguồn là [7.58426, 7.63570].
+Trong 4089/10000 lượt ghép được cả hai, với mỗi metric C2 lấy hiệu nhỏ hơn giữa E3 trừ blend và E3 trừ IAD-S. CI95 mô tả có điều kiện là [+0.03169, +0.05764] Mel-SSIM và [+0.13264, +0.73527] dB Multi-Mel-SNR.
+
+[Miền PQ, nghiệm trên đường trung bình và số lượt của C2](../../outputs/lanes/c2/v34_blend_iads_common_pq.csv)
+
 ## Hiệu ghép theo nguồn của E3 dùng đúng X
 
 Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstrap cho blend và IAD-S. S, M1, DFT0 và IAD-S ở w ghi cụ thể được so trực tiếp trên các cặp đã chấm. Độ phủ ghi số nguồn và số cặp có kết quả trên số dự kiến của từng quần thể.

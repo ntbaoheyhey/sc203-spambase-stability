@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+from blend_grid_v34 import blend_grid, grid_columns, score_rows
+
 
 ROOT = Path(__file__).resolve().parents[3]
 REQUEST = ROOT / 'outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json'
@@ -21,33 +23,31 @@ def read_means(folder, members, focus, arms, draw_indices):
     sources = {sid: i for i, sid in enumerate(sorted(counts))}
     arm_idx = {a: i for i, a in enumerate(arms)}
     by_source = np.full((len(sources), len(arms), len(METRICS)), np.nan)
-    with (folder / 'source_arm_metric.csv').open(newline='') as stream:
-        for row in csv.DictReader(stream):
-            arm, metric, sid = row['arm'], row['metric'], row['source_id']
-            if arm not in arm_idx or metric not in METRICS:
-                continue
-            if int(row['n_variants']) != counts[sid] or int(row['n_eligible']) != counts[sid]:
-                raise ValueError(f'Incomplete DEV_FIT coverage for {sid}, {arm}, {metric}')
-            key = sources[sid], arm_idx[arm], METRICS.index(metric)
-            if not np.isnan(by_source[key]):
-                raise ValueError(f'Duplicate DEV_FIT score for {sid}, {arm}, {metric}')
-            by_source[key] = float(row['value'])
+    for row in score_rows(folder / 'source_arm_metric.csv', arms):
+        arm, metric, sid = row['arm'], row['metric'], row['source_id']
+        if metric not in METRICS:
+            continue
+        if int(row['n_variants']) != counts[sid] or int(row['n_eligible']) != counts[sid]:
+            raise ValueError(f'Incomplete DEV_FIT coverage for {sid}, {arm}, {metric}')
+        key = sources[sid], arm_idx[arm], METRICS.index(metric)
+        if not np.isnan(by_source[key]):
+            raise ValueError(f'Duplicate DEV_FIT score for {sid}, {arm}, {metric}')
+        by_source[key] = float(row['value'])
 
     focus_n = len({members[k]['source_id'] for k in focus})
     focus_mean = np.full((1, len(arms), len(METRICS)), np.nan)
-    with (folder / 'focus_scores.csv').open(newline='') as stream:
-        for row in csv.DictReader(stream):
-            if (row['stratum'], row['label'], row['reference']) != ('population', 'FOCUS_union', 'ABSOLUTE'):
-                continue
-            arm, metric = row['arm'], row['metric']
-            if arm not in arm_idx or metric not in METRICS:
-                continue
-            if int(row['n']) != focus_n or int(row['eligible_pairs']) != len(focus):
-                raise ValueError(f'Incomplete FOCUS coverage for {arm}, {metric}')
-            key = 0, arm_idx[arm], METRICS.index(metric)
-            if not np.isnan(focus_mean[key]):
-                raise ValueError(f'Duplicate FOCUS mean for {arm}, {metric}')
-            focus_mean[key] = float(row['mean'])
+    for row in score_rows(folder / 'focus_scores.csv', arms):
+        if (row['stratum'], row['label'], row['reference']) != ('population', 'FOCUS_union', 'ABSOLUTE'):
+            continue
+        arm, metric = row['arm'], row['metric']
+        if metric not in METRICS:
+            continue
+        if int(row['n']) != focus_n or int(row['eligible_pairs']) != len(focus):
+            raise ValueError(f'Incomplete FOCUS coverage for {arm}, {metric}')
+        key = 0, arm_idx[arm], METRICS.index(metric)
+        if not np.isnan(focus_mean[key]):
+            raise ValueError(f'Duplicate FOCUS mean for {arm}, {metric}')
+        focus_mean[key] = float(row['mean'])
     if not np.isfinite(by_source).all() or not np.isfinite(focus_mean).all():
         raise ValueError('Missing or nonfinite fidelity on the measured grid')
 
@@ -135,12 +135,13 @@ def summarize(panels, alpha, seed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--c3-root', type=Path, default=ROOT, help='Checkout with C3 scoring code and tables')
+    parser.add_argument('--tables', type=Path, help='C3 directory containing source_arm_metric.csv and focus_scores.csv')
+    parser.add_argument('--blend-request', type=Path, help='C4 DEV_FIT request with blend_alpha for the scored grid')
     parser.add_argument('--output-dir', type=Path, required=True)
     args = parser.parse_args()
     sys.path.insert(0, str(args.c3_root / 'src/lanes/c3'))
     from devfit32_tables_v34 import SEED, draws
     from e0_focus_v34 import population
-    from matched_power_v34 import GRID
 
     request = json.loads(REQUEST.read_text())
     if request['split'] != 'DEV_FIT' or request['gate_eligible']:
@@ -148,16 +149,17 @@ def main():
     members = {r['row_id']: r for r in request['items']}
     _, _, focus = population(members)
     n = len({r['source_id'] for r in members.values()})
-    arms = [f'IAD_SONIC_w{w:04d}' for w in STRENGTHS] + GRID
-    panels = read_means(args.c3_root / TABLES, members, focus, arms, draws(n))
-    alpha = np.arange(len(GRID)) / (len(GRID) - 1)
+    blend_arms, alpha = blend_grid(args.blend_request)
+    arms = [f'IAD_SONIC_w{w:04d}' for w in STRENGTHS] + blend_arms
+    panels = read_means(args.tables or args.c3_root / TABLES, members, focus, arms, draws(n))
     intervals, nodes = summarize(panels, alpha, SEED)
+    grid = grid_columns(blend_arms, alpha)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for name, rows in [('alpha_intervals.csv', intervals), ('fixed_alpha_contrasts.csv', nodes)]:
         with (args.output_dir / name).open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
+            writer = csv.DictWriter(stream, fieldnames=[*rows[0], *grid], lineterminator='\n')
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows({**row, **grid} for row in rows)
 
 
 if __name__ == '__main__':

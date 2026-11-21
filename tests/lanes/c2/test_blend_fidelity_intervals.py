@@ -1,4 +1,6 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -6,6 +8,77 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
 from blend_fidelity_intervals import strict_intervals
+from blend_extension_matched_pq import mean_crossings
+from blend_grid_v34 import blend_grid, grid_columns, score_rows
+from compare_pq_controls_v34 import compare_controls
+
+
+class BlendCoordinates(unittest.TestCase):
+    @staticmethod
+    def load_request(arms, weights=None):
+        request = dict(split='DEV_FIT', gate_eligible=False, candidate_arms=[*arms, 'M1', 'POST'])
+        if weights is not None:
+            request['blend_alpha'] = weights
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'request.json'
+            path.write_text(json.dumps(request))
+            return blend_grid(path)
+
+    def test_legacy_request_and_default_use_the_same_tenths(self):
+        arms = ['S', *[f'BLEND_{i:02d}' for i in range(1, 10)], 'X']
+        for labels, alpha in (blend_grid(), self.load_request(arms[::-1])):
+            self.assertEqual(labels, arms)
+            np.testing.assert_array_equal(alpha, np.arange(11) / 10)
+            self.assertEqual(grid_columns(labels, alpha), {})
+
+    def test_refined_order_plateau_and_distinct_crossings(self):
+        weights = {'X': 1, **{f'BLEND_{i:02d}': i / 10 for i in range(9, 0, -1)}, 'S': 0,
+                   **{f'BLEND_A{i:03d}': i / 100 for i in (45, 35, 25, 15, 5)}}
+        arms, alpha = self.load_request(weights, weights)
+        self.assertEqual(arms[:5], ['S', 'BLEND_A005', 'BLEND_01', 'BLEND_A015', 'BLEND_02'])
+        np.testing.assert_array_equal(alpha, [0, .05, .1, .15, .2, .25, .3, .35, .4, .45,
+                                              .5, .6, .7, .8, .9, 1])
+        self.assertEqual(json.loads(grid_columns(arms, alpha)['blend_arm_alpha']), weights)
+        # A sloping segment, a whole flat segment and a later crossing use different widths.
+        pq = [0, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2]
+        np.testing.assert_allclose(mean_crossings(alpha, pq, 1),
+                                   [[.025, .025], [.1, .15], [.65, .65]])
+        self.assertEqual(mean_crossings(alpha, pq, 3), [])
+        gaps = np.stack((.32 - alpha, np.ones(len(alpha))), axis=1)
+        region, prefix, _ = strict_intervals(alpha, gaps[None])
+        self.assertAlmostEqual(region[0]['alpha_end'], .32)
+        self.assertAlmostEqual(prefix[0], .32)
+
+    def test_incomplete_or_ambiguous_mapping_fails(self):
+        arms = ['S', 'BLEND_A005', 'X']
+        for weights in (None, {'S': 0, 'X': 1}, {'S': 0, 'BLEND_A005': 0, 'X': 1},
+                        {'S': 0, 'BLEND_A005': float('nan'), 'X': 1}, {'S': .1, 'BLEND_A005': .2, 'X': 1}):
+            with self.subTest(weights=weights), self.assertRaises(ValueError):
+                self.load_request(arms, weights)
+
+    def test_new_scored_arm_cannot_be_silently_dropped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'scores.csv'
+            path.write_text('arm,value\nM1,1\nBLEND_A005,2\n')
+            with self.assertRaisesRegex(ValueError, 'BLEND_A005'):
+                list(score_rows(path, blend_grid()[0]))
+
+    def test_two_controls_require_a_common_draw_and_keep_the_stronger_fidelity_per_metric(self):
+        missing = [np.nan, np.nan]
+        blend = np.array([[.03, .30], [.10, .20], missing, [.16, .4], missing, [-.1, .1]])
+        iads = np.array([[.04, .20], [.05, .10], [.02, .3], missing, missing, [.1, .5]])
+        mel, snr = compare_controls(blend, iads, ['mel_ssim', 'mmsnr'])
+        self.assertEqual((mel['smaller_gap'], snr['smaller_gap']), (.03, .20))
+        self.assertEqual([mel[key] for key in ('draws', 'both_supported', 'blend_only', 'iads_only',
+                                               'neither', 'both_fidelities_positive')], [5, 2, 1, 1, 1, 1])
+        self.assertIsNone(mel['lo'])
+        self.assertAlmostEqual(mel['conditional_lo'], np.quantile([.05, -.1], .025))
+        self.assertAlmostEqual(snr['conditional_hi'], .1)
+
+    def test_equal_waveforms_give_no_strict_joint_gain(self):
+        rows = compare_controls(np.ones((3, 2)), np.zeros((3, 2)), ['mel_ssim', 'mmsnr'])
+        for row in rows:
+            self.assertEqual((row['lo'], row['hi'], row['both_fidelities_positive']), (0., 0., 0))
 
 
 class BlendFidelityIntervals(unittest.TestCase):
