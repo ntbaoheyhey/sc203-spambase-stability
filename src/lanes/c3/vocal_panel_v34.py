@@ -191,6 +191,11 @@ def main(spec,out):
     known_distances = {}
     def previous_records():
         yield from spec.get('resume_rows', [])
+        for key,arm,model,distance,floor in spec.get('resume_compact', []):
+            row=lookup[key]
+            yield dict(row_id=key,source_id=row['source_id'],arm=arm,model=model,
+                       clean_sha=row['arms']['C']['sha256'],arm_sha=row['arms'][arm]['sha256'],
+                       recipe=spec['recipe'],distance=distance,floor=floor)
         root=Path.cwd().parent/'input'
         for batch in spec.get('resume_refs', []):
             slug=batch['ref'].split('/')[1]

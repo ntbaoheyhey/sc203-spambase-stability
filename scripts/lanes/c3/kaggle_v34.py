@@ -13,6 +13,7 @@ from guard_c3 import guard
 from job_c3 import IMAGE
 from kaggle_access import authenticate, output_pages, quota
 from live_capacity import live_capacity
+from devfit32_inputs_v34 import E3_VISQOL_REF, cohort, e3_visqol_rows
 
 OUTPUT = Path('outputs/lanes/c3/devfit32_v34')
 TABLES = {'baseline_by_type.csv', 'source_arm_metric.csv', 'arm_summary.csv', 'e0_baseline_spread.csv'}
@@ -84,7 +85,12 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
         return
     paths = {f'{root}/{f}':f for f in files}
     fetched = set()
+    e3_scalar_only = False
     for page in output_pages(api,ref):
+        if ref == E3_VISQOL_REF and state == 'ERROR':
+            log = page.log or ''
+            e3_scalar_only |= ("load_clap(checkpoint(predictor('clap')))" in log
+                               and 'checkpoint() takes 0 positional arguments but 1 was given' in log)
         for entry in page.files:
             dest = paths.get(entry.file_name)
             if dest is None:
@@ -93,10 +99,18 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
                 manifest = json.loads((target/'result.json').read_text())
                 if manifest['run_components'] != ['visqol'] or manifest['status'] != 'COMPLETE':
                     raise ValueError('Expected the completed scalar-only reference ViSQOL checkpoint')
+            elif dest == 'scores.jsonl' and ref == E3_VISQOL_REF and root == 'batch_v34':
+                if not e3_scalar_only:
+                    raise ValueError('E3 terminal log does not establish failure before CLAP scoring')
             elif Path(dest).name != dest or not (dest.endswith(('.csv','.json','.md')) or dest=='distances.jsonl'):
                 raise ValueError('Only named result tables may be collected')
             data = requests.get(entry.url, timeout=90)
             data.raise_for_status()
+            if dest == 'scores.jsonl' and ref == E3_VISQOL_REF:
+                split_lock, members = cohort()
+                manifest = json.loads((target/'result.json').read_text())
+                rows = e3_visqol_rows(data.content.splitlines(),manifest,members,split_lock)
+                print('Recovered',len(rows),'finite E3 ViSQOL rows',flush=True)
             target.mkdir(parents=True,exist_ok=True)
             tmp = target / ('.' + dest + '.tmp')
             tmp.write_bytes(data.content)
@@ -125,6 +139,8 @@ if __name__ == '__main__':
         collect(args.owner, args.name, files, 'batch_v34', OUTPUT/args.name, include_failed=True)
         if args.owner+'/'+args.name == REFERENCE_VISQOL and (OUTPUT/args.name/'result.json').is_file():
             collect(args.owner,args.name,{'scores.jsonl'},'batch_v34',OUTPUT/args.name)
+        if args.owner+'/'+args.name == E3_VISQOL_REF and (OUTPUT/args.name/'result.json').is_file():
+            collect(args.owner,args.name,{'scores.jsonl'},'batch_v34',OUTPUT/args.name,include_failed=True)
     elif args.action == 'collect':
         collect(args.owner, args.name)
     else:

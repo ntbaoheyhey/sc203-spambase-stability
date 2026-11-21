@@ -2,10 +2,28 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from devfit32_inputs_v34 import cohort,OUT
 from kaggle_v34 import program,submit,collect
 from guard_c3 import guard
+
+
+def compact_resume(records,rows,models,recipe):
+    """Transport measured scalars after binding them to the current waveform and separator pins."""
+    packed={}
+    for record in records:
+        key,arm,model=(record[k] for k in ('row_id','arm','model'))
+        row=rows[key]
+        if (record['source_id']!=row['source_id'] or record['recipe']!=recipe or model not in models
+                or record['clean_sha']!=row['arms']['C']['sha256'] or record['arm_sha']!=row['arms'][arm]['sha256']):
+            raise ValueError('Vocal checkpoint has a different source, waveform or separator recipe')
+        values=record['distance'],record['floor']
+        if not all(v is None or math.isfinite(v) for v in values):
+            raise ValueError('Nonfinite vocal checkpoint')
+        packed.setdefault((key,arm,model),values)
+    return [[*slot,*values] for slot,values in packed.items()]
+
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=('submit','collect'));p.add_argument('owner');p.add_argument('name')
@@ -17,12 +35,14 @@ if __name__=='__main__':
     p.add_argument('--summary-only',action='store_true',help='Join collected distance checkpoints on Kaggle CPU')
     p.add_argument('--focus-eq-table',action='store_true',help='Collect vocal contrasts for the DeepAFx panel')
     p.add_argument('--source-table',action='store_true',help='Collect source-level distances and recovery components')
+    p.add_argument('--oracle-table',action='store_true',help='Collect the E2 clean-roundtrip recovery contrast')
     args=p.parse_args()
     if args.action=='collect':
         files={'vocal_summary.csv','result.json'}
         if not args.summary_only:files.add('distances.jsonl')
         if args.focus_eq_table:files.add('vocal_focus_eq.csv')
         if args.source_table:files.add('vocal_sources.csv')
+        if args.oracle_table:files.add('oracle_vocal_summary.csv')
         if args.paired_controls:files.add('vocal_paired.csv')
         collect(args.owner,args.name,files,'vocal_panel',OUT/'devfit32_v34'/args.name,include_failed=True,
                 optional_on_failure=() if args.summary_only else files-{'distances.jsonl'})
@@ -106,9 +126,8 @@ if __name__=='__main__':
                     assert body['complete']==len(saved)
                 else:
                     assert body['complete']<=len(saved)
-            if owner==args.owner:
+            if args.summary_only and owner==args.owner:
                 resume_refs.append(dict(ref=ref,complete=len(saved)))
-                kernels.add(ref)
             else:
                 resume_rows.extend(r for r in saved if r['row_id'] in rows and r['arm'] in rows[r['row_id']]['arms'])
         cal=json.loads(Path('outputs/v29/provenance/train_selection_residual_v29b.json').read_text())['calibration']
@@ -117,7 +136,8 @@ if __name__=='__main__':
         files['localisation_metric_helpers.py']=Path('scripts/v29/localisation_metric_helpers.py').read_text()
         recipe=hashlib.sha256(json.dumps([pin,bundle['payload_sha256'],cal,files],sort_keys=True).encode()).hexdigest()
         spec=dict(pin=pin,bundle=bundle,files=files,calibration=cal,recipe=recipe,
-                  rows=list(rows.values()),resume_rows=resume_rows,resume_refs=resume_refs,
+                  rows=list(rows.values()),resume_compact=compact_resume(resume_rows,rows,pin['models'],recipe),
+                  resume_refs=resume_refs,
                   worker_seconds=args.seconds-min(360,max(60,args.seconds//8)))
         if args.summary_only:
             if not args.resume:

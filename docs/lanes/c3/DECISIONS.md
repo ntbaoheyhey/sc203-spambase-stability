@@ -221,3 +221,9 @@ Trong khi chờ đủ waveform POST trên 32 nguồn, C3 dùng một lượt CPU
 ## Kiểm kết quả blend đủ cohort trong lượt tổng hợp
 
 Khi tất cả 32 nguồn có đủ PQ, một lượt tổng hợp có thể thực hiện lần K4 cho bản thảo bằng tùy chọn `--blend-k4`. Phép kiểm đọc lại fidelity từ tám output fast gốc, PQ gốc của S/X và từng mức blend cùng hai thành phần gốc của E3. Mỗi draw lấy cùng nguồn cho tất cả arm, cân đều nguồn và tính lại mọi giao điểm. Phép kiểm đối chiếu riêng từng fidelity, hai panel, miền PQ, số draw thiếu giao và CI95 điều kiện. Nếu còn thiếu ô PQ, bảng kiểm ghi số ô và số nguồn bị ảnh hưởng. Bảng thăm dò của lượt đó vẫn sử dụng được với độ phủ thật. K4 toàn cohort hiện đã thử trên dữ liệu tổng hợp. Điểm thực còn phụ thuộc vào lưới đủ 32 nguồn.
+
+## Điểm ViSQOL của E3 và power trước khi đủ lưới
+
+C3 thu đủ 1.120 điểm ViSQOL mặc dù manifest cuối chỉ ghi 1.100. Worker lỗi ngay khi nạp CLAP và Kaggle bỏ mount của phiên ERROR khỏi notebook tổng hợp. C3 đọc lại tệp scalar đã ghi, đối chiếu plan, nguồn, arm và thành phần, rồi đưa các điểm vào lượt CPU r2. CLAP của E3 đã đủ trên cùng 32 nguồn trong batch riêng. [Checkpoint ViSQOL](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-visqol-clap32-r1/scores.jsonl)
+
+Trong kịch bản lấy mẫu đều từ 28 nguồn FOCUS, C3 dùng cùng hai bộ 10.000 lượt nguồn và cùng phép kiểm một phía như mô phỏng toàn luật. Qua đồng thời PQ so với DFT0, KL thô và bốn sai số loại so với S là điều kiện cần. Khi đủ 140 cặp, C3 thêm ViSQOL so với S trong cùng lượt. Xác suất qua các điều kiện đã đo là trần cho xác suất GO của chính kịch bản đó. Khoảng Wilson mô tả sai số Monte Carlo khi giữ cố định mẫu FIT và bộ lượt hiệu chuẩn. [Mô phỏng E0](../../../src/lanes/c3/joint_power_v34.py)

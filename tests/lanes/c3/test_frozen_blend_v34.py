@@ -52,6 +52,17 @@ class FrozenBlend(unittest.TestCase):
         row=next(r for r in c.focus_source_rows(members,scores,focus,['S','X'])
                  if (r['source_id'],r['arm'],r['metric'])==('s1','IAD_SONIC_w0000','pq'))
         self.assertEqual((row['n_variants'],row['n_eligible'],row['value']),(1,1,1.))
+        from src.lanes.c3.refresh_devfit32_v34 import apply_pcm_aliases
+        scores['a','IAD_SHUFFLE_SONIC_w0250'] = {'pq':3.}
+        scores['b','IAD_SHUFFLE_SONIC_w0250'] = {'pq':100.}
+        alias = {(k,'IAD_SHUFFLE_SONIC_w0000'):'IAD_SONIC_w0000' for k in members}
+        apply_pcm_aliases(alias,scores,{})
+        shuffle = {(r['source_id'],r['arm']):r for r in c.focus_source_rows(members,scores,focus,['S','X'])
+                   if r['arm'].startswith('IAD_SHUFFLE') and r['metric']=='pq'}
+        self.assertEqual(len(shuffle),10)
+        self.assertEqual(shuffle['s1','IAD_SHUFFLE_SONIC_w0000']['value'],1.)
+        self.assertEqual(shuffle['s1','IAD_SHUFFLE_SONIC_w0250']['value'],3.)
+        self.assertEqual(shuffle['s2','IAD_SHUFFLE_SONIC_w0250']['n_eligible'],0)
         row=next(r for r in c.dft0_pq_covariances(members,scores,focus) if r['scope']=='FOCUS_union')
         self.assertEqual((row['n_sources'],row['n_pairs'],row['mean_delta'],row['sd_delta']),(2,2,1.,0.))
         self.assertEqual(row['covariance_e3_dft0'],2.)
@@ -98,15 +109,50 @@ class FrozenBlend(unittest.TestCase):
         self.assertEqual(params['assumed_xband_error_minus_s'],.008)
         np.testing.assert_allclose(effects[:5],[.03,.4,.02,.1,.025])
 
+    def test_scalar_guard_bound_preserves_directions_and_requires_complete_visqol(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            import joint_power_v34 as joint
+        members, scores = {}, {}
+        labels = list(joint.TYPE_ENDPOINTS)
+        for i in range(28):
+            label = labels[i % len(labels)]
+            metric = joint.TYPE_ENDPOINTS[label]
+            for j in range(5):
+                key = f'{i}-{j}'
+                members[key] = dict(source_id=str(i),vocal_label='vocal',types=[label],hidden_clipping=[False])
+                scores[key,'DFT0_SONIC'] = dict(pq=5.)
+                scores[key,'S'] = dict(kl=.01,visqol=4.,**{metric:.5})
+                for strength in (0,250,500,750,1000):
+                    record = dict(pq=5.,kl=.011,visqol=4.,**{metric:.5})
+                    if (i,j,strength) == (0,0,1000):
+                        del record['visqol']
+                    scores[key,f'IAD_SONIC_w{strength:04d}'] = record
+        with TemporaryDirectory() as tmp, patch.object(joint,'DRAWS',200):
+            out = Path(tmp)
+            (out/'focus_type_margins.csv').write_text('type,ni_margin\n'+''.join(k+',0.01\n' for k in labels))
+            joint.scalar_guard_power(dict(rows=members),scores,out)
+            with (out/'e0_scalar_guard_power.csv').open() as stream:
+                rows = {(r['arm'],r['error_scenario']):r for r in csv.DictReader(stream)
+                        if r['n_planned']=='128' and r['pq_scenario']=='ZERO'}
+        zero = rows['IAD_SONIC_w0250','ZERO']
+        self.assertEqual((zero['n_visqol_pairs'],zero['n_tests'],float(zero['power_upper_bound'])),('140','7',1.))
+        kl = rows['IAD_SONIC_w0250','FIT_KL']
+        self.assertAlmostEqual(float(kl['true_raw_kl_minus_s']),.001)
+        self.assertEqual((float(kl['power_pq']),float(kl['power_pq_kl']),float(kl['power_upper_bound'])),(1.,0.,0.))
+        missing = rows['IAD_SONIC_w1000','ZERO']
+        self.assertEqual((missing['n_visqol_pairs'],missing['n_tests'],missing['power_visqol']),('139','6',''))
+
     def test_dft0_reference_uses_complete_sources_after_each_mask(self):
         with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
             import e0_focus_v34 as e0
         members={k:dict(source_id=k[0],types=['dark']) for k in ('a0','a1','b0')}
-        data=[[k,a,{'pq':v}] for k in members for a,v in [('S',1.),('X',2.),('DFT0_SONIC',3.)]
+        data=[[k,a,{'pq':v,'mel_ssim':v/10,'mmsnr':v}] for k in members for a,v in [('S',1.),('X',2.),('DFT0_SONIC',3.)]
               if (k,a)!=('a0','DFT0_SONIC')]
         spec=dict(rows=members,data=data,expected=['S','X','DFT0_SONIC'],pq_repeats=[])
         with TemporaryDirectory() as tmp, patch.object(e0,'population',return_value=(set(members),set(),{'a1','b0'})):
             e0.main(spec,Path(tmp))
+            with (Path(tmp)/'focus_planning.csv').open() as f:
+                self.assertTrue(any(r['variance_proxy']=='X-S' and r['n_fit']=='2' for r in csv.DictReader(f)))
             with (Path(tmp)/'focus_scores.csv').open() as f:
                 paired={r['label']:r for r in csv.DictReader(f)
                         if r['stratum']=='population' and r['arm']=='DFT0_SONIC' and r['reference']=='X' and r['metric']=='pq'}

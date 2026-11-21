@@ -51,6 +51,10 @@ def main(spec,out):
     from type_margin_v34 import main as margins
     repeat_values, aliases = {}, {}
     members=spec['rows'];scores={(k,a):v for k,a,v in spec['data']}
+    for key,arm,value in spec.get('e3_visqol',[]):
+        saved = scores.setdefault((key,arm),{}).setdefault('visqol',value)
+        if saved != value:
+            raise ValueError('Conflicting transported ViSQOL for '+key+' '+arm)
     root=Path.cwd().parent/'input'
     embeddings=read_prior_clap(root, spec.get('prior_clap', {}), members, spec['lock'])
     for ref in spec['batches']:
@@ -89,6 +93,13 @@ def main(spec,out):
         else:
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
     apply_pcm_aliases(aliases, scores, embeddings)
+    if spec.get('focus_sources_only'):
+        from e0_focus_v34 import population, write
+        from e3_comparisons_v34 import focus_source_rows
+        _,_,focus = population(members)
+        out.mkdir(exist_ok=True)
+        write(out/'focus_source_arm_metric.csv',focus_source_rows(members,scores,focus,blend_grid(spec)))
+        return
     if 'label_counts' in spec:
         from dft0_pq_power_v34 import summarize as profile_power
         profile_power(spec,scores,out)
@@ -132,6 +143,9 @@ def main(spec,out):
     e0(spec,out)
     power(spec,out)
     margins(spec,out)
+    if spec.get('scalar_guard_power'):
+        from joint_power_v34 import scalar_guard_power
+        scalar_guard_power(spec,scores,out)
     if repeat_values:
         from devfit32_tables_v34 import stats, write_csv
         from collections import defaultdict

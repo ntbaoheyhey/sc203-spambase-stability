@@ -4,7 +4,7 @@ import csv
 import numpy as np
 
 from devfit32_fad_v34 import PairedFAD
-from e0_focus_v34 import FROZEN_BLENDS
+from e0_focus_v34 import FROZEN_BLENDS, population, write
 from matched_power_v34 import METRICS, endpoints
 
 TYPE_ENDPOINTS = {
@@ -16,6 +16,8 @@ TYPE_ENDPOINTS = {
 DRAWS = 10000
 SEED = 20261120
 ALPHA = .0125
+PQ_MARGIN = .05
+KL_MARGIN = .0002743315
 
 
 def trial_counts(n_sources, n_planned):
@@ -24,12 +26,29 @@ def trial_counts(n_sources, n_planned):
     return [rng.multinomial(n_planned, p, size=DRAWS) for _ in range(2)]
 
 
+def focus_groups(members):
+    _, _, focus = population(members)
+    by_source = {}
+    for key in sorted(focus):
+        by_source.setdefault(members[key]['source_id'], []).append(key)
+    return [by_source[sid] for sid in sorted(by_source)]
+
+
+def source_guards(members, values, groups, arm, contrasts):
+    quality = np.array([[np.mean([values[k,left][metric] - values[k,right][metric] for k in group])
+                         for metric,left,right in contrasts] for group in groups])
+    type_diff = np.full((len(groups),len(TYPE_ENDPOINTS)),np.nan)
+    for j,(label,metric) in enumerate(TYPE_ENDPOINTS.items()):
+        for i,group in enumerate(groups):
+            subset = [k for k in group if members[k]['types']==[label] and not members[k]['hidden_clipping'][0]]
+            if subset:
+                type_diff[i,j] = np.mean([values[k,'S'][metric]-values[k,arm][metric] for k in subset])
+    return quality, type_diff
+
+
 def joint_inputs(members, values, vectors, arm, control):
-    focus = {k for k,r in members.items() if r['vocal_label']=='vocal' or
-             (len(r['types'])==1 and r['types'][0] in TYPE_ENDPOINTS and not r['hidden_clipping'][0])}
-    sources = sorted({members[k]['source_id'] for k in focus})
-    assert len(sources) == 28
-    groups = [[k for k in sorted(focus) if members[k]['source_id']==s] for s in sources]
+    groups = focus_groups(members)
+    focus = [key for group in groups for key in group]
     operating_arms = [arm, control] + FROZEN_BLENDS
     required = []
     for k in sorted(focus):
@@ -44,14 +63,7 @@ def joint_inputs(members, values, vectors, arm, control):
         return None, dict(missing_scalar_cells=missing, missing_embedding_cells=missing_vectors)
     curve = np.array([[[np.mean([values[k,a][m] for k in group]) for m in METRICS]
                        for a in operating_arms] for group in groups])
-    quality = np.array([[np.mean([values[k,arm]['visqol']-values[k,'S']['visqol'] for k in group]),
-                         np.mean([values[k,'S']['kl']-values[k,arm]['kl'] for k in group])] for group in groups])
-    type_diff = np.full((len(sources),len(TYPE_ENDPOINTS)),np.nan)
-    for j,(label,metric) in enumerate(TYPE_ENDPOINTS.items()):
-        for i,group in enumerate(groups):
-            subset = [k for k in group if members[k]['types']==[label] and not members[k]['hidden_clipping'][0]]
-            if subset:
-                type_diff[i,j] = np.mean([values[k,'S'][metric]-values[k,arm][metric] for k in subset])
+    quality, type_diff = source_guards(members,values,groups,arm,[('visqol',arm,'S'),('kl','S',arm)])
     clean = []
     for group in groups:
         ref = vectors[group[0],'C']
@@ -98,7 +110,80 @@ def planning_effects(location, true_pq, observed_guards, margins, *, plugin):
                     assumed_visqol_minus_s=effects[0],assumed_raw_kl_minus_s=-effects[1],
                     assumed_fad_minus_s=-effects[-1])
         params.update({f'assumed_{kind}_error_minus_s':-effect for kind,effect in zip(TYPE_ENDPOINTS,effects[2:-1])})
-        yield params,np.r_[fidelity,.05+true_pq,margins+effects]
+        yield params,np.r_[fidelity,PQ_MARGIN+true_pq,margins+effects]
+
+
+def mc_interval(successes, total):
+    """Wilson interval for Monte Carlo variation conditional on the null simulation."""
+    rate = successes / total
+    z = 1.959963984540054
+    den = 1 + z*z/total
+    radius = z * np.sqrt(rate*(1-rate)/total + z*z/(4*total**2)) / den
+    center = (rate + z*z/(2*total)) / den
+    return max(0.,center-radius), min(1.,center+radius)
+
+
+def scalar_guard_power(spec, values, out):
+    """Bound full-rule power by the available NI tests on identical source draws."""
+    members = spec['rows']
+    groups = focus_groups(members)
+    n = len(groups)
+    n_pairs = sum(map(len, groups))
+    assert n == 28 and n_pairs == 140
+    labels = list(TYPE_ENDPOINTS)
+    with (out/'focus_type_margins.csv').open() as stream:
+        type_margins = {r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
+    rows = []
+    for strength in (0,250,500,750,1000):
+        arm = f'IAD_SONIC_w{strength:04d}'
+        contrasts = [('pq',arm,'DFT0_SONIC'),('kl','S',arm)]
+        margin_values = [PQ_MARGIN,KL_MARGIN]
+        vi_pairs = sum(all(values.get((k,a),{}).get('visqol') is not None for a in (arm,'S'))
+                       for group in groups for k in group)
+        if vi_pairs == n_pairs:
+            contrasts.append(('visqol',arm,'S'))
+            margin_values.append(.02)
+        names = [m for m,_,_ in contrasts] + labels
+        six_tests = [name != 'visqol' for name in names]
+        margins = np.array(margin_values + [type_margins[k] for k in labels])
+        quality, types = source_guards(members, values, groups, arm, contrasts)
+        observed = guards(np.ones((1,n)),quality,types)[0]
+        if not np.isfinite(observed).all():
+            raise ValueError('Incomplete practical PQ, KL or type-specific FOCUS contrast for '+arm)
+        for total in (128,256):
+            null, trial = [guards(counts,quality,types) - observed for counts in trial_counts(n,total)]
+            # Exactly the guard alternatives in the full-rule planning model.
+            for pq_name, true_pq in [('ZERO',0.),('MINUS_0_025',-.025),('FIT_PLUGIN',observed[0])]:
+                for name in (['FIT_ALL'] if pq_name=='FIT_PLUGIN' else ['ZERO','FIT_KL','FIT_ALL']):
+                    effect = np.zeros_like(observed)
+                    if name == 'FIT_ALL':
+                        effect[:] = observed
+                    elif name == 'FIT_KL':
+                        effect[1] = observed[1]
+                    effect[0] = true_pq
+                    passed = (p_values(null,trial,margins+effect) <= ALPHA) & np.isfinite(trial)
+                    pair = passed[:,:2].all(axis=1)
+                    all_six = passed[:,six_tests].all(axis=1)
+                    all_available = passed.all(axis=1)
+                    lo,hi = mc_interval(int(all_available.sum()), DRAWS)
+                    row = dict(arm=arm,reference_pq='DFT0_SONIC',dft0_w=1,reference_errors='S',
+                               population='DEV_FIT_FOCUS_union',source_weights='uniform',n_fit=n,n_pairs=n_pairs,
+                               n_planned=total,alpha=ALPHA,draws=DRAWS,seed=SEED,pq_scenario=pq_name,
+                               error_scenario=name,true_pq_minus_dft=true_pq,true_raw_kl_minus_s=-effect[1],
+                               n_tests=len(names),n_visqol_pairs=vi_pairs,
+                               power_pq_kl=float(pair.mean()),power_six=float(all_six.mean()),
+                               pass_all_available=int(all_available.sum()),power_upper_bound=float(all_available.mean()),
+                               mc_lo=lo,mc_hi=hi,
+                               undefined_draws=int((~np.isfinite(trial).all(axis=1)).sum()))
+                    for j,label in enumerate(names):
+                        row['power_'+label] = float(passed[:,j].mean())
+                    if 'visqol' in names:
+                        row['true_visqol_minus_s'] = effect[names.index('visqol')]
+                    for label in labels:
+                        row['true_'+label+'_error_minus_s'] = -effect[names.index(label)]
+                    rows.append(row)
+    out.mkdir(exist_ok=True)
+    write(out/'e0_scalar_guard_power.csv',rows)
 
 
 def summarize(spec, vectors, out):
@@ -107,7 +192,7 @@ def summarize(spec, vectors, out):
     with (out/'focus_type_margins.csv').open() as stream:
         margin={r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
     assert set(margin)==set(TYPE_ENDPOINTS)
-    guard_margins=np.array([.02,.0002743315,*[margin[k] for k in TYPE_ENDPOINTS],.02])
+    guard_margins=np.array([.02,KL_MARGIN,*[margin[k] for k in TYPE_ENDPOINTS],.02])
     practical=sorted({a for _,a in values if a.startswith('IAD_SONIC_w')})
     results=[]
     baseline_fad = {}
@@ -153,14 +238,11 @@ def summarize(spec, vectors, out):
                         sup=(order<=ALPHA/np.arange(4,0,-1)).all(axis=1)
                         full=valid & sup & (p[:,4:]<=ALPHA).all(axis=1)
                         rate=float(full.mean()); mc=float(np.sqrt(rate*(1-rate)/DRAWS))
-                        # Wilson interval gives nonzero Monte Carlo width at 0 and 1.
-                        z=1.959963984540054;den=1+z*z/DRAWS
-                        rad=z*np.sqrt(rate*(1-rate)/DRAWS+z*z/(4*DRAWS**2))/den
-                        center=(rate+z*z/(2*DRAWS))/den
+                        lo,hi=mc_interval(int(full.sum()),DRAWS)
                         results.append(dict(arm=arm,status='EMPIRICAL_FULL_RULE_SCENARIO',
                             n_fit=n,total=total,**params,assumed_pq_vs_dft=true_pq,draws=DRAWS,seed=SEED,
                             undefined_draws=int((~valid).sum()),joint_power=rate,mcse=mc,
-                            mc_lo=max(0.,center-rad),mc_hi=min(1.,center+rad)))
+                            mc_lo=lo,mc_hi=hi))
                 print('G1 joint power',arm,total,flush=True)
     for row in results:
         row['grid_points'] = len(FROZEN_BLENDS)
