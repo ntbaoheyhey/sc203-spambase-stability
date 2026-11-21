@@ -8,6 +8,21 @@ Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. �
 
 Trước E3 tại cùng PQ trên 28 nguồn/140 cặp FOCUS, prompt-vocal đạt +0.00278 Mel-SSIM [-0.02953, +0.01377] và +0.01947 dB Multi-Mel-SNR [-0.02590, +0.09652]. CI95 dùng 9990/10000 lượt có giao. Cả hai hiệu dương trong 6480/10000 lượt. [Phép so đã được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv)
 
+### Khoảng cách phổ ở cùng PQ bản phối
+
+Hiệu lấy LSD của H-C1 trừ LSD của đối chứng. Giá trị âm nghĩa là phổ của ứng viên gần bản sạch hơn. Trên mỗi lượt, C3 chọn nghiệm có LSD thấp nhất của từng đối chứng. CI95 chỉ dùng các lượt có giao.
+
+| Panel | Nguồn / cặp | Đối chứng | ΔLSD, dB [CI95] | Lượt có giao | Thiếu giao | Lượt LSD thấp hơn |
+|---|---:|---|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | Blend | -3.05148 [-3.88293, -2.21071] | 9973 / 10000 | 27 | 9973 / 10000 |
+| DEV_FIT32 | 32 / 224 | E3 | +0.02572 [-0.11056, +0.36467] | 10000 / 10000 | 0 | 3389 / 10000 |
+| FOCUS/vocal | 28 / 140 | Blend | -2.54535 [-3.40535, -1.54606] | 9768 / 10000 | 232 | 9768 / 10000 |
+| FOCUS/vocal | 28 / 140 | E3 | -0.02332 [-0.27530, +0.65172] | 9990 / 10000 | 10 | 5977 / 10000 |
+| Bản phối có giọng | 17 / 119 | Blend | -3.21775 [-4.29902, -1.96259] | 9950 / 10000 | 50 | 9950 / 10000 |
+| Bản phối có giọng | 17 / 119 | E3 | -0.08885 [-0.27115, +0.37082] | 9993 / 10000 | 7 | 7497 / 10000 |
+
+[Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/matched_lsd_visqol.csv)
+
 ### Giọng của blend tại PQ bản phối của prompt-vocal
 
 Trên 17 bài DEV_FIT có giọng (119 cặp), prompt-vocal w=0.5 có PQ bản phối 7.16587. Đường blend trung bình có nghiệm α=0.24284. Trong 10000 lượt lấy lại bài, có 9950 lượt khớp PQ và 50 lượt thiếu giao. Mỗi bộ tách dùng nghiệm có khoảng cách stem blend đến stem sạch nhỏ nhất.
@@ -22,7 +37,7 @@ R là phần khoảng cách của S vượt sàn bộ tách mà blend thu hẹp.
 
 [Đối chứng giọng đã kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv)
 
-Trên bản phối của cùng 17 bài, H-C1 trừ blend đạt +0.07510 [+0.05013, +0.09064] Mel-SSIM và +0.19013 [-0.08535, +0.54400] dB Multi-Mel-SNR (CI95 có điều kiện). Có 8880/10000 lượt vượt cả blend và DFT0 ở cả hai fidelity. Đây là cận trên cho số lượt cùng thuận về bản phối và giọng. Hiệu giọng H-C1 trừ blend cần khoảng cách của ứng viên trên chính các lượt đã ghép. [K4 của bản phối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv)
+Trên bản phối của cùng 17 bài, H-C1 trừ blend đạt +0.07510 [+0.05013, +0.09064] Mel-SSIM và +0.19013 [-0.08535, +0.54400] dB Multi-Mel-SNR (CI95 có điều kiện). Có 8880/10000 lượt vượt cả blend và DFT0 ở cả hai fidelity. Đây là cận trên cho số lượt cùng thuận về bản phối và giọng trên đủ 17 bài. [K4 của bản phối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv)
 
 ### Đóng góp của xband vào hiệu prompt-vocal trừ E3 trên FOCUS
 
@@ -76,6 +91,12 @@ Mỗi ô ghi số lượt qua mười kiểm trên 10.000 lượt và cận trê
 | 256 | -0.025 | 859 · 8.59% [8.06%, 9.16%] | 5 · 0.05% [0.02%, 0.12%] | 0 · 0.00% [0.00%, 0.0384%] |
 
 [Mô phỏng ứng viên đã khóa của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)
+
+#### Độ nhạy của riêng phép kiểm PQ theo cơ cấu nhãn
+
+Trên 28 bài FIT/140 cặp, cân theo nhãn của 231/256 nguồn GATE có đại diện cho ΔPQ H-C1 trừ DFT0 bằng +0.12736 [+0.00244, +0.25055]. CI95 giữ cố định số nguồn đích từng ô và tâm của 7 ô chỉ có một bài FIT (123 nguồn đích). Còn 25 nguồn thuộc ô vắng ở FIT.
+
+Nếu ΔPQ thật bằng 0 và SD của ô đơn bằng SD gộp, power của riêng kiểm không kém hơn là 21.79% ở n=231 (biên -0.05, α một phía 0.0125). [Mọi giả định về hiệu thật và SD của ô đơn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/dft0_pq_power.csv)
 
 | E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |
 |---|---:|---|---|---:|

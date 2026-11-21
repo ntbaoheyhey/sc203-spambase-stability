@@ -38,6 +38,20 @@ Bốn kiểm fidelity so ứng viên với blend 16 mức tại PQ khớp và DF
 
 C1 kết thúc việc chọn cỡ mẫu cho lần FREEZE này. C3 tiếp tục ước lượng power toàn luật trên DEV_FIT khi có hai phép đo còn thiếu. Quyết định tiền cổng dùng 0 lần mở. Chỉ một verdict KILL trên DEV_GATE mới mở D2.
 
+### Độ nhạy của PQ theo nhãn ở điểm H-C1 đã khóa
+
+C1-148 hoàn tất ở C3-v35-027. Trên 28 bài FOCUS của DEV_FIT (140 cặp), H-C1 w=0,50 trừ DFT0 w=1 đạt +0,05127 PQ [CI95 −0,08226 đến +0,17339] khi mỗi bài có cùng trọng số. Cân lại chính các bài FIT theo 15 tổ hợp nhãn có đại diện cho hiệu +0,12736 [CI95 có điều kiện +0,00244 đến +0,25055]. Khoảng thứ hai giữ cố định số nguồn đích của từng tổ hợp và giá trị của bài FIT ở mỗi ô đơn. Bảy ô đơn đại diện cho 123 nguồn đích. Tám ô vắng ở FIT chứa 25 nguồn. Phạm vi ước lượng là 231/256 nguồn có đại diện. [Số bài và trọng số của 23 tổ hợp](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/dft0_pq_profiles.csv)
+
+Với ΔPQ thật bằng 0, C3 ước lượng power của riêng phép kiểm PQ không kém hơn DFT0 tại biên −0,05 và α một phía 0,0125. Mô hình dùng kiểm t ghép trên nguồn độc lập và xấp xỉ phân bố hiệu bằng phân phối chuẩn cùng trung bình và phương sai. SD gộp trong các ô có nhiều bài FIT là 0,42371 với 13 bậc tự do.
+
+| SD giả định trong bảy ô đơn | SD của hiệu PQ sau khi cân lại | Power ở n=231 | n cần cho 80% |
+|---|---:|---:|---:|
+| 0 | 0,41431 | 33,83% | 656 |
+| 1 × SD gộp | 0,51696 | 21,79% | 1.019 |
+| 2 × SD gộp | 0,74433 | 11,01% | 2.109 |
+
+Với SD ô đơn bằng SD gộp ở n=231, power của kiểm PQ là 6,55% nếu Δ thật bằng −0,025 và 99,84% nếu gán cho Δ thật đúng tâm FIT đã cân lại (+0,12736). C3 đã kiểm lại cả 24 kịch bản từ điểm từng cặp. Tất cả điểm đo đều thuộc DEV_FIT. Với toàn bộ 256 nguồn, hiệu và phương sai ở 25 nguồn ngoài phần có đại diện còn chưa biết. Quyết định C1-143 giữ G1 đóng. [Kết quả của từng kịch bản và CI95 của hai trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/dft0_pq_power.csv)
+
 ### Cận số lượt E3 vượt cả blend và DFT0
 
 Trước khi C3 đếm trực tiếp ở điểm E3 đã khóa (w=0,25), C1-139 suy ra hai cận cho số lượt mà cả Mel-SSIM lẫn Multi-Mel-SNR cao hơn cả blend và DFT0. Mỗi panel có 10.000 lượt nguồn. C2 và C3 sắp xếp nguồn theo ID rồi dùng cùng hàm lấy mẫu với seed 20261120. Lượt không có giao blend được tính là thất bại. [Phân hoạch của C2](../../scripts/lanes/c2/blend_support_partition.py) · [Các hiệu trực tiếp của C3](../../src/lanes/c3/e3_comparisons_v34.py)

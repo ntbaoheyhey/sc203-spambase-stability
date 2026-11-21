@@ -32,6 +32,8 @@ if __name__=='__main__':
     p.add_argument('--frozen-quality-k4',action='store_true',help='Also recompute the two C2-147 quality guards from variant measurements')
     p.add_argument('--frozen-vocal-controls',action='store_true',
                    help='Compute the matched blend stem reference at C2-147 whole-mix PQ on the vocal panel')
+    p.add_argument('--matched-lsd-visqol',action='store_true',
+                   help='Report signed LSD and ViSQOL contrasts at C2-147 mix PQ, independently per metric. May accompany a round-two profile or ablation.')
     p.add_argument('--frozen-joint-power',metavar='QUALITY_BATCH',action='append',
                    help='Run the full E0 design for C2-147. Repeat for separate same-plan quality checkpoints.')
     p.add_argument('--frozen-scalar-power',action='store_true',
@@ -53,16 +55,31 @@ if __name__=='__main__':
     p.add_argument('--round-two-profile',metavar='QUALITY_BATCH',action='append',
                    help='Complete C2-144 across panels, types and groups with the frozen quality K4. Repeat for separate quality checkpoints.')
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
+    p.add_argument('--frozen-pq-profile', action='store_true',
+                   help='Project the C2-147 PQ contrast using the C1-148 label counts. May accompany --matched-lsd-visqol.')
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
+    spectral_only=args.matched_lsd_visqol and not (args.ablation_batch or args.round_two_profile or args.frozen_pq_profile)
+    if args.frozen_pq_profile:
+        allowed = {'action','owner','name','frozen_pq_profile','matched_lsd_visqol'}
+        if any(value for key,value in vars(args).items() if key not in allowed):
+            p.error('--frozen-pq-profile uses the frozen C2-147 arm and fixed DFT0')
+        if args.matched_lsd_visqol:
+            args.grid_points = 16
+            args.batch = list(OPERATING_CONTROLS)
+    if spectral_only:
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','matched_lsd_visqol'}):
+            p.error('--matched-lsd-visqol alone uses the published C2-147 PQ and fast batches')
+        args.grid_points=16
+        args.batch=list(OPERATING_CONTROLS)
     if args.frozen_vocal_controls:
         if any(value for key,value in vars(args).items() if key not in {'action','owner','name','frozen_vocal_controls'}):
             p.error('--frozen-vocal-controls uses C2-147 and the locked 16-knot blend')
         args.grid_points = 16
         args.batch = list(OPERATING_CONTROLS)
     if args.ablation_batch:
-        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','ablation_batch','fad'}):
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','ablation_batch','fad','matched_lsd_visqol'}):
             p.error('--ablation-batch uses the published prompt-vocal reference and the locked controls')
         args.grid_points = 16
         args.batch = list(dict.fromkeys([*OPERATING_CONTROLS,*args.ablation_batch]))
@@ -73,7 +90,7 @@ if __name__=='__main__':
     delivered_quality = args.round_two_profile or args.frozen_joint_power
     quality_batches = list(dict.fromkeys([ROUND_TWO_QUALITY,*delivered_quality])) if delivered_quality else []
     if args.round_two_profile:
-        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','round_two_profile'}):
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','round_two_profile','matched_lsd_visqol'}):
             p.error('--round-two-profile uses the C2-144 request, C2-147 freeze and published baseline batches')
         args.e3 = args.fad = args.prior_reference_clap = True
         args.grid_points = 16
@@ -193,7 +210,7 @@ if __name__=='__main__':
         eq_tables = {'focus_eq_summary.csv','focus_eq_sources.csv','focus_eq_fad.csv'}
         if args.focus_eq_only:outputs = eq_tables
         if args.include_focus_eq:outputs.update(eq_tables)
-        if args.pq_profile_only:
+        if args.pq_profile_only or args.frozen_pq_profile:
             outputs = {'dft0_pq_profiles.csv','dft0_pq_power.csv'}
         if args.blend_k4_w0250_from:outputs={'e3_blend_k4.csv'}
         if args.vocal_blend_k4:outputs={'vocal_blend_k4.csv'}
@@ -223,6 +240,8 @@ if __name__=='__main__':
             outputs={'arm_summary.csv','source_arm_metric.csv','iad_by_type_private.csv','e3_paired.csv','e3_type_errors.csv',
                      'fad32.csv','round_two_source_arm_metric.csv','round_two_xband_variants.csv','operating_points.csv',
                      'operating_crossings.csv','operating_guards.csv','frozen_quality_k4.csv'}
+        if args.matched_lsd_visqol:
+            outputs={'matched_lsd_visqol.csv'} if spectral_only else outputs | {'matched_lsd_visqol.csv'}
         power_table = 'frozen_scalar_power.csv' if args.frozen_scalar_power else 'joint_power.csv'
         collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
                 include_failed=args.joint_power, optional_on_failure=outputs - {power_table} if args.joint_power else ())
@@ -239,19 +258,24 @@ if __name__=='__main__':
                 with (original/'scores.jsonl').open() as stream:
                     spec['e3_visqol'] = e3_visqol_rows(stream,json.loads((original/'result.json').read_text()),
                                                        spec['rows'],spec['lock'])
-        if args.frozen_joint_power or args.frozen_scalar_power or args.frozen_quality_k4 or args.round_two_profile or args.ablation_batch or args.frozen_vocal_controls:
+        if args.frozen_joint_power or args.frozen_scalar_power or args.frozen_quality_k4 or args.round_two_profile or args.ablation_batch or args.frozen_vocal_controls or spectral_only or args.frozen_pq_profile:
             from run_scalar_k4_v34 import frozen_round_two_plan
             plan = frozen_round_two_plan(spec['lock'])
             frozen = dict(arm=plan['arm'], weight=plan['weight'], checkpoint_sha256=plan['checkpoint'],
                           freeze_commit=plan['freeze_commit'])
             family = plan['arm'].rsplit('_w',1)[0]
-            if args.ablation_batch or args.frozen_vocal_controls:
+            if args.matched_lsd_visqol:
+                spec['matched_spectral']=dict(arm=plan['arm'],freeze_commit=plan['freeze_commit'],only=spectral_only)
+            if args.ablation_batch or args.frozen_vocal_controls or spectral_only or args.frozen_pq_profile:
+                if args.frozen_pq_profile:
+                    spec['frozen_pq_profile'] = frozen
+                    args.batch.append(plan['fixed'])
                 args.batch = list(dict.fromkeys([plan['batch'],*args.batch]))
                 spec['expected_batch_plans'] = {plan['batch']:plan['plan_id']}
                 if args.frozen_vocal_controls:
                     from run_scalar_k4_v34 import frozen_blend_stem_inputs
                     spec['frozen_vocal_controls'] = frozen_blend_stem_inputs(spec['rows'],spec['lock'],plan)
-                else:
+                elif args.ablation_batch:
                     spec['ablation_contrasts'] = True
                 args.e0_candidate_family = family
             elif args.frozen_joint_power or args.frozen_scalar_power or args.round_two_profile:
@@ -296,7 +320,7 @@ if __name__=='__main__':
         if args.e0_candidate_family:
             spec['e0_candidate_family'] = args.e0_candidate_family
         spec['focus_sources_only'] = args.focus_sources_only
-        if args.pq_profile_only:
+        if args.pq_profile_only or args.frozen_pq_profile:
             with (OUT/'devfit32_v34/e0_label_profile_support.csv').open() as f:
                 spec['label_counts'] = list(csv.DictReader(f))
         transported = {}
@@ -310,6 +334,7 @@ if __name__=='__main__':
             spec['prior_clap'] = prior_reference_clap()
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
+        if args.matched_lsd_visqol:names+=('matched_spectral_v35','iad_s_k4_v34')
         if args.frozen_vocal_controls:
             names+=('frozen_vocal_controls_v35','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         if args.operating_points_only or args.round_two_profile or args.ablation_batch:names+=('operating_points_v35',)
@@ -317,7 +342,7 @@ if __name__=='__main__':
             names+=('frozen_operating_k4_v35','fad_k4_v34','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         if args.pq_support:names+=('pq_support_v34',)
         if args.focus_eq_only or args.include_focus_eq:names+=('focus_eq_v34',)
-        if args.pq_profile_only:names+=('dft0_pq_power_v34',)
+        if args.pq_profile_only or args.frozen_pq_profile:names+=('dft0_pq_power_v34',)
         if args.blend_crossings:names+=('joint_controls_v34',)
         if args.blend_k4:
             from run_scalar_k4_v34 import original_blend_grid

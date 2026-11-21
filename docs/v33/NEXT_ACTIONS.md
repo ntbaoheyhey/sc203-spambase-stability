@@ -120,13 +120,14 @@
 
 - C3-v35-026 đã giao danh mục đầu vào EXT của 40 bài MedleyDB có điều khoản nghiên cứu trong sổ dự án. Có 1.200 giây nhạc, 30 tên ghi công và 40 stem gốc. C1 đã ghi phép nhạy theo tên ghi công trước khi có điểm. [Danh sách 40 đoạn và stem gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv) · [Phạm vi và 54 bài DSD còn chờ](EXT_SCOPE.md)
 
+- C1-148 hoàn tất ở C3-v35-027. Trên 28 nguồn FIT/140 cặp, cân theo nhãn của 231/256 nguồn GATE có đại diện cho ΔPQ H-C1 trừ DFT0 bằng +0,12736 [CI95 có điều kiện +0,00244 đến +0,25055]. P1 có đủ sáu hiệu LSD so với blend và E3 tại cùng PQ trên ba panel DEV_FIT. [Độ nhạy của kiểm PQ](G1_RULE.md#độ-nhạy-của-pq-theo-nhãn-ở-điểm-h-c1-đã-khóa) · [Hiệu LSD do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/matched_lsd_visqol.csv)
+
 ## IN PROGRESS
 
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
 - C3 hoàn thiện power toàn luật của checkpoint 5868c197dcaa ở w=0,50 khi ViSQOL và FAD-CLAP đã có cùng nguồn. C1 đưa ước lượng vào P1 ở đúng arm. Quyết định trước cổng đã ghi ở C1-143. [Hiệu chuẩn dưới giả thuyết không](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-matched-null16-r1/matched_null_calibration.csv) · [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)
 - C3 hoàn tất ViSQOL và FAD-CLAP, rồi ghép stem H-C1 với đối chứng C1-147 trên cùng lượt nguồn ở cả ba bộ tách. C2-150 đã xác nhận ba arm đủ 2.000 bước. C3 chấm hai bản ablation để C1 đọc hiệu của nhãn khi giữ stem và hiệu của stem khi giữ nhãn. Tám cửa sổ loss TRAIN và phân tích xband thăm dò C2-151 (8 nguồn/9 cặp) chưa trả lời hai phép so này. [Kế hoạch ghép](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
-- C1-148 đề nghị C3 tính riêng độ nhạy của ΔPQ H-C1 trừ DFT0 theo cơ cấu nhãn GATE từ điểm DEV_FIT, ở đúng w=0,50. Mô phỏng power toàn luật theo phân bố FIT và quyết định C1-143 đã được ghi riêng. C3-v34-065 đã định lượng riêng PQ trên 231 nguồn có đại diện cho E3. Có 25 nguồn ở ô vắng và 123 nguồn ở ô chỉ có một đại diện FIT. [Phạm vi E0](E0_INTAKE.md)
 - Stem E3, hai đối chứng đầu vào, blend và DFT0 đã có đủ 17/17 nguồn. C1 theo dõi phần điểm chất lượng và stem riêng của H-C1. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

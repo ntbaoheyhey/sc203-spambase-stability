@@ -174,3 +174,7 @@ Trên 12 nguồn thực dụng có đủ lưới 11 mức và DFT0, C3 có thể
 | 2 lần SD gộp | 0,60993 | 9,3% | 15,8% | 1.417 |
 
 Bảng giữ ΔPQ thật bằng 0 và xét biên −0,05 với α một phía 0,0125. Khi SD ô đơn bằng SD gộp và n=128, giả định ΔPQ thật bằng −0,025 cho power 6,3%, còn giả định bằng tâm có trọng số +0,12273 cho 99,6%. Mô hình dùng kiểm t một phía với hai mômen của hỗn hợp nguồn độc lập. Độ tập trung của các trọng số FIT tương ứng 12,16 nguồn. Tất cả xác suất trong bảng là giá trị có điều kiện theo mô hình. Có 25 nguồn thuộc ô chưa có đại diện. Hiệu và độ phân tán ở các ô này, cũng như power của toàn luật G1, còn chưa xác định. [120 kịch bản](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-pq-profile-power-r1/dft0_pq_power.csv) · [Số nguồn, mean và CI95 ở từng ô có lặp](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-dft0-pq-profile-power-r1/dft0_pq_profiles.csv)
+
+## C1-148 · ứng viên vòng hai ở w=0,50
+
+C2-147 trừ DFT0 w=1 đạt +0,05127 PQ khi cân đều 28 nguồn FOCUS, CI95 [−0,08226 đến +0,17339]. Tái trọng số theo 15 tổ hợp nhãn của 231/256 nguồn cho +0,12736. Giả định SD trong ô đơn bằng 0, 1 hoặc 2 lần SD gộp cho power ở n=231 lần lượt 33,83%, 21,79% và 11,01% nếu ΔPQ thật bằng 0. K4 khớp 24 hàng của một phép NI. Quyết định toàn luật vẫn là C1-143. [Kết quả theo ô, các giả định và khoảng có điều kiện](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/SUMMARY.md)

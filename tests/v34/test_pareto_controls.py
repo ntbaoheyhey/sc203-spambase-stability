@@ -270,6 +270,66 @@ class ParetoControls(unittest.TestCase):
             self.assertEqual(quality([scalar], scalar_file, fad_file), [])
             self.assertEqual(quality([dict(scalar, seed="98")], scalar_file, fad_file, donor_swap=True), [])
 
+    def test_frozen_candidate_stems_keep_subset_and_full_panel_draws_separate(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        ref = base / "sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv"
+        arm = "IAD_PLABELS_VSTEM_SONIC_w0500"
+        selection = dict(selected_arm=arm, selected_w=.5, seed=20261120, draws=10000)
+        panel = dict(scope="vocal_panel", arm=arm, seed=20261120, target_sources=17, target_pairs=119,
+                     coverage="PARTIAL", source_ids="a b c", n_sources=3, n_pairs=21, draws=10000,
+                     target_mix_pq=6.91, point_supported=True, supported_draws=9000, missing_draws=1000,
+                     all_three_closer_draws=7700, k4_status="MATCH")
+        effect = dict(candidate_recovery=.12, lo_candidate_recovery=.07, hi_candidate_recovery=.18,
+                      distance_gain=.02, conditional_lo_distance=-.01, conditional_hi_distance=.05,
+                      recovery_gain=.03, conditional_lo_recovery=-.02, conditional_hi_recovery=.06,
+                      undefined_den_on_supported_draws=0)
+        # These counts exercise the four disjoint cells. The source IDs and effects are synthetic.
+        counts = dict(both=6000, mix_only=400, stem_only=1700, neither=1900, mix_wins=6400, stem_wins=7700,
+                      mix_supported=9000, stem_supported=9000, both_supported=9000, mix_only_supported=0,
+                      stem_only_supported=0, neither_supported=1000, draw_mismatches=0)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            pair_path = folder / "frozen_vocal_paired.csv"
+            joint_path = folder / "frozen_mix_vocal_joint.csv"
+            def write_pair(meta):
+                rows = [dict(meta, model=m, **effect) for m in self.pareto.SEPARATORS]
+                rows[-1].update(undefined_den_on_supported_draws=1, conditional_lo_recovery="", conditional_hi_recovery="")
+                write_csv(pair_path, rows)
+            def render():
+                return "\n".join(self.pareto.frozen_paired_vocals(folder, selection, ref))
+            write_pair(panel)
+            write_csv(joint_path, [dict(panel, **counts)])
+            out = folder / "P1"
+            subprocess.run([sys.executable, str(ROOT / "scripts/v34/update_pareto.py"),
+                            str(base / "sc203-c3-v34-allarms-full32-r1/arm_summary.csv"),
+                            "--output", str(out), "--vocal-pair-dir", str(folder)], cwd=ROOT, check=True)
+            report = (out / "P1_PARETO.md").read_text()
+            self.assertIn("3/17 bài và 21/119 cặp", report)
+            self.assertIn("6.91000. Có 9000/10000", report)
+            self.assertIn("| Bản phối đạt | 6000 | 400 |", report)
+            self.assertIn("| Bản phối đạt | 8812 | 2 |", report)
+            self.assertIn("+12.00 [+7.00, +18.00] | +0.02000 [-0.01000, +0.05000] | +3.00 [—]", report)
+            self.assertIn("1 lượt có mẫu số ≤ 0", report)
+            write_csv(joint_path, [dict(panel, **counts, source_ids="a b d")])
+            with self.assertRaisesRegex(ValueError, "common-source panel"):
+                render()
+
+            full = dict(panel, coverage="FULL", source_ids=" ".join(str(n) for n in range(17)), n_sources=17, n_pairs=119,
+                        target_mix_pq=7.165867212439785, supported_draws=9950, missing_draws=50, all_three_closer_draws=9000)
+            full_counts = dict(counts, both=8500, mix_only=380, stem_only=500, neither=620, mix_wins=8880,
+                               stem_wins=9000, both_supported=9950, mix_supported=9950, stem_supported=9950, neither_supported=50)
+            write_pair(full)
+            write_csv(joint_path, [dict(full, **full_counts)])
+            self.assertIn("| Bản phối đạt | 8500 | 380 |", render())
+            write_csv(joint_path, [dict(full, **dict(full_counts, both=8499, stem_only=501, mix_wins=8879, neither=620))])
+            with self.assertRaisesRegex(ValueError, "frozen blend reference"):
+                render()
+            insufficient = dict(panel, source_ids="a", n_sources=1, n_pairs=7, draws=0, k4_status="INSUFFICIENT_COMMON_SOURCES")
+            write_csv(pair_path, [dict(insufficient, model=m) for m in self.pareto.SEPARATORS])
+            write_csv(joint_path, [insufficient])
+            self.assertIn("ít nhất hai bài", render())
+            self.assertNotIn("| Bản phối đạt |", render())
+
     def test_frozen_blend_stems_use_the_vocal_panel_and_conditional_intervals(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34"
         path = base / "sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv"
@@ -350,6 +410,26 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("baseline_quality_k4.csv", report)
         with TemporaryDirectory() as empty:
             self.assertEqual(self.pareto.baseline_quality_summary(Path(empty)), [])
+
+    def test_spectral_comparisons_and_pq_planning_use_the_frozen_system(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        profile = base / "sc203-c3-v34-hc1-frozen0500-pq-profile-r1"
+        operating = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+        freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+        selected = json.loads(freeze.read_text())
+        spectral = profile / "matched_lsd_visqol.csv"
+        power = profile / "dft0_pq_power.csv"
+        lines = self.pareto.frozen_spectral_comparisons(spectral, operating, selected)
+        self.assertIn("| FOCUS/vocal | 28 / 140 | Blend | -2.54535 [-3.40535, -1.54606] | 9768 / 10000 | 232 | 9768 / 10000 |", lines)
+        self.assertIn("| FOCUS/vocal | 28 / 140 | E3 | -0.02332 [-0.27530, +0.65172] | 9990 / 10000 | 10 | 5977 / 10000 |", lines)
+        self.assertEqual(sum(" / 10000 |" in line for line in lines), 6)
+        planning = "\n".join(self.pareto.frozen_pq_profile(power, selected))
+        self.assertIn("231/256", planning)
+        self.assertIn("+0.12736 [+0.00244, +0.25055]", planning)
+        self.assertIn("21.79% ở n=231", planning)
+        other = dict(selected, checkpoint_sha256="other")
+        self.assertEqual(self.pareto.frozen_spectral_comparisons(spectral, operating, other), [])
+        self.assertEqual(self.pareto.frozen_pq_profile(power, other), [])
 
     def test_candidate_e0_preserves_e3_and_checks_the_frozen_point_before_writing(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34"

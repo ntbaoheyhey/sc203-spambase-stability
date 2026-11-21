@@ -1108,6 +1108,23 @@ def frozen_e3_panels(focus, path):
     return [*lines, "", f"[Hai panel C3 bổ sung trên DEV_FIT32 và bản phối có giọng]({report_link(path)})"], groups
 
 
+def mix_vocal_partition(row):
+    """Render the four mutually exclusive draw outcomes shared by the E3 and H-C1 reports."""
+    draws = int(row["draws"])
+    both, mix, stem, neither = (int(row[k]) for k in ("both", "mix_only", "stem_only", "neither"))
+    support = [int(row[k]) for k in ("both_supported", "mix_only_supported", "stem_only_supported", "neither_supported")]
+    if (min(both, mix, stem, neither) < 0 or both + mix + stem + neither != draws
+            or both + mix != int(row["mix_wins"]) or both + stem != int(row["stem_wins"])
+            or sum(support) != draws or min(support) < 0 or both > support[0] or neither < support[3]
+            or support[0] + support[1] != int(row["mix_supported"])
+            or support[0] + support[2] != int(row["stem_supported"])
+            or both + mix > int(row["mix_supported"]) or both + stem > int(row["stem_supported"])
+            or int(row["draw_mismatches"]) != 0):
+        raise ValueError("Inconsistent verified mixture and vocal counts")
+    return ["| Trên 10.000 lượt | Giọng đạt | Giọng chưa đạt |",
+            "|---|---:|---:|", f"| Bản phối đạt | {both} | {mix} |", f"| Bản phối chưa đạt | {stem} | {neither} |"]
+
+
 def mix_vocal_joint_k4(path):
     rows = [r for r in optional_summary(path) if r.get("k4_status") == "MATCH" and
             (r["scope"], r["arm"], r["fixed_control"], r["dft0_w"], r["blend_nodes"], r["n_sources"],
@@ -1116,19 +1133,10 @@ def mix_vocal_joint_k4(path):
     if not rows:
         return []
     row, = rows
-    both, mix, stem, neither = (int(row[k]) for k in ("both", "mix_only", "stem_only", "neither"))
-    support = [int(row[k]) for k in ("both_supported", "mix_only_supported", "stem_only_supported", "neither_supported")]
-    if (min(both, mix, stem, neither) < 0 or both + mix + stem + neither != 10000
-            or both + mix != int(row["mix_wins"]) or both + stem != int(row["stem_wins"])
-            or sum(support) != 10000 or min(support) < 0 or both > support[0] or neither < support[3]
-            or int(row["draw_mismatches"]) != 0):
-        raise ValueError("Inconsistent verified mixture and vocal counts")
     return ["", "### Bản phối và stem giọng trên cùng lượt nguồn", "",
             "E3 w=0,25 trên 17 nguồn có giọng/119 cặp. Bản phối đạt khi cả hai fidelity vượt cả blend cùng PQ "
             "và DFT0. Giọng đạt khi stem E3 gần stem tách từ bản sạch hơn blend theo cả ba bộ tách.", "",
-            "| Trên 10.000 lượt | Giọng đạt | Giọng chưa đạt |",
-            "|---|---:|---:|", f"| Bản phối đạt | {both} | {mix} |", f"| Bản phối chưa đạt | {stem} | {neither} |",
-            "", f"Cả hai phép đo cùng có giao PQ ở {row['both_supported']} lượt và cùng thiếu giao ở "
+            *mix_vocal_partition(row), "", f"Cả hai phép đo cùng có giao PQ ở {row['both_supported']} lượt và cùng thiếu giao ở "
             f"{row['neither_supported']} lượt. [Kiểm độc lập từ các điểm gốc]({report_link(path)})"]
 
 
@@ -1557,12 +1565,76 @@ def blend_grid_sensitivity(current, previous_file):
             "|---|---:|---:|---:|---:|---:|", *rows, "", f"[Hiệu và CI95 trên lưới 11]({report_link(previous_file)})"]
 
 
+def effect_interval(row, point, low, high, *, percent=False):
+    factor, spec = (100, "+.2f") if percent else (1, "+.5f")
+    value = format(factor * float(row[point]), spec) if row[point] else "—"
+    if row[low] and row[high]:
+        return f"{value} [{format(factor * float(row[low]), spec)}, {format(factor * float(row[high]), spec)}]"
+    return f"{value} [—]"
+
+
 def stem_recovery_interval(row, point_field="recovery_gain"):
-    point = row[point_field]
-    gain = f"{100 * float(point):+.2f}" if point else "—"
-    lo, hi = row["conditional_lo_recovery"], row["conditional_hi_recovery"]
-    ci = f"[{100 * float(lo):+.2f}, {100 * float(hi):+.2f}]" if lo and hi else "[—]"
-    return f"{gain} {ci}"
+    return effect_interval(row, point_field, "conditional_lo_recovery", "conditional_hi_recovery", percent=True)
+
+
+def frozen_spectral_comparisons(path, operating_path, selection):
+    """Read C3's matched log-spectral distances on the complete panels of the frozen system."""
+    panels = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
+    controls = {"BLEND": ("Blend", "16"), "IAD_SONIC": ("E3", "5")}
+    frozen = {r["scope"]: r for r in optional_summary(operating_path)
+              if r["arm"] == selection["selected_arm"] and r["checkpoint_sha256"] == selection["checkpoint_sha256"]
+              and r["k4_status"] == "MATCH"}
+    table = []
+    for row in optional_summary(path):
+        scope, reference = row["scope"], row["reference"]
+        if scope not in panels or scope not in frozen or reference not in controls:
+            continue
+        point = frozen[scope]
+        label, nodes = controls[reference]
+        required = dict(arm=point["arm"], freeze_commit=point["freeze_commit"], seed=point["seed"], draws=point["draws"],
+                        n_sources=point["n_sources"], n_pairs=point["n_pairs"], metric="lsd", direction="lower",
+                        unit="dB", grid_points=nodes, coverage="FULL", k4_status="MATCH")
+        if any(row.get(k) != v for k, v in required.items()):
+            continue
+        draws, matched, missing, wins = (int(row[k]) for k in ("draws", "supported_draws", "missing_draws", "favorable_draws"))
+        if (not math.isclose(float(row["target_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-10)
+                or not 0 <= wins <= matched <= draws or matched + missing != draws):
+            raise ValueError(f"Inconsistent frozen PQ or LSD draw counts on {scope} for {reference}")
+        effect = effect_interval(row, "delta", "conditional_lo", "conditional_hi")
+        table.append(f"| {panels[scope]} | {row['n_sources']} / {row['n_pairs']} | {label} | {effect} | "
+                     f"{matched} / {draws} | {missing} | {wins} / {draws} |")
+    if not table:
+        return []
+    return ["", "### Khoảng cách phổ ở cùng PQ bản phối", "",
+            "Hiệu lấy LSD của H-C1 trừ LSD của đối chứng. Giá trị âm nghĩa là phổ của ứng viên gần bản sạch hơn. "
+            "Trên mỗi lượt, C3 chọn nghiệm có LSD thấp nhất của từng đối chứng. CI95 chỉ dùng các lượt có giao.", "",
+            "| Panel | Nguồn / cặp | Đối chứng | ΔLSD, dB [CI95] | Lượt có giao | Thiếu giao | Lượt LSD thấp hơn |",
+            "|---|---:|---|---:|---:|---:|---:|", *table, "",
+            f"[Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình]({report_link(path)})"]
+
+
+def frozen_pq_profile(path, selection):
+    """Show the single PQ guard on the represented label profiles, under the design assumption."""
+    required = dict(arm=selection["selected_arm"], checkpoint_sha256=selection["checkpoint_sha256"],
+                    reference="DFT0_SONIC", dft0_w="1", population="GATE_REPRESENTED_PROFILES",
+                    singleton_sd_multiplier="1", alternative="ZERO", true_delta="0.0",
+                    model="IID_NORMAL_MATCHED_MOMENTS", mean_ci="FIXED_LABEL_COUNTS_SINGLETON_CENTERS",
+                    mean_ci_draws=str(selection["draws"]), mean_ci_seed=str(selection["seed"]), k4_status="MATCH")
+    rows = [r for r in optional_summary(path) if all(r.get(k) == v for k, v in required.items())
+            and r["n_planned"] == r["represented_sources"]]
+    if not rows:
+        return []
+    row, = rows
+    effect = effect_interval(row, "mean", "mean_lo", "mean_hi")
+    return ["", "#### Độ nhạy của riêng phép kiểm PQ theo cơ cấu nhãn", "",
+            f"Trên {row['n_fit']} bài FIT/{row['n_pairs']} cặp, cân theo nhãn của {row['represented_sources']}/"
+            f"{row['gate_sources']} nguồn GATE có đại diện cho ΔPQ H-C1 trừ DFT0 bằng {effect}. CI95 giữ cố định "
+            f"số nguồn đích từng ô và tâm của {row['singleton_profiles']} ô chỉ có một bài FIT "
+            f"({row['singleton_target']} nguồn đích). Còn {row['missing_sources']} nguồn thuộc ô vắng ở FIT.", "",
+            f"Nếu ΔPQ thật bằng 0 và SD của ô đơn bằng SD gộp, power của riêng kiểm không kém hơn là "
+            f"{float(row['power']):.2%} ở n={row['n_planned']} (biên {float(row['ni_lower']):g}, "
+            f"α một phía {float(row['one_sided_alpha']):g}). "
+            f"[Mọi giả định về hiệu thật và SD của ô đơn]({report_link(path)})"]
 
 
 def frozen_vocal_reference(path, mix_path, selection):
@@ -1625,10 +1697,94 @@ def frozen_vocal_reference(path, mix_path, selection):
         snr = operating_effect(mix, "blend_mmsnr", "blend_mmsnr_conditional")
         lines.extend(("", f"Trên bản phối của cùng 17 bài, H-C1 trừ blend đạt {mel} Mel-SSIM và {snr} dB "
                       f"Multi-Mel-SNR (CI95 có điều kiện). Có {wins}/{draws} lượt vượt cả blend và DFT0 ở cả hai "
-                      "fidelity. Đây là cận trên cho số lượt cùng thuận về bản phối và giọng. Hiệu giọng H-C1 trừ "
-                      "blend cần khoảng cách của ứng viên trên chính các lượt đã ghép. "
+                      "fidelity. Đây là cận trên cho số lượt cùng thuận về bản phối và giọng trên đủ 17 bài. "
                       f"[K4 của bản phối]({report_link(mix_path)})"))
     return lines
+
+
+def frozen_paired_vocals(folder, selection, controls_path):
+    """Read C3's direct candidate contrasts and joint counts on their own common-source panel."""
+    paired_path = folder / "frozen_vocal_paired.csv"
+    joint_path = folder / "frozen_mix_vocal_joint.csv"
+    key = {"scope": "vocal_panel", "arm": selection["selected_arm"], "seed": str(selection["seed"]),
+           "target_sources": "17", "target_pairs": "119"}
+    def selected_rows(path):
+        return [r for r in optional_summary(path) if all(r.get(k) == v for k, v in key.items())]
+    paired = [r for r in selected_rows(paired_path) if r["model"] in SEPARATORS]
+    joint = selected_rows(joint_path)
+    rows = paired + joint
+    if not rows:
+        return []
+    panel = rows[0]
+    n, pairs, draws = (int(panel[k]) for k in ("n_sources", "n_pairs", "draws"))
+    ids = panel["source_ids"].split()
+    if (not 0 <= n <= 17 or pairs != 7 * n or len(set(ids)) != n or len(ids) != n
+            or panel["coverage"] != ("FULL" if n == 17 else "PARTIAL")
+            or draws != (selection["draws"] if n >= 2 else 0)):
+        raise ValueError("Invalid common-source coverage in the frozen vocal comparison")
+    panel_keys = ("coverage", "source_ids", "n_sources", "n_pairs", "draws")
+    if (any(r[k] != panel[k] for r in rows for k in panel_keys) or len(joint) > 1
+            or len({r["model"] for r in paired}) != len(paired)):
+        raise ValueError("Frozen vocal summaries do not describe one common-source panel")
+    links = []
+    if paired:
+        links.append(f"[Hiệu ghép giọng của ứng viên]({report_link(paired_path)})")
+    if joint:
+        links.append(f"[Số lượt ghép bản phối và giọng]({report_link(joint_path)})")
+    lines = ["", "### Giọng của prompt-vocal so với blend ở cùng PQ bản phối", "",
+             f"Ở w={selection['selected_w']:g}, có đủ bảy biến thể trên cả ba bộ tách cho {n}/17 bài và {pairs}/119 cặp."]
+    checked = [r for r in rows if r["k4_status"] == "MATCH"]
+    if not checked or n < 2:
+        note = "Ước lượng ghép cần ít nhất hai bài đủ điểm." if n < 2 else "C3 đang đối chiếu các ước lượng ghép."
+        return [*lines, note, "", " · ".join(links)]
+    point = checked[0]
+    shared = ("target_mix_pq", "point_supported", "supported_draws", "missing_draws", "all_three_closer_draws")
+    matched, missing, closer = (int(point[k]) for k in ("supported_draws", "missing_draws", "all_three_closer_draws"))
+    if (any(r[k] != point[k] for r in checked for k in shared)
+            or not 0 <= closer <= matched <= draws or missing != draws - matched):
+        raise ValueError("Inconsistent PQ support across the frozen vocal comparisons")
+    target = float(point["target_mix_pq"])
+    lines.append(f"PQ bản phối của {n} bài là {target:.5f}. Có {matched}/{draws} lượt khớp blend và {missing} lượt thiếu giao.")
+    if point["point_supported"].lower() == "false":
+        lines.append("Đường blend trung bình trên các bài này thiếu giao PQ. Bảng để trống hiệu điểm trước blend.")
+    if n < 17:
+        lines.append("C3 dựng lại đường blend, PQ đích và các lượt lấy mẫu trên tập con này.")
+    verified = {r["model"]: r for r in paired if r["k4_status"] == "MATCH"}
+    if verified:
+        lines.extend(("", "R đo phần khoảng cách của S vượt sàn mà ứng viên thu hẹp. Hiệu khoảng cách lấy blend trừ ứng viên. "
+                      "ΔR dương khi ứng viên phục hồi nhiều hơn blend. CI95 của R dùng các lượt lấy lại bài. "
+                      "Hai CI95 so với blend chỉ dùng các lượt có giao.", "",
+                      "| Bộ tách | R của H-C1, % [CI95] | Hiệu khoảng cách [CI95] | ΔR trước blend, điểm phần trăm [CI95] |",
+                      "|---|---:|---:|---:|"))
+        for model, label in SEPARATORS.items():
+            if model in verified:
+                r = verified[model]
+                bad = int(r["undefined_den_on_supported_draws"])
+                if not 0 <= bad <= matched or (bad and (r["conditional_lo_recovery"] or r["conditional_hi_recovery"])):
+                    raise ValueError(f"Invalid conditional recovery interval for {model}")
+                recovery = effect_interval(r, "candidate_recovery", "lo_candidate_recovery", "hi_candidate_recovery", percent=True)
+                distance = effect_interval(r, "distance_gain", "conditional_lo_distance", "conditional_hi_distance")
+                gain = stem_recovery_interval(r)
+                if bad:
+                    gain += f" ({bad} lượt có mẫu số ≤ 0)"
+                lines.append(f"| {label} | {recovery} | {distance} | {gain} |")
+    if joint and joint[0]["k4_status"] == "MATCH":
+        r = joint[0]
+        if int(r["stem_supported"]) != matched or int(r["stem_wins"]) != closer:
+            raise ValueError("The joint stem counts disagree with the verified vocal summary")
+        if n == 17:
+            for ref in optional_summary(controls_path):
+                if (ref["target_arm"], ref["scope"], ref["nodes"], ref["n_sources"], ref["n_pairs"], ref["seed"],
+                        ref["reference"], ref["k4_status"]) != (selection["selected_arm"], "vocal_panel", "16", "17",
+                                                               "119", key["seed"], "BLEND_AT_MATCHED_PQ", "MATCH"):
+                    continue
+                if (int(ref["mix_joint_wins"]) != int(r["mix_wins"]) or int(ref["supported_draws"]) != matched
+                        or not math.isclose(float(ref["target_mix_pq"]), target, rel_tol=0, abs_tol=1e-10)):
+                    raise ValueError("Full-panel vocal comparison differs from the frozen blend reference")
+        lines.extend(("", "Bản phối đạt khi cả hai fidelity vượt blend ở cùng PQ và DFT0. Giọng đạt khi ứng viên "
+                      "gần stem tách từ bản sạch hơn blend theo cả ba bộ tách. Mọi lượt thiếu giao nằm trong mẫu số.", "",
+                      *mix_vocal_partition(r)))
+    return [*lines, "", " · ".join(links)]
 
 
 def stem_grid_results(rows, path):
@@ -2483,6 +2639,8 @@ def main():
     parser.add_argument("--post-summary", type=Path, help="C3's four-source POST PQ and ViSQOL summary")
     parser.add_argument("--comparison-dir", type=Path, help="C3 summary directory containing e3_paired.csv")
     parser.add_argument("--joint-dir", type=Path, help="C3 directory with joint controls and blend support on the matching grid")
+    parser.add_argument("--vocal-pair-dir", type=Path,
+                        help="C3's partial or full paired stem release for the frozen prompt-vocal candidate.")
     parser.add_argument("--operating-dir", type=Path, action="append", default=[],
                         help="Add a C3 FOCUS operating_points.csv directory for the four paired fidelity contrasts.")
     parser.add_argument("--eq-dir", type=Path, help="C3 summary directory for the single-effect FOCUS EQ comparator")
@@ -2500,6 +2658,13 @@ def main():
     c2_dir = base.parent.parent / "c2"
     freeze = c2_dir / "jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
     selected = json.loads(freeze.read_text()) if freeze.is_file() else None
+    vocal_pair_dir = args.vocal_pair_dir or base / "sc203-c3-v34-hc1-frozen-vocal17-k4-r1"
+    vocal_control_path = base / "sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv"
+    paired_vocal_lines = []
+    if selected and (args.vocal_pair_dir or allarms or args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2"):
+        paired_vocal_lines = frozen_paired_vocals(vocal_pair_dir, selected, vocal_control_path)
+    if args.vocal_pair_dir and not paired_vocal_lines:
+        parser.error(f"No paired vocal summary for the selected candidate in {vocal_pair_dir}")
     candidate_power, candidate_arm = [], None
     if args.candidate_e0:
         power_file, candidate_arm = args.candidate_e0
@@ -2764,9 +2929,11 @@ def main():
                     f"CI95 dùng {mel['supported_draws']}/{mel['draws']} lượt có giao. "
                     f"Cả hai hiệu dương trong {mel['joint_fidelity_wins']}/{mel['draws']} lượt. "
                     f"[Phép so đã được C3 tính lại]({report_link(checked_file)})"))
-            selection_lines.extend(frozen_vocal_reference(
-                base / "sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv",
-                freeze_k4 / "frozen_operating_k4.csv", selected))
+            operating_path = freeze_k4 / "frozen_operating_k4.csv"
+            pq_profile = base / "sc203-c3-v34-hc1-frozen0500-pq-profile-r1"
+            selection_lines.extend(frozen_spectral_comparisons(pq_profile / "matched_lsd_visqol.csv", operating_path, selected))
+            selection_lines.extend(frozen_vocal_reference(vocal_control_path, operating_path, selected))
+            selection_lines.extend(paired_vocal_lines)
             xband_jobs = c2_dir / "jobs"
             selection_lines.extend(xband_contributions(
                 xband_jobs / "c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv",
@@ -2775,6 +2942,9 @@ def main():
                 xband_jobs / "c2-v34-r2-xband-fit8-r1/collected/round2-xband", selected["selected_w"]))
             selection_lines.extend(scalar_power_bound(
                 base / "sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv", selected))
+            selection_lines.extend(frozen_pq_profile(pq_profile / "dft0_pq_power.csv", selected))
+    if args.vocal_pair_dir and not selection_lines:
+        selection_lines.extend(paired_vocal_lines)
     e0_lines = []
     if grid_sizes == {"16"} and dft_release and candidate_arm != PRACTICAL[1]:
         e0_lines = design_power_summary(base / "sc203-c3-v34-joint-power16-r1/joint_power.csv", PRACTICAL[1])
