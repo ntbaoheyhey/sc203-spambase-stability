@@ -1,5 +1,15 @@
 # Công việc C3-v34
 
+## Công việc hiện tại
+
+- DONE cho C1-125. Pin 47ccf6c3cf gồm lưới 16 toàn tập, K4 ở cả hai lưới và bảng nghệ sĩ EXT đã đủ 11/11 cặp. C1 nhận MERGE_READY C3-v34-084.
+- DONE cho E0 trên cơ cấu FIT. C3-v34-087 giao 325 kịch bản toàn luật, C3-v34-086 giao 75 kịch bản hiệu chuẩn. Ở w=0,25, xác suất thiết kế là 12,81% ở n=128 và 48,05% ở n=256. Chưa có cỡ mẫu đạt 80% cho w dương trong các phương án đã thử. Quyết định G1 và điểm vận hành thuộc C1/C2.
+- IN PROGRESS cho nhà máy điểm. Shuffle đã đủ 3.648/3.648 thành phần trên 32 nguồn. Ghép ViSQOL và FAD của shuffle với E3 cùng w. Thu các thành phần CLAP và ViSQOL đang chạy cho blend/M1, DFT0, POST và năm nội điểm. Dùng điểm đó cho bảng DeepAFx trên dark/xband.
+- IN PROGRESS cho vocal. C3-v34-085 đã giao kết quả tuyệt đối của POST và 2.142/2.142 khoảng cách POST/năm nội điểm trên 17 nguồn. Thu hai lượt phương pháp và blend/M1 đang chạy. Ghép các checkpoint trên Kaggle với `--summary-only --source-table --paired-controls --focus-eq-table`.
+- DONE cho đầu vào DEV_GATE, đủ 2.100 hàng trên 300 nguồn. G1 ở DRAFT và đã chấm 0 điểm. EXT có 94 bài đủ đoạn 30 giây và đã đối chiếu tên bài/nghệ sĩ. Còn quyền nghiên cứu của 54 bài DSD. MUSHRA giữ bản nháp P3.
+
+## Các mốc theo thứ tự bàn giao
+
 - DONE. Đã khóa split theo nguồn, gom DEV_FIT32, giao baseline 19 loại và năm nhóm, bảng nguồn × arm × metric, E0 theo mask FOCUS, bốn biên NI, K4 oracle E2 tại PQ khớp và pilot power. C, X, Cv_FLOAT, S có PQ trên cả 224 cặp. Gói PQ tham chiếu ban đầu nằm trong `outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/`.
 - DONE lưới 11. E3 PQ/fast đủ 2.240 thành phần. e3-blend11-full32-r1 đã giao C1-105/113/114 trên cả 32 nguồn và 28 nguồn FOCUS. Có 20 bảng, gồm mọi giao trung bình, số lượt thiếu, bảng nguồn sau mask và hiệu nhỏ hơn khi ghép thêm IAD-S. E3 ViSQOL đủ 1.120 điểm và E0 bảy NI đã giao C3-v34-073. POST/năm nội điểm đã đủ PQ/fast để tổng hợp lưới 16.
 - IN PROGRESS. C2-105 ở 1771d7feed bổ sung IAD-shuffle trên cùng 224 cặp. Đã thu đủ `shuffle-donor-r1` của cementtttt. K4 cho C1-099 đã khớp cả 15 contrast trên 32 nguồn trong `sc203-c3-v34-donor-k4-r1/donor_k4.csv`. Đã thu `shuffle32-r1` với 2.496/3.648 thành phần. Lượt resume cùng plan giữ toàn bộ điểm đã ghi và chấm phần thiếu. Ghép shuffle, hai đường đối chứng và S lặp trong shuffle-joint11-r1. Ghép E3 đúng X từng w, dùng lại điểm ở các cặp có PCM đồng nhất. Phép chiếu nguồn cho và hai hiệu MSE dùng support stereo [0, 1320960). Giao bảng theo nguồn và CI95.

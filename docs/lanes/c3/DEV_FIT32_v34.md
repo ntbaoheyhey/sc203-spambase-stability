@@ -290,7 +290,19 @@ C3 đã tính lại tử số, mẫu số, tỷ lệ và các CI95 từ 24 kho�
 
 Tỷ lệ là thương của hai trung bình theo nguồn. Ở cả bốn mức w, mẫu số dương trong cả 10.000 lượt bootstrap ghép, seed 20261120. Với hai nguồn, các cận percentile chỉ phản ánh hai nguồn quan sát. Phép đo dựa trên stem do separator tách, trên dữ liệu SonicMaster đã thấy khi huấn luyện. Endpoint thực dụng của E3 dùng latent dự đoán và so với S. [Đủ bốn mức w và ba separator](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-oracle2-resume-r1/oracle_vocal_summary.csv)
 
-## POST trên bốn nguồn có waveform
+## POST trên 32 nguồn DEV_FIT
+
+So với S, POST tăng nhẹ Audiobox PQ nhưng giảm cả hai thước đo fidelity trên toàn bộ 32 nguồn và trên FOCUS. CI95 ở mỗi hàng lấy lại nguồn 10.000 lần sau khi bình quân các biến thể đủ điều kiện trong từng nguồn. [Hiệu POST trừ S theo panel](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/focus_scores.csv)
+
+| Panel | Nguồn / cặp | ΔPQ [CI95] | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | +0,02107 [0,01165 đến 0,03276] | −0,02105 [−0,02527 đến −0,01697] | −0,15181 [−0,26867 đến −0,04766] |
+| FOCUS | 28 / 140 | +0,02097 [0,01098 đến 0,03316] | −0,02061 [−0,02522 đến −0,01622] | −0,15900 [−0,30345 đến −0,03011] |
+| Nguồn có giọng | 17 / 119 | +0,02332 [0,00826 đến 0,04266] | −0,01801 [−0,02311 đến −0,01328] | −0,19821 [−0,38045 đến −0,04322] |
+
+Trên 17 nguồn có giọng, khoảng cách giữa stem của POST và stem của C là 1,02255 [CI95 0,92567 đến 1,12484] theo HTDemucs, 1,01735 [0,91569 đến 1,11869] theo SCNet-small và 1,02035 [0,92469 đến 1,12008] theo Mel-Band RoFormer. Bảng có đủ khoảng cách của POST và năm α mới trên 119 cặp cho cả ba separator. [Khoảng cách theo arm và separator](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-post-mid32-r1/vocal_summary.csv)
+
+### Pilot POST trên bốn nguồn E2
 
 Trên bốn nguồn E2 của DEV_FIT32, POST tăng nhẹ Audiobox PQ và giảm ViSQOL so với S. Cả 28 cặp đều có đủ hai thành phần mới. Mỗi nguồn đóng góp trung bình bảy biến thể. CI95 lấy mẫu theo nguồn 10.000 lần với seed 20261120.
 
@@ -299,7 +311,7 @@ Trên bốn nguồn E2 của DEV_FIT32, POST tăng nhẹ Audiobox PQ và giảm 
 | Audiobox PQ | 4 / 28 | 7,38814 [6,45765 đến 8,15900] | +0,01317 [+0,00137 đến +0,02424] |
 | ViSQOL | 4 / 28 | 3,60673 [3,52080 đến 3,68778] | −0,20421 [−0,27424 đến −0,12168] |
 
-Các tệp C/X/S khớp với lượt tham chiếu gốc. Bảng Pareto có thể dùng PQ này cùng Mel-SSIM và Multi-Mel-SNR trên chính bốn nguồn. Điểm trên 28 nguồn còn lại phụ thuộc vào waveform của C4. [Bảng POST và hiệu ghép với S](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
+Các tệp C/X/S khớp với lượt tham chiếu gốc. Gói pilot lưu riêng PQ và ViSQOL trên bốn nguồn để tái tạo số đã trích. [Bảng POST và hiệu ghép với S](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
 
 C3 đã tính lại hai hiệu POST trừ S từ 56 điểm thành phần POST và các hàng S gốc. Cả hai trung bình và bốn cận CI95 khớp với bảng trên, sai khác lớn nhất 2,78 × 10⁻¹⁷. [K4 POST cho bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv)
 

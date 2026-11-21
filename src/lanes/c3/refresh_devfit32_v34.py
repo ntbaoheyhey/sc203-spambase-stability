@@ -116,14 +116,19 @@ def main(spec,out):
         profile_power(spec,scores,out)
         return
     spec['data']=[[k,a,v] for (k,a),v in scores.items()]
+    if spec.get('matched_null_only'):
+        from joint_power_v34 import calibrate_matched_null
+        calibrate_matched_null(spec, out)
+        return
     if spec.get('grid_points') == 16 and 'baseline' in spec:
         grid = blend_grid(spec)
         spec['baseline'] = [a for a in spec['baseline'] if a not in grid] + grid
         spec['expected'] = list(dict.fromkeys(spec['baseline']+spec['expected']))
-    if spec.get('focus_eq_only'):
+    if spec.get('focus_eq_only') or spec.get('include_focus_eq'):
         from focus_eq_v34 import summarize as focus_eq
         focus_eq(spec,scores,embeddings,out)
-        return
+        if spec.get('focus_eq_only'):
+            return
     if spec.get('run_pq_support'):
         from pq_support_v34 import summarize as pq_support
         pq_support(spec,out,include_covariance=spec.get('only_pq_support',False))

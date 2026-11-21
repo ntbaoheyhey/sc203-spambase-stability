@@ -23,10 +23,15 @@ if __name__=='__main__':
     p.add_argument('--blend-crossings', action='store_true', help='Export every mean-curve alpha solution and retain every draw on Kaggle')
     p.add_argument('--dft0-covariance', action='store_true', help='Report both PQ variances, their covariance and the paired E3-DFT0 SD')
     p.add_argument('--scalar-guard-power', action='store_true', help='Bound full-rule power with the available FOCUS noninferiority tests')
+    p.add_argument('--matched-null-only', action='store_true', help='Calibrate the matched PQ tests on the uniform FOCUS source distribution')
     p.add_argument('--focus-sources-only', action='store_true', help='Refresh the masked per-source PQ and fidelity table')
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
+    p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
+    if args.include_focus_eq and any((args.focus_eq_only, args.tables_only, args.fad_only, args.pq_support_only,
+            args.focus_sources_only, args.pq_profile_only, args.matched_null_only, args.blend_k4_w0250_from)):
+        p.error('--include-focus-eq belongs to a regular table refresh')
     if args.blend_k4_w0250_from:
         args.blend_k4 = True
     if args.focus_sources_only and any((args.e3,args.fad,args.noise_controls,args.joint_power,args.blend_crossings,
@@ -35,10 +40,14 @@ if __name__=='__main__':
         p.error('--focus-sources-only produces the FOCUS source table')
     if args.scalar_guard_power and any((args.tables_only,args.fad_only,args.pq_profile_only,args.pq_support_only,args.focus_eq_only)):
         p.error('--scalar-guard-power is part of a regular scalar refresh')
-    if args.joint_power and args.grid_points == 11:
+    if args.matched_null_only and any((args.e3,args.fad,args.joint_power,args.blend_k4,args.blend_crossings,
+            args.noise_controls,args.pq_support,args.pq_support_only,args.dft0_covariance,args.scalar_guard_power,
+            args.tables_only,args.fad_only,args.pq_profile_only,args.focus_eq_only,args.focus_sources_only)):
+        p.error('--matched-null-only produces the matched null calibration table')
+    if (args.joint_power or args.matched_null_only) and args.grid_points == 11:
         p.error('C1-113 requires the frozen 16-point grid for full-rule power')
     if args.grid_points is None:
-        args.grid_points = 16 if args.joint_power else 11
+        args.grid_points = 16 if args.joint_power or args.matched_null_only else 11
     e3_original = 'vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
     if args.blend_k4:
         args.e3 = args.pq_support = True
@@ -84,11 +93,13 @@ if __name__=='__main__':
         if args.pq_support_only:outputs={'e3_pq_support.csv','e3_focus_covariance.csv'}
         if args.tables_only:
             outputs = TABLES
-        if args.focus_eq_only:
-            outputs = {'focus_eq_summary.csv','focus_eq_sources.csv','focus_eq_fad.csv'}
+        eq_tables = {'focus_eq_summary.csv','focus_eq_sources.csv','focus_eq_fad.csv'}
+        if args.focus_eq_only:outputs = eq_tables
+        if args.include_focus_eq:outputs.update(eq_tables)
         if args.pq_profile_only:
             outputs = {'dft0_pq_profiles.csv','dft0_pq_power.csv'}
         if args.blend_k4_w0250_from:outputs={'e3_blend_k4.csv'}
+        if args.matched_null_only:outputs={'matched_null_calibration.csv'}
         if args.fad_only:
             outputs = {'fad32.csv'}
         collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
@@ -111,10 +122,12 @@ if __name__=='__main__':
                     run_joint_power=args.joint_power,run_e3=args.e3,
                     run_pq_support=args.pq_support,only_pq_support=args.pq_support_only,only_tables=args.tables_only)
         spec['focus_eq_only'] = args.focus_eq_only
+        spec['include_focus_eq'] = args.include_focus_eq
         spec['grid_points'] = args.grid_points
         spec['export_blend_crossings'] = args.blend_crossings
         spec['dft0_covariance'] = args.dft0_covariance
         spec['scalar_guard_power'] = args.scalar_guard_power
+        spec['matched_null_only'] = args.matched_null_only
         spec['focus_sources_only'] = args.focus_sources_only
         if args.pq_profile_only:
             with (OUT/'devfit32_v34/e0_label_profile_support.csv').open() as f:
@@ -125,13 +138,13 @@ if __name__=='__main__':
         spec['transported_scores'] = transported
         kernels = list(dict.fromkeys(ref for ref in [*args.batch,*args.prior_fad] if ref not in transported))
         if args.prior_reference_clap:
-            if not (args.fad or args.joint_power or args.focus_eq_only):
+            if not (args.fad or args.joint_power or args.focus_eq_only or args.include_focus_eq):
                 p.error('--prior-reference-clap is used with --fad or --joint-power')
             spec['prior_clap'] = prior_reference_clap()
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
         if args.pq_support:names+=('pq_support_v34',)
-        if args.focus_eq_only:names+=('focus_eq_v34',)
+        if args.focus_eq_only or args.include_focus_eq:names+=('focus_eq_v34',)
         if args.pq_profile_only:names+=('dft0_pq_power_v34',)
         if args.blend_crossings:names+=('joint_controls_v34',)
         if args.blend_k4:
