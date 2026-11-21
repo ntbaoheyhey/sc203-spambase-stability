@@ -1,0 +1,254 @@
+"""Independent PQ/fast check of the point frozen in C2-147, from per-variant observations."""
+import json
+import math
+from collections import defaultdict
+
+import numpy as np
+
+from blend_k4_v34 import mean_crossings
+from e0_focus_v34 import write
+from iad_s_k4_v34 import match_one
+from scalar_k4_v34 import DRAWS, METRICS, SEED, locked_focus
+
+
+def check_fields(result, published, exact, numeric, errors=(), *, tolerance=1e-10):
+    agrees = all(str(result[k]) == str(published.get(k)) for k in exact)
+    distances = list(errors)
+    for key in numeric:
+        value, old = result[key], published.get(key)
+        if value is None or old in ('',None):
+            agrees &= value is None and old in ('',None)
+        else:
+            distances.append(abs(float(value)-float(old)))
+    error = max(distances, default=0.)
+    result.update(max_abs_difference=error, k4_status='MATCH' if agrees and all(math.isfinite(d) for d in distances) and error<=tolerance else 'REVIEW')
+
+
+def bounds(values):
+    if not len(values):
+        return None,None
+    return tuple(np.percentile(values,[2.5,97.5]))
+
+
+def verify_e3_reference(spec, root, out):
+    from blend_k4_v34 import panel_means
+    from iad_s_k4_v34 import strength_intervals
+    from scalar_k4_v34 import ARMS, read_component_batch
+
+    members, plan, old = spec['members'], spec['frozen_e3_k4'], spec['reported']
+    assert spec['e3_grid']==ARMS
+    raw = read_component_batch(root,spec['original'],spec['lock'],members,ARMS,expected_plan=spec['e3_plan'])
+    raw.update(read_component_batch(root,plan['batch'],spec['lock'],members,plan['batch_arms'],expected_plan=plan['plan_id']))
+    _, focus = locked_focus(members)
+    means,n = panel_means(focus,members,raw,[plan['arm']])
+    assert (n,len(focus))==(28,140)
+    target,curve = means[:,-1],means[:,:-1]
+    gaps = np.asarray([match_one(t,c) for t,c in zip(target,curve)])
+    supported = np.isfinite(gaps[1:]).all(axis=1)
+    wins = int((supported & (gaps[1:]>0).all(axis=1)).sum())
+    roots = strength_intervals(target[0,0],curve[0])
+    previous_roots = old['mean_crossings_e3_w']
+    root_errors = [abs(a-b) for pair,previous in zip(roots,previous_roots) for a,b in zip(pair,previous)]
+    rows = []
+    for j, metric in enumerate(METRICS[1:]):
+        lo,hi = bounds(gaps[1:,j][supported])
+        row = dict(scope='FOCUS_union',arm=plan['arm'],reference='E3_matched_PQ',metric=metric,
+                   n_sources=n,n_pairs=len(focus),seed=SEED,draws=len(supported),target_pq=target[0,0],
+                   mean_e3_w_intervals=json.dumps(roots),supported_draws=int(supported.sum()),
+                   missing_crossings=int((~supported).sum()),joint_fidelity_wins=wins,
+                   delta=float(gaps[0,j]) if roots else None,conditional_lo=lo,conditional_hi=hi,
+                   freeze_commit=plan['freeze_commit'],checkpoint_sha256=plan['checkpoint'],
+                   c3_source_commit=plan['published_commit'],c2_result_sha256=spec['report_sha256'],
+                   candidate_ref=plan['batch'],candidate_plan=plan['plan_id'],e3_ref=spec['original'],e3_plan=spec['e3_plan'])
+        check_fields(row,dict(old,**old[metric]),
+                     ('n_sources','n_pairs','seed','draws','supported_draws','missing_crossings','joint_fidelity_wins'),
+                     ('target_pq','delta','conditional_lo','conditional_hi'),root_errors)
+        if len(roots)!=len(previous_roots):
+            row['k4_status']='REVIEW'
+        rows.append(row)
+    out.mkdir(exist_ok=True)
+    write(out/'frozen_e3_reference_k4.csv',rows)
+
+
+def verify_point(plan, raw, grid, scope, groups, sample, old, published_roots):
+    arm = plan['arm']
+    n = len(groups)
+    controls = [arm,'DFT0_SONIC',*grid]
+    values = np.asarray([[[math.fsum(raw[k,a][m] for k in keys)/len(keys) for m in METRICS]
+                          for a in controls] for keys in groups])
+    assert np.isfinite(values).all()
+    counts = np.vstack([np.ones(n,dtype=int),np.column_stack([(sample==i).sum(axis=1) for i in range(n)])])
+    means = (counts @ values.reshape(n,-1)/n).reshape(-1,len(controls),len(METRICS))
+    target, fixed, curves = means[:,0], means[:,1], means[:,2:]
+    matched = np.asarray([match_one(a,c) for a,c in zip(target,curves)])
+    direct = target[:,1:] - fixed[:,1:]
+    supported = np.isfinite(matched[1:]).all(axis=1)
+    blend_win = supported & (matched[1:]>0).all(axis=1)
+    fixed_win = (direct[1:]>0).all(axis=1)
+    joint = int((blend_win & fixed_win).sum())
+    result = dict(scope=scope,arm=arm,seed=SEED,n_sources=n,n_pairs=sum(map(len,groups)),
+                  draws=len(sample),target_pq=target[0,0],dft0_pq=fixed[0,0],s_pq=curves[0,0,0],
+                  status='SUPPORTED' if np.isfinite(matched[0]).all() else 'OUTSIDE_MEAN_CURVE',
+                  supported_draws=int(supported.sum()),missing_crossings=int((~supported).sum()),
+                  both_beat_blend=int(blend_win.sum()),both_beat_dft0=int(fixed_win.sum()),
+                  joint_wins=joint,joint_win_rate=joint/len(sample))
+    numeric = ['target_pq','dft0_pq','s_pq','joint_win_rate']
+    errors = []
+    roots_match = True
+    for j,metric in enumerate(METRICS[1:]):
+        blend_key, fixed_key = 'blend_'+metric, 'dft0_'+metric
+        result[blend_key] = matched[0,j] if np.isfinite(matched[0,j]) else None
+        result[blend_key+'_conditional_lo'],result[blend_key+'_conditional_hi'] = bounds(matched[1:,j][supported])
+        result[fixed_key] = direct[0,j]
+        result[fixed_key+'_lo'],result[fixed_key+'_hi'] = bounds(direct[1:,j])
+        result[fixed_key+'_conditional_lo'],result[fixed_key+'_conditional_hi'] = bounds(direct[1:,j][supported])
+        numeric.extend((blend_key,blend_key+'_conditional_lo',blend_key+'_conditional_hi',fixed_key,
+                        fixed_key+'_lo',fixed_key+'_hi',fixed_key+'_conditional_lo',fixed_key+'_conditional_hi'))
+        intervals, strongest, _ = mean_crossings(target[0],curves[0],grid,j+1)
+        result['mean_pq_roots'] = len(intervals)
+        result['alpha_intervals'] = json.dumps(intervals)
+        result['strongest_alpha_'+metric] = json.dumps(strongest)
+        valid = [r for r in published_roots if r['status'] in ('POINT','PLATEAU')]
+        for current, reported in [(intervals,valid),(strongest,[r for r in valid if r['strongest_'+metric]=='True'])]:
+            expected = sorted((float(r['alpha_lo']),float(r['alpha_hi'])) for r in reported)
+            roots_match &= len(current) == len(expected)
+            errors.extend(abs(x-y) for a,b in zip(current,expected) for x,y in zip(a,b))
+    exact = ('scope','arm','seed','n_sources','n_pairs','draws','status','supported_draws','missing_crossings',
+             'both_beat_blend','both_beat_dft0','joint_wins','mean_pq_roots')
+    check_fields(result,old,exact,numeric,errors)
+    if not roots_match:
+        result['k4_status'] = 'REVIEW'
+    return result
+
+
+def verify_guards(plan, members, raw, groups, sample):
+    published = {r['metric']:r for r in plan['guards']}
+    assert len(published)==len(plan['guards'])==8 and set(published)==set(plan['limits'])|{'visqol','fad_clap'}
+    result = []
+    for metric,limit in plan['limits'].items():
+        changes = np.full(len(groups),np.nan)
+        n_target = pairs = scored_pairs = 0
+        label = limit.get('label')
+        for i,all_keys in enumerate(groups):
+            keys = [k for k in all_keys if not label or (members[k]['types']==[label] and not members[k]['hidden_clipping'][0])]
+            if not keys:
+                continue
+            n_target += 1
+            pairs += len(keys)
+            left = [raw[k,plan['arm']].get(metric) for k in keys]
+            right = [raw[k,limit['reference']].get(metric) for k in keys]
+            if all(v is not None and math.isfinite(v) for v in left+right):
+                changes[i] = math.fsum(x-y for x,y in zip(left,right))/len(keys)
+                scored_pairs += len(keys)
+        valid = np.isfinite(changes)
+        row=dict(scope='FOCUS_union',arm=plan['arm'],seed=SEED,metric=metric,reference=limit['reference'],
+                 direction=limit['direction'],point_margin=limit['margin'],target_sources=n_target,target_pairs=pairs,
+                 n_sources=int(valid.sum()),n_pairs=scored_pairs,planned_draws=len(sample),supported_draws=0,
+                 delta=None,lo=None,hi=None,point_pass=None,status='MISSING')
+        if n_target and row['n_sources']==n_target:
+            point=math.fsum(changes[valid])/n_target
+            sampled = changes[sample]
+            denominator = np.isfinite(sampled).sum(axis=1)
+            keep = denominator>0
+            lo,hi = bounds(np.nansum(sampled[keep],axis=1)/denominator[keep])
+            row.update(status='COMPLETE',delta=point,lo=lo,hi=hi,supported_draws=int(keep.sum()),
+                       point_pass=bool(point>limit['margin'] if limit['direction']=='lower' else point<limit['margin']))
+        exact = ['scope','arm','seed','metric','reference','direction','target_sources','target_pairs','n_sources',
+                 'n_pairs','planned_draws','supported_draws','status','point_pass']
+        if label:
+            row['mask']='locked_single_'+label
+            exact.append('mask')
+        check_fields(row,published[metric],exact,('delta','lo','hi','point_margin'))
+        result.append(row)
+    for metric in ('visqol','fad_clap'):
+        previous=published[metric]
+        assert previous['status']=='MISSING' and not previous['point_pass']
+        result.append(dict(scope='FOCUS_union',arm=plan['arm'],seed=SEED,metric=metric,reference='S',
+                           status='MISSING',k4_status='PENDING_QUALITY',n_sources=0,n_pairs=0,
+                           target_sources=len(groups),target_pairs=sum(map(len,groups))))
+    return result
+
+
+def verify_frozen(plan, members, raw, grid, out):
+    _,focus=locked_focus(members)
+    panels={'FOCUS_union':focus,'DEV_FIT32':set(members),'vocal_panel':{k for k,r in members.items() if r['vocal_label']=='vocal'}}
+    published={r['scope']:r for r in plan['points']}
+    assert len(plan['points'])==3 and published.keys()==panels.keys()
+    points, guards = [], []
+    for scope,keys in panels.items():
+        by_source=defaultdict(list)
+        for k in sorted(keys):
+            by_source[members[k]['source_id']].append(k)
+        groups=[by_source[sid] for sid in sorted(by_source)]
+        n=len(groups)
+        sample=np.random.Generator(np.random.PCG64(SEED)).integers(n,size=(DRAWS,n))
+        roots=[r for r in plan['roots'] if r['scope']==scope]
+        points.append(verify_point(plan,raw,grid,scope,groups,sample,published[scope],roots))
+        if scope=='FOCUS_union':
+            guards=verify_guards(plan,members,raw,groups,sample)
+    for row in points+guards:
+        row.update(weight=plan['weight'],checkpoint_sha256=plan['checkpoint'],freeze_commit=plan['freeze_commit'],
+                   published_commit=plan['published_commit'])
+    out.mkdir(exist_ok=True)
+    write(out/'frozen_operating_k4.csv',points)
+    write(out/'frozen_guard_k4.csv',guards)
+
+
+def verify_quality(plan, members, raw, vectors, out):
+    """Check ViSQOL by explicit source draws and FAD by thin SVD on the original CLAP features."""
+    from fad_k4_v34 import sample_rows, svd_distance
+    from scalar_k4_v34 import read_table
+    from threadpoolctl import threadpool_limits
+
+    arm = plan['arm']
+    _, focus = locked_focus(members)
+    by_source = defaultdict(list)
+    for key in sorted(focus):
+        by_source[members[key]['source_id']].append(key)
+    groups = [by_source[s] for s in sorted(by_source)]
+    n = len(groups)
+    assert (n,len(focus))==(28,140)
+    draws = np.random.Generator(np.random.PCG64(SEED)).integers(n,size=(DRAWS,n))
+    published = {r['metric']:r for r in read_table(out/'operating_guards.csv')
+                 if r['scope']=='FOCUS_union' and r['arm']==arm}
+    rows = []
+    for metric,sense,margin in [('visqol','lower',-.02),('fad_clap','upper',.02)]:
+        if metric=='visqol':
+            complete = [g for g in groups if all(raw.get((k,a),{}).get(metric) is not None for k in g for a in (arm,'S'))]
+        else:
+            complete = [g for g in groups if all((k,a) in vectors for k in g for a in (arm,'S','C'))]
+        row = dict(plan,scope='FOCUS_union',reference='S',metric=metric,seed=SEED,planned_draws=DRAWS,
+                   target_sources=n,target_pairs=len(focus),n_sources=len(complete),n_pairs=sum(map(len,complete)),
+                   direction=sense,point_margin=margin,supported_draws=0,status='MISSING',
+                   delta=None,lo=None,hi=None,point_pass=None)
+        old = published[metric]
+        if len(complete)<n:
+            row['k4_status'] = 'PENDING_QUALITY' if old['status']=='MISSING' else 'REVIEW'
+            rows.append(row)
+            continue
+        if metric=='visqol':
+            differences = np.array([math.fsum(raw[k,arm][metric]-raw[k,'S'][metric] for k in group)/len(group)
+                                    for group in groups])
+            point = differences.mean()
+            sampled = differences[draws].mean(axis=1)
+        else:
+            offsets = np.cumsum([0,*map(len,groups)])
+            indices = [np.arange(left,right) for left,right in zip(offsets,offsets[1:])]
+            clean = np.asarray([vectors[g[0],'C'] for g in groups],dtype=np.float64)
+            assert all(np.array_equal(clean[i],vectors[k,'C']) for i,g in enumerate(groups) for k in g)
+            candidate, reference = [np.asarray([vectors[k,a] for g in groups for k in g],dtype=np.float64) for a in (arm,'S')]
+            def difference(draw):
+                weights = sample_rows(draw,indices)
+                return svd_distance(candidate,clean,weights)-svd_distance(reference,clean,weights)
+            with threadpool_limits(limits=1):
+                point = difference(np.arange(n))
+                sampled = np.asarray([difference(draw) for draw in draws])
+        assert np.isfinite(point) and np.isfinite(sampled).all()
+        lo,hi = bounds(sampled)
+        row.update(status='COMPLETE',delta=point,lo=lo,hi=hi,supported_draws=len(sampled),
+                   point_pass=bool(point>margin if sense=='lower' else point<margin))
+        check_fields(row,old,('arm','scope','metric','reference','seed','direction','status','planned_draws',
+                              'supported_draws','target_sources','target_pairs','n_sources','n_pairs','point_pass'),
+                     ('delta','lo','hi','point_margin'),tolerance=1e-8 if metric=='fad_clap' else 1e-10)
+        rows.append(row)
+    write(out/'frozen_quality_k4.csv',rows)

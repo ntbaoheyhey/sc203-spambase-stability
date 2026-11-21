@@ -252,20 +252,30 @@ def scalar_guard_power(spec, values, out):
 def summarize(spec, vectors, out):
     from threadpoolctl import threadpool_limits
     members=spec['rows']; values={(k,a):v for k,a,v in spec['data']}
-    with (out/'focus_type_margins.csv').open() as stream:
-        margin={r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
+    frozen = spec.get('frozen_power')
+    if frozen:
+        margin = frozen['type_margins']
+        practical = [frozen['arm']]
+        if frozen['arm'] not in operating_grid(spec):
+            raise ValueError('Frozen arm does not belong to the declared E0 family')
+    else:
+        with (out/'focus_type_margins.csv').open() as stream:
+            margin={r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
+        if 'e0_candidate_family' in spec:
+            practical = operating_grid(spec)
+        else:
+            practical = sorted({a for _,a in values if a.startswith('IAD_SONIC_w')}) or ['IAD_SONIC_PENDING']
     assert set(margin)==set(TYPE_ENDPOINTS)
     guard_margins=np.array([.02,KL_MARGIN,*[margin[k] for k in TYPE_ENDPOINTS],.02])
-    if 'e0_candidate_family' in spec:
-        practical = operating_grid(spec)
-    else:
-        practical = sorted({a for _,a in values if a.startswith('IAD_SONIC_w')}) or ['IAD_SONIC_PENDING']
     results=[]
     def save_results():
         for row in results:
             row.update(grid_points=len(FROZEN_BLENDS),dft0_arm='DFT0_SONIC',dft0_w=1,
                        resampling_population='DEV_FIT_FOCUS_union',source_weights='uniform',
                        full_gate_power_status='NOT_IDENTIFIED_FROM_EMPIRICAL_FIT')
+            if frozen:
+                row.update(weight=frozen['weight'], checkpoint_sha256=frozen['checkpoint_sha256'],
+                           freeze_commit=frozen['freeze_commit'], focus_pin=spec['focus_pin'], split_lock=spec['lock'])
         path=out/'joint_power.csv'
         tmp=path.with_suffix('.tmp')
         with tmp.open('w',newline='') as stream:

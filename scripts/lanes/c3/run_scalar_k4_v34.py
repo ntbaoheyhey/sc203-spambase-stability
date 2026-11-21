@@ -8,11 +8,11 @@ import math
 import subprocess
 from pathlib import Path
 
-from devfit32_inputs_v34 import E3_VISQOL_REF, OUT, cohort, e3_visqol_rows
+from devfit32_inputs_v34 import E3_VISQOL_REF, OUT, cohort, e3_visqol_rows, scalars
 from kaggle_v34 import collect, program, submit
 
 
-def original_blend_grid(members, lock):
+def original_blend_grid(members, lock, s_metrics=()):
     """Project legacy fast scores and the original available blend PQ coordinates."""
     grid = {'S','X',*[f'BLEND_{i:02d}' for i in range(1,10)]}
     fast = ['blend-m1-fast-r1', *[f'blend-m1-p{i:03}-fast-r1' for i in range(2,9)]]
@@ -36,6 +36,8 @@ def original_blend_grid(members, lock):
             if job in fast:
                 assert slot not in records
                 records[slot] = dict(mel_ssim=row['mel_ssim'], mmsnr=row['mmsnr']['value'])
+                if arm=='S' and s_metrics:
+                    records[slot].update({m:v for m,v in scalars(row) if m in s_metrics and v is not None})
                 pins[slot] = wave
             else:
                 assert wave == pins[slot] and 'pq' not in records[slot]
@@ -145,6 +147,37 @@ def published_mix_stem_margins():
                 mix_supported=int(mix['supported_draws']),stem_supported=stem_support)
 
 
+def frozen_round_two_plan(lock):
+    """Bind the C2-147 decision, submitted checkpoint and tables that supplied the decision."""
+    pin = '358a4e64bb7094e3f13d962421bdbb89daa95906'
+    def at(commit, path):
+        return subprocess.check_output(['git','show',commit+':'+path],text=True)
+    decision = json.loads(at(pin,'outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json'))
+    request = json.loads(at(decision['request_commit'],'outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json'))
+    arm = decision['selected_arm']
+    assert decision['status']=='COMPLETE_ROUND2_SELECTION' and decision['decision']=='C2-141'
+    assert request['renderer_provenance']['checkpoint_sha256']==decision['checkpoint_sha256']
+    assert request['split']=='DEV_FIT' and not request['gate_eligible'] and request['split_lock_sha256']==lock
+    assert arm in request['requested_comparisons']['operating_point']['target_arms']
+    assert arm.rsplit('_w',1)[1] == f"{round(decision['selected_w']*1000):04d}"
+    def published(name):
+        body=at(decision['c3_commit'],decision['c3_output']+'/'+name+'.csv')
+        return [r for r in csv.DictReader(io.StringIO(body)) if r['arm']==arm]
+    margins = at('47ccf6c3cf','outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-blend16-full32-r1/focus_type_margins.csv')
+    limits = {r['metric']:dict(reference='S',direction='upper',margin=float(r['ni_margin']),label=r['type'])
+              for r in csv.DictReader(io.StringIO(margins))}
+    limits['pq'] = dict(reference='DFT0_SONIC',direction='lower',margin=-.05)
+    limits['kl'] = dict(reference='S',direction='upper',margin=.0002743315)
+    batch = 'vanthinhh/sc203-c3-v34-hc1-prompt-vocal-pq32-r1'
+    manifest = json.loads(at(decision['c3_commit'],'outputs/lanes/c3/devfit32_v34/'+batch.split('/')[1]+'/result.json'))
+    assert manifest['complete']==manifest['requested']==1792 and manifest['split_lock']==lock
+    return dict(arm=arm,weight=decision['selected_w'],checkpoint=decision['checkpoint_sha256'],freeze_commit=pin,
+                published_commit=decision['c3_commit'],batch=batch,plan_id=manifest['plan_id'],
+                batch_arms=request['requested_comparisons']['operating_point']['target_arms'],
+                fixed='vanthinhh/sc203-c3-v34-dft0-pq-fast32-r1',limits=limits,
+                points=published('operating_points'),roots=published('operating_crossings'),guards=published('operating_guards'))
+
+
 def reported_visqol(pin):
     raw = subprocess.check_output(['git','show',pin+':outputs/lanes/c2/v34_visqol_matched_controls.csv'],text=True)
     reported = []
@@ -180,6 +213,7 @@ if __name__ == '__main__':
     check.add_argument('--practical-vocal',action='store_true',help='Recompute the three E3 vocal recovery ratios at w=0.25 for C1-132')
     check.add_argument('--conditioning',action='store_true',help='Check both matched conditioning controls for C1-121')
     check.add_argument('--conditioning-visqol',action='store_true',help='Check matched ViSQOL for C1-130 and export the measured xband variants for C2-135')
+    check.add_argument('--frozen-e3-k4',type=Path,metavar='C2_RESULT',help='Check the two C1-142 FOCUS contrasts against the C2-149 result')
     args=parser.parse_args()
     if args.action=='collect':
         if args.conditioning_visqol:
@@ -193,11 +227,29 @@ if __name__ == '__main__':
         if args.oracle_vocal:table='oracle_vocal_k4.csv'
         if args.practical_vocal:table='practical_vocal_k4.csv'
         if args.conditioning:table='conditioning_k4.csv'
+        if args.frozen_e3_k4:table='frozen_e3_reference_k4.csv'
         collect(args.owner,args.name,{table},'k4',OUT/'devfit32_v34'/args.name)
     else:
         lock,members=cohort()
         original='vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
-        if args.conditioning or args.conditioning_visqol:
+        if args.frozen_e3_k4:
+            plan = frozen_round_two_plan(lock)
+            report_bytes = args.frozen_e3_k4.read_bytes()
+            report = json.loads(report_bytes)
+            assert report['status']=='COMPLETE_ROUND2_E3_REFERENCE' and report['selected_arm']==plan['arm']
+            assert report['freeze_commit']==plan['freeze_commit'] and report['c3_commit']==plan['published_commit']
+            published = report['panels']['FOCUS_union']
+            e3 = json.loads((OUT/'devfit32_v34'/original.split('/')[1]/'result.json').read_text())
+            assert e3['split_lock']==lock and e3['complete']==e3['requested']==2240
+            names = ('frozen_operating_k4_v35','blend_k4_v34','matched_power_v34','iad_s_k4_v34','scalar_k4_v34','e0_focus_v34')
+            spec = dict(lock=lock, members=members, original=original, e3_plan=e3['plan_id'],
+                        frozen_e3_k4=plan, reported=dict(published['matched_e3'], n_sources=published['n_sources'],
+                        n_pairs=published['n_pairs'], seed=report['seed']), e3_grid=report['e3_grid'],
+                        report_sha256=hashlib.sha256(report_bytes).hexdigest(),
+                        analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
+            kernels = [original,plan['batch']]
+            worker = Path('src/lanes/c3/refresh_devfit32_v34.py')
+        elif args.conditioning or args.conditioning_visqol:
             pin=('cdf876435ac34d4d74039044a4f42344a5789419' if args.conditioning_visqol
                  else '99b7368dda911b40b8dfe3b4282d0554fe44b66b')
             prefix=pin+':outputs/lanes/c2/'

@@ -20,6 +20,10 @@ if __name__=='__main__':
     p.add_argument('--blend-k4', action='store_true', help='Also check the full matched blend from original variant records for the paper')
     p.add_argument('--vocal-blend-k4', action='store_true', help='Check C1-134 on 17 vocal sources from original distance and PQ records')
     p.add_argument('--mix-vocal-joint-k4',action='store_true',help='Recompute C1-141 from paired original mix and stem records')
+    p.add_argument('--frozen-scalar-k4',action='store_true',help='Check the C2-147 frozen arm against its published PQ/fast tables')
+    p.add_argument('--frozen-quality-k4',action='store_true',help='Also recompute the two C2-147 quality guards from variant measurements')
+    p.add_argument('--frozen-joint-power',metavar='QUALITY_BATCH',
+                   help='Run the full E0 design for the C2-147 arm, using its completed or resumed quality batch')
     p.add_argument('--blend-k4-w0250-from', help='Only check w=0.25 against the published paired table and all its mean crossings')
     p.add_argument('--grid-points', choices=(11,16), type=int, help='Use the original 11 knots or the frozen 16 knots')
     p.add_argument('--blend-crossings', action='store_true', help='Export every mean-curve alpha solution and retain every draw on Kaggle')
@@ -36,6 +40,18 @@ if __name__=='__main__':
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
+    if args.frozen_joint_power:
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','frozen_joint_power'}):
+            p.error('--frozen-joint-power uses the C2-147 freeze and the locked 16-knot design')
+        args.joint_power = args.prior_reference_clap = True
+        args.batch = ['vanthinhh/sc203-c3-v34-blend32-r1', BLEND_RECOVERY,
+                      'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1',
+                      'cementtttt/sc203-c3-v34-e3-reference-clap32-r1', args.frozen_joint_power]
+    if args.frozen_scalar_k4:
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','frozen_scalar_k4'}):
+            p.error('--frozen-scalar-k4 uses the released C2-147 arm and original component batches')
+        args.grid_points, args.blend_k4 = 16, True
+        args.batch = ['vanthinhh/sc203-c3-v34-blend32-r1',BLEND_RECOVERY,'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1']
     if args.mix_vocal_joint_k4:
         if any(value for name,value in vars(args).items()
                if name not in {'action','owner','name','mix_vocal_joint_k4'}):
@@ -43,11 +59,13 @@ if __name__=='__main__':
         args.vocal_blend_k4 = True
         if args.action=='submit':
             args.batch = ['vanthinhh/sc203-c3-v34-blend32-r1',BLEND_RECOVERY,'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1']
+    if args.frozen_quality_k4 and not (args.operating_points_only and args.prior_reference_clap):
+        p.error('--frozen-quality-k4 requires operating tables and the original reference CLAP vectors')
     if (args.round_two_inputs or args.operating_panel) and not args.operating_points_only:
         p.error('--round-two-inputs and --operating-panel accompany the C2-141 operating-point tables')
     if args.operating_points_only:
         supported = {'action','owner','name','batch','operating_points_only','e0_candidate_family',
-                     'grid_points','prior_reference_clap','round_two_inputs','operating_panel'}
+                     'grid_points','prior_reference_clap','round_two_inputs','operating_panel','frozen_quality_k4'}
         if any(value for flag,value in vars(args).items() if flag not in supported):
             p.error('--operating-points-only produces only operating points, crossings and guards')
         if not args.e0_candidate_family or args.grid_points == 11:
@@ -88,7 +106,7 @@ if __name__=='__main__':
     e3_original = 'vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
     if args.blend_k4:
         args.e3 = args.pq_support = True
-        if args.action == 'submit' and e3_original not in args.batch:
+        if args.action == 'submit' and not args.frozen_scalar_k4 and e3_original not in args.batch:
             args.batch.append(e3_original)
     if args.blend_crossings:
         args.e3 = args.pq_support = True
@@ -138,6 +156,8 @@ if __name__=='__main__':
         if args.blend_k4_w0250_from:outputs={'e3_blend_k4.csv'}
         if args.vocal_blend_k4:outputs={'vocal_blend_k4.csv'}
         if args.mix_vocal_joint_k4:outputs={'mix_vocal_joint_k4.csv'}
+        if args.frozen_scalar_k4:outputs={'frozen_operating_k4.csv','frozen_guard_k4.csv'}
+        if args.frozen_joint_power:outputs={'joint_power.csv'}
         if args.matched_null_only:outputs={'matched_null_calibration.csv'}
         if args.fad_only:
             outputs = {'fad32.csv'}
@@ -147,13 +167,15 @@ if __name__=='__main__':
                 outputs.add('operating_guards.csv')
             if args.round_two_inputs:
                 outputs.update(('round_two_source_arm_metric.csv','round_two_xband_variants.csv'))
+            if args.frozen_quality_k4:
+                outputs.add('frozen_quality_k4.csv')
         collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
                 include_failed=args.joint_power,
                 optional_on_failure=outputs - {'joint_power.csv'} if args.joint_power else ())
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')
-        if args.fad_only or args.blend_k4_w0250_from or args.vocal_blend_k4:
+        if args.fad_only or args.blend_k4_w0250_from or args.vocal_blend_k4 or args.frozen_scalar_k4:
             lock, rows = cohort()
             spec = dict(lock=lock, rows=rows, data=[], expected=[])
         else:
@@ -163,6 +185,24 @@ if __name__=='__main__':
                 with (original/'scores.jsonl').open() as stream:
                     spec['e3_visqol'] = e3_visqol_rows(stream,json.loads((original/'result.json').read_text()),
                                                        spec['rows'],spec['lock'])
+        if args.frozen_joint_power or args.frozen_quality_k4:
+            from run_scalar_k4_v34 import frozen_round_two_plan
+            plan = frozen_round_two_plan(spec['lock'])
+            frozen = dict(arm=plan['arm'], weight=plan['weight'], checkpoint_sha256=plan['checkpoint'],
+                          freeze_commit=plan['freeze_commit'])
+            family = plan['arm'].rsplit('_w',1)[0]
+            if args.frozen_joint_power:
+                quality_ref = 'cementtttt/sc203-c3-v34-hc1-prompt-vocal-quality32-r1'
+                manifest = json.loads((OUT/'devfit32_v34'/quality_ref.split('/')[1]/'result.json').read_text())
+                assert manifest['split_lock']==spec['lock'] and manifest['plan_id']
+                spec['frozen_power'] = dict(frozen, type_margins={v['label']:v['margin'] for v in plan['limits'].values() if 'label' in v})
+                spec['expected_batch_plans'] = {plan['batch']:plan['plan_id'], args.frozen_joint_power:manifest['plan_id']}
+                args.e0_candidate_family = family
+                args.batch.extend([plan['batch'],plan['fixed']])
+            else:
+                if args.e0_candidate_family != family:
+                    p.error('The quality K4 must use the family in the C2-147 freeze')
+                spec['frozen_quality_k4'] = frozen
         spec.update(batches=args.batch,run_fad=args.fad,only_fad=args.fad_only,prior_fad=args.prior_fad,
                     run_joint_power=args.joint_power,run_e3=args.e3,
                     run_pq_support=args.pq_support,only_pq_support=args.pq_support_only,only_tables=args.tables_only)
@@ -198,13 +238,23 @@ if __name__=='__main__':
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
         if args.operating_points_only:names+=('operating_points_v35',)
+        if args.frozen_quality_k4:
+            names+=('frozen_operating_k4_v35','fad_k4_v34','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         if args.pq_support:names+=('pq_support_v34',)
         if args.focus_eq_only or args.include_focus_eq:names+=('focus_eq_v34',)
         if args.pq_profile_only:names+=('dft0_pq_power_v34',)
         if args.blend_crossings:names+=('joint_controls_v34',)
         if args.blend_k4:
             from run_scalar_k4_v34 import original_blend_grid
-            spec['blend_k4'] = dict(e3=e3_original, grid=original_blend_grid(spec['rows'],spec['lock']),
+            s_metrics = ()
+            if args.frozen_scalar_k4:
+                from run_scalar_k4_v34 import frozen_round_two_plan
+                plan = frozen_round_two_plan(spec['lock'])
+                spec['frozen_scalar_k4'] = plan
+                s_metrics = set(plan['limits'])-{'pq'}
+                kernels.extend((plan['batch'],plan['fixed']))
+                names+=('frozen_operating_k4_v35',)
+            spec['blend_k4'] = dict(e3=e3_original, grid=original_blend_grid(spec['rows'],spec['lock'],s_metrics),
                                     blend_batches=[ref for ref in args.batch if ref != e3_original])
             if args.vocal_blend_k4:
                 from run_scalar_k4_v34 import original_matched_vocal

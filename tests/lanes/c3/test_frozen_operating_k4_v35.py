@@ -1,0 +1,156 @@
+import csv
+import json
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import numpy as np
+
+
+class FrozenOperatingK4(unittest.TestCase):
+    def test_e3_reference_uses_separate_fidelity_maxima_and_counts_unsupported_draws(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]),TemporaryDirectory() as temp:
+            import blend_k4_v34 as blend
+            import frozen_operating_k4_v35 as k4
+            from scalar_k4_v34 import ARMS
+            root=Path(temp)
+            arm='prompt_w0500'
+            members={}
+            for i in range(28):
+                for j in range(5):
+                    members[f'{i:02}-{j}']=dict(source_id=f'{i:02}',types=['dark'],hidden_clipping=[False],vocal_label='vocal')
+            for slug,arms in [('e3',ARMS),('prompt',[arm])]:
+                folder=root/slug/'batch_v34'
+                folder.mkdir(parents=True)
+                with (folder/'scores.jsonl').open('w') as stream:
+                    for key,member in members.items():
+                        for i,name in enumerate(arms):
+                            pq,mel,snr=(2.*(i%2),2.*i,8.-2*i) if slug=='e3' else (
+                                .5 if int(member['source_id'])<14 else 3.5,7.25,7.25)
+                            for component,values in [('pq',{'pq':pq}),('fast',dict(mel_ssim=mel,mmsnr=snr))]:
+                                stream.write(json.dumps(dict(row_id=key,arm=name,source_id=member['source_id'],
+                                    component=component,values=values,plan_id=slug))+'\n')
+                count=2*len(arms)*len(members)
+                (folder/'result.json').write_text(json.dumps(dict(status='COMPLETE',requested=count,complete=count,
+                    split_lock='split',plan_id=slug,failures=[])))
+            # The first and last segments maximize different endpoints. Both maxima are 8 - target PQ.
+            draws=32
+            sampled=np.random.default_rng(k4.SEED).integers(28,size=(draws,28))
+            pq=.5+3*(sampled>=14).sum(axis=1)/28
+            keep=pq<=2.
+            lo,hi=np.percentile(pq[keep]-.75,[2.5,97.5])
+            self.assertTrue(0<keep.sum()<draws)
+            metric=dict(delta=1.25,conditional_lo=lo,conditional_hi=hi)
+            old=dict(n_sources=28,n_pairs=140,seed=k4.SEED,draws=draws,target_pq=2.,
+                     supported_draws=int(keep.sum()),missing_crossings=int((~keep).sum()),
+                     joint_fidelity_wins=int((keep & (pq>.75)).sum()),mean_crossings_e3_w=[[.25,.25],[.75,.75]],
+                     mel_ssim=metric,mmsnr=metric)
+            spec=dict(lock='split',members=members,original='test/e3',e3_plan='e3',e3_grid=ARMS,
+                      report_sha256='fixture',reported=old,frozen_e3_k4=dict(arm=arm,batch='test/prompt',batch_arms=[arm],
+                      plan_id='prompt',freeze_commit='freeze',checkpoint='checkpoint',published_commit='source'))
+            with patch.object(blend,'DRAWS',draws):
+                for expected in ('MATCH','REVIEW'):
+                    k4.verify_e3_reference(spec,root,root/'out')
+                    with (root/'out/frozen_e3_reference_k4.csv').open() as f:
+                        self.assertEqual([r['k4_status'] for r in csv.DictReader(f)],[expected]*2)
+                    old['joint_fidelity_wins']-=1
+
+    def test_quality_k4_recomputes_weighted_fad_and_visqol_and_detects_missing_support(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]), TemporaryDirectory() as temp:
+            import frozen_operating_k4_v35 as k4
+            import operating_points_v35 as primary
+            from e0_focus_v34 import write
+            arm='candidate_w0500'
+            rng=np.random.default_rng(19)
+            members,scores,vectors,groups={},{},{},[]
+            for i,n_pairs in enumerate([7]*17+[2]*10+[1]):
+                sid=f'{i:02}'
+                group=[sid+'-'+str(j) for j in range(n_pairs)]
+                groups.append(group)
+                clean=rng.normal(size=4)
+                for key in group:
+                    members[key]=dict(source_id=sid,types=['dark'],hidden_clipping=[False],vocal_label='vocal')
+                    vectors[key,'C']=clean
+                    for a in ('S',arm):
+                        scores[key,a]={'visqol':float(rng.uniform(2,4))}
+                        vectors[key,a]=clean+rng.normal(size=4)*.1
+            n,number=len(groups),16
+            draw=np.random.default_rng(k4.SEED).integers(n,size=(number,n))
+            counts=np.asarray([np.bincount(row,minlength=n) for row in draw])
+            out=Path(temp)
+            prefix=dict(scope='FOCUS_union',arm=arm,seed=k4.SEED)
+            with patch.object(k4,'DRAWS',number),patch.object(primary,'DRAWS',number):
+                report=[primary.scalar_guard(prefix,arm,'S','visqol','lower',-.02,groups,scores,counts),
+                        primary.fad_guard(prefix,arm,groups,vectors,counts,{})]
+                write(out/'operating_guards.csv',report)
+                k4.verify_quality({'arm':arm},members,scores,vectors,out)
+                with (out/'frozen_quality_k4.csv').open() as f:
+                    rows=list(csv.DictReader(f))
+                self.assertEqual([(r['metric'],r['k4_status']) for r in rows],[('visqol','MATCH'),('fad_clap','MATCH')])
+                report[0]['lo']+=.05
+                write(out/'operating_guards.csv',report)
+                del vectors[groups[-1][0],arm]
+                k4.verify_quality({'arm':arm},members,scores,vectors,out)
+                with (out/'frozen_quality_k4.csv').open() as f:
+                    visqol,fad=csv.DictReader(f)
+                self.assertEqual((visqol['k4_status'],fad['k4_status'],fad['n_sources']),('REVIEW','REVIEW','27'))
+
+    def test_original_variants_recover_frozen_release_and_detect_changed_results(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            import operating_points_v35 as primary
+            import frozen_operating_k4_v35 as k4
+        arm=primary.PROMPT_VOCAL+'_w0500'
+        spec=dict(grid_points=16,e0_candidate_family=primary.PROMPT_VOCAL,
+                  operating_panels=['FOCUS_union','DEV_FIT32','vocal_panel'],
+                  type_margins={k:.01 for k in primary.TYPE_ENDPOINTS})
+        grid=primary.blend_grid(spec)
+        members,raw={},{}
+        for i in range(32):
+            for j in range(7):
+                key=f'{i}-{j}'
+                single=17<=i<28 and (j==0 or (j==1 and i<27))
+                label=list(primary.TYPE_ENDPOINTS)[(i+j)%4] if single else 'noise'
+                members[key]=dict(source_id=str(i),types=[label],vocal_label='vocal' if i<17 else 'instrumental',
+                                  hidden_clipping=[False])
+                base={'kl':.0001,**{m:.2 for m in primary.TYPE_ENDPOINTS.values()}}
+                for knot,name in enumerate(grid):
+                    raw[key,name]=dict(base,pq=2.*(knot%2),mel_ssim=knot/16,mmsnr=(16-knot)/4)
+                raw[key,'DFT0_SONIC']=dict(base,pq=.75,mel_ssim=.5,mmsnr=1.)
+                for name in primary.operating_grid(spec)[1:]:
+                    raw[key,name]=dict(base,pq=1.+(i%2)/8,mel_ssim=1.,mmsnr=4.+j/16,kl=.0007)
+                    raw[key,name][primary.TYPE_ENDPOINTS['xband']]=.22
+        limits={m:dict(reference='S',label=k,margin=.01,direction='upper') for k,m in primary.TYPE_ENDPOINTS.items()}
+        limits.update(pq=dict(reference='DFT0_SONIC',margin=-.05,direction='lower'),
+                      kl=dict(reference='S',margin=.0002743315,direction='upper'))
+        def read(path):
+            with path.open() as f:return list(csv.DictReader(f))
+        n_draws=64
+        with TemporaryDirectory() as tmp, patch.object(k4,'DRAWS',n_draws), patch.object(primary,'DRAWS',n_draws), \
+                patch.object(primary,'draws',lambda n:np.random.default_rng(20261120).integers(n,size=(n_draws,n))):
+            root=Path(tmp)
+            primary.summarize(dict(spec,rows=members),raw,{},root/'published')
+            plan=dict(arm=arm,weight=.5,limits=limits,checkpoint='test',freeze_commit='freeze',published_commit='report')
+            for field,table in [('points','points'),('roots','crossings'),('guards','guards')]:
+                plan[field]=[r for r in read(root/'published'/f'operating_{table}.csv') if r['arm']==arm]
+            k4.verify_frozen(plan,members,raw,grid,root/'k4')
+            points=read(root/'k4/frozen_operating_k4.csv')
+            guards=read(root/'k4/frozen_guard_k4.csv')
+            self.assertEqual([r['k4_status'] for r in points],['MATCH']*3)
+            self.assertEqual({r['scope']:r['n_pairs'] for r in points},
+                             {'FOCUS_union':'140','DEV_FIT32':'224','vocal_panel':'119'})
+            self.assertEqual(sum(r['k4_status']=='MATCH' for r in guards),6)
+            self.assertEqual({r['metric'] for r in guards if r['k4_status']=='PENDING_QUALITY'},{'visqol','fad_clap'})
+            self.assertEqual({r['metric'] for r in guards if r.get('point_pass')=='False'},
+                             {'kl',primary.TYPE_ENDPOINTS['xband']})
+            next(r for r in plan['points'] if r['scope']=='FOCUS_union')['joint_wins']='1234'
+            next(r for r in plan['guards'] if r['metric']=='kl')['point_margin']='1'
+            k4.verify_frozen(plan,members,raw,grid,root/'changed')
+            self.assertEqual([r['scope'] for r in read(root/'changed/frozen_operating_k4.csv') if r['k4_status']=='REVIEW'],
+                             ['FOCUS_union'])
+            self.assertEqual([r['metric'] for r in read(root/'changed/frozen_guard_k4.csv') if r['k4_status']=='REVIEW'],
+                             ['kl'])
