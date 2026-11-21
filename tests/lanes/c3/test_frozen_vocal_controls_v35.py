@@ -1,0 +1,87 @@
+import csv
+import json
+import sys
+import unittest
+from collections import defaultdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import numpy as np
+
+
+class FrozenVocal(unittest.TestCase):
+    def test_reference_and_partial_or_complete_candidate_share_only_eligible_sources(self):
+        modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            import frozen_vocal_controls_v35 as worker
+        grid=worker.blend_grid({'grid_points':16})
+        models=['model-a','model-b','model-c']
+        arm='IAD_PLABELS_VSTEM_SONIC_w0500'
+        rows,scores,pins,records={},{},{},defaultdict(list)
+        plan=dict(arm=arm,models=models,alpha={a:worker.BLEND_ALPHA[a] for a in grid},freeze_commit='freeze',
+                  checkpoint_sha256='checkpoint',recipe='recipe',distances=[],published_stems=[],published_pq=[])
+        target_pq=np.array([.5 if i%2==0 else 1.5 for i in range(17)])
+        reps=64
+        sample=np.random.default_rng(worker.SEED).integers(17,size=(reps,17))
+        expected_support=int((target_pq[sample].mean(axis=1)<=1).sum())
+        plan.update(published_target_pq=target_pq.mean(),published_support=expected_support,published_mix_wins=expected_support)
+        for i,pq in enumerate(target_pq):
+            sid=f'{i:02}'
+            plan['published_pq'].append([sid,arm,pq])
+            for j in range(7):
+                k=f'{sid}-{j}'
+                rows[k]=dict(source_id=sid,vocal_label='vocal')
+                pins[k]=[sid,'clean-'+k,'target-'+k]
+                scores[k,arm]=dict(pq=pq,mel_ssim=2.,mmsnr=2.)
+                scores[k,'DFT0_SONIC']=dict(pq=0.,mel_ssim=0.,mmsnr=0.)
+                for pos,name in enumerate(grid):
+                    coordinate=float(pos in (1,3))
+                    scores[k,name]=dict(pq=coordinate,mel_ssim=.5,mmsnr=.75)
+                    if j==0:
+                        plan['published_pq'].append([sid,name,coordinate])
+                    for m,model in enumerate(models):
+                        d=(.85 if pos==0 else .15+((pos+2*m)%6)/10)+i/100
+                        floor=2. if m==2 else .1
+                        plan['distances'].append([k,name,model,d,floor])
+                        if j==0:
+                            plan['published_stems'].append([sid,name,model,d,floor])
+                for model in models:
+                    records[i].append(dict(row_id=k,source_id=sid,arm=arm,model=model,recipe='recipe',
+                                           clean_sha=pins[k][1],arm_sha=pins[k][2],distance=.01))
+        def table(p):
+            with p.open() as f:return list(csv.DictReader(f))
+        def dump(folder,values):
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/'distances.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in values))
+        with TemporaryDirectory() as tmp,patch.object(worker,'DRAWS',reps):
+            root=Path(tmp)
+            control=root/'ctrl'/'devfit32'
+            control.parent.mkdir()
+            worker.summarize(dict(rows=rows,lock='lock',grid_points=16,frozen_vocal_controls=plan),scores,control)
+            reference=table(control/'frozen_vocal_controls.csv')
+            self.assertEqual({(r['k4_status'],r['supported_draws']) for r in reference},{('MATCH',str(expected_support))})
+            self.assertGreater(len(json.loads(reference[0]['alpha_intervals'])),1)
+            self.assertEqual(reference[2]['conditional_lo_recovery'],'')
+            self.assertNotEqual(reference[2]['conditional_lo_distance'],'')
+            pair=dict(arm=arm,freeze_commit='freeze',checkpoint_sha256='checkpoint',split_lock='lock',
+                      pins=pins,control_ref='owner/ctrl',target_refs=['owner/part1'])
+            dump(root/'part1/vocal_panel',records[0]+records[1]+records[2][:-1])
+            worker.pair_target(pair,root,root/'partial')
+            p=table(root/'partial/frozen_vocal_paired.csv')
+            self.assertEqual({(r['coverage'],r['n_sources'],r['source_ids']) for r in p},{('PARTIAL','2','00 01')})
+            g=table(root/'partial/frozen_mix_vocal_joint.csv')[0]
+            self.assertEqual(g['k4_status'],'MATCH')
+            self.assertGreater(int(g['missing_draws']),0)
+            self.assertEqual(g['both'],g['supported_draws'])
+            dump(root/'part2/vocal_panel',[r for i in range(2,17) for r in records[i]])
+            pair['target_refs'].append('owner/part2')
+            worker.pair_target(pair,root,root/'full')
+            full=table(root/'full/frozen_vocal_paired.csv')
+            self.assertEqual({(r['coverage'],r['n_pairs'],r['k4_status']) for r in full},{('FULL','119','MATCH')})
+            self.assertAlmostEqual(float(full[0]['distance_gain']),float(reference[0]['blend_distance'])-.01)
+            self.assertEqual(full[2]['lo_candidate_recovery'],'')
+            self.assertEqual(table(root/'full/frozen_mix_vocal_joint.csv')[0]['both'],str(expected_support))
+            dump(root/'part2/vocal_panel',[dict(records[0][0],arm_sha='wrong')])
+            with self.assertRaises(ValueError):
+                worker.pair_target(pair,root,root/'wrong')

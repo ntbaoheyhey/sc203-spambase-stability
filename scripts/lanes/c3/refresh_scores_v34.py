@@ -30,6 +30,8 @@ if __name__=='__main__':
     p.add_argument('--frozen-scalar-k4',action='store_true',help='Check the C2-147 frozen arm against its published PQ/fast tables')
     p.add_argument('--frozen-power-k4',action='store_true',help='Recompute the five E0 design bounds selected for the progress report')
     p.add_argument('--frozen-quality-k4',action='store_true',help='Also recompute the two C2-147 quality guards from variant measurements')
+    p.add_argument('--frozen-vocal-controls',action='store_true',
+                   help='Compute the matched blend stem reference at C2-147 whole-mix PQ on the vocal panel')
     p.add_argument('--frozen-joint-power',metavar='QUALITY_BATCH',action='append',
                    help='Run the full E0 design for C2-147. Repeat for separate same-plan quality checkpoints.')
     p.add_argument('--frozen-scalar-power',action='store_true',
@@ -54,6 +56,11 @@ if __name__=='__main__':
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
+    if args.frozen_vocal_controls:
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','frozen_vocal_controls'}):
+            p.error('--frozen-vocal-controls uses C2-147 and the locked 16-knot blend')
+        args.grid_points = 16
+        args.batch = list(OPERATING_CONTROLS)
     if args.ablation_batch:
         if any(value for key,value in vars(args).items() if key not in {'action','owner','name','ablation_batch','fad'}):
             p.error('--ablation-batch uses the published prompt-vocal reference and the locked controls')
@@ -193,6 +200,7 @@ if __name__=='__main__':
         if args.mix_vocal_joint_k4:outputs={'mix_vocal_joint_k4.csv'}
         if args.frozen_scalar_k4:outputs={'frozen_operating_k4.csv','frozen_guard_k4.csv'}
         if args.frozen_power_k4:outputs={'frozen_design_power_k4.csv'}
+        if args.frozen_vocal_controls:outputs={'frozen_vocal_controls.csv'}
         if args.ablation_batch:
             outputs={'round_two_source_arm_metric.csv','round_two_xband_variants.csv','e3_paired.csv','e3_type_errors.csv'}
             if args.fad:
@@ -231,16 +239,20 @@ if __name__=='__main__':
                 with (original/'scores.jsonl').open() as stream:
                     spec['e3_visqol'] = e3_visqol_rows(stream,json.loads((original/'result.json').read_text()),
                                                        spec['rows'],spec['lock'])
-        if args.frozen_joint_power or args.frozen_scalar_power or args.frozen_quality_k4 or args.round_two_profile or args.ablation_batch:
+        if args.frozen_joint_power or args.frozen_scalar_power or args.frozen_quality_k4 or args.round_two_profile or args.ablation_batch or args.frozen_vocal_controls:
             from run_scalar_k4_v34 import frozen_round_two_plan
             plan = frozen_round_two_plan(spec['lock'])
             frozen = dict(arm=plan['arm'], weight=plan['weight'], checkpoint_sha256=plan['checkpoint'],
                           freeze_commit=plan['freeze_commit'])
             family = plan['arm'].rsplit('_w',1)[0]
-            if args.ablation_batch:
+            if args.ablation_batch or args.frozen_vocal_controls:
                 args.batch = list(dict.fromkeys([plan['batch'],*args.batch]))
                 spec['expected_batch_plans'] = {plan['batch']:plan['plan_id']}
-                spec['ablation_contrasts'] = True
+                if args.frozen_vocal_controls:
+                    from run_scalar_k4_v34 import frozen_blend_stem_inputs
+                    spec['frozen_vocal_controls'] = frozen_blend_stem_inputs(spec['rows'],spec['lock'],plan)
+                else:
+                    spec['ablation_contrasts'] = True
                 args.e0_candidate_family = family
             elif args.frozen_joint_power or args.frozen_scalar_power or args.round_two_profile:
                 type_margins={v['label']:v['margin'] for v in plan['limits'].values() if 'label' in v}
@@ -298,6 +310,8 @@ if __name__=='__main__':
             spec['prior_clap'] = prior_reference_clap()
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
+        if args.frozen_vocal_controls:
+            names+=('frozen_vocal_controls_v35','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         if args.operating_points_only or args.round_two_profile or args.ablation_batch:names+=('operating_points_v35',)
         if args.frozen_quality_k4 or args.round_two_profile:
             names+=('frozen_operating_k4_v35','fad_k4_v34','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')

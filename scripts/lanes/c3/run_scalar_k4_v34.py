@@ -88,22 +88,24 @@ def original_s(members, lock):
     return rows
 
 
-def original_matched_vocal(members,lock):
-    """Transport the original stem-distance scalars, bound to C2/C4 waveform digests."""
+def original_blend_distances(members,lock, *, include_e3=False):
+    """Read the original 16-knot stem distances, optionally with the first frozen E3 arm."""
     def original(ref):
         return json.loads(subprocess.check_output(['git','show',ref]))
     c4=original('86c5e7ee047df24a8929167afbcd9d2ec99a7e58:outputs/lanes/c4/requests/v34_post_full.json')
-    c2=original('9354778c61c431836c958e0e5ac002f11c5c308f:outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json')
-    assert c4['split_lock_sha256']==c2['split_lock_sha256']==lock
+    assert c4['split_lock_sha256']==lock
     keys={k for k,r in members.items() if r['vocal_label']=='vocal'}
     target='IAD_SONIC_w0250'
     pins={r['row_id']:{a:r['arms'][a]['sha256'] for a in ('C',*c4['blend_alpha'])}
           for r in c4['items'] if r['row_id'] in keys}
-    for r in c2['items']:
-        if r['row_id'] in keys:
-            item=pins[r['row_id']]
-            assert item['C']==r['arms']['C']['sha256']
-            item[target]=r['arms'][target]['sha256']
+    if include_e3:
+        c2=original('9354778c61c431836c958e0e5ac002f11c5c308f:outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json')
+        assert c2['split_lock_sha256']==lock
+        for r in c2['items']:
+            if r['row_id'] in keys:
+                item=pins[r['row_id']]
+                assert item['C']==r['arms']['C']['sha256']
+                item[target]=r['arms'][target]['sha256']
     models=json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())['models']
     values={}; recipes=set()
     for slug in ('vocal-method32-resume-r2','vocal-blend-m132-resume-r1','vocal-post-mid32-r1'):
@@ -119,14 +121,51 @@ def original_matched_vocal(members,lock):
                 values[k,a,m]=[r['distance'],r['floor']]
                 recipes.add(r['recipe'])
     assert len(recipes)==1 and len(keys)==119 and len(c4['blend_alpha'])==16
-    assert values.keys()=={(k,a,m) for k in keys for a in (*c4['blend_alpha'],target) for m in models}
+    arms=list(c4['blend_alpha'])
+    if include_e3:
+        arms.append(target)
+    assert values.keys()=={(k,a,m) for k in keys for a in arms for m in models}
+    return dict(models=models,alpha=c4['blend_alpha'],recipe=next(iter(recipes)),
+                distances=[[*key,*v] for key,v in values.items()])
+
+
+def original_matched_vocal(members,lock):
+    plan=original_blend_distances(members,lock,include_e3=True)
     pin='78abe7cd2753c291bf42ea5524189172962aae17'
     data=subprocess.check_output(['git','show',pin+':outputs/lanes/c2/v34_vocal_matched_controls/blend_grids_iads_full17.csv'],text=True)
     reports=[r for r in csv.DictReader(io.StringIO(data)) if r['blend_nodes']=='16' and
              r['reference']=='blend' and float(r['e3_w'])==.25]
-    assert len(reports)==3 and {r['model'] for r in reports}==set(models)
-    return dict(models=models,arm=target,alpha=c4['blend_alpha'],reported=reports,
-                distances=[[*key,*v] for key,v in values.items()])
+    assert len(reports)==3 and {r['model'] for r in reports}==set(plan['models'])
+    return dict(plan,arm='IAD_SONIC_w0250',reported=reports)
+
+
+def frozen_blend_stem_inputs(members,lock,freeze):
+    plan=original_blend_distances(members,lock)
+    ids={v['source_id'] for v in members.values() if v['vocal_label']=='vocal'}
+    def table(pin,job,name):
+        path=f'outputs/lanes/c3/devfit32_v34/sc203-c3-v34-{job}/{name}.csv'
+        body=subprocess.check_output(['git','show',pin+':'+path],text=True)
+        return csv.DictReader(io.StringIO(body))
+    baseline='a984b754dca266ba3de8b162374bf0d2d71e4d9c'
+    stems=table('799188d584da6fb06953b217f37f1061cfe92f20','vocal-joint17-r1','vocal_sources')
+    plan['published_stems']=[[r['source_id'],r['arm'],r['model'],float(r['d_arm']),float(r['floor'])]
+                             for r in stems if r['arm'] in plan['alpha'] and r['n_scored']==r['n_variants']=='7']
+    mixes=table(baseline,'allarms-full32-r1','source_arm_metric')
+    plan['published_pq']=[[r['source_id'],r['arm'],float(r['value'])] for r in mixes
+                          if r['source_id'] in ids and r['arm'] in plan['alpha'] and r['metric']=='pq'
+                          and r['n_variants']==r['n_eligible']=='7']
+    target=freeze['arm']
+    candidates=table(freeze['published_commit'],'hc1-operating-focus-r1','round_two_source_arm_metric')
+    plan['published_pq'].extend([r['source_id'],target,float(r['value'])] for r in candidates
+                                if r['scope']=='vocal_panel' and r['arm']==target and r['metric']=='pq'
+                                and r['complete']=='True' and r['n_variants']==r['n_eligible']=='7')
+    prior,=(r for r in table(baseline,'hc1-frozen0500-k4-r1','frozen_operating_k4')
+            if r['scope']=='vocal_panel' and r['arm']==target)
+    assert prior['k4_status']=='MATCH' and prior['n_sources']=='17' and prior['n_pairs']=='119'
+    plan.update(arm=target,freeze_commit=freeze['freeze_commit'],checkpoint_sha256=freeze['checkpoint'],
+                published_target_pq=float(prior['target_pq']),published_support=int(prior['supported_draws']),
+                published_mix_wins=int(prior['joint_wins']))
+    return plan
 
 
 def published_mix_stem_margins():
@@ -172,6 +211,7 @@ def frozen_round_two_plan(lock):
     manifest = json.loads(at(decision['c3_commit'],'outputs/lanes/c3/devfit32_v34/'+batch.split('/')[1]+'/result.json'))
     assert manifest['complete']==manifest['requested']==1792 and manifest['split_lock']==lock
     return dict(arm=arm,weight=decision['selected_w'],checkpoint=decision['checkpoint_sha256'],freeze_commit=pin,
+                request_commit=decision['request_commit'],
                 published_commit=decision['c3_commit'],batch=batch,plan_id=manifest['plan_id'],
                 batch_arms=request['requested_comparisons']['operating_point']['target_arms'],
                 fixed='vanthinhh/sc203-c3-v34-dft0-pq-fast32-r1',limits=limits,
@@ -239,8 +279,14 @@ if __name__ == '__main__':
     check.add_argument('--conditioning',action='store_true',help='Check both matched conditioning controls for C1-121')
     check.add_argument('--conditioning-visqol',action='store_true',help='Check matched ViSQOL for C1-130 and export the measured xband variants for C2-135')
     check.add_argument('--frozen-e3-k4',type=Path,metavar='C2_RESULT',help='Check the two C1-142 FOCUS contrasts against the C2-149 result')
+    check.add_argument('--frozen-vocal-target',action='append',metavar='VOCAL_BATCH',
+                       help='Compare the measured C2-147 stems with matched blend. Repeat for partial checkpoints.')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.frozen_vocal_target:
+            collect(args.owner,args.name,{'frozen_vocal_sources.csv','frozen_vocal_paired.csv','frozen_mix_vocal_joint.csv'},
+                    'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.conditioning_visqol:
             collect(args.owner,args.name,{'conditioning_visqol_k4.csv','xband_visqol_variants.csv'},
                     'k4',OUT/'devfit32_v34'/args.name)
@@ -257,7 +303,29 @@ if __name__ == '__main__':
     else:
         lock,members=cohort()
         original='vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
-        if args.frozen_e3_k4:
+        if args.frozen_vocal_target:
+            from guard_c3 import guard
+            freeze=frozen_round_two_plan(lock)
+            arm=freeze['arm']
+            request=json.loads(subprocess.check_output(['git','show',freeze['request_commit']+
+                ':outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json']))
+            refs=list(dict.fromkeys(args.frozen_vocal_target))
+            for ref in refs:
+                guard(ref.split('/')[0],ref)
+                if not ref.split('/')[1].startswith('sc203-c3-v34-vocal-'):
+                    parser.error('--frozen-vocal-target takes an original C3 vocal distance batch')
+            control='vanthinhh/sc203-c3-v34-hc1-vocal-blend-control17-r1'
+            pins={r['row_id']:[r['source_id'],r['arms']['C']['sha256'],r['arms'][arm]['sha256']] for r in request['items']
+                  if members[r['row_id']]['vocal_label']=='vocal'}
+            assert len(pins)==119 and len({v[0] for v in pins.values()})==17
+            spec=dict(frozen_vocal_pair=dict(arm=arm,checkpoint_sha256=freeze['checkpoint'],freeze_commit=freeze['freeze_commit'],
+                                             split_lock=lock,pins=pins,control_ref=control,target_refs=refs))
+            names=('frozen_vocal_controls_v35','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34',
+                   'matched_power_v34','e0_focus_v34','devfit32_tables_v34')
+            spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
+            worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
+            kernels=[control,*refs]
+        elif args.frozen_e3_k4:
             plan = frozen_round_two_plan(lock)
             report_bytes = args.frozen_e3_k4.read_bytes()
             report = json.loads(report_bytes)
