@@ -195,6 +195,18 @@ def summarize(spec, vectors, out):
     guard_margins=np.array([.02,KL_MARGIN,*[margin[k] for k in TYPE_ENDPOINTS],.02])
     practical=sorted({a for _,a in values if a.startswith('IAD_SONIC_w')})
     results=[]
+    def save_results():
+        for row in results:
+            row.update(grid_points=len(FROZEN_BLENDS),dft0_arm='DFT0_SONIC',dft0_w=1,
+                       resampling_population='DEV_FIT_FOCUS_union',source_weights='uniform',
+                       full_gate_power_status='NOT_IDENTIFIED_FROM_EMPIRICAL_FIT')
+        path=out/'joint_power.csv'
+        tmp=path.with_suffix('.tmp')
+        with tmp.open('w',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for r in results for k in r)))
+            writer.writeheader()
+            writer.writerows(results)
+        tmp.replace(path)
     baseline_fad = {}
     with threadpool_limits(limits=1):
         for arm in practical or ['IAD_SONIC_PENDING']:
@@ -243,14 +255,6 @@ def summarize(spec, vectors, out):
                             n_fit=n,total=total,**params,assumed_pq_vs_dft=true_pq,draws=DRAWS,seed=SEED,
                             undefined_draws=int((~valid).sum()),joint_power=rate,mcse=mc,
                             mc_lo=lo,mc_hi=hi))
+                save_results()
                 print('G1 joint power',arm,total,flush=True)
-    for row in results:
-        row['grid_points'] = len(FROZEN_BLENDS)
-        row['dft0_arm'] = 'DFT0_SONIC'
-        row['dft0_w'] = 1
-        row['resampling_population'] = 'DEV_FIT_FOCUS_union'
-        row['source_weights'] = 'uniform'
-        row['full_gate_power_status'] = 'NOT_IDENTIFIED_FROM_EMPIRICAL_FIT'
-    with (out/'joint_power.csv').open('w',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for r in results for k in r)))
-        writer.writeheader();writer.writerows(results)
+    save_results()

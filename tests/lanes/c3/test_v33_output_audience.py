@@ -17,6 +17,19 @@ class OutputAudienceTests(unittest.TestCase):
         for kind in ('kernel', 'dataset'):
             validate_output_audience(self.lease, kind, 'owner/sc203-c3-v33-stage8', {'method','baseline'})
 
+    def test_legacy_wheels_grant_is_scoped_to_the_authorized_resource_and_reader(self):
+        lease=dict(authority='C1',version=4,leases={'C1':[],'C2':['doanemily','sirvesta128'],
+                                                   'C3':['lquangnhtt'],'C4':['baseline']})
+        wheels='lquangnhtt/sc203-v25-analysis-wheels'
+        weights='lquangnhtt/sc203-v25-t6-vocals-train198-r1'
+        validate_output_audience(lease,'dataset',wheels,{'doanemily'})
+        validate_output_audience(lease,'kernel',weights,{'sirvesta128'})
+        for kind,ref,readers in [('kernel',weights,{'doanemily'}),('dataset',wheels,{'baseline'})]:
+            with self.assertRaises(AssertionError):
+                validate_output_audience(lease,kind,ref,readers)
+        with self.assertRaises(AssertionError):
+            validate_output_audience(dict(lease,version=3),'dataset',wheels,{'doanemily'})
+
     def test_wrong_owner_campaign_recipient_and_stale_lease(self):
         for ref, audience in [('method/sc203-c3-v33-stage8', {'baseline'}),
                               ('owner/sc203-c3-v32-stage8', {'method'}),

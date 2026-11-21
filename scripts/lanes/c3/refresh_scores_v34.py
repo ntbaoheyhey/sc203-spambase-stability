@@ -89,7 +89,11 @@ if __name__=='__main__':
         if args.pq_profile_only:
             outputs = {'dft0_pq_profiles.csv','dft0_pq_power.csv'}
         if args.blend_k4_w0250_from:outputs={'e3_blend_k4.csv'}
-        collect(args.owner,args.name,{'fad32.csv'} if args.fad_only else outputs,'devfit32',OUT/'devfit32_v34'/args.name)
+        if args.fad_only:
+            outputs = {'fad32.csv'}
+        collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
+                include_failed=args.joint_power,
+                optional_on_failure=outputs - {'joint_power.csv'} if args.joint_power else ())
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')
