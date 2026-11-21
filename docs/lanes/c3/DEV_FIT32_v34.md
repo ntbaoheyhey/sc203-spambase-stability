@@ -1,4 +1,4 @@
-Trên 32 nguồn DEV_FIT, E3 ở w = 1 tăng Mel-SSIM và Multi-Mel-SNR so với S, đồng thời giảm Audiobox PQ. Ở cùng PQ với blend, bốn nguồn có đủ lưới cho hiệu dương trên cả hai thước đo tại w = 1. Phép so trên đủ 32 nguồn còn thiếu PQ của các mức α ở giữa.
+Trên 32 nguồn DEV_FIT, E3 ở w = 1 tăng Mel-SSIM và Multi-Mel-SNR so với S, đồng thời giảm Audiobox PQ. Ở cùng PQ với blend, 12 nguồn đã đủ lưới. Tại w = 1, E3 tăng 0,10071 Mel-SSIM và 0,355 dB Multi-Mel-SNR. CI95 có điều kiện của Multi-Mel-SNR là [−0,113 đến +0,895] dB trên 9.999/10.000 lượt có giao. Phép so đủ 32 nguồn còn thiếu 20 nguồn.
 
 ## E3 thực dụng trên DEV_FIT32
 
@@ -18,7 +18,24 @@ So với M1 ở w=1 trên cùng 32 nguồn, hiệu E3 trừ M1 là +0,02588 Mel-
 
 C3 đã kiểm lại 21 ước lượng và các cận CI95 mà C1 yêu cầu cho bản thảo từ điểm gốc theo biến thể. Cả 15 tọa độ của đường E3, ba hiệu w=1 trừ S trên toàn tập, hai hiệu KL trên FOCUS và hiệu lỗi cosin xband đơn đều khớp. Sai khác lớn nhất là 8,88 × 10⁻¹⁶. Trên tám nguồn xband đơn, lỗi cosin tuyệt đối của E3 w=1 là 0,02369 [0,00836 đến 0,04718]. [Bảng kiểm độc lập và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv)
 
-**Blend tại PQ khớp.** Trên bốn nguồn có đủ 11 điểm blend (28 cặp), PQ đích ở w = 1 là 7,0720. E3 trừ blend đạt +0,08678 Mel-SSIM [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. Trong FOCUS của cùng bốn nguồn (18 cặp), PQ đích là 7,0818, các hiệu là +0,08083 [0,02438 đến 0,14594] và +1,073 dB [0,638 đến 2,647]. Cả 10.000 lần lấy mẫu đều có giao ở w = 1. Với w = 0 / 0,25 / 0,50 / 0,75 / 1, số lần thiếu giao trên 28 cặp là 3.266 / 1.865 / 197 / 0 / 0, còn trên 18 cặp FOCUS là 6.756 / 369 / 0 / 47 / 0. Từng lần lấy mẫu dùng cùng nguồn cho cả hai đường và chọn fidelity cao nhất của các đoạn α kề nhau có giao cho từng endpoint. Điểm E3 dùng latent dự đoán. Các mốc PQ này chỉ đại diện cho bốn nguồn có đủ lưới. [Bảng miền PQ, độ phủ và khoảng có điều kiện](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
+## E3 so với blend tại cùng Audiobox PQ trên 12 nguồn
+
+Ở w=1, hiệu Mel-SSIM trung bình trên 12 nguồn đủ lưới là +0,10071. Khoảng tin cậy của hiệu Multi-Mel-SNR trải cả hai phía của 0. C3 lấy cùng nguồn cho E3 và 11 mức blend, tính lại giao điểm trên từng đoạn α kề nhau trong mỗi lượt lấy mẫu, rồi chọn fidelity lớn nhất cho từng metric ở các giao điểm. Bảng dùng CI95 có điều kiện trên các lượt có giao. Cả năm mức w đều có lượt thiếu giao trên cả hai panel.
+
+| Panel và số nguồn / cặp | w | PQ đích | ΔMel-SSIM [CI95 có điều kiện] | ΔMulti-Mel-SNR, dB [CI95 có điều kiện] | Lượt có giao / 10.000 |
+|---|---:|---:|---:|---:|---:|
+| DEV_FIT, 12 / 84 | 0,25 | 7,5713 | +0,04220 [+0,03046 đến +0,05848] | +0,300 [+0,100 đến +0,757] | 9.419 |
+| DEV_FIT, 12 / 84 | 0,50 | 7,5317 | +0,08792 [+0,07115 đến +0,11096] | +0,444 [+0,147 đến +0,867] | 9.911 |
+| DEV_FIT, 12 / 84 | 0,75 | 7,4818 | +0,10591 [+0,07969 đến +0,13343] | +0,412 [+0,025 đến +0,908] | 9.959 |
+| DEV_FIT, 12 / 84 | 1,00 | 7,4206 | +0,10071 [+0,06713 đến +0,12978] | +0,355 [−0,113 đến +0,895] | 9.999 |
+| FOCUS, 12 / 55 | 0,25 | 7,5771 | +0,03367 [+0,01634 đến +0,04492] | +0,293 [+0,029 đến +0,646] | 9.248 |
+| FOCUS, 12 / 55 | 0,50 | 7,5496 | +0,08234 [+0,05823 đến +0,10057] | +0,459 [+0,143 đến +0,898] | 9.478 |
+| FOCUS, 12 / 55 | 0,75 | 7,5245 | +0,11234 [+0,07110 đến +0,14048] | +0,489 [+0,050 đến +1,045] | 9.151 |
+| FOCUS, 12 / 55 | 1,00 | 7,4747 | +0,10910 [+0,05707 đến +0,14883] | +0,381 [−0,135 đến +1,092] | 9.779 |
+
+Ở w=0, số lượt có giao là 7.230/10.000 trên 84 cặp và 6.571/10.000 trên 55 cặp FOCUS. Độ phủ là 12/32 nguồn DEV_FIT và 12/28 nguồn FOCUS. Các nguồn có mặt do tiến độ thu tệp. Hai đầu S/X trên cohort đầy đủ vẫn cho cận dưới về số lượt có giao. [Hiệu ghép và độ phủ cả năm w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_paired.csv) · [PQ và số draw theo panel](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_pq_support.csv) · [Tọa độ từng arm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/arm_summary.csv)
+
+**Lượt đầu trên bốn nguồn.** Trên bốn nguồn có đủ 11 điểm blend (28 cặp), PQ đích ở w = 1 là 7,0720. E3 trừ blend đạt +0,08678 Mel-SSIM [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. Trong FOCUS của cùng bốn nguồn (18 cặp), PQ đích là 7,0818, các hiệu là +0,08083 [0,02438 đến 0,14594] và +1,073 dB [0,638 đến 2,647]. Cả 10.000 lần lấy mẫu đều có giao ở w = 1. Với w = 0 / 0,25 / 0,50 / 0,75 / 1, số lần thiếu giao trên 28 cặp là 3.266 / 1.865 / 197 / 0 / 0, còn trên 18 cặp FOCUS là 6.756 / 369 / 0 / 47 / 0. Từng lần lấy mẫu dùng cùng nguồn cho cả hai đường và chọn fidelity cao nhất của các đoạn α kề nhau có giao cho từng endpoint. Điểm E3 dùng latent dự đoán. Các mốc PQ này chỉ đại diện cho bốn nguồn có đủ lưới. [Bảng miền PQ, độ phủ và khoảng có điều kiện](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
 
 Trên 28 nguồn FOCUS, FAD-CLAP của E3 ở w = 0,25 thấp hơn S 0,0560 đơn vị. Ở w = 1, CI95 của hiệu E3 trừ S kéo tới +0,0359 và bao gồm mức xấu đi vượt biên +0,02 đang dùng để lập kế hoạch G1.
 
@@ -136,6 +153,17 @@ K4 dựng lại đường blend trong mỗi draw trên bốn nguồn E2. Với w
 
 FAD-CLAP trên bốn nguồn E2 là mô tả cohort nhỏ. Thiết kế chính dùng đủ 28 biến thể và lặp vector sạch cho đúng biến thể. FAD của S là 0,4499 [0,3543, 0,5497]. Hiệu Cv_FLOAT trừ S là +0,3114 [0,0738, 0,5776]. C3 khôi phục các functional đã lưu từ job trước. [Điểm và hai phân tích độ nhạy](../../../outputs/lanes/c3/devfit32_v34/fad_e2_reference.csv)
 
+## POST trên bốn nguồn có waveform
+
+Trên bốn nguồn E2 của DEV_FIT32, POST tăng nhẹ Audiobox PQ và giảm ViSQOL so với S. Cả 28 cặp đều có đủ hai thành phần mới. Mỗi nguồn đóng góp trung bình bảy biến thể. CI95 lấy mẫu theo nguồn 10.000 lần với seed 20261120.
+
+| Metric | Nguồn / cặp | POST [CI95] | POST trừ S [CI95] |
+|---|---:|---:|---:|
+| Audiobox PQ | 4 / 28 | 7,38814 [6,45765 đến 8,15900] | +0,01317 [+0,00137 đến +0,02424] |
+| ViSQOL | 4 / 28 | 3,60673 [3,52080 đến 3,68778] | −0,20421 [−0,27424 đến −0,12168] |
+
+Các tệp C/X/S khớp với lượt tham chiếu gốc. Bảng Pareto có thể dùng PQ này cùng Mel-SSIM và Multi-Mel-SNR trên chính bốn nguồn. Điểm trên 28 nguồn còn lại phụ thuộc vào waveform của C4. [Bảng POST và hiệu ghép với S](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-complements-r1/post_summary.csv)
+
 ## Probe D3 trên hai nguồn vocal
 
 Cả SEP_SM và SEP_SM_V đều nhận KILL theo luật thăm dò đã định trên hai nguồn vocal. Cả hai đạt điều kiện PQ trung bình của bản phối (hiệu so với S ≥ −0,05). Multi-Mel-SNR của stem vocal tách bằng HTDemucs lại giảm ở cả hai nguồn cho từng arm. Khoảng tin cậy lấy mẫu theo nguồn, 10.000 lượt, seed 20261120.
@@ -147,7 +175,7 @@ Cả SEP_SM và SEP_SM_V đều nhận KILL theo luật thăm dò đã định t
 
 C3 thu đủ 42/42 hàng vocal, gồm 28 điểm mới và 14 điểm S có cùng digest của stem sạch. Kết luận này áp dụng cho hai nguồn DEV_FIT mà mô hình đã thấy. Tham chiếu vocal do HTDemucs tách từ C. [Bảng quyết định](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint.csv) · [Bảng theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_joint_sources.csv) · [Bảng theo biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-vocal-r1/d3_vocal_variants.csv)
 
-Trên 14 cặp của 1492585 và 1683638, cả hai arm D3 có PQ trung bình cao hơn S và ViSQOL của bản phối thấp hơn S. SEP_SM có ΔPQ +0,04298 [CI95 −0,07421 đến +0,16018] và ΔViSQOL −0,12496 [−0,20924 đến −0,04067]. SEP_SM_V có ΔPQ +0,13517 [+0,01860 đến +0,25174] và ΔViSQOL −0,09238 [−0,16745 đến −0,01731]. Các hiệu lấy arm trừ S, cân đều hai nguồn sau khi trung bình bảy biến thể. Với hai nguồn và 10.000 draw, hai cận CI95 percentile trùng với hai hiệu theo nguồn.
+ViSQOL của bản phối cũng giảm so với S trên 14 cặp của 1492585 và 1683638. Hiệu của SEP_SM là −0,12496 [CI95 −0,20924 đến −0,04067] và của SEP_SM_V là −0,09238 [−0,16745 đến −0,01731]. Sau khi lấy trung bình bảy biến thể trong từng nguồn, hai cận của CI95 percentile trùng với hai hiệu theo nguồn vì panel chỉ có hai nguồn.
 
 Theo C1-108, C3 tính lại bốn hiệu và hai cận CI95 từ các điểm PQ và vocal gốc theo biến thể, ghép với hàng S cùng nguồn và cùng stem sạch. Cả bốn kết quả và hai điều kiện của mỗi quyết định đều khớp. Sai khác tuyệt đối lớn nhất là 4,44 × 10⁻¹⁶. [K4 D3 cho bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv)
 

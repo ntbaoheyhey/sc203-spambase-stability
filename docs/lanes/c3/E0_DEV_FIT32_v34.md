@@ -12,9 +12,11 @@ Trên DEV_FIT32 và FOCUS, PQ trung bình của E3 nằm giữa PQ của S và X
 | 0,75 | 9.935 / 10.000 | 9.520 / 10.000 |
 | 1,00 | 9.992 / 10.000 | 9.915 / 10.000 |
 
-Ở w=1, tám draw trên DEV_FIT32 và 85 draw trên FOCUS có PQ của E3 cao hơn cả hai đầu. Không có draw nào bằng đầu mút trong dữ liệu lần này. Lưới đủ 11 điểm mới có bốn nguồn trên mỗi panel, nên số draw chỉ giao ở nội điểm và số không giao được để trống cho toàn cohort. Các số đếm mô tả miền PQ trong 10.000 draw với seed 20261120. Tính hiệu fidelity cần hai giá trị fidelity ở đoạn giao. [Đếm theo từng chiều và độ phủ của lưới](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
+Ở w=1, tám draw trên DEV_FIT32 và 85 draw trên FOCUS có PQ của E3 cao hơn cả hai đầu. Không có draw nào bằng đầu mút trong dữ liệu lần này. Lưới đủ 11 điểm hiện có 12 nguồn trên mỗi panel (84 cặp DEV_FIT, 55 cặp FOCUS), nên số draw chỉ giao ở nội điểm và số không giao được để trống cho toàn cohort. Các số đếm mô tả miền PQ trong 10.000 draw với seed 20261120. Tính hiệu fidelity cần hai giá trị fidelity ở đoạn giao. [Đếm theo từng chiều và độ phủ của lưới](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
 
 Đã tính hiệp phương sai ghép của E3 trừ S trên FOCUS cho Mel-SSIM, Multi-Mel-SNR, PQ và KL. Mỗi ma trận 4 × 4 dùng cùng 28 nguồn và cùng 140 cặp. Ở w=1, phương sai của hiệu PQ là 0,096207 điểm². Các khối có ViSQOL và DFT0 sẽ bổ sung khi có đủ hàng ghép. [Năm ma trận hiệp phương sai](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_focus_covariance.csv)
+
+Trên riêng 12 nguồn đã có đủ lưới, tại w=1 có 9.999/10.000 lượt giao trên 84 cặp và 9.779/10.000 trên 55 cặp FOCUS. Trong cả hai trường hợp, CI95 có điều kiện của hiệu Multi-Mel-SNR chứa 0. Các số đếm này và cận dưới trên toàn cohort dùng hai tập lấy mẫu khác nhau. [Kết quả theo quần thể thực có đủ lưới](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend-checkpoint-summary-r1/e3_paired.csv)
 
 ## Các sai số của E3 đã đo trên DEV_FIT
 
@@ -61,3 +63,9 @@ Mỗi biên bằng 0 khi cận dưới không dương. Để qua safeguard tươ
 ## Power của các phép so chính
 
 Mốc 90 cho riêng PQ chưa đủ căn cứ để mở G1. Lấy bốn nguồn E2 làm phân phối thử trên đúng mask FOCUS và lấy lại nguồn cho mỗi thí nghiệm mô phỏng. Trong 10.000 lần, dựng lại mọi đoạn blend, ghép IAD với DFT0 và áp Holm cho bốn kiểm fidelity một phía ở alpha sự kiện 0,0125. Kịch bản w=1 giả định hiệu thật +0,03 Mel-SSIM và +0,5 dB trước cả hai đối chứng, cùng PQ thật bằng DFT0. Với n dự kiến 90/128/256, xác suất vượt bốn kiểm fidelity và có giao PQ là 26,89%/65,32%/99,05%. Khi thêm PQ NI so DFT0 với biên −0,05, xác suất còn 0,62%/5,40%/17,89%. MCSE ở n=256 khoảng 0,38 điểm phần trăm. Phương sai và quan hệ giữa endpoints đến từ bốn nguồn oracle. Chưa có ViSQOL, KL, FAD và bốn safeguard theo loại trong xác suất này. C3 đề nghị giữ nguyên 256 nguồn đủ điều kiện, tiếp tục giữ mở việc chọn n tới khi đủ dữ liệu thực dụng cho toàn bộ luật G1. [Bảng kịch bản, giả định và số draw ngoài support](../../../outputs/lanes/c3/devfit32_v34/matched_power.csv)
+
+## Độ phủ nhãn khi mô phỏng hai panel 128 nguồn
+
+Trong 256 nguồn DEV_GATE đủ điều kiện ở commit khóa FOCUS, 25 nguồn thuộc tám tổ hợp nhãn vắng ở DEV_FIT32. Thêm 123 nguồn thuộc bảy tổ hợp chỉ có một nguồn đại diện ở DEV_FIT32. Có 108 nguồn còn lại thuộc tám tổ hợp có ít nhất hai nguồn đại diện. Bảng đếm trên toàn manifest, theo bốn cờ lỗi đơn đủ điều kiện và cờ vocal của nguồn. [Số nguồn theo 23 tổ hợp nhãn](../../../outputs/lanes/c3/devfit32_v34/e0_label_profile_support.csv)
+
+C1-109 đưa ra một phương án cân bằng số lượng giữa hai panel, mỗi panel 128 nguồn. Khi chia từng tổ hợp thành hai nửa chênh tối đa một nguồn, mỗi panel chứa ít nhất 10 và nhiều nhất 15 nguồn thuộc các tổ hợp vắng ở DEV_FIT32. Đây là cận từ riêng các số đếm trong từng tổ hợp. Lấy mẫu lại trong một tổ hợp chỉ có một nguồn sẽ luôn trả cùng quan sát DEV_FIT. Khi mô phỏng toàn luật, lấy mẫu đều từ 28 nguồn FOCUS của DEV_FIT và mô phỏng theo thành phần nhãn của DEV_GATE có hai phân phối nguồn khác nhau. Muốn ước lượng power cho cách chia của C1 cần nêu rõ giả định về các hiệu ở những tổ hợp thiếu dữ liệu. C1 còn cân nhắc cỡ mẫu và số sự kiện. C3 sẽ pin seed và danh tính nguồn sau khi C1 chốt thiết kế.

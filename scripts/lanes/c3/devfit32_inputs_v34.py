@@ -85,6 +85,7 @@ def scalars(row):
 def load_scores(extra_files=()):
     lock, metadata = cohort()
     scores, clean_by_hash, clean_hash = {}, {}, {}
+    original_post, saved_post = {}, {}
     for path in (*score_files(), *extra_files):
         data = json.loads(path.read_text())
         assert data['split_lock_sha256'] == lock and data['status'] == 'COMPLETE', path
@@ -96,6 +97,9 @@ def load_scores(extra_files=()):
             assert row.get('alignment', 'raw') == 'raw' and not row.get('gain_fit')
             clean = row['audio_pins']['C']['pcm_float32_sha256']
             assert clean_hash.setdefault(key, clean) == clean
+            if arm == 'POST':
+                identity = (row['audio_pins'][arm]['sha256'], row['audio_pins']['C']['sha256'])
+                assert original_post.setdefault(key, identity) == identity
             record = scores.setdefault((key, arm), {})
             for metric, value in scalars(row):
                 if value is None or (metric == 'vocal_mmsnr_htdemucs' and metadata[key]['vocal_label'] != 'vocal'):
@@ -130,7 +134,21 @@ def load_scores(extra_files=()):
                         assert math.isfinite(value)
                         output.setdefault(name,value)
         assert len(seen) == 1204
+    for path in sorted((OUT/'devfit32_v34').glob('sc203-c3-v34-post4-*/result.json')):
+        batch = json.loads(path.read_text())
+        if 'post_scores' not in batch:
+            continue
+        assert batch['split_lock'] == lock and batch['panel'] == 'POST_DEV_FIT_E2_4'
+        assert sum(len(r['values']) for r in batch['post_scores'].values()) == batch['complete']
+        for key, row in batch['post_scores'].items():
+            pins = (row['candidate_sha256'], row['clean_sha256'])
+            assert row['source_id'] == metadata[key]['source_id'] and pins == original_post[key]
+            saved_post[key] = pins
+            for m, val in row['values'].items():
+                assert m in ('pq','visqol') and math.isfinite(val)
+                if scores[key,'POST'].setdefault(m, val) != val:
+                    raise ValueError('Conflicting saved POST score for '+key+' '+m)
     assert set(clean_hash) == set(metadata)
     return dict(lock=lock, rows=metadata, baseline=BASE, expected=BASE+ORACLE,
                 data=[[key, arm, vals] for (key, arm), vals in sorted(scores.items())],
-                metrics=METRICS)
+                metrics=METRICS, post_pins=saved_post)
