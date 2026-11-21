@@ -22,7 +22,8 @@ if __name__=='__main__':
         if not args.summary_only:files.add('distances.jsonl')
         if args.focus_eq_table:files.add('vocal_focus_eq.csv')
         if args.paired_controls:files.add('vocal_paired.csv')
-        collect(args.owner,args.name,files,'vocal_panel',OUT/'devfit32_v34'/args.name,include_failed=True)
+        collect(args.owner,args.name,files,'vocal_panel',OUT/'devfit32_v34'/args.name,include_failed=True,
+                optional_on_failure=() if args.summary_only else files-{'distances.jsonl'})
     else:
         lock,membership=cohort()
         pin=json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())
@@ -79,13 +80,22 @@ if __name__=='__main__':
             guard(owner,ref)
             assert slug.startswith('sc203-c3-v34-vocal')
             previous = OUT/'devfit32_v34'/ref.split('/')[1]
-            body = json.loads((previous/'result.json').read_text())
-            assert body['status'] in ('PARTIAL', 'COMPLETE')
-            if args.summary_only:
-                resume_refs.append(dict(ref=ref,complete=body['complete']))
+            checkpoint=previous/'distances.jsonl'
+            # A terminated worker may have flushed more measurements than its last progress record.
+            with checkpoint.open() as stream:
+                saved=[json.loads(line) for line in stream]
+            manifest=previous/'result.json'
+            if manifest.is_file():
+                body=json.loads(manifest.read_text())
+                assert body['status'] in ('PARTIAL','COMPLETE')
+                if body['status']=='COMPLETE':
+                    assert body['complete']==len(saved)
+                else:
+                    assert body['complete']<=len(saved)
+            if owner==args.owner:
+                resume_refs.append(dict(ref=ref,complete=len(saved)))
+                kernels.add(ref)
             else:
-                saved = [json.loads(line) for line in (previous/'distances.jsonl').read_text().splitlines()]
-                assert len(saved) == body['complete']
                 resume_rows.extend(r for r in saved if r['row_id'] in rows and r['arm'] in rows[r['row_id']]['arms'])
         cal=json.loads(Path('outputs/v29/provenance/train_selection_residual_v29b.json').read_text())['calibration']
         sources=['src/lanes/c3/eval/extractors.py','src/lanes/c3/eval/c1_runtime.py']
@@ -93,9 +103,10 @@ if __name__=='__main__':
         files['localisation_metric_helpers.py']=Path('scripts/v29/localisation_metric_helpers.py').read_text()
         recipe=hashlib.sha256(json.dumps([pin,bundle['payload_sha256'],cal,files],sort_keys=True).encode()).hexdigest()
         spec=dict(pin=pin,bundle=bundle,files=files,calibration=cal,recipe=recipe,
-                  rows=list(rows.values()),resume_rows=resume_rows,worker_seconds=args.seconds-min(360,max(60,args.seconds//8)))
+                  rows=list(rows.values()),resume_rows=resume_rows,resume_refs=resume_refs,
+                  worker_seconds=args.seconds-min(360,max(60,args.seconds//8)))
         if args.summary_only:
-            if not resume_refs:
+            if not args.resume:
                 p.error('--summary-only requires collected distance checkpoints in --resume')
             spec.update(summary_only=True,resume_refs=resume_refs,files={},bundle={},calibration={})
             kernels={r['ref'] for r in resume_refs}

@@ -198,17 +198,25 @@ def main(spec,out):
             records.append(rec)
             seen.add((k,a,m))
     expected={(r['row_id'],a,m) for r in rows for a in r['arms'] if a!='C' for m in models}
+    def checkpoint(ngpu):
+        result=dict(status='COMPLETE' if seen==expected else 'PARTIAL',expected=len(expected),complete=len(seen),
+                    source_count=nsources,models=models,failures=failures,gpus=ngpu,wall_s=time.monotonic()-started)
+        temporary=out/'result.tmp'
+        temporary.write_text(json.dumps(result,allow_nan=False))
+        temporary.replace(out/'result.json')
     def report(ngpu):
         summarize(records,models,out,rows)
         summarize(records,models,out,rows,reference='C_ORACLE_ROUNDTRIP')
         summarize_controls(records,models,rows,out)
         summarize_focus_eq(records,models,rows,out)
-        result=dict(status='COMPLETE' if seen==expected else 'PARTIAL',expected=len(expected),complete=len(seen),
-                    source_count=nsources,models=models,failures=failures,gpus=ngpu,wall_s=time.monotonic()-started)
-        (out/'result.json').write_text(json.dumps(result))
+        checkpoint(ngpu)
     if spec.get('summary_only'):
         report(0)
         return
+    with (out/'distances.jsonl').open('w') as fp:
+        for r in records:
+            fp.write(json.dumps(r,allow_nan=False)+'\n')
+    checkpoint(None)
     for name,body in spec['files'].items():
         dest=Path(name);assert not dest.is_absolute() and '..' not in dest.parts
         dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(body)
@@ -221,6 +229,7 @@ def main(spec,out):
     import soundfile as sf
     import torch
     ngpu=torch.cuda.device_count();assert ngpu>=1
+    checkpoint(ngpu)
     from concurrent.futures import ThreadPoolExecutor
     devices = {m: i%ngpu for i,m in enumerate(models)}
     nets={m:ResidualExtractor(m,assets,Path.cwd(),device='cuda:'+str(i%ngpu)) for i,m in enumerate(models)}
@@ -245,8 +254,7 @@ def main(spec,out):
         assert sr==44100 and y.shape in ((1320960,2),(1323000,2)) and np.isfinite(y).all()
         return np.ascontiguousarray(y[:1320960].T)
     last_clean=None
-    with (out/'distances.jsonl').open('w',buffering=1) as fp:
-        for r in records:fp.write(json.dumps(r,allow_nan=False)+'\n')
+    with (out/'distances.jsonl').open('a',buffering=1) as fp:
         for row in rows:
             k=row['row_id'];sid=row['source_id'];clean=row['arms']['C']
             if time.monotonic()-started>spec['worker_seconds']:break
@@ -278,6 +286,7 @@ def main(spec,out):
                         fp.write(json.dumps(rec,allow_nan=False)+'\n');records.append(rec);seen.add((k,a,m))
                 except (ValueError,FileNotFoundError,RuntimeError) as exc:
                     failures.append(dict(row_id=k,arm=a,error=type(exc).__name__,detail=str(exc)[:160]))
+            checkpoint(ngpu)
             print('Vocal',k,len(seen),'of',len(expected),flush=True)
     pool.shutdown()
     report(ngpu)

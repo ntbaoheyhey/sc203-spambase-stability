@@ -75,3 +75,23 @@ class FrozenBlend(unittest.TestCase):
             self.assertEqual(row['conditional_lo'],expected)
             self.assertIsNone(row['lo'])
         self.assertEqual({r['parameter'] for r in roots},{'alpha','w'})
+
+    def test_full_rule_keeps_adverse_kl_type_and_fad_signs(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            from joint_power_v34 import planning_effects
+        margins=np.array([.02,.0002743315,.01,.005,.01,.01,.02])
+        # ViSQOL is candidate minus S. KL, four errors and FAD are S minus candidate.
+        observed=np.array([.01,-.00031,0.,-.008,0.,0.,-.04])
+        actual=np.array([.03,.4,.02,.1,-.025])
+        scenarios=list(planning_effects(actual,-.025,observed,margins,plugin=False))
+        self.assertEqual(len(scenarios),6)
+        by_guard={p['guard_scenario']:d for p,d in scenarios if p['fidelity_scenario']=='ASSUMED_LARGE'}
+        np.testing.assert_allclose(by_guard['ZERO'][5:],margins)
+        self.assertAlmostEqual(by_guard['FIT_KL'][6],.0002743315-.00031)
+        self.assertAlmostEqual(by_guard['FIT_KL'][8],.005)
+        self.assertAlmostEqual(by_guard['FIT_ALL'][8],-.003)
+        self.assertAlmostEqual(by_guard['FIT_ALL'][-1],-.02)
+        (params,effects),=planning_effects(actual,-.025,observed,margins,plugin=True)
+        self.assertEqual(params['assumed_raw_kl_minus_s'],.00031)
+        self.assertEqual(params['assumed_xband_error_minus_s'],.008)
+        np.testing.assert_allclose(effects[:5],[.03,.4,.02,.1,.025])

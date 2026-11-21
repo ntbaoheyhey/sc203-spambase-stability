@@ -184,3 +184,21 @@ ViSQOL của bản phối cũng giảm so với S trên 14 cặp của 1492585 v
 Theo C1-108, C3 tính lại bốn hiệu và hai cận CI95 từ các điểm PQ và vocal gốc theo biến thể, ghép với hàng S cùng nguồn và cùng stem sạch. Cả bốn kết quả và hai điều kiện của mỗi quyết định đều khớp. Sai khác tuyệt đối lớn nhất là 4,44 × 10⁻¹⁶. [K4 D3 cho bản thảo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-k4-r1/d3_k4.csv)
 
 C3 đã chấm đủ 84 thành phần PQ, CLAP và ViSQOL của 28 waveform D3, dùng lại 42 hàng fast và các tham chiếu S khớp nguyên tệp. Các vector CLAP ở lại trên Kaggle. [Mười hai hiệu của bản phối](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv) · [Các hiệu theo từng nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_sources.csv)
+
+## DeepAFx-ST EQ trên dark và xband đơn
+
+Trên 16 nguồn DEV_FIT có 17 biến thể EQ đơn, DeepAFx-ST tăng Mel-SSIM và giảm FAD-CLAP so với S, đồng thời làm giảm Multi-Mel-SNR và Audiobox PQ. So với M1, cả hai thước đo fidelity đều giảm trên đủ 16 nguồn. Mô hình dùng X và S của cùng clip. Một nguồn đóng góp hai biến thể xband, vẫn có trọng số như mỗi nguồn còn lại.
+
+| Hiệu DeepAFx-ST EQ trừ tham chiếu | Nguồn / cặp | Trung bình [CI95 theo nguồn] |
+|---|---:|---:|
+| Mel-SSIM so S | 16 / 17 | +0,24610 [0,19557 đến 0,29251] |
+| Multi-Mel-SNR so S | 16 / 17 | −4,299 dB [−6,986 đến −1,677] |
+| Audiobox PQ so S | 16 / 17 | −0,16949 [−0,29531 đến −0,04320] |
+| ViSQOL so S | 16 / 17 | +0,07283 [−0,11593 đến 0,25642] |
+| FAD-CLAP so S | 16 / 17 | −0,30741 [−0,39432 đến −0,22924] |
+| Mel-SSIM so M1 | 16 / 17 | −0,03096 [−0,04153 đến −0,02109] |
+| Multi-Mel-SNR so M1 | 16 / 17 | −9,327 dB [−14,981 đến −4,360] |
+| Sai số dark so X | 8 / 8 | −0,04603 [−0,08058 đến −0,01497] |
+| Sai số cosine xband so S | 8 / 9 | +0,11611 [0,05460 đến 0,17873] |
+
+Trên bảy nguồn có đủ lưới blend 11 mức, tám biến thể cho PQ trung bình của EQ là 7,61746. Mục tiêu nằm ngoài miền của đường blend trung bình. Chỉ 48/10.000 lượt lấy mẫu nguồn có giao, nên hiệu điểm tại PQ khớp chưa xác định. Panel xband có 0/10.000 lượt giao trên bốn nguồn đủ lưới. CI95 của các hiệu trực tiếp dùng 10.000 lượt lấy mẫu nguồn, seed 20261120. Chín biến thể EQ có vocal đang được chấm riêng bằng ba separator. Dữ liệu DEV_FIT lấy từ các nguồn SonicMaster đã thấy khi huấn luyện. [So sánh ghép và độ phủ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_summary.csv) · [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_sources.csv) · [FAD-CLAP](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-summary-r2/focus_eq_fad.csv)
