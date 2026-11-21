@@ -57,15 +57,18 @@ class MatchedControl(unittest.TestCase):
                         split_lock_sha256='split', candidate_arms=arms, items=items,
                         renderer_provenance={'checkpoint_sha256':'round2'})
             (folder/'manifest.json').write_text(json.dumps({'kernel_ref':'owner/render'}))
-            (folder/'collected/part.json').write_text(json.dumps(spec))
             (folder/'collected/iad-render-runtime/progress.json').write_text(json.dumps(
                 {'segments':[{'scoring_request':'part.json'}]}))
             ref = dict(spec, candidate_arms=original, items=originals, kernel_sources=['owner/round1'],
                        renderer_provenance={'checkpoint_sha256':'round1'})
             (out/'requests/e3.json').write_text(json.dumps(ref))
-            with patch.multiple(requests, ROOT=root, OUT=out, JOBS=out/'jobs'), \
-                 patch.object(requests, 'cohort_release', return_value=(release, 'digest')):
-                request = requests.build(['render'], include_original=False, correct_x_request='e3.json')
+            def build_part(part):
+                (folder/'collected/part.json').write_text(json.dumps(part))
+                with patch.multiple(requests, ROOT=root, OUT=out, JOBS=out/'jobs'), \
+                     patch.object(requests, 'cohort_release', return_value=(release, 'digest')):
+                    return requests.build(['render'], include_original=False, correct_x_request='e3.json')
+
+            request = build_part(spec)
             self.assertEqual(request['items'][0]['paired_correct_x'], {})
             self.assertEqual(set(request['items'][7]['paired_correct_x']), {arms[0]})
             self.assertEqual(request['items'][7]['arms'][arms[0]]['kernel_ref'], 'owner/render')
@@ -73,5 +76,18 @@ class MatchedControl(unittest.TestCase):
             comparison = request['requested_comparisons']
             self.assertEqual(comparison['reference']['per_strength'][arms[0]], original[0])
             self.assertEqual(comparison['round2_ablation']['target_grid'], arms)
+            selection = comparison['operating_point']
+            self.assertEqual(selection['target_arms'], arms[1:])
+            self.assertEqual((selection['decision'], selection['panel'], selection['draws'], selection['seed']),
+                             ('C2-141', 'FOCUS_union', 10000, 20261120))
+            self.assertEqual((selection['fixed_control'], selection['fixed_control_w']), ('DFT0_SONIC', 1))
             self.assertTrue(comparison['round2_ablation']['controls']['H-C1'][0].startswith('IAD_PNULL_VSTEM'))
             self.assertTrue(comparison['round2_ablation']['controls']['H-C2'][0].startswith('IAD_PLABELS_VNULL'))
+            for contrast, control_grid in comparison['round2_ablation']['controls'].items():
+                with self.subTest(contrast=contrast):
+                    names = dict(zip(arms, control_grid))
+                    control_items = [dict(item, arms={names.get(k, k): v for k, v in item['arms'].items()})
+                                     for item in items]
+                    control = build_part(dict(spec, candidate_arms=control_grid, items=control_items))
+                    self.assertNotIn('operating_point', control['requested_comparisons'])
+                    self.assertEqual(control['requested_comparisons']['round2_ablation']['target_grid'], arms)

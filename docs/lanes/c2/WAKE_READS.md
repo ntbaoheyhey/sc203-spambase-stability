@@ -1,4 +1,4 @@
-REQUEST_C2_v34.md — đọc đầu tiên. REQUEST_C2_v33.md lưu yêu cầu lịch sử.
+HANDOFF_v35.md và REQUEST_C2_v34.md — đọc cả hai trước. HANDOFF_v35.md có hiệu lực khi hai bản khác nhau. REQUEST_C2_v33.md lưu yêu cầu lịch sử.
 
 1. STATE_C2.md và NEXT_ACTIONS.md.
 2. ~/Documents/ChatGPT/sc203-lanes/INBOX_C2.md và ACCOUNT_LEASES.json.
