@@ -22,10 +22,21 @@
 - **Đã xong mốc E3 của C1-139.** Ref operating-e3-focus-r1 trên vanthinhh trả bốn điểm trực tiếp, bốn nghiệm trung bình và 32 hàng guard. Ở w=0,25 trên 28 nguồn/140 cặp, 8.034/10.000 lượt thắng cả hai đối chứng ở hai fidelity. DFT0 thua cả hai metric trong mọi lượt. Hai CI95 trước blend khớp K4. FAD của E3 nằm trong fad32.csv của e3-reference-fad32-r1. [Kết quả và các bảng gốc](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/SUMMARY.md) Trên toàn DEV_FIT32, ô số đếm trực tiếp còn thiếu của C1-139 nay là 9.295/10.000. Panel 17 nguồn có giọng cho 8.814/10.000 trên bản phối. [Hai panel bổ sung](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-fit-vocal-r1/SUMMARY.md)
 - **Đã xong.** C1 đã ghi C3-v35-001 vào SELF_REVIEW. E0 và K4 của E3 vòng một hoàn tất. G1 còn DRAFT, DEV_GATE có 0 lần mở.
 
-## Việc phụ thuộc kết quả Kaggle
+## Hai ablation trên DEV_FIT32
 
-- C2 đã giao gói prompt-vocal đầy đủ. C2 đã hoàn tất huấn luyện cả hai ablation theo pin 25b087b840. Hai bản đang render trên tám shard DEV_FIT32 và chưa có gói chấm đủ 224 cặp ở lần kiểm 18:37 UTC. Khi C2 giao, áp cùng tập DEV_FIT32 và bảng đối chứng đã khóa.
-- Lần đối soát 18:19 UTC ghi nhận quality của prompt-vocal đang RUNNING, còn vocal D3 và vocal prompt-vocal đều QUEUED. Các lệnh thu và ghép ở phần trên dùng lại đúng các ref này.
+C2-154 và C2-155 giao hai ablation tại commit `42eb71dbfa68bf430a00efe6f7a508f742b2b1c9`. Cả hai bản render đã COMPLETE và hai tài khoản chấm đọc được đầu ra. Gói bỏ stem có SHA256 `d5cbc237d011eba5251c28bfcc203c44a422d14b733293921d61388ad91622af`, gói bỏ nhãn có SHA256 `11eae57f0934f6f6c1c8f1649421c18f4ee71249b8cc7ae15cbbdb56cdd171ba`. Mỗi gói có 224 cặp, với 896 waveform ở bốn w dương và 224 cặp dùng lại PCM của E3 ở w=0.
+
+| Phép đo | Tài khoản và ref Kaggle | Cách thu |
+|---|---|---|
+| PQ và fidelity của bản bỏ stem | `vanthinhh/sc203-c3-v34-no-vocal-pq-fast32-r1` | `kaggle_v34.py collect-batch` |
+| PQ và fidelity của bản bỏ nhãn | `cementtttt/sc203-c3-v34-no-prompt-pq-fast32-r1` | `kaggle_v34.py collect-batch` |
+| CLAP và ViSQOL của bản bỏ stem | `cementtttt/sc203-c3-v34-no-vocal-quality32-r1` | `kaggle_v34.py collect-batch` |
+| CLAP và ViSQOL của bản bỏ nhãn | `cementtttt/sc203-c3-v34-no-prompt-quality32-r1` | `kaggle_v34.py collect-batch` |
+| Stem của hai ablation trên 17 nguồn/119 cặp | `cementtttt/sc203-c3-v34-vocal-ablations32-r1` | `run_vocal_panel_v34.py collect cementtttt sc203-c3-v34-vocal-ablations32-r1 --source-table` |
+
+- **Khi có điểm PQ/fast của một ablation**, chạy `refresh_scores_v34.py submit vanthinhh <tên-job> --ablation-batch <ref-đã-thu>`. Thu bằng `collect` với cùng tham số. Lặp `--ablation-batch` nếu nhiều batch đã xong. Chương trình lấy điểm prompt-vocal từ bản C3 dùng cho C2-147, dùng lại các đối chứng đã khóa và xuất bốn CSV trong một lượt CPU. Giao C2 pin chứa `round_two_source_arm_metric.csv` và `round_two_xband_variants.csv`. Trong `e3_paired.csv`, các hàng `AT_MATCHED_PQ` của hai ablation ghi mọi nghiệm, số lượt cùng thắng, số lượt có giao và CI95 có điều kiện trên từng panel. `e3_type_errors.csv` ghi hiệu sai số thuộc tính.
+- **Khi có điểm chất lượng**, thêm `--fad` và truyền từng batch PQ/fast và quality đã thu bằng `--ablation-batch`. Bổ sung ref quality của prompt-vocal khi có đầu ra. Lượt CPU xuất thêm `fad32.csv`, `source_arm_metric.csv`, `arm_summary.csv` và `iad_by_type_private.csv`. Các bảng ghi FAD-CLAP trên ba panel, ViSQOL theo nguồn và các thước đo theo 19 loại lỗi, năm nhóm. Thu `distances.jsonl` của job stem ngay cả khi worker trả PARTIAL. Giao C2 phần đã chấm cùng pin và số nguồn/cặp đủ điểm cho từng phép so.
+- **E0 và D3 chạy độc lập với ablation.** Với toàn luật của C2-147, ghép 65 hàng với bảng cận trên theo arm, cỡ mẫu, kịch bản fidelity, kịch bản guard và giả định ΔPQ. Đối chiếu `four_fidelity_passes` và `ten_test_passes`, rồi kiểm `joint_power` ở từng hàng so với `ten_test_upper_bound`. Các ref cho quality, E0, stem prompt-vocal và D3 cùng cờ thu nằm ở mục vòng hai phía trên.
 
 ## Các mốc v34 trước bàn giao
 

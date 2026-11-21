@@ -197,6 +197,8 @@ def summarize(spec, out, *, target_arms=None):
                 ablation_roots = None
                 if reference in (family+'_AT_MATCHED_PQ' for family in ABLATIONS) and n:
                     ablation_roots = point_crossings({},means,grid,gaps,[w/1000 for w in STRENGTHS],'w')
+                    joint_supported = np.isfinite(estimates).all(axis=1)
+                    joint_wins = int(np.count_nonzero(joint_supported & (estimates > 0).all(axis=1)))
                 if (spec.get('export_blend_crossings') and scope in ('DEV_FIT32','FOCUS_union')
                         and arm.startswith('IAD_SONIC_w') and reference=='BLEND_AT_MATCHED_PQ'):
                     prefix = dict(coverage(sources),grid_points=len(grid))
@@ -217,6 +219,8 @@ def summarize(spec, out, *, target_arms=None):
                                           fidelity_at_w_hi=r[metric+'_at_hi'],attains_maximum=r['strongest_'+metric])
                                      for r in ablation_roots if r['status'] in ('POINT','PLATEAU')]
                         details['mean_control_crossings'] = json.dumps(solutions,separators=(',',':'))
+                        details['joint_supported_draws'] = int(joint_supported.sum())
+                        details['joint_wins'] = joint_wins if len(estimates) else None
                     rows.append(dict(coverage(sources), reference=reference, metric=metric,
                                      mean_delta=float(gaps[j]) if supported else None,
                                      grid_points=len(grid), target_pq=float(means[0,0,0]) if n else None,
