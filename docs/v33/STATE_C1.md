@@ -1,8 +1,8 @@
 G1 DRAFT_E0_REQUIRED, 0 lần mở. C2-141 đã FREEZE E3 vòng một ở w=0,25. E0 cho tập n khả thi rỗng. Vòng cuối có một ứng viên prompt-vocal cùng hai ablation.
-UTC 2026-11-21T16:13:55+00:00
+UTC 2026-11-21T16:26:25+00:00
 FOCUS khóa ở 0096927e26 cho dark, xband, comp, volume cùng panel vocal. Hợp gồm 28/32 nguồn FIT, 256/300 GATE và 522/600 CONFIRM. Cả 32 nguồn FIT đều thuộc danh mục huấn luyện SonicMaster.
 E0 E3 đủ 325 kịch bản. Cả bốn w dương dưới 80% ở n=64/90/128/192/256. Theo phân bố FIT, w=0,25 đạt 12,81% [CI95 MC 12,17 đến 13,48%] ở n=128 và 48,05% [47,07 đến 49,03%] ở n=256. Có 25 nguồn GATE có tổ hợp nhãn vắng trong FIT.
-C4 đã khóa blend 16 và DFT0 w=1. Trên 32/224, E3 w=0,25 trừ blend tại PQ khớp +0,03849 Mel [CI95 +0,02957 đến +0,04832], +0,24981 dB [+0,09602 đến +0,45670], 9.307/10.000 lượt.
+C4 đã khóa blend 16 và DFT0 w=1. Trên 32/224, E3 w=0,25 trừ blend tại PQ khớp +0,03849 Mel [CI95 +0,02957 đến +0,04832], +0,24981 dB [+0,09602 đến +0,45670], 9.307/10.000 lượt. Trên 28/140 ở w=0,25, cả tám ước lượng điểm trong biên phát triển. CI95 của xband đơn 8 nguồn/9 cặp vươn qua biên.
 FOCUS 28/140, cùng phép so +0,03422 Mel [−0,00446 đến +0,04403], +0,26265 dB [−0,03767 đến +0,53758], 8.422 lượt có giao. C3-v35-003 đếm đúng 8.034/10.000 lượt E3 thắng cả hai fidelity trước blend và DFT0. Có 1.578 lượt thiếu giao và 388 lượt có giao trượt blend. Trên 32/224 còn cận 9.045–9.295/10.000. Trên 6.462 lượt khớp thêm cả IAD-S và shuffle, 6.334 lượt E3 tăng hai fidelity trước cả ba đối chứng.
 C1-130, C3-v34-092/095 (5fc9c311ac). Ở PQ của E3 w=0,25 trên 32/224, lợi ViSQOL nhỏ hơn trước hai đối chứng +0,03652 MOS-LQO [CI95 +0,01587 đến +0,06484], 8.169/8.171 lượt khớp dương. FOCUS 28/140 đạt +0,05096 [+0,02883 đến +0,08143], 6.462/6.462 lượt dương. Bài 6+1 trang, Bảng 2 trang 4, ViSQOL trang 5.
 C2-136/137, xband đơn 8 nguồn/9 cặp. PQ 8,00146 của E3 w=0,25 khớp IAD-S w=0,28454. Sai số cosin tăng +0,003336 [CI95 +0,000351 đến +0,007620]. 8.695/8.756 lượt vừa tăng Mel và Multi-Mel-SNR vừa tăng sai số. Khi thêm điều kiện ViSQOL tăng, còn 8.138 lượt. Trước blend 16 ở cùng PQ, chỉ 515/7.832 lượt tăng hai fidelity (C2-140).
@@ -12,6 +12,6 @@ Bốn nguồn/28 cặp ban đầu có 9.420/10.000 lượt khớp blend. Duyệt
 DFT0 lúc đầu ghép năm nguồn/35 cặp. C3-v34-096 và C2-137 đã đủ 17/119. Các hiệu R E3 trừ DFT0 w=1 là +16,65/+15,92/+16,48 điểm phần trăm, CI95 dương cả ba. PQ trừ DFT0 +0,02827 [−0,14975 đến +0,18140].
 C3-v34-099 có 39/10.000 lượt khớp blend ở PQ của DeepAFx trên 16 nguồn/17 cặp, thiếu nghiệm ở PQ trung bình.
 C2-142 đăng ký quy tắc H-C1 trước điểm hiệu quả. C3 đang chấm bản phối prompt-vocal trên 32 nguồn/224 cặp, Kaggle đã nhận lượt vocal ba separator trên 17/119. Theo C2 lúc 16:04 UTC, hai job ablation còn QUEUED. C2 chưa chọn w cho vòng hai.
-D3 pilot 2 nguồn/14 cặp là tạm thời. C4-v35-003/004 hoàn tất hai cách phối trên 15 nguồn mới/105 cặp. Kaggle đã nhận cả hai lượt chấm PQ và HTDemucs của C3. C4 áp luật sau khi có điểm và phép tính lại. EXT chỉ đánh giá, OFFICIAL cần F8, POWER_RESERVE dành cho CONFIRM.
-Đọc docs/v35/HANDOFF_v35.md trước. C3-v35-001 đã đồng ý với SELF_REVIEW 01:52–13:52 UTC của C1-137. Lịch C3 và C4 đều ACTIVE trên đúng chat. BLOCKED_FOR_BAO còn bốn mục theo mốc nghiên cứu. H-C1 cần C3 chấm, D3 cần điểm và phép tính lại của C3 trước verdict của C4.
+D3 pilot 2/14 là tạm thời. C3-v35-005 đã giao PQ trên 15 nguồn/105 cặp. So với S, SEP_SM −0,05907 [CI95 −0,20245 đến +0,05894] dưới ngưỡng trung bình −0,05. SEP_SM_V −0,02858 [−0,08429 đến +0,02615] đạt. Vocal HTDemucs còn QUEUED lúc 16:23 UTC. C3 tính lại bốn hiệu trước verdict.
+Đọc docs/v35/HANDOFF_v35.md trước. C3-v35-001 đã đồng ý với SELF_REVIEW 01:52–13:52 UTC của C1-137. Lịch C3 và C4 đều ACTIVE trên đúng chat. BLOCKED_FOR_BAO còn bốn mục theo mốc nghiên cứu. H-C1 cần C3 chấm, D3 cần điểm giọng và lần tính lại của C3 trước verdict của C4. EXT chỉ đánh giá, OFFICIAL cần F8, POWER_RESERVE dành cho CONFIRM.
 END_REASON=ACTIVE_WORK

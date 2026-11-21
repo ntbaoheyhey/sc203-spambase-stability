@@ -172,10 +172,45 @@ class ParetoControls(unittest.TestCase):
             self.assertIn("ngoài miền blend trung bình) | 5200 | 4800 | 4100 | 5800 | 1700/10000 (17.00%)", report)
             self.assertIn("| H-C1 prompt-vocal w=0.25 | Mel-SSIM | — [-0.00446, +0.04403] | +0.03796 [+0.03013, +0.04562]", report)
             self.assertIn("| 12 / 61 | — | — | — | — | — | Chưa đủ 28 nguồn/140 cặp |", report)
+            self.assertIn("| H-C1 prompt-vocal w=0.5 | 0/8 | — | — |", report)
             self.assertTrue((folder / "P1_FOCUS_JOINT.png").is_file())
             write_rows([dict(outside, joint_wins="4101")])
             with self.assertRaisesRegex(ValueError, "common-draw counts"):
                 self.pareto.operating_point_summary([folder], folder)
+
+    def test_guard_coverage_and_fad_use_the_exact_arm_and_source_draws(self):
+        source = ROOT / "outputs/lanes/c3/devfit32_v34"
+        e3 = "IAD_SONIC_w0250"
+        hc1 = "IAD_PLABELS_VSTEM_SONIC_w0250"
+        labels = {e3: "E3", hc1: "H-C1"}
+        points = [{"arm": arm} for arm in labels]
+        fad_release = "sc203-c3-v34-e3-reference-fad32-r1"
+        fad = next(r for r in self.pareto.optional_summary(source / fad_release / "fad32.csv")
+                   if (r["scope"], r["arm"], r["reference"]) == ("FOCUS_union", e3, "S"))
+        guards = [r for r in self.pareto.optional_summary(source / "sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv")
+                  if r["arm"] == e3]
+
+        def write_csv(path, rows):
+            with path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=rows[0])
+                writer.writeheader()
+                writer.writerows(rows)
+
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "operating"
+            folder.mkdir()
+            fad_dir = Path(tmp) / fad_release
+            fad_dir.mkdir()
+            write_csv(folder / "operating_guards.csv", guards + [dict(r, arm=hc1) for r in guards])
+            write_csv(fad_dir / "fad32.csv", [fad])
+            report = "\n".join(self.pareto.operating_guard_summary(folder, points, labels))
+            self.assertIn("| E3 | 8/8 | 8/8 | — | — |", report)
+            self.assertIn("| H-C1 | 7/8 | 7/7 | — | FAD-CLAP (0/28 nguồn) |", report)
+            self.assertIn("xband | 8 / 9 | +0.004317 [+0.000445, +0.012647] | < +0.005076 | 9998/10000", report)
+            for changed in (dict(fad, seed="17"), dict(fad, target_pairs="224"), dict(fad, reference="absolute")):
+                write_csv(fad_dir / "fad32.csv", [changed])
+                report = "\n".join(self.pareto.operating_guard_summary(folder, points, labels))
+                self.assertIn("| E3 | 7/8 | 7/7 | — | FAD-CLAP (0/28 nguồn) |", report)
 
     def test_shuffle_quality_preserves_sign_and_requires_the_same_draws(self):
         key = dict(scope="FOCUS_union", arm="IAD_SHUFFLE_SONIC_w0250", reference="IAD_SONIC_w0250",

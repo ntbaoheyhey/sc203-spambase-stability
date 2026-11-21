@@ -40,7 +40,7 @@ Trước khi có điểm H-C1, C2 đăng ký một ứng viên mới là prompt-
 
 C2 ưu tiên các điểm Pareto có hai hiệu dương trước cả blend và DFT0, đồng thời các ước lượng guard nằm phía cho phép của các biên G1. Các guard còn thiếu được chấm trên DEV_FIT trước khi xác lập đủ điều kiện. Trong nhóm ưu tiên, C2 chọn số lượt mà cả hai fidelity đều cao hơn cả hai đối chứng trên cùng lượt nguồn là lớn nhất. Nếu bằng nhau, lấy PQ gần S nhất trên FOCUS, rồi lấy w nhỏ hơn. Khi nhóm ưu tiên rỗng, xếp các điểm Pareto còn giao theo cùng thứ tự và ghi điều kiện thiếu hoặc bất lợi. Khi mọi điểm trung bình đều thiếu giao, ghi kết quả ngoài miền cho cả đường. [Các biên và luật cổng](G1_RULE.md#quyết-định-trước-outcome-theo-bàn-giao-v35)
 
-Mỗi điểm báo tỷ lệ khớp trên 10.000 lượt, số lượt thuận trên cả 10.000 và CI95 có điều kiện. Đếm thắng bốn phép so cần bảng ghép của C3 trên cùng lượt. Các số đếm chỉ so với blend trong P1 giải thích độ phủ và giúp đọc đánh đổi trong giai đoạn phát triển. C3 dùng E0 riêng để đánh giá khả năng qua toàn luật của ứng viên được C2 chọn.
+Mỗi điểm báo tỷ lệ khớp trên 10.000 lượt, số lượt thuận trên cả 10.000 và CI95 có điều kiện. Đếm thắng bốn phép so cần bảng ghép của C3 trên cùng lượt. P1 ghi riêng số lượt vượt blend, số lượt vượt DFT0 và số lượt vượt cả hai. Bảng biên ghi từng chỉ số đã đo và độ phủ còn thiếu của chính cấu hình đó. Để đọc FAD-CLAP của E3, dùng hiệu ghép E3 trừ S trên cùng 28 nguồn/140 cặp, cùng w và cùng seed với bảng điểm phát triển. C3 dùng E0 riêng để đánh giá khả năng qua toàn luật của ứng viên được C2 chọn.
 
 ## E0 và cỡ mẫu
 

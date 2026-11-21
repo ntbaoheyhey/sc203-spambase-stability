@@ -967,12 +967,97 @@ def plot_joint_wins(groups, path):
     plt.close(fig)
 
 
+def operating_guard_summary(folder, points, labels):
+    """Read the eight pointwise guards and show which intervals reach their margin."""
+    metrics = {"pq": "PQ", "visqol": "ViSQOL", "kl": "KL", "fad_clap": "FAD-CLAP",
+               "attr.dark.abs_error_after": "dark", "attr.xband.cosine_abs_error_after": "xband",
+               "attr.comp.abs_error_after": "comp", "attr.volume.abs_error_after": "volume"}
+    arms = {r["arm"] for r in points}
+    guards = {}
+    for r in optional_summary(folder / "operating_guards.csv"):
+        metric, arm = r["metric"], r["arm"]
+        if metric not in metrics or arm not in arms:
+            continue
+        reference = "DFT0_SONIC" if metric == "pq" else "S"
+        mask = "locked_single_" + metrics[metric] if metric.startswith("attr.") else ""
+        direction = "lower" if metric in ("pq", "visqol") else "upper"
+        if (r["scope"], r["seed"], r["planned_draws"], r["reference"], r.get("mask", ""), r["direction"]) != (
+                "FOCUS_union", "20261120", "10000", reference, mask, direction):
+            continue
+        if not mask and (r["target_sources"], r["target_pairs"]) != ("28", "140"):
+            continue
+        if (arm, metric) in guards:
+            raise ValueError(f"Duplicate FOCUS guard for {arm} {metric}")
+        guards[arm, metric] = r
+
+    # The first E3 operating-point release carried scalars only. C3 published
+    # the paired E3-minus-S FAD on the same FOCUS draws in a separate release.
+    fad_path = folder.parent / "sc203-c3-v34-e3-reference-fad32-r1/fad32.csv"
+    used_fad = False
+    for fad in optional_summary(fad_path):
+        arm = fad["arm"]
+        guard = guards.get((arm, "fad_clap"))
+        if arm not in PRACTICAL or not guard or guard["status"] != "MISSING":
+            continue
+        if (fad["scope"], fad["reference"], fad["design"], fad["status"], fad["seed"], fad["draws"]) != (
+                guard["scope"], guard["reference"], "paired_variants_equal_source", "COMPLETE",
+                guard["seed"], guard["planned_draws"]):
+            continue
+        if (fad["n_sources"], fad["target_sources"], fad["n_pairs"], fad["target_pairs"]) != ("28", "28", "140", "140"):
+            continue
+        guards[arm, "fad_clap"] = dict(guard, status="COMPLETE", delta=fad["mean"], lo=fad["lo"], hi=fad["hi"],
+                                       n_sources=fad["n_sources"], n_pairs=fad["n_pairs"], supported_draws=fad["draws"],
+                                       point_pass=str(float(fad["mean"]) < float(guard["point_margin"])))
+        used_fad = True
+
+    summary, details = [], []
+    for arm, name in labels.items():
+        if arm not in arms:
+            continue
+        passed = 0
+        outside, missing = [], []
+        for metric, label in metrics.items():
+            g = guards.get((arm, metric))
+            if not g or g["status"] != "COMPLETE":
+                missing.append(label if not g else f"{label} ({g['n_sources']}/{g['target_sources']} nguồn)")
+                continue
+            if g["n_sources"] != g["target_sources"] or g["n_pairs"] != g["target_pairs"]:
+                raise ValueError(f"Incomplete coverage marked COMPLETE for {arm} {metric}")
+            point_ok = {"true": True, "false": False}[g["point_pass"].lower()]
+            passed += point_ok
+            if not point_ok:
+                outside.append(label)
+            margin = float(g["point_margin"])
+            lower = g["direction"] == "lower"
+            reaches_margin = float(g["lo"]) <= margin if lower else float(g["hi"]) >= margin
+            if not point_ok or reaches_margin:
+                relation = ">" if lower else "<"
+                details.append(f"| {name} | {label} | {g['n_sources']} / {g['n_pairs']} "
+                               f"| {float(g['delta']):+.6f} [{float(g['lo']):+.6f}, {float(g['hi']):+.6f}] "
+                               f"| {relation} {margin:+.6f} | {g['supported_draws']}/{g['planned_draws']} |")
+        measured = len(metrics) - len(missing)
+        within = f"{passed}/{measured}" if measured else "—"
+        summary.append(f"| {name} | {measured}/{len(metrics)} | {within} | {', '.join(outside) or '—'} | {', '.join(missing) or '—'} |")
+    lines = ["", "| Hệ và w | Đã đo / 8 | Điểm trong biên / đã đo | Điểm ngoài biên | Còn thiếu |",
+             "|---|---:|---:|---|---|", *summary]
+    if details:
+        lines.extend(("", "Các dòng dưới có ước lượng điểm ngoài biên hoặc CI95 chạm hay vượt biên. "
+                      "PQ dùng hiệu so với DFT0, các chỉ số còn lại dùng hiệu so với S. "
+                      "C3 lấy lại cùng 28 nguồn FOCUS cho mọi chỉ số. Với mỗi thuộc tính, CI95 dùng các lượt "
+                      "có ít nhất một nguồn mang lỗi đơn tương ứng.", "",
+                      "| Hệ và w | Chỉ số | Nguồn / cặp | Hiệu [CI95] | Phía trong biên | Lượt dùng cho CI95 |",
+                      "|---|---|---:|---:|---:|---:|", *details))
+    if used_fad:
+        lines.extend(("", f"[FAD-CLAP ghép E3 với S trên cùng 28 nguồn và 140 cặp]({report_link(fad_path)})"))
+    return lines
+
+
 def operating_point_summary(folders, out):
     """Report C3's common-draw counts and paired intervals on the locked FOCUS panel."""
     families = {"IAD_SONIC": "E3", "IAD_PLABELS_VSTEM_SONIC": "H-C1 prompt-vocal"}
     labels = {f"{family}_w{w:04d}": f"{name} w={w/1000:g}"
               for family, name in families.items() for w in WEIGHTS[1:]}
-    rows, links = {}, []
+    rows, links, guard_tables = {}, [], []
     for folder in dict.fromkeys(folder.resolve() for folder in folders):
         path = folder / "operating_points.csv"
         accepted = [r for r in optional_summary(path) if r["scope"] == "FOCUS_union" and r["arm"] in labels]
@@ -984,6 +1069,7 @@ def operating_point_summary(folders, out):
                     "20261120", "28", "140", "10000"):
                 raise ValueError(f"Duplicate or incompatible FOCUS operating point for {arm} in {path}")
             rows[arm] = r
+        guard_tables.extend(operating_guard_summary(folder, accepted, labels))
         names = ", ".join(dict.fromkeys(families[r["arm"].rsplit("_w", 1)[0]] for r in accepted))
         for filename, description in (("operating_points.csv", "Điểm và CI95"),
                                       ("operating_crossings.csv", "Nghiệm PQ"),
@@ -1035,6 +1121,10 @@ def operating_point_summary(folders, out):
                       "CI95 trước DFT0 dùng đủ 10.000 lượt.", "",
                       "| Hệ và w | Fidelity | Hiệu trước blend [CI95 có điều kiện] | Hiệu trước DFT0 [CI95] |",
                       "|---|---|---:|---:|", *effects))
+    lines.extend(("", "#### Các biên chất lượng trên dữ liệu phát triển", "",
+                  "C2 xét ước lượng điểm khi chọn mức w. Mỗi mức có tám điều kiện gồm PQ, ViSQOL, KL, FAD-CLAP "
+                  "và sai số trên bốn loại lỗi đơn. Kết luận G1 cần E0 của ứng viên và kiểm định trên DEV_GATE.",
+                  *guard_tables))
     return [*lines, "", " · ".join(links)]
 
 
@@ -1671,7 +1761,8 @@ def focus_safeguards(folder, paired):
     lines = [
         "", "## Sai số thuộc tính và chất lượng trên FOCUS", "",
         "Mỗi ô là hiệu E3 trừ S [CI95 pointwise] và số nguồn quan sát. Sai số thuộc tính và KL nhỏ hơn là tốt hơn. "
-        "Hàng KL và ViSQOL dùng hợp FOCUS/vocal. Từng thuộc tính dùng các hàng đơn lỗi đã khóa. "
+        "Hàng KL và ViSQOL dùng hợp FOCUS/vocal. Đối với từng thuộc tính trong bảng này, C3 lấy lại các nguồn "
+        "mang lỗi đơn tương ứng, giữ cố định số nguồn của loại đó trong mỗi lượt. "
         "M là biên lập kế hoạch của G1 theo đơn vị tương ứng.", "",
         "| Phép so | Biên M | " + " | ".join(f"w={w/1000:g}" for w in WEIGHTS) + " |",
         "|---|---:|---:|---:|---:|---:|---:|",

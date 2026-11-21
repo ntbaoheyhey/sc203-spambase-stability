@@ -40,6 +40,39 @@ Các hiệu dưới đây dùng 28 nguồn/140 cặp. CI95 trước blend dùng 
 | E3 w=1 | Mel-SSIM | +0.06640 [+0.03512, +0.09492] | +0.13564 [+0.11414, +0.15728] |
 | E3 w=1 | Multi-Mel-SNR (dB) | -0.09874 [-0.50042, +0.33533] | +1.47409 [+1.12014, +1.85114] |
 
+#### Các biên chất lượng trên dữ liệu phát triển
+
+C2 xét ước lượng điểm khi chọn mức w. Mỗi mức có tám điều kiện gồm PQ, ViSQOL, KL, FAD-CLAP và sai số trên bốn loại lỗi đơn. Kết luận G1 cần E0 của ứng viên và kiểm định trên DEV_GATE.
+
+| Hệ và w | Đã đo / 8 | Điểm trong biên / đã đo | Điểm ngoài biên | Còn thiếu |
+|---|---:|---:|---|---|
+| E3 w=0.25 | 8/8 | 8/8 | — | — |
+| E3 w=0.5 | 8/8 | 6/8 | KL, xband | — |
+| E3 w=0.75 | 8/8 | 6/8 | KL, xband | — |
+| E3 w=1 | 8/8 | 6/8 | KL, xband | — |
+
+Các dòng dưới có ước lượng điểm ngoài biên hoặc CI95 chạm hay vượt biên. PQ dùng hiệu so với DFT0, các chỉ số còn lại dùng hiệu so với S. C3 lấy lại cùng 28 nguồn FOCUS cho mọi chỉ số. Với mỗi thuộc tính, CI95 dùng các lượt có ít nhất một nguồn mang lỗi đơn tương ứng.
+
+| Hệ và w | Chỉ số | Nguồn / cặp | Hiệu [CI95] | Phía trong biên | Lượt dùng cho CI95 |
+|---|---|---:|---:|---:|---:|
+| E3 w=0.25 | xband | 8 / 9 | +0.004317 [+0.000445, +0.012647] | < +0.005076 | 9998/10000 |
+| E3 w=0.5 | PQ | 28 / 140 | +0.051559 [-0.086212, +0.178741] | > -0.050000 | 10000/10000 |
+| E3 w=0.5 | KL | 28 / 140 | +0.000312 [+0.000217, +0.000413] | < +0.000274 | 10000/10000 |
+| E3 w=0.5 | dark | 8 / 8 | -0.000662 [-0.004497, +0.002296] | < +0.001759 | 10000/10000 |
+| E3 w=0.5 | xband | 8 / 9 | +0.007769 [+0.001449, +0.020300] | < +0.005076 | 9998/10000 |
+| E3 w=0.75 | PQ | 28 / 140 | +0.014655 [-0.148736, +0.169125] | > -0.050000 | 10000/10000 |
+| E3 w=0.75 | KL | 28 / 140 | +0.000595 [+0.000433, +0.000775] | < +0.000274 | 10000/10000 |
+| E3 w=0.75 | dark | 8 / 8 | +0.000322 [-0.003591, +0.003799] | < +0.001759 | 10000/10000 |
+| E3 w=0.75 | xband | 8 / 9 | +0.010884 [+0.002747, +0.025081] | < +0.005076 | 9998/10000 |
+| E3 w=0.75 | comp | 5 / 7 | -0.004098 [-0.011001, +0.003132] | < +0.002607 | 9952/10000 |
+| E3 w=1 | PQ | 28 / 140 | -0.041833 [-0.215416, +0.126137] | > -0.050000 | 10000/10000 |
+| E3 w=1 | KL | 28 / 140 | +0.000825 [+0.000610, +0.001058] | < +0.000274 | 10000/10000 |
+| E3 w=1 | FAD-CLAP | 28 / 140 | +0.002273 [-0.030045, +0.035901] | < +0.020000 | 10000/10000 |
+| E3 w=1 | xband | 8 / 9 | +0.014416 [+0.004176, +0.031061] | < +0.005076 | 9998/10000 |
+| E3 w=1 | comp | 5 / 7 | -0.004717 [-0.013803, +0.005339] | < +0.002607 | 9952/10000 |
+
+[FAD-CLAP ghép E3 với S trên cùng 28 nguồn và 140 cặp](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
+
 [Điểm và CI95, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv) · [Nghiệm PQ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv)
 
 ### Lượt khớp PQ và lượt E3 thắng blend trên toàn bộ mẫu lặp
@@ -972,7 +1005,7 @@ Trên đường fidelity trung bình của toàn panel, C2 tính miền α mà c
 
 ## Sai số thuộc tính và chất lượng trên FOCUS
 
-Mỗi ô là hiệu E3 trừ S [CI95 pointwise] và số nguồn quan sát. Sai số thuộc tính và KL nhỏ hơn là tốt hơn. Hàng KL và ViSQOL dùng hợp FOCUS/vocal. Từng thuộc tính dùng các hàng đơn lỗi đã khóa. M là biên lập kế hoạch của G1 theo đơn vị tương ứng.
+Mỗi ô là hiệu E3 trừ S [CI95 pointwise] và số nguồn quan sát. Sai số thuộc tính và KL nhỏ hơn là tốt hơn. Hàng KL và ViSQOL dùng hợp FOCUS/vocal. Đối với từng thuộc tính trong bảng này, C3 lấy lại các nguồn mang lỗi đơn tương ứng, giữ cố định số nguồn của loại đó trong mỗi lượt. M là biên lập kế hoạch của G1 theo đơn vị tương ứng.
 
 | Phép so | Biên M | w=0 | w=0.25 | w=0.5 | w=0.75 | w=1 |
 |---|---:|---:|---:|---:|---:|---:|
