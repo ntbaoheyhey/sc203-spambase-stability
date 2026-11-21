@@ -100,3 +100,11 @@ class ParetoControls(unittest.TestCase):
                 key = ("FOCUS_union", "mmsnr")
                 other[key] = dict(other[key], **changed)
                 self.assertEqual(self.pareto.blend_grid_sensitivity(other, path), [])
+
+    def test_three_controls_preserve_the_full_blend_denominator(self):
+        partition = ROOT / "outputs/lanes/c2/v34_blend16_support_partition.csv"
+        report = "\n".join(self.pareto.three_control_results(partition, "16"))
+        self.assertIn("6462 / 10000 | 6334", report)
+        self.assertIn("Tất cả lượt có giao blend | 8422 | 230 | 308 | 8034", report)
+        self.assertIn("Chỉ nhờ nội điểm, thiếu IAD-S | 420 | 187 | 148 | 202", report)
+        self.assertEqual(self.pareto.three_control_results(partition, "11"), [])

@@ -790,7 +790,7 @@ def joint_support_bounds(path, focus_path=None):
     return lines
 
 
-def vocal_mix_controls(directory):
+def vocal_mix_controls(directory, grid=None):
     """Keep whole-mix fidelity on vocal sources separate from separator-based vocal endpoints."""
     tables = {}
     for name in ("iads_matched", "support_bounds", "matched_controls", "exact_support"):
@@ -832,12 +832,14 @@ def vocal_mix_controls(directory):
               "matched_controls": "Hai đối chứng trên các nguồn đủ lưới", "exact_support": "Kết quả duyệt mọi dãy nguồn"}
     links = [f"[{label}]({report_link(directory / (name + '.csv'))})" for name, label in labels.items()]
     lines.extend(("", " · ".join(links)))
-    blend_tables = (("blend11_full_panel.csv", "Blend", "delta", "supported_draws"),
-                    ("blend11_iads_full_panel.csv", "Blend và IAD-S", "smaller_gap", "both_supported"))
+    if grid not in ("11", "16"):
+        return lines
+    blend_tables = ((f"blend{grid}_full_panel.csv", "Blend", "delta", "supported_draws"),
+                    (f"blend{grid}_iads_full_panel.csv", "Blend và IAD-S", "smaller_gap", "both_supported"))
     for name, label, field, count in blend_tables:
         path = directory / name
         if path.is_file():
-            lines.extend(("", f"**{label} tại PQ của E3 w=0,25 trên lưới 11 mức.** "
+            lines.extend(("", f"**{label} tại PQ của E3 w=0,25 trên lưới {grid} mức.** "
                           "Hai hiệu đo trên cả bản phối của các nguồn có giọng.", "",
                           "| Nguồn / cặp | PQ E3 | Metric | Hiệu | CI95 | Lượt dùng cho CI95 |",
                           "|---:|---:|---|---:|---|---|"))
@@ -849,6 +851,43 @@ def vocal_mix_controls(directory):
                                      f"| {r['metric']} | {point} | {ci} | {basis} |")
             lines.extend(("", f"[Mọi mức w và số lượt giao của C2]({report_link(path)})"))
     return lines
+
+
+def three_control_results(path, grid):
+    if not path.is_file():
+        return []
+    with path.open(newline="") as stream:
+        by_group = {(r["scope"], r["group"], r["metric"]): r for r in csv.DictReader(stream)
+                    if r["grid_points"] == grid and float(r["e3_w"]) == 0.25}
+    if not by_group:
+        return []
+    lines = ["", f"## Blend {grid} mức, IAD-S và shuffle tại PQ của E3 w=0,25", "",
+             "Mỗi metric lấy hiệu nhỏ nhất của E3 trước ba đối chứng tại cùng PQ. "
+             "CI95 có điều kiện trên các lượt đạt cả ba giao. Trong mỗi panel, các biến thể có trọng số đều trong từng nguồn.", "",
+             "| Panel | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Khớp cả ba / tổng | Hai hiệu dương |",
+             "|---|---:|---|---|---:|---:|"]
+    for scope, label in (("DEV_FIT32", "DEV_FIT32"), ("FOCUS_union", "FOCUS/vocal"), ("vocal_panel", "Bản phối có giọng")):
+        scores = [by_group.get((scope, "all_three_controls", m)) for m in METRICS[1:]]
+        if all(r and r["point"] and r["p025"] and r["p975"] for r in scores):
+            mel = scores[0]
+            cells = [f"{float(r['point']):+.5f} [{float(r['p025']):+.5f}, {float(r['p975']):+.5f}]" for r in scores]
+            lines.append(f"| {label} | {mel['n_sources']} / {mel['n_pairs']} | {cells[0]} | {cells[1]} "
+                         f"| {mel['group_draws']} / {mel['draws']} | {mel['both_fidelities_positive']} |")
+    lines.extend(("", "Trên FOCUS, các lượt có giao với blend được phân loại theo vị trí PQ so với hai đầu S/X "
+                  "và theo việc IAD-S có đạt PQ đích. Các hiệu trong bảng này lấy E3 trừ riêng blend.", "",
+                  "| Các lượt FOCUS có giao blend | Số lượt | ΔMel ≤ 0 | ΔMulti-Mel-SNR ≤ 0 | Cả hai hiệu dương |",
+                  "|---|---:|---:|---:|---:|"))
+    for group, label in (("endpoints_with_iads", "Giữa S/X, khớp IAD-S"),
+                         ("endpoints_without_iads", "Giữa S/X, thiếu IAD-S"),
+                         ("interior_only_with_iads", "Chỉ nhờ nội điểm, khớp IAD-S"),
+                         ("interior_only_without_iads", "Chỉ nhờ nội điểm, thiếu IAD-S"),
+                         ("any_blend", "Tất cả lượt có giao blend")):
+        mel = by_group.get(("FOCUS_union", group, "mel_ssim"))
+        snr = by_group.get(("FOCUS_union", group, "mmsnr"))
+        if mel and snr:
+            lines.append(f"| {label} | {mel['group_draws']} | {mel['nonpositive_draws']} | {snr['nonpositive_draws']} "
+                         f"| {mel['both_fidelities_positive']} |")
+    return [*lines, "", f"[Phân hoạch và các hiệu của C2 ở cả năm w]({report_link(path)})"]
 
 
 def xband_contributions(path):
@@ -1036,7 +1075,7 @@ def joint_conditioning_controls(path, full):
              "Trong mỗi lượt lấy lại nguồn, C2 tìm mọi nghiệm của từng đường đối chứng và lấy hiệu nhỏ hơn "
              "riêng cho từng metric. Các CI95 có điều kiện dùng số lượt khớp cả hai trên đúng panel. "
              "Các lượt giữ cùng hoán vị nguồn cho (seed 20333).", "",
-             "| Panel | w | Nguồn / cặp | PQ E3 | Δ Mel-SSIM [CI95] | Δ Multi-Mel-SNR, dB [CI95] | Cả hai / tổng | Chỉ IAD-S | Chỉ shuffle | Thiếu cả hai | Cận khớp thêm blend |",
+             "| Panel | w | Nguồn / cặp | PQ E3 | Δ Mel-SSIM [CI95] | Δ Multi-Mel-SNR, dB [CI95] | Cả hai / tổng | Chỉ IAD-S | Chỉ shuffle | Thiếu cả hai | Cận khớp thêm blend từ S/X |",
              "|---|---:|---:|---:|---|---|---:|---:|---:|---:|---:|"]
     plot_points = {}
     for (scope, w, sources, pairs), metrics in groups.items():
@@ -1752,7 +1791,7 @@ def main():
         "",
         "# P1 · Đường biên fidelity–quality",
         "",
-        "Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở.",
+        "Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở. [Thiết kế và quyết định trước cổng](../v33/G1_RULE.md)",
         "",
         *(["| E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |",
            "|---|---:|---|---|---:|", *headline_rows, "", headline_source, ""]
@@ -1945,11 +1984,14 @@ def main():
         if common_lines and (not joint_file.is_file() or dft_release):
             lines.extend(joint_support_bounds(c2_dir / "v34_joint_pq_support_bounds.csv",
                                              focus_curves / "pq_support_bounds.csv" if focus_curves else None))
+        grid = next(iter(grid_sizes)) if len(grid_sizes) == 1 else None
         if comparison_dir.name == "sc203-c3-v34-blend-checkpoint-summary-r1" or dft_release:
-            lines.extend(vocal_mix_controls(c2_dir / "v34_vocal_mix_controls"))
+            lines.extend(vocal_mix_controls(c2_dir / "v34_vocal_mix_controls", grid))
         if dft_release:
             lines.extend(operating_point_controls(c2_dir, paired, paired_file))
             lines.extend(conditioning_lines)
+            if grid:
+                lines.extend(three_control_results(c2_dir / f"v34_blend{grid}_support_partition.csv", grid))
             lines.extend(xband_contributions(c2_dir / "v34_xband_panel_contribution.csv"))
             lines.extend(visqol_operating_points(c2_dir / "v34_visqol_operating_points.csv"))
             lines.extend(iads_quality(paired, paired_file, comparison_dir.parent / "sc203-c3-v34-iads-e3-fad32-r1/fad32.csv"))

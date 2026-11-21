@@ -60,11 +60,16 @@
 
 - C3-v34-083/084 hoàn tất C1-125 và giao K4 cả hai lưới ở pin 47ccf6c3cf. Bảng 2 trang 4, abstract và conclusion ghi kết quả có điều kiện trên 32/224 và 28/140. C3-v34-082 giải quyết 11/11 cặp trùng tên EXT–TRAIN ở mức metadata. [K4 16 mức](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv) · [Phạm vi EXT](EXT_SCOPE.md)
 
+- C2-131/C1-126 xác nhận quyền dùng cùng wheels của prompt-vocal và no-prompt. C2-132 giao phân hoạch hiệu trên cả hai lưới và phép ghép trên bản phối 17 nguồn ở lưới 16. Chi tiết 260/1.960 lượt thiếu ít nhất một đối chứng điều kiện có hiệu blend không dương ở Mel hoặc Multi-Mel-SNR. [Đếm theo từng lượt](../../outputs/lanes/c2/v34_blend16_support_partition.csv) · [Bản phối có giọng](../../outputs/lanes/c2/v34_vocal_mix_controls/blend16_full_panel.csv)
+- C3-v34-086 kiểm giả thuyết không cho hai phép so blend trên FOCUS. Trường hợp giữ ΔPQ theo FIT tại w=0,25, riêng mất giao ở n=128 làm hai phép kiểm không thể cùng qua Holm trong mô hình. [Hiệu chuẩn và phân biệt sai số Monte Carlo](G1_RULE.md#hiệu-chuẩn-hai-phép-kiểm-blend-khi-thiếu-giao)
+
+- C3-v34-087 hoàn tất E0 toàn luật của E3, 325/325 kịch bản. C1-128 giữ cổng đóng. Bốn w dương đều dưới 80% ở mọi n đã xét, cao nhất 48,05% [CI95 MC 47,07% đến 49,03%] trong kịch bản thiết kế. [Toàn luật G1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv)
+
 ## IN PROGRESS
 
-- C1-118 đã lượng hóa lý do chưa chọn n cho G1. Tại w=0,25 nếu δPQ=0 và dùng SD ghép của 28 nguồn, riêng PQ cần 328 nguồn. C3 tiếp tục mô phỏng toàn luật trên lưới 16, gồm ViSQOL, FAD, KL và bốn điều kiện theo loại. [Phần lập kế hoạch](G1_RULE.md#cỡ-mẫu-cho-pq-khi-đã-có-dft0-thực-dụng)
+- Khi có kết quả H-C1 trên DEV_FIT, tính lại độ khả thi của chính ứng viên theo cùng mô hình và quần thể trước khi khóa G1. [Quyết định C1-128](G1_RULE.md#power-của-toàn-luật-g1-trên-e3)
 - C2 thực hiện ba arm của H-C1 trên TRAIN/DEV_FIT. Khi C3 giao điểm, diễn giải riêng hiệu nhãn ở cùng stem và hiệu stem ở cùng nhãn. C2 chọn điểm vận hành và gửi FREEZE trước G1. [Kế hoạch hai phép so](STATS_PLAN.md#hai-phép-so-đã-định-cho-h-c1-trên-dev_fit)
-- Với power theo nhãn GATE, C3-v34-065 đã định lượng riêng PQ trên 231 nguồn được đại diện. Có 25 nguồn ở ô vắng và 123 ở ô chỉ có một đại diện FIT. Báo rõ quần thể và mô hình vay mượn cho ô thưa. [Phạm vi E0](E0_INTAKE.md)
+- Với E0 của ứng viên mới, giữ riêng mô phỏng theo phân bố FIT và độ nhạy theo nhãn GATE. C3-v34-065 đã định lượng riêng PQ trên 231 nguồn có đại diện cho E3. Có 25 nguồn ở ô vắng và 123 nguồn ở ô chỉ có một đại diện FIT. [Phạm vi E0](E0_INTAKE.md)
 - C3 nối endpoint vocal từ 5/17 nguồn đủ ba separator lên đúng 17 nguồn. Báo độ phủ riêng khi IAD-S/shuffle mới ghép được 4/17 nguồn. EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

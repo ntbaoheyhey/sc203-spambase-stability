@@ -142,6 +142,26 @@ class FrozenBlend(unittest.TestCase):
         missing = rows['IAD_SONIC_w1000','ZERO']
         self.assertEqual((missing['n_visqol_pairs'],missing['n_tests'],missing['power_visqol']),('139','6',''))
 
+    def test_matched_null_keeps_undefined_draws_in_holm_and_mc_denominators(self):
+        with patch.object(sys,'path',[str(Path(__file__).resolve().parents[3]/'src/lanes/c3'),*sys.path]):
+            from joint_power_v34 import matched_null_result
+        null = np.zeros((10000,2))
+        trial = np.array([[1.,1.], [1.,0.], [np.nan,np.nan]])
+        null[:61] = np.nan
+        possible = matched_null_result(null,trial,np.zeros(2))
+        self.assertFalse(possible['holm_impossible_from_support'])
+        self.assertEqual((possible['null_missing'],possible['trial_missing']),(61,1))
+        self.assertEqual((possible['holm_any_null_reject'],possible['holm_both_null_reject']),(2,1))
+        self.assertEqual(possible['holm_any_rate'],2/3)
+        null[61] = np.nan
+        impossible = matched_null_result(null,trial,np.zeros(2))
+        self.assertTrue(impossible['holm_impossible_from_support'])
+        self.assertEqual(impossible['minimum_matched_p'],63/10001)
+        self.assertEqual(impossible['holm_any_null_reject'],0)
+        outside = matched_null_result(null,trial,np.full(2,np.nan))
+        self.assertEqual(outside['status'],'ASSUMED_PQ_OUTSIDE_FOCUS_BLEND_SUPPORT')
+        self.assertNotIn('holm_any_rate',outside)
+
     def test_conditioning_k4_keeps_all_crossings_and_counts_joint_signs(self):
         from src.lanes.c3.iad_s_k4_v34 import check_conditioning
         means=np.zeros((6,3,5,3))

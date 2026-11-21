@@ -68,7 +68,9 @@ def submit(owner, name, source, kernels=(), datasets=(), gpu=False, timeout=1800
         with api.build_kaggle_client() as client:
             out = client.kernels.kernels_api_client.save_kernel(req)
         if out.error or out.invalid_kernel_sources or out.invalid_dataset_sources:
-            raise RuntimeError(f'Save rejected: {out.error} {out.invalid_kernel_sources} {out.invalid_dataset_sources}')
+            # Kaggle can allocate the requested ref even when it omits an invalid input.
+            raise RuntimeError(f'Check exact ref {ref} after Kaggle save response: '
+                               f'{out.error} {out.invalid_kernel_sources} {out.invalid_dataset_sources}')
         print('Submitted', out.ref, 'version', out.version_number, flush=True)
 
 

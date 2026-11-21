@@ -231,3 +231,7 @@ Trong kịch bản lấy mẫu đều từ 28 nguồn FOCUS, C3 dùng cùng hai 
 ## Checkpoint blend của 20 nguồn bổ sung
 
 Kernel blend32-recovery-r1 kết thúc trước khi ghi result.json. Log của đúng phiên ghi đủ 1.400 PQ và ít nhất 1.100 ViSQOL. C3 đọc tệp scores.jsonl qua các khoảng byte của output riêng tư, nhận dạng component ở đầu mỗi hàng tiếp theo trước trường giá trị. Toàn bộ 526.886 byte chỉ chứa scalar, gồm 1.400 PQ và 1.142 ViSQOL khác nhau trên 20 nguồn. Luồng tổng hợp dùng nguyên hàng gốc. Lượt chấm bổ sung giữ nguyên plan và lấy lại 1.142 điểm ViSQOL. [Các hàng đã thu](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend32-recovery-r1/scalars.jsonl)
+
+## Cỡ mẫu G1 sau mô phỏng toàn luật
+
+Trong kịch bản thiết kế của C1, cả bốn mức w dương của E3 đều có xác suất qua toàn luật G1 dưới 80% ở cả năm cỡ mẫu đã thử. Ở w=0,25, xác suất là 12,81% [CI95 Monte Carlo 12,17% đến 13,48%] tại n=128 và 48,05% [47,07% đến 49,03%] tại n=256. C3 chưa đề xuất cỡ mẫu mở G1 cho E3 có bật adapter từ các phương án này. Các kết quả áp dụng cho phân bố DEV_FIT cân đều trên 28 nguồn. Hiệu ứng của công tắc w=0 trong kịch bản thiết kế được ấn định dương theo yêu cầu mô phỏng. Ở hiệu thực đo của w=0 và n=256, cả 10.000 lượt đều không qua. [Bảng kịch bản](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv)

@@ -1,4 +1,50 @@
-C3 chưa đề xuất cỡ mẫu cho G1. Ở w = 0,75 và 1, hiệu KL thô của E3 trừ S trên 28 nguồn FOCUS có cả hai cận CI95 cao hơn biên lập kế hoạch +0,0002743315. Tính xác suất qua toàn bộ điều kiện vẫn cần DFT0 thực dụng, PQ của lưới blend và các phép đo chất lượng trên cùng tập nguồn.
+Trong kịch bản thiết kế của C1, cả bốn mức w dương của E3 đều có xác suất qua toàn luật G1 dưới 80% ở cả năm cỡ mẫu đã thử. Ở w=0,25, xác suất là 12,81% [CI95 Monte Carlo 12,17% đến 13,48%] tại n=128 và 48,05% [47,07% đến 49,03%] tại n=256. C3 chưa đề xuất cỡ mẫu mở G1 cho E3 có bật adapter từ các phương án này.
+
+## Xác suất qua toàn luật G1
+
+Mô phỏng lấy mẫu đều từ 28 nguồn/140 cặp FOCUS của DEV_FIT. Mỗi lần rút một nguồn dùng chung cho tất cả arm và endpoint, chia trọng số của nguồn cho các biến thể đủ điều kiện. C3 dựng lại đường blend 16 mức, giữ đối chứng DFT0 ở w=1 và tính lại FAD-CLAP trong từng lượt. Bốn kiểm superiority dùng Holm với α một phía 0,0125. Tám kiểm không kém hơn gồm PQ, ViSQOL, KL, FAD và bốn sai số dark, xband, comp, volume. Mỗi kịch bản có 10.000 lượt kiểm tra độc lập với 10.000 lượt hiệu chuẩn, seed 20261120. CI95 Wilson chỉ phản ánh sai số mô phỏng khi giữ cố định FIT và bộ hiệu chuẩn.
+
+Kịch bản thiết kế quy định lợi ích +0,03 Mel-SSIM và +0,5 dB ở từng đối chứng, chênh PQ thật so với DFT0 bằng 0, các hiệu chất lượng và thuộc tính còn lại bằng 0. Phương sai và liên hệ giữa các endpoint lấy từ FIT tại từng w. Bốn hiệu fidelity là giả định lập kế hoạch cho bốn phép kiểm. C1-127 ghi nhận rằng blend và DFT0 có mức fidelity khác nhau ở cùng PQ.
+
+| w của E3 | n=128, xác suất qua [CI95 MC] | n=256, xác suất qua [CI95 MC] |
+|---:|---:|---:|
+| 0, adapter tắt | 35,62% [34,69% đến 36,56%] | 81,17% [80,39% đến 81,92%] |
+| 0,25 | 12,81% [12,17% đến 13,48%] | 48,05% [47,07% đến 49,03%] |
+| 0,50 | 0,73% [0,58% đến 0,92%] | 19,70% [18,93% đến 20,49%] |
+| 0,75 | 0,11% [0,06% đến 0,20%] | 6,02% [5,57% đến 6,50%] |
+| 1,00 | 0,36% [0,26% đến 0,50%] | 4,01% [3,64% đến 4,41%] |
+
+Ở w=0, con số 81,17% dùng độ phân tán của arm tắt và giả định sẵn các lợi ích fidelity dương. Khi dùng chính các hiệu đo trên FIT của arm tắt, n=256 có 0/10.000 lượt qua. Ở w=0,25, giữ kịch bản thiết kế và thử n=64, 90, 192 cho xác suất lần lượt 1,56%, 4,08% và 29,48%. [Toàn bộ 325 kịch bản trên Kaggle](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv)
+
+### Độ nhạy với các hiệu thật
+
+| Kịch bản ở w=0,25 | n=128, xác suất qua [CI95 MC] | n=256, xác suất qua [CI95 MC] |
+|---|---:|---:|
+| Fidelity bằng nửa thiết kế, ΔPQ và hiệu guard bằng 0 | 5,08% [4,67% đến 5,53%] | 30,81% [29,91% đến 31,72%] |
+| Fidelity thiết kế, ΔPQ = −0,025, hiệu guard còn lại bằng 0 | 2,47% [2,18% đến 2,79%] | 14,33% [13,66% đến 15,03%] |
+| Fidelity thiết kế, ΔPQ = 0, các hiệu guard còn lại theo FIT | 2,05% [1,79% đến 2,35%] | 5,52% [5,09% đến 5,98%] |
+| Fidelity, PQ và các hiệu guard đều theo FIT | 0,00% [0,00% đến 0,04%] | 8,42% [7,89% đến 8,98%] |
+
+Cả 325 hàng đều có đủ điểm và embedding đầu vào. Đường trung bình có giao cho cả 75 tổ hợp w, n và PQ giả định. Ở w=0,25 với ΔPQ quan sát, có 280/10.000 lượt kiểm tra thiếu giao tại n=128 và 37 tại n=256. Với ΔPQ thật bằng 0, cả hai cỡ mẫu có đủ giao. Mọi xác suất toàn luật tại n=128 và 256 đều nằm dưới hoặc bằng trần bảy điều kiện NI của kịch bản tương ứng (130 phép đối chiếu). [Bảy điều kiện NI](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-visqol-guard-power-r3/e0_scalar_guard_power.csv) · [Độ phủ của nghiệm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-matched-null16-r1/matched_null_calibration.csv)
+
+Power của toàn bộ cơ cấu DEV_GATE còn chưa xác định. Trong 256 nguồn đủ nhãn, 25 nguồn thuộc tổ hợp vắng ở FIT và 123 nguồn thuộc tổ hợp chỉ có một đại diện FIT. Bảng mô phỏng áp dụng cho phân bố thực nghiệm cân đều của 28 nguồn SonicMaster đã thấy khi huấn luyện. C2 quyết định điểm vận hành và C1 quyết định cỡ mẫu cùng luật mở cổng. G1 hiện ở DRAFT với 0 điểm gate. [Số nguồn theo tổ hợp nhãn](../../../outputs/lanes/c3/devfit32_v34/e0_label_profile_support.csv)
+
+## Hiệu chuẩn phép ghép PQ trong mô phỏng toàn luật
+
+Trên FOCUS 28 nguồn/140 cặp DEV_FIT, C3 dựng lại mọi giao trên lưới blend 16 mức cho từng lượt. PQ trung bình của blend trải từ 7,10253 đến 7,58096. Ở w=0,25, PQ đích của E3 là 7,57027 khi giữ chênh PQ quan sát so với DFT0 w=1, giảm xuống 7,48254 khi giả định ΔPQ thật bằng 0 và 7,45754 khi giả định −0,025. Cả 75 tổ hợp w, n và ΔPQ đều có giao tại đường trung bình.
+
+| n mô phỏng | ΔPQ giả định của E3 so với DFT0 | Lượt thiếu giao, hiệu chuẩn / kiểm tra (mỗi bộ 10.000) | p nhỏ nhất của mỗi kiểm blend | Bác bỏ nhầm ít nhất một trong hai giả thuyết blend [CI95 Monte Carlo] |
+|---:|---|---:|---:|---:|
+| 128 | 0 | 0 / 0 | 0,00010 | 1,53% [1,31% đến 1,79%] |
+| 128 | −0,025 | 0 / 0 | 0,00010 | 1,83% [1,59% đến 2,11%] |
+| 128 | +0,08773 (trung bình FIT) | 299 / 280 | 0,03000 | 0,00% [0,00% đến 0,04%] |
+| 256 | 0 | 0 / 0 | 0,00010 | 1,18% [0,99% đến 1,41%] |
+| 256 | −0,025 | 0 / 0 | 0,00010 | 1,34% [1,13% đến 1,58%] |
+| 256 | +0,08773 (trung bình FIT) | 49 / 37 | 0,00500 | 0,13% [0,08% đến 0,22%] |
+
+Cả hai hiệu fidelity thật tại PQ khớp được đặt bằng 0 để đo tần suất bác bỏ nhầm. Hai kiểm DFT0 được giả định đủ mạnh để qua hai bước đầu của Holm. Khi đó kiểm blend đầu tiên phải đạt p ≤ 0,00625. Mỗi lượt mất giao trong bộ hiệu chuẩn được tính vào đuôi bất lợi của cả hai p. Với 299 lượt mất giao trên 10.000 ở n=128, ngay cả hiệu fidelity rất lớn cũng chỉ cho p ≥ 0,029997. Ở n=256, 49 lượt mất giao cho p ≥ 0,0049995. Các lượt kiểm tra thiếu giao đều được tính vào mẫu số và không thể bác bỏ.
+
+Ở ΔPQ thật bằng 0 và n=128, tỷ lệ 1,53% cao hơn mốc 1,25% trong hai bộ lượt đã dùng. CI95 Wilson chỉ tính dao động của 10.000 lượt kiểm tra khi giữ cố định bộ hiệu chuẩn, 28 nguồn FIT và seed 20261120. Việc suy sang một bộ hiệu chuẩn khác hoặc toàn bộ cơ cấu nhãn DEV_GATE cần thêm giả định. Phép thử này chẩn đoán hai kiểm fidelity tại PQ khớp. Mô phỏng GO còn áp cả hai kiểm DFT0 và tám điều kiện không kém hơn. [75 kịch bản và số lượt](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-matched-null16-r1/matched_null_calibration.csv)
 
 ## Miền PQ trên đủ nguồn
 

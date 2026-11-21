@@ -2,7 +2,7 @@
 
 # P1 · Đường biên fidelity–quality
 
-Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở.
+Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster. CSV của C3 cung cấp CI95 pointwise theo nguồn. Với các hiệu ở PQ khớp, C3 dựng lại đường so sánh trong từng lượt bootstrap. Các bảng ghi số nguồn, số lượt thiếu giao và phạm vi từng khoảng. G1 chưa mở. [Thiết kế và quyết định trước cổng](../v33/G1_RULE.md)
 
 | E3 w=0,25 trừ blend | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt có giao / tổng |
 |---|---:|---|---|---:|
@@ -360,23 +360,23 @@ Trên các nguồn có đủ điểm nội bộ của blend, C2 đã đếm giao
 
 [IAD-S trên panel có giọng](../../outputs/lanes/c2/v34_vocal_mix_controls/iads_matched.csv) · [Cận số lượt trên toàn panel](../../outputs/lanes/c2/v34_vocal_mix_controls/support_bounds.csv) · [Hai đối chứng trên các nguồn đủ lưới](../../outputs/lanes/c2/v34_vocal_mix_controls/matched_controls.csv) · [Kết quả duyệt mọi dãy nguồn](../../outputs/lanes/c2/v34_vocal_mix_controls/exact_support.csv)
 
-**Blend tại PQ của E3 w=0,25 trên lưới 11 mức.** Hai hiệu đo trên cả bản phối của các nguồn có giọng.
+**Blend tại PQ của E3 w=0,25 trên lưới 16 mức.** Hai hiệu đo trên cả bản phối của các nguồn có giọng.
 
 | Nguồn / cặp | PQ E3 | Metric | Hiệu | CI95 | Lượt dùng cho CI95 |
 |---:|---:|---|---:|---|---|
-| 17 / 119 | 7.23186 | mel_ssim | +0.03700 | [+0.01574, +0.04717] | Có điều kiện · 9162/10000 |
-| 17 / 119 | 7.23186 | mmsnr | +0.23730 | [-0.02699, +0.59249] | Có điều kiện · 9162/10000 |
+| 17 / 119 | 7.23186 | mel_ssim | +0.03696 | [+0.01562, +0.04672] | Có điều kiện · 9282/10000 |
+| 17 / 119 | 7.23186 | mmsnr | +0.23319 | [-0.03597, +0.52512] | Có điều kiện · 9282/10000 |
 
-[Mọi mức w và số lượt giao của C2](../../outputs/lanes/c2/v34_vocal_mix_controls/blend11_full_panel.csv)
+[Mọi mức w và số lượt giao của C2](../../outputs/lanes/c2/v34_vocal_mix_controls/blend16_full_panel.csv)
 
-**Blend và IAD-S tại PQ của E3 w=0,25 trên lưới 11 mức.** Hai hiệu đo trên cả bản phối của các nguồn có giọng.
+**Blend và IAD-S tại PQ của E3 w=0,25 trên lưới 16 mức.** Hai hiệu đo trên cả bản phối của các nguồn có giọng.
 
 | Nguồn / cặp | PQ E3 | Metric | Hiệu | CI95 | Lượt dùng cho CI95 |
 |---:|---:|---|---:|---|---|
-| 17 / 119 | 7.23186 | mel_ssim | +0.03700 | [+0.01952, +0.04473] | Có điều kiện · 4722/10000 |
-| 17 / 119 | 7.23186 | mmsnr | +0.23730 | [-0.03363, +0.60147] | Có điều kiện · 4722/10000 |
+| 17 / 119 | 7.23186 | mel_ssim | +0.03696 | [+0.01954, +0.04467] | Có điều kiện · 4825/10000 |
+| 17 / 119 | 7.23186 | mmsnr | +0.23319 | [-0.04578, +0.53074] | Có điều kiện · 4825/10000 |
 
-[Mọi mức w và số lượt giao của C2](../../outputs/lanes/c2/v34_vocal_mix_controls/blend11_iads_full_panel.csv)
+[Mọi mức w và số lượt giao của C2](../../outputs/lanes/c2/v34_vocal_mix_controls/blend16_iads_full_panel.csv)
 
 ## E3 đúng X và shuffle
 
@@ -449,7 +449,7 @@ R chia mức giảm khoảng cách đến stem C cho phần khoảng cách của
 
 Trong mỗi lượt lấy lại nguồn, C2 tìm mọi nghiệm của từng đường đối chứng và lấy hiệu nhỏ hơn riêng cho từng metric. Các CI95 có điều kiện dùng số lượt khớp cả hai trên đúng panel. Các lượt giữ cùng hoán vị nguồn cho (seed 20333).
 
-| Panel | w | Nguồn / cặp | PQ E3 | Δ Mel-SSIM [CI95] | Δ Multi-Mel-SNR, dB [CI95] | Cả hai / tổng | Chỉ IAD-S | Chỉ shuffle | Thiếu cả hai | Cận khớp thêm blend |
+| Panel | w | Nguồn / cặp | PQ E3 | Δ Mel-SSIM [CI95] | Δ Multi-Mel-SNR, dB [CI95] | Cả hai / tổng | Chỉ IAD-S | Chỉ shuffle | Thiếu cả hai | Cận khớp thêm blend từ S/X |
 |---|---:|---:|---:|---|---|---:|---:|---:|---:|---:|
 | DEV_FIT32 | 0 | 32 / 224 | 7.63582 | -0.01044 [-0.01292, +0.00000] | -0.05412 [-0.11780, +0.00000] | 10000 / 10000 | 0 | 0 | 0 | 7562–10000 / 10000 |
 | DEV_FIT32 | 0.25 | 32 / 224 | 7.61925 | +0.03883 [+0.03228, +0.04746] | +0.53714 [+0.41245, +0.66641] | 8171 / 10000 | 530 | 861 | 438 | 8170–8171 / 10000 |
@@ -470,6 +470,28 @@ Trong mỗi lượt lấy lại nguồn, C2 tìm mọi nghiệm của từng đ�
 Cận dưới của cột cuối đếm các lượt khớp cả hai đối chứng điều kiện và được S/X kẹp PQ. Cận trên là số lượt khớp IAD-S và shuffle. Khi hai cận bằng nhau, bảng ghi số lượt chính xác. Các bảng so với blend báo fidelity tại nghiệm theo độ phủ của từng lưới.
 
 [Các panel của C2](../../outputs/lanes/c2/v34_conditioning_joint_pq.csv) · [FOCUS theo nguồn](../../outputs/lanes/c2/v34_focus_conditioning_joint_pq.csv)
+
+## Blend 16 mức, IAD-S và shuffle tại PQ của E3 w=0,25
+
+Mỗi metric lấy hiệu nhỏ nhất của E3 trước ba đối chứng tại cùng PQ. CI95 có điều kiện trên các lượt đạt cả ba giao. Trong mỗi panel, các biến thể có trọng số đều trong từng nguồn.
+
+| Panel | Nguồn / cặp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Khớp cả ba / tổng | Hai hiệu dương |
+|---|---:|---|---|---:|---:|
+| DEV_FIT32 | 32 / 224 | +0.03849 [+0.02974, +0.04608] | +0.24981 [+0.10005, +0.46111] | 8171 / 10000 | 8163 |
+| FOCUS/vocal | 28 / 140 | +0.03294 [+0.02151, +0.04069] | +0.26265 [+0.01456, +0.55145] | 6462 / 10000 | 6334 |
+| Bản phối có giọng | 17 / 119 | +0.03696 [+0.01970, +0.04471] | +0.23319 [-0.04556, +0.53099] | 4635 / 10000 | 4417 |
+
+Trên FOCUS, các lượt có giao với blend được phân loại theo vị trí PQ so với hai đầu S/X và theo việc IAD-S có đạt PQ đích. Các hiệu trong bảng này lấy E3 trừ riêng blend.
+
+| Các lượt FOCUS có giao blend | Số lượt | ΔMel ≤ 0 | ΔMulti-Mel-SNR ≤ 0 | Cả hai hiệu dương |
+|---|---:|---:|---:|---:|
+| Giữa S/X, khớp IAD-S | 6466 | 20 | 125 | 6338 |
+| Giữa S/X, thiếu IAD-S | 1153 | 0 | 10 | 1143 |
+| Chỉ nhờ nội điểm, khớp IAD-S | 383 | 23 | 25 | 351 |
+| Chỉ nhờ nội điểm, thiếu IAD-S | 420 | 187 | 148 | 202 |
+| Tất cả lượt có giao blend | 8422 | 230 | 308 | 8034 |
+
+[Phân hoạch và các hiệu của C2 ở cả năm w](../../outputs/lanes/c2/v34_blend16_support_partition.csv)
 
 ## Đóng góp của xband vào hiệu E3 trừ IAD-S trên FOCUS
 

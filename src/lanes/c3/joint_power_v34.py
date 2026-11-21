@@ -5,7 +5,7 @@ import numpy as np
 
 from devfit32_fad_v34 import PairedFAD
 from e0_focus_v34 import FROZEN_BLENDS, population, write
-from matched_power_v34 import METRICS, endpoints
+from matched_power_v34 import METRICS, cube, endpoints, matched_fidelity
 
 TYPE_ENDPOINTS = {
     'dark': 'attr.dark.abs_error_after',
@@ -87,7 +87,7 @@ def p_values(null_dev, simulated_dev, true_distance):
     for j,effect in enumerate(true_distance):
         finite = np.sort(null_dev[np.isfinite(null_dev[:,j]),j])
         ranks = np.searchsorted(finite, simulated_dev[:,j]+effect, side='left')
-        p[:,j] = (DRAWS+1-ranks)/(DRAWS+1)
+        p[:,j] = (len(null_dev)+1-ranks)/(len(null_dev)+1)
     return p
 
 
@@ -121,6 +121,71 @@ def mc_interval(successes, total):
     radius = z * np.sqrt(rate*(1-rate)/total + z*z/(4*total**2)) / den
     center = (rate + z*z/(2*total)) / den
     return max(0.,center-radius), min(1.,center+radius)
+
+
+def matched_null_result(null, trial, point):
+    """Calibrate the two matched tests with arbitrarily strong direct DFT0 contrasts."""
+    null_ok = np.isfinite(null).all(axis=1)
+    trial_ok = np.isfinite(trial).all(axis=1)
+    for values, valid in ((null, null_ok), (trial, trial_ok)):
+        if not np.array_equal(valid, np.isfinite(values).any(axis=1)):
+            raise ValueError('The two matched endpoints must share PQ crossing support')
+    n_null, n_trial = len(null), len(trial)
+    missing = int((~null_ok).sum())
+    floor = (1 + missing) / (1 + n_null)
+    row = dict(null_draws=n_null, trial_draws=n_trial, null_missing=missing,
+               trial_missing=int((~trial_ok).sum()), minimum_matched_p=floor,
+               holm_impossible_from_support=floor > ALPHA/2)
+    if not np.isfinite(point).all():
+        return dict(row, status='ASSUMED_PQ_OUTSIDE_FOCUS_BLEND_SUPPORT')
+
+    # Center each matched gap at its known empirical functional null. A trial
+    # without a crossing cannot reject either null. All draws stay in the rate.
+    p = p_values(null-point, trial-point, (0., 0.))
+    first = trial_ok & (np.min(p, axis=1) <= ALPHA/2)
+    both = first & (np.max(p, axis=1) <= ALPHA)
+    rejected = int(first.sum())
+    lo, hi = mc_interval(rejected, n_trial)
+    return dict(row, status='EMPIRICAL_FIT_NULL_CALIBRATION',
+                mel_null_reject_at_alpha=int((trial_ok & (p[:,0] <= ALPHA)).sum()),
+                mmsnr_null_reject_at_alpha=int((trial_ok & (p[:,1] <= ALPHA)).sum()),
+                holm_any_null_reject=rejected, holm_both_null_reject=int(both.sum()),
+                holm_any_rate=rejected/n_trial, mc_lo=lo, mc_hi=hi)
+
+
+def calibrate_matched_null(spec, out):
+    """Replay the planning model's PQ shift, null draws, and independent trial draws."""
+    if spec['grid_points'] != 16:
+        raise ValueError('Calibration requires the frozen blend grid')
+    groups = focus_groups(spec['rows'])
+    n_fit, n_pairs = len(groups), sum(map(len, groups))
+    assert (n_fit, n_pairs) == (28, 140)
+    rows = []
+    for strength in (0, 250, 500, 750, 1000):
+        arm = f'IAD_SONIC_w{strength:04d}'
+        curve = cube(spec, arm, 'DFT0_SONIC')
+        if curve.shape != (n_fit, 2+len(FROZEN_BLENDS), len(METRICS)) or not np.isfinite(curve).all():
+            raise ValueError('Incomplete FOCUS scalar grid for '+arm)
+        original = curve.mean(axis=0, keepdims=True)
+        observed_pq = original[0,0,0] - original[0,1,0]
+        for total in (64, 90, 128, 192, 256):
+            means = [np.einsum('dn,nak->dak', counts/total, curve, optimize=True)
+                     for counts in trial_counts(n_fit, total)]
+            for scenario, delta in [('ZERO', 0.), ('MINUS_0_025', -.025), ('FIT_PLUGIN', observed_pq)]:
+                shift = delta - observed_pq
+                def gaps(sample):
+                    target = sample[:,0].copy()
+                    target[:,0] += shift
+                    return matched_fidelity(target, sample[:,2:])
+                null, trial = (gaps(sample) for sample in means)
+                result = matched_null_result(null, trial, gaps(original)[0])
+                rows.append(dict(arm=arm, total=total, pq_scenario=scenario, assumed_pq_vs_dft=delta,
+                                 target_pq=original[0,0,0]+shift, min_grid_pq=original[0,2:,0].min(),
+                                 max_grid_pq=original[0,2:,0].max(), grid_points=len(FROZEN_BLENDS),
+                                 n_fit=n_fit, n_pairs=n_pairs, dft0_w=1, resampling_population='DEV_FIT_FOCUS_union',
+                                 source_weights='uniform', seed=SEED, alpha=ALPHA, **result))
+    out.mkdir(exist_ok=True)
+    write(out/'matched_null_calibration.csv', rows)
 
 
 def scalar_guard_power(spec, values, out):
