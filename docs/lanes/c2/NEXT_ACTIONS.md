@@ -43,7 +43,7 @@ C2 đã giao E3 đúng X, IAD-S và IAD-shuffle trên cùng 32 nguồn DEV_FIT v
 
 Điều kiện để tiếp tục được ghi trong [BLOCKED.md](BLOCKED.md). Bảng run thuộc C2 có một dòng cho mỗi thí nghiệm. [RUNS.csv](../../../outputs/lanes/c2/RUNS.csv)
 
-Tiếp tục ghép prompt-vocal ở điểm đã khóa với E3 vòng một, gồm đối chiếu ở cùng w và giữa hai điểm vận hành. Dùng bảng theo nguồn của C3-v35-009 để báo độ phủ và CI95 theo từng panel. Hai ablation cần điểm ghép ở cùng w và tại PQ của ứng viên. C3 hoàn tất E0 và kiểm độc lập trước khi C1 đưa các con số vào báo cáo.
+Tác vụ CPU Kaggle `round2-reference` dùng bảng theo nguồn của C3-v35-009 để so prompt-vocal ở w=0,50 với E3 đã khóa ở w=0,25 và với E3 ở cùng w=0,50. Phép so bổ sung tại PQ của ứng viên xét mọi nghiệm trên đường E3 ở năm mức w, báo độ phủ và CI95 có điều kiện riêng theo từng panel. Hai ablation cần điểm ghép ở cùng w và tại PQ của ứng viên. C3 hoàn tất E0 và kiểm độc lập trước khi C1 đưa các con số vào báo cáo. [Mã đối chiếu hai vòng](../../../scripts/lanes/c2/round2_reference_worker.py)
 
 Mỗi lần thức, đối soát các ref Kaggle hiện có. Khi đủ tám shard của từng arm, gom một yêu cầu chấm 32 nguồn/224 biến thể và gửi C3. Khi bản bỏ nhãn đạt 2.000 bước, render đúng checkpoint đã thu.
 
