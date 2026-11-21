@@ -24,6 +24,8 @@ if __name__=='__main__':
     p.add_argument('--frozen-quality-k4',action='store_true',help='Also recompute the two C2-147 quality guards from variant measurements')
     p.add_argument('--frozen-joint-power',metavar='QUALITY_BATCH',
                    help='Run the full E0 design for the C2-147 arm, using its completed or resumed quality batch')
+    p.add_argument('--frozen-scalar-power',action='store_true',
+                   help='Estimate four-fidelity power and its intersection with the six measured NI tests for C2-147')
     p.add_argument('--blend-k4-w0250-from', help='Only check w=0.25 against the published paired table and all its mean crossings')
     p.add_argument('--grid-points', choices=(11,16), type=int, help='Use the original 11 knots or the frozen 16 knots')
     p.add_argument('--blend-crossings', action='store_true', help='Export every mean-curve alpha solution and retain every draw on Kaggle')
@@ -40,13 +42,16 @@ if __name__=='__main__':
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
-    if args.frozen_joint_power:
-        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','frozen_joint_power'}):
-            p.error('--frozen-joint-power uses the C2-147 freeze and the locked 16-knot design')
-        args.joint_power = args.prior_reference_clap = True
+    if args.frozen_joint_power or args.frozen_scalar_power:
+        mode = 'frozen_joint_power' if args.frozen_joint_power else 'frozen_scalar_power'
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name',mode}):
+            p.error('Frozen power modes use the C2-147 freeze and the locked 16-knot design')
+        args.joint_power = True
         args.batch = ['vanthinhh/sc203-c3-v34-blend32-r1', BLEND_RECOVERY,
-                      'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1',
-                      'cementtttt/sc203-c3-v34-e3-reference-clap32-r1', args.frozen_joint_power]
+                      'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1']
+        if args.frozen_joint_power:
+            args.prior_reference_clap = True
+            args.batch.extend(['cementtttt/sc203-c3-v34-e3-reference-clap32-r1',args.frozen_joint_power])
     if args.frozen_scalar_k4:
         if any(value for key,value in vars(args).items() if key not in {'action','owner','name','frozen_scalar_k4'}):
             p.error('--frozen-scalar-k4 uses the released C2-147 arm and original component batches')
@@ -157,7 +162,9 @@ if __name__=='__main__':
         if args.vocal_blend_k4:outputs={'vocal_blend_k4.csv'}
         if args.mix_vocal_joint_k4:outputs={'mix_vocal_joint_k4.csv'}
         if args.frozen_scalar_k4:outputs={'frozen_operating_k4.csv','frozen_guard_k4.csv'}
-        if args.frozen_joint_power:outputs={'joint_power.csv'}
+        if args.frozen_joint_power or args.frozen_scalar_power:
+            outputs={'frozen_scalar_power.csv' if args.frozen_scalar_power else 'joint_power.csv',
+                     'frozen_focus_covariance.csv','frozen_trial_covariance.csv'}
         if args.matched_null_only:outputs={'matched_null_calibration.csv'}
         if args.fad_only:
             outputs = {'fad32.csv'}
@@ -169,9 +176,9 @@ if __name__=='__main__':
                 outputs.update(('round_two_source_arm_metric.csv','round_two_xband_variants.csv'))
             if args.frozen_quality_k4:
                 outputs.add('frozen_quality_k4.csv')
+        power_table = 'frozen_scalar_power.csv' if args.frozen_scalar_power else 'joint_power.csv'
         collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
-                include_failed=args.joint_power,
-                optional_on_failure=outputs - {'joint_power.csv'} if args.joint_power else ())
+                include_failed=args.joint_power, optional_on_failure=outputs - {power_table} if args.joint_power else ())
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')
@@ -185,18 +192,21 @@ if __name__=='__main__':
                 with (original/'scores.jsonl').open() as stream:
                     spec['e3_visqol'] = e3_visqol_rows(stream,json.loads((original/'result.json').read_text()),
                                                        spec['rows'],spec['lock'])
-        if args.frozen_joint_power or args.frozen_quality_k4:
+        if args.frozen_joint_power or args.frozen_scalar_power or args.frozen_quality_k4:
             from run_scalar_k4_v34 import frozen_round_two_plan
             plan = frozen_round_two_plan(spec['lock'])
             frozen = dict(arm=plan['arm'], weight=plan['weight'], checkpoint_sha256=plan['checkpoint'],
                           freeze_commit=plan['freeze_commit'])
             family = plan['arm'].rsplit('_w',1)[0]
-            if args.frozen_joint_power:
-                quality_ref = 'cementtttt/sc203-c3-v34-hc1-prompt-vocal-quality32-r1'
-                manifest = json.loads((OUT/'devfit32_v34'/quality_ref.split('/')[1]/'result.json').read_text())
-                assert manifest['split_lock']==spec['lock'] and manifest['plan_id']
+            if args.frozen_joint_power or args.frozen_scalar_power:
+                spec['scalar_power_only'] = args.frozen_scalar_power
                 spec['frozen_power'] = dict(frozen, type_margins={v['label']:v['margin'] for v in plan['limits'].values() if 'label' in v})
-                spec['expected_batch_plans'] = {plan['batch']:plan['plan_id'], args.frozen_joint_power:manifest['plan_id']}
+                spec['expected_batch_plans'] = {plan['batch']:plan['plan_id']}
+                if args.frozen_joint_power:
+                    quality_ref = 'cementtttt/sc203-c3-v34-hc1-prompt-vocal-quality32-r1'
+                    manifest = json.loads((OUT/'devfit32_v34'/quality_ref.split('/')[1]/'result.json').read_text())
+                    assert manifest['split_lock']==spec['lock'] and manifest['plan_id']
+                    spec['expected_batch_plans'][args.frozen_joint_power] = manifest['plan_id']
                 args.e0_candidate_family = family
                 args.batch.extend([plan['batch'],plan['fixed']])
             else:
@@ -270,5 +280,5 @@ if __name__=='__main__':
             names+=('blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
         submit(args.owner,args.name,program(Path('src/lanes/c3/refresh_devfit32_v34.py'),spec,'devfit32'),
-               kernels=kernels,timeout=43200 if args.joint_power else (32400 if args.fad else
+               kernels=kernels,timeout=43200 if args.joint_power and not args.frozen_scalar_power else (32400 if args.fad else
                        (10800 if args.operating_points_only and args.prior_reference_clap else 1800)))
