@@ -13,3 +13,9 @@
 **Diễn giải.** R là proxy theo separator cho sai khác của toàn đường xử lý. So Cv sạch với C mô tả nhánh codec. R đơn độc không quy phần phục hồi cho riêng tầng VAE hay đo độ tự nhiên qua tai người. Báo từng separator và dấu của hiệu. Bảng IAD theo loại lỗi chỉ giao sau khi C1 khóa FOCUS. [Giao thức khoanh vùng](../../v29/PREREG_LOCALISATION.md)
 
 **Contrast phụ theo C1-090, 17:31 UTC ngày 20/11.** Với bốn nguồn E2, chỉ hai nguồn có nhãn vocal. Giữ cùng latent E(C) và cùng support. Trong mỗi separator, thay d(S) ở cả tử và mẫu bằng d(C_ORACLE_ROUNDTRIP). Tử là mean[d(Cv sạch) − d(IAD oracle)] và mẫu là mean[d(Cv sạch) − F]. Báo cả hai thành phần, n thực, CI95 của hiệu và tỷ lệ theo đúng điều kiện mẫu số ở trên. Phép bổ sung dùng lại các khoảng cách đã sinh, không thay endpoint chính. Khi ghi bổ sung, job panel ba separator còn chạy và C3 chưa mở các khoảng cách của nó.
+
+## Đối chứng DFT0, POST và EQ từ C4
+
+DFT0 và POST có cùng 119 biến thể vocal của panel chính. DeepAFx-ST EQ có chín biến thể vocal trên chín nguồn trong số 17 biến thể dark/xband đơn mà C4 đã render. Với EQ, C3 ghép từng khoảng cách tới stem C theo đúng chín row_id ở cả EQ và arm tham chiếu. Mỗi separator có số nguồn, số cặp, hiệu khoảng cách EQ trừ tham chiếu và CI95 theo nguồn. Khoảng âm tương ứng với EQ gần stem C hơn. Tỷ lệ phục hồi dùng S và sàn trên cùng các biến thể đủ điểm. Khoảng cách của riêng arm có thể có độ phủ lớn hơn hiệu ghép.
+
+C3 chấm bổ sung các waveform mới của C4, rồi ghép với các khoảng cách đã lưu từ lượt vocal thực dụng. Mỗi hàng giữ digest của clean, arm và recipe separator. Phép ghép chỉ dùng DEV_FIT. [Kết quả chấm bản phối EQ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-deepafx-eq16-full-r1/result.json)

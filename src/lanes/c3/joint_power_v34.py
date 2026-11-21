@@ -4,7 +4,8 @@ import csv
 import numpy as np
 
 from devfit32_fad_v34 import PairedFAD
-from matched_power_v34 import GRID, METRICS, endpoints
+from e0_focus_v34 import FROZEN_BLENDS
+from matched_power_v34 import METRICS, endpoints
 
 TYPE_ENDPOINTS = {
     'dark': 'attr.dark.abs_error_after',
@@ -29,7 +30,7 @@ def joint_inputs(members, values, vectors, arm, control):
     sources = sorted({members[k]['source_id'] for k in focus})
     assert len(sources) == 28
     groups = [[k for k in sorted(focus) if members[k]['source_id']==s] for s in sources]
-    operating_arms = [arm, control] + GRID
+    operating_arms = [arm, control] + FROZEN_BLENDS
     required = []
     for k in sorted(focus):
         required.extend((k, a, m) for a in operating_arms for m in METRICS)
@@ -140,6 +141,9 @@ def summarize(spec, vectors, out):
                             mc_lo=max(0.,center-rad),mc_hi=min(1.,center+rad)))
                 print('G1 joint power',arm,total,flush=True)
     for row in results:
+        row['grid_points'] = len(FROZEN_BLENDS)
+        row['dft0_arm'] = 'DFT0_SONIC'
+        row['dft0_w'] = 1
         row['resampling_population'] = 'DEV_FIT_FOCUS_union'
         row['source_weights'] = 'uniform'
         row['full_gate_power_status'] = 'NOT_IDENTIFIED_FROM_EMPIRICAL_FIT'

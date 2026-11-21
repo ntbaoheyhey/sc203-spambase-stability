@@ -56,8 +56,8 @@ def match_one(target, curve):
     candidates=[]
     for left,right in zip(curve,curve[1:]):
         span=right[0]-left[0]
-        if abs(span)<1e-12:
-            if abs(target[0]-left[0])<1e-12:
+        if span==0:
+            if target[0]==left[0]:
                 candidates.extend((left[1:],right[1:]))
         elif min(left[0],right[0])<=target[0]<=max(left[0],right[0]):
             fraction=(target[0]-left[0])/span

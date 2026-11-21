@@ -4,8 +4,8 @@ from collections import Counter
 import numpy as np
 
 from devfit32_tables_v34 import draws
-from e0_focus_v34 import TYPES, paired_matrix, population, write
-from matched_power_v34 import GRID, METRICS, matched_fidelity
+from e0_focus_v34 import BLEND_ALPHA, TYPES, blend_grid, paired_matrix, population, write
+from matched_power_v34 import METRICS, crossing_fractions, matched_fidelity
 
 
 def correct_input_arm(arm):
@@ -37,6 +37,84 @@ def practical_references(arm, declared=None):
     return references
 
 
+def curve_roots(means, coordinates):
+    """Parameter bounds by draw and segment, including flat intervals at the target."""
+    roots = np.full((len(means),len(coordinates)-1,2),np.nan)
+    for k, lo, hi in crossing_fractions(means[:,0],means[:,1:]):
+        roots[:,k,0] = (1-lo)*coordinates[k] + lo*coordinates[k+1]
+        roots[:,k,1] = (1-hi)*coordinates[k] + hi*coordinates[k+1]
+    return roots
+
+
+def point_crossings(prefix, means, grid, gaps, coordinates=None, parameter='alpha'):
+    if means is None:
+        return [dict(prefix,status='MISSING')]
+    if coordinates is None:
+        coordinates = [BLEND_ALPHA[a] for a in grid]
+    roots = curve_roots(means,coordinates)[0]
+    intervals = {tuple(pair) for pair in roots if np.isfinite(pair).all()}
+    if not intervals:
+        return [dict(prefix,status='OUTSIDE_SUPPORT',target_pq=means[0,0,0])]
+    reported, rows = set(), []
+    best = means[0,0,1:] - gaps
+    for k,(lo,hi) in enumerate(roots):
+        if not np.isfinite(lo) or (lo,hi) in reported:
+            continue
+        if lo == hi and any(a < b and a <= lo <= b for a,b in intervals):
+            continue
+        reported.add((lo,hi))
+        left, right = grid[k:k+2]
+        row = dict(prefix,status='PLATEAU' if lo<hi else 'POINT',target_pq=means[0,0,0],left=left,right=right)
+        row[parameter+'_lo'],row[parameter+'_hi'] = lo,hi
+        for j,m in enumerate(METRICS[1:]):
+            f = np.interp([lo,hi],coordinates[k:k+2],means[0,k+1:k+3,j+1])
+            row[m+'_at_lo'],row[m+'_at_hi'] = f
+            row['strongest_'+m] = bool(np.isclose(f.max(),best[j],rtol=0,atol=1e-12))
+        rows.append(row)
+    return rows
+
+
+def focus_source_rows(members,scores,focus,grid):
+    groups = {}
+    for k in sorted(focus):
+        groups.setdefault(members[k]['source_id'],[]).append(k)
+    strengths = (0,250,500,750,1000)
+    arms = grid + [f'{family}_w{w:04d}' for family in ('IAD_SONIC','IAD_S_SONIC') for w in strengths]
+    result = []
+    for sid,keys in sorted(groups.items()):
+        for arm in arms:
+            for metric in METRICS:
+                values = [scores[k,arm][metric] for k in keys if scores.get((k,arm),{}).get(metric) is not None]
+                result.append(dict(scope='FOCUS_union',source_id=sid,arm=arm,metric=metric,n_variants=len(keys),
+                                   n_eligible=len(values),value=np.mean(values) if values else None,
+                                   complete=len(keys)==len(values),grid_points=len(grid)))
+    return result
+
+
+def dft0_pq_covariances(members,scores,focus):
+    results = []
+    for scope,keys in [('DEV_FIT32',set(members)),('FOCUS_union',focus)]:
+        groups = Counter(members[k]['source_id'] for k in keys)
+        for w in (0,250,500,750,1000):
+            arm = f'IAD_SONIC_w{w:04d}'
+            values,ids = paired_matrix(members,scores,keys,[arm,'DFT0_SONIC'],['pq'],return_sources=True)
+            n = len(ids)
+            row = dict(scope=scope,arm=arm,reference='DFT0_SONIC',dft0_w=1,n_sources=n,
+                       n_pairs=sum(groups[s] for s in ids),target_sources=len(groups),target_pairs=len(keys),
+                       mean_delta=None,lo=None,hi=None,sd_delta=None,variance_e3=None,variance_dft0=None,
+                       covariance_e3_dft0=None,draws=0,seed=20261120)
+            if n:
+                diffs = values[:,0,0]-values[:,1,0]
+                row['mean_delta'] = float(diffs.mean())
+                if n>1:
+                    cov = np.cov(values[:,:,0],rowvar=False,ddof=1)
+                    lo,hi = np.quantile(diffs[draws(n)].mean(axis=1),[.025,.975])
+                    row.update(lo=lo,hi=hi,sd_delta=diffs.std(ddof=1),variance_e3=cov[0,0],
+                               variance_dft0=cov[1,1],covariance_e3_dft0=cov[0,1],draws=len(draws(n)))
+            results.append(row)
+    return results
+
+
 def summarize(spec, out):
     members = spec['rows']
     scores = {(key, arm): values for key, arm, values in spec['data']}
@@ -45,13 +123,15 @@ def summarize(spec, out):
     iad_s_grid = [f'IAD_S_SONIC_w{w:04d}' for w in (0,250,500,750,1000)]
     has_iad_s = any(a in declared for a in iad_s_grid)
     singles, vocal, focus = population(members)
+    if spec.get('dft0_covariance'):
+        write(out/'e3_dft0_pq_covariance.csv',dft0_pq_covariances(members,scores,focus))
     scopes = [('DEV_FIT32', '', set(members)), ('FOCUS_union', '', focus), ('vocal_panel', '', vocal)]
     focus_locked = spec.get('focus_pin') == '0096927e2665a03bf21786d93b3a0c1c21c72ce6'
     if focus_locked:
         labels = sorted({label for row in members.values() for label in row['types']})
         scopes.extend(('type', label, {k for k,r in members.items() if label in r['types']}) for label in labels)
         scopes.extend(('locked_single', label, {k for k in singles if members[k]['types']==[label]}) for label in TYPES)
-    rows = []
+    rows, crossings, draw_roots = [], [], {}
     for scope, label, ids in scopes:
         count_by_source = Counter(members[key]['source_id'] for key in ids)
         for arm in arms:
@@ -72,7 +152,7 @@ def summarize(spec, out):
                                      paired_source_sd=float(diff.std(ddof=1)) if n>1 else None,
                                      status='FULL' if n==len(count_by_source) else ('PARTIAL' if n else 'MISSING')))
 
-            matched_controls = [('BLEND_AT_MATCHED_PQ', GRID)]
+            matched_controls = [('BLEND_AT_MATCHED_PQ', blend_grid(spec))]
             if has_iad_s and arm.startswith('IAD_SONIC_w') and scope in ('DEV_FIT32','FOCUS_union'):
                 matched_controls.append(('IAD_S_AT_MATCHED_PQ', iad_s_grid))
             for reference, grid in matched_controls:
@@ -88,6 +168,14 @@ def summarize(spec, out):
                     estimates = matched_fidelity(sampled[:,0,:], sampled[:,1:,:])
                 else:
                     estimates = np.empty((0,2))
+                if (spec.get('export_blend_crossings') and scope in ('DEV_FIT32','FOCUS_union')
+                        and arm.startswith('IAD_SONIC_w') and reference=='BLEND_AT_MATCHED_PQ'):
+                    prefix = dict(coverage(sources),grid_points=len(grid))
+                    crossings.extend(point_crossings(prefix,means if n else None,grid,gaps))
+                    if n>1:
+                        key = scope+'__'+arm
+                        draw_roots[key] = curve_roots(sampled,[BLEND_ALPHA[a] for a in grid])
+                        draw_roots[key+'__sources'] = np.asarray(sources)
                 for j,metric in enumerate(METRICS[1:]):
                     valid = estimates[np.isfinite(estimates[:,j]), j]
                     missing = len(estimates)-len(valid)
@@ -96,7 +184,7 @@ def summarize(spec, out):
                     boot_se = float(valid.std(ddof=1)) if len(valid)>1 else None
                     rows.append(dict(coverage(sources), reference=reference, metric=metric,
                                      mean_delta=float(gaps[j]) if supported else None,
-                                     target_pq=float(means[0,0,0]) if n else None,
+                                     grid_points=len(grid), target_pq=float(means[0,0,0]) if n else None,
                                      min_grid_pq=float(means[0,1:,0].min()) if n else None,
                                      max_grid_pq=float(means[0,1:,0].max()) if n else None,
                                      lo=ci[0] if supported and missing==0 else None,
@@ -107,6 +195,11 @@ def summarize(spec, out):
                                      draws=len(estimates), supported_draws=len(valid), undefined_draws=missing, seed=20261120,
                                      status='SUPPORTED' if supported else ('OUTSIDE_SUPPORT' if n else 'MISSING')))
     write(out/'e3_paired.csv',rows or [dict(status='NO_PRACTICAL_ARM_SCORES_YET')])
+    if spec.get('export_blend_crossings'):
+        write(out/'e3_blend_crossings.csv',crossings or [dict(status='MISSING')])
+        write(out/'focus_source_arm_metric.csv',focus_source_rows(members,scores,focus,blend_grid(spec)))
+        np.savez_compressed(out/'e3_blend_draw_roots.npz',seed=20261120,
+                            alphas=[BLEND_ALPHA[a] for a in blend_grid(spec)],**draw_roots)
 
     if not focus_locked:
         return

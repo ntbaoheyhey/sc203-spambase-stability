@@ -3,23 +3,31 @@ import csv
 from pathlib import Path
 import numpy as np
 
+from e0_focus_v34 import blend_grid
+
 METRICS=('pq','mel_ssim','mmsnr')
-GRID=['S',*[f'BLEND_{i:02}' for i in range(1,10)],'X']
+
+
+def crossing_fractions(iad, curve):
+    """Yield the inclusive interval of solutions on each adjacent segment for every draw."""
+    for k in range(curve.shape[1]-1):
+        left, right = curve[:,k], curve[:,k+1]
+        span = right[:, 0] - left[:, 0]
+        flat = (span == 0) & (iad[:, 0] == left[:, 0])
+        fraction = np.divide(iad[:, 0] - left[:, 0], span, out=np.full(len(iad), np.nan),
+                             where=span != 0)
+        fraction[(fraction < 0) | (fraction > 1)] = np.nan
+        yield k, np.where(flat,0.,fraction), np.where(flat,1.,fraction)
 
 
 def matched_fidelity(iad, curve):
     """Return observed fidelity gaps against the strongest crossing for each endpoint."""
     best = np.full((len(iad), 2), -np.inf)
-    for left, right in zip(curve.transpose(1, 0, 2)[:-1], curve.transpose(1, 0, 2)[1:]):
-        span = right[:, 0] - left[:, 0]
-        flat = (np.abs(span) < 1e-12) & (np.abs(iad[:, 0] - left[:, 0]) < 1e-12)
-        best[flat] = np.maximum(best[flat], np.maximum(left[flat, 1:], right[flat, 1:]))
-        fraction = np.divide(iad[:, 0] - left[:, 0], span, out=np.full(len(iad), np.nan),
-                             where=np.abs(span) >= 1e-12)
-        inside = (fraction >= 0) & (fraction <= 1)
-        f = fraction[inside, None]
-        interpolated = (1-f)*left[inside, 1:] + f*right[inside, 1:]
-        best[inside] = np.maximum(best[inside], interpolated)
+    for k, lower, upper in crossing_fractions(iad,curve):
+        inside = np.isfinite(lower)
+        left, right = curve[inside,k,1:], curve[inside,k+1,1:]
+        lo, hi = lower[inside,None], upper[inside,None]
+        best[inside] = np.maximum(best[inside], np.maximum((1-lo)*left+lo*right, (1-hi)*left+hi*right))
     # Missing support stays explicit for a point estimate and every individual draw.
     gaps = iad[:, 1:] - best
     gaps[~np.isfinite(best)] = np.nan
@@ -38,10 +46,10 @@ def cube(spec,arm,control):
     members=spec['rows']
     sources=sorted({v['source_id'] for v in members.values()})
     vectors=[]
+    arms=[arm,control]+blend_grid(spec)
     for sid in sources:
         keys=[k for k,v in members.items() if v['source_id']==sid and (v['vocal_label']=='vocal' or
               (len(v['types'])==1 and v['types'][0] in ('dark','xband','comp','volume') and not v['hidden_clipping'][0]))]
-        arms=[arm,control]+GRID
         if not keys or any(m not in data.get((k,a),{}) for a in arms for k in keys for m in METRICS):continue
         vectors.append([[np.mean([data[k,a][m] for k in keys]) for m in METRICS] for a in arms])
     return np.array(vectors)
@@ -88,6 +96,8 @@ def main(spec,out):
                     probability_with_pq_NI=rate,mc_standard_error=mc,
                     excluded_from_partial_power='ViSQOL, KL, panel FAD, type-specific safeguards, gate calibration'))
     path=out/'matched_power.csv'
+    for row in records:
+        row['grid_points'] = len(blend_grid(spec))
     with path.open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in records for k in r)));w.writeheader();w.writerows(records)
     print('Matched-PQ planning rows',len(records),flush=True)

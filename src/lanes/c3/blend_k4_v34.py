@@ -6,19 +6,17 @@ from collections import defaultdict
 
 import numpy as np
 
+from e0_focus_v34 import blend_grid
 from iad_s_k4_v34 import match_one
 from scalar_k4_v34 import ARMS, DRAWS, METRICS, SEED, mounted, read_practical_e3, read_table
 
 
-GRID = ['S', *[f'BLEND_{i:02d}' for i in range(1,10)], 'X']
-
-
-def panel_means(keys, members, observations):
+def panel_means(keys, members, observations, grid):
     groups = defaultdict(list)
     for key in sorted(keys):
         groups[members[key]['source_id']].append(key)
     sources = sorted(groups)
-    arms = ARMS + GRID
+    arms = ARMS + grid
     values = np.empty((len(sources), len(arms), len(METRICS)))
     for i, sid in enumerate(sources):
         variants = groups[sid]
@@ -36,6 +34,8 @@ def panel_means(keys, members, observations):
 def verify(spec, root, out):
     members, plan = spec['rows'], spec['blend_k4']
     raw = {(k,a): dict(v) for k,a,v in plan['grid']}
+    grid = blend_grid(spec)
+    conflicts = {}
     for ref in plan['blend_batches']:
         path = mounted(root,ref,'batch_v34/scores.jsonl')
         result_path = path.with_name('result.json')
@@ -47,30 +47,41 @@ def verify(spec, root, out):
         with path.open() as stream:
             for line in stream:
                 r = json.loads(line)
-                if r['component'] != 'pq' or r['arm'] not in GRID[1:-1]:
+                component = r['component']
+                if component not in ('pq','fast') or r['arm'] not in grid[1:-1]:
                     continue
                 key, arm = r['row_id'], r['arm']
                 if plan_id is None:
                     plan_id = r['plan_id']
                 assert r['plan_id'] == plan_id and r['source_id'] == members[key]['source_id']
-                assert (key,arm) not in seen
-                seen.add((key,arm))
-                value = r['values']['pq']
-                assert math.isfinite(value)
-                previous = raw[key,arm].setdefault('pq',value)
-                if previous != value:
-                    raise ValueError('Conflicting original blend PQ for '+key+' '+arm)
-    missing = [(k,a) for k in members for a in GRID if 'pq' not in raw[k,a]]
-    if missing:
-        rows = [dict(k4_status='INCOMPLETE_GRID', missing_pq_cells=len(missing),
-                     affected_sources=len({members[k]['source_id'] for k,_ in missing}))]
+                assert (key,arm,component) not in seen
+                seen.add((key,arm,component))
+                slot = raw.setdefault((key,arm), {})
+                for metric in (('pq',) if component == 'pq' else METRICS[1:]):
+                    value = r['values'][metric]
+                    assert math.isfinite(value)
+                    previous = slot.setdefault(metric,value)
+                    difference = abs(previous-value)
+                    if difference > 1e-10:
+                        cell = key,arm,metric
+                        conflicts[cell] = max(conflicts.get(cell,0.),difference)
+    missing = [(k,a,m) for k in members for a in grid for m in METRICS if m not in raw.get((k,a),{})]
+    if conflicts:
+        example = max(conflicts, key=conflicts.get)
+        rows = [dict(k4_status='REVIEW_CONFLICTING_ORIGINAL', conflicting_cells=len(conflicts),
+                     max_abs_difference=conflicts[example], example_row=example[0], example_arm=example[1],
+                     example_metric=example[2])]
+    elif missing:
+        rows = [dict(k4_status='INCOMPLETE_GRID', missing_pq_cells=sum(m=='pq' for _,_,m in missing),
+                     missing_fidelity_cells=sum(m!='pq' for _,_,m in missing),
+                     affected_sources=len({members[k]['source_id'] for k,_,_ in missing}))]
     else:
         raw.update(read_practical_e3(root, plan['e3'], spec['lock'], members))
         focus = {k for k,r in members.items() if r['vocal_label'] == 'vocal' or
                  (r['types'] in (['dark'],['xband'],['comp'],['volume']) and not r['hidden_clipping'][0])}
         rows = []
         for scope, keys in [('DEV_FIT32', set(members)), ('FOCUS_union', focus)]:
-            means, n = panel_means(keys,members,raw)
+            means, n = panel_means(keys,members,raw,grid)
             assert (n,len(keys)) == ((32,224) if scope == 'DEV_FIT32' else (28,140))
             curves = means[:,len(ARMS):]
             for j, arm in enumerate(ARMS):
@@ -95,7 +106,8 @@ def verify(spec, root, out):
                    if not r['label'] and r['reference']=='BLEND_AT_MATCHED_PQ'}
         for r in rows:
             original = primary[r['scope'],r['arm'],r['metric']]
-            same = original['status'] == r['point_status'] and original['coverage'] == 'FULL'
+            same = (original['status'] == r['point_status'] and original['coverage'] == 'FULL'
+                    and int(original.get('grid_points', 11)) == len(grid))
             same &= all(int(original[k])==r[k] for k in ('n_sources','n_pairs','draws','seed','supported_draws','undefined_draws'))
             errors = []
             for field in ('mean_delta','lo','hi','conditional_lo','conditional_hi','target_pq','min_grid_pq','max_grid_pq'):
@@ -105,6 +117,8 @@ def verify(spec, root, out):
                     errors.append(abs(float(original[field])-r[field]))
             error = max(errors, default=0.)
             r.update(max_abs_difference=error, k4_status='MATCH' if same and error<=1e-10 else 'REVIEW')
+    for row in rows:
+        row['grid_points'] = len(grid)
     with (out/'e3_blend_k4.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=rows[0])
         writer.writeheader()

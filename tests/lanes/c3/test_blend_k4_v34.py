@@ -23,7 +23,7 @@ class PracticalBlendK4(unittest.TestCase):
                 single = (17 <= s < 27 and v < 2) or (s == 27 and v == 0)
                 members[key] = dict(source_id=sid,vocal_label='vocal' if s<17 else 'instrumental',
                                     types=['dark' if single else 'noise'],hidden_clipping=[False])
-                for arm, (pq,mel,snr) in zip(verifier.GRID,curve):
+                for arm, (pq,mel,snr) in zip(verifier.blend_grid({}),curve):
                     fields = dict(pq=pq,mel_ssim=mel,mmsnr=snr)
                     if (key,arm) == ('00-0','BLEND_01'):
                         del fields['pq']
@@ -64,8 +64,52 @@ class PracticalBlendK4(unittest.TestCase):
             with (root/'e3_blend_k4.csv').open() as f:
                 result=list(csv.DictReader(f))
             self.assertEqual([r['k4_status'] for r in result],['REVIEW'] + ['MATCH']*19)
+            repeat = root/'repeat/batch_v34'
+            repeat.mkdir(parents=True)
+            spec['blend_k4']['blend_batches'].append('owner/repeat')
+            row = dict(row_id='00-0',source_id='00',arm='BLEND_01',component='pq',plan_id='repeat')
+            for pq in (2.+1e-14, 2.01):
+                (repeat/'scores.jsonl').write_text(json.dumps(dict(row,values={'pq':pq}))+'\n')
+                verifier.verify(spec,root,root)
+                with (root/'e3_blend_k4.csv').open() as f:
+                    repeated=list(csv.DictReader(f))
+                if pq < 2.001:
+                    self.assertEqual(repeated,result)
+                else:
+                    self.assertEqual(repeated[0]['k4_status'],'REVIEW_CONFLICTING_ORIGINAL')
+                    self.assertEqual(repeated[0]['example_metric'],'pq')
+                    self.assertEqual(repeated[0]['example_row'],'00-0')
+            spec['blend_k4']['blend_batches'].pop()
             (root/'blend/batch_v34/scores.jsonl').write_text('')
             verifier.verify(spec, root, root)
             with (root/'e3_blend_k4.csv').open() as f:
                 self.assertEqual(list(csv.DictReader(f)),[dict(k4_status='INCOMPLETE_GRID',
-                                                               missing_pq_cells='1',affected_sources='1')])
+                                                               missing_pq_cells='1',missing_fidelity_cells='0',
+                                                               affected_sources='1',grid_points='11')])
+            # Midpoint PQ alone cannot complete K4. Each new knot also needs both original fidelities.
+            spec['grid_points']=16
+            midpoint=[]
+            for key, member in members.items():
+                for i in range(5):
+                    arm=f'BLEND_A{5+10*i:03d}'
+                    pq,mel,snr=[(a+b)/2 for a,b in zip(curve[i],curve[i+1])]
+                    for component, values in [('pq',dict(pq=pq)),('fast',dict(mel_ssim=mel,mmsnr=snr))]:
+                        midpoint.append(dict(row_id=key,source_id=member['source_id'],arm=arm,component=component,
+                                             plan_id='blend',values=values))
+            midpoint.append(dict(row_id='00-0',source_id='00',arm='BLEND_01',component='pq',plan_id='blend',values={'pq':2.}))
+            last_fast=midpoint.pop(-2)
+            path=root/'blend/batch_v34/scores.jsonl'
+            path.write_text(''.join(json.dumps(r)+'\n' for r in midpoint))
+            verifier.verify(spec,root,root)
+            with (root/'e3_blend_k4.csv').open() as f:
+                partial,=csv.DictReader(f)
+            self.assertEqual((partial['grid_points'],partial['missing_fidelity_cells'],partial['missing_pq_cells']),('16','2','0'))
+            with path.open('a') as f:
+                f.write(json.dumps(last_fast)+'\n')
+            with (root/'e3_paired.csv').open('w',newline='') as f:
+                writer=csv.DictWriter(f,fieldnames=[*primary[0],'grid_points'])
+                writer.writeheader()
+                writer.writerows(dict(r,grid_points=16) for r in primary)
+            verifier.verify(spec,root,root)
+            with (root/'e3_blend_k4.csv').open() as f:
+                self.assertEqual([r['k4_status'] for r in csv.DictReader(f)],['REVIEW']+['MATCH']*19)
