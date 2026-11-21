@@ -1,21 +1,24 @@
-"""Upsert the simple v33 discovery run ledger without inventing compute costs."""
+"""Upsert the C4 discovery run ledger without inventing compute costs."""
 import argparse
 import csv
 import fcntl
 import json
 from pathlib import Path
 
-FIELDS = ['id', 'purpose', 'configuration', 'commit', 'dataset', 'key_result', 'gpu_hours']
+FIELDS = ['id', 'purpose', 'configuration', 'commit', 'dataset', 'key_result', 'gpu_hours',
+          'claim_id', 'n_sources', 'kaggle_ref', 'result_path', 'gpu_hours_basis']
 
 
-def record(folder, purpose, configuration, dataset, key_result):
+def record(folder, purpose, configuration, dataset, key_result, *, claim_id=None, n_sources=None, gpu_hours=None, gpu_hours_basis=None):
     folder = Path(folder)
     assert folder.parent == Path('outputs/lanes/c4/jobs')
     manifest = json.loads((folder/'manifest.json').read_text())
     gpu = json.loads((folder/'kernel-metadata.json').read_text())['enable_gpu']
     row = dict(id=folder.name, purpose=purpose, configuration=configuration,
                commit=manifest.get('submission_commit', manifest['code_commit']), dataset=dataset,
-               key_result=key_result, gpu_hours='' if gpu else '0')
+               key_result=key_result, gpu_hours=('' if gpu else '0') if gpu_hours is None else gpu_hours,
+               kaggle_ref=manifest['kernel_ref'], result_path=str(folder/'collected'/manifest['result_path']))
+    row.update({k:v for k,v in dict(claim_id=claim_id, n_sources=n_sources, gpu_hours_basis=gpu_hours_basis).items() if v is not None})
     path = Path('outputs/lanes/c4/RUNS.csv')
     with path.open('a+', newline='') as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
@@ -24,7 +27,7 @@ def record(folder, purpose, configuration, dataset, key_result):
         matching = [i for i, old in enumerate(rows) if old['id'] == row['id']]
         assert len(matching) <= 1
         if matching:
-            rows[matching[0]] = row
+            rows[matching[0]].update(row)
         else:
             rows.append(row)
         stream.seek(0); stream.truncate()

@@ -94,3 +94,7 @@ Automation cùngID cập nhật qua app14:54:23Z, giữ prompt/chu kỳ15phút/c
 C2-095 được kiểm theo nguồn producer dae668e5c6: E3 thực dùng DFT0_SONIC, native z_hat, checkpoint 2.000 bước và ba mounts. Verifier đã phân nhánh theo contract, kiểm đủ 28 latent descriptors từ C3 records đã pin, giữ E2 thật qua regression. Sáu metadata tests PASS; worker, builder, admission và numerical files không đổi. Không cần rerun numerical controls chỉ vì sửa consumer metadata; chưa xác minh E3 outcome.
 
 Pin giao score/review đúng là c54895ed60. C4-115 đã sửa HEAD cũ trong C4-113/114; từ đây chỉ gửi pin sau checkpoint process hoàn tất và remote readback.
+
+## 2026-11-21T02:09:51Z
+
+C4 dùng kết quả vocal/PQ đã chấm của C3. C1-108 đã đóng hai cấu hình D3 ở n=2 trước khi mở panel lớn. C4 ghi lại cỡ mẫu thực tế và dành GPU cho DFT0, POST. Trong khoảng gián đoạn trước khi người dùng gửi lại v34, dispatcher chỉ thu kết quả. DFT0 đủ 2.000 bước; không huấn luyện lại.

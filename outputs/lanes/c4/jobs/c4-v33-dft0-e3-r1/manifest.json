@@ -93,10 +93,56 @@
     "outputs/lanes/c4/inputs/v33/dft0_e3_delivery.json": "c6bf333087a189ce9e244c81dfc55b12fd9b93a31ead7233bf3cf4546b237142"
   },
   "script_sha256": "39fd28a258f1e4c8426e427763108ce3d25909b9d053ad083827a80bd2887197",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/accelerator.json",
+      "bytes": 271,
+      "sha256": "2a00a41f96c17094601534b667061de4c23f15c4b16072a034bdfd5a75a68453"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/c2-worker-result.json",
+      "bytes": 5550,
+      "sha256": "7bf485ceab5fde5a1c67228db22305c994d37a74c1ff7217ef446d508d7e6434"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/mechanics.json",
+      "bytes": 3374,
+      "sha256": "0c203fcacbcbd2673792a810c80bfd6e1d6c7cc310287464c44557177f324e89"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/probe_after.json",
+      "bytes": 2214,
+      "sha256": "33d7ea7a97531e23c3829384429255482891e3c41c7de677e4fdacdd7a8140e6"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/probe_before.json",
+      "bytes": 2222,
+      "sha256": "8a569a3bb29b673eab9ad0f2bb473104aec063f6e0d440a01696d24bc6aada41"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/recipe.json",
+      "bytes": 1389,
+      "sha256": "549acecbcf1457a2b29f6cc8752aeabfb8ebe22b2f21161cdf0ce723b4f298b0"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/result.json",
+      "bytes": 13487,
+      "sha256": "284c90b0a1a2264aa2e8a44a7b3d4e108ba7623d5a7dbcc8ddca613bd00ebdb3"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/runtime.json",
+      "bytes": 1217,
+      "sha256": "24bce12d5ea61d7c5619be1fe73b15d33939e8b9c1619b9b5aad462b0e38633c"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-dft0-e3-r1/collected/c4-v33-dft0-e3-r1/train.jsonl",
+      "bytes": 1294441,
+      "sha256": "743e6861e755837ce4abe59bd20eb92d80bd2c6cc13063094d60411cb62edd15"
+    }
+  ],
   "start_utc": "2026-11-20T13:34:12.959498+00:00",
-  "end_utc": null,
-  "status": "RUNNING",
+  "end_utc": "2026-11-20T16:49:39.492052+00:00",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 14400,
   "attempt": 1,
@@ -388,5 +434,22 @@
   "version": 1,
   "kernel_id": 146206992,
   "private_verified": true,
-  "last_checked_utc": "2026-11-20T14:33:36.480201+00:00"
+  "last_checked_utc": "2026-11-20T16:49:33.009146+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T16:49:33.009636+00:00",
+    "used_hours": 26.462955277777777,
+    "reserved_hours": 0.0,
+    "available_hours": 3.5370447222222223
+  },
+  "account_quota_used_delta_hours": 2.661984999999998,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "vyonle/sc203-c4-v33-dft0-e3-r1",
+    "bytes": 6565,
+    "sha256": "ffa8f5f6f09fa5cb1dde864da29633f3482eab2da63a04bc450ffbb6292814cb",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
 }
