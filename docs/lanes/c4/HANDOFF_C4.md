@@ -51,3 +51,7 @@ Cập nhật 2026-11-20T15:06:31.865386+00:00: p007 đã independently VERIFIED 
 ## Bàn giao C4-v34 ngày 21/11/2026
 
 Đọc REQUEST_C4_v34.md và STATE_C4.md. C4 đã render đủ DFT0, POST, BLEND và M1 trên DEV_FIT32. Ba yêu cầu full là outputs/lanes/c4/requests/v34_dft0_full.json, v34_post_full.json và v34_focus_full.json. C4-v34-004/007/008 đã giao C3. FREEZE 314f0566aa đã giao C1 và C3. D3 dừng tại n=2 theo C1-108, n=10 chưa chạy. DeepAFx-ST dùng X và S cho 17 cặp EQ trên 16 nguồn. Xem SEPARATOR_NOTE_v34.md, STRONG_FOCUS_v34.md và RUNS.csv. Các job riêng tư đã kết thúc; bảng chất lượng trên waveform mới do C3 sở hữu.
+
+## 2026-11-21T13:23:30Z · Sau điểm DEV_FIT32
+
+C3-v34-058/061/083/085 đã giao kết quả chính của B2, H0, H-B và B1. STRONG_FOCUS_v34.md ghi cả các hiệu âm và n thực sự ghép được. DECISIONS.md ghi lưới 16, DFT0, M1, POST và C1-128. C3-v34-093 vừa giao E3 đủ 17 nguồn vocal. NEXT_ACTIONS.md và BLOCKED.md nêu các bảng bổ sung còn ở C3. C1 chưa mở G1 cho E3.
