@@ -105,6 +105,8 @@ CI95 của H-C1 dùng đủ 10.000 lượt. Hai cột có blend dùng 9.950 lư�
 
 Mỗi ô là số điểm phần trăm phục hồi thêm so với E3 và CI95 theo bài. Ở cùng PQ, khoảng của HTDemucs và SCNet-small nằm trên 0, còn khoảng của Mel-Band RoFormer chứa 0. Bảy lượt thiếu giao đóng góp 0 lần thắng. C3 đã tính lại cả sáu hiệu từ khoảng cách stem và PQ gốc. [Kết quả độc lập C1-153](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-stems17-k4-r1/frozen_e3_stems_k4.csv)
 
+![Mức phục hồi giọng khi thêm stem hoặc nhãn ở cùng PQ bản phối trên 17 bài](P1_VOCAL_ABLATIONS.png)
+
 **Đầu vào nào giúp phục hồi giọng?** Khi giữ nhãn và thêm stem, cả ba bộ tách cho thấy giọng gần bản sạch hơn ở cùng PQ bản phối. Khi giữ stem và thêm nhãn, cả ba khoảng tin cậy chứa 0. Đích PQ là 7,16587 của H-C1 ở w=0,50 trên 17 bài có giọng/119 biến thể. Đường trung bình của hệ bỏ stem đạt đích ở w=0,40423, còn hệ bỏ nhãn ở w=0,52385.
 
 | Đối chứng tại cùng PQ | HTDemucs | SCNet-small | Mel-Band RoFormer | Lượt có giao / 10.000 | Lượt cả ba giảm khoảng cách / 10.000 |
@@ -123,6 +125,16 @@ Hiệu là số điểm phần trăm phục hồi thêm của hệ đầy đủ,
 | Bỏ nhãn, giữ stem | 0,52448 | −0,00042 [−0,01849 đến +0,00260] | +0,00608 [−0,00670 đến +0,03222] | 10.000 | 4.405 |
 
 Các hiệu lấy bản đầy đủ trừ đối chứng. CI95 fidelity chỉ dùng các lượt có giao. Nếu cố định cả hai hệ ở w=0,50, hiệu PQ trước hệ bỏ stem là +0,01983 [CI95 +0,01032 đến +0,02991], trước hệ bỏ nhãn là −0,00445 [−0,00944 đến −0,00056]. C3 đã tính lại cả sáu hiệu từ điểm gốc. Chất lượng cảm nhận và giọng của từng ablation còn cần các phép đo riêng. [Sáu hiệu được kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
+
+**Stem có giúp như nhau ở từng loại lỗi?** Trên các biến thể đơn lỗi, thêm stem khi giữ nhãn làm Mel-SSIM giảm ở nhóm dark và tăng nhẹ ở nhóm volume. Khi giữ stem và thêm nhãn, Mel-SSIM giảm ở nhóm volume. Mỗi nhóm dùng PQ riêng của bản đầy đủ. Các nhóm có chung một số bài.
+
+| Lỗi (bài/cặp) | Thành phần được thêm | PQ đích của nhóm | ΔMel-SSIM [CI95 có điều kiện] | Lượt có giao / 10.000 |
+|---|---|---:|---:|---:|
+| Dark (8/8) | Stem khi giữ nhãn | 7,92003 | −0,05253 [−0,06248 đến −0,00619] | 8.784 |
+| Volume (17/18) | Stem khi giữ nhãn | 7,76187 | +0,00325 [+0,00006 đến +0,01355] | 8.413 |
+| Volume (17/18) | Nhãn khi giữ stem | 7,76187 | −0,00489 [−0,02963 đến −0,00041] | 9.996 |
+
+Trên 5 bài/7 biến thể nén động (comp), cả bốn khoảng tin cậy chứa 0. Cả sáu khoảng của ΔMulti-Mel-SNR trên ba nhóm đều chứa 0. Các khoảng trên ước lượng từng hiệu riêng trong DEV_FIT. C3 đã tính lại đủ 12 hiệu, khoảng tin cậy và nghiệm đối chứng từ điểm gốc. [Kiểm độc lập theo từng loại lỗi](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-k4-r1/frozen_ablation_types_k4.csv)
 
 **Bao nhiêu bài thực sự cải thiện ở điểm khớp PQ?** Khi giữ nhãn và thêm stem, 22/28 bài FOCUS tăng đồng thời Mel-SSIM và Multi-Mel-SNR, còn cả 28/28 bài giảm khoảng cách phổ LSD. Khi giữ stem và thêm nhãn, các số đếm tương ứng là 8/28 và 1/28. Mỗi bài được chấm ở nghiệm của cả panel 28 bài/140 cặp cho từng chỉ số. Trong phép bootstrap ở bảng trên, mỗi lượt lấy lại bài, tìm lại nghiệm rồi đánh giá hiệu trung bình. C3 đã tính lại bốn số đếm và đối chiếu dấu của từng bài. [Kiểm độc lập theo bài của C1-151](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv)
 

@@ -285,3 +285,9 @@ Sau kết quả tổng đã có K4 và trước khi tính thành phần, C3 xét
 C2 cần hiệu của H-C1 w=0,50 trước hai ablation tại PQ riêng của dark, comp và volume. Bốn batch PQ/fast đã hoàn tất, còn hai batch ViSQOL/CLAP đang chạy. C3 dùng một lượt CPU private cho cả 12 hiệu. Lượt này đọc đúng bốn bảng điểm, gồm E3 ở w=0 cho các alias PCM. Nó dùng cùng tập biến thể đơn đã khóa, các nghiệm PQ và hàm lấy lại nguồn như bảng ghép đầy đủ. Điểm trung bình ngoài miền đối chứng được để trống, còn khoảng phân vị trên các lượt có giao đi kèm độ phủ và số lượt cùng thuận trên 10.000.
 
 Khi ghép chất lượng, dùng kho lượt FAD của hc1-operating-quality32-k4-r1 trên Kaggle. Kho này đã kế thừa các lượt của baseline và có thêm H-C1. Việc dùng lại từng lượt phụ thuộc vào khóa nội dung gồm mã FAD, vector, panel và lượt lấy lại nguồn.
+
+## C1-154 và các hiệu chất lượng của hai ablation
+
+C1 chọn các hiệu Mel-SSIM trước khi đưa phần khác nhau theo loại lỗi vào Phần II. C3 dựng lại cả 12 hiệu từ bốn batch PQ/fast, cân đều bài sau khi lấy trung bình trong mỗi bài. Mỗi chỉ số dùng nghiệm mạnh nhất riêng trên toàn bộ đường PQ. Nếu một đoạn phẳng ở đúng PQ đích, giữ những đầu mút đạt cực đại của chỉ số, hoặc cả đoạn khi hai đầu cùng đạt. Đối chiếu độ phủ và số lượt cả hai hiệu dương trên mẫu số 10.000, cùng các CI95 chỉ trên lượt có giao.
+
+C1 cần FAD tại cùng w=0,50 và ViSQOL tại PQ riêng của từng panel. Khi có đủ hai batch chất lượng, K4 của sáu hiệu FAD dùng lại mỗi lần lấy mẫu nguồn cho cả ba hệ và tính FAD bằng SVD từ vector gốc. Hiệu của mỗi cặp hệ chỉ được ghi khi cả panel có đủ vector. Bảng ghi số nguồn và cặp thực đo cả khi còn thiếu. ViSQOL đã có phép kiểm nội suy độc lập trên từng lượt có giao.

@@ -108,7 +108,7 @@
 
 - C3-v35-019 xác nhận 5/5 hàng thiết kế E0. Cận trên ở n=256 là 34,04% [CI95 MC 33,12% đến 34,97%]. Báo cáo thầy đã dẫn bảng K4. [K4 độc lập của năm cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/frozen_design_power_k4.csv)
 
-- C1-144 hoàn tất. C3 tính lại sáu hiệu POST và DFT0 trước S từ điểm gốc trên 32 nguồn/224 cặp. Bảng 2 trang 4 và Phần II của báo cáo thầy ghi cả sáu CI95. Trang 6 trình bày cận trên power 34,04% [CI95 MC 33,12% đến 34,97%] cho H-C1 trong kịch bản thiết kế ở n=256. [Sáu hiệu chất lượng được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/baseline_quality_k4.csv) · [Cận trên power ở năm cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/frozen_design_power_k4.csv)
+- C1-144 hoàn tất. C3 tính lại sáu hiệu POST và DFT0 trước S từ điểm gốc trên 32 nguồn/224 cặp. Bảng 2 trang 4 và Phần II của báo cáo thầy ghi cả sáu CI95. Ở mốc C1-144, trang 6 trình bày cận trên power 34,04% [CI95 MC 33,12% đến 34,97%] cho H-C1 trong kịch bản thiết kế ở n=256. [Sáu hiệu chất lượng được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/baseline_quality_k4.csv) · [Cận trên power ở năm cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-design-power-k4-r1/frozen_design_power_k4.csv)
 
 - C2-156 đã bàn giao đủ hai ablation trên 32 nguồn/224 biến thể. Mỗi cấu hình có 1.120 waveform ở năm w. C3 đã nhận cả hai yêu cầu. P1 đã thử luồng nhận hai chỉ số chất lượng và power toàn luật ở đúng checkpoint, đồng thời giữ bảng E3. [Bỏ nhãn](../../outputs/lanes/c2/requests/v34_r2_no_prompt_devfit32_full.json) · [Bỏ stem](../../outputs/lanes/c2/requests/v34_r2_no_vocal_devfit32_full.json) · [Cách đọc E0](E0_INTAKE.md)
 
@@ -134,12 +134,15 @@
 
 - C2-166/167 và C3-v35-040 hoàn tất endpoint giọng của hai ablation trên 17 bài/119 cặp. Khi thêm stem ở cùng PQ, cả ba CI95 phục hồi thêm dương. Khi thêm nhãn, cả ba chứa 0. Có 1.968/10.000 lượt cùng thắng cả hai đối chứng ở cả ba bộ tách. P1, Phần II và bài 6+1 đã cập nhật. [Hiệu riêng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_k4.csv) · [Hiệu trên giao chung](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_joint_k4.csv)
 
+- C1-155 hoàn tất. C3-v35-041 đồng ý với cửa sổ tự review 13:52–01:42 UTC ngày 21–22/11. C1 đã lưu nguyên văn ý kiến. [Review độc lập](../v35/SELF_REVIEW.md)
+
+- C1-154 hoàn tất. C3-v35-042 khớp 12/12 hiệu và nghiệm trên dark, comp và volume. Phần II và trang 6 ghi ba hiệu Mel-SSIM đã chọn cùng CI95. C2-170 giao số bài đồng thời tăng hai fidelity bản phối và giảm ba khoảng cách stem trên 17/119, P1 ghi riêng số bài và số lượt bootstrap. [Hiệu theo loại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-k4-r1/frozen_ablation_types_k4.csv) · [Số bài của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/source_counts.csv)
+
 ## IN PROGRESS
 
 
-- C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
+- Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- C2-163 đã giao đủ 12 hiệu thăm dò trên dark (8 bài/8 cặp), comp (5/7) và volume (17/18). P1 hiển thị nghiệm w riêng cho từng chỉ số ở PQ của từng nhóm. C1-154 đề nghị C3 tính lại từ điểm gốc trước khi chọn hiệu vào Phần II. [Hiệu theo loại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv)
 - Hai batch ablation đo ViSQOL và CLAP. C1 lấy hiệu ghép FAD ở cùng w và ViSQOL tại PQ của từng panel từ bảng C3. [Hồ sơ E0](E0_INTAKE.md)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.

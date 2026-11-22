@@ -219,7 +219,10 @@ def main(spec,out):
         compare_arms(spec,out,target_arms=operating_grid(spec))
         if spec.get('run_fad'):
             tables(spec,out)
-            run_fad()
+            panel_fad = run_fad()
+            if spec.get('ablation_fad_k4'):
+                from frozen_operating_k4_v35 import verify_ablation_fad
+                verify_ablation_fad(spec['ablation_fad_k4'],members,embeddings,panel_fad,out)
         return
     tables(spec,out)
     if spec.get('only_tables'):

@@ -368,14 +368,23 @@ class ParetoControls(unittest.TestCase):
         release = base / "sc203-c3-v34-hc1-ablation-stems17-k4-r1"
         freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
         selected = json.loads(freeze.read_text())
-        lines = self.pareto.ablation_stem_summary(release, selected, operating)
+        with TemporaryDirectory() as folder:
+            lines = self.pareto.ablation_stem_summary(release, selected, operating, output=Path(folder))
+            self.assertTrue((Path(folder) / "P1_VOCAL_ABLATIONS.png").is_file())
         self.assertTrue(any("Cùng PQ | Bỏ stem" in s and "9751/10000 | 9738/10000" in s for s in lines))
         self.assertTrue(any("Cùng PQ | Bỏ nhãn" in s and "10000/10000 | 1972/10000" in s for s in lines))
         self.assertTrue(any("Mạnh hơn trong hai ablation" in s and "9751/10000 | 1968/10000" in s for s in lines))
         self.assertEqual(self.pareto.ablation_stem_summary(release, dict(selected, checkpoint_sha256="other"), operating), [])
 
+        songs = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources"
+        counts = self.pareto.vocal_mix_track_counts(songs, selected, operating)
+        self.assertTrue(any("Cùng PQ | Bỏ stem | 14/17 | 16/17 | 14/17 | 82.4% [58.8%, 94.1%]" in s for s in counts))
+        self.assertTrue(any("Cùng PQ | Cả hai đối chứng | 4/17 | 5/17 | 2/17" in s for s in counts))
+        self.assertTrue(any("Cùng w | Bỏ stem | 4/17 | 14/17 | 3/17" in s for s in counts))
+
         path = base / "sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv"
         lines = self.pareto.matched_ablation_types(path, selected)
+        self.assertTrue(any("frozen_ablation_types_k4.csv" in s for s in lines))
         dark = [s for s in lines if "dark (8/8)" in s and "Bỏ nhãn" in s]
         self.assertTrue(any("Mel-SSIM | 0.84998" in s for s in dark))
         self.assertTrue(any("Multi-Mel-SNR, dB | 0.49801" in s for s in dark))
@@ -589,6 +598,17 @@ class ParetoControls(unittest.TestCase):
             self.assertIn("-0.01400 [-0.02600, +0.00200]", report)
             self.assertNotIn("+0.80000", report)
             self.assertNotIn("e3_paired.csv", report)
+            quality = folder / "quality"
+            quality.mkdir()
+            verified = dict(full, checkpoint_sha256="pinned", weight="0.5", metric="fad_clap",
+                            comparison="same_w", k4_status="MATCH", mean="-.012")
+            write_csv(quality / "frozen_ablation_fad_k4.csv", [verified, dict(verified, reference=refs[0], k4_status="REVIEW")])
+            chosen = dict(selection, checkpoint_sha256="pinned")
+            lines, _ = self.pareto.frozen_ablations(paired, chosen, quality_folder=quality)
+            self.assertIn("-0.01200 [-0.02600, +0.00200]", "\n".join(lines))
+            self.assertIn("frozen_ablation_fad_k4.csv", "\n".join(lines))
+            lines, _ = self.pareto.frozen_ablations(paired, dict(chosen, checkpoint_sha256="other"), quality_folder=quality)
+            self.assertNotIn("-0.01200", "\n".join(lines))
             write_csv(fad, [dict(full, n_pairs="139")])
             with self.assertRaisesRegex(ValueError, "marked COMPLETE"):
                 self.pareto.frozen_ablations(paired, selection)

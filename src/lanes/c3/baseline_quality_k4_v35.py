@@ -1,14 +1,12 @@
 """Independent full-DEV_FIT quality contrasts for POST and DFT0 against S (C1-144)."""
 import csv
-import itertools
 import json
 import math
 from collections import defaultdict
 
 import numpy as np
-from threadpoolctl import threadpool_limits
 
-from fad_k4_v34 import DRAWS, SEED, mounted, original_vectors, sample_rows, svd_distance
+from fad_k4_v34 import DRAWS, SEED, mounted, original_vectors, paired_fad_values
 
 
 ARMS = ('POST','DFT0_SONIC')
@@ -63,27 +61,13 @@ def read_measurements(spec,root):
 
 
 def quality_contrasts(groups,scores,vectors,draws):
-    ordered=[k for keys in groups for k in keys]
-    offsets=np.cumsum([0,*map(len,groups)])
-    indices=[np.arange(start,end) for start,end in zip(offsets,offsets[1:])]
-    clean=np.asarray([vectors[keys[0],'C'] for keys in groups],dtype=np.float64)
-    assert all(np.array_equal(vectors[k,'C'],clean[i]) for i,keys in enumerate(groups) for k in keys)
-    matrices={a:np.asarray([vectors[k,a] for k in ordered],dtype=np.float64) for a in ('S',*ARMS)}
-    fad_deltas={a:np.empty(len(draws)+1) for a in ARMS}
-    with threadpool_limits(limits=1):
-        for i,selection in enumerate(itertools.chain([np.arange(len(groups))],draws)):
-            sample=sample_rows(selection,indices)
-            baseline=svd_distance(matrices['S'],clean,sample)
-            for arm in ARMS:
-                fad_deltas[arm][i]=svd_distance(matrices[arm],clean,sample)-baseline
-            if i and i%2000==0:
-                print('Paired baseline FAD draws',i,flush=True)
+    fad = paired_fad_values(groups,vectors,('S',*ARMS),draws)
     rows=[]
     for arm in ARMS:
         for metric in ('pq','visqol','fad_clap'):
             if metric=='fad_clap':
-                point=fad_deltas[arm][0]
-                boot=fad_deltas[arm][1:]
+                delta = fad[arm]-fad['S']
+                point,boot = delta[0],delta[1:]
             else:
                 changes=np.array([math.fsum(scores[k,arm,metric]-scores[k,'S',metric] for k in keys)/len(keys)
                                   for keys in groups])
@@ -92,7 +76,7 @@ def quality_contrasts(groups,scores,vectors,draws):
             assert np.isfinite(point) and np.isfinite(boot).all()
             lo,hi=np.percentile(boot,[2.5,97.5])
             rows.append(dict(scope='DEV_FIT32',arm=arm,reference='S',metric=metric,n_sources=len(groups),
-                             n_pairs=len(ordered),seed=SEED,draws=len(draws),mean=point,lo=lo,hi=hi))
+                             n_pairs=sum(map(len,groups)),seed=SEED,draws=len(draws),mean=point,lo=lo,hi=hi))
     return rows
 
 

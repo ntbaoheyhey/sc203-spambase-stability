@@ -110,13 +110,27 @@ class OperatingPoints(unittest.TestCase):
                     added.append([key,name,dict(values)])
                     vec[key,name] = vec[key,arm] + .03
             ablation = dict(spec,analysis_files={},round_two_profile=False,ablation_contrasts=True,
-                            data=[*spec['data'],*added])
+                            ablation_fad_k4=spec['frozen_quality_k4'],data=[*spec['data'],*added])
             out = Path(temp)/'ablation'
             with chdir(working):
                 refresh.main(ablation,out)
             control_fad = [r for r in read('fad32') if r['arm']==frozen and r['reference']==control+'_w0500']
             self.assertEqual({(r['scope'],r['n_sources'],r['n_pairs']) for r in control_fad},
                              {('DEV_FIT32','32','224'),('FOCUS_union','28','140'),('vocal_panel','17','119')})
+            checked = read('frozen_ablation_fad_k4')
+            self.assertEqual(len(checked),6)
+            present = [r for r in checked if r['reference']==control+'_w0500']
+            self.assertEqual({(r['scope'],r['k4_status']) for r in present},
+                             {(r['scope'],'MATCH') for r in control_fad})
+            for r in checked:
+                if r['reference']!=control+'_w0500':
+                    self.assertEqual((r['n_sources'],r['draws'],r['mean'],r['k4_status']),('0','0','','PENDING_QUALITY'))
+            published = read('fad32')
+            changed, = [r for r in published if r['scope']=='FOCUS_union' and r['arm']==frozen and r['reference']==control+'_w0500']
+            changed['hi'] = float(changed['hi'])+.01
+            k4.verify_ablation_fad(spec['frozen_quality_k4'],spec['rows'],vec,published,out)
+            reviewed = [r for r in read('frozen_ablation_fad_k4') if r['k4_status']=='REVIEW']
+            self.assertEqual([(r['scope'],r['reference']) for r in reviewed],[('FOCUS_union',control+'_w0500')])
             self.assertEqual(len({r['label'] for r in read('iad_by_type_private') if r['arm']==control+'_w0500'
                                   and r['metric']=='visqol' and r['stratum']=='type'}),19)
 

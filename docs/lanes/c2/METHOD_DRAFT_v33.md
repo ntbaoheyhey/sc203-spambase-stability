@@ -246,6 +246,23 @@ C3 đo trực tiếp đủ 17/17 nguồn và 119/119 biến thể ở w=0,50 cũ
 
 Trên cùng 17 nguồn và 119 biến thể, có 9.751 lượt ghép được cả hai đường ablation. Trong 249 lượt còn lại chỉ đường của bản bỏ nhãn đạt PQ đích. Ứng viên gần giọng sạch hơn cả hai đối chứng theo cả ba bộ tách trong 1.968/10.000 lượt. Với từng bộ tách, nếu lấy đối chứng có khoảng cách nhỏ nhất ở cùng PQ trong mỗi lượt, phần phục hồi thêm lần lượt là −0,11 [CI95 có điều kiện −0,73 đến +0,20], +0,04 [−0,27 đến +0,33] và −0,09 [−1,15 đến +0,33] điểm phần trăm. [Hiệu trên cùng lượt nguồn](../../../outputs/lanes/c2/jobs/c2-v34-r2-joint-ablation-stem17-r1/collected/round2-stem/paired_stems.csv) · [Số lượt có giao chung](../../../outputs/lanes/c2/jobs/c2-v34-r2-joint-ablation-stem17-r1/collected/round2-stem/result.json)
 
+C3 đã tính lại các hiệu ở cùng w và cùng PQ từ khoảng cách của từng biến thể và điểm PQ. Cả 12 hiệu trước từng ablation và ba hiệu trước đối chứng mạnh hơn đều khớp, kể cả CI95, số lượt có giao và số lượt cả ba bộ tách cùng cải thiện. [Kết quả kiểm độc lập của C3 trên 17 nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/bb68a8f6ebaa67de949c29fc410229b24afaab5f/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/SUMMARY.md)
+
+### Số bài cải thiện đồng thời về giọng và bản phối
+
+Ở PQ 7,16587 trên 17 bài DEV_FIT có giọng, khi bổ sung stem đầu vào cho hệ đã có nhãn, 16 bài gần giọng sạch hơn theo cả ba bộ tách. Cả 14 bài tăng đồng thời Mel-SSIM và Multi-Mel-SNR cũng thuộc nhóm này. Khi thêm nhãn vào hệ đã có stem, 3 bài cải thiện cả năm chỉ số. Bản đầy đủ cải thiện cả năm chỉ số trước cả hai đối chứng trên 2 bài. [Các hiệu và nghiệm áp cho từng bài](../../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/paired_songs.csv)
+
+| Phép so trên 17 bài / 119 biến thể | Đối chứng | Hai fidelity bản phối tăng | Cả ba khoảng cách giọng giảm | Cả năm cải thiện | Tỷ lệ bài đạt cả năm [CI95] | Lượt đủ điểm / 10.000 |
+|---|---|---:|---:|---:|---:|---:|
+| Cùng PQ | Bỏ stem | 14 | 16 | 14 | 82,4% [58,8% đến 94,1%] | 9.751 |
+| Cùng PQ | Bỏ nhãn | 7 | 6 | 3 | 17,6% [0,0% đến 41,2%] | 10.000 |
+| Cùng PQ | Cả hai | 4 | 5 | 2 | 11,8% [0,0% đến 41,2%] | 9.751 |
+| Cùng w=0,50 | Bỏ stem | 4 | 14 | 3 | 17,6% [0,0% đến 35,3%] | 10.000 |
+| Cùng w=0,50 | Bỏ nhãn | 10 | 9 | 6 | 35,3% [11,8% đến 58,8%] | 10.000 |
+| Cùng w=0,50 | Cả hai | 4 | 8 | 2 | 11,8% [0,0% đến 29,4%] | 10.000 |
+
+Bảng theo bài ghi hai hiệu fidelity bằng điểm bản đầy đủ trừ điểm đối chứng và ba hiệu giọng bằng khoảng cách đối chứng trừ khoảng cách bản đầy đủ. Giá trị dương biểu thị cải thiện ở cả năm cột. Mỗi bài quan sát được đếm một lần. Để ước lượng CI95 của tỷ lệ, C2 lấy lại nguồn có hoàn lại 10.000 lần, seed 20261120. Trong từng lượt, mỗi chỉ số dùng nghiệm PQ mạnh nhất của đối chứng trên panel lấy mẫu và áp cùng nghiệm cho mọi bài trong lượt đó. CI95 ghép PQ dùng các lượt có giao. Bản bỏ stem thiếu giao ở 249 lượt, bản bỏ nhãn có giao ở toàn bộ 10.000 lượt. Các số đếm theo bài này là kết quả thăm dò của C2. [Tỷ lệ và CI95 cho từng nhóm chỉ số](../../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/source_counts.csv)
+
 ## Đóng góp của stem đầu vào và nhãn lỗi trên FOCUS
 
 Ở PQ 7,53381 của cấu hình đầy đủ tại w=0,50, thêm stem khi giữ nhãn làm tăng cả hai fidelity của bản phối trên 28 nguồn/140 biến thể. Khi giữ stem và thêm nhãn, cả hai CI95 đều chứa 0. Mỗi hàng dưới đây là bản đầy đủ trừ đối chứng. Hai fidelity dùng nghiệm mạnh nhất riêng cho mỗi chỉ số trên đường trung bình và trên từng lượt lấy lại nguồn. CI95 tại PQ khớp dùng những lượt có giao. Số lượt cả hai hiệu dương dùng mẫu số 10.000, kể cả lượt thiếu giao. [Sáu hiệu C3 đã tính lại từ bốn batch gốc](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
@@ -334,7 +351,7 @@ Trên tám biến thể chỉ mang lỗi `dark` của tám nguồn, cấu hình 
 
 ### Hai ablation ở PQ riêng của dark, comp và volume
 
-Khi giữ nhãn lỗi và thêm stem, Mel-SSIM giảm trên tám nguồn chỉ có lỗi `dark` và tăng trên 17 nguồn có lỗi `volume` đơn. Khi giữ stem và thêm nhãn, Mel-SSIM giảm trên `volume`. Sáu CI95 của hiệu Multi-Mel-SNR chứa 0. Trên năm nguồn có lỗi `comp` đơn, cả hai đường ablation đều đạt PQ trung bình 7,98377. Cả bốn CI95 trên nhóm này chứa 0. [Bảng C3 cho C2-163](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/5620143f62a9d1845afec9fe7ce766b3247f8d39/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv)
+Khi giữ nhãn lỗi và thêm stem, Mel-SSIM trung bình giảm trong nhóm `dark` đơn (8 nguồn) và tăng trong nhóm `volume` đơn (17 nguồn). Khi giữ stem và thêm nhãn, Mel-SSIM trung bình giảm trong nhóm `volume`. Sáu CI95 của hiệu Multi-Mel-SNR chứa 0. Trên năm nguồn có lỗi `comp` đơn, cả hai đường ablation đều đạt PQ trung bình 7,98377. Cả bốn CI95 trên nhóm này chứa 0. [Bảng C3 cho C2-163](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/5620143f62a9d1845afec9fe7ce766b3247f8d39/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv)
 
 | Lỗi đơn (nguồn / biến thể) | PQ nhóm | Thành phần thêm vào | ΔMel-SSIM [CI95 có điều kiện] | ΔMulti-Mel-SNR, dB [CI95 có điều kiện] | Có giao / thiếu giao | Cả hai dương / 10.000 |
 |---|---:|---|---:|---:|---:|---:|

@@ -372,8 +372,13 @@ if __name__ == '__main__':
                        help='Check C1-153 from full mix PQ and per-variant vocal distances to the clean reference')
     check.add_argument('--ablation-stems-k4',action='store_true',
                        help='Check the twelve C2-166 stem effects and the joint counts on the same resampled sources')
+    check.add_argument('--ablation-types-k4',action='store_true',
+                       help='Check the twelve C1-154 locked single-error effects and strongest matched weights from the original PQ/fast batches')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.ablation_types_k4:
+            collect(args.owner,args.name,{'frozen_ablation_types_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.ablation_stems_k4:
             collect(args.owner,args.name,{'frozen_ablation_stems_k4.csv','frozen_ablation_stems_joint_k4.csv'},
                     'k4',OUT/'devfit32_v34'/args.name)
@@ -475,7 +480,7 @@ if __name__ == '__main__':
                       analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
             kernels=[source_ref,k4_ref]
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
-        elif args.frozen_ablation_k4 or args.ablation_attributes_k4 or args.ablation_source_counts_k4:
+        elif args.frozen_ablation_k4 or args.ablation_attributes_k4 or args.ablation_source_counts_k4 or args.ablation_types_k4:
             from guard_c3 import guard
             published = args.frozen_ablation_k4 or args.ablation_attributes_k4
             if published:
@@ -488,11 +493,21 @@ if __name__ == '__main__':
             kernels = [plan['batch'],*(c['ref'] for c in controls)]
             if published:
                 kernels.append(published)
-            if args.frozen_ablation_k4 or args.ablation_source_counts_k4:
+            if args.frozen_ablation_k4 or args.ablation_source_counts_k4 or args.ablation_types_k4:
                 spec.update(frozen_ablation_k4=plan,original=original,e3_plan=component_plan_id(original,lock,2240))
                 kernels.append(original)
                 if args.ablation_source_counts_k4:
                     spec['source_count_report']=reported_ablation_source_counts(plan)
+                if args.ablation_types_k4:
+                    pin = '5620143f62a9d1845afec9fe7ce766b3247f8d39'
+                    file = 'outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv'
+                    body = subprocess.check_output(['git','show',pin+':'+file],text=True)
+                    rows = list(csv.DictReader(io.StringIO(body)))
+                    assert len(rows)==12 and all(r['scope']=='locked_single' and r['arm']==plan['arm'] for r in rows)
+                    assert {(r['label'],r['reference'],r['metric']) for r in rows}=={
+                        (label,c['family']+'_AT_MATCHED_PQ',metric) for label in ('dark','comp','volume')
+                        for c in controls for metric in ('mel_ssim','mmsnr')}
+                    spec['ablation_type_report'] = dict(commit=pin,rows=rows)
             else:
                 spec['ablation_attributes_k4']=plan
             worker = Path('src/lanes/c3/refresh_devfit32_v34.py')

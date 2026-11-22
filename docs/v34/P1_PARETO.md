@@ -255,7 +255,24 @@ Trên 17 bài/119 cặp, bản đầy đủ ở w=0.5 đạt PQ bản phối 7.1
 | Cùng w | Bỏ nhãn, giữ stem | +0.15 [-0.12, +0.42] | +0.18 [-0.05, +0.43] | +0.36 [+0.16, +0.62] | 10000/10000 | 8188/10000 |
 | Cùng PQ | Mạnh hơn trong hai ablation | -0.11 [-0.73, +0.20] | +0.04 [-0.27, +0.33] | -0.09 [-1.15, +0.33] | 9751/10000 | 1968/10000 |
 
+![Mức phục hồi thêm theo bộ tách khi thêm stem hoặc nhãn ở cùng PQ](P1_VOCAL_ABLATIONS.png)
+
 [Các hiệu trước từng ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_k4.csv) · [Hiệu trên giao chung](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_joint_k4.csv)
+
+### Bài nào cải thiện đồng thời ở giọng và bản phối?
+
+C2 đếm số bài ở PQ bản phối 7.16587 trên 17 bài có giọng/119 cặp. Hai chỉ số bản phối là Mel-SSIM và Multi-Mel-SNR. Ba chỉ số giọng là khoảng cách stem của từng bộ tách. Mỗi bài dùng nghiệm của panel cho từng chỉ số. CI95 của tỷ lệ bài dùng lượt có giao sau khi lấy lại bài và tìm lại nghiệm.
+
+| Phép so | Đối chứng | Hai fidelity tăng | Ba khoảng cách giảm | Đạt cả năm | Tỷ lệ đạt cả năm [CI95] | Lượt có thể so / tổng |
+|---|---|---:|---:|---:|---:|---:|
+| Cùng PQ | Bỏ stem | 14/17 | 16/17 | 14/17 | 82.4% [58.8%, 94.1%] | 9751/10000 |
+| Cùng PQ | Bỏ nhãn | 7/17 | 6/17 | 3/17 | 17.6% [0.0%, 41.2%] | 10000/10000 |
+| Cùng PQ | Cả hai đối chứng | 4/17 | 5/17 | 2/17 | 11.8% [0.0%, 41.2%] | 9751/10000 |
+| Cùng w | Bỏ stem | 4/17 | 14/17 | 3/17 | 17.6% [0.0%, 35.3%] | 10000/10000 |
+| Cùng w | Bỏ nhãn | 10/17 | 9/17 | 6/17 | 35.3% [11.8%, 58.8%] | 10000/10000 |
+| Cùng w | Cả hai đối chứng | 4/17 | 8/17 | 2/17 | 11.8% [0.0%, 29.4%] | 10000/10000 |
+
+[Số bài và CI95 của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/source_counts.csv) · [Kết quả theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/paired_songs.csv)
 
 ### Hiệu của stem và nhãn ở PQ riêng của dark, comp và volume
 
@@ -276,7 +293,7 @@ Mỗi nhóm chỉ gồm các biến thể đơn lỗi. C3 lấy trung bình tron
 | volume (17/18) | 7.76187 | Bỏ stem, giữ nhãn | Mel-SSIM | 0.50330 | +0.00325 [+0.00006, +0.01355] | 8413 / 10000 |
 | volume (17/18) | 7.76187 | Bỏ stem, giữ nhãn | Multi-Mel-SNR, dB | 0.50330 | +0.02460 [-0.02531, +0.31473] | 8413 / 10000 |
 
-[Hiệu, nghiệm và số lượt cùng tăng theo loại lỗi](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv)
+[Hiệu, nghiệm và số lượt cùng tăng theo loại lỗi](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv) · [C3 kiểm độc lập cả 12 hiệu và nghiệm ở C1-154](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-k4-r1/frozen_ablation_types_k4.csv)
 
 ### Đóng góp của bài có giọng và bài nhạc cụ vào fidelity bản phối
 

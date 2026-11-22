@@ -679,23 +679,20 @@ Each timing includes input loading and file export.}
 
 \subsection{Confirmation and Transfer}
 % C3-v35-037, sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv.
-For frozen prompt-vocal ($w=0.50$), we simulated panels from the
-28 FOCUS tracks (140 pairs), assuming gains of 0.03 Mel-SSIM and
-0.5 dB Multi-Mel-SNR over each comparator and zero quality or attribute shifts.
-At 256 simulated tracks, 9,991 of 10,000 draws passed four
-fidelity tests, 3,404 passed ten tests and 2,291 passed all twelve
-including ViSQOL and FAD-CLAP. The ten-test ceiling (34.04\%)
-kept the gate closed before the full estimate was available.
+We resampled 28 FOCUS tracks (140 pairs), assuming prompt-vocal
+($w=0.50$) gained 0.03 Mel-SSIM and 0.5 dB over each comparator
+with zero quality and attribute shifts. At $n=256$, 9,991 of
+10,000 draws passed four fidelity tests, 3,404 passed ten tests
+and 2,291 passed all twelve including ViSQOL and FAD-CLAP.
+The ten-test ceiling (34.04\%) had already kept the gate closed.
 Full-rule power at $n=64,90,128,192,256$ was 0.09\%, 0.47\%,
 2.77\%, 10.55\% and 22.91\% (95\% Monte Carlo interval at
 $n=256$, 22.10--23.74\%).
 
 % C1-148: dft0_pq_power.csv, ZERO, represented label profiles.
-FIT covered the label profiles of 231 of 256 eligible gate tracks.
-Under zero true PQ shift, assigning pooled within-profile variance
-to the seven profiles with one FIT track gave 21.79\% power for
-PQ non-inferiority alone at $n=231$ (margin $-0.05$, one-sided
-$\alpha=0.0125$).
+FIT represented 231 of 256 eligible gate tracks. Under zero PQ
+shift and pooled variance for seven singleton profiles, PQ alone
+had 21.79\% power at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
 
 G3 fixes contrasts and uncertainty criteria for one frozen
 \splitname{Confirm} run. Licensed \splitname{EXT} tracks assess
@@ -729,11 +726,10 @@ Consent, calibration, screening and training precede two practice
 trials and 14 randomized trials in two blocks, including two
 reliability repeats. A pilot checks anchors, duration and variance.
 
-Holm adjustment covers the three IAD contrasts. Listener and source
-effects and a paired two-way bootstrap account for repeated ratings.
-We fix screening before unblinding and report eligible and screened
-analyses. We document assessor or environment deviations as
-MUSHRA-style testing.
+We prespecify screening, adjust the three contrasts by Holm,
+and account for repeated ratings with listener and source effects
+and a paired two-way bootstrap. We report eligible and screened
+analyses and document deviations from MUSHRA.
 
 \subsection{Limitations and Interpretation}
 One restorer, one codec, synthetic errors and possible training
@@ -748,13 +744,11 @@ safeguard point estimates were inside their margins. Multiband EQ
 error and raw KL crossed theirs, with both intervals spanning the
 margin.
 
-For E3 on the same 28 tracks, raw KL increased over $S$ by $0.000595$ at $w=0.75$
-(95\% CI $[0.000433,0.000775]$) and by $0.000825$ at $w=1$
-($[0.000610,0.001058]$). Both intervals exceeded the planning
-margin of $0.00027433$. On eight single-effect multiband EQ
-tracks (nine pairs), cosine error increased by $0.01442$
-($[0.00451,0.02921]$) at $w=1$. Assessing perceived vocal
-artifacts and preference requires human ratings.
+E3 raised raw KL over $S$ on these 28 tracks by $0.000595$
+$[0.000433,0.000775]$ at $w=0.75$ and $0.000825$
+$[0.000610,0.001058]$ at $w=1$, beyond the $0.00027433$ margin.
+At $w=1$, multiband EQ cosine error rose $0.01442$
+$[0.00451,0.02921]$ (8 tracks, 9 pairs).
 
 % C1-150: sc203-c3-v34-hc1-attribute-ablations-k4-r1/frozen_ablation_attributes_k4.csv.
 At equal $w=0.50$, adding labels raised multiband EQ cosine
@@ -763,14 +757,22 @@ and compression error by $0.490$ $[0.354,0.637]$ (five tracks,
 seven pairs), in units of $10^{-3}$. The other eight pointwise
 95\% intervals across four attribute errors and raw KL spanned zero.
 
+% C1-154: sc203-c3-v34-ablations-matched-types-k4-r1/frozen_ablation_types_k4.csv.
+At each single-effect panel's own PQ, adding the stem changed
+Mel-SSIM by $-0.05253$ $[-0.06248,-0.00619]$ on dark EQ
+(8 tracks, 8 pairs) and $+0.00325$ $[0.00006,0.01355]$ on volume
+(17 tracks, 18 pairs). Adding labels on volume gave $-0.00489$
+$[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
+9,996 matched draws. All six Multi-Mel-SNR intervals across dark,
+compression (5 tracks, 7 pairs) and volume included zero.
+
 \section{Conclusion}
 E3 beat DFT0 on both fidelities at $w=0.25$. Its matched-blend
 intervals were positive on 32 tracks and spanned zero on FOCUS.
 On the 28 FOCUS tracks (140 pairs), prompt-vocal minus E3 at
 matched PQ was $+0.00278$ Mel-SSIM $[-0.02953,0.01377]$ and
 $+0.01947$ dB Multi-Mel-SNR $[-0.02590,0.09652]$ (9,990 of
-10,000 draws). The strongest evidence of additional recovery was
-in the separated vocals. Independent confirmation remains open.
+10,000 draws). Additional vocal recovery awaits confirmation.
 
 \clearpage
 \bibliography{references}

@@ -102,6 +102,27 @@ class FrozenOperatingK4(unittest.TestCase):
         self.assertEqual(len(rows),10)
         self.assertTrue(all(r['k4_status']=='MATCH' for r in rows))
 
+    def test_locked_type_check_distinguishes_a_winning_plateau_endpoint_and_a_tie(self):
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            from frozen_operating_k4_v35 import endpoint_crossing_check
+        curve = np.array([[0.,0.,0.],[1.,2.,1.],[1.,3.,1.],[0.,0.,0.],[1.,3.,.5]])
+        plateau = dict(w_lo=.25,w_hi=.5,fidelity_at_w_lo=2.,fidelity_at_w_hi=3.,attains_maximum=True)
+        isolated = dict(w_lo=1.,w_hi=1.,fidelity_at_w_lo=3.,fidelity_at_w_hi=3.,attains_maximum=True)
+        best,same,errors = endpoint_crossing_check(1.,curve,1,[isolated,plateau])
+        self.assertEqual(best,[(.5,.5),(1.,1.)])
+        self.assertTrue(same)
+        self.assertEqual(max(errors),0.)
+        plateau.update(fidelity_at_w_lo=1.,fidelity_at_w_hi=1.)
+        isolated.update(fidelity_at_w_lo=.5,fidelity_at_w_hi=.5,attains_maximum=False)
+        best,same,errors = endpoint_crossing_check(1.,curve,2,[plateau,isolated])
+        self.assertEqual(best,[(.25,.5)])
+        self.assertTrue(same)
+        self.assertEqual(max(errors),0.)
+        isolated['attains_maximum'] = True
+        self.assertFalse(endpoint_crossing_check(1.,curve,2,[plateau,isolated])[1])
+        self.assertEqual(endpoint_crossing_check(2.,curve,2,[]),([],True,[]))
+
     def test_ablation_point_outside_support_retains_conditional_draws_and_fixed_pq(self):
         modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
         with patch.object(sys,'path',[str(modules),*sys.path]):
@@ -169,6 +190,42 @@ class FrozenOperatingK4(unittest.TestCase):
                     with (root/'out/frozen_e3_reference_k4.csv').open() as f:
                         self.assertEqual([r['k4_status'] for r in csv.DictReader(f)],[expected]*2)
                     old['joint_fidelity_wins']-=1
+
+    def test_same_weight_ablation_fad_removes_the_incomplete_source_only_from_affected_panels(self):
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]), TemporaryDirectory() as temp:
+            import frozen_operating_k4_v35 as k4
+            from e3_comparisons_v34 import ABLATIONS, PROMPT_VOCAL
+            arm = PROMPT_VOCAL+'_w0500'
+            first,second = [name+'_w0500' for name in ABLATIONS]
+            members,vec = {},{}
+            for i in range(32):
+                for j in range(7):
+                    key = f'{i}-{j}'
+                    included = (17<=i<27 and j<2) or (i==27 and j==0)
+                    members[key] = dict(source_id=str(i),vocal_label='vocal' if i<17 else 'instrumental',
+                                        types=['dark' if included else 'noise'],hidden_clipping=[False])
+                    for name,offset in [('C',0.),(arm,.2),(first,.1),(second,.3)]:
+                        if (i,j,name)!=(17,0,second):
+                            vec[key,name] = np.array([i/32.,offset])
+            published = []
+            for scope,n,pairs,lost in [('DEV_FIT32',32,224,7),('FOCUS_union',28,140,2),('vocal_panel',17,119,0)]:
+                for ref,delta in [(first,.03),(second,-.05)]:
+                    missing = ref==second and lost>0
+                    val = None if missing else delta
+                    published.append(dict(scope=scope,arm=arm,reference=ref,design='paired_variants_equal_source',
+                                          seed=k4.SEED,target_sources=n,target_pairs=pairs,n_sources=n-int(missing),
+                                          n_pairs=pairs-lost if missing else pairs,draws=0 if missing else 4,
+                                          status='INSUFFICIENT_COMPLETE_SOURCES' if missing else 'COMPLETE',
+                                          mean=val,lo=val,hi=val))
+            out = Path(temp)
+            with patch.object(k4,'DRAWS',4):
+                k4.verify_ablation_fad(dict(arm=arm),members,vec,published,out)
+            with (out/'frozen_ablation_fad_k4.csv').open() as f: rows=list(csv.DictReader(f))
+            pending = {(r['scope'],r['n_sources'],r['n_pairs']) for r in rows if r['k4_status']=='PENDING_QUALITY'}
+            self.assertEqual(pending,{('DEV_FIT32','31','217'),('FOCUS_union','27','138')})
+            self.assertEqual(sum(r['k4_status']=='MATCH' for r in rows),4)
+            self.assertTrue(all(r['mean']=='' and r['draws']=='0' for r in rows if r['k4_status']=='PENDING_QUALITY'))
 
     def test_quality_k4_recomputes_weighted_fad_and_visqol_and_detects_missing_support(self):
         modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'

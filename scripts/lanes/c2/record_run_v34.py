@@ -37,7 +37,7 @@ def record_run(root, folder, manifest):
                                       'n_train','n_dev_fit','unit_tests','separator_calls','separator_seconds','control_smoke',
                                       'full_minus_control_loss','selection_basis','selected_w','pending_eligibility',
                                       'focus_minus_frozen_e3','xband_selected','focus_contributions','focus_both_higher_sources',
-                                      'recovery_gain')
+                                      'recovery_gain','all_five_sources')
                if k in result}
     if status == 'COMPLETE_W0_REFERENCE':
         for name, values in result['panels']['DEV_FIT32']['comparisons'].items():
@@ -64,8 +64,11 @@ def record_run(root, folder, manifest):
     package = str((folder/'run.py').relative_to(root))
     package_pin = subprocess.check_output(
         ['git','log','-1','--format=%H','--',package],cwd=root,text=True).strip()
+    config = 'Numerical code ' + manifest['code_commit']
+    if not package_pin and manifest.get('script_sha256'):
+        config = f"Base {manifest['code_commit']}, packaged script SHA256 {manifest['script_sha256']}"
     new = dict(id=job, claim_id=manifest['claim_id'], n_sources=count, purpose=manifest['purpose'],
-               config='Numerical code '+manifest['code_commit'], commit=package_pin or manifest['code_commit'], dataset=manifest['data_scope'],
+               config=config, commit=package_pin or manifest['code_commit'], dataset=manifest['data_scope'],
                main_metrics=json.dumps(details,ensure_ascii=False) if details else '', gpu_hours=hours,
                gpu_hours_basis=basis, status=status, kaggle_ref=manifest['kernel_ref'], result_path=rel)
     target = root/'outputs/lanes/c2/RUNS.csv'
