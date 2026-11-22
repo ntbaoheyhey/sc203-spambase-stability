@@ -328,25 +328,43 @@ def main_round2_quality(spec, files):
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         root = Path(tmp)
         methods = load_source_statistics(root, spec, files)
-        quality, songs = [], []
-        for control, grid in spec['control_grids'].items():
-            one = dict(spec, control=control, control_grid=grid, same_w_control=grid[spec['frozen_index']])
-            panels, rows = compare_sources(one, files, *methods)
-            quality.extend(quality_profile_rows(one, files, panels, rows))
-            songs.extend(rows)
         stage = root / 'results'
         stage.mkdir()
-        for name, table in [('panel_quality.csv', quality), ('paired_sources.csv', songs)]:
+        tables = {}
+        result = dict(status='COMPLETE_PAIRED_QUALITY_PROFILE', selected_w=spec['selected_w'],
+                      freeze_commit=spec['freeze_commit'], target_release=spec['target_release'],
+                      control_release=[spec['c3_commit'], spec['c3_output']], draws=spec['draws'], seed=spec['seed'])
+        if not spec.get('xband_only'):
+            quality, songs = [], []
+            for control, grid in spec['control_grids'].items():
+                one = dict(spec, control=control, control_grid=grid, same_w_control=grid[spec['frozen_index']])
+                panels, rows = compare_sources(one, files, *methods)
+                quality.extend(quality_profile_rows(one, files, panels, rows))
+                songs.extend(rows)
+            tables.update({'panel_quality.csv': quality, 'paired_sources.csv': songs})
+            focus = {c: {r['metric']: r['delta'] for r in quality if r['scope'] == 'FOCUS_union'
+                         and r['control'] == c and r['comparison'] == 'matched_panel_pq'} for c in spec['control_grids']}
+            result.update(n_sources=32, n_pairs=224, n_profile_rows=len(quality), n_source_rows=len(songs), focus_matched_quality=focus)
+        if 'xband_members' in spec:
+            script_dir = root / 'scripts/lanes/c2'
+            script_dir.mkdir(parents=True)
+            for name, body in files.items():
+                if name.startswith('scripts/lanes/c2/'):
+                    (root / name).write_text(body)
+            sys.path.insert(0, str(script_dir))
+            from xband_quality_v35 import xband_quality_tables
+            draws, _, _, crossings = methods
+            components, joint = xband_quality_tables(spec, files, draws, crossings, read_source_scores)
+            tables.update({'xband_quality.csv': components, 'xband_joint.csv': joint})
+            result['focus_xband_kl'] = {r['control']: r.get('xband_contribution') for r in components
+                                      if (r['scope'], r['metric'], r['comparison']) == ('FOCUS_union', 'kl', 'matched_pq')}
+            if spec.get('xband_only'):
+                result.update(status='COMPLETE_XBAND_QUALITY_PROFILE', n_sources=28, n_pairs=140)
+        for name, table in tables.items():
             with (stage / name).open('w', newline='') as stream:
-                writer = csv.DictWriter(stream, fieldnames=table[0])
+                writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(key for row in table for key in row)))
                 writer.writeheader()
                 writer.writerows(table)
-        focus = {c: {r['metric']: r['delta'] for r in quality if r['scope'] == 'FOCUS_union'
-                     and r['control'] == c and r['comparison'] == 'matched_panel_pq'} for c in spec['control_grids']}
-        result = dict(status='COMPLETE_PAIRED_QUALITY_PROFILE', n_sources=32, n_pairs=224,
-                      n_profile_rows=len(quality), n_source_rows=len(songs), focus_matched_quality=focus,
-                      selected_w=spec['selected_w'], freeze_commit=spec['freeze_commit'], target_release=spec['target_release'],
-                      control_release=[spec['c3_commit'], spec['c3_output']], draws=spec['draws'], seed=spec['seed'],
-                      wall_s=monotonic() - start)
+        result['wall_s'] = monotonic() - start
         (stage / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
         stage.rename(out)

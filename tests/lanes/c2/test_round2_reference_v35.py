@@ -63,12 +63,33 @@ class FrozenReferenceComparison(unittest.TestCase):
                f'FOCUS_union,{target},{ref},28,140,20261120,10000,COMPLETE,.125,-.01,.15\n'
                f'vocal_panel,{target},{ref},16,112,20261120,0,INSUFFICIENT_COMPLETE_SOURCES,,,\n')
         fad_k4 = f'scope,arm,reference,k4_status\nFOCUS_union,{target},{ref},MATCH\n'
+        members = {f'pair{i}': str(max(0, i - 1)) for i in range(9)}
+        band = {name: io.StringIO() for name in ('target', 'controls')}
+        for role, stream in band.items():
+            writer = csv.writer(stream)
+            writer.writerow(['row_id','source_id','arm','pq','mel_ssim','mmsnr','visqol','kl','attr.xband.cosine_abs_error_after'])
+            grid = [target] if role == 'target' else [f'{f}_w{w:04}' for f in families for w in (0,250,500,750,1000)]
+            for arm in grid:
+                w = int(arm.rsplit('_w', 1)[1]) / 1000
+                is_target = arm == target
+                quality = 3 if is_target else (2 if arm.startswith(families[0]) or w == .5 else '')
+                for key, source_id in members.items():
+                    writer.writerow([key, source_id, arm, 7.25 if is_target else 8 - 4 * abs(w - .5),
+                                     2 if is_target else 1, 2 if is_target else 1, quality,
+                                     .0004 if is_target else .001 * (1 - w), .3 if is_target else .2])
         git_output = subprocess.check_output
         def read_fixture(command, **kwargs):
             path = command[-1]
             if command[:2] == ['git', 'ls-tree'] and job in path:
-                return path + '\n' if path.rsplit('/', 1)[1] in ('fad32.csv', 'frozen_ablation_fad_k4.csv') else ''
+                return path + '\n' if path.rsplit('/', 1)[1] in ('fad32.csv', 'frozen_ablation_fad_k4.csv', 'round_two_xband_variants.csv') else ''
             if command[:2] == ['git', 'show']:
+                if path.endswith('/v34_r2_prompt_vocal_devfit32_full.json'):
+                    request = json.loads(git_output(command, **kwargs))
+                    request['items'] = [dict(source_id=s, row_id=k, split='DEV_FIT', types=['xband'], hidden_clipping=[False])
+                                        for k,s in members.items()]
+                    return json.dumps(request)
+                if path.endswith('/round_two_xband_variants.csv'):
+                    return band['controls' if job in path else 'target'].getvalue()
                 if path.endswith('/round_two_source_arm_metric.csv'):
                     return buffers['controls' if job in path else 'target'].getvalue()
                 if path.endswith('/fad32.csv'):
@@ -107,6 +128,25 @@ class FrozenReferenceComparison(unittest.TestCase):
             self.assertEqual(lookup['vocal_panel','no-vocal','same_w','fad_clap']['n_sources'], '16')
             self.assertEqual(lookup['FOCUS_union','no-prompt','same_w','fad_clap']['status'], 'NOT_RELEASED')
             self.assertFalse(any(r['comparison'] != 'same_w' for r in rows if r['metric'] == 'fad_clap'))
+            with (folder / 'round2-quality/xband_quality.csv').open() as f:
+                bands = {(r['scope'], r['control'], r['comparison'], r['metric']): r for r in csv.DictReader(f)}
+            self.assertEqual(len(bands), 16)
+            part = bands['FOCUS_union','no-vocal','matched_pq','kl']
+            separate = bands['locked_single_xband','no-vocal','matched_pq','kl']
+            self.assertAlmostEqual(float(part['control_w']), .375)
+            self.assertAlmostEqual(float(part['xband_weight']), 9/140)
+            self.assertAlmostEqual(float(part['xband_contribution']), (.0004 - .000625) * 9 / 140)
+            self.assertAlmostEqual(float(part['remaining_contribution']) + float(part['xband_contribution']), float(kl['delta']))
+            self.assertAlmostEqual(float(separate['control_w']), .6875)
+            self.assertAlmostEqual(float(separate['panel_gap']), .0000875)
+            self.assertEqual(separate['xband_contribution'], '')
+            self.assertEqual(bands['locked_single_xband','no-prompt','same_w','visqol']['paired_sources'], '8')
+            self.assertEqual(bands['locked_single_xband','no-prompt','matched_pq','visqol']['status'], 'INCOMPLETE_MEASUREMENTS')
+            with (folder / 'round2-quality/xband_joint.csv').open() as f:
+                joint = {(r['control'], r['comparison']): r for r in csv.DictReader(f)}
+            self.assertEqual(joint['no-vocal','matched_pq']['all_three_fidelities_higher_and_error_higher_draws'], '10000')
+            self.assertEqual(joint['no-prompt','same_w']['all_three_fidelities_higher_draws'], '10000')
+            self.assertEqual(joint['no-prompt','matched_pq']['all_three_fidelities_higher_draws'], '')
 
     def test_w0_stem_reuse_requires_the_identical_registered_waveform_and_separator(self):
         off = 'IAD_PNULL_VSTEM_SONIC_w0000'
