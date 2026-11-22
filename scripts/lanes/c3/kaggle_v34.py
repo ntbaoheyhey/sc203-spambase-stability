@@ -138,8 +138,11 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
         if fetched == set(files):
             break
     missing = set(files) - fetched
-    if state != 'COMPLETE':
-        missing -= set(optional_on_failure)
+    if state != 'COMPLETE' and fetched:
+        unavailable = missing.intersection(optional_on_failure)
+        if unavailable:
+            print('Unavailable after', state, sorted(unavailable), flush=True)
+        missing -= unavailable
     if missing:
         raise RuntimeError('Missing output tables: ' + str(missing))
     print('Collected', sorted(fetched), flush=True)

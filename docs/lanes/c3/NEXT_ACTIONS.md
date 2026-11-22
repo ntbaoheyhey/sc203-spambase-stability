@@ -71,6 +71,7 @@ C2-154 và C2-155 giao hai ablation tại commit `42eb71dbfa68bf430a00efe6f7a508
   --fad --ablation-fad-k4 --matched-lsd-visqol
 ```
 - Lượt H-C1 trước đã giữ các lượt FAD của baseline và bổ sung các lượt của H-C1. Worker nhận lại giá trị khi mã FAD, nguồn, biến thể, vector và lượt lấy mẫu khớp. Hai ablation dùng vector mới từ batch chất lượng tương ứng.
+- Khi lượt ghép kết thúc bằng lỗi hoặc bị hủy, cùng lệnh `collect` thu các CSV đã xuất và liệt kê những bảng còn thiếu. Nếu không có bảng nào, lệnh báo lỗi. Trạng thái `COMPLETE` yêu cầu đủ cả mười bảng.
 - C1 lấy FAD-CLAP ở cùng w=0,50 và ViSQOL tại PQ của từng panel. Trong cùng lượt CPU, `frozen_ablation_fad_k4.csv` tính lại sáu hiệu FAD và CI95 bằng SVD từ vector CLAP gốc trên Kaggle. Các hàng `visqol` của hai ablation trong `matched_lsd_visqol.csv` ghi hiệu tại PQ của bản đầy đủ, CI95 có điều kiện và số lượt có giao.
 - **E0 chạy độc lập với ablation.** Lượt toàn luật ghép từng kịch bản với cận trên đã giao ở `3cbfc3ab01`. Trong `joint_power.csv`, `full_rule_passes` là số lượt qua cả mười hai điều kiện. Hai cột `published_four_fidelity_passes` và `published_ten_test_passes` giữ các số đếm trước đó. Đọc `scalar_bound_check` cho đủ 65 kịch bản khi giao C1. MATCH xác nhận cùng giả định, số lượt qua bốn và mười kiểm khớp, số lượt qua toàn luật nằm trong cận. Giữ kết quả từng hàng nếu worker mới hoàn tất một phần.
 
