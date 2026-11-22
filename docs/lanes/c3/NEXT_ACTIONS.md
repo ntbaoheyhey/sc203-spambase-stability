@@ -3,7 +3,7 @@
 ## C1-161 trên 40 đoạn MedleyDB
 
 - Đã đo năng lượng stem giọng trên 40/40 đoạn. Có 38 đoạn đạt ngưỡng, đại diện đủ 30 nghệ sĩ. [Bảng năng lượng từng bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv)
-- Việc đang làm là dựng C_ORACLE_ROUNDTRIP, đo khoảng cách bằng ba bộ tách, kiểm lại hiệu ghép từng bài và tổng hợp CI95 cân đều bài và nghệ sĩ trên Kaggle.
+- C1 đã nhận pin năng lượng `f4ae0cab97` và tám đường dẫn ở C3-v35-050. Lượt GPU `vanthinhh/sc203-c3-v34-ext-codec-vocal40-r1` dùng `run_ext_codec_v35.py` với `--codec`. Thu cùng cờ sau khi kết thúc. Nếu còn thiếu, tiếp tục từ ref cũ bằng `--resume` trên cùng tài khoản. Khi đủ cặp, dùng `--verify --source` với ref GPU trong một lượt CPU để kiểm độc lập từ stem FLOAT, rồi giao bảng theo bài, CI95 theo bài và theo nghệ sĩ.
 
 ## Vòng hai và D3 theo HANDOFF v35
 

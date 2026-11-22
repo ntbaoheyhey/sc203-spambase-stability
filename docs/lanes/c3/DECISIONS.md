@@ -291,3 +291,10 @@ Khi ghép chất lượng, dùng kho lượt FAD của hc1-operating-quality32-k
 C1 chọn các hiệu Mel-SSIM trước khi đưa phần khác nhau theo loại lỗi vào Phần II. C3 dựng lại cả 12 hiệu từ bốn batch PQ/fast, cân đều bài sau khi lấy trung bình trong mỗi bài. Mỗi chỉ số dùng nghiệm mạnh nhất riêng trên toàn bộ đường PQ. Nếu một đoạn phẳng ở đúng PQ đích, giữ những đầu mút đạt cực đại của chỉ số, hoặc cả đoạn khi hai đầu cùng đạt. Đối chiếu độ phủ và số lượt cả hai hiệu dương trên mẫu số 10.000, cùng các CI95 chỉ trên lượt có giao.
 
 C1 cần FAD tại cùng w=0,50 và ViSQOL tại PQ riêng của từng panel. Khi có đủ hai batch chất lượng, K4 của sáu hiệu FAD dùng lại mỗi lần lấy mẫu nguồn cho cả ba hệ và tính FAD bằng SVD từ vector gốc. Hiệu của mỗi cặp hệ chỉ được ghi khi cả panel có đủ vector. Bảng ghi số nguồn và cặp thực đo cả khi còn thiếu. ViSQOL đã có phép kiểm nội suy độc lập trên từng lượt có giao.
+
+
+## C1-161 trên 40 đoạn có giọng tham chiếu
+
+C3 dùng trực tiếp `load_vae`, `IADDecoder` ở w=0 và `render_waveform` của C2 tại pin thiết kế bda31c0cd4 trên đủ 1.323.000 khung. Hai cờ TF32 bật khi dựng bản qua codec và tắt khi dùng bộ tách v29. Cả hai phiên bản được cắt đúng 1.320.960 khung đầu trước khi tách. Đo cả hai đoạn có giọng thu gốc im để giữ hàng và các khoảng cách v29 xác định được. Trung bình hiệu chỉ dùng bài có giọng đạt ngưỡng và đủ hai khoảng cách tới V.
+
+C3 giữ các stem FLOAT và trạng thái từng cặp trong output private cho việc tiếp tục và K4. Kiểm độc lập trên CPU đọc lại từng stem với V, tính sai số stereo theo khối, sau đó lấy lại bài hoặc cả nhóm nghệ sĩ. Trong mỗi phép so, sắp mã bài và tên ghi công theo thứ tự từ điển trước khi tạo 10.000 lượt seed 20261120. [Căn cứ và phép thử](learn/ext_codec_original_v35.md)
