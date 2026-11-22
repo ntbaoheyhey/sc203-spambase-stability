@@ -369,6 +369,8 @@ def main_round2_quality(spec, files):
         result = dict(status='COMPLETE_PAIRED_QUALITY_PROFILE', selected_w=spec['selected_w'],
                       freeze_commit=spec['freeze_commit'], target_release=spec['target_release'],
                       control_release=[spec['c3_commit'], spec['c3_output']], draws=spec['draws'], seed=spec['seed'])
+        if 'fast_release' in spec:
+            result['fast_release'] = spec['fast_release']
         draws, _, match, crossings = methods
         shared_visqol = []
         if not spec.get('off_only'):

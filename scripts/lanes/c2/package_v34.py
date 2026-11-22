@@ -250,6 +250,40 @@ def operating_release(revision, job):
     return pin, root
 
 
+def supplement_quality_sources(primary, fast, full, grids, full_bypass):
+    """Package an early ViSQOL release with the previously scored control curves."""
+    fields = ('scope', 'source_id', 'arm', 'metric', 'n_variants', 'n_eligible', 'complete', 'value')
+    rows = {}
+    counts = {}
+
+    def add(row):
+        key = tuple(row[name] for name in fields[:4])
+        if counts.setdefault(key[:2], int(row['n_eligible'])) != int(row['n_eligible']):
+            raise ValueError(f'Different eligible variant counts for {key[:2]} across source tables')
+        if key not in rows or rows[key]['complete'] != 'True':
+            rows[key] = row
+
+    for row in csv.DictReader(io.StringIO(primary)):
+        if tuple(row[name] for name in fields[:4]) in rows:
+            raise ValueError('Duplicate row in the early source table')
+        add(row)
+    controls = {arm for grid in grids.values() for arm in grid}
+    for row in csv.DictReader(io.StringIO(fast)):
+        if (row['arm'] in controls and row['metric'] in ('pq', 'mel_ssim', 'mmsnr', 'lsd', 'kl')
+                and row['complete'] == 'True'):
+            add(row)
+    # All three frozen decoders produced the same PCM on every variant at w=0.
+    for row in csv.DictReader(io.StringIO(full)):
+        if row['arm'] == full_bypass and row['metric'] == 'visqol' and row['complete'] == 'True':
+            for grid in grids.values():
+                add(dict(row, arm=grid[0]))
+    output = io.StringIO()
+    writer = csv.DictWriter(output, fieldnames=fields, extrasaction='ignore')
+    writer.writeheader()
+    writer.writerows(rows.values())
+    return output.getvalue()
+
+
 def stem_distances_release(revision, job):
     """Accept the immutable distance table when C3 has released it ahead of its next commit."""
     if revision.startswith('blob:'):
@@ -326,6 +360,14 @@ def round2_reference(args, *, control=None, stem_releases=(), quality=False, xba
                     files[name] = subprocess.check_output(['git', 'show', pin + ':' + path], cwd=ROOT, text=True)
             grids = {name: plan['controls'][claim] for name, claim in ABLATION_CLAIMS.items()}
             spec.update(control_grids=grids, frozen_index=target_grid.index(target), include_kl=True)
+            fast_release = getattr(args, 'fast_release', None)
+            if fast_release:
+                fast_pin, fast_root = operating_release(*fast_release)
+                fast = subprocess.check_output(['git', 'show', fast_pin + ':' + fast_root + '/' + source_table],
+                                               cwd=ROOT, text=True)
+                files[source_table] = supplement_quality_sources(files[source_table], fast, files['target.csv'],
+                                                                 grids, target_grid[0])
+                spec['fast_release'] = [fast_pin, fast_root]
             folder = 'round2-quality/'
             result = folder + 'result.json'
             collect = [result]
@@ -846,10 +888,14 @@ if __name__ == '__main__':
                         help='Completed training job IDs for the paired round-two TRAIN probe comparison')
     parser.add_argument('--operating-release', nargs=2, metavar=('C3_REVISION', 'C3_JOB'),
                         help='C3 revision and DEV_FIT score directory for the requested analysis')
+    parser.add_argument('--fast-release', nargs=2, metavar=('C3_REVISION', 'C3_JOB'),
+                        help='Previously scored control PQ and fast metrics for a ViSQOL-only source release')
     parser.add_argument('--xband-release', nargs=2, metavar=('C3_REVISION', 'C3_JOB'),
                         help='Separate C3 release of the xband variants used alongside the panel source scores')
     parser.add_argument('--render-devices',type=int,choices=(1,2),default=1)
     args = parser.parse_args()
+    if args.fast_release and args.task != 'round2-quality':
+        parser.error('Use --fast-release with round2-quality and an early per-source ViSQOL release')
     if args.xband_release and args.task not in ('round2-quality', 'round2-xband-quality'):
         parser.error('Use --xband-release with a round-two xband quality comparison')
     if args.claim_id is None:
