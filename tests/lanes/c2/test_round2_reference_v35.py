@@ -85,6 +85,7 @@ class FrozenReferenceComparison(unittest.TestCase):
                 writer.writerow(record)
         pin, job = '7160e132b4', 'sc203-c3-quality-profile-fixture'
         fast_job = 'sc203-c3-fast-curves-fixture'
+        pq_job = 'sc203-c3-joint-pq-fixture'
         early = io.StringIO()
         control_rows = csv.DictReader(io.StringIO(buffers['controls'].getvalue()))
         early_writer = csv.DictWriter(early, fieldnames=control_rows.fieldnames)
@@ -134,8 +135,12 @@ class FrozenReferenceComparison(unittest.TestCase):
                                         for k,s in members.items()]
                     return json.dumps(request)
                 if path.endswith('/round_two_xband_variants.csv'):
+                    if pq_job in path:
+                        return band['target'].getvalue() + band['controls'].getvalue().partition('\n')[2]
                     return band['controls' if band_job in path else 'target'].getvalue()
                 if path.endswith('/round_two_source_arm_metric.csv'):
+                    if pq_job in path:
+                        return buffers['target'].getvalue() + buffers['controls'].getvalue().partition('\n')[2]
                     if band_job in path:
                         raise AssertionError('The variant-only release has no panel source table')
                     if job in path:
@@ -155,11 +160,25 @@ class FrozenReferenceComparison(unittest.TestCase):
                                    account='hngnguynqucc', claim_id='H-C1/H-C2', timeout=600)
             band_args = SimpleNamespace(**{**vars(args), 'job_id':'c2-v34-band-only-fixture',
                                            'operating_release':(pin, band_job), 'xband_release':None, 'fast_release':None})
+            support_args = SimpleNamespace(**{**vars(args), 'job_id':'c2-v34-pq-support-fixture',
+                                              'task':'round2-pq-support', 'operating_release':(pin, pq_job),
+                                              'xband_release':None, 'fast_release':None})
             guard = SimpleNamespace(c2_guard=lambda account, ref: None)
             with patch.object(pkg, 'JOBS', jobs), patch.dict(sys.modules, account_pool_c2=guard), \
                     patch.object(subprocess, 'check_output', side_effect=read_fixture):
                 pkg.round2_reference(args, quality=True)
                 pkg.round2_reference(band_args, quality=True, xband_only=True)
+                pkg.round2_reference(support_args)
+            support_folder = jobs / support_args.job_id
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=support_folder, check=True)
+            with (support_folder / 'round2-pq-support/pq_support.csv').open() as f:
+                support = {r['scope']: r for r in csv.DictReader(f)}
+            self.assertEqual(len(support), 4)
+            expected_band = support['locked_single_xband']
+            self.assertEqual(expected_band['both_pq_draws'], '10000')
+            self.assertEqual(expected_band['no_prompt_multiple_component_draws'], '10000')
+            self.assertEqual(json.loads(expected_band['no_prompt_point_w_intervals']), [[.3125,.3125],[.6875,.6875]])
+            self.assertFalse(any('visqol' in k or 'quality' in k for k in expected_band))
             band_folder = jobs / band_args.job_id
             subprocess.run([sys.executable, '-B', 'run.py'], cwd=band_folder, check=True)
             band_out = band_folder / 'round2-quality'

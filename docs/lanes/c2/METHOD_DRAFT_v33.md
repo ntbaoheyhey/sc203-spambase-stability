@@ -344,6 +344,19 @@ Khi cố định w=0,50 cho cả hai hệ, thêm stem làm PQ tăng 0,01983 còn
 
 Với ViSQOL, trên mỗi lượt lấy lại bài ở PQ đích của panel, chúng tôi lấy điểm cao nhất của từng đối chứng trên các nghiệm rồi so bản đầy đủ với đối chứng mạnh hơn. CI95 của phép so đồng thời dùng những lượt cả hai lưới đều có giao. Với FAD-CLAP, ba hệ dùng waveform đã render ở cùng w=0,50. Mỗi bài có cùng trọng số và các biến thể của bài chia đều trọng số đó. Trong từng lượt, C3 tính khoảng cách từ phân bố embedding của mỗi hệ tới cùng phân bố bản sạch, rồi lấy FAD của bản đầy đủ trừ FAD của từng đối chứng. Hai phân vị của các hiệu ghép này cho CI95. [Cách ghép ViSQOL](../../../scripts/lanes/c2/joint_quality_v35.py) · [Trọng số của bài và biến thể trong FAD](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/35e8c2dfa56f318a8f9e3537f9259cb55a008eb1/src/lanes/c3/devfit32_fad_v34.py#L33) · [Phép so FAD của ba hệ đã khóa](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/35e8c2dfa56f318a8f9e3537f9259cb55a008eb1/src/lanes/c3/frozen_operating_k4_v35.py#L527)
 
+### Miền PQ chung của hai đối chứng
+
+Ở PQ của bản đầy đủ đã khóa, hai đối chứng cùng có nghiệm trong 9.537/10.000 lượt lấy lại 28 bài FOCUS, và trong 5.946/10.000 lượt lấy lại tám bài có lỗi xband đơn. Đây là số lượt có thể so đồng thời ViSQOL khi C3 giao đủ điểm trên chính các bài và biến thể đó. Mỗi lượt dùng cùng mẫu bài cho ba hệ. Bảng ghi mọi nghiệm trên đường PQ trung bình của từng panel và chia đủ 10.000 lượt theo đối chứng đạt PQ đích. [Độ phủ, số lượt đa nghiệm và các CI95 theo bài](../../../outputs/lanes/c2/jobs/c2-v34-r2-pq-support32-r1/collected/round2-pq-support/pq_support.csv)
+
+| Panel (bài / biến thể) | PQ đích | w bỏ nhãn | w bỏ stem | Cả hai | Chỉ bỏ nhãn | Chỉ bỏ stem | Thiếu cả hai |
+|---|---:|---|---|---:|---:|---:|---:|
+| DEV_FIT32 (32 / 224) | 7,56636 | 0,52132 | 0,43067 | 9.966 | 34 | 0 | 0 |
+| FOCUS (28 / 140) | 7,53381 | 0,52448 | 0,39662 | 9.537 | 463 | 0 | 0 |
+| Bản phối có giọng (17 / 119) | 7,16587 | 0,52385 | 0,40423 | 9.751 | 249 | 0 | 0 |
+| Xband đơn (8 / 9) | 7,99359 | 0,49824 và 0,50045 | 0,28439 và 0,58365 | 5.946 | 177 | 3.381 | 496 |
+
+Trên xband đơn, lưới bỏ nhãn có nhiều nghiệm rời nhau trong 4.611/10.000 lượt và lưới bỏ stem trong 7.875/10.000 lượt. Với lưới bỏ stem, CI95 của w nhỏ nhất có giao là [0,02712 đến 0,65634] và của w lớn nhất là [0,19498 đến 0,94128], trên 9.327 lượt có giao của lưới này. Trên FOCUS, số lượt có nhiều nghiệm lần lượt là 618 và 155. Phép so ViSQOL lấy giá trị cao nhất của đối chứng trên tất cả các nghiệm trong từng lượt.
+
 ### Hiệu trên từng nguồn nhạc
 
 Ở PQ 7,53381 của toàn FOCUS, 22/28 nguồn tăng cả Mel-SSIM lẫn Multi-Mel-SNR khi thêm stem vào mô hình có nhãn. Khi thêm nhãn vào mô hình có stem, số tương ứng là 8/28. Để tính từng hiệu, chúng tôi lấy w đối chứng tại giao điểm của đường PQ trung bình của panel rồi áp w đó cho từng nguồn. Mỗi nguồn đóng góp một hiệu, sau khi lấy trung bình các biến thể đủ điều kiện của chính nguồn đó. Các số đếm dưới đây mô tả nguồn nhạc thực tế. Hai phép so có đủ điểm chính và LSD trên cả ba panel. C3 đã tính lại bốn số đếm ở PQ của toàn FOCUS từ điểm gốc. Dấu của các hiệu khớp trên từng bài. [K4 đếm nguồn của C1-151](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e9a30ef0139d4ff05372f34f7ac4cd3cde511f94/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv) · [Hiệu theo nguồn khi thêm stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-source-pairs-r1/collected/round2-source-pairs/paired_sources.csv) · [Hiệu theo nguồn khi thêm nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-source-pairs-r1/collected/round2-source-pairs/paired_sources.csv)

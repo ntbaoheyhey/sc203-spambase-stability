@@ -93,6 +93,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         planned_sources, purpose = 32, 'Measure learned gate shifts of the frozen full and no-prompt systems on DEV_FIT labels'
     elif entry == 'main_round2_selection':
         planned_sources, purpose = 28, 'Apply C2-141 to the prompt-vocal operating points on FOCUS'
+    elif entry == 'main_round2_pq_support':
+        planned_sources, purpose = 32, 'Count common PQ matches and distinct control strengths on the four frozen panels'
     elif entry == 'main_round2_reference':
         planned_sources, purpose = 32, 'Compare the frozen prompt-vocal point with E3 at fixed strengths and matched PQ'
     elif entry == 'main_round2_source_pairs':
@@ -341,6 +343,28 @@ def round2_reference(args, *, control=None, stem_releases=(), quality=False, xba
                 selected_w=selection['selected_w'], seed=selection['seed'], draws=selection['draws'],
                 e3_grid=[pairs[arm] for arm in request['candidate_arms']], same_w_e3=pairs[target],
                 frozen_e3=comparisons['operating_point']['frozen_reference'])
+    if getattr(args, 'task', None) == 'round2-pq-support':
+        plan = comparisons['round2_ablation']
+        grids = {name: plan['controls'][claim] for name, claim in ABLATION_CLAIMS.items()}
+        arms = {target, *(a for grid in grids.values() for a in grid)}
+        band = subprocess.check_output(['git', 'show', pin + ':' + root + '/round_two_xband_variants.csv'],
+                                       cwd=ROOT, text=True)
+        for name, body, fields in [(source_table, files[source_table], None),
+                                   ('xband_pq.csv', band, ['row_id', 'source_id', 'arm', 'pq'])]:
+            reader = csv.DictReader(io.StringIO(body))
+            output = io.StringIO()
+            writer = csv.DictWriter(output, fieldnames=fields or reader.fieldnames, extrasaction='ignore')
+            writer.writeheader()
+            writer.writerows(r for r in reader if r['arm'] in arms and r.get('metric', 'pq') == 'pq')
+            files[name] = output.getvalue()
+        spec['control_grids'] = grids
+        spec['xband_members'] = {r['row_id']: r['source_id'] for r in request['items'] if r['split'] == 'DEV_FIT'
+                                 and r['types'] == ['xband'] and not r['hidden_clipping'][0]}
+        files['joint_quality_v35.py'] = (SCRIPTS / 'joint_quality_v35.py').read_text()
+        result = 'round2-pq-support/result.json'
+        package_job(args, spec, files, ['round2_reference_worker.py'], 'main_round2_pq_support', [], 'DEV_FIT',
+                    result, [result, 'round2-pq-support/pq_support.csv'], gpu=False)
+        return
     if control is not None or quality:
         plan = comparisons['round2_ablation']
         target_grid = plan['target_grid']
@@ -876,7 +900,7 @@ if __name__ == '__main__':
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
                                           'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
                                           'round2-xband','round2-xband-panel','round2-stem','round2-vocal-mix-sources',
-                                          'round2-vocal-pq-adjustment',*QUALITY_TASKS,'round2-gates'), default='render')
+                                          'round2-vocal-pq-adjustment','round2-pq-support',*QUALITY_TASKS,'round2-gates'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3', 'both'),
                         help='Source-paired reference for the frozen prompt-vocal operating point')
@@ -900,7 +924,7 @@ if __name__ == '__main__':
         parser.error('Use --xband-release with a round-two xband quality comparison')
     if args.claim_id is None:
         args.claim_id = dict(ABLATION_CLAIMS, e3='H-C1', both='H-C1/H-C2').get(args.control, 'C1b')
-        if args.task in QUALITY_TASKS:
+        if args.task in (*QUALITY_TASKS, 'round2-pq-support'):
             args.claim_id = 'H-C1/H-C2'
         elif args.task == 'round2-gates':
             args.claim_id = 'H-C1'
@@ -918,7 +942,7 @@ if __name__ == '__main__':
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
     if (args.task in ('round2-selection', 'round2-reference', 'round2-source-pairs', 'round2-stem',
                       'round2-xband', 'round2-xband-panel', 'round2-vocal-mix-sources',
-                      'round2-vocal-pq-adjustment', *QUALITY_TASKS)) != bool(args.operating_release):
+                      'round2-vocal-pq-adjustment', 'round2-pq-support', *QUALITY_TASKS)) != bool(args.operating_release):
         parser.error('Supply --operating-release C3_REVISION C3_JOB for a round-two operating table analysis')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
@@ -936,7 +960,7 @@ if __name__ == '__main__':
         round2_selection(args)
     elif args.task in ('round2-vocal-mix-sources', 'round2-vocal-pq-adjustment'):
         round2_vocal_mix_sources(args, adjustment=args.task == 'round2-vocal-pq-adjustment')
-    elif args.task in ('round2-reference', 'round2-source-pairs', 'round2-stem', *QUALITY_TASKS):
+    elif args.task in ('round2-reference', 'round2-source-pairs', 'round2-stem', 'round2-pq-support', *QUALITY_TASKS):
         round2_reference(args, control=args.control, stem_releases=args.stem_release,
                          quality=args.task in QUALITY_TASKS, xband_only=args.task == 'round2-xband-quality',
                          off_only=args.task == 'round2-off-quality')
