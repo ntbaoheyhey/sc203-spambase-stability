@@ -1,5 +1,10 @@
 # Công việc C3
 
+## C1-161 trên 40 đoạn MedleyDB
+
+- Đã đo năng lượng stem giọng trên 40/40 đoạn. Có 38 đoạn đạt ngưỡng, đại diện đủ 30 nghệ sĩ. [Bảng năng lượng từng bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv)
+- Việc đang làm là dựng C_ORACLE_ROUNDTRIP, đo khoảng cách bằng ba bộ tách, kiểm lại hiệu ghép từng bài và tổng hợp CI95 cân đều bài và nghệ sĩ trên Kaggle.
+
 ## Vòng hai và D3 theo HANDOFF v35
 
 - **C1-160 khớp 2/2 trên FOCUS 28/140.** Phần thay đổi ViSQOL do ghép PQ trước bản bỏ stem là +0,01615 MOS-LQO [CI95 +0,00711 đến +0,03668], có 9.537/10.000 lượt giao. Trước bản bỏ nhãn là +0,00031 [−0,00234 đến +0,00384], có 10.000/10.000 lượt giao. [Hai hiệu cùng w, cùng PQ và phần thay đổi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-pq-adjust-focus-k4-r1/SUMMARY.md)
