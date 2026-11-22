@@ -1,8 +1,13 @@
+import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
-import json
+from contextlib import contextmanager
+from functools import partial
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -11,7 +16,7 @@ import ext_blend_v35 as blend
 import ext_blend_job_v35 as jobs
 from ext_blend_job_v35 import source_versions
 from account_pool_c4 import ext_output_audience
-from guards import validate_lease
+from guards import BRANCH, stop_guard, validate_lease
 
 
 def locator(path, version=1):
@@ -32,6 +37,43 @@ def fake_audio(root, out, row, ref, *, native_input=False):
             audio = dict(ref=ref, version=1, path=f"{row['row_id']}/a{level}.wav")
         records.append(blend.output_row(row, level, "READY", audio, support_pcm_float32_sha256="f"*64))
     return records, 14*8
+
+
+@contextmanager
+def packaging_checkout(root):
+    """Give the packager a private branch and the committed worker bytes under test."""
+    revision = subprocess.check_output(["git", "-C", jobs.ROOT, "rev-parse", "HEAD"], text=True).strip()
+    objects = subprocess.check_output(
+        ["git", "-C", jobs.ROOT, "rev-parse", "--path-format=absolute", "--git-path", "objects"], text=True).strip()
+    subprocess.run(["git", "init", "--quiet", "--template=", "-b", BRANCH, root], check=True)
+    (root / ".git/objects/info/alternates").write_text(objects + "\n")
+    subprocess.run(["git", "-C", root, "update-ref", "HEAD", revision], check=True)
+    subprocess.run(["git", "-C", root, "restore", "--source", revision, "--worktree", "--", *jobs.FILES], check=True)
+    (root / "jobs").mkdir()
+    lease = dict(authority="C1", version=4, leases={"C3":["source"], "C4":["renderer"]})
+    before = Path.cwd()
+    os.chdir(root)
+    try:
+        with (patch.object(jobs, "ROOT", root), patch.object(jobs, "JOBS", root/"jobs"),
+              patch.object(jobs, "SCRATCH", root/"scratch"),
+              patch.object(jobs, "c4_guard", partial(validate_lease, lease)),
+              patch("guards.stop_guard", partial(stop_guard, lanes=root/"coordination")),
+              patch("guards.shutil.disk_usage", return_value=SimpleNamespace(free=60_000_000_000)),
+              patch("notify_lane.inbox_ids", return_value=set())):
+            yield revision
+    finally:
+        os.chdir(before)
+
+
+def synthetic_val_release(root):
+    batch = jobs.registered_batches()["v001"]
+    rows = [dict(r, types=r["effect"].split("|"), status="READY", reason="",
+                 x=locator(rid+"/x.flac"), s=locator(rid+"/s.wav")) for rid, r in batch.items()]
+    release = dict(design_commit=blend.VAL_DESIGN, roster_sha256=blend.VAL_ROSTER_SHA,
+                   role="held_out_for_design", status="FINAL", rows=rows)
+    source = root/"release.json"
+    source.write_text(json.dumps(release))
+    return batch, release, source, locator("val_eval_pr5/manifest.json")
 
 
 class ExtBlendContract(unittest.TestCase):
@@ -146,21 +188,12 @@ class ExtBlendContract(unittest.TestCase):
         self.assertTrue(all(not s["missing_row_ids"] for s in index["shards"]))
 
     def test_last_row_checkpoint_after_worker_failure_needs_a_publishable_retry(self):
-        from sonic_val_roster_v35 import registered_batches
-        batch = registered_batches()["v001"]
-        spec_rows = [dict(r, types=r["effect"].split("|"), status="READY", reason="",
-                          x=locator(rid+"/x.flac"), s=locator(rid+"/s.wav")) for rid, r in batch.items()]
-        release = dict(design_commit=blend.VAL_DESIGN, roster_sha256=blend.VAL_ROSTER_SHA,
-                       role="held_out_for_design", status="FINAL", rows=spec_rows)
-        loc = dict(ref="vanthinhh/sc203-c3-synthetic-val", version=1, path="val_eval_pr5/manifest.json")
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            source = root/"release.json"
-            source.write_text(json.dumps(release))
-            folders = root/"jobs"
-            folders.mkdir()
-            with patch.object(jobs, "JOBS", folders), patch.object(jobs, "SCRATCH", root/"scratch"):
-                first = jobs.prepare("hoangan269", release_path=source, locator=loc, val_shard="v001")
+            root = Path(tmp).resolve()
+            with packaging_checkout(root) as revision:
+                batch, release, source, loc = synthetic_val_release(root)
+                first = jobs.prepare("renderer", release_path=source, locator=loc, val_shard="v001")
+                self.assertEqual(jobs.read_json(first/"manifest.json")["code_commit"], revision)
                 package = jobs.unpack(first/"run.py")["spec"]
                 checkpoint = first/"collected"/blend.VAL_OUT
                 checkpoint.mkdir(parents=True)
@@ -171,7 +204,7 @@ class ExtBlendContract(unittest.TestCase):
                 job = jobs.read_json(job_path)
                 job.update(status="ERROR", version=1, end_utc="2026-11-22T15:00:00Z")
                 jobs.write_json(job_path, job)
-                retry = jobs.prepare("hoangan269", release_path=source, locator=loc, val_shard="v001", attempt=2)
+                retry = jobs.prepare("renderer", release_path=source, locator=loc, val_shard="v001", attempt=2)
                 self.assertNotEqual(first, retry, "Failed checkpoint must not be returned as a delivered release")
                 spec = jobs.unpack(retry/"run.py")["spec"]
                 out = retry/"collected"/blend.VAL_OUT
@@ -195,6 +228,21 @@ class ExtBlendContract(unittest.TestCase):
                 failed, = delivered["shards"][0]["unreleased_checkpoints"]
                 self.assertEqual(failed["ref"], package["kernel_ref"])
                 self.assertIsNone(failed["measured_cost"])
+
+    def test_packaging_refuses_wrong_branch_and_uncommitted_worker_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp, packaging_checkout(Path(tmp).resolve()):
+            root = Path.cwd()
+            _, _, source, loc = synthetic_val_release(root)
+            set_head = ["git", "-C", root, "symbolic-ref", "HEAD"]
+            subprocess.run([*set_head, "refs/heads/research-v5-panel"], check=True)
+            with self.assertRaisesRegex(RuntimeError, "Wrong branch"):
+                jobs.prepare("renderer", release_path=source, locator=loc, val_shard="v001")
+            subprocess.run([*set_head, "refs/heads/" + BRANCH], check=True)
+            worker = root / jobs.FILES[0]
+            worker.write_bytes(worker.read_bytes() + b"\n# uncommitted fixture edit\n")
+            with self.assertRaisesRegex(ValueError, "Commit the worker source"):
+                jobs.prepare("renderer", release_path=source, locator=loc, val_shard="v001")
+            self.assertEqual(list(jobs.JOBS.iterdir()), [])
 
     def test_partial_replay_reuses_only_matching_statuses_and_reasons(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(blend, "render_row", side_effect=fake_audio):
