@@ -1,5 +1,6 @@
 """Prepare a private CPU development control or consume one released C1-163 shard."""
 import argparse
+from contextlib import contextmanager
 import csv
 from datetime import datetime, timezone
 import fcntl
@@ -154,10 +155,20 @@ def covers_release(manifest, inputs, done, status):
     return all(states.get(rid) == (r["status"], r["reason"]) for rid, r in inputs.items())
 
 
+@contextmanager
+def versioned_output(api, ref, version, path):
+    from kagglesdk.kernels.types.kernels_api_service import ApiDownloadKernelOutputRequest
+    request = ApiDownloadKernelOutputRequest()
+    request.owner_slug, request.kernel_slug = ref.split("/")
+    request.version_number, request.file_path = version, path
+    with api.build_kaggle_client() as client:
+        with client.kernels.kernels_api_client.download_kernel_output(request) as response:
+            yield response
+
+
 def released_json(owner, locator):
     """Fetch only the small JSON at the exact published version. Signed URLs stay in memory."""
     import requests
-    from kagglesdk.kernels.types.kernels_api_service import ApiDownloadKernelOutputRequest
     from account_pool_c4 import metadata
     from kaggle_access import authenticate
     checked_locator(locator)
@@ -167,18 +178,14 @@ def released_json(owner, locator):
     api = authenticate(owner)
     if not metadata(api, "kernel", locator["ref"])["private"]:
         raise ValueError("Expected a private release")
-    request = ApiDownloadKernelOutputRequest()
-    request.owner_slug, request.kernel_slug = locator["ref"].split("/")
-    request.version_number, request.file_path = locator["version"], locator["path"]
     payload = bytearray()
     try:
-        with api.build_kaggle_client() as client:
-            with client.kernels.kernels_api_client.download_kernel_output(request) as response:
-                response.raise_for_status()
-                for chunk in response.iter_content(65536):
-                    payload.extend(chunk)
-                    if len(payload) >= 5_000_000:
-                        raise ValueError("Release exceeds the project's small-metadata limit")
+        with versioned_output(api, locator["ref"], locator["version"], locator["path"]) as response:
+            response.raise_for_status()
+            for chunk in response.iter_content(65536):
+                payload.extend(chunk)
+                if len(payload) >= 5_000_000:
+                    raise ValueError("Release exceeds the project's small-metadata limit")
     except requests.RequestException as exc:
         raise RuntimeError(f"Unable to read the released JSON: {type(exc).__name__}") from None
     return bytes(payload)
@@ -434,6 +441,16 @@ def deliver(folder, job):
     return True
 
 
+def deliver_collected(folder):
+    from job_c4 import job_manifest, run_job
+    folder = job_folder(ROOT, folder)
+    with job_manifest(folder) as job:
+        if job['status'] == 'COMPLETE' and (job.get('version') is None or not job.get('end_utc')):
+            run_job('collect', ROOT, folder, job)
+            return job['status'] == 'COMPLETE'
+        return deliver(folder, job)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
@@ -475,8 +492,7 @@ if __name__ == "__main__":
         else:
             submit(folder)
     elif args.action == "deliver":
-        folder = job_folder(ROOT, args.folder)
-        print(deliver(folder, read_json(folder / "manifest.json")))
+        print(deliver_collected(args.folder))
     else:
         split = "SONIC_VAL" if args.val else "EXT"
         print(json.dumps(save_coverage(split) if args.save else coverage(split), indent=2))
