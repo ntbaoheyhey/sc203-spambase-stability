@@ -1,4 +1,4 @@
-UTC 2026-11-22T14:48:16Z
+UTC 2026-11-22T15:00:44Z
 SC203-20261122-FILEONLY-R1-C4 tiếp nối SC203-20261122-C4 trong cùng lane/c4-baselines. Đường bàn giao là OUTBOX_C4 trước, con trỏ INBOX cùng ID sau. Chạy notify_lane.py recover mỗi lần thức.
 Đã xử lý: SC203-20261122-C4, C1-163, C3-v35-053/054/057, C1-167, SC203-20261122-FILEONLY-R1-C4, C2-196, C3-VAL24-ROSTER-R1-C4, C1-170, C1-171, C3-VAL24-NATIVE-R1-C4.
 EXT giữ FREEZE 314f0566aa và C1-163 b869ec0ad0. DEV_FIT khớp 16/16 hash, resume ghi 0 byte. S001 đã giao đủ 320/2.560 khóa trên 5/40 bài và 20/160 hàng. C3 có quyền chấm trên vanthinhh và cementtttt.
@@ -7,4 +7,5 @@ C1-171 3696f8f3b9 phát hành 307 bài VAL đánh giá. C4 đã chuẩn bị 279
 C1-170 giữ riêng 24 bài chọn bộ tách. C3-VAL24-NATIVE-R1-C4 đã giao đủ X/C 168 hàng, 703,1594 giây worker vận chuyển/kiểm nguồn. C4-v35-015 đã giao C2/C3 điều kiện đo cả ba arm. Chưa có thời gian suy luận selector. Bảng theo arm và theo bài ở outputs/lanes/c4/sonic_val_v35/.
 D3 giữ KILL cho cả hai cấu hình trên 15 bài/105 cặp. G1 ở 0 lần mở. Số phát triển đã được C3 kiểm trong D3_VERDICT_v34.md và DECISIONS.md.
 Đối soát 66 ref C4 trên năm tài khoản trong lease, 0 active, 0 COMPLETE chưa thu. Giữ dispatcher collect-only 94033 dưới caffeinate và heartbeat sc203-c4-t-th-c 15 phút.
+C1 đã tích hợp e313e2ee87 ở 0ef0acf26e. Bảng timing lấy số đo stage C3 ở cf3bdaa3af, 703,159403298 giây chung cho 5.040 giây âm thanh. Phần theo bài ghép được thời gian PR5 gốc với tách và decode của C2 khi có cùng khóa. Chưa có timing phục hồi selector.
 END_REASON=ACTIVE_WORK
