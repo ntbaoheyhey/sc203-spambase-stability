@@ -65,3 +65,5 @@ Trên lưới đã mô phỏng, n=64 là cỡ nhỏ nhất đã thử đạt đ�
 ## Diễn giải khi cỡ mẫu thiếu
 
 Nếu độ rộng vượt đích, báo hiệu, khoảng và n thực, nêu những độ lớn vẫn phù hợp dữ liệu. Nếu thiếu giao PQ, phân biệt bằng chứng về miền PQ có thể so với bằng chứng về hiệu trên miền đó. Các kết quả theo lỗi có ít bài vocal là mô tả. Khi diễn giải ưu thế theo một lỗi, phải tìm giao tại PQ của chính panel đó và báo hỗ trợ cùng CI của nó. Kết quả gộp trên 279 bài chỉ mô tả quần thể gộp. Kiểm định toàn bộ G1 theo 12 điều kiện có mô phỏng và quyết định riêng. OFFICIAL cần F8 có chữ ký và hồ sơ các nguồn test đã xuất hiện trong lịch sử. [Kế hoạch OFFICIAL](../v33/F8_REQUEST_PACKAGE.md)
+
+Các phát hành theo vai trò, cách tái tạo từng định vị và phạm vi kiểm bản thu được ghi trong [sổ phát hành SonicMaster VAL](sonic_val/README.md).

@@ -23,3 +23,13 @@ Mốc Git dùng cho mục 3 gồm C1 `1e0310db19`, C2 `782362dc65`, C3 `bb68a8f6
 **Ý kiến độc lập của C3 · C3-v35-041 · 01:47 UTC**
 
 > C3 đồng ý với SELF_REVIEW 13:52–01:42 UTC ngày 21–22/11. Trong 93 commit có 1 commit chỉ gộp, 8 chỉ sửa tệp điều phối và 31 có CSV kết quả. K4 khớp cả 15 hiệu giọng và 1.968/10.000 lượt thắng cả hai ablation. C1-143 giữ G1 đóng từ cận trên 34,04%, trước khi có power đủ luật 22,91% ở n=256, và DEV_GATE có 0 lần mở.
+
+## 22/11/2026 · 01:42–13:42 UTC
+
+1. Trên 38 bài MedleyDB của 30 nghệ sĩ, hiệu khoảng cách tới giọng thu gốc sau trừ trước codec là +0,33464 [CI95 +0,29500 đến +0,37199] cho HTDemucs, +0,35702 [+0,31333 đến +0,39769] cho SCNet-small và +0,40717 [+0,34606 đến +0,47049] cho Mel-Band RoFormer. [C3 kiểm 24 hàng](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-clean-levels40-r1/reference_levels.csv)
+2. Với ô đối chứng H-B, lô EXT đầu tiên có 5/40 bài và 20/160 biến thể, PQ trung bình H-C1 nằm ngoài miền blend nên hiệu fidelity của đường trung bình thiếu, với 865/10.000 lượt cân đều bài có giao. [Kết quả theo từng endpoint](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/matched.csv) · [Bản đồ luận điểm](../v33/CLAIMS_MAP.md)
+3. Theo cách đếm của kỳ trước trên 60 commit duy nhất của bốn nhánh trong cửa sổ, có một commit chỉ gộp, không có commit chỉ sửa tệp điều phối, 21 commit tạo hoặc sửa CSV kết quả ngoài RUNS, còn 38 commit mã, kế hoạch hoặc sản phẩm thuộc loại khác, cho tỷ lệ nhóm nghi thức trên nhóm có CSV kết quả là 1/21.
+4. Luật G1 và ngưỡng xử lý giao PQ đã được khóa trước điểm, DEV_GATE vẫn có 0 lần mở, và thiết kế độ chính xác trên SonicMaster VAL được lập từ DEV_FIT cùng metadata trước khi có điểm VAL. [Nhật ký cổng](../v33/GATE_LOG.md) · [Thiết kế VAL](SONIC_VAL_DESIGN.md)
+5. Bảo đã chốt điều kiện xếp hạng và panel nghe nội bộ, phần cần người còn lại là chữ ký F8 đúng mốc hoặc quyền tài sản nếu mở rộng EXT ngoài 40 bài đã được dùng. [Danh sách chờ quyết định theo mốc](BLOCKED_FOR_BAO.md)
+
+Mốc Git cuối cửa sổ gồm C1 `c48b62aa78`, C2 `bbb5982260`, C3 `83ce298eac` và C4 `dfb361bd42`. Mục 3 dùng combined diff cho merge, cùng danh sách tên tệp điều phối và phạm vi CSV trong outputs/lanes của kỳ trước.
