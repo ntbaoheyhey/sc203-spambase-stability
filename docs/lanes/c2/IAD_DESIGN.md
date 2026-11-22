@@ -1,6 +1,6 @@
-# IAD v33 — thiết kế vòng 1
+# Thiết kế IAD của C2
 
-Kết luận: vòng 1 dùng năm residual adapter nhận đặc trưng X từ encoder Oobleck đóng băng. E2 đã có điểm fast và CI thăm dò trên bốn nguồn DEV_FIT; full quality và E3 còn mở, chưa có bằng chứng vượt G1. Xem E2_PAIRED_FAST_v33.md để đọc đủ kết quả và bất lợi.
+Vòng một đã khóa E3 ở w=0,25. Vòng hai đã khóa `prompt-vocal` ở w=0,50 và đã huấn luyện, render đủ hai ablation `no-prompt` và `no-vocal` trên cùng quy trình. G1 đang đóng. Các mục 1–7 ghi thiết kế và quá trình kiểm vòng một theo v33. [Phép thử E2 trên bốn nguồn](E2_PAIRED_FAST_v33.md) · [Thiết kế vòng hai và kết quả DEV_FIT32](METHOD_DRAFT_v33.md#điều-kiện-nhãn-lỗi-stem-giọng-và-điểm-vận-hành)
 
 ## 1. Phạm vi và nguồn
 
@@ -66,7 +66,7 @@ E2a/E2b báo năm nhóm của C3, n theo nguồn và CI theo nguồn. E3 quét w
 
 Checkpoint SM đã thấy TRAIN: không claim unseen music. Yêu cầu C1 tóm tắt distribution gap từ số được phép chia sẻ; không tự đọc test60/OFFICIAL. Chỉ cân nhắc latent perturbation sau DEV_FIT, ghi trước vòng thiết kế sau; EXT chỉ đánh giá. Kiểm lag, length, gain trước diễn giải khoa học.
 
-## 7. Điều còn cần kiểm
+## 7. Các phép kiểm vòng một trong v33
 
 Kaggle CPU đã qua7 mechanics tests cộng VAE pin thật; renderer synthetic nâng tổng lên9, w0 max error0. NCT trainer/probe/render đã qua consumer Kaggle CPU: 12/12 tests và byte/tensor/native-crop verification tám nguồn thật, result9830700d801353aa19006e895bf2bc8bc6ff2a857f04395b73c5328fd7e25440. Không model/quality call trên dữ liệu thật trong consumer. Smoke T4 200 bước/tám nguồn đã hoàn thành và được kiểm. CPU checkpoint readback khôi phục chính xác40 learned tensors/229856 tham số và optimizer/scaler. Full E2 render thật và fast scoring đã hoàn tất; actual GPU resume và full quality vẫn cần kết quả riêng. Proof: outputs/lanes/c2/iad_smoke_verified_v33.json, iad_checkpoint_verified_v33.json và E2_PAIRED_FAST_v33.md.
 
@@ -74,7 +74,7 @@ G0 của C1 là DIFFERENTIATE: FlashSR đã đưa LR waveform feature nhiều t�
 
 Cập nhật E2 inference: full checkpoint đã nạp trên actual2T4 và render đủ140 waveform/28pairs/4DEV_FITsources ở năm mức w; metadata/hash/native support/FLOAT verification PASS. E2_RENDER_v33.md giữ proof và request C3. Đây đóng kiểm thử render thật, chưa đóng quality hoặc actual GPU resume.
 
-## Kiến trúc vòng 2 đã chạy smoke
+## Kiến trúc vòng hai đã khóa
 
 Mỗi tầng dùng g = sigmoid(Wt + b), với t là vector 19 nhãn đa trị của biến thể. H-C1 bỏ prompt bằng t = 0 và giữ bias tầng. H-C2 lấy vocal HTDemucs của cả clip X, qua cùng encoder Oobleck đóng băng và một Fusion riêng tại năm tầng. Công thức hiệu chỉnh là w nhân tổng g lần residual từ X và residual từ vocal. Bản bỏ vocal dùng tensor bằng 0 cùng chiều dài. Hai phép bỏ nhánh giữ cùng số tham số. Smoke native đã kiểm support, gradient và đường w = 0 trên hai nguồn TRAIN và hai nguồn DEV_FIT. Ba cấu hình có cùng 459.812 tham số học. Trong lưới DEV_FIT32 có 88/224 biến thể mang tổ hợp nhãn chưa xuất hiện trong release TRAIN của adapter. [Độ phủ nhãn](learn/prompt_gate.md) · [Output smoke](../../../outputs/lanes/c2/jobs/c2-v34-round2-smoke-r1/collected/iad-round2-smoke/result.json) Quyết định huấn luyện vòng 2 dùng số E3, đối chứng và baseline theo FOCUS đã khóa.
 

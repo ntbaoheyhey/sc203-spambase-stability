@@ -88,6 +88,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
     elif entry == 'main_round2_probes':
         planned_sources = spec['probe_sources']
         purpose = 'Compare prompt-vocal with both ablations on the same fixed TRAIN windows'
+    elif entry == 'main_round2_gates':
+        planned_sources, purpose = 32, 'Measure learned gate shifts of the frozen full and no-prompt systems on DEV_FIT labels'
     elif entry == 'main_round2_selection':
         planned_sources, purpose = 28, 'Apply C2-141 to the prompt-vocal operating points on FOCUS'
     elif entry == 'main_round2_reference':
@@ -191,6 +193,41 @@ def round2_probes(args):
     output = 'round2-train-probes/'
     package_job(args, spec, files, ['round2_probe_worker.py'], 'main_round2_probes', [], 'POOL_TRAIN',
                 output + 'result.json', [output + 'result.json', output + 'paired_train_probes.csv'], gpu=False)
+
+
+def round2_gate_response(args):
+    def released(pin, path):
+        return subprocess.check_output(['git', 'show', pin + ':' + path], cwd=ROOT, text=True)
+
+    probe_path = 'outputs/lanes/c2/jobs/c2-v34-r2-train-probes-r1/run.py'
+    _, probes = read_spec(released(C2_ABLATION_RELEASE, probe_path))
+    training = {key: probes['training'][key] for key in ('prompt-vocal', 'no-prompt')}
+    request_dir = 'outputs/lanes/c2/requests/'
+    full = json.loads(released(C2_PROMPT_VOCAL_RELEASE, request_dir + 'v34_r2_prompt_vocal_devfit32_full.json'))
+    null = json.loads(released(C2_ABLATION_RELEASE, request_dir + 'v34_r2_no_prompt_devfit32_full.json'))
+    for variant, request in [('prompt-vocal', full), ('no-prompt', null)]:
+        if (request['split'] != 'DEV_FIT' or request['gate_eligible']
+                or request['renderer_provenance']['checkpoint_sha256'] != training[variant]['checkpoint_sha256']):
+            raise ValueError('Expected the checkpoint used for the published ' + variant + ' render')
+    keys = ('row_id', 'source_id', 'types', 'hidden_clipping', 'vocal_label')
+    members = [{k: r[k] for k in keys} for r in full['items']]
+    files = {'request.json': json.dumps(dict(split=full['split'], gate_eligible=full['gate_eligible'], items=members))}
+    full_job = JOBS / training['prompt-vocal']['kernel_ref'].split('/sc203-', 1)[1]
+    sources, _ = bundle_files(full_job)
+    for name in ('iad/__init__.py', 'iad/data.py', 'iad/round2.py'):
+        files[name] = sources[name]
+    selection_path = 'outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json'
+    selected = json.loads(released(C2_ROUND2_FREEZE, selection_path))
+    for name in ('devfit32_tables_v34.py', 'e0_focus_v34.py'):
+        files[name] = released(selected['c3_commit'], 'src/lanes/c3/' + name)
+    code = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    worker = 'round2_gate_worker.py'
+    spec = dict(code_commit=code, worker_sha256=sha((SCRIPTS / worker).read_bytes()), training=training,
+                freeze_commit=C2_ROUND2_FREEZE, selected_w=selected['selected_w'], seed=selected['seed'],
+                draws=selected['draws'], request_commit=C2_PROMPT_VOCAL_RELEASE, stats_commit=selected['c3_commit'])
+    result = 'round2-gates/result.json'
+    package_job(args, spec, files, [worker], 'main_round2_gates', [x['kernel_ref'] for x in training.values()],
+                'DEV_FIT', result, [result, 'round2-gates/gate_response.csv'], gpu=False)
 
 
 def c3_score_directory(job):
@@ -771,7 +808,7 @@ if __name__ == '__main__':
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
                                           'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
                                           'round2-xband','round2-xband-panel','round2-stem','round2-vocal-mix-sources',
-                                          'round2-vocal-pq-adjustment','round2-quality','round2-xband-quality'), default='render')
+                                          'round2-vocal-pq-adjustment','round2-quality','round2-xband-quality','round2-gates'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3', 'both'),
                         help='Source-paired reference for the frozen prompt-vocal operating point')
@@ -789,6 +826,8 @@ if __name__ == '__main__':
         args.claim_id = dict(ABLATION_CLAIMS, e3='H-C1', both='H-C1/H-C2').get(args.control, 'C1b')
         if args.task in ('round2-quality', 'round2-xband-quality'):
             args.claim_id = 'H-C1/H-C2'
+        elif args.task == 'round2-gates':
+            args.claim_id = 'H-C1'
     if not args.job_id.startswith('c2-v34-') or Path(args.job_id).name != args.job_id:
         parser.error('Expected a C2 v34 job ID')
     if (args.task == 'train-round2') != bool(args.variant):
@@ -815,6 +854,8 @@ if __name__ == '__main__':
         w0_reference(args)
     elif args.task == 'round2-probes':
         round2_probes(args)
+    elif args.task == 'round2-gates':
+        round2_gate_response(args)
     elif args.task == 'round2-selection':
         round2_selection(args)
     elif args.task in ('round2-vocal-mix-sources', 'round2-vocal-pq-adjustment'):

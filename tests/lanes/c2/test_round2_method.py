@@ -1,12 +1,18 @@
 """Numerical checks on a tiny frozen encoder/decoder with native time axes."""
+from math import log
+from pathlib import Path
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock
 
 import torch
+import numpy as np
 from torch import nn
+from iad.data import file_hash
 from iad.model import IADDecoder
 from iad.round2 import Round2Inputs, TYPES, type_vector
+from round2_gate_worker import checkpoint_gates, gate_shifts, panel_responses
 
 
 class Upsample(nn.Module):
@@ -42,6 +48,41 @@ def model(prompt='labels', vocal='stem'):
 
 
 class RoundTwo(unittest.TestCase):
+    def test_frozen_gate_readout_uses_actual_labels_and_balances_songs_before_layers(self):
+        weights = torch.zeros(5, len(TYPES))
+        weights[:, TYPES.index('dark')] = log(3)
+        weights[-1, TYPES.index('dark')] *= -1
+        weights[:, TYPES.index('comp')] = -weights[:, TYPES.index('dark')]
+        training, paths = {}, []
+        with tempfile.TemporaryDirectory() as tmp:
+            for variant, mode in [('prompt-vocal','labels'), ('no-prompt','null')]:
+                path = Path(tmp) / (variant + '.pt')
+                learned = {'extra.gate.weight': weights if mode == 'labels' else torch.ones_like(weights),
+                           'extra.gate.bias': torch.zeros(5) if mode == 'labels' else torch.full((5,), -log(3))}
+                torch.save(dict(schema=1, step=2000, learned=learned,
+                                recipe=dict(seed=20333, prompt_mode=mode, vocal_mode='stem', torch_version=torch.__version__)), path)
+                paths.append(path)
+                training[variant] = dict(checkpoint_sha256=file_hash(path))
+            gates = checkpoint_gates(reversed(paths), training, len(TYPES), file_hash)
+            with self.assertRaisesRegex(ValueError, 'Missing a frozen checkpoint'):
+                checkpoint_gates(paths[:1], training, len(TYPES), file_hash)
+        labels = torch.cat([type_vector(names, 'cpu') for names in [('dark',), ('dark',), ('dark','comp')]])
+        shifts, bias_gap, null_span = gate_shifts(labels, gates)
+        self.assertAlmostEqual(bias_gap, 25., places=4)
+        self.assertEqual(null_span, 0)
+        items = [dict(row_id='a1', source_id='a'), dict(row_id='a2', source_id='a'), dict(row_id='b1', source_id='b')]
+        def draws(n):
+            return np.array([[0,0],[0,1],[1,0],[1,1]]) if n == 2 else np.array([[0]])
+        rows = panel_responses(items, shifts, {'panel': {'a1','a2','b1'}, 'single_dark': {'a1','a2'}}, draws, 1)
+        overall = next(r for r in rows if r['scope']=='panel' and r['layer']=='mean_of_five')
+        self.assertEqual((overall['n_sources'],overall['n_pairs']), (2,3))
+        self.assertAlmostEqual(overall['within_signed'], 7.5, places=4)
+        self.assertAlmostEqual(overall['within_abs'], 12.5, places=4)
+        self.assertAlmostEqual(overall['vs_no_prompt_abs'], 32.5, places=4)
+        self.assertAlmostEqual(overall['within_abs_lo'], .9375, places=4)
+        self.assertAlmostEqual(overall['within_abs_hi'], 24.0625, places=4)
+        self.assertEqual(len([r for r in rows if r['scope']=='single_dark']), 1)
+
     def test_w0_gradients_and_state(self):
         net = model()
         z,x = torch.randn(2,2,9), torch.randn(2,2,18)

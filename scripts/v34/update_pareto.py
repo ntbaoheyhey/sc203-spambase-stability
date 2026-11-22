@@ -2277,6 +2277,62 @@ def ablation_source_counts(jobs, selection, operating_path, out):
     return lines
 
 
+def frozen_label_gates(folder, selection, operating_path):
+    """Describe the measured label response of the five frozen sigmoid gates."""
+    path, manifest = folder / "gate_response.csv", folder / "result.json"
+    points = frozen_panel_points(operating_path, selection)
+    focus = points.get("FOCUS_union")
+    if not focus or not path.is_file() or not manifest.is_file():
+        return []
+    result = json.loads(manifest.read_text())
+    if (result["status"] != "COMPLETE_FROZEN_LABEL_GATES" or result["freeze_commit"] != focus["freeze_commit"]
+            or result["selected_w"] != selection["selected_w"] or result["seed"] != selection["seed"]
+            or result["draws"] != selection["draws"]
+            or result["training"]["prompt-vocal"]["checkpoint_sha256"] != selection["checkpoint_sha256"]):
+        return []
+    names = {"FOCUS_union": "FOCUS", "DEV_FIT32": "DEV_FIT32", "vocal_panel": "Bản phối có giọng",
+             "single_dark": "Dark", "single_xband": "Xband", "single_comp": "Comp", "single_volume": "Volume"}
+    cells = {}
+    for r in optional_summary(path):
+        scope, layer = r["scope"], r["layer"]
+        if scope not in names or r["unit"] != "gate_percentage_points" or r["seed"] != focus["seed"] or r["draws"] != focus["draws"]:
+            continue
+        if layer != "mean_of_five" and (scope != "FOCUS_union" or layer not in ("0", "1", "2", "3", "4")):
+            continue
+        if scope in points and any(r[k] != points[scope][k] for k in ("n_sources", "n_pairs")):
+            raise ValueError(f"Unexpected gate-response population for {scope}")
+        key = scope, layer
+        if key in cells:
+            raise ValueError(f"Duplicate label gate response for {scope}, {layer}")
+        cells[key] = r
+    aggregate = cells.get(("FOCUS_union", "mean_of_five"))
+    if not aggregate:
+        return []
+    rows = []
+    ordered = [(scope, "mean_of_five") for scope in names] + [("FOCUS_union", str(i)) for i in range(5)]
+    for scope, layer in ordered:
+        r = cells.get((scope, layer))
+        if not r:
+            continue
+        effects = [effect_interval(r, k, k + "_lo", k + "_hi", digits=3)
+                   for k in ("within_signed", "within_abs", "vs_no_prompt_abs")]
+        label = "Trung bình năm tầng" if layer == "mean_of_five" else str(int(layer) + 1)
+        rows.append(f"| {names[scope]} | {label} | {r['n_sources']}/{r['n_pairs']} | " + " | ".join(effects) + " |")
+    w = selection["selected_w"]
+    effect, lo, hi = (w * float(aggregate[k]) for k in ("within_abs", "within_abs_lo", "within_abs_hi"))
+    return ["", "### Nhãn lỗi thay đổi hệ số cổng trong decoder bao nhiêu?", "",
+            "Trong checkpoint H-C1, C2 so hệ số sigmoid g(t) với g(0) khi thay nhãn thật bằng vector 0. "
+            "Cột cuối lấy độ chênh tuyệt đối so với hệ số hằng của bản bỏ nhãn được huấn luyện riêng. "
+            "Đơn vị là điểm phần trăm của hệ số. C2 lấy trị tuyệt đối ở từng tầng và từng biến thể trước khi "
+            "cân đều các tầng và các bài. CI95 lấy lại bài. Các biến thể mang cùng một nhãn đơn cho cùng giá trị g(t).", "",
+            "| Panel | Tầng | Bài/cặp | g(t) trừ g(0) [CI95] | Độ dịch tuyệt đối [CI95] | Chênh tuyệt đối so bản bỏ nhãn [CI95] |",
+            "|---|---|---:|---:|---:|---:|", *rows, "",
+            f"Ở w={w:g}, hệ số nhân phần dư là w × g(t). Trên FOCUS, thay vector 0 bằng nhãn thật làm hệ số "
+            f"nhân dịch tuyệt đối trung bình {effect:.3f} [{lo:.3f}, {hi:.3f}] điểm phần trăm. "
+            "Bảng này mô tả cơ chế trên DEV_FIT. Các hiệu âm thanh của hai ablation được đo ở các bảng ghép theo bài.",
+            "", f"[Hệ số của từng tầng và CI95 do C2 giao]({report_link(path)})"]
+
+
 def ablation_error_table(path, selection, fixed_refs, paired):
     """Show source-paired fixed-strength contrasts for the four locked attributes and raw KL."""
     attr_path = path.with_name("e3_type_errors.csv")
@@ -2397,7 +2453,11 @@ def frozen_ablations(path, selection, *, quality_folder=None):
     fixed_refs = [family + suffix for family in ABLATION_LABELS]
     quality_folder = quality_folder or path.parent
     checked_fad = quality_folder / "frozen_ablation_fad_k4.csv"
-    fad_file = checked_fad if checked_fad.is_file() else path.with_name("fad32.csv")
+    fad_file = quality_folder / "fad32.csv"
+    if checked_fad.is_file():
+        fad_file = checked_fad
+    elif not fad_file.is_file():
+        fad_file = path.with_name("fad32.csv")
     cells.update(fixed_ablation_fad(fad_file, selection, fixed_refs, panels, verified=fad_file == checked_fad))
     available_fixed = {metric for _, ref, metric in cells if ref in fixed_refs}
     fixed_metrics = (*METRICS, *(metric for metric in ("visqol", "fad_clap") if metric in available_fixed))
@@ -4149,6 +4209,8 @@ def main():
         if current_hc1 and selected:
             jobs = c2_dir / "jobs"
             frozen_mixture = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+            selection_lines.extend(frozen_label_gates(
+                jobs / "c2-v34-r2-frozen-label-gates32-r1/collected/round2-gates", selected, frozen_mixture))
             selection_lines.extend(ablation_stem_summary(
                 base / "sc203-c3-v34-hc1-ablation-stems17-k4-r1", selected, frozen_mixture, output=out))
             selection_lines.extend(vocal_pq_adjustments(

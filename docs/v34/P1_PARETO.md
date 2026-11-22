@@ -264,6 +264,29 @@ Hiệu lấy LSD của H-C1 trừ LSD của đối chứng. Giá trị âm nghĩ
 
 [Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/matched_lsd_visqol.csv)
 
+### Nhãn lỗi thay đổi hệ số cổng trong decoder bao nhiêu?
+
+Trong checkpoint H-C1, C2 so hệ số sigmoid g(t) với g(0) khi thay nhãn thật bằng vector 0. Cột cuối lấy độ chênh tuyệt đối so với hệ số hằng của bản bỏ nhãn được huấn luyện riêng. Đơn vị là điểm phần trăm của hệ số. C2 lấy trị tuyệt đối ở từng tầng và từng biến thể trước khi cân đều các tầng và các bài. CI95 lấy lại bài. Các biến thể mang cùng một nhãn đơn cho cùng giá trị g(t).
+
+| Panel | Tầng | Bài/cặp | g(t) trừ g(0) [CI95] | Độ dịch tuyệt đối [CI95] | Chênh tuyệt đối so bản bỏ nhãn [CI95] |
+|---|---|---:|---:|---:|---:|
+| FOCUS | Trung bình năm tầng | 28/140 | +0.265 [+0.186, +0.332] | +0.787 [+0.742, +0.831] | +0.776 [+0.730, +0.822] |
+| DEV_FIT32 | Trung bình năm tầng | 32/224 | +0.231 [+0.152, +0.303] | +0.871 [+0.838, +0.904] | +0.864 [+0.831, +0.897] |
+| Bản phối có giọng | Trung bình năm tầng | 17/119 | +0.161 [+0.064, +0.242] | +0.827 [+0.787, +0.869] | +0.821 [+0.780, +0.863] |
+| Dark | Trung bình năm tầng | 8/8 | +0.459 [+0.459, +0.459] | +1.013 [+1.013, +1.013] | +1.010 [+1.010, +1.010] |
+| Xband | Trung bình năm tầng | 8/9 | +0.348 [+0.348, +0.348] | +0.880 [+0.880, +0.880] | +0.862 [+0.862, +0.862] |
+| Comp | Trung bình năm tầng | 5/7 | +0.514 [+0.514, +0.514] | +0.636 [+0.636, +0.636] | +0.615 [+0.615, +0.615] |
+| Volume | Trung bình năm tầng | 17/18 | +0.435 [+0.435, +0.435] | +0.558 [+0.558, +0.558] | +0.537 [+0.537, +0.537] |
+| FOCUS | 1 | 28/140 | -0.001 [-0.129, +0.147] | +0.608 [+0.521, +0.700] | +0.623 [+0.543, +0.707] |
+| FOCUS | 2 | 28/140 | +0.468 [+0.270, +0.646] | +0.895 [+0.839, +0.955] | +0.873 [+0.815, +0.934] |
+| FOCUS | 3 | 28/140 | +0.366 [+0.216, +0.512] | +0.754 [+0.648, +0.861] | +0.724 [+0.613, +0.833] |
+| FOCUS | 4 | 28/140 | +0.498 [+0.329, +0.672] | +0.875 [+0.775, +0.973] | +0.866 [+0.770, +0.962] |
+| FOCUS | 5 | 28/140 | -0.009 [-0.189, +0.177] | +0.802 [+0.700, +0.901] | +0.796 [+0.692, +0.898] |
+
+Ở w=0.5, hệ số nhân phần dư là w × g(t). Trên FOCUS, thay vector 0 bằng nhãn thật làm hệ số nhân dịch tuyệt đối trung bình 0.393 [0.371, 0.415] điểm phần trăm. Bảng này mô tả cơ chế trên DEV_FIT. Các hiệu âm thanh của hai ablation được đo ở các bảng ghép theo bài.
+
+[Hệ số của từng tầng và CI95 do C2 giao](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-label-gates32-r1/collected/round2-gates/gate_response.csv)
+
 ### Đóng góp của stem và nhãn vào phục hồi giọng
 
 Trên 17 bài/119 cặp, bản đầy đủ ở w=0.5 đạt PQ bản phối 7.16587. ΔR là số điểm phần trăm phục hồi thêm. Ở cùng PQ, CI95 dùng lượt có giao. Trên giao chung, mỗi bộ tách chọn khoảng cách nhỏ nhất trong cả hai đối chứng ngay trong từng lượt. Mỗi lượt thiếu giao đóng góp 0 lần thắng.

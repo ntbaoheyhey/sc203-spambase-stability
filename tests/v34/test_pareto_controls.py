@@ -600,6 +600,10 @@ class ParetoControls(unittest.TestCase):
             self.assertNotIn("e3_paired.csv", report)
             quality = folder / "quality"
             quality.mkdir()
+            write_csv(quality / "fad32.csv", [dict(full, mean="-.010"), pending])
+            lines, _ = self.pareto.frozen_ablations(paired, selection, quality_folder=quality)
+            self.assertIn("-0.01000 [-0.02600, +0.00200]", "\n".join(lines))
+            self.assertNotIn("frozen_ablation_fad_k4.csv", "\n".join(lines))
             verified = dict(full, checkpoint_sha256="pinned", weight="0.5", metric="fad_clap",
                             comparison="same_w", k4_status="MATCH", mean="-.012")
             write_csv(quality / "frozen_ablation_fad_k4.csv", [verified, dict(verified, reference=refs[0], k4_status="REVIEW")])
@@ -631,6 +635,8 @@ class ParetoControls(unittest.TestCase):
         self.assertNotIn("| H-C1 w=", pilot)
         self.assertIn("| Toàn FOCUS | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | +34.62 [+3.82, +94.01] | +48.35 [+17.68, +125.28] | +13.73 [-38.64, +79.63]", report)
         self.assertIn("| Riêng xband | Bỏ stem | 7.99359 | 0.28439 | +592.48 [-529.37, +1008.90] | — | — | — |", report)
+        self.assertIn("| FOCUS | Trung bình năm tầng | 28/140 | +0.265 [+0.186, +0.332] | +0.787 [+0.742, +0.831]", report)
+        self.assertIn("0.393 [0.371, 0.415] điểm phần trăm", report)
         self.assertIn("frozen_vocal_mix_source_counts_k4.csv", report)
         self.assertIn("| Bỏ stem | Multi-Mel-SNR (dB) | 7.13271 | 0.40423 | -0.03102 | +0.06424 | +0.09526 [+0.05194, +0.17029]", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | 5/28 | 9537/10000 |", report)

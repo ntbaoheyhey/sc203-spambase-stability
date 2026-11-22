@@ -146,6 +146,8 @@
 
 - C2-175 đã tách Δ raw KL của H-C1 trước từng ablation thành đóng góp của 9 cặp xband và 131 cặp còn lại ở PQ toàn FOCUS 7,53381. P1 đặt cạnh phép so ở PQ riêng 7,99359 trên 8 bài/9 cặp. Cả hai CI95 của chênh lệch giữa hai đóng góp đều chứa 0. [Hai phạm vi và CI95 ghép theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-kl-split-r1/collected/round2-quality/xband_quality.csv)
 
+- C2-176 đã đo đáp ứng của năm cổng sigmoid trên checkpoint H-C1 đã khóa. P1 ghi hiệu có dấu, độ dịch tuyệt đối trong cùng checkpoint và khoảng cách tới hệ số hằng của bản bỏ nhãn đã huấn luyện riêng. Trên FOCUS 28/140, ở w=0,50, hệ số nhân nhánh phần dư dịch tuyệt đối 0,393 điểm phần trăm [CI95 0,371 đến 0,415]. Kết quả cơ chế còn ở mức thăm dò. [Tóm tắt theo panel và từng tầng](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-label-gates32-r1/collected/round2-gates/gate_response.csv)
+
 ## IN PROGRESS
 
 

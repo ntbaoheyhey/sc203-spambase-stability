@@ -37,7 +37,8 @@ def record_run(root, folder, manifest):
                                       'n_train','n_dev_fit','unit_tests','separator_calls','separator_seconds','control_smoke',
                                       'full_minus_control_loss','selection_basis','selected_w','pending_eligibility',
                                       'focus_minus_frozen_e3','xband_selected','focus_contributions','focus_both_higher_sources',
-                                      'recovery_gain','all_five_sources','pq_adjustment','focus_matched_quality','focus_xband_kl')
+                                      'recovery_gain','all_five_sources','pq_adjustment','focus_matched_quality','focus_xband_kl',
+                                      'mean_abs_gate_shift_pp')
                if k in result}
     if status == 'COMPLETE_W0_REFERENCE':
         for name, values in result['panels']['DEV_FIT32']['comparisons'].items():
