@@ -20,7 +20,7 @@ def capacity_read(call, sleep=time.sleep):
 
 
 def live_capacity(account, api=None, *, sleep=time.sleep):
-    from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
+    from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest, ApiGetKernelSessionStatusRequest
     api = api or authenticate(account)
     refs = set()
     for page in range(1, 101):
@@ -32,21 +32,25 @@ def live_capacity(account, api=None, *, sleep=time.sleep):
     else:
         raise RuntimeError('Incomplete live owner inventory; no admission')
     active = []; outside_active = 0
-    for ref in sorted(refs):
-        # Ambiguous/draft/status failures fail closed instead of undercounting.
-        sleep(.25)
-        status = capacity_read(lambda: api.kernels_status(ref),sleep).status.name
-        if status in {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}:
-            continue
-        if not ref.startswith(account+'/sc203-'):
-            outside_active += 1
-            continue
-        request = ApiGetKernelRequest()
-        request.user_name, request.kernel_slug = ref.split('/')
-        with api.build_kaggle_client() as client:
-            metadata = capacity_read(lambda: client.kernels.kernels_api_client.get_kernel(request),sleep).metadata
-        active.append(dict(kernel_ref=ref, status=status,
-            enable_gpu=bool(metadata.enable_gpu or metadata.enable_tpu)))
+    with api.build_kaggle_client() as client:
+        kernels = client.kernels.kernels_api_client
+        for ref in sorted(refs):
+            # Read every latest session, including queued work, on the same authenticated connection.
+            sleep(.25)
+            owner, slug = ref.split('/')
+            request = ApiGetKernelSessionStatusRequest()
+            request.user_name, request.kernel_slug = owner, slug
+            status = capacity_read(lambda: kernels.get_kernel_session_status(request), sleep).status.name
+            if status in {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}:
+                continue
+            if not ref.startswith(account+'/sc203-'):
+                outside_active += 1
+                continue
+            details = ApiGetKernelRequest()
+            details.user_name, details.kernel_slug = owner, slug
+            metadata = capacity_read(lambda: kernels.get_kernel(details), sleep).metadata
+            active.append(dict(kernel_ref=ref, status=status,
+                enable_gpu=bool(metadata.enable_gpu or metadata.enable_tpu)))
     return dict(observed_utc=datetime.now(timezone.utc).isoformat(), account=account,
         scope='Fully paginated owned kernels; live latest-session API states; includes QUEUED',
         inventory_count=len(refs), pages=page, fully_paginated=True,
