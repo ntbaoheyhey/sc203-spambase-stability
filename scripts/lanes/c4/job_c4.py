@@ -389,7 +389,7 @@ def main():
             if manifest.get('authority',{}).get('phase')=='v35-d3':
                 from d3_panel_v35 import hand_off_completed_render
                 hand_off_completed_render(folder,manifest)
-            if manifest.get('authority',{}).get('phase')=='v35-ext-blend' and status=='COMPLETE':
+            if manifest.get('authority',{}).get('phase') in ('v35-ext-blend','v35-val-blend') and status=='COMPLETE':
                 from ext_blend_job_v35 import deliver
                 deliver(folder, manifest)
         write(path,manifest)

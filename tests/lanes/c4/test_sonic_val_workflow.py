@@ -1,0 +1,207 @@
+import hashlib
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import soundfile as sf
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts/lanes/c4"))
+import ext_blend_v35 as blend
+import notify_lane as mail
+import selector_timing_v35 as timing
+from sonic_val_roster_v35 import registered_batches
+
+
+class FileDelivery(unittest.TestCase):
+    def test_interrupted_multicast_repairs_only_the_missing_pointer_and_preserves_legacy(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(mail.Path, "home", return_value=Path(folder)):
+            shared = Path(folder) / "Documents/ChatGPT/sc203-lanes"
+            shared.mkdir(parents=True)
+            real_pointer = mail.pointer
+
+            def break_second(directory, stamp, lane, mid, kind):
+                self.assertIn("Evidence for 20 rows", (directory / "OUTBOX_C4.md").read_text())
+                if lane == "C3":
+                    raise OSError("interrupted")
+                return real_pointer(directory, stamp, lane, mid, kind)
+
+            with patch.object(mail, "pointer", side_effect=break_second), self.assertRaises(OSError):
+                mail.append(("C2", "C3"), "C4-test", "INFO", "Evidence for 20 rows")
+            self.assertEqual(mail.recover(), 1)
+            self.assertFalse(mail.append(("C3", "C2"), "C4-test", "INFO", "Evidence for 20 rows"))
+            self.assertEqual(mail.recover(), 0)
+            for lane in ("C2", "C3"):
+                copy = (shared / f"INBOX_{lane}.md").read_text()
+                self.assertEqual(copy.count("ID C4-test TYPE INFO"), 1)
+                self.assertIn("OUTBOX_C4.md", copy)
+                self.assertNotIn("Evidence for 20 rows", copy)
+            historical = "## 2026-11-01T01:00:00Z FROM C4 TO C1 ID C4-old TYPE REQUEST\nOld full item\n"
+            (shared / "INBOX_C1.md").write_text(historical)
+            self.assertFalse(mail.append("C1", "C4-old", "INFO", "A retry"))
+            self.assertEqual((shared / "INBOX_C1.md").read_text(), historical)
+            self.assertNotIn("C4-old", (shared / "OUTBOX_C4.md").read_text())
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                mail.append("C3", "C4-test", "INFO", "Changed handoff")
+
+
+class RegisteredVAL(unittest.TestCase):
+    def test_population_and_original_float_curve_through_a_partial_release(self):
+        batches = registered_batches()
+        rows = {r: v for batch in batches.values() for r, v in batch.items()}
+        self.assertEqual((len(batches), len(rows), len({r["source_id"] for r in rows.values()})), (84, 1580, 279))
+        self.assertTrue(all(len(b) <= 21 for b in batches.values()))
+        self.assertFalse(set(timing.selector_ids().values()) & {r["source_id"] for r in rows.values()})
+        batch = batches["v001"]
+        key = next(iter(batch))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "native"
+            source.mkdir()
+            out = root / blend.VAL_OUT
+            out.mkdir()
+            ref = "c3/native"
+            x = np.linspace(-.4,.4,64, dtype=np.float32).reshape(32,2)
+            sf.write(source/"x.flac", x, blend.RATE, subtype="PCM_24")
+            sf.write(source/"s.wav", x[::-1], blend.RATE, subtype="PCM_16")
+            def pin(file):
+                return dict(ref=ref, version=2, path=file, sha256=hashlib.sha256((source/file).read_bytes()).hexdigest())
+            row = dict(batch[key], types=batch[key]["effect"].split("|"), status="READY", reason="", x=pin("x.flac"), s=pin("s.wav"))
+            c3 = dict(design_commit=blend.VAL_DESIGN, revision=blend.VAL_REVISION, role="held_out_for_design",
+                      status="FINAL", rows=[row])
+            projected = blend.val_release(c3, "v001", batch)
+            spec = dict(split="SONIC_VAL", design_commit=blend.VAL_DESIGN, shard_id="v001", expected=batch,
+                        input_manifest=dict(ref=ref, version=2, path="manifest.json"), kernel_ref="c4/render")
+            with patch.object(blend, "FULL", 32), patch.object(blend, "SUPPORT", 16):
+                manifest, new, reused, byte_count = blend.render(spec, projected, [], root, out)
+                self.assertEqual((manifest["status"], new, reused), ("PARTIAL", 1, 0))
+                self.assertGreater(byte_count, 0)
+                ready = [r for r in manifest["rows"] if r["status"] == "READY"]
+                self.assertEqual(len(ready), 16)
+                self.assertEqual((ready[0]["audio"], ready[-1]["audio"]), (row["s"], row["x"]))
+                expected = .05*sf.read(source/"x.flac")[0][:16] + .95*sf.read(source/"s.wav")[0][:16]
+                output, _ = sf.read(root/ready[1]["audio"]["path"], dtype="float32")
+                np.testing.assert_array_equal(output, expected.astype(np.float32))
+                _, new, reused, size = blend.render(spec, projected, [manifest], root, out)
+                self.assertEqual((new, reused, size), (0,1,0))
+                bad_key = list(batch)[1]
+                bad = dict(batch[bad_key], types=batch[bad_key]["effect"].split("|"), status="READY", reason="",
+                           x=dict(row["x"], path="absent.flac"), s=row["s"])
+                updated = blend.val_release(dict(c3, rows=[bad]), "v001", batch)
+                failed, *_ = blend.render(spec, updated, [manifest], root, out)
+                errors = [r for r in failed["rows"] if r["status"] == "ERROR"]
+                self.assertEqual(len(errors), 16)
+                self.assertTrue(all(r["row_id"] == bad_key and r["audio"] is None and r["reason"] for r in errors))
+                later, *_ = blend.render(spec, projected, [failed], root, out)
+                self.assertEqual(later["issues"][bad_key], failed["issues"][bad_key])
+            with self.assertRaises(ValueError):
+                blend.val_release(dict(c3, role="separator_selection"), "v001", batch)
+            with self.assertRaises(ValueError):
+                blend.val_release(dict(c3, rows=[dict(row, types=["wrong"])]), "v001", batch)
+            with self.assertRaises(ValueError):
+                blend.val_release(dict(c3, rows=[dict(row, prompt="different")]), "v001", batch)
+
+
+class SelectorTimes(unittest.TestCase):
+    def setUp(self):
+        self.ids = {"101_deg1": "101", "102_deg1": "102"}
+        self.key = ("c2/selector", 1)
+        settings = dict(device="cuda:0", dtype="float32", batch_size=1, tf32=True, tf32_cudnn=True, amp=False)
+        self.run = dict(key=self.key, image="same-image", summary={}, rows=[], manifest=dict(
+            input_manifest=dict(ref="c3/pr5", version=1, path="selector_pr5/manifest.json", sha256="c"*64), rows=[]))
+        for model in timing.MODELS:
+            self.run["summary"][model] = dict(settings=settings.copy(), gpu="Tesla T4", allocated_gpus=2,
+                used_gpus=1, torch="2.5.1", cuda="12.4", warmup_calls=0, weight_sha256="a"*64,
+                decoder_load_s=1, separator_load_s=2, post_pr5_wall_s=20)
+            for rid, sid in self.ids.items():
+                row = dict(row_id=rid, source_id=sid, separator=model, arm=model, status="READY", reason="",
+                           measurement_ref=self.key[0], measurement_version=1)
+                self.run["manifest"]["rows"].append(dict(row, reused=False, audio={"sha256":"b"*64}))
+                self.run["rows"].append(dict(row, read_s=1, separator_s=2, decoder_s=3, inference_s=5,
+                                             write_readback_s=1, row_wall_s=7, frames=blend.FULL, sample_rate=blend.RATE))
+        h = dict(image="same-image", active_gpu="Tesla T4", allocated_devices=["Tesla T4"]*2, torch_version="2.5.1",
+                 cuda_version="12.4", active_device="cuda:0", batch_rows=1, precision="FP32", tf32=True,
+                 amp=False, warm_up_rows=0)
+        self.stage = dict(ref="c3/pr5", version=1, file_sha256="c"*64, hardware=h, pr5_worker_wall_s=22, setup_s=5,
+                          model_load_s=3, rows=[dict(row_id=k, source_id=s, status="READY", timing_ref="c3/pr5")
+                                                for k,s in self.ids.items()])
+
+    def test_same_inputs_and_disjoint_measured_stages(self):
+        heads, rows = timing.tables(self.ids, [self.run], [self.stage])
+        self.assertEqual(len(rows), 6)
+        for h in heads:
+            self.assertEqual((h["full_direct_s"], h["full_staged_s"], h["post_pr5_wall_s"]), (None,37,20))
+            self.assertEqual(h["full_staged_s_per_audio_s"], 37/60)
+            self.assertEqual(h["paired_rows"], 2)
+            self.assertTrue(h["protocol_hardware_and_batch"])
+        for stage in [[], [dict(self.stage, rows=self.stage["rows"][:1])],
+                      [dict(self.stage, hardware=dict(self.stage["hardware"], active_gpu="P100"))]]:
+            if stage and len(stage[0]["rows"]) == 1:
+                with self.assertRaisesRegex(ValueError, "absent"):
+                    timing.tables(self.ids, [self.run], stage)
+            else:
+                heads,_ = timing.tables(self.ids, [self.run], stage)
+                self.assertTrue(all(h["full_staged_s"] is None for h in heads))
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            timing.tables(self.ids, [self.run,self.run], [self.stage])
+
+    def test_reads_c2_collection_format_and_refuses_a_dev_fixture(self):
+        protocol = json.loads(subprocess.check_output(["git", "show", blend.VAL_ROSTER_PIN+":docs/v35/sonic_val/pipeline.json"]))
+        weights = protocol["separator_set"]["weight_sha256"]
+        arms = protocol["selection"]["input_separator_arm_ids"]
+        manifest = self.run["manifest"]
+        manifest.update(design_commit=blend.VAL_DESIGN, role="VAL_SELECTOR", roster_sha256=timing.SELECTOR_SHA,
+                        weights=weights, checkpoint_sha256=timing.CHECKPOINT, freeze=protocol["primary_method"]["freeze"],
+                        w=0.5, native_frames=blend.FULL, sample_rate=blend.RATE, scoring_support=[0, blend.SUPPORT])
+        for entry, raw in zip(manifest["rows"], self.run["rows"]):
+            model = entry["separator"]
+            entry.update(arm=arms[model], weight_sha256=weights[model], w=0.5)
+            raw["arm"] = arms[model]
+            self.run["summary"][model]["weight_sha256"] = weights[model]
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            out = folder / "collected/selector"
+            out.mkdir(parents=True)
+            (folder/"manifest.json").write_text(json.dumps(dict(kernel_ref=self.key[0],version=1,code_commit=blend.VAL_ROSTER_PIN)))
+            (out/"manifest.json").write_text(json.dumps(manifest))
+            result = dict(split="VAL_SELECTOR", arms=self.run["summary"])
+            (out/"result.json").write_text(json.dumps(result))
+            with (out/"timing.csv").open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(self.run["rows"][0]))
+                writer.writeheader()
+                writer.writerows(self.run["rows"])
+            loaded = timing.load_c2(folder)
+            self.assertEqual(loaded["key"], self.key)
+            headers,_ = timing.tables(self.ids, [loaded], [])
+            self.assertEqual(headers[0]["post_pr5_wall_s"], 20)
+            (out/"result.json").write_text(json.dumps(dict(result, split="DEV_FIT")))
+            with self.assertRaisesRegex(ValueError, "selector outputs"):
+                timing.load_c2(folder)
+
+    def test_reuse_keeps_original_time_and_missing_rows_keep_their_reason(self):
+        import copy
+        retry = copy.deepcopy(self.run)
+        retry["key"] = ("c2/retry",1)
+        for row in retry["manifest"]["rows"]:
+            row["reused"] = True
+        for a in retry["summary"].values():
+            a["post_pr5_wall_s"] = 4
+        headers,_ = timing.tables(self.ids, [self.run, retry], [self.stage])
+        self.assertEqual((headers[0]["native_audio_s"], headers[0]["post_pr5_wall_s"], headers[0]["reused_observations"]), (60,24,2))
+        headers,_ = timing.tables(self.ids, [retry], [self.stage])
+        self.assertIsNone(headers[0]["post_pr5_s_per_audio_s"])
+        self.run["manifest"]["rows"][0].update(status="ERROR", reason="worker error", audio=None)
+        self.run["rows"][0].update(status="ERROR", reason="worker error")
+        headers,tracks = timing.tables(self.ids, [self.run], [self.stage])
+        self.assertEqual((headers[0]["error_observations"], headers[0]["native_audio_s"], headers[0]["paired_rows"]), (1,30,1))
+        self.assertIsNone(headers[0]["full_staged_s"])
+        self.assertIn("worker error", tracks[0]["missing"])
+        headers,tracks = timing.tables(timing.selector_ids(), [], [])
+        self.assertTrue(all(h["ready_rows"] == 0 and h["planned_rows"] == 168 and h["post_pr5_wall_s"] is None for h in headers))
+        self.assertEqual(len(tracks),72)

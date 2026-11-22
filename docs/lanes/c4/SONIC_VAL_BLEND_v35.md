@@ -1,0 +1,28 @@
+# BLEND 16 mức trên SonicMaster VAL
+
+C4 so H-C1 với cùng X và S trên 279 bài, 1.580 biến thể thuộc hợp FOCUS/vocal của C1-171. Tối đa có 25.280 khóa row_id × α, gồm 3.160 alias và 22.120 nội điểm. Trong đó 213 bài có giọng với 1.491 biến thể. Manifest đánh giá giữ riêng có 307 bài/2.149 biến thể. C1-170 đã dành 24 bài khác cho việc chọn bộ tách đầu vào. [Manifest C1-171](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3696f8f3b91fa6f845835fa2fc24acfa289d9786/docs/v35/sonic_val/README.md) · [Quy tắc C1-165](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e86c43c5171c26214ea84aa6e76497b2f732548b/docs/v35/SONIC_VAL_DESIGN.md)
+
+Runner lấy hàng có `focus_union=true` trực tiếp từ manifest C1, SHA-256 `62b453c08515a07e2335814fbb8b957de8bcc230275d43e95a6ddaafe4413c37`. C4 đóng gói theo thứ tự source_id, tối đa 21 biến thể mỗi lượt CPU và giữ trọn mỗi bài trong một lượt. 84 lô `v001…v084` có thể nhận dữ liệu từ bất kỳ shard nào của C3. Tên lô của C4 chỉ xác định cách lưu đầu ra. [Mã chia lô từ manifest gốc](../../../scripts/lanes/c4/sonic_val_roster_v35.py)
+
+**Dữ liệu giao từ C3.** C4 cần locator private có ref, version và path của JSON chứa đúng X và S dùng cho H-C1. Runner đọc `design_commit=e86c43c5171c26214ea84aa6e76497b2f732548b`, `revision=04cc0dd51ff748b41373308d9ee152796c840233`, `role=held_out_for_design`, `status` và `rows`. Mỗi hàng mang row_id, source_id, prompt, mảng types theo đúng thứ tự, status, reason, x và s. Với hàng READY, hai locator phải có phiên bản. C4 cũng nhận pin phát hành C1-171 ở design_commit và digest roster C1-171 thay cho trường revision. Worker đối chiếu digest của chính JSON trên Kaggle. Chỉ mở FLAC X gốc và WAV S PCM16 đọc lại. Mọi nút dùng cùng gain và đoạn [0, 1.320.960) của 1.323.000 khung stereo 44,1 kHz. Hai đầu mút trỏ về tệp gốc. 14 nội điểm dùng cùng hàm float64 và WAV FLOAT32 của FREEZE. [Runner](../../../scripts/lanes/c4/ext_blend_v35.py) · [Bằng chứng 16 nút trên DEV_FIT](EXT_BLEND_v35.md)
+
+Các lệnh sau chạy từ gốc worktree C4, với JSON C3 đã thu và locator trong thông báo phát hành. Lệnh đầu liệt kê số hàng READY giao với từng lô. Lệnh prepare in thư mục cần submit hoặc trả lại lượt đã hoàn tất khi mọi đầu vào khớp.
+
+~~~sh
+python scripts/lanes/c4/sonic_val_roster_v35.py --release "$c3_json"
+python scripts/lanes/c4/ext_blend_job_v35.py prepare-val hoangan269 "$c3_json" --shard "$batch" --ref "$c3_ref" --version "$c3_version" --path "$c3_path"
+python scripts/lanes/c4/ext_blend_job_v35.py submit "$job_folder"
+python scripts/lanes/c4/ext_blend_job_v35.py coverage --val
+~~~
+
+Trong `c4-val-blend/manifest.json`, từng khóa ghi nguồn waveform hoặc alias, tình trạng và nguyên nhân thiếu. Lượt bổ sung giữ các locator đã phát hành. Collector cấp quyền đọc cho các tài khoản chấm của C3, lưu chi phí và độ phủ, rồi ghi tin vào OUTBOX_C4 và con trỏ vào INBOX_C3 theo cùng ID. Chỉ mục VAL được ghi khi có kết quả. C3 dựng đường BLEND tại PQ của bản phối, báo số bài và biến thể ghép được cùng tỷ lệ giao, bao gồm các lượt thiếu giao trong mẫu số. [Hợp đồng về hai câu hỏi nghiên cứu](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3696f8f3b91fa6f845835fa2fc24acfa289d9786/docs/v35/sonic_val/pipeline.json)
+
+**Bảng timing cho mẫu chọn.** C2 đo thời gian worker và từng biến thể khi phục hồi. C3 đo chặng PR5 trên cùng hàng. Trình tổng hợp nhận các thư mục job C2 bằng `--c2-job` và từng manifest PR5 bằng `--pr5-manifest`, kể cả các lượt đã dùng để resume. Nó ghép ref, version và digest, kiểm tập khóa, cấu hình thiết bị và tính một lần cho mỗi giây đầu vào đã hoàn tất. Bảng theo bài giữ từng ID còn thiếu và nguyên nhân. Cột tổng nối tiếp chỉ có số khi hai chặng cùng phạm vi. [Quy ước thời gian C4-v35-015](SELECTOR_TIMING_v35.md) · [Mã tổng hợp](../../../scripts/lanes/c4/selector_timing_v35.py) · [Bảng theo bộ tách](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv) · [Bảng theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
+
+Ở bàn giao C3-VAL24-NATIVE-R1-C4 ngày 22/11, C3 đã đưa đủ X/C của 168/168 biến thể lên Kaggle. Worker stage dùng 703,1594 giây cho vận chuyển và kiểm 24 bài. Các ô thời gian nạp mô hình, suy luận và tổng pipeline hiện để trống cho tới khi có kết quả PR5 và phục hồi tương ứng. [Bản phát hành X/C riêng tư](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-val-selector-stage24-r1/output)
+
+~~~sh
+python scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$c3_pr5_json" --output outputs/lanes/c4/sonic_val_v35
+~~~
+
+Truyền từng lượt bổ sung bằng cách lặp lại đối số tương ứng. Cột `post_pr5_wall_s` gồm nạp mô hình và I/O của C2. Cột `full_staged_s` cộng thời gian này với `pr5_worker_wall_s − setup_s` từ C3, gồm nạp PR5, dựng S và xuất latent trung gian. Biên thời gian của hai worker tách rời. Lần đo trọn pipeline bằng một đồng hồ có cột riêng. Mỗi bảng theo dõi số hàng so được và ref/version gốc. [Phép thử công thức, resume và dữ liệu thiếu](learn/sonic_val_timing_v35.md)

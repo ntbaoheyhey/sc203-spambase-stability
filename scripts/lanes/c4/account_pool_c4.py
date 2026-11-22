@@ -49,12 +49,17 @@ def member_keys(policy):
 def ext_output_audience(recipients, kernels, datasets=()):
     lease = c4_guard()
     if datasets or not kernels or not recipients or not set(recipients) <= set(lease["leases"]["C3"]):
-        raise ValueError("The released EXT audio can be shared only with a current C3 viewer")
+        raise ValueError("Released comparator audio requires a current C3 viewer")
     for ref in kernels:
         owner, slug = ref.split("/")
         c4_guard(owner, ref)
-        if not re.fullmatch(r"sc203-c4-v35-ext-blend-s00[1-8]-[0-9a-f]{12}-r[1-9][0-9]*", slug):
-            raise ValueError("Expected a C4-owned production C1-163 blend shard")
+        if not re.fullmatch(r"sc203-c4-v35-(?:ext-blend-s00[1-8]|val-blend-v[0-9]{3})-[0-9a-f]{12}-r[1-9][0-9]*", slug):
+            raise ValueError("Expected a C4-owned production blend shard")
+        if "-val-blend-" in slug:
+            from sonic_val_roster_v35 import registered_batches
+            batch = slug.split("-val-blend-")[1].split("-")[0]
+            if batch not in registered_batches():
+                raise ValueError("Unregistered VAL output batch")
 
 
 def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):

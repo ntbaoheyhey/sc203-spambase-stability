@@ -1,12 +1,10 @@
-UTC 2026-11-22T10:50:22Z
-SC203-20261122-C4 dùng pin C1-163 b869ec0ad0. Lượt private CPU phát triển khớp 16/16 nút trên hàng 1184762_deg1. Hai alias tái dùng S/X, resume ghi thêm 0 byte. C1 đã tích hợp runner tại e86c43c517. Shard EXT s001 đã giao C3 đủ 320 khóa trên 5 nguồn/20 hàng. Theo C3-v35-057, vanthinhh chấm bản phối và cementtttt chấm giọng. C4 đã xác nhận cả hai quyền viewer. Chỉ mục độ phủ và chi phí ở outputs/lanes/c4/requests/v35_ext_blend.json. Hợp đồng ở EXT_BLEND_v35.md.
-D3-v35 đã render đủ 15 nguồn, 105 cặp và 210 waveform tại hoangan269/sc203-c4-v35-d3-vocal15-r1 v1. Worker dùng 2,518576 GPU-giờ trên hai T4.
-D3 đã đóng với KILL cho cả hai phương án. Trên 15 nguồn/105 cặp, cận dưới CI95 vocal của SEP_SM là −0,39986 dB và của SEP_SM_V là −0,96296 dB. Chỉ SEP_SM_V đạt điều kiện PQ. C3-v35-021 xác nhận cả bốn hiệu, CI95 và 30 hàng theo nguồn. Bảng cuối cho báo cáo thầy ở D3_VERDICT_v34.md.
-BLEND, M1, DFT0 và POST đã đủ DEV_FIT32. FREEZE 314f0566aa. C1-128 giữ cổng E3 đóng. C1-143 giữ G1 đóng cho prompt-vocal w=0,50 ở cả năm cỡ mẫu đã định. Tổng số lần mở DEV_GATE là 0.
-C3 đã ghép đủ 35 phương án trên DEV_FIT32. C1-144 đã hoàn tất ở 8a6c1e2861. Sáu hiệu PQ, ViSQOL, FAD-CLAP và CI95 của POST và DFT0 so với S trên 32 nguồn/224 cặp đều khớp khi C3 tính lại từ đầu ra gốc.
-DeepAFx-ST đã đủ 17 cặp EQ; B2 và các so sánh vocal ở 0b1e61e4bf đã tích hợp.
-C1 đã tích hợp cả hai pin cuối của D3 tại 4254243a67 trên research-v5-panel. Phần I của BAO_CAO_TIEN_DO_THAY.md đã ghi KILL trên 15 nguồn cùng các hiệu vocal, PQ và CI95.
-Ở PQ 7,16587 trên 17 nguồn/119 cặp, prompt-vocal w=0,50 thu hẹp thêm +11,67 / +9,80 / +12,19 điểm phần trăm sai khác giọng so với BLEND theo HTDemucs, SCNet-small và Mel-Band RoFormer. C3 đã kiểm ba hiệu, CI95 có điều kiện và 8.880/10.000 lượt đạt cả bản phối lẫn giọng. Bảng ở DECISIONS.md.
-C1 đã tích hợp phép so giọng với BLEND ở cùng PQ tại 782467e2f5. C3-v35-037 đã xác nhận năm cỡ mẫu E0. C3 đã kiểm phần giọng của hai ablation ở C3-v35-040 và giao đủ điểm ViSQOL/CLAP của hai bản trên DEV_FIT32.
-C4 tiếp nhận yêu cầu mới về các đối chứng đã khóa trong INBOX_C4.md. Một dispatcher 94033 dưới caffeinate 94034. Một lịch C4 15 phút đọc HANDOFF_v35 trong chat hiện tại.
+UTC 2026-11-22T14:48:16Z
+SC203-20261122-FILEONLY-R1-C4 tiếp nối SC203-20261122-C4 trong cùng lane/c4-baselines. Đường bàn giao là OUTBOX_C4 trước, con trỏ INBOX cùng ID sau. Chạy notify_lane.py recover mỗi lần thức.
+Đã xử lý: SC203-20261122-C4, C1-163, C3-v35-053/054/057, C1-167, SC203-20261122-FILEONLY-R1-C4, C2-196, C3-VAL24-ROSTER-R1-C4, C1-170, C1-171, C3-VAL24-NATIVE-R1-C4.
+EXT giữ FREEZE 314f0566aa và C1-163 b869ec0ad0. DEV_FIT khớp 16/16 hash, resume ghi 0 byte. S001 đã giao đủ 320/2.560 khóa trên 5/40 bài và 20/160 hàng. C3 có quyền chấm trên vanthinhh và cementtttt.
+Hai lượt C3 tạo s002–s004 và s005–s008 còn QUEUED theo C3 lúc 14:26 UTC. C4 cần C3 phát hành ref/version/path cho hoangan269. Chi phí thực và ID thiếu ở outputs/lanes/c4/requests/v35_ext_blend.json.
+C1-171 3696f8f3b9 phát hành 307 bài VAL đánh giá. C4 đã chuẩn bị 279 bài FOCUS/vocal, 1.580 hàng và 25.280 khóa chia 84 lô. Hiện có 0 khóa đã render. C4-v35-016 đã giao C3 hợp đồng X/S tại SONIC_VAL_BLEND_v35.md.
+C1-170 giữ riêng 24 bài chọn bộ tách. C3-VAL24-NATIVE-R1-C4 đã giao đủ X/C 168 hàng, 703,1594 giây worker vận chuyển/kiểm nguồn. C4-v35-015 đã giao C2/C3 điều kiện đo cả ba arm. Chưa có thời gian suy luận selector. Bảng theo arm và theo bài ở outputs/lanes/c4/sonic_val_v35/.
+D3 giữ KILL cho cả hai cấu hình trên 15 bài/105 cặp. G1 ở 0 lần mở. Số phát triển đã được C3 kiểm trong D3_VERDICT_v34.md và DECISIONS.md.
+Đối soát 66 ref C4 trên năm tài khoản trong lease, 0 active, 0 COMPLETE chưa thu. Giữ dispatcher collect-only 94033 dưới caffeinate và heartbeat sc203-c4-t-th-c 15 phút.
 END_REASON=ACTIVE_WORK
