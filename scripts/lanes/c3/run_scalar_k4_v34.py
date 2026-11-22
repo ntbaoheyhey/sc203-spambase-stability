@@ -369,6 +369,24 @@ def reported_vocal_mix_sources(freeze):
     return dict(commit=pin, target_pq=result['target_panel_pq'], rows=rows, songs=songs)
 
 
+def reported_spectral_adjustment(freeze):
+    pin = '7a31b262e2de12e230d1e0c163d8365d8ba80866'
+    folder = 'outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/'
+    def read(filename):
+        return subprocess.check_output(['git','show',pin+':'+folder+filename],text=True)
+    result = json.loads(read('result.json'))
+    assert result['status']=='COMPLETE_PAIRED_QUALITY_PROFILE'
+    assert (result['freeze_commit'],result['selected_w'])==(freeze['freeze_commit'],freeze['weight'])
+    assert (result['seed'],result['draws'])==(20261120,10000)
+    rows = [r for r in csv.DictReader(io.StringIO(read('panel_quality.csv')))
+            if r['scope']=='FOCUS_union' and r['metric'] in ('kl','lsd') and r['comparison'] in ('same_w','matched_panel_pq')]
+    assert len(rows)==8 and {(r['metric'],r['comparison'],r['control']) for r in rows}=={
+        (m,mode,name) for m in ('kl','lsd') for mode in ('same_w','matched_panel_pq') for name in ('no-vocal','no-prompt')}
+    assert all((r['n_sources'],r['n_pairs'],r['draws'],r['seed'],r['status'])==('28','140','10000','20261120','COMPLETE')
+               and float(r['target_w'])==freeze['weight'] for r in rows)
+    return dict(commit=pin,rows=rows)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('submit','collect'))
@@ -401,8 +419,13 @@ if __name__ == '__main__':
                        help='Check C2-171 counts of songs gaining on both mixture and all three stem endpoints at matched PQ')
     check.add_argument('--ablation-types-k4',action='store_true',
                        help='Check the twelve C1-154 locked single-error effects and strongest matched weights from the original PQ/fast batches')
+    check.add_argument('--spectral-pq-adjust-k4',action='store_true',
+                       help='Check C1-158 paired changes in raw KL and LSD from matching ablation PQ on FOCUS')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.spectral_pq_adjust_k4:
+            collect(args.owner,args.name,{'frozen_spectral_pq_adjust_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.vocal_mix_sources_k4:
             collect(args.owner,args.name,{'frozen_vocal_mix_source_counts_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
             raise SystemExit(0)
@@ -514,7 +537,8 @@ if __name__ == '__main__':
                       analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
             kernels=[source_ref,k4_ref]
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
-        elif args.frozen_ablation_k4 or args.ablation_attributes_k4 or args.ablation_source_counts_k4 or args.ablation_types_k4:
+        elif (args.frozen_ablation_k4 or args.ablation_attributes_k4 or args.ablation_source_counts_k4
+              or args.ablation_types_k4 or args.spectral_pq_adjust_k4):
             from guard_c3 import guard
             published = args.frozen_ablation_k4 or args.ablation_attributes_k4
             if published:
@@ -527,11 +551,13 @@ if __name__ == '__main__':
             kernels = [plan['batch'],*(c['ref'] for c in controls)]
             if published:
                 kernels.append(published)
-            if args.frozen_ablation_k4 or args.ablation_source_counts_k4 or args.ablation_types_k4:
+            if not args.ablation_attributes_k4:
                 spec.update(frozen_ablation_k4=plan,original=original,e3_plan=component_plan_id(original,lock,2240))
                 kernels.append(original)
                 if args.ablation_source_counts_k4:
                     spec['source_count_report']=reported_ablation_source_counts(plan)
+                if args.spectral_pq_adjust_k4:
+                    spec['spectral_adjustment_report']=reported_spectral_adjustment(plan)
                 if args.ablation_types_k4:
                     pin = '5620143f62a9d1845afec9fe7ce766b3247f8d39'
                     file = 'outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv'

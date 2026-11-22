@@ -266,8 +266,12 @@ if __name__=='__main__':
         if args.full_design_k4_from:
             power_table='frozen_full_design_k4.csv'
             outputs={power_table}
+        optional = outputs - {power_table} if args.joint_power else set()
+        if args.ablation_fad_k4:
+            # The mixed-quality worker writes the source and spectral tables before starting FAD.
+            optional = outputs
         collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
-                include_failed=args.joint_power, optional_on_failure=outputs - {power_table} if args.joint_power else ())
+                include_failed=args.joint_power or args.ablation_fad_k4, optional_on_failure=optional)
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')

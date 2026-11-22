@@ -1,15 +1,54 @@
+import io
 import json
+import runpy
 import sys
 import unittest
-from contextlib import nullcontext
+from contextlib import nullcontext, redirect_stdout
 from importlib.util import find_spec
 from pathlib import Path
-from tempfile import TemporaryFile
+from tempfile import TemporaryDirectory, TemporaryFile
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 
 class KaggleMetadataReads(unittest.TestCase):
+    def test_terminal_ablation_collection_preserves_available_tables_and_reports_missing_ones(self):
+        scripts = Path(__file__).resolve().parents[3]/'scripts/lanes/c3'
+        launcher = scripts/'refresh_scores_v34.py'
+        owner, name = 'fixture', 'sc203-c3-v34-ablations-test'
+        table = 'matched_lsd_visqol.csv'
+        args = [str(launcher),'collect',owner,name,'--ablation-batch','fixture/sc203-c3-v34-input',
+                '--fad','--ablation-fad-k4','--matched-lsd-visqol']
+        entries = [SimpleNamespace(file_name='devfit32/'+table,url='fixture-csv'),
+                   SimpleNamespace(file_name='devfit32/fad_draws.npz',url='fixture-private-draws')]
+        api = Mock()
+        with patch.object(sys,'path',[str(scripts),*sys.path]), TemporaryDirectory() as tmp:
+            import devfit32_inputs_v34
+            import kaggle_v34
+            target = Path(tmp)/'devfit32_v34'/name/table
+            payload = b'scope,metric\nFOCUS_union,visqol\n'
+            with (patch.object(sys,'argv',args), patch.object(devfit32_inputs_v34,'OUT',Path(tmp)),
+                  patch.object(kaggle_v34,'guard'), patch.object(kaggle_v34,'authenticate',return_value=api),
+                  patch.object(kaggle_v34,'output_pages',return_value=[SimpleNamespace(files=entries)]),
+                  patch('requests.get',return_value=Mock(content=payload)) as fetch):
+                api.kernels_status.return_value.status.name = 'RUNNING'
+                runpy.run_path(str(launcher),run_name='__main__')
+                fetch.assert_not_called()
+                api.kernels_status.return_value.status.name = 'ERROR'
+                with redirect_stdout(io.StringIO()) as log:
+                    runpy.run_path(str(launcher),run_name='__main__')
+                self.assertEqual(target.read_bytes(),payload)
+                self.assertIn('frozen_ablation_fad_k4.csv', log.getvalue())
+                fetch.assert_called_once_with('fixture-csv',timeout=90)
+                api.kernels_status.return_value.status.name = 'COMPLETE'
+                with self.assertRaisesRegex(RuntimeError,'Missing output tables'):
+                    runpy.run_path(str(launcher),run_name='__main__')
+                api.kernels_status.return_value.status.name = 'CANCELLED'
+                entries.clear()
+                with self.assertRaisesRegex(RuntimeError,'Missing output tables'):
+                    runpy.run_path(str(launcher),run_name='__main__')
+                self.assertEqual(target.read_bytes(),payload)
+
     @unittest.skipUnless(find_spec('kagglesdk'),'uses the pinned Kaggle SDK environment')
     def test_cross_account_c3_input_is_private_and_save_runs_as_consumer(self):
         root = Path(__file__).resolve().parents[3]

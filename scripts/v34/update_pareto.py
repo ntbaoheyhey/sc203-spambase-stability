@@ -1995,7 +1995,7 @@ def xband_ablation_kl(folder, selection, operating_path):
             f"[Phân rã và hiệu ở hai đích PQ của C2]({report_link(path)})"]
 
 
-def matched_ablation_spectra(folder, selection, operating_path):
+def matched_ablation_spectra(folder, selection, operating_path, *, verification=None):
     """Read raw KL contrasts and paired spectral changes when matching the control PQ."""
     manifest = folder / "result.json"
     path = folder / "panel_quality.csv"
@@ -2014,6 +2014,7 @@ def matched_ablation_spectra(folder, selection, operating_path):
              and r["metric"] in ("kl", "lsd") and r.get("target_w") and r.get("control_w")
              and float(r["target_w"]) == float(r["control_w"]) == selection["selected_w"]}
     lines, adjustments = [], []
+    displayed_focus = {}
     for r in data:
         metric = r["metric"]
         if ((metric, r["unit"]) not in (("kl", "raw_KL"), ("lsd", "dB"))
@@ -2049,6 +2050,8 @@ def matched_ablation_spectra(folder, selection, operating_path):
         fields = ("match_minus_fixed", "match_minus_fixed_lo", "match_minus_fixed_hi")
         change = raw_kl_interval(r, *fields) if metric == "kl" else effect_interval(r, *fields)
         adjustments.append(f"{prefix} | {label} | {strength} | {at_w} | {at_pq} | {change} | {coverage} |")
+        if scope == "FOCUS_union":
+            displayed_focus[control, metric] = r
     report = []
     if lines:
         report = ["", "### Raw KL khi thêm nhãn hoặc stem tại PQ của từng panel", "",
@@ -2068,6 +2071,22 @@ def matched_ablation_spectra(folder, selection, operating_path):
                        "| Hiệu ở cùng PQ | Phần thay đổi [CI95 có điều kiện] | Có giao / tổng |",
                        "|---|---|---|---:|---:|---:|---:|---:|", *adjustments, "",
                        f"[Các chênh lệch ghép trên cùng lượt nguồn]({report_link(path)})"))
+        checked = set()
+        for r in optional_summary(verification):
+            key = r["control"], r["metric"]
+            matched = displayed_focus.get(key)
+            if (not matched or r["k4_status"] != "MATCH" or r["scope"] != "FOCUS_union"
+                    or r["comparison"] != "matched_panel_pq" or r["arm"] != selection["selected_arm"]
+                    or r["checkpoint_sha256"] != selection["checkpoint_sha256"] or r["freeze_commit"] != result["freeze_commit"]):
+                continue
+            if any(r[k] != matched[k] for k in ("n_sources", "n_pairs", "seed", "draws", "supported_draws", "unit")):
+                raise ValueError(f"The independent spectral check uses different draws for {key}")
+            if any(not math.isclose(float(r[k]), float(matched[k]), abs_tol=1e-10, rel_tol=0)
+                   for k in ("target_panel_pq", "control_w", "match_minus_fixed", "match_minus_fixed_lo", "match_minus_fixed_hi")):
+                raise ValueError(f"The independently checked spectral change differs for {key}")
+            checked.add(key)
+        if checked == {(c, m) for c in controls for m in ("kl", "lsd")}:
+            report[-1] += f" · [Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158]({report_link(verification)})"
     return report
 
 
@@ -4255,7 +4274,8 @@ def main():
             spectra = jobs / "c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality"
             if not (spectra / "panel_quality.csv").is_file():
                 spectra = jobs / "c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality"
-            selection_lines.extend(matched_ablation_spectra(spectra, selected, frozen_mixture))
+            selection_lines.extend(matched_ablation_spectra(spectra, selected, frozen_mixture,
+                verification=base / "sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv"))
             selection_lines.extend(xband_ablation_kl(
                 jobs / "c2-v34-r2-xband-kl-split-r1/collected/round2-quality", selected, frozen_mixture))
             selection_lines.extend(matched_ablation_types(

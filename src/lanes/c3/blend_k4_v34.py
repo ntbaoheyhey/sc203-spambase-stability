@@ -13,24 +13,24 @@ from matched_power_v34 import matched_fidelity
 from scalar_k4_v34 import ARMS, DRAWS, METRICS, SEED, mounted, read_component_batch, read_practical_e3, read_table
 
 
-def panel_means(keys, members, observations, grid, *, candidates=ARMS):
+def panel_means(keys, members, observations, grid, *, candidates=ARMS, metrics=METRICS):
     groups = defaultdict(list)
     for key in sorted(keys):
         groups[members[key]['source_id']].append(key)
     sources = sorted(groups)
     arms = [*candidates, *grid]
-    values = np.empty((len(sources), len(arms), len(METRICS)))
+    values = np.empty((len(sources), len(arms), len(metrics)))
     for i, sid in enumerate(sources):
         variants = groups[sid]
         for j, arm in enumerate(arms):
-            values[i,j] = [math.fsum(observations[k,arm][m] for k in variants) / len(variants) for m in METRICS]
+            values[i,j] = [math.fsum(observations[k,arm][m] for k in variants) / len(variants) for m in metrics]
     assert np.isfinite(values).all()
     n = len(sources)
     sampled = np.random.Generator(np.random.PCG64(SEED)).integers(n, size=(DRAWS,n))
     counts = np.zeros((DRAWS+1,n), dtype=np.int16)
     counts[0] = 1
     np.add.at(counts[1:], (np.arange(DRAWS)[:,None], sampled), 1)
-    return (counts @ values.reshape(n,-1) / n).reshape(DRAWS+1,len(arms),len(METRICS)), n
+    return (counts @ values.reshape(n,-1) / n).reshape(DRAWS+1,len(arms),len(metrics)), n
 
 
 def mean_crossings(target, curve, grid, metric_index):

@@ -635,6 +635,8 @@ class ParetoControls(unittest.TestCase):
         self.assertNotIn("| H-C1 w=", pilot)
         self.assertIn("| Toàn FOCUS | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | +34.62 [+3.82, +94.01] | +48.35 [+17.68, +125.28] | +13.73 [-38.64, +79.63]", report)
         self.assertIn("| Riêng xband | Bỏ stem | 7.99359 | 0.28439 | +592.48 [-529.37, +1008.90] | — | — | — |", report)
+        self.assertIn("Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158", report)
+        self.assertIn("frozen_spectral_pq_adjust_k4.csv", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem | Raw KL (10⁻⁶) | 0.39662 | +7.24 | +82.97 | +75.73 [+38.59, +191.82] | 9537/10000 |", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem | LSD (dB) | 0.39662 | -0.02505 | -0.58431 | -0.55926 [-1.20783, -0.32324] | 9537/10000 |", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ nhãn | LSD (dB) | 0.52448 | -0.01578 | +0.04986 | +0.06563 [+0.00830, +0.43911] | 10000/10000 |", report)

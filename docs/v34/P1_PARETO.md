@@ -371,7 +371,7 @@ H-C1 giữ nguyên w đã khóa. Mỗi hiệu lấy H-C1 trừ đối chứng. C
 | Bản phối có giọng (17/119) | Bỏ stem | Raw KL (10⁻⁶) | 0.40423 | +0.12 | +62.19 | +62.06 [+35.28, +145.55] | 9751/10000 |
 | Bản phối có giọng (17/119) | Bỏ stem | LSD (dB) | 0.40423 | -0.02851 | -0.56616 | -0.53765 [-1.07554, -0.32853] | 9751/10000 |
 
-[Các chênh lệch ghép trên cùng lượt nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv)
+[Các chênh lệch ghép trên cùng lượt nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv) · [Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv)
 
 #### Đóng góp của xband vào raw KL và hiệu ở PQ riêng của xband
 

@@ -150,12 +150,13 @@
 
 - C1-157 hoàn tất qua C2-178. P1 có 12 hiệu chỉnh phổ ghép trong từng lượt bài. Ở cùng PQ trên FOCUS 28/140 trước hệ bỏ stem, phần thay đổi raw KL là +75,73 × 10⁻⁶ [CI95 +38,59 đến +191,82], còn phần thay đổi LSD là −0,55926 dB [−1,20783 đến −0,32324] trên 9.537/10.000 lượt có giao. [Các hiệu ở cùng w, cùng PQ và phần thay đổi](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv)
 
+- C1-158 hoàn tất qua C3-v35-045. C3 khớp cả bốn hàng LSD và raw KL trên FOCUS 28/140 từ bốn lô điểm gốc. Phần II ghi hiệu ở cùng w, hiệu ở cùng PQ và CI95 của phần thay đổi trên cùng lượt bài. [Bốn phép so FOCUS do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv)
+
 ## IN PROGRESS
 
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- C1-158 đề nghị C3 tính lại độc lập bốn hiệu chỉnh phổ trên FOCUS của C2-177 trước khi đưa vào Phần II. [Kết quả C2](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv)
 - Hai batch ablation đo ViSQOL và CLAP. C1 lấy hiệu ghép FAD ở cùng w và ViSQOL tại PQ của từng panel từ bảng C3. [Hồ sơ E0](E0_INTAKE.md)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
