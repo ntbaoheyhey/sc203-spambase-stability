@@ -1,5 +1,6 @@
 """Aggregate original private VAL score records. Only technical status is collected by default."""
 import json
+import hashlib
 import math
 from pathlib import Path
 import sys
@@ -19,6 +20,17 @@ def mounted(root, ref, relative):
 def read_records(path):
     with path.open() as stream:
         return [json.loads(line) for line in stream if line.strip()]
+
+
+def native_paths(root, batch):
+    roles={batch['cache']:'val_native_scores/status.json',batch['stage']:'val_eval_stage/manifest.json',
+           batch['shared']:'val_eval_pr5/manifest.json',**{ref:'c4-val-blend/manifest.json' for ref in batch['blends']}}
+    paths={ref:mounted(root,ref,name) for ref,name in roles.items()}
+    if (batch.get('version',1)!=1 or ('metadata_sha256' in batch and
+            {ref:hashlib.sha256(path.read_bytes()).hexdigest() for ref,path in paths.items()}!=batch['metadata_sha256'])):
+        raise ValueError('The mounted original VAL releases differ from the published alias descriptor')
+    return dict(cache_dir=paths[batch['cache']].parent,stage_path=paths[batch['stage']],shared_path=paths[batch['shared']],
+                blend_paths=[paths[ref] for ref in batch['blends']])
 
 
 def verify_method_checkpoint(path, rows, status, kind):
@@ -104,12 +116,7 @@ def analyse(spec, root, out):
     for (key,model),reason in reasons.items():
         if (key,model) not in present:
             measured['localisation'].append(dict(row_id=key,source_id=sources[key],separator=model,reference='z(C)',reason=reason))
-    batches = []
-    for batch in spec['native_x']:
-        batches.append(dict(cache_dir=mounted(root,batch['cache'],'val_native_scores/status.json').parent,
-                            stage_path=mounted(root,batch['stage'],'val_eval_stage/manifest.json'),
-                            shared_path=mounted(root,batch['shared'],'val_eval_pr5/manifest.json'),
-                            blend_paths=[mounted(root,ref,'c4-val-blend/manifest.json') for ref in batch['blends']]))
+    batches = [native_paths(root,batch) for batch in spec['native_x']]
     tables = write_registered_tables(out,spec['roster'],**measured,native_x_batches=batches,
                                     credits=spec['credits'],analyses=spec['analyses'],
                                     draws=spec['draws'],seed=spec['seed'])

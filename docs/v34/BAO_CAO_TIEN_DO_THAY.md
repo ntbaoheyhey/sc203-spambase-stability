@@ -115,9 +115,11 @@ Trong 10.000 lượt lấy lại bài, 865 lượt có giao PQ và 9.135 lượt
 | Mel-SSIM bản phối | 5 / 20 | 6,90722 | Chưa có giao | [−0,21658 đến −0,01044] | [−0,21658 đến −0,01886] |
 | Multi-Mel-SNR bản phối (dB) | 5 / 20 | 6,90722 | Chưa có giao | [−14,28242 đến −0,08208] | [−14,28242 đến −0,48292] |
 | ViSQOL bản phối (MOS-LQO) | 5 / 20 | 6,90722 | Chưa có giao | [−0,50244 đến −0,19860] | [−0,50244 đến −0,14644] |
-| Giọng theo HTDemucs | Chưa đủ điểm H-C1 và blend | — | — | — | — |
-| Giọng theo SCNet-small | Chưa đủ điểm H-C1 và blend | — | — | — | — |
-| Giọng theo Mel-Band RoFormer | Chưa đủ điểm H-C1 và blend | — | — | — | — |
+| Giọng theo HTDemucs | 5 / 20 | 6,90722 | Chưa có giao | [−0,14979 đến −0,00632] | [−0,14979 đến −0,00632] |
+| Giọng theo SCNet-small | 5 / 20 | 6,90722 | Chưa có giao | [−0,18533 đến −0,00488] | [−0,18533 đến −0,00488] |
+| Giọng theo Mel-Band RoFormer | 5 / 20 | 6,90722 | Chưa có giao | [−0,13142 đến −0,02393] | [−0,13142 đến −0,02885] |
+
+C3 đã tính lại 2.400 thành phần từ năm lượt chấm trên s001. Với H-C1 là phiên bản thứ năm, khoảng cách trung bình đến stem thu gốc V là 0,95466 theo HTDemucs, 0,93533 theo SCNet-small và 0,92099 theo Mel-Band RoFormer. Với mỗi bộ tách, 17/10.000 lượt lấy lại bài vừa có giao PQ vừa cho giọng H-C1 gần V hơn blend. Ba khoảng gộp trong bảng chỉ mô tả 865 lượt có giao. [Phép ghép bản phối và giọng được C3 kiểm từ năm lượt chấm gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-matched-s001-all-k4-r1/matched.csv)
 
 C3 đã thu 320 giá trị ViSQOL của blend và 340 thành phần CLAP, gồm 20 tham chiếu C. Bảng chất lượng ở cùng PQ tái lập cả 20 hàng fidelity chính của lần kiểm trước. Riêng ViSQOL cũng có 17 lượt dương trên 10.000 khi cân đều bài. [90 ô kiểm tra chất lượng cùng miền PQ](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-quality-matched-s001-r1/matched.csv)
 
@@ -132,7 +134,16 @@ Khi ghép riêng từng lỗi ở PQ của chính lỗi đó, chỉ dark có gia
 
 Ở lỗi dark, ViSQOL của H-C1 thấp hơn blend tại cùng PQ trên năm bài. Hai CI95 của Mel-SSIM và Multi-Mel-SNR ở hàng này đều chứa 0. [Điểm và khoảng có điều kiện của từng lỗi](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-quality-matched-s001-r1/matched.csv)
 
-Bảng sẽ được cập nhật trên các bài ghép đủ của toàn panel. Với giọng, dấu dương nghĩa là giọng của H-C1 gần stem thu gốc V hơn giọng của blend tại PQ bản phối trên cùng các hàng. Điểm bản phối của năm bài đầu chưa trả lời câu hỏi trên 40 bài hoặc trên panel giọng. [Thiết kế C1-163](../v35/C1_163_EXT.md)
+**Giọng H-C1 so với blend theo từng lỗi.** Mỗi hàng gồm năm bài và năm biến thể. Hiệu là khoảng cách của blend tới V trừ khoảng cách của H-C1 tới V tại cùng PQ bản phối. Giá trị dương thuận cho H-C1. Ở dark, cả ba ước lượng điểm đều dương và cả ba CI95 đều chứa 0.
+
+| Lỗi | HTDemucs, hiệu [CI95 có giao] | SCNet-small, hiệu [CI95 có giao] | Mel-Band RoFormer, hiệu [CI95 có giao] | Có giao / tổng lượt theo bài |
+|---|---:|---:|---:|---:|
+| Dark | +0,03815 [−0,20082 đến +0,06989] | +0,06489 [−0,26951 đến +0,09158] | +0,11884 [−0,18398 đến +0,21309] | 9.127 / 10.000 |
+| Xband | — [−0,08794 đến +0,18899] | — [−0,10717 đến +0,14520] | — [−0,08877 đến +0,38945] | 3.244 / 10.000 |
+| Compression | — [−0,47506 đến +0,11081] | — [−0,52481 đến +0,08114] | — [−0,46528 đến +0,22666] | 2.695 / 10.000 |
+| Volume | — [+0,01157 đến +0,47312] | — [+0,01624 đến +0,47021] | — [+0,01576 đến +0,46841] | 894 / 10.000 |
+
+Với volume, ba khoảng dương chỉ dựa trên 894 lượt có giao. Các đường trung bình riêng của volume, xband và compression đều thiếu giao PQ. Bảng của C3 ghi các khoảng và số lượt thiếu giao cho từng cách cân theo bài và theo nghệ sĩ. [Phép ghép bản phối và giọng được C3 kiểm từ năm lượt chấm gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-matched-s001-all-k4-r1/matched.csv)
 
 **Khoảng cách phân bố trên các đầu ra s001 thực đo.** Trên cùng năm bài/20 biến thể, FAD-CLAP tới bản sạch C là 0,28327 [CI95 0,24750 đến 0,34202] cho H-C1, 0,32280 [CI95 0,26680 đến 0,40618] cho S và 0,21413 [CI95 0,17480 đến 0,29207] cho X. FAD nhỏ hơn ứng với phân bố embedding gần C hơn. C3 dựng lại FAD từ embedding gốc và đối chiếu đủ 170 ước lượng điểm với phân rã SVD độc lập. Phép so tại các nút thực đo này và phép ghép PQ ở bảng trên trả lời hai câu hỏi riêng. [Điểm FAD theo panel, nút blend và trọng số](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-fad-s001-k4-r1/fad.csv)
 

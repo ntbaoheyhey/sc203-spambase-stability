@@ -59,20 +59,18 @@ the target power at every planned sample size in simulation.
 \end{abstract}
 
 \section{Introduction}
-SonicMaster~\cite{sonicmaster} restores 19 degradation types in
-five groups using a prompt-conditioned latent model. A plausible
-restoration can alter musical detail. The waveform decoder receives
-the restored latent, while the degraded recording $X$ may retain
-useful detail or carry unwanted noise, reverberation and clipping.
-We compare a decoder reading $X$ with blending $X$ and the frozen
-output $S$ at matched quality~\cite{blau} (Table~\ref{tab:matchedmethod}).
-We also localize vocal changes relative to clean $C$ with three separators.
+SonicMaster~\cite{sonicmaster} restores 19 degradation types in five
+groups from text prompts. Its waveform decoder receives a restored
+latent. The degraded input $X$ can retain musical detail alongside
+noise, reverberation or clipping. We compare input-aware decoding
+with blending $X$ and the frozen output $S$ at matched
+quality~\cite{blau} (Table~\ref{tab:matchedmethod}). Three separators
+measure vocal changes relative to clean $C$.
 
-SonicMasterDataset is primary. We reserved 24 validation tracks for
-input-separator selection and 307 for evaluation (279 FOCUS/vocal,
-213 vocal). Validation loss can guide upstream checkpoint choice, so
-exposure of the released weights is uncertain. MedleyDB supplies
-recorded vocals.
+SonicMasterDataset is the primary corpus. After 169 historical
+exclusions, we reserved 24 validation tracks for separator selection and
+307 for evaluation (279 FOCUS/vocal, 213 vocal). Upstream checkpoint
+exposure is uncertain. MedleyDB supplies recorded vocals.
 
 \begin{table}[ht]
 \centering
@@ -87,21 +85,21 @@ Endpoint & SonicMaster Dev & s001 pooled & s001 dark EQ\\
 Mel-SSIM & \scoreci{+.070}{.037}{.090} & \scoreci{\text{---}}{-.217}{-.010} & \scoreci{+.005}{-.176}{.055}\\
 MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & \scoreci{\text{---}}{-14.282}{-.082} & \scoreci{-.261}{-10.824}{.734}\\
 ViSQOL & \scoreci{+.091}{.048}{.128} & \scoreci{\text{---}}{-.502}{-.199} & \scoreci{-.922}{-1.032}{-.607}\\
-HTDemucs & $+.067\,[.051,.088]$ & \pending & \pending\\
-SCNet-small & $+.057\,[.037,.078]$ & \pending & \pending\\
-Mel-Band RF & $+.070\,[.055,.088]$ & \pending & \pending\\
+HTDemucs & \scoreci{+.067}{.051}{.088} & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
+SCNet-small & \scoreci{+.057}{.037}{.078} & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
+Mel-Band RF & \scoreci{+.070}{.055}{.088} & \scoreci{\text{---}}{-.131}{-.024} & \scoreci{+.119}{-.184}{.213}\\
 \bottomrule
 \end{tabular*}
 \endgroup
-% C3, sc203-c3-v34-ext-quality-matched-s001-r1/matched.csv.
-\caption{Positive effects favor H-C1 over matched blend. Development
-had 9,768 matches on 28 tracks/140 mixtures and 9,950 for vocals
-against $z(C)$ on 17/119. On five MedleyDB tracks (s001), pooled
-H-C1 PQ exceeded the blend maximum (6.907 vs.\ 6.777, 20 variants,
-865 track and 832 artist matches). Only dark EQ matched by fault
-($\alpha=.234$, 5 variants, 9,127 matches). Brackets are 95\% track
-intervals conditional on a match in 10,000 draws. External vocals and
-primary VAL await paired scores.}
+% C3-v35-070, sc203-c3-v34-ext-matched-s001-all-k4-r1/matched.csv.
+\caption{Positive favors H-C1 over blend at matched mixture PQ.
+Dev used 28 tracks/140 mixtures (9,768 matches) and 17/119 vocals
+against $z(C)$ (9,950). MedleyDB s001 used recorded vocals on five
+tracks. Pooled H-C1 PQ exceeded the blend maximum (6.907 vs.\ 6.777,
+20 variants). Of 10,000 draws, 865 matched by track and 832 by artist.
+Each separator favored H-C1 in 17/10,000 track draws. Only dark EQ
+matched by fault ($\alpha=.234$, 5 variants, 9,127 matches).
+Brackets are conditional 95\% track intervals.}
 \label{tab:matchedmethod}
 \end{table}
 
@@ -722,6 +720,8 @@ $X\to S$ & $.906\to1.081$ & $.871\to1.040$ & $.882\to1.102$\\
 $C\to C_v$ & $.460\to.856$ & $.390\to.821$ & $.376\to.940$\\
 $C_v-C$ & $.397\,[.353,.441]$ & $.431\,[.383,.492]$ & $.564\,[.421,.800]$\\
 $S-X$ & $.175\,[.095,.264]$ & $.169\,[.096,.263]$ & $.221\,[.108,.370]$\\
+\multicolumn{4}{@{}l}{\emph{Frozen decoder (same 5 tracks, 20 variants)}}\\
+H-C1 & $.955$ & $.935$ & $.921$\\
 \multicolumn{4}{@{}l}{\emph{$S-X$ by fault (5 tracks, 5 variants per row)}}\\
 Dark EQ & $.38\,[.26,.46]$ & $.38\,[.25,.50]$ & $.45\,[.30,.58]$\\
 Xband & $.20\,[.05,.37]$ & $.17\,[.05,.28]$ & $.23\,[.03,.47]$\\

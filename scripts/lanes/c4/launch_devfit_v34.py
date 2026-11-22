@@ -1,5 +1,6 @@
 """Prepare or run a private DEV_FIT32 render using the C4 lease and Kaggle limits."""
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 import hashlib
@@ -11,7 +12,7 @@ import tempfile
 
 from dispatch_io import exact_ref_before_submit, read_json, write_json
 from guards import ROOT, c4_guard, check_local, job_folder
-from job_c4 import IMAGE
+from job_c4 import IMAGE, frozen_blend_job, job_manifest, reconcile_kernel_identity
 from kaggle_access import authenticate, quota
 from live_capacity_c4 import live_capacity
 from package_c4 import build_source, unpack
@@ -194,6 +195,13 @@ def prepare(arm, owner, attempt, previous):
     print(ref,record['n_sources'],'sources',len(script),'bytes')
 
 
+@contextmanager
+def account_submission_lock(owner):
+    with (Path('.qa/c4') / (owner + '-submit.lock')).open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def submit(folder):
     folder=job_folder(ROOT,folder)
     path=folder/'manifest.json'
@@ -201,7 +209,7 @@ def submit(folder):
     owner,ref=m['account'],m['kernel_ref']
     c4_guard(owner,ref)
     meta=read_json(folder/'kernel-metadata.json')
-    frozen_blend = m['authority'].get('phase') in ('v35-ext-blend', 'v35-val-blend')
+    frozen_blend = frozen_blend_job(m)
     if frozen_blend:
         from ext_blend_job_v35 import validate_job, verify_mounts
         validate_job(folder, m, meta)
@@ -214,16 +222,11 @@ def submit(folder):
         raise ValueError('Packaged code changed')
     api=authenticate(owner)
     # Serialize checks and saves per owner, even if a wake arrives concurrently.
-    with (Path('.qa/c4')/(owner+'-submit.lock')).open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX)
-        m=read_json(path)
+    with account_submission_lock(owner), job_manifest(folder) as m:
         existing,_=exact_ref_before_submit(owner,ref)
         if existing is not None:
-            from account_pool_c4 import metadata
-            remote=metadata(api,'kernel',ref)
-            if not remote['private'] or remote['source_sha256']!=m['script_sha256']:
-                raise ValueError('Existing reference has different code or visibility')
-            m.update(status=existing,version=remote['version'],kernel_id=remote['id'])
+            reconcile_kernel_identity(api, m)
+            m['status']=existing
             write_json(path,m)
             print(ref,existing,'already exists')
             return

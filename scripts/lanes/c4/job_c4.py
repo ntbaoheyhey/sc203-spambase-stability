@@ -1,6 +1,8 @@
 """Private SC203 Kaggle submit/status/metadata collection; one mutable manifest."""
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
+import fcntl
 import hashlib
 import json
 from pathlib import Path
@@ -29,6 +31,45 @@ def write(path, value):
     write_json(path,value)
 
 
+def frozen_blend_job(manifest):
+    return manifest.get('authority', {}).get('phase') in ('v35-ext-blend', 'v35-val-blend')
+
+
+@contextmanager
+def job_manifest(folder):
+    """Hold the same per-job lock across BLEND submission, status reads and collection."""
+    path = folder / 'manifest.json'
+    manifest = read_json(path)
+    if not frozen_blend_job(manifest):
+        yield manifest
+        return
+    directory = Path('.qa/c4')
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / (folder.name + '-manifest.lock')).open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield read_json(path)  # The submitter may have recorded acceptance while we waited.
+
+
+def refresh_known_status(path):
+    with job_manifest(path.parent) as row:
+        row['status'] = read_status(row['account'], row['kernel_ref'])
+        row['last_checked_utc'] = now()
+        write(path, row)
+        return row['status']
+
+
+def reconcile_kernel_identity(api, manifest):
+    from account_pool_c4 import metadata
+    remote = metadata(api, 'kernel', manifest['kernel_ref'])
+    if not remote['private'] or remote['source_sha256'] != manifest['script_sha256']:
+        raise ValueError('Existing reference has different code or visibility')
+    if frozen_blend_job(manifest) and (remote['version'] != 1
+            or manifest.get('version') not in (None, remote['version'])
+            or manifest.get('kernel_id') not in (None, remote['id'])):
+        raise ValueError('Frozen BLEND reference differs from its original Kaggle v1')
+    manifest.update(version=remote['version'], kernel_id=remote['id'])
+
+
 def portable_log(text):
     """Normalize ephemeral runtime prefixes; keep transport digests separately."""
     import re
@@ -40,12 +81,18 @@ def main():
     parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['submit','status','collect'])
     parser.add_argument('folder'); args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]; check_local(root)
-    folder = job_folder(root, Path(args.folder)); path = folder/'manifest.json'
-    manifest = read_json(path); account = manifest['account']
+    folder = job_folder(root, Path(args.folder))
+    with job_manifest(folder) as manifest:
+        run_job(args.action, root, folder, manifest)
+
+
+def run_job(action, root, folder, manifest):
+    path = folder/'manifest.json'
+    account = manifest['account']
     assert manifest['kernel_ref'].startswith(account+'/sc203-c4-')
     assert shutil.disk_usage(root).free >= 50_000_000_000
     api = authenticate(account)
-    if args.action == 'submit':
+    if action == 'submit':
         admission_stage('package_and_science_guards')
         from account_pool_c4 import ensure_inputs
         c4_guard(account, manifest['kernel_ref'])
@@ -138,10 +185,9 @@ def main():
                 if read_json(other.with_name('kernel-metadata.json'))['enable_gpu']:
                     continue
                 assert row['kernel_ref'].startswith(account+'/sc203-')
-                row['status'] = read_status(account,row['kernel_ref'])
-                row['last_checked_utc'] = now(); write(other,row)
-                if row['status'] not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
-                    active.append(dict(kernel_ref=row['kernel_ref'],status=row['status']))
+                state = refresh_known_status(other)
+                if state not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
+                    active.append(dict(kernel_ref=row['kernel_ref'],status=state))
             assert len(active)<5, 'Known SC203 CPU capacity full; retain package for next free slot'
             manifest['capacity_before'] = dict(observed_utc=now(),known_active=active,limit=5,
                 scope='known v25 CPU sessions; server remains authoritative')
@@ -156,8 +202,7 @@ def main():
                 other_meta=read_json(other.with_name('kernel-metadata.json'))
                 if not other_meta['enable_gpu']:continue
                 assert row['kernel_ref'].startswith(account+'/sc203-')
-                state=read_status(account,row['kernel_ref'])
-                row['status']=state;row['last_checked_utc']=now();write(other,row)
+                state=refresh_known_status(other)
                 if state not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                     active.append(dict(kernel_ref=row['kernel_ref'],status=state))
             assert len(active)<2, 'Known SC203 GPU capacity full, including queued sessions; do not duplicate or migrate'
@@ -293,8 +338,14 @@ def main():
     else:
         status = read_status(account,manifest['kernel_ref'])
         manifest['status'] = status; manifest['last_checked_utc'] = now()
-        if args.action == 'collect':
+        if action == 'collect':
             assert status in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'], 'Collect only terminal output'
+            collecting_blend = frozen_blend_job(manifest) and status == 'COMPLETE'
+            if collecting_blend:
+                from ext_blend_job_v35 import versioned_output
+                admission_stage('frozen_blend_collection_identity')
+                reconcile_kernel_identity(api, manifest)
+                admission_stage('frozen_blend_output')
             if read_json(folder/'kernel-metadata.json')['enable_gpu']:
                 manifest['quota_after'] = dict(observed_utc=now(), **quota(api))
                 if manifest.get('quota_before'):
@@ -328,7 +379,11 @@ def main():
                         # tables remain on Kaggle; stream their transport hash
                         # with bounded memory instead of aborting the collection.
                         digest = hashlib.sha256(); size = 0; payload = bytearray()
-                        with session.get(entry.url,timeout=60,stream=True) as response:
+                        if collecting_blend:
+                            download = versioned_output(api, manifest['kernel_ref'], manifest['version'], rel.as_posix())
+                        else:
+                            download = session.get(entry.url, timeout=60, stream=True)
+                        with download as response:
                             response.raise_for_status()
                             for chunk in response.iter_content(chunk_size=262144):
                                 digest.update(chunk); size += len(chunk)
@@ -389,8 +444,9 @@ def main():
             if manifest.get('authority',{}).get('phase')=='v35-d3':
                 from d3_panel_v35 import hand_off_completed_render
                 hand_off_completed_render(folder,manifest)
-            if manifest.get('authority',{}).get('phase') in ('v35-ext-blend','v35-val-blend') and status=='COMPLETE':
+            if collecting_blend:
                 from ext_blend_job_v35 import deliver
+                admission_stage('frozen_blend_handoff')
                 deliver(folder, manifest)
         write(path,manifest)
     print(json.dumps({k:manifest.get(k) for k in ['kernel_ref','status','private_verified','quota_before','failure_cause']}),flush=True)

@@ -17,3 +17,4 @@ SC203-20261122-FILEONLY-R1-C3 trong ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md 
 11. Theo C1-176/177, ghép thời gian selector từ các lần chạy gốc của C2/C4. Với VAL, dùng row_id và cân đều bài trên các hàng ghép trong từng panel. Trước quyết định selector, chỉ giao độ phủ kỹ thuật C1-174.
 12. Theo C1-178, ghép credit đã xác minh trên chính các hàng đủ của từng phép so. C1-180/181 đã chọn đo thời gian bằng PR5 r2 riêng trên cementtttt, kiểm hai T4 trước render và gắn ref C2 thực. Giữ PR5 v1 cho chất lượng.
 13. C1-183 đã mở chấm kín S, nội điểm, H-C1 và giọng VAL khi READY; dùng lại X/S từ nguồn đúng. Trước quyết định selector chỉ thu status/coverage kỹ thuật. Giữ ưu tiên slot cho chuỗi thời gian hai T4.
+14. C1-184 yêu cầu cùng SHA-256 của ứng viên và bản sạch trên hai số đo hữu hạn trước khi ghép PQ với khoảng cách giọng. Dùng bảng đã sửa khi tính lại trên Kaggle, giữ lý do và mẫu số riêng của từng bộ tách.

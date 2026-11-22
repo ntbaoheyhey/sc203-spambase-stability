@@ -1,5 +1,7 @@
 """Metadata-only collector regressions: no Kaggle, models, audio or statistics."""
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import io
 import json
 import os
@@ -7,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import types
 import unittest
 from unittest.mock import patch
@@ -14,6 +17,9 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/lanes/c4'))
 import dispatch_c4 as dispatch
+import ext_blend_job_v35 as blend
+import job_c4 as job
+import launch_devfit_v34 as launcher
 
 
 class ReadRecovery(unittest.TestCase):
@@ -42,6 +48,104 @@ class ReadRecovery(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()) as stream:
             dispatch.cycle(collect_only=collect_only)
         return [json.loads(line) for line in stream.getvalue().splitlines()]
+
+    def blend_job(self, status):
+        folder = self.job('c4-v35-val-blend-v005-fixture', 'hoangan269', status)
+        Path('.qa/c4').mkdir(parents=True)
+        source = b'print("BLEND fixture")\n'
+        (folder / 'run.py').write_bytes(source)
+        path = folder / 'manifest.json'
+        fields = json.loads(path.read_text())
+        digest = hashlib.sha256(source).hexdigest()
+        fields.update(authority={'phase': 'v35-val-blend'}, script_sha256=digest,
+                      result_path='c4-val-blend/result.json', collect_roots=['c4-val-blend'],
+                      collect_paths=['c4-val-blend/result.json', 'c4-val-blend/manifest.json'])
+        path.write_text(json.dumps(fields))
+        return folder, dict(private=True, source_sha256=digest, version=1, id=501)
+
+    def test_poll_overlapping_submission_keeps_the_accepted_identity(self):
+        folder, remote = self.blend_job('SUBMITTING')
+        path = folder / 'manifest.json'
+        initial_read = threading.Event()
+        submitted = threading.Event()
+        submitting_thread = threading.get_ident()
+        read_json = job.read_json
+        polls = []
+
+        def observe_read(file):
+            row = read_json(file)
+            if Path(file) == path and threading.get_ident() != submitting_thread:
+                initial_read.set()
+            return row
+
+        def poll_status(*_):
+            self.assertTrue(submitted.wait(5))
+            return 'QUEUED'
+
+        with ThreadPoolExecutor(max_workers=1) as pool, contextlib.ExitStack() as fixtures:
+            def existing(*_):
+                polls.append(pool.submit(job.main))
+                self.assertTrue(initial_read.wait(5))
+                return 'RUNNING', {}
+
+            fixtures.enter_context(patch.object(sys, 'argv', ['job_c4.py', 'status', str(folder)]))
+            fixtures.enter_context(patch.object(job, 'check_local'))
+            fixtures.enter_context(patch.object(job, 'authenticate'))
+            fixtures.enter_context(patch.object(job, 'read_json', side_effect=observe_read))
+            fixtures.enter_context(patch.object(job, 'read_status', side_effect=poll_status))
+            fixtures.enter_context(patch.object(launcher, 'c4_guard'))
+            fixtures.enter_context(patch.object(launcher, 'authenticate'))
+            fixtures.enter_context(patch.object(launcher, 'exact_ref_before_submit', side_effect=existing))
+            fixtures.enter_context(patch('ext_blend_job_v35.validate_job'))
+            fixtures.enter_context(patch('account_pool_c4.metadata', return_value=remote))
+            try:
+                launcher.submit(folder)
+            finally:
+                submitted.set()
+            polls[0].result(timeout=5)
+        saved = read_json(path)
+        self.assertEqual((saved['status'], saved['version'], saved['kernel_id']), ('QUEUED', 1, 501))
+
+    def test_collect_recovers_missing_identity_only_from_the_matching_private_v1(self):
+        folder, remote = self.blend_job('COMPLETE')
+        path = folder / 'manifest.json'
+        original = path.read_bytes()
+        relative = 'c4-val-blend/result.json'
+        payload = json.dumps(dict(status='COMPLETE_C4_BLEND_GRID', wall_s=2.5)).encode()
+        page = types.SimpleNamespace(log='', files=[types.SimpleNamespace(file_name=name)
+                                     for name in (relative, 'c4-val-blend/fixture/a005.wav')])
+        response = types.SimpleNamespace(raise_for_status=lambda: None, iter_content=lambda chunk_size: [payload])
+        with patch.object(sys, 'argv', ['job_c4.py', 'collect', str(folder)]), \
+                patch.object(job, 'check_local'), patch.object(job, 'authenticate') as authenticate, \
+                patch.object(job, 'read_status', return_value='COMPLETE'), \
+                patch.object(job, 'output_pages', return_value=[page]) as listing, \
+                patch.object(blend, 'versioned_output', return_value=contextlib.nullcontext(response)) as download, \
+                patch('account_pool_c4.metadata') as metadata, patch('ext_blend_job_v35.deliver') as deliver:
+            for mismatch in ({'version': 2}, {'source_sha256': '0' * 64}, {'private': False}):
+                with self.subTest(mismatch=mismatch):
+                    metadata.return_value = dict(remote, **mismatch)
+                    with self.assertRaises(ValueError):
+                        job.main()
+                    self.assertEqual(path.read_bytes(), original)
+                    deliver.assert_not_called()
+                    listing.assert_not_called()
+            metadata.return_value = remote
+            job.main()
+            ref = json.loads(original)['kernel_ref']
+            metadata.assert_called_with(authenticate.return_value, 'kernel', ref)
+            download.assert_called_once_with(authenticate.return_value, ref, 1, relative)
+            self.assertEqual((folder / 'collected' / relative).read_bytes(), payload)
+            deliver.assert_called_once()
+            handed_off = deliver.call_args.args[1]
+            self.assertEqual((handed_off['kernel_ref'], handed_off['version'], handed_off['kernel_id']),
+                             (ref, 1, 501))
+            self.assertEqual(job.read_json(path), handed_off)
+            self.assertTrue(handed_off['end_utc'])
+            path.write_bytes(original)
+            deliver.reset_mock()
+            self.assertTrue(blend.deliver_collected(folder))
+            self.assertEqual(deliver.call_args.args[1], job.read_json(path))
+            deliver.assert_called_once()
 
     def test_unreadable_owner_is_preserved_and_another_owner_is_collected(self):
         failed = self.job('c4-a', 'owner-a', 'RUNNING')

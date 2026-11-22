@@ -71,7 +71,8 @@ def read_native_batch(cache_dir, stage_path, shared_path, blend_paths):
                 raise ValueError(f'Blend {arm} is not the original staged input for {key}')
             endpoints[key,arm] = (native[key]['c']['sha256'],released[asset]['sha256'])
     aliases = {key for key,arm in endpoints if arm=='X'}
-    joined = {k:dict(row_id=k,source_id=native[k]['source_id'],arm='X') for k in sorted(aliases)}
+    joined = {k:dict(row_id=k,source_id=native[k]['source_id'],arm='X',clean_sha256=endpoints[k,'X'][0],
+                     audio_sha256=endpoints[k,'X'][1]) for k in sorted(aliases)}
     with (cache/'records.jsonl').open() as stream:
         for line in stream:
             record = json.loads(line)
