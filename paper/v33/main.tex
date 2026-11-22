@@ -45,7 +45,10 @@ decoder with degradation labels and an estimated vocal stem ($w=0.50$)
 improved Mel-SSIM by $0.070$ (95\% CI $[0.037,0.090]$) over matched
 blend. The Multi-Mel-SNR difference was $+0.268$~dB
 ($[-0.027,0.627]$). Both intervals use
-the 9,768 of 10,000 track resamples with a PQ match.
+the 9,768 of 10,000 track resamples with a PQ match. Against the
+mixture-only decoder, differences were $+0.00278$ Mel-SSIM
+$[-0.02953,0.01377]$ and $+0.01947$~dB $[-0.02590,0.09652]$
+(9,990/10,000 matches).
 On 17 vocal tracks (119 pairs), the full model recovered 9.8--12.2
 percentage points more of the excess vocal distance than matched blend
 across three separators. Adding the stem with decoder labels fixed
@@ -691,10 +694,9 @@ FIT label profiles covered 231/256 gate tracks. At zero PQ shift,
 pooling variance for seven singleton profiles gave 21.79\% power
 for PQ at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
 
-G3 fixes contrasts and uncertainty criteria for one frozen
-\splitname{Confirm} run. Licensed \splitname{EXT} tracks assess
-transfer. Signed F8 permits one official run at fixed system and
-scorer hashes.
+G3 fixes contrasts and uncertainty criteria for one \splitname{Confirm}
+run. Licensed \splitname{EXT} tracks test transfer. One official run
+requires signed F8 and pinned system and scorer hashes.
 
 \begin{table}[ht]
 \centering
@@ -704,12 +706,11 @@ Evaluation & Sources & Listeners & Effect [CI]\\
 \midrule
 Confirm & \pending & n/a & \pending\\
 EXT & \pending & n/a & \pending\\
-Official, authorized & \pending & n/a & \pending\\
-Listening (3 contrasts) & \pending & \pending & \pending\\
+Official (F8) & \pending & n/a & \pending\\
+Listening & \pending & \pending & \pending\\
 \bottomrule
 \end{tabularx}
-\caption{T5. Planned confirmation, transfer and listening tests.
-Dashes mark evaluations still to be conducted.}
+\caption{T5. Planned evaluations. Dashes mark pending measurements.}
 \label{tab:confirm}
 \end{table}
 
@@ -732,19 +733,22 @@ One restorer, one codec, synthetic errors and possible training
 or artist overlap limit generalization to historical recordings.
 
 % C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv.
-On 28 FOCUS tracks (140 pairs), frozen prompt-vocal minus $S$
-was $+0.13156$ ViSQOL (95\% CI $[0.09398,0.16919]$) and
-$-0.03703$ FAD-CLAP $[-0.08114,0.00178]$. Both intervals cleared
-their respective margins ($-0.02$, $+0.02$). Six of eight
-safeguard point estimates were inside their margins. Multiband EQ
-error and raw KL crossed theirs, with both intervals spanning the
-margin.
+On 28 FOCUS tracks (140 pairs), H-C1 minus $S$ gave $+0.13156$
+ViSQOL $[0.09398,0.16919]$ and $-0.03703$ FAD-CLAP
+$[-0.08114,0.00178]$. Both 95\% CIs cleared their margins
+($-0.02$, $+0.02$). Six of eight safeguard estimates met their
+margins. Multiband EQ error and raw KL crossed theirs, with both
+intervals spanning the margin. At equal $w=0.50$, FAD-CLAP
+changed by $+0.00592$ $[-0.00025,0.01178]$ when adding the
+stem and $-0.00195$ $[-0.00551,0.00058]$ when adding decoder
+labels (10,000 paired track resamples). Across all 32 tracks (224
+pairs), adding the stem raised FAD-CLAP by $0.00593$ $[0.00215,0.01037]$.
+% C3-v35-047: sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv.
 
-E3 raised raw KL over $S$ on these 28 tracks by $0.000595$
-$[0.000433,0.000775]$ at $w=0.75$ and $0.000825$
-$[0.000610,0.001058]$ at $w=1$, beyond the $0.00027433$ margin.
-At $w=1$, multiband EQ cosine error rose $0.01442$
-$[0.00451,0.02921]$ (8 tracks, 9 pairs).
+E3 exceeded the FOCUS raw KL margin of $0.00027433$ over $S$
+at $w=0.75$ and 1 ($+0.000595$ $[0.000433,0.000775]$ and
+$+0.000825$ $[0.000610,0.001058]$). At $w=1$, multiband EQ
+cosine error rose $0.01442$ $[0.00451,0.02921]$ (8 tracks, 9 pairs).
 
 % C1-150: sc203-c3-v34-hc1-attribute-ablations-k4-r1/frozen_ablation_attributes_k4.csv.
 At equal $w=0.50$, adding labels raised multiband EQ cosine
@@ -764,9 +768,7 @@ compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
 On 28 FOCUS tracks (140 pairs), Mel-SSIM improved over matched blend.
-The Multi-Mel-SNR interval spanned zero. Differences from matched E3
-were $+0.00278$ Mel-SSIM $[-0.02953,0.01377]$ and $+0.01947$~dB
-$[-0.02590,0.09652]$ (9,990/10,000 draws). Adding the stem or
+The Multi-Mel-SNR interval spanned zero. Adding the stem or
 decoder labels with the other present raised mixture ViSQOL by
 $0.03635$ $[0.02380,0.06000]$ or $0.00349$ $[0.00114,0.00673]$
 MOS-LQO (95\% CIs on 9,537 and 10,000 PQ matches).

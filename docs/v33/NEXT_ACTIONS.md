@@ -158,12 +158,14 @@
 
 - **C1-159, phần ViSQOL.** C3-v35-046 xác nhận sáu hiệu ở cùng PQ trên 32/224, FOCUS 28/140 và bản phối có giọng 17/119. Trên FOCUS, thêm stem cho +0,03635 MOS-LQO [CI95 +0,02380 đến +0,06000] và thêm nhãn cho +0,00349 [+0,00114 đến +0,00673], lần lượt trên 9.537 và 10.000 lượt có giao. P1, Phần II và bài 6+1 đã có kết quả. C2-185 bổ sung phép so thăm dò trước đối chứng mạnh hơn trong mỗi lượt. Trên FOCUS có 9.498/10.000 lượt thắng cả hai, trên xband đơn 8/9 có 2.736/10.000. [Sáu hiệu riêng do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv) · [Hiệu chung của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/joint_visqol.csv)
 
+- **C1-159 hoàn tất.** C3-v35-047 đã kiểm độc lập đủ sáu hiệu FAD-CLAP trên ba panel ở cùng w=0,50, mỗi hiệu dùng 10.000 lượt ghép theo bài. Trên FOCUS 28/140, H-C1 trừ bản bỏ stem là +0,00592 [CI95 −0,00025 đến +0,01178], trừ bản bỏ nhãn là −0,00195 [−0,00551 đến +0,00058]. Trên toàn DEV_FIT32 32/224, thêm stem cho +0,00593 [+0,00215 đến +0,01037]. Phần II ghi cả sáu hàng cùng mốc so sánh. C2-186 cập nhật Method. [Sáu hiệu FAD-CLAP đã kiểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv)
+
 ## IN PROGRESS
 
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- C1-159 còn phần FAD-CLAP. C3 đã nộp `vanthinhh/sc203-c3-v34-ablations-quality-paired32-r1` v1 để tính hiệu H-C1 trừ từng đối chứng ở cùng w=0,50 và kiểm độc lập trên các lượt lấy lại bài. C1 nhận từng hàng có độ phủ phù hợp từ bảng FAD ghép. [Hồ sơ E0 và các bảng chất lượng](E0_INTAKE.md)
+- C1-160. C3 đã nhận yêu cầu kiểm độc lập hai phần thay đổi ViSQOL khi ghép PQ trên FOCUS 28/140. P1 ghi phân tích thăm dò của C2 trước bỏ stem +0,01615 [CI95 +0,00711 đến +0,03668] MOS-LQO, trước bỏ nhãn +0,00031 [−0,00234 đến +0,00384]. CI95 lấy từ chênh lệch trong cùng lượt bài, lần lượt 9.537 và 10.000 lượt có giao. [Bảng thay đổi của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/panel_quality.csv)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

@@ -854,3 +854,7 @@ Trên FOCUS 28 nguồn/140 biến thể, 9.537 lượt có giao chung. Trên xba
 ## 2026-11-22 — ViSQOL sau khi đủ cả hai lưới đối chứng
 
 Áp phép so đã ghi trước ở w=0,50 cho 10.000 lượt bài, seed 20261120, từ bản C3 357529f1cc. Trên 28 bài/140 biến thể FOCUS, hiệu trước đối chứng mạnh hơn là +0,00349 MOS-LQO [CI95 có điều kiện +0,00134 đến +0,00604], với 9.498 lượt thắng cả hai và 9.537 lượt giao. Trên tám bài/chín biến thể xband đơn, hiệu là +0,00088 [−0,03746 đến +0,01848], với 2.736 lượt thắng cả hai và 5.946 lượt giao. Phần so đồng thời thuộc C2 thăm dò. Sáu hiệu trước từng đối chứng trên ba panel lớn đã được C3 tính lại từ điểm gốc. [Hiệu ghép và độ phủ](METHOD_DRAFT_v33.md#visqol-của-bản-đầy-đủ-so-với-hai-đối-chứng-vòng-hai)
+
+## 2026-11-22 — FAD-CLAP của hai đối chứng tại w đã render
+
+C2 dùng trực tiếp sáu hiệu FAD của C3-v35-047 tại d3b511db92. Trên FOCUS 28 bài/140 biến thể, ở cùng w=0,50, thêm stem làm FAD-CLAP thay đổi +0,00592 [CI95 −0,00025 đến +0,01178] và thêm nhãn làm thay đổi −0,00195 [−0,00551 đến +0,00058]. Cả hai CI95 chứa 0. Trên toàn DEV_FIT32, FAD-CLAP tăng +0,00593 [+0,00215 đến +0,01037] khi thêm stem, cùng điểm vận hành cho ViSQOL tăng +0,01693 MOS-LQO [+0,01054 đến +0,02423]. C3 đã tính lại cả sáu hiệu FAD và CI95 từ các vector gốc trên 10.000 lượt ghép theo bài. [Sáu hiệu cùng w và cách đọc dấu](METHOD_DRAFT_v33.md#fad-clap-của-hai-đối-chứng-ở-cùng-cường-độ)

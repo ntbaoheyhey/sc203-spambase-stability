@@ -2004,7 +2004,7 @@ def xband_ablation_kl(folder, selection, operating_path):
 
 
 def matched_ablation_spectra(folder, selection, operating_path, *, verification=None):
-    """Read raw KL contrasts and paired spectral changes when matching the control PQ."""
+    """Read the paired change in each mixture metric when a control is matched on PQ."""
     manifest = folder / "result.json"
     path = folder / "panel_quality.csv"
     if not manifest.is_file() or not path.is_file():
@@ -2019,13 +2019,13 @@ def matched_ablation_spectra(folder, selection, operating_path, *, verification=
     data = optional_summary(path)
     fixed = {(r["scope"], r["control"], r["metric"]): r for r in data
              if r["comparison"] == "same_w" and r["status"] == "COMPLETE"
-             and r["metric"] in ("kl", "lsd") and r.get("target_w") and r.get("control_w")
+             and r["metric"] in ("kl", "lsd", "visqol") and r.get("target_w") and r.get("control_w")
              and float(r["target_w"]) == float(r["control_w"]) == selection["selected_w"]}
-    lines, adjustments = [], []
+    lines, adjustments, visqol_changes = [], [], []
     displayed_focus = {}
     for r in data:
         metric = r["metric"]
-        if ((metric, r["unit"]) not in (("kl", "raw_KL"), ("lsd", "dB"))
+        if ((metric, r["unit"]) not in (("kl", "raw_KL"), ("lsd", "dB"), ("visqol", "MOS-LQO"))
                 or r["comparison"] != "matched_panel_pq" or r["status"] != "COMPLETE"):
             continue
         scope, control = r["scope"], r["control"]
@@ -2035,7 +2035,7 @@ def matched_ablation_spectra(folder, selection, operating_path, *, verification=
                 or float(r["target_w"]) != selection["selected_w"]):
             continue
         if not math.isclose(float(r["target_panel_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-9):
-            raise ValueError(f"The spectral comparison uses a different PQ on {scope}")
+            raise ValueError(f"The {metric} comparison uses a different PQ on {scope}")
         prefix = f"| {scopes[scope]} ({r['n_sources']}/{r['n_pairs']}) | {controls[control]}"
         strength = f"{float(r['control_w']):.5f}" if r["control_w"] else "—"
         coverage = f"{r['supported_draws']}/{r['draws']}"
@@ -2052,11 +2052,26 @@ def matched_ablation_spectra(folder, selection, operating_path, *, verification=
         if (any(reference[k] != r[k] for k in shared)
                 or not math.isclose(float(reference["target_panel_pq"]), float(r["target_panel_pq"]), rel_tol=0, abs_tol=1e-9)):
             raise ValueError(f"Missing compatible fixed-strength comparison for {control}, {metric} on {scope}")
-        label, scale, digits = ("Raw KL (10⁻⁶)", 1e6, 2) if metric == "kl" else ("LSD (dB)", 1, 5)
+        scale, digits = (1e6, 2) if metric == "kl" else (1, 5)
         at_w = f"{scale * float(reference['delta']):+.{digits}f}" if reference["delta"] else "—"
         at_pq = f"{scale * float(r['delta']):+.{digits}f}" if r["delta"] else "—"
         fields = ("match_minus_fixed", "match_minus_fixed_lo", "match_minus_fixed_hi")
         change = raw_kl_interval(r, *fields) if metric == "kl" else effect_interval(r, *fields)
+        if metric == "visqol":
+            support = int(r["supported_draws"])
+            if not 0 < support <= int(r["draws"]) or int(r["missing_crossings"]) != int(r["draws"]) - support:
+                raise ValueError(f"Invalid ViSQOL adjustment support on {scope} for {control}")
+            counts = []
+            for contrast in (reference, r):
+                measured = int(contrast["evaluated_sources"] or 0)
+                if not 0 <= measured <= int(contrast["n_sources"]) or (measured and
+                        not 0 <= int(contrast["favorable_sources"]) <= measured):
+                    raise ValueError(f"Invalid favorable track count on {scope} for {control}")
+                counts.append(f"{contrast['favorable_sources']}/{measured}" if measured else "—")
+            visqol_changes.append(f"{prefix} | {strength} | {at_w} | {at_pq} | {change} | {coverage} | "
+                                  + " → ".join(counts) + " |")
+            continue
+        label = "Raw KL (10⁻⁶)" if metric == "kl" else "LSD (dB)"
         adjustments.append(f"{prefix} | {label} | {strength} | {at_w} | {at_pq} | {change} | {coverage} |")
         if scope == "FOCUS_union":
             displayed_focus[control, metric] = r
@@ -2095,6 +2110,18 @@ def matched_ablation_spectra(folder, selection, operating_path, *, verification=
             checked.add(key)
         if checked == {(c, m) for c in controls for m in ("kl", "lsd")}:
             report[-1] += f" · [Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158]({report_link(verification)})"
+    if visqol_changes:
+        w = f"{selection['selected_w']:.2f}".replace(".", ",")
+        report.extend(("", "#### Ghép PQ làm thay đổi hiệu ViSQOL bao nhiêu?", "",
+                       f"H-C1 giữ w={w}. C2 so hiệu ViSQOL bản phối khi hai hệ cùng w với hiệu khi đối chứng đạt PQ "
+                       "của H-C1. Trong từng lượt lấy lại bài có giao, C2 lấy hiệu ở cùng PQ trừ hiệu ở cùng w. "
+                       "CI95 của phần thay đổi lấy trên các chênh lệch ghép đó. Giá trị dương cho biết lợi thế ViSQOL "
+                       "của H-C1 tăng khi ghép PQ. Cột cuối đếm bài có ViSQOL cao hơn ở hai điểm trên đường trung bình của panel.", "",
+                       "| Panel (bài/cặp) | Đối chứng | w đối chứng ở cùng PQ | Δ ở cùng w | Δ ở cùng PQ | "
+                       "Thay đổi, MOS-LQO [CI95 có điều kiện] | Có giao / tổng lượt | Bài tăng, cùng w → cùng PQ |",
+                       "|---|---|---:|---:|---:|---:|---:|---:|", *visqol_changes, "",
+                       f"[Phần thay đổi và CI95 thăm dò của C2]({report_link(path)}) · "
+                       f"[Hiệu ViSQOL theo bài]({report_link(folder / 'paired_sources.csv')})"))
     return report
 
 
@@ -4501,9 +4528,10 @@ def main():
             selection_lines.extend(vocal_mix_track_counts(
                 jobs / "c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources", selected, frozen_mixture,
                 verification=base / "sc203-c3-v34-vocal-mix-sources17-k4-r1/frozen_vocal_mix_source_counts_k4.csv"))
-            spectra = jobs / "c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality"
-            if not (spectra / "panel_quality.csv").is_file():
-                spectra = jobs / "c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality"
+            releases = [jobs / name / "collected/round2-quality" for name in
+                        ("c2-v34-r2-ablations-quality32-r1", "c2-v34-r2-spectral-pq-adjust32-r1",
+                         "c2-v34-r2-ablation-kl-pq32-r1")]
+            spectra = next((p for p in releases if (p / "panel_quality.csv").is_file()), releases[-1])
             selection_lines.extend(matched_ablation_spectra(spectra, selected, frozen_mixture,
                 verification=base / "sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv"))
             selection_lines.extend(xband_ablation_kl(

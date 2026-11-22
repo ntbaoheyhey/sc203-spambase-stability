@@ -233,16 +233,18 @@ Mỗi hiệu lấy prompt-vocal w=0.5 trừ hệ bỏ một đầu vào. Cả ba
 
 Ở cùng w, mỗi ô ghi hiệu [CI95 theo bài]. Nếu chỉ một phần panel có điểm, số bài/cặp dùng cho ô đó nằm trong ngoặc.
 
-| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB | ΔViSQOL |
-|---|---|---:|---:|---:|---:|
-| FOCUS/vocal (28/140) | Bỏ nhãn, giữ stem | -0.00445 [-0.00944, -0.00056] | +0.00279 [+0.00217, +0.00344] | +0.00738 [+0.00016, +0.01543] | +0.00319 [+0.00064, +0.00570] |
-| FOCUS/vocal (28/140) | Bỏ stem, giữ nhãn | +0.01983 [+0.01032, +0.02991] | +0.00377 [+0.00257, +0.00502] | -0.00047 [-0.02748, +0.02510] | +0.02020 [+0.01338, +0.02828] |
-| DEV_FIT32 (32/224) | Bỏ nhãn, giữ stem | -0.00506 [-0.00939, -0.00173] | +0.00290 [+0.00255, +0.00322] | +0.00316 [-0.00258, +0.00921] | +0.00447 [+0.00270, +0.00622] |
-| DEV_FIT32 (32/224) | Bỏ stem, giữ nhãn | +0.01755 [+0.00928, +0.02656] | +0.00300 [+0.00180, +0.00423] | -0.00632 [-0.02833, +0.01335] | +0.01693 [+0.01054, +0.02423] |
-| Bản phối có giọng (17/119) | Bỏ nhãn, giữ stem | -0.00739 [-0.01504, -0.00140] | +0.00269 [+0.00221, +0.00316] | +0.00508 [-0.00371, +0.01428] | +0.00401 [+0.00177, +0.00625] |
-| Bản phối có giọng (17/119) | Bỏ stem, giữ nhãn | +0.03315 [+0.02080, +0.04533] | +0.00411 [+0.00233, +0.00599] | -0.03102 [-0.06343, -0.00223] | +0.02423 [+0.01550, +0.03501] |
+| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB | ΔViSQOL | ΔFAD-CLAP |
+|---|---|---:|---:|---:|---:|---:|
+| FOCUS/vocal (28/140) | Bỏ nhãn, giữ stem | -0.00445 [-0.00944, -0.00056] | +0.00279 [+0.00217, +0.00344] | +0.00738 [+0.00016, +0.01543] | +0.00319 [+0.00064, +0.00570] | -0.00195 [-0.00551, +0.00058] |
+| FOCUS/vocal (28/140) | Bỏ stem, giữ nhãn | +0.01983 [+0.01032, +0.02991] | +0.00377 [+0.00257, +0.00502] | -0.00047 [-0.02748, +0.02510] | +0.02020 [+0.01338, +0.02828] | +0.00592 [-0.00025, +0.01178] |
+| DEV_FIT32 (32/224) | Bỏ nhãn, giữ stem | -0.00506 [-0.00939, -0.00173] | +0.00290 [+0.00255, +0.00322] | +0.00316 [-0.00258, +0.00921] | +0.00447 [+0.00270, +0.00622] | -0.00094 [-0.00277, +0.00076] |
+| DEV_FIT32 (32/224) | Bỏ stem, giữ nhãn | +0.01755 [+0.00928, +0.02656] | +0.00300 [+0.00180, +0.00423] | -0.00632 [-0.02833, +0.01335] | +0.01693 [+0.01054, +0.02423] | +0.00593 [+0.00215, +0.01037] |
+| Bản phối có giọng (17/119) | Bỏ nhãn, giữ stem | -0.00739 [-0.01504, -0.00140] | +0.00269 [+0.00221, +0.00316] | +0.00508 [-0.00371, +0.01428] | +0.00401 [+0.00177, +0.00625] | -0.00260 [-0.00551, +0.00038] |
+| Bản phối có giọng (17/119) | Bỏ stem, giữ nhãn | +0.03315 [+0.02080, +0.04533] | +0.00411 [+0.00233, +0.00599] | -0.03102 [-0.06343, -0.00223] | +0.02423 [+0.01550, +0.03501] | +0.00376 [-0.00287, +0.01143] |
 
 Các ô ViSQOL bổ sung dùng hiệu, CI95 và số bài/cặp trong cùng một hàng của đợt đo chất lượng. [Hiệu ViSQOL ghép ở cùng w của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/e3_paired.csv)
+
+ΔFAD-CLAP lấy chênh lệch giữa hai khoảng cách đến phân bố bản sạch. C3 tính lại cả hai khoảng cách trên cùng lượt lấy lại bài. Giá trị âm là thuận lợi. Ô thiếu embedding ghi độ phủ và để trống ước lượng. [Hiệu FAD do C3 tính lại độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv)
 
 #### Sai số theo loại lỗi và KL khi thêm từng đầu vào
 
@@ -413,7 +415,7 @@ C2 đo raw KL của H-C1 trừ hệ bỏ đầu vào tại cùng PQ bản phối
 | FOCUS/vocal (28/140) | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | 5/28 | 9537/10000 |
 | Bản phối có giọng (17/119) | Bỏ stem | 7.16587 | 0.40423 | +62.19 [+31.49, +138.49] | 2/17 | 9751/10000 |
 
-[Hiệu ghép theo panel của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv) · [Hiệu theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/paired_sources.csv)
+[Hiệu ghép theo panel của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/panel_quality.csv) · [Hiệu theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/paired_sources.csv)
 
 #### Ghép PQ làm thay đổi hiệu LSD và raw KL bao nhiêu?
 
@@ -434,7 +436,22 @@ H-C1 giữ nguyên w đã khóa. Mỗi hiệu lấy H-C1 trừ đối chứng. C
 | Bản phối có giọng (17/119) | Bỏ stem | Raw KL (10⁻⁶) | 0.40423 | +0.12 | +62.19 | +62.06 [+35.28, +145.55] | 9751/10000 |
 | Bản phối có giọng (17/119) | Bỏ stem | LSD (dB) | 0.40423 | -0.02851 | -0.56616 | -0.53765 [-1.07554, -0.32853] | 9751/10000 |
 
-[Các chênh lệch ghép trên cùng lượt nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv) · [Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv)
+[Các chênh lệch ghép trên cùng lượt nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/panel_quality.csv) · [Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv)
+
+#### Ghép PQ làm thay đổi hiệu ViSQOL bao nhiêu?
+
+H-C1 giữ w=0,50. C2 so hiệu ViSQOL bản phối khi hai hệ cùng w với hiệu khi đối chứng đạt PQ của H-C1. Trong từng lượt lấy lại bài có giao, C2 lấy hiệu ở cùng PQ trừ hiệu ở cùng w. CI95 của phần thay đổi lấy trên các chênh lệch ghép đó. Giá trị dương cho biết lợi thế ViSQOL của H-C1 tăng khi ghép PQ. Cột cuối đếm bài có ViSQOL cao hơn ở hai điểm trên đường trung bình của panel.
+
+| Panel (bài/cặp) | Đối chứng | w đối chứng ở cùng PQ | Δ ở cùng w | Δ ở cùng PQ | Thay đổi, MOS-LQO [CI95 có điều kiện] | Có giao / tổng lượt | Bài tăng, cùng w → cùng PQ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| DEV_FIT32 (32/224) | Bỏ nhãn | 0.52132 | +0.00447 | +0.00481 | +0.00034 [-0.00091, +0.00201] | 10000/10000 | 25/32 → 28/32 |
+| FOCUS/vocal (28/140) | Bỏ nhãn | 0.52448 | +0.00319 | +0.00349 | +0.00031 [-0.00234, +0.00384] | 10000/10000 | 19/28 → 22/28 |
+| Bản phối có giọng (17/119) | Bỏ nhãn | 0.52385 | +0.00401 | +0.00456 | +0.00054 [-0.00111, +0.00285] | 10000/10000 | 13/17 → 15/17 |
+| DEV_FIT32 (32/224) | Bỏ stem | 0.43067 | +0.01693 | +0.02759 | +0.01066 [+0.00504, +0.01941] | 9966/10000 | 28/32 → 27/32 |
+| FOCUS/vocal (28/140) | Bỏ stem | 0.39662 | +0.02020 | +0.03635 | +0.01615 [+0.00711, +0.03668] | 9537/10000 | 25/28 → 25/28 |
+| Bản phối có giọng (17/119) | Bỏ stem | 0.40423 | +0.02423 | +0.03987 | +0.01564 [+0.00813, +0.02806] | 9751/10000 | 16/17 → 17/17 |
+
+[Phần thay đổi và CI95 thăm dò của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/panel_quality.csv) · [Hiệu ViSQOL theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/paired_sources.csv)
 
 #### Đóng góp của xband vào raw KL và hiệu ở PQ riêng của xband
 

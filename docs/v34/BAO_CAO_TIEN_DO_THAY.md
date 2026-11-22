@@ -140,7 +140,17 @@ Hiệu là số điểm phần trăm phục hồi thêm của hệ đầy đủ,
 
 Các hiệu lấy bản đầy đủ trừ đối chứng. CI95 fidelity chỉ dùng các lượt có giao. Nếu cố định cả hai hệ ở w=0,50, hiệu PQ trước hệ bỏ stem là +0,01983 [CI95 +0,01032 đến +0,02991], trước hệ bỏ nhãn là −0,00445 [−0,00944 đến −0,00056]. C3 đã tính lại các hiệu PQ, Mel-SSIM và Multi-Mel-SNR từ điểm gốc. [Sáu hiệu được kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
 
-ViSQOL đo trên bản phối. Trên FOCUS, hiệu dương ở cả 9.537 lượt khớp PQ trước bản bỏ stem và 9.913/10.000 lượt trước bản bỏ nhãn. Trên 17 bài có giọng/119 cặp, tại PQ bản phối 7,16587, thêm stem cho +0,03987 MOS-LQO [CI95 +0,02900 đến +0,05688] trên 9.751 lượt có giao. Thêm nhãn cho +0,00456 [+0,00205 đến +0,00833] trên 10.000 lượt có giao. C3 đã đối chiếu độc lập cả sáu hiệu trên ba panel DEV_FIT. Hiệu FAD-CLAP ở cùng w=0,50 được tính riêng trên phân bố của từng panel. [Sáu hiệu ViSQOL ở cùng PQ do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv)
+ViSQOL đo trên bản phối. Trên FOCUS, hiệu dương ở cả 9.537 lượt khớp PQ trước bản bỏ stem và 9.913/10.000 lượt trước bản bỏ nhãn. Trên 17 bài có giọng/119 cặp, tại PQ bản phối 7,16587, thêm stem cho +0,03987 MOS-LQO [CI95 +0,02900 đến +0,05688] trên 9.751 lượt có giao. Thêm nhãn cho +0,00456 [+0,00205 đến +0,00833] trên 10.000 lượt có giao. C3 đã đối chiếu độc lập cả sáu hiệu trên ba panel DEV_FIT. [Sáu hiệu ViSQOL ở cùng PQ do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv)
+
+**Phân bố âm thanh thay đổi thế nào khi thêm stem hoặc nhãn?** Ở cùng w=0,50 trên FOCUS, cả hai CI95 của hiệu FAD-CLAP chứa 0. Trên toàn bộ 32 bài, thêm stem khi giữ nhãn làm FAD-CLAP tăng. Theo chỉ số này, phân bố embedding của bản phối đầy đủ xa phân bố bản sạch hơn bản bỏ stem.
+
+| Panel DEV_FIT | Bài/cặp | ΔFAD-CLAP khi thêm stem, giữ nhãn [CI95] | ΔFAD-CLAP khi thêm nhãn, giữ stem [CI95] |
+|---|---:|---:|---:|
+| FOCUS | 28/140 | +0,00592 [−0,00025 đến +0,01178] | −0,00195 [−0,00551 đến +0,00058] |
+| Toàn bộ DEV_FIT32 | 32/224 | +0,00593 [+0,00215 đến +0,01037] | −0,00094 [−0,00277 đến +0,00076] |
+| Bản phối có giọng | 17/119 | +0,00376 [−0,00287 đến +0,01143] | −0,00260 [−0,00551 đến +0,00038] |
+
+Hiệu lấy H-C1 trừ đối chứng. Giá trị âm nghĩa là phân bố embedding gần bản sạch hơn. C3 tính lại cả hai khoảng cách tới bản sạch trên cùng 10.000 lượt lấy lại bài, từ vector CLAP gốc. Mỗi panel cho một hiệu phân bố và các panel có bài trùng nhau. Biên bảo vệ FAD của G1 dùng S làm mốc. [Sáu hiệu FAD-CLAP và CI95 được C3 kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv)
 
 **Stem có giúp như nhau ở từng loại lỗi?** Trên các biến thể đơn lỗi, thêm stem khi giữ nhãn làm Mel-SSIM giảm ở nhóm dark và tăng nhẹ ở nhóm volume. Khi giữ stem và thêm nhãn, Mel-SSIM giảm ở nhóm volume. Mỗi nhóm dùng PQ riêng của bản đầy đủ. Các nhóm có chung một số bài.
 
