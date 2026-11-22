@@ -77,12 +77,6 @@ def main(spec,out):
         out.mkdir(exist_ok=True)
         verify(spec,Path.cwd().parent/'input',out)
         return
-    from devfit32_tables_v34 import main as tables
-    from e0_focus_v34 import main as e0, blend_grid, practical_families
-    from devfit32_fad_v34 import summarize as fad
-    from fad_cutoff_diagnostic import point
-    from matched_power_v34 import main as power
-    from type_margin_v34 import main as margins
     repeat_values, aliases = {}, {}
     members=spec['rows'];scores={(k,a):v for k,a,v in spec['data']}
     for key,arm,value in spec.get('e3_visqol',[]):
@@ -120,6 +114,8 @@ def main(spec,out):
                 assert k in members and r['source_id']==members[k]['source_id'] and r['plan_id']==plan_id
                 if (k,a,component) in seen:raise ValueError('Duplicate component within batch')
                 seen.add((k,a,component))
+                if component=='clap' and spec.get('visqol_adjustment_k4'):
+                    continue
                 for metric,val in r['values'].items():
                     if val is None:continue
                     if a == 'C3_REPEAT_S':
@@ -135,6 +131,16 @@ def main(spec,out):
         else:
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
     apply_pcm_aliases(aliases, scores, embeddings)
+    if spec.get('visqol_adjustment_k4'):
+        from frozen_operating_k4_v35 import verify_visqol_adjustment
+        verify_visqol_adjustment(spec,scores,out)
+        return
+    from devfit32_tables_v34 import main as tables
+    from e0_focus_v34 import main as e0, blend_grid, practical_families
+    from devfit32_fad_v34 import summarize as fad
+    from fad_cutoff_diagnostic import point
+    from matched_power_v34 import main as power
+    from type_margin_v34 import main as margins
     if spec.get('matched_spectral'):
         from matched_spectral_v35 import summarize as spectral
         spectral(spec,scores,out)

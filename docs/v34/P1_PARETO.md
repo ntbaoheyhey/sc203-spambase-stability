@@ -440,7 +440,7 @@ H-C1 giữ nguyên w đã khóa. Mỗi hiệu lấy H-C1 trừ đối chứng. C
 
 #### Ghép PQ làm thay đổi hiệu ViSQOL bao nhiêu?
 
-H-C1 giữ w=0,50. C2 so hiệu ViSQOL bản phối khi hai hệ cùng w với hiệu khi đối chứng đạt PQ của H-C1. Trong từng lượt lấy lại bài có giao, C2 lấy hiệu ở cùng PQ trừ hiệu ở cùng w. CI95 của phần thay đổi lấy trên các chênh lệch ghép đó. Giá trị dương cho biết lợi thế ViSQOL của H-C1 tăng khi ghép PQ. Cột cuối đếm bài có ViSQOL cao hơn ở hai điểm trên đường trung bình của panel.
+H-C1 giữ w=0,50. C2 so hiệu ViSQOL bản phối khi hai hệ cùng w với hiệu khi đối chứng đạt PQ của H-C1. Trong từng lượt lấy lại bài có giao, C2 lấy hiệu ở cùng PQ trừ hiệu ở cùng w. CI95 của phần thay đổi lấy trên các chênh lệch ghép đó. Giá trị dương cho biết lợi thế ViSQOL của H-C1 tăng khi ghép PQ. Cột cuối đếm các bài có ViSQOL của H-C1 cao hơn đối chứng, lần lượt ở w chung và w khớp PQ trên đường trung bình của panel.
 
 | Panel (bài/cặp) | Đối chứng | w đối chứng ở cùng PQ | Δ ở cùng w | Δ ở cùng PQ | Thay đổi, MOS-LQO [CI95 có điều kiện] | Có giao / tổng lượt | Bài tăng, cùng w → cùng PQ |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -452,6 +452,8 @@ H-C1 giữ w=0,50. C2 so hiệu ViSQOL bản phối khi hai hệ cùng w với h
 | Bản phối có giọng (17/119) | Bỏ stem | 0.40423 | +0.02423 | +0.03987 | +0.01564 [+0.00813, +0.02806] | 9751/10000 | 16/17 → 17/17 |
 
 [Phần thay đổi và CI95 thăm dò của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/panel_quality.csv) · [Hiệu ViSQOL theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/paired_sources.csv)
+
+C3 đã tính lại hai thay đổi trên FOCUS, cùng CI95 và số lượt khớp PQ. Các thay đổi trên hai panel còn lại và số bài ở cột cuối là kết quả thăm dò của C2. [Hai thay đổi ViSQOL trên FOCUS do C3 tính lại ở C1-160](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-pq-adjust-focus-k4-r1/frozen_visqol_pq_adjust_k4.csv)
 
 #### Đóng góp của xband vào raw KL và hiệu ở PQ riêng của xband
 

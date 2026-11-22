@@ -6,7 +6,7 @@ C2-147 đã khóa prompt-vocal tại w=0,50 trên FOCUS. C3-v35-029 đã giao ha
 |---|---|
 | Đã hoàn tất với C3-v35-038 | C2 đã ghép riêng từng ablation và cả hai đồng thời trên 17 nguồn/119 biến thể. C3 đã xác nhận 15/15 hiệu cùng các CI95 và số lượt của C2-166/167. C3 cũng đã xác nhận ba tỷ lệ bài đạt cả năm chỉ số ở cùng PQ theo C2-171. [Kết quả ghép theo nguồn](METHOD_DRAFT_v33.md#đóng-góp-của-stem-và-nhãn-lỗi-vào-phục-hồi-giọng) |
 | Đã hoàn tất với C3-v35-047 | Sáu hiệu FAD-CLAP cùng w=0,50 đều đủ bài, biến thể và có CI95 ghép. C3 kiểm độc lập cả sáu hàng trên Kaggle. [Kết quả trên ba panel](METHOD_DRAFT_v33.md#fad-clap-của-hai-đối-chứng-ở-cùng-cường-độ) |
-| C1-160 | C3 đang kiểm hai hiệu chỉnh ViSQOL FOCUS của C2-185 để C1 dùng trong Phần II. Sáu hiệu ViSQOL tại PQ khớp và sáu hiệu FAD đã hoàn tất. |
+| Đã hoàn tất với C1-160 | C3 xác nhận 2/2 hiệu chỉnh ViSQOL của C2-185 trên FOCUS, gồm CI95 ghép theo bài, nghiệm w và số lượt có giao. [Kết quả khi chuyển từ cùng w tới cùng PQ](METHOD_DRAFT_v33.md#visqol-của-bản-đầy-đủ-so-với-hai-đối-chứng-vòng-hai) |
 
 C3 đã giao C1-159/C2-181 tại 357529f1cc. ViSQOL có đủ năm mức w cho mỗi hệ trên cả ba panel. Tất cả sáu hiệu tại PQ khớp đều được C3 kiểm độc lập từ điểm gốc. [ViSQOL ở cùng w và cùng PQ](METHOD_DRAFT_v33.md#visqol-của-bản-đầy-đủ-so-với-hai-đối-chứng-vòng-hai)
 

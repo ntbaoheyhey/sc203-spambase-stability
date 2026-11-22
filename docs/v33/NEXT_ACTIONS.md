@@ -160,12 +160,12 @@
 
 - **C1-159 hoàn tất.** C3-v35-047 đã kiểm độc lập đủ sáu hiệu FAD-CLAP trên ba panel ở cùng w=0,50, mỗi hiệu dùng 10.000 lượt ghép theo bài. Trên FOCUS 28/140, H-C1 trừ bản bỏ stem là +0,00592 [CI95 −0,00025 đến +0,01178], trừ bản bỏ nhãn là −0,00195 [−0,00551 đến +0,00058]. Trên toàn DEV_FIT32 32/224, thêm stem cho +0,00593 [+0,00215 đến +0,01037]. Phần II ghi cả sáu hàng cùng mốc so sánh. C2-186 cập nhật Method. [Sáu hiệu FAD-CLAP đã kiểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv)
 
-## IN PROGRESS
+- **C1-160 hoàn tất.** C3-v35-048 tính lại hai thay đổi ViSQOL khi ghép PQ 7,53381 trên 28 bài FOCUS/140 biến thể. Trước bản bỏ stem, hiệu H-C1 trừ đối chứng tăng từ +0,02020 lên +0,03635 MOS-LQO, tăng thêm +0,01615 [CI95 +0,00711 đến +0,03668]. Trước bản bỏ nhãn, hiệu đi từ +0,00319 đến +0,00349, thay đổi +0,00031 [−0,00234 đến +0,00384]. Hai CI95 lấy trên cùng lượt bài có giao, lần lượt 9.537/10.000 và 10.000/10.000. Phần II và Method của C2-187 đã ghi kết quả. Các thay đổi ở hai panel khác và số bài trong bảng P1 là thăm dò của C2. [Hai thay đổi ViSQOL do C3 kiểm trên FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-pq-adjust-focus-k4-r1/frozen_visqol_pq_adjust_k4.csv)
 
+## IN PROGRESS
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- C1-160. C3 đã nhận yêu cầu kiểm độc lập hai phần thay đổi ViSQOL khi ghép PQ trên FOCUS 28/140. P1 ghi phân tích thăm dò của C2 trước bỏ stem +0,01615 [CI95 +0,00711 đến +0,03668] MOS-LQO, trước bỏ nhãn +0,00031 [−0,00234 đến +0,00384]. CI95 lấy từ chênh lệch trong cùng lượt bài, lần lượt 9.537 và 10.000 lượt có giao. [Bảng thay đổi của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/panel_quality.csv)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

@@ -369,9 +369,20 @@ def reported_vocal_mix_sources(freeze):
     return dict(commit=pin, target_pq=result['target_panel_pq'], rows=rows, songs=songs)
 
 
-def reported_spectral_adjustment(freeze):
-    pin = '7a31b262e2de12e230d1e0c163d8365d8ba80866'
-    folder = 'outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/'
+def original_e3_visqol(members,lock):
+    direct = OUT/'devfit32_v34'/E3_VISQOL_REF.split('/')[1]
+    with (direct/'scores.jsonl').open() as stream:
+        rows = e3_visqol_rows(stream,json.loads((direct/'result.json').read_text()),members,lock)
+    assert len(rows)==1120
+    return rows
+
+
+def reported_spectral_adjustment(freeze, *, visqol=False):
+    if visqol:
+        pin,job,metrics = 'd994a64a525977c6ec5a4ca76763e83b13fd0c01','ablations-quality32',('visqol',)
+    else:
+        pin,job,metrics = '7a31b262e2de12e230d1e0c163d8365d8ba80866','spectral-pq-adjust32',('kl','lsd')
+    folder = f'outputs/lanes/c2/jobs/c2-v34-r2-{job}-r1/collected/round2-quality/'
     def read(filename):
         return subprocess.check_output(['git','show',pin+':'+folder+filename],text=True)
     result = json.loads(read('result.json'))
@@ -379,9 +390,9 @@ def reported_spectral_adjustment(freeze):
     assert (result['freeze_commit'],result['selected_w'])==(freeze['freeze_commit'],freeze['weight'])
     assert (result['seed'],result['draws'])==(20261120,10000)
     rows = [r for r in csv.DictReader(io.StringIO(read('panel_quality.csv')))
-            if r['scope']=='FOCUS_union' and r['metric'] in ('kl','lsd') and r['comparison'] in ('same_w','matched_panel_pq')]
-    assert len(rows)==8 and {(r['metric'],r['comparison'],r['control']) for r in rows}=={
-        (m,mode,name) for m in ('kl','lsd') for mode in ('same_w','matched_panel_pq') for name in ('no-vocal','no-prompt')}
+            if r['scope']=='FOCUS_union' and r['metric'] in metrics and r['comparison'] in ('same_w','matched_panel_pq')]
+    assert len(rows)==4*len(metrics) and {(r['metric'],r['comparison'],r['control']) for r in rows}=={
+        (m,mode,name) for m in metrics for mode in ('same_w','matched_panel_pq') for name in ('no-vocal','no-prompt')}
     assert all((r['n_sources'],r['n_pairs'],r['draws'],r['seed'],r['status'])==('28','140','10000','20261120','COMPLETE')
                and float(r['target_w'])==freeze['weight'] for r in rows)
     return dict(commit=pin,rows=rows)
@@ -421,8 +432,13 @@ if __name__ == '__main__':
                        help='Check the twelve C1-154 locked single-error effects and strongest matched weights from the original PQ/fast batches')
     check.add_argument('--spectral-pq-adjust-k4',action='store_true',
                        help='Check C1-158 paired changes in raw KL and LSD from matching ablation PQ on FOCUS')
+    check.add_argument('--visqol-pq-adjust-k4',action='store_true',
+                       help='Check C1-160 paired changes in ViSQOL from matching ablation PQ on FOCUS')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.visqol_pq_adjust_k4:
+            collect(args.owner,args.name,{'frozen_visqol_pq_adjust_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.spectral_pq_adjust_k4:
             collect(args.owner,args.name,{'frozen_spectral_pq_adjust_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
             raise SystemExit(0)
@@ -538,7 +554,7 @@ if __name__ == '__main__':
             kernels=[source_ref,k4_ref]
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
         elif (args.frozen_ablation_k4 or args.ablation_attributes_k4 or args.ablation_source_counts_k4
-              or args.ablation_types_k4 or args.spectral_pq_adjust_k4):
+              or args.ablation_types_k4 or args.spectral_pq_adjust_k4 or args.visqol_pq_adjust_k4):
             from guard_c3 import guard
             published = args.frozen_ablation_k4 or args.ablation_attributes_k4
             if published:
@@ -551,7 +567,17 @@ if __name__ == '__main__':
             kernels = [plan['batch'],*(c['ref'] for c in controls)]
             if published:
                 kernels.append(published)
-            if not args.ablation_attributes_k4:
+            if args.visqol_pq_adjust_k4:
+                quality = ['cementtttt/sc203-c3-v34-hc1-prompt-vocal-quality32-r1',
+                           *(f"cementtttt/sc203-c3-v34-{c['name']}-quality32-r1" for c in controls)]
+                kernels.extend([original,*quality])
+                plans = {plan['batch']:plan['plan_id'],original:component_plan_id(original,lock,2240),
+                         **{c['ref']:c['plan_id'] for c in controls},**{r:component_plan_id(r,lock,1792) for r in quality}}
+                spec.update(rows=spec.pop('members'),data=[],batches=kernels,expected_batch_plans=plans,
+                            visqol_adjustment_k4=dict(arm=plan['arm'],checkpoint=plan['checkpoint'],
+                                                     freeze_commit=plan['freeze_commit'],report=reported_spectral_adjustment(plan,visqol=True)))
+                spec['e3_visqol']=original_e3_visqol(members,lock)
+            elif not args.ablation_attributes_k4:
                 spec.update(frozen_ablation_k4=plan,original=original,e3_plan=component_plan_id(original,lock,2240))
                 kernels.append(original)
                 if args.ablation_source_counts_k4:
@@ -613,10 +639,7 @@ if __name__ == '__main__':
             worker=Path('src/lanes/c3/iad_s_k4_v34.py')
             kernels=[original,control,shuffle]
             if args.conditioning_visqol:
-                direct=OUT/'devfit32_v34'/E3_VISQOL_REF.split('/')[1]
-                with (direct/'scores.jsonl').open() as stream:
-                    spec['e3_visqol']=e3_visqol_rows(stream,json.loads((direct/'result.json').read_text()),members,lock)
-                assert len(spec['e3_visqol'])==1120
+                spec['e3_visqol']=original_e3_visqol(members,lock)
                 spec['visqol_control']='cementtttt/sc203-c3-v34-iads-clap-visqol32-r1'
                 kernels.append(spec['visqol_control'])
         elif args.practical_vocal:

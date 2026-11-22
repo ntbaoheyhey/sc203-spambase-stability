@@ -2003,7 +2003,36 @@ def xband_ablation_kl(folder, selection, operating_path):
             f"[Phân rã và hiệu ở hai đích PQ của C2]({report_link(path)})"]
 
 
-def matched_ablation_spectra(folder, selection, operating_path, *, verification=None):
+def verified_focus_adjustments(path, selection, freeze, displayed, expected):
+    """Identify a complete independent check for the FOCUS contrasts shown in P1."""
+    identity = {"scope": "FOCUS_union", "coverage": "FULL", "comparison": "matched_panel_pq",
+                "k4_status": "MATCH", "arm": selection["selected_arm"],
+                "checkpoint_sha256": selection["checkpoint_sha256"], "freeze_commit": freeze}
+    draw_fields = ("n_sources", "n_pairs", "seed", "draws", "supported_draws", "missing_crossings", "unit")
+    checked = set()
+    for row in optional_summary(path):
+        key = row.get("control"), row.get("metric")
+        if key not in expected or key not in displayed or any(row.get(k) != v for k, v in identity.items()):
+            continue
+        fixed, matched = displayed[key]
+        values = {k: matched[k] for k in ("target_w", "target_panel_pq", "control_w", "match_minus_fixed",
+                                          "match_minus_fixed_lo", "match_minus_fixed_hi")}
+        values["fixed_w"] = fixed["control_w"]
+        for label, source in (("fixed", fixed), ("matched", matched)):
+            values.update({f"{label}_{k}": source[k] for k in ("delta", "lo", "hi")})
+        if not all(row.get(k) for k in (*draw_fields, *values)) or not all(values.values()):
+            continue
+        if any(row[k] != matched[k] for k in draw_fields):
+            raise ValueError(f"Different FOCUS population or draws in the independent check for {key}")
+        if any(not math.isclose(float(row[k]), float(v), rel_tol=0, abs_tol=1e-10) for k, v in values.items()):
+            raise ValueError(f"Different FOCUS effect or interval in the independent check for {key}")
+        if key in checked:
+            raise ValueError(f"Duplicate independent FOCUS check for {key}")
+        checked.add(key)
+    return checked == expected
+
+
+def matched_ablation_spectra(folder, selection, operating_path, *, verification=None, visqol_verification=None):
     """Read the paired change in each mixture metric when a control is matched on PQ."""
     manifest = folder / "result.json"
     path = folder / "panel_quality.csv"
@@ -2057,6 +2086,8 @@ def matched_ablation_spectra(folder, selection, operating_path, *, verification=
         at_pq = f"{scale * float(r['delta']):+.{digits}f}" if r["delta"] else "—"
         fields = ("match_minus_fixed", "match_minus_fixed_lo", "match_minus_fixed_hi")
         change = raw_kl_interval(r, *fields) if metric == "kl" else effect_interval(r, *fields)
+        if scope == "FOCUS_union":
+            displayed_focus[control, metric] = reference, r
         if metric == "visqol":
             support = int(r["supported_draws"])
             if not 0 < support <= int(r["draws"]) or int(r["missing_crossings"]) != int(r["draws"]) - support:
@@ -2073,8 +2104,6 @@ def matched_ablation_spectra(folder, selection, operating_path, *, verification=
             continue
         label = "Raw KL (10⁻⁶)" if metric == "kl" else "LSD (dB)"
         adjustments.append(f"{prefix} | {label} | {strength} | {at_w} | {at_pq} | {change} | {coverage} |")
-        if scope == "FOCUS_union":
-            displayed_focus[control, metric] = r
     report = []
     if lines:
         report = ["", "### Raw KL khi thêm nhãn hoặc stem tại PQ của từng panel", "",
@@ -2094,21 +2123,8 @@ def matched_ablation_spectra(folder, selection, operating_path, *, verification=
                        "| Hiệu ở cùng PQ | Phần thay đổi [CI95 có điều kiện] | Có giao / tổng |",
                        "|---|---|---|---:|---:|---:|---:|---:|", *adjustments, "",
                        f"[Các chênh lệch ghép trên cùng lượt nguồn]({report_link(path)})"))
-        checked = set()
-        for r in optional_summary(verification):
-            key = r["control"], r["metric"]
-            matched = displayed_focus.get(key)
-            if (not matched or r["k4_status"] != "MATCH" or r["scope"] != "FOCUS_union"
-                    or r["comparison"] != "matched_panel_pq" or r["arm"] != selection["selected_arm"]
-                    or r["checkpoint_sha256"] != selection["checkpoint_sha256"] or r["freeze_commit"] != result["freeze_commit"]):
-                continue
-            if any(r[k] != matched[k] for k in ("n_sources", "n_pairs", "seed", "draws", "supported_draws", "unit")):
-                raise ValueError(f"The independent spectral check uses different draws for {key}")
-            if any(not math.isclose(float(r[k]), float(matched[k]), abs_tol=1e-10, rel_tol=0)
-                   for k in ("target_panel_pq", "control_w", "match_minus_fixed", "match_minus_fixed_lo", "match_minus_fixed_hi")):
-                raise ValueError(f"The independently checked spectral change differs for {key}")
-            checked.add(key)
-        if checked == {(c, m) for c in controls for m in ("kl", "lsd")}:
+        spectral_keys = {(c, m) for c in controls for m in ("kl", "lsd")}
+        if verified_focus_adjustments(verification, selection, result["freeze_commit"], displayed_focus, spectral_keys):
             report[-1] += f" · [Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158]({report_link(verification)})"
     if visqol_changes:
         w = f"{selection['selected_w']:.2f}".replace(".", ",")
@@ -2116,12 +2132,18 @@ def matched_ablation_spectra(folder, selection, operating_path, *, verification=
                        f"H-C1 giữ w={w}. C2 so hiệu ViSQOL bản phối khi hai hệ cùng w với hiệu khi đối chứng đạt PQ "
                        "của H-C1. Trong từng lượt lấy lại bài có giao, C2 lấy hiệu ở cùng PQ trừ hiệu ở cùng w. "
                        "CI95 của phần thay đổi lấy trên các chênh lệch ghép đó. Giá trị dương cho biết lợi thế ViSQOL "
-                       "của H-C1 tăng khi ghép PQ. Cột cuối đếm bài có ViSQOL cao hơn ở hai điểm trên đường trung bình của panel.", "",
+                       "của H-C1 tăng khi ghép PQ. Cột cuối đếm các bài có ViSQOL của H-C1 cao hơn đối chứng, "
+                       "lần lượt ở w chung và w khớp PQ trên đường trung bình của panel.", "",
                        "| Panel (bài/cặp) | Đối chứng | w đối chứng ở cùng PQ | Δ ở cùng w | Δ ở cùng PQ | "
                        "Thay đổi, MOS-LQO [CI95 có điều kiện] | Có giao / tổng lượt | Bài tăng, cùng w → cùng PQ |",
                        "|---|---|---:|---:|---:|---:|---:|---:|", *visqol_changes, "",
                        f"[Phần thay đổi và CI95 thăm dò của C2]({report_link(path)}) · "
                        f"[Hiệu ViSQOL theo bài]({report_link(folder / 'paired_sources.csv')})"))
+        if verified_focus_adjustments(visqol_verification, selection, result["freeze_commit"], displayed_focus,
+                                      {(c, "visqol") for c in controls}):
+            report.extend(("", "C3 đã tính lại hai thay đổi trên FOCUS, cùng CI95 và số lượt khớp PQ. "
+                           "Các thay đổi trên hai panel còn lại và số bài ở cột cuối là kết quả thăm dò của C2. "
+                           f"[Hai thay đổi ViSQOL trên FOCUS do C3 tính lại ở C1-160]({report_link(visqol_verification)})"))
     return report
 
 
@@ -4533,7 +4555,8 @@ def main():
                          "c2-v34-r2-ablation-kl-pq32-r1")]
             spectra = next((p for p in releases if (p / "panel_quality.csv").is_file()), releases[-1])
             selection_lines.extend(matched_ablation_spectra(spectra, selected, frozen_mixture,
-                verification=base / "sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv"))
+                verification=base / "sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv",
+                visqol_verification=base / "sc203-c3-v34-visqol-pq-adjust-focus-k4-r1/frozen_visqol_pq_adjust_k4.csv"))
             selection_lines.extend(xband_ablation_kl(
                 jobs / "c2-v34-r2-xband-kl-split-r1/collected/round2-quality", selected, frozen_mixture))
             selection_lines.extend(matched_ablation_types(

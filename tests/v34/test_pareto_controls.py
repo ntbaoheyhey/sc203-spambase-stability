@@ -672,6 +672,33 @@ class ParetoControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "marked COMPLETE"):
                 self.pareto.frozen_ablations(paired, selection)
 
+    def test_adjustment_verification_is_specific_to_the_reported_metric_and_contrasts(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        folder = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality"
+        freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+        selection = json.loads(freeze.read_text())
+        operating = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+        spectral = base / "sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv"
+        visqol = base / "sc203-c3-v34-visqol-pq-adjust-focus-k4-r1/frozen_visqol_pq_adjust_k4.csv"
+
+        def render(spectral_path, visqol_path):
+            return "\n".join(self.pareto.matched_ablation_spectra(
+                folder, selection, operating, verification=spectral_path, visqol_verification=visqol_path))
+
+        lines = render(spectral, spectral)
+        self.assertIn("Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158", lines)
+        self.assertNotIn("ở C1-160", lines)
+        rows = self.pareto.optional_summary(visqol)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "check.csv"
+            write_csv(path, rows[:1])
+            self.assertNotIn("ở C1-160", render(spectral, path))
+            write_csv(path, [dict(rows[0], fixed_hi=""), *rows[1:]])
+            self.assertNotIn("ở C1-160", render(spectral, path))
+            write_csv(path, [dict(rows[0], match_minus_fixed_lo=rows[0]["matched_lo"]), *rows[1:]])
+            with self.assertRaisesRegex(ValueError, "Different FOCUS effect or interval"):
+                render(spectral, path)
+
     def test_published_round_two_panel_uses_the_verified_counts_for_each_model(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1"
         with TemporaryDirectory() as tmp:
@@ -705,6 +732,9 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("| Riêng xband | Bỏ stem | 7.99359 | 0.28439 | +592.48 [-529.37, +1008.90] | — | — | — |", report)
         self.assertIn("Bốn hàng FOCUS do C3 tính lại độc lập ở C1-158", report)
         self.assertIn("frozen_spectral_pq_adjust_k4.csv", report)
+        visqol_changes = report.split("#### Ghép PQ làm thay đổi hiệu ViSQOL bao nhiêu?", 1)[1].split("####", 1)[0]
+        self.assertIn("frozen_visqol_pq_adjust_k4.csv", visqol_changes)
+        self.assertIn("số bài ở cột cuối là kết quả thăm dò của C2", visqol_changes)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem | Raw KL (10⁻⁶) | 0.39662 | +7.24 | +82.97 | +75.73 [+38.59, +191.82] | 9537/10000 |", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem | LSD (dB) | 0.39662 | -0.02505 | -0.58431 | -0.55926 [-1.20783, -0.32324] | 9537/10000 |", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ nhãn | LSD (dB) | 0.52448 | -0.01578 | +0.04986 | +0.06563 [+0.00830, +0.43911] | 10000/10000 |", report)
