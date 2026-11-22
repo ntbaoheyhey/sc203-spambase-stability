@@ -350,7 +350,28 @@ C2 đo raw KL của H-C1 trừ hệ bỏ đầu vào tại cùng PQ bản phối
 | FOCUS/vocal (28/140) | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | 5/28 | 9537/10000 |
 | Bản phối có giọng (17/119) | Bỏ stem | 7.16587 | 0.40423 | +62.19 [+31.49, +138.49] | 2/17 | 9751/10000 |
 
-[Hiệu ghép theo panel của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/panel_quality.csv) · [Hiệu theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/paired_sources.csv)
+[Hiệu ghép theo panel của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv) · [Hiệu theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/paired_sources.csv)
+
+#### Ghép PQ làm thay đổi hiệu LSD và raw KL bao nhiêu?
+
+H-C1 giữ nguyên w đã khóa. Mỗi hiệu lấy H-C1 trừ đối chứng. C2 lấy hiệu ở cùng PQ trừ hiệu ở cùng w trong từng lượt lấy lại bài rồi tính CI95 trên các lượt có giao. Giá trị âm thuận lợi cho cả LSD và raw KL. Đây là so sánh thăm dò trên DEV_FIT.
+
+| Panel (bài/cặp) | Đối chứng | Chỉ số | w đối chứng khớp PQ | Hiệu ở cùng w | Hiệu ở cùng PQ | Phần thay đổi [CI95 có điều kiện] | Có giao / tổng |
+|---|---|---|---:|---:|---:|---:|---:|
+| DEV_FIT32 (32/224) | Bỏ nhãn | Raw KL (10⁻⁶) | 0.52132 | +6.09 | -12.58 | -18.67 [-55.49, -5.75] | 10000/10000 |
+| DEV_FIT32 (32/224) | Bỏ nhãn | LSD (dB) | 0.52132 | -0.01518 | +0.04156 | +0.05674 [+0.01850, +0.17410] | 10000/10000 |
+| FOCUS/vocal (28/140) | Bỏ nhãn | Raw KL (10⁻⁶) | 0.52448 | +6.34 | -18.74 | -25.08 [-87.63, +221.84] | 10000/10000 |
+| FOCUS/vocal (28/140) | Bỏ nhãn | LSD (dB) | 0.52448 | -0.01578 | +0.04986 | +0.06563 [+0.00830, +0.43911] | 10000/10000 |
+| Bản phối có giọng (17/119) | Bỏ nhãn | Raw KL (10⁻⁶) | 0.52385 | +9.66 | -13.09 | -22.75 [-82.72, +148.08] | 10000/10000 |
+| Bản phối có giọng (17/119) | Bỏ nhãn | LSD (dB) | 0.52385 | -0.01477 | +0.05000 | +0.06477 [+0.01089, +0.37843] | 10000/10000 |
+| DEV_FIT32 (32/224) | Bỏ stem | Raw KL (10⁻⁶) | 0.43067 | -1.17 | +36.87 | +38.03 [+20.00, +77.40] | 9966/10000 |
+| DEV_FIT32 (32/224) | Bỏ stem | LSD (dB) | 0.43067 | -0.03080 | -0.40574 | -0.37494 [-0.70120, -0.21839] | 9966/10000 |
+| FOCUS/vocal (28/140) | Bỏ stem | Raw KL (10⁻⁶) | 0.39662 | +7.24 | +82.97 | +75.73 [+38.59, +191.82] | 9537/10000 |
+| FOCUS/vocal (28/140) | Bỏ stem | LSD (dB) | 0.39662 | -0.02505 | -0.58431 | -0.55926 [-1.20783, -0.32324] | 9537/10000 |
+| Bản phối có giọng (17/119) | Bỏ stem | Raw KL (10⁻⁶) | 0.40423 | +0.12 | +62.19 | +62.06 [+35.28, +145.55] | 9751/10000 |
+| Bản phối có giọng (17/119) | Bỏ stem | LSD (dB) | 0.40423 | -0.02851 | -0.56616 | -0.53765 [-1.07554, -0.32853] | 9751/10000 |
+
+[Các chênh lệch ghép trên cùng lượt nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv)
 
 #### Đóng góp của xband vào raw KL và hiệu ở PQ riêng của xband
 

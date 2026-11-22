@@ -1995,8 +1995,8 @@ def xband_ablation_kl(folder, selection, operating_path):
             f"[Phân rã và hiệu ở hai đích PQ của C2]({report_link(path)})"]
 
 
-def matched_ablation_kl(folder, selection, operating_path):
-    """Read C2's raw KL contrasts on the PQ curve of each trained control."""
+def matched_ablation_spectra(folder, selection, operating_path):
+    """Read raw KL contrasts and paired spectral changes when matching the control PQ."""
     manifest = folder / "result.json"
     path = folder / "panel_quality.csv"
     if not manifest.is_file() or not path.is_file():
@@ -2008,9 +2008,16 @@ def matched_ablation_kl(folder, selection, operating_path):
         return []
     controls = {"no-prompt": "Bỏ nhãn", "no-vocal": "Bỏ stem"}
     scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
-    lines = []
-    for r in optional_summary(path):
-        if (r["metric"], r["comparison"], r["unit"], r["status"]) != ("kl", "matched_panel_pq", "raw_KL", "COMPLETE"):
+    data = optional_summary(path)
+    fixed = {(r["scope"], r["control"], r["metric"]): r for r in data
+             if r["comparison"] == "same_w" and r["status"] == "COMPLETE"
+             and r["metric"] in ("kl", "lsd") and r.get("target_w") and r.get("control_w")
+             and float(r["target_w"]) == float(r["control_w"]) == selection["selected_w"]}
+    lines, adjustments = [], []
+    for r in data:
+        metric = r["metric"]
+        if ((metric, r["unit"]) not in (("kl", "raw_KL"), ("lsd", "dB"))
+                or r["comparison"] != "matched_panel_pq" or r["status"] != "COMPLETE"):
             continue
         scope, control = r["scope"], r["control"]
         point = points.get(scope)
@@ -2019,22 +2026,49 @@ def matched_ablation_kl(folder, selection, operating_path):
                 or float(r["target_w"]) != selection["selected_w"]):
             continue
         if not math.isclose(float(r["target_panel_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-9):
-            raise ValueError(f"Raw KL uses a different PQ on {scope}")
-        interval = raw_kl_interval(r, "delta", "lo", "hi")
-        lines.append(f"| {scopes[scope]} ({r['n_sources']}/{r['n_pairs']}) | {controls[control]} "
-                     f"| {float(r['target_panel_pq']):.5f} | {float(r['control_w']):.5f} "
-                     f"| {interval} "
-                     f"| {r['favorable_sources']}/{r['evaluated_sources']} | {r['supported_draws']}/{r['draws']} |")
-    if not lines:
-        return []
-    return ["", "### Raw KL khi thêm nhãn hoặc stem tại PQ của từng panel", "",
-            "C2 đo raw KL của H-C1 trừ hệ bỏ đầu vào tại cùng PQ bản phối. Giá trị âm và số bài có KL thấp hơn "
-            "cho biết lợi ích theo chỉ số này. Ước lượng và CI95 có điều kiện trong bảng dùng đơn vị 10⁻⁶ raw KL. "
-            "Phép kiểm G1 dùng đối chứng S trên FOCUS. Các hàng dưới đây mô tả hai ablation trên DEV_FIT.", "",
-            "| Panel (bài/cặp) | Đối chứng | PQ đích | w đối chứng | Δ raw KL, đơn vị 10⁻⁶ [CI95] "
-            "| Bài có KL thấp hơn / tổng | Có giao / tổng |",
-            "|---|---|---:|---:|---:|---:|---:|", *lines, "",
-            f"[Hiệu ghép theo panel của C2]({report_link(path)}) · [Hiệu theo bài]({report_link(folder / 'paired_sources.csv')})"]
+            raise ValueError(f"The spectral comparison uses a different PQ on {scope}")
+        prefix = f"| {scopes[scope]} ({r['n_sources']}/{r['n_pairs']}) | {controls[control]}"
+        strength = f"{float(r['control_w']):.5f}" if r["control_w"] else "—"
+        coverage = f"{r['supported_draws']}/{r['draws']}"
+        if metric == "kl":
+            interval = raw_kl_interval(r, "delta", "lo", "hi")
+            lines.append(f"{prefix} | {float(r['target_panel_pq']):.5f} | {strength} | {interval} "
+                         f"| {r['favorable_sources']}/{r['evaluated_sources']} | {coverage} |")
+        if not r.get("match_minus_fixed_lo") or not r.get("match_minus_fixed_hi"):
+            continue
+        reference = fixed.get((scope, control, metric))
+        if reference is None:
+            continue
+        shared = ("n_sources", "n_pairs", "draws", "seed", "unit")
+        if (any(reference[k] != r[k] for k in shared)
+                or not math.isclose(float(reference["target_panel_pq"]), float(r["target_panel_pq"]), rel_tol=0, abs_tol=1e-9)):
+            raise ValueError(f"Missing compatible fixed-strength comparison for {control}, {metric} on {scope}")
+        label, scale, digits = ("Raw KL (10⁻⁶)", 1e6, 2) if metric == "kl" else ("LSD (dB)", 1, 5)
+        at_w = f"{scale * float(reference['delta']):+.{digits}f}" if reference["delta"] else "—"
+        at_pq = f"{scale * float(r['delta']):+.{digits}f}" if r["delta"] else "—"
+        fields = ("match_minus_fixed", "match_minus_fixed_lo", "match_minus_fixed_hi")
+        change = raw_kl_interval(r, *fields) if metric == "kl" else effect_interval(r, *fields)
+        adjustments.append(f"{prefix} | {label} | {strength} | {at_w} | {at_pq} | {change} | {coverage} |")
+    report = []
+    if lines:
+        report = ["", "### Raw KL khi thêm nhãn hoặc stem tại PQ của từng panel", "",
+                "C2 đo raw KL của H-C1 trừ hệ bỏ đầu vào tại cùng PQ bản phối. Giá trị âm và số bài có KL thấp hơn "
+                "cho biết lợi ích theo chỉ số này. Ước lượng và CI95 có điều kiện trong bảng dùng đơn vị 10⁻⁶ raw KL. "
+                "Phép kiểm G1 dùng đối chứng S trên FOCUS. Các hàng dưới đây mô tả hai ablation trên DEV_FIT.", "",
+                "| Panel (bài/cặp) | Đối chứng | PQ đích | w đối chứng | Δ raw KL, đơn vị 10⁻⁶ [CI95] "
+                "| Bài có KL thấp hơn / tổng | Có giao / tổng |",
+                "|---|---|---:|---:|---:|---:|---:|", *lines, "",
+                f"[Hiệu ghép theo panel của C2]({report_link(path)}) · [Hiệu theo bài]({report_link(folder / 'paired_sources.csv')})"]
+    if adjustments:
+        report.extend(("", "#### Ghép PQ làm thay đổi hiệu LSD và raw KL bao nhiêu?", "",
+                       "H-C1 giữ nguyên w đã khóa. Mỗi hiệu lấy H-C1 trừ đối chứng. C2 lấy hiệu ở cùng PQ "
+                       "trừ hiệu ở cùng w trong từng lượt lấy lại bài rồi tính CI95 trên các lượt có giao. "
+                       "Giá trị âm thuận lợi cho cả LSD và raw KL. Đây là so sánh thăm dò trên DEV_FIT.", "",
+                       "| Panel (bài/cặp) | Đối chứng | Chỉ số | w đối chứng khớp PQ | Hiệu ở cùng w "
+                       "| Hiệu ở cùng PQ | Phần thay đổi [CI95 có điều kiện] | Có giao / tổng |",
+                       "|---|---|---|---:|---:|---:|---:|---:|", *adjustments, "",
+                       f"[Các chênh lệch ghép trên cùng lượt nguồn]({report_link(path)})"))
+    return report
 
 
 def matched_ablation_types(path, selection):
@@ -4218,8 +4252,10 @@ def main():
             selection_lines.extend(vocal_mix_track_counts(
                 jobs / "c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources", selected, frozen_mixture,
                 verification=base / "sc203-c3-v34-vocal-mix-sources17-k4-r1/frozen_vocal_mix_source_counts_k4.csv"))
-            selection_lines.extend(matched_ablation_kl(
-                jobs / "c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality", selected, frozen_mixture))
+            spectra = jobs / "c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality"
+            if not (spectra / "panel_quality.csv").is_file():
+                spectra = jobs / "c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality"
+            selection_lines.extend(matched_ablation_spectra(spectra, selected, frozen_mixture))
             selection_lines.extend(xband_ablation_kl(
                 jobs / "c2-v34-r2-xband-kl-split-r1/collected/round2-quality", selected, frozen_mixture))
             selection_lines.extend(matched_ablation_types(
