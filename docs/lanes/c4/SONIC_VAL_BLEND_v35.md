@@ -12,6 +12,8 @@ Mỗi biến thể có đúng 16 mức trên cùng đoạn chấm. 141 đầu m�
 
 V001–v007 đã đủ hàng của từng lô. V008 giao 112 khóa của bảy biến thể thuộc e001. 224 khóa PENDING của v008 thuộc 14 biến thể sẽ nhận X/S ở lần phát hành sau. C4 đã giao ref, version, path và SHA từng manifest cho C3 qua các mục từ `C4-VAL-v001-00bdca14cff9-r1` đến `C4-VAL-v008-00bdca14cff9-r1`. Hai tài khoản chấm là vanthinhh và cementtttt. Chỉ mục tại mốc e001 có SHA-256 `3bc485b3b9a76a1194fae103d3c47dcd0de75f81732e740c962bb76502251b0f`.
 
+Theo C3-VAL-E001-BLEND-B-COVERAGE-R1, lượt B đã đo PQ, Mel-SSIM và Multi-Mel-SNR trên 392 nội điểm của bốn bài/28 biến thể, gồm 294 nội điểm ở v005 và 98 ở v008. Cả 1.176/1.176 ô đo trên đoạn [0, 1.320.960) đều READY, với 0 lỗi và 0 ô tái dùng. Lúc 19:20 UTC ngày 22/11, lượt A còn chạy trên 1.582 nội điểm khác. C3 giữ giá trị đo trong kho riêng theo C1-183. [Độ phủ lượt B](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/bd07b9ac7b44dd93768cd719c2f99a88e12ae1f5/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-mix-e001-blend-b-r1/coverage.csv)
+
 ## Các lô C4 ứng với từng nhóm nguồn VAL
 
 Đối chiếu 1.580 row_id trong bốn manifest X/C của C3 với danh sách C1-171 cho biết lô C4 nào sẽ có việc khi nhận S. Các nhóm có 279 bài riêng biệt. Số khóa trong bảng là số khóa nếu toàn bộ hàng của nhóm có X/S READY. Ở mốc e001, số đã giao thực tế là 2.256 khóa. [Bốn manifest X/C tại commit C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/tree/1785fe18895203497b3801f3f81c4a90eca61b52/outputs/lanes/c3/sonic_eval_v35) · [Chỉ mục bàn giao](../../../outputs/lanes/c4/requests/v35_val_blend.json)
