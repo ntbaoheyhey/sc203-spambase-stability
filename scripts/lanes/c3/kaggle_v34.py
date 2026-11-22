@@ -7,6 +7,7 @@ import json
 import re
 import zlib
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from dispatch_io import exact_ref_before_submit
 from guard_c3 import guard
@@ -89,7 +90,8 @@ def submit(owner, name, source, kernels=(), datasets=(), gpu=False, timeout=1800
 
 
 def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, include_failed=False,
-            optional_on_failure=()):
+            optional_on_failure=(), allow_empty_failure=False):
+    """Return the Kaggle state and the names actually collected on this call."""
     import requests
     ref = owner + '/' + name
     guard(owner, ref)
@@ -98,7 +100,7 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
     print(ref,state,flush=True)
     terminal = {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'} if include_failed else {'COMPLETE'}
     if state not in terminal:
-        return
+        return state, set()
     paths = {f'{root}/{f}':f for f in files}
     fetched = set()
     e3_scalar_only = False
@@ -132,14 +134,15 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
                 rows = e3_visqol_rows(data.content.splitlines(),manifest,members,split_lock)
                 print('Recovered',len(rows),'finite E3 ViSQOL rows',flush=True)
             target.mkdir(parents=True,exist_ok=True)
-            tmp = target / ('.' + dest + '.tmp')
-            tmp.write_bytes(data.content)
-            tmp.replace(target / dest)
+            with TemporaryDirectory(dir=target, prefix='.' + dest + '.') as staging:
+                tmp = Path(staging) / dest
+                tmp.write_bytes(data.content)
+                tmp.replace(target / dest)
             fetched.add(dest)
         if fetched == set(files):
             break
     missing = set(files) - fetched
-    if state != 'COMPLETE' and fetched:
+    if state != 'COMPLETE' and (fetched or allow_empty_failure):
         unavailable = missing.intersection(optional_on_failure)
         if unavailable:
             print('Unavailable after', state, sorted(unavailable), flush=True)
@@ -147,6 +150,7 @@ def collect(owner, name, files=TABLES, root='devfit32', target=OUTPUT, *, includ
     if missing:
         raise RuntimeError('Missing output tables: ' + str(missing))
     print('Collected', sorted(fetched), flush=True)
+    return state, fetched
 
 
 if __name__ == '__main__':
