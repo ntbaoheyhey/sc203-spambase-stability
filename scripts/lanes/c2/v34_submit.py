@@ -1,4 +1,4 @@
-"""Submit a private TRAIN or DEV_FIT experiment under the C2 lease."""
+"""Submit private C2 experiments and the frozen C1-163 transfer eval."""
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -19,11 +19,14 @@ def submit(api, folder, manifest, image):
     meta = read_json(folder / 'kernel-metadata.json')
     account, ref = manifest['account'], manifest['kernel_ref']
     c2_guard(account, ref)
-    if (manifest['status'] != 'PREPARED' or manifest['data_scope'] not in ('POOL_TRAIN', 'DEV_FIT', 'POOL_TRAIN+DEV_FIT')
+    transfer = manifest.get('ext_request') == 'SC203-20261122-C2'
+    scopes = ('POOL_TRAIN', 'DEV_FIT', 'POOL_TRAIN+DEV_FIT')
+    if (manifest['status'] != 'PREPARED' or (manifest['data_scope'] not in scopes and not
+            (transfer and manifest['data_scope'] == 'EXT'))
             or meta['id'] != ref or meta['title'] != ref.split('/')[1] or not meta['is_private']
             or meta['competition_sources'] or meta['enable_internet']
             or set(meta['dataset_sources']) - {'lquangnhtt/sc203-v25-analysis-wheels'}):
-        raise ValueError('Expected a fresh private, offline C2 experiment on TRAIN or DEV_FIT')
+        raise ValueError('Expected a fresh private offline experiment in the authorized C2 scope')
     if subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() != 'lane/c2-method-b':
         raise ValueError('Wrong lane worktree')
     source = (folder / 'run.py').read_text()
@@ -40,6 +43,19 @@ def submit(api, folder, manifest, image):
     available = quota(api)['available_hours']
     if not 0 < duration <= 39600 or (gpu and available * 3600 < duration):
         raise RuntimeError('Insufficient available session time for this experiment')
+    if transfer:
+        from account_pool_c2 import metadata
+        from frozen_training import read_spec
+        from package_ext_hc1 import CHECKPOINT
+        _, spec = read_spec(source)
+        if (spec['split'] != manifest['data_scope'] or spec['system']['checkpoint_sha256'] != CHECKPOINT
+                or spec['system']['w'] != 0.5 or spec['input_versions'] != manifest['input_versions']
+                or not source.rstrip().endswith('main_ext_hc1(SPEC,FILES)')):
+            raise ValueError('Unexpected frozen H-C1 package')
+        for input_ref, version in spec['input_versions'].items():
+            mounted = metadata(api, 'kernel', input_ref)
+            if not mounted['private'] or mounted['version'] != version:
+                raise ValueError('Mounted version differs from the shared private locator: ' + input_ref)
     c2_guard(account, ref)
     if shutil.disk_usage(Path.cwd()).free < 50_000_000_000:
         raise RuntimeError('Less than 50 GB available')
