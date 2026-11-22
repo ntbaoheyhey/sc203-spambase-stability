@@ -24,6 +24,111 @@ def difference(left,right):
     return np.max(np.abs(left[valid]-right[valid]),initial=0.)
 
 
+def e3_stem_draws(curves, s_minus_floor, sample, fixed_knot):
+    """Use the same source multiplicities for the PQ crossing, stem distances and normalization."""
+    from iad_s_k4_v34 import match_one, strength_intervals
+    n=len(curves)
+    counts=np.vstack([np.ones(n),np.column_stack([(sample==i).sum(axis=1) for i in range(n)])])
+    means=(counts@curves.reshape(n,-1)/n).reshape(-1,*curves.shape[1:])
+    denominator=counts@s_minus_floor/n
+    target,control=means[:,0],means[:,1:]
+    matched=np.array([match_one(t,c) for t,c in zip(target,control)])
+    fixed=target[:,1:]-control[:,fixed_knot,1:]
+    roots=strength_intervals(target[0,0],control[0])
+    return target[0,0],roots,denominator,{'matched_pq':matched,'same_w':fixed}
+
+
+def verify_e3_stems(spec,root,out):
+    from frozen_operating_k4_v35 import check_fields
+    from scalar_k4_v34 import ARMS, read_component_batch, read_table
+
+    members,plan=spec['members'],spec['freeze']
+    arm=plan['arm']
+    scores=read_component_batch(root,spec['original'],spec['lock'],members,ARMS,expected_plan=spec['e3_plan'])
+    scores.update(read_component_batch(root,plan['batch'],spec['lock'],members,plan['batch_arms'],expected_plan=plan['plan_id']))
+    groups=defaultdict(list)
+    for key,m in sorted(members.items()):
+        if m['vocal_label']=='vocal':
+            groups[m['source_id']].append(key)
+    ids=sorted(groups)
+    assert len(ids)==17 and all(len(g)==7 for g in groups.values())
+    models=('htdemucs','scnet_small','melband_kj')
+    needed={'S',arm,*ARMS}
+    ref=spec['stems']
+    path=mounted(root,ref,'vocal_panel/distances.jsonl')
+    status=json.loads(path.with_name('result.json').read_text())
+    assert status['status']=='COMPLETE' and not status['failures'] and set(status['models'])==set(models)
+    distances,clean_pins,arm_pins,recipes={},{},{},set()
+    with path.open() as stream:
+        for r in map(json.loads,stream):
+            key,a,model=r['row_id'],r['arm'],r['model']
+            if a not in needed:
+                continue
+            assert model in models and members[key]['source_id']==r['source_id'] and members[key]['vocal_label']=='vocal'
+            assert clean_pins.setdefault(key,r['clean_sha'])==r['clean_sha']
+            assert arm_pins.setdefault((key,a),r['arm_sha'])==r['arm_sha']
+            assert (key,a,model) not in distances and all(math.isfinite(r[k]) for k in ('distance','floor'))
+            distances[key,a,model]=(r['distance'],r['floor'])
+            recipes.add(r['recipe'])
+    assert len(recipes)==1 and len(distances)==119*len(needed)*len(models)
+    curves=np.empty((len(ids),1+len(ARMS),1+len(models)))
+    s_minus_floor=np.empty((len(ids),len(models)))
+    for i,sid in enumerate(ids):
+        g=groups[sid]
+        for j,a in enumerate([arm,*ARMS]):
+            curves[i,j,0]=math.fsum(scores[k,a]['pq'] for k in g)/len(g)
+            curves[i,j,1:]=[-math.fsum(distances[k,a,m][0] for k in g)/len(g) for m in models]
+        s_minus_floor[i]=[math.fsum(distances[k,'S',m][0]-distances[k,'S',m][1] for k in g)/len(g) for m in models]
+    fixed_arm='IAD_SONIC_w'+arm.rsplit('_w',1)[1]
+    sample=np.random.Generator(np.random.PCG64(SEED)).integers(len(ids),size=(DRAWS,len(ids)))
+    pq,roots,den,gains=e3_stem_draws(curves,s_minus_floor,sample,ARMS.index(fixed_arm))
+    release=spec['frozen_e3_stems_k4']
+    reported={(r['comparison'],r['model']):r for r in release['rows']}
+    previous={r['model']:r for r in read_table(path.with_name('vocal_paired.csv'))
+              if r['arm']==arm and r['reference_arm']==fixed_arm and r['metric']=='recovery_delta'}
+    rows=[]
+    for mode,gain in gains.items():
+        supported=np.isfinite(gain).all(axis=1)
+        keep=supported[1:]
+        wins=int((keep & (gain[1:]>0).all(axis=1)).sum())
+        ratio=np.divide(gain,den,out=np.full_like(gain,np.nan),where=den>0.)
+        for j,model in enumerate(models):
+            good=keep & np.isfinite(ratio[1:,j])
+            undefined=int((keep & ~good).sum())
+            lo,hi=interval(ratio[1:,j][good]) if not undefined else (None,None)
+            point=ratio[0,j] if np.isfinite(ratio[0,j]) else None
+            row=dict(comparison=mode,model=model,arm=arm,reference='E3',n_sources=len(ids),n_pairs=119,
+                     target_mix_pq=pq,point_supported=bool(supported[0]),draws=DRAWS,seed=SEED,
+                     supported_draws=int(keep.sum()),missing_draws=int((~keep).sum()),all_three_closer_draws=wins,
+                     undefined_den_on_supported_draws=undefined,recovery_gain=point,
+                     conditional_lo_recovery=lo,conditional_hi_recovery=hi,
+                     delta_r_pp=None if point is None else 100*point,
+                     lo_pp=None if lo is None else 100*lo,hi_pp=None if hi is None else 100*hi,
+                     mean_e3_w_intervals=json.dumps(roots) if mode=='matched_pq' else None,
+                     freeze_commit=plan['freeze_commit'],c2_report_commit=release['commit'],original_stems=ref)
+            old=reported[mode,model]
+            assert old['source_ids'].split()==ids
+            extra=[]
+            if mode=='same_w':
+                fixed=previous[model]
+                for column,field in [('mean','recovery_gain'),('lo','conditional_lo_recovery'),('hi','conditional_hi_recovery')]:
+                    value,prior=row[field],fixed[column]
+                    if value is None or prior=='':
+                        extra.append(0. if value is None and prior=='' else math.inf)
+                    else:
+                        extra.append(abs(float(prior)-value))
+            else:
+                intervals=json.loads(old['mean_crossing_intervals'])['E3']
+                assert len(intervals)==len(roots)
+                extra=[abs(x-y) for a,b in zip(intervals,roots) for x,y in zip(a,b)]
+            check_fields(row,old,('comparison','model','n_sources','n_pairs','point_supported','draws','seed',
+                         'supported_draws','missing_draws','all_three_closer_draws','undefined_den_on_supported_draws'),
+                         ('target_mix_pq','recovery_gain','conditional_lo_recovery','conditional_hi_recovery'),extra)
+            rows.append(row)
+    out.mkdir(exist_ok=True)
+    write(out/'frozen_e3_stems_k4.csv',rows)
+
+
 def summarize(spec,scores,out):
     plan=spec['frozen_vocal_controls']
     arm,models=plan['arm'],plan['models']

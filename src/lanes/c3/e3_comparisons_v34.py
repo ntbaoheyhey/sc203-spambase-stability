@@ -176,7 +176,10 @@ def summarize(spec, out, *, target_arms=None):
             matched_controls = [('BLEND_AT_MATCHED_PQ', blend_grid(spec))]
             if has_iad_s and arm.startswith('IAD_SONIC_w') and scope in ('DEV_FIT32','FOCUS_union'):
                 matched_controls.append(('IAD_S_AT_MATCHED_PQ', iad_s_grid))
-            if arm.startswith(PROMPT_VOCAL+'_w') and scope in ('DEV_FIT32','FOCUS_union','vocal_panel'):
+            large_panel = scope in ('DEV_FIT32', 'FOCUS_union', 'vocal_panel')
+            frozen_single = (scope == 'locked_single' and label in ('dark', 'comp', 'volume')
+                             and arm == PROMPT_VOCAL + '_w0500')
+            if arm.startswith(PROMPT_VOCAL+'_w') and (large_panel or frozen_single):
                 for family in ABLATIONS:
                     curve = [f'{family}_w{w:04d}' for w in STRENGTHS]
                     if any(a in declared for a in curve):

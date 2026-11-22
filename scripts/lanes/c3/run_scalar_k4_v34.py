@@ -308,6 +308,23 @@ def reported_visqol(pin):
     return reported
 
 
+def reported_e3_stems(freeze):
+    pin='ab8b713a7a5cdab3a00795ee8f0fec95e2ee805a'
+    folder='outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/'
+    def at(name):
+        return subprocess.check_output(['git','show',pin+':'+folder+name],text=True)
+    result=json.loads(at('result.json'))
+    assert result['status']=='COMPLETE_ROUND2_STEM_COMPARISON' and result['control']=='e3'
+    assert (result['freeze_commit'],result['selected_arm'],result['selected_w'])==(
+        freeze['freeze_commit'],freeze['arm'],freeze['weight'])
+    assert (result['n_sources'],result['n_pairs'],result['draws'],result['seed'])==(17,119,10000,20261120)
+    rows=list(csv.DictReader(io.StringIO(at('paired_stems.csv'))))
+    assert {(r['model'],r['comparison']) for r in rows}=={
+        (m,mode) for m in ('htdemucs','scnet_small','melband_kj') for mode in ('matched_pq','same_w')}
+    assert len(rows)==6
+    return dict(commit=pin,rows=rows)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('submit','collect'))
@@ -332,8 +349,13 @@ if __name__ == '__main__':
                        help='Partition the C1-149 FOCUS fidelity effects at the pooled crossings by upstream vocal label')
     check.add_argument('--frozen-vocal-target',action='append',metavar='VOCAL_BATCH',
                        help='Compare the measured C2-147 stems with matched blend. Repeat for partial checkpoints.')
+    check.add_argument('--frozen-e3-stems-k4',action='store_true',
+                       help='Check C1-153 from full mix PQ and per-variant vocal distances to the clean reference')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.frozen_e3_stems_k4:
+            collect(args.owner,args.name,{'frozen_e3_stems_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.ablation_source_counts_k4:
             collect(args.owner,args.name,{'frozen_ablation_source_counts.csv'},'k4',OUT/'devfit32_v34'/args.name)
             raise SystemExit(0)
@@ -388,6 +410,18 @@ if __name__ == '__main__':
             spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
             kernels=[control,*refs]
+        elif args.frozen_e3_stems_k4:
+            freeze=frozen_round_two_plan(lock)
+            e3=json.loads((OUT/'devfit32_v34'/original.split('/')[1]/'result.json').read_text())
+            assert e3['split_lock']==lock and e3['complete']==e3['requested']==2240
+            stems='vanthinhh/sc203-c3-v34-vocal-hc1-prompt32-r1'
+            names=('frozen_vocal_controls_v35','frozen_operating_k4_v35','blend_k4_v34','matched_power_v34',
+                   'iad_s_k4_v34','scalar_k4_v34','e0_focus_v34')
+            spec=dict(lock=lock,members=members,freeze=freeze,original=original,e3_plan=e3['plan_id'],stems=stems,
+                      frozen_e3_stems_k4=reported_e3_stems(freeze),
+                      analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
+            kernels=[original,freeze['batch'],stems]
+            worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
         elif args.ablation_vocal_strata:
             freeze=frozen_round_two_plan(lock)
             source_ref='cementtttt/sc203-c3-v34-ablations-paired32-r2'

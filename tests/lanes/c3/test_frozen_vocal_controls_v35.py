@@ -11,6 +11,24 @@ import numpy as np
 
 
 class FrozenVocal(unittest.TestCase):
+    def test_e3_matched_distance_uses_each_separators_closest_root(self):
+        modules = Path(__file__).resolve().parents[3] / 'src/lanes/c3'
+        controls = np.array([[0., -1., -1., -1.], [2., -.5, -1., -1.1],
+                             [0., -1.2, -.9, -.6], [2., -.8, -.4, -1.2],
+                             [0., -1.2, -1.3, -.9]])
+        curves = np.array([np.vstack(([pq, -.4, -.5, -.9], controls)) for pq in (1., 3.)])
+        denominators = np.array([[.5, .4, .7], [.7, .8, 1.1]])
+        draws = np.array([[1, 1], [0, 0], [0, 1]])
+        with patch.object(sys, 'path', [str(modules), *sys.path]):
+            from frozen_vocal_controls_v35 import e3_stem_draws
+            pq, roots, den, gaps = e3_stem_draws(curves, denominators, draws, fixed_knot=2)
+        self.assertEqual((pq, roots), (2., [[.25, .25], [.75, .75]]))
+        np.testing.assert_allclose(den, [[.6, .6, .9], denominators[1], denominators[0], [.6, .6, .9]])
+        np.testing.assert_allclose(gaps['matched_pq'][[0, 3]], [[.1, -.1, .2]] * 2)
+        self.assertTrue(np.isnan(gaps['matched_pq'][1]).all())
+        self.assertTrue(np.isfinite(gaps['matched_pq'][2]).all())
+        np.testing.assert_allclose(gaps['same_w'], [[.8, .4, -.3]] * 4)
+
     def test_reference_and_partial_or_complete_candidate_share_only_eligible_sources(self):
         modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
         with patch.object(sys,'path',[str(modules),*sys.path]):
