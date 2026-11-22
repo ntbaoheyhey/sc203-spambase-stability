@@ -4,7 +4,8 @@ C2 đã khóa E3 tại w=0,25 và prompt-vocal tại w=0,50. C3 đã kiểm đó
 
 | Trạng thái | Hạng mục |
 |---|---|
-| IN PROGRESS | SC203-20261122-FILEONLY-R1-C2. Trên roster chọn bộ tách gồm 24 bài SonicMaster (168 biến thể đăng ký), dựng ba đầu ra H-C1 chỉ thay bộ tách giọng từ X. Kiểm trên DEV_FIT, chuyển từng lô đủ input cho C3 chấm và giao timing theo quy ước C4. |
+| IN PROGRESS | C1-171 đã giao metadata 307 bài/2.149 hàng VAL. Runner chính nhận READY của đúng roster qua `--evaluation-manifest`, chỉ arm HTDemucs đóng băng, xuất riêng hc1_val. Chưa có input PR5 đánh giá được giao. |
+| IN PROGRESS | SC203-20261122-FILEONLY-R1-C2. Trên roster chọn bộ tách gồm 24 bài SonicMaster (168 biến thể đăng ký), dựng ba đầu ra H-C1 chỉ thay bộ tách giọng từ X. C1-170 đã mở Stage 1. C3 đã giao selector24.json và native C/X đủ 168 hàng, còn cần z_hat. Reconcile selector-dev4-r1 v1 trước khi thử lại. Nhận selector_pr5/manifest.json từ C3 trên doanemily. Dùng đúng nhãn/prompt từ roster. Giao C3 waveform và C4 timing theo C4-v35-015. |
 | DONE | SC203-20261122-C2. Fixture H-C1 đã chạy đủ bốn lỗi trên ba bài DEV_FIT, xác nhận FLOAT và dùng lại theo row_id. [Kết quả](../../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-dev4-r1/collected/hc1/result.json) |
 | IN PROGRESS | SC203-20261122-C2. C2-193 đã giao C3 H-C1 EXT s001 FINAL, 20/160 hàng (5/40 bài) và 0 lỗi. Nhận s002–s008 theo C1-163, giao waveform và chi phí cho C3. C3-v35-057 dùng vanthinhh cho bản phối và cementtttt cho giọng. Hai tài khoản đã đọc được s001. [Manifest s001](../../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-s001-r1/collected/hc1/manifest.json) |
 | DONE | Đã đo miền PQ chung cho hai đối chứng. Trên 10.000 lượt lấy lại bài, cả hai lưới có giao ở 9.966 lượt DEV_FIT32, 9.537 FOCUS, 9.751 panel giọng và 5.946 xband đơn. Ở PQ riêng 7,99359 của tám nguồn/chín biến thể xband, mỗi đường trung bình có hai nghiệm. [Các nghiệm, CI95 và số lượt thiếu giao](METHOD_DRAFT_v33.md#miền-pq-chung-của-hai-đối-chứng) |

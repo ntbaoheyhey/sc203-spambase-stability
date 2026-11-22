@@ -114,3 +114,46 @@ def test_external_path_reads_only_x_and_predicted_latent(tmp_path, monkeypatch):
         raise AssertionError("Recomputed unchanged C3 assets on resume")
     moved, errors = run.render_rows(spec, root, tmp_path / "restored", never_decode, previous=tmp_path / "out")
     assert not errors and moved[0]["reused"] and moved[0]["sha256"] == rows[0]["sha256"]
+
+
+def test_external_resume_keeps_producing_locator_through_two_handoffs(tmp_path):
+    from ext_resume_locator import retained_locators
+    previous=tmp_path/"hc1"
+    folder=previous/"items"/"key"; folder.mkdir(parents=True)
+    wave=folder/"H-C1.wav"; wave.write_bytes(b"frozen waveform")
+    sha=run.file_hash(wave)
+    original=dict(ref="c2/original",version=1,path="hc1/items/key/H-C1.wav",sha256=sha)
+    output=dict(row_id="key",source_id="song",arm=package.ARM,status="READY",audio=dict(original,ref="c2/latest"))
+    current=dict(design_commit=package.DESIGN_PIN,shard_id="s001",rows=[output])
+    record=dict(row_id="key",arm=package.ARM,path="items/key/H-C1.wav",input_identity="binding",sha256=sha)
+    (folder/"row.json").write_text(json.dumps(record))
+    details={"details":[dict(record,reused=True)]}
+    spec=dict(resume_ref="c2/previous",input_versions={"c2/previous":1})
+    # An interrupted first producer can lack an overall manifest.
+    retained_locators(spec,current,details,previous)
+    assert output["audio"]==dict(original,ref="c2/previous")
+    # A subsequent handoff preserves the established original locator, even after repackaging.
+    (previous/"manifest.json").write_text(json.dumps(dict(current,rows=[dict(output,audio=original)])))
+    retained_locators(spec,current,details,previous)
+    assert output["audio"]==original and details["details"][0]["origin_audio"]==original
+
+
+def test_ext_release_export_does_not_invalidate_frozen_render_identity(tmp_path,monkeypatch):
+    from unittest.mock import patch
+    job="c2-v35-ext-hc1-s001-r1"
+    _, old=package.bundle_files(package.JOBS/job)
+    row=old["rows"][0]
+    sample={k:row[k] for k in ("row_id","source_id","effect","prompt")}
+    sample.update(status="READY",reason="",x=row["x"],latent=row["z_hat"],
+                  s=dict(row["x"],path=row["x"]["path"].replace("X.flac","S.wav")))
+    release=tmp_path/"s001.json"
+    release.write_text(json.dumps(dict(design_commit=package.DESIGN_PIN,shard_id="s001",status="PARTIAL",rows=[sample])))
+    loc=old["input_manifest"]
+    monkeypatch.setattr(sys,"argv",["package_ext_hc1.py","--shard-manifest",str(release),"--design-commit",
+        package.DESIGN_PIN,"--input-ref",loc["ref"],"--input-version",str(loc["version"]),
+        "--input-path",loc["path"],"--account","doanemily","--job-id","c2-test-only","--resume-job",job])
+    with patch.object(package,"package_job") as sink:
+        package.main()
+    spec=sink.call_args.args[1]
+    assert spec["system"]==old["system"]
+    assert spec["resume_ref"]==old["kernel_ref"] and sink.call_args.args[4]=="main_ext_resume"

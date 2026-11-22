@@ -15,3 +15,7 @@ python scripts/lanes/c2/package_selector.py --manifest "$manifest" --input-ref "
 ```
 
 Các kết quả là `selector/manifest.json` theo khóa (row_id, arm), `selector/timing.csv` theo lần đo và `selector/result.json` cho thời gian theo arm và bài, độ phủ ghép, lỗi và GPU-giờ worker. Khi chạy tiếp, `--resume-job` giữ locator và thời gian gốc của waveform đủ pin.
+
+C1-170 đã phát hành Stage 1 cho đúng roster nêu trên. Đầu vào thật dùng `selector_pr5/manifest.json` của C3 với locator X và z_hat theo row_id. Chỉ dựng tổng nối tiếp khi các khóa thành công, số lần chạy, GPU, image, phiên bản Torch/CUDA và biên thời gian của hai chặng khớp. Manifest H-C1 giữ tham chiếu gốc nếu dùng lại một waveform. [Pipeline đã khóa](../../../../../research-v5-panel/docs/v35/sonic_val/pipeline.json)
+
+Native manifest `cementtttt/sc203-c3-v34-val-selector-stage24-r1` v1 đủ 168/168 FLAC X tại cf3bdaa3af. Runner ghép checksum của X trong release PR5 với đúng bản gốc. Thời gian stage vận chuyển đầu vào được ghi riêng. C1-171 mở metadata cho 307 bài giữ riêng tại 3696f8f3b9. Chế độ `--evaluation-manifest` dùng duy nhất H-C1 gốc với HTDemucs, giữ `hc1_val/manifest.json` riêng. Mẫu chọn dùng `--manifest` và ba arm trong `selector/manifest.json`. [Hai roster và quyền theo pha](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3696f8f3b91fa6f845835fa2fc24acfa289d9786/docs/v35/sonic_val/pipeline.json)

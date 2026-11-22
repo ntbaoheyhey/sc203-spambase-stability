@@ -10,11 +10,42 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
 
+def staged_pipeline(spec, summary, measured_rows):
+    """Combine separately measured workers only on the same complete fresh keys and hardware."""
+    from math import isfinite
+    upstream=spec.get("pr5_stage")
+    if spec["split"] == "VAL_PRIMARY":
+        return None, "This separate primary evaluation records the post-PR5 cost of the frozen method"
+    if not upstream or spec["split"] != "VAL_SELECTOR":
+        return None, "No matching upstream PR5 stage for this development or partial release"
+    hardware=upstream.get("hardware") or {}
+    devices=hardware.get("allocated_devices") or []
+    keys={r["row_id"] for r in spec["rows"]}
+    successful={key for key,r in measured_rows.items() if not r["reused"]}
+    if (spec["unavailable"] or keys != successful or upstream.get("n_reused") != 0
+            or upstream.get("n_new") != len(keys) or upstream.get("n_requested") != len(keys)
+            or any(r.get("pr5_timing",{}).get("ref") != upstream["ref"]
+                   or "row_wall_s" not in r.get("pr5_timing",{}) for r in spec["rows"])):
+        return None, "Unmatched rows, retries or reuse require an attempt-level timing join"
+    if (hardware.get("image") != spec["image"] or hardware.get("active_device") != "cuda:0"
+            or hardware.get("batch_rows") != 1 or hardware.get("precision") != "FP32"
+            or hardware.get("tf32") is not True or hardware.get("amp") is not False
+            or hardware.get("warm_up_rows") != 0 or len(devices) != summary.get("allocated_gpus")
+            or not devices or any(device != summary.get("gpu") for device in devices)
+            or hardware.get("torch_version") != summary.get("torch")
+            or hardware.get("cuda_version") != summary.get("cuda")):
+        return None, "Hardware, batch, image or floating-point settings differ across stages"
+    values=[upstream.get("pr5_worker_wall_s"), upstream.get("setup_s"), summary.get("post_pr5_wall_s")]
+    if not all(isinstance(v,(int,float)) and isfinite(v) and v>=0 for v in values) or values[0]<values[1]:
+        return None, "The producer did not supply compatible model-load-to-export timing"
+    return values[0]-values[1]+values[2], None
+
+
 def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_errors):
     from iad.selector import atomic_json
     rows, timing, breakdown = [], [], {}
     timing_fields = ("row_id","source_id","arm","separator","status","reason","reused","measurement_ref",
-                     "measurement_version","read_s","separator_s","decoder_s","inference_s",
+                     "measurement_version","failed_stage","read_s","separator_s","decoder_s","inference_s",
                      "write_readback_s","row_wall_s","reuse_check_s","frames","sample_rate")
     available = {}
     for model in spec["models"]:
@@ -38,8 +69,8 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
             if (rec["row_id"],rec["source_id"],rec["arm"])!=(key,source["source_id"],arm):
                 raise ValueError("Conflicting row key in selector output")
             rows.append({k:rec.get(k) for k in ("row_id","source_id","arm","separator","w","status",
-                                         "reason","audio","reused","weight_sha256","measurement_ref","measurement_version",
-                                         "x","latent","x_sha256","latent_sha256","types","prompt",
+                                         "reason","failed_stage","audio","reused","weight_sha256","measurement_ref","measurement_version",
+                                         "native_x","x","latent","x_sha256","latent_sha256","types","prompt",
                                          "clip_start","clip_end","metadata_row_sha256")})
             timing.append({k:rec.get(k) for k in timing_fields})
             if rec["status"]=="READY":
@@ -60,6 +91,10 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
             breakdown[model].update(json.loads(failure_info.read_text()))
         breakdown[model].update(per_track=tracks,attempt_error=stage_errors.get(model),
                                 weight_sha256=spec["weights"][model])
+        staged, reason = staged_pipeline(spec,breakdown[model],by_arm)
+        breakdown[model].update(reconstructed_full_pipeline_s=staged,pr5_time_reason=reason,
+            directly_measured_full_pipeline_s=None,reconstructed_s_per_audio_s=(
+                staged/breakdown[model]["new_native_audio_s"] if staged is not None else None))
     common=set.intersection(*(set(p) for p in available.values()))
     sources={row["source_id"] for row in spec["rows"] if row["row_id"] in common}
     complete_tracks=sum(all(f"{sid}_deg{n}" in common for n in range(1,8)) for sid in sources)
@@ -73,10 +108,11 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
     finished=ready==len(rows) and not stage_errors and spec["release_status"]=="FINAL"
     if spec["split"]=="DEV_FIT":
         finished=finished and dev_ok
-    manifest=dict(design_commit=spec["design_commit"],role=spec["split"],input_manifest=spec["input_manifest"],
+    manifest=dict(design_commit=spec["design_commit"],role=spec["split"],input_manifest=spec["input_manifest"],native_manifest=spec.get("native_manifest"),
                   roster_sha256=spec["roster_sha256"],checkpoint_sha256=spec["system"]["checkpoint_sha256"],
                   freeze=spec["system"]["freeze"],w=0.5,weights=spec["weights"],
                   native_frames=1323000,sample_rate=44100,scoring_support=[0,1320960],
+                  selection_release=spec.get("selection_release"),pipeline_sha256=spec.get("pipeline_sha256"),
                   status="FINAL" if all(r["status"]!="PENDING" for r in rows) and spec["release_status"]=="FINAL" else "PARTIAL",
                   rows=rows)
     atomic_json(out/"manifest.json",manifest)
@@ -86,15 +122,20 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
     temp.replace(out/"timing.csv")
     wall=(perf_counter_ns()-started)/1e9
     result=dict(status="COMPLETE_SELECTOR_RENDER" if finished else "PARTIAL_RENDER",
-                split=spec["split"],n_requested=len(rows),n_registered=12 if spec["split"]=="DEV_FIT" else 504,
+                split=spec["split"],n_requested=len(rows),n_registered=spec.get("registered_keys",12 if spec["split"]=="DEV_FIT" else 504),
                 n_ready=ready,n_sources=len(sources),n_paired_rows=len(common),paired_row_ids=sorted(common),
                 n_tracks_with_seven_paired=complete_tracks,failures=error_rows,reused=sum(r["reused"] for r in rows),
                 n_pending=sum(r["status"]=="PENDING" for r in rows),arms=breakdown,
                 dev_htdemucs_parity=off,checks_passed=dev_ok if spec["split"]=="DEV_FIT" else None,
                 input_stage="released X and precomputed PR5 z_hat",common_setup_s=setup_s,wall_s=wall,
+                pr5_stage=spec.get("pr5_stage"),native_stage_transport_s=spec.get("native_stage_wall_s"),
+                pr5_rows={r["row_id"]:r["pr5_timing"] for r in spec["rows"] if "pr5_timing" in r},
+                timing_protocol=spec.get("timing_protocol"),image=spec.get("image"),
                 allocated_gpus=allocated,active_gpus_per_arm=1,gpu_h=wall*allocated/3600,
                 gpu_hours_basis="Measured worker wall times allocated devices; provider allocation lifetime unmeasured",
                 quality_metrics_computed=0)
+    if spec["split"] == "VAL_PRIMARY":
+        result["status"]="COMPLETE_HC1_VAL_PRIMARY" if finished else "PARTIAL_RENDER"
     atomic_json(out/"result.json",result)
     return result
 
@@ -105,7 +146,7 @@ def main_selector(spec, files):
     if working.name!="working" or working.parent.name!="kaggle" or not inputs.is_dir():
         raise RuntimeError("Selector inference runs on private Kaggle")
     started=perf_counter_ns()
-    out=working/"selector"
+    out=working/spec.get("output_name","selector")
     out.mkdir(exist_ok=True)
     stage="runtime"
     try:
@@ -131,14 +172,16 @@ def main_selector(spec, files):
                 if len(values)!=1: raise ValueError("Expected one pinned asset "+name)
                 return values[0]
             install_vocal_runtime(spec["separator"],code,locate)
-            stage_dir=locate("v29-train-stage/result.json",spec["asset_stage_sha256"]).parent
+            stage_dir = (locate("v29-train-stage/result.json",spec["asset_stage_sha256"]).parent
+                         if spec["assets"] else None)
             assets={}
             wheels=[]
             for row in spec["assets"]:
                 asset=checked_file(stage_dir,row)
                 if row["kind"]=="wheel": wheels.append(str(asset))
                 elif row["kind"]=="checkpoint": assets[row["model"]]=str(asset)
-            subprocess.run([sys.executable,"-m","pip","install","-q","--no-deps","--no-index",*wheels],check=True)
+            if wheels:
+                subprocess.run([sys.executable,"-m","pip","install","-q","--no-deps","--no-index",*wheels],check=True)
             roots={ref:ext_mount(inputs,ref) for ref in spec["input_versions"]}
             checked_file(roots,spec["input_manifest"])
             cfg=dict(roots={ref:str(p) for ref,p in roots.items()},assets=assets,code=str(code),
@@ -165,3 +208,10 @@ def main_selector(spec, files):
         (out/"result.json").write_text(json.dumps(dict(status="ERROR",stage=stage,error=repr(error),
                                           wall_s=(perf_counter_ns()-started)/1e9)))
         raise
+
+
+def main_val_primary(spec, files):
+    if (spec["split"] != "VAL_PRIMARY" or spec["selection_release"] != "C1-171"
+            or list(spec["models"]) != ["htdemucs"] or spec["output_name"] != "hc1_val"):
+        raise ValueError("Held-out VAL uses only the frozen original H-C1 system")
+    main_selector(spec,files)

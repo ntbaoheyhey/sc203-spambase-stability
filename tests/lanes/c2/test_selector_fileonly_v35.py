@@ -45,10 +45,20 @@ def test_registered_variants_and_multilabel_validation():
     row=next(r for r in roster.values() if len(r["types"])>=2)
     loc=package.pin("c3/inputs",1,"selector/X.flac")
     record={k:row[k] for k in ("source_id","row_id","prompt","types")}
-    record.update(status="READY",x=loc,latent=dict(loc,path="selector/latents.npz"),split="val")
+    root=f"selector_pr5/items/{row['row_id']}/"
+    record.update(status="READY",x=dict(loc,path=root+"X.flac",sha256="a"*64),
+                  latent=dict(loc,path=root+"latents.npz",sha256="b"*64),timing_ref="c3/inputs",split="val",
+                  input_io_s=1.,pr5_inference_s=2.,output_io_s=3.,row_wall_s=6.)
     def plan(items,status="PARTIAL"):
-        return package.selector_release(json.dumps(dict(status=status,rows=items)).encode(),roster,loc)
-    assert plan([record])["rows"][0]["types"] == row["types"]
+        body=dict(status=status,rows=items,role="separator_selection",design_commit=package.DESIGN,
+                  roster_sha256=package.ROW_ROSTER_SHA,ref=loc["ref"],version=1,native_frames=1323000,
+                  scoring_support=[0,1320960],sample_rate=44100,channels=2,n_requested=len(items),
+                  n_ready=sum(r["status"]=="READY" for r in items))
+        return package.selector_release(json.dumps(body).encode(),roster,loc)
+    result=plan([record])["rows"][0]
+    assert result["types"] == row["types"] and result["pr5_timing"]["row_wall_s"]==6.
+    with pytest.raises(ValueError):
+        plan([dict(record,latent=dict(record["latent"],path="selector_pr5/items/wrong/latents.npz"))])
     for changes in (dict(types=row["types"][::-1]), dict(prompt="Other"), dict(row_id="other_deg1"),
                     dict(source_id="other"), dict(split="DEV_GATE")):
         with pytest.raises(ValueError):
@@ -99,6 +109,69 @@ def test_paired_output_and_original_locator_on_resume(tmp_path,monkeypatch):
     reused=selector.evaluate_row(dict(spec,kernel_ref="c2/later"),roots,later,out,row,models[0],forbidden,forbidden,sync)
     assert reused["status"]=="READY" and reused["reused"] and reused["audio"]["ref"]==ref
     assert reused["measurement_ref"]==ref and reused["row_wall_s"]==summaries[models[0]]["rows"][0]["row_wall_s"]
+    (roots[ref]/reused["audio"]["path"]).write_bytes(b"interrupted prior output")
+    recovered=selector.evaluate_row(dict(spec,kernel_ref="c2/later"),roots,later,out,row,models[0],lambda x:x.T,decode,sync)
+    assert recovered["status"]=="READY" and not recovered["reused"] and recovered["prior_output_rejected"]
+    assert recovered["audio"]["ref"]=="c2/later"
     bad=deepcopy(row);bad["x"]["sha256"]="f"*64
     failure=selector.evaluate_row(spec,roots,later,None,bad,models[1],forbidden,forbidden,sync)
     assert failure["status"]=="ERROR" and failure["audio"] is None and failure["reason"]
+
+
+def test_reconstructed_timing_requires_matching_complete_stages():
+    row={"row_id":"1_deg1","pr5_timing":{"ref":"c3/pr5","row_wall_s":4.}}
+    upstream=dict(ref="c3/pr5",n_new=1,n_requested=1,n_reused=0,pr5_worker_wall_s=11.,setup_s=2.,
+                  hardware=dict(image="pinned",active_device="cuda:0",batch_rows=1,precision="FP32",
+                                tf32=True,amp=False,warm_up_rows=0,allocated_devices=["T4","T4"],
+                                torch_version="torch",cuda_version="cuda"))
+    spec=dict(split="VAL_SELECTOR",rows=[row],unavailable=[],image="pinned",pr5_stage=upstream)
+    arm=dict(allocated_gpus=2,gpu="T4",torch="torch",cuda="cuda",post_pr5_wall_s=6.)
+    fresh={"1_deg1":{"reused":False}}
+    assert selector_worker.staged_pipeline(spec,arm,fresh)==(15.,None)
+    assert selector_worker.staged_pipeline(spec,arm,{"1_deg1":{"reused":True}})[0] is None
+    assert selector_worker.staged_pipeline(spec,dict(arm,allocated_gpus=1),fresh)[0] is None
+
+
+def test_separate_c1_roles_and_primary_only_package(tmp_path):
+    from types import SimpleNamespace
+    selected=package.registered_variants(package.at(package.ROW_ROSTER_COMMIT,package.ROW_ROSTER),
+                                        package.at(package.DESIGN,package.ROSTER))
+    eval_bytes=package.at(package.EVAL_COMMIT,package.EVAL_FILE)
+    held=package.evaluation_variants(eval_bytes,selected)
+    assert len(held)==2149 and not ({r["source_id"] for r in held.values()} &
+                                   {r["source_id"] for r in selected.values()})
+    native=package.original_selector_x(package.at(package.NATIVE_COMMIT,package.NATIVE_PATH),selected)
+    assert len(native)==168
+    for primary, roster, role, digest in (
+            (False,selected,"separator_selection",package.ROW_ROSTER_SHA),
+            (True,held,"held_out_for_design",package.EVAL_SHA)):
+        row=next(iter(roster.values()))
+        key=row["row_id"]
+        ref="source/one"; prefix=("eval_pr5/" if primary else "selector_pr5/")+"items/"+key+"/"
+        source=package.pin(ref,1,prefix+"X.flac","f"*64 if primary else native[key]["sha256"])
+        rec=dict(row_id=key,source_id=row["source_id"],prompt=row["prompt"],types=row["types"],status="READY",
+                 x=source,latent=package.pin(ref,1,prefix+"latents.npz","e"*64),timing_ref=ref,
+                 input_io_s=1.,pr5_inference_s=5.,output_io_s=1.,row_wall_s=7.)
+        m=dict(design_commit=package.EVAL_COMMIT if primary else package.DESIGN,role=role,roster_sha256=digest,
+               ref=ref,version=1,native_frames=1323000,scoring_support=[0,1320960],sample_rate=44100,channels=2,
+               n_requested=1,n_ready=1,status="PARTIAL",rows=[rec])
+        local=tmp_path/"manifest.json";local.write_text(json.dumps(m))
+        args=SimpleNamespace(roster=None,native_manifest=None,fixture=False,resume_job=None,
+                             evaluation_manifest=local if primary else None,manifest=None if primary else local,
+                             input_ref=ref,input_version=1,input_path="manifest.json")
+        with patch.object(package,"package_job") as writer:
+            package.prepare(args)
+        spec=writer.call_args.args[1]
+        if primary:
+            assert spec["split"]=="VAL_PRIMARY" and spec["registered_keys"]==2149
+            assert spec["models"]==("htdemucs",) and spec["output_name"]=="hc1_val" and not spec["assets"]
+            assert writer.call_args.args[4]=="main_val_primary" and package.STAGE not in writer.call_args.args[5]
+        else:
+            assert spec["split"]=="VAL_SELECTOR" and spec["registered_keys"]==504
+            assert spec["models"]==package.MODELS and spec["rows"][0]["native_x"]==native[key]
+            rec["x"]=dict(source,sha256="0"*64)
+            with pytest.raises(ValueError):
+                package.selector_release(json.dumps(m).encode(),roster,package.pin(ref,1,"manifest.json"),native=native)
+        m["role"]="held_out_for_design" if not primary else "separator_selection"
+        with pytest.raises(ValueError):
+            package.selector_release(json.dumps(m).encode(),roster,package.pin(ref,1,"manifest.json"),primary=primary)

@@ -129,28 +129,36 @@ def evaluate_row(spec, roots, output, previous, row, model_name, separator, deco
                   checkpoint_sha256=CHECKPOINT,weight_sha256=spec["weights"][model_name],
                   w=0.5,split=spec["split"],types=row["types"],prompt=row["prompt"],reused=False,
                   audio=None,measurement_ref=spec["kernel_ref"],measurement_version=1)
-    result.update({k:row[k] for k in ("clip_start","clip_end","metadata_row_sha256") if k in row})
+    result.update({k:row[k] for k in ("native_x","clip_start","clip_end","metadata_row_sha256") if k in row})
     tick=perf_counter_ns()
+    stage="read"
     try:
         (x,z,x_sha,z_sha), result["read_s"] = timed(sync,read_inputs,roots,row)
         signature=canonical_hash([spec["system"],spec["design_commit"],spec["roster_sha256"],spec["split"],
                                   row["source_id"],row["row_id"],row["prompt"],row["types"],x_sha,z_sha,
                                   arm,spec["weights"][model_name]])
         result.update(input_identity=signature,x=row["x"],latent=row["z_hat"],x_sha256=x_sha,latent_sha256=z_sha)
-        old = restore(roots,previous,rel,signature,row["row_id"],arm)
+        try:
+            old = restore(roots,previous,rel,signature,row["row_id"],arm)
+        except (KeyError,OSError,ValueError) as exc:
+            result["prior_output_rejected"] = repr(exc)
+            old = None
         if old:
             old["reuse_check_s"]=seconds(tick)
             atomic_json(output/rel/"row.json",old)
             return old
+        stage="separator"
         stem, result["separator_s"] = timed(sync,separator,x)
+        stage="decoder"
         wave, result["decoder_s"] = timed(sync,decoder,x,z,row["types"],stem)
+        stage="export"
         digest,result["write_readback_s"] = timed(sync,export_audio,output/rel/"mix.wav",wave)
         result.update(status="READY",reason="",frames=len(wave),channels=2,sample_rate=RATE,export="FLOAT",
                       score_support=SUPPORT,inference_s=result["separator_s"]+result["decoder_s"],
-                      audio=dict(ref=spec["kernel_ref"],version=1,path=f"selector/{rel}/mix.wav",sha256=digest))
+                      audio=dict(ref=spec["kernel_ref"],version=1,path=f"{spec.get('output_name','selector')}/{rel}/mix.wav",sha256=digest))
         result["row_wall_s"]=seconds(tick)
     except Exception as exc:
-        result.update(status="ERROR",reason=repr(exc),audio=None,row_wall_s=seconds(tick))
+        result.update(status="ERROR",reason=repr(exc),failed_stage=stage,audio=None,row_wall_s=seconds(tick))
     atomic_json(output/rel/"row.json",result)
     return result
 
@@ -160,7 +168,7 @@ def arm_trial(spec, cfg, arm, out):
     if torch.cuda.device_count()!=1 or "T4" not in torch.cuda.get_device_name(0):
         raise RuntimeError("C4 timing requires one active T4 visible per child process")
     roots={ref:Path(path) for ref,path in cfg["roots"].items()}
-    previous=roots[spec["resume_ref"]]/"selector" if spec.get("resume_ref") else None
+    previous=roots[spec["resume_ref"]]/spec.get("output_name","selector") if spec.get("resume_ref") else None
     sync=lambda: torch.cuda.synchronize(0)
     precision()
     torch.manual_seed(20261118)
@@ -207,7 +215,7 @@ if __name__ == "__main__":
     import sys
     spec=json.loads(Path(sys.argv[1]).read_text())
     cfg=json.loads(Path(sys.argv[2]).read_text())
-    out=Path.cwd()/"selector"
+    out=Path.cwd()/spec.get("output_name","selector")
     child_start=perf_counter_ns()
     try:
         arm_trial(spec,cfg,sys.argv[3],out)

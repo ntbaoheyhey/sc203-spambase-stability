@@ -86,10 +86,13 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         purpose = 'Train ' + spec.get('round2_variant', 'matched IAD-S')
     elif entry == 'main_w0_reference':
         planned_sources, purpose = 32, 'Compare off-path PCM with the FLOAT and PCM16 references'
+    elif entry == 'main_val_primary':
+        planned_sources = len({row['source_id'] for row in spec['rows']})
+        purpose = 'Render original frozen H-C1 on C1-171 held-out VAL inputs'
     elif entry == 'main_selector':
         planned_sources = len({row['source_id'] for row in spec['rows']})
         purpose = 'Compare three input separators with the frozen H-C1 decoder on ' + scope
-    elif entry == 'main_ext_hc1':
+    elif entry in ('main_ext_hc1','main_ext_resume'):
         planned_sources = len({row['source_id'] for row in spec['rows']})
         purpose = ('Check frozen H-C1 FLOAT replay and resume on four development effects'
                    if scope == 'DEV_FIT' else 'Render frozen H-C1, C1-163 shard ' + spec['shard_id'])
@@ -137,9 +140,10 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         created_utc=datetime.now(timezone.utc).isoformat(), result_path=result,
         collect_roots=sorted({p.split('/')[0] for p in collect}), collect_paths=collect,
         **({'ext_request': 'SC203-20261122-C2', 'input_versions': spec['input_versions']}
-           if entry == 'main_ext_hc1' else {}),
+           if entry in ('main_ext_hc1','main_ext_resume') else {}),
         **({'selector_request': spec['request'], 'input_versions': spec['input_versions']}
-           if entry == 'main_selector' else {})))
+           if entry == 'main_selector' else {}),
+        **({'primary_request': 'C1-171', 'input_versions': spec['input_versions']} if entry == 'main_val_primary' else {})))
     print(json.dumps(dict(folder=str(folder.relative_to(ROOT)), ref=ref, segments=len(spec.get('segments', [])))))
 
 
