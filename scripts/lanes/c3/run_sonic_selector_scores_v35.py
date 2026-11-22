@@ -24,6 +24,9 @@ def restored_audio(row, render_ref, owners):
     if (producer not in owners or not slug.startswith('sc203-c2-v35-selector-') or loc['version'] != 1
             or not re.fullmatch(r'[0-9a-f]{64}',loc.get('sha256',''))):
         raise ValueError('Expected a checksummed private C2 selector waveform')
+    key, model = row.get('row_id'), row.get('separator')
+    if not key or not model or loc['path'] != f'selector/items/{key}/{model}/mix.wav':
+        raise ValueError('Restored waveform path differs from its selector row and separator')
     if ((not row.get('reused') and loc['ref'] != render_ref)
             or row.get('measurement_ref') not in (None,loc['ref'])
             or row.get('measurement_version') not in (None,loc['version'])):

@@ -55,13 +55,26 @@ class SonicValScoring(unittest.TestCase):
         prior='readerB/sc203-c2-v35-selector-val-r1'
         owners={'readerA','readerB'}
         audio=dict(ref=prior,version=1,path='selector/items/42_deg1/htdemucs/mix.wav',sha256='a'*64)
-        reused=dict(audio=audio,reused=True,measurement_ref=prior,measurement_version=1)
+        reused=dict(row_id='42_deg1',separator='htdemucs',audio=audio,reused=True,measurement_ref=prior,measurement_version=1)
         self.assertEqual(restored_audio(reused,current,owners),audio)
-        fresh=dict(audio=dict(audio,ref=current),reused=False)
+        fresh=dict(row_id='42_deg1',separator='htdemucs',audio=dict(audio,ref=current),reused=False)
         self.assertEqual(restored_audio(fresh,current,owners),fresh['audio'])
         for invalid in (dict(reused,reused=False),dict(reused,measurement_ref=current),
                         dict(reused,measurement_version=2),dict(reused,audio=dict(audio,ref='outside/sc203-c2-v35-selector-r1'))):
             with self.assertRaises(ValueError): restored_audio(invalid,current,owners)
+
+    def test_selector_paths_bind_the_variant_and_input_separator_even_for_identical_bytes(self):
+        from run_sonic_selector_scores_v35 import restored_audio
+        ref='reader/sc203-c2-v35-selector-val24-r1'
+        rows = []
+        for key, model in [('42_deg1', 'htdemucs'), ('42_deg1', 'scnet_small'), ('43_deg2', 'htdemucs')]:
+            audio = dict(ref=ref, version=1, path=f'selector/items/{key}/{model}/mix.wav', sha256='a'*64)
+            row = dict(row_id=key, separator=model, reused=False, audio=audio)
+            self.assertEqual(restored_audio(row, ref, {'reader'}), audio)
+            rows.append(row)
+        for other in rows[1:]:
+            with self.subTest(locator=other['audio']['path']), self.assertRaisesRegex(ValueError, 'row and separator'):
+                restored_audio(dict(rows[0], audio=other['audio']), ref, {'reader'})
 
     def test_timing_requires_disjoint_valid_measurements(self):
         spec=dict(models={'net':'A'},render_ref='c2/output',pr5='c3/pr5')
