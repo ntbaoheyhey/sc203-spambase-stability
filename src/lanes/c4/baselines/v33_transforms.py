@@ -27,12 +27,16 @@ def blend(x, s, alpha_tenths):
     x, s = paired(x, s)
     if type(alpha_tenths) is not int or alpha_tenths not in ALPHA_TENTHS:
         raise ValueError("Use only the eleven predeclared alpha values")
-    if alpha_tenths == 0:
+    return mix_samples(x, s, alpha_tenths / 10.0)
+
+
+def mix_samples(x, s, alpha):
+    """Mix an already validated pair at its original gain."""
+    if alpha == 0:
         return s.astype(np.float32, copy=True)
-    if alpha_tenths == 10:
+    if alpha == 1:
         return x.astype(np.float32, copy=True)
-    alpha = alpha_tenths / 10.0
-    result = ((1.0-alpha)*s.astype(np.float64) + alpha*x.astype(np.float64)).astype(np.float32)
+    result = ((1.0-alpha)*s.astype(np.float64, copy=False) + alpha*x.astype(np.float64, copy=False)).astype(np.float32)
     return wave(result)
 
 

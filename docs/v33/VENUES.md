@@ -4,6 +4,8 @@ Ngày 22/11/2026, Bảo xác nhận hội nghị cần có hạng CORE/ICORE ch�
 
 ACM Multimedia 2027 công bố hội nghị diễn ra tại Hong Kong ngày 8–12/11/2027. Ngày 22/11/2026 trang ban tổ chức mới có thông báo cho area chair và reviewer. CFP kỹ thuật năm 2026 ưu tiên đóng góp multimedia hoặc multimodal, đồng thời có xét bài xử lý một phương thức. C1 đối chiếu đóng góp thực nghiệm và CFP của kỳ nộp trước khi chọn venue cuối. [Ban tổ chức 2027](https://2027.acmmm.org/) · [CFP kỹ thuật 2026](https://2026.acmmm.org/site/cfp-guidelines.html)
 
+IEEE ICME có hạng A theo ICORE2026. CFP 2027 ghi rõ chủ đề xử lý tiếng nói và âm thanh, hạn regular paper là 30/12/2026. C1 đã đối chiếu một bài về tách nhạc của ACM MM và một bài về tăng cường tiếng nói của ICME. Đây là hai phương án để nhóm cân nhắc theo độ sẵn sàng và đóng góp thực nghiệm. [So sánh có CFP, DOI và record ICORE](../lanes/c1/ag_import/AGQ_C1_008_VENUES.md)
+
 | Venue | CORE/ICORE | CCF | SCImago / giới hạn xác minh |
 |---|---|---|---|
 | ISMIR | Truy vấn acronym trên portal `source=all` trả 0 kết quả; chưa xác minh một record xếp hạng. | Chưa tìm thấy entry chính thức trong truy vấn; không kết luận chắc chắn “không có” ở mọi edition. | Chưa xác minh record series/year; không gán quartile từ một năm proceedings riêng lẻ. |

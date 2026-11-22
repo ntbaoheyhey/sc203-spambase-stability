@@ -201,7 +201,11 @@ def submit(folder):
     owner,ref=m['account'],m['kernel_ref']
     c4_guard(owner,ref)
     meta=read_json(folder/'kernel-metadata.json')
-    if (m['authority'].get('phase') not in ('v34-dev-fit','v35-d3') or m['authority']['split']!='DEV_FIT'
+    ext_blend = m['authority'].get('phase') == 'v35-ext-blend'
+    if ext_blend:
+        from ext_blend_job_v35 import validate_job, verify_mounts
+        validate_job(folder, m, meta)
+    elif (m['authority'].get('phase') not in ('v34-dev-fit','v35-d3') or m['authority']['split']!='DEV_FIT'
             or (m['authority']['phase']=='v35-d3' and m['authority']['arm']!='D3')
             or not meta['is_private'] or meta['id']!=ref):
         raise ValueError('Expected a private C4 DEV_FIT package')
@@ -234,6 +238,8 @@ def submit(folder):
             raise RuntimeError('Kaggle session limit or insufficient session time')
         check_local(ROOT)
         c4_guard(owner,ref)
+        if ext_blend:
+            verify_mounts(api, m['source_versions'])
         from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest
         request=ApiSaveKernelRequest()
         request.slug,request.new_title=ref,meta['title']

@@ -57,6 +57,8 @@ def candidate(path):
 def launch_allowed(path):
     row=read_json(path)
     c4_guard(row['account'],row['kernel_ref'])
+    if row['authority'].get('phase') == 'v35-ext-blend':
+        return False  # Its launcher checks the C1 release and private source versions.
     return science_allowed(row)
 
 

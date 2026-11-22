@@ -8,6 +8,9 @@ Nhóm phê duyệt đúng FREEZE commit/hash, gồm IAD checkpoint/w/prompt/voca
 
 Đối chiếu identity metadata 1.000 nguồn/7.000 item đã có không thay kiểm waveform/exact-config reuse. Cache legacy chỉ được reuse nếu input/reference/model/config/export/metric bytes đều khớp, với ledger rõ nguồn gốc. PCM16/FLOAT mismatch đã ghi ở H6 phải được giải quyết bằng quyết định trước freeze; không convert ngầm rồi gọi cùng điều kiện. Nguồn test đã xuất hiện trong lịch sử phải công khai; không gọi OFFICIAL là pristine nếu đã xem.
 
+Bổ sung lịch sử theo ID ngày 22/11. Bốn danh sách ghi lần lượt 32 nguồn test ở starter, 128 ở manifest research, 200 ở manifest run1400 (1.400 biến thể) và 60 ở panel khoanh vùng đã đóng. Hợp có **342 ID test khác nhau**. Có 15/60 ID của panel khoanh vùng trong hợp ba danh sách còn lại. Đây là số nguồn có tên trong các manifest đã đối chiếu. Khi xin F8, C3 đối chiếu đủ lịch sử sử dụng và đánh dấu từng nguồn đã render, đã chấm hoặc chỉ được kê tên. C1 chỉ dùng ID để kiểm giao nguồn ở bước thiết kế. [Starter](../../configs/kaggle/manifest.jsonl) · [Research](../../configs/kaggle/manifest_research.jsonl) · [Run1400](../../outputs/v16_20261108T162135Z/official-execution-preflight-v2/test_manifest.json) · [Danh sách 60 nguồn](../../outputs/v29/cohorts/test60.json)
+
+
 ## Ngân sách để điền trước khi xin chữ ký
 
 | Hạng mục | Đơn vị tính | Dự toán |

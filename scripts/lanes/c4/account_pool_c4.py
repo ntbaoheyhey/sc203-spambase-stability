@@ -5,6 +5,7 @@ import fcntl
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2]/'v25'), str(Path(__file__).resolve().parents[2]/'v24')]
@@ -45,14 +46,28 @@ def member_keys(policy):
     return {b['role']:{json.dumps(m,sort_keys=True) for m in b.get('members',[])}
         for b in data.get('bindings',[])}
 
-def grant_inputs(recipients, kernels=(), datasets=()):
+def ext_output_audience(recipients, kernels, datasets=()):
+    lease = c4_guard()
+    if datasets or not kernels or not recipients or not set(recipients) <= set(lease["leases"]["C3"]):
+        raise ValueError("The released EXT audio can be shared only with a current C3 viewer")
+    for ref in kernels:
+        owner, slug = ref.split("/")
+        c4_guard(owner, ref)
+        if not re.fullmatch(r"sc203-c4-v35-ext-blend-s00[1-8]-[0-9a-f]{12}-r[1-9][0-9]*", slug):
+            raise ValueError("Expected a C4-owned production C1-163 blend shard")
+
+
+def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
     """Add only private viewer grants requested by the account-expansion user."""
     from kagglesdk.security.types.iam_service import GetIamPolicyRequest, SetIamPolicyRequest, IamPolicy
     from kagglesdk.security.types.security_types import KaggleResourceId, KaggleResourceType
     stop_guard(ROOT)
     recipients=set(recipients)
     assert recipients <= ALLOWED
-    assert recipients <= set(c4_guard()['leases']['C4'])
+    if output_release:
+        ext_output_audience(recipients, kernels, datasets)
+    else:
+        assert recipients <= set(c4_guard()['leases']['C4'])
     directory=ROOT/'outputs/lanes/c4/input_access'
     directory.mkdir(parents=True,exist_ok=True)
     receipts=[]
@@ -62,7 +77,11 @@ def grant_inputs(recipients, kernels=(), datasets=()):
             assert owner in ALLOWED and ('sc203' in ref or '/sonicmaster' in ref)
             key=hashlib.sha256((kind+':'+ref).encode()).hexdigest()[:20]
             shared_lock=C1_ROOT/'outputs/account-onboarding/20261119/access'/(key+'.lock')
-            if not shared_lock.is_file():
+            if output_release:
+                shared_lock = ROOT / '.qa/c4/ext-blend-output-sharing.lock'
+                shared_lock.parent.mkdir(parents=True, exist_ok=True)
+                shared_lock.touch(exist_ok=True)
+            elif not shared_lock.is_file():
                 raise RuntimeError('Shared grant lock absent; request C1 grant, no unsafe cross-lane lock')
             with shared_lock.open('r') as lock:
                 fcntl.flock(lock,fcntl.LOCK_EX)
@@ -86,10 +105,14 @@ def grant_inputs(recipients, kernels=(), datasets=()):
                     if missing:
                         viewer.setdefault('members',[]).extend({'user':{'userName':a}} for a in sorted(missing))
                         change=SetIamPolicyRequest();change.resource_id=rid
-                        change.policy=IamPolicy.from_dict(dict(bindings=[viewer]))
+                        roles = [b for b in bindings if b["role"] != "CANONICAL_ROLE_VIEWER"] if output_release else []
+                        change.policy=IamPolicy.from_dict(dict(bindings=[*roles,viewer]))
                         # Persist intent; never repeat an ambiguous write without readback.
-                        write_json(directory/(key+'-intent.json'),record)
-                        assert recipients <= set(c4_guard()['leases']['C4'])
+                        if output_release:
+                            ext_output_audience(recipients, [ref])
+                        else:
+                            write_json(directory/(key+'-intent.json'),record)
+                            assert recipients <= set(c4_guard()['leases']['C4'])
                         client.security.iam_client.set_iam_policy(change)
                     after=client.security.iam_client.get_iam_policy(get)
                 old_keys,new_keys=member_keys(before),member_keys(after)
@@ -101,7 +124,8 @@ def grant_inputs(recipients, kernels=(), datasets=()):
                     for m in b.get('members',[])}
                 assert recipients-{owner} <= names
                 record.update(status='PRIVATE_VIEWERS_VERIFIED',after=after_meta)
-                write_json(directory/(key+'.json'),record)
+                if not output_release:
+                    write_json(directory/(key+'.json'),record)
                 receipts.append(record)
     return receipts
 

@@ -76,15 +76,14 @@ well on some reference-based measures while failing the restoration task.
 The perception--distortion perspective~\cite{blau} motivates evaluating
 an operating curve instead of one favorable metric.
 
-The planned contributions are (i) a controlled decoder intervention with
-explicit frozen components, (ii) a comparison against no-input adaptation
-and input/output blending at matched quality, and (iii) a source-based
-evaluation spanning degradation groups, ablations, confirmation, and
-human ratings. Each is a research objective until its corresponding
-results are available. The main hypotheses are that input access helps
-more for approximately reversible corruptions, exceeds trivial blending,
-and benefits from selective rather than indiscriminate conditioning.
-
+We test whether the frozen decoder can preserve more detail than
+waveform blending at matched quality and use three separators to
+localize changes to vocals. We expect input access to help most for
+approximately reversible errors. SonicMaster validation has up to
+279 FOCUS tracks and 213 vocal tracks after history exclusions
+and reserving 24 for separator selection. Validation loss can guide
+upstream checkpoint choice, so exposure of the released weights
+remains uncertain. Recorded MedleyDB stems supply an external reference.
 
 \section{Related Work and Scope}
 LOUDAR~\cite{loudar} combines a diffusion prior with latent operator

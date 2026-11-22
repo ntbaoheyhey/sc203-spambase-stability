@@ -164,10 +164,11 @@
 
 - **C1-161 hoàn tất.** C3 tái tính 120 hàng và sáu hiệu cách giọng gốc theo hai cách cân. Phần I và Bảng 5 trang 6 của bài đã ghi hiệu sau trừ trước codec, trên 38 bài và 30 nghệ sĩ. [Sáu hiệu đã kiểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/effects_k4.csv)
 
+- **C1-165/166 hoàn tất.** VAL giữ riêng tối đa 307 bài sau lịch sử và 24 bài chọn bộ tách. Bản r2 của C3 dùng đúng sáu panel vocal và cho 30 kịch bản A−B hữu hạn. Có 60 hàng thiết kế cho phép ghép PQ. Mục tiêu độ chính xác Mel-SSIM đạt với pilot cố định nhưng nhạy khi lấy lại pilot. [Thiết kế và kết quả cỡ mẫu](../v35/SONIC_VAL_DESIGN.md)
+
 ## IN PROGRESS
 
-- **C1-163.** C3-v35-054 đã giao s001 FINAL (20 biến thể thuộc năm bài), cùng quyền xem cho C2/C4. C2 dùng H-C1 w=0,50, C4 dùng blend 16 mức. C3 chấm X/S và hai hệ trên hàng ghép cho hai bảng EXT. [Hợp đồng](../v35/C1_163_EXT.md)
-- **C1-165.** Trước điểm VAL, thiết kế cỡ mẫu theo bài trên SonicMasterDataset cho hai câu hỏi. Tách 24 bài vocal chọn bộ tách, kiểm tiếp độ rộng CI95, thiếu giao PQ và độ nhạy với pilot. [Định hướng dữ liệu chính](../v35/DINH_HUONG_NGHIEN_CUU.md)
+- **C1-163.** C3-v35-054 đã giao s001 FINAL (20 biến thể, năm bài). C2-193 đã trả 20 H-C1. C4 đã trả 320 khóa blend của s001. Tiếp tục theo các shard còn lại và điểm X/S, stem, bản phối đã được C3 tính lại trước khi cập nhật hai bảng EXT. [Hợp đồng](../v35/C1_163_EXT.md)
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 

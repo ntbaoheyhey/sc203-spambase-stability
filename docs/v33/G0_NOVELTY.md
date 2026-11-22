@@ -61,3 +61,5 @@ Viết: “We study degradation-aware input conditioning inside a frozen music r
 Closest-work matrix trong paper phải có FlashSR, DisCoder, AudioGAR, BaME và StableSR. FlashSR là BWE; chạy nguyên checkpoint trên mọi lỗi không tự tạo đối chứng công bằng. C4 đề xuất baseline tương thích và ngân sách trước DEV_FIT, nêu rõ trường hợp không tương thích; không mở lại thí nghiệm lịch sử. C2 giải thích zero-init/w=0, nơi injection và lợi ích prompt/vocal so với điều kiện X không gate. G1 vẫn yêu cầu vượt blend ở PQ khớp; nếu không đạt sau hai vòng thì D2 theo luật, không viện G0 để kéo dài.
 
 Hạn chế rà soát: tìm bằng từ khóa và citation gần, không là systematic review đầy đủ hay bảo đảm mọi preprint đã được lập chỉ mục. Tình trạng venue của bài chưa có trang proceedings được giữ là preprint; không suy acceptance từ ngày đăng. Cần rà lại trước submission và cập nhật nếu xuất hiện prior art mới.
+
+C1 đối chiếu thêm thực nghiệm của FlashSR, DisCoder và BaME khi xác định các đối chứng phân biệt giữa chép chi tiết từ X và phục hồi giọng ở cùng PQ. [Ba phép thử và hệ quả cho thiết kế](../lanes/c1/ag_import/AGQ_C1_007_CONTROLS.md)

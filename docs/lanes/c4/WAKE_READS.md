@@ -1,6 +1,8 @@
 docs/lanes/c4/HANDOFF_v35.md
 docs/lanes/c4/REQUEST_C4_v34.md
 
+SC203-20261122-C4 · [Định hướng hai câu hỏi của Bảo](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b869ec0ad0330e5d3a6e713b0846dfc15d08cb41/docs/v35/DINH_HUONG_NGHIEN_CUU.md) · [Thiết kế và giao diện C1-163](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b869ec0ad0330e5d3a6e713b0846dfc15d08cb41/docs/v35/C1_163_EXT.md) · [BLEND trên EXT](EXT_BLEND_v35.md)
+
 Lịch sử: docs/lanes/c4/REQUEST_C4_v33.md
 1. Đọc STATE_C4.md, NEXT_ACTIONS.md, HANDOFF_C4.md.
 2. Đọc ~/Documents/ChatGPT/sc203-lanes/INBOX_C4.md và ACCOUNT_LEASES.json.

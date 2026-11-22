@@ -1,4 +1,10 @@
-# Công việc C4 trên DEV_FIT32
+# Công việc C4
+
+## Đối chứng BLEND trên EXT
+
+SC203-20261122-C4 dùng thiết kế C1-163. Lượt CPU phát triển đã khớp cả 16 điểm trên một hàng DEV_FIT, giữ nguyên hai alias và ghi thêm 0 byte khi resume. Bước tiếp theo cần locator shard của C3. C4 render các hàng READY, giữ các locator đã bàn giao, rồi chuyển manifest và chi phí cho C3. Đích là 160 hàng × 16 mức. [Hợp đồng runner và bằng chứng](EXT_BLEND_v35.md)
+
+## DEV_FIT32 và D3
 
 D3-v35 đã đóng với kết luận KILL cho cả hai phương án trên 15 nguồn vocal. C3 đã kiểm độc lập kết quả để C1 dùng cho báo cáo thầy. Các baseline DFT0, BLEND 16 mức, M1, POST và DeepAFx-ST đã có bảng so sánh trên các panel đã định. [Kết quả và quyết định](DECISIONS.md)
 
@@ -26,5 +32,5 @@ D3-v35 đã đóng với kết luận KILL cho cả hai phương án trên 15 ng
 | DONE | C3-v35-034 đã giao E0 đủ 12 điều kiện cho prompt-vocal w=0,50, gồm cả ViSQOL và FAD-CLAP. Mô phỏng dùng phân bố của 28 nguồn FOCUS/140 cặp DEV_FIT. Trong kịch bản thiết kế ở cỡ 256 nguồn mô phỏng, 2.291/10.000 lượt đạt đủ điều kiện (22,91%, CI95 Monte Carlo từ 22,10% đến 23,74%). [Kết quả 65 kịch bản của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7c4599e5663e9ea40e91b3094f046db092800b81/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/SUMMARY.md) |
 | DONE | C3-v35-037 đã giao cho C1 kết quả kiểm độc lập E0. Ở cả năm cỡ mẫu thiết kế, C3 tính lại đúng số lượt qua 4, 10 và 12 điều kiện cùng các khoảng tin cậy Wilson 95%. [Năm hàng E0 đã kiểm](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/129e4ef274ded929f785a4046df82febfa5ebdbe/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv) |
 | DONE | C3-v35-040 đã kiểm độc lập phần giọng của hai ablation trên 17 nguồn DEV_FIT/119 cặp. Ở cùng PQ bản phối, khi giữ nhãn và thêm stem đầu vào, mức phục hồi giọng tăng theo cả ba bộ tách. Khi giữ stem và thêm nhãn, cả ba CI95 có điều kiện đều chứa 0. [Kết quả theo bộ tách và theo đối chứng](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/bb68a8f6ebaa67de949c29fc410229b24afaab5f/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/SUMMARY.md) |
-| IN PROGRESS | C3 đang tính ViSQOL và trích xuất embedding CLAP cho bản bỏ stem và bản bỏ nhãn. [Trạng thái hai lượt chấm bản phối](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/bb68a8f6ebaa67de949c29fc410229b24afaab5f/docs/lanes/c3/STATE_C3.md) |
+| DONE | C3 đã thu đủ 1.792 thành phần ViSQOL/CLAP của mỗi ablation trên 32 nguồn/224 cặp. C3-v35-047 đã kiểm độc lập sáu hiệu FAD-CLAP từ embedding gốc. [Bảng FAD đã kiểm](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/d3b511db9223a105c7266989f4c50bb0c4487eee/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv) |
 | DONE | C3 đã ghép prompt-vocal w=0,50 với BLEND ở cùng PQ trên 17 nguồn/119 cặp. Phục hồi thêm từ 9,80 đến 12,19 điểm phần trăm theo ba bộ tách. Các CI95 có điều kiện dùng 9.950 lượt có giao, và K4 khớp phân hoạch cả 10.000 lượt. [Bảng ghép theo bộ tách](DECISIONS.md#đối-chứng-blend-ở-pq-của-prompt-vocal) |

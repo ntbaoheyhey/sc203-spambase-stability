@@ -16,6 +16,10 @@ Cập nhật ngày 22/11/2026. SonicMasterDataset là dữ liệu chính cho c�
 
 Với cả ba bộ tách, cả A lẫn B đều vượt sàn F. Các CI95 của A − B đều chứa 0. Phép đo cho thấy giọng thay đổi ở cả hai công đoạn và chưa xác định được công đoạn nào trội hơn. Kết luận này lấy từ phân tích lịch sử đã khóa và được C3 kiểm độc lập. [Kiểm chứng của C3](../v32/C3_TEST60_INTAKE.md)
 
+**Trên SonicMasterDataset, nhóm có thể giữ riêng bao nhiêu bài?** C3 đối chiếu 500 bài VAL, loại 169 bài có tên trong lịch sử đã rà và dành riêng 24 bài có giọng để so bộ tách ở đầu vào. Còn tối đa 307 bài đánh giá. Trong đó 213 bài có giọng phục vụ phép khoanh vùng, còn hợp FOCUS/vocal có 279 bài cho phép so phương pháp. Theo bốn lỗi dark, xband, compression và volume, số bài có giọng tương ứng là 36, 63, 45 và 28. Đây là kiểm kê trước khi chấm VAL. Mã huấn luyện của tác giả dùng validation loss khi theo dõi checkpoint, nên lịch sử phơi nhiễm của đúng trọng số vẫn cần chứng cứ. [Thiết kế cỡ mẫu theo bài](../v35/SONIC_VAL_DESIGN.md)
+
+Nhóm muốn phân giải chênh lệch 0,05 đơn vị khoảng cách giọng giữa hai công đoạn, với nửa rộng CI95 là 0,025. Nếu SD ghép theo bài bằng 0,15 thì cần 141 bài. Nếu bằng 0,25 thì cần 387 bài, vượt 213 bài có giọng hiện có. Kịch bản thứ hai vẫn có 82,78% power để phát hiện hiệu 0,05 khác 0 ở n=213, nhưng nửa rộng dự kiến là 0,03377. Quyết định về độ lớn hiệu cần xét chính khoảng này. [Kịch bản cỡ mẫu của C3](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/localisation_scenarios.csv)
+
 **Trên MedleyDB, vòng codec sạch làm giọng tách xa stem giọng thu gốc ở cả ba bộ tách.** Với cùng bộ tách z và stem thu gốc V, hiệu là d(z(Cv), V) − d(z(C), V). C3 đo đủ 40 đoạn cho mỗi bộ tách. Hai stem có công suất bằng 0 trên đoạn chấm. Mỗi bộ tách còn 38 cặp bài, đại diện cho 30 tên nghệ sĩ. Đây là một cặp C/Cv cho mỗi bài. [Độ phủ và khoảng cách từng bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/distances_k4.csv)
 
 | Bộ tách | Bài / nghệ sĩ | Hiệu sau trừ trước codec, cân đều bài [CI95] | Cân đều nghệ sĩ [CI95] |
@@ -61,6 +65,8 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 **Khoanh vùng loại lỗi.** Theo đề nghị của thầy, nhóm khóa bốn loại trước khi xem kết quả IAD theo loại. Dark và xband kiểm biến dạng âm sắc, compression kiểm thay đổi dải động, volume kiểm thay đổi mức âm. Nhóm lấy hợp các biến thể đơn thuộc bốn loại với panel có giọng, bỏ các hàng trùng và cân đều theo nguồn. Hợp DEV_FIT có 28 nguồn/140 cặp. [Tiêu chí và thành phần FOCUS đã khóa](FOCUS_v34.md)
 
 ## Phần II · Mở rộng của nhóm
+
+**Quy mô SonicMaster VAL cho phép ước lượng H-C1 chính xác đến đâu?** Với 279 bài và phân bố của 28 bài FOCUS phát triển, C3 dự báo nửa rộng CI95 là 0,00625 Mel-SSIM và 0,10190 dB Multi-Mel-SNR. Khi lấy lại chính pilot 200 lần, dải nửa rộng của Mel-SSIM là 0,00402–0,03285, vượt mục tiêu 0,015 ở đầu trên. Tất cả 10.000 lượt của pilot cố định có giao PQ ở n=279. Khi đổi pilot, phân vị tỷ lệ có giao trải từ 61,04% đến 100%. Nhóm giữ đủ số bài hợp lệ và sẽ báo cả lượt thiếu giao. Đây là mô phỏng thiết kế trước kết quả VAL. [Mô phỏng của C3 theo bài, endpoint và cỡ mẫu](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
 
 **H-C1 giữ bản phối và giọng tốt hơn blend ở cùng PQ bao nhiêu trên EXT?** H-C1 dùng w=0,50. Blend dùng 16 mức đã khóa. Hai hiệu bản phối lấy H-C1 trừ blend. Ba hiệu giọng lấy khoảng cách của blend tới stem gốc trừ khoảng cách của H-C1 tới cùng stem. Dấu dương thuận lợi cho H-C1. C3 sẽ báo riêng số bài ghép, PQ đích của chính panel, số lượt thiếu giao và CI95 có điều kiện. Dấu gạch ngang đánh dấu ô đang đo. [Phép so đã khóa](../v35/C1_163_EXT.md)
 
