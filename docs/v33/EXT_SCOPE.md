@@ -27,6 +27,14 @@ C3 ghi năng lượng trung bình bình phương của `V` trên cùng prefix ch
 
 Kết quả đo tác động của vòng codec sạch lên đầu ra của từng bộ tách trong panel này. Các bài đến từ phần `train` của MUSDB18-HQ. Mức độ từng bộ tách đã thấy các bài này phụ thuộc dữ liệu huấn luyện của nó. Phép so H-C1 với blend sẽ dùng đầu vào lỗi và các hệ đã khóa, độc lập với dấu của hiệu C1-161. Quyết định G1 tiếp tục theo luật trên DEV_GATE. [Căn cứ chọn tham chiếu](../lanes/c1/learn/ext_original_vocal_v35.md) · [Luật G1](G1_RULE.md)
 
+### Độ phủ của stem giọng gốc
+
+C3-v35-049 đo đủ 40 đoạn trên 1.320.960 khung stereo đầu. **38/40 đoạn đạt ngưỡng năng lượng đã đăng ký và đại diện đủ 30 tên nghệ sĩ ghi công.** Stem giọng gốc của *Alexander Ross – Goodbye Bolero* và *Meaxic – You Listen* có công suất bằng 0 trên đoạn đo. *Hop Along – Sister Cities* đạt ngưỡng và mang chú thích có nhạc cụ lọt vào stem. Đây là số đoạn tham chiếu đủ điều kiện. Số cặp có hiệu codec sẽ được báo riêng theo từng bộ tách. [Năng lượng stem gốc theo bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv) · [Độ phủ do C3 đo từ stem gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/result.json)
+
+![Mức tín hiệu của các stem giọng gốc có công suất dương và ngưỡng đã đăng ký](../v34/EXT_VOCAL_ENERGY.png)
+
+Với công suất trung bình bình phương P trên hai kênh, mức tín hiệu trên đồ thị là 10 log₁₀(P) dBFS. Sau bước lọc tham chiếu, Music Delta còn bảy bài và Clara Berry And Wooldog còn ba bài. Mỗi tên trong 28 tên còn lại góp một bài. Nếu một bộ tách có đủ 38 cặp, hai tên lặp chiếm 10/38 khi cân đều bài và 2/30 khi cân đều tên nghệ sĩ. [Mã vẽ từ bảng của C3](../../scripts/v34/plot_ext_vocal_energy.py)
+
 ## Thành phần theo tên nghệ sĩ ghi công
 
 40 bài có 30 tên ghi công. Bốn tên lặp lại chiếm 14/40 bài (35%). Riêng Music Delta đóng góp 7/40 bài. Các tên dưới đây dùng đúng nhãn trong danh mục.

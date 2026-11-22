@@ -14,6 +14,8 @@ python scripts/v34/update_pareto.py outputs/lanes/c3/devfit32_v34/sc203-c3-v34-a
 
 ## Nguồn và phạm vi
 
+- Bảng 0 đếm 40 đoạn MedleyDB đã chuẩn bị cùng stem giọng gốc. C3-v35-049 xác định 38 đoạn đạt ngưỡng năng lượng và đủ 30 tên nghệ sĩ. Bảng 5 dành cho số bài có kết quả đánh giá và hiệu ghép. Phần 7.2 định nghĩa hiệu C1-161 trước khi có điểm EXT. [Danh mục đầu vào](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv) · [Thiết kế C1-161](../../docs/v33/EXT_SCOPE.md#c1-161) · [Phạm vi huấn luyện của các bộ tách](../../docs/lanes/c1/learn/ext_original_vocal_v35.md)
+
 - Luận điểm: [G0](../../docs/v33/G0_NOVELTY.md), [claims](../../docs/v33/CLAIMS_MAP.md).
 - Method snapshot: [Method draft](../../docs/lanes/c2/METHOD_DRAFT_v33.md), gồm NCT native chunks và sampling theo nguồn. E2 IAD/DFT0 đã hoàn tất 400 bước/64 nguồn với cùng sampled coordinates; E3 huấn luyện adapter 2.000 bước trên 147 nguồn, rồi dùng latent dự đoán để kiểm tra tác động của X. IAD có 229.856 tham số học, DFT0 có 78.122.626. Precision và cách phân biệt `Cv_FLOAT = D(E(X))` với clean oracle theo [quyết định C1](../../docs/v33/PRECISION_AND_EXPORT.md).
 - Pilot: [E2_REVIEW](../../docs/v33/E2_REVIEW.md), [binding từ số gốc sang bảng](../../outputs/v33/provenance/paper_e2_table_bindings.json). Paired summary C3 `48f1445cd322bae7a1184728ad45b72eafeb5be6` được tích hợp tại `a85f45b39522bed302c8c6465599e511b068c558`. Chỉ định dạng số đã tính trên Kaggle; không chọn w hoặc suy Pareto/G1/E3.

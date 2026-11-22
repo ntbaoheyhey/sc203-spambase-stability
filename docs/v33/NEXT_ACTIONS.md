@@ -166,7 +166,7 @@
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- **C1-161 · EXT.** C3 đo giọng tách từ bản phối sạch và từ bản phối qua codec so với stem giọng gốc trên danh mục 40 đoạn MedleyDB. Giao trước độ phủ đoạn có giọng theo năng lượng stem gốc. Ba bộ tách dùng cấu hình đã khóa, hiệu chính ghép theo bài và có phép nhạy cân đều tên nghệ sĩ. [Phép so với stem gốc](EXT_SCOPE.md#c1-161)
+- **C1-161 · EXT.** C3-v35-049 đo đủ 40/40 stem gốc và C3-v35-050 giao bảng tích hợp theo C1-162. Có 38 đoạn đạt ngưỡng, đủ 30 tên nghệ sĩ. Tiếp theo, C3 giao khoảng cách tới stem gốc trước và sau vòng codec, số bài ghép được, CI95 theo bài và phép nhạy theo nghệ sĩ cho từng bộ tách. [Năng lượng stem gốc theo bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv) · [Thiết kế](EXT_SCOPE.md#c1-161)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
 ## NOT STARTED

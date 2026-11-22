@@ -245,10 +245,9 @@ IAD tests this idea in music restoration.\\
 \clearpage
 \section{Data, Pipeline, and Measurement}
 \subsection{Source-Disjoint Evaluation}
-We partition by track, including all variants, windows and stems
-(Table~\ref{tab:protocol}). The manifest excludes 4,758 previously
-protected sources. The smaller training manifest uses the first
-5,000 of 20,000 items.
+Splits keep each track's variants, windows and stems together
+(Table~\ref{tab:protocol}). We excluded 4,758 protected sources.
+The smaller training manifest uses the first 5,000 of 20,000 items.
 
 \setcounter{table}{-1}
 \begin{table}[ht]
@@ -262,19 +261,19 @@ Dev\_Fit & 150 & Exploration and E0\\
 Dev\_Gate & 300 & Gated evaluation only\\
 Confirm & 600 & One locked evaluation\\
 Power reserve & 600 & Reserved for Confirm planning\\
-EXT & \pending & External evaluation only\\
+EXT & 40 & MedleyDB, evaluation only\\
 Official & \pending & Signed authorization required\\
 \bottomrule
 \end{tabularx}
-\caption{T0. Source allocation. Event size depends on E0 power
-estimates and the number of eligible tracks.}
+\caption{T0. E0 power and eligibility set gate size. The EXT vocal cutoff retained 38 tracks from all 30 credited artists.}
 \label{tab:protocol}
 \end{table}
 
-Each track has seven variants drawn from 19 types in five groups.
-Each EQ type has three development and six gate anchors. The
-internal splits come from SonicMaster's training catalog. EXT
-uses licensed music with uncertain exposure to other training sets.
+Internal tracks come from SonicMaster's training catalog, with seven
+variants per track from 19 types in five groups. Each EQ type has
+three development and six gate anchors. EXT pairs 30-s mixtures with
+original vocals from the MUSDB18-HQ training split~\cite{musdbhq}. HTDemucs and
+SCNet-small used MUSDB for training~\cite{demucsweights,scnetweights}.
 
 \subsection{Canonical Rendering}
 PR5 uses FP32 with autocast off and matmul/cuDNN TF32 enabled.
@@ -287,7 +286,7 @@ Full-song tests also assess chunk boundaries.
 \subsection{Analysis of the Codec, Vocal Stages, and Chunking}
 On 100 training tracks, the codec term accounted for 97.87\%
 (95\% CI [97.20, 98.46]) of the Mel-SSIM drop on the Phase R
-rendering path. We assessed vocals separately.
+rendering path.
 
 Three separators extracted vocals from degraded $X$, clean $C$,
 its codec round trip $C_v=D(E(C))$, and restored $S$. On the
@@ -308,8 +307,7 @@ SCNet-small & $-0.004$ & $[-0.074,\ 0.064]$\\
 Mel-Band RoFormer & $+0.022$ & $[-0.043,\ 0.086]$\\
 \bottomrule
 \end{tabularx}
-\caption{Historical localization on the same 48 vocal sources.
-Distances use extracted vocals over whole clips.}
+\caption{Whole-clip vocal localization on 48 tracks.}
 \label{tab:audit}
 \end{table}
 
@@ -371,13 +369,13 @@ corruption copied from $X$. Primary scores use raw alignment.
 Aligned scores serve as a sensitivity check.
 
 We checked 28 items from four tracks and eight fast/full prefixes.
-The 32-track panel (224 pairs) covers $C$, $X$, $D(E(X))$, $S$,
-E3 and IAD-$S$.
+The 32-track panel (224 pairs) covers $C,X,D(E(X)),S$, E3 and IAD-$S$.
 
-Vocal recovery is $\overline{d(S)-d(Y)}/\overline{d(S)-F}$ for
-positive denominators. Here $d$ is distance to the extracted clean
-vocal, $F$ the separator floor and bars denote track means. E2 uses $C_v$
-in place of $S$.
+With $P(u)$ the mean square over samples and channels, we use
+$d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$.
+Against extracted clean vocals, recovery is
+$\overline{d(S)-d(Y)}/\overline{d(S)-F}$ for positive denominators.
+Bars average tracks, $F$ is the separator floor, and E2 replaces $S$ with $C_v$.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
@@ -653,9 +651,9 @@ on both panels.
 \section{Confirmation, Listening, and Reporting}
 \subsection{Compute and Reproducibility Record}
 % C1-146, sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv and cost_attempts.csv.
-Each adapter trained for 2,000 steps on 147 tracks. Table~\ref{tab:cost}
-includes the label ablation's restart after step 1,978. Two full-model
-launches received no GPU. Timings use two T4s.
+Table~\ref{tab:cost} covers 2,000 training steps on 147 tracks per
+adapter and the label ablation restart at step 1,978. Timings use
+two T4s. Two full-model launches received no GPU.
 
 \begin{table}[ht]
 \centering
@@ -670,10 +668,9 @@ No stem & 7.203 & 2.949 & 0.7900\\
 D3 & 0.000 & 2.519 & 1.4392\\
 \bottomrule
 \end{tabularx}
-\caption{Per batch, five strengths on 32 tracks (224 inputs,
-6,720 s) yielded 1,120 waveforms per adapter. D3 rendered two
-mixes per input on 15 tracks (105 inputs, 3,150 s). Times
-include loading and export.}
+\caption{Five strengths yielded 1,120 waveforms per adapter
+(32 tracks, 224 inputs, 6,720 s). D3 rendered two mixes per input
+(15 tracks, 105 inputs, 3,150 s). Times include loading and export.}
 \label{tab:cost}
 \end{table}
 
@@ -694,15 +691,19 @@ FIT label profiles covered 231/256 gate tracks. At zero PQ shift,
 pooling variance for seven singleton profiles gave 21.79\% power
 for PQ at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
 
-G3 fixes contrasts and uncertainty criteria for one \splitname{Confirm}
-run. Licensed \splitname{EXT} tracks test transfer. One official run
-requires signed F8 and pinned system and scorer hashes.
+% C1-161, prespecified in EXT_SCOPE.md before external scores.
+For separator $z$ and original vocal $v$, a positive EXT contrast
+$d(z(C_v),v)-d(z(C),v)$ means more error after the codec. We will
+bootstrap paired tracks with $P(v)\geq10^{-10}$ and
+check equal artist weighting. G3 fixes the \splitname{Confirm} contrasts
+and intervals. One official run requires signed F8 and pinned system
+and scorer hashes.
 
 \begin{table}[ht]
 \centering
 \begin{tabularx}{\columnwidth}{@{}Y c c c@{}}
 \toprule
-Evaluation & Sources & Listeners & Effect [CI]\\
+Evaluation & Tracks scored & Listeners & Effect [CI]\\
 \midrule
 Confirm & \pending & n/a & \pending\\
 EXT & \pending & n/a & \pending\\
@@ -710,23 +711,21 @@ Official (F8) & \pending & n/a & \pending\\
 Listening & \pending & \pending & \pending\\
 \bottomrule
 \end{tabularx}
-\caption{T5. Planned evaluations. Dashes mark pending measurements.}
+\caption{T5. Dashes mark pending measurements.}
 \label{tab:confirm}
 \end{table}
 
 \subsection{Planned Human Study}
-The webMUSHRA plan~\cite{mushra,webmushra} uses 24 external adults
-and 12 ten-second excerpts from distinct confirmation tracks chosen
-by a fixed metadata rule. Blinded trials use $X$, $S$, frozen IAD,
-blend, the best eligible baseline, public and hidden references,
-and 3.5/7 kHz low-pass anchors. After consent, calibration, screening
-and training, listeners complete two practice and 14 randomized trials
-(two blocks, two reliability repeats). A pilot checks anchors,
-duration and variance.
-
-We prespecify screening, Holm-adjust three contrasts, model listener
-and source effects, and use a paired two-way bootstrap. We report
-eligible and screened analyses and deviations from MUSHRA.
+We plan to recruit 24 external adults for webMUSHRA~\cite{mushra,webmushra}.
+A fixed metadata rule selects 12 ten-second excerpts from distinct
+confirmation tracks. Blind trials include $X$, $S$, frozen IAD, blend,
+the best eligible baseline, public and hidden references, and 3.5/7 kHz
+low-pass anchors. After consent, calibration and screening, listeners
+complete two practice trials, then 14 randomized trials in two blocks
+with two reliability repeats. A pilot checks anchors, duration and
+variance. We prespecify screening, model listener and track effects,
+Holm-adjust three contrasts and use a paired two-way bootstrap. We
+report eligible and screened analyses and protocol deviations.
 
 \subsection{Limitations and Interpretation}
 One restorer, one codec, synthetic errors and possible training
@@ -737,8 +736,8 @@ On 28 FOCUS tracks (140 pairs), H-C1 minus $S$ gave $+0.13156$
 ViSQOL $[0.09398,0.16919]$ and $-0.03703$ FAD-CLAP
 $[-0.08114,0.00178]$. Both 95\% CIs cleared their margins
 ($-0.02$, $+0.02$). Six of eight safeguard estimates met their
-margins. Multiband EQ error and raw KL crossed theirs, with both
-intervals spanning the margin. At equal $w=0.50$, FAD-CLAP
+margins. Multiband EQ error and raw KL exceeded theirs, with both
+CIs spanning the threshold. At equal $w=0.50$, FAD-CLAP
 changed by $+0.00592$ $[-0.00025,0.01178]$ when adding the
 stem and $-0.00195$ $[-0.00551,0.00058]$ when adding decoder
 labels (10,000 paired track resamples). Across all 32 tracks (224
