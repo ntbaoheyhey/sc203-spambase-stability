@@ -10,6 +10,54 @@ import numpy as np
 
 
 class FrozenOperatingK4(unittest.TestCase):
+    def test_spectral_shift_uses_each_metrics_lowest_crossing_and_paired_draw_intervals(self):
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            import frozen_operating_k4_v35 as worker
+            grid = [f'control_w{w:04d}' for w in (0,250,500,750,1000)]
+            means = np.zeros((4,6,3))
+            means[:,1:,0] = [0,2,0,2,0]
+            means[:,1:,1] = [4,1,4,2,4]
+            means[:,1:,2] = [9,8,9,5,9]
+            means[:,0] = [[2,3,7],[1,8,11],[2,.5,4],[3,11,14]]
+            prefix = dict(scope='FOCUS_union',control='no-vocal',arm='full_w0500',n_sources=3,n_pairs=6,
+                          seed=worker.SEED,draws=3)
+            report = dict(commit='c2',rows=[])
+            for metric,unit,w,point,limits,shift in [
+                ('kl','raw_KL',.25,[-1.,2.],[-3.125,6.85,-.35,5.35],[3.,1.5375,2.9625]),
+                ('lsd','dB',.75,[-2.,2.],[-4.65,4.85,-.875,3.875],[4.,2.05,3.95])]:
+                common = dict(prefix,metric=metric,unit=unit,target_w=.5,target_panel_pq=2.)
+                report['rows'].append(dict(common,comparison='same_w',control_w=.5,delta=point[0],lo=limits[0],hi=limits[1]))
+                report['rows'].append(dict(common,comparison='matched_panel_pq',control_w=w,delta=point[1],lo=limits[2],hi=limits[3],
+                                           supported_draws=2,missing_crossings=1,favorable_draws=1,match_minus_fixed=shift[0],
+                                           match_minus_fixed_lo=shift[1],match_minus_fixed_hi=shift[2]))
+            rows = worker.spectral_adjustment_rows(means,grid,prefix,report)
+            self.assertEqual([r['k4_status'] for r in rows], ['MATCH','MATCH'])
+            self.assertEqual([r['control_w'] for r in rows], [.25,.75])
+
+            report['rows'][1]['match_minus_fixed_hi'] += .1
+            self.assertEqual([r['k4_status'] for r in worker.spectral_adjustment_rows(means,grid,prefix,report)],
+                             ['REVIEW','MATCH'])
+            report['rows'][1]['match_minus_fixed_hi'] -= .1
+            means[0,0,0] = 3.
+            for r in report['rows']:
+                r['target_panel_pq'] = 3.
+                if r['comparison']=='matched_panel_pq':
+                    r.update(control_w=None,delta=None,match_minus_fixed=None)
+            missing = worker.spectral_adjustment_rows(means,grid,prefix,report)
+            self.assertTrue(all(r['k4_status']=='MATCH' and not r['point_supported'] for r in missing))
+
+    def test_spectral_panel_averages_variants_inside_songs_with_the_requested_metric_order(self):
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            import blend_k4_v34 as blend
+        members = {k:dict(source_id=s) for k,s in [('x','a'),('y','a'),('z','b')]}
+        raw = {(k,'target'):dict(pq=v,kl=2*v,lsd=3*v) for k,v in [('x',0.),('y',4.),('z',10.)]}
+        with patch.object(blend,'DRAWS',3):
+            grouped,n = blend.panel_means(members,members,raw,[],candidates=['target'],metrics=('pq','kl','lsd'))
+        self.assertEqual(n,2)
+        np.testing.assert_allclose(grouped[0,0],[6.,12.,18.])
+
     def test_identical_totals_cannot_hide_swapped_song_signs(self):
         modules=Path(__file__).resolve().parents[3]/'src/lanes/c3'
         with patch.object(sys,'path',[str(modules),*sys.path]):

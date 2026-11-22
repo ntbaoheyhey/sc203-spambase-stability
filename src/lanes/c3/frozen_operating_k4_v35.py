@@ -200,6 +200,51 @@ def verify_source_counts(raw,members,focus,target,grid,report):
                 sign_mismatched_sources=mismatched,max_abs_difference=error,k4_status='MATCH' if agrees else 'REVIEW')
 
 
+def spectral_adjustment_rows(means, grid, prefix, report):
+    """Difference of matched and fixed deltas on the same source draw, in native metric units."""
+    from iad_s_k4_v34 import strength_intervals
+
+    metrics = ('kl','lsd')
+    suffix = prefix['arm'].rsplit('_w',1)[1]
+    fixed_index, = (i for i,a in enumerate(grid,1) if a.endswith('_w'+suffix))
+    fixed = means[:,0,1:] - means[:,fixed_index,1:]
+    # Maximizing the negative spectral score chooses the lowest-KL or lowest-LSD control.
+    utility = means.copy()
+    utility[:,:,1:] *= -1
+    matched = -np.array([match_one(draw[0],draw[1:]) for draw in utility])
+    target_pq,weights,_ = song_differences_at_panel_pq(means[:1],directions=(-1,-1))
+    roots = strength_intervals(target_pq,means[0,1:])
+    published = {(r['metric'],r['comparison']):r for r in report['rows'] if r['control']==prefix['control']}
+    rows = []
+    for j,metric in enumerate(metrics):
+        keep = np.isfinite(matched[1:,j])
+        fixed_lo,fixed_hi = bounds(fixed[1:,j])
+        matched_lo,matched_hi = bounds(matched[1:,j][keep])
+        change = matched[:,j] - fixed[:,j]
+        change_lo,change_hi = bounds(change[1:][keep])
+        point = weights is not None
+        row = dict(prefix, metric=metric, unit='raw_KL' if metric=='kl' else 'dB',
+                   comparison='matched_panel_pq',target_w=int(suffix)/1000,target_panel_pq=target_pq,
+                   fixed_w=int(suffix)/1000, control_w=weights[j] if point else None,
+                   mean_pq_crossings=json.dumps(roots),point_supported=point,
+                   fixed_delta=fixed[0,j],fixed_lo=fixed_lo,fixed_hi=fixed_hi,
+                   matched_delta=matched[0,j] if point else None,matched_lo=matched_lo,matched_hi=matched_hi,
+                   match_minus_fixed=change[0] if point else None,match_minus_fixed_lo=change_lo,match_minus_fixed_hi=change_hi,
+                   supported_draws=int(keep.sum()),missing_crossings=int((~keep).sum()),
+                   favorable_draws=int((matched[1:,j][keep]<0).sum()),report_commit=report['commit'])
+        old_fixed = published[metric,'same_w']
+        old_match = published[metric,'matched_panel_pq']
+        old = dict(old_match, fixed_w=old_fixed['control_w'],fixed_delta=old_fixed['delta'],
+                   fixed_lo=old_fixed['lo'],fixed_hi=old_fixed['hi'],matched_delta=old_match['delta'],
+                   matched_lo=old_match['lo'],matched_hi=old_match['hi'])
+        check_fields(row,old,('scope','control','metric','unit','comparison','n_sources','n_pairs','seed','draws',
+                              'supported_draws','missing_crossings','favorable_draws'),
+                     ('target_w','target_panel_pq','fixed_w','control_w','fixed_delta','fixed_lo','fixed_hi',
+                      'matched_delta','matched_lo','matched_hi','match_minus_fixed','match_minus_fixed_lo','match_minus_fixed_hi'))
+        rows.append(row)
+    return rows
+
+
 def verify_ablation_references(spec, root, out):
     from blend_k4_v34 import panel_means
     from scalar_k4_v34 import ARMS, mounted, read_component_batch, read_table
@@ -210,7 +255,8 @@ def verify_ablation_references(spec, root, out):
     raw.update(read_component_batch(root,plan['batch'],lock,members,plan['batch_arms'],expected_plan=plan['plan_id']))
     source_counts=spec.get('source_count_report')
     type_report=spec.get('ablation_type_report')
-    if not source_counts and not type_report:
+    spectral_report=spec.get('spectral_adjustment_report')
+    if not (source_counts or type_report or spectral_report):
         comparison = read_table(mounted(root,spec['published'],'devfit32/e3_paired.csv'))
         reported = {(r['reference'],r['metric']):r for r in comparison
                     if r['scope']=='FOCUS_union' and not r['label'] and r['arm']==target}
@@ -243,16 +289,23 @@ def verify_ablation_references(spec, root, out):
                               split_lock=lock,report_commit=type_report['commit'])
                 rows.extend(matched_ablation_rows(means,prefix,family,by_type[label],verify_crossings=True))
             continue
-        means,n = panel_means(focus,members,raw,grid,candidates=[target])
+        metrics = ('pq','kl','lsd') if spectral_report else METRICS
+        means,n = panel_means(focus,members,raw,grid,candidates=[target],metrics=metrics)
         assert (n,len(focus),len(means))==(28,140,DRAWS+1)
         prefix = dict(scope='FOCUS_union',coverage='FULL',arm=target,n_sources=n,n_pairs=len(focus),
                       seed=SEED,draws=DRAWS,freeze_commit=plan['freeze_commit'],checkpoint_sha256=plan['checkpoint'],
                       candidate_ref=plan['batch'],control_ref=ref,control_plan=control['plan_id'],published_ref=spec['published'])
-        rows.extend(ablation_rows(means,prefix,family,reported))
+        if spectral_report:
+            prefix.update(control=control['name'],split_lock=lock,e3_ref=spec['original'])
+            rows.extend(spectral_adjustment_rows(means,grid,prefix,spectral_report))
+        else:
+            rows.extend(ablation_rows(means,prefix,family,reported))
     out.mkdir(exist_ok=True)
     filename='frozen_ablation_source_counts.csv' if source_counts else 'frozen_ablation_k4.csv'
     if type_report:
         filename='frozen_ablation_types_k4.csv'
+    if spectral_report:
+        filename='frozen_spectral_pq_adjust_k4.csv'
     write(out/filename,rows)
 
 
