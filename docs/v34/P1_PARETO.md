@@ -329,6 +329,19 @@ C2 đo raw KL của H-C1 trừ hệ bỏ đầu vào tại cùng PQ bản phối
 
 [Hiệu ghép theo panel của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/panel_quality.csv) · [Hiệu theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/paired_sources.csv)
 
+#### Đóng góp của xband vào raw KL và hiệu ở PQ riêng của xband
+
+Ở PQ của FOCUS (28 bài/140 cặp), chín biến thể xband của tám bài và 131 biến thể còn lại của 27 bài dùng chung nghiệm đối chứng và trọng số ban đầu. Bảy bài góp vào cả hai phần. Ở PQ riêng của xband, C2 dựng lại đường đối chứng trên tám bài/chín cặp. Đơn vị là 10⁻⁶ raw KL. CI95 dùng lượt có giao.
+
+| Phạm vi | Đối chứng | PQ đích | w đối chứng | Hiệu panel [CI95] | Đóng góp xband [CI95] | Đóng góp còn lại [CI95] | Còn lại trừ xband [CI95] | Có giao / tổng |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Toàn FOCUS | Bỏ nhãn | 7.53381 | 0.52448 | -18.74 [-84.61, +223.90] | -7.30 [-36.42, +71.84] | -11.44 [-50.53, +148.20] | -4.14 [-25.71, +70.46] | 10000/10000 |
+| Riêng xband | Bỏ nhãn | 7.99359 | 0.49824 | +29.63 [-1379.38, +1019.99] | — | — | — | 6123/10000 |
+| Toàn FOCUS | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | +34.62 [+3.82, +94.01] | +48.35 [+17.68, +125.28] | +13.73 [-38.64, +79.63] | 9537/10000 |
+| Riêng xband | Bỏ stem | 7.99359 | 0.28439 | +592.48 [-529.37, +1008.90] | — | — | — | 9327/10000 |
+
+[Phân rã và hiệu ở hai đích PQ của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-kl-split-r1/collected/round2-quality/xband_quality.csv)
+
 ### Hiệu của stem và nhãn ở PQ riêng của dark, comp và volume
 
 Mỗi nhóm chỉ gồm các biến thể đơn lỗi. C3 lấy trung bình trong bài rồi cân đều bài. Đích PQ của bản đầy đủ và đường đối chứng được ước lượng lại trong từng nhóm. Nếu có nhiều nghiệm, Mel-SSIM và Multi-Mel-SNR có thể đạt cực đại ở các w khác nhau. Các CI95 thăm dò dùng lượt có giao.

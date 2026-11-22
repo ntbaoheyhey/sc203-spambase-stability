@@ -629,6 +629,8 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("| H-C1 w=0.5 | 32 | 7.566", main_panel)
         pilot = report.split("## Bốn nguồn E2 ban đầu", 1)[1].split("## ", 1)[0]
         self.assertNotIn("| H-C1 w=", pilot)
+        self.assertIn("| Toàn FOCUS | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | +34.62 [+3.82, +94.01] | +48.35 [+17.68, +125.28] | +13.73 [-38.64, +79.63]", report)
+        self.assertIn("| Riêng xband | Bỏ stem | 7.99359 | 0.28439 | +592.48 [-529.37, +1008.90] | — | — | — |", report)
         self.assertIn("frozen_vocal_mix_source_counts_k4.csv", report)
         self.assertIn("| Bỏ stem | Multi-Mel-SNR (dB) | 7.13271 | 0.40423 | -0.03102 | +0.06424 | +0.09526 [+0.05194, +0.17029]", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | 5/28 | 9537/10000 |", report)

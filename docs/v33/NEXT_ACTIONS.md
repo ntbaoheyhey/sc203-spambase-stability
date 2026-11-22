@@ -144,6 +144,8 @@
 
 - C1-156 đã hoàn tất. C3-v35-044 giao đủ 30 tọa độ và CI95 của H-C1 ở năm w trên FOCUS 28/140 và bản phối có giọng 17/119. P1 đặt điểm khóa trên hai đường này và đánh dấu blend ở cùng PQ. [Các điểm tuyệt đối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-panel-scores-r1/focus_scores.csv) · [Đường theo panel](../v34/P1_PARETO.md#đường-pqfidelity-của-h-c1-trên-focus-và-bản-phối-có-giọng)
 
+- C2-175 đã tách Δ raw KL của H-C1 trước từng ablation thành đóng góp của 9 cặp xband và 131 cặp còn lại ở PQ toàn FOCUS 7,53381. P1 đặt cạnh phép so ở PQ riêng 7,99359 trên 8 bài/9 cặp. Cả hai CI95 của chênh lệch giữa hai đóng góp đều chứa 0. [Hai phạm vi và CI95 ghép theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-kl-split-r1/collected/round2-quality/xband_quality.csv)
+
 ## IN PROGRESS
 
 

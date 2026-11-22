@@ -127,6 +127,8 @@ Chúng tôi cũng đã thử kỹ thuật feature matching bằng loss L1 giữa
 
 Trên cả ba panel, ứng viên có LSD thấp hơn blend ở mọi lượt có giao. Cả ba CI95 của hiệu so với E3 đều chứa 0. Trên FOCUS, khi cân đều 28 nguồn, PQ bản phối của ứng viên trừ PQ của DFT0 cố định ở w=1 là +0,05127 điểm [CI95 −0,08226 đến +0,17339]. [Kết quả C3-v35-027](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/97387e63d2caf4352ecff190544d224ba4f35fd0/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/SUMMARY.md)
 
+C3-v35-044 cung cấp đường tuyệt đối của bản đầy đủ ở năm mức w cho từng panel. Ở w=0,50, đích Audiobox PQ trên FOCUS (28 bài/140 biến thể) là 7,53381 [CI95 7,26398 đến 7,77427]. Trên panel vocal (17 bài/119 biến thể), đích là 7,16587 [6,82973 đến 7,45405]. Các phép ghép tính lại đích trên những bài được lấy trong từng lượt bootstrap. [Đường PQ, Mel-SSIM và Multi-Mel-SNR trên hai panel](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/c298f51d7cf60381c65ecf90cd4b7fcca92c6b96/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-panel-scores-r1/focus_scores.csv)
+
 ### Chất lượng và ViSQOL của cấu hình đầy đủ tại w=0,50
 
 Trên FOCUS 28 nguồn/140 biến thể, cả hai chỉ số bảo vệ mới đều đạt biên điểm trước S. ViSQOL của bản phối tăng +0,13156 MOS-LQO [CI95 +0,09398 đến +0,16919], với biên dưới −0,02. Hiệu FAD-CLAP là −0,03703 [−0,08114 đến +0,00178], với biên trên +0,02. C3 đã tính lại hai hiệu và các khoảng. Sáu trong tám chỉ số bảo vệ đạt biên điểm ở cấu hình đã khóa. Hai chỉ số vượt biên là raw KL và sai số cosin xband. [Hai phép kiểm chất lượng của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv) · [Tám biên điểm tại w=0,50](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/operating_guards.csv)
@@ -406,6 +408,15 @@ Phần lớn mức tăng fidelity khi thêm stem xuất hiện ở 131 biến th
 
 Trước đối chứng bỏ stem, phần còn lại trừ phần xband đạt +0,01699 Mel-SSIM [CI95 có điều kiện +0,00708 đến +0,03758] và +0,09771 dB Multi-Mel-SNR [+0,02771 đến +0,24617]. Khi giữ w=0,50 ở cả hai hệ, hai phần của hiệu SNR mang dấu ngược nhau. Xband đóng góp +0,00597 dB [+0,00071 đến +0,01221] và phần còn lại −0,00644 dB [−0,03249 đến +0,01822], cho hiệu toàn panel −0,00047 dB. [Hai cách so ở điểm đã khóa](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel/full_vs_no_vocal.csv)
 
+Khi thêm stem đầu vào, cả hai phần của mức tăng raw KL trên FOCUS đều có CI95 dương. Chín biến thể xband đơn của tám bài có 12,84% trọng số nguồn và đóng góp +34,62 × 10⁻⁶. 131 biến thể còn lại của 27 bài đóng góp +48,35 × 10⁻⁶. Một bài có thể có biến thể ở cả hai nhóm. Bảng dùng PQ 7,53381 của toàn FOCUS và hệ số w cho KL thấp nhất của đối chứng tại các nghiệm. Mỗi lượt lấy lại nguồn dùng chung nghiệm cho cả hai phần. [Đóng góp vào raw KL và CI95 ghép theo nguồn](../../../outputs/lanes/c2/jobs/c2-v34-r2-xband-kl-split-r1/collected/round2-quality/xband_quality.csv)
+
+| Đối chứng tại PQ 7,53381 (28 bài / 140 biến thể) | Δ raw KL toàn FOCUS | Phần xband [CI95] | Phần còn lại [CI95] | Phần còn lại trừ phần xband [CI95] | Có giao / thiếu giao |
+|---|---:|---:|---:|---:|---:|
+| Bỏ stem | +82,97 | +34,62 [+3,82 đến +94,01] | +48,35 [+17,68 đến +125,28] | +13,73 [−38,64 đến +79,63] | 9.537 / 463 |
+| Bỏ nhãn | −18,74 | −7,30 [−36,42 đến +71,84] | −11,44 [−50,53 đến +148,20] | −4,14 [−25,71 đến +70,46] | 10.000 / 0 |
+
+Các số trong bảng tính theo đơn vị 10⁻⁶ raw KL. Khoảng của chênh lệch giữa hai phần chứa 0 ở cả hai phép so. Đây là phân tích thăm dò trên DEV_FIT của C2.
+
 ### Xband đơn tại PQ riêng của tám nguồn
 
 Nếu chỉ xét chín biến thể xband đơn của tám nguồn, PQ đích của cấu hình đầy đủ là **7,99359** tại w=0,50. Cả hai đường đối chứng trung bình có hai nghiệm. Trong từng lượt, mỗi fidelity dùng nghiệm cho đối chứng mạnh nhất theo chỉ số đó. CI95 của cả hai hiệu đều chứa 0 trước mỗi đối chứng. Hiệu trên tám nguồn có trọng số đều trong tập con này. [Đối chứng bỏ stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_no_vocal.csv) · [Đối chứng bỏ nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_no_prompt.csv)
@@ -416,6 +427,8 @@ Nếu chỉ xét chín biến thể xband đơn của tám nguồn, PQ đích c�
 | Bỏ nhãn | 0,49824 và 0,50045 | +0,00385 [−0,07418 đến +0,03758] | −0,00655 [−0,04051 đến +0,30884] | 6.123 / 1.243 |
 
 Trong 1.216 lượt trước bản bỏ stem và 1.105 lượt trước bản bỏ nhãn, bản đầy đủ tăng cả hai fidelity đồng thời có sai số cosin cao hơn tại mọi nghiệm đối chứng. Mỗi số dùng mẫu số 10.000 lượt theo nguồn. Cả phép phân rã tại PQ toàn FOCUS và phép so tại PQ riêng của xband đều là kết quả thăm dò sau khi khóa ứng viên. [Số lượt theo từng đối chứng](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/result.json)
+
+Trên tám bài và chín biến thể xband đơn, bản đầy đủ w=0,50 có PQ 7,99359. Ghép lưới đối chứng tại đích này cho Δ raw KL +592,48 × 10⁻⁶ [CI95 có điều kiện −529,37 đến +1.008,90] trước bản bỏ stem, với w=0,28439 và 9.327/10.000 lượt có giao. Trước bản bỏ nhãn, hiệu là +29,63 × 10⁻⁶ [−1.379,38 đến +1.019,99], với w=0,49824 và 6.123 lượt có giao. Hai CI95 đều chứa 0. Ở cùng w=0,50, các hiệu tương ứng là +65,58 [−9,22 đến +150,05] và +25,17 [−46,00 đến +76,71]. [Các hiệu tại PQ riêng của xband](../../../outputs/lanes/c2/jobs/c2-v34-r2-xband-kl-split-r1/collected/round2-quality/xband_quality.csv)
 
 Trên cùng tám nguồn/chín biến thể xband, ViSQOL của ứng viên trừ blend 16 mức tại PQ riêng 7,99359 là +0,02933 MOS-LQO [CI95 có điều kiện −0,15587 đến +0,23476]. Đường blend trung bình khớp tại α=0,90696. Trong 10.000 lượt theo nguồn, 7.395 lượt có giao, 837 lượt ứng viên tăng cả Mel-SSIM và Multi-Mel-SNR, và 650 lượt tăng thêm cả ViSQOL. Trong 449 lượt, ba fidelity đều tăng và sai số cosin cao hơn ở mọi nghiệm blend. [ViSQOL và ba fidelity trước blend trên xband](../../../outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/full_vs_blend16.csv)
 

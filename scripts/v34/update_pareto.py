@@ -1949,6 +1949,52 @@ def fixed_source_interval(row, field="mean_delta", *, digits=5):
     return effect
 
 
+def raw_kl_interval(row, estimate, low, high):
+    value = f"{float(row[estimate]) * 1e6:+.2f}" if row.get(estimate) else "—"
+    if not row.get(low) or not row.get(high):
+        return value
+    return f"{value} [{float(row[low]) * 1e6:+.2f}, {float(row[high]) * 1e6:+.2f}]"
+
+
+def xband_ablation_kl(folder, selection, operating_path):
+    """Distinguish an additive contribution on FOCUS from a contrast matched within xband."""
+    path = folder / "xband_quality.csv"
+    manifest = folder / "result.json"
+    point = frozen_panel_points(operating_path, selection).get("FOCUS_union")
+    if not point or not path.is_file() or not manifest.is_file():
+        return []
+    result = json.loads(manifest.read_text())
+    if (result["status"] != "COMPLETE_XBAND_QUALITY_PROFILE" or result["freeze_commit"] != point["freeze_commit"]
+            or result["selected_w"] != selection["selected_w"]):
+        return []
+    controls = {"no-prompt": "Bỏ nhãn", "no-vocal": "Bỏ stem"}
+    scopes = {"FOCUS_union": "Toàn FOCUS", "locked_single_xband": "Riêng xband"}
+    lines = []
+    for r in optional_summary(path):
+        if (r["metric"], r["comparison"], r["status"]) != ("kl", "matched_pq", "COMPLETE"):
+            continue
+        if (r["control"] not in controls or r["scope"] not in scopes or float(r["target_w"]) != selection["selected_w"]
+                or any(r[k] != point[k] for k in ("draws", "seed"))):
+            continue
+        if r["scope"] == "FOCUS_union" and not math.isclose(float(r["target_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-9):
+            raise ValueError("Raw KL components use a different FOCUS target PQ")
+        effects = [raw_kl_interval(r, k, k + "_lo", k + "_hi") for k in
+                   ("panel_gap", "xband_contribution", "remaining_contribution", "remaining_minus_xband")]
+        strength = f"{float(r['control_w']):.5f}" if r["control_w"] else "—"
+        lines.append(f"| {scopes[r['scope']]} | {controls[r['control']]} | {float(r['target_pq']):.5f} "
+                     f"| {strength} | " + " | ".join(effects) + f" | {r['supported_draws']}/{r['draws']} |")
+    if not lines:
+        return []
+    return ["", "#### Đóng góp của xband vào raw KL và hiệu ở PQ riêng của xband", "",
+            "Ở PQ của FOCUS (28 bài/140 cặp), chín biến thể xband của tám bài và 131 biến thể còn lại của 27 bài "
+            "dùng chung nghiệm đối chứng và trọng số ban đầu. Bảy bài góp vào cả hai phần. Ở PQ riêng của xband, "
+            "C2 dựng lại đường đối chứng trên tám bài/chín cặp. Đơn vị là 10⁻⁶ raw KL. CI95 dùng lượt có giao.", "",
+            "| Phạm vi | Đối chứng | PQ đích | w đối chứng | Hiệu panel [CI95] | Đóng góp xband [CI95] "
+            "| Đóng góp còn lại [CI95] | Còn lại trừ xband [CI95] | Có giao / tổng |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|", *lines, "",
+            f"[Phân rã và hiệu ở hai đích PQ của C2]({report_link(path)})"]
+
+
 def matched_ablation_kl(folder, selection, operating_path):
     """Read C2's raw KL contrasts on the PQ curve of each trained control."""
     manifest = folder / "result.json"
@@ -1974,10 +2020,10 @@ def matched_ablation_kl(folder, selection, operating_path):
             continue
         if not math.isclose(float(r["target_panel_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-9):
             raise ValueError(f"Raw KL uses a different PQ on {scope}")
-        scaled = [float(r[k]) * 1e6 for k in ("delta", "lo", "hi")]
+        interval = raw_kl_interval(r, "delta", "lo", "hi")
         lines.append(f"| {scopes[scope]} ({r['n_sources']}/{r['n_pairs']}) | {controls[control]} "
                      f"| {float(r['target_panel_pq']):.5f} | {float(r['control_w']):.5f} "
-                     f"| {scaled[0]:+.2f} [{scaled[1]:+.2f}, {scaled[2]:+.2f}] "
+                     f"| {interval} "
                      f"| {r['favorable_sources']}/{r['evaluated_sources']} | {r['supported_draws']}/{r['draws']} |")
     if not lines:
         return []
@@ -4112,6 +4158,8 @@ def main():
                 verification=base / "sc203-c3-v34-vocal-mix-sources17-k4-r1/frozen_vocal_mix_source_counts_k4.csv"))
             selection_lines.extend(matched_ablation_kl(
                 jobs / "c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality", selected, frozen_mixture))
+            selection_lines.extend(xband_ablation_kl(
+                jobs / "c2-v34-r2-xband-kl-split-r1/collected/round2-quality", selected, frozen_mixture))
             selection_lines.extend(matched_ablation_types(
                 base / "sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv", selected))
             selection_lines.extend(ablation_vocal_groups(
