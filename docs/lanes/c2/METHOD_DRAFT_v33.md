@@ -346,7 +346,7 @@ Với ViSQOL, trên mỗi lượt lấy lại bài ở PQ đích của panel, ch
 
 ### Miền PQ chung của hai đối chứng
 
-Ở PQ của bản đầy đủ đã khóa, hai đối chứng cùng có nghiệm trong 9.537/10.000 lượt lấy lại 28 bài FOCUS, và trong 5.946/10.000 lượt lấy lại tám bài có lỗi xband đơn. Đây là số lượt có thể so đồng thời ViSQOL khi C3 giao đủ điểm trên chính các bài và biến thể đó. Mỗi lượt dùng cùng mẫu bài cho ba hệ. Bảng ghi mọi nghiệm trên đường PQ trung bình của từng panel và chia đủ 10.000 lượt theo đối chứng đạt PQ đích. [Độ phủ, số lượt đa nghiệm và các CI95 theo bài](../../../outputs/lanes/c2/jobs/c2-v34-r2-pq-support32-r1/collected/round2-pq-support/pq_support.csv)
+Ở PQ của bản đầy đủ đã khóa, hai đối chứng cùng có nghiệm trong 9.537/10.000 lượt lấy lại 28 bài FOCUS, và trong 5.946/10.000 lượt lấy lại tám bài có lỗi xband đơn. Đây là số lượt dùng để tính CI95 của hiệu ViSQOL đồng thời trên chính các bài và biến thể đã đo. Mỗi lượt dùng cùng mẫu bài cho ba hệ. Bảng ghi mọi nghiệm trên đường PQ trung bình của từng panel và chia đủ 10.000 lượt theo đối chứng đạt PQ đích. [Độ phủ, số lượt đa nghiệm và các CI95 theo bài](../../../outputs/lanes/c2/jobs/c2-v34-r2-pq-support32-r1/collected/round2-pq-support/pq_support.csv)
 
 | Panel (bài / biến thể) | PQ đích | w bỏ nhãn | w bỏ stem | Cả hai | Chỉ bỏ nhãn | Chỉ bỏ stem | Thiếu cả hai |
 |---|---:|---|---|---:|---:|---:|---:|
@@ -356,6 +356,32 @@ Với ViSQOL, trên mỗi lượt lấy lại bài ở PQ đích của panel, ch
 | Xband đơn (8 / 9) | 7,99359 | 0,49824 và 0,50045 | 0,28439 và 0,58365 | 5.946 | 177 | 3.381 | 496 |
 
 Trên xband đơn, lưới bỏ nhãn có nhiều nghiệm rời nhau trong 4.611/10.000 lượt và lưới bỏ stem trong 7.875/10.000 lượt. Với lưới bỏ stem, CI95 của w nhỏ nhất có giao là [0,02712 đến 0,65634] và của w lớn nhất là [0,19498 đến 0,94128], trên 9.327 lượt có giao của lưới này. Trên FOCUS, số lượt có nhiều nghiệm lần lượt là 618 và 155. Phép so ViSQOL lấy giá trị cao nhất của đối chứng trên tất cả các nghiệm trong từng lượt.
+
+### ViSQOL của bản đầy đủ so với hai đối chứng vòng hai
+
+Ở PQ 7,53381 trên 28 bài FOCUS, thêm stem khi giữ nhãn làm ViSQOL bản phối tăng 0,03635 MOS-LQO. Thêm nhãn decoder khi giữ stem và latent đã sinh theo văn bản làm ViSQOL tăng 0,00349 MOS-LQO. Cả ba cấu hình đã khóa dùng cùng năm mức w và cùng biến thể. Bảng dùng bản đầy đủ ở w=0,50 trừ từng đối chứng. Lượt ghép PQ tìm ViSQOL cao nhất của đối chứng trên mọi nghiệm của lượt đó. Mỗi CI95 ghép PQ dùng các lượt có giao, còn số lượt hiệu dương dùng mẫu số 10.000. C3 đã tính lại độc lập sáu hiệu ghép PQ trên ba panel. Các bản ghi DEV_FIT thuộc danh mục SonicMaster đã thấy khi huấn luyện. [Điểm và CI95 ở cùng w](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/357529f1ccbf6da3f54518373d5cbb63dfc33f84/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/e3_paired.csv) · [Hiệu ViSQOL ở PQ riêng từng panel và các nghiệm](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/357529f1ccbf6da3f54518373d5cbb63dfc33f84/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv)
+
+| Panel (bài / biến thể) | Đầu vào thêm vào decoder | ΔViSQOL ở w=0,50 [CI95] | ΔViSQOL ở cùng PQ [CI95 có điều kiện] | Lượt có giao / thiếu giao / hiệu dương |
+|---|---|---:|---:|---:|
+| FOCUS (28 / 140) | Stem, giữ nhãn | +0,02020 [+0,01338 đến +0,02828] | +0,03635 [+0,02380 đến +0,06000] | 9.537 / 463 / 9.537 |
+| FOCUS (28 / 140) | Nhãn, giữ stem | +0,00319 [+0,00064 đến +0,00570] | +0,00349 [+0,00114 đến +0,00673] | 10.000 / 0 / 9.913 |
+| DEV_FIT32 (32 / 224) | Stem, giữ nhãn | +0,01693 [+0,01054 đến +0,02423] | +0,02759 [+0,01768 đến +0,04129] | 9.966 / 34 / 9.966 |
+| DEV_FIT32 (32 / 224) | Nhãn, giữ stem | +0,00447 [+0,00270 đến +0,00622] | +0,00481 [+0,00295 đến +0,00698] | 10.000 / 0 / 9.997 |
+| Bản phối có giọng (17 / 119) | Stem, giữ nhãn | +0,02423 [+0,01550 đến +0,03501] | +0,03987 [+0,02900 đến +0,05688] | 9.751 / 249 / 9.751 |
+| Bản phối có giọng (17 / 119) | Nhãn, giữ stem | +0,00401 [+0,00177 đến +0,00625] | +0,00456 [+0,00205 đến +0,00833] | 10.000 / 0 / 9.986 |
+
+C2 đã ghép nguồn một lần trên Kaggle private. Trên FOCUS, thay w=0,50 của đối chứng bằng w khớp PQ làm hiệu ViSQOL khi thêm stem tăng thêm 0,01615 MOS-LQO [CI95 có điều kiện +0,00711 đến +0,03668]. Với nhãn, thay đổi là +0,00031 [−0,00234 đến +0,00384]. Ở PQ đích của FOCUS, ViSQOL của bản đầy đủ cao hơn bản bỏ stem trên 25/28 bài và cao hơn bản bỏ nhãn trên 22/28 bài. [Hiệu chỉnh và số bài theo đối chứng](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/panel_quality.csv)
+
+Trong phép so đồng thời, C2 lấy ViSQOL của bản đầy đủ trừ điểm đối chứng cao hơn ngay trong từng lượt lấy lại bài. Bản bỏ nhãn cho điểm đối chứng cao hơn trên đường trung bình ở cả bốn panel. CI95 dưới đây dùng những lượt cả hai lưới có giao. Trên FOCUS, bản đầy đủ cao hơn cả hai ở 9.498/10.000 lượt. Trên tám bài xband đơn, CI95 chứa 0 và có 2.736/10.000 lượt cao hơn cả hai. Phép so đồng thời là kết quả thăm dò của C2. [Hiệu đồng thời và phân hoạch các lượt có giao](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/joint_visqol.csv)
+
+| Panel (bài / biến thể) | PQ đích | ΔViSQOL trước đối chứng mạnh hơn [CI95 có điều kiện] | Lượt có giao chung / 10.000 | Lượt cao hơn cả hai / 10.000 |
+|---|---:|---:|---:|---:|
+| FOCUS (28 / 140) | 7,53381 | +0,00349 [+0,00134 đến +0,00604] | 9.537 | 9.498 |
+| DEV_FIT32 (32 / 224) | 7,56636 | +0,00481 [+0,00295 đến +0,00696] | 9.966 | 9.963 |
+| Bản phối có giọng (17 / 119) | 7,16587 | +0,00456 [+0,00206 đến +0,00757] | 9.751 | 9.741 |
+| Xband đơn (8 / 9) | 7,99359 | +0,00088 [−0,03746 đến +0,01848] | 5.946 | 2.736 |
+
+Riêng xband, thêm stem ở PQ 7,99359 cho ΔViSQOL +0,01485 [CI95 −0,01801 đến +0,07056] trong 9.327 lượt có giao. Thêm nhãn cho +0,00088 [−0,03842 đến +0,03998] trong 6.123 lượt có giao. [Hai đối chứng tại PQ riêng của xband](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/xband_joint.csv)
 
 ### Hiệu trên từng nguồn nhạc
 
