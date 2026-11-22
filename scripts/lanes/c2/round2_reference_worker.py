@@ -154,6 +154,56 @@ def main_round2_reference(spec, files):
     temp.replace(out / 'result.json')
 
 
+def main_round2_pq_support(spec, files):
+    """Measure the PQ support shared by both controls before their quality scores arrive."""
+    from collections import Counter
+
+    start = monotonic()
+    out = Path.cwd() / 'round2-pq-support'
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        root = Path(tmp)
+        draws, _, match, crossings = load_source_statistics(root, spec, files)
+        (root / 'joint_quality_v35.py').write_text(files['joint_quality_v35.py'])
+        from joint_quality_v35 import joint_source_quality, joint_visqol_panel
+        from e0_focus_v34 import paired_matrix
+
+        source = files['round_two_source_arm_metric.csv']
+        rows = joint_source_quality(spec, {'target.csv': source, 'round_two_source_arm_metric.csv': source},
+                                    draws, match, crossings, read_source_scores)
+        members = {key: {'source_id': sid} for key, sid in spec['xband_members'].items()}
+        counts = Counter(spec['xband_members'].values())
+        arms = [spec['selected_arm'], *(a for grid in spec['control_grids'].values() for a in grid)]
+        scores = {}
+        for row in csv.DictReader(io.StringIO(files['xband_pq.csv'])):
+            key, arm = row['row_id'], row['arm']
+            if members[key]['source_id'] != row['source_id'] or (key, arm) in scores:
+                raise ValueError('Unpaired or duplicate xband PQ row')
+            scores[key, arm] = {'pq': float(row['pq'])}
+        pq, ids = paired_matrix(members, scores, members, arms, ['pq'], return_sources=True)
+        if (len(ids), sum(counts[sid] for sid in ids)) != (8, 9):
+            raise ValueError('Incomplete single-xband PQ grid')
+        cube = np.concatenate((pq, np.full_like(pq, np.nan)), axis=2)
+        rows.append(joint_visqol_panel('locked_single_xband', [counts[sid] for sid in ids], cube,
+                                       spec, draws, match, crossings))
+        if any(r['pq_draws'] != spec['draws'] or r['quality_draws'] != 0 for r in rows):
+            raise ValueError('Expected paired PQ grids on all four panels')
+        fields = ['scope', 'n_sources', 'n_pairs', 'target_w', 'target_pq', 'seed', 'pq_draws', 'point_both_pq',
+                  'both_pq_draws', 'only_no_prompt', 'only_no_vocal', 'neither']
+        fields.extend(k for k in rows[0] if k.startswith(('no_prompt_', 'no_vocal_')) and 'quality' not in k)
+        stage = root / 'results'
+        stage.mkdir()
+        with (stage / 'pq_support.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, extrasaction='ignore')
+            writer.writeheader()
+            writer.writerows(rows)
+        result = dict(status='COMPLETE_PAIRED_PQ_SUPPORT', n_sources=32, n_pairs=224, seed=spec['seed'],
+                      draws=spec['draws'], freeze_commit=spec['freeze_commit'], c3_commit=spec['c3_commit'],
+                      c3_output=spec['c3_output'], common_pq_draws={r['scope']:r['both_pq_draws'] for r in rows},
+                      wall_s=monotonic()-start)
+        (stage / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+        stage.rename(out)
+
+
 def match_complete_grid(matrix, grid, metrics, counts, draws, match, crossings, *, fixed_index=None):
     """Pair a metric group only on a fully scored panel, recording its own coverage."""
     target_ready = np.isfinite(matrix[:, 0]).all(axis=1)
@@ -369,6 +419,8 @@ def main_round2_quality(spec, files):
         result = dict(status='COMPLETE_PAIRED_QUALITY_PROFILE', selected_w=spec['selected_w'],
                       freeze_commit=spec['freeze_commit'], target_release=spec['target_release'],
                       control_release=[spec['c3_commit'], spec['c3_output']], draws=spec['draws'], seed=spec['seed'])
+        if 'fast_release' in spec:
+            result['fast_release'] = spec['fast_release']
         draws, _, match, crossings = methods
         shared_visqol = []
         if not spec.get('off_only'):

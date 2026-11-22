@@ -2406,6 +2406,69 @@ def ablation_source_counts(jobs, selection, operating_path, out):
     return lines
 
 
+def ablation_pq_support(folder, selection, operating_path):
+    """Read the joint PQ crossing counts and the single-xband strength ranges from C2."""
+    path, manifest = folder / "pq_support.csv", folder / "result.json"
+    points = frozen_panel_points(operating_path, selection)
+    if not manifest.is_file() or "FOCUS_union" not in points:
+        return []
+    release = json.loads(manifest.read_text())
+    if (release["status"] != "COMPLETE_PAIRED_PQ_SUPPORT" or release["freeze_commit"] != points["FOCUS_union"]["freeze_commit"]
+            or release["seed"] != selection["seed"] or release["draws"] != selection["draws"]):
+        return []
+    names = {"FOCUS_union": "FOCUS", "DEV_FIT32": "DEV_FIT32", "vocal_panel": "Bản phối có giọng",
+             "locked_single_xband": "Xband đơn"}
+    table, xband = {}, []
+    for row in optional_summary(path):
+        scope = row["scope"]
+        if (scope not in names or row["seed"] != str(release["seed"]) or float(row["target_w"]) != selection["selected_w"]
+                or int(row["pq_draws"]) != release["draws"]):
+            continue
+        if scope in points and (any(row[k] != points[scope][k] for k in ("n_sources", "n_pairs"))
+                                or not math.isclose(float(row["target_pq"]), float(points[scope]["target_pq"]),
+                                                    rel_tol=0, abs_tol=1e-9)):
+            raise ValueError(f"Wrong frozen population or target PQ for {scope}")
+        both, only_no_labels, only_no_stem, neither = (
+            int(row[k]) for k in ("both_pq_draws", "only_no_prompt", "only_no_vocal", "neither"))
+        draws = release["draws"]
+        partition = (both, only_no_labels, only_no_stem, neither)
+        if scope in table or min(partition) < 0 or sum(partition) != draws:
+            raise ValueError(f"Inconsistent joint PQ support on {scope}")
+        strengths = []
+        for control, label, only in (("no_prompt", "Bỏ nhãn", only_no_labels), ("no_vocal", "Bỏ stem", only_no_stem)):
+            matches = both + only
+            if (row[control + "_pq_grid_sources"] != row["n_sources"]
+                    or int(row[control + "_no_crossing_draws"]) + matches != draws):
+                raise ValueError(f"Inconsistent PQ support for {control} on {scope}")
+            roots = json.loads(row[control + "_point_w_intervals"])
+            strengths.append(", ".join(f"{a:.5f}" if a == b else f"{a:.5f}–{b:.5f}" for a, b in roots) or "—")
+            if scope == "locked_single_xband" and matches:
+                intervals = []
+                for end in ("first", "last"):
+                    prefix = f"{control}_conditional_{end}_w_"
+                    intervals.append(f"[{float(row[prefix + 'lo']):.5f}, {float(row[prefix + 'hi']):.5f}]")
+                xband.append(f"| {label} | {matches}/{draws} | {row[control + '_multiple_component_draws']} | "
+                             + " | ".join(intervals) + " |")
+        table[scope] = (f"| {names[scope]} ({row['n_sources']}/{row['n_pairs']}) | {float(row['target_pq']):.5f} | "
+                        f"{strengths[0]} | {strengths[1]} | {both} | {only_no_labels} | {only_no_stem} | {neither} |")
+    if not table:
+        return []
+    lines = ["", "### Bao nhiêu lượt khớp được PQ của cả hai đối chứng?", "",
+             "C2 dùng cùng các bài trong mỗi lượt để tìm w khớp PQ của H-C1 trên lưới của từng đối chứng. "
+             f"Bốn cột cuối chia đủ {release['draws']} lượt của từng panel theo hệ đạt đích. "
+             "Hai cột w ghi mọi nghiệm trên đường PQ trung bình của panel.", "",
+             "| Panel (bài/cặp) | PQ đích | w bỏ nhãn | w bỏ stem | Cả hai | Chỉ bỏ nhãn | Chỉ bỏ stem | Thiếu cả hai |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|", *(table[s] for s in names if s in table)]
+    if xband:
+        lines.extend(("", "Trên xband đơn, một lượt có thể cho nhiều nghiệm rời nhau. CI95 của w nhỏ nhất và lớn nhất "
+                      "dùng các lượt có giao của riêng từng đối chứng.", "",
+                      "| Đối chứng | Lượt có giao / tổng | Lượt có nhiều nghiệm rời | CI95 của w nhỏ nhất | CI95 của w lớn nhất |",
+                      "|---|---:|---:|---:|---:|", *xband))
+    return [*lines, "", "Các số đếm này mô tả lưới PQ trên DEV_FIT. So sánh ViSQOL đồng thời ở cùng PQ còn cần "
+            "điểm của cả ba hệ trên cùng bài và biến thể. Khi chỉ một phần panel có điểm, phép so dùng PQ "
+            f"của phần đã đo. [Độ phủ và các nghiệm do C2 giao]({report_link(path)})"]
+
+
 def frozen_label_gates(folder, selection, operating_path):
     """Describe the measured label response of the five frozen sigmoid gates."""
     path, manifest = folder / "gate_response.csv", folder / "result.json"
@@ -4343,6 +4406,8 @@ def main():
         if current_hc1 and selected:
             jobs = c2_dir / "jobs"
             frozen_mixture = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+            selection_lines.extend(ablation_pq_support(
+                jobs / "c2-v34-r2-pq-support32-r1/collected/round2-pq-support", selected, frozen_mixture))
             selection_lines.extend(frozen_label_gates(
                 jobs / "c2-v34-r2-frozen-label-gates32-r1/collected/round2-gates", selected, frozen_mixture))
             selection_lines.extend(ablation_stem_summary(

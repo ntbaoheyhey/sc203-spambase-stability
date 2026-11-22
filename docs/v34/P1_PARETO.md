@@ -286,6 +286,26 @@ Hiệu lấy LSD của H-C1 trừ LSD của đối chứng. Giá trị âm nghĩ
 
 [Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/matched_lsd_visqol.csv)
 
+### Bao nhiêu lượt khớp được PQ của cả hai đối chứng?
+
+C2 dùng cùng các bài trong mỗi lượt để tìm w khớp PQ của H-C1 trên lưới của từng đối chứng. Bốn cột cuối chia đủ 10000 lượt của từng panel theo hệ đạt đích. Hai cột w ghi mọi nghiệm trên đường PQ trung bình của panel.
+
+| Panel (bài/cặp) | PQ đích | w bỏ nhãn | w bỏ stem | Cả hai | Chỉ bỏ nhãn | Chỉ bỏ stem | Thiếu cả hai |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FOCUS (28/140) | 7.53381 | 0.52448 | 0.39662 | 9537 | 463 | 0 | 0 |
+| DEV_FIT32 (32/224) | 7.56636 | 0.52132 | 0.43067 | 9966 | 34 | 0 | 0 |
+| Bản phối có giọng (17/119) | 7.16587 | 0.52385 | 0.40423 | 9751 | 249 | 0 | 0 |
+| Xband đơn (8/9) | 7.99359 | 0.49824, 0.50045 | 0.28439, 0.58365 | 5946 | 177 | 3381 | 496 |
+
+Trên xband đơn, một lượt có thể cho nhiều nghiệm rời nhau. CI95 của w nhỏ nhất và lớn nhất dùng các lượt có giao của riêng từng đối chứng.
+
+| Đối chứng | Lượt có giao / tổng | Lượt có nhiều nghiệm rời | CI95 của w nhỏ nhất | CI95 của w lớn nhất |
+|---|---:|---:|---:|---:|
+| Bỏ nhãn | 6123/10000 | 4611 | [0.03292, 0.94856] | [0.37984, 0.98290] |
+| Bỏ stem | 9327/10000 | 7875 | [0.02712, 0.65634] | [0.19498, 0.94128] |
+
+Các số đếm này mô tả lưới PQ trên DEV_FIT. So sánh ViSQOL đồng thời ở cùng PQ còn cần điểm của cả ba hệ trên cùng bài và biến thể. Khi chỉ một phần panel có điểm, phép so dùng PQ của phần đã đo. [Độ phủ và các nghiệm do C2 giao](../../outputs/lanes/c2/jobs/c2-v34-r2-pq-support32-r1/collected/round2-pq-support/pq_support.csv)
+
 ### Nhãn lỗi thay đổi hệ số cổng trong decoder bao nhiêu?
 
 Trong checkpoint H-C1, C2 so hệ số sigmoid g(t) với g(0) khi thay nhãn thật bằng vector 0. Cột cuối lấy độ chênh tuyệt đối so với hệ số hằng của bản bỏ nhãn được huấn luyện riêng. Đơn vị là điểm phần trăm của hệ số. C2 lấy trị tuyệt đối ở từng tầng và từng biến thể trước khi cân đều các tầng và các bài. CI95 lấy lại bài. Các biến thể mang cùng một nhãn đơn cho cùng giá trị g(t).

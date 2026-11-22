@@ -154,6 +154,8 @@
 
 - C2-180 đã phân biệt mốc bật/tắt adapter trên cùng bộ giải mã FLOAT với bản S phát hành. Khi bật H-C1 ở w=0,50 trên FOCUS 28 bài/140 cặp, 26/28 bài tăng ViSQOL (92,9%, CI95 82,1% đến 100%). Trong 26 bài ấy, 19 bài giảm PQ và 7 bài tăng PQ. Các số đếm theo bài của C2 ở mức thăm dò. Phần II và mục phương pháp trong bài đã làm rõ cả ba hệ dùng cùng latent sinh từ văn bản. [Hai bảng hiệu và tỷ lệ theo panel](../v34/P1_PARETO.md#chất-lượng-khi-bật-adapter-trên-cùng-bộ-giải-mã)
 
+- C2-184 đã giao độ phủ PQ chung của hai đối chứng trước khi có hiệu ViSQOL ở cùng PQ. Trên FOCUS 28 bài/140 cặp, cả hai khớp trong 9.537/10.000 lượt, 463 lượt còn lại chỉ khớp bản bỏ nhãn. Trên xband đơn 8 bài/9 cặp, 5.946 lượt khớp cả hai, 177 chỉ khớp bản bỏ nhãn, 3.381 chỉ khớp bản bỏ stem và 496 thiếu cả hai. P1 có mọi nghiệm trên đường trung bình của bốn panel cùng CI95 của nghiệm nhỏ nhất và lớn nhất trên xband. [Độ phủ và các nghiệm theo panel](../v34/P1_PARETO.md#bao-nhiêu-lượt-khớp-được-pq-của-cả-hai-đối-chứng)
+
 ## IN PROGRESS
 
 

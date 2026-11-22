@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
 from compare_visqol_operating_points import ARMS, METRICS, summarize
 from visqol_matched_controls import summarize as matched_visqol
-from joint_quality_v35 import joint_visqol_panel
+from joint_quality_v35 import joint_visqol_panel, pq_crossing_summary
 
 
 class ViSQOLOperatingPoints(unittest.TestCase):
@@ -16,7 +16,7 @@ class ViSQOLOperatingPoints(unittest.TestCase):
         cube = np.ones((2, 5, 2))
         cube[:, :, 1] = [[4., 1., 4.5, 1., 2.5], [4., 1., 2.5, 1., 4.5]]
         spec = dict(selected_arm='full', selected_w=.5, seed=11,
-                    control_grids={'no-prompt': ['a0','a1'], 'no-vocal': ['b0','b1']})
+                    control_grids={'no-prompt': ['a_w0000','a_w1000'], 'no-vocal': ['b_w0000','b_w1000']})
         def fractions(target, curve):
             yield 0, np.zeros(len(target)), np.ones(len(target))
         def plateau_match(target, curve):
@@ -27,6 +27,20 @@ class ViSQOLOperatingPoints(unittest.TestCase):
                          ('COMPLETE', 'no-prompt no-vocal', .5))
         self.assertEqual((row['n_pairs'], row['both_pq_draws'], row['wins_against_both']), (8,4,2))
         self.assertEqual((row['conditional_lo'], row['conditional_hi']), (-.5,.5))
+
+    def test_pq_support_counts_joined_plateaus_and_distinct_roots(self):
+        def intervals(target, curve):
+            for i, (lo, hi) in enumerate([
+                    ([1, 1, .5, np.nan], [1, 1, .5, np.nan]),
+                    ([0, 0, .5, np.nan], [1, 0, .5, np.nan]),
+                    ([0, np.nan, np.nan, np.nan], [0, np.nan, np.nan, np.nan])]):
+                yield i, np.array(lo), np.array(hi)
+        grid = ['a_w0000', 'a_w0250', 'a_w0750', 'a_w1000']
+        hit, row = pq_crossing_summary(np.zeros((4, 1)), np.zeros((4, 4, 1)), grid, intervals)
+        self.assertEqual(json.loads(row['point_w_intervals']), [[.25, .75]])
+        self.assertEqual(hit.tolist(), [True, True, True, False])
+        self.assertEqual([row[k] for k in ('no_crossing_draws', 'one_component_draws', 'multiple_component_draws')],
+                         [1, 1, 1])
 
     def test_matched_controls_keep_shared_draws_and_all_tied_point_references(self):
         means = np.ones((5, 15, 2))

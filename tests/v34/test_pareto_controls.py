@@ -632,6 +632,9 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("26/28 · 92.9% [82.1, 100.0] | 19/28 · 67.9% [50.0, 85.7] | 7/28 · 25.0% [10.7, 42.9] | 0 |", bypass)
         self.assertIn("| FAD-CLAP | 28/28 · 140/140 | -0.03703 [-0.08114, +0.00178]", report)
         self.assertIn("w=0 trừ S đạt -0.05193 [-0.07717, -0.02179]", bypass)
+        self.assertIn("| FOCUS (28/140) | 7.53381 | 0.52448 | 0.39662 | 9537 | 463 | 0 | 0 |", report)
+        self.assertIn("| Xband đơn (8/9) | 7.99359 | 0.49824, 0.50045 | 0.28439, 0.58365 | 5946 | 177 | 3381 | 496 |", report)
+        self.assertIn("| Bỏ stem | 9327/10000 | 7875 | [0.02712, 0.65634] | [0.19498, 0.94128] |", report)
         self.assertIn("| Bản phối có giọng (17/119) | 0.5 | 7.16587 [6.82973, 7.45405] | 0.71375 [0.69036, 0.73561] | 5.94887 [5.01605, 6.83171]", report)
         main_panel = report.split("## DEV_FIT32\n", 1)[1].split("## Bốn nguồn E2 ban đầu", 1)[0]
         self.assertEqual(main_panel.count("| H-C1 w="), 5)

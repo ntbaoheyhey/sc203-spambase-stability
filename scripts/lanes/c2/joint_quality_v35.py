@@ -1,5 +1,43 @@
 """Compare frozen ViSQOL with the stronger of two ablations at the same panel PQ."""
+import json
+
 import numpy as np
+
+
+def pq_crossing_summary(target, curve, grid, crossings):
+    """Count disjoint solution intervals, merging a shared knot or contiguous plateau."""
+    strengths = [int(arm.rsplit('_w', 1)[1]) / 1000 for arm in grid]
+    components = np.zeros(len(target), dtype=int)
+    reached_right = np.zeros(len(target), dtype=bool)
+    plateau = np.zeros(len(target), dtype=bool)
+    first = np.full(len(target), np.nan)
+    last = np.full(len(target), np.nan)
+    point = []
+    for i, lower, upper in crossings(target, curve):
+        hit = np.isfinite(lower)
+        connected = reached_right & (lower == 0)
+        components += hit & ~connected
+        plateau |= hit & (upper > lower)
+        start, end = strengths[i:i + 2]
+        left, right = start + (end - start) * lower, start + (end - start) * upper
+        first = np.where(hit & ~np.isfinite(first), left, first)
+        last = np.where(hit, right, last)
+        if hit[0]:
+            bounds = [float(left[0]), float(right[0])]
+            if connected[0]:
+                point[-1][1] = bounds[1]
+            else:
+                point.append(bounds)
+        reached_right = hit & (upper == 1)
+    sampled = components[1:]
+    summary = dict(point_w_intervals=json.dumps(point, separators=(',', ':')),
+                   no_crossing_draws=int((sampled == 0).sum()), one_component_draws=int((sampled == 1).sum()),
+                   multiple_component_draws=int((sampled > 1).sum()), plateau_draws=int(plateau[1:].sum()))
+    for name, values in [('first_w', first), ('last_w', last)]:
+        supported = values[1:][sampled > 0]
+        lo, hi = np.quantile(supported, [.025, .975]) if len(supported) else (None, None)
+        summary['conditional_' + name + '_lo'], summary['conditional_' + name + '_hi'] = lo, hi
+    return components > 0, summary
 
 
 def joint_visqol_panel(scope, counts, cube, spec, draws, match, crossings):
@@ -28,10 +66,8 @@ def joint_visqol_panel(scope, counts, cube, spec, draws, match, crossings):
         paired &= quality_ready
         if pq_ready.all():
             curve = means[:, cols]
-            hit = np.zeros(len(target), dtype=bool)
-            for _, lower, _ in crossings(target, curve):
-                hit |= np.isfinite(lower)
-            hits[control] = hit
+            hits[control], support = pq_crossing_summary(target, curve, grid, crossings)
+            row.update({key + '_' + name: value for name, value in support.items()})
             if quality_ready.all():
                 gaps[control] = match(target, curve)[:, 0]
     row.update(joint_quality_sources=int(paired.sum()), joint_quality_pairs=int(np.asarray(counts)[paired].sum()))

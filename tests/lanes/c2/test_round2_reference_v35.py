@@ -34,6 +34,19 @@ def synthetic_table():
 
 
 class FrozenReferenceComparison(unittest.TestCase):
+    def test_early_release_uses_measured_bypass_but_never_fills_positive_visqol_from_fast(self):
+        header = 'scope,source_id,arm,metric,n_variants,n_eligible,complete,value\n'
+        grids = {'no-prompt': ['A0', 'A1'], 'no-vocal': ['B0', 'B1']}
+        early = header + 'FOCUS_union,s,A1,visqol,5,5,True,3.2\nFOCUS_union,s,B0,visqol,2,5,False,\n'
+        fast = header + 'FOCUS_union,s,A1,pq,5,5,True,7.5\nFOCUS_union,s,B1,visqol,5,5,True,9\n'
+        full = header + 'FOCUS_union,s,full0,visqol,5,5,True,3.0\nFOCUS_union,s,full1,visqol,5,5,True,4\n'
+        joined = pkg.supplement_quality_sources(early, fast, full, grids, 'full0')
+        values = {(r['arm'], r['metric']): r['value'] for r in csv.DictReader(io.StringIO(joined))}
+        self.assertEqual(values, {('A1', 'visqol'): '3.2', ('A1', 'pq'): '7.5',
+                                  ('A0', 'visqol'): '3.0', ('B0', 'visqol'): '3.0'})
+        with self.assertRaisesRegex(ValueError, 'eligible variant counts'):
+            pkg.supplement_quality_sources(early, fast.replace('5,5,True,7.5', '4,4,True,7.5'), full, grids, 'full0')
+
     @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The numerical worker uses NumPy')
     def test_quality_profile_pairs_both_controls_and_keeps_missing_measurements_distinct(self):
         import numpy as np
@@ -71,6 +84,13 @@ class FrozenReferenceComparison(unittest.TestCase):
                         record.update(value=2.875, complete=True, n_variants=record['n_eligible'])
                 writer.writerow(record)
         pin, job = '7160e132b4', 'sc203-c3-quality-profile-fixture'
+        fast_job = 'sc203-c3-fast-curves-fixture'
+        pq_job = 'sc203-c3-joint-pq-fixture'
+        early = io.StringIO()
+        control_rows = csv.DictReader(io.StringIO(buffers['controls'].getvalue()))
+        early_writer = csv.DictWriter(early, fieldnames=control_rows.fieldnames)
+        early_writer.writeheader()
+        early_writer.writerows(row for row in control_rows if row['metric'] == 'visqol')
         band_job = 'sc203-c3-separate-band-fixture'
         ref = families[0] + '_w0500'
         fad = ('scope,arm,reference,n_sources,n_pairs,seed,draws,status,mean,lo,hi\n'
@@ -115,11 +135,17 @@ class FrozenReferenceComparison(unittest.TestCase):
                                         for k,s in members.items()]
                     return json.dumps(request)
                 if path.endswith('/round_two_xband_variants.csv'):
+                    if pq_job in path:
+                        return band['target'].getvalue() + band['controls'].getvalue().partition('\n')[2]
                     return band['controls' if band_job in path else 'target'].getvalue()
                 if path.endswith('/round_two_source_arm_metric.csv'):
+                    if pq_job in path:
+                        return buffers['target'].getvalue() + buffers['controls'].getvalue().partition('\n')[2]
                     if band_job in path:
                         raise AssertionError('The variant-only release has no panel source table')
-                    return buffers['controls' if job in path else 'target'].getvalue()
+                    if job in path:
+                        return early.getvalue()
+                    return buffers['controls' if fast_job in path else 'target'].getvalue()
                 if path.endswith('/fad32.csv'):
                     return fad
                 if path.endswith('/frozen_ablation_fad_k4.csv'):
@@ -130,14 +156,29 @@ class FrozenReferenceComparison(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
             jobs = Path(tmp)
             args = SimpleNamespace(operating_release=(pin, job), job_id='c2-v34-quality-fixture',
-                                   xband_release=(pin, band_job), account='hngnguynqucc', claim_id='H-C1/H-C2', timeout=600)
+                                   fast_release=(pin, fast_job), xband_release=(pin, band_job),
+                                   account='hngnguynqucc', claim_id='H-C1/H-C2', timeout=600)
             band_args = SimpleNamespace(**{**vars(args), 'job_id':'c2-v34-band-only-fixture',
-                                           'operating_release':(pin, band_job), 'xband_release':None})
+                                           'operating_release':(pin, band_job), 'xband_release':None, 'fast_release':None})
+            support_args = SimpleNamespace(**{**vars(args), 'job_id':'c2-v34-pq-support-fixture',
+                                              'task':'round2-pq-support', 'operating_release':(pin, pq_job),
+                                              'xband_release':None, 'fast_release':None})
             guard = SimpleNamespace(c2_guard=lambda account, ref: None)
             with patch.object(pkg, 'JOBS', jobs), patch.dict(sys.modules, account_pool_c2=guard), \
                     patch.object(subprocess, 'check_output', side_effect=read_fixture):
                 pkg.round2_reference(args, quality=True)
                 pkg.round2_reference(band_args, quality=True, xband_only=True)
+                pkg.round2_reference(support_args)
+            support_folder = jobs / support_args.job_id
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=support_folder, check=True)
+            with (support_folder / 'round2-pq-support/pq_support.csv').open() as f:
+                support = {r['scope']: r for r in csv.DictReader(f)}
+            self.assertEqual(len(support), 4)
+            expected_band = support['locked_single_xband']
+            self.assertEqual(expected_band['both_pq_draws'], '10000')
+            self.assertEqual(expected_band['no_prompt_multiple_component_draws'], '10000')
+            self.assertEqual(json.loads(expected_band['no_prompt_point_w_intervals']), [[.3125,.3125],[.6875,.6875]])
+            self.assertFalse(any('visqol' in k or 'quality' in k for k in expected_band))
             band_folder = jobs / band_args.job_id
             subprocess.run([sys.executable, '-B', 'run.py'], cwd=band_folder, check=True)
             band_out = band_folder / 'round2-quality'
@@ -154,6 +195,7 @@ class FrozenReferenceComparison(unittest.TestCase):
             info = json.loads((folder / 'round2-quality/result.json').read_text())
             self.assertTrue(info['panel_source_available'])
             self.assertTrue(info['control_release'][1].endswith('/' + job))
+            self.assertTrue(info['fast_release'][1].endswith('/' + fast_job))
             self.assertTrue(info['xband_control_release'][1].endswith('/' + band_job))
             with (folder / 'round2-quality/off_quality.csv').open() as f:
                 activation = {(r['scope'], r['system']):r for r in csv.DictReader(f)}
