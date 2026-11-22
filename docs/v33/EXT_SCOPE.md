@@ -53,6 +53,8 @@ C1 ghi trước cách đối chiếu trung bình cân đều bài với trung b�
 
 C3 đối chiếu 94 bài EXT với 23.500 tên nguồn TRAIN. Có 85 bài có tên khác sau chuẩn hóa. Chín bài còn lại có 11 cặp trùng tên. C3-v34-082 đã xác định nghệ sĩ cho cả 11/11 cặp. Tên nghệ sĩ khác nhau trong từng cặp. Ứng viên TRAIN 1333793 là On The Line của Slingshot Miracle (Jamendo artist ID 428682), dài 311 giây theo Openverse và bảy bản ghi biến thể TRAIN. Bản EXT của James May dài 256,27 giây. Riêng danh mục 40 bài MedleyDB có bốn bài trùng tên với năm ứng viên TRAIN. Tên nghệ sĩ ghi công khác nhau ở cả năm cặp. Đây là kết quả đối chiếu metadata. Danh tính bản thu và mức phơi nhiễm của mô hình tiền huấn luyện còn mở. [Kết quả theo bài EXT](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-train-overlap-r2/overlap.csv) · [Nghệ sĩ theo 11 cặp ứng viên](../../outputs/lanes/c3/ext_v34/candidate_artists_v34.csv)
 
+C1-161 hoàn tất trên 38 bài và 30 tên nghệ sĩ. C3 xác nhận giọng sau codec sạch xa stem thu gốc hơn ở cả ba bộ tách theo cả hai cách cân. Bốn biến thể lỗi mỗi bài là phép thử kế tiếp. [Hiệu và CI95 theo bộ tách](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/effects_k4.csv)
+
 ## C1-163 · Bốn lỗi đơn trên cùng các bản phối
 
 Bảng C1 đã gán 160 công thức cho đủ 40 bài. C3 dùng cùng X, S và latent cho hai phép so. Phần I đo X/C/Cv/S bằng ba bộ tách với stem gốc. Phần II so H-C1 với blend ở cùng PQ. [Thiết kế và giao diện shard](../v35/C1_163_EXT.md) · [Bảng công thức](../v34/EXT_FOCUS_RECIPES.csv)

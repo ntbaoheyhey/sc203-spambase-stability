@@ -2,6 +2,8 @@
 
 Nguồn có thẩm quyền: [REQUEST_C1_v33](REQUEST_C1_v33.md). D1 là hướng chính do người dùng chọn; D2 chỉ mở sau G1 KILL.
 
+**Điều hành từ 22/11/2026.** Bảo chốt hai hướng chạy song song, venue cần CORE/ICORE chính thức và buổi nghe P3 do thành viên nhóm thực hiện sau freeze. Các trích dẫn v33 bên dưới ghi lại quyết định ở thời điểm ban đầu. [Phụ lục hiện hành](../v35/DINH_HUONG_NGHIEN_CUU.md)
+
 ## Trích nguyên văn mục 0
 
 ## 0. Vì sao có v33 (đọc một lần)

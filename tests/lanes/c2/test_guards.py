@@ -271,6 +271,23 @@ class GuardTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 io.exact_ref_before_submit('sirvesta128', ref)
 
+    def test_wrapped_403_requires_authenticated_owner_listing(self):
+        from requests.exceptions import HTTPError
+        ref = 'sirvesta128/sc203-c2-fixture'
+        wrapped = ValueError('Permission denied')
+        wrapped.__context__ = HTTPError(response=SimpleNamespace(status_code=403))
+        with patch.object(io, 'read_status', side_effect=wrapped), patch.object(
+                io, 'owned_sc203_refs', return_value=(set(), {})) as listing:
+            state, proof = io.exact_ref_before_submit('sirvesta128', ref)
+            self.assertIsNone(state)
+            self.assertEqual(proof['status_http'], 403)
+            listing.assert_called_once_with('sirvesta128')
+        with patch.object(io, 'read_status', side_effect=ValueError('Malformed ref')), patch.object(
+                io, 'owned_sc203_refs') as listing:
+            with self.assertRaises(RuntimeError):
+                io.exact_ref_before_submit('sirvesta128', ref)
+            listing.assert_not_called()
+
     def test_live_capacity_counts_queued_and_unknown_non_sc203_sessions(self):
         class Client:
             def __enter__(self):

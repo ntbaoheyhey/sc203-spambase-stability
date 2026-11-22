@@ -4,6 +4,8 @@ C2 đã khóa E3 tại w=0,25 và prompt-vocal tại w=0,50. C3 đã kiểm đó
 
 | Trạng thái | Hạng mục |
 |---|---|
+| DONE | SC203-20261122-C2. Fixture H-C1 đã chạy đủ bốn lỗi trên ba bài DEV_FIT, xác nhận FLOAT và dùng lại theo row_id. [Kết quả](../../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-dev4-r1/collected/hc1/result.json) |
+| IN PROGRESS | SC203-20261122-C2. Nhận các shard theo C1-163 b869ec0ad0, render mỗi hàng READY từ đúng X và z_hat, bàn giao C3 manifest, coverage, lỗi và thời gian. C2-189 yêu cầu tạo khóa cho các ref, C2-190 đã giao bằng chứng fixture. |
 | DONE | Đã đo miền PQ chung cho hai đối chứng. Trên 10.000 lượt lấy lại bài, cả hai lưới có giao ở 9.966 lượt DEV_FIT32, 9.537 FOCUS, 9.751 panel giọng và 5.946 xband đơn. Ở PQ riêng 7,99359 của tám nguồn/chín biến thể xband, mỗi đường trung bình có hai nghiệm. [Các nghiệm, CI95 và số lượt thiếu giao](METHOD_DRAFT_v33.md#miền-pq-chung-của-hai-đối-chứng) |
 | DONE | Đã thu lượt CPU đo năm cổng trên 32 nguồn/224 biến thể. Trên FOCUS 28/140, độ dịch tuyệt đối trong checkpoint đầy đủ là 0,787 điểm phần trăm [CI95 0,742 đến 0,831]. [Đối chứng theo checkpoint và theo panel](METHOD_DRAFT_v33.md#đáp-ứng-của-năm-cổng-khi-đưa-nhãn-lỗi-vào-decoder) |
 | DONE | Trên FOCUS 28/140, ghép PQ của bản bỏ stem làm hiệu raw KL tăng thêm +75,73 × 10⁻⁶ [CI95 +38,59 đến +191,82] và hiệu LSD đổi −0,55926 dB [−1,20783 đến −0,32324]. Lượt CPU đủ hai đối chứng và ba panel. C3-v35-045 đã kiểm độc lập bốn hàng FOCUS từ bốn batch gốc ở 6e49ead21e. C1 đã tích hợp C2-177 ở 336249b1fc. [Hiệu chỉnh ghép cặp](METHOD_DRAFT_v33.md#thay-đổi-của-hiệu-phổ-khi-ghép-pq-đối-chứng) |

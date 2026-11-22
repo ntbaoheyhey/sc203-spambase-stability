@@ -56,7 +56,7 @@ C3 cung cấp SD của paired source contrasts, covariance giữa endpoints, đ�
 
 [E0_INTAKE](E0_INTAKE.md) cụ thể hóa bảng C3 cần trả; nhận partial theo endpoint để không chặn review. Variance baseline dùng thay IAD phải ghi là assumption. Bootstrap draw ngoài matched-PQ support hoặc functional không xác định phải được đếm và xử lý bằng rule khóa trước, không lặng lẽ loại khỏi CI. FAD dùng recipe/reference/trọng số đã pin và báo sensitivity theo n; cùng n không tự chứng minh bias đã triệt tiêu.
 
-Power cho MUSHRA phải dùng người nghe và đoạn làm hai nguồn biến thiên; không nhân ratings thành n độc lập. Kế hoạch P3 sẽ được khóa riêng trước tuyển người. Đủ power không bảo đảm gain cảm nhận; không dùng metric có training loss làm bằng chứng duy nhất.
+P3 là nghiên cứu nghe nội bộ sau freeze. Số người và số đoạn là hai đại lượng riêng. Báo số người thực, hiệu ghép và CI95 theo đoạn có điều kiện trên panel nội bộ.
 
 **Cỡ mẫu theo xác suất qua toàn luật.** Trong kịch bản làm việc, hiệu thật là +0,03 Mel-SSIM và +0,5 dB so với cả blend lẫn DFT0, PQ ngang DFT0 và các sai số thuộc tính/chất lượng ngang S. Hai mức fidelity là đầu vào của mô phỏng. GO dùng bốn kiểm superiority với mốc 0, Holm, support PQ và đầy đủ điều kiện NI. Mô phỏng thêm kịch bản giảm một nửa hiệu fidelity và kịch bản PQ −0,025 theo G1_RULE. Với mỗi n, báo power từng phần, power toàn luật, sai số Monte Carlo và độ nhạy với phương sai DEV_FIT. C1 chọn n nhỏ nhất khả thi đạt mục tiêu 80% cho toàn luật trong kịch bản làm việc. [Kịch bản và hành động GO, ITERATE, KILL](G1_RULE.md)
 
@@ -70,6 +70,8 @@ Với danh mục MedleyDB đã chuẩn bị, phân tích chính cân đều bài
 
 C1 ghi phép nhạy bổ sung trước khi có điểm EXT. Trên chính các bài đủ dữ liệu cho phép so, lấy trung bình hiệu theo bài trong từng `credited_artist`, sau đó cân đều các tên có mặt. CI95 mô tả của đại lượng này lấy lại các tên ghi công với xác suất bằng nhau, giữ toàn bộ bài của mỗi tên được lấy. Dùng 10.000 lượt và seed 20261120 như phân tích chính. Báo số bài, số biến thể ghép và số tên thực có cho từng phép so. Chênh giữa hai trung bình cho biết kết quả thay đổi bao nhiêu khi bớt trọng số của những tên có nhiều bài. Với FAD-CLAP, phân tích chính vẫn tính lại khoảng cách giữa các phân bố embedding trong từng lượt lấy lại bài. [Thành phần theo tên ghi công](EXT_SCOPE.md#thành-phần-theo-tên-nghệ-sĩ-ghi-công) · [Danh sách 40 đoạn và stem gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv)
 
+Đối với EXT ở cùng PQ, C1-163 khóa việc tính lại PQ đích và tất cả các nghiệm blend trong từng lượt lấy lại bài hoặc tên nghệ sĩ. Bảng khoanh vùng và bảng H-C1 dùng cùng 160 biến thể đã phân công. [Đại lượng, quần thể và phép nhạy](../v35/C1_163_EXT.md)
+
 ## Chi tiết listening P3
 
-Thiết kế cụ thể ở [MUSHRA_ANALYSIS_PLAN](MUSHRA_ANALYSIS_PLAN.md), vẫn DRAFT: ba paired contrasts, eligible/screened panels định trước, mixed model trên difference theo người và nguồn, Holm và sensitivity bootstrap hai chiều. C1 chưa nhận power, rating hoặc numerical calibration; 24 người/12 nguồn là dự toán. Không lấy các ratings phụ thuộc làm số mẫu hoặc chỉnh mô hình theo p.
+P3 giữ ba hiệu ghép với S, blend và baseline mạnh, báo cả tập eligible và screened. C1 lấy trung bình theo người và mô tả độ nhạy theo đoạn trên panel nội bộ. Báo số người thực sự chấm sau freeze. [Kế hoạch nghe nội bộ](MUSHRA_ANALYSIS_PLAN.md)

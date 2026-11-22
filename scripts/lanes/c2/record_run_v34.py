@@ -39,8 +39,11 @@ def record_run(root, folder, manifest):
                                       'focus_minus_frozen_e3','xband_selected','focus_contributions','focus_both_higher_sources',
                                       'recovery_gain','all_five_sources','pq_adjustment','focus_matched_quality','focus_xband_kl',
                                       'mean_abs_gate_shift_pp','focus_quality_pq_adjustment','focus_off_quality','focus_joint_visqol',
-                                      'common_pq_draws')
+                                      'common_pq_draws','n_ready','reused','checks_passed')
                if k in result}
+    if status == 'COMPLETE_HC1_RENDER' and result.get('split') == 'DEV_FIT':
+        for comparison in ('off_vs_s_float', 'on_vs_frozen_render'):
+            details[comparison + '_max_abs'] = max(row[comparison]['max_abs'] for row in result['details'])
     if status == 'COMPLETE_W0_REFERENCE':
         for name, values in result['panels']['DEV_FIT32']['comparisons'].items():
             details[name] = {k: values[k] for k in ('mean_clip_rms', 'max_abs', 'pairs_above_one_lsb')}

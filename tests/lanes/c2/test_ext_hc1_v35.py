@@ -1,0 +1,108 @@
+"""C1-163 row membership, FLOAT transport and interruption handling on synthetic inputs."""
+import copy
+import csv
+import io
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+import soundfile as sf
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "scripts/lanes/c2"), str(ROOT / "src/lanes/c2")]
+import package_ext_hc1 as package
+from iad import ext_render as run
+
+
+@pytest.mark.parametrize("shard_number", range(1, 9))
+def test_registered_shard_and_partial_rows(shard_number):
+    table = package.at(package.DESIGN_PIN, "docs/v34/EXT_FOCUS_RECIPES.csv")
+    start = (shard_number-1) * 20
+    recipes = sorted(csv.DictReader(io.StringIO(table.decode())), key=lambda r: r["row_id"])[start:start+20]
+    ref = package.pin("a/b", 1, "inputs/X.flac")
+    entries = [dict({k: r[k] for k in ("source_id","row_id","effect","prompt")},
+                    status="READY", reason="", x=ref, s=ref, latent=ref) for r in recipes]
+    spec = {"design_commit": package.DESIGN_PIN, "shard_id": f"s{shard_number:03d}", "status": "FINAL", "rows": entries}
+    def parse(value):
+        return package.parse_shard(json.dumps(value).encode(), package.DESIGN_PIN, table, ref)
+    assert len(parse(spec)["rows"]) == 20
+    partial = dict(spec, status="PARTIAL", rows=copy.deepcopy(entries[:2]))
+    partial["rows"][1].update(status="PENDING", reason="PR5 pending", latent=None)
+    result = parse(partial)
+    assert len(result["rows"]) == 1 and result["unavailable"][0]["reason"] == "PR5 pending"
+    for change in [dict(reason=None), dict(prompt="other"), dict(source_id="other"), dict(effect="other"),
+                   dict(row_id=entries[1]["row_id"]), dict(latent=dict(ref,version=2)),
+                   dict(x=dict(ref,path="../other")), dict(status="PENDING", reason="later")]:
+        bad = copy.deepcopy(spec)
+        bad["rows"][0].update(change)
+        with pytest.raises(ValueError):
+            parse(bad)
+    with pytest.raises(ValueError):
+        parse(dict(spec,rows=entries[:-1]))
+
+
+def test_resume_and_float_reference(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "FRAMES", 64)
+    monkeypatch.setattr(run, "SUPPORT", [0,48])
+    monkeypatch.setattr(run, "SHAPE", [2,2,4])
+    inp = tmp_path / "input"
+    inp.mkdir()
+    x = np.linspace(-0.5, 0.5, 128, dtype=np.float32).reshape(64,2)
+    for name, wave in (("X",x), ("S_FLOAT",x), ("old_HC1",x/2)):
+        sf.write(inp / (name + ".wav"), wave, run.RATE, subtype="FLOAT")
+    np.savez(inp / "latents.npz", z_hat=np.ones((2,2,4), dtype=np.float32))
+    def pin(name):
+        return dict(path=name, sha256=run.file_hash(inp / name))
+    row = dict(row_id="dev1", source_id="s1", split="DEV_FIT", effect="dark", prompt="restore",
+               x=pin("X.wav"), z_hat=pin("latents.npz"), s_float=pin("S_FLOAT.wav"),
+               hc1_reference=pin("old_HC1.wav"))
+    spec = dict(rows=[row], split="DEV_FIT", system={"w":0.5}, design_commit="dev", recipe_sha256="fixture")
+    calls = []
+    def decode(wave, z, effect, off):
+        assert np.array_equal(wave,x) and z.shape == (2,2,4) and effect == "dark" and off
+        calls.append(1)
+        return {0.: (wave, {}), 0.5: (wave/2, {})}
+    first = tmp_path / "first"
+    restored = tmp_path / "second"
+    one, errors = run.render_rows(spec, inp, first, decode, reference_root=inp)
+    assert not errors and not one[0]["reused"] and one[0]["off_vs_s_float"]["max_abs"] == 0
+    two, errors = run.render_rows(spec, inp, restored, decode, previous=first, reference_root=inp)
+    assert not errors and two[0]["reused"] and len(calls) == 1 and one[0]["sha256"] == two[0]["sha256"]
+    (restored / two[0]["path"]).write_bytes(b"incomplete")
+    three, errors = run.render_rows(spec, inp, restored, decode, reference_root=inp)
+    assert not errors and not three[0]["reused"] and len(calls) == 2 and three[0]["prior_output_rejected"]
+    row["x"]["sha256"] = "f"*64
+    complete, errors = run.render_rows(spec, inp, restored, decode, reference_root=inp)
+    assert not complete and errors[0]["row_id"] == "dev1" and len(calls) == 2
+
+
+def test_development_fixture_uses_frozen_waveforms():
+    _, frozen = package.bundle_files(package.JOBS / package.RENDER_JOB)
+    result = package.fixture_plan(frozen)
+    assert {r["effect"] for r in result["rows"]} == set(package.EFFECTS)
+    assert result["split"] == "DEV_FIT" and all(r["hc1_reference"]["ref"] == frozen["kernel_ref"] for r in result["rows"])
+
+
+def test_external_path_reads_only_x_and_predicted_latent(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "FRAMES", 32)
+    monkeypatch.setattr(run, "SHAPE", [2,2,4])
+    mixture = np.linspace(-0.5, 0.5, 64, dtype=np.float32).reshape(32,2)
+    sf.write(tmp_path / "X.flac", mixture, run.RATE, subtype="PCM_16")
+    np.savez(tmp_path / "latents.npz", z_hat=np.ones((2,2,4), np.float32))
+    root = {"c3/s001": tmp_path}
+    loc = lambda path: dict(ref="c3/s001", version=1, path=path)
+    row = dict(row_id="ext_dark", source_id="ext", split="EXT", effect="dark", prompt="restore",
+               x=loc("X.flac"), z_hat=loc("latents.npz"))
+    spec = dict(rows=[row], split="EXT", system={"w":0.5}, design_commit="design", recipe_sha256="recipes")
+    def decode(x, predicted, effect, off):
+        assert not off and effect == "dark" and predicted.shape == (2,2,4)
+        return {0.5:(x, {})}
+    rows, errors = run.render_rows(spec, root, tmp_path / "out", decode)
+    assert not errors and len(rows) == 1 and rows[0]["x_sha256"] == run.file_hash(tmp_path/"X.flac")
+    assert "off_vs_s_float" not in rows[0] and rows[0]["arm"] == package.ARM
+    # A late digest in the same C3 locator should preserve a valid earlier waveform.
+    row["x"]["sha256"] = rows[0]["x_sha256"]
+    again, errors = run.render_rows(spec, root, tmp_path / "out", decode)
+    assert not errors and again[0]["reused"]

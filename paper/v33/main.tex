@@ -265,13 +265,13 @@ EXT & 40 & MedleyDB, evaluation only\\
 Official & \pending & Signed authorization required\\
 \bottomrule
 \end{tabularx}
-\caption{T0. E0 power and eligibility set gate size. The EXT vocal cutoff retained 38 tracks from all 30 credited artists.}
+\caption{T0. E0 power and eligibility set gate size. EXT assigns four FOCUS errors per track (160 variants). The vocal cutoff retained 38 tracks across 30 artist credits.}
 \label{tab:protocol}
 \end{table}
 
-Internal tracks come from SonicMaster's training catalog, with seven
-variants per track from 19 types in five groups. Each EQ type has
-three development and six gate anchors. EXT pairs 30-s mixtures with
+SonicMasterDataset is the primary corpus for localization and method
+evaluation. Development tracks belong to its training catalog, with
+seven variants per track. Supplementary EXT pairs 30-s mixtures with
 original vocals from the MUSDB18-HQ training split~\cite{musdbhq}. HTDemucs and
 SCNet-small used MUSDB for training~\cite{demucsweights,scnetweights}.
 
@@ -676,15 +676,13 @@ D3 & 0.000 & 2.519 & 1.4392\\
 
 \subsection{Confirmation and Transfer}
 % C3-v35-037, sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv.
-We resampled 28 FOCUS tracks (140 pairs), assuming prompt-vocal
-($w=0.50$) gained 0.03 Mel-SSIM and 0.5 dB over each comparator
-with zero quality and attribute shifts. At $n=256$, 9,991 of
-10,000 draws passed four fidelity tests, 3,404 passed ten tests
-and 2,291 passed all twelve including ViSQOL and FAD-CLAP.
-The ten-test ceiling (34.04\%) had already kept the gate closed.
-Full-rule power at $n=64,90,128,192,256$ was 0.09\%, 0.47\%,
-2.77\%, 10.55\% and 22.91\% (95\% Monte Carlo interval at
-$n=256$, 22.10--23.74\%).
+On 28 FOCUS tracks (140 pairs), we modeled gains of 0.03 Mel-SSIM
+and 0.5 dB against both comparators with zero safeguard shifts.
+At $n=256$, 9,991/10,000 draws passed four fidelity tests, 3,404
+passed ten tests and 2,291 passed all twelve. The ten-test ceiling
+kept the gate closed. Full-rule power at $n=64,90,128,192,256$ was
+0.09, 0.47, 2.77, 10.55 and 22.91\% (95\% Monte Carlo interval
+at 256, 22.10--23.74\%).
 
 % C1-148: dft0_pq_power.csv, ZERO, represented label profiles.
 FIT label profiles covered 231/256 gate tracks. At zero PQ shift,
@@ -692,40 +690,38 @@ pooling variance for seven singleton profiles gave 21.79\% power
 for PQ at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
 
 % C1-161, prespecified in EXT_SCOPE.md before external scores.
-For separator $z$ and original vocal $v$, a positive EXT contrast
-$d(z(C_v),v)-d(z(C),v)$ means more error after the codec. We will
-bootstrap paired tracks with $P(v)\geq10^{-10}$ and
-check equal artist weighting. G3 fixes the \splitname{Confirm} contrasts
-and intervals. One official run requires signed F8 and pinned system
-and scorer hashes.
+On MedleyDB the clean codec increased distance to the recorded
+vocal $v$ for each separator $z$ (Table~\ref{tab:confirm}).
+The four degraded variants per track extend this analysis to $X,S$
+and H-C1 versus matched blend. One \splitname{Confirm} analysis is
+planned. The official run requires signed F8 and pinned system hashes.
 
 \begin{table}[ht]
 \centering
-\begin{tabularx}{\columnwidth}{@{}Y c c c@{}}
+\begin{tabularx}{\columnwidth}{@{}Y r r@{}}
 \toprule
-Evaluation & Tracks scored & Listeners & Effect [CI]\\
+Separator & Track weights & Artist weights\\
 \midrule
-Confirm & \pending & n/a & \pending\\
-EXT & \pending & n/a & \pending\\
-Official (F8) & \pending & n/a & \pending\\
-Listening & \pending & \pending & \pending\\
+HTDemucs & $.335\,[.295,.372]$ & $.341\,[.293,.388]$\\
+SCNet-small & $.357\,[.313,.398]$ & $.367\,[.313,.418]$\\
+Mel-Band RF & $.407\,[.346,.470]$ & $.415\,[.338,.493]$\\
 \bottomrule
 \end{tabularx}
-\caption{T5. Dashes mark pending measurements.}
+\caption{T5. $d(z(C_v),v)-d(z(C),v)$ on 38/40 tracks, 30 artist
+credits. Brackets give pointwise 95\% intervals from 10,000 paired
+track or artist-cluster draws. Two reference stems were silent.}
 \label{tab:confirm}
 \end{table}
 
 \subsection{Planned Human Study}
-We plan to recruit 24 external adults for webMUSHRA~\cite{mushra,webmushra}.
-A fixed metadata rule selects 12 ten-second excerpts from distinct
-confirmation tracks. Blind trials include $X$, $S$, frozen IAD, blend,
-the best eligible baseline, public and hidden references, and 3.5/7 kHz
-low-pass anchors. After consent, calibration and screening, listeners
-complete two practice trials, then 14 randomized trials in two blocks
-with two reliability repeats. A pilot checks anchors, duration and
-variance. We prespecify screening, model listener and track effects,
-Holm-adjust three contrasts and use a paired two-way bootstrap. We
-report eligible and screened analyses and protocol deviations.
+After freeze, members of our three-person team may join an internal
+webMUSHRA study~\cite{mushra,webmushra}. Twelve confirmation tracks
+each provide a 10-s excerpt selected by metadata. Blinded trials compare
+$X$, $S$, IAD, blend and the best eligible baseline with open and hidden
+references and 3.5/7 kHz anchors. After screening and two practice trials,
+listeners rate two randomized blocks (14 trials, two repeats). We will
+report actual participation, exclusions and three within-listener contrasts
+averaged over the panel, resampling tracks with listeners held fixed.
 
 \subsection{Limitations and Interpretation}
 One restorer, one codec, synthetic errors and possible training
@@ -766,9 +762,9 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-On 28 FOCUS tracks (140 pairs), Mel-SSIM improved over matched blend.
-The Multi-Mel-SNR interval spanned zero. Adding the stem or
-decoder labels with the other present raised mixture ViSQOL by
+On 28 FOCUS tracks (140 pairs), Mel-SSIM improved over matched
+blend. The SNR interval spanned zero. With the other input present,
+adding the stem or labels raised ViSQOL by
 $0.03635$ $[0.02380,0.06000]$ or $0.00349$ $[0.00114,0.00673]$
 MOS-LQO (95\% CIs on 9,537 and 10,000 PQ matches).
 % C3-v35-046: sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv.
@@ -779,10 +775,11 @@ separators. The gate remains closed.
 \bibliography{references}
 
 \section{Ethics Statement}
-The planned listening study is voluntary and uses adult external
-participants with consent, comfortable listening levels, and a
-right to stop. The team must finalize contact details, retention,
-compensation, and any institutional requirements before recruitment.
+Research team members will participate voluntarily, with consent,
+comfortable listening levels and a right to stop. The team will
+agree on contact details, data retention and any institutional
+requirements before the session. The report will disclose the
+listeners' involvement in developing the systems.
 No listening data have been collected. External recordings are
 evaluation-only and require a license check before use or sharing.
 Restoration can alter artistic detail; a plausible output should

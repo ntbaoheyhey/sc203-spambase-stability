@@ -3,7 +3,8 @@
 ## C1-161 trên 40 đoạn MedleyDB
 
 - Đã đo năng lượng stem giọng trên 40/40 đoạn. Có 38 đoạn đạt ngưỡng, đại diện đủ 30 nghệ sĩ. [Bảng năng lượng từng bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv)
-- Việc đang làm là dựng C_ORACLE_ROUNDTRIP, đo khoảng cách bằng ba bộ tách, kiểm lại hiệu ghép từng bài và tổng hợp CI95 cân đều bài và nghệ sĩ trên Kaggle.
+- C1-161 đã kiểm độc lập đủ 120/120 hàng và 6/6 hiệu. Sau vòng codec, giọng tách xa V gốc hơn ở cả ba bộ tách trên 38 bài/30 nghệ sĩ. Cân đều bài cho +0,33464, +0,35702 và +0,40717. Các CI95 theo bài và theo nghệ sĩ đều nằm trên 0. [Khoảng cách, sáu hiệu và CI95](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/SUMMARY.md)
+- SC203-20261122-C3 tiếp tục C1-163 ở pin `b869ec0ad0`. Tạo X, S PCM16 và z_hat FP32 từ cùng phép sinh PR5, giao s001–s008 cho C2/C4 ngay khi có mỗi manifest. Đo X và S với V, tái dùng C/Cv. Ghép bảng H-C1 với 16 nút blend theo thiết kế.
 
 ## Vòng hai và D3 theo HANDOFF v35
 

@@ -2,7 +2,7 @@ Nhóm đã đóng D3 sau phép thử tách rồi phục hồi trên 15 bài có 
 
 # Báo cáo tiến độ cho thầy Triết và anh Minh Quân
 
-Mốc P1 trên 32 nguồn phát triển, cập nhật ngày 22/11/2026 (giờ Việt Nam). C3 đã tính lại các hiệu thực nghiệm được trích từ điểm gốc. CI95 của hiệu thực nghiệm lấy bài nhạc làm đơn vị độc lập. CI95 của power lượng hóa sai số Monte Carlo khi lấy lại bài theo phân bố DEV_FIT. Các số DEV_FIT là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster.
+Cập nhật ngày 22/11/2026. SonicMasterDataset là dữ liệu chính cho cả phép khoanh vùng và phép thử H-C1. P1 dùng 32 bài phát triển. MedleyDB cung cấp phép kiểm bổ sung với giọng thu gốc. C3 đã tính lại các hiệu thực nghiệm được trích từ điểm gốc. CI95 của hiệu thực nghiệm lấy bài nhạc làm đơn vị độc lập. CI95 của power lượng hóa sai số Monte Carlo khi lấy lại bài theo phân bố DEV_FIT. Các số DEV_FIT là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster.
 
 ## Phần I · Theo định hướng của thầy Triết và anh Minh Quân
 
@@ -15,6 +15,18 @@ Mốc P1 trên 32 nguồn phát triển, cập nhật ngày 22/11/2026 (giờ Vi
 | Mel-Band RoFormer | 0,723 | 0,701 | 0,266 | +0,022 [−0,043 đến +0,086] |
 
 Với cả ba bộ tách, cả A lẫn B đều vượt sàn F. Các CI95 của A − B đều chứa 0. Phép đo cho thấy giọng thay đổi ở cả hai công đoạn và chưa xác định được công đoạn nào trội hơn. Kết luận này lấy từ phân tích lịch sử đã khóa và được C3 kiểm độc lập. [Kiểm chứng của C3](../v32/C3_TEST60_INTAKE.md)
+
+**Trên MedleyDB, vòng codec sạch làm giọng tách xa stem giọng thu gốc ở cả ba bộ tách.** Với cùng bộ tách z và stem thu gốc V, hiệu là d(z(Cv), V) − d(z(C), V). C3 đo đủ 40 đoạn cho mỗi bộ tách. Hai stem có công suất bằng 0 trên đoạn chấm. Mỗi bộ tách còn 38 cặp bài, đại diện cho 30 tên nghệ sĩ. Đây là một cặp C/Cv cho mỗi bài. [Độ phủ và khoảng cách từng bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/distances_k4.csv)
+
+| Bộ tách | Bài / nghệ sĩ | Hiệu sau trừ trước codec, cân đều bài [CI95] | Cân đều nghệ sĩ [CI95] |
+|---|---:|---:|---:|
+| HTDemucs | 38 / 30 | +0,33464 [+0,29500 đến +0,37199] | +0,34141 [+0,29311 đến +0,38756] |
+| SCNet-small | 38 / 30 | +0,35702 [+0,31333 đến +0,39769] | +0,36659 [+0,31285 đến +0,41761] |
+| Mel-Band RoFormer | 38 / 30 | +0,40717 [+0,34606 đến +0,47049] | +0,41517 [+0,33755 đến +0,49286] |
+
+C3 đã tính lại khoảng cách trên cả 120 hàng bài × bộ tách và kiểm đủ sáu hiệu cùng CI95 từ hai cách lấy mẫu lại (10.000 lượt mỗi cách). Có 114 hàng đủ điều kiện. Stem gốc của *Hop Along – Sister Cities* có lẫn tiếng nhạc cụ. Sáu khoảng mô tả mức thay đổi khoảng cách trên panel này. Mức ảnh hưởng khi nghe còn cần đánh giá ở P3. [Sáu hiệu đã kiểm độc lập](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/effects_k4.csv)
+
+Các đoạn thuộc phần huấn luyện của MUSDB18-HQ. Nhà phát hành HTDemucs và SCNet-small đều ghi đã dùng MUSDB khi huấn luyện. Dữ liệu huấn luyện của checkpoint Mel-Band RoFormer còn chưa xác minh. Vì vậy, sai lệch tuyệt đối của bộ tách được diễn giải trên chính panel này. Phép so trước và sau codec dùng cùng bài và cùng bộ tách. [Đối chiếu nguồn cho ba checkpoint](../lanes/c1/learn/ext_original_vocal_v35.md#dữ-liệu-huấn-luyện-của-ba-bộ-tách-đã-khóa)
 
 **Bốn phiên bản trên cùng nhạc ngoài.** Trên 38 đoạn MedleyDB có stem gốc V đạt ngưỡng, C3 ghép bản lỗi X, bản sạch C, vòng codec sạch Cv và đầu ra SonicMaster S. Khoảng cách nhỏ hơn nghĩa là giọng tách gần V hơn. Bảng gộp cân đều bốn lỗi trong từng bài. C3 cũng giao cùng các cột cho dark, xband, comp và volume riêng. Cỡ mẫu và CI95 sẽ lấy từ các hàng ghép của từng bộ tách sau khi kiểm độc lập. Dấu gạch ngang đánh dấu ô đang đo. [Thiết kế và điều kiện ghép](../v35/C1_163_EXT.md)
 
@@ -205,8 +217,6 @@ Mỗi lượt lấy lại bài dùng cùng các nguồn để tính hai hiệu v
 
 **Cơ cấu nhãn ảnh hưởng thế nào đến điều kiện PQ?** Khi cân đều 28 bài FOCUS/140 cặp trên DEV_FIT, prompt-vocal trừ DFT0 đạt +0,05127 PQ [CI95 −0,08226 đến +0,17339]. Cân lại các bài này theo nhãn của 231/256 bài GATE có đại diện cho +0,12736 [CI95 có điều kiện +0,00244 đến +0,25055]. Khoảng này giữ cố định tâm ở bảy tổ hợp chỉ có một bài FIT, đại diện cho 123 bài đích. Theo giả định thiết kế hai hệ có PQ bằng nhau và độ lệch chuẩn của các ô đơn bằng độ lệch chuẩn gộp, xác suất vượt riêng phép kiểm PQ ở n=231 là 21,79%. Còn 25 bài GATE thuộc các tổ hợp vắng ở FIT. [Các giả định và 24 kịch bản đã kiểm](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/dft0_pq_power.csv)
 
-DEV_GATE vẫn có 0 lần mở. Chỉ một quyết định KILL trên DEV_GATE mới chuyển nghiên cứu sang D2. OFFICIAL cần chữ ký F8 và nghiên cứu nghe MUSHRA diễn ra ở cuối. [Kế hoạch xác nhận](../v33/G1_RULE.md)
+DEV_GATE vẫn có 0 lần mở. Chỉ một quyết định KILL trên DEV_GATE mới chuyển nghiên cứu sang D2. OFFICIAL cần chữ ký F8. Sau khi khóa hệ thống, các thành viên nhóm sẽ nghe và chấm nội bộ tại P3. Bản thảo báo số người thực sự tham gia và ghi rõ phạm vi đánh giá này. [Kế hoạch xác nhận](../v33/G1_RULE.md) · [Kế hoạch nghe nội bộ](../v33/MUSHRA_ANALYSIS_PLAN.md)
 
-**Trên nhạc ngoài Jamendo, vòng codec làm thay đổi giọng tách được bao nhiêu?** C3 đã đo năng lượng stem giọng gốc trên 40 đoạn MedleyDB dài 30 giây. Có 38/40 đoạn đạt ngưỡng đã đăng ký, vẫn đại diện cả 30 tên nghệ sĩ. Hai đoạn còn lại có công suất giọng bằng 0 trên phần âm thanh dùng để chấm. Kết quả kế tiếp là chênh lệch khoảng cách tới stem gốc giữa giọng tách sau vòng codec và giọng tách từ bản phối sạch. C3 sẽ báo số bài ghép được và CI95 cho từng bộ tách. Dấu dương nghĩa là giọng tách sau vòng codec xa stem gốc hơn. [Danh sách 40 đoạn và stem gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv) · [Phép đo EXT đã đăng ký](../v33/EXT_SCOPE.md#c1-161) · [Độ phủ do C3 đo từ stem gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/result.json)
-
-Các đoạn thuộc phần huấn luyện của MUSDB18-HQ. Nhà phát hành HTDemucs và SCNet-small đều ghi đã dùng MUSDB khi huấn luyện. Dữ liệu huấn luyện của checkpoint Mel-Band RoFormer còn chưa xác minh. Vì vậy, sai lệch tuyệt đối của bộ tách được diễn giải trên chính panel này. Phép so trước và sau codec dùng cùng bài và cùng bộ tách. [Đối chiếu nguồn cho ba checkpoint](../lanes/c1/learn/ext_original_vocal_v35.md#dữ-liệu-huấn-luyện-của-ba-bộ-tách-đã-khóa)
+Nhóm theo hướng Khoa học máy tính và chọn hội nghị có hạng CORE/ICORE chính thức. ACM Multimedia có hạng A* theo ICORE2026 và đang được xem xét. Nhóm sẽ đối chiếu kết quả thực nghiệm với phạm vi CFP của kỳ nộp trước khi chốt venue. [Hồ sơ venue](../v33/VENUES.md) · [Xếp hạng chính thức](https://portal.core.edu.au/conf-ranks/37/)

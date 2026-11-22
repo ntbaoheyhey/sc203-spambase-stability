@@ -162,13 +162,15 @@
 
 - **C1-160 hoàn tất.** C3-v35-048 tính lại hai thay đổi ViSQOL khi ghép PQ 7,53381 trên 28 bài FOCUS/140 biến thể. Trước bản bỏ stem, hiệu H-C1 trừ đối chứng tăng từ +0,02020 lên +0,03635 MOS-LQO, tăng thêm +0,01615 [CI95 +0,00711 đến +0,03668]. Trước bản bỏ nhãn, hiệu đi từ +0,00319 đến +0,00349, thay đổi +0,00031 [−0,00234 đến +0,00384]. Hai CI95 lấy trên cùng lượt bài có giao, lần lượt 9.537/10.000 và 10.000/10.000. Phần II và Method của C2-187 đã ghi kết quả. Các thay đổi ở hai panel khác và số bài trong bảng P1 là thăm dò của C2. [Hai thay đổi ViSQOL do C3 kiểm trên FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-pq-adjust-focus-k4-r1/frozen_visqol_pq_adjust_k4.csv)
 
+- **C1-161 hoàn tất.** C3 tái tính 120 hàng và sáu hiệu cách giọng gốc theo hai cách cân. Phần I và Bảng 5 trang 6 của bài đã ghi hiệu sau trừ trước codec, trên 38 bài và 30 nghệ sĩ. [Sáu hiệu đã kiểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/effects_k4.csv)
+
 ## IN PROGRESS
 
-- Theo chỉ đạo của Bảo ngày 22/11, tiếp tục song song phép khoanh vùng X/C/Cv/S cho thầy Triết và anh Minh Quân, và phép thử bộ giải mã H-C1 trước đối chứng blend trên EXT. C1-163 khóa 160 row_id, hai bảng kết quả và giao diện X/S/latent trước điểm H-C1. C3 giao shard. C2 render H-C1 và C4 render blend, C3 chấm và kiểm độc lập. [Hợp đồng và lệnh tái tạo](../v35/C1_163_EXT.md) Trạng thái GPU C1-161 lúc 16h43 giờ Việt Nam là COMPLETE với 120/120 cặp bài × bộ tách đã đo và 114 cặp đủ điều kiện. C3 kiểm độc lập các hiệu từ stem gốc. [Đầu ra của từng lane và Antigravity](../v35/DINH_HUONG_NGHIEN_CUU.md)
+- **C1-163.** C3-v35-054 đã giao s001 FINAL (20 biến thể thuộc năm bài), cùng quyền xem cho C2/C4. C2 dùng H-C1 w=0,50, C4 dùng blend 16 mức. C3 chấm X/S và hai hệ trên hàng ghép cho hai bảng EXT. [Hợp đồng](../v35/C1_163_EXT.md)
+- **C1-165.** Trước điểm VAL, thiết kế cỡ mẫu theo bài trên SonicMasterDataset cho hai câu hỏi. Tách 24 bài vocal chọn bộ tách, kiểm tiếp độ rộng CI95, thiếu giao PQ và độ nhạy với pilot. [Định hướng dữ liệu chính](../v35/DINH_HUONG_NGHIEN_CUU.md)
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- **C1-161 · EXT.** C3-v35-049 đo đủ 40/40 stem gốc và C3-v35-050 giao bảng tích hợp theo C1-162. Có 38 đoạn đạt ngưỡng, đủ 30 tên nghệ sĩ. Tiếp theo, C3 giao khoảng cách tới stem gốc trước và sau vòng codec, số bài ghép được, CI95 theo bài và phép nhạy theo nghệ sĩ cho từng bộ tách. [Năng lượng stem gốc theo bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv) · [Thiết kế](EXT_SCOPE.md#c1-161)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
 ## NOT STARTED

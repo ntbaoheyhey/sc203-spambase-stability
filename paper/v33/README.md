@@ -1,6 +1,6 @@
 # Bản thảo D1 về IAD với latent sạch và latent dự đoán
 
-Đây là bản nháp nghiên cứu nội bộ, không phải bản nộp. Dùng nguyên template ISMIR 2026 đã pin; chưa đổi thành template 2027. `make` chạy pdfLaTeX/BibTeX để tạo `main.pdf`.
+Đây là bản nháp nghiên cứu nội bộ, không phải bản nộp. Bản dàn trang hiện dùng template ISMIR 2026 đã pin. Nhóm chọn venue theo CORE/ICORE chính thức và độ phù hợp của kết quả. ACM Multimedia đang được xem xét. [Hồ sơ venue](../../docs/v33/VENUES.md) `make` chạy pdfLaTeX/BibTeX để tạo `main.pdf`.
 
 Sáu trang nội dung dành lần lượt cho luận điểm/prior art, phương pháp, dữ liệu/audit, frontier/G1, ablation/loại lỗi, và confirm/listening/chi phí. References cùng ethics/AI usage ở trang bổ sung. Ngắt trang cố ý giữ phân bổ chỗ của scaffold; sẽ dàn lại khi có số thật.
 
@@ -14,7 +14,7 @@ python scripts/v34/update_pareto.py outputs/lanes/c3/devfit32_v34/sc203-c3-v34-a
 
 ## Nguồn và phạm vi
 
-- Bảng 0 đếm 40 đoạn MedleyDB đã chuẩn bị cùng stem giọng gốc. C3-v35-049 xác định 38 đoạn đạt ngưỡng năng lượng và đủ 30 tên nghệ sĩ. Bảng 5 dành cho số bài có kết quả đánh giá và hiệu ghép. Phần 7.2 định nghĩa hiệu C1-161 trước khi có điểm EXT. [Danh mục đầu vào](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv) · [Thiết kế C1-161](../../docs/v33/EXT_SCOPE.md#c1-161) · [Phạm vi huấn luyện của các bộ tách](../../docs/lanes/c1/learn/ext_original_vocal_v35.md)
+- Bảng 0 ghi 40 đoạn MedleyDB, 38 đoạn đạt ngưỡng giọng thuộc 30 tên nghệ sĩ. Bảng 5 trang 6 trình bày sáu hiệu thay đổi khoảng cách giọng từ C sang Cv, dùng stem thu gốc và ba bộ tách. C3 đã tính lại từng hiệu và CI95 khi cân theo bài hoặc nghệ sĩ. [Bảng gốc đã kiểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/effects_k4.csv) · [Thiết kế bổ sung trên bốn lỗi](../../docs/v35/C1_163_EXT.md)
 
 - Luận điểm: [G0](../../docs/v33/G0_NOVELTY.md), [claims](../../docs/v33/CLAIMS_MAP.md).
 - Method snapshot: [Method draft](../../docs/lanes/c2/METHOD_DRAFT_v33.md), gồm NCT native chunks và sampling theo nguồn. E2 IAD/DFT0 đã hoàn tất 400 bước/64 nguồn với cùng sampled coordinates; E3 huấn luyện adapter 2.000 bước trên 147 nguồn, rồi dùng latent dự đoán để kiểm tra tác động của X. IAD có 229.856 tham số học, DFT0 có 78.122.626. Precision và cách phân biệt `Cv_FLOAT = D(E(X))` với clean oracle theo [quyết định C1](../../docs/v33/PRECISION_AND_EXPORT.md).

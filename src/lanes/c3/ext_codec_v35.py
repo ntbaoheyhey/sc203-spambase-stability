@@ -61,6 +61,14 @@ def main(spec,out):
     manifest,=(p for p in root.rglob('c3-v33-ext-clean/result.json') if stage_slug in p.parts)
     stage=manifest.parent.parent
     out.mkdir(exist_ok=True)
+    if spec['mode'] == 'codec':
+        from ext_codec_measure_v35 import measure
+        return measure(spec, root, stage, out)
+    if spec['mode'] == 'verify':
+        from ext_codec_verify_v35 import verify
+        return verify(spec, root, stage, out)
+    if spec['mode'] != 'energy':
+        raise ValueError('Unknown EXT measurement')
     rows=energy_rows(spec['rows'],stage)
     active=[r for r in rows if r['active'] is True]
     measured=sum(r['active'] is not None for r in rows)
