@@ -54,6 +54,11 @@ def main(spec,out):
     import soundfile as sf
     out.mkdir(exist_ok=True)
     read=native_reader(root)
+    native_cache=spec.get('population',{}).get('release')=='C1-174'
+    if native_cache:
+        from sonic_native_cache_v35 import coverage, fidelity, identity
+        if spec['kind']!='mix' or spec['components']!=['pq','fidelity'] or any(set(r['arms'])!={'X'} for r in spec['rows'].values()):
+            raise ValueError('C1-174 admits only the three registered X endpoint measurements')
     rows=spec['rows'];components=spec['pin']['models'] if spec['kind']=='vocal' else spec['components']
     expected={(key,arm,c) for key,item in rows.items() for arm in item['arms'] for c in components}
     if spec['kind']=='mix' and 'clap' in components:
@@ -62,14 +67,20 @@ def main(spec,out):
     def waveform(loc):
         return read(loc['ref'],loc['path'],loc.get('sha256'))
     def reference(item,role):
+        if role=='mixture' and 'c' in item:
+            return waveform(item['c'])
         source=spec['catalog'][item['source_id']]
         return read(spec['stage'],source[role+'_path'],source[role+'_sha256'],role=='vocal')
     def output(final=False):
+        if native_cache:
+            coverage(spec,records,errors,out,final)
         wall=time.monotonic()-start
         summary=dict(design_commit=spec['design'],recipe=spec['recipe'],kind=spec['kind'],status='COMPLETE' if expected==records.keys() else 'PARTIAL',
                      n_requested=len(expected),n_complete=len(records),n_sources=len(spec['catalog']),n_variants=len(rows),
                      n_failures=len(errors),failure_examples=list(errors.values())[:6],wall_s=wall,n_gpu=ngpu,gpu_hours=ngpu*wall/3600,
                      missing_at_release=spec['missing_at_release'])
+        if 'population' in spec:
+            summary['population']=spec['population']
         temp=out/'result.tmp';temp.write_text(json.dumps(summary,allow_nan=False,indent=2)+'\n');temp.replace(out/'result.json')
         if final:
             tmp=out/'measurements.tmp'
@@ -94,14 +105,18 @@ def main(spec,out):
         def save(slot, values, reason=''):
             key,arm,comp=slot
             entry=dict(row_id=key,arm=arm,component=comp,values=values,reason=reason,recipe=spec['recipe'])
+            if native_cache:
+                entry['input_identity']=identity(rows[key],spec['population'])
             stream.write(json.dumps(entry,allow_nan=False)+'\n');records[slot]=entry
         for ref in spec['resume']:
             slug=ref.split('/')[1]
-            prior,=[p for p in root.rglob('ext_scores/records.jsonl') if slug in p.parts]
+            prior,=[p for p in root.rglob(out.name+'/records.jsonl') if slug in p.parts]
             with prior.open() as f:
                 for line in f:
                     r=json.loads(line);slot=(r['row_id'],r['arm'],r['component'])
                     if slot not in expected or r['recipe']!=spec['recipe']:raise ValueError('Incompatible score checkpoint')
+                    if native_cache and r.get('input_identity')!=identity(rows[slot[0]],spec['population']):
+                        raise ValueError('Original X/C or scorer differs from cached endpoint')
                     if slot in records:
                         if r!=records[slot]:raise ValueError('Conflicting score checkpoint')
                     else:save(slot,r['values'],r['reason'])
@@ -165,7 +180,7 @@ def main(spec,out):
                 scorer=Scorer(pins,profile='fast')
                 with tempfile.TemporaryDirectory() as folder:
                     target=Path(folder)/'candidate.wav';clean_file=Path(folder)/'clean.wav'
-                    for component in ('pq','fast','clap','visqol'):
+                    for component in ('pq','fidelity','fast','clap','visqol'):
                         if component not in components or time.monotonic()>=deadline:continue
                         if component in ('pq','clap'):model=load_quality_model(component,pins['metric_pins'])
                         elif component=='visqol':
@@ -184,19 +199,22 @@ def main(spec,out):
                                 if slot in records:continue
                                 try:
                                     wave=clean if arm=='C' else waveform(loc)
-                                    if component=='fast':
+                                    if component=='fidelity':
+                                        vals=fidelity(scorer.engine.ns,wave,clean,multi_mel_snr)
+                                    elif component=='fast':
                                         raw=scorer.engine.ns['scalar'](wave.astype(np.float64),clean.astype(np.float64),[])
                                         vals=dict(mel_ssim=raw['ssim'],kl=raw['kl_x1000']/1000,
                                                   mmsnr=multi_mel_snr(clean.T,wave.T,SR)['value'],lsd=log_spectral_distance(clean,wave)['value'])
-                                        attrs=evaluate(clean,waveform(item['x']),wave,[item['effect']])
+                                        attrs=evaluate(clean,waveform(item['x']),wave,item.get('types') or [item['effect']])
                                         for typ,desc in attrs['metrics'].items():
                                             for k,v in (desc['values'] or {}).items():
                                                 if k.endswith('abs_error_after'):vals['attr.'+typ+'.'+k]=v
                                     elif component=='clap':
-                                        if arm=='C' and item['source_id'] in clean_vectors:vals=clean_vectors[item['source_id']]
+                                        clean_key=item['c']['sha256'] if 'c' in item else item['source_id']
+                                        if arm=='C' and clean_key in clean_vectors:vals=clean_vectors[clean_key]
                                         else:
                                             vals={'vector':list(map(float,model(wave.astype(np.float64))))}
-                                            if arm=='C':clean_vectors[item['source_id']]=vals
+                                            if arm=='C':clean_vectors[clean_key]=vals
                                     else:
                                         sf.write(target,wave,SR,subtype='FLOAT')
                                         if component=='pq':

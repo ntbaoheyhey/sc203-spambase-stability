@@ -1,8 +1,13 @@
+import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
-import json
+from contextlib import contextmanager
+from functools import partial
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -11,7 +16,7 @@ import ext_blend_v35 as blend
 import ext_blend_job_v35 as jobs
 from ext_blend_job_v35 import source_versions
 from account_pool_c4 import ext_output_audience
-from guards import validate_lease
+from guards import BRANCH, stop_guard, validate_lease
 
 
 def locator(path, version=1):
@@ -32,6 +37,43 @@ def fake_audio(root, out, row, ref, *, native_input=False):
             audio = dict(ref=ref, version=1, path=f"{row['row_id']}/a{level}.wav")
         records.append(blend.output_row(row, level, "READY", audio, support_pcm_float32_sha256="f"*64))
     return records, 14*8
+
+
+@contextmanager
+def packaging_checkout(root):
+    """Give the packager a private branch and the committed worker bytes under test."""
+    revision = subprocess.check_output(["git", "-C", jobs.ROOT, "rev-parse", "HEAD"], text=True).strip()
+    objects = subprocess.check_output(
+        ["git", "-C", jobs.ROOT, "rev-parse", "--path-format=absolute", "--git-path", "objects"], text=True).strip()
+    subprocess.run(["git", "init", "--quiet", "--template=", "-b", BRANCH, root], check=True)
+    (root / ".git/objects/info/alternates").write_text(objects + "\n")
+    subprocess.run(["git", "-C", root, "update-ref", "HEAD", revision], check=True)
+    subprocess.run(["git", "-C", root, "restore", "--source", revision, "--worktree", "--", *jobs.FILES], check=True)
+    (root / "jobs").mkdir()
+    lease = dict(authority="C1", version=4, leases={"C3":["source"], "C4":["renderer"]})
+    before = Path.cwd()
+    os.chdir(root)
+    try:
+        with (patch.object(jobs, "ROOT", root), patch.object(jobs, "JOBS", root/"jobs"),
+              patch.object(jobs, "SCRATCH", root/"scratch"),
+              patch.object(jobs, "c4_guard", partial(validate_lease, lease)),
+              patch("guards.stop_guard", partial(stop_guard, lanes=root/"coordination")),
+              patch("guards.shutil.disk_usage", return_value=SimpleNamespace(free=60_000_000_000)),
+              patch("notify_lane.inbox_ids", return_value=set())):
+            yield revision
+    finally:
+        os.chdir(before)
+
+
+def synthetic_val_release(root):
+    batch = jobs.registered_batches()["v001"]
+    rows = [dict(r, types=r["effect"].split("|"), status="READY", reason="",
+                 x=locator(rid+"/x.flac"), s=locator(rid+"/s.wav")) for rid, r in batch.items()]
+    release = dict(design_commit=blend.VAL_DESIGN, roster_sha256=blend.VAL_ROSTER_SHA,
+                   role="held_out_for_design", status="FINAL", rows=rows)
+    source = root/"release.json"
+    source.write_text(json.dumps(release))
+    return batch, release, source, locator("val_eval_pr5/manifest.json")
 
 
 class ExtBlendContract(unittest.TestCase):
@@ -134,7 +176,8 @@ class ExtBlendContract(unittest.TestCase):
                     release = dict(design_commit=blend.DESIGN, shard_id=shard, status=status, rows=available)
                     manifest, fresh, _, size = blend.render(spec, release, previous, root, out)
                     previous.append(manifest)
-                    (out / "result.json").write_text(json.dumps(dict(kernel_ref=ref, new_waveforms=14*fresh,
+                    (out / "result.json").write_text(json.dumps(dict(kernel_ref=ref, status="COMPLETE_C4_BLEND_GRID",
+                        all_pass=True, new_waveforms=14*fresh,
                         new_waveform_bytes=size, wall_s=1, cpu_s=0.5, gpu_h=0)))
             with patch.object(jobs, "JOBS", root), patch.object(jobs, "recipes", side_effect=panels.__getitem__):
                 index = jobs.coverage()
@@ -143,6 +186,77 @@ class ExtBlendContract(unittest.TestCase):
         self.assertEqual(index["summed_reported_cost"]["new_waveforms"], 2240)
         self.assertEqual(index["summed_reported_cost"]["worker_s"], 9)
         self.assertTrue(all(not s["missing_row_ids"] for s in index["shards"]))
+
+    def test_last_row_checkpoint_after_worker_failure_needs_a_publishable_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            with packaging_checkout(root) as revision:
+                batch, release, source, loc = synthetic_val_release(root)
+                first = jobs.prepare("renderer", release_path=source, locator=loc, val_shard="v001")
+                self.assertEqual(jobs.read_json(first/"manifest.json")["code_commit"], revision)
+                package = jobs.unpack(first/"run.py")["spec"]
+                checkpoint = first/"collected"/blend.VAL_OUT
+                checkpoint.mkdir(parents=True)
+                projected = blend.val_release(release, "v001", batch)
+                with patch.object(blend, "render_row", side_effect=fake_audio):
+                    blend.render(package, projected, [], root, checkpoint)
+                job_path = first/"manifest.json"
+                job = jobs.read_json(job_path)
+                job.update(status="ERROR", version=1, end_utc="2026-11-22T15:00:00Z")
+                jobs.write_json(job_path, job)
+                retry = jobs.prepare("renderer", release_path=source, locator=loc, val_shard="v001", attempt=2)
+                self.assertNotEqual(first, retry, "Failed checkpoint must not be returned as a delivered release")
+                spec = jobs.unpack(retry/"run.py")["spec"]
+                out = retry/"collected"/blend.VAL_OUT
+                out.mkdir(parents=True)
+                with patch.object(blend, "render_row", side_effect=AssertionError("would render an existing row")):
+                    manifest, new, reused, written = blend.render(spec, projected, spec["previous"], root, out)
+                self.assertEqual((new, reused, written), (0,len(batch),0))
+                self.assertEqual(manifest["rows"], jobs.read_json(checkpoint/"manifest.json")["rows"])
+                index = jobs.coverage("SONIC_VAL")
+                self.assertEqual(index["ready_keys"], 0)
+                self.assertFalse(index["shards"][0]["manifests"])
+                self.assertTrue(all("checkpoint" in reason for reason in index["shards"][0]["missing_reasons"].values()))
+                jobs.write_json(out/"result.json", dict(kernel_ref=spec["kernel_ref"], status="COMPLETE_C4_BLEND_GRID",
+                    all_pass=True, new_waveforms=0, new_waveform_bytes=0, wall_s=1.5, cpu_s=0.9, gpu_h=0))
+                self.assertEqual(jobs.coverage("SONIC_VAL")["ready_keys"], 0)
+                # Real collection has already appended the C3 pointer when it refreshes coverage.
+                with patch("notify_lane.inbox_ids", return_value={jobs.handoff_id(retry)}):
+                    delivered = jobs.coverage("SONIC_VAL")
+                self.assertEqual(delivered["ready_keys"], len(batch)*16)
+                self.assertEqual([r["ref"] for r in delivered["shards"][0]["manifests"]], [spec["kernel_ref"]])
+                failed, = delivered["shards"][0]["unreleased_checkpoints"]
+                self.assertEqual(failed["ref"], package["kernel_ref"])
+                self.assertIsNone(failed["measured_cost"])
+
+    def test_packaging_refuses_wrong_branch_and_uncommitted_worker_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp, packaging_checkout(Path(tmp).resolve()):
+            root = Path.cwd()
+            _, _, source, loc = synthetic_val_release(root)
+            set_head = ["git", "-C", root, "symbolic-ref", "HEAD"]
+            subprocess.run([*set_head, "refs/heads/research-v5-panel"], check=True)
+            with self.assertRaisesRegex(RuntimeError, "Wrong branch"):
+                jobs.prepare("renderer", release_path=source, locator=loc, val_shard="v001")
+            subprocess.run([*set_head, "refs/heads/" + BRANCH], check=True)
+            worker = root / jobs.FILES[0]
+            worker.write_bytes(worker.read_bytes() + b"\n# uncommitted fixture edit\n")
+            with self.assertRaisesRegex(ValueError, "Commit the worker source"):
+                jobs.prepare("renderer", release_path=source, locator=loc, val_shard="v001")
+            self.assertEqual(list(jobs.JOBS.iterdir()), [])
+
+    def test_partial_replay_reuses_only_matching_statuses_and_reasons(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(blend, "render_row", side_effect=fake_audio):
+            root = Path(temp)
+            missing = dict(self.r2, status="PENDING", reason="Awaiting S", s=None)
+            source = self.release([self.r1, missing], "PARTIAL")
+            manifest, *_ = blend.render(self.spec, source, [], root, root)
+            done = blend.retained_rows([manifest], blend.DESIGN, "s001", self.expected)
+            rows = {r["row_id"]: r for r in source["rows"]}
+            self.assertTrue(jobs.covers_release(manifest, rows, done, "PARTIAL"))
+            self.assertTrue(jobs.covers_release(manifest, {"r1":self.r1}, done, "PARTIAL"))
+            self.assertFalse(jobs.covers_release(manifest, rows, done, "FINAL"))
+            for change in (self.r2, dict(missing, reason="New reason"), dict(missing, status="ERROR")):
+                self.assertFalse(jobs.covers_release(manifest, dict(rows, r2=change), done, "PARTIAL"))
 
     def test_deliver_grants_both_requested_viewers_before_notifying_c3(self):
         recipe = {"r1": self.expected["r1"]}

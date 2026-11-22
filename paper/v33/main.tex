@@ -70,7 +70,7 @@ We also localize vocal changes relative to clean $C$ with three separators.
 
 SonicMasterDataset is the primary corpus. We reserved 24 validation
 tracks for input-separator selection and 307 separate tracks for evaluation
-(279 FOCUS, 213 vocal). Validation loss can guide upstream checkpoint
+(279 FOCUS/vocal, 213 vocal). Validation loss can guide upstream checkpoint
 choice, so exposure of the released weights remains uncertain.
 MedleyDB supplies recorded vocals for a supplementary check.
 
@@ -283,11 +283,11 @@ Official & \pending & Signed authorization required\\
 \label{tab:protocol}
 \end{table}
 
-SonicMasterDataset is the primary corpus for localization and method
-evaluation. Development tracks belong to its training catalog, with
-seven variants per track. Supplementary EXT pairs 30-s mixtures with
-original vocals from the MUSDB18-HQ training split~\cite{musdbhq}. HTDemucs and
-SCNet-small used MUSDB for training~\cite{demucsweights,scnetweights}.
+Development uses seven variants per training-catalog track. The 24
+selector and 279 FOCUS/vocal tracks had 303 distinct clean PCM hashes
+on each support (full clip and scored prefix). EXT uses 30-s mixtures
+and recorded vocals from the MUSDB18-HQ training split~\cite{musdbhq}.
+HTDemucs and SCNet-small trained on MUSDB~\cite{demucsweights,scnetweights}.
 
 \subsection{Canonical Rendering}
 PR5 uses FP32 with autocast off and matmul/cuDNN TF32 enabled.

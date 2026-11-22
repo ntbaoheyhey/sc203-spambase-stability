@@ -1,0 +1,68 @@
+{
+  "status": "COMPLETE",
+  "coverage": {
+    "separator_selection": {
+      "n_sources": 24,
+      "n_variants": 168,
+      "distinct_native_pcm": 24,
+      "distinct_scored_pcm": 24
+    },
+    "held_out_for_design": {
+      "n_sources": 279,
+      "n_variants": 1580,
+      "distinct_native_pcm": 279,
+      "distinct_scored_pcm": 279
+    }
+  },
+  "inputs": [
+    {
+      "ref": "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+      "layout": "selector_stage",
+      "role": "separator_selection",
+      "sha256": "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662",
+      "roster_sha256": "b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-stage-e001-r1",
+      "layout": "val_eval_stage",
+      "role": "held_out_for_design",
+      "sha256": "1bad69b519605d06da9951cb51cc9775000d9fdabe8c3dba715b1d8784d896f6",
+      "roster_sha256": "eb298ebfe562150835ffc4f3d3c7c2980444e17efe9910ad629cd086da3c5239"
+    },
+    {
+      "ref": "cementtttt/sc203-c3-v34-val-eval-stage-e002-e004-r1",
+      "layout": "val_eval_stage",
+      "role": "held_out_for_design",
+      "sha256": "b3b22bc899d9920f14b19ea5f19f954615adcb4f1df000a20ad0fca954cf4227",
+      "roster_sha256": "60fbbc7834678efcc844b6f3cb8c8bf711aec0f4b2817b77a5a9d476b60dd487"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-stage-e005-e008-r1",
+      "layout": "val_eval_stage",
+      "role": "held_out_for_design",
+      "sha256": "2fb6b3e147023c18bfb79f1d25789f2a5f0a5fa53e23ab6ea363df6014cd7b49",
+      "roster_sha256": "acc8f89200a133187c5cb79f90f73d7e8397665e7b7be3f5b2ac43056a5aeefd"
+    },
+    {
+      "ref": "cementtttt/sc203-c3-v34-val-eval-stage-e009-e012-r1",
+      "layout": "val_eval_stage",
+      "role": "held_out_for_design",
+      "sha256": "bdcbb09eea8e7654393eb57f6e63bb7278339e48c454739eacb3c93d8240c741",
+      "roster_sha256": "edd23fbc32464d1371e79d854ff1b0433deeeaee85a05313b0f9f4213aced304"
+    }
+  ],
+  "n_distinct_flac": 303,
+  "n_duplicate_groups": 0,
+  "n_cross_role_native_groups": 0,
+  "n_cross_role_scored_groups": 0,
+  "sources_with_multiple_encoded_c": 0,
+  "pcm_representation": "original stereo interleaved signed little-endian int32 from libsndfile",
+  "native_frames": 1323000,
+  "scoring_support": [
+    0,
+    1320960
+  ],
+  "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+  "scope": "staged selector and FOCUS/vocal evaluation excerpts",
+  "upstream_checkpoint_exposure": "unknown"
+}

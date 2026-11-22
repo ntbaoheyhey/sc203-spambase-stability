@@ -36,6 +36,16 @@ def received(stream, lane, message_id):
                for match in HEADER.finditer(stream.read()))
 
 
+def inbox_ids(lane):
+    """Include legacy full items and new pointers under the same stable IDs."""
+    path = Path.home() / "Documents/ChatGPT/sc203-lanes" / f"INBOX_{lane}.md"
+    if not path.is_file():
+        return set()
+    with path.open(encoding="utf-8") as inbox:
+        fcntl.flock(inbox, fcntl.LOCK_SH)
+        return {m[3] for m in HEADER.finditer(inbox.read()) if lane in m[2].split(",")}
+
+
 def pointer(directory, stamp, lane, message_id, kind):
     with locked(directory / f"INBOX_{lane}.md") as inbox:
         if received(inbox, lane, message_id):

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 from build_scoring_batch_v34 import ASSETS, WHEELS
@@ -17,6 +18,11 @@ GRID = (0,5,10,15,20,25,30,35,40,45,50,60,70,80,90,100)
 WORKER = Path('src/lanes/c3/ext_assess_v35.py')
 
 
+def ext_worker_source():
+    # The original EXT batches include the executable bytes in their resume key.
+    return subprocess.check_output(['git','show','83ce298eac92c06251fcd123d2893c618c89d58a:'+str(WORKER)],text=True)
+
+
 def locator(loc):
     path = Path(loc['path'])
     if (type(loc['version']) is not int or loc['version'] < 1 or path.is_absolute() or '..' in path.parts
@@ -25,6 +31,15 @@ def locator(loc):
     if 'sha256' in loc and len(loc['sha256'])!=64:
         raise ValueError('Malformed SHA256')
     return loc
+
+
+def mixture_runtime_files():
+    files = {}
+    names=['scorer_v33.py','manifest_v33.py','c1_runtime.py','c1_sources.json','c1_metric_pins.json',
+           'msr.py','lsd.py','sonicmaster_types.py','vendor/msrkit/calculate_metrics.py']
+    for name in ['src/lanes/c3/eval/'+n for n in names]+['src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py','src/lanes/c3/devfit32_batch_v34.py']:
+        files[name]=pinned(name).decode()
+    return files
 
 
 def assessment(owner, kind, shared_paths, candidates, controls, reference, components, resume, seconds):
@@ -98,15 +113,12 @@ def assessment(owner, kind, shared_paths, candidates, controls, reference, compo
     else:
         sep,bundle={},{}
         kernels.add(ASSETS);datasets=[WHEELS]
-        names=['scorer_v33.py','manifest_v33.py','c1_runtime.py','c1_sources.json','c1_metric_pins.json',
-               'msr.py','lsd.py','sonicmaster_types.py','vendor/msrkit/calculate_metrics.py']
-        for name in ['src/lanes/c3/eval/'+n for n in names]+['src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py','src/lanes/c3/devfit32_batch_v34.py']:
-            files[name]=pinned(name).decode()
+        files.update(mixture_runtime_files())
     for ref in resume:
         producer,slug=ref.split('/');guard(producer,ref)
         if producer!=owner or not slug.startswith('sc203-c3-v34-ext-assess-'):raise ValueError('Unexpected resume source')
         kernels.add(ref)
-    recipe=hashlib.sha256(json.dumps([DESIGN,kind,rows,components,files,WORKER.read_text()],sort_keys=True).encode()).hexdigest()
+    recipe=hashlib.sha256(json.dumps([DESIGN,kind,rows,components,files,ext_worker_source()],sort_keys=True).encode()).hexdigest()
     spec=dict(design=DESIGN,kind=kind,account=owner,stage=common['stage'],rows=rows,catalog={s:catalog[s] for s in sources},
               energies={s:energies[s] for s in sources},pin=sep,bundle=bundle,files=files,components=components,
               resume=resume,recipe=recipe,missing_at_release=reasons,worker_seconds=seconds-min(360,seconds//5))
@@ -125,4 +137,4 @@ if __name__=='__main__':
                 include_failed=True,optional_on_failure={'measurements.csv'})
     else:
         s,k,d=assessment(a.owner,a.kind,a.shared,a.hc1,a.blend,a.references,a.components,a.resume,a.seconds)
-        submit(a.owner,a.name,program(WORKER,s,'ext_scores'),kernels=k,datasets=d,gpu=a.kind=='vocal',timeout=a.seconds)
+        submit(a.owner,a.name,program(WORKER,s,'ext_scores',worker_source=ext_worker_source()),kernels=k,datasets=d,gpu=a.kind=='vocal',timeout=a.seconds)

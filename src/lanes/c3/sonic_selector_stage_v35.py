@@ -1,4 +1,4 @@
-"""Read the original VAL selector pairs at the registered revision on private Kaggle."""
+"""Stage the registered SonicMaster VAL role from its frozen Parquet locators on Kaggle."""
 import hashlib
 import io
 import json
@@ -24,11 +24,21 @@ def main(spec, out):
     if not root.is_dir() or root.parent.name != 'kaggle' or Path.cwd().name != 'working':
         raise RuntimeError('Selector staging requires Kaggle')
     items = {r['row_id']: r for r in spec['rows']}
-    expected = {f'{sid}_deg{i}' for sid in spec['source_ids'] for i in range(1, 8)}
-    if (spec['role'] != 'separator_selection' or len(spec['source_ids']) != 24
-            or len(items) != len(expected) or items.keys() != expected
-            or any(r['inner_split'] != 'val' or r['vocal_label'] != 'vocal' for r in items.values())):
-        raise ValueError('Expected the complete reserved selector roster')
+    if len(items) != len(spec['rows']) or any(r['inner_split'] != 'val' for r in items.values()):
+        raise ValueError('Expected distinct registered VAL rows')
+    if spec['role'] == 'separator_selection' and out.name == 'selector_stage':
+        expected = {f'{sid}_deg{i}' for sid in spec['source_ids'] for i in range(1, 8)}
+        if (len(spec['source_ids']) != 24 or items.keys() != expected
+                or any(r['vocal_label'] != 'vocal' for r in items.values())):
+            raise ValueError('Expected the complete reserved selector roster')
+    elif spec['role'] == 'held_out_for_design' and out.name == 'val_eval_stage':
+        if (spec['evaluation_sha256'] != '62b453c08515a07e2335814fbb8b957de8bcc230275d43e95a6ddaafe4413c37'
+                or {r['source_id'] for r in items.values()} != set(spec['source_ids'])
+                or set(spec['source_ids']).intersection(spec['selector_source_ids'])
+                or any(r['design_role'] != spec['role'] or r['focus_union'] is not True for r in items.values())):
+            raise ValueError('Evaluation slice differs from the separate C1-171 FOCUS/vocal population')
+    else:
+        raise ValueError('Unexpected SonicMaster VAL role or destination')
     start = time.monotonic()
     out.mkdir(exist_ok=True)
     rows = {k: dict(row_id=k, source_id=r['source_id'], status='PENDING', reason='NOT_STAGED',
@@ -49,9 +59,10 @@ def main(spec, out):
     save()
     for ref in spec['resume']:
         slug = ref.split('/')[1]
-        prior, = [p for p in root.rglob('selector_stage/manifest.json') if slug in p.parts]
+        prior, = [p for p in root.rglob(out.name + '/manifest.json') if slug in p.parts]
         manifest = json.loads(prior.read_text())
-        if manifest['roster_sha256'] != spec['roster_sha256'] or manifest['ref'] != ref:
+        if (manifest['roster_sha256'] != spec['roster_sha256'] or manifest['ref'] != ref
+                or manifest['role'] != spec['role'] or manifest['revision'] != spec['revision']):
             raise ValueError('Selector checkpoint identity differs')
         for entry in manifest['rows']:
             if entry['status'] != 'READY':
@@ -109,7 +120,7 @@ def main(spec, out):
                         if isinstance(meta, str):
                             meta = json.loads(meta)
                         if (ids['id'][i].as_py() != r['row_id'] or meta['split'] != 'val'
-                                or str(meta['source_id']) != r['source_id'] or meta['vocalinstrumental'] != 'vocal'
+                                or str(meta['source_id']) != r['source_id'] or meta['vocalinstrumental'] != r['vocal_label']
                                 or meta['degradations_specifics'] != r['types']
                                 or any(meta.get(k) != r[k] for k in ('prompt', 'clip_start', 'clip_end',
                                                                      'hidden_clipping', 'degradation_tracking'))):
@@ -135,7 +146,7 @@ def main(spec, out):
                         entry.update(locators, status='READY', reason='')
                     del audio
             save()
-            print('SELECTOR_STAGE', name, sum(r['status'] == 'READY' for r in rows.values()), flush=True)
+            print(out.name, name, sum(r['status'] == 'READY' for r in rows.values()), flush=True)
         except Exception as exc:
             status = getattr(getattr(exc, 'response', None), 'status_code', None)
             reason = f'{type(exc).__name__} HTTP {status}' if status else type(exc).__name__
