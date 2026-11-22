@@ -279,3 +279,9 @@ Trong cùng lượt CPU, C3 đo LSD tại PQ bản phối của ứng viên trê
 ## Phân rã mô tả C1-149 theo nhãn nguồn của FOCUS
 
 Sau kết quả tổng đã có K4 và trước khi tính thành phần, C3 xét riêng đóng góp của nguồn có giọng và nguồn nhạc cụ vào hiệu bản phối của C1-149. Dùng đúng C2-147 ở w=0,50, FOCUS 28/140, hai lưới ablation, cùng thứ tự nguồn và 10.000 lượt seed 20261120. Mỗi lượt tìm mọi nghiệm tại PQ toàn FOCUS, chọn đối chứng mạnh nhất cho từng fidelity rồi dùng cùng nghiệm đó ở cả hai nhóm. Nếu nhiều w cho cùng giá trị cao nhất, chọn w thấp nhất và ghi số lượt hòa. Tính đóng góp trên mẫu số toàn lượt và hiệu trung bình trong nhóm có mặt. Hai đóng góp phải cộng thành hiệu FOCUS ở từng lượt. Khoảng của đóng góp dùng các lượt có giao, khoảng của trung bình trong nhóm cần thêm ít nhất một nguồn của nhóm. Nhóm có giọng gồm đủ bảy biến thể một bài. Nhóm nhạc cụ có các biến thể đơn đủ điều kiện FOCUS. Phép phân rã này mô tả hai nhóm bài có cả nhãn nguồn và cơ cấu lỗi khác nhau, chỉ trên bản phối DEV_FIT.
+
+## C2-163 · xuất sớm hiệu ghép PQ từ các batch đã hoàn tất
+
+C2 cần hiệu của H-C1 w=0,50 trước hai ablation tại PQ riêng của dark, comp và volume. Bốn batch PQ/fast đã hoàn tất, còn hai batch ViSQOL/CLAP đang chạy. C3 dùng một lượt CPU private cho cả 12 hiệu. Lượt này đọc đúng bốn bảng điểm, gồm E3 ở w=0 cho các alias PCM. Nó dùng cùng tập biến thể đơn đã khóa, các nghiệm PQ và hàm lấy lại nguồn như bảng ghép đầy đủ. Điểm trung bình ngoài miền đối chứng được để trống, còn khoảng phân vị trên các lượt có giao đi kèm độ phủ và số lượt cùng thuận trên 10.000.
+
+Khi ghép chất lượng, dùng kho lượt FAD của hc1-operating-quality32-k4-r1 trên Kaggle. Kho này đã kế thừa các lượt của baseline và có thêm H-C1. Việc dùng lại từng lượt phụ thuộc vào khóa nội dung gồm mã FAD, vector, panel và lượt lấy lại nguồn.

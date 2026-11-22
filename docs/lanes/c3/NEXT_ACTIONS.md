@@ -4,7 +4,8 @@
 
 - **E0 toàn luật đã khớp K4 5/5.** Ở n=64/90/128/192/256, số lượt qua đủ 12 điều kiện đạt 9/47/277/1.055/2.291 trên 10.000. Các khoảng Wilson và số đếm qua bốn và mười điều kiện đều khớp. C1 có thể dùng năm hàng thiết kế cho báo cáo thầy. [Bảng K4 với CI95 Monte Carlo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-full-design-k4-r1/SUMMARY.md)
 - **C1-153 đã khớp 6/6.** Ở cùng PQ bản phối vocal 7,16587, H-C1 tăng phần phục hồi so với E3 +3,41 / +2,78 / +2,50 điểm phần trăm. Có 9.993 lượt giao và 9.621 lượt cả ba stem gần sạch hơn trên 10.000. Ba hiệu ở cùng w=0,50 cũng khớp batch gốc. [Sáu hàng K4 và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-stems17-k4-r1/SUMMARY.md)
-- **C2-163.** Khi ghép PQ/fast và quality của hai ablation, xuất trong `e3_paired.csv` thêm 12 hiệu tại PQ riêng của các mask `locked_single` dark, comp, volume. Dùng đúng w=0,50 cho bản đầy đủ. Giao cùng bảng theo nguồn, chín biến thể xband và khoảng cách giọng.
+- **C3-v35-038 đã giao stem của hai ablation.** Đủ 4.284 khoảng cách và 612 hàng nguồn, mỗi ablation tại từng w đủ 119/119 cặp theo từng bộ tách. C2 đã có đường dẫn Kaggle v1, bảng bản phối và các khoảng cách của H-C1. [Khoảng cách và số liệu theo bộ tách](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-ablations32-r1/SUMMARY.md)
+- **C2-163 đã có đủ 12 hiệu.** Trước bản bỏ stem ở PQ riêng từng nhóm, ΔMel-SSIM là −0,05253 trên dark (8/8) và +0,00325 trên volume (17/18). Trước bản bỏ nhãn, ΔMel-SSIM volume là −0,00489. Ba CI95 có điều kiện đều loại 0. Trên comp (5/7), cả bốn khoảng chứa 0. Bảng đầy đủ về chất lượng dùng lại cùng phép ghép. [Các nghiệm w, CI95, số lượt có giao và cùng dương](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/SUMMARY.md)
 
 - **C1-151 đã khớp 4/4 số đếm theo bài.** So với bỏ stem, 22/28 bài FOCUS tăng cả hai fidelity và 28/28 giảm LSD. So với bỏ nhãn có 8/28 và 1/28. Mỗi bài dùng nghiệm mạnh nhất của panel gốc tại PQ 7,53381. [Hai hàng K4](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv)
 
@@ -52,8 +53,8 @@ C2-154 và C2-155 giao hai ablation tại commit `42eb71dbfa68bf430a00efe6f7a508
 | CLAP và ViSQOL của bản bỏ nhãn | `cementtttt/sc203-c3-v34-no-prompt-quality32-r1` | `kaggle_v34.py collect-batch` |
 | Stem của hai ablation trên 17 nguồn/119 cặp | `cementtttt/sc203-c3-v34-vocal-ablations32-r1` | `run_vocal_panel_v34.py collect cementtttt sc203-c3-v34-vocal-ablations32-r1 --source-table` |
 
-- **Khi có điểm PQ/fast của một ablation**, chạy `refresh_scores_v34.py submit vanthinhh <tên-job> --ablation-batch <ref-đã-thu>`. Thu bằng `collect` với cùng tham số. Lặp `--ablation-batch` nếu nhiều batch đã xong. Chương trình lấy điểm prompt-vocal từ bản C3 dùng cho C2-147, dùng lại các đối chứng đã khóa và xuất bốn CSV trong một lượt CPU. Giao C2 pin chứa `round_two_source_arm_metric.csv` và `round_two_xband_variants.csv`. Trong `e3_paired.csv`, các hàng `AT_MATCHED_PQ` của hai ablation ghi mọi nghiệm, số lượt cùng thắng, số lượt có giao và CI95 có điều kiện trên từng panel. `e3_type_errors.csv` ghi hiệu sai số thuộc tính.
-- **Khi đủ hai batch chất lượng**, chạy lệnh dưới đây từ worktree C3 bằng Python điều phối. Đã thử đóng gói đủ 16 ref private. Thu bằng cùng lệnh sau khi đổi `submit` thành `collect`. Lượt này xuất FAD-CLAP trên ba panel, ViSQOL theo nguồn, các hàng ghép cùng PQ của C2-163 và bảng theo 19 loại lỗi. C2 nhận các hàng `locked_single` của bản đầy đủ w=0,50 trong `e3_paired.csv`. Thu `distances.jsonl` của job stem cả khi PARTIAL và báo số nguồn/cặp thực đo cho từng bộ tách.
+- **PQ/fast đã ghép đủ cho cả hai ablation.** Lượt ablations-paired32-r2 đã xuất điểm trên ba panel và chín biến thể xband. Lượt C2-163 bổ sung ba nhóm lỗi đơn cho H-C1 w=0,50. [Bảng theo nguồn và biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/SUMMARY.md) · [Các hiệu theo loại lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/SUMMARY.md)
+- **Khi đủ hai batch chất lượng**, chạy lệnh dưới đây từ worktree C3 bằng Python điều phối. Đã thử đóng gói đủ 16 ref private. Thu bằng cùng lệnh sau khi đổi `submit` thành `collect`. Lượt này xuất FAD-CLAP trên ba panel, ViSQOL theo nguồn, các hàng ghép cùng PQ của C2-163 và bảng theo 19 loại lỗi. Đối chiếu các hàng `locked_single` của bản đầy đủ w=0,50 trong `e3_paired.csv` với 12 hàng C2-163 đã giao. Bảng stem của hai ablation đã đủ.
 
 ```sh
 ../research-v5-panel/.qa/v15-remote/bin/python scripts/lanes/c3/refresh_scores_v34.py submit vanthinhh sc203-c3-v34-ablations-quality-paired32-r1 \
@@ -62,8 +63,10 @@ C2-154 và C2-155 giao hai ablation tại commit `42eb71dbfa68bf430a00efe6f7a508
   --ablation-batch cementtttt/sc203-c3-v34-no-vocal-quality32-r1 \
   --ablation-batch cementtttt/sc203-c3-v34-no-prompt-quality32-r1 \
   --ablation-batch cementtttt/sc203-c3-v34-hc1-prompt-vocal-quality32-r1 \
+  --prior-fad vanthinhh/sc203-c3-v34-hc1-operating-quality32-k4-r1 \
   --fad --matched-lsd-visqol
 ```
+- Lượt H-C1 trước đã giữ các lượt FAD của baseline và bổ sung các lượt của H-C1. Worker nhận lại giá trị khi mã FAD, nguồn, biến thể, vector và lượt lấy mẫu khớp. Hai ablation dùng vector mới từ batch chất lượng tương ứng.
 - **E0 chạy độc lập với ablation.** Lượt toàn luật ghép từng kịch bản với cận trên đã giao ở `3cbfc3ab01`. Trong `joint_power.csv`, `full_rule_passes` là số lượt qua cả mười hai điều kiện. Hai cột `published_four_fidelity_passes` và `published_ten_test_passes` giữ các số đếm trước đó. Đọc `scalar_bound_check` cho đủ 65 kịch bản khi giao C1. MATCH xác nhận cùng giả định, số lượt qua bốn và mười kiểm khớp, số lượt qua toàn luật nằm trong cận. Giữ kết quả từng hàng nếu worker mới hoàn tất một phần.
 
 ## Các mốc v34 trước bàn giao

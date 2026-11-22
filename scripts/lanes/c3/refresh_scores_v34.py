@@ -4,12 +4,13 @@ import csv
 import json
 from pathlib import Path
 from kaggle_v34 import program,submit,collect,TABLES
-from run_focus_v34 import inputs,TABLES as FOCUS_TABLES
+from run_focus_v34 import FOCUS_PIN, inputs,TABLES as FOCUS_TABLES
 from devfit32_inputs_v34 import E3_VISQOL_REF, OUT, cohort, e3_visqol_rows, prior_reference_clap
 from recover_blend_scalars_v34 import REF as BLEND_RECOVERY, TARGET as BLEND_SCALARS
 
 ROUND_TWO_QUALITY = 'cementtttt/sc203-c3-v34-hc1-prompt-vocal-quality32-r1'
-OPERATING_CONTROLS = ('vanthinhh/sc203-c3-v34-e3-pq-fast32-r2','vanthinhh/sc203-c3-v34-dft0-pq-fast32-r1',
+E3_PQ_FAST = 'vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
+OPERATING_CONTROLS = (E3_PQ_FAST,'vanthinhh/sc203-c3-v34-dft0-pq-fast32-r1',
                       'vanthinhh/sc203-c3-v34-blend32-r1',BLEND_RECOVERY,
                       'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1')
 QUALITY_CONTROLS = ('cementtttt/sc203-c3-v34-e3-reference-clap32-r1','cementtttt/sc203-c3-v34-blend32-extras-resume-r1',
@@ -54,6 +55,8 @@ if __name__=='__main__':
     p.add_argument('--round-two-inputs',action='store_true',help='Include source means and original xband variants for C2')
     p.add_argument('--ablation-batch',metavar='BATCH',action='append',
                    help='Compare prompt-vocal with available ablations. Repeat for additional batches. Add --fad for the quality profile.')
+    p.add_argument('--ablation-types-only',action='store_true',
+                   help='Export the twelve C2-163 matched contrasts using the two completed PQ/fast ablation batches.')
     p.add_argument('--round-two-profile',metavar='QUALITY_BATCH',action='append',
                    help='Complete C2-144 across panels, types and groups with the frozen quality K4. Repeat for separate quality checkpoints.')
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
@@ -82,14 +85,19 @@ if __name__=='__main__':
             p.error('--frozen-vocal-controls uses C2-147 and the locked 16-knot blend')
         args.grid_points = 16
         args.batch = list(OPERATING_CONTROLS)
+    if args.ablation_types_only and (not args.ablation_batch or args.fad or args.matched_lsd_visqol):
+        p.error('--ablation-types-only requires PQ/fast --ablation-batch inputs')
     if args.ablation_batch:
-        if any(value for key,value in vars(args).items() if key not in {'action','owner','name','ablation_batch','fad','matched_lsd_visqol'}):
+        allowed = {'action','owner','name','ablation_batch','ablation_types_only','fad',
+                   'prior_fad','matched_lsd_visqol'}
+        if any(value for key,value in vars(args).items() if key not in allowed):
             p.error('--ablation-batch uses the published prompt-vocal reference and the locked controls')
         args.grid_points = 16
-        args.batch = list(dict.fromkeys([*OPERATING_CONTROLS,*args.ablation_batch]))
+        controls = (E3_PQ_FAST,) if args.ablation_types_only else OPERATING_CONTROLS
+        args.batch = list(dict.fromkeys([*controls,*args.ablation_batch]))
         if args.fad:
             args.e3 = args.prior_reference_clap = True
-            args.prior_fad = ['vanthinhh/sc203-c3-v34-allarms-full32-r1']
+            args.prior_fad = args.prior_fad or ['vanthinhh/sc203-c3-v34-allarms-full32-r1']
             args.batch.extend(QUALITY_CONTROLS)
     delivered_quality = args.round_two_profile or args.frozen_joint_power
     quality_batches = list(dict.fromkeys([ROUND_TWO_QUALITY,*delivered_quality])) if delivered_quality else []
@@ -224,6 +232,8 @@ if __name__=='__main__':
         if args.frozen_vocal_controls:outputs={'frozen_vocal_controls.csv'}
         if args.ablation_batch:
             outputs={'round_two_source_arm_metric.csv','round_two_xband_variants.csv','e3_paired.csv','e3_type_errors.csv'}
+            if args.ablation_types_only:
+                outputs={'ablation_matched_types.csv'}
             if args.fad:
                 outputs.update(('fad32.csv','source_arm_metric.csv','arm_summary.csv','iad_by_type_private.csv'))
         if args.frozen_joint_power or args.frozen_scalar_power:
@@ -255,9 +265,11 @@ if __name__=='__main__':
     else:
         if not args.batch and not (OUT/'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl').is_file():
             raise ValueError('Provide a completed batch or the saved reference scalar checkpoint')
-        if args.fad_only or args.blend_k4_w0250_from or args.vocal_blend_k4 or frozen_check:
+        if args.fad_only or args.blend_k4_w0250_from or args.vocal_blend_k4 or frozen_check or args.ablation_types_only:
             lock, rows = cohort()
             spec = dict(lock=lock, rows=rows, data=[], expected=[])
+            if args.ablation_types_only:
+                spec['focus_pin'] = FOCUS_PIN
         else:
             spec = inputs()
             original = OUT/'devfit32_v34'/E3_VISQOL_REF.split('/')[1]
@@ -284,6 +296,8 @@ if __name__=='__main__':
                     spec['frozen_vocal_controls'] = frozen_blend_stem_inputs(spec['rows'],spec['lock'],plan)
                 elif args.ablation_batch:
                     spec['ablation_contrasts'] = True
+                    if args.ablation_types_only:
+                        spec['ablation_types_only'] = plan['arm']
                 args.e0_candidate_family = family
             elif args.frozen_joint_power or args.frozen_scalar_power or args.round_two_profile:
                 type_margins={v['label']:v['margin'] for v in plan['limits'].values() if 'label' in v}

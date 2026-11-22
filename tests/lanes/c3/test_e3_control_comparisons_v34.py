@@ -67,9 +67,14 @@ class StrengthMatch(unittest.TestCase):
             spec = dict(rows=members, data=data, focus_pin='0096927e2665a03bf21786d93b3a0c1c21c72ce6')
             with patch.object(worker, 'draws', lambda n: np.tile(np.arange(n), (4, 1))):
                 worker.summarize(spec, Path(dest), target_arms=[target])
+                worker.summarize(dict(spec,ablation_types_only=target),Path(dest),target_arms=[target])
             with (Path(dest)/'e3_paired.csv').open() as stream:
                 selected = [row for row in csv.DictReader(stream) if row['scope']=='locked_single'
                             and row['reference'] in {f+'_AT_MATCHED_PQ' for f in worker.ABLATIONS}]
+            with (Path(dest)/'ablation_matched_types.csv').open() as stream:
+                reader = csv.DictReader(stream)
+                fields = reader.fieldnames
+                self.assertEqual(list(reader), [{key: row[key] for key in fields} for row in selected])
         self.assertEqual(len(selected), 12)
         for row in selected:
             self.assertEqual((row['n_sources'], row['n_pairs'], row['joint_supported_draws']), ('2', '3', '4'))

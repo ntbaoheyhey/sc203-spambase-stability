@@ -212,6 +212,9 @@ def main(spec,out):
         if not practical_families(arm for _,arm in scores).intersection(ABLATIONS):
             raise ValueError('The supplied batches contain no scored round-two ablation')
         out.mkdir(exist_ok=True)
+        if spec.get('ablation_types_only'):
+            compare_arms(spec,out,target_arms=[spec['ablation_types_only']])
+            return
         export_round_two_inputs(members,scores,aliases,out)
         compare_arms(spec,out,target_arms=operating_grid(spec))
         if spec.get('run_fad'):
