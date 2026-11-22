@@ -92,6 +92,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
     elif entry == 'main_selector':
         planned_sources = len({row['source_id'] for row in spec['rows']})
         purpose = 'Compare three input separators with the frozen H-C1 decoder on ' + scope
+        if spec.get('selector_purpose') == 'timing_only':
+            purpose = 'Measure the C1-181 linked two-T4 selector timing chain across three input separators'
     elif entry in ('main_ext_hc1','main_ext_resume'):
         planned_sources = len({row['source_id'] for row in spec['rows']})
         purpose = ('Check frozen H-C1 FLOAT replay and resume on four development effects'
@@ -143,6 +145,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
            if entry in ('main_ext_hc1','main_ext_resume') else {}),
         **({'selector_request': spec['request'], 'input_versions': spec['input_versions']}
            if entry == 'main_selector' else {}),
+        **({'selector_purpose': spec['selector_purpose'], 'input_manifest': spec['input_manifest']}
+           if spec.get('selector_purpose') else {}),
         **({'primary_request': 'C1-171', 'input_versions': spec['input_versions']} if entry == 'main_val_primary' else {})))
     print(json.dumps(dict(folder=str(folder.relative_to(ROOT)), ref=ref, segments=len(spec.get('segments', [])))))
 

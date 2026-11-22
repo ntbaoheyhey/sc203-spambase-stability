@@ -10,7 +10,39 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
 
-def staged_pipeline(spec, summary, measured_rows):
+def selector_device_probe():
+    import torch
+    visible = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+    physical, driver_error = [], None
+    try:
+        query = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+            capture_output=True, text=True, check=True, timeout=15,
+        )
+        physical = [line.strip() for line in query.stdout.splitlines() if line.strip()]
+    except (OSError, subprocess.SubprocessError) as exc:
+        driver_error = str(exc)
+    return dict(physical_devices=physical, cuda_devices=visible, driver_error=driver_error,
+                torch_version=str(torch.__version__), cuda_version=torch.version.cuda,
+                cuda_visible_devices_at_entry=os.environ.get("CUDA_VISIBLE_DEVICES"))
+
+
+def selector_preflight_reason(spec, probe):
+    visible = probe["cuda_devices"]
+    if not visible or visible[0].split()[-1] != "T4":
+        return "The frozen separator workload requires a CUDA-visible T4 on device zero"
+    if spec["selector_purpose"] == "timing_only":
+        physical = probe["physical_devices"]
+        if len(physical) != 2 or len(visible) != 2 or any(
+                name.split()[-1] != "T4" for name in physical + visible):
+            return "The timing chain requires two physical and two CUDA-visible T4s before masking"
+        upstream = spec["pr5_stage"]["hardware"]
+        if any(probe[k] != upstream[k] for k in ("torch_version", "cuda_version")):
+            return "The local Torch/CUDA runtime differs from the measured PR5 upstream"
+    return None
+
+
+def staged_pipeline(spec, summary, measured_rows, device_probe=None):
     """Combine separately measured workers only on the same complete fresh keys and hardware."""
     from math import isfinite
     upstream=spec.get("pr5_stage")
@@ -20,6 +52,10 @@ def staged_pipeline(spec, summary, measured_rows):
         return None, "No matching upstream PR5 stage for this development or partial release"
     hardware=upstream.get("hardware") or {}
     devices=hardware.get("allocated_devices") or []
+    if device_probe and (len(device_probe["physical_devices"]) != len(devices)
+            or device_probe["cuda_devices"] != devices
+            or any(name.split()[-1] != "T4" for name in device_probe["physical_devices"])):
+        return None, "The observed physical and CUDA allocations do not match the PR5 stage"
     keys={r["row_id"] for r in spec["rows"]}
     successful={key for key,r in measured_rows.items() if not r["reused"]}
     if (spec["unavailable"] or keys != successful or upstream.get("n_reused") != 0
@@ -41,7 +77,8 @@ def staged_pipeline(spec, summary, measured_rows):
     return values[0]-values[1]+values[2], None
 
 
-def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_errors):
+def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_errors,
+                     device_probe=None, preflight_reason=None):
     from iad.selector import atomic_json
     rows, timing, breakdown = [], [], {}
     timing_fields = ("row_id","source_id","arm","separator","status","reason","reused","measurement_ref",
@@ -62,7 +99,7 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
                 if existing.is_file():
                     rec=json.loads(existing.read_text())
             if rec is None:
-                reason=source.get("reason") or stage_errors.get(model,"This arm has not completed this row")
+                reason=source.get("reason") or preflight_reason or stage_errors.get(model,"This arm has not completed this row")
                 rec=dict(row_id=key,source_id=source["source_id"],arm=arm,separator=model,w=0.5,
                          status=source.get("status","ERROR" if model in stage_errors else "PENDING"),
                          reason=reason,audio=None,reused=False)
@@ -91,7 +128,7 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
             breakdown[model].update(json.loads(failure_info.read_text()))
         breakdown[model].update(per_track=tracks,attempt_error=stage_errors.get(model),
                                 weight_sha256=spec["weights"][model])
-        staged, reason = staged_pipeline(spec,breakdown[model],by_arm)
+        staged, reason = staged_pipeline(spec,breakdown[model],by_arm,device_probe)
         breakdown[model].update(reconstructed_full_pipeline_s=staged,pr5_time_reason=reason,
             directly_measured_full_pipeline_s=None,reconstructed_s_per_audio_s=(
                 staged/breakdown[model]["new_native_audio_s"] if staged is not None else None))
@@ -115,6 +152,8 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
                   selection_release=spec.get("selection_release"),pipeline_sha256=spec.get("pipeline_sha256"),
                   status="FINAL" if all(r["status"]!="PENDING" for r in rows) and spec["release_status"]=="FINAL" else "PARTIAL",
                   rows=rows)
+    if spec.get("selector_purpose"):
+        manifest["selector_purpose"] = spec["selector_purpose"]
     atomic_json(out/"manifest.json",manifest)
     temp=out/"timing.tmp"
     with temp.open("w",newline="") as stream:
@@ -135,6 +174,12 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
                 allocated_gpus=allocated,active_gpus_per_arm=1,gpu_h=wall*allocated/3600,
                 gpu_hours_basis="Measured worker wall times allocated devices; provider allocation lifetime unmeasured",
                 quality_metrics_computed=0)
+    if device_probe is not None:
+        result.update(selector_purpose=spec["selector_purpose"], input_manifest=spec["input_manifest"],
+                      device_probe=device_probe)
+    if preflight_reason:
+        result.update(status="SELECTOR_PREFLIGHT_MISMATCH", preflight_reason=preflight_reason,
+                      n_attempted=0, active_gpus_per_arm=0)
     if spec["split"] == "VAL_PRIMARY":
         result["status"]="COMPLETE_HC1_VAL_PRIMARY" if finished else "PARTIAL_RENDER"
     atomic_json(out/"result.json",result)
@@ -150,6 +195,7 @@ def main_selector(spec, files):
     out=working/spec.get("output_name","selector")
     out.mkdir(exist_ok=True)
     stage="runtime"
+    probe = None
     try:
         with TemporaryDirectory() as folder:
             code=Path(folder)
@@ -160,14 +206,28 @@ def main_selector(spec, files):
                     raise ValueError("Invalid embedded module "+name)
                 path.parent.mkdir(parents=True,exist_ok=True);path.write_text(body)
             sys.path.insert(0,str(code))
-            gpu_preflight()
+            if spec.get("selector_purpose"):
+                probe = selector_device_probe()
+                allocated = len(probe["physical_devices"] or probe["cuda_devices"])
+                reason = selector_preflight_reason(spec, probe)
+                (out/"preflight.json").write_text(json.dumps(dict(
+                    device_probe=probe, reason=reason, selector_purpose=spec["selector_purpose"],
+                    input_manifest=spec["input_manifest"]), indent=2))
+                if reason:
+                    publish_selector(spec, out, {}, started, allocated, (perf_counter_ns()-started)/1e9,
+                                     {}, probe, reason)
+                    print("SELECTOR_PREFLIGHT_MISMATCH", reason, flush=True)
+                    return
+            else:
+                gpu_preflight()
             k0_wheel_runtime(spec)
             import torch
             from iad.data import file_hash
             from iad.ext_render import CHECKPOINT,checked_file
             from iad.train import VAE_CONFIG_SHA
             from iad.selector import atomic_json
-            allocated=torch.cuda.device_count()
+            if probe is None:
+                allocated=torch.cuda.device_count()
             def locate(name,digest):
                 values=[p for p in inputs.glob("**/"+name) if file_hash(p)==digest]
                 if len(values)!=1: raise ValueError("Expected one pinned asset "+name)
@@ -203,7 +263,7 @@ def main_selector(spec, files):
                     detail=out/"arms"/(model+".error.json")
                     errors[model]=(json.loads(detail.read_text())["error"] if detail.is_file()
                                    else f"Trial exited with code {proc.returncode}")
-                result=publish_selector(spec,out,summaries,started,allocated,setup_s,errors)
+                result=publish_selector(spec,out,summaries,started,allocated,setup_s,errors,probe)
             print(json.dumps({k:result[k] for k in ("status","n_ready","n_requested","n_paired_rows","gpu_h")}),flush=True)
     except Exception as error:
         (out/"result.json").write_text(json.dumps(dict(status="ERROR",stage=stage,error=repr(error),

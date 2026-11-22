@@ -73,3 +73,17 @@ X là chính đầu mút blend α=1 ở gain gốc. C3 được lưu private Aud
 C3-v35-065 xác nhận lúc 15:49 UTC ngày 22/11 rằng cả bốn job CPU private v1 cho đầu mút X đang RUNNING. Các lô e001, e002–e004, e005–e008 và e009–e012 dùng cùng tài khoản và hậu tố lô như bảng trên, với tên job `sc203-c3-v34-val-native-x-<lô>-r1`. Bốn yêu cầu bao phủ 1.580 hàng × 3 chỉ số, tức 4.740 ô cần chấm. Độ phủ hoàn tất sẽ lấy từ `val_native_scores/status.json` và `val_native_scores/coverage.csv`. Mã tính điểm ở `09201895531645ce3c20a337db874935d0aa9517`, SHA-256 của bộ chấm là `44795ceac8a5547fdc9b3b2529febc11eec2acff76e0021a0b973cb47181da98`. [Định nghĩa ba chỉ số và độ phủ](../../../src/lanes/c3/sonic_native_cache_v35.py)
 
 C3-v35-066 đã hoàn tất bốn lô C1-174. Đối chiếu trạng thái theo đúng ID cho 1.580/1.580 hàng trên 279 bài, 4.740/4.740 ô READY. Các số đo thực ở kho private của C3. Đường xuất bảng VAL của C3 cũng đã tái hiện cả hai trường hợp C1-177 bằng điểm giả, với cùng mẫu trong tám cột và hiệu. [Ví dụ trọng số đã chạy](../../../outputs/lanes/c3/sonic_eval_v35/c1-177-weighting-fixture/membership.csv) · [Một lô độ phủ kỹ thuật C1-174](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-native-x-e001-r1/status.json)
+
+## C1-183 · Chấm kín các bản đã phát hành
+
+Từ 17:52 UTC ngày 22/11, C3 có thể chấm riêng từng bản của phép đánh giá chính ngay khi nhận đúng waveform đã khóa. Quyết định áp dụng cho các lô tiếp theo của cùng danh sách. C1 chọn bộ tách bằng điểm và thời gian của 24 bài C1-170. Tới khi quyết định đó được ghi, C3 giữ riêng mọi giá trị đánh giá, phân bố và hiệu, kể cả trong log. Thư bàn giao chỉ cần định vị theo phiên bản, ID, độ phủ và lý do kỹ thuật của hàng thiếu. [Vai trò của từng cấu hình](pipeline.json) · [Danh sách đánh giá](evaluation.jsonl)
+
+| Phép đo | Dữ liệu đủ để bắt đầu | Cách dùng lại đầu ra |
+|---|---|---|
+| Bản phối trên hợp FOCUS/vocal | S từ PR5, từng nội điểm blend mà C4 đã giao, H-C1 gốc ở w=0,50 khi C2 giao | Dùng Audiobox PQ của bản phối, Mel-SSIM và Multi-Mel-SNR so với C trên đoạn stereo 44,1 kHz từ mẫu 0 tới trước mẫu 1.320.960. Đầu α=1 dùng cache X của C1-174, đầu α=0 dùng cùng phép đo S. |
+| Khoanh vùng trên bài có giọng | X, C, Cv của chính C và S, qua từng bộ tách HTDemucs, SCNet-small và Mel-Band RoFormer | Mỗi bộ tách dùng z(C) của chính nó. Giữ cả khoảng cách trực tiếp từ z(S) đến z(Cv) cho B. Cùng một bài có thể dùng lại C và Cv cho nhiều biến thể. Phép đo sàn ghi riêng theo dữ liệu thực có. |
+| Giọng của H-C1 so với blend | H-C1 gốc và các nút blend đã giao trên các hàng có giọng | Đo khoảng cách đến cùng z(C). Khi đủ phép ghép, tìm giao theo PQ **bản phối** trên đúng các hàng có điểm giọng của bộ tách đó. |
+
+Mọi phép dùng lại cần khớp âm thanh, tham chiếu, đoạn chấm và cấu hình đo. C1-177/178 quy định trọng số theo bài và phép nhạy theo nghệ sĩ. Ước lượng đưa vào báo cáo và bản thảo cần C3 tính lại từ đầu ra gốc. [Quy tắc ghép, lượt thiếu giao và CI95](../SONIC_VAL_DESIGN.md)
+
+Ở thời điểm phát hành C1-183, C3-v35-068 đã giao `vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1` v1, gồm 141 S trên 24 bài và 24 Cv sạch. Trong đó có 19 bài có giọng với 133 biến thể có đủ định vị X/C/Cv/S. C4 đã giao v001 và v002, tổng cộng 39 hàng trên 7 bài, 546 bản phối ở các nội điểm và 78 khóa trỏ tới X hoặc S. Lô đầu là `hoangan269/sc203-c4-v35-val-blend-v001-00bdca14cff9-r1` v1, mục `c4-val-blend/manifest.json`. Các số này đếm đầu vào đã giao. Mẫu số cho hiệu thực nghiệm lấy từ những hàng C3 đo đủ cho chính phép so đó.
