@@ -170,14 +170,17 @@ def summary_md(rows, effects, gpu_slug, matched):
             return f"{number(r['mean_delta'])} [{number(r['ci95_low'])} đến {number(r['ci95_high'])}]"
         lines.append(f"| {MODELS[m]} | {entry['n_paired_songs']} / {entry['n_paired_artists']} | {interval(entry)} | {interval(a)} | {number(a['difference_from_song_mean'])} |")
     missing = sorted({r['track'] for r in rows if not r['active']})
-    lines += ['', 'Trong 40 đoạn đăng ký, ' + str(len({r['source_id'] for r in rows if r['active']})) +
-              ' đoạn có năng lượng giọng đạt ngưỡng 10⁻¹⁰. Hai đoạn im là ' + ' và '.join(missing) +
+    n_registered = len({r['source_id'] for r in rows})
+    n_active = len({r['source_id'] for r in rows if r['active']})
+    inactive = ' và '.join(missing)
+    lines += ['', f'Trong {n_registered} đoạn đăng ký, {n_active}' +
+              ' đoạn có năng lượng giọng đạt ngưỡng 10⁻¹⁰. Các đoạn dưới ngưỡng gồm ' + inactive +
               '. Stem giọng của Hop Along – Sister Cities có lẫn tiếng nhạc cụ. [Khoảng cách, độ phủ và lý do theo bài](distances_k4.csv)',
               '', 'CI95 mô tả dùng 10.000 lượt lấy lại bài ghép, seed 20261120. Phép nhạy tính trung bình trong từng tên ghi công rồi lấy lại các tên với xác suất bằng nhau, giữ cả nhóm bài. '
               'C3 tính lại khoảng cách từ các stem FLOAT đã lưu và V gốc trên Kaggle, rồi tính độc lập sáu trung bình và CI95. '
               '[Đối chiếu sáu hiệu](effects_k4.csv) · [Khoảng cách GPU](../' + gpu_slug + '/distances.csv)',
               '', 'Các đoạn thuộc phần train của MUSDB18-HQ. HTDemucs và SCNet-small có MUSDB trong dữ liệu huấn luyện được công bố. '
-              'Kết quả mô tả vòng codec sạch trên panel MedleyDB này. [Ghi chú dữ liệu huấn luyện của từng bộ tách](../../../../../docs/lanes/c1/learn/ext_original_vocal_v35.md)']
+              'Kết quả mô tả vòng codec sạch trên panel MedleyDB này. [Ghi chú dữ liệu huấn luyện của từng bộ tách](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/19f392051bee87657b3957bb9a423aa85f899e12/docs/lanes/c1/learn/ext_original_vocal_v35.md)']
     return '\n'.join(lines) + '\n'
 
 

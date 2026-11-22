@@ -3,7 +3,8 @@
 ## C1-161 trên 40 đoạn MedleyDB
 
 - Đã đo năng lượng stem giọng trên 40/40 đoạn. Có 38 đoạn đạt ngưỡng, đại diện đủ 30 nghệ sĩ. [Bảng năng lượng từng bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv)
-- C1 đã nhận pin năng lượng `f4ae0cab97` và tám đường dẫn ở C3-v35-050. Lượt GPU `vanthinhh/sc203-c3-v34-ext-codec-vocal40-r1` dùng `run_ext_codec_v35.py` với `--codec`. Thu cùng cờ sau khi kết thúc. Nếu còn thiếu, tiếp tục từ ref cũ bằng `--resume` trên cùng tài khoản. Khi đủ cặp, dùng `--verify --source` với ref GPU trong một lượt CPU để kiểm độc lập từ stem FLOAT, rồi giao bảng theo bài, CI95 theo bài và theo nghệ sĩ.
+- C1-161 đã kiểm độc lập đủ 120/120 hàng và 6/6 hiệu. Sau vòng codec, giọng tách xa V gốc hơn ở cả ba bộ tách trên 38 bài/30 nghệ sĩ. Cân đều bài cho +0,33464, +0,35702 và +0,40717. Các CI95 theo bài và theo nghệ sĩ đều nằm trên 0. [Khoảng cách, sáu hiệu và CI95](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/SUMMARY.md)
+- SC203-20261122-C3 tiếp tục C1-163 ở pin `b869ec0ad0`. Tạo X, S PCM16 và z_hat FP32 từ cùng phép sinh PR5, giao s001–s008 cho C2/C4 ngay khi có mỗi manifest. Đo X và S với V, tái dùng C/Cv. Ghép bảng H-C1 với 16 nút blend theo thiết kế.
 
 ## Vòng hai và D3 theo HANDOFF v35
 

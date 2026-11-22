@@ -1,6 +1,6 @@
 # Bàn giao C3 · Vòng hai trên DEV_FIT32
 
-C1-161 đã thu năng lượng giọng gốc của đủ 40 đoạn MedleyDB. Có 38 đoạn đạt ngưỡng và còn đủ 30 nghệ sĩ. Hai đoạn im là *Alexander Ross – Goodbye Bolero* và *Meaxic – You Listen*. *Hop Along – Sister Cities* đạt ngưỡng, có ghi chú lẫn tiếng nhạc cụ. Phần còn lại là đo C và C_ORACLE_ROUNDTRIP với ba bộ tách theo thiết kế bda31c0cd4. [Bảng năng lượng từng bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv)
+C1-161 đã kiểm độc lập đủ 120/120 hàng và 6/6 hiệu. Sau vòng codec, giọng tách xa V gốc hơn ở cả ba bộ tách trên 38 bài/30 nghệ sĩ. Cân đều bài cho +0,33464, +0,35702 và +0,40717. Các CI95 theo bài và theo nghệ sĩ đều nằm trên 0. [Khoảng cách, sáu hiệu và CI95](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/SUMMARY.md) C1-163 đã có công thức và giao diện khóa tại b869ec0ad0.
 
 H-C1 ở điểm khóa w=0,50 đã có đủ chất lượng trên 32 nguồn/224 cặp DEV_FIT. Trên FOCUS (28/140), ΔViSQOL trừ blend cùng PQ là +0,09088 [CI95 có điều kiện +0,04828 đến +0,12767] trên 9.768 lượt có giao. Cả 12 hiệu LSD/ViSQOL so với blend và E3 đã qua K4. Hai ablation bỏ nhãn và bỏ stem đã có PQ/fast ở cả năm w. [Hồ sơ chất lượng và FAD](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/SUMMARY.md)
 
