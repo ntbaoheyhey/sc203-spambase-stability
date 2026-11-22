@@ -1,0 +1,304 @@
+"""Paired by-song and by-artist tables from the C1-163 original scalar checkpoints."""
+import csv
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+EFFECTS=('dark','xband','comp','volume')
+MODELS=('htdemucs','scnet_small','melband_kj')
+ALPHA=np.array([0,.05,.10,.15,.20,.25,.30,.35,.40,.45,.50,.60,.70,.80,.90,1.])
+ARMS=['S',*[f'BLEND_{int(round(a*100)):03d}' for a in ALPHA[1:-1]],'X']
+H='IAD_PLABELS_VSTEM_SONIC_w0500'
+DRAWS=10000
+SEED=20261120
+
+
+def write(path,rows,empty_fields=None):
+    if not rows and not empty_fields:return
+    with path.open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=rows[0] if rows else empty_fields);w.writeheader();w.writerows(rows)
+
+
+def average_sources(variants, roster, group):
+    """A pooled song needs the same four faults for every arm included in its array."""
+    ids=[];values=[];artists=[]
+    for sid in sorted(roster):
+        required=EFFECTS if group=='pooled' else (group,)
+        if not all((sid,e) in variants for e in required):continue
+        arrays=[variants[sid,e] for e in required]
+        if not np.isfinite(arrays).all():continue
+        ids.append(sid);artists.append(roster[sid]['credited_artist'])
+        values.append(np.mean(arrays,axis=0))
+    return ids,artists,np.array(values)
+
+
+def population(values,artists,weight):
+    if weight=='song':return values
+    return np.array([np.mean([v for v,artist in zip(values,artists) if artist==a],axis=0) for a in sorted(set(artists))])
+
+
+def indices(n):
+    return np.random.default_rng(SEED).integers(n,size=(DRAWS,n))
+
+
+def draw_means(data,index):
+    weights=np.zeros((len(index),len(data)),dtype=np.int32)
+    np.add.at(weights,(np.arange(len(index))[:,None],index),1)
+    return ((weights@data.reshape(len(data),-1))/len(data)).reshape((len(index),)+data.shape[1:])
+
+
+def point_and_interval(x):
+    if not len(x):return None,None
+    ci=np.quantile(np.asarray(x,dtype=float),[.025,.975])
+    return float(ci[0]),float(ci[1])
+
+
+def all_roots(curve):
+    target=curve[0,0];grid=curve[1:,0];roots=[]
+    for i,(p,q) in enumerate(zip(grid,grid[1:])):
+        if not min(p,q)-1e-12<=target<=max(p,q)+1e-12:continue
+        if abs(q-p)<=1e-12:
+            if abs(target-p)<=1e-12:roots.extend([(i,0.),(i,1.)])
+        else:roots.append((i,min(1.,max(0.,(target-p)/(q-p)))))
+    return roots
+
+
+def independent_effect(curve):
+    roots=all_roots(curve)
+    if not roots:return np.full(curve.shape[-1]-1,np.nan)
+    candidates=[curve[i+1,1:]*(1-t)+curve[i+2,1:]*t for i,t in roots]
+    return curve[0,1:]-np.max(candidates,axis=0)
+
+
+def localise(spec, scores):
+    clean={(r['source_id'],r['model']):r for r in spec['clean']}
+    out=[];detail=[]
+    for model in MODELS:
+        for group in ('pooled',*EFFECTS):
+            bykey={k:{} for k in ('C','Cv','X','S','Cv_minus_C','S_minus_X')}
+            for row in spec['rows']:
+                sid=row['source_id'];typ=row['effect'];key=row['row_id']
+                if group!='pooled' and typ!=group:continue
+                c=clean[sid,model]
+                if not c['active']:
+                    if group=='pooled':
+                        detail.append(dict(row_id=key,source_id=sid,credited_artist=c['credited_artist'],effect=typ,
+                            model=model,active=False,note=c['upstream_stem_note'],d_C=c['d_clean_original'],d_Cv=c['d_codec_original'],
+                            d_X=None,d_S=None,reason='V_BELOW_THRESHOLD'))
+                    continue
+                first,second=c['d_clean_original'],c['d_codec_original']
+                for a,v in [('C',first),('Cv',second),('Cv_minus_C',second-first)]:bykey[a][sid,typ]=v
+                for a in ('X','S'):
+                    val=scores.get((key,a,model),{}).get('distance')
+                    if val is not None:bykey[a][sid,typ]=val
+                if (sid,typ) in bykey['S'] and (sid,typ) in bykey['X']:
+                    bykey['S_minus_X'][sid,typ]=bykey['S'][sid,typ]-bykey['X'][sid,typ]
+                if group=='pooled':
+                    detail.append(dict(row_id=key,source_id=sid,credited_artist=c['credited_artist'],effect=typ,
+                        model=model,active=True,note=c['upstream_stem_note'],d_C=first,d_Cv=second,
+                        d_X=bykey['X'].get((sid,typ)),d_S=bykey['S'].get((sid,typ)),
+                        reason='' if (sid,typ) in bykey['S_minus_X'] else 'MISSING_X_OR_S'))
+            for endpoint,d in bykey.items():
+                ids,artists,values=average_sources(d,spec['catalog'],group)
+                weighted={}
+                for w in ('song','artist'):
+                    data=population(values,artists,w);mean=float(np.mean(data)) if len(data) else None
+                    if len(data):
+                        idx=indices(len(data));draws=draw_means(data,idx)
+                        if not np.allclose(draws,np.mean(data[idx],axis=1),rtol=0,atol=2e-12):
+                            raise ValueError('Localisation source resampling differs on independent readback')
+                        lo,hi=point_and_interval(draws)
+                    else:lo=hi=None
+                    weighted[w]=mean
+                    repeated=endpoint in ('C','Cv','Cv_minus_C')
+                    out.append(dict(panel=group,model=model,endpoint=endpoint,weighting=w,n_songs=len(ids),n_artists=len(set(artists)),
+                        n_variants=len(ids)*(4 if group=='pooled' else 1),n_distinct_estimates=len(ids) if repeated else len(ids)*(4 if group=='pooled' else 1),
+                        estimate=mean,ci95_low=lo,ci95_high=hi,artist_minus_song=mean-weighted['song'] if mean is not None else None,
+                        draws=DRAWS if len(data) else 0,seed=SEED))
+    return out,detail
+
+
+def matched_tables(spec,scores):
+    from sonic_val_precision_v35 import matched
+    all_tables=[];source_points=[]
+    metrics=[('mix_primary',['mel_ssim','mmsnr'],[1,1]),('visqol',['visqol'],[1]),('lsd',['lsd'],[-1]),('raw_kl',['kl'],[-1])]
+    metrics += [(model,['distance'],[-1]) for model in MODELS]
+    attributes=sorted({key for (_,_,component),entry in scores.items() if component=='fast'
+                       for key in entry if key.startswith('attr.') and key.endswith('abs_error_after')})
+    metrics += [(name,[name],[-1]) for name in attributes]
+    fast={'mel_ssim','mmsnr','lsd','kl'}
+    for label,fields,sign in metrics:
+        variants={}
+        group_is_voice=label in MODELS
+        for row in spec['rows']:
+            key,sid,typ=row['row_id'],row['source_id'],row['effect']
+            if group_is_voice and spec['energies'][sid]<1e-10:continue
+            if label.startswith('attr.') and label.split('.')[1]!=typ:continue
+            curves=[]
+            for a in (H,*ARMS):
+                p=scores.get((key,a,'pq'),{}).get('pq')
+                ys=[scores.get((key,a,label if group_is_voice else ('fast' if f in fast or f.startswith('attr.') else f)),{}).get(f) for f in fields]
+                if p is None or any(y is None for y in ys):break
+                curves.append([p,*[v*direction for v,direction in zip(ys,sign)]])
+            if len(curves)==17:variants[sid,typ]=np.array(curves)
+        groups=(label.split('.')[1],) if label.startswith('attr.') else ('pooled',*EFFECTS)
+        for group in groups:
+            ids,artists,values=average_sources(variants,spec['catalog'],group)
+            primary={}
+            for w in ('song','artist'):
+                data=population(values,artists,w)
+                means=data.mean(axis=0) if len(data) else None
+                roots=all_roots(means) if len(data) else []
+                root_alpha=sorted(set(round((1-t)*ALPHA[i]+t*ALPHA[i+1],12) for i,t in roots))
+                plateaus=[[float(ALPHA[j]),float(ALPHA[j+1])] for j in range(len(ALPHA)-1)
+                          if means is not None and abs(means[j+1,0]-means[j+2,0])<=1e-12
+                          and abs(means[0,0]-means[j+1,0])<=1e-12]
+                estimates=independent_effect(means) if len(data) else np.full(len(fields),np.nan)
+                if len(data):
+                    idx=indices(len(data));curves=draw_means(data,idx)
+                    for offset in range(0,DRAWS,200):
+                        actual=data[idx[offset:offset+200]].mean(axis=1)
+                        if not np.allclose(actual,curves[offset:offset+200],rtol=1e-12,atol=2e-12):
+                            raise ValueError('Independent source/artist resampling mismatch')
+                    draws=matched(curves)
+                    # K4 independently enumerates all interpolation segments on each original resample.
+                    other=np.array([independent_effect(curve) for curve in curves])
+                    if not np.allclose(draws,other,rtol=0,atol=2e-10,equal_nan=True):raise ValueError('Bootstrap K4 mismatch')
+                for i,metric in enumerate(fields):
+                    delta=None if np.isnan(estimates[i]) else float(estimates[i])
+                    if w=='song':primary[metric]=delta
+                    samples=draws[np.isfinite(draws[:,i]),i] if len(data) else []
+                    lo,hi=point_and_interval(samples)
+                    target=float(means[0,0]) if len(data) else None
+                    candidate_value=float(means[0,i+1]*sign[i]) if len(data) else None
+                    best=candidate_value-delta*sign[i] if roots else None
+                    all_tables.append(dict(panel=group,analysis=label,endpoint=metric,weighting=w,n_songs=len(ids),n_artists=len(set(artists)),
+                        n_variants=len(ids)*(4 if group=='pooled' else 1),n_max_songs=(sum(v>=1e-10 for v in spec['energies'].values()) if group_is_voice else 40),
+                        matching_pq=target,hc1_endpoint=candidate_value,best_blend_endpoint=best,alpha_roots=json.dumps(root_alpha),alpha_plateaus=json.dumps(plateaus),
+                        oriented_effect=delta,ci95_low=lo,ci95_high=hi,n_cross=len(samples),n_missing_intersection=DRAWS-len(samples) if len(data) else None,
+                        n_positive=int(np.sum(np.asarray(samples)>0)),draws=DRAWS if len(data) else 0,seed=SEED,
+                        artist_minus_song=delta-primary[metric] if delta is not None and primary[metric] is not None else None))
+                if w=='song' and len(data):
+                    for j,arm in enumerate((H,*ARMS)):
+                        source_points.append(dict(panel=group,analysis=label,arm=arm,n_songs=len(ids),pq=float(means[j,0]),
+                                                  endpoints=json.dumps({f:float(means[j,i+1]*sign[i]) for i,f in enumerate(fields)})))
+    return all_tables,source_points
+
+
+def summary_text(part, table, refs):
+    def number(value):
+        return 'chưa ước lượng' if value is None else f'{value:+.5f}'.replace('.', ',').replace('-', '−')
+    def interval(r, mean):
+        if r is None or r[mean] is None:return 'chưa ước lượng'
+        return f"{number(r[mean])} [{number(r['ci95_low'])} đến {number(r['ci95_high'])}]"
+    names={'htdemucs':'HTDemucs','scnet_small':'SCNet-small','melband_kj':'Mel-Band RoFormer'}
+    if part=='localisation':
+        lines=['Bảng dùng cùng stem giọng gốc V để đo đầu vào lỗi, bản sạch, bản sạch qua codec và bản phục hồi SonicMaster.',
+               '', '| Bộ tách | X | C | Cv | S | Cv − C [CI95] | S − X [CI95] | Bài / biến thể cho S − X |',
+               '|---|---:|---:|---:|---:|---:|---:|---:|']
+        for model in MODELS:
+            points={r['endpoint']:r for r in table if r['panel']=='pooled' and r['model']==model and r['weighting']=='song'}
+            delta=points['S_minus_X']
+            cells=[names[model],*[number(points[k]['estimate']) for k in ('X','C','Cv','S')],
+                   interval(points['Cv_minus_C'],'estimate'),interval(delta,'estimate'),f"{delta['n_songs']} / {delta['n_variants']}"]
+            lines.append('| '+' | '.join(cells)+' |')
+        lines += ['', 'Hiệu dương nghĩa là phiên bản sau xa V hơn. C và Cv có một phép đo gốc cho mỗi bài và bộ tách. '
+                  'Mỗi bài gộp X/S phải có đủ bốn lỗi cho phép so đó. Hai đoạn có năng lượng V bằng 0 có hàng riêng. '
+                  'Stem của Hop Along – Sister Cities có lẫn tiếng nhạc cụ. [Độ phủ, CI95 và kết quả từng lỗi](localisation.csv) · [Khoảng cách từng biến thể](per_variant.csv)']
+    elif part=='matched':
+        lines=['Phép so đặt H-C1 ở w=0,50 trước blend tại Audiobox PQ của chính H-C1 trên các hàng ghép đủ.',
+               '', '| Endpoint | Bài / biến thể | Nghệ sĩ | PQ đích | Hiệu thuận H-C1 [CI95] | Có giao / thiếu giao |',
+               '|---|---:|---:|---:|---:|---:|']
+        primary=[r for r in table if r['weighting']=='song' and r['panel']=='pooled' and r['analysis'] in ('mix_primary',*MODELS)]
+        for r in primary:
+            metric=names.get(r['analysis'],{'mel_ssim':'Mel-SSIM','mmsnr':'Multi-Mel-SNR (dB)'}.get(r['endpoint'],r['endpoint']))
+            cells=[metric,f"{r['n_songs']} / {r['n_variants']}",str(r['n_artists']),number(r['matching_pq']),
+                   interval(r,'oriented_effect'),f"{r['n_cross']} / {r['n_missing_intersection']}" if r['draws'] else 'chưa có lượt']
+            lines.append('| '+' | '.join(cells)+' |')
+        lines += ['', 'Dấu dương nghĩa là H-C1 có fidelity bản phối cao hơn hoặc có giọng gần V hơn. Mỗi endpoint dùng nghiệm thuận lợi nhất cho blend. '
+                  'CI95 lấy các lượt có giao. Lượt thiếu giao vẫn nằm trong mẫu số tỷ lệ hiệu dương. [Mọi nghiệm, từng loại lỗi và độ nhạy theo nghệ sĩ](matched.csv) · [Tọa độ các arm](arm_coordinates.csv)']
+    else:
+        lines=['FAD-CLAP được tính trên các phân bố embedding của H-C1 và từng nút blend đã đo, cùng tham chiếu sạch C.',
+               '', f'Đã tính {len(table)} hàng ở các panel đủ embedding ghép. FAD nhỏ hơn biểu thị phân bố gần C hơn. '
+               'Cột fad_minus_hc1 lấy FAD từng arm trừ FAD của H-C1 trên cùng lượt lấy lại cụm. [FAD, số bài và khoảng phân vị](fad.csv)']
+    lines += ['', 'Phân tích chính cân đều bài. Phép nhạy cân đều nghệ sĩ và giữ các bài của mỗi nghệ sĩ cùng nhau. Dùng 10.000 lượt, seed 20261120. '
+              'Tập MedleyDB này nằm trong phần train của MUSDB18-HQ. Các bản HTDemucs và SCNet-small đã khóa có MUSDB trong dữ liệu huấn luyện được công bố. '
+              '[Các hàng thiếu hoặc có V dưới ngưỡng](missing.csv) · [Các ref điểm gốc](result.json)']
+    return '\n'.join(lines)+'\n'
+
+
+def main(spec,out):
+    import sys
+    from threadpoolctl import threadpool_limits
+    root=Path.cwd().parent/'input'
+    if root.parent.name!='kaggle' or not root.is_dir():raise RuntimeError('EXT analysis requires Kaggle')
+    Path('sonic_val_precision_v35.py').write_text(spec.pop('helper'));sys.path.insert(0,str(Path.cwd()))
+    for name,body in spec.pop('modules',{}).items():
+        if Path(name).name!=name:raise ValueError('Unexpected module name')
+        Path(name).write_text(body)
+    out.mkdir(exist_ok=True)
+    scores={}; reasons={}; clean_priority={}; clean_repeat_max=0.
+    for ref in spec['refs']:
+        slug=ref.split('/')[1]
+        path,=[p for p in root.rglob('ext_scores/records.jsonl') if slug in p.parts]
+        summary=json.loads((path.parent/'result.json').read_text())
+        if summary['design_commit']!=spec['design']:raise ValueError('Another design in score source')
+        for missing_key,role,reason in summary.get('missing_at_release',[]):
+            reasons[missing_key,role,'release']=reason
+        scalar_csv=path.parent/'measurements.csv'
+        if scalar_csv.is_file():
+            with scalar_csv.open(newline='') as f:
+                for row in csv.DictReader(f):
+                    if row['reason']:
+                        reasons[row['row_id'],row['arm'],row['component']]=row['reason']
+        # Some early H-only jobs also emitted C. Prefer the reference batch that scored X/S.
+        with path.open() as f:
+            rows_from_ref=[json.loads(line) for line in f]
+        class_source=int(any(r['arm'] in ('X','S') and r['component']=='clap' for r in rows_from_ref))
+        for r in rows_from_ref:
+            slot=(r['row_id'],r['arm'],r['component']);vals=r['values']
+            if r['recipe']!=summary['recipe']:raise ValueError('Mixed score recipes')
+            undefined=[name for name,value in vals.items() if value is None]
+            if undefined and slot not in reasons:reasons[slot]=r['reason'] or 'UNDEFINED_'+','.join(undefined)
+            if slot[1:]==('C','clap'):
+                if slot in scores:
+                    clean_repeat_max=max(clean_repeat_max,float(np.max(np.abs(np.asarray(vals['vector'])-np.asarray(scores[slot]['vector'])))))
+                    if class_source<clean_priority[slot]:continue
+                    if class_source>clean_priority[slot]:scores.pop(slot)
+                clean_priority[slot]=class_source
+            if slot in scores and scores[slot]!=vals:raise ValueError('Conflicting scores for '+str(slot))
+            if 'distance' in vals and vals['distance'] is not None and abs(vals['distance']-vals['distance_k4'])>2e-12:
+                raise ValueError('Original vocal distance disagrees with K4')
+            scores[slot]=vals
+    missing=[]
+    for item in spec['rows']:
+        key,sid=item['row_id'],item['source_id']
+        if spec['part']=='localisation':
+            required=[(model,('X','S')) for model in MODELS]
+        elif spec['part']=='fad':
+            required=[('clap',('C',H,*ARMS))]
+        else:
+            required=[(component,(H,*ARMS)) for component in ('pq','fast','visqol',*MODELS)]
+        for component,arms in required:
+            for arm in arms:
+                slot=key,arm,component
+                if slot in scores and slot not in reasons:continue
+                if component in MODELS and spec['energies'][sid]<1e-10:reason='V_BELOW_THRESHOLD'
+                else:reason=reasons.get(slot) or reasons.get((key,'H' if arm==H else 'blend','release')) or 'SCORE_NOT_AVAILABLE'
+                missing.append(dict(row_id=key,source_id=sid,effect=item['effect'],arm=arm,component=component,reason=reason))
+    write(out/'missing.csv',missing,['row_id','source_id','effect','arm','component','reason'])
+    with threadpool_limits(limits=1):
+        if spec['part']=='localisation':
+            table,detail=localise(spec,scores);write(out/'localisation.csv',table);write(out/'per_variant.csv',detail)
+        elif spec['part']=='fad':
+            from ext_fad_v35 import fad_table
+            table=fad_table(spec,scores,[H,*ARMS],EFFECTS,spec['groups']);write(out/'fad.csv',table,['panel','weighting','arm','n_songs','n_artists','n_variants','fad_to_clean','ci95_low','ci95_high'])
+        else:
+            table,panels=matched_tables(spec,scores);write(out/'matched.csv',table);write(out/'arm_coordinates.csv',panels,['panel','analysis','arm','n_songs','pq','endpoints'])
+    (out/'SUMMARY.md').write_text(summary_text(spec['part'],table,spec['refs']))
+    (out/'result.json').write_text(json.dumps(dict(status='COMPLETE',design=spec['design'],part=spec['part'],score_refs=spec['refs'],
+                raw_slots=len(scores),clean_repeat_max_component_difference=clean_repeat_max,missing_or_inactive_slots=len(missing),summary_rows=len(table),registered_songs=len(spec['catalog']),registered_variants=len(spec['rows']),
+                requested_scope='EXT MedleyDB',missing_roots='conditional CI; retain all resamples in success denominator'),indent=2)+'\n')
