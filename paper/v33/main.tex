@@ -23,6 +23,7 @@
   \fbox{\begin{minipage}[c][#1][c]{0.91\columnwidth}
   \centering #2
   \end{minipage}}}
+\newcommand{\scoreci}[3]{\begin{tabular}{@{}c@{}}$#1$\\$[#2,#3]$\end{tabular}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \sloppy
 \begin{document}
@@ -405,7 +406,6 @@ $w\in\{0,0.25,0.5,0.75,1\}$.
 \begingroup
 \small
 \setlength{\tabcolsep}{2pt}
-\newcommand{\scoreci}[3]{\begin{tabular}{@{}c@{}}$#1$\\$[#2,#3]$\end{tabular}}
 \begin{tabular}{@{}rccc@{}}
 \toprule
 $w$ & Audiobox PQ & Mel-SSIM & MMSNR (dB)\\
@@ -650,9 +650,9 @@ on both panels.
 \section{Confirmation, Listening, and Reporting}
 \subsection{Compute and Reproducibility Record}
 % C1-146, sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv and cost_attempts.csv.
-Table~\ref{tab:cost} covers 2,000 training steps on 147 tracks per
-adapter and the label ablation restart at step 1,978. Timings use
-two T4s. Two full-model launches received no GPU.
+Table~\ref{tab:cost} covers 2,000 steps per adapter on 147 tracks
+using two T4s, including a label-ablation restart at step 1,978.
+Two full-model launches received no GPU.
 
 \begin{table}[ht]
 \centering
@@ -688,27 +688,33 @@ FIT label profiles covered 231/256 gate tracks. At zero PQ shift,
 pooling variance for seven singleton profiles gave 21.79\% power
 for PQ at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
 
-% C1-161, prespecified in EXT_SCOPE.md before external scores.
-On MedleyDB the clean codec increased distance to the recorded
-vocal $v$ for each separator $z$ (Table~\ref{tab:confirm}).
-The four degraded variants per track extend this analysis to $X,S$
-and H-C1 versus matched blend. One \splitname{Confirm} analysis is
-planned. The official run requires signed F8 and pinned system hashes.
+% C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
+On MedleyDB, the clean codec increased each separator's distance
+to the recorded vocal (Table~\ref{tab:confirm}). Four degraded inputs
+per track extend the analysis to $X$, $S$ and H-C1 versus matched
+blend. One \splitname{Confirm} analysis is planned. The official
+run requires signed F8 and pinned system hashes.
 
 \begin{table}[ht]
 \centering
-\begin{tabularx}{\columnwidth}{@{}Y r r@{}}
+\begingroup
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-Separator & Track weights & Artist weights\\
+ & HTDemucs & SCNet-small & Mel-Band RF\\
 \midrule
-HTDemucs & $.335\,[.295,.372]$ & $.341\,[.293,.388]$\\
-SCNet-small & $.357\,[.313,.398]$ & $.367\,[.313,.418]$\\
-Mel-Band RF & $.407\,[.346,.470]$ & $.415\,[.338,.493]$\\
+$C$ & \scoreci{.429}{.334}{.541} & \scoreci{.377}{.281}{.491} & \scoreci{.375}{.264}{.506}\\
+$C_v$ & \scoreci{.764}{.678}{.860} & \scoreci{.734}{.645}{.832} & \scoreci{.782}{.688}{.887}\\
+$\Delta$ track & \scoreci{.335}{.295}{.372} & \scoreci{.357}{.313}{.398} & \scoreci{.407}{.346}{.470}\\
+$\Delta$ artist & \scoreci{.341}{.293}{.388} & \scoreci{.367}{.313}{.418} & \scoreci{.415}{.338}{.493}\\
 \bottomrule
-\end{tabularx}
-\caption{T5. $d(z(C_v),v)-d(z(C),v)$ on 38/40 tracks, 30 artist
-credits. Brackets give pointwise 95\% intervals from 10,000 paired
-track or artist-cluster draws. Two reference stems were silent.}
+\end{tabular*}
+\endgroup
+\caption{Distance to recorded vocal $v$ on 38/40 tracks (30 artist
+credits). $C,C_v$ weight tracks equally. For separator $z$,
+$\Delta=d(z(C_v),v)-d(z(C),v)$. Brackets give 95\% intervals
+from 10,000 track or artist-cluster resamples.}
 \label{tab:confirm}
 \end{table}
 
@@ -723,8 +729,8 @@ report actual participation, exclusions and three within-listener contrasts
 averaged over the panel, resampling tracks with listeners held fixed.
 
 \subsection{Limitations and Interpretation}
-One restorer, one codec, synthetic errors and possible training
-or artist overlap limit generalization to historical recordings.
+One codec and restorer, synthetic errors and possible artist or
+training overlap limit transfer to historical recordings.
 
 % C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv.
 On 28 FOCUS tracks (140 pairs), H-C1 minus $S$ gave $+0.13156$

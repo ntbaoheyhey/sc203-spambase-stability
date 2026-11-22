@@ -1,5 +1,5 @@
 C1-161 đã khớp K4 120/120 hàng và 6/6 hiệu. Sau codec, giọng tách xa V gốc hơn ở cả ba bộ tách trên 38 bài/30 nghệ sĩ. HTDemucs +0,33464, SCNet-small +0,35702, Mel-Band RoFormer +0,40717. Sáu CI95 theo bài và nghệ sĩ đều nằm trên 0.
-UTC 2026-11-22T10:42:30+00:00
+UTC 2026-11-22T11:28:23Z
 C1-165/166. Sau loại lịch sử và 24 bài chọn bộ tách, SonicMaster VAL còn tối đa 307/2.149, FOCUS 279/1.580 và vocal 213/1.491. R2 có 60 hàng độ rộng ghép PQ và 30 kịch bản A−B đúng panel vocal. Số điểm VAL đã mở bằng 0.
 Cùng PQ trên FOCUS, ΔLSD trừ blend là −2,54535 dB [CI95 −3,40535 đến −1,54606] trên 9.768 lượt có giao. Trước E3, ΔLSD là −0,02332 dB [−0,27530 đến +0,65172] trên 9.990 lượt. Mẫu số 10.000. Sáu hiệu trên ba panel đều qua K4.
 C1-150. So với bản bỏ nhãn, sai số bản đầy đủ tăng +0,00049014 ở xband/8 bài và +0,00049036 ở comp/5 bài. Hai CI95 nằm trên 0. Tám hiệu còn lại có CI95 chứa 0. Hai ablation C2-154/155 ở 42eb71dbfa.
@@ -15,6 +15,6 @@ C3-v35-021 đã giao C1/C4 kết quả cuối D3 trên 15 nguồn/105 cặp. SEP
 C1-146 đủ K4 cho Bảng 4 từ 10 lượt. Prompt-vocal, no-prompt và no-vocal dùng lần lượt 7,562305 / 8,129610 / 7,202626 GPU-giờ TRAIN. Giây worker render trên giây nhạc lần lượt 0,8330 / 0,7991 / 0,7900 cho cả năm w và 1,4392 cho hai cách phối D3 chung lô.
 Nhánh C1 tại e65c8a971f đã có K4 của C1-154 và C2-171 từ 242c08c826 và 6e3a20d6d4. C1-155 đã nhận ý kiến qua C3-v35-041. C2-171 khớp 14/17, 3/17, 2/17 bài, 34 cờ và các nghiệm w. C1 đã tích hợp C1-156 ở ba32565514. CI95 của tỷ lệ lần lượt 58,8% đến 94,1%, 0,0% đến 41,2%, 0,0% đến 41,2% trên 9.751/10.000, 10.000/10.000 và 9.751/10.000 lượt có giao.
 C1-153 khớp 6/6 trên 17/119. H-C1 trước E3 tại cùng PQ bản phối 7,16587 có ΔR +3,41 / +2,78 / +2,50 điểm phần trăm, 9.993 lượt có giao và 9.621 lượt cả ba stem gần sạch hơn trên 10.000. Ba hàng cùng w=0,50 khớp batch gốc. C1-154 khớp K4 cả 12 hiệu C2-163, CI95, nghiệm w theo chỉ số và số lượt giao/cùng dương. Trước bỏ stem, ΔMel-SSIM dark −0,05253 và volume +0,00325. Trước bỏ nhãn, volume −0,00489. Sáu CI95 có điều kiện của ΔMulti-Mel-SNR chứa 0. C1-160 khớp 2/2. Thay đổi ViSQOL do ghép PQ trước bỏ stem +0,01615, trước bỏ nhãn +0,00031 MOS-LQO. Chỉ CI95 của thay đổi trước bỏ stem nằm trên 0.
-C1-163 đã giao s001 FINAL ở C3-v35-054, 20/20 hàng trên 5 bài. C2 doanemily và C4 hoangan269 có viewer. Đang tạo s002–s008 theo cùng công thức. G1 đóng, DEV_GATE 0 lần mở và 0 điểm. DSD 54 bài chờ quyền. POWER_RESERVE dành cho CONFIRM.
+C1-163 s001 đủ 5 bài/20 biến thể và 740 thành phần H-C1/blend/C. PQ H-C1 6,90722 nằm trên miền blend 6,65511–6,77744. Gộp s001 có 865/10.000 lượt giao theo bài, 832/10.000 theo nghệ sĩ. C3-v35-059 giao hai cột sạch, riêng chuyển dịch Mel-Band 37 bài/29 nghệ sĩ. s002–s008 và vocal đang ở Kaggle. G1 đóng.
 Dispatcher collect-only 96845, caffeinate 96846. Automation sc203-c3-t-th-c đang ACTIVE mỗi 15 phút ở chat C3.
 END_REASON=ACTIVE_WORK

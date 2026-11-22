@@ -20,25 +20,30 @@ Với cả ba bộ tách, cả A lẫn B đều vượt sàn F. Các CI95 của 
 
 Nhóm muốn phân giải chênh lệch 0,05 đơn vị khoảng cách giọng giữa hai công đoạn, với nửa rộng CI95 là 0,025. Nếu SD ghép theo bài bằng 0,15 thì cần 141 bài. Nếu bằng 0,25 thì cần 387 bài, vượt 213 bài có giọng hiện có. Kịch bản thứ hai vẫn có 82,78% power để phát hiện hiệu 0,05 khác 0 ở n=213, nhưng nửa rộng dự kiến là 0,03377. Quyết định về độ lớn hiệu cần xét chính khoảng này. [Kịch bản cỡ mẫu của C3](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/localisation_scenarios.csv)
 
-**Trên MedleyDB, vòng codec sạch làm giọng tách xa stem giọng thu gốc ở cả ba bộ tách.** Với cùng bộ tách z và stem thu gốc V, hiệu là d(z(Cv), V) − d(z(C), V). C3 đo đủ 40 đoạn cho mỗi bộ tách. Hai stem có công suất bằng 0 trên đoạn chấm. Mỗi bộ tách còn 38 cặp bài, đại diện cho 30 tên nghệ sĩ. Đây là một cặp C/Cv cho mỗi bài. [Độ phủ và khoảng cách từng bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/distances_k4.csv)
+**Trên MedleyDB, vòng codec sạch làm giọng tách xa stem thu gốc ở cả ba bộ tách.** C3 đo giọng tách từ bản sạch C và bản sạch sau vòng codec Cv, cùng so với stem giọng thu gốc V. Trong 40 bài, 38 bài có V đạt ngưỡng trên đoạn chấm, thuộc 30 tên nghệ sĩ. Mỗi bài đóng góp một cặp C/Cv. Hiệu Cv − C là thay đổi khoảng cách tới V trong cùng bài. Dấu dương nghĩa là giọng tách sau codec xa bản thu hơn. [Khoảng cách và độ phủ từng bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/distances_k4.csv)
 
-| Bộ tách | Bài / nghệ sĩ | Hiệu sau trừ trước codec, cân đều bài [CI95] | Cân đều nghệ sĩ [CI95] |
+**Bốn phiên bản trên cùng đoạn nhạc.** Bảng ghi trung bình và CI95 của mỗi khoảng cách. Các giá trị C, Cv và Cv − C hiện dùng đủ 38 bài. Dấu gạch ngang dành cho các phép đo còn thiếu X hoặc S. Khi có đủ bốn phiên bản, C3 sẽ tính lại các cột trên cùng tập bài ghép đủ, báo số bài/biến thể và lập bảng riêng cho dark, xband, compression và volume. Ở bảng gộp, bốn lỗi có trọng số bằng nhau trong bài. [Quy tắc ghép bài](../v35/C1_163_EXT.md)
+
+| Bộ tách · trọng số | Bài/biến thể đủ bốn bản | d(z(X),V) | d(z(C),V) | d(z(Cv),V) | d(z(S),V) | Cv − C | S − X |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| HTDemucs · bài | — | — | 0,42919 [0,33401 đến 0,54127] | 0,76383 [0,67775 đến 0,86042] | — | +0,33464 [+0,29500 đến +0,37199] | — |
+| HTDemucs · nghệ sĩ | — | — | 0,47501 [0,36000 đến 0,61069] | 0,81642 [0,71346 đến 0,93155] | — | +0,34141 [+0,29311 đến +0,38756] | — |
+| SCNet-small · bài | — | — | 0,37658 [0,28065 đến 0,49124] | 0,73360 [0,64477 đến 0,83181] | — | +0,35702 [+0,31333 đến +0,39769] | — |
+| SCNet-small · nghệ sĩ | — | — | 0,42201 [0,30486 đến 0,56242] | 0,78860 [0,68346 đến 0,90724] | — | +0,36659 [+0,31285 đến +0,41761] | — |
+| Mel-Band RoFormer · bài | — | — | 0,37506 [0,26434 đến 0,50600] | 0,78223 [0,68773 đến 0,88714] | — | +0,40717 [+0,34606 đến +0,47049] | — |
+| Mel-Band RoFormer · nghệ sĩ | — | — | 0,42993 [0,29190 đến 0,59200] | 0,84510 [0,73441 đến 0,96681] | — | +0,41517 [+0,33755 đến +0,49286] | — |
+
+CI95 dùng 10.000 lượt lấy lại bài hoặc tên nghệ sĩ. C3 đã đối chiếu các phân phối bootstrap từ bảng GPU với các phân phối tính từ bản đọc lại độc lập của stem FLOAT, đủ 24/24 hàng. Hai stem thu gốc có công suất bằng 0 trên đoạn chấm. Stem của *Hop Along – Sister Cities* có lẫn tiếng nhạc cụ. Mức ảnh hưởng khi nghe còn cần đánh giá ở P3. [Mức tuyệt đối, hiệu ghép và CI95 của C3](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-clean-levels40-r1/reference_levels.csv)
+
+**Bản thân giọng tách thay đổi bao nhiêu?** Khoảng cách d(z(Cv), z(C)) so trực tiếp hai ước lượng giọng. Trên đoạn *Child* của Aimee Norwich, cả hai ước lượng của Mel-Band RoFormer đều dưới ngưỡng năng lượng của phép đo. Phép so trực tiếp vì thế dùng 37 bài của 29 nghệ sĩ. Stem V của *Child* đạt ngưỡng, nên bài này vẫn góp vào cả hai mức tới V và hiệu Cv − C trong bảng trên.
+
+| Bộ tách | Bài / nghệ sĩ | d(z(Cv),z(C)), cân đều bài [CI95] | Cân đều nghệ sĩ [CI95] |
 |---|---:|---:|---:|
-| HTDemucs | 38 / 30 | +0,33464 [+0,29500 đến +0,37199] | +0,34141 [+0,29311 đến +0,38756] |
-| SCNet-small | 38 / 30 | +0,35702 [+0,31333 đến +0,39769] | +0,36659 [+0,31285 đến +0,41761] |
-| Mel-Band RoFormer | 38 / 30 | +0,40717 [+0,34606 đến +0,47049] | +0,41517 [+0,33755 đến +0,49286] |
-
-C3 đã tính lại khoảng cách trên cả 120 hàng bài × bộ tách và kiểm đủ sáu hiệu cùng CI95 từ hai cách lấy mẫu lại (10.000 lượt mỗi cách). Có 114 hàng đủ điều kiện. Stem gốc của *Hop Along – Sister Cities* có lẫn tiếng nhạc cụ. Sáu khoảng mô tả mức thay đổi khoảng cách trên panel này. Mức ảnh hưởng khi nghe còn cần đánh giá ở P3. [Sáu hiệu đã kiểm độc lập](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/effects_k4.csv)
+| HTDemucs | 38 / 30 | 0,70607 [0,61847 đến 0,80434] | 0,75689 [0,65147 đến 0,87656] |
+| SCNet-small | 38 / 30 | 0,68849 [0,60195 đến 0,78524] | 0,74020 [0,63720 đến 0,85774] |
+| Mel-Band RoFormer | 37 / 29 | 0,69268 [0,60982 đến 0,78155] | 0,73927 [0,64277 đến 0,84684] |
 
 Các đoạn thuộc phần huấn luyện của MUSDB18-HQ. Nhà phát hành HTDemucs và SCNet-small đều ghi đã dùng MUSDB khi huấn luyện. Dữ liệu huấn luyện của checkpoint Mel-Band RoFormer còn chưa xác minh. Vì vậy, sai lệch tuyệt đối của bộ tách được diễn giải trên chính panel này. Phép so trước và sau codec dùng cùng bài và cùng bộ tách. [Đối chiếu nguồn cho ba checkpoint](../lanes/c1/learn/ext_original_vocal_v35.md#dữ-liệu-huấn-luyện-của-ba-bộ-tách-đã-khóa)
-
-**Bốn phiên bản trên cùng nhạc ngoài.** Trên 38 đoạn MedleyDB có stem gốc V đạt ngưỡng, C3 ghép bản lỗi X, bản sạch C, vòng codec sạch Cv và đầu ra SonicMaster S. Khoảng cách nhỏ hơn nghĩa là giọng tách gần V hơn. Bảng gộp cân đều bốn lỗi trong từng bài. C3 cũng giao cùng các cột cho dark, xband, comp và volume riêng. Cỡ mẫu và CI95 sẽ lấy từ các hàng ghép của từng bộ tách sau khi kiểm độc lập. Dấu gạch ngang đánh dấu ô đang đo. [Thiết kế và điều kiện ghép](../v35/C1_163_EXT.md)
-
-| Bộ tách | Bài/biến thể ghép | d(X,V) [CI95] | d(C,V) [CI95] | d(Cv,V) [CI95] | d(S,V) [CI95] | Cv−C / S−X [CI95] |
-|---|---:|---:|---:|---:|---:|---:|
-| HTDemucs | — | — | — | — | — | — |
-| SCNet-small | — | — | — | — | — | — |
-| Mel-Band RoFormer | — | — | — | — | — | — |
 
 **Tách rồi phục hồi có giúp giọng hát không?** Nhánh N của Method B đã đóng theo luật khoanh vùng. Trong D3, hai cách phối dùng chung giọng mà SonicMaster đã phục hồi từ đầu vào lỗi X. SEP_SM ghép giọng đó với phần nhạc nền của X cũng đã qua phục hồi. SEP_SM_V ghép với phần nền còn lại khi lấy bản phối S trừ đi giọng tách từ S. [Cách tạo hai bản phối](../../src/lanes/c4/baselines/v33_transforms.py)
 
@@ -68,15 +73,28 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 
 **Quy mô SonicMaster VAL cho phép ước lượng H-C1 chính xác đến đâu?** Với 279 bài và phân bố của 28 bài FOCUS phát triển, C3 dự báo nửa rộng CI95 là 0,00625 Mel-SSIM và 0,10190 dB Multi-Mel-SNR. Khi lấy lại chính pilot 200 lần, dải nửa rộng của Mel-SSIM là 0,00402–0,03285, vượt mục tiêu 0,015 ở đầu trên. Tất cả 10.000 lượt của pilot cố định có giao PQ ở n=279. Khi đổi pilot, phân vị tỷ lệ có giao trải từ 61,04% đến 100%. Nhóm giữ đủ số bài hợp lệ và sẽ báo cả lượt thiếu giao. Đây là mô phỏng thiết kế trước kết quả VAL. [Mô phỏng của C3 theo bài, endpoint và cỡ mẫu](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
 
-**H-C1 giữ bản phối và giọng tốt hơn blend ở cùng PQ bao nhiêu trên EXT?** H-C1 dùng w=0,50. Blend dùng 16 mức đã khóa. Hai hiệu bản phối lấy H-C1 trừ blend. Ba hiệu giọng lấy khoảng cách của blend tới stem gốc trừ khoảng cách của H-C1 tới cùng stem. Dấu dương thuận lợi cho H-C1. C3 sẽ báo riêng số bài ghép, PQ đích của chính panel, số lượt thiếu giao và CI95 có điều kiện. Dấu gạch ngang đánh dấu ô đang đo. [Phép so đã khóa](../v35/C1_163_EXT.md)
+**Trên năm bài MedleyDB đầu tiên, lưới blend chưa đạt PQ trung bình của H-C1.** C3 đã kiểm độc lập 740 thành phần điểm bản phối của lô s001, gồm 5/40 bài và 20/160 biến thể theo thiết kế. Ở w=0,50, Audiobox PQ trung bình của H-C1 là 6,90722. Trên 16 mức blend, PQ trung bình trải từ 6,65511 ở X đến 6,77744 ở α=0,50. Vì vậy, phép nội suy đã khóa chưa cho ước lượng điểm H-C1 trừ blend ở cùng PQ trên đường trung bình của lô này. [Tọa độ của H-C1 và 16 nút blend](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/arm_coordinates.csv)
 
-| Chỉ số | Bài/biến thể ghép | PQ đích | Hiệu cân đều bài [CI95] | Hiệu cân đều tên nghệ sĩ [CI95] | Có giao / thiếu giao (10.000 lượt, cân theo bài) |
-|---|---:|---:|---:|---:|---:|
-| Mel-SSIM của bản phối | — | — | — | — | — |
-| Multi-Mel-SNR của bản phối (dB) | — | — | — | — | — |
-| Giọng theo HTDemucs | — | — | — | — | — |
-| Giọng theo SCNet-small | — | — | — | — | — |
-| Giọng theo Mel-Band RoFormer | — | — | — | — | — |
+Trong 10.000 lượt lấy lại bài, 865 lượt có giao PQ và 9.135 lượt thiếu giao. Các khoảng dưới đây mô tả riêng các lượt có giao. Cả hai chỉ số bản phối đều có 17 lượt hiệu dương trên tổng số 10.000. Năm bài thuộc năm tên nghệ sĩ khác nhau, nên hai cách cân cho cùng tọa độ trung bình. Khi lấy lại tên nghệ sĩ, có 832 lượt giao và 9.168 lượt thiếu. Chênh lệch số lượt phát sinh từ thứ tự lấy mẫu Monte Carlo theo tên và theo ID bài. [Kết quả và nghiệm PQ theo từng cách cân](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/matched.csv)
+
+| Chỉ số trên s001 | Bài / biến thể đủ cặp | PQ đích | Hiệu trên đường trung bình | Khoảng 95% khi có giao · cân đều bài | Khoảng 95% khi có giao · cân đều nghệ sĩ |
+|---|---:|---:|---|---|---|
+| Mel-SSIM bản phối | 5 / 20 | 6,90722 | Chưa có giao | [−0,21658 đến −0,01044] | [−0,21658 đến −0,01886] |
+| Multi-Mel-SNR bản phối (dB) | 5 / 20 | 6,90722 | Chưa có giao | [−14,28242 đến −0,08208] | [−14,28242 đến −0,48292] |
+| Giọng theo HTDemucs | Đang chấm | — | — | — | — |
+| Giọng theo SCNet-small | Đang chấm | — | — | — | — |
+| Giọng theo Mel-Band RoFormer | Đang chấm | — | — | — | — |
+
+Khi ghép riêng từng lỗi ở PQ của chính lỗi đó, chỉ dark có giao trên đường trung bình (α=0,23441). Mỗi hàng dưới đây gồm năm bài và một biến thể mỗi bài. Dấu gạch ngang ở ước lượng điểm nghĩa là PQ trung bình nằm ngoài lưới. Dải trong ngoặc lấy từ các lượt có giao của chính hàng đó.
+
+| Lỗi · 5 bài / 5 biến thể mỗi hàng | PQ đích | ΔMel-SSIM, điểm [khoảng 95% có giao] | ΔMulti-Mel-SNR (dB), điểm [khoảng 95% có giao] | Có giao / thiếu giao, cân đều bài |
+|---|---:|---:|---:|---:|
+| Dark | 6,85768 | +0,00493 [−0,17625 đến +0,05466] | −0,26115 [−10,82434 đến +0,73385] | 9.127 / 873 |
+| Xband | 6,71732 | — [−0,00677 đến +0,15758] | — [−1,25076 đến +0,69599] | 3.244 / 6.756 |
+| Compression | 6,89998 | — [−0,18857 đến +0,11128] | — [−0,53191 đến +1,04229] | 2.695 / 7.305 |
+| Volume | 7,15392 | — [−0,27043 đến +0,03136] | — [−48,56210 đến +0,27454] | 894 / 9.106 |
+
+Bảng sẽ được cập nhật trên các bài ghép đủ của toàn panel. Với giọng, dấu dương nghĩa là giọng của H-C1 gần stem thu gốc V hơn giọng của blend tại PQ bản phối trên cùng các hàng. Điểm bản phối của năm bài đầu chưa trả lời câu hỏi trên 40 bài hoặc trên panel giọng. [Thiết kế C1-163](../v35/C1_163_EXT.md)
 
 **Đầu vào lỗi còn chứa chi tiết mà bộ giải mã có thể lấy lại.** Kết quả khoanh vùng và Phase R dẫn đến một phép thử trong đó nhóm giữ SonicMaster và VAE đóng băng, cho một adapter nhỏ trong decoder đọc đặc trưng của X. Hệ số w điều chỉnh sức ảnh hưởng của adapter. Đối chứng thực dụng đơn giản nhất là bản trộn (1 − α)S + αX. Nhóm so hai hệ ở cùng Audiobox PQ và lấy mức fidelity cao nhất của blend tại mọi nghiệm α cho từng thước đo. [Phase R](../v22/PHASE_R_FINAL.md) · [Phương pháp và các đối chứng](../v33/STATS_PLAN.md)
 

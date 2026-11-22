@@ -8,6 +8,11 @@
 
 - C3-v35-054 đã giao [manifest s001 FINAL](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-shared-s001-r1/s001.json) cho C2/C4, đủ 20/20 hàng trên 5 bài. Hai lô kế tiếp mang tên `ext-shared-s002-s004-r1` và `ext-shared-s005-s008-r1`.
 
+- s001 đã thu [bảng điểm bản phối H-C1](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-assess-mix-s001-hc1-r1/measurements.csv), đủ 100/100 thành phần, 0 lỗi. Hai lượt blend và hai lượt giọng đang hoạt động. Khi các ref điểm hoàn tất, tổng hợp bằng `run_ext_summary_v35.py` trên các tập hàng ghép đã khóa.
+
+- C1-168 có đủ 24 hàng cho các cột C/Cv, đã tính lại từ cả GPU và K4. *Aimee Norwich – Child* đủ hai khoảng cách tới V. Riêng khoảng cách giữa hai ước lượng Mel-Band dùng 37 bài/29 nghệ sĩ. [Mức tham chiếu và CI95](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-clean-levels40-r1/SUMMARY.md)
+- Trên riêng năm bài s001, cả 16 nút blend có PQ trung bình 6,65511 đến 6,77744. PQ H-C1 là 6,90722, nên hiệu điểm ghép PQ trên panel gộp còn trống. Có 865/10.000 lượt theo bài có giao. CI95 có điều kiện là −0,21658 đến −0,01044 Mel-SSIM và −14,28242 đến −0,08208 dB Multi-Mel-SNR. Cả hai phép tính độc lập khớp trên từng lượt. [Bảng theo lỗi, hai trọng số và các lượt thiếu giao](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/matched.csv)
+
 ## Thiết kế SonicMaster VAL
 
 C1-165/166 có 307 bài sau khi dành 24 bài vocal chọn bộ tách. FOCUS còn 279 bài, vocal còn 213. Bảng r2 có đủ 60 hàng độ rộng và 30 kịch bản A−B cho sáu panel vocal. [Cỡ mẫu, giả định và kết quả thiết kế](../../../outputs/lanes/c3/sonic_val_v35/SUMMARY.md)

@@ -5,7 +5,9 @@ import csv
 import hashlib
 import io
 import json
+import math
 import subprocess
+import sys
 from pathlib import Path
 
 from devfit32_inputs_v34 import OUT
@@ -72,18 +74,95 @@ def specification(owner, name, shards, seconds, previous):
                 offline_bootstrap=dict(bootstrap,account=owner))
 
 
+def release(owner, name, shards, viewers, schema_python):
+    """Validate the collected shard files and give the named lane accounts private read access."""
+    from account_pool_c3 import grant_outputs
+    from guard_c3 import lease_record
+    dest = OUT / 'ext_v34' / name
+    result = json.loads((dest / 'result.json').read_text())
+    ref = owner + '/' + name
+    if result['design_commit'] != DESIGN or result['ref'] != ref or not set(shards) <= set(result['shards']):
+        raise ValueError('Wrong C1-163 release')
+    schema = json.loads(pinned('docs/v35/C1_163_SHARD.schema.json'))
+    design = list(csv.DictReader(io.StringIO(pinned(RECIPE_FILE).decode())))
+    order = sorted({row['source_id'] for row in design})
+    catalog = {row['source_id']:row for row in inputs()['rows']}
+    levels = {}
+    level_path = dest / 'levels.csv'
+    if level_path.exists():
+        with level_path.open(newline='') as f:
+            for row in csv.DictReader(f):
+                if row['row_id'] in levels:
+                    raise ValueError('Duplicate measured input row')
+                levels[row['row_id']] = row
+    validation = ('import json,sys; from jsonschema import Draft202012Validator; '
+                  'schema,document=json.load(sys.stdin); Draft202012Validator(schema).validate(document)')
+    for shard in shards:
+        m = json.loads((dest / (shard + '.json')).read_text())
+        subprocess.run([str(schema_python), '-c', validation], input=json.dumps([schema,m]), text=True, check=True)
+        start = SHARDS.index(shard) * 5
+        rows = {r['row_id']:r for r in design if r['source_id'] in order[start:start+5]}
+        if m['design_commit'] != DESIGN or m['shard_id'] != shard:
+            raise ValueError('Manifest identity differs')
+        seen = set()
+        for entry in m['rows']:
+            key = entry['row_id']
+            if key in seen or any(entry[k]!=rows[key][k] for k in ('source_id','effect','prompt')):
+                raise ValueError('Duplicate or inconsistent recipe key')
+            seen.add(key)
+            if entry['status'] != 'READY':
+                continue
+            for role in ('x','s','latent','s_float'):
+                loc = entry[role]
+                if loc['ref']!=ref or loc['version']!=1 or len(loc['sha256'])!=64:
+                    raise ValueError('Invalid ready locator')
+            row = levels[key]
+            source = catalog[entry['source_id']]
+            recipe = rows[key]
+            if (any(row[k]!=source[k] for k in ('crop_start_frame','crop_stop_frame_exclusive'))
+                    or row['train_recipe_row_id']!=recipe['train_recipe_row_id'] or row['effect']!=entry['effect']):
+                raise ValueError('Recorded crop or donor recipe differs')
+            peak = float(row['peak_before_conditional_normalization'])
+            scaled = entry['effect']!='volume' and peak>1
+            expected_peak = int(recipe['peak_percent_if_over_one'])/100 if scaled else peak
+            if (row['normalized']!=str(scaled) or not math.isclose(float(row['peak_before_export']),expected_peak,abs_tol=1e-7)
+                    or abs(float(row['peak_x'])-expected_peak)>1.0001/32768
+                    or max(float(row['x_export_max_error']),float(row['s_export_max_error']))>1.0001/32768):
+                raise ValueError('Conditional headroom or PCM16 export changed')
+            if (row['frames'], row['score_frames'], row['sample_rate'], row['channels']) != ('1323000','1320960','44100','2'):
+                raise ValueError('Native support differs')
+            for field,expected in [('latent_shape',[2,64,645]),('starts',[0,880640]),('valid_samples',[1320960,442360])]:
+                if json.loads(row[field])!=expected:
+                    raise ValueError('PR5 geometry differs')
+        if m['status']=='FINAL' and seen!=set(rows):
+            raise ValueError('Final shard lacks registered IDs')
+        usable=sum(r['status']=='READY' for r in m['rows'])
+        print(shard,m['status'],usable,'/ 20 READY',flush=True)
+    if viewers:
+        allowed = lease_record()['leases']
+        if not set(viewers) <= set(allowed['C2']+allowed['C4']):
+            raise ValueError('Viewers must belong to the current consumer lanes')
+        for row in grant_outputs(viewers,kernels=[ref]):
+            print(row['status'],row['ref'],row['recipients'],flush=True)
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=('submit','collect'))
+    p.add_argument('action',choices=('submit','collect','release'))
     p.add_argument('owner');p.add_argument('name')
     p.add_argument('--shard',choices=SHARDS,action='append',required=True)
     p.add_argument('--seconds',type=int,default=3600)
     p.add_argument('--resume',action='append',default=[])
+    p.add_argument('--viewer',action='append',default=[])
+    p.add_argument('--schema-python',default=sys.executable,help='Python with jsonschema for the release check')
     a=p.parse_args()
+    if a.viewer and a.action!='release':p.error('--viewer is only for release')
     if a.action=='submit':
         s=specification(a.owner,a.name,a.shard,a.seconds,a.resume)
         submit(a.owner,a.name,program(WORKER,s,'ext_shared'),kernels=[STAGE,RUNTIME,*a.resume],
                datasets=[WHEELS],gpu=True,timeout=a.seconds)
+    elif a.action=='release':
+        release(a.owner,a.name,a.shard,a.viewer,a.schema_python)
     else:
         tables={'result.json','levels.csv',*(v+'.json' for v in a.shard)}
         collect(a.owner,a.name,tables,'ext_shared',OUT/'ext_v34'/a.name,include_failed=True,optional_on_failure=tables-{'result.json'})

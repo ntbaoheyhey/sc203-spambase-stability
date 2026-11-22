@@ -14,7 +14,7 @@ python scripts/v34/update_pareto.py outputs/lanes/c3/devfit32_v34/sc203-c3-v34-a
 
 ## Nguồn và phạm vi
 
-- Bảng 0 ghi 40 đoạn MedleyDB, 38 đoạn đạt ngưỡng giọng thuộc 30 tên nghệ sĩ. Bảng 5 trang 6 trình bày sáu hiệu thay đổi khoảng cách giọng từ C sang Cv, dùng stem thu gốc và ba bộ tách. C3 đã tính lại từng hiệu và CI95 khi cân theo bài hoặc nghệ sĩ. [Bảng gốc đã kiểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/effects_k4.csv) · [Thiết kế bổ sung trên bốn lỗi](../../docs/v35/C1_163_EXT.md)
+- Bảng 5 ở trang 6 ghi khoảng cách từ giọng tách của bản sạch C và bản qua codec Cv tới stem thu gốc, cùng hiệu Cv − C. Sáu mức tuyệt đối cân đều bài và sáu hiệu ghép theo hai cách cân đều dùng 38 bài MedleyDB thuộc 30 tên nghệ sĩ. Bảng phụ trong báo cáo giữ mẫu số riêng 37/29 cho khoảng cách trực tiếp giữa hai giọng tách của Mel-Band. [Bảng đã kiểm của C3](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-clean-levels40-r1/reference_levels.csv) · [Thiết kế trên bốn lỗi](../../docs/v35/C1_163_EXT.md)
 
 - Luận điểm: [G0](../../docs/v33/G0_NOVELTY.md), [claims](../../docs/v33/CLAIMS_MAP.md).
 - Method snapshot: [Method draft](../../docs/lanes/c2/METHOD_DRAFT_v33.md), gồm NCT native chunks và sampling theo nguồn. E2 IAD/DFT0 đã hoàn tất 400 bước/64 nguồn với cùng sampled coordinates; E3 huấn luyện adapter 2.000 bước trên 147 nguồn, rồi dùng latent dự đoán để kiểm tra tác động của X. IAD có 229.856 tham số học, DFT0 có 78.122.626. Precision và cách phân biệt `Cv_FLOAT = D(E(X))` với clean oracle theo [quyết định C1](../../docs/v33/PRECISION_AND_EXPORT.md).

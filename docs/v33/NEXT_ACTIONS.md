@@ -168,7 +168,7 @@
 
 ## IN PROGRESS
 
-- **C1-163.** C3-v35-054 đã giao s001 FINAL (20 biến thể, năm bài). C2-193 đã trả 20 H-C1. C4 đã trả 320 khóa blend của s001. Tiếp tục theo các shard còn lại và điểm X/S, stem, bản phối đã được C3 tính lại trước khi cập nhật hai bảng EXT. [Hợp đồng](../v35/C1_163_EXT.md)
+- **C1-163.** C3-v35-059 đã giao hai cột C/Cv, hiệu ghép và khoảng cách trực tiếp ở hai cách cân. Phần I và Bảng 5 của bài báo đã cập nhật. C3-v35-060 đã kiểm bản phối s001 (5 bài/20 biến thể). PQ H-C1 vượt mức cao nhất của blend trên đường trung bình, 865/10.000 lượt cân đều bài có giao. Tiếp tục điểm giọng và các shard còn lại để tổng hợp X/S và H-C1 trước blend trên panel đã đăng ký. [K4 bản phối s001](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/matched.csv) [Mức C/Cv đã kiểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-clean-levels40-r1/reference_levels.csv) · [Hợp đồng](../v35/C1_163_EXT.md)
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
