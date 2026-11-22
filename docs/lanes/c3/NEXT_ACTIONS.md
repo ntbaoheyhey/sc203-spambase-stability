@@ -59,6 +59,7 @@ C2-154 và C2-155 giao hai ablation tại commit `42eb71dbfa68bf430a00efe6f7a508
 | Stem của hai ablation trên 17 nguồn/119 cặp | `cementtttt/sc203-c3-v34-vocal-ablations32-r1` | `run_vocal_panel_v34.py collect cementtttt sc203-c3-v34-vocal-ablations32-r1 --source-table` |
 
 - **PQ/fast đã ghép đủ cho cả hai ablation.** Lượt ablations-paired32-r2 đã xuất điểm trên ba panel và chín biến thể xband. Lượt C2-163 bổ sung ba nhóm lỗi đơn cho H-C1 w=0,50. [Bảng theo nguồn và biến thể](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/SUMMARY.md) · [Các hiệu theo loại lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/SUMMARY.md)
+- **Đã thu batch chất lượng bỏ nhãn.** Bốn mức w dương đủ 1.792/1.792 thành phần ViSQOL/CLAP trên 32 bài, 224 biến thể, 0 lỗi. Cả 224 alias ở w=0 khớp danh mục đã khóa. Batch bỏ stem vẫn chạy lúc 04:51 UTC. [Kết quả batch bỏ nhãn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-no-prompt-quality32-r1/result.json)
 - **Khi đủ hai batch chất lượng**, chạy lệnh dưới đây từ worktree C3 bằng Python điều phối. Đã thử đóng gói đủ 16 ref private. Thu bằng cùng lệnh sau khi đổi `submit` thành `collect`. Lượt này xuất FAD-CLAP trên ba panel, ViSQOL theo nguồn, các hàng ghép cùng PQ của C2-163 và bảng theo 19 loại lỗi. Đối chiếu các hàng `locked_single` của bản đầy đủ w=0,50 trong `e3_paired.csv` với 12 hàng C2-163 đã giao. Bảng stem của hai ablation đã đủ.
 
 ```sh
