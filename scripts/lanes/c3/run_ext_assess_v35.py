@@ -1,5 +1,7 @@
 """Score only released C1-163 waveforms, retaining original EXT identities."""
 import argparse
+import csv
+import fcntl
 import hashlib
 import json
 import subprocess
@@ -11,7 +13,6 @@ from guard_c3 import guard
 from kaggle_v34 import program, submit, collect
 from run_ext_codec_v35 import inputs, ENERGY_REF
 from run_ext_shared_v35 import DESIGN, pinned
-import csv
 
 H = 'IAD_PLABELS_VSTEM_SONIC_w0500'
 GRID = (0,5,10,15,20,25,30,35,40,45,50,60,70,80,90,100)
@@ -21,6 +22,38 @@ WORKER = Path('src/lanes/c3/ext_assess_v35.py')
 def ext_worker_source():
     # The original EXT batches include the executable bytes in their resume key.
     return subprocess.check_output(['git','show','83ce298eac92c06251fcd123d2893c618c89d58a:'+str(WORKER)],text=True)
+
+
+def record_assessment(owner, name, kind):
+    directory = OUT/'ext_v34'/name
+    result = directory/'result.json'
+    if not result.is_file():
+        return
+    ref = owner+'/'+name
+    guard(owner, ref)
+    summary = json.loads(result.read_bytes())
+    if summary['design_commit'] != DESIGN or kind != summary['kind']:
+        raise ValueError('Assessment summary differs from the requested design or kind')
+    measurements = directory/'measurements.csv'
+    components = []
+    if measurements.is_file():
+        with measurements.open(newline='') as stream:
+            components = sorted({r['component'] for r in csv.DictReader(stream)})
+    with (OUT/'RUNS.csv').open('a+', newline='') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        stream.seek(0)
+        reader = csv.DictReader(stream)
+        if any(row['kaggle_ref']==ref for row in reader):
+            return
+        csv.DictWriter(stream, fieldnames=reader.fieldnames).writerow(dict(
+            id=name, purpose='C1-163, chấm '+('giọng theo V thu gốc' if kind=='vocal' else 'bản phối'),
+            configuration='v1, [0,1320960), '+', '.join(components),
+            commit='C1 '+DESIGN+', worker 83ce298eac, recipe '+summary['recipe'],
+            dataset=f"EXT MedleyDB, {summary['n_sources']} bài/{summary['n_variants']} biến thể",
+            key_result=f"{summary['status']} · {summary['n_complete']}/{summary['n_requested']} thành phần đã ghi, "
+                       f"{summary['n_failures']} lỗi. Worker {summary['wall_s']:.3f} giây, {summary['n_gpu']} GPU.",
+            gpu_hours=summary['gpu_hours'], claim_id='C3,H-C1', n_sources=summary['n_sources'],
+            kaggle_ref=ref, result_path=str((measurements if measurements.is_file() else result).relative_to(Path.cwd()))))
 
 
 def locator(loc):
@@ -135,6 +168,7 @@ if __name__=='__main__':
     if a.action=='collect':
         collect(a.owner,a.name,{'measurements.csv','result.json'},'ext_scores',OUT/'ext_v34'/a.name,
                 include_failed=True,optional_on_failure={'measurements.csv'})
+        record_assessment(a.owner,a.name,a.kind)
     else:
         s,k,d=assessment(a.owner,a.kind,a.shared,a.hc1,a.blend,a.references,a.components,a.resume,a.seconds)
         submit(a.owner,a.name,program(WORKER,s,'ext_scores',worker_source=ext_worker_source()),kernels=k,datasets=d,gpu=a.kind=='vocal',timeout=a.seconds)

@@ -8,9 +8,10 @@ import numpy as np
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'src/lanes/c3'),str(ROOT/'scripts/lanes/c3')]
-from run_sonic_val_tables_v35 import IDS, MODEL, fixture_inputs, run_fixture
+from run_sonic_val_tables_v35 import IDS, MODEL, credit_fixture, fixture_inputs, run_fixture
+from run_sonic_val_analysis_v35 import registered_credits
 from run_sonic_eval_v35 import SHARDS, stage_spec
-from sonic_val_tables_v35 import ANY_FOCUS_SINGLE, ARMS, H, MODELS, SEED, ValTables, evaluation_tables
+from sonic_val_tables_v35 import ANY_FOCUS_SINGLE, ARMS, H, MODELS, SEED, WEIGHTINGS, ValTables, evaluation_tables, group_tracks
 
 
 class ValTableTests(unittest.TestCase):
@@ -91,6 +92,16 @@ class ValTableTests(unittest.TestCase):
         for cell in ValTables(roster,mixture=mix).matched_pq(draws=701)[0]:
             self.assertGreater(cell['n_missing_intersection'],0)
             self.assertEqual(cell['win_fraction_all_draws'],cell['n_positive']/701)
+
+    def test_registered_credits_preserve_tracks_and_recompute_supported_draws(self):
+        example,_ = credit_fixture(draws=701)
+        self.assertEqual(example['cases']['equal_credit']['n_credits'],2)
+        values = {r['row_id']:np.array([0.]) for r in self.roster}
+        credits = registered_credits()
+        counts = [group_tracks(self.roster,values,{},credits,w).counts for w in WEIGHTINGS]
+        self.assertEqual([(r['n_tracks'],r['n_variants'],r['n_credits']) for r in counts],
+                         [(279,1580,261),(275,1552,261),(275,1552,261)])
+        self.assertTrue(all(r['n_missing_credit_tracks']==4 and r['n_missing_credit_variants']==28 for r in counts))
 
 
 if __name__=='__main__':

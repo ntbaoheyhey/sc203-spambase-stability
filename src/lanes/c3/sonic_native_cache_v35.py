@@ -1,9 +1,14 @@
 """C1-174 primary endpoints and outcome-free collection for the private X cache."""
 import csv
+import hashlib
 import json
 import math
+from pathlib import Path
 
 METRICS = {'pq':'pq', 'mel_ssim':'fidelity', 'mmsnr':'fidelity'}
+EVALUATION_ROSTER = '62b453c08515a07e2335814fbb8b957de8bcc230275d43e95a6ddaafe4413c37'
+NATIVE_SCORER = '44795ceac8a5547fdc9b3b2529febc11eec2acff76e0021a0b973cb47181da98'
+BLEND_FREEZE = '314f0566aab60d1fef38d19a3b8d8a14ba8e7362'
 
 
 def fidelity(namespace, candidate, reference, multi_mel_snr):
@@ -18,6 +23,76 @@ def fidelity(namespace, candidate, reference, multi_mel_snr):
 def identity(item, population):
     return dict(role=population['role'], source_id=item['source_id'], arm='X', scoring_support=[0,1320960],
                 x=item['x'],c=item['c'],scorer_sha256=population['scorer_sha256'])
+
+
+def read_aliased_x(cache_dir, stage_path, shared_path, blend_paths):
+    """Join original private C1-174 score components to released alpha=1 waveforms."""
+    cache = Path(cache_dir)
+    status = json.loads((cache/'status.json').read_bytes())
+    population = status['population']
+    stage_bytes = Path(stage_path).read_bytes()
+    stage_digest = hashlib.sha256(stage_bytes).hexdigest()
+    stage = json.loads(stage_bytes)
+    shared = json.loads(Path(shared_path).read_bytes())
+    support = [0, 1320960]
+    role = 'held_out_for_design'
+    if (status['release'] != 'C1-174' or status['version'] != 1
+            or population['candidate'] != 'X' or population['scorer_sha256'] != NATIVE_SCORER
+            or population['roster_sha256'] != EVALUATION_ROSTER or shared['roster_sha256'] != EVALUATION_ROSTER
+            or population['stage_ref'] != stage['ref'] or shared['stage_ref'] != stage['ref']
+            or population['stage_sha256'] != stage_digest or shared['stage_sha256'] != stage_digest
+            or any(m['role'] != role for m in (population, stage, shared))
+            or any(m['scoring_support'] != support for m in (status, stage, shared))
+            or stage['revision'] != population['revision'] or shared['dataset_revision'] != population['revision']
+            or stage['version'] != 1 or shared['version'] != 1):
+        raise ValueError('X cache and evaluation waveforms have different identities')
+    native = {r['row_id']: r for r in stage['rows'] if r['status']=='READY'}
+    pr5 = {r['row_id']: r for r in shared['rows'] if r['status']=='READY'}
+    if any(len(m['rows']) != len({r['row_id'] for r in m['rows']}) for m in (stage,shared)):
+        raise ValueError('Duplicate registered input row')
+    aliases = set()
+    for path in blend_paths:
+        manifest = json.loads(Path(path).read_bytes())
+        if (manifest['split'] != 'SONIC_VAL' or manifest['role'] != role or manifest['freeze_commit'] != BLEND_FREEZE
+                or manifest['evaluation_roster_sha256'] != EVALUATION_ROSTER
+                or manifest['dataset_revision'] != population['revision'] or manifest['scoring_support'] != support):
+            raise ValueError('Expected a frozen evaluation blend manifest')
+        for row in manifest['rows']:
+            key = row['row_id']
+            if row['status'] != 'READY' or row['alpha'] != 1 or key not in native:
+                continue
+            released = pr5.get(key)
+            if (released is None or released['source_id'] != native[key]['source_id']
+                    or row['source_id'] != released['source_id'] or row['alias_of'] != 'X'
+                    or released['x']['sha256'] != native[key]['x']['sha256']
+                    or row['audio'] != released['x'] or manifest['source_inputs'][key]['x'] != released['x']):
+                raise ValueError(f'Blend X is not the original staged input for {key}')
+            aliases.add(key)
+    joined = {k:dict(row_id=k,source_id=native[k]['source_id'],arm='X') for k in sorted(aliases)}
+    with (cache/'records.jsonl').open() as stream:
+        for line in stream:
+            record = json.loads(line)
+            key, component = record['row_id'], record['component']
+            if key not in aliases:
+                continue
+            if (record['arm'] != 'X' or record['recipe'] != status['recipe']
+                    or record['input_identity'] != identity(native[key],population)):
+                raise ValueError(f'Private X measurement identity differs for {key}')
+            fields = [metric for metric,part in METRICS.items() if part==component]
+            if not fields or set(record['values']) != set(fields):
+                raise ValueError(f'Unexpected native X component for {key}')
+            for field in fields:
+                value = record['values'][field]
+                if value is not None and not math.isfinite(value):
+                    value = None
+                if field in joined[key] and joined[key][field] != value:
+                    raise ValueError(f'Conflicting native X measurements for {key} {field}')
+                joined[key][field] = value
+    if status['status'] == 'COMPLETE':
+        for key,row in joined.items():
+            if any(row.get(metric) is None for metric in METRICS):
+                raise ValueError(f'Complete private X cache lacks a finite measurement for {key}')
+    return list(joined.values())
 
 
 def coverage(spec, records, errors, out, final):
