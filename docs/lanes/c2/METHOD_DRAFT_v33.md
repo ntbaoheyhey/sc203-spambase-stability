@@ -91,7 +91,9 @@ Trên bốn nguồn vocal/28 biến thể đủ khoảng cách của cả hai l�
 
 Ứng viên vòng hai `prompt-vocal` dùng nhãn lỗi để điều chỉnh lượng thông tin đưa vào decoder từ bản phối X. Với mỗi biến thể, chúng tôi bật một phần tử trong vector 19 chiều cho từng loại lỗi ghi trong metadata tạo X. Ở tầng l, một lớp tuyến tính và sigmoid biến vector này thành hệ số gₗ. Nhánh thứ hai tách giọng từ toàn bộ X bằng HTDemucs, cắt stem cùng tọa độ với X rồi lấy đặc trưng bằng cùng encoder Oobleck đóng băng. Gọi rₗ và vₗ là hai phần hiệu chỉnh do adapter bản phối và adapter giọng tạo ra. Decoder cập nhật trạng thái thành hₗ + w(gₗrₗ + vₗ). Khi suy luận, hệ nhận các nhãn lỗi cùng với bản phối X. [Mã decoder](../../../src/lanes/c2/iad/model.py) · [Cách tạo nhãn và stem](../../../src/lanes/c2/iad/round2.py)
 
-Ba cấu hình dùng cùng loss tái tạo E3, 459.812 tham số học, 147 nguồn TRAIN, seed 20333 và ngân sách 2.000 bước. Lớp cổng có 95 trọng số nối 19 nhãn với năm tầng cùng năm bias. Trong `no-prompt`, vector nhãn bằng 0 nên gradient từ dữ liệu qua 95 trọng số này bằng 0. Năm bias vẫn có thể học một mức cổng riêng cho từng tầng. Trong `no-vocal`, encoder nhận waveform bằng 0 ở nhánh giọng. Adapter giọng vẫn nhận đặc trưng của đầu vào cố định đó cùng trạng thái decoder hₗ, nên vẫn có thể học hiệu chỉnh phụ thuộc hₗ. Hiệu full trừ `no-prompt` đo đóng góp của nhãn khi đã có stem. Hiệu full trừ `no-vocal` đo đóng góp của stem khi đã có nhãn. Giao thức ghép cùng biến thể cho từng phép so ở cùng w và tại PQ khớp. [Thiết kế ablation](IAD_DESIGN.md) · [Smoke trên hai nguồn TRAIN và hai nguồn DEV_FIT](../../../outputs/lanes/c2/jobs/c2-v34-round2-smoke-r1/collected/iad-round2-smoke/result.json)
+Văn bản hướng dẫn và nhãn lỗi đi vào hai vị trí khác nhau. C3 truyền câu `prompt` của từng biến thể cho flow matching của SonicMaster khi tạo ẑ từ X. Ở guidance 1, SM5 mã hóa câu này và truyền trạng thái văn bản cho transformer trong các bước Euler. Cả ba cấu hình vòng hai đọc lại cùng ẑ của biến thể trên DEV_FIT32. Cổng trong decoder nhận vector đa nhãn t từ danh sách lỗi đã biết trong metadata. Ví dụ, biến thể `1184762_deg1` có câu “Clean up the noisiness in the audio.” và nhãn `clip`. Ở `no-prompt`, t bằng 0 và ẑ vẫn đến từ lần chạy SonicMaster có câu hướng dẫn của biến thể. Phép so với bản đầy đủ ước lượng lợi ích gia tăng của việc đưa nhãn trực tiếp vào decoder khi đã có latent đó và stem. [C3 tạo latent bằng prompt của biến thể](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/src/lanes/c3/latent/worker.py#L264) · [Nhánh mã hóa văn bản ở guidance 1](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/src/lanes/c3/latent/vendor/SM5/model.py#L389) · [C2 nạp latent và điều kiện decoder](../../../src/lanes/c2/iad/render.py#L192) · [Metadata của DEV_FIT32](../../../outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json)
+
+Ba cấu hình dùng cùng loss tái tạo E3, 459.812 tham số học, 147 nguồn TRAIN, seed 20333 và ngân sách 2.000 bước. Lớp cổng có 95 trọng số nối 19 nhãn với năm tầng cùng năm bias. Trong `no-prompt`, vector nhãn bằng 0 nên gradient từ dữ liệu qua 95 trọng số này bằng 0. Năm bias vẫn có thể học một mức cổng riêng cho từng tầng. Trong `no-vocal`, nhánh chính vẫn đọc bản phối X và encoder nhận waveform bằng 0 ở nhánh giọng. Adapter giọng vẫn nhận đặc trưng của đầu vào cố định đó cùng trạng thái decoder hₗ, nên vẫn có thể học hiệu chỉnh phụ thuộc hₗ. Hiệu full trừ `no-prompt` đo đóng góp của nhãn khi đã có stem. Hiệu full trừ `no-vocal` đo đóng góp của stem khi đã có nhãn. Giao thức ghép cùng biến thể cho từng phép so ở cùng w và tại PQ khớp. [Thiết kế ablation](IAD_DESIGN.md) · [Smoke trên hai nguồn TRAIN và hai nguồn DEV_FIT](../../../outputs/lanes/c2/jobs/c2-v34-round2-smoke-r1/collected/iad-round2-smoke/result.json)
 
 Mỗi ablation có một checkpoint riêng, nên hiệu trên waveform gồm cả thay đổi do adapter học lại với đầu vào tương ứng. Ba cấu hình cho hai hiệu có điều kiện, của nhãn khi có stem và của stem khi có nhãn. Để ước lượng tương tác giữa nhãn và stem trong cùng kiến trúc cần thêm ô bỏ cả hai đầu vào với cùng ngân sách tham số. E3 vòng một dùng 229.856 tham số và làm mốc so giữa hai vòng. Phép đọc g(t) và g(0) bên dưới giữ cố định toàn bộ trọng số của bản đầy đủ.
 
@@ -172,6 +174,35 @@ FAD-CLAP đo khoảng cách phân bố embedding tới bản sạch. Giá trị 
 | DEV_FIT32 (32 / 224) | −0,02697 [−0,04946 đến +0,00004] | +0,01062 [+0,00702 đến +0,01388] |
 | FOCUS (28 / 140) | −0,03703 [−0,08114 đến +0,00178] | +0,01100 [+0,00494 đến +0,01644] |
 | Bản phối có giọng (17 / 119) | −0,00994 [−0,03528 đến +0,02606] | +0,00811 [+0,00331 đến +0,01381] |
+
+### Chất lượng khi bật adapter so với mốc w=0
+
+Bật bản đầy đủ ở w=0,50 làm ViSQOL trên FOCUS tăng +0,13161 MOS-LQO [CI95 +0,09404 đến +0,16925] so với chính decoder khi tắt adapter. FAD-CLAP tăng +0,01490 [−0,01995 đến +0,04045]. C3 đã chấm mốc w=0 trên đủ 224 biến thể DEV_FIT thuộc danh mục SonicMaster đã thấy khi huấn luyện. Bản đầy đủ, bản bỏ stem và bản bỏ nhãn cho cùng PCM của E3 tại mốc này. Bảng đo tác động của việc bật toàn bộ cấu hình ở các mức w đã định. Phép so full với từng ablation đang bật đo đóng góp có điều kiện của từng đầu vào. [Waveform bỏ nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-fit32-r1/collected/iad-render-runtime/result.json) · [Waveform bỏ stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-fit32-r1/collected/iad-render-runtime/result.json)
+
+| Tập (bài / biến thể) | w của bản đầy đủ | ΔPQ [CI95] | ΔViSQOL (MOS-LQO) [CI95] | ΔFAD-CLAP [CI95] |
+|---|---:|---:|---:|---:|
+| FOCUS (28 / 140) | 0,25 | −0,01051 [−0,03425 đến +0,01270] | +0,08486 [+0,06074 đến +0,10852] | +0,00046 [−0,03346 đến +0,02321] |
+| FOCUS (28 / 140) | 0,50 | −0,04714 [−0,10573 đến +0,01462] | +0,13161 [+0,09404 đến +0,16925] | +0,01490 [−0,01995 đến +0,04045] |
+| FOCUS (28 / 140) | 0,75 | −0,09531 [−0,18602 đến +0,00023] | +0,12683 [+0,08225 đến +0,17283] | +0,03515 [+0,00554 đến +0,06296] |
+| FOCUS (28 / 140) | 1,00 | −0,16431 [−0,27201 đến −0,05114] | +0,09089 [+0,03841 đến +0,14482] | +0,06673 [+0,02170 đến +0,11133] |
+| DEV_FIT32 (32 / 224) | 0,50 | −0,06946 [−0,11864 đến −0,01696] | +0,12076 [+0,08550 đến +0,15599] | +0,02434 [+0,01036 đến +0,04257] |
+| Bản phối có giọng (17 / 119) | 0,50 | −0,09116 [−0,17529 đến +0,00546] | +0,13563 [+0,09270 đến +0,17669] | +0,02885 [+0,00413 đến +0,05706] |
+
+Mỗi hàng dùng các giá trị ở w được ghi trừ giá trị ở w=0 trên cùng nguồn và biến thể. C3 lấy lại nguồn 10.000 lần cho từng CI95. So với w=0, bốn CI95 của hiệu ViSQOL trên FOCUS đều nằm trên 0. Ở w=0,75 và 1, cả hai CI95 của hiệu FAD-CLAP so với mốc tắt cũng nằm trên 0. [Hiệu PQ và ViSQOL ghép theo nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/e3_paired.csv) · [Hiệu FAD-CLAP của cả phân bố trong từng lượt nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/fad32.csv)
+
+Mốc tham chiếu giải thích sự đổi dấu của ước lượng FAD-CLAP trên FOCUS. C3 đo được w=0 trừ S là −0,05193 [CI95 −0,07717 đến −0,02179]. Cộng hiệu này với +0,01490 của bản đầy đủ trừ w=0 thu được −0,03703 của bản đầy đủ trừ S. S là bản PCM16 của tác giả, còn mốc tắt giữ cùng đường giải mã lại và định dạng FLOAT với ứng viên. [Ba hiệu FAD ghép trực tiếp](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/fad32.csv) · [Định nghĩa hai mốc waveform](#waveform-và-mốc-tham-chiếu)
+
+#### ViSQOL và PQ trên cùng bài khi bật bản đầy đủ
+
+Trên FOCUS, ViSQOL tăng trên 26/28 bài khi chuyển từ w=0 sang w=0,50. Trong số đó, 19 bài có Audiobox PQ giảm và bảy bài có PQ tăng. Trên 17 bài có giọng, 16 bài tăng ViSQOL, trong đó 15 bài có PQ giảm và một bài có PQ tăng.
+
+| Tập (bài / biến thể) | ViSQOL tăng | ViSQOL tăng và PQ giảm | ViSQOL tăng và PQ giữ hoặc tăng |
+|---|---:|---:|---:|
+| FOCUS (28 / 140) | 26/28 (92,9% [82,1 đến 100,0]) | 19/28 (67,9% [50,0 đến 85,7]) | 7/28 (25,0% [10,7 đến 42,9]) |
+| DEV_FIT32 (32 / 224) | 28/32 (87,5% [75,0 đến 96,9]) | 23/32 (71,9% [56,3 đến 87,5]) | 5/32 (15,6% [3,1 đến 28,1]) |
+| Bản phối có giọng (17 / 119) | 16/17 (94,1% [82,4 đến 100,0]) | 15/17 (88,2% [70,6 đến 100,0]) | 1/17 (5,9% [0,0 đến 17,6]) |
+
+C2 lấy điểm trung bình trên các biến thể của mỗi bài trong từng panel rồi mới so dấu. Tập biến thể của cùng một bài có thể khác giữa FOCUS và toàn DEV_FIT32. Mẫu số của mỗi tỷ lệ là toàn bộ số bài có đủ cặp ViSQOL và PQ trong panel đó. Các khoảng trong bảng là CI95 của tỷ lệ phần trăm từ 10.000 lượt lấy mẫu lại theo bài, seed 20261120. Ở cả ba panel, số bài tăng ViSQOL và có PQ bằng đúng mốc tắt là 0. Ở hai ablation, C3-v35-029 đã có PQ cho mọi bài. Số bài có đủ cặp ViSQOL giữa w=0,50 và w=0 của từng ablation hiện là 0. [Tỷ lệ, CI95 và số bài đủ từng chỉ số](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-off-quality32-r1/collected/round2-quality/off_quality.csv) · [Hiệu theo từng bài](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-off-quality32-r1/collected/round2-quality/off_quality_sources.csv)
 
 ### Power của toàn luật G1 tại điểm vòng hai đã khóa
 
@@ -386,6 +417,8 @@ Trong mỗi lượt lấy mẫu lại theo bài, chúng tôi dựng lại đư�
 | DEV_FIT32 (32 / 224) | Bỏ nhãn | 7,56636 | 0,52132 | −18,67 [−55,49 đến −5,75] | +0,05674 [+0,01850 đến +0,17410] | 10.000 / 0 |
 | Bản phối có giọng (17 / 119) | Bỏ stem | 7,16587 | 0,40423 | +62,06 [+35,28 đến +145,55] | −0,53765 [−1,07554 đến −0,32853] | 9.751 / 249 |
 | Bản phối có giọng (17 / 119) | Bỏ nhãn | 7,16587 | 0,52385 | −22,75 [−82,72 đến +148,08] | +0,06477 [+0,01089 đến +0,37843] | 10.000 / 0 |
+
+Theo C1-158, C3 đã tính lại bốn hàng FOCUS từ bốn batch PQ/fast gốc. Các hiệu ở cùng w, tại PQ khớp và phần thay đổi trong cùng lượt đều khớp, gồm CI95 và số lượt có giao. [Bốn hàng kiểm độc lập](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/6e49ead21ed17b9dc25150bd244938da8429f055/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv)
 
 Trước bản bỏ nhãn trên FOCUS, CI95 của phần thay đổi raw KL chứa 0. Phần thay đổi LSD là +0,06563 dB [CI95 +0,00830 đến +0,43911]. C3-v35-029 cung cấp dữ liệu theo bài cho cả hai phép đo. Trong bản phát hành này có 0/28 nguồn FOCUS đủ ViSQOL trên toàn lưới của từng ablation. FAD-CLAP dùng phép so phân bố ở cùng w trong bảng riêng của C3. [Hiệu ở từng cách so, thay đổi ghép cặp và số lượt thiếu giao](../../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv) · [Hai lưới đối chứng và phiên bản dữ liệu](../../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/result.json)
 

@@ -627,6 +627,11 @@ class ParetoControls(unittest.TestCase):
             self.assertTrue((out / "P1_ABLATIONS.png").is_file())
             self.assertTrue((out / "P1_FOCUS_VOCAL_PARETO.png").is_file())
         self.assertIn("| FOCUS (28/140) | 0.5 | 7.53381 [7.26398, 7.77427]", report)
+        bypass = report.split("### Chất lượng khi bật adapter trên cùng bộ giải mã", 1)[1].split("off_quality_sources.csv)", 1)[0]
+        self.assertIn("| FOCUS (28/140) | -0.04714 [-0.10573, +0.01462] | +0.13161 [+0.09404, +0.16925] | +0.01490 [-0.01995, +0.04045] |", bypass)
+        self.assertIn("26/28 · 92.9% [82.1, 100.0] | 19/28 · 67.9% [50.0, 85.7] | 7/28 · 25.0% [10.7, 42.9] | 0 |", bypass)
+        self.assertIn("| FAD-CLAP | 28/28 · 140/140 | -0.03703 [-0.08114, +0.00178]", report)
+        self.assertIn("w=0 trừ S đạt -0.05193 [-0.07717, -0.02179]", bypass)
         self.assertIn("| Bản phối có giọng (17/119) | 0.5 | 7.16587 [6.82973, 7.45405] | 0.71375 [0.69036, 0.73561] | 5.94887 [5.01605, 6.83171]", report)
         main_panel = report.split("## DEV_FIT32\n", 1)[1].split("## Bốn nguồn E2 ban đầu", 1)[0]
         self.assertEqual(main_panel.count("| H-C1 w="), 5)

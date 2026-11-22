@@ -40,6 +40,28 @@ Hai hiệu lấy ứng viên trừ S trên FOCUS/vocal. CI95 dùng cùng các l�
 
 [Kết quả tính lại của C3 tại đúng checkpoint](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv)
 
+### Chất lượng khi bật adapter trên cùng bộ giải mã
+
+C2 so H-C1 ở w=0,50 với w=0 trên cùng latent và cùng quy trình xuất âm thanh FLOAT. Các biên bảo vệ ViSQOL và FAD-CLAP dùng bản SonicMaster phát hành S (PCM16) làm mốc. PQ và ViSQOL cao hơn là thuận lợi. FAD-CLAP thấp hơn là thuận lợi và được tính trên phân bố của cả panel.
+
+| Panel (bài/cặp) | ΔPQ [CI95] | ΔViSQOL [CI95] | ΔFAD-CLAP ghép [CI95] |
+|---|---:|---:|---:|
+| FOCUS (28/140) | -0.04714 [-0.10573, +0.01462] | +0.13161 [+0.09404, +0.16925] | +0.01490 [-0.01995, +0.04045] |
+| DEV_FIT32 (32/224) | -0.06946 [-0.11864, -0.01696] | +0.12076 [+0.08550, +0.15599] | +0.02434 [+0.01036, +0.04257] |
+| Bản phối có giọng (17/119) | -0.09116 [-0.17529, +0.00546] | +0.13563 [+0.09270, +0.17669] | +0.02885 [+0.00413, +0.05706] |
+
+Trên FOCUS, C3 đo trực tiếp hiệu FAD-CLAP giữa hai mốc. Bản FLOAT ở w=0 trừ S đạt -0.05193 [-0.07717, -0.02179]. [Hiệu và CI95 ghép theo bài của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/fad32.csv)
+
+C2 đếm các bài có đủ cả PQ và ViSQOL sau khi lấy trung bình các biến thể của từng bài. CI95 của tỷ lệ thăm dò lấy lại bài trong từng panel. Ba panel có bài trùng nhau.
+
+| Panel (bài/cặp) | Tăng ViSQOL · % [CI95] | Tăng ViSQOL, giảm PQ · % [CI95] | Tăng ViSQOL, giữ hoặc tăng PQ · % [CI95] | Trong cột trước, số bài giữ nguyên PQ |
+|---|---:|---:|---:|---:|
+| FOCUS (28/140) | 26/28 · 92.9% [82.1, 100.0] | 19/28 · 67.9% [50.0, 85.7] | 7/28 · 25.0% [10.7, 42.9] | 0 |
+| DEV_FIT32 (32/224) | 28/32 · 87.5% [75.0, 96.9] | 23/32 · 71.9% [56.2, 87.5] | 5/32 · 15.6% [3.1, 28.1] | 0 |
+| Bản phối có giọng (17/119) | 16/17 · 94.1% [82.4, 100.0] | 15/17 · 88.2% [70.6, 100.0] | 1/17 · 5.9% [0.0, 17.6] | 0 |
+
+[Hiệu bật trừ tắt và tỷ lệ theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-off-quality32-r1/collected/round2-quality/off_quality.csv) · [Hiệu PQ và ViSQOL của từng bài](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-off-quality32-r1/collected/round2-quality/off_quality_sources.csv)
+
 Trước E3 tại cùng PQ trên 28 nguồn/140 cặp FOCUS, prompt-vocal đạt +0.00278 Mel-SSIM [-0.02953, +0.01377] và +0.01947 dB Multi-Mel-SNR [-0.02590, +0.09652]. CI95 dùng 9990/10000 lượt có giao. Cả hai hiệu dương trong 6480/10000 lượt. [Phép so đã được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv)
 
 ### Khoảng cách phổ ở cùng PQ bản phối
@@ -201,7 +223,7 @@ Hiệu lấy ViSQOL của H-C1 trừ đối chứng. Mỗi lượt chọn ViSQOL
 
 ### Đóng góp của nhãn lỗi và nhánh giọng ở điểm đã khóa
 
-Mỗi hiệu lấy prompt-vocal w=0.5 trừ hệ bỏ một đầu vào. So với hệ bỏ nhãn đo tác dụng của nhãn khi giữ stem. So với hệ bỏ stem đo tác dụng của nhánh giọng khi giữ nhãn.
+Mỗi hiệu lấy prompt-vocal w=0.5 trừ hệ bỏ một đầu vào. Cả ba hệ dùng cùng latent mà SonicMaster sinh từ bản phối X và văn bản hướng dẫn của từng biến thể. Bản bỏ nhãn đặt vector nhãn lỗi ở decoder bằng 0 và giữ stem. Bản bỏ stem giữ bản phối X và nhãn lỗi ở decoder. [Hai đường đưa thông tin vào hệ](../lanes/c2/METHOD_DRAFT_v33.md)
 
 Ở cùng w, mỗi ô ghi hiệu [CI95 theo bài]. Nếu chỉ một phần panel có điểm, số bài/cặp dùng cho ô đó nằm trong ngoặc.
 

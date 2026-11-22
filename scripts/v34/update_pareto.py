@@ -2237,6 +2237,82 @@ def e3_visqol_track_counts(folder, selection, operating_path):
             f"[Điểm theo từng bài và nghiệm của đối chứng E3]({report_link(folder / 'paired_sources.csv')})"]
 
 
+def frozen_bypass_quality(folder, selection, operating_path, fad_path):
+    """Report on/off quality and track counts on the joint PQ and ViSQOL support."""
+    summary = folder / "off_quality.csv"
+    manifest = folder / "result.json"
+    if not manifest.is_file():
+        return []
+    release = json.loads(manifest.read_text())
+    if (release["status"] != "COMPLETE_FROZEN_OFF_QUALITY" or release["selected_w"] != selection["selected_w"]
+            or release["seed"] != selection["seed"] or release["draws"] != selection["draws"]):
+        return []
+
+    points = frozen_panel_points(operating_path, selection)
+    arm = selection["selected_arm"]
+    bypass = arm.rsplit("_w", 1)[0] + "_w0000"
+    names = {"FOCUS_union": "FOCUS", "DEV_FIT32": "DEV_FIT32", "vocal_panel": "Bản phối có giọng"}
+    effects, counts = {}, {}
+    for row in optional_summary(summary):
+        scope = row["scope"]
+        point = points.get(scope)
+        if (scope not in names or not point or point["freeze_commit"] != release["freeze_commit"]
+                or (row["system"], row["arm"], row["reference"], row["status"]) != ("prompt-vocal", arm, bypass, "FULL")
+                or row["seed"] != point["seed"] or float(row["w"]) != selection["selected_w"]):
+            continue
+        n, pairs = point["n_sources"], point["n_pairs"]
+        if (any(row[k] != n for k in ("n_sources", "target_sources", "pq_sources", "visqol_sources"))
+                or row["n_pairs"] != pairs or row["target_pairs"] != pairs or row["draws"] != point["draws"]):
+            raise ValueError(f"Inconsistent joint PQ and ViSQOL coverage on {scope}")
+        if scope in effects:
+            raise ValueError(f"Duplicate frozen on/off quality row for {scope}")
+        scalar = [effect_interval(row, k, k + "_lo", k + "_hi") for k in ("delta_pq", "delta_visqol")]
+        fad = "—"
+        if row["fad_status"] == "COMPLETE":
+            if (row["fad_n_sources"], row["fad_n_pairs"], row["fad_draws"]) != (n, pairs, point["draws"]):
+                raise ValueError(f"Inconsistent paired FAD coverage on {scope}")
+            fad = effect_interval(row, "fad_delta", "fad_lo", "fad_hi")
+        label = f"| {names[scope]} ({n}/{pairs}) | "
+        effects[scope] = label + " | ".join([*scalar, fad]) + " |"
+        fields = ("visqol_up", "up_lower_pq", "up_preserved_pq")
+        up, lower, preserved = (int(row[k]) for k in fields)
+        ties = int(row["up_equal_pq"])
+        if not (0 <= lower <= up <= int(n) and 0 <= ties <= preserved and lower + preserved == up):
+            raise ValueError(f"Inconsistent ViSQOL and PQ track counts on {scope}")
+        fractions = [
+            f"{row[k]}/{n} · {float(row[k + '_pct']):.1f}% "
+            f"[{float(row[k + '_pct_lo']):.1f}, {float(row[k + '_pct_hi']):.1f}]" for k in fields
+        ]
+        counts[scope] = label + " | ".join(fractions) + f" | {ties} |"
+    if not effects:
+        return []
+    baseline_note = []
+    for row in optional_summary(fad_path):
+        if ("FOCUS_union" in effects and row["scope"] == "FOCUS_union" and row["arm"] == bypass
+                and row["reference"] == "S" and row["design"] == "paired_variants_equal_source"
+                and row["status"] == "COMPLETE"
+                and all(row[k] == points["FOCUS_union"][k] for k in ("seed", "draws", "n_sources", "n_pairs"))):
+            offset = effect_interval(row, "mean", "lo", "hi")
+            baseline_note = ["", f"Trên FOCUS, C3 đo trực tiếp hiệu FAD-CLAP giữa hai mốc. "
+                             f"Bản FLOAT ở w=0 trừ S đạt {offset}. "
+                             f"[Hiệu và CI95 ghép theo bài của C3]({report_link(fad_path)})"]
+            break
+    w = f"{selection['selected_w']:.2f}".replace(".", ",")
+    return ["", "### Chất lượng khi bật adapter trên cùng bộ giải mã", "",
+            f"C2 so H-C1 ở w={w} với w=0 trên cùng latent và cùng quy trình xuất âm thanh FLOAT. "
+            "Các biên bảo vệ ViSQOL và FAD-CLAP dùng bản SonicMaster phát hành S (PCM16) làm mốc. "
+            "PQ và ViSQOL cao hơn là thuận lợi. FAD-CLAP thấp hơn là thuận lợi và được tính trên phân bố của cả panel.", "",
+            "| Panel (bài/cặp) | ΔPQ [CI95] | ΔViSQOL [CI95] | ΔFAD-CLAP ghép [CI95] |",
+            "|---|---:|---:|---:|", *(effects[s] for s in names if s in effects), *baseline_note, "",
+            "C2 đếm các bài có đủ cả PQ và ViSQOL sau khi lấy trung bình các biến thể của từng bài. "
+            "CI95 của tỷ lệ thăm dò lấy lại bài trong từng panel. Ba panel có bài trùng nhau.", "",
+            "| Panel (bài/cặp) | Tăng ViSQOL · % [CI95] | Tăng ViSQOL, giảm PQ · % [CI95] | "
+            "Tăng ViSQOL, giữ hoặc tăng PQ · % [CI95] | Trong cột trước, số bài giữ nguyên PQ |",
+            "|---|---:|---:|---:|---:|", *(counts[s] for s in names if s in counts), "",
+            f"[Hiệu bật trừ tắt và tỷ lệ theo bài]({report_link(summary)}) · "
+            f"[Hiệu PQ và ViSQOL của từng bài]({report_link(folder / 'off_quality_sources.csv')})"]
+
+
 def ablation_source_counts(jobs, selection, operating_path, out):
     """Use C2's per-track effects at the panel match and keep track counts separate from draw counts."""
     table, links, points, focus_counts = [], [], {}, {}
@@ -2541,7 +2617,9 @@ def frozen_ablations(path, selection, *, quality_folder=None):
         return [], {}
     lines = ["", "### Đóng góp của nhãn lỗi và nhánh giọng ở điểm đã khóa", "",
              f"Mỗi hiệu lấy prompt-vocal w={selection['selected_w']:g} trừ hệ bỏ một đầu vào. "
-             "So với hệ bỏ nhãn đo tác dụng của nhãn khi giữ stem. So với hệ bỏ stem đo tác dụng của nhánh giọng khi giữ nhãn."]
+             "Cả ba hệ dùng cùng latent mà SonicMaster sinh từ bản phối X và văn bản hướng dẫn của từng biến thể. "
+             "Bản bỏ nhãn đặt vector nhãn lỗi ở decoder bằng 0 và giữ stem. Bản bỏ stem giữ bản phối X và nhãn lỗi ở decoder. "
+             "[Hai đường đưa thông tin vào hệ](../lanes/c2/METHOD_DRAFT_v33.md)"]
     if same_w:
         lines.extend(("", "Ở cùng w, mỗi ô ghi hiệu [CI95 theo bài]. Nếu chỉ một phần panel có điểm, "
                       "số bài/cặp dùng cho ô đó nằm trong ngoặc.", "",
@@ -4185,6 +4263,9 @@ def main():
                     args.csv.with_name("focus_scores.csv"), base / "sc203-c3-v34-hc1-panel-scores-r1/focus_scores.csv",
                     selected, verified_mixture, out))
             selection_lines.extend(quality_lines)
+            selection_lines.extend(frozen_bypass_quality(
+                c2_dir / "jobs/c2-v34-r2-frozen-off-quality32-r1/collected/round2-quality", selected,
+                verified_mixture, profile / "fad32.csv"))
             checked_file = base / "sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv"
             checked = {r["metric"]: r for r in optional_summary(checked_file)
                        if (r.get("k4_status"), r["scope"], r["arm"], r["reference"], r["checkpoint_sha256"]) ==

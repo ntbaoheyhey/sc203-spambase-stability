@@ -85,12 +85,13 @@ def joint_band_row(panel, counts, common, control_w, draws, crossings):
     return row
 
 
-def xband_quality_tables(spec, files, draws, crossings, read_source_scores):
+def xband_quality_tables(spec, files, draws, match, crossings, read_source_scores):
+    from joint_quality_v35 import joint_visqol_panel
     target = spec['selected_arm']
     arms = [target, *(a for grid in spec['control_grids'].values() for a in grid)]
     band_sources, band_counts, band = variant_cube(spec, files, arms)
     target_counts, target_values = read_source_scores(files['target.csv'], {target})
-    control_counts, control_values = read_source_scores(files['round_two_source_arm_metric.csv'], set(arms[1:]),
+    control_counts, control_values = read_source_scores(files.get('round_two_source_arm_metric.csv', ''), set(arms[1:]),
                                                         require_all_panels=False)
     scope = 'FOCUS_union'
     counts = target_counts[scope]
@@ -123,4 +124,6 @@ def xband_quality_tables(spec, files, draws, crossings, read_source_scores):
                                              metric, coordinates, draws, crossings))
                 results.append(component_row(subset, subset, np.ones(len(band_sources)), [band_counts[s] for s in band_sources],
                                              band_header, metric, coordinates, draws, crossings))
-    return results, joint
+    shared = joint_visqol_panel('locked_single_xband', [band_counts[s] for s in band_sources],
+                                band[:, :, [0, METRICS.index('visqol')]], spec, draws, match, crossings)
+    return results, joint, shared

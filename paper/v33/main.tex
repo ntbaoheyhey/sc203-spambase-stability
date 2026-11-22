@@ -163,7 +163,6 @@ export/reload of $S$ can differ from the FLOAT output $Y_0$.
 E2 encodes clean windows. E3 uses saved SM5 PR5 predictions
 (10 Euler steps, guidance 1, seed 0). Both train on
 \splitname{Pool\_Train} and select on \splitname{Dev\_Fit}.
-We report the two window contexts separately.
 
 A 30-second stereo clip yields a $2\!\times\!64\!\times\!645$
 latent tensor. Chunks start at samples 0 and 880,640 with valid
@@ -185,11 +184,11 @@ before the conditioning test (Section~\ref{sec:conditioning}).
 Resumption uses saved checkpoints, probes and RNG state.
 
 \subsection{No-Input Baseline and Later Extensions}
-DFT0 freezes $R$ and $E$, disables input access and trains all
-78,122,626 decoder parameters. The second-round candidate gates
-residuals with degradation labels and encodes the HTDemucs vocal
-from $X$. Two training ablations zero the labels or the vocal
-input while retaining the other.
+DFT0 freezes $R,E$ and trains all 78,122,626 decoder parameters
+without input features. Round-two arms share $X$ and each variant's
+text-conditioned $\hat z$. H-C1 gates residuals with degradation
+labels and encodes the HTDemucs vocal from $X$. Trained controls
+zero either the decoder labels or the stem.
 
 % C1-149: sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv.
 At the full model's PQ on 28 FOCUS tracks (140 pairs), adding
@@ -214,11 +213,10 @@ $[-0.33,0.34]$ and $-0.09$ $[-1.66,0.33]$ points. Intervals use
 9,751 and 10,000 matched draws, respectively. All three distances
 improved over both ablations on 1,968 of 10,000 draws.
 % C2-171, sc203-c3-v34-vocal-mix-sources17-k4-r1/frozen_vocal_mix_source_counts_k4.csv.
-At the panel match, gains on both mixture fidelities and all
-three vocal distances occurred on 14/17 tracks over no-vocal,
-3/17 over no-prompt and 2/17 over both. The corresponding
-95\% intervals for the fractions were 58.8--94.1\%, 0--41.2\%
-and 0--41.2\% (9,751 draws matched both controls).
+At matched panel PQ, both mixture fidelities and all three vocal
+distances improved on 14/17 tracks over the stem ablation, 3/17
+over the label ablation and 2/17 over both (95\% CIs 58.8--94.1\%,
+0--41.2\% and 0--41.2\%). Both controls matched in 9,751 draws.
 
 \subsection{Closest-Work Comparison}
 \begin{table}[ht]
@@ -656,7 +654,7 @@ on both panels.
 \subsection{Compute and Reproducibility Record}
 % C1-146, sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv and cost_attempts.csv.
 Each adapter trained for 2,000 steps on 147 tracks. GPU-hours
-include the no-prompt restart after step 1,978. Two prompt-vocal
+include the decoder-label ablation's restart after step 1,978. Two prompt-vocal
 launches received no GPU. Table~\ref{tab:cost} reports two-T4
 batch time per second of unique input.
 
@@ -668,8 +666,8 @@ batch time per second of unique input.
 System & Train & Render & input s\\
 \midrule
 Prompt-vocal & 7.562 & 3.110 & 0.8330\\
-No prompt & 8.130 & 2.983 & 0.7991\\
-No vocal & 7.203 & 2.949 & 0.7900\\
+No labels & 8.130 & 2.983 & 0.7991\\
+No stem & 7.203 & 2.949 & 0.7900\\
 D3 & 0.000 & 2.519 & 1.4392\\
 \bottomrule
 \end{tabularx}

@@ -152,12 +152,14 @@
 
 - C1-158 hoàn tất qua C3-v35-045. C3 khớp cả bốn hàng LSD và raw KL trên FOCUS 28/140 từ bốn lô điểm gốc. Phần II ghi hiệu ở cùng w, hiệu ở cùng PQ và CI95 của phần thay đổi trên cùng lượt bài. [Bốn phép so FOCUS do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv)
 
+- C2-180 đã phân biệt mốc bật/tắt adapter trên cùng bộ giải mã FLOAT với bản S phát hành. Khi bật H-C1 ở w=0,50 trên FOCUS 28 bài/140 cặp, 26/28 bài tăng ViSQOL (92,9%, CI95 82,1% đến 100%). Trong 26 bài ấy, 19 bài giảm PQ và 7 bài tăng PQ. Các số đếm theo bài của C2 ở mức thăm dò. Phần II và mục phương pháp trong bài đã làm rõ cả ba hệ dùng cùng latent sinh từ văn bản. [Hai bảng hiệu và tỷ lệ theo panel](../v34/P1_PARETO.md#chất-lượng-khi-bật-adapter-trên-cùng-bộ-giải-mã)
+
 ## IN PROGRESS
 
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- Hai batch ablation đo ViSQOL và CLAP. C1 lấy hiệu ghép FAD ở cùng w và ViSQOL tại PQ của từng panel từ bảng C3. [Hồ sơ E0](E0_INTAKE.md)
+- C1-159 điều phối theo yêu cầu C2-183. Bản bỏ nhãn đã có 1.792/1.792 thành phần ViSQOL/CLAP trên 32 bài/224 cặp, 0 lỗi, theo pin C3 `35e8c2dfa5`. C3 ghi bản bỏ stem còn chạy lúc 04:53 UTC. Lúc 05:30 UTC lịch C3 ở PAUSED và mới có manifest của bản bỏ nhãn. Nhận bảng ViSQOL đầu tiên theo từng bài hoặc ở PQ riêng của từng panel, rồi nhận hiệu FAD-CLAP ghép trực tiếp ở cùng w từ C3. [Hồ sơ E0](E0_INTAKE.md)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

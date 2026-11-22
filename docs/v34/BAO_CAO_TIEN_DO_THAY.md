@@ -119,6 +119,8 @@ Mỗi ô là số điểm phần trăm phục hồi thêm so với E3 và CI95 t
 
 **Đầu vào nào giúp phục hồi giọng?** Khi giữ nhãn và thêm stem, cả ba bộ tách cho thấy giọng gần bản sạch hơn ở cùng PQ bản phối. Khi giữ stem và thêm nhãn, cả ba khoảng tin cậy chứa 0. Đích PQ là 7,16587 của H-C1 ở w=0,50 trên 17 bài có giọng/119 biến thể. Đường trung bình của hệ bỏ stem đạt đích ở w=0,40423, còn hệ bỏ nhãn ở w=0,52385.
 
+Cả ba hệ dùng cùng biểu diễn latent mà SonicMaster sinh từ bản phối bị lỗi và câu hướng dẫn của từng biến thể. Ở bản bỏ nhãn, bộ giải mã nhận vector nhãn lỗi bằng 0 và vẫn đọc giọng do HTDemucs tách từ bản phối. Ở bản bỏ stem, bộ giải mã vẫn đọc bản phối và nhãn lỗi. Vì vậy phép so khi thêm nhãn đo phần lợi ích của việc đưa nhãn trực tiếp vào bộ giải mã sau khi SonicMaster đã dùng câu hướng dẫn. [Mô tả hai đường đưa thông tin vào hệ](../lanes/c2/METHOD_DRAFT_v33.md)
+
 | Đối chứng tại cùng PQ | HTDemucs | SCNet-small | Mel-Band RoFormer | Lượt có giao / 10.000 | Lượt cả ba giảm khoảng cách / 10.000 |
 |---|---:|---:|---:|---:|---:|
 | Bỏ stem, giữ nhãn | +5,15 [+2,81 đến +9,27] | +3,92 [+2,43 đến +6,73] | +4,75 [+3,02 đến +8,23] | 9.751 | 9.738 |
@@ -136,7 +138,7 @@ Hiệu là số điểm phần trăm phục hồi thêm của hệ đầy đủ,
 | Bỏ stem, giữ nhãn | 0,39662 | +0,02523 [+0,01511 đến +0,05184] | +0,10974 [+0,03850 đến +0,25929] | 9.537 | 9.515 |
 | Bỏ nhãn, giữ stem | 0,52448 | −0,00042 [−0,01849 đến +0,00260] | +0,00608 [−0,00670 đến +0,03222] | 10.000 | 4.405 |
 
-Các hiệu lấy bản đầy đủ trừ đối chứng. CI95 fidelity chỉ dùng các lượt có giao. Nếu cố định cả hai hệ ở w=0,50, hiệu PQ trước hệ bỏ stem là +0,01983 [CI95 +0,01032 đến +0,02991], trước hệ bỏ nhãn là −0,00445 [−0,00944 đến −0,00056]. C3 đã tính lại cả sáu hiệu từ điểm gốc. Chất lượng cảm nhận và giọng của từng ablation còn cần các phép đo riêng. [Sáu hiệu được kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
+Các hiệu lấy bản đầy đủ trừ đối chứng. CI95 fidelity chỉ dùng các lượt có giao. Nếu cố định cả hai hệ ở w=0,50, hiệu PQ trước hệ bỏ stem là +0,01983 [CI95 +0,01032 đến +0,02991], trước hệ bỏ nhãn là −0,00445 [−0,00944 đến −0,00056]. C3 đã tính lại cả sáu hiệu từ điểm gốc. Phần trên báo riêng kết quả giọng theo ba bộ tách. ViSQOL tại PQ khớp và FAD-CLAP tại cùng w của từng bản bỏ đầu vào còn chờ bảng ghép. [Sáu hiệu được kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
 
 **Stem có giúp như nhau ở từng loại lỗi?** Trên các biến thể đơn lỗi, thêm stem khi giữ nhãn làm Mel-SSIM giảm ở nhóm dark và tăng nhẹ ở nhóm volume. Khi giữ stem và thêm nhãn, Mel-SSIM giảm ở nhóm volume. Mỗi nhóm dùng PQ riêng của bản đầy đủ. Các nhóm có chung một số bài.
 

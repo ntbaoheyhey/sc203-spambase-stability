@@ -64,11 +64,18 @@ class FrozenReferenceComparison(unittest.TestCase):
                     writer.writerow(dict(record, metric='lsd', value=2.5 if is_target else 2 + w))
                 if record['metric'] == 'visqol' and (is_target or families[0] in arm):
                     record.update(value=2.55 if is_target else 2 + w, complete=True, n_variants=record['n_eligible'])
+                if record['metric'] == 'visqol' and record['scope'] == 'DEV_FIT32':
+                    if is_target:
+                        record['value'] = 2.9
+                    elif arm.startswith(families[1]):
+                        record.update(value=2.875, complete=True, n_variants=record['n_eligible'])
                 writer.writerow(record)
         pin, job = '7160e132b4', 'sc203-c3-quality-profile-fixture'
+        band_job = 'sc203-c3-separate-band-fixture'
         ref = families[0] + '_w0500'
         fad = ('scope,arm,reference,n_sources,n_pairs,seed,draws,status,mean,lo,hi\n'
                f'FOCUS_union,{target},{ref},28,140,20261120,10000,COMPLETE,.125,-.01,.15\n'
+               f'FOCUS_union,{target},IAD_PLABELS_VSTEM_SONIC_w0000,28,140,20261120,10000,COMPLETE,.055,.01,.09\n'
                f'vocal_panel,{target},{ref},16,112,20261120,0,INSUFFICIENT_COMPLETE_SOURCES,,,\n')
         fad_k4 = f'scope,arm,reference,k4_status\nFOCUS_union,{target},{ref},MATCH\n'
         spectral = io.StringIO()
@@ -97,8 +104,10 @@ class FrozenReferenceComparison(unittest.TestCase):
         git_output = subprocess.check_output
         def read_fixture(command, **kwargs):
             path = command[-1]
+            if command[:2] == ['git', 'ls-tree'] and band_job in path:
+                return path + '\n' if path.endswith('/round_two_xband_variants.csv') else ''
             if command[:2] == ['git', 'ls-tree'] and job in path:
-                return path + '\n' if path.rsplit('/', 1)[1] in ('fad32.csv', 'frozen_ablation_fad_k4.csv', 'matched_lsd_visqol.csv', 'round_two_xband_variants.csv') else ''
+                return path + '\n' if path.rsplit('/', 1)[1] in ('fad32.csv', 'frozen_ablation_fad_k4.csv', 'matched_lsd_visqol.csv', 'round_two_source_arm_metric.csv') else ''
             if command[:2] == ['git', 'show']:
                 if path.endswith('/v34_r2_prompt_vocal_devfit32_full.json'):
                     request = json.loads(git_output(command, **kwargs))
@@ -106,8 +115,10 @@ class FrozenReferenceComparison(unittest.TestCase):
                                         for k,s in members.items()]
                     return json.dumps(request)
                 if path.endswith('/round_two_xband_variants.csv'):
-                    return band['controls' if job in path else 'target'].getvalue()
+                    return band['controls' if band_job in path else 'target'].getvalue()
                 if path.endswith('/round_two_source_arm_metric.csv'):
+                    if band_job in path:
+                        raise AssertionError('The variant-only release has no panel source table')
                     return buffers['controls' if job in path else 'target'].getvalue()
                 if path.endswith('/fad32.csv'):
                     return fad
@@ -119,13 +130,40 @@ class FrozenReferenceComparison(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
             jobs = Path(tmp)
             args = SimpleNamespace(operating_release=(pin, job), job_id='c2-v34-quality-fixture',
-                                   account='hngnguynqucc', claim_id='H-C1/H-C2', timeout=600)
+                                   xband_release=(pin, band_job), account='hngnguynqucc', claim_id='H-C1/H-C2', timeout=600)
+            band_args = SimpleNamespace(**{**vars(args), 'job_id':'c2-v34-band-only-fixture',
+                                           'operating_release':(pin, band_job), 'xband_release':None})
             guard = SimpleNamespace(c2_guard=lambda account, ref: None)
             with patch.object(pkg, 'JOBS', jobs), patch.dict(sys.modules, account_pool_c2=guard), \
                     patch.object(subprocess, 'check_output', side_effect=read_fixture):
                 pkg.round2_reference(args, quality=True)
+                pkg.round2_reference(band_args, quality=True, xband_only=True)
+            band_folder = jobs / band_args.job_id
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=band_folder, check=True)
+            band_out = band_folder / 'round2-quality'
+            info = json.loads((band_out / 'result.json').read_text())
+            self.assertEqual((info['panel_source_available'],info['n_sources'],info['n_pairs']), (False,8,9))
+            with (band_out / 'joint_visqol.csv').open() as f:
+                self.assertEqual([r['scope'] for r in csv.DictReader(f)], ['locked_single_xband'])
+            with (band_out / 'xband_quality.csv').open() as f:
+                band_rows = {(r['scope'],r['control'],r['metric'],r['comparison']):r for r in csv.DictReader(f)}
+            self.assertEqual(band_rows['FOCUS_union','no-vocal','kl','matched_pq']['status'], 'INCOMPLETE_MEASUREMENTS')
+            self.assertEqual(band_rows['locked_single_xband','no-vocal','kl','matched_pq']['paired_pairs'], '9')
             folder = jobs / args.job_id
             subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
+            info = json.loads((folder / 'round2-quality/result.json').read_text())
+            self.assertTrue(info['panel_source_available'])
+            self.assertTrue(info['control_release'][1].endswith('/' + job))
+            self.assertTrue(info['xband_control_release'][1].endswith('/' + band_job))
+            with (folder / 'round2-quality/off_quality.csv').open() as f:
+                activation = {(r['scope'], r['system']):r for r in csv.DictReader(f)}
+            activated = activation['FOCUS_union','no-vocal']
+            self.assertEqual((activated['n_sources'], activated['visqol_up'], activated['up_preserved_pq']), ('28','28','28'))
+            self.assertEqual(activated['fad_status'], 'NOT_RELEASED')
+            null = activation['FOCUS_union','no-prompt']
+            self.assertEqual((null['n_sources'], null['pq_sources'], null['up_lower_pq']), ('0','28',''))
+            full = activation['FOCUS_union','prompt-vocal']
+            self.assertEqual((full['status'], full['fad_status'], full['fad_delta']), ('MISSING','COMPLETE','0.055'))
             with (folder / 'round2-quality/panel_quality.csv').open() as f:
                 rows = list(csv.DictReader(f))
             lookup = {(r['scope'], r['control'], r['comparison'], r['metric']): r for r in rows}
@@ -162,6 +200,26 @@ class FrozenReferenceComparison(unittest.TestCase):
             self.assertAlmostEqual(float(vis['control_w']), .625)
             self.assertAlmostEqual(float(vis['delta']), -.075)
             self.assertAlmostEqual(float(vis['match_minus_fixed']), -.125)
+            with (folder / 'round2-quality/joint_visqol.csv').open() as f:
+                joint_quality = {r['scope']: r for r in csv.DictReader(f)}
+            shared = joint_quality['DEV_FIT32']
+            no_prompt_hits = (draw_pq >= 5) & (draw_pq <= 7)
+            no_vocal_hits = (draw_pq >= 6) & (draw_pq <= 8)
+            common = no_prompt_hits & no_vocal_hits
+            self.assertEqual((shared['status'], shared['delta_visqol']), ('NO_JOINT_PANEL_PQ_CROSSING',''))
+            self.assertEqual([int(shared[k]) for k in ('both_pq_draws','only_no_prompt','only_no_vocal','neither')],
+                             [common.sum(), (no_prompt_hits & ~no_vocal_hits).sum(),
+                              (~no_prompt_hits & no_vocal_hits).sum(), (~(no_prompt_hits | no_vocal_hits)).sum()])
+            joint_gaps = 2.9 - np.maximum(2.875, 2 + (10 - draw_pq[common]) / 4)
+            self.assertEqual(int(shared['wins_against_both']), int((joint_gaps > 0).sum()))
+            np.testing.assert_allclose([float(shared['conditional_lo']), float(shared['conditional_hi'])],
+                                       np.quantile(joint_gaps, [.025,.975]), atol=1e-12)
+            focus_shared = joint_quality['FOCUS_union']
+            self.assertEqual((focus_shared['status'], focus_shared['both_pq_draws'], focus_shared['quality_draws'],
+                              focus_shared['wins_against_both']), ('INCOMPLETE_VISQOL_GRID','10000','0',''))
+            band_shared = joint_quality['locked_single_xband']
+            self.assertEqual((band_shared['n_sources'], band_shared['n_pairs'], band_shared['target_pq']),
+                             ('8','9','7.25'))
             missing = lookup['FOCUS_union', 'no-prompt', 'matched_panel_pq', 'visqol']
             self.assertEqual((missing['n_sources'], missing['draws'], missing['missing_crossings'], missing['delta']), ('0','0','',''))
             self.assertEqual(missing['k4_status'], '')

@@ -8,9 +8,26 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts/lanes/c2'))
 from compare_visqol_operating_points import ARMS, METRICS, summarize
 from visqol_matched_controls import summarize as matched_visqol
+from joint_quality_v35 import joint_visqol_panel
 
 
 class ViSQOLOperatingPoints(unittest.TestCase):
+    def test_frozen_candidate_keeps_tied_mean_and_switches_controls_within_draws(self):
+        cube = np.ones((2, 5, 2))
+        cube[:, :, 1] = [[4., 1., 4.5, 1., 2.5], [4., 1., 2.5, 1., 4.5]]
+        spec = dict(selected_arm='full', selected_w=.5, seed=11,
+                    control_grids={'no-prompt': ['a0','a1'], 'no-vocal': ['b0','b1']})
+        def fractions(target, curve):
+            yield 0, np.zeros(len(target)), np.ones(len(target))
+        def plateau_match(target, curve):
+            return target[:, 1:] - curve[:, :, 1:].max(axis=1)
+        indices = np.array([[0,0], [0,1], [1,0], [1,1]])
+        row = joint_visqol_panel('panel', [1,7], cube, spec, lambda n: indices, plateau_match, fractions)
+        self.assertEqual((row['status'], row['point_stronger_control'], row['delta_visqol']),
+                         ('COMPLETE', 'no-prompt no-vocal', .5))
+        self.assertEqual((row['n_pairs'], row['both_pq_draws'], row['wins_against_both']), (8,4,2))
+        self.assertEqual((row['conditional_lo'], row['conditional_hi']), (-.5,.5))
+
     def test_matched_controls_keep_shared_draws_and_all_tied_point_references(self):
         means = np.ones((5, 15, 2))
         means[:, :5, 1] = 4.
