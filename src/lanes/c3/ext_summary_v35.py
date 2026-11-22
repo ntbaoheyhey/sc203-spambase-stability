@@ -130,6 +130,8 @@ def matched_tables(spec,scores):
                        for key in entry if key.startswith('attr.') and key.endswith('abs_error_after')})
     metrics += [(name,[name],[-1]) for name in attributes]
     fast={'mel_ssim','mmsnr','lsd','kl'}
+    if spec.get('primary_mix_only'):
+        metrics=metrics[:1]
     for label,fields,sign in metrics:
         variants={}
         group_is_voice=label in MODELS
@@ -176,7 +178,7 @@ def matched_tables(spec,scores):
                     candidate_value=float(means[0,i+1]*sign[i]) if len(data) else None
                     best=candidate_value-delta*sign[i] if roots else None
                     all_tables.append(dict(panel=group,analysis=label,endpoint=metric,weighting=w,n_songs=len(ids),n_artists=len(set(artists)),
-                        n_variants=len(ids)*(4 if group=='pooled' else 1),n_max_songs=(sum(v>=1e-10 for v in spec['energies'].values()) if group_is_voice else 40),
+                        n_variants=len(ids)*(4 if group=='pooled' else 1),n_max_songs=(sum(v>=1e-10 for v in spec['energies'].values()) if group_is_voice else len(spec['catalog'])),
                         matching_pq=target,hc1_endpoint=candidate_value,best_blend_endpoint=best,alpha_roots=json.dumps(root_alpha),alpha_plateaus=json.dumps(plateaus),
                         oriented_effect=delta,ci95_low=lo,ci95_high=hi,n_cross=len(samples),n_missing_intersection=DRAWS-len(samples) if len(data) else None,
                         n_positive=int(np.sum(np.asarray(samples)>0)),draws=DRAWS if len(data) else 0,seed=SEED,
@@ -192,7 +194,10 @@ def summary_text(part, table, refs):
     def number(value):
         return 'chưa ước lượng' if value is None else f'{value:+.5f}'.replace('.', ',').replace('-', '−')
     def interval(r, mean):
-        if r is None or r[mean] is None:return 'chưa ước lượng'
+        if r is None or r['ci95_low'] is None:
+            return 'chưa ước lượng' if r is None else number(r[mean])
+        if r[mean] is None:
+            return f"chưa có giao trên đường trung bình, CI có điều kiện [{number(r['ci95_low'])} đến {number(r['ci95_high'])}]"
         return f"{number(r[mean])} [{number(r['ci95_low'])} đến {number(r['ci95_high'])}]"
     names={'htdemucs':'HTDemucs','scnet_small':'SCNet-small','melband_kj':'Mel-Band RoFormer'}
     if part=='localisation':
@@ -281,7 +286,8 @@ def main(spec,out):
         elif spec['part']=='fad':
             required=[('clap',('C',H,*ARMS))]
         else:
-            required=[(component,(H,*ARMS)) for component in ('pq','fast','visqol',*MODELS)]
+            comp=('pq','fast') if spec.get('primary_mix_only') else ('pq','fast','visqol',*MODELS)
+            required=[(component,(H,*ARMS)) for component in comp]
         for component,arms in required:
             for arm in arms:
                 slot=key,arm,component
@@ -298,7 +304,11 @@ def main(spec,out):
             table=fad_table(spec,scores,[H,*ARMS],EFFECTS,spec['groups']);write(out/'fad.csv',table,['panel','weighting','arm','n_songs','n_artists','n_variants','fad_to_clean','ci95_low','ci95_high'])
         else:
             table,panels=matched_tables(spec,scores);write(out/'matched.csv',table);write(out/'arm_coordinates.csv',panels,['panel','analysis','arm','n_songs','pq','endpoints'])
-    (out/'SUMMARY.md').write_text(summary_text(spec['part'],table,spec['refs']))
+    text=summary_text(spec['part'],table,spec['refs'])
+    if len(spec['catalog'])<40:
+        text=(f"Lô {', '.join(spec['shard_ids'])} gồm {len(spec['catalog'])}/40 bài và {len(spec['rows'])}/160 biến thể đăng ký.\n\n" + text)
+    (out/'SUMMARY.md').write_text(text)
     (out/'result.json').write_text(json.dumps(dict(status='COMPLETE',design=spec['design'],part=spec['part'],score_refs=spec['refs'],
-                raw_slots=len(scores),clean_repeat_max_component_difference=clean_repeat_max,missing_or_inactive_slots=len(missing),summary_rows=len(table),registered_songs=len(spec['catalog']),registered_variants=len(spec['rows']),
+                raw_slots=len(scores),clean_repeat_max_component_difference=clean_repeat_max,missing_or_inactive_slots=len(missing),summary_rows=len(table),registered_songs=40,registered_variants=160,scope_songs=len(spec['catalog']),scope_variants=len(spec['rows']),shards=spec['shard_ids'],
+                primary_mix_only=spec['primary_mix_only'],
                 requested_scope='EXT MedleyDB',missing_roots='conditional CI; retain all resamples in success denominator'),indent=2)+'\n')
