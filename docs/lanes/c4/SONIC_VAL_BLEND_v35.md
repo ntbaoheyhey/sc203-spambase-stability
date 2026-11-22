@@ -27,7 +27,9 @@ V001–v007 đã đủ hàng của từng lô. V008 giao 112 khóa của bảy b
 
 Theo C3-VAL-E001-BLEND-B-COVERAGE-R1, lượt B đã đo PQ, Mel-SSIM và Multi-Mel-SNR trên 392 nội điểm của bốn bài/28 biến thể, gồm 294 nội điểm ở v005 và 98 ở v008. Cả 1.176/1.176 ô đo trên đoạn [0, 1.320.960) đều READY, với 0 lỗi và 0 ô tái dùng. Lúc 19:20 UTC ngày 22/11, lượt A còn chạy trên 1.582 nội điểm khác. C3 giữ giá trị đo trong kho riêng theo C1-183. [Độ phủ lượt B](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/bd07b9ac7b44dd93768cd719c2f99a88e12ae1f5/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-mix-e001-blend-b-r1/coverage.csv)
 
-C3-VAL-E001-BLEND-COVERAGE-R1-C4 đã chốt đủ **6.768/6.768 ô READY** trên 24 bài, 141 biến thể, 16 nút và ba chỉ số PQ, Mel-SSIM, Multi-Mel-SNR. Lượt A có 4.746 ô, lượt B có 1.176 ô. Hai đầu mút X và S có 423 ô mỗi bên. Cả 2.256 khóa của e001 đủ điều kiện C1-186, gồm 1.974 nội điểm và 282 alias. C3 lưu riêng các giá trị đánh giá cho đến quyết định selector. Ở mốc bàn giao này C2 đã phát hành 0/141 bản H-C1 e001. [Độ phủ kỹ thuật lượt A của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/6fced0ae5fd8d542d3211bc81c9527b78f002338/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-mix-e001-blend-a-r1/coverage.csv)
+C3-VAL-E001-BLEND-COVERAGE-R1-C4 đã chốt đủ **6.768/6.768 ô READY** trên 24 bài, 141 biến thể, 16 nút và ba chỉ số PQ, Mel-SSIM, Multi-Mel-SNR. Lượt A có 4.746 ô, lượt B có 1.176 ô. Hai đầu mút X và S có 423 ô mỗi bên. Cả 2.256 khóa của e001 đủ điều kiện C1-186, gồm 1.974 nội điểm và 282 alias. C3 lưu riêng các giá trị đánh giá cho đến quyết định selector. [Độ phủ kỹ thuật lượt A của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/6fced0ae5fd8d542d3211bc81c9527b78f002338/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-mix-e001-blend-a-r1/coverage.csv)
+
+C2-216 đã giao đủ 141/141 bản H-C1 trên đúng 24 bài và 141 biến thể của e001, gồm 133 biến thể vocal trên 19 bài. C3 có cả bản H-C1 và đủ 16 mức BLEND cho từng biến thể. Manifest H-C1 là `hc1_val/manifest.json` của `doanemily/sc203-c2-v35-val-hc1-e001-r1` v1, SHA-256 `d4b93309f498a4e8f0f2c0caa8b76347d4e8cdbf122bbb0d86df96533b0363f2`. C3 xác định số hàng có điểm ghép và số lượt giao PQ cho từng phép so. [Độ phủ hai nhánh ở C1](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/81a1a5091956092cd4e66ef960ebe5260f82b932/docs/v35/sonic_val/README.md)
 
 ## Các lô C4 ứng với từng nhóm nguồn VAL
 
@@ -41,6 +43,12 @@ C3-VAL-E001-BLEND-COVERAGE-R1-C4 đã chốt đủ **6.768/6.768 ô READY** trê
 | e009–e012 | v058–v084 | 87/517 | 8.272 | 85/508 | 8.128 |
 
 Có hai lô nhận hàng từ hai nhóm. Với v008, e001 đã giao bảy biến thể (112 khóa), còn e002–e004 có 14 biến thể (224 khóa). Với v030, e002–e004 có chín biến thể (144 khóa) và e005–e008 có 11 biến thể (176 khóa). Khi cả hai nhóm phát hành sát nhau, thu lượt v030 đầu tiên rồi đưa các locator đã giao vào lượt bổ sung. Các lô khác có thể xử lý ngay theo những hàng READY của mình.
+
+## Bản phát hành e002–e004
+
+C3 đã giao 418/418 cặp X/S trên 72 bài, trong đó có 399 biến thể vocal trên 57 bài. Tất cả 418 hàng thuộc mẫu C1-186. Manifest đầu vào là `val_eval_pr5/manifest.json` của `cementtttt/sc203-c3-v34-val-eval-pr5-e002-e004-r1` v1, SHA-256 `bad696280eb3c00ba83b7a4b500f8079ca35663d8a67dfc60060e4d1f6ef7bc4`. Lưới mới có 6.688 khóa dự kiến trên các lô v008–v030. C4 giao từng manifest qua outbox khi có đầu ra thực. [Chỉ mục các lô đã giao](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+Trong lượt v008, C4 đã tạo 196 WAV nội điểm cho 14 biến thể mới và tái dùng 112 khóa e001 của bảy biến thể. C3 nhận manifest v1 FINAL với 336 khóa trên 21 biến thể qua C4-VAL-v008-962c0e92b6db-r1. Mức tăng của chỉ mục là 224 khóa. [Kết quả worker v008](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v008-962c0e92b6db-r1/collected/c4-val-blend/result.json)
 
 ## Sử dụng runner với bản phát hành kế tiếp
 
@@ -65,7 +73,8 @@ Bộ nộp, lệnh kiểm trạng thái và bộ thu lần lượt giữ cùng m
 
 ~~~sh
 r3_check=../lane-c3-verify/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-pr5-24-r3/hardware_check.json
-python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --output outputs/lanes/c4/sonic_val_v35
+c2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/hardware_check.json
+python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Truyền từng lượt bổ sung bằng cách lặp lại đối số tương ứng. Cột `post_pr5_wall_s` gồm nạp mô hình và I/O của C2. Cột `full_staged_s` cộng thời gian này với `pr5_worker_wall_s − setup_s` của lượt PR5 thực tế, gồm nạp PR5, dựng S và xuất latent trung gian. Hai chặng có biên đo rời nhau, kể cả khi cùng một phiên bản kernel chạy cả hai theo C1-190. Lần đo trọn pipeline bằng một đồng hồ có cột riêng. Mỗi bảng theo dõi số hàng so được và ref/version gốc. [Phép thử công thức, resume và dữ liệu thiếu](learn/sonic_val_timing_v35.md)
@@ -87,7 +96,7 @@ Theo C1-181, C3 dự kiến dùng `cementtttt/sc203-c3-v34-val-selector-pr5-24-r
 Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắn với bộ render chất lượng và cộng thời gian từ các worker đo thực. Lặp lại đối số tương ứng cho từng lần thử có đóng góp. Nếu cùng một lần chạy phục vụ hai mục đích, có thể dùng cùng bằng chứng cho cả hai.
 
 ~~~sh
-python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --output outputs/lanes/c4/sonic_val_v35
+python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Theo C2-207, chuỗi chất lượng dùng PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1 đã phát hành. C2 dự kiến render ba arm tại `doanemily/sc203-c2-v35-selector-val24-r1`. Chuỗi đo đăng ký dự kiến đi từ `cementtttt/sc203-c3-v34-val-selector-pr5-24-r2` tới `doanemily/sc203-c2-v35-selector-val24-timing-r1`. Đó là trạng thái kế hoạch tại thời điểm C2-207. Khi có kết quả, đầu vào của bảng là manifest PR5 của từng chuỗi cùng các thư mục `outputs/lanes/c2/jobs/c2-v35-selector-val24-r1` và `outputs/lanes/c2/jobs/c2-v35-selector-val24-timing-r1` trong checkout C2. Kiểm ref/version/SHA mà từng job thực sự đọc, rồi thêm các lượt thực tế nếu có retry. C3 chấm bản phối từ chuỗi chất lượng.

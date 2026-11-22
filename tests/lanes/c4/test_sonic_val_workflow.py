@@ -346,6 +346,31 @@ class SelectorTimes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicts with its hardware"):
             timing.pr5_attempt_history(self.ids, [], [self.stage], [dict(check, started_pr5=False)])
 
+    def test_stopped_preflight_keeps_its_pending_manifest_outside_render_clocks(self):
+        check = dict(timing.load_pr5_check(), ref=self.stage["ref"], requested_rows=len(self.ids),
+                     image=self.stage["hardware"]["image"])
+        pending = [dict(row_id=rid, source_id=sid, status="PENDING", s=None, latent=None)
+                   for rid, sid in self.ids.items()]
+        stage = dict(self.stage, status="PARTIAL", n_requested=len(pending), n_ready=0, n_new=0,
+                     n_reused=0, new_audio_seconds=0, setup_s=None, model_load_s=None,
+                     pr5_worker_wall_s=0.000004304, rows=pending)
+        history = timing.pr5_attempt_history(self.ids, [], [], [check, check], initial_manifests=[stage, stage])
+        item, = history["attempts"]
+        self.assertEqual((item["ready_rows"], item["successful_native_audio_s"]), (0, 0))
+        self.assertEqual(item["initial_manifest"]["sha256"], stage["file_sha256"])
+        self.assertEqual(item["initial_manifest"]["initialization_wall_s"], 0.000004304)
+        self.assertEqual(item["initial_manifest"]["pending_rows"], len(self.ids))
+        self.assertTrue(all(item[k] is None for k in ("pr5_manifest", "pr5_wall_from_load_s", "pr5_s_per_new_audio_s")))
+        for invalid in [dict(stage, model_load_s=1), dict(stage, n_new=1), dict(stage, rows=self.stage["rows"])]:
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "stopped hardware check"):
+                timing.pr5_attempt_history(self.ids, [], [], [check], initial_manifests=[invalid])
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], history)
+            check_only = timing.pr5_attempt_history(self.ids, [], [], [check])
+            with self.assertRaisesRegex(ValueError, "Include previously published"):
+                timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], check_only)
+
     def test_after_load_failed_retry_charges_wall_once_and_keeps_unique_audio(self):
         import copy
         self.stage.update(stage_ref="c3/native", stage_sha256="a"*64, pipeline_sha256="b"*64,
