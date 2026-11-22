@@ -102,6 +102,9 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         purpose = 'Measure how matching control PQ changes raw KL, LSD and ViSQOL contrasts and report FAD at equal strength'
         if spec.get('xband_only'):
             planned_sources, purpose = 28, 'Separate the locked xband contribution at FOCUS PQ from the quality effects at xband PQ'
+            if not spec['panel_source_available']:
+                planned_sources = len(set(spec['xband_members'].values()))
+                purpose = 'Compare frozen systems at the PQ of the measured single-xband variants'
         elif spec.get('off_only'):
             purpose = 'Measure which songs gain ViSQOL with lower or preserved PQ when the frozen adapters are activated'
     elif entry == 'main_round2_stem':
@@ -291,8 +294,11 @@ def round2_reference(args, *, control=None, stem_releases=(), quality=False, xba
     comparisons = request['requested_comparisons']
     pairs = comparisons['reference']['per_strength']
     source_table = 'round_two_source_arm_metric.csv'
-    files = {source_table: subprocess.check_output(['git', 'show', pin + ':' + root + '/' + source_table],
-                                                  cwd=ROOT, text=True)}
+    panel_path = root + '/' + source_table
+    files = {}
+    if not xband_only or subprocess.check_output(
+            ['git', 'ls-tree', '--name-only', pin, '--', panel_path], cwd=ROOT).strip():
+        files[source_table] = subprocess.check_output(['git', 'show', pin + ':' + panel_path], cwd=ROOT, text=True)
     for name in ('devfit32_tables_v34.py', 'matched_power_v34.py', 'e0_focus_v34.py'):
         files[name] = subprocess.check_output(['git', 'show', pin + ':src/lanes/c3/' + name], cwd=ROOT, text=True)
     target = selection['selected_arm']
@@ -323,7 +329,10 @@ def round2_reference(args, *, control=None, stem_releases=(), quality=False, xba
             folder = 'round2-quality/'
             result = folder + 'result.json'
             collect = [result]
-            spec.update(xband_only=xband_only, off_only=off_only)
+            spec.update(xband_only=xband_only, off_only=off_only, panel_source_available=source_table in files)
+            if not off_only:
+                files['joint_quality_v35.py'] = (SCRIPTS / 'joint_quality_v35.py').read_text()
+                collect.append(folder + 'joint_visqol.csv')
             if not xband_only:
                 spec['off_arms'] = {name: [grid[spec['frozen_index']], grid[0]]
                                     for name, grid in {'prompt-vocal': target_grid, **grids}.items()}
@@ -334,19 +343,24 @@ def round2_reference(args, *, control=None, stem_releases=(), quality=False, xba
                 if not off_only:
                     collect.extend([folder + 'panel_quality.csv', folder + 'paired_sources.csv'])
             band_table = '/round_two_xband_variants.csv'
+            band_pin, band_root = pin, root
+            separate_band = getattr(args, 'xband_release', None)
+            if separate_band:
+                band_pin, band_root = operating_release(*separate_band)
             has_band = not off_only and subprocess.check_output(
-                ['git', 'ls-tree', '--name-only', pin, '--', root + band_table], cwd=ROOT, text=True).strip()
+                ['git', 'ls-tree', '--name-only', band_pin, '--', band_root + band_table], cwd=ROOT, text=True).strip()
             if has_band:
+                spec['xband_control_release'] = [band_pin, band_root]
                 spec['xband_members'] = {r['row_id']: r['source_id'] for r in request['items'] if r['split'] == 'DEV_FIT'
                                          and r['types'] == ['xband'] and not r['hidden_clipping'][0]}
                 for name, rev, directory in [('xband_target.csv', target_pin, target_root),
-                                             ('xband_controls.csv', pin, root)]:
+                                             ('xband_controls.csv', band_pin, band_root)]:
                     files[name] = subprocess.check_output(['git', 'show', rev + ':' + directory + band_table], cwd=ROOT, text=True)
                 for name in ('blend_grid_v34.py', 'blend_extension_matched_pq.py', 'xband_source_sensitivity.py',
                              'xband_panel_contribution.py', 'xband_matched_error.py', 'xband_quality_v35.py'):
                     files['scripts/lanes/c2/' + name] = (SCRIPTS / name).read_text()
                 collect.extend([folder + 'xband_quality.csv', folder + 'xband_joint.csv'])
-            elif xband_only:
+            elif xband_only or separate_band:
                 raise ValueError('The selected release does not contain the locked xband variant table')
             package_job(args, spec, files, ['round2_reference_worker.py'], 'main_round2_quality', [], 'DEV_FIT',
                         result, collect, gpu=False)
@@ -832,8 +846,12 @@ if __name__ == '__main__':
                         help='Completed training job IDs for the paired round-two TRAIN probe comparison')
     parser.add_argument('--operating-release', nargs=2, metavar=('C3_REVISION', 'C3_JOB'),
                         help='C3 revision and DEV_FIT score directory for the requested analysis')
+    parser.add_argument('--xband-release', nargs=2, metavar=('C3_REVISION', 'C3_JOB'),
+                        help='Separate C3 release of the xband variants used alongside the panel source scores')
     parser.add_argument('--render-devices',type=int,choices=(1,2),default=1)
     args = parser.parse_args()
+    if args.xband_release and args.task not in ('round2-quality', 'round2-xband-quality'):
+        parser.error('Use --xband-release with a round-two xband quality comparison')
     if args.claim_id is None:
         args.claim_id = dict(ABLATION_CLAIMS, e3='H-C1', both='H-C1/H-C2').get(args.control, 'C1b')
         if args.task in QUALITY_TASKS:

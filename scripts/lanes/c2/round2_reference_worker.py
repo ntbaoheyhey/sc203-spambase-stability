@@ -369,6 +369,11 @@ def main_round2_quality(spec, files):
         result = dict(status='COMPLETE_PAIRED_QUALITY_PROFILE', selected_w=spec['selected_w'],
                       freeze_commit=spec['freeze_commit'], target_release=spec['target_release'],
                       control_release=[spec['c3_commit'], spec['c3_output']], draws=spec['draws'], seed=spec['seed'])
+        draws, _, match, crossings = methods
+        shared_visqol = []
+        if not spec.get('off_only'):
+            (root / 'joint_quality_v35.py').write_text(files['joint_quality_v35.py'])
+            from joint_quality_v35 import joint_source_quality
         if 'off_arms' in spec:
             (root / 'quality_off_v35.py').write_text(files['quality_off_v35.py'])
             from quality_off_v35 import off_quality_tables
@@ -379,6 +384,10 @@ def main_round2_quality(spec, files):
         if spec.get('off_only'):
             result.update(status='COMPLETE_FROZEN_OFF_QUALITY', n_sources=32, n_pairs=224)
         elif not spec.get('xband_only'):
+            shared_visqol.extend(joint_source_quality(spec, files, draws, match, crossings, read_source_scores))
+            focus_joint = next(r for r in shared_visqol if r['scope'] == 'FOCUS_union')
+            result['focus_joint_visqol'] = {k: focus_joint[k] for k in ('status', 'both_pq_draws', 'quality_draws',
+                                                                        'wins_against_both', 'delta_visqol')}
             quality, songs = [], []
             for control, grid in spec['control_grids'].items():
                 one = dict(spec, control=control, control_grid=grid, same_w_control=grid[spec['frozen_index']])
@@ -391,6 +400,8 @@ def main_round2_quality(spec, files):
             for field, name in [('delta', 'focus_matched_quality'), ('match_minus_fixed', 'focus_quality_pq_adjustment')]:
                 result[name] = {c: {r['metric']: r[field] for r in focus if r['control'] == c} for c in spec['control_grids']}
         if 'xband_members' in spec:
+            result['xband_control_release'] = spec['xband_control_release']
+            result['panel_source_available'] = spec['panel_source_available']
             script_dir = root / 'scripts/lanes/c2'
             script_dir.mkdir(parents=True)
             for name, body in files.items():
@@ -398,13 +409,19 @@ def main_round2_quality(spec, files):
                     (root / name).write_text(body)
             sys.path.insert(0, str(script_dir))
             from xband_quality_v35 import xband_quality_tables
-            draws, _, _, crossings = methods
-            components, joint = xband_quality_tables(spec, files, draws, crossings, read_source_scores)
+            components, joint, shared_band = xband_quality_tables(spec, files, draws, match, crossings, read_source_scores)
+            shared_visqol.append(shared_band)
             tables.update({'xband_quality.csv': components, 'xband_joint.csv': joint})
             result['focus_xband_kl'] = {r['control']: r.get('xband_contribution') for r in components
                                       if (r['scope'], r['metric'], r['comparison']) == ('FOCUS_union', 'kl', 'matched_pq')}
             if spec.get('xband_only'):
-                result.update(status='COMPLETE_XBAND_QUALITY_PROFILE', n_sources=28, n_pairs=140)
+                result.update(status='COMPLETE_XBAND_QUALITY_PROFILE')
+                if spec['panel_source_available']:
+                    result.update(n_sources=28, n_pairs=140)
+                else:
+                    result.update(n_sources=shared_band['n_sources'], n_pairs=shared_band['n_pairs'])
+        if shared_visqol:
+            tables['joint_visqol.csv'] = shared_visqol
         for name, table in tables.items():
             with (stage / name).open('w', newline='') as stream:
                 writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(key for row in table for key in row)))

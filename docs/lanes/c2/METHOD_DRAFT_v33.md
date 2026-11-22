@@ -416,6 +416,8 @@ Trong mỗi lượt lấy mẫu lại theo bài, chúng tôi dựng lại đư�
 | Bản phối có giọng (17 / 119) | Bỏ stem | 7,16587 | 0,40423 | +62,06 [+35,28 đến +145,55] | −0,53765 [−1,07554 đến −0,32853] | 9.751 / 249 |
 | Bản phối có giọng (17 / 119) | Bỏ nhãn | 7,16587 | 0,52385 | −22,75 [−82,72 đến +148,08] | +0,06477 [+0,01089 đến +0,37843] | 10.000 / 0 |
 
+Theo C1-158, C3 đã tính lại bốn hàng FOCUS từ bốn batch PQ/fast gốc. Các hiệu ở cùng w, tại PQ khớp và phần thay đổi trong cùng lượt đều khớp, gồm CI95 và số lượt có giao. [Bốn hàng kiểm độc lập](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/6e49ead21ed17b9dc25150bd244938da8429f055/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-spectral-pq-adjust-focus-k4-r1/frozen_spectral_pq_adjust_k4.csv)
+
 Trước bản bỏ nhãn trên FOCUS, CI95 của phần thay đổi raw KL chứa 0. Phần thay đổi LSD là +0,06563 dB [CI95 +0,00830 đến +0,43911]. C3-v35-029 cung cấp dữ liệu theo bài cho cả hai phép đo. Trong bản phát hành này có 0/28 nguồn FOCUS đủ ViSQOL trên toàn lưới của từng ablation. FAD-CLAP dùng phép so phân bố ở cùng w trong bảng riêng của C3. [Hiệu ở từng cách so, thay đổi ghép cặp và số lượt thiếu giao](../../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/panel_quality.csv) · [Hai lưới đối chứng và phiên bản dữ liệu](../../../outputs/lanes/c2/jobs/c2-v34-r2-spectral-pq-adjust32-r1/collected/round2-quality/result.json)
 
 ### Sai số theo loại lỗi ở cùng cường độ
