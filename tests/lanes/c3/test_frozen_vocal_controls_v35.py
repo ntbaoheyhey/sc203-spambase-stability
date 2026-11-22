@@ -11,6 +11,76 @@ import numpy as np
 
 
 class FrozenVocal(unittest.TestCase):
+    def test_song_draws_recompute_pq_and_choose_weights_for_each_endpoint(self):
+        modules = Path(__file__).resolve().parents[3] / 'src/lanes/c3'
+        with patch.object(sys, 'path', [str(modules), *sys.path]):
+            from frozen_vocal_controls_v35 import matched_song_masks
+
+        curves = np.zeros((2, 6, 6))
+        curves[:, 0] = [[1, 4, 7, -1, -1, -1], [3, 8, 7, -1, -1, -1]]
+        curves[:, 1:, 0] = [0, 2, 0, 2, 0]
+        curves[:, 1:, 1] = [0, 5, 0, 2, 0]
+        curves[:, 1:, 2] = [0, 4, 0, 6, 0]
+        curves[:, 1:, 3:] = [[-8,-8,-8], [-2,-5,-3], [-8,-8,-8], [-5,-2,-3], [-8,-8,-8]]
+        # At the point both peaks reach PQ 2. The last separator ties at the two peaks.
+        support, passed, weights = matched_song_masks(curves, np.array([[0,1], [0,0], [1,1]]))
+        np.testing.assert_array_equal(support, [True, True, False])
+        np.testing.assert_allclose(weights, [.25,.75,.25,.75,.25])
+        np.testing.assert_array_equal(passed, [[False,True], [True,True], [False,False]])
+
+    def test_song_count_intersects_sources_and_support_and_counts_repeated_songs(self):
+        modules = Path(__file__).resolve().parents[3] / 'src/lanes/c3'
+        with patch.object(sys, 'path', [str(modules), *sys.path]):
+            import frozen_vocal_controls_v35 as worker
+
+        groups = {'a':['a0','a1'], 'b':['b0'], 'c':['c0']}
+        plan = dict(arm='full_w0500', freeze_commit='freeze', weight=.5, checkpoint='checkpoint')
+        grids = {name:[f'{name}_w{w:04d}' for w in (0,250,500,750,1000)] for name in ('no-vocal','no-prompt')}
+        sample = np.array([[0,0,0], [2,2,2], [1,1,1], [0,1,2], [0,0,2], [2,2,0]])
+        scores, distances, songs = {}, {}, []
+        for i,(sid,variants) in enumerate(groups.items()):
+            for key in variants:
+                scores[key,plan['arm']] = dict(pq=i,mel_ssim=10,mmsnr=10)
+                for model in worker.STEM_MODELS:
+                    distances[key,plan['arm'],model] = (2.,0.)
+            for name,grid in grids.items():
+                remove_stem = name == 'no-vocal'
+                weight = .25 if remove_stem else 0.
+                won = sid != ('c' if remove_stem else 'a')
+                songs.append(dict(source_id=sid, control=name, n_variants=len(variants), point_supported='True',
+                                  all_five=str(won), **{'control_w_'+m:weight for m in ('mel_ssim','mmsnr',*worker.STEM_MODELS)}))
+                for key in variants:
+                    for j,arm in enumerate(grid):
+                        scores[key,arm] = dict(pq=j%2 + (0 if remove_stem else 1), mel_ssim=9,
+                                               mmsnr=10 if not remove_stem and sid=='a' else 9)
+                        for model in worker.STEM_MODELS:
+                            tied = remove_stem and sid=='c' and model==worker.STEM_MODELS[-1]
+                            distances[key,arm,model] = (2. if tied else 3.,0.)
+        rows = {}
+        for name in (*grids, 'both'):
+            joint = name == 'both'
+            rows[name] = dict(control=name, comparison='matched_pq', outcome='all_five', n_sources=3, n_pairs=4,
+                              observed_sources=1 if joint else 2, fraction=1/3 if joint else 2/3, draws=6,
+                              seed=worker.SEED, supported_draws=2 if joint else 4, missing_draws=4 if joint else 2,
+                              conditional_lo=.35 if joint else 2/3, conditional_hi=59/60 if joint else 1.)
+        check = dict(report=dict(commit='c2', target_pq=1., rows=rows, songs=songs))
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            def verify():
+                worker.verify_vocal_mix_source_counts(plan, groups, scores, distances, grids, sample, check, out)
+                with (out/'frozen_vocal_mix_source_counts_k4.csv').open() as stream:
+                    return {r['control']:r for r in csv.DictReader(stream)}
+            actual = verify()
+            self.assertEqual([actual[name]['observed_source_ids'] for name in rows], ['a b','b c','b'])
+            self.assertEqual([actual[name]['k4_status'] for name in rows], ['MATCH']*3)
+            # The released count stays at two after swapping a winning and a losing song.
+            for r in songs:
+                if r['control']=='no-vocal' and r['source_id'] in ('b','c'):
+                    r['all_five'] = str(r['all_five']!='True')
+            changed = verify()
+            self.assertEqual(changed['no-vocal']['source_flag_mismatches'], '2')
+            self.assertEqual([changed[name]['k4_status'] for name in rows], ['REVIEW','MATCH','REVIEW'])
+
     def test_joint_ablation_uses_shared_draws_and_the_closest_control_per_separator(self):
         modules = Path(__file__).resolve().parents[3] / 'src/lanes/c3'
         first = np.array([[.2,.5,.3], [.1,.4,.3], [.9,.8,.7], [np.nan]*3, [.5,-.5,.4], [np.nan]*3])
