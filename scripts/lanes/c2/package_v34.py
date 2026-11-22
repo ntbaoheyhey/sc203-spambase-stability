@@ -96,6 +96,9 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         planned_sources, purpose = 32, 'Pair frozen prompt-vocal with ' + spec['control'] + ' by source at equal strength and matched panel PQ'
     elif entry == 'main_round2_stem':
         planned_sources, purpose = 17, 'Compare frozen prompt-vocal stem recovery with ' + spec['control'] + ' on vocal sources'
+    elif entry == 'main_vocal_mix_sources':
+        planned_sources = len(spec['members'])
+        purpose = 'Count vocal songs improving on both mixture fidelities and three stem distances against the ablations'
     elif entry == 'main_round2_xband':
         planned_sources, purpose = 8, 'Compare xband fidelity and cosine error at matched PQ against E3 and frozen blend'
     elif entry == 'main_round2_xband_panel':
@@ -426,6 +429,47 @@ def package_round2_stem(args, spec, source_files, request, stem_releases):
                 result, [result, folder + 'paired_stems.csv'], gpu=False)
 
 
+def round2_vocal_mix_sources(args):
+    pin, root = operating_release(*args.operating_release)
+
+    def read(revision, path):
+        return subprocess.check_output(['git', 'show', revision + ':' + path], cwd=ROOT, text=True)
+
+    request_path = 'outputs/lanes/c2/requests/v34_r2_prompt_vocal_devfit32_full.json'
+    request = json.loads(read(C2_PROMPT_VOCAL_RELEASE, request_path))
+    if request['split'] != 'DEV_FIT' or request['gate_eligible']:
+        raise ValueError('Expected the frozen exploratory DEV_FIT vocal panel')
+    selection_path = 'outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json'
+    selection = json.loads(read(C2_ROUND2_FREEZE, selection_path))
+    registered = request['requested_comparisons']['round2_ablation']['controls']
+    grids = {name: registered[claim] for name, claim in ABLATION_CLAIMS.items()}
+    members = Counter(r['source_id'] for r in request['items'] if r['vocal_label'] == 'vocal')
+    target = selection['selected_arm']
+    arms = {target}.union(*grids.values())
+    table = csv.DictReader(io.StringIO(read(pin, root + '/round_two_source_arm_metric.csv')))
+    stream = io.StringIO()
+    writer = csv.DictWriter(stream, fieldnames=table.fieldnames, lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(r for r in table if r['scope'] == 'vocal_panel' and r['arm'] in arms
+                     and r['metric'] in ('pq', 'mel_ssim', 'mmsnr'))
+    files = {'mix.csv': stream.getvalue()}
+    stem_jobs = {'full.csv': 'sc203-c3-v34-vocal-hc1-prompt32-r1', 'ablations.csv': 'sc203-c3-v34-vocal-ablations32-r1'}
+    for name, job in stem_jobs.items():
+        files[name] = read(pin, c3_score_directory(job) + '/vocal_sources.csv')
+    for name in ('devfit32_tables_v34.py', 'matched_power_v34.py', 'e0_focus_v34.py'):
+        files[name] = read(pin, 'src/lanes/c3/' + name)
+    worker = 'vocal_mix_sources_v35.py'
+    code = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    spec = dict(code_commit=code, worker_sha256=sha((SCRIPTS / worker).read_bytes()), freeze_commit=C2_ROUND2_FREEZE,
+                mixture_release=[pin, root], vocal_release=dict(revision=pin, jobs=stem_jobs),
+                selected_arm=target, selected_w=selection['selected_w'], draws=selection['draws'], seed=selection['seed'],
+                members=dict(members), control_grids=grids)
+    folder = 'vocal-mix-sources/'
+    result = folder + 'result.json'
+    package_job(args, spec, files, [worker], 'main_vocal_mix_sources', [], 'DEV_FIT', result,
+                [result, folder + 'source_counts.csv', folder + 'paired_songs.csv'], gpu=False)
+
+
 def round2_xband(args, *, panel=False):
     pin, source = operating_release(*args.operating_release)
     code = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
@@ -681,7 +725,7 @@ if __name__ == '__main__':
     parser.add_argument('--resume-job')
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
                                           'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
-                                          'round2-xband','round2-xband-panel','round2-stem'), default='render')
+                                          'round2-xband','round2-xband-panel','round2-stem','round2-vocal-mix-sources'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3', 'both'),
                         help='Source-paired reference for the frozen prompt-vocal operating point')
@@ -709,7 +753,8 @@ if __name__ == '__main__':
         parser.error('Supply C3 stem distances with --stem-release for round2-stem')
     if (args.task == 'round2-probes') != bool(args.probe_jobs):
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
-    if (args.task in ('round2-selection', 'round2-reference', 'round2-source-pairs', 'round2-stem', 'round2-xband', 'round2-xband-panel')) != bool(args.operating_release):
+    if (args.task in ('round2-selection', 'round2-reference', 'round2-source-pairs', 'round2-stem',
+                      'round2-xband', 'round2-xband-panel', 'round2-vocal-mix-sources')) != bool(args.operating_release):
         parser.error('Supply --operating-release C3_REVISION C3_JOB for a round-two operating table analysis')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
@@ -723,6 +768,8 @@ if __name__ == '__main__':
         round2_probes(args)
     elif args.task == 'round2-selection':
         round2_selection(args)
+    elif args.task == 'round2-vocal-mix-sources':
+        round2_vocal_mix_sources(args)
     elif args.task in ('round2-reference', 'round2-source-pairs', 'round2-stem'):
         round2_reference(args, control=args.control, stem_releases=args.stem_release)
     elif args.task in ('round2-xband', 'round2-xband-panel'):
