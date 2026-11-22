@@ -97,6 +97,8 @@ def parse_shard(body, design_commit, recipe_bytes, input_manifest):
         recipe = expected[row["row_id"]]
         if any(row[k] != recipe[k] for k in ("row_id", "source_id", "effect", "prompt")):
             raise ValueError("Row does not match its registered recipe: " + row["row_id"])
+        if not isinstance(row["reason"], str):
+            raise ValueError("C1-163 requires a string reason")
         if row["status"] != "READY":
             if (row["status"] not in ("ERROR", "PENDING") or not row["reason"].strip()
                     or (spec["status"] == "FINAL" and row["status"] == "PENDING")):

@@ -16,13 +16,15 @@ import package_ext_hc1 as package
 from iad import ext_render as run
 
 
-def test_registered_shard_and_partial_rows():
+@pytest.mark.parametrize("shard_number", range(1, 9))
+def test_registered_shard_and_partial_rows(shard_number):
     table = package.at(package.DESIGN_PIN, "docs/v34/EXT_FOCUS_RECIPES.csv")
-    recipes = sorted(csv.DictReader(io.StringIO(table.decode())), key=lambda r: r["row_id"])[:20]
+    start = (shard_number-1) * 20
+    recipes = sorted(csv.DictReader(io.StringIO(table.decode())), key=lambda r: r["row_id"])[start:start+20]
     ref = package.pin("a/b", 1, "inputs/X.flac")
     entries = [dict({k: r[k] for k in ("source_id","row_id","effect","prompt")},
                     status="READY", reason="", x=ref, s=ref, latent=ref) for r in recipes]
-    spec = {"design_commit": package.DESIGN_PIN, "shard_id": "s001", "status": "FINAL", "rows": entries}
+    spec = {"design_commit": package.DESIGN_PIN, "shard_id": f"s{shard_number:03d}", "status": "FINAL", "rows": entries}
     def parse(value):
         return package.parse_shard(json.dumps(value).encode(), package.DESIGN_PIN, table, ref)
     assert len(parse(spec)["rows"]) == 20
@@ -30,7 +32,7 @@ def test_registered_shard_and_partial_rows():
     partial["rows"][1].update(status="PENDING", reason="PR5 pending", latent=None)
     result = parse(partial)
     assert len(result["rows"]) == 1 and result["unavailable"][0]["reason"] == "PR5 pending"
-    for change in [dict(prompt="other"), dict(source_id="other"), dict(effect="other"),
+    for change in [dict(reason=None), dict(prompt="other"), dict(source_id="other"), dict(effect="other"),
                    dict(row_id=entries[1]["row_id"]), dict(latent=dict(ref,version=2)),
                    dict(x=dict(ref,path="../other")), dict(status="PENDING", reason="later")]:
         bad = copy.deepcopy(spec)
@@ -81,3 +83,26 @@ def test_development_fixture_uses_frozen_waveforms():
     result = package.fixture_plan(frozen)
     assert {r["effect"] for r in result["rows"]} == set(package.EFFECTS)
     assert result["split"] == "DEV_FIT" and all(r["hc1_reference"]["ref"] == frozen["kernel_ref"] for r in result["rows"])
+
+
+def test_external_path_reads_only_x_and_predicted_latent(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "FRAMES", 32)
+    monkeypatch.setattr(run, "SHAPE", [2,2,4])
+    mixture = np.linspace(-0.5, 0.5, 64, dtype=np.float32).reshape(32,2)
+    sf.write(tmp_path / "X.flac", mixture, run.RATE, subtype="PCM_16")
+    np.savez(tmp_path / "latents.npz", z_hat=np.ones((2,2,4), np.float32))
+    root = {"c3/s001": tmp_path}
+    loc = lambda path: dict(ref="c3/s001", version=1, path=path)
+    row = dict(row_id="ext_dark", source_id="ext", split="EXT", effect="dark", prompt="restore",
+               x=loc("X.flac"), z_hat=loc("latents.npz"))
+    spec = dict(rows=[row], split="EXT", system={"w":0.5}, design_commit="design", recipe_sha256="recipes")
+    def decode(x, predicted, effect, off):
+        assert not off and effect == "dark" and predicted.shape == (2,2,4)
+        return {0.5:(x, {})}
+    rows, errors = run.render_rows(spec, root, tmp_path / "out", decode)
+    assert not errors and len(rows) == 1 and rows[0]["x_sha256"] == run.file_hash(tmp_path/"X.flac")
+    assert "off_vs_s_float" not in rows[0] and rows[0]["arm"] == package.ARM
+    # A late digest in the same C3 locator should preserve a valid earlier waveform.
+    row["x"]["sha256"] = rows[0]["x_sha256"]
+    again, errors = run.render_rows(spec, root, tmp_path / "out", decode)
+    assert not errors and again[0]["reused"]

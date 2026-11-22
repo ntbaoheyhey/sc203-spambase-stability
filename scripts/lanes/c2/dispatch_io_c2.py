@@ -69,9 +69,11 @@ def exact_ref_before_submit(account, ref):
     try:
         state = read_status(account, ref)
         return state, dict(status=state, status_http=200)
-    except HTTPError as error:
-        code = getattr(error.response, 'status_code', None)
-        if code not in (403, 404):
+    except (HTTPError, ValueError) as error:
+        # Recent Kaggle clients wrap a denied status GET in ValueError.
+        http_error = error if isinstance(error, HTTPError) else error.__cause__ or error.__context__
+        code = getattr(getattr(http_error, 'response', None), 'status_code', None)
+        if not isinstance(http_error, HTTPError) or code not in (403, 404):
             raise RuntimeError('Exact-ref status unavailable; no submission') from None
     refs, proof = owned_sc203_refs(account)
     if ref in refs:

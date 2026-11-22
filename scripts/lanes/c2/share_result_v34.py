@@ -23,9 +23,11 @@ def share(job, viewer):
     manifest=read_json(ROOT/'outputs/lanes/c2/jobs'/job/'manifest.json')
     owner, ref=manifest['account'],manifest['kernel_ref']
     lease=c2_guard(owner,ref)['leases']
-    is_render=manifest['data_scope']=='DEV_FIT'
+    is_render = manifest['data_scope'] == 'DEV_FIT' or (
+        manifest['data_scope'] == 'EXT' and manifest.get('ext_request') == 'SC203-20261122-C2'
+        and manifest.get('result_path') == 'hc1/result.json')
     if viewer not in lease['C2'] and not (is_render and viewer in lease['C3']):
-        raise ValueError('C2 checkpoints stay in-lane and released DEV_FIT renders may be shared with C3')
+        raise ValueError('C3 viewers require a DEV_FIT render or the authorized frozen C1-163 transfer')
     with iam_lock_path('kernel',ref).open('r') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         api=authenticate(owner)
