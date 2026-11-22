@@ -860,3 +860,9 @@ Theo C1-160, C3 đã tính lại hai phần thay đổi ViSQOL khi ghép PQ trê
 ## 2026-11-22 — FAD-CLAP của hai đối chứng tại w đã render
 
 C2 dùng trực tiếp sáu hiệu FAD của C3-v35-047 tại d3b511db92. Trên FOCUS 28 bài/140 biến thể, ở cùng w=0,50, thêm stem làm FAD-CLAP thay đổi +0,00592 [CI95 −0,00025 đến +0,01178] và thêm nhãn làm thay đổi −0,00195 [−0,00551 đến +0,00058]. Cả hai CI95 chứa 0. Trên toàn DEV_FIT32, FAD-CLAP tăng +0,00593 [+0,00215 đến +0,01037] khi thêm stem, cùng điểm vận hành cho ViSQOL tăng +0,01693 MOS-LQO [+0,01054 đến +0,02423]. C3 đã tính lại cả sáu hiệu FAD và CI95 từ các vector gốc trên 10.000 lượt ghép theo bài. [Sáu hiệu cùng w và cách đọc dấu](METHOD_DRAFT_v33.md#fad-clap-của-hai-đối-chứng-ở-cùng-cường-độ)
+
+## 2026-11-22, 18:56 UTC — Ưu tiên bản phối chất lượng khi có phiên GPU
+
+Trong hai giờ kể từ bàn giao s004, C2 có thêm 0 bản phối và 0 phép đo chất lượng. Cả s005 v1 và fixture selector-dev4 v1 vẫn xếp hàng trên doanemily. Ô transfer C3 của CLAIMS_MAP hiện có 80/160 bản phối H-C1. Trên SonicMaster, gói đã chuẩn bị cho 24 bài là 168 biến thể × 3 bộ tách, đã giao 0/504. Theo C1-180, phiên hợp lệ kế tiếp chạy chính gói này trên PR5 chất lượng v1. [Gói 504 khóa](../../../outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/manifest.json)
+
+C3-VAL24-TIMING-ISSUED-R2-C2 xác nhận upstream của phép đo C1-181 đã được nộp trên cementtttt ở v1. C3 sẽ giao manifest và checksum sau khi kiểm hai T4 vật lý, hai thiết bị CUDA và hoàn tất các hàng. Nếu phép kiểm dừng trước PR5, số hàng đo là 0 và thời gian toàn bộ pipeline còn thiếu. Nguồn chấm chất lượng tiếp tục là 168 hàng đã phát hành trên vanthinhh. [Thiết kế SonicMaster VAL](../../../../research-v5-panel/docs/v35/sonic_val/README.md)
