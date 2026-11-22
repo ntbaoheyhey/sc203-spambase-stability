@@ -182,6 +182,26 @@ def selector_release(raw, roster, source, *, primary=False, native=None, target_
                 input_manifest=source, input_versions=versions, pr5_stage=upstream)
 
 
+def validate_timing_release(spec, digest, image):
+    source = spec["input_manifest"]
+    stage = spec.get("pr5_stage") or {}
+    hardware = stage.get("hardware") or {}
+    devices = hardware.get("allocated_devices") or []
+    if (source["sha256"] != digest or spec["split"] != "VAL_SELECTOR"
+            or spec["release_status"] != "FINAL" or len(spec["rows"]) != 168 or spec["unavailable"]
+            or (stage.get("ref"), stage.get("version")) != (source["ref"], source["version"])):
+        raise ValueError("Timing requires the issued FINAL PR5 manifest for the 168 selector keys")
+    settings = dict(image=image, timing_protocol="C4-v35-015", active_device="cuda:0",
+                    batch_rows=1, precision="FP32", tf32=True, amp=False, warm_up_rows=0)
+    if (len(devices) != 2 or any(name.split()[-1] != "T4" for name in devices)
+            or hardware.get("matches_registered_hardware") is not True
+            or any(hardware.get(k) != v for k,v in settings.items())
+            or not hardware.get("torch_version") or not hardware.get("cuda_version")):
+        raise ValueError("PR5 did not measure the registered two-T4 configuration and runtime")
+    if any(row["pr5_timing"].get("row_wall_s") is None for row in spec["rows"]):
+        raise ValueError("The issued PR5 timing manifest is missing a measured row")
+
+
 def prepare(args):
     from job_c2 import IMAGE
     files, frozen = bundle_files(JOBS / RENDER_JOB)
@@ -191,6 +211,9 @@ def prepare(args):
     row_bytes = args.roster.read_bytes() if args.roster else at(ROW_ROSTER_COMMIT, ROW_ROSTER)
     roster = registered_variants(row_bytes, roster_bytes)
     primary = bool(args.evaluation_manifest)
+    timing_digest = getattr(args, "timing_manifest_sha256", None)
+    if timing_digest and not args.manifest:
+        raise ValueError("Supply a released selector PR5 manifest for the separate timing run")
     models = ("htdemucs",) if primary else MODELS
     if primary:
         roster = evaluation_variants(at(EVAL_COMMIT,EVAL_FILE),roster)
@@ -222,6 +245,10 @@ def prepare(args):
             spec["native_stage_wall_s"] = json.loads(raw_native)["wall_s"]
     if not spec["rows"]:
         raise ValueError("The input release has no READY selector rows")
+    if spec["split"] == "VAL_SELECTOR":
+        spec["selector_purpose"] = "timing_only" if timing_digest else "quality"
+        if timing_digest:
+            validate_timing_release(spec, timing_digest, IMAGE)
 
     packaged = {k:v for k,v in files.items() if k.startswith("iad/")}
     packaged["iad/ext_render.py"] = (ROOT/"src/lanes/c2/iad/ext_render.py").read_text()
@@ -267,6 +294,10 @@ def prepare(args):
                            prior.get("selector_request") == REQUEST)
         if not request_matches or prior["data_scope"] != spec["split"]:
             raise ValueError("Previous job is from a different selector study")
+        if spec["split"] == "VAL_SELECTOR" and (
+                prior.get("selector_purpose", "quality") != spec["selector_purpose"]
+                or (timing_digest and prior.get("input_manifest") != spec["input_manifest"])):
+            raise ValueError("Timing reuse requires a timing attempt bound to the same PR5 manifest")
         spec["resume_ref"] = prior["kernel_ref"]
         # A reused waveform retains its generating locator, including on a second resume.
         for ref, version in {**prior["input_versions"],prior["kernel_ref"]:prior["version"]}.items():
@@ -279,8 +310,11 @@ def prepare(args):
               "lquangnhtt/sc203-v25-t6-vocals-train198-r1",*spec["input_versions"]]
     folder = spec["output_name"]
     result = folder+"/result.json"
+    collect = [result,folder+"/manifest.json",folder+"/timing.csv"]
+    if spec.get("selector_purpose"):
+        collect.append(folder+"/preflight.json")
     package_job(args,spec,packaged,workers,"main_val_primary" if primary else "main_selector",mounts,spec["split"],result,
-                [result,folder+"/manifest.json",folder+"/timing.csv"],datasets=meta["dataset_sources"])
+                collect,datasets=meta["dataset_sources"])
 
 
 if __name__ == "__main__":
@@ -295,6 +329,7 @@ if __name__ == "__main__":
     parser.add_argument("--input-ref")
     parser.add_argument("--input-version",type=int)
     parser.add_argument("--input-path")
+    parser.add_argument("--timing-manifest-sha256", help="Use the released two-T4 PR5 manifest with this SHA-256 for a timing-only replicate")
     parser.add_argument("--resume-job")
     parser.add_argument("--account",required=True)
     parser.add_argument("--job-id",required=True)

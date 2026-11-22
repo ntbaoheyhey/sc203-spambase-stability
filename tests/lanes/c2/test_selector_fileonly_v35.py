@@ -132,6 +132,63 @@ def test_reconstructed_timing_requires_matching_complete_stages():
     assert selector_worker.staged_pipeline(spec,dict(arm,allocated_gpus=1),fresh)[0] is None
 
 
+def test_c1_181_checks_the_linked_manifest_and_observed_devices():
+    hardware = dict(image="pinned", timing_protocol="C4-v35-015", active_device="cuda:0",
+                    batch_rows=1, precision="FP32", tf32=True, amp=False, warm_up_rows=0,
+                    allocated_devices=["Tesla T4"]*2, matches_registered_hardware=True,
+                    torch_version="torch", cuda_version="cuda")
+    source = package.pin("c3/timed", 1, "selector_pr5/manifest.json", "b"*64)
+    stage = dict(ref=source["ref"], version=1, hardware=hardware)
+    spec = dict(input_manifest=source, split="VAL_SELECTOR", release_status="FINAL",
+                pr5_stage=stage, rows=[{"pr5_timing": {"row_wall_s": 2.}} for _ in range(168)],
+                unavailable=[], selector_purpose="timing_only")
+    package.validate_timing_release(spec, "b"*64, "pinned")
+    for changed, digest in ((spec, "c"*64), (dict(spec, rows=spec["rows"][:-1]), "b"*64),
+                            (dict(spec, pr5_stage=dict(stage, version=2)), "b"*64),
+                            (dict(spec, pr5_stage=dict(stage, hardware=dict(
+                                hardware, allocated_devices=["Tesla T4"]))), "b"*64)):
+        with pytest.raises(ValueError):
+            package.validate_timing_release(changed, digest, "pinned")
+    probe = dict(physical_devices=["Tesla T4"]*2, cuda_devices=["Tesla T4"]*2,
+                 torch_version="torch", cuda_version="cuda")
+    assert selector_worker.selector_preflight_reason(spec, probe) is None
+    for changed in (dict(probe, physical_devices=["Tesla T4"]), dict(probe, cuda_devices=["Tesla T4"]),
+                    dict(probe, torch_version="different"), dict(probe, physical_devices=["Tesla T4","Tesla V100"])):
+        assert selector_worker.selector_preflight_reason(spec, changed)
+    assert selector_worker.selector_preflight_reason(dict(spec, selector_purpose="quality"),
+            dict(probe, physical_devices=["Tesla T4"], cuda_devices=["Tesla T4"])) is None
+
+
+def test_timing_preflight_exports_zero_attempts_before_model_setup(tmp_path, monkeypatch):
+    work = tmp_path/"kaggle"/"working"
+    work.mkdir(parents=True)
+    (work.parent/"input").mkdir()
+    monkeypatch.chdir(work)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    probe = dict(physical_devices=["Tesla T4"], cuda_devices=["Tesla T4"],
+                 torch_version="torch", cuda_version="cuda")
+    monkeypatch.setattr(selector_worker, "selector_device_probe", lambda: probe)
+    def unexpected_setup(*args):
+        pytest.fail("Model setup ran after the timing allocation failed")
+    monkeypatch.setattr(selector_worker, "k0_wheel_runtime", unexpected_setup, raising=False)
+    source = package.pin("c3/timed", 1, "selector_pr5/manifest.json", "b"*64)
+    spec = dict(split="VAL_SELECTOR", selector_purpose="timing_only", input_manifest=source,
+                pr5_stage=dict(ref="c3/timed", version=1, hardware=dict(allocated_devices=["Tesla T4"]*2)),
+                roster_sha256=package.ROW_ROSTER_SHA, design_commit=package.DESIGN, image="pinned",
+                models=package.MODELS, arm_names={m:"arm_"+m for m in package.MODELS},
+                weights={m:"a"*64 for m in package.MODELS}, system=dict(checkpoint_sha256=package.CHECKPOINT,freeze="freeze"),
+                release_status="FINAL", rows=[dict(row_id="7_deg1",source_id="7")], unavailable=[])
+    selector_worker.main_selector(spec,{})
+    folder=work/"selector"; r=json.loads((folder/"result.json").read_bytes())
+    assert r["status"]=="SELECTOR_PREFLIGHT_MISMATCH" and r["n_ready"]==r["n_attempted"]==r["n_sources"]==0
+    assert r["allocated_gpus"]==1 and r["active_gpus_per_arm"]==0 and r["n_pending"]==3
+    assert r["device_probe"]==probe and r["selector_purpose"]=="timing_only"
+    assert all(s["reconstructed_full_pipeline_s"] is None for s in r["arms"].values())
+    m=json.loads((folder/"manifest.json").read_bytes())
+    assert m["input_manifest"]==source and all(row["status"]=="PENDING" for row in m["rows"])
+    assert (folder/"timing.csv").is_file() and (folder/"preflight.json").is_file()
+
+
 def test_separate_c1_roles_and_primary_only_package(tmp_path):
     from types import SimpleNamespace
     selected=package.registered_variants(package.at(package.ROW_ROSTER_COMMIT,package.ROW_ROSTER),

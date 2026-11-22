@@ -63,7 +63,8 @@ def record_run(root, folder, manifest):
         hours, basis = 0, 'CPU session'
     elif status == 'ERROR_GPU_ALLOCATION' and failed_device_count(folder) == 0:
         hours, basis = 0, 'No CUDA device was allocated'
-    elif 'wall_s' in result and (status.startswith('COMPLETE') or status in ('RESUME_REQUIRED','PARTIAL_RENDER')):
+    elif 'wall_s' in result and (status.startswith('COMPLETE') or status in (
+            'RESUME_REQUIRED','PARTIAL_RENDER','SELECTOR_PREFLIGHT_MISMATCH')):
         devices = result.get('allocated_gpus',2)
         hours, basis = round(result['wall_s']*devices/3600,6), f'Measured worker wall seconds x {devices} allocated GPUs'
     if result and status.startswith('ERROR') and status != 'ERROR_GPU_ALLOCATION':

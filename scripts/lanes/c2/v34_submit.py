@@ -56,6 +56,14 @@ def submit(api, folder, manifest, image):
             if (spec['design_commit'] != DESIGN or spec['roster_sha256'] != ROW_ROSTER_SHA
                     or tuple(spec['models']) != MODELS or spec['split'] not in ('DEV_FIT','VAL_SELECTOR')):
                 raise ValueError('Unexpected selector design or source population')
+            purpose = spec.get('selector_purpose')
+            if purpose or manifest.get('selector_purpose'):
+                if (purpose not in ('quality', 'timing_only') or manifest.get('selector_purpose') != purpose
+                        or spec['split'] != 'VAL_SELECTOR' or spec['input_manifest'] != manifest.get('input_manifest')):
+                    raise ValueError('Selector purpose or upstream differs from its original package')
+                if purpose == 'timing_only':
+                    from package_selector import validate_timing_release
+                    validate_timing_release(spec, manifest['input_manifest']['sha256'], image)
         entry = 'main_selector' if selector else 'main_ext_hc1'
         if primary:
             from package_selector import EVAL_SHA
