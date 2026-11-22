@@ -26,6 +26,7 @@ FILES = ("scripts/lanes/c4/ext_blend_v35.py", "scripts/lanes/c4/sonicmaster_cli_
 DEV_ROW = "1184762_deg1"
 DEV_REF = "vanthinhh/sc203-c3-v33-latent-fit4-r1"
 DEV_EVIDENCE = "16ff8a219dceab81e292d5895d0d52d3ca37552e"
+C3_VIEWERS = {"vanthinhh", "cementtttt"}  # Mix and v29 stem scoring in C3-v35-057.
 
 
 def digest(data):
@@ -322,7 +323,7 @@ def deliver(folder, job):
         from account_pool_c4 import grant_inputs
         ref = job["kernel_ref"]
         output_refs = {r["audio"]["ref"] for r in manifest["rows"] if r["status"] == "READY" and r["alias_of"] is None}
-        grant_inputs({job["output_viewer"]}, kernels=sorted(output_refs | {ref}), output_release=True)
+        grant_inputs(C3_VIEWERS | {job["output_viewer"]}, kernels=sorted(output_refs | {ref}), output_release=True)
         pin = digest(manifest_path.read_bytes())
         reason_counts = {status: sum(r["status"] == status for r in manifest["rows"]) for status in ("PENDING", "ERROR")}
         append("C3", "C4-EXT-"+folder.name.removeprefix("c4-v35-ext-blend-"), "REQUEST",

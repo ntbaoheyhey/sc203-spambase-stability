@@ -143,6 +143,36 @@ class ExtBlendContract(unittest.TestCase):
         self.assertEqual(index["summed_reported_cost"]["worker_s"], 9)
         self.assertTrue(all(not s["missing_row_ids"] for s in index["shards"]))
 
+    def test_deliver_grants_both_requested_viewers_before_notifying_c3(self):
+        recipe = {"r1": self.expected["r1"]}
+        ref = "renderer/sc203-c4-v35-ext-blend-s001-0123456789ab-r1"
+        job = dict(status="COMPLETE", version=1, authority={"split": "EXT"}, shard_id="s001",
+                   kernel_ref=ref, output_viewer="vanthinhh", input_manifest=self.spec["input_manifest"])
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / ref.split("/sc203-")[1]
+            out = folder / "collected" / blend.OUT
+            out.mkdir(parents=True)
+            spec = dict(self.spec, kernel_ref=ref, expected=recipe)
+            with patch.object(blend, "render_row", side_effect=fake_audio):
+                blend.render(spec, self.release([self.r1], "FINAL"), [], out, out)
+            summary = dict(status="COMPLETE_C4_BLEND_GRID", all_pass=True, kernel_ref=ref, shard_id="s001",
+                           design_commit=blend.DESIGN, split="EXT", n_ready_keys=16, n_expected_keys=16,
+                           n_aliases=2, new_waveforms=14, n_new_rows=1, n_sources=1,
+                           new_waveform_bytes=112, wall_s=1.0)
+            (out / "result.json").write_text(json.dumps(summary))
+            with (patch.object(jobs, "job_folder", return_value=folder),
+                  patch.object(jobs, "recipes", return_value=recipe), patch.object(jobs, "save_coverage"),
+                  patch("record_run.record"), patch("notify_lane.append") as notify,
+                  patch("account_pool_c4.grant_inputs") as grant):
+                grant.side_effect = RuntimeError("viewer readback failed")
+                with self.assertRaises(RuntimeError):
+                    jobs.deliver(folder, job)
+                notify.assert_not_called()
+                grant.side_effect = None
+                self.assertTrue(jobs.deliver(folder, job))
+                grant.assert_called_with({"vanthinhh", "cementtttt"}, kernels=[ref], output_release=True)
+                notify.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()
