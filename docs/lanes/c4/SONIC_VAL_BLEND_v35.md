@@ -4,6 +4,16 @@ C4 so H-C1 với cùng X và S trên 279 bài, 1.580 biến thể thuộc hợp 
 
 Runner lấy hàng có `focus_union=true` trực tiếp từ manifest C1, SHA-256 `62b453c08515a07e2335814fbb8b957de8bcc230275d43e95a6ddaafe4413c37`. C4 đóng gói theo thứ tự source_id, tối đa 21 biến thể mỗi lượt CPU và giữ trọn mỗi bài trong một lượt. 84 lô `v001…v084` có thể nhận dữ liệu từ bất kỳ shard nào của C3. Tên lô của C4 chỉ xác định cách lưu đầu ra. [Mã chia lô từ manifest gốc](../../../scripts/lanes/c4/sonic_val_roster_v35.py)
 
+## Bàn giao e001
+
+C3 đã nhận đủ 2.256 khóa BLEND của 141 biến thể trên 24 bài trong lần phát hành e001. Đầu vào là `vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1` v1, tệp `val_eval_pr5/manifest.json`, SHA-256 `2682ef44c8e113bccf707c39eebc7be8334fc6f9c712053f75f9b695d07eb197`. Có 19 bài với 133 biến thể vocal. Đây là mẫu đánh giá C1-171. C1-170 dùng 24 bài khác để chọn bộ tách.
+
+Mỗi biến thể có đúng 16 mức trên cùng đoạn chấm. 141 đầu mút α = 0 trỏ về S và 141 đầu mút α = 1 trỏ về X của C3. Tám manifest private ghi 1.974 WAV nội điểm mới, tổng cộng 20.860.774.032 byte. Các worker dùng tổng cộng 375,637 giây chạy, 293,135 giây CPU và 0 GPU-giờ. [Chỉ mục và chi phí từng lô](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Sổ chạy](../../../outputs/lanes/c4/RUNS.csv)
+
+V001–v007 đã đủ hàng của từng lô. V008 giao 112 khóa của bảy biến thể thuộc e001. 224 khóa PENDING của v008 thuộc 14 biến thể sẽ nhận X/S ở lần phát hành sau. C4 đã giao ref, version, path và SHA từng manifest cho C3 qua các mục từ `C4-VAL-v001-00bdca14cff9-r1` đến `C4-VAL-v008-00bdca14cff9-r1`. Hai tài khoản chấm là vanthinhh và cementtttt. Chỉ mục tại mốc e001 có SHA-256 `3bc485b3b9a76a1194fae103d3c47dcd0de75f81732e740c962bb76502251b0f`.
+
+## Sử dụng runner với bản phát hành kế tiếp
+
 **Dữ liệu giao từ C3.** C4 cần locator private có ref, version và path của JSON chứa đúng X và S dùng cho H-C1. Runner đọc `design_commit=e86c43c5171c26214ea84aa6e76497b2f732548b`, `revision=04cc0dd51ff748b41373308d9ee152796c840233`, `role=held_out_for_design`, `status` và `rows`. Mỗi hàng mang row_id, source_id, prompt, mảng types theo đúng thứ tự, status, reason, x và s. Với hàng READY, hai locator phải có phiên bản. C4 cũng nhận pin phát hành C1-171 ở design_commit và digest roster C1-171 thay cho trường revision. Worker đối chiếu digest của chính JSON trên Kaggle. Chỉ mở FLAC X gốc và WAV S PCM16 đọc lại. Mọi nút dùng cùng gain và đoạn [0, 1.320.960) của 1.323.000 khung stereo 44,1 kHz. Hai đầu mút trỏ về tệp gốc. 14 nội điểm dùng cùng hàm float64 và WAV FLOAT32 của FREEZE. [Runner](../../../scripts/lanes/c4/ext_blend_v35.py) · [Bằng chứng 16 nút trên DEV_FIT](EXT_BLEND_v35.md)
 
 Các lệnh sau chạy từ gốc worktree C4, với JSON C3 đã thu và locator trong thông báo phát hành. Lệnh đầu liệt kê số hàng READY giao với từng lô. Lệnh prepare in thư mục cần submit hoặc trả lại lượt đã hoàn tất khi mọi đầu vào khớp.
