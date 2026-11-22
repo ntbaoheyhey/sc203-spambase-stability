@@ -238,24 +238,46 @@ def verify_mounts(api, versions):
 
 def coverage():
     shards = []
+    sources = set()
+    totals = dict(new_waveforms=0, new_waveform_bytes=0, worker_s=0.0, cpu_s=0.0, gpu_h=0.0)
     for n in range(1, 9):
         shard = f"s{n:03}"
         expected = recipes(shard)
         collected = prior_manifests(shard)
         done = retained_rows([m for _, m in collected], DESIGN, shard, expected)
+        sources.update(expected[rid]["source_id"] for rid in done)
         locators = []
         for folder, manifest in collected:
             ref = manifest.get("kernel_ref")
+            result_path = folder / "collected" / OUT / "result.json"
+            measured = read_json(result_path) if result_path.is_file() else None
             if not ref:
-                ref = read_json(folder / "collected" / OUT / "result.json")["kernel_ref"]
-            locators.append(dict(ref=ref, version=1, path=OUT+"/manifest.json",
-                                 status=manifest["status"]))
+                ref = measured["kernel_ref"]
+            cost = None
+            if measured is not None:
+                cost = dict(new_waveforms=measured["new_waveforms"], new_waveform_bytes=measured["new_waveform_bytes"],
+                            worker_s=measured["wall_s"], cpu_s=measured["cpu_s"], gpu_h=measured["gpu_h"])
+                for key in cost:
+                    totals[key] += cost[key]
+            manifest_file = result_path.with_name("manifest.json")
+            locators.append(dict(ref=ref, version=1, path=OUT+"/manifest.json", sha256=digest(manifest_file.read_bytes()),
+                                 status=manifest["status"], measured_cost=cost))
         shards.append(dict(shard_id=shard, expected_keys=320, ready_keys=16*len(done),
                            missing_row_ids=sorted(expected.keys()-done.keys()), manifests=locators))
     ready = sum(s["ready_keys"] for s in shards)
     n_rows = ready // len(LEVELS)
     return dict(design_commit=DESIGN, freeze_commit=FREEZE, expected_keys=2560, ready_keys=ready,
-                ready_aliases=2*n_rows, interior_waveforms=14*n_rows, shards=shards)
+                ready_rows=n_rows, ready_sources=len(sources), ready_aliases=2*n_rows, interior_waveforms=14*n_rows,
+                scoring_support=[0, 1320960], grid=[level/100 for level in LEVELS],
+                summed_reported_cost=totals, shards=shards)
+
+
+def save_coverage():
+    with (SCRATCH / "ext-blend-coverage.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        index = coverage()
+        write_json(BASE / "requests/v35_ext_blend.json", index)
+    return index
 
 
 def deliver(folder, job):
@@ -309,6 +331,7 @@ def deliver(folder, job):
                f"PENDING {reason_counts['PENDING']}, ERROR {reason_counts['ERROR']}. "
                "Xin chấm các khóa READY trên cùng prefix [0,1320960) theo C1-163. "
                "Trường audio chứa ref/version/path của WAV hoặc locator gốc S/X ở hai đầu.")
+        save_coverage()
     return True
 
 
@@ -330,7 +353,8 @@ if __name__ == "__main__":
     send.add_argument("folder", type=Path)
     give = actions.add_parser("deliver")
     give.add_argument("folder", type=Path)
-    actions.add_parser("coverage")
+    coverage_cmd = actions.add_parser("coverage")
+    coverage_cmd.add_argument("--save", action="store_true", help="Update the C4 shard index")
     args = parser.parse_args()
     check_local(ROOT)
     if args.action == "prepare-dev":
@@ -349,4 +373,4 @@ if __name__ == "__main__":
         folder = job_folder(ROOT, args.folder)
         print(deliver(folder, read_json(folder / "manifest.json")))
     else:
-        print(json.dumps(coverage(), indent=2))
+        print(json.dumps(save_coverage() if args.save else coverage(), indent=2))

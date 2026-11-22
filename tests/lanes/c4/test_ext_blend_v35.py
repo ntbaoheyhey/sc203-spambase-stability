@@ -1,12 +1,14 @@
 import sys
 import tempfile
 import unittest
+import json
 from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/lanes/c4"))
 import ext_blend_v35 as blend
+import ext_blend_job_v35 as jobs
 from ext_blend_job_v35 import source_versions
 from account_pool_c4 import ext_output_audience
 from guards import validate_lease
@@ -111,6 +113,35 @@ class ExtBlendContract(unittest.TestCase):
                 ext_output_audience({"scorer"}, ["renderer/sc203-c4-v35-ext-blend-dev-r1"])
             with self.assertRaises(RuntimeError):
                 ext_output_audience({"scorer"}, [ref.replace("renderer/", "elsewhere/")])
+
+    def test_panel_index_counts_each_key_once_after_archived_partial_release(self):
+        panels = {}
+        with tempfile.TemporaryDirectory() as temp, patch.object(blend, "render_row", side_effect=fake_audio):
+            root = Path(temp)
+            for n in range(1, 9):
+                shard = f"s{n:03}"
+                rows = [dict(released(f"{shard}_r{i}"), source_id=f"{shard}_track{i//4}") for i in range(20)]
+                panels[shard] = {r["row_id"]: r for r in rows}
+                previous = []
+                pieces = [("p1", rows[:4], "PARTIAL"), ("final", rows, "FINAL")] if n == 1 else [("final", rows, "FINAL")]
+                for suffix, available, status in pieces:
+                    name = f"c4-v35-ext-blend-{shard}-{suffix}"
+                    ref = "renderer/sc203-" + name
+                    out = root / name / "collected" / blend.OUT
+                    out.mkdir(parents=True)
+                    spec = dict(self.spec, expected=panels[shard], shard_id=shard, kernel_ref=ref)
+                    release = dict(design_commit=blend.DESIGN, shard_id=shard, status=status, rows=available)
+                    manifest, fresh, _, size = blend.render(spec, release, previous, root, out)
+                    previous.append(manifest)
+                    (out / "result.json").write_text(json.dumps(dict(kernel_ref=ref, new_waveforms=14*fresh,
+                        new_waveform_bytes=size, wall_s=1, cpu_s=0.5, gpu_h=0)))
+            with patch.object(jobs, "JOBS", root), patch.object(jobs, "recipes", side_effect=panels.__getitem__):
+                index = jobs.coverage()
+        self.assertEqual((index["ready_sources"], index["ready_rows"], index["ready_keys"]), (40, 160, 2560))
+        self.assertEqual((index["ready_aliases"], index["interior_waveforms"]), (320, 2240))
+        self.assertEqual(index["summed_reported_cost"]["new_waveforms"], 2240)
+        self.assertEqual(index["summed_reported_cost"]["worker_s"], 9)
+        self.assertTrue(all(not s["missing_row_ids"] for s in index["shards"]))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 ## Đối chứng BLEND trên EXT
 
-SC203-20261122-C4 dùng thiết kế C1-163. Lượt CPU phát triển đã khớp cả 16 điểm trên một hàng DEV_FIT, giữ nguyên hai alias và ghi thêm 0 byte khi resume. Bước tiếp theo cần locator shard của C3. C4 render các hàng READY, giữ các locator đã bàn giao, rồi chuyển manifest và chi phí cho C3. Đích là 160 hàng × 16 mức. [Hợp đồng runner và bằng chứng](EXT_BLEND_v35.md)
+SC203-20261122-C4 dùng thiết kế C1-163. Lượt CPU phát triển đã khớp cả 16 điểm trên một hàng DEV_FIT. C3 đã nhận đủ 320 khóa của shard s001. Với từng shard tiếp theo, C4 dùng locator do C3 phát hành, render các hàng READY, cấp viewer cho C3 và giao manifest cùng chi phí. Đích là 160 hàng × 16 mức. [Độ phủ theo shard](../../../outputs/lanes/c4/requests/v35_ext_blend.json) · [Hợp đồng runner](EXT_BLEND_v35.md)
 
 ## DEV_FIT32 và D3
 
