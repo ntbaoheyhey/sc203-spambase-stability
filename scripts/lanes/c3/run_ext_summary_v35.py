@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from devfit32_inputs_v34 import OUT
+from dispatch_io import exact_ref_before_submit
 from guard_c3 import guard
 from kaggle_v34 import collect, program, submit
 from run_ext_codec_v35 import inputs
@@ -42,6 +43,17 @@ def specification(refs,part,groups=None,shards=None,primary_mix_only=False):
                 helper=(WORKER.parent/'sonic_val_precision_v35.py').read_text())
 
 
+def submit_summary(owner, name, spec):
+    # Kaggle may allocate the job even when its save response rejects an input mount.
+    for ref in spec['refs']:
+        producer, _ = ref.split('/')
+        state, _ = exact_ref_before_submit(producer, ref)
+        if state is None:
+            raise ValueError(f'Missing EXT input {ref}. Use the original kaggle_ref from RUNS.csv.')
+    timeout = 21600 if spec['part'] == 'fad' else 2700
+    submit(owner, name, program(WORKER, spec, 'ext_analysis'), kernels=spec['refs'], timeout=timeout)
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('submit','collect'));p.add_argument('owner');p.add_argument('name')
     p.add_argument('--part',choices=('localisation','matched','fad','clean-reference'),required=True);p.add_argument('--input-ref',action='append',default=[])
@@ -60,7 +72,7 @@ if __name__=='__main__':
         else:
             collect(a.owner,a.name,{'reference_levels.csv','result.json'},'ext_analysis',OUT/'ext_v34'/a.name)
     elif a.action=='submit':
-        submit(a.owner,a.name,program(WORKER,specification(a.input_ref,a.part,a.group,a.shard,a.primary_mix_only),'ext_analysis'),kernels=a.input_ref,timeout=21600 if a.part=='fad' else 2700)
+        submit_summary(a.owner, a.name, specification(a.input_ref,a.part,a.group,a.shard,a.primary_mix_only))
     else:
         tables={'localisation.csv','per_variant.csv'} if a.part=='localisation' else ({'fad.csv'} if a.part=='fad' else {'matched.csv','arm_coordinates.csv'})
         collect(a.owner,a.name,{'result.json','missing.csv','SUMMARY.md',*tables},'ext_analysis',OUT/'ext_v34'/a.name,include_failed=True,optional_on_failure=tables)
