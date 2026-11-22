@@ -49,8 +49,8 @@ the 9,768 of 10,000 track resamples with a PQ match.
 On 17 vocal tracks (119 pairs), the full model recovered 9.8--12.2
 percentage points more of the excess vocal distance than matched blend
 across three separators. Adding the stem with decoder labels fixed
-improved recovery for all three. Intervals for adding decoder labels
-with the stem present included zero. The full decision rule fell below
+improved recovery for all three. Vocal recovery intervals for adding
+decoder labels with the stem present included zero. The full decision rule fell below
 the target power at every planned sample size in simulation.
 \end{abstract}
 
@@ -650,10 +650,9 @@ on both panels.
 \section{Confirmation, Listening, and Reporting}
 \subsection{Compute and Reproducibility Record}
 % C1-146, sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv and cost_attempts.csv.
-Each adapter trained for 2,000 steps on 147 tracks. GPU-hours
-include the decoder-label ablation's restart after step 1,978. Two prompt-vocal
-launches received no GPU. Table~\ref{tab:cost} reports two-T4
-batch time per second of unique input.
+Each adapter trained for 2,000 steps on 147 tracks. Table~\ref{tab:cost}
+includes the label ablation's restart after step 1,978. Two full-model
+launches received no GPU. Timings use two T4s.
 
 \begin{table}[ht]
 \centering
@@ -668,10 +667,10 @@ No stem & 7.203 & 2.949 & 0.7900\\
 D3 & 0.000 & 2.519 & 1.4392\\
 \bottomrule
 \end{tabularx}
-\caption{One batch per row. Each adapter rendered five strengths on
-32 tracks (224 inputs, 6,720 s), producing 1,120 waveforms.
-D3 produced two mixes per input on 15 tracks (105 inputs, 3,150 s).
-Each timing includes input loading and file export.}
+\caption{Per batch, five strengths on 32 tracks (224 inputs,
+6,720 s) yielded 1,120 waveforms per adapter. D3 rendered two
+mixes per input on 15 tracks (105 inputs, 3,150 s). Times
+include loading and export.}
 \label{tab:cost}
 \end{table}
 
@@ -688,9 +687,9 @@ Full-rule power at $n=64,90,128,192,256$ was 0.09\%, 0.47\%,
 $n=256$, 22.10--23.74\%).
 
 % C1-148: dft0_pq_power.csv, ZERO, represented label profiles.
-FIT represented 231 of 256 eligible gate tracks. Under zero PQ
-shift and pooled variance for seven singleton profiles, PQ alone
-had 21.79\% power at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
+FIT label profiles covered 231/256 gate tracks. At zero PQ shift,
+pooling variance for seven singleton profiles gave 21.79\% power
+for PQ at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
 
 G3 fixes contrasts and uncertainty criteria for one frozen
 \splitname{Confirm} run. Licensed \splitname{EXT} tracks assess
@@ -715,19 +714,18 @@ Dashes mark evaluations still to be conducted.}
 \end{table}
 
 \subsection{Planned Human Study}
-The planned webMUSHRA study~\cite{mushra,webmushra} budgets
-24 external adult listeners and 12 ten-second excerpts chosen by a
-fixed metadata rule on distinct confirmation tracks. Blinded trials
-include $X$, $S$, frozen IAD, blend, the best eligible baseline,
-public and hidden references, and 3.5/7 kHz low-pass anchors.
-Consent, calibration, screening and training precede two practice
-trials and 14 randomized trials in two blocks, including two
-reliability repeats. A pilot checks anchors, duration and variance.
+The webMUSHRA plan~\cite{mushra,webmushra} uses 24 external adults
+and 12 ten-second excerpts from distinct confirmation tracks chosen
+by a fixed metadata rule. Blinded trials use $X$, $S$, frozen IAD,
+blend, the best eligible baseline, public and hidden references,
+and 3.5/7 kHz low-pass anchors. After consent, calibration, screening
+and training, listeners complete two practice and 14 randomized trials
+(two blocks, two reliability repeats). A pilot checks anchors,
+duration and variance.
 
-We prespecify screening, adjust the three contrasts by Holm,
-and account for repeated ratings with listener and source effects
-and a paired two-way bootstrap. We report eligible and screened
-analyses and document deviations from MUSHRA.
+We prespecify screening, Holm-adjust three contrasts, model listener
+and source effects, and use a paired two-way bootstrap. We report
+eligible and screened analyses and deviations from MUSHRA.
 
 \subsection{Limitations and Interpretation}
 One restorer, one codec, synthetic errors and possible training
@@ -765,14 +763,16 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-On 28 FOCUS tracks (140 pairs), the frozen decoder improved Mel-SSIM
-over matched blend. Its Multi-Mel-SNR interval included zero. Against
-mixture-only E3 at the same PQ, the estimated differences were
-$+0.00278$ Mel-SSIM $[-0.02953,0.01377]$ and
-$+0.01947$ dB Multi-Mel-SNR $[-0.02590,0.09652]$ (9,990 of
-10,000 draws). On 17 vocal tracks, adding the stem with decoder
-labels fixed improved recovery across all three separators. These
-results describe development tracks. The gate remains closed.
+On 28 FOCUS tracks (140 pairs), Mel-SSIM improved over matched blend.
+The Multi-Mel-SNR interval spanned zero. Differences from matched E3
+were $+0.00278$ Mel-SSIM $[-0.02953,0.01377]$ and $+0.01947$~dB
+$[-0.02590,0.09652]$ (9,990/10,000 draws). Adding the stem or
+decoder labels with the other present raised mixture ViSQOL by
+$0.03635$ $[0.02380,0.06000]$ or $0.00349$ $[0.00114,0.00673]$
+MOS-LQO (95\% CIs on 9,537 and 10,000 PQ matches).
+% C3-v35-046: sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv.
+On 17 vocal tracks, stem input improved recovery across all three
+separators. The gate remains closed.
 
 \clearpage
 \bibliography{references}

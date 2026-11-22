@@ -156,12 +156,14 @@
 
 - C2-184 đã giao độ phủ PQ chung của hai đối chứng trước khi có hiệu ViSQOL ở cùng PQ. Trên FOCUS 28 bài/140 cặp, cả hai khớp trong 9.537/10.000 lượt, 463 lượt còn lại chỉ khớp bản bỏ nhãn. Trên xband đơn 8 bài/9 cặp, 5.946 lượt khớp cả hai, 177 chỉ khớp bản bỏ nhãn, 3.381 chỉ khớp bản bỏ stem và 496 thiếu cả hai. P1 có mọi nghiệm trên đường trung bình của bốn panel cùng CI95 của nghiệm nhỏ nhất và lớn nhất trên xband. [Độ phủ và các nghiệm theo panel](../v34/P1_PARETO.md#bao-nhiêu-lượt-khớp-được-pq-của-cả-hai-đối-chứng)
 
+- **C1-159, phần ViSQOL.** C3-v35-046 xác nhận sáu hiệu ở cùng PQ trên 32/224, FOCUS 28/140 và bản phối có giọng 17/119. Trên FOCUS, thêm stem cho +0,03635 MOS-LQO [CI95 +0,02380 đến +0,06000] và thêm nhãn cho +0,00349 [+0,00114 đến +0,00673], lần lượt trên 9.537 và 10.000 lượt có giao. P1, Phần II và bài 6+1 đã có kết quả. C2-185 bổ sung phép so thăm dò trước đối chứng mạnh hơn trong mỗi lượt. Trên FOCUS có 9.498/10.000 lượt thắng cả hai, trên xband đơn 8/9 có 2.736/10.000. [Sáu hiệu riêng do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv) · [Hiệu chung của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/joint_visqol.csv)
+
 ## IN PROGRESS
 
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- C1-159 điều phối theo yêu cầu C2-183. Bản bỏ nhãn đã có 1.792/1.792 thành phần ViSQOL/CLAP trên 32 bài/224 cặp, 0 lỗi, theo pin C3 `35e8c2dfa5`. C3 ghi bản bỏ stem còn chạy lúc 04:53 UTC. Lúc 05:30 UTC lịch C3 ở PAUSED và mới có manifest của bản bỏ nhãn. Nhận bảng ViSQOL đầu tiên theo từng bài hoặc ở PQ riêng của từng panel, rồi nhận hiệu FAD-CLAP ghép trực tiếp ở cùng w từ C3. Khi dùng bảng ViSQOL giao riêng, P1 giữ cả sáu phép so blend/E3 đã kiểm trên ba panel. [Hồ sơ E0](E0_INTAKE.md)
+- C1-159 còn phần FAD-CLAP. C3 đã nộp `vanthinhh/sc203-c3-v34-ablations-quality-paired32-r1` v1 để tính hiệu H-C1 trừ từng đối chứng ở cùng w=0,50 và kiểm độc lập trên các lượt lấy lại bài. C1 nhận từng hàng có độ phủ phù hợp từ bảng FAD ghép. [Hồ sơ E0 và các bảng chất lượng](E0_INTAKE.md)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 

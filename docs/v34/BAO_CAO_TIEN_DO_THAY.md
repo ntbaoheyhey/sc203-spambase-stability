@@ -1,4 +1,4 @@
-Nhóm đã đóng D3 sau phép thử tách rồi phục hồi trên 15 bài có giọng. Ở hướng giải mã có nhìn đầu vào, H-C1 vượt blend cùng PQ trên khoảng cách stem của cả ba bộ tách ở 17 bài DEV_FIT. Thêm stem đầu vào khi giữ nhãn lỗi cải thiện hai chỉ số fidelity của bản phối trên 28 bài FOCUS và tăng mức phục hồi giọng theo cả ba bộ tách trên 17 bài có giọng. Phần tăng thêm do nhãn ở cùng PQ còn chưa rõ. G1 vẫn đóng. [Kết quả D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Đối chiếu giọng theo bộ tách](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Hai phép ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
+Nhóm đã đóng D3 sau phép thử tách rồi phục hồi trên 15 bài có giọng. Ở hướng giải mã có nhìn đầu vào, H-C1 vượt blend cùng PQ trên khoảng cách stem của cả ba bộ tách ở 17 bài DEV_FIT. Thêm stem đầu vào khi giữ nhãn lỗi cải thiện hai chỉ số fidelity của bản phối trên 28 bài FOCUS và tăng mức phục hồi giọng theo cả ba bộ tách trên 17 bài có giọng. Khi giữ stem, thêm nhãn làm ViSQOL của bản phối tăng nhẹ. CI95 của phần tăng do nhãn ở hai chỉ số fidelity chính và ở ba phép đo phục hồi giọng đều chứa 0. G1 vẫn đóng. [Kết quả D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Đối chiếu giọng theo bộ tách](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Hai phép ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv) · [Sáu hiệu ViSQOL ở cùng PQ do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv)
 
 # Báo cáo tiến độ cho thầy Triết và anh Minh Quân
 
@@ -133,12 +133,14 @@ Hiệu là số điểm phần trăm phục hồi thêm của hệ đầy đủ,
 
 **Thành phần nào giúp bản phối trên FOCUS?** Khi giữ nhãn lỗi, cấu hình đầy đủ có Mel-SSIM và Multi-Mel-SNR cao hơn hệ bỏ stem ở cùng PQ. Khi giữ stem, cả hai khoảng tin cậy của phần lợi ích do thêm nhãn đều chứa 0. Hai phép so dùng cùng 28 bài/140 cặp và đích PQ 7,53381 của H-C1. Đây là tác dụng của từng thành phần trong cấu hình có thành phần kia.
 
-| Đối chứng | w đối chứng ở PQ khớp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Có giao / 10.000 | Cả hai hiệu dương / 10.000 |
-|---|---:|---:|---:|---:|---:|
-| Bỏ stem, giữ nhãn | 0,39662 | +0,02523 [+0,01511 đến +0,05184] | +0,10974 [+0,03850 đến +0,25929] | 9.537 | 9.515 |
-| Bỏ nhãn, giữ stem | 0,52448 | −0,00042 [−0,01849 đến +0,00260] | +0,00608 [−0,00670 đến +0,03222] | 10.000 | 4.405 |
+| Đối chứng | w đối chứng ở PQ khớp | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | ΔViSQOL, MOS-LQO [CI95] | Có giao / 10.000 | Cả Mel-SSIM và Multi-Mel-SNR dương / 10.000 |
+|---|---:|---:|---:|---:|---:|---:|
+| Bỏ stem, giữ nhãn | 0,39662 | +0,02523 [+0,01511 đến +0,05184] | +0,10974 [+0,03850 đến +0,25929] | +0,03635 [+0,02380 đến +0,06000] | 9.537 | 9.515 |
+| Bỏ nhãn, giữ stem | 0,52448 | −0,00042 [−0,01849 đến +0,00260] | +0,00608 [−0,00670 đến +0,03222] | +0,00349 [+0,00114 đến +0,00673] | 10.000 | 4.405 |
 
-Các hiệu lấy bản đầy đủ trừ đối chứng. CI95 fidelity chỉ dùng các lượt có giao. Nếu cố định cả hai hệ ở w=0,50, hiệu PQ trước hệ bỏ stem là +0,01983 [CI95 +0,01032 đến +0,02991], trước hệ bỏ nhãn là −0,00445 [−0,00944 đến −0,00056]. C3 đã tính lại cả sáu hiệu từ điểm gốc. Phần trên báo riêng kết quả giọng theo ba bộ tách. ViSQOL tại PQ khớp và FAD-CLAP tại cùng w của từng bản bỏ đầu vào còn chờ bảng ghép. [Sáu hiệu được kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
+Các hiệu lấy bản đầy đủ trừ đối chứng. CI95 fidelity chỉ dùng các lượt có giao. Nếu cố định cả hai hệ ở w=0,50, hiệu PQ trước hệ bỏ stem là +0,01983 [CI95 +0,01032 đến +0,02991], trước hệ bỏ nhãn là −0,00445 [−0,00944 đến −0,00056]. C3 đã tính lại các hiệu PQ, Mel-SSIM và Multi-Mel-SNR từ điểm gốc. [Sáu hiệu được kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
+
+ViSQOL đo trên bản phối. Trên FOCUS, hiệu dương ở cả 9.537 lượt khớp PQ trước bản bỏ stem và 9.913/10.000 lượt trước bản bỏ nhãn. Trên 17 bài có giọng/119 cặp, tại PQ bản phối 7,16587, thêm stem cho +0,03987 MOS-LQO [CI95 +0,02900 đến +0,05688] trên 9.751 lượt có giao. Thêm nhãn cho +0,00456 [+0,00205 đến +0,00833] trên 10.000 lượt có giao. C3 đã đối chiếu độc lập cả sáu hiệu trên ba panel DEV_FIT. Hiệu FAD-CLAP ở cùng w=0,50 được tính riêng trên phân bố của từng panel. [Sáu hiệu ViSQOL ở cùng PQ do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv)
 
 **Stem có giúp như nhau ở từng loại lỗi?** Trên các biến thể đơn lỗi, thêm stem khi giữ nhãn làm Mel-SSIM giảm ở nhóm dark và tăng nhẹ ở nhóm volume. Khi giữ stem và thêm nhãn, Mel-SSIM giảm ở nhóm volume. Mỗi nhóm dùng PQ riêng của bản đầy đủ. Các nhóm có chung một số bài.
 

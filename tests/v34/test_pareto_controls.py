@@ -584,6 +584,54 @@ class ParetoControls(unittest.TestCase):
             self.assertNotEqual(subprocess.run(cmd + [str(first)], cwd=ROOT, capture_output=True).returncode, 0)
             self.assertEqual((out / "P1_PARETO.md").read_text(), text)
 
+    def test_separate_ablation_release_supplies_fixed_visqol_without_replacing_fidelities(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        fast = base / "sc203-c3-v34-ablations-paired32-r2/e3_paired.csv"
+        freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+        selection = json.loads(freeze.read_text())
+        family = "IAD_PNULL_VSTEM_SONIC"
+        row = next(r for r in self.pareto.optional_summary(fast) if
+                   (r["scope"], r["arm"], r["reference"], r["metric"]) ==
+                   ("FOCUS_union", selection["selected_arm"], family + "_w0500", "visqol"))
+        # Format-only fixture for an early release on two of the eligible tracks.
+        partial = dict(row, status="PARTIAL", coverage="PARTIAL", n_sources="2", n_pairs="8",
+                       draws="10000", mean_delta=".12345", lo=".095", hi=".187")
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / "e3_paired.csv"
+            write_csv(path, [partial, dict(partial, metric="mel_ssim", mean_delta="99"),
+                             dict(partial, reference=family + "_AT_MATCHED_PQ", mean_delta="99")])
+            standard, figure_rows = self.pareto.frozen_ablations(fast, selection)
+            supplemented, after = self.pareto.frozen_ablations(fast, selection, quality_folder=folder)
+            self.assertEqual(figure_rows, after)
+            self.assertNotIn("ΔViSQOL |", "\n".join(standard))
+            self.assertIn("+0.12345 [+0.09500, +0.18700] (2 / 8)", "\n".join(supplemented))
+            out = folder / "P1"
+            cmd = [sys.executable, str(ROOT / "scripts/v34/update_pareto.py"),
+                   str(base / "sc203-c3-v34-allarms-full32-r1/arm_summary.csv"), "--output", str(out),
+                   "--ablation-dir", str(fast.parent), "--ablation-scalars", str(path)]
+            subprocess.run(cmd, cwd=ROOT, check=True)
+            published = (out / "P1_PARETO.md").read_text()
+            section = published.split("### Đóng góp của nhãn lỗi và nhánh giọng ở điểm đã khóa", 1)[1].split("#### ", 1)[0]
+            self.assertIn("+0.12345 [+0.09500, +0.18700] (2 / 8)", section)
+            self.assertNotIn("+99.00000", section)
+            self.assertIn("Hiệu ViSQOL ghép ở cùng w của C3", section)
+            complete = folder / "complete.csv"
+            write_csv(complete, [dict(partial, status="FULL", coverage="FULL", n_sources="28", n_pairs="140",
+                                      mean_delta=".15")])
+            kept, _ = self.pareto.frozen_ablations(complete, selection, scalar_path=path)
+            self.assertIn("+0.15000 [+0.09500, +0.18700]", "\n".join(kept))
+            self.assertNotIn("+0.12345", "\n".join(kept))
+            write_csv(path, [dict(partial, n_sources="1", n_pairs="7", lo="", hi="", draws="0")])
+            single, _ = self.pareto.frozen_ablations(fast, selection, scalar_path=path)
+            self.assertIn("+0.12345 [—] (1 / 7)", "\n".join(single))
+            write_csv(path, [dict(partial, lo="nan")])
+            with self.assertRaisesRegex(ValueError, "Invalid fixed-strength ViSQOL interval"):
+                self.pareto.frozen_ablations(fast, selection, scalar_path=path)
+            write_csv(path, [row])
+            self.assertNotEqual(subprocess.run(cmd, cwd=ROOT, capture_output=True).returncode, 0)
+            self.assertEqual((out / "P1_PARETO.md").read_text(), published)
+
     def test_ablation_fad_uses_the_paired_distribution_contrast(self):
         selection = dict(selected_arm="IAD_PLABELS_VSTEM_SONIC_w0500", selected_w=.5, seed=20261120,
                          draws=10000, n_sources=28, n_pairs=140)
@@ -642,6 +690,11 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("| FOCUS (28/140) | 7.53381 | 0.52448 | 0.39662 | 9537 | 463 | 0 | 0 |", report)
         self.assertIn("| Xband đơn (8/9) | 7.99359 | 0.49824, 0.50045 | 0.28439, 0.58365 | 5946 | 177 | 3381 | 496 |", report)
         self.assertIn("| Bỏ stem | 9327/10000 | 7875 | [0.02712, 0.65634] | [0.19498, 0.94128] |", report)
+        self.assertIn("| FOCUS/vocal | Bỏ stem, giữ nhãn | 28/28 | 140/140 | 7.53381 | +0.03635 [+0.02380, +0.06000] | 9537 / 10000", report)
+        self.assertIn("| FOCUS/vocal | Bỏ nhãn, giữ stem | 28/28 | 140/140 | 7.53381 | +0.00349 [+0.00114, +0.00673] | 10000 / 10000", report)
+        self.assertIn("| +0.02020 [+0.01338, +0.02828] |", report)
+        self.assertIn("| FOCUS (28/140) | 7.53381 | +0.00349 [+0.00134, +0.00604] | 9537/10000 | 9498/10000 |", report)
+        self.assertIn("| Xband đơn (8/9) | 7.99359 | +0.00088 [-0.03746, +0.01848] | 5946/10000 | 2736/10000 |", report)
         self.assertIn("| Bản phối có giọng (17/119) | 0.5 | 7.16587 [6.82973, 7.45405] | 0.71375 [0.69036, 0.73561] | 5.94887 [5.01605, 6.83171]", report)
         main_panel = report.split("## DEV_FIT32\n", 1)[1].split("## Bốn nguồn E2 ban đầu", 1)[0]
         self.assertEqual(main_panel.count("| H-C1 w="), 5)

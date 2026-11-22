@@ -214,12 +214,18 @@ Hiệu lấy ViSQOL của H-C1 trừ đối chứng. Mỗi lượt chọn ViSQOL
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | FOCUS/vocal | Blend | 28/28 | 140/140 | 7.53381 | +0.09088 [+0.04828, +0.12767] | 9768 / 10000 | 232 | 9768 / 10000 |
 | FOCUS/vocal | E3 | 28/28 | 140/140 | 7.53381 | -0.00178 [-0.01227, +0.01182] | 9990 / 10000 | 10 | 4880 / 10000 |
+| FOCUS/vocal | Bỏ nhãn, giữ stem | 28/28 | 140/140 | 7.53381 | +0.00349 [+0.00114, +0.00673] | 10000 / 10000 | 0 | 9913 / 10000 |
+| FOCUS/vocal | Bỏ stem, giữ nhãn | 28/28 | 140/140 | 7.53381 | +0.03635 [+0.02380, +0.06000] | 9537 / 10000 | 463 | 9537 / 10000 |
 | DEV_FIT32 | Blend | 32/32 | 224/224 | 7.56636 | +0.09670 [+0.06854, +0.12482] | 9973 / 10000 | 27 | 9973 / 10000 |
 | DEV_FIT32 | E3 | 32/32 | 224/224 | 7.56636 | -0.01115 [-0.02308, -0.00128] | 10000 / 10000 | 0 | 139 / 10000 |
+| DEV_FIT32 | Bỏ nhãn, giữ stem | 32/32 | 224/224 | 7.56636 | +0.00481 [+0.00295, +0.00698] | 10000 / 10000 | 0 | 9997 / 10000 |
+| DEV_FIT32 | Bỏ stem, giữ nhãn | 32/32 | 224/224 | 7.56636 | +0.02759 [+0.01768, +0.04129] | 9966 / 10000 | 34 | 9966 / 10000 |
 | Bản phối có giọng | Blend | 17/17 | 119/119 | 7.16587 | +0.10067 [+0.06351, +0.13437] | 9950 / 10000 | 50 | 9950 / 10000 |
 | Bản phối có giọng | E3 | 17/17 | 119/119 | 7.16587 | -0.00061 [-0.01480, +0.01360] | 9993 / 10000 | 7 | 4860 / 10000 |
+| Bản phối có giọng | Bỏ nhãn, giữ stem | 17/17 | 119/119 | 7.16587 | +0.00456 [+0.00205, +0.00833] | 10000 / 10000 | 0 | 9986 / 10000 |
+| Bản phối có giọng | Bỏ stem, giữ nhãn | 17/17 | 119/119 | 7.16587 | +0.03987 [+0.02900, +0.05688] | 9751 / 10000 | 249 | 9751 / 10000 |
 
-[Bảng C3 · sc203-c3-v34-hc1-operating-quality32-k4-r1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv)
+[Bảng C3 · sc203-c3-v34-hc1-operating-quality32-k4-r1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv) · [Bảng C3 · sc203-c3-v34-ablations-visqol32-r1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv)
 
 ### Đóng góp của nhãn lỗi và nhánh giọng ở điểm đã khóa
 
@@ -227,14 +233,16 @@ Mỗi hiệu lấy prompt-vocal w=0.5 trừ hệ bỏ một đầu vào. Cả ba
 
 Ở cùng w, mỗi ô ghi hiệu [CI95 theo bài]. Nếu chỉ một phần panel có điểm, số bài/cặp dùng cho ô đó nằm trong ngoặc.
 
-| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB |
-|---|---|---:|---:|---:|
-| FOCUS/vocal (28/140) | Bỏ nhãn, giữ stem | -0.00445 [-0.00944, -0.00056] | +0.00279 [+0.00217, +0.00344] | +0.00738 [+0.00016, +0.01543] |
-| FOCUS/vocal (28/140) | Bỏ stem, giữ nhãn | +0.01983 [+0.01032, +0.02991] | +0.00377 [+0.00257, +0.00502] | -0.00047 [-0.02748, +0.02510] |
-| DEV_FIT32 (32/224) | Bỏ nhãn, giữ stem | -0.00506 [-0.00939, -0.00173] | +0.00290 [+0.00255, +0.00322] | +0.00316 [-0.00258, +0.00921] |
-| DEV_FIT32 (32/224) | Bỏ stem, giữ nhãn | +0.01755 [+0.00928, +0.02656] | +0.00300 [+0.00180, +0.00423] | -0.00632 [-0.02833, +0.01335] |
-| Bản phối có giọng (17/119) | Bỏ nhãn, giữ stem | -0.00739 [-0.01504, -0.00140] | +0.00269 [+0.00221, +0.00316] | +0.00508 [-0.00371, +0.01428] |
-| Bản phối có giọng (17/119) | Bỏ stem, giữ nhãn | +0.03315 [+0.02080, +0.04533] | +0.00411 [+0.00233, +0.00599] | -0.03102 [-0.06343, -0.00223] |
+| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB | ΔViSQOL |
+|---|---|---:|---:|---:|---:|
+| FOCUS/vocal (28/140) | Bỏ nhãn, giữ stem | -0.00445 [-0.00944, -0.00056] | +0.00279 [+0.00217, +0.00344] | +0.00738 [+0.00016, +0.01543] | +0.00319 [+0.00064, +0.00570] |
+| FOCUS/vocal (28/140) | Bỏ stem, giữ nhãn | +0.01983 [+0.01032, +0.02991] | +0.00377 [+0.00257, +0.00502] | -0.00047 [-0.02748, +0.02510] | +0.02020 [+0.01338, +0.02828] |
+| DEV_FIT32 (32/224) | Bỏ nhãn, giữ stem | -0.00506 [-0.00939, -0.00173] | +0.00290 [+0.00255, +0.00322] | +0.00316 [-0.00258, +0.00921] | +0.00447 [+0.00270, +0.00622] |
+| DEV_FIT32 (32/224) | Bỏ stem, giữ nhãn | +0.01755 [+0.00928, +0.02656] | +0.00300 [+0.00180, +0.00423] | -0.00632 [-0.02833, +0.01335] | +0.01693 [+0.01054, +0.02423] |
+| Bản phối có giọng (17/119) | Bỏ nhãn, giữ stem | -0.00739 [-0.01504, -0.00140] | +0.00269 [+0.00221, +0.00316] | +0.00508 [-0.00371, +0.01428] | +0.00401 [+0.00177, +0.00625] |
+| Bản phối có giọng (17/119) | Bỏ stem, giữ nhãn | +0.03315 [+0.02080, +0.04533] | +0.00411 [+0.00233, +0.00599] | -0.03102 [-0.06343, -0.00223] | +0.02423 [+0.01550, +0.03501] |
+
+Các ô ViSQOL bổ sung dùng hiệu, CI95 và số bài/cặp trong cùng một hàng của đợt đo chất lượng. [Hiệu ViSQOL ghép ở cùng w của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/e3_paired.csv)
 
 #### Sai số theo loại lỗi và KL khi thêm từng đầu vào
 
@@ -304,7 +312,20 @@ Trên xband đơn, một lượt có thể cho nhiều nghiệm rời nhau. CI95
 | Bỏ nhãn | 6123/10000 | 4611 | [0.03292, 0.94856] | [0.37984, 0.98290] |
 | Bỏ stem | 9327/10000 | 7875 | [0.02712, 0.65634] | [0.19498, 0.94128] |
 
-Các số đếm này mô tả lưới PQ trên DEV_FIT. So sánh ViSQOL đồng thời ở cùng PQ còn cần điểm của cả ba hệ trên cùng bài và biến thể. Khi chỉ một phần panel có điểm, phép so dùng PQ của phần đã đo. [Độ phủ và các nghiệm do C2 giao](../../outputs/lanes/c2/jobs/c2-v34-r2-pq-support32-r1/collected/round2-pq-support/pq_support.csv)
+[Độ phủ và các nghiệm PQ do C2 giao](../../outputs/lanes/c2/jobs/c2-v34-r2-pq-support32-r1/collected/round2-pq-support/pq_support.csv)
+
+#### ViSQOL so với đối chứng mạnh hơn ở cùng PQ
+
+Trong mỗi lượt lấy lại bài có giao chung, C2 chọn ViSQOL cao nhất trên các nghiệm của mỗi đối chứng, rồi lấy H-C1 trừ giá trị cao hơn giữa hai đối chứng. CI95 thăm dò dùng các lượt có giao chung. Số lượt H-C1 cao hơn cả hai dùng toàn bộ lượt lấy lại bài làm mẫu số.
+
+| Panel (bài/cặp) | PQ đích | ΔViSQOL, MOS-LQO [CI95 có điều kiện] | Cùng có giao / tổng | Cao hơn cả hai / tổng |
+|---|---:|---:|---:|---:|
+| FOCUS (28/140) | 7.53381 | +0.00349 [+0.00134, +0.00604] | 9537/10000 | 9498/10000 |
+| DEV_FIT32 (32/224) | 7.56636 | +0.00481 [+0.00295, +0.00696] | 9966/10000 | 9963/10000 |
+| Bản phối có giọng (17/119) | 7.16587 | +0.00456 [+0.00206, +0.00757] | 9751/10000 | 9741/10000 |
+| Xband đơn (8/9) | 7.99359 | +0.00088 [-0.03746, +0.01848] | 5946/10000 | 2736/10000 |
+
+[Hiệu chung và CI95 do C2 tính trên cùng lượt bài](../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/joint_visqol.csv)
 
 ### Nhãn lỗi thay đổi hệ số cổng trong decoder bao nhiêu?
 

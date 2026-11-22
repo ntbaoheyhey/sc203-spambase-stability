@@ -2414,7 +2414,7 @@ def ablation_source_counts(jobs, selection, operating_path, out):
     return lines
 
 
-def ablation_pq_support(folder, selection, operating_path):
+def ablation_pq_support(folder, selection, operating_path, *, quality_folder=None):
     """Read the joint PQ crossing counts and the single-xband strength ranges from C2."""
     path, manifest = folder / "pq_support.csv", folder / "result.json"
     points = frozen_panel_points(operating_path, selection)
@@ -2426,7 +2426,7 @@ def ablation_pq_support(folder, selection, operating_path):
         return []
     names = {"FOCUS_union": "FOCUS", "DEV_FIT32": "DEV_FIT32", "vocal_panel": "Bản phối có giọng",
              "locked_single_xband": "Xband đơn"}
-    table, xband = {}, []
+    table, xband, support_rows = {}, [], {}
     for row in optional_summary(path):
         scope = row["scope"]
         if (scope not in names or row["seed"] != str(release["seed"]) or float(row["target_w"]) != selection["selected_w"]
@@ -2459,6 +2459,7 @@ def ablation_pq_support(folder, selection, operating_path):
                              + " | ".join(intervals) + " |")
         table[scope] = (f"| {names[scope]} ({row['n_sources']}/{row['n_pairs']}) | {float(row['target_pq']):.5f} | "
                         f"{strengths[0]} | {strengths[1]} | {both} | {only_no_labels} | {only_no_stem} | {neither} |")
+        support_rows[scope] = row
     if not table:
         return []
     lines = ["", "### Bao nhiêu lượt khớp được PQ của cả hai đối chứng?", "",
@@ -2472,9 +2473,40 @@ def ablation_pq_support(folder, selection, operating_path):
                       "dùng các lượt có giao của riêng từng đối chứng.", "",
                       "| Đối chứng | Lượt có giao / tổng | Lượt có nhiều nghiệm rời | CI95 của w nhỏ nhất | CI95 của w lớn nhất |",
                       "|---|---:|---:|---:|---:|", *xband))
-    return [*lines, "", "Các số đếm này mô tả lưới PQ trên DEV_FIT. So sánh ViSQOL đồng thời ở cùng PQ còn cần "
-            "điểm của cả ba hệ trên cùng bài và biến thể. Khi chỉ một phần panel có điểm, phép so dùng PQ "
-            f"của phần đã đo. [Độ phủ và các nghiệm do C2 giao]({report_link(path)})"]
+    lines.extend(("", f"[Độ phủ và các nghiệm PQ do C2 giao]({report_link(path)})"))
+    if quality_folder is None or not (quality_folder / "result.json").is_file():
+        return lines
+    quality_file = quality_folder / "joint_visqol.csv"
+    quality = json.loads((quality_folder / "result.json").read_text())
+    if (quality["status"] != "COMPLETE_PAIRED_QUALITY_PROFILE" or quality["selected_w"] != selection["selected_w"]
+            or any(quality[k] != release[k] for k in ("seed", "draws", "freeze_commit"))):
+        return lines
+    joint = {}
+    for row in optional_summary(quality_file):
+        scope = row["scope"]
+        if scope not in support_rows or row["status"] != "COMPLETE" or float(row["target_w"]) != selection["selected_w"]:
+            continue
+        support = support_rows[scope]
+        fields = ("seed", "n_sources", "n_pairs", "pq_draws", "both_pq_draws", "only_no_prompt", "only_no_vocal", "neither")
+        if (any(row[k] != support[k] for k in fields) or not math.isclose(float(row["target_pq"]), float(support["target_pq"]), abs_tol=1e-10, rel_tol=0)
+                or (row["joint_quality_sources"], row["joint_quality_pairs"], row["quality_draws"]) !=
+                   (support["n_sources"], support["n_pairs"], support["pq_draws"])):
+            raise ValueError(f"Joint ViSQOL and PQ use different populations or draws on {scope}")
+        wins, matches, draws = (int(row[k]) for k in ("wins_against_both", "both_pq_draws", "quality_draws"))
+        if scope in joint or not 0 <= wins <= matches <= draws:
+            raise ValueError(f"Invalid joint ViSQOL counts for {scope}")
+        effect = effect_interval(row, "delta_visqol", "conditional_lo", "conditional_hi")
+        joint[scope] = (f"| {names[scope]} ({row['n_sources']}/{row['n_pairs']}) | {float(row['target_pq']):.5f} | "
+                        f"{effect} | {matches}/{draws} | {wins}/{draws} |")
+    if joint:
+        lines.extend(("", "#### ViSQOL so với đối chứng mạnh hơn ở cùng PQ", "",
+                      "Trong mỗi lượt lấy lại bài có giao chung, C2 chọn ViSQOL cao nhất trên các nghiệm của mỗi đối chứng, "
+                      "rồi lấy H-C1 trừ giá trị cao hơn giữa hai đối chứng. CI95 thăm dò dùng các lượt có giao chung. "
+                      "Số lượt H-C1 cao hơn cả hai dùng toàn bộ lượt lấy lại bài làm mẫu số.", "",
+                      "| Panel (bài/cặp) | PQ đích | ΔViSQOL, MOS-LQO [CI95 có điều kiện] | Cùng có giao / tổng | Cao hơn cả hai / tổng |",
+                      "|---|---:|---:|---:|---:|", *(joint[s] for s in names if s in joint), "",
+                      f"[Hiệu chung và CI95 do C2 tính trên cùng lượt bài]({report_link(quality_file)})"))
+    return lines
 
 
 def frozen_label_gates(folder, selection, operating_path):
@@ -2626,18 +2658,13 @@ def fixed_ablation_fad(path, selection, fixed_refs, panels, *, verified=False):
     return cells if any(int(r["n_sources"]) for r in cells.values()) else {}
 
 
-def frozen_ablations(path, selection, *, quality_folder=None):
-    """Read fixed-strength and matched-PQ comparisons for C2's two trained ablations."""
-    panels = {"FOCUS_union": ("FOCUS/vocal", selection["n_sources"], selection["n_pairs"]),
-              "DEV_FIT32": ("DEV_FIT32", 32, 224), "vocal_panel": ("Bản phối có giọng", 17, 119)}
-    arm = selection["selected_arm"]
-    suffix = arm[arm.rindex("_w"):]
-    refs = {family + ending for family in ABLATION_LABELS for ending in (suffix, "_AT_MATCHED_PQ")}
+def ablation_scalar_cells(path, selection, panels, refs, metrics):
     cells = {}
     for row in optional_summary(path):
         scope, ref, metric = row.get("scope"), row.get("reference"), row.get("metric")
-        if (scope not in panels or ref not in refs or metric not in (*METRICS, "visqol", "kl") or row.get("arm") != arm
-                or row.get("seed") != str(selection["seed"]) or not int(row["n_sources"])):
+        if (scope not in panels or ref not in refs or metric not in metrics or row.get("label")
+                or row.get("arm") != selection["selected_arm"] or row.get("seed") != str(selection["seed"])
+                or not int(row["n_sources"])):
             continue
         _, size, pairs = panels[scope]
         n, count = int(row["n_sources"]), int(row["n_pairs"])
@@ -2645,13 +2672,49 @@ def frozen_ablations(path, selection, *, quality_folder=None):
                 or not 1 <= n <= size or not n <= count <= pairs
                 or int(row["draws"]) != (selection["draws"] if n >= 2 else 0)):
             raise ValueError(f"Unexpected ablation target panel for {scope}")
+        if metric == "visqol" and not ref.endswith("_AT_MATCHED_PQ"):
+            if (not row["mean_delta"] or not math.isfinite(float(row["mean_delta"]))
+                    or not n <= count <= min(7 * n, pairs - (size - n)) or (n == size) != (count == pairs)
+                    or bool(row["lo"]) != (n > 1) or bool(row["hi"]) != (n > 1)):
+                raise ValueError(f"Incomplete fixed-strength ViSQOL on {scope} for {ref}")
+            if n > 1:
+                lo, hi = float(row["lo"]), float(row["hi"])
+                if not (math.isfinite(lo) and math.isfinite(hi) and lo <= hi):
+                    raise ValueError(f"Invalid fixed-strength ViSQOL interval on {scope} for {ref}")
         key = (scope, ref, metric)
         if key in cells:
             raise ValueError(f"Duplicate ablation contrast for {key}")
         cells[key] = row
-    same_w, matched_pq = [], []
+    return cells
+
+
+def frozen_ablations(path, selection, *, quality_folder=None, scalar_path=None, published_scalars=()):
+    """Read fixed-strength and matched-PQ comparisons for C2's two trained ablations."""
+    panels = {"FOCUS_union": ("FOCUS/vocal", selection["n_sources"], selection["n_pairs"]),
+              "DEV_FIT32": ("DEV_FIT32", 32, 224), "vocal_panel": ("Bản phối có giọng", 17, 119)}
+    arm = selection["selected_arm"]
+    suffix = arm[arm.rindex("_w"):]
     fixed_refs = [family + suffix for family in ABLATION_LABELS]
+    refs = set(fixed_refs) | {family + "_AT_MATCHED_PQ" for family in ABLATION_LABELS}
+    cells = ablation_scalar_cells(path, selection, panels, refs, (*METRICS, "visqol", "kl"))
     quality_folder = quality_folder or path.parent
+    scalar_sources = [*published_scalars, quality_folder / "e3_paired.csv"]
+    if scalar_path is not None:
+        scalar_sources.append(scalar_path)
+    sources_by_cell = {}
+    for quality_csv in dict.fromkeys(scalar_sources):
+        if quality_csv.resolve() == path.resolve() and quality_csv != scalar_path:
+            continue
+        extra = ablation_scalar_cells(quality_csv, selection, panels, fixed_refs, ("visqol",))
+        if quality_csv == scalar_path and not extra:
+            raise ValueError(f"No measured fixed-strength ViSQOL for the frozen ablations in {scalar_path}")
+        for key, row in extra.items():
+            previous = cells.get(key)
+            if previous and (previous["n_sources"], previous["n_pairs"]) == (previous["target_sources"], previous["target_pairs"]):
+                continue
+            cells[key] = row
+            sources_by_cell[key] = quality_csv
+    same_w, matched_pq = [], []
     checked_fad = quality_folder / "frozen_ablation_fad_k4.csv"
     fad_file = quality_folder / "fad32.csv"
     if checked_fad.is_file():
@@ -2698,6 +2761,10 @@ def frozen_ablations(path, selection, *, quality_folder=None):
                       + (" ΔViSQOL |" if "visqol" in fixed_metrics else "")
                       + (" ΔFAD-CLAP |" if "fad_clap" in fixed_metrics else ""),
                       "|---|---|" + "---:|" * len(fixed_metrics), *same_w))
+        if sources_by_cell:
+            links = [f"[Hiệu ViSQOL ghép ở cùng w của C3]({report_link(p)})" for p in dict.fromkeys(sources_by_cell.values())]
+            lines.extend(("", "Các ô ViSQOL bổ sung dùng hiệu, CI95 và số bài/cặp trong cùng một hàng của đợt đo chất lượng. "
+                          + " · ".join(links)))
         if "fad_clap" in fixed_metrics:
             lines.extend(("", "ΔFAD-CLAP lấy chênh lệch giữa hai khoảng cách đến phân bố bản sạch. C3 tính lại "
                           "cả hai khoảng cách trên cùng lượt lấy lại bài. Giá trị âm là thuận lợi. Ô thiếu "
@@ -4017,6 +4084,8 @@ def main():
                         help="C3's partial or full paired stem release for the frozen prompt-vocal candidate.")
     parser.add_argument("--ablation-dir", type=Path,
                         help="C3's e3_paired.csv directory for trained no-prompt and no-vocal comparisons.")
+    parser.add_argument("--ablation-scalars", type=Path, metavar="CSV",
+                        help="Add fixed-strength ablation ViSQOL from a separate C3 e3_paired.csv release.")
     parser.add_argument("--matched-quality", action="append", type=Path, default=[], metavar="CSV",
                         help="Add C3's verified matched-PQ ViSQOL for frozen H-C1. Repeat for separate releases.")
     parser.add_argument("--operating-dir", type=Path, action="append", default=[],
@@ -4047,10 +4116,15 @@ def main():
     ablation_lines, ablation_focus = [], {}
     ablation_dir = args.ablation_dir or base / "sc203-c3-v34-ablations-paired32-r2"
     ablation_quality = args.ablation_dir or base / "sc203-c3-v34-ablations-quality-paired32-r1"
-    if selected and (args.ablation_dir or current_dashboard):
-        ablation_lines, ablation_focus = frozen_ablations(ablation_dir / "e3_paired.csv", selected, quality_folder=ablation_quality)
-    if args.ablation_dir and not ablation_lines:
-        parser.error(f"No trained ablation contrasts for the selected candidate in {args.ablation_dir}")
+    visqol_dirs = [base / "sc203-c3-v34-ablations-visqol32-r1"] if current_dashboard and not args.ablation_dir else []
+    if args.ablation_scalars and not args.ablation_scalars.is_file():
+        parser.error(f"Missing ablation scalar release: {args.ablation_scalars}")
+    if selected and (args.ablation_dir or args.ablation_scalars or current_dashboard):
+        ablation_lines, ablation_focus = frozen_ablations(ablation_dir / "e3_paired.csv", selected,
+                                                         quality_folder=ablation_quality, scalar_path=args.ablation_scalars,
+                                                         published_scalars=[d / "e3_paired.csv" for d in visqol_dirs])
+    if (args.ablation_dir or args.ablation_scalars) and not ablation_lines:
+        parser.error(f"No trained ablation contrasts for the selected candidate in {args.ablation_scalars or ablation_dir}")
     profile = base / "sc203-c3-v34-hc1-operating-quality32-k4-r1"
     verified_mixture = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
     matched_quality = []
@@ -4058,7 +4132,7 @@ def main():
         for path in args.matched_quality:
             if not path.is_file():
                 parser.error(f"Missing matched quality release: {path}")
-        quality_folders = dict.fromkeys([*(args.operating_dir or [profile]), ablation_dir, ablation_quality])
+        quality_folders = dict.fromkeys([*(args.operating_dir or [profile]), ablation_dir, *visqol_dirs, ablation_quality])
         published = [folder / "matched_lsd_visqol.csv" for folder in quality_folders]
         matched_quality = frozen_matched_visqol(args.matched_quality or published, verified_mixture, selected,
                                                 published_paths=published if args.matched_quality and current_dashboard else ())
@@ -4380,7 +4454,7 @@ def main():
         selection_lines.extend(paired_vocal_lines)
     if args.matched_quality or current_hc1:
         selection_lines.extend(matched_quality)
-    if args.ablation_dir or current_hc1:
+    if args.ablation_dir or args.ablation_scalars or current_hc1:
         selection_lines.extend(ablation_lines)
         if ablation_lines:
             k4_path = base / "sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv"
@@ -4416,7 +4490,8 @@ def main():
             jobs = c2_dir / "jobs"
             frozen_mixture = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
             selection_lines.extend(ablation_pq_support(
-                jobs / "c2-v34-r2-pq-support32-r1/collected/round2-pq-support", selected, frozen_mixture))
+                jobs / "c2-v34-r2-pq-support32-r1/collected/round2-pq-support", selected, frozen_mixture,
+                quality_folder=jobs / "c2-v34-r2-ablations-quality32-r1/collected/round2-quality"))
             selection_lines.extend(frozen_label_gates(
                 jobs / "c2-v34-r2-frozen-label-gates32-r1/collected/round2-gates", selected, frozen_mixture))
             selection_lines.extend(ablation_stem_summary(
