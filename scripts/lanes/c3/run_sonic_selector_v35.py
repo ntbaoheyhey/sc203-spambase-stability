@@ -110,8 +110,7 @@ def record_pr5(directory, owner, name, *, allocation_only=False):
             gpu_hours=hours,claim_id='C3,H-C1',n_sources=tracks,kaggle_ref=ref,result_path=str(path.resolve().relative_to(ROOT.resolve()))))
 
 
-def submit_render(args, data, roster_sha, *, evaluation=False):
-    from kaggle_v34 import program, submit
+def render_package(args, data, roster_sha, stage, stage_sha, *, evaluation=False):
     from job_c3 import IMAGE
     from run_ext_shared_v35 import CORE, RUNTIME, WHEELS
     from account_pool_c3 import selector_shared_output, val_eval_shared_output
@@ -120,10 +119,8 @@ def submit_render(args, data, roster_sha, *, evaluation=False):
     ref = args.owner + '/' + args.name
     if not authorized('kernel', ref) or data['role'] != role:
         raise ValueError('Unexpected VAL role or render ref')
-    stage_prefix = 'sc203-c3-v34-val-eval-stage-' if evaluation else 'sc203-c3-v34-val-selector-stage24-'
     render_prefix = 'sc203-c3-v34-val-eval-pr5-' if evaluation else 'sc203-c3-v34-val-selector-pr5-24-'
     stage_roster = data['roster_sha256'] if evaluation else roster_sha
-    stage, stage_sha = read_result(args.stage_manifest, stage_roster, stage_prefix, role)
     by_key = {r['row_id']: r for r in stage['rows']}
     if len(by_key) != len(stage['rows']) or by_key.keys() != {r['row_id'] for r in data['rows']}:
         raise ValueError('Stage omitted registered selector rows')
@@ -181,9 +178,17 @@ def submit_render(args, data, roster_sha, *, evaluation=False):
                 files=files, previous=previous, worker_seconds=args.seconds - 300,
                 offline_bootstrap=dict(bootstrap, account=args.owner),
                 runtime_sha256='3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb')
-    submit(args.owner,args.name,program(RENDER,spec,'val_eval_pr5' if evaluation else 'selector_pr5',
-                                        worker_source=worker_source),kernels=sorted(kernels),
-           datasets=[WHEELS], gpu=True, timeout=args.seconds)
+    return spec, worker_source, sorted(kernels), [WHEELS]
+
+
+def submit_render(args, data, roster_sha, *, evaluation=False):
+    from kaggle_v34 import program, submit
+    role = 'held_out_for_design' if evaluation else ROLE
+    prefix = 'sc203-c3-v34-val-eval-stage-' if evaluation else 'sc203-c3-v34-val-selector-stage24-'
+    stage, digest = read_result(args.stage_manifest, data['roster_sha256'] if evaluation else roster_sha, prefix, role)
+    spec, worker, kernels, datasets = render_package(args, data, roster_sha, stage, digest, evaluation=evaluation)
+    source = program(RENDER, spec, 'val_eval_pr5' if evaluation else 'selector_pr5', worker_source=worker)
+    submit(args.owner, args.name, source, kernels=kernels, datasets=datasets, gpu=True, timeout=args.seconds)
 
 
 def release_stage(args, data, roster_sha):
