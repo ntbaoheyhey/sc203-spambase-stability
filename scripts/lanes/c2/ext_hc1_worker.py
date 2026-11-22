@@ -89,7 +89,8 @@ def main_ext_hc1(spec, files):
                 not r[check]["above_one_lsb"] for r in complete for check in ("off_vs_s_float", "on_vs_frozen_render")))
             finished = not errors and not spec.get("unavailable") and fixture_ok and spec["release_status"] == "FINAL"
             result = dict(status="COMPLETE_HC1_RENDER" if finished else "PARTIAL_RENDER",
-                split=spec["split"], n_requested=len(rows), n_ready=len(complete),
+                split=spec["split"], n_registered=len(spec["rows"]) if fixture else 20,
+                n_requested=len(rows), n_ready=len(complete),
                 n_sources=len({r["source_id"] for r in complete}), reused=reused, failures=errors,
                 upstream_unavailable=spec.get("unavailable", []), checks_passed=fixture_ok if fixture else None,
                 checkpoint_sha256=CHECKPOINT, w=0.5, wall_s=monotonic()-start,

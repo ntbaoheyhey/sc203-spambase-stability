@@ -106,3 +106,11 @@ def test_external_path_reads_only_x_and_predicted_latent(tmp_path, monkeypatch):
     row["x"]["sha256"] = rows[0]["x_sha256"]
     again, errors = run.render_rows(spec, root, tmp_path / "out", decode)
     assert not errors and again[0]["reused"]
+    # C3 copies completed artifacts into a later partial/final release under a fresh ref.
+    root["c3/s001-r2"] = tmp_path
+    for item in (row["x"], row["z_hat"]):
+        item["ref"] = "c3/s001-r2"
+    def never_decode(*args):
+        raise AssertionError("Recomputed unchanged C3 assets on resume")
+    moved, errors = run.render_rows(spec, root, tmp_path / "restored", never_decode, previous=tmp_path / "out")
+    assert not errors and moved[0]["reused"] and moved[0]["sha256"] == rows[0]["sha256"]
