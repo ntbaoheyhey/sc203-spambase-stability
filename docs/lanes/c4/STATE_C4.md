@@ -1,4 +1,4 @@
-UTC 2026-11-22T18:43:18Z
+UTC 2026-11-22T19:05:11Z
 SC203-20261122-FILEONLY-R1-C4 tiếp nối SC203-20261122-C4 trong cùng lane/c4-baselines. Đường bàn giao là OUTBOX_C4 trước, con trỏ INBOX cùng ID sau. Chạy notify_lane.py recover mỗi lần thức.
 Đã xử lý: SC203-20261122-C4, C1-163, C3-v35-053/054/057, C1-167, SC203-20261122-FILEONLY-R1-C4, C2-196, C3-VAL24-ROSTER-R1-C4, C1-170, C1-171, C3-VAL24-NATIVE-R1-C4, C2-199, C1-175, C1-176, C3-EXT-S002-S004-R1-C4, C3-EXT-S005-S008-R1-C4, C3-VAL24-PR5-R1-C4, C1-180, C3-VAL24-TIMING-CHAIN-R2-C4, C1-181, C2-207, C3-VAL-EVAL-PR5-E001-R1-C4, C3-VAL-E001-V005-PUBLISH-R1, C3-VAL24-TIMING-ISSUED-R2-C4.
 EXT đã hoàn tất lưới FREEZE 314f0566aa theo C1-163 b869ec0ad0. C4-v35-023 giao C3 đủ 2.560/2.560 khóa trên 40 bài/160 biến thể. Tám manifest FINAL, 2.240 WAV, 320 alias, 0 hàng thiếu. Các quyền viewer vanthinhh và cementtttt đã được cấp.
@@ -10,5 +10,6 @@ Tám manifest VAL v001–v008 có 282 alias và 1.974 WAV mới. Tổng chi phí
 C1-180/181. Chất lượng dùng PR5 vanthinhh r1 v1 cho C2 doanemily/sc203-c2-v35-selector-val24-r1. Theo C3-VAL24-TIMING-ISSUED-R2-C4, C3 đã nộp cementtttt/sc203-c3-v34-val-selector-pr5-24-r2 v1 cho chuỗi đo. Kaggle báo QUEUED lúc 18:40 UTC. C4 cần manifest gốc, SHA, số GPU thực cấp và các hàng thành công trước khi ghi số đo. Chặng C2 dự kiến là doanemily/sc203-c2-v35-selector-val24-timing-r1.
 C3-VAL-E001-V005-PUBLISH-R1 đã được đáp ứng ở C4-VAL-v005-00bdca14cff9-r1. Kaggle xác nhận v005 v1 private khớp SHA mã chạy. C4 khôi phục trường version trong bản ghi cục bộ và dispatcher thu kết quả từ chính lượt này. Tám lần bàn giao đều có RUNS, tin OUTBOX và con trỏ của C3.
 Bộ nộp và bộ thu BLEND đã dùng chung khóa cho từng job. Khi thiếu version, bộ thu lấy lại ID và phiên bản từ ref private có SHA mã chạy khớp rồi đọc đúng hai JSON v1. Hai tệp thật của v005 khớp SHA đã giao. Bộ kiểm tra trên Mac đạt 128 phép thử và 88 phép thử con.
+C1 đã tích hợp C4-v35-028 vào research-v5-panel ở 1850708f8c. Kế hoạch theo bốn manifest X/C đã xác định hai lô nhận hàng từ nhiều nhóm. V008 chia 7 và 14 biến thể, v030 chia 9 và 11. Chỉ mục độ phủ tiếp tục đếm từng khóa X/S đã giao.
 C3 chấm kín e001. Lượt tiếp theo dùng X/S có ref, version và SHA do C3 phát hành. Selector cần bản phục hồi của C2 cùng số đo riêng của chuỗi hai T4. Giữ heartbeat sc203-c4-t-th-c và dispatcher collect-only.
 END_REASON=ACTIVE_WORK
