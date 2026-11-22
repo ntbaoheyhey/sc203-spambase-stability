@@ -85,6 +85,11 @@ class VocalMatchedPQ(unittest.TestCase):
         target, controls = round2_grids(request)
         self.assertEqual(target[0], 'IAD_PLABELS_VSTEM_SONIC_w0000')
         self.assertEqual(controls['H-C1'], arms)
+        self.assertNotIn('E3', controls)
+        request['requested_comparisons']['reference'] = {'per_strength':dict(zip(arms, E3))}
+        self.assertEqual(round2_grids(request)[1]['E3'], list(E3))
+        request['requested_comparisons']['reference']['per_strength'][arms[0]] = E3[-1]
+        self.assertNotIn('E3', round2_grids(request)[1])
         comparison['controls'] = {'H-C1':controls['H-C2'], 'H-C2':controls['H-C1']}
         with self.assertRaisesRegex(ValueError, 'ablation grids'):
             round2_grids(request)

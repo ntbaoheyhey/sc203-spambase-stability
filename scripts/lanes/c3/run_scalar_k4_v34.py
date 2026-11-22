@@ -265,6 +265,27 @@ def reported_frozen_design(plan,lock):
     return dict(commit=published['commit'], rows={r['total']:r for r in design})
 
 
+def reported_full_design(plan,lock,ref):
+    from guard_c3 import guard
+    owner,slug=ref.split('/')
+    guard(owner,ref)
+    with (OUT/'devfit32_v34'/slug/'joint_power.csv').open() as stream:
+        rows=[r for r in csv.DictReader(stream) if r.get('status')=='EMPIRICAL_FULL_RULE_SCENARIO'
+              and r['fidelity_scenario']=='ASSUMED_LARGE' and r['guard_scenario']=='ZERO'
+              and float(r['assumed_pq_vs_dft'])==0.]
+    selected={r['total']:r for r in rows}
+    if not rows or len(selected)!=len(rows) or not set(selected)<=set(map(str,(64,90,128,192,256))):
+        raise ValueError('Expected distinct completed full-rule design rows')
+    for r in rows:
+        assert (r['arm'],r['freeze_commit'],r['checkpoint_sha256'],r['split_lock'])==(
+            plan['arm'],plan['freeze_commit'],plan['checkpoint'],lock)
+        assert (r['seed'],r['draws'],r['n_fit'],r['n_pairs'],r['grid_points'],r['source_weights'])==(
+            '20261120','10000','28','140','16','uniform')
+        for field in ('visqol','fad','raw_kl','dark_error','xband_error','comp_error','volume_error'):
+            assert float(r['assumed_'+field+'_minus_s'])==0.
+    return dict(ref=ref,rows=selected)
+
+
 def reported_visqol(pin):
     raw = subprocess.check_output(['git','show',pin+':outputs/lanes/c2/v34_visqol_matched_controls.csv'],text=True)
     reported = []

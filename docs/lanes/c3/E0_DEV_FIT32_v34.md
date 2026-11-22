@@ -178,3 +178,7 @@ Bảng giữ ΔPQ thật bằng 0 và xét biên −0,05 với α một phía 0,
 ## C1-148 · ứng viên vòng hai ở w=0,50
 
 C2-147 trừ DFT0 w=1 đạt +0,05127 PQ khi cân đều 28 nguồn FOCUS, CI95 [−0,08226 đến +0,17339]. Tái trọng số theo 15 tổ hợp nhãn của 231/256 nguồn cho +0,12736. Giả định SD trong ô đơn bằng 0, 1 hoặc 2 lần SD gộp cho power ở n=231 lần lượt 33,83%, 21,79% và 11,01% nếu ΔPQ thật bằng 0. K4 khớp 24 hàng của một phép NI. Quyết định toàn luật vẫn là C1-143. [Kết quả theo ô, các giả định và khoảng có điều kiện](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/SUMMARY.md)
+
+## E0 toàn luật của C2-147 ở w=0,50
+
+Sau khi có đủ ViSQOL và CLAP, 65/65 kịch bản tái hiện số lượt qua bốn fidelity và mười điều kiện trước đó. Ở n=128, 277/10.000 lượt thiết kế qua đủ 12 điều kiện, power 2,77% [CI95 MC 2,47% đến 3,11%]. Ở n=256 có 2.291/10.000 lượt, 22,91% [22,10% đến 23,74%]. Các giả định và toàn bộ năm cỡ mẫu nằm trong bảng kết quả. C1-143 giữ G1 đóng. [E0 vòng hai trên FOCUS](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/SUMMARY.md)

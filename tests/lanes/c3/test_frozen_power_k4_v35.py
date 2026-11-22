@@ -26,6 +26,48 @@ class FrozenDesignPowerK4(unittest.TestCase):
                           for x in trial]
                 np.testing.assert_array_equal(tail_rejections(null,trial,effect,divisor),expected)
 
+    def test_full_rule_intersects_quality_guards_on_the_same_trials(self):
+        from frozen_power_k4_v35 import full_design_passes
+        from joint_power_v34 import p_values
+        rng=np.random.default_rng(312)
+        calibration,trials=rng.multinomial(64,[.2,.5,.3],size=(2,1000))
+        source_visqol=np.array([-.09317,.01031,.08029])
+        def gain(counts):
+            w=counts/counts.sum()
+            return .09312*w[1]**2-.03118*w[0]
+        def statistics(bank):
+            return np.column_stack((bank@source_visqol/64,[gain(row) for row in bank]))
+        ten=np.arange(len(trials))%3!=1
+        p=p_values(statistics(calibration),statistics(trials),[.02,.02])
+        expected=ten & (p<=.0125).all(axis=1)
+        self.assertTrue(0<expected.sum()<ten.sum())
+        actual=full_design_passes(ten,calibration,trials,source_visqol,gain)
+        np.testing.assert_array_equal(actual,expected)
+
+    def test_quality_inputs_rebuild_the_two_guard_signs_from_variants(self):
+        from devfit32_fad_v34 import PairedFAD
+        from frozen_power_k4_v35 import quality_design_inputs
+        rng=np.random.default_rng(58)
+        members,raw,vectors={},{},{}
+        clean=rng.normal(size=(3,4))
+        groups={'S':[],'full':[]}
+        for i,size in enumerate((1,2,4)):
+            for arm,scale in [('S',.35),('full',.15)]:
+                groups[arm].append(clean[i]+rng.normal(size=(size,4))*scale)
+            for j in range(size):
+                key=f'{i}-{j}'
+                members[key]=dict(source_id=str(i),types=['dark'],hidden_clipping=[False],vocal_label='vocal')
+                vectors[key,'C']=clean[i]
+                for arm in groups:
+                    vectors[key,arm]=groups[arm][i][j]
+                raw[key,'S']={'visqol':3.};raw[key,'full']={'visqol':3.+(i+j)*.01}
+        visqol,gain=quality_design_inputs(members,raw,vectors,'full')
+        np.testing.assert_allclose(visqol,[0,.015,.035],atol=1e-12)
+        systems={a:PairedFAD(x,clean) for a,x in groups.items()}
+        for counts in ([2,0,2],[1,3,2],[0,5,0]):
+            ref=systems['S'].point(counts)-systems['full'].point(counts)
+            self.assertAlmostEqual(gain(counts),ref,places=10)
+
     def test_independent_design_matches_source_resampling_and_detects_changed_report(self):
         import e0_focus_v34 as e0
         import frozen_power_k4_v35 as k4
@@ -73,3 +115,28 @@ class FrozenDesignPowerK4(unittest.TestCase):
             rows['256']['ten_test_passes']=str(int(rows['256']['ten_test_passes'])+1)
             rows['64']['mc_hi']='1'
             self.assertEqual({n for n,s in check().items() if s=='REVIEW'},{'64','256'})
+
+            from fad_cutoff_diagnostic import cutoff_root
+            vectors={}
+            clean=rng.normal(size=(28,3))
+            source_visqol=rng.normal(scale=.24,size=28)
+            for key,member in spec['rows'].items():
+                i=int(member['source_id'])
+                vectors[key,'C']=clean[i]
+                for a,scale in [('S',.24),(arm,.16)]:
+                    vectors[key,a]=clean[i]+rng.normal(size=3)*scale
+                    raw[key,a]['visqol']=3.+rng.normal()*.03+(source_visqol[i] if a==arm else 0.)
+            # Evaluate the primary FAD via small feature covariances for this three-feature fixture.
+            with patch.object(primary.PairedFAD,'point',lambda model,c:model.dense(c,cutoff_root)):
+                primary.summarize(dict(spec,frozen_power=frozen),vectors,out)
+            with (out/'joint_power.csv').open() as stream:
+                design,=[r for r in csv.DictReader(stream) if r['total']=='256' and r['fidelity_scenario']=='ASSUMED_LARGE'
+                         and r['guard_scenario']=='ZERO' and float(r['assumed_pq_vs_dft'])==0.]
+            spec['frozen_power_k4']=dict(ref='fixture/power',rows={'256':design})
+            k4.verify_design_power(spec,plan,spec['rows'],raw,grid,out,vectors=vectors)
+            with (out/'frozen_full_design_k4.csv').open() as stream:
+                checked,=csv.DictReader(stream)
+            self.assertEqual(checked['k4_status'],'MATCH')
+            self.assertEqual(checked['full_rule_passes'],design['full_rule_passes'])
+            full,ten=map(int,(checked['full_rule_passes'],checked['ten_test_passes']))
+            self.assertTrue(0<full<ten,(full,ten))

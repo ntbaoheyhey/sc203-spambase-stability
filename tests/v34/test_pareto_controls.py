@@ -490,6 +490,91 @@ class ParetoControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate"):
                 render()
 
+    def test_matched_visqol_uses_each_measured_panel_and_keeps_missing_crossings(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+        selection = json.loads(freeze.read_text())
+        operating = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+        split = ROOT / selection["c3_output"] / "round_two_source_arm_metric.csv"
+        roster = {r["source_id"]: (int(r["n_eligible"]), float(r["value"])) for r in self.pareto.optional_summary(split)
+                  if r["scope"] == "FOCUS_union" and r["arm"] == selection["selected_arm"] and r["metric"] == "pq"}
+        original = base / "sc203-c3-v34-ablations-paired32-r2/matched_lsd_visqol.csv"
+        template = next(r for r in self.pareto.optional_summary(original) if
+                        (r["scope"], r["reference"], r["metric"]) == ("FOCUS_union", "BLEND", "lsd"))
+        # Synthetic quality differences, with measured source IDs and PQ from the frozen release.
+        full = dict(template, metric="visqol", unit="MOS-LQO", direction="higher", delta=".10", conditional_lo=".03",
+                    conditional_hi=".27", supported_draws="9000", missing_draws="1000", favorable_draws="8100")
+        def subset(ids):
+            return dict(full, coverage="PARTIAL", n_sources=str(len(ids)), n_pairs=str(sum(roster[s][0] for s in ids)),
+                        source_ids=" ".join(ids), target_pq=str(sum(roster[s][1] for s in ids) / len(ids)),
+                        status="OUTSIDE_SUPPORT", delta="", conditional_lo="-.05", supported_draws="3500",
+                        missing_draws="6500", favorable_draws="1700")
+        ids = list(roster)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            first, second, complete = (folder / name for name in ("first.csv", "second.csv", "complete.csv"))
+            r = subset(ids[:2])
+            write_csv(first, [r, dict(full, reference="IAD_SONIC", grid_points="5", k4_status="REVIEW")])
+            write_csv(second, [subset(ids[2:4])])
+            write_csv(complete, [full])
+            def render(*paths):
+                return "\n".join(self.pareto.frozen_matched_visqol(paths, operating, selection))
+            partial = render(first, second)
+            self.assertEqual(partial.count("2/28"), 2)
+            self.assertIn(f"{float(r['target_pq']):.5f} | — [-0.05000, +0.27000] | 3500 / 10000 | 6500 | 1700 / 10000", partial)
+            self.assertNotIn("4/28", partial)
+            report = render(original, first, complete, second)
+            self.assertIn("28/28 | 140/140 | 7.53381 | +0.10000 [+0.03000, +0.27000] | 9000 / 10000 | 1000 | 8100 / 10000", report)
+            self.assertNotIn("2/28", report)
+            write_csv(second, [dict(full, delta=".1000003")])
+            with self.assertRaisesRegex(ValueError, "Conflicting verified ViSQOL"):
+                render(complete, second)
+            write_csv(second, [dict(full, direction="lower")])
+            self.assertEqual(render(second), "")
+            one = dict(subset(ids[:1]), status="SUPPORTED", delta="-.08", conditional_lo="", conditional_hi="",
+                       draws="0", supported_draws="0", missing_draws="0", favorable_draws="")
+            write_csv(second, [one])
+            self.assertIn("-0.08000 [—] | — | — | —", render(second))
+            out = folder / "P1"
+            cmd = [sys.executable, str(ROOT / "scripts/v34/update_pareto.py"),
+                   str(base / "sc203-c3-v34-allarms-full32-r1/arm_summary.csv"), "--output", str(out), "--matched-quality"]
+            subprocess.run(cmd + [str(first)], cwd=ROOT, check=True)
+            text = (out / "P1_PARETO.md").read_text()
+            self.assertIn("3500 / 10000 | 6500 | 1700 / 10000", text)
+            self.assertIn("| Bản phối đạt | 8880 | 0 |", text)
+            write_csv(first, [dict(r, source_ids="unknown " + ids[1])])
+            with self.assertRaisesRegex(ValueError, "frozen source roster"):
+                render(first)
+            write_csv(first, [dict(r, freeze_commit="other")])
+            self.assertEqual(render(first), "")
+            self.assertNotEqual(subprocess.run(cmd + [str(first)], cwd=ROOT, capture_output=True).returncode, 0)
+            self.assertEqual((out / "P1_PARETO.md").read_text(), text)
+
+    def test_ablation_fad_uses_the_paired_distribution_contrast(self):
+        selection = dict(selected_arm="IAD_PLABELS_VSTEM_SONIC_w0500", selected_w=.5, seed=20261120,
+                         draws=10000, n_sources=28, n_pairs=140)
+        refs = [family + "_w0500" for family in self.pareto.ABLATION_LABELS]
+        full = dict(scope="FOCUS_union", arm=selection["selected_arm"], reference=refs[1], design="paired_variants_equal_source",
+                    seed="20261120", n_sources="28", n_pairs="140", target_sources="28", target_pairs="140",
+                    draws="10000", status="COMPLETE", mean="-.014", lo="-.026", hi=".002")
+        pending = dict(full, reference=refs[0], n_sources="14", n_pairs="68", draws="0",
+                       status="INSUFFICIENT_COMPLETE_SOURCES", mean="", lo="", hi="")
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            fad, paired = folder / "fad32.csv", folder / "e3_paired.csv"
+            write_csv(fad, [full, pending, dict(full, reference="absolute", mean=".8"),
+                            dict(full, reference="S", mean=".9"), dict(full, design="unpaired", mean=".7")])
+            lines, _ = self.pareto.frozen_ablations(paired, selection)
+            report = "\n".join(lines)
+            self.assertIn("ΔFAD-CLAP", report)
+            self.assertIn("— [—] (14 / 68)", report)
+            self.assertIn("-0.01400 [-0.02600, +0.00200]", report)
+            self.assertNotIn("+0.80000", report)
+            self.assertNotIn("e3_paired.csv", report)
+            write_csv(fad, [dict(full, n_pairs="139")])
+            with self.assertRaisesRegex(ValueError, "marked COMPLETE"):
+                self.pareto.frozen_ablations(paired, selection)
+
     def test_published_round_two_panel_uses_the_verified_counts_for_each_model(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1"
         with TemporaryDirectory() as tmp:
@@ -508,6 +593,9 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("Kiểm độc lập C1-149", report)
         self.assertIn("Kiểm độc lập C1-150", report)
         self.assertIn("Kiểm độc lập C1-151", report)
+        self.assertIn("| 256 | 9991 | 3404 | 2291 | 0 | 22.91% [22.10%, 23.74%] |", report)
+        self.assertIn("0.48858 | +3.41 [+1.01, +5.75] | +2.78 [+1.36, +4.18] | +2.50 [-0.79, +3.93]", report)
+        self.assertIn("9993/10000 | 7 | 9621/10000", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ nhãn, giữ stem | 16 / 28 | 19 / 28 | 8 / 28 | 1 / 28 |", report)
         self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem, giữ nhãn | 12 / 28 | 20 / 28 | 22 / 28 | 28 / 28 |", report)
         self.assertIn("| Bỏ stem, giữ nhãn | mmsnr | 7.53381 | +0.00601 [-0.01064, +0.02381]", report)

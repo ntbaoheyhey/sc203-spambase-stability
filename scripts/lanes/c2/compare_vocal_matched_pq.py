@@ -72,7 +72,7 @@ def summarize(panel, arms, curves, indices, seed, fractions, exact=False, target
     target_columns = [arms.index(arm) for arm in target_arms]
     names = tuple(curves)
     fixed_controls = {}
-    if len(names) == 1 and names[0] in ('H-C1', 'H-C2'):
+    if len(names) == 1 and names[0] in ('H-C1', 'H-C2', 'E3'):
         columns, coordinates = curves[names[0]]
         by_strength = dict(zip(coordinates, columns))
         for arm, column in zip(target_arms, target_columns):
@@ -161,15 +161,20 @@ def round2_grids(request):
     if (request['split'] != 'DEV_FIT' or request['gate_eligible'] or request['n_pairs'] != 224 or not expected
             or any(declared.get(k) != expected[k] for k in ('target_grid', 'controls'))):
         raise ValueError('Expected the planned full and ablation grids from a C2 DEV_FIT32 request')
-    return declared['target_grid'], declared['controls']
+    controls = dict(declared['controls'])
+    reference = request['requested_comparisons'].get('reference', {}).get('per_strength', {})
+    reference_grid = [reference.get(arm) for arm in request['candidate_arms']]
+    if tuple(reference_grid) == E3:
+        controls['E3'] = reference_grid
+    return declared['target_grid'], controls
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--distances', type=Path, nargs='+', required=True, help='C3 measured vocal distances JSONL')
     parser.add_argument('--source-scores', type=Path, required=True, help='C3 source_arm_metric.csv for whole-mix PQ')
-    parser.add_argument('--controls', nargs='+', required=True, choices=(*FAMILIES, 'blend', 'H-C1', 'H-C2'))
-    parser.add_argument('--round2-request', type=Path, help='Use the full and ablation grids in a C2 DEV_FIT32 request')
+    parser.add_argument('--controls', nargs='+', required=True, choices=(*FAMILIES, 'blend', 'H-C1', 'H-C2', 'E3'))
+    parser.add_argument('--round2-request', type=Path, help='Use the full target and registered decoder grids from a C2 DEV_FIT32 request')
     parser.add_argument('--target-w', type=float, choices=[w / 1000 for w in STRENGTHS],
                         help='Use this target strength with the measured control grid')
     parser.add_argument('--blend-request', type=Path, help='C4 request with coordinates for a refined blend grid')

@@ -1,6 +1,6 @@
 # G1 v35 · Giữ DEV_GATE đóng cho E3 và H-C1
 
-C1 giữ G1 đóng cho H-C1 đã khóa ở w=0,50. Cả năm cỡ mẫu đã định đều có cận trên power thấp hơn 80% theo phân bố nguồn DEV_FIT. **Số lần mở DEV_GATE bằng 0.** G1 chỉ có verdict sau một lần chấm DEV_GATE theo luật đã khóa. [Quyết định C1-143](#cận-trên-power-của-h-c1-trước-cổng)
+C1 giữ G1 đóng cho H-C1 đã khóa ở w=0,50. Power toàn luật đạt cao nhất 22,91% [CI95 Monte Carlo 22,10% đến 23,74%] tại n=256 trong năm cỡ mẫu đã định, theo phân bố 28 bài DEV_FIT/140 cặp FOCUS. **Số lần mở DEV_GATE bằng 0.** [Kết quả E0 đủ luật](#power-đủ-mười-hai-điều-kiện-của-h-c1)
 
 Ở w=0,25, lưới 16 mức đã qua K4 trên 32/224 và 28/140. Cả hai khoảng của hiệu E3 trừ blend trên FOCUS chứa 0 ở những lượt khớp PQ. E0 đã hoàn tất 325 kịch bản. C1 giữ cổng đóng cho E3 vì cả bốn w dương đều dưới 80% ở mọi n đã xét. Ở w=0,25, tỷ lệ GO theo kịch bản thiết kế là 12,81% tại n=128 và 48,05% tại n=256. C2 đã khóa điểm H-C1 vòng cuối trên DEV_FIT. [Power toàn luật](#power-của-toàn-luật-g1-trên-e3) [Kết quả lưới đã khóa](#kết-quả-trên-lưới-16-mức-đã-khóa) · [Quyết định thiết kế](#quyết-định-thiết-kế-trước-lần-mở-đầu)
 
@@ -36,7 +36,21 @@ Bốn kiểm fidelity so ứng viên với blend 16 mức tại PQ khớp và DF
 
 Độ nhạy cho biết cận trên phụ thuộc vào các hiệu chất lượng giả định. Ở n=256, khi giữ hai hiệu fidelity thiết kế và ΔPQ=0, có 3.404/10.000 lượt qua cả mười kiểm nếu raw KL và bốn sai số thuộc tính đều trung tính. Thay riêng hiệu raw KL trừ S bằng +0,00027808 quan sát trên FIT còn 29/10.000 lượt, tức 0,29% [CI95 MC 0,20% đến 0,42%]. Nếu bốn sai số thuộc tính cũng lấy trung bình FIT thì có 0/10.000 lượt qua [CI95 MC 0% đến 0,0384%]. Trong kịch bản khác, giữ các hiệu bảo vệ trung tính nhưng đặt ΔPQ=−0,025 cho 859/10.000 lượt, tức 8,59% [8,06% đến 9,16%]. Các hàng dùng 28 nguồn FIT/140 cặp và cùng biên đã đăng ký. Việc thay đồng thời bốn sai số thuộc tính chỉ cho biết ảnh hưởng chung của nhóm. [Các hàng tại n=128 và 256](../v34/P1_PARETO.md#độ-nhạy-theo-pq-và-raw-kl) · [65 kịch bản E0 của H-C1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv)
 
-C1 kết thúc việc chọn cỡ mẫu cho lần FREEZE này. C3 tiếp tục ước lượng power toàn luật trên DEV_FIT khi có hai phép đo còn thiếu. Quyết định tiền cổng dùng 0 lần mở. Chỉ một verdict KILL trên DEV_GATE mới mở D2.
+C1 kết thúc việc chọn cỡ mẫu cho lần FREEZE này. Quyết định C1-143 dựa trên cận trên trước khi có ước lượng đủ luật. Chỉ một verdict KILL trên DEV_GATE mới mở D2.
+
+### Power đủ mười hai điều kiện của H-C1
+
+C3-v35-034 đã ghép ViSQOL và FAD-CLAP vào cùng lượt nguồn của mười phép kiểm ban đầu. Thiết kế dùng phân bố 28 bài DEV_FIT/140 cặp FOCUS, giả định tăng +0,03 Mel-SSIM và +0,5 dB trước mỗi đối chứng, ΔPQ bằng 0 và các hiệu bảo vệ bằng 0. Mỗi cỡ mẫu dùng 10.000 lượt hiệu chuẩn và 10.000 lượt thử độc lập. Cả 65 kịch bản đều khớp số lượt qua bốn và mười phép kiểm của mô phỏng cũ.
+
+| n giả lập | Qua 4 kiểm fidelity | Qua 10 kiểm | Qua cả 12 kiểm / 10.000 | Power toàn luật, % [CI95 Monte Carlo] |
+|---:|---:|---:|---:|---:|
+| 64 | 8.396 | 56 | 9 | 0,09 [0,05 đến 0,17] |
+| 90 | 9.154 | 162 | 47 | 0,47 [0,35 đến 0,62] |
+| 128 | 9.642 | 830 | 277 | 2,77 [2,47 đến 3,11] |
+| 192 | 9.923 | 1.982 | 1.055 | 10,55 [9,96 đến 11,17] |
+| 256 | 9.991 | 3.404 | 2.291 | 22,91 [22,10 đến 23,74] |
+
+Ở n=256, 1.113 lượt đã qua mười kiểm trượt ít nhất một trong hai điều kiện ViSQOL và FAD-CLAP. Cả năm n đều dưới mục tiêu 80% trong mô hình FIT. C1-143 giữ G1 đóng cho cấu hình này. C3 đang tính lại độc lập năm hàng thiết kế trước khi cập nhật số cho thầy và bản thảo. [65 kịch bản E0 của điểm đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv)
 
 ### Độ nhạy của PQ theo nhãn ở điểm H-C1 đã khóa
 

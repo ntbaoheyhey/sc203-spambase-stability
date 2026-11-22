@@ -63,6 +63,17 @@ H-C1 đạt đồng thời hai điều kiện trong 8880/10000 lượt. Bản ph
 
 [Hiệu ghép giọng của ứng viên](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Số lượt ghép bản phối và giọng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_mix_vocal_joint.csv)
 
+### Giọng của prompt-vocal so với E3 vòng một
+
+ΔR là số điểm phần trăm phục hồi thêm so với E3, tính bằng khoảng cách stem E3 trừ khoảng cách stem H-C1 rồi chia cho phần khoảng cách của S vượt sàn bộ tách. Mỗi bộ tách dùng stem tách từ cùng bản sạch. Ở cùng w, CI95 lấy lại bài trực tiếp. Ở cùng PQ bản phối, mỗi bộ tách dùng nghiệm có khoảng cách E3 nhỏ nhất và CI95 chỉ dùng các lượt có giao. Mẫu số của số lượt cả ba stem gần hơn gồm cả lượt thiếu giao.
+
+| Phép so | Bài / cặp | PQ đích | w E3 | HTDemucs ΔR [CI95] | SCNet-small ΔR [CI95] | Mel-Band RoFormer ΔR [CI95] | Lượt so được / tổng | Thiếu giao | Cả ba stem gần hơn / tổng |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cùng w | 17 / 119 | 7.16587 | 0.5 | +3.09 [+1.36, +5.76] | +2.49 [+1.41, +3.91] | +2.10 [+1.16, +3.39] | 10000/10000 | 0 | 10000/10000 |
+| Cùng PQ | 17 / 119 | 7.16587 | 0.48858 | +3.41 [+1.01, +5.75] | +2.78 [+1.36, +4.18] | +2.50 [-0.79, +3.93] | 9993/10000 | 7 | 9621/10000 |
+
+E3 đã khóa ở w=0,25 cho vòng một. Hai hàng trên mô tả thay đổi của toàn cấu hình. [Phép so nguồn ghép của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv)
+
 ### Đóng góp của xband vào hiệu prompt-vocal trừ E3 trên FOCUS
 
 Ở PQ của prompt-vocal w=0,5, cả hai phần dùng nghiệm mạnh nhất của E3 trên toàn panel cho từng metric. Các biến thể được chia thành hai nhóm và giữ nguyên trọng số trong nguồn. Tổng hai đóng góp bằng hiệu panel. Một nguồn có thể góp biến thể cho cả hai nhóm. CI95 dùng các lượt nguồn ghép được PQ đích.
@@ -424,6 +435,24 @@ Cấu hình `IAD_SONIC_w0250`. Mô hình dùng phân bố nguồn FOCUS/vocal c�
 Cả năm cỡ mẫu đều dưới mục tiêu 80% theo mô hình FIT.
 
 [Mô phỏng của C3 trên từng cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-joint-power16-r1/joint_power.csv) · [Luật chọn n](../v33/G1_RULE.md)
+
+### Power toàn luật của prompt-vocal ở điểm đã khóa
+
+Cấu hình `IAD_PLABELS_VSTEM_SONIC_w0500`. Mô hình dùng phân bố nguồn FOCUS/vocal của DEV_FIT, hiệu thiết kế +0,03 Mel-SSIM và +0,5 dB trước mỗi đối chứng, ΔPQ=0 và các guard trung tính. CI95 dưới đây biểu diễn sai số Monte Carlo khi mô phỏng toàn luật G1.
+
+C3 lấy lại 28 nguồn/140 cặp. Các cột đếm dùng cùng 10000 lượt ở mỗi cỡ mẫu. Toàn luật bổ sung ViSQOL và FAD-CLAP vào mười kiểm.
+
+| n mô phỏng | Qua bốn kiểm fidelity | Qua mười kiểm | Qua toàn luật | Lượt không xác định | Power GO [CI95 Monte Carlo] |
+|---:|---:|---:|---:|---:|---:|
+| 64 | 8396 | 56 | 9 | 0 | 0.09% [0.05%, 0.17%] |
+| 90 | 9154 | 162 | 47 | 0 | 0.47% [0.35%, 0.62%] |
+| 128 | 9642 | 830 | 277 | 0 | 2.77% [2.47%, 3.11%] |
+| 192 | 9923 | 1982 | 1055 | 0 | 10.55% [9.96%, 11.17%] |
+| 256 | 9991 | 3404 | 2291 | 0 | 22.91% [22.10%, 23.74%] |
+
+Cả năm cỡ mẫu đều dưới mục tiêu 80% theo mô hình FIT.
+
+[Mô phỏng của C3 trên từng cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv) · [Luật chọn n](../v33/G1_RULE.md)
 
 ### Độ nhạy khi tăng từ 11 lên 16 mức blend
 

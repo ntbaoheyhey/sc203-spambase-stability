@@ -36,6 +36,8 @@ if __name__=='__main__':
                    help='Report signed LSD and ViSQOL contrasts at C2-147 mix PQ, independently per metric. May accompany a round-two profile or ablation.')
     p.add_argument('--frozen-joint-power',metavar='QUALITY_BATCH',action='append',
                    help='Run the full E0 design for C2-147. Repeat for separate same-plan quality checkpoints.')
+    p.add_argument('--full-design-k4-from',metavar='POWER_REF',
+                   help='With --frozen-joint-power, independently check the reported design counts using raw observations')
     p.add_argument('--frozen-scalar-power',action='store_true',
                    help='Estimate four-fidelity power and its intersection with the six measured NI tests for C2-147')
     p.add_argument('--blend-k4-w0250-from', help='Only check w=0.25 against the published paired table and all its mean crossings')
@@ -60,6 +62,8 @@ if __name__=='__main__':
     p.add_argument('--focus-eq-only', action='store_true', help='Summarize the single dark/xband DeepAFx panel, including paired FAD')
     p.add_argument('--include-focus-eq', action='store_true', help='Include the dark/xband DeepAFx tables with the regular tables')
     args=p.parse_args()
+    if args.full_design_k4_from and not args.frozen_joint_power:
+        p.error('--full-design-k4-from requires the original quality batches with --frozen-joint-power')
     spectral_only=args.matched_lsd_visqol and not (args.ablation_batch or args.round_two_profile or args.frozen_pq_profile)
     if args.frozen_pq_profile:
         allowed = {'action','owner','name','frozen_pq_profile','matched_lsd_visqol'}
@@ -99,7 +103,7 @@ if __name__=='__main__':
                       'vanthinhh/sc203-c3-v34-post-mid-pq-fast32-r1',*QUALITY_CONTROLS,*quality_batches]
     if args.frozen_joint_power or args.frozen_scalar_power:
         mode = 'frozen_joint_power' if args.frozen_joint_power else 'frozen_scalar_power'
-        if any(value for key,value in vars(args).items() if key not in {'action','owner','name',mode}):
+        if any(value for key,value in vars(args).items() if key not in {'action','owner','name',mode,'full_design_k4_from'}):
             p.error('Frozen power modes use the C2-147 freeze and the locked 16-knot design')
         args.joint_power = True
         args.batch = ['vanthinhh/sc203-c3-v34-blend32-r1', BLEND_RECOVERY,
@@ -243,6 +247,9 @@ if __name__=='__main__':
         if args.matched_lsd_visqol:
             outputs={'matched_lsd_visqol.csv'} if spectral_only else outputs | {'matched_lsd_visqol.csv'}
         power_table = 'frozen_scalar_power.csv' if args.frozen_scalar_power else 'joint_power.csv'
+        if args.full_design_k4_from:
+            power_table='frozen_full_design_k4.csv'
+            outputs={power_table}
         collect(args.owner, args.name, outputs, 'devfit32', OUT/'devfit32_v34'/args.name,
                 include_failed=args.joint_power, optional_on_failure=outputs - {power_table} if args.joint_power else ())
     else:
@@ -293,7 +300,11 @@ if __name__=='__main__':
                 else:
                     spec['scalar_power_only'] = args.frozen_scalar_power
                     spec['frozen_power'] = dict(frozen,type_margins=type_margins)
-                    if args.frozen_joint_power:
+                    if args.full_design_k4_from:
+                        from run_scalar_k4_v34 import reported_full_design
+                        spec['full_design_check']={k:plan[k] for k in ('arm','limits','freeze_commit','checkpoint','weight')}
+                        spec['frozen_power_k4']=reported_full_design(plan,spec['lock'],args.full_design_k4_from)
+                    elif args.frozen_joint_power:
                         from run_scalar_k4_v34 import published_scalar_power
                         spec['published_scalar_power'] = published_scalar_power(plan,spec['lock'])
             else:
@@ -334,6 +345,8 @@ if __name__=='__main__':
             spec['prior_clap'] = prior_reference_clap()
             kernels.extend(spec['prior_clap'])
         names=('devfit32_tables_v34','e0_focus_v34','devfit32_fad_v34','fad_cutoff_diagnostic','matched_power_v34','type_margin_v34','joint_power_v34','e3_comparisons_v34')
+        if args.full_design_k4_from:
+            names+=('frozen_power_k4_v35','frozen_operating_k4_v35','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34','fad_k4_v34')
         if args.matched_lsd_visqol:names+=('matched_spectral_v35','iad_s_k4_v34')
         if args.frozen_vocal_controls:
             names+=('frozen_vocal_controls_v35','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')

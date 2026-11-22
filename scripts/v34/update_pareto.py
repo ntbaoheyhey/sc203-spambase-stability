@@ -1405,7 +1405,10 @@ def design_power_summary(path, arm, *, selection=None):
         counts = f"{r['n_fit']} | {draws}"
         if selection:
             four, ten = (int(r[k]) for k in ("four_fidelity_passes", "ten_test_passes"))
-            full = round(power * draws)
+            full = int(r["full_rule_passes"]) if r.get("full_rule_passes") else round(power * draws)
+            if r.get("scalar_bound_check") and (r["scalar_bound_check"] != "MATCH"
+                    or four != int(r["published_four_fidelity_passes"]) or ten != int(r["published_ten_test_passes"])):
+                raise ValueError(f"The full-rule counts do not match the published ceiling for {arm} at n={n}")
             if not (0 <= full <= ten <= four <= draws and full <= draws - undefined and math.isclose(full, power * draws)):
                 raise ValueError(f"Inconsistent four-test, ten-test and full-rule counts for {arm} at n={n}")
             counts = f"{four} | {ten} | {full}"
@@ -1602,6 +1605,16 @@ def frozen_panel_points(operating_path, selection):
             and r["k4_status"] == "MATCH"}
 
 
+def matched_draw_counts(row):
+    draws, matches, missing = (int(row[k]) for k in ("draws", "supported_draws", "missing_draws"))
+    if draws and not row["favorable_draws"]:
+        raise ValueError(f"Missing favorable draw count on {row['scope']} for {row['reference']}")
+    favorable = int(row["favorable_draws"] or 0)
+    if not 0 <= favorable <= matches <= draws or matches + missing != draws:
+        raise ValueError(f"Inconsistent matched draw counts on {row['scope']} for {row['reference']}")
+    return draws, matches, missing, favorable
+
+
 def frozen_spectral_comparisons(path, operating_path, selection, *, ablations=False):
     """Read C3's matched log-spectral distances on the complete panels of the frozen system."""
     panels = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
@@ -1620,10 +1633,9 @@ def frozen_spectral_comparisons(path, operating_path, selection, *, ablations=Fa
                         unit="dB", grid_points=nodes, coverage="FULL", k4_status="MATCH")
         if any(row.get(k) != v for k, v in required.items()):
             continue
-        draws, matched, missing, wins = (int(row[k]) for k in ("draws", "supported_draws", "missing_draws", "favorable_draws"))
-        if (not math.isclose(float(row["target_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-10)
-                or not 0 <= wins <= matched <= draws or matched + missing != draws):
-            raise ValueError(f"Inconsistent frozen PQ or LSD draw counts on {scope} for {reference}")
+        draws, matched, missing, wins = matched_draw_counts(row)
+        if not math.isclose(float(row["target_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-10):
+            raise ValueError(f"Inconsistent frozen PQ on {scope} for {reference}")
         effect = effect_interval(row, "delta", "conditional_lo", "conditional_hi")
         table.append(f"| {panels[scope]} | {row['n_sources']} / {row['n_pairs']} | {label} | {effect} | "
                      f"{matched} / {draws} | {missing} | {wins} / {draws} |")
@@ -1636,6 +1648,90 @@ def frozen_spectral_comparisons(path, operating_path, selection, *, ablations=Fa
             "| Panel | Nguồn / cặp | Đối chứng | ΔLSD, dB [CI95] | Lượt có giao | Thiếu giao | Lượt LSD thấp hơn |",
             "|---|---:|---|---:|---:|---:|---:|", *table, "",
             f"[Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình]({report_link(path)})"]
+
+
+def frozen_matched_visqol(paths, operating_path, selection):
+    """Read verified ViSQOL at matched mixture PQ on each comparator's measured tracks."""
+    candidates = [(path, row) for path in dict.fromkeys(paths) for row in optional_summary(path)
+                  if row.get("metric") == "visqol" and row.get("k4_status") == "MATCH" and row.get("arm") == selection["selected_arm"]]
+    if not candidates:
+        return []
+    frozen = frozen_panel_points(operating_path, selection)
+    panels = {"FOCUS_union": "FOCUS/vocal", "DEV_FIT32": "DEV_FIT32", "vocal_panel": "Bản phối có giọng"}
+    controls = {"BLEND": ("Blend", "16"), "IAD_SONIC": ("E3", "5"),
+                **{f: (label, "5") for f, label in ABLATION_LABELS.items()}}
+    comparisons = {}
+    source_pq = {}
+    if selection.get("c3_output"):
+        roster_path = operating_path.parent.parent / Path(selection["c3_output"]).name / "round_two_source_arm_metric.csv"
+        for r in optional_summary(roster_path):
+            if r["arm"] == selection["selected_arm"] and r["metric"] == "pq" and r["complete"] == "True":
+                source_pq.setdefault(r["scope"], {})[r["source_id"]] = (int(r["n_eligible"]), float(r["value"]))
+    for path, r in candidates:
+        scope, ref = r.get("scope"), r.get("reference")
+        if scope not in panels or scope not in frozen or ref not in controls:
+            continue
+        point = frozen[scope]
+        required = dict(unit="MOS-LQO", direction="higher", parameter="alpha" if ref == "BLEND" else "w",
+                        freeze_commit=point["freeze_commit"], seed=point["seed"], grid_points=controls[ref][1],
+                        target_sources=point["n_sources"], target_pairs=point["n_pairs"])
+        if any(r.get(k) != v for k, v in required.items()):
+            continue
+        n, pairs, eligible, total_pairs = (int(r[k]) for k in ("n_sources", "n_pairs", "target_sources", "target_pairs"))
+        ids = frozenset(r["source_ids"].split())
+        full = n == eligible
+        if (not 0 < n <= eligible or len(ids) != n or len(r["source_ids"].split()) != n
+                or not n <= pairs <= min(7 * n, total_pairs - (eligible - n))
+                or (pairs == total_pairs) != full or r["coverage"] != ("FULL" if full else "PARTIAL")):
+            raise ValueError(f"Invalid matched ViSQOL coverage on {scope} for {ref}")
+        pq = float(r["target_pq"])
+        draws, matched, missing, wins = matched_draw_counts(r)
+        roster = source_pq.get(scope, {})
+        if len(roster) == eligible and (not ids <= roster.keys() or sum(roster[s][0] for s in ids) != pairs
+                or not math.isclose(pq, math.fsum(roster[s][1] for s in ids) / n, rel_tol=0, abs_tol=1e-10)):
+            raise ValueError(f"ViSQOL tracks, pairs or PQ differ from the frozen source roster on {scope} for {ref}")
+        if (not math.isfinite(pq) or (full and not math.isclose(pq, float(point["target_pq"]), rel_tol=0, abs_tol=1e-10))
+                or draws != (selection["draws"] if n > 1 else 0)
+                or r["status"] != ("SUPPORTED" if r["delta"] else "OUTSIDE_SUPPORT")
+                or bool(r["conditional_lo"]) != bool(matched) or bool(r["conditional_hi"]) != bool(matched)):
+            raise ValueError(f"Invalid PQ support for matched ViSQOL on {scope} for {ref}")
+        values = tuple(float(r[k]) if r[k] else None for k in ("target_pq", "delta", "conditional_lo", "conditional_hi"))
+        if any(v is not None and not math.isfinite(v) for v in values) or (matched and values[2] > values[3]):
+            raise ValueError(f"Invalid matched ViSQOL estimate on {scope} for {ref}")
+        effect = effect_interval(r, "delta", "conditional_lo", "conditional_hi")
+        support = f"{matched} / {draws} | {missing} | {wins} / {draws}" if draws else "— | — | —"
+        line = (f"| {panels[scope]} | {controls[ref][0]} | {n}/{eligible} | {pairs}/{total_pairs} | "
+                f"{pq:.5f} | {effect} | {support} |")
+        cohorts = comparisons.setdefault((scope, ref), {})
+        counts = (pairs, draws, matched, missing, wins)
+        if ids in cohorts:
+            _, _, prev_counts, prev_values = cohorts[ids]
+            if prev_counts != counts or any(a != b and (a is None or b is None or not math.isclose(a, b, rel_tol=0, abs_tol=1e-10))
+                                            for a, b in zip(prev_values, values)):
+                raise ValueError(f"Conflicting verified ViSQOL for the same tracks on {scope} for {ref}")
+            continue
+        cohorts[ids] = (line, path, counts, values)
+    rows, sources = [], []
+    for scope in panels:
+        for ref in controls:
+            cohorts = comparisons.get((scope, ref), {})
+            maximal = [(line, path) for ids, (line, path, _, _) in cohorts.items() if not any(ids < other for other in cohorts)]
+            for index, (line, path) in enumerate(maximal, 1):
+                if len(maximal) > 1:
+                    line = line.replace(f"| {panels[scope]} |", f"| {panels[scope]} · [tập {index}]({report_link(path)}) |", 1)
+                rows.append(line)
+                sources.append(path)
+    if not rows:
+        return []
+    links = [f"[Bảng C3 · {p.parent.name}]({report_link(p)})" for p in dict.fromkeys(sources)]
+    return ["", "### ViSQOL của bản phối ở cùng PQ với ứng viên đã khóa", "",
+            "Hiệu lấy ViSQOL của H-C1 trừ đối chứng. Mỗi lượt chọn ViSQOL cao nhất trong mọi nghiệm của "
+            "đường đối chứng tại PQ đích. Mỗi hàng dùng các bài có đủ điểm cho phép so đó. Tập con có PQ "
+            "đích và đường đối chứng riêng. Hiệu điểm để trống khi đường trung bình thiếu giao. "
+            "CI95 dùng các lượt có giao. Mẫu số của số lượt thuận gồm cả lượt thiếu giao.", "",
+            "| Panel | Đối chứng | Bài có điểm / đích | Cặp có điểm / đích | PQ đích | ΔViSQOL, MOS-LQO [CI95] | "
+            "Có giao / tổng | Thiếu giao | ViSQOL cao hơn / tổng |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|", *rows, "", " · ".join(links)]
 
 
 def plot_frozen_ablations(cells, selection, path):
@@ -1904,6 +2000,34 @@ def ablation_error_table(path, selection, fixed_refs, paired):
             + " · ".join([*links, "[Luật G1](../v33/G1_RULE.md)"])]
 
 
+def fixed_ablation_fad(path, selection, fixed_refs, panels):
+    """Read C3's direct differences of FAD-CLAP on the same whole-panel resamples."""
+    cells = {}
+    for r in optional_summary(path):
+        scope, ref = r.get("scope"), r.get("reference")
+        if (scope not in panels or ref not in fixed_refs or r.get("arm") != selection["selected_arm"]
+                or r.get("design") != "paired_variants_equal_source" or r.get("seed") != str(selection["seed"])):
+            continue
+        _, target, total = panels[scope]
+        n, pairs, draws = (int(r[k]) for k in ("n_sources", "n_pairs", "draws"))
+        if ((int(r["target_sources"]), int(r["target_pairs"])) != (target, total) or not 0 <= n <= target
+                or not n <= pairs <= min(7 * n, total - (target - n))):
+            raise ValueError(f"Invalid FAD coverage on {scope} for {ref}")
+        if r["status"] == "COMPLETE":
+            if (n, pairs, draws) != (target, total, selection["draws"]) or not all(r[k] for k in ("mean", "lo", "hi")):
+                raise ValueError(f"Incomplete paired FAD marked COMPLETE on {scope} for {ref}")
+        elif r["status"] == "INSUFFICIENT_COMPLETE_SOURCES":
+            if n == target or draws or any(r[k] for k in ("mean", "lo", "hi")):
+                raise ValueError(f"Unexpected estimate for incomplete paired FAD on {scope} for {ref}")
+        else:
+            continue
+        key = scope, ref, "fad_clap"
+        if key in cells:
+            raise ValueError(f"Duplicate fixed-strength FAD on {scope} for {ref}")
+        cells[key] = dict(r, mean_delta=r["mean"])
+    return cells if any(int(r["n_sources"]) for r in cells.values()) else {}
+
+
 def frozen_ablations(path, selection):
     """Read fixed-strength and matched-PQ comparisons for C2's two trained ablations."""
     panels = {"FOCUS_union": ("FOCUS/vocal", selection["n_sources"], selection["n_pairs"]),
@@ -1929,7 +2053,10 @@ def frozen_ablations(path, selection):
         cells[key] = row
     same_w, matched_pq = [], []
     fixed_refs = [family + suffix for family in ABLATION_LABELS]
-    fixed_metrics = (*METRICS, "visqol") if any(ref in fixed_refs and metric == "visqol" for _, ref, metric in cells) else METRICS
+    fad_file = path.with_name("fad32.csv")
+    cells.update(fixed_ablation_fad(fad_file, selection, fixed_refs, panels))
+    available_fixed = {metric for _, ref, metric in cells if ref in fixed_refs}
+    fixed_metrics = (*METRICS, *(metric for metric in ("visqol", "fad_clap") if metric in available_fixed))
     for scope, (panel, size, pairs) in panels.items():
         for family, label in ABLATION_LABELS.items():
             fixed = [cells.get((scope, family + suffix, metric)) for metric in fixed_metrics]
@@ -1962,8 +2089,14 @@ def frozen_ablations(path, selection):
         lines.extend(("", "Ở cùng w, mỗi ô ghi hiệu [CI95 theo bài]. Nếu chỉ một phần panel có điểm, "
                       "số bài/cặp dùng cho ô đó nằm trong ngoặc.", "",
                       "| Panel (bài/cặp đích) | Đối chứng | ΔPQ | ΔMel-SSIM | ΔMulti-Mel-SNR, dB |"
-                      + (" ΔViSQOL |" if "visqol" in fixed_metrics else ""),
+                      + (" ΔViSQOL |" if "visqol" in fixed_metrics else "")
+                      + (" ΔFAD-CLAP |" if "fad_clap" in fixed_metrics else ""),
                       "|---|---|" + "---:|" * len(fixed_metrics), *same_w))
+        if "fad_clap" in fixed_metrics:
+            lines.extend(("", "ΔFAD-CLAP lấy chênh lệch giữa hai khoảng cách đến phân bố bản sạch. C3 tính lại "
+                          "cả hai khoảng cách trên cùng lượt lấy lại bài. Giá trị âm là thuận lợi. Ô thiếu "
+                          "embedding ghi độ phủ và để trống ước lượng. "
+                          f"[Hiệu FAD ghép ở cùng w]({report_link(fad_file)})"))
     lines.extend(errors)
     if matched_pq:
         lines.extend(("", "#### Fidelity của bản phối ở cùng PQ", "",
@@ -1977,7 +2110,7 @@ def frozen_ablations(path, selection):
                   if scope == "FOCUS_union" and metric in METRICS[1:]
                   and (int(r["n_sources"]), int(r["n_pairs"])) == (selection["n_sources"], selection["n_pairs"])
                   and (r["mean_delta"] or r.get("conditional_lo"))}
-    if same_w or matched_pq:
+    if (same_w or matched_pq) and path.is_file():
         lines.extend(("", f"[Hiệu theo nguồn và mọi nghiệm của đường trung bình do C3 giao]({report_link(path)})"))
     return lines, full_focus
 
@@ -2155,6 +2288,65 @@ def frozen_paired_vocals(folder, selection, controls_path):
                       "gần stem tách từ bản sạch hơn blend theo cả ba bộ tách. Mọi lượt thiếu giao nằm trong mẫu số.", "",
                       *mix_vocal_partition(r)))
     return [*lines, "", " · ".join(links)]
+
+
+def frozen_e3_stems(folder, selection, operating_path):
+    """Show round-two versus E3 vocal recovery at fixed strength and at matched vocal-panel mixture PQ."""
+    summary, path = folder / "result.json", folder / "paired_stems.csv"
+    if not summary.is_file() or not path.is_file():
+        return []
+    result = json.loads(summary.read_text())
+    point = frozen_panel_points(operating_path, selection).get("vocal_panel")
+    if (not point or result.get("status") != "COMPLETE_ROUND2_STEM_COMPARISON" or result.get("control") != "e3"
+            or result.get("selected_arm") != selection["selected_arm"] or result.get("selected_w") != selection["selected_w"]
+            or result.get("seed") != selection["seed"] or result.get("freeze_commit") != point["freeze_commit"]):
+        return []
+    measures = {}
+    for r in optional_summary(path):
+        mode, model = r["comparison"], r["model"]
+        if (mode not in ("same_w", "matched_pq") or model not in SEPARATORS or r["reference"] != "E3"
+                or r["target_family"] != selection["selected_arm"].rpartition("_w")[0]
+                or float(r["target_w"]) != selection["selected_w"] or r["seed"] != point["seed"]):
+            continue
+        coverage = result["coverage"][mode]
+        if any(int(r[k]) != coverage[k] for k in ("n_sources", "n_pairs", "draws")):
+            raise ValueError("The E3 stem contrast and its reported coverage disagree")
+        models = measures.setdefault(mode, {})
+        if model in models:
+            raise ValueError(f"Duplicate E3 vocal contrast for {mode} {model}")
+        models[model] = r
+    rows = []
+    for mode, label in (("same_w", "Cùng w"), ("matched_pq", "Cùng PQ")):
+        models = measures.get(mode, {})
+        if not models:
+            continue
+        r = next(iter(models.values()))
+        shared = ("source_ids", "target_mix_pq", "control_mix_pq", "supported_draws", "missing_draws", "all_three_closer_draws")
+        if any(v[k] != r[k] for v in models.values() for k in shared):
+            raise ValueError("The E3 stem contrasts use different source draws")
+        draws, supported, missing, closer = (int(r[k]) for k in ("draws", "supported_draws", "missing_draws", "all_three_closer_draws"))
+        if (not 0 <= closer <= supported <= draws or supported + missing != draws or (mode == "same_w" and missing)
+                or (r["n_sources"] == point["n_sources"] and not math.isclose(float(r["target_mix_pq"]), float(point["target_pq"]), abs_tol=1e-10))):
+            raise ValueError("Invalid PQ or draw counts for the E3 stem comparison")
+        strength = f"{selection['selected_w']:g}"
+        if mode == "matched_pq":
+            roots = json.loads(r["mean_crossing_intervals"])["E3"]
+            strength = ", ".join(f"{a:.5f}" if a == b else f"{a:.5f}–{b:.5f}" for a, b in roots) or "—"
+        effects = [stem_recovery_interval(models[m]) if m in models else "—" for m in SEPARATORS]
+        rows.append(f"| {label} | {r['n_sources']} / {r['n_pairs']} | {float(r['target_mix_pq']):.5f} | {strength} | "
+                    + " | ".join(effects) + f" | {supported}/{draws} | {missing} | {closer}/{draws} |")
+    if not rows:
+        return []
+    return ["", "### Giọng của prompt-vocal so với E3 vòng một", "",
+            "ΔR là số điểm phần trăm phục hồi thêm so với E3, tính bằng khoảng cách stem E3 trừ khoảng cách stem "
+            "H-C1 rồi chia cho phần khoảng cách của S vượt sàn bộ tách. Mỗi bộ tách dùng stem tách từ cùng bản sạch. "
+            "Ở cùng w, CI95 lấy lại bài trực tiếp. Ở cùng PQ bản phối, mỗi bộ tách dùng nghiệm có khoảng cách E3 "
+            "nhỏ nhất và CI95 chỉ dùng các lượt có giao. Mẫu số của số lượt cả ba stem gần hơn gồm cả lượt thiếu giao.", "",
+            "| Phép so | Bài / cặp | PQ đích | w E3 | HTDemucs ΔR [CI95] | SCNet-small ΔR [CI95] | "
+            "Mel-Band RoFormer ΔR [CI95] | Lượt so được / tổng | Thiếu giao | Cả ba stem gần hơn / tổng |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|", *rows, "",
+            "E3 đã khóa ở w=0,25 cho vòng một. Hai hàng trên mô tả thay đổi của toàn cấu hình. "
+            f"[Phép so nguồn ghép của C2]({report_link(path)})"]
 
 
 def stem_grid_results(rows, path):
@@ -3013,6 +3205,8 @@ def main():
                         help="C3's partial or full paired stem release for the frozen prompt-vocal candidate.")
     parser.add_argument("--ablation-dir", type=Path,
                         help="C3's e3_paired.csv directory for trained no-prompt and no-vocal comparisons.")
+    parser.add_argument("--matched-quality", action="append", type=Path, default=[], metavar="CSV",
+                        help="C3's verified matched_lsd_visqol.csv for frozen H-C1. Repeat for separate releases.")
     parser.add_argument("--operating-dir", type=Path, action="append", default=[],
                         help="Add a C3 FOCUS operating_points.csv directory for the four paired fidelity contrasts.")
     parser.add_argument("--eq-dir", type=Path, help="C3 summary directory for the single-effect FOCUS EQ comparator")
@@ -3027,25 +3221,42 @@ def main():
             panels.setdefault(row["cohort"], {})[row["metric"]] = row
     base = Path(__file__).resolve().parents[2] / "outputs/lanes/c3/devfit32_v34"
     allarms = args.csv.parent.name == "sc203-c3-v34-allarms-full32-r1"
+    current_dashboard = allarms or args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2"
     c2_dir = base.parent.parent / "c2"
     freeze = c2_dir / "jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
     selected = json.loads(freeze.read_text()) if freeze.is_file() else None
     vocal_pair_dir = args.vocal_pair_dir or base / "sc203-c3-v34-hc1-frozen-vocal17-k4-r1"
     vocal_control_path = base / "sc203-c3-v34-hc1-vocal-blend-control17-r1/frozen_vocal_controls.csv"
     paired_vocal_lines = []
-    if selected and (args.vocal_pair_dir or allarms or args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2"):
+    if selected and (args.vocal_pair_dir or current_dashboard):
         paired_vocal_lines = frozen_paired_vocals(vocal_pair_dir, selected, vocal_control_path)
     if args.vocal_pair_dir and not paired_vocal_lines:
         parser.error(f"No paired vocal summary for the selected candidate in {vocal_pair_dir}")
     ablation_lines, ablation_focus = [], {}
-    if selected and (args.ablation_dir or allarms or args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2"):
-        ablation_dir = args.ablation_dir or base / "sc203-c3-v34-ablations-paired32-r2"
+    ablation_dir = args.ablation_dir or base / "sc203-c3-v34-ablations-paired32-r2"
+    if selected and (args.ablation_dir or current_dashboard):
         ablation_lines, ablation_focus = frozen_ablations(ablation_dir / "e3_paired.csv", selected)
     if args.ablation_dir and not ablation_lines:
         parser.error(f"No trained ablation contrasts for the selected candidate in {args.ablation_dir}")
+    profile = base / "sc203-c3-v34-hc1-operating-quality32-k4-r1"
+    verified_mixture = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+    matched_quality = []
+    if selected and (args.matched_quality or current_dashboard):
+        for path in args.matched_quality:
+            if not path.is_file():
+                parser.error(f"Missing matched quality release: {path}")
+        quality_folders = [*(args.operating_dir or [profile]), ablation_dir]
+        quality_files = args.matched_quality or [folder / "matched_lsd_visqol.csv" for folder in quality_folders]
+        matched_quality = frozen_matched_visqol(quality_files, verified_mixture, selected)
+    if args.matched_quality and not matched_quality:
+        parser.error("No verified matched ViSQOL comparison for the frozen candidate in the supplied releases")
     candidate_power, candidate_arm = [], None
-    if args.candidate_e0:
-        power_file, candidate_arm = args.candidate_e0
+    candidate_e0 = args.candidate_e0
+    released_power = base / "sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv"
+    if not candidate_e0 and current_dashboard and selected and released_power.is_file():
+        candidate_e0 = released_power, selected["selected_arm"]
+    if candidate_e0:
+        power_file, candidate_arm = candidate_e0
         family = candidate_arm.rsplit("_w", 1)[0]
         bound_selection = selected if selected and family == selected["selected_arm"].rsplit("_w", 1)[0] else None
         try:
@@ -3178,9 +3389,8 @@ def main():
     if grid_sizes == {"16"} and dft_release and (e3_operating / "operating_points.csv").is_file():
         operating_dirs.insert(0, e3_operating)
     hc1_operating = base / "sc203-c3-v34-hc1-operating-focus-r1"
-    current_hc1 = ((allarms or args.csv.parent.name == "sc203-c3-v34-shuffle-quality32-r2") and grid_sizes == {"16"}
+    current_hc1 = (current_dashboard and grid_sizes == {"16"}
                    and dft_release and (hc1_operating / "operating_points.csv").is_file())
-    profile = base / "sc203-c3-v34-hc1-operating-quality32-k4-r1"
     quality_lines = []
     if current_hc1 and selected:
         for folder in dict.fromkeys(args.operating_dir or [profile]):
@@ -3313,6 +3523,8 @@ def main():
             selection_lines.extend(frozen_vocal_reference(vocal_control_path, operating_path, selected))
             selection_lines.extend(paired_vocal_lines)
             xband_jobs = c2_dir / "jobs"
+            selection_lines.extend(frozen_e3_stems(
+                xband_jobs / "c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem", selected, operating_path))
             selection_lines.extend(xband_contributions(
                 xband_jobs / "c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv",
                 prompt_vocal_weight=selected["selected_w"]))
@@ -3323,6 +3535,8 @@ def main():
             selection_lines.extend(frozen_pq_profile(pq_profile / "dft0_pq_power.csv", selected))
     if args.vocal_pair_dir and not selection_lines:
         selection_lines.extend(paired_vocal_lines)
+    if args.matched_quality or current_hc1:
+        selection_lines.extend(matched_quality)
     if args.ablation_dir or current_hc1:
         selection_lines.extend(ablation_lines)
         if ablation_lines:
