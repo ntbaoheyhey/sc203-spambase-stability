@@ -13,6 +13,19 @@ from run_sonic_eval_v35 import SHARDS, stage_spec
 
 
 class SonicValScoring(unittest.TestCase):
+    def test_distinct_timing_chain_never_supplies_quality(self):
+        from types import SimpleNamespace
+        from run_sonic_selector_scores_v35 import restored_audio, specification
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest=Path(tmp)/'manifest.json'
+            manifest.write_text(json.dumps({'selector_purpose':'timing_only'}))
+            with self.assertRaisesRegex(ValueError,'quality render'):
+                specification(SimpleNamespace(render_manifest=manifest))
+        timing='reader/sc203-c2-v35-selector-val24-timing-r1'
+        loc=dict(ref=timing,version=1,path='selector/items/test.wav',sha256='a'*64)
+        with self.assertRaisesRegex(ValueError,'timing replicate'):
+            restored_audio(dict(audio=loc,reused=True),'reader/sc203-c2-v35-selector-val24-r1',{'reader'})
+
     def test_complete_tracks_and_sequential_tolerances(self):
         models=['htdemucs','scnet_small','melband_kj']
         rows=[]

@@ -1,6 +1,7 @@
 """Freeze the 24-track selector roster and stage only its original C/X on Kaggle."""
 import argparse
 import csv
+import fcntl
 import hashlib
 import io
 import json
@@ -65,6 +66,48 @@ def read_result(path, roster_sha, prefix, role=ROLE):
             or result['roster_sha256'] != roster_sha or result['design_commit'] != DESIGN):
         raise ValueError('Wrong selector manifest')
     return result, hashlib.sha256(raw).hexdigest()
+
+
+def record_pr5(directory, owner, name, *, allocation_only=False):
+    from guard_c3 import ROOT, guard
+    ref = owner+'/'+name
+    guard(owner,ref)
+    folder = directory/name
+    check_path = folder/'hardware_check.json'
+    check = json.loads(check_path.read_bytes()) if check_path.is_file() else {}
+    path = check_path if allocation_only else folder/'manifest.json'
+    if not path.is_file():
+        return
+    result = json.loads(path.read_bytes())
+    if result['ref']!=ref or result['version']!=1:
+        raise ValueError('PR5 ledger source differs from the private run')
+    if allocation_only:
+        if result['started_pr5'] or result['n_rendered']!=0:
+            raise ValueError('Expected a zero-row timing allocation observation')
+        hours,tracks = result['allocation_check_gpu_hours'],0
+        role,config = 'C1-181',result['image']
+        observed = f"{result['status']}, 0/168 hàng render. Kiểm thiết bị {result['allocation_check_s']:.6f} giây."
+    else:
+        role = result['role']
+        config,tracks = result['recipe'],result['n_sources_ready']
+        hours = result['gpu_hours'] + (check.get('allocation_check_gpu_hours') or 0.)
+        observed = (f"{result['status']} {result['n_ready']}/{result['n_requested']} hàng READY, "
+                    f"{result['n_new']} mới, {result['n_reused']} tái dùng. PR5 {result['pr5_worker_wall_s']:.6f} giây.")
+        codec_path=folder/'codec.json'
+        if codec_path.is_file():
+            codec=json.loads(codec_path.read_bytes())
+            if codec['ref']!=ref or codec['recipe']!=config:
+                raise ValueError('Codec counts belong to another PR5 release')
+            observed += f" Cv {codec['n_ready']}/{codec['n_requested']}."
+    with (ROOT/'outputs/lanes/c3/RUNS.csv').open('a+',newline='') as stream:
+        fcntl.flock(stream,fcntl.LOCK_EX)
+        stream.seek(0)
+        reader=csv.DictReader(stream)
+        if any(row['kaggle_ref']==ref for row in reader):
+            return
+        csv.DictWriter(stream,fieldnames=reader.fieldnames).writerow(dict(id=name,purpose='SonicMaster PR5, '+role,
+            configuration=config,commit='C1 '+DESIGN,dataset='SonicMaster VAL '+role,key_result=observed,
+            gpu_hours=hours,claim_id='C3,H-C1',n_sources=tracks,kaggle_ref=ref,result_path=str(path.resolve().relative_to(ROOT.resolve()))))
 
 
 def submit_render(args, data, roster_sha, *, evaluation=False):
@@ -260,8 +303,10 @@ def main():
                 raise ValueError('Unexpected allocation evidence')
             if not check['started_pr5']:
                 print(check['status'],check['reason'],'0 rendered')
+                record_pr5(OUT,args.owner,args.name,allocation_only=True)
                 return
         collect(args.owner, args.name, {'manifest.json'}, 'selector_pr5', OUT / args.name, include_failed=True)
+        record_pr5(OUT,args.owner,args.name)
         return
     raw = ROSTER.read_bytes()
     data = json.loads(raw)
