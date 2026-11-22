@@ -288,12 +288,17 @@ def main():
             session.mount('https://', HTTPAdapter(max_retries=Retry(total=3, connect=3, read=3,
                 backoff_factor=1, status_forcelist=[408,429,500,502,503,504], allowed_methods=['GET'])))
             outputs, logs, remote_only = [], [], []
+            collect_paths = set(manifest.get('collect_paths', []))
+            collect_roots = set(manifest.get('collect_roots', ['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']))
+            if status == 'ERROR' and manifest.get('ext_request') == 'SC203-20261122-C2':
+                collect_paths.update(('iad-train/gpu_preflight.json', 'iad-train/result.json'))
+                collect_roots.add('iad-train')
             for page in output_pages(api,manifest['kernel_ref']):
                 logs.append(page.log or '')
                 for entry in page.files:
                     rel = Path(entry.file_name)
                     assert not rel.is_absolute() and '..' not in rel.parts
-                    if manifest.get('collect_paths') and rel.as_posix() not in manifest['collect_paths']:
+                    if collect_paths and rel.as_posix() not in collect_paths:
                         continue
                     # Audio remains private on Kaggle; small science tables/logs only.
                     # Per-stem cache records stay remote; per_source.jsonl has their hashes.
@@ -301,7 +306,7 @@ def main():
                         continue
                     allowed_suffix=rel.suffix in ['.json','.jsonl','.csv','.txt','.log']
                     allowed_extra=rel.as_posix() in manifest.get('collect_extra_paths',[]) and rel.suffix=='.png'
-                    if not (allowed_suffix or allowed_extra) or rel.parts[0] not in manifest.get('collect_roots',['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']):
+                    if not (allowed_suffix or allowed_extra) or rel.parts[0] not in collect_roots:
                         continue
                     try:
                         # Keep only small metadata on the Mac. Larger diagnostic
@@ -364,6 +369,15 @@ def main():
                 if wall_s is None:
                     manifest['runtime_missing_reason'] = 'Worker result does not report wall_s; runtime remains unknown'
                 manifest['failure_cause'] = None if result['status'].startswith('COMPLETE') else 'See worker JSON and kernel.log'
+                if manifest.get('ext_request') == 'SC203-20261122-C2' and result['status'] == 'ERROR':
+                    from record_run_v34 import ext_allocation_failure
+                    manifest['gpu_hours'] = result.get('gpu_h')
+                    failure = ext_allocation_failure(folder, result)
+                    if failure:
+                        manifest['ext_preflight'] = failure
+                        manifest['failure_cause'] = failure['status']
+                        manifest['gpu_hours'] = 0 if failure['cuda_devices'] == 0 else None
+                        manifest['gpu_hours_basis'] = 'H-C1 did not start; provider allocation and billing unmeasured'
             elif status in ['ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                 manifest['failure_cause'] = 'No worker result; inspect kernel.log before retry'
         if args.action == 'collect' and manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v34.md':

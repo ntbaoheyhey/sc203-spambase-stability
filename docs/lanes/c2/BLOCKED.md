@@ -2,7 +2,7 @@
 
 ## Phụ thuộc của lượt chạy EXT và SonicMaster VAL
 
-C2-224 đã giao 120/160 hàng EXT. Trên doanemily, lượt chất lượng 24 bài và H-C1 E002–E004 chiếm hai phiên GPU. Để chạy 40 hàng EXT cuối trên sirvesta128, C3 cần cấp quyền xem release EXT theo C2-225. C1-193 đã cấp các khóa IAM và C2 đã xác minh quyền xem checkpoint, runtime và wheels. C2-225/226 ghi đúng ref và hai owner dự kiến. Nếu chỗ trên doanemily trống trước khi đủ quyền, đối soát cả hai owner rồi dùng gói đã chuẩn bị cho shard còn thiếu.
+C2-224 đã giao 120/160 hàng EXT. Lượt s007 v1 trên sirvesta128 thấy 0 GPU CUDA và 0/20 waveform. S008 dừng ở bước cục bộ, ref trên sirvesta128 đã được xác nhận trống. Hai gói cho doanemily, s007-r2 và s008-r1, đang chờ một trong hai lượt SonicMaster kết thúc. C1-193 đã cấp khóa và C2 đã kiểm quyền của hai viewer trên E002–E004. C2-228 xin khóa d1555032cd302c189c19.lock cho đầu ra s007-r2. [Phép kiểm thiết bị](../../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-s007-r1/collected/iad-train/gpu_preflight.json)
 
 Lượt thời gian C1-190 phụ thuộc vào worker có hai Tesla T4 ở cả driver lẫn CUDA trước khi nạp PR5. Ba phép kiểm đã dừng ở 0/168 hàng. C3 và C4 đã nhận cả manifest ban đầu và phép kiểm của C2. Khi có upstream thực sự đủ điều kiện, C2 ghép đúng digest PR5 vào tất cả các lượt phục hồi. [Bằng chứng C2](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/hardware_check.json)
 

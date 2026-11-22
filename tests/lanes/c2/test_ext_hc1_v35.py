@@ -13,7 +13,39 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "scripts/lanes/c2"), str(ROOT / "src/lanes/c2")]
 import package_ext_hc1 as package
+import record_run_v34
 from iad import ext_render as run
+
+
+def test_ext_worker_error_uses_original_gpu_preflight(tmp_path, monkeypatch):
+    folder = tmp_path/'outputs/lanes/c2/jobs/c2-ext-test'
+    hardware = folder/'collected/iad-train'
+    hardware.mkdir(parents=True)
+    result = dict(status='ERROR', stage='runtime', wall_s=9.8)
+    (folder/'collected/hc1').mkdir()
+    (folder/'collected/hc1/result.json').write_text(json.dumps(result))
+    assert record_run_v34.ext_allocation_failure(folder, result) is None
+    (hardware/'gpu_preflight.json').write_text(json.dumps({'pass': False, 'device_count': 0}))
+    (hardware/'result.json').write_text(json.dumps(dict(status='ERROR_GPU_ALLOCATION',
+                                                       stage='GPU_PREFLIGHT', wall_s=0.009)))
+    failure = record_run_v34.ext_allocation_failure(folder, result)
+    assert failure['cuda_devices'] == failure['n_ready'] == failure['render_gpu_hours'] == 0
+    assert failure['allocation_check_s'] == 0.009 and failure['worker_wall_s'] == 9.8
+    assert record_run_v34.ext_allocation_failure(folder, dict(result, stage='export')) is None
+    manifest = dict(authority_path='docs/lanes/c2/REQUEST_C2_v34.md', data_scope='EXT',
+                    result_path='hc1/result.json', claim_id='H-C1', code_commit='a'*40,
+                    kernel_ref='owner/sc203-c2-ext-test', purpose='EXT test', status='ERROR',
+                    ext_preflight=failure, gpu_hours=0, gpu_hours_basis='No H-C1 inference')
+    (folder/'kernel-metadata.json').write_text(json.dumps(dict(enable_gpu=True)))
+    (tmp_path/'.qa/c2').mkdir(parents=True)
+    target=tmp_path/'outputs/lanes/c2/RUNS.csv'
+    target.write_text((ROOT/'outputs/lanes/c2/RUNS.csv').read_text().splitlines()[0]+'\n')
+    monkeypatch.setattr(record_run_v34.subprocess, 'check_output', lambda *a, **kw: '')
+    for _ in range(2):
+        record_run_v34.record_run(tmp_path, folder, manifest)
+    with target.open() as stream:
+        row, = csv.DictReader(stream)
+    assert (row['status'], row['n_sources'], row['gpu_hours']) == ('ERROR_GPU_ALLOCATION','0','0')
 
 
 @pytest.mark.parametrize("shard_number", range(1, 9))
