@@ -186,6 +186,60 @@ class ExtBlendContract(unittest.TestCase):
         self.assertEqual(index["summed_reported_cost"]["new_waveforms"], 2240)
         self.assertEqual(index["summed_reported_cost"]["worker_s"], 9)
         self.assertTrue(all(not s["missing_row_ids"] for s in index["shards"]))
+        self.assertNotIn("analysis_eligibility", index)
+
+    def test_val_handoff_and_saved_index_separate_excluded_ready_and_pending_rows(self):
+        shard = "v051"
+        batch = jobs.registered_batches()[shard]
+        excluded = "1808180_deg2"
+        eligible = next(rid for rid, row in batch.items() if row["source_id"] != "1808180")
+        rows = [dict(batch[rid], status="READY", reason="", x=locator(rid + "/X.flac"), s=locator(rid + "/S.wav"))
+                for rid in (excluded, eligible)]
+        name = "c4-v35-val-blend-v051-partial-r1"
+        ref = "renderer/sc203-" + name
+        release = dict(design_commit=blend.VAL_DESIGN, shard_id=shard, status="PARTIAL", rows=rows)
+        spec = dict(split="SONIC_VAL", design_commit=blend.VAL_DESIGN, shard_id=shard, expected=batch,
+                    input_manifest=locator("val_eval_pr5/manifest.json"), kernel_ref=ref)
+        job = dict(status="COMPLETE", version=1, kernel_ref=ref, input_manifest=spec["input_manifest"],
+                   authority={"split": "SONIC_VAL"}, shard_id=shard, output_viewer="vanthinhh")
+        with tempfile.TemporaryDirectory() as temp, patch.object(blend, "render_row", side_effect=fake_audio):
+            root = Path(temp)
+            folder = root / name
+            out = folder / "collected" / blend.VAL_OUT
+            out.mkdir(parents=True)
+            (root / "requests").mkdir()
+            shared = root / "Documents/ChatGPT/sc203-lanes"
+            shared.mkdir(parents=True)
+            _, fresh, _, size = blend.render(spec, release, [], root, out)
+            summary = dict(status="COMPLETE_C4_BLEND_GRID", all_pass=True, kernel_ref=ref, shard_id=shard,
+                           design_commit=blend.VAL_DESIGN, split="SONIC_VAL", n_ready_keys=fresh*16,
+                           n_expected_keys=len(batch)*16, n_aliases=fresh*2, new_waveforms=fresh*14,
+                           n_new_rows=fresh, new_waveform_bytes=size, n_sources=2, wall_s=3.0, cpu_s=2.0, gpu_h=0)
+            jobs.write_json(out / "result.json", summary)
+            original = (out / "manifest.json").read_bytes()
+            with (patch.object(jobs, "JOBS", root), patch.object(jobs, "BASE", root),
+                  patch.object(jobs, "SCRATCH", root / "scratch"), patch.object(jobs, "job_folder", return_value=folder),
+                  patch("notify_lane.Path.home", return_value=root), patch("record_run.record"),
+                  patch("account_pool_c4.grant_inputs")):
+                self.assertTrue(jobs.deliver(folder, job))
+                self.assertTrue(jobs.deliver(folder, job))
+            self.assertEqual((out / "manifest.json").read_bytes(), original)
+            index = jobs.read_json(root / "requests/v35_val_blend.json")
+            self.assertEqual((index["expected_keys"], index["ready_keys"]), (25280, 32))
+            self.assertEqual(index["summed_reported_cost"]["new_waveforms"], 28)
+            total = index["analysis_eligibility"]
+            self.assertEqual((total["expected_keys"], total["ready_keys"], total["excluded_ready_keys"]), (24992, 16, 16))
+            raw = next(s for s in index["shards"] if s["shard_id"] == shard)
+            scope = raw["analysis_eligibility"]
+            self.assertEqual((raw["expected_keys"], scope["expected_keys"], scope["ready_rows"]), (336, 304, 1))
+            self.assertIn("1808180_deg4", raw["missing_row_ids"])
+            self.assertNotIn("1808180_deg4", scope["missing_row_ids"])
+            self.assertNotIn(eligible, scope["missing_row_ids"])
+            self.assertEqual(set(scope["excluded_row_ids"]), {excluded, "1808180_deg4"})
+            body = (shared / "OUTBOX_C4.md").read_text()
+            for text in ("32/336", "16/304", excluded, jobs.ANALYSIS_PIN, jobs.ANALYSIS_SHA, blend.VAL_ROSTER_SHA):
+                self.assertIn(text, body)
+            self.assertEqual((shared / "INBOX_C3.md").read_text().count("ID " + jobs.handoff_id(folder) + " TYPE"), 1)
 
     def test_last_row_checkpoint_after_worker_failure_needs_a_publishable_retry(self):
         with tempfile.TemporaryDirectory() as tmp:

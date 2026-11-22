@@ -53,6 +53,13 @@ def record_run(root, folder, manifest):
         count = result.get('n_sources', 0)
         if not result:
             details.update(n_ready=0, n_paired_rows=0)
+    if manifest.get('primary_request') == 'C1-171' and result:
+        from primary_coverage import primary_coverage
+        try:
+            details['held_out_coverage'] = primary_coverage([folder])
+        except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+            # A reporting dependency can be recovered after collecting the original artifacts.
+            details['held_out_coverage'] = dict(status='UNAVAILABLE', reason=str(error))
     if 'n_train' in result and 'n_dev_fit' in result:
         count = result['n_train'] + result['n_dev_fit']
     if status == 'ERROR_GPU_ALLOCATION':

@@ -13,11 +13,12 @@ import subprocess
 import tempfile
 
 from dispatch_io import read_json, write_json
-from ext_blend_v35 import (DESIGN, FREEZE, LEVELS, OUT, VAL_DESIGN, VAL_OUT, check_release,
+from ext_blend_v35 import (DESIGN, FREEZE, LEVELS, OUT, VAL_DESIGN, VAL_OUT, VAL_ROSTER_SHA, check_release,
                            checked_locator, retained_rows, same_file, val_release)
 from guards import ROOT, c4_guard, check_local, job_folder
 from package_c4 import build_source, unpack
-from sonic_val_roster_v35 import registered_batches
+from sonic_val_roster_v35 import (ANALYSIS_PATH, ANALYSIS_PIN, ANALYSIS_SHA, analysis_grid,
+                                  analysis_primary_rows, annotate_val_coverage, registered_batches)
 
 
 BASE = Path("outputs/lanes/c4")
@@ -360,14 +361,19 @@ def coverage(split="EXT"):
         shards.append(entry)
     ready = sum(s["ready_keys"] for s in shards)
     n_rows = ready // len(LEVELS)
-    return dict(design_commit=design, freeze_commit=FREEZE, expected_keys=sum(s["expected_keys"] for s in shards), ready_keys=ready,
-                ready_rows=n_rows, ready_sources=len(sources), ready_aliases=2*n_rows, interior_waveforms=14*n_rows,
-                scoring_support=[0, 1320960], grid=[level/100 for level in LEVELS],
-                summed_reported_cost=totals, shards=shards)
+    index = dict(design_commit=design, freeze_commit=FREEZE, expected_keys=sum(s["expected_keys"] for s in shards),
+                 ready_keys=ready, ready_rows=n_rows, ready_sources=len(sources), ready_aliases=2*n_rows,
+                 interior_waveforms=14*n_rows, scoring_support=[0, 1320960], grid=[level/100 for level in LEVELS],
+                 summed_reported_cost=totals)
+    if is_val:
+        annotate_val_coverage(index, batches, shards)
+    index["shards"] = shards
+    return index
 
 
 def save_coverage(split="EXT"):
     family = "val" if split == "SONIC_VAL" else "ext"
+    SCRATCH.mkdir(parents=True, exist_ok=True)
     with (SCRATCH / f"{family}-blend-coverage.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         index = coverage(split)
@@ -417,6 +423,16 @@ def deliver(folder, job):
             raise ValueError("Development control did not reproduce the grid and resume")
         detail += " Cả 16 hash PCM trên đoạn chấm khớp lưới cũ. Resume ghi thêm 0 byte."
     design_id = "C1-165" if is_val else "C1-163"
+    supplement = ""
+    if is_val:
+        eligible = analysis_grid(analysis_primary_rows(), expected, grids)
+        supplement = (f"Lưới chạy C1-171 của lô có {result['n_ready_keys']}/{len(keys)} khóa READY "
+                      f"theo roster SHA-256 {VAL_ROSTER_SHA}. "
+                      f"Trong quần thể phân tích C1-186 có {eligible['ready_keys']}/{eligible['expected_keys']} "
+                      f"khóa READY trên {eligible['ready_rows']}/{eligible['expected_rows']} hàng hợp lệ. "
+                      f"C3 dùng row_id của {ANALYSIS_PIN}:{ANALYSIS_PATH}, SHA-256 {ANALYSIS_SHA}, trước khi ghép và tổng hợp.")
+        if eligible["excluded_row_ids"]:
+            supplement += " Các row_id của lô nằm ngoài quần thể phân tích gồm " + ", ".join(eligible["excluded_row_ids"]) + "."
     record(folder, "Đối chứng BLEND của SC203-20261122-C4", f"{design_id}, BLEND 16 mức, 14 FLOAT và hai alias",
            split, detail, claim_id="H-B", n_sources=result["n_sources"], gpu_hours=0, gpu_hours_basis="CPU",
            preserve_result_details=True)
@@ -436,7 +452,8 @@ def deliver(folder, job):
                f"PENDING {reason_counts['PENDING']}, ERROR {reason_counts['ERROR']}. "
                f"Độ phủ tích lũy ở outputs/lanes/c4/requests/v35_{family}_blend.json. "
                f"Xin chấm các khóa READY trên cùng prefix [0,1320960) theo {design_id}. "
-               "Trường audio chứa ref/version/path của WAV hoặc locator gốc S/X ở hai đầu.")
+               "Trường audio chứa ref/version/path của WAV hoặc locator gốc S/X ở hai đầu.",
+               initial_supplement=supplement)
         save_coverage(split)
     return True
 

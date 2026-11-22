@@ -72,10 +72,13 @@ def recover():
     return repaired
 
 
-def append(lane, message_id, kind, body):
+def append(lane, message_id, kind, body, *, initial_supplement=""):
+    """Include a supplement on first publication and preserve an exact earlier unsupplemented item on replay."""
+    original = body.strip()
+    message = original + "\n\n" + initial_supplement.strip() if initial_supplement.strip() else original
     recipients = sorted({lane} if isinstance(lane, str) else set(lane))
     if (not recipients or not set(recipients) <= LANES or not re.fullmatch(r"C4-[\w.-]+", message_id)
-            or kind not in KINDS or not body.strip() or HEADER.search(body)):
+            or kind not in KINDS or not original or HEADER.search(message)):
         raise ValueError("Invalid C4 lane mail")
     directory = Path.home() / "Documents/ChatGPT/sc203-lanes"
     with locked(directory / "OUTBOX_C4.md") as outbox:
@@ -85,7 +88,7 @@ def append(lane, message_id, kind, body):
         new = []
         for target in recipients:
             if target in existing:
-                if existing[target][1:] != (kind, body.strip()):
+                if existing[target][1:] not in ((kind, message), (kind, original)):
                     raise ValueError(f"Conflicting mail for {target}, ID {message_id}")
                 continue
             # Legacy full deliveries are already complete. Never replay them as new.
@@ -94,8 +97,8 @@ def append(lane, message_id, kind, body):
                     new.append(target)
         if new:
             stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            write_entry(outbox, stamp, ",".join(new), message_id, kind, body.strip())
-            existing.update({target: (stamp, kind, body.strip()) for target in new})
+            write_entry(outbox, stamp, ",".join(new), message_id, kind, message)
+            existing.update({target: (stamp, kind, message) for target in new})
         delivered = False
         for target in recipients:
             if target in existing:

@@ -148,6 +148,10 @@ Hai cặp còn lại của 1879672 với 1557846 và 2218177 chưa phân định
 
 Bốn bài chưa rõ tên nghệ sĩ tiếp tục góp vào ước lượng chính cân đều bài khi đủ các phép đo ghép. C3 lấy giao với manifest C1-186 trước khi ghép X/C/Cv/S, tìm giao PQ của H-C1 với blend, gán trọng số và lấy mẫu lại. Mỗi endpoint tiếp tục có mẫu số thực và lý do thiếu riêng. Các lần render và chấm đã nộp giữ định danh, các lô vẫn theo thứ tự C1-171. E001 còn đủ 141 hàng. [Tên nghệ sĩ theo ID](artist_credits.csv) · [Cấu hình đã khóa](pipeline.json)
 
+Bộ đọc H-C1 của C2, bộ chấm của C3 và chỉ mục blend của C4 cùng chọn đúng 1.562 định danh biến thể FOCUS/vocal từ danh sách chạy có 1.580 hàng. Ở lô E001, C4 đã giao đủ 2.256 khóa blend trên 141 hàng của 24 bài. Lượt H-C1 cho chính 141 hàng này đã nộp. Với toàn bộ mẫu hợp lệ, lưới 16 mức có 24.992 khóa. Chi phí thực thi và các locator tiếp tục tính trên lượt chạy thực tế. [Chỉ mục blend](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Bộ đọc độ phủ H-C1](../../../scripts/lanes/c2/primary_coverage.py)
+
+Trong 258 tên nghệ sĩ của quần thể FOCUS/vocal có credit, 247 tên góp một bài, 10 tên góp hai bài và Igor Pumphonia góp bốn bài. Cả bốn bài này đủ điều kiện sau khi loại bản thu 1808180. Tám tên có mặt trong mẫu chọn cũng xuất hiện trên 12 bài FOCUS/vocal đủ điều kiện. Những số đếm này dùng để kiểm trọng số sau khi ghép các phép đo. [Credit theo từng ID](artist_credits.csv)
+
 Manifest [evaluation_c1_186.jsonl](evaluation_c1_186.jsonl) có SHA-256 `34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d`. Mỗi hàng giữ nguyên byte, thứ tự và định vị của C1-171. Từ gốc worktree, lệnh sau tái tạo danh sách từ metadata đã pin và kết luận độc lập của C3.
 
 ```sh

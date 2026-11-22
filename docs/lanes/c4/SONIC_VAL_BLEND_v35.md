@@ -1,29 +1,42 @@
 # BLEND 16 mức trên SonicMaster VAL
 
-C4 so H-C1 với cùng X và S trên 279 bài, 1.580 biến thể thuộc hợp FOCUS/vocal của C1-171. Tối đa có 25.280 khóa row_id × α, gồm 3.160 alias và 22.120 nội điểm. Trong đó 213 bài có giọng với 1.491 biến thể. Manifest đánh giá giữ riêng có 307 bài/2.149 biến thể. C1-170 đã dành 24 bài khác cho việc chọn bộ tách đầu vào. [Manifest C1-171](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3696f8f3b91fa6f845835fa2fc24acfa289d9786/docs/v35/sonic_val/README.md) · [Quy tắc C1-165](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e86c43c5171c26214ea84aa6e76497b2f732548b/docs/v35/SONIC_VAL_DESIGN.md)
+C4 dựng BLEND trên cùng X và S của H-C1 theo 84 lô C1-171. Lưới thực thi gồm 279 bài/1.580 biến thể FOCUS hoặc vocal, tối đa 25.280 khóa. Mẫu phân tích C1-186 gồm 275 bài/1.562 biến thể, tối đa 24.992 khóa. Trong đó có 211 bài/1.477 biến thể vocal. C1-170 dùng 24 bài khác với 168 biến thể để chọn bộ tách đầu vào. [Lưới thực thi C1-171](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3696f8f3b91fa6f845835fa2fc24acfa289d9786/docs/v35/sonic_val/README.md) · [Quần thể phân tích C1-186](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/541cd94dc9a4ac648ef8da477e4a5c164ccd1180/docs/v35/sonic_val/evaluation_c1_186.jsonl)
 
 Runner lấy hàng có `focus_union=true` trực tiếp từ manifest C1, SHA-256 `62b453c08515a07e2335814fbb8b957de8bcc230275d43e95a6ddaafe4413c37`. C4 đóng gói theo thứ tự source_id, tối đa 21 biến thể mỗi lượt CPU và giữ trọn mỗi bài trong một lượt. 84 lô `v001…v084` có thể nhận dữ liệu từ bất kỳ shard nào của C3. Tên lô của C4 chỉ xác định cách lưu đầu ra. [Mã chia lô từ manifest gốc](../../../scripts/lanes/c4/sonic_val_roster_v35.py)
 
+## Quần thể phân tích C1-186
+
+C1 áp dụng ưu tiên nhóm bản thu trước khi mở điểm VAL, sau khi C3 xác minh năm liên kết với POOL_TRAIN trên bốn bài. C1 loại cả bảy biến thể của mỗi bài khỏi mẫu phân tích. Toàn mẫu đánh giá chuyển từ 307 bài/2.149 biến thể sang 303 bài/2.121 biến thể. Trong lưới FOCUS/vocal, 18 biến thể thuộc bốn bài này chiếm 288 khóa. C3 dùng cùng row_id gốc cho bảng X/C/Cv/S và phép so H-C1 với BLEND tại PQ khớp. Danh sách nằm trong manifest `docs/v35/sonic_val/evaluation_c1_186.jsonl` tại commit `541cd94dc9a4ac648ef8da477e4a5c164ccd1180`, SHA-256 `34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d`. Mỗi endpoint còn phụ thuộc vào các hàng có đủ đo lường ghép cặp. [Quyết định và bằng chứng bản thu](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/541cd94dc9a4ac648ef8da477e4a5c164ccd1180/docs/v35/sonic_val/README.md#c1-186--quần-thể-đánh-giá-sau-đối-chiếu-bản-thu)
+
+| ID bài | Lô PR5 của C3 | Lô BLEND của C4 | Biến thể FOCUS/vocal loại | Khóa loại |
+|---|---|---|---:|---:|
+| 1808180 | e007 | v051 | 2 | 32 |
+| 1879672 | e008 | v057 | 7 | 112 |
+| 1948933 | e009 | v061 | 7 | 112 |
+| 2137220 | e010 | v068 | 2 | 32 |
+
+Trong chỉ mục, các trường `expected_keys`, `ready_keys` và chi phí ở cấp gốc theo lưới thực thi `execution_roster`. Phần `analysis_eligibility` tính từ giao của row_id đủ điều kiện và các hàng đã bàn giao, có số bài, biến thể, khóa, mẫu vocal và SHA của manifest phân tích. Mỗi lô ghi riêng các row_id bị loại và các row_id hợp lệ còn thiếu. Lý do thiếu nằm ở `missing_reasons` theo cùng row_id. Sổ RUNS.csv và `summed_reported_cost` ghi toàn bộ chi phí thực của các lượt chạy. Các locator, lô, lần chạy, số đo và chi phí đã phát hành được tái dùng theo đúng định danh gốc. Các lần bàn giao mới cho C3 ghi cả hai mẫu số. [Chỉ mục hai quần thể](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
 ## Bàn giao e001
 
-C3 đã nhận đủ 2.256 khóa BLEND của 141 biến thể trên 24 bài trong lần phát hành e001. Đầu vào là `vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1` v1, tệp `val_eval_pr5/manifest.json`, SHA-256 `2682ef44c8e113bccf707c39eebc7be8334fc6f9c712053f75f9b695d07eb197`. Có 19 bài với 133 biến thể vocal. Đây là mẫu đánh giá C1-171. C1-170 dùng 24 bài khác để chọn bộ tách.
+C3 đã nhận đủ 2.256 khóa BLEND của 141 biến thể trên 24 bài trong lần phát hành e001. Đầu vào là `vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1` v1, tệp `val_eval_pr5/manifest.json`, SHA-256 `2682ef44c8e113bccf707c39eebc7be8334fc6f9c712053f75f9b695d07eb197`. Có 19 bài với 133 biến thể vocal. Cả 141 hàng đều thuộc mẫu phân tích C1-186. C1-170 dùng 24 bài khác để chọn bộ tách.
 
 Mỗi biến thể có đúng 16 mức trên cùng đoạn chấm. 141 đầu mút α = 0 trỏ về S và 141 đầu mút α = 1 trỏ về X của C3. Tám manifest private ghi 1.974 WAV nội điểm mới, tổng cộng 20.860.774.032 byte. Các worker dùng tổng cộng 375,637 giây chạy, 293,135 giây CPU và 0 GPU-giờ. [Chỉ mục và chi phí từng lô](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Sổ chạy](../../../outputs/lanes/c4/RUNS.csv)
 
-V001–v007 đã đủ hàng của từng lô. V008 giao 112 khóa của bảy biến thể thuộc e001. 224 khóa PENDING của v008 thuộc 14 biến thể sẽ nhận X/S ở lần phát hành sau. C4 đã giao ref, version, path và SHA từng manifest cho C3 qua các mục từ `C4-VAL-v001-00bdca14cff9-r1` đến `C4-VAL-v008-00bdca14cff9-r1`. Hai tài khoản chấm là vanthinhh và cementtttt. Chỉ mục tại mốc e001 có SHA-256 `3bc485b3b9a76a1194fae103d3c47dcd0de75f81732e740c962bb76502251b0f`.
+V001–v007 đã đủ hàng của từng lô. V008 giao 112 khóa của bảy biến thể thuộc e001. 224 khóa PENDING của v008 thuộc 14 biến thể sẽ nhận X/S ở lần phát hành sau. C4 đã giao ref, version, path và SHA từng manifest cho C3 qua các mục từ `C4-VAL-v001-00bdca14cff9-r1` đến `C4-VAL-v008-00bdca14cff9-r1`. Hai tài khoản chấm là vanthinhh và cementtttt. Chỉ mục thực thi lúc bàn giao e001 ở commit `60b990e3fb` có SHA-256 `3bc485b3b9a76a1194fae103d3c47dcd0de75f81732e740c962bb76502251b0f`.
 
 Theo C3-VAL-E001-BLEND-B-COVERAGE-R1, lượt B đã đo PQ, Mel-SSIM và Multi-Mel-SNR trên 392 nội điểm của bốn bài/28 biến thể, gồm 294 nội điểm ở v005 và 98 ở v008. Cả 1.176/1.176 ô đo trên đoạn [0, 1.320.960) đều READY, với 0 lỗi và 0 ô tái dùng. Lúc 19:20 UTC ngày 22/11, lượt A còn chạy trên 1.582 nội điểm khác. C3 giữ giá trị đo trong kho riêng theo C1-183. [Độ phủ lượt B](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/bd07b9ac7b44dd93768cd719c2f99a88e12ae1f5/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-mix-e001-blend-b-r1/coverage.csv)
 
 ## Các lô C4 ứng với từng nhóm nguồn VAL
 
-Đối chiếu 1.580 row_id trong bốn manifest X/C của C3 với danh sách C1-171 cho biết lô C4 nào sẽ có việc khi nhận S. Các nhóm có 279 bài riêng biệt. Số khóa trong bảng là số khóa nếu toàn bộ hàng của nhóm có X/S READY. Ở mốc e001, số đã giao thực tế là 2.256 khóa. [Bốn manifest X/C tại commit C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/tree/1785fe18895203497b3801f3f81c4a90eca61b52/outputs/lanes/c3/sonic_eval_v35) · [Chỉ mục bàn giao](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+Đối chiếu 1.580 row_id trong bốn manifest X/C của C3 với danh sách C1-171 cho biết lô C4 nào sẽ có việc khi nhận S. Các nhóm có 279 bài riêng biệt. Hai cột khóa là số tối đa nếu toàn bộ hàng của nhóm có X/S READY. Ở mốc e001, số đã giao thực tế là 2.256 khóa. [Bốn manifest X/C tại commit C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/tree/1785fe18895203497b3801f3f81c4a90eca61b52/outputs/lanes/c3/sonic_eval_v35) · [Chỉ mục bàn giao](../../../outputs/lanes/c4/requests/v35_val_blend.json)
 
-| Nhóm C3 | Bài | Biến thể | Lô C4 | Khóa nếu đủ X/S |
-|---|---:|---:|---|---:|
-| e001 | 24 | 141 | v001–v008 | 2.256 |
-| e002–e004 | 72 | 418 | v008–v030 | 6.688 |
-| e005–e008 | 96 | 504 | v030–v057 | 8.064 |
-| e009–e012 | 87 | 517 | v058–v084 | 8.272 |
+| Nhóm C3 | Lô C4 | Bài/biến thể C1-171 | Khóa thực thi | Bài/biến thể C1-186 | Khóa đủ điều kiện |
+|---|---|---:|---:|---:|---:|
+| e001 | v001–v008 | 24/141 | 2.256 | 24/141 | 2.256 |
+| e002–e004 | v008–v030 | 72/418 | 6.688 | 72/418 | 6.688 |
+| e005–e008 | v030–v057 | 96/504 | 8.064 | 94/495 | 7.920 |
+| e009–e012 | v058–v084 | 87/517 | 8.272 | 85/508 | 8.128 |
 
 Có hai lô nhận hàng từ hai nhóm. Với v008, e001 đã giao bảy biến thể (112 khóa), còn e002–e004 có 14 biến thể (224 khóa). Với v030, e002–e004 có chín biến thể (144 khóa) và e005–e008 có 11 biến thể (176 khóa). Khi cả hai nhóm phát hành sát nhau, thu lượt v030 đầu tiên rồi đưa các locator đã giao vào lượt bổ sung. Các lô khác có thể xử lý ngay theo những hàng READY của mình.
 
@@ -37,7 +50,7 @@ Các lệnh sau chạy từ gốc worktree C4, với JSON C3 đã thu và locato
 python scripts/lanes/c4/sonic_val_roster_v35.py --release "$c3_json"
 python scripts/lanes/c4/ext_blend_job_v35.py prepare-val hoangan269 "$c3_json" --shard "$batch" --ref "$c3_ref" --version "$c3_version" --path "$c3_path"
 python scripts/lanes/c4/ext_blend_job_v35.py submit "$job_folder"
-python scripts/lanes/c4/ext_blend_job_v35.py coverage --val
+python scripts/lanes/c4/ext_blend_job_v35.py coverage --val --save
 ~~~
 
 Trong `c4-val-blend/manifest.json`, từng khóa ghi nguồn waveform hoặc alias, tình trạng và nguyên nhân thiếu. Lượt bổ sung giữ các locator đã phát hành. Collector cấp quyền đọc cho các tài khoản chấm của C3, lưu chi phí và độ phủ, rồi ghi tin vào OUTBOX_C4 và con trỏ vào INBOX_C3 theo cùng ID. Chỉ mục VAL được ghi khi có kết quả. C3 dựng đường BLEND tại PQ của bản phối, báo số bài và biến thể ghép được cùng tỷ lệ giao, bao gồm các lượt thiếu giao trong mẫu số. [Hợp đồng về hai câu hỏi nghiên cứu](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3696f8f3b91fa6f845835fa2fc24acfa289d9786/docs/v35/sonic_val/pipeline.json)
