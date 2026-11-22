@@ -14,7 +14,11 @@ import run_sonic_val_analysis_v35 as runner
 
 class EligibilityRelease(unittest.TestCase):
     def test_all_execution_rows_through_both_private_tables(self):
-        result=exercise(draws=7)
+        with patch.object(runner, 'guard', side_effect=AssertionError('Offline fixture called a job guard')):
+            result=exercise(draws=7)
+        self.assertEqual(result['measured_outcomes_read'], 0)
+        self.assertEqual(set(result['equal_to_explicit_deletion']),
+                         {'localisation.csv', 'floors.csv', 'matched.csv', 'membership.csv', 'coverage.csv'})
         self.assertEqual(result['registration']['eligible']['evaluation']['variants'],2121)
         self.assertEqual(result['technical_native_x']['eligible_ready_cells'],4686)
         self.assertEqual({k:v['removed'] for k,v in result['primary_shards'].items() if v['removed']},

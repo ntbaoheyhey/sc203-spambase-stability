@@ -7,10 +7,9 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 
 from run_sonic_eval_v35 import EVALUATION_SHA, OUT, SHARDS, stage_spec
-from run_sonic_val_analysis_v35 import C1_186_PIN, specification
+from run_sonic_val_analysis_v35 import C1_186_PIN, CREDITS_SHA, analysis_registration, registered_credits
 
 sys.path.insert(0,str(Path('src/lanes/c3').resolve()))
 from sonic_val_eligibility_v35 import ANALYSIS_SHA, AnalysisPopulation
@@ -121,18 +120,29 @@ def write_artificial_streams(root, cache, population, credits, *, drop_excluded)
 
 
 def exercise(draws=11):
-    args=SimpleNamespace(owner='vanthinhh',name='sc203-c3-v34-val-tables-eligibility-fixture',localisation=[LOC],
-                         mixture=[MIX+'::val_method_scores/mixture.jsonl'],
-                         vocal=[VOICE+'::val_method_scores/vocal.jsonl'],native_x=[])
-    spec,_=specification(args)
-    spec['draws']=draws
-    population=AnalysisPopulation(spec['roster'],spec['analysis_row_ids'])
+    roster, eligible_ids = analysis_registration()
+    credits = registered_credits()
+    population = AnalysisPopulation(roster, eligible_ids)
+    spec = dict(
+        ref='vanthinhh/sc203-c3-v34-val-tables-eligibility-fixture',
+        streams=[
+            dict(kind='localisation', ref=LOC, path='val_localisation/records.jsonl'),
+            dict(kind='mixture', ref=MIX, path='val_method_scores/mixture.jsonl'),
+            dict(kind='vocal', ref=VOICE, path='val_method_scores/vocal.jsonl'),
+        ],
+        native_x=[],
+        roster=roster, roster_sha256=EVALUATION_SHA,
+        analysis_row_ids=eligible_ids, analysis_manifest_sha256=ANALYSIS_SHA,
+        credits=credits, credit_sha256=CREDITS_SHA,
+        analyses=['localisation', 'floor', 'mixture', 'vocal'],
+        draws=draws, seed=20261120,
+    )
     cache,shards=technical_grid(population)
     digest={}; raw_counts={}
     with TemporaryDirectory() as temp:
         for label,drop in [('full',False),('explicit_deletion',True)]:
             root=Path(temp)/label
-            raw_counts[label],missing=write_artificial_streams(root,cache,population,spec['credits'],drop_excluded=drop)
+            raw_counts[label],missing=write_artificial_streams(root,cache,population,credits,drop_excluded=drop)
             out=root/'export'
             analyse(spec,root,out)
             digest[label]={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob('*.csv')}
