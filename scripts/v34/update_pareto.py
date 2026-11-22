@@ -78,11 +78,12 @@ def value(row, arm):
     return tuple(float(cell) for cell in cells)
 
 
-def complete(rows, arm, n):
+def complete(rows, arm, n, pairs=None):
+    expected_pairs = 7 * n if pairs is None else pairs
     return all(
         value(rows[k], arm) is not None
         and int(rows[k][arm + "_n"]) == n
-        and int(rows[k][arm + "_pairs"]) == 7 * n
+        and int(rows[k][arm + "_pairs"]) == expected_pairs
         for k in METRICS
     )
 
@@ -161,8 +162,8 @@ def add_prompt_vocal_curve(rows, release, point):
     return True
 
 
-def draw_panel(axes, rows, n, title, frozen_arm=None):
-    blend = GATE_BLEND if any(complete(rows, arm, n) for arm in MIDPOINTS) else BLEND
+def draw_panel(axes, rows, n, title, frozen_arm=None, *, pairs=None):
+    blend = GATE_BLEND if any(complete(rows, arm, n, pairs) for arm in MIDPOINTS) else BLEND
     families = [
         (blend, "#16726c", "o"),
         (ORACLE, "#b64c21", "D"),
@@ -198,7 +199,7 @@ def draw_panel(axes, rows, n, title, frozen_arm=None):
         for arms, color, marker in families:
             coords = []
             for arm in arms:
-                if not complete(rows, arm, n):
+                if not complete(rows, arm, n, pairs):
                     coords.append((float("nan"), float("nan")))
                     continue
                 x, xlo, xhi = value(rows["pq"], arm)
@@ -206,7 +207,7 @@ def draw_panel(axes, rows, n, title, frozen_arm=None):
                 coords.append((x, y))
                 ax.hlines(y, xlo, xhi, color=color, alpha=0.28, linewidth=1)
                 ax.vlines(x, ylo, yhi, color=color, alpha=0.28, linewidth=1)
-                if n == 32 and arm == frozen_arm:
+                if arm == frozen_arm:
                     ax.plot(x, y, "*", ms=12, mfc=color, mec="white", mew=.7, zorder=6)
                 if n == 32 and arm == PRACTICAL[-1]:
                     ax.annotate("w=1", (x, y), xytext=(-12, 12), textcoords="offset points",
@@ -252,7 +253,7 @@ def draw_panel(axes, rows, n, title, frozen_arm=None):
             label=label,
         )
         for (arms, color, marker), label in zip(families, family_labels)
-        if any(complete(rows, a, n) for a in arms)
+        if any(complete(rows, a, n, pairs) for a in arms)
     ]
     return handles
 
@@ -449,6 +450,83 @@ def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_nam
     fig.text(0.073, (0.08 if focus_support else 0.19) / height, note, fontsize=9, va="bottom")
     fig.savefig(path, dpi=165, facecolor="white")
     plt.close(fig)
+
+
+def frozen_panel_frontiers(baseline_path, candidate_path, selection, operating_path, output):
+    """Plot absolute summary coordinates on the original FOCUS and vocal mixture masks."""
+    if not candidate_path.is_file():
+        return []
+    points = frozen_panel_points(operating_path, selection)
+    labels = {"FOCUS_union": "FOCUS", "vocal_panel": "Bản phối có giọng"}
+    panels = {scope: {metric: {} for metric in METRICS} for scope in labels}
+    baseline_arms = set(GATE_BLEND + PRACTICAL + ["DFT0_SONIC"])
+    for path, arms in ((baseline_path, baseline_arms), (candidate_path, set(PROMPT_VOCAL))):
+        for r in optional_summary(path):
+            scope, arm, metric = r["label"], r["arm"], r["metric"]
+            if (scope not in panels or scope not in points or arm not in arms or metric not in METRICS
+                    or r["stratum"] != "population" or r["reference"] != "ABSOLUTE"):
+                continue
+            ref = points[scope]
+            if (r["n"], r["n_pairs"], r["eligible_sources"], r["eligible_pairs"]) != (
+                    ref["n_sources"], ref["n_pairs"], ref["n_sources"], ref["n_pairs"]):
+                continue
+            row = panels[scope][metric]
+            if arm + "_mean" in row:
+                raise ValueError(f"Duplicate absolute coordinate for {scope}, {arm}, {metric}")
+            if all(r.get(k) for k in ("mean", "lo", "hi")):
+                mean, low, high = (float(r[k]) for k in ("mean", "lo", "hi"))
+                if not all(math.isfinite(v) for v in (mean, low, high)) or low > high:
+                    raise ValueError(f"Invalid absolute interval for {scope}, {arm}, {metric}")
+                row.update({arm + "_" + k: r[k] for k in ("mean", "lo", "hi", "n")})
+                row[arm + "_pairs"] = r["n_pairs"]
+
+    frozen = selection["selected_arm"]
+    available, table = [], []
+    for scope, rows in panels.items():
+        point = points.get(scope)
+        if not point:
+            continue
+        n, pairs = int(point["n_sources"]), int(point["n_pairs"])
+        if not all(complete(rows, arm, n, pairs) for arm in PROMPT_VOCAL + GATE_BLEND):
+            continue
+        if not math.isclose(value(rows["pq"], frozen)[0], float(point["target_pq"]), rel_tol=0, abs_tol=1e-8):
+            raise ValueError(f"The absolute and matched H-C1 panel PQ disagree on {scope}")
+        available.append(scope)
+        for w, arm in zip(WEIGHTS, PROMPT_VOCAL):
+            cells = [f"{m:.5f} [{lo:.5f}, {hi:.5f}]" for m, lo, hi in (value(rows[k], arm) for k in METRICS)]
+            table.append(f"| {labels[scope]} ({n}/{pairs}) | {w / 1000:g} | " + " | ".join(cells) + " |")
+    if not available:
+        return []
+
+    figure = "P1_FOCUS_VOCAL_PARETO.png"
+    fig, axes = plt.subplots(len(available), 2, figsize=(10, 3.35 * len(available) + .8), squeeze=False, sharex="row")
+    legend = {}
+    for axis_row, scope in zip(axes, available):
+        point, rows = points[scope], panels[scope]
+        n, pairs = int(point["n_sources"]), int(point["n_pairs"])
+        title = f"{labels[scope]} ({n}/{pairs})"
+        for handle in draw_panel(axis_row, rows, n, title, frozen, pairs=pairs):
+            legend[handle.get_label()] = handle
+        pq = float(point["target_pq"])
+        for ax, metric in zip(axis_row, METRICS[1:]):
+            score = value(rows[metric], frozen)[0]
+            matched = score - float(point["blend_" + metric])
+            ax.plot([pq, pq], [score, matched], color="#283342", lw=1.25, zorder=5)
+            ax.plot(pq, matched, "o", mfc="white", mec="#16726c", ms=7, zorder=6)
+    fig.subplots_adjust(left=.09, right=.98, bottom=.13, top=.90, wspace=.24, hspace=.48)
+    fig.suptitle("Đường PQ–fidelity của H-C1 trên hai panel phát triển", x=.09, y=.98, ha="left", fontsize=15, weight="bold")
+    fig.legend(handles=legend.values(), loc="lower center", ncol=len(legend), frameon=False)
+    fig.savefig(output / figure, dpi=155)
+    plt.close(fig)
+    return ["", "### Đường PQ–fidelity của H-C1 trên FOCUS và bản phối có giọng", "",
+            "Mỗi đường nối các mức theo thứ tự hệ số đã chấm. Ngôi sao là H-C1 ở w đã khóa, vòng tròn rỗng là "
+            "blend tại cùng PQ trên chính panel đó. Các thanh ngang và dọc là CI95 riêng của tọa độ tuyệt đối. "
+            "CI95 của hiệu ghép lấy trực tiếp từ các lượt có giao ở bảng so sánh điểm khóa.", "",
+            f"![PQ và hai fidelity của H-C1, E3, blend và DFT0 trên các panel cùng nguồn và biến thể]({figure})", "",
+            "| Panel (bài/cặp) | w H-C1 | Audiobox PQ [CI95] | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |",
+            "|---|---:|---:|---:|---:|", *table, "",
+            f"[Tọa độ của C3 cho C1-156]({report_link(candidate_path)}) · "
+            f"[Các đối chứng trên cùng mask]({report_link(baseline_path)}) · [Hiệu ghép của điểm khóa]({report_link(operating_path)})"]
 
 
 def plot_paper_frozen_blend(path, selection, output):
@@ -3943,6 +4021,10 @@ def main():
                 path = freeze_k4 / filename
                 if path.is_file():
                     selection_lines[-1] += f" · [{label}]({report_link(path)})"
+            if allarms:
+                selection_lines.extend(frozen_panel_frontiers(
+                    args.csv.with_name("focus_scores.csv"), base / "sc203-c3-v34-hc1-panel-scores-r1/focus_scores.csv",
+                    selected, verified_mixture, out))
             selection_lines.extend(quality_lines)
             checked_file = base / "sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv"
             checked = {r["metric"]: r for r in optional_summary(checked_file)
@@ -4043,6 +4125,14 @@ def main():
     if grid_sizes == {"16"} and dft_release and candidate_arm != PRACTICAL[1]:
         e0_lines = design_power_summary(base / "sc203-c3-v34-joint-power16-r1/joint_power.csv", PRACTICAL[1])
     e0_lines.extend(candidate_power)
+    if frozen_arm:
+        point = frozen_panel_points(verified_mixture, selected).get("FOCUS_union")
+        if point and point["status"] == "SUPPORTED":
+            effects = [effect_interval(point, "blend_" + m, "blend_" + m + "_conditional_lo",
+                                       "blend_" + m + "_conditional_hi") for m in METRICS[1:]]
+            lead = (f"Trên FOCUS ({point['n_sources']} bài/{point['n_pairs']} cặp), tại cùng PQ với blend, "
+                    f"H-C1 w={selected['selected_w']:g} đạt ΔMel-SSIM {effects[0]} và ΔMulti-Mel-SNR {effects[1]} dB "
+                    f"(CI95 trên {point['supported_draws']}/{point['draws']} lượt giao). " + lead)
     lines = [
         lead,
         "",

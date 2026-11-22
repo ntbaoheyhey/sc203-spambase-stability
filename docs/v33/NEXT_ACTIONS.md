@@ -142,12 +142,13 @@
 
 - C2-172/174 đã giao thay đổi của hiệu khi ghép PQ trên 17 bài/119 cặp và raw KL ở cùng PQ trên ba panel. P1 ghi rõ CI95 của chênh lệch ghép trong từng lượt và dùng đơn vị 10⁻⁶ cho raw KL. Hai kết quả này thuộc phân tích thăm dò. [Phần thay đổi khi ghép PQ](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-pq-adjust17-r1/collected/vocal-pq-adjustment/paired_adjustments.csv) · [Raw KL theo đối chứng](../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/panel_quality.csv)
 
+- C1-156 đã hoàn tất. C3-v35-044 giao đủ 30 tọa độ và CI95 của H-C1 ở năm w trên FOCUS 28/140 và bản phối có giọng 17/119. P1 đặt điểm khóa trên hai đường này và đánh dấu blend ở cùng PQ. [Các điểm tuyệt đối](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-panel-scores-r1/focus_scores.csv) · [Đường theo panel](../v34/P1_PARETO.md#đường-pqfidelity-của-h-c1-trên-focus-và-bản-phối-có-giọng)
+
 ## IN PROGRESS
 
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- C1-156 đề nghị C3 giao PQ, Mel-SSIM và Multi-Mel-SNR tuyệt đối của H-C1 theo năm w trên FOCUS 28/140 và các bản phối vocal 17/119 để ghép với lưới blend đã có. Sử dụng điểm DEV_FIT đã đo.
 - Hai batch ablation đo ViSQOL và CLAP. C1 lấy hiệu ghép FAD ở cùng w và ViSQOL tại PQ của từng panel từ bảng C3. [Hồ sơ E0](E0_INTAKE.md)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.

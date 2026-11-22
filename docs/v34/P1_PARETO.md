@@ -1,4 +1,4 @@
-Ở cùng PQ trên 28 bài FOCUS/140 cặp, thêm stem khi giữ nhãn làm tăng cả hai chỉ số fidelity của bản phối. Khi thêm nhãn và giữ stem, cả hai CI95 đều chứa 0.
+Trên FOCUS (28 bài/140 cặp), tại cùng PQ với blend, H-C1 w=0.5 đạt ΔMel-SSIM +0.07014 [+0.03734, +0.08959] và ΔMulti-Mel-SNR +0.26838 [-0.02743, +0.62657] dB (CI95 trên 9768/10000 lượt giao). Ở cùng PQ trên 28 bài FOCUS/140 cặp, thêm stem khi giữ nhãn làm tăng cả hai chỉ số fidelity của bản phối. Khi thêm nhãn và giữ stem, cả hai CI95 đều chứa 0.
 
 # P1 · Đường biên fidelity–quality
 
@@ -7,6 +7,27 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 ## Ứng viên prompt-vocal ở điểm đã khóa
 
 Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. Ở điểm đã khóa, KL cũng vượt biên. Khi chọn w, C2 có sáu trong tám chỉ số bảo vệ. ViSQOL và FAD-CLAP được chấm riêng. [FREEZE theo quy tắc C2-141](../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json) · [K4 điểm đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv) · [K4 sáu chỉ số bảo vệ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_guard_k4.csv)
+
+### Đường PQ–fidelity của H-C1 trên FOCUS và bản phối có giọng
+
+Mỗi đường nối các mức theo thứ tự hệ số đã chấm. Ngôi sao là H-C1 ở w đã khóa, vòng tròn rỗng là blend tại cùng PQ trên chính panel đó. Các thanh ngang và dọc là CI95 riêng của tọa độ tuyệt đối. CI95 của hiệu ghép lấy trực tiếp từ các lượt có giao ở bảng so sánh điểm khóa.
+
+![PQ và hai fidelity của H-C1, E3, blend và DFT0 trên các panel cùng nguồn và biến thể](P1_FOCUS_VOCAL_PARETO.png)
+
+| Panel (bài/cặp) | w H-C1 | Audiobox PQ [CI95] | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |
+|---|---:|---:|---:|---:|
+| FOCUS (28/140) | 0 | 7.58095 [7.31655, 7.80979] | 0.63427 [0.60751, 0.66387] | 5.98847 [5.16154, 6.83889] |
+| FOCUS (28/140) | 0.25 | 7.57044 [7.30219, 7.80378] | 0.67680 [0.65329, 0.70195] | 6.57907 [5.77851, 7.38296] |
+| FOCUS (28/140) | 0.5 | 7.53381 [7.26398, 7.77427] | 0.73099 [0.70802, 0.75479] | 6.84167 [6.02926, 7.64663] |
+| FOCUS (28/140) | 0.75 | 7.48563 [7.20541, 7.73906] | 0.76377 [0.73857, 0.78923] | 6.85942 [6.04250, 7.66784] |
+| FOCUS (28/140) | 1 | 7.41664 [7.12501, 7.68193] | 0.77793 [0.75212, 0.80407] | 6.77817 [5.95621, 7.59543] |
+| Bản phối có giọng (17/119) | 0 | 7.25702 [6.90289, 7.54771] | 0.60721 [0.57591, 0.64029] | 5.07015 [4.09621, 6.01253] |
+| Bản phối có giọng (17/119) | 0.25 | 7.23428 [6.88063, 7.52663] | 0.65528 [0.62750, 0.68272] | 5.72012 [4.77295, 6.62506] |
+| Bản phối có giọng (17/119) | 0.5 | 7.16587 [6.82973, 7.45405] | 0.71375 [0.69036, 0.73561] | 5.94887 [5.01605, 6.83171] |
+| Bản phối có giọng (17/119) | 0.75 | 7.08445 [6.74685, 7.37850] | 0.74384 [0.72299, 0.76318] | 5.91156 [5.00122, 6.79419] |
+| Bản phối có giọng (17/119) | 1 | 6.99034 [6.64704, 7.29482] | 0.75412 [0.73567, 0.77142] | 5.78620 [4.88855, 6.66727] |
+
+[Tọa độ của C3 cho C1-156](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-panel-scores-r1/focus_scores.csv) · [Các đối chứng trên cùng mask](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/focus_scores.csv) · [Hiệu ghép của điểm khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv)
 
 ### ViSQOL và FAD-CLAP của điểm prompt-vocal đã khóa
 

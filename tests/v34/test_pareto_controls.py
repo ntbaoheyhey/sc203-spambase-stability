@@ -621,6 +621,9 @@ class ParetoControls(unittest.TestCase):
                             "--output", str(out)], cwd=ROOT, check=True)
             report = (out / "P1_PARETO.md").read_text()
             self.assertTrue((out / "P1_ABLATIONS.png").is_file())
+            self.assertTrue((out / "P1_FOCUS_VOCAL_PARETO.png").is_file())
+        self.assertIn("| FOCUS (28/140) | 0.5 | 7.53381 [7.26398, 7.77427]", report)
+        self.assertIn("| Bản phối có giọng (17/119) | 0.5 | 7.16587 [6.82973, 7.45405] | 0.71375 [0.69036, 0.73561] | 5.94887 [5.01605, 6.83171]", report)
         main_panel = report.split("## DEV_FIT32\n", 1)[1].split("## Bốn nguồn E2 ban đầu", 1)[0]
         self.assertEqual(main_panel.count("| H-C1 w="), 5)
         self.assertIn("| H-C1 w=0.5 | 32 | 7.566", main_panel)
