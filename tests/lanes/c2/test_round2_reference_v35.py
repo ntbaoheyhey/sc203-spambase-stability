@@ -63,6 +63,15 @@ class FrozenReferenceComparison(unittest.TestCase):
                f'FOCUS_union,{target},{ref},28,140,20261120,10000,COMPLETE,.125,-.01,.15\n'
                f'vocal_panel,{target},{ref},16,112,20261120,0,INSUFFICIENT_COMPLETE_SOURCES,,,\n')
         fad_k4 = f'scope,arm,reference,k4_status\nFOCUS_union,{target},{ref},MATCH\n'
+        spectral = io.StringIO()
+        spectral_row = dict(scope='FOCUS_union', arm=target, reference=families[1], metric='visqol',
+                            unit='MOS-LQO', coverage='PARTIAL', status='SUPPORTED', k4_status='MATCH',
+                            n_sources=2, n_pairs=10, source_ids='0 1', target_pq=7.2, delta=.1,
+                            conditional_lo=-.05, conditional_hi=.2, draws=10000, supported_draws=7421,
+                            missing_draws=2579, favorable_draws=5600, mean_crossings='[{"lo":0.2,"hi":0.2}]')
+        spectral_writer = csv.DictWriter(spectral, fieldnames=spectral_row)
+        spectral_writer.writeheader()
+        spectral_writer.writerow(spectral_row)
         members = {f'pair{i}': str(max(0, i - 1)) for i in range(9)}
         band = {name: io.StringIO() for name in ('target', 'controls')}
         for role, stream in band.items():
@@ -81,7 +90,7 @@ class FrozenReferenceComparison(unittest.TestCase):
         def read_fixture(command, **kwargs):
             path = command[-1]
             if command[:2] == ['git', 'ls-tree'] and job in path:
-                return path + '\n' if path.rsplit('/', 1)[1] in ('fad32.csv', 'frozen_ablation_fad_k4.csv', 'round_two_xband_variants.csv') else ''
+                return path + '\n' if path.rsplit('/', 1)[1] in ('fad32.csv', 'frozen_ablation_fad_k4.csv', 'matched_lsd_visqol.csv', 'round_two_xband_variants.csv') else ''
             if command[:2] == ['git', 'show']:
                 if path.endswith('/v34_r2_prompt_vocal_devfit32_full.json'):
                     request = json.loads(git_output(command, **kwargs))
@@ -96,6 +105,8 @@ class FrozenReferenceComparison(unittest.TestCase):
                     return fad
                 if path.endswith('/frozen_ablation_fad_k4.csv'):
                     return fad_k4
+                if path.endswith('/matched_lsd_visqol.csv'):
+                    return spectral.getvalue()
             return git_output(command, **kwargs)
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
             jobs = Path(tmp)
@@ -110,7 +121,7 @@ class FrozenReferenceComparison(unittest.TestCase):
             with (folder / 'round2-quality/panel_quality.csv').open() as f:
                 rows = list(csv.DictReader(f))
             lookup = {(r['scope'], r['control'], r['comparison'], r['metric']): r for r in rows}
-            self.assertEqual(len(lookup), 42)
+            self.assertEqual(len(lookup), 43)
             kl = lookup['FOCUS_union', 'no-vocal', 'matched_panel_pq', 'kl']
             self.assertAlmostEqual(float(kl['control_w']), .375)
             self.assertAlmostEqual(float(kl['delta']), .000025)
@@ -120,6 +131,15 @@ class FrozenReferenceComparison(unittest.TestCase):
             self.assertAlmostEqual(float(vis['delta']), -.075)
             missing = lookup['FOCUS_union', 'no-prompt', 'matched_panel_pq', 'visqol']
             self.assertEqual((missing['n_sources'], missing['draws'], missing['missing_crossings'], missing['delta']), ('0','0','',''))
+            self.assertEqual(missing['k4_status'], '')
+            subset = lookup['FOCUS_union','no-prompt','matched_available_sources_pq','visqol']
+            self.assertEqual((subset['n_sources'], subset['n_pairs'], subset['source_ids']), ('2','10','0 1'))
+            self.assertEqual((subset['target_sources'], subset['target_pairs']), ('28','140'))
+            self.assertEqual((subset['delta'], subset['lo'], subset['hi']), ('0.1','-0.05','0.2'))
+            self.assertEqual((subset['target_panel_pq'], subset['supported_draws'], subset['missing_crossings']),
+                             ('7.2','7421','2579'))
+            self.assertEqual((subset['k4_status'], subset['mean_crossings']), ('MATCH', spectral_row['mean_crossings']))
+            self.assertEqual((subset['favorable_sources'], subset['control_w']), ('',''))
             outside = lookup['vocal_panel', 'no-vocal', 'matched_panel_pq', 'kl']
             self.assertEqual((outside['status'], outside['missing_crossings'], outside['delta']), ('NO_PANEL_PQ_CROSSING','10000',''))
             measured = lookup['FOCUS_union', 'no-vocal', 'same_w', 'fad_clap']

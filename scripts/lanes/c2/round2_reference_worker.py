@@ -267,6 +267,20 @@ def main_round2_source_pairs(spec, files):
         stage.rename(out)
 
 
+def released_spectral_subset(common, score):
+    """Retain C3's matched result on the songs that have its entire spectral grid."""
+    row = dict(common, comparison='matched_available_sources_pq', metric=score['metric'], unit=score['unit'],
+               status=score['status'], k4_status=score['k4_status'], source_ids=score['source_ids'],
+               mean_crossings=score['mean_crossings'], measurement_source='matched_lsd_visqol.csv')
+    for name in ('n_sources', 'n_pairs', 'draws', 'supported_draws', 'favorable_draws'):
+        row[name] = int(score[name]) if score[name] else None
+    row['missing_crossings'] = int(score['missing_draws'])
+    for name, column in [('target_panel_pq', 'target_pq'), ('delta', 'delta'),
+                         ('lo', 'conditional_lo'), ('hi', 'conditional_hi')]:
+        row[name] = float(score[column]) if score[column] else None
+    return row
+
+
 def quality_profile_rows(spec, files, panels, source_rows):
     """Keep per-source spectral contrasts and whole-panel FAD in their measured comparison modes."""
     scope_root = {(r['scope'], r['comparison']): r for r in source_rows}
@@ -275,7 +289,7 @@ def quality_profile_rows(spec, files, panels, source_rows):
 
     arm, ref = spec['selected_arm'], spec['same_w_control']
     family = ref.rsplit('_w', 1)[0]
-    matching = {(r['scope'], r['metric']): r['k4_status'] for r in released('matched_lsd_visqol.csv')
+    matching = {(r['scope'], r['metric']): r for r in released('matched_lsd_visqol.csv')
                 if r['arm'] == arm and r['reference'] == family}
     fad = {r['scope']: r for r in released('fad32.csv') if r['arm'] == arm and r['reference'] == ref}
     fad_k4 = {r['scope']: r['k4_status'] for r in released('frozen_ablation_fad_k4.csv')
@@ -299,9 +313,12 @@ def quality_profile_rows(spec, files, panels, source_rows):
                            n_pairs=value['complete_grid_pairs' if matched else 'n_pairs'],
                            evaluated_sources=value['evaluated_sources'], favorable_sources=value['favorable_sources'])
                 if matched:
+                    published = matching.get((scope, metric), {})
                     row.update(draws=value.get('draws', 0), supported_draws=value.get('supported_draws'),
                                missing_crossings=value.get('missing_crossings'), favorable_draws=value.get('favorable_draws'),
-                               k4_status=matching.get((scope, metric)))
+                               k4_status=published.get('k4_status') if published.get('coverage') == 'FULL' else None)
+                    if published.get('coverage') == 'PARTIAL':
+                        output.append(released_spectral_subset(common, published))
                 elif value['status'] == 'COMPLETE':
                     row['draws'] = spec['draws']
                 output.append(row)

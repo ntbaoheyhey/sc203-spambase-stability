@@ -5,7 +5,7 @@ C2 đã khóa E3 tại w=0,25 và prompt-vocal tại w=0,50. C3 đã kiểm đó
 | Trạng thái | Hạng mục |
 |---|---|
 | DONE | Đã thu lượt CPU đo năm cổng trên 32 nguồn/224 biến thể. Trên FOCUS 28/140, độ dịch tuyệt đối trong checkpoint đầy đủ là 0,787 điểm phần trăm [CI95 0,742 đến 0,831]. [Đối chứng theo checkpoint và theo panel](METHOD_DRAFT_v33.md#đáp-ứng-của-năm-cổng-khi-đưa-nhãn-lỗi-vào-decoder) |
-| IN PROGRESS | C3 đang đo ViSQOL và FAD-CLAP. Khi C3 giao bảng chất lượng, C2 dùng một lượt CPU `round2-quality` để ghép bản đầy đủ với cả hai ablation, báo độ phủ theo panel và số lượt thiếu giao PQ. |
+| IN PROGRESS | C3 đang đo ViSQOL và FAD-CLAP. Nếu C3 giao riêng `matched_lsd_visqol.csv` trước, đọc ngay hiệu đã công bố với PQ, số bài, số biến thể và số lượt thiếu giao của đúng tập được chấm. Khi có bảng theo nguồn, một lượt CPU `round2-quality` ghép bản đầy đủ với cả hai ablation. Những hàng `matched_available_sources_pq` giữ riêng đích PQ và CI95 trên phần panel đã đo. |
 | DONE | C1 khóa split theo nguồn và G0 DIFFERENTIATE. E0, E2 oracle và POST có số thăm dò trên bốn nguồn trong các review v33. |
 | DONE | E3 dùng latent dự đoán, 2.000 bước trên 147 TRAIN, checkpoint `6794d3ff`. Bốn nguồn gốc đã verify một lần. C2-103 giao cả 224 cặp × 5 w. [Gói E3](../../../outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json) |
 | DONE | C2-105 giao IAD-shuffle. C3-v34-024 và K4 đã đo dấu vết nguồn cho trên 32 nguồn. C2 đã phân tích theo bộ nhãn lỗi. Ở w = 1, cả bảy cặp trùng nhãn đều có MSE tới nguồn cho giảm. [Số cho cả năm w](../../../outputs/lanes/c2/v34_shuffle_label_overlap.csv) [Gói shuffle](../../../outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json) |
