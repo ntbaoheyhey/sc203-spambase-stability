@@ -30,15 +30,14 @@
 \maketitle
 \noindent\textbf{Internal draft. Exploratory development results.}\par
 \begin{abstract}
-Generative music restoration can alter details of the original recording.
-We study input-aware decoding (IAD) for a frozen SonicMaster restorer
-and Oobleck autoencoder. Residual adapters read multiscale features
-of degraded audio. We compare IAD with a waveform blend at matched
-Audiobox predicted quality (PQ). On four tracks with clean latents, IAD
-exceeded blend on both fidelities at one match. On 32 development tracks
-from the restorer's training catalog, swapping inputs at fixed predicted
-latents moved the mixture-only output toward the donor and increased
-clean-target error at every positive strength tested.
+Generative music restoration can alter recording detail. Our
+input-aware decoder (IAD) adds residual adapters to a frozen
+SonicMaster/Oobleck system. The adapters read multiscale features of
+degraded audio. We compare IAD with waveform blending at matched Audiobox
+predicted quality (PQ). On four clean-latent tracks, IAD exceeded blend
+on both fidelities at one match. On 32 training-catalog tracks, swapping
+inputs at fixed predicted latents shifted mixture-only outputs toward
+the donor and increased clean-target error at every positive strength.
 On the prespecified FOCUS panel (28 tracks, 140 pairs), the decoder
 conditioned on degradation labels and an estimated vocal stem (H-C1,
 $w=0.50$) differed from matched blend by $+0.070$ Mel-SSIM
@@ -88,6 +87,7 @@ Endpoint & Dev & $n$ & Pooled & Dark EQ\\
 \midrule
 Mel-SSIM & \scoreci{+.070}{.037}{.090} & 25 & \scoreci{\text{---}}{-.172}{-.072} & \scoreci{-.012}{-.199}{.024}\\
 MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & 25 & \scoreci{\text{---}}{-6.488}{-1.102} & \scoreci{-.559}{-12.653}{.030}\\
+LSD (dB) & \scoreci{+2.55}{1.55}{3.41} & 25 & \scoreci{\text{---}}{-12.56}{-9.76} & \scoreci{-12.55}{-14.43}{-10.86}\\
 ViSQOL & \scoreci{+.091}{.048}{.128} & 5 & \scoreci{\text{---}}{-.502}{-.199} & \scoreci{-.922}{-1.032}{-.607}\\
 HTDemucs & \scoreci{+.067}{.051}{.088} & 5 & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
 SCNet-small & \scoreci{+.057}{.037}{.078} & 5 & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
@@ -95,15 +95,16 @@ Mel-Band RF & \scoreci{+.070}{.055}{.088} & 5 & \scoreci{\text{---}}{-.131}{-.02
 \bottomrule
 \end{tabular*}
 \endgroup
-% C3-v35-070 and C3-v35-077: ext-matched-s001-all-k4-r1 and ext-pq-mix-s001-s005-k4-r1, matched.csv.
-\caption{Positive favors H-C1 over blend. Dev covers 28 tracks/140
-mixtures (9,768 matches) and 17/119 vocals against $z(C)$ (9,950).
-MedleyDB has four variants per track. At $n=25$ (21 artists), mean PQ
-was 7.350 for H-C1 vs.\ a blend maximum of 7.301. Of 10,000 draws,
-160 matched by track and 260 by artist, none positive for either metric.
-At $n=5$, 865 and 832 matched, with 17 positive track draws per vocal
-endpoint against recorded stems. Dark EQ alone had a mean match by fault
-(9,996 track matches at $n=25$, 9,127 at $n=5$). Dashes mark absent
+% C3-v35-035/070/077/078. See the matched quality, vocal, mixture and spectral CSVs.
+\caption{Positive favors H-C1. LSD is blend minus H-C1. Of 10,000 Dev
+draws, 9,768 matched on 28 tracks/140 mixtures and 9,950 on 17/119 for
+vocals measured against $z(C)$. On 25 MedleyDB tracks (21 artists, four
+faults each), mean H-C1 PQ was 7.350 and blend peaked at 7.301. Only
+160 track and 260 artist draws matched. None favored H-C1 on the three
+reported metrics. At $n=5$, 865 and 832 matched, with 17 positive track
+draws per vocal endpoint against recorded stems. Only dark EQ matched at
+mean PQ among the faults (9,996 track draws at $n=25$, 9,127 at $n=5$).
+Dashes mark absent
 mean matches, brackets conditional 95\% track intervals.}
 \label{tab:matchedmethod}
 \end{table}
@@ -498,10 +499,10 @@ $[-0.01227,0.01182]$. The 95\% intervals use 9,768 blend and 9,990 E3
 matches out of 10,000 draws.
 % C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv.
 
-% C3-v35-072, ext-spectral-s001-s004-k4-r1/matched.csv, dark / lsd / song.
-On MedleyDB dark EQ (20 tracks), H-C1 exceeded matched blend in
-log-spectral distance by $12.85$~dB (95\% CI $[11.08,15.09]$,
-9,992/10,000 track matches).
+% C3-v35-078, ext-spectral-s001-s005-k4-r1/matched.csv, dark / lsd / song.
+On MedleyDB dark EQ (25 tracks), H-C1 had $12.55$~dB greater
+log-spectral distance than matched blend (95\% CI $[10.86,14.43]$,
+9,996/10,000 track matches).
 
 \subsection{Inference and Gate Status}
 We average variants within track. All metrics, including FAD from

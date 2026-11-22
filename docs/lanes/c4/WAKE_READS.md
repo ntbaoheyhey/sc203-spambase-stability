@@ -9,6 +9,8 @@ C1-170 giữ 24 bài chọn bộ tách theo roster C3. C1-171 phát hành danh s
 
 C1-186 và C1-186-PIN chốt mẫu phân tích tại `541cd94dc9a4ac648ef8da477e4a5c164ccd1180`, SHA-256 `34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d`. Đối chiếu cả mẫu số lưới chạy 25.280 của C1-171 và 24.992 khóa của C1-186 khi bàn giao VAL. [Cách đọc chỉ mục và bốn lô liên quan](SONIC_VAL_BLEND_v35.md#quần-thể-phân-tích-c1-186)
 
+C1-189 ghi cementtttt PR5 r2 v1 dừng trước nạp mô hình ở 0/168 hàng. Khi C3 giao manifest PR5 đủ điều kiện, dùng ref/version/SHA thực tế để nối với lượt phục hồi C2. [Lịch sử chi phí kỹ thuật](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json)
+
 SC203-20261122-C4 · [Định hướng hai câu hỏi của Bảo](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b869ec0ad0330e5d3a6e713b0846dfc15d08cb41/docs/v35/DINH_HUONG_NGHIEN_CUU.md) · [Thiết kế và giao diện C1-163](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b869ec0ad0330e5d3a6e713b0846dfc15d08cb41/docs/v35/C1_163_EXT.md) · [BLEND trên EXT](EXT_BLEND_v35.md)
 
 Lịch sử: docs/lanes/c4/REQUEST_C4_v33.md
