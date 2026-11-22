@@ -64,10 +64,11 @@ Bộ nộp, lệnh kiểm trạng thái và bộ thu lần lượt giữ cùng m
 Ở bàn giao C3-VAL24-NATIVE-R1-C4 ngày 22/11, C3 đã đưa đủ X/C của 168/168 biến thể lên Kaggle. Worker stage dùng 703,1594 giây cho vận chuyển và kiểm 24 bài. Chi phí stage này được ghi riêng ở các cột shared_native. [Bản phát hành X/C riêng tư](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-val-selector-stage24-r1/output)
 
 ~~~sh
-python scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$c3_pr5_json" --output outputs/lanes/c4/sonic_val_v35
+r3_check=../lane-c3-verify/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-pr5-24-r3/hardware_check.json
+python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
-Truyền từng lượt bổ sung bằng cách lặp lại đối số tương ứng. Cột `post_pr5_wall_s` gồm nạp mô hình và I/O của C2. Cột `full_staged_s` cộng thời gian này với `pr5_worker_wall_s − setup_s` từ C3, gồm nạp PR5, dựng S và xuất latent trung gian. Biên thời gian của hai worker tách rời. Lần đo trọn pipeline bằng một đồng hồ có cột riêng. Mỗi bảng theo dõi số hàng so được và ref/version gốc. [Phép thử công thức, resume và dữ liệu thiếu](learn/sonic_val_timing_v35.md)
+Truyền từng lượt bổ sung bằng cách lặp lại đối số tương ứng. Cột `post_pr5_wall_s` gồm nạp mô hình và I/O của C2. Cột `full_staged_s` cộng thời gian này với `pr5_worker_wall_s − setup_s` của lượt PR5 thực tế, gồm nạp PR5, dựng S và xuất latent trung gian. Hai chặng có biên đo rời nhau, kể cả khi cùng một phiên bản kernel chạy cả hai theo C1-190. Lần đo trọn pipeline bằng một đồng hồ có cột riêng. Mỗi bảng theo dõi số hàng so được và ref/version gốc. [Phép thử công thức, resume và dữ liệu thiếu](learn/sonic_val_timing_v35.md)
 
 Cột `shared_native_transport_wall_s` lấy trực tiếp từ bản phát hành X/C của C3. Tử số 703,159403298 giây và mẫu số 5.040 giây đầu vào dùng chung cho ba arm. Các cột `shared_native_*` lặp cùng giá trị để đọc từng hàng riêng. Tổng phục hồi bắt đầu ở thời điểm nạp mô hình PR5. [Manifest staging C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/cf3bdaa3af1fe3a742aa8d8eb45ce6cd9516f4cd/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-stage24-r1/manifest.json)
 
@@ -86,11 +87,11 @@ Theo C1-181, C3 dự kiến dùng `cementtttt/sc203-c3-v34-val-selector-pr5-24-r
 Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắn với bộ render chất lượng và cộng thời gian từ các worker đo thực. Lặp lại đối số tương ứng cho từng lần thử có đóng góp. Nếu cùng một lần chạy phục vụ hai mục đích, có thể dùng cùng bằng chứng cho cả hai.
 
 ~~~sh
-python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --output outputs/lanes/c4/sonic_val_v35
+python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Theo C2-207, chuỗi chất lượng dùng PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1 đã phát hành. C2 dự kiến render ba arm tại `doanemily/sc203-c2-v35-selector-val24-r1`. Chuỗi đo đăng ký dự kiến đi từ `cementtttt/sc203-c3-v34-val-selector-pr5-24-r2` tới `doanemily/sc203-c2-v35-selector-val24-timing-r1`. Đó là trạng thái kế hoạch tại thời điểm C2-207. Khi có kết quả, đầu vào của bảng là manifest PR5 của từng chuỗi cùng các thư mục `outputs/lanes/c2/jobs/c2-v35-selector-val24-r1` và `outputs/lanes/c2/jobs/c2-v35-selector-val24-timing-r1` trong checkout C2. Kiểm ref/version/SHA mà từng job thực sự đọc, rồi thêm các lượt thực tế nếu có retry. C3 chấm bản phối từ chuỗi chất lượng.
 
-C3-VAL24-TIMING-ISSUED-R2-C4 ghi nhận cementtttt/sc203-c3-v34-val-selector-pr5-24-r2 v1 được nộp lúc 18:40 UTC. Theo C1-189, driver thấy hai T4 và CUDA thấy một. R2 dừng trước PR5, đã dùng 2,14293675 giây kiểm thiết bị và tạo 0/168 hàng. C4 ghi chi phí này một lần. Downstream đo thời gian của C2 cần manifest PR5 thực tế hoàn tất đủ 168 hàng theo cấu hình đăng ký. [Lịch sử các lần thử](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json) · [Quy ước C1-189](SELECTOR_TIMING_v35.md#chi-phí-kiểm-thiết-bị-theo-c1-189)
+C3-VAL24-TIMING-ISSUED-R2-C4 ghi nhận cementtttt/sc203-c3-v34-val-selector-pr5-24-r2 v1 được nộp lúc 18:40 UTC. Theo C1-189, driver thấy hai T4 và CUDA thấy một. R2 dừng trước PR5, đã dùng 2,14293675 giây kiểm thiết bị và tạo 0/168 hàng. C4 ghi chi phí này một lần. Downstream đo thời gian của C2 cần manifest PR5 thực tế hoàn tất đủ 168 hàng theo cấu hình đăng ký. [Lịch sử các lần thử](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json) · [Chi phí r2 và r3 theo C1-189/190](SELECTOR_TIMING_v35.md#chi-phí-kiểm-thiết-bị-theo-c1-189-và-c1-190)
 
 C2-212 xác nhận lượt chất lượng `doanemily/sc203-c2-v35-selector-val24-r1` v1 đã nộp với PR5 vanthinhh r1 v1 và đúng SHA-256 nêu trên. Lúc 20:03 UTC, lượt này ở QUEUED và đã giao 0/504 bản phối. Sau khi C2 giao `selector/manifest.json`, `selector/timing.csv` và `selector/result.json`, C4 sẽ dùng các hàng và đồng hồ của chính lượt này. Phép thử DEV_FIT của ba bộ tách đã có [bảng thời gian theo bộ tách và theo bài](SELECTOR_TIMING_v35.md#đo-sau-pr5-trên-mẫu-phát-triển-dev_fit).

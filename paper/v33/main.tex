@@ -716,32 +716,31 @@ Official requires signed F8 and pinned hashes.
 \toprule
  & HTDemucs & SCNet-small & Mel-Band RF\\
 \midrule
-\multicolumn{4}{@{}l}{\emph{s001 quartet (5 tracks, 20 variants, 5 artist credits)}}\\
-$X\to S$ & $.906\to1.081$ & $.871\to1.040$ & $.882\to1.102$\\
-$C\to C_v$ & $.460\to.856$ & $.390\to.821$ & $.376\to.940$\\
-$C_v-C$ & $.397\,[.353,.441]$ & $.431\,[.383,.492]$ & $.564\,[.421,.800]$\\
-$S-X$ & $.175\,[.095,.264]$ & $.169\,[.096,.263]$ & $.221\,[.108,.370]$\\
-\multicolumn{4}{@{}l}{\emph{Frozen decoder (same 5 tracks, 20 variants)}}\\
-H-C1 & $.955$ & $.935$ & $.921$\\
-\multicolumn{4}{@{}l}{\emph{$S-X$ by fault (5 tracks, 5 variants per row)}}\\
-Dark EQ & $.38\,[.26,.46]$ & $.38\,[.25,.50]$ & $.45\,[.30,.58]$\\
-Xband & $.20\,[.05,.37]$ & $.17\,[.05,.28]$ & $.23\,[.03,.47]$\\
-Comp. & $.48\,[.34,.62]$ & $.49\,[.34,.64]$ & $.53\,[.35,.69]$\\
-Volume & $-.36\,[-.57,-.14]$ & $-.36\,[-.57,-.14]$ & $-.32\,[-.57,-.08]$\\
-\midrule
-\multicolumn{4}{@{}l}{\emph{Clean codec round trip (38 tracks, 30 artist credits)}}\\
+\multicolumn{4}{@{}l}{\emph{Track-weighted quartet (38 tracks, 152 variants)}}\\
+$X\to S$ & $.940\to1.044$ & $.920\to1.019$ & $.923\to1.042$\\
 $C\to C_v$ & $.429\to.764$ & $.377\to.734$ & $.375\to.782$\\
-$\Delta$, track & $.335\,[.295,.372]$ & $.357\,[.313,.398]$ & $.407\,[.346,.470]$\\
-$\Delta$, artist & $.341\,[.293,.388]$ & $.367\,[.313,.418]$ & $.415\,[.338,.493]$\\
+$C_v-C$ & $.335\,[.295,.372]$ & $.357\,[.313,.398]$ & $.407\,[.346,.470]$\\
+$S-X$ & $.103\,[.056,.150]$ & $.099\,[.049,.146]$ & $.119\,[.065,.171]$\\
+\multicolumn{4}{@{}l}{\emph{Artist-weighted paired effects (30 artists)}}\\
+$C_v-C$ & $.341\,[.293,.388]$ & $.367\,[.313,.418]$ & $.415\,[.338,.493]$\\
+$S-X$ & $.140\,[.096,.187]$ & $.137\,[.093,.182]$ & $.158\,[.108,.211]$\\
+\multicolumn{4}{@{}l}{\emph{$S-X$ by fault (38 tracks, one variant per track)}}\\
+Dark EQ & $.30\,[.23,.37]$ & $.30\,[.23,.37]$ & $.33\,[.25,.40]$\\
+Xband & $.17\,[.10,.23]$ & $.15\,[.09,.22]$ & $.17\,[.10,.25]$\\
+Comp. & $.33\,[.22,.43]$ & $.34\,[.23,.45]$ & $.36\,[.24,.46]$\\
+Volume & $-.39\,[-.45,-.31]$ & $-.40\,[-.47,-.33]$ & $-.38\,[-.45,-.31]$\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Frozen decoder (s001 only, 5 tracks, 20 variants)}}\\
+H-C1 & $.955$ & $.935$ & $.921$\\
 \bottomrule
 \end{tabular*}
 \endgroup
-% C3-v35-067, sc203-c3-v34-ext-loc-s001-k4-r1/localisation.csv.
-\caption{Mean vocal distance to the recorded stem. Every separator
-gave a smaller distance after volume correction and a larger distance
-for the other three faults. Each s001 track has a distinct artist
-credit. For the clean-only panel $\Delta=C_v-C$. Brackets give pointwise
-95\% intervals from 10,000 track or credited-artist resamples.}
+% C3-EXT-QUARTET40-K4-R1-C1: ext-loc-s001-s008-k4-r1/localisation.csv.
+\caption{Vocal distance to the recorded stem. All four versions share
+the 38 tracks above the vocal-energy cutoff. Restoration increased
+distance for dark EQ, multiband EQ and compression and reduced it
+for volume across all three separators. Brackets give pointwise 95\%
+intervals from 10,000 track or artist resamples.}
 \label{tab:confirm}
 \end{table}
 
@@ -794,13 +793,14 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-H-C1 improved Mel-SSIM over matched blend on 28 FOCUS tracks/140
-pairs. The SNR interval included zero. With the other input fixed,
-stem and label gains in ViSQOL were $0.03635$ $[0.02380,0.06000]$
-and $0.00349$ $[0.00114,0.00673]$ MOS-LQO (95\% CIs on 9,537 and
-10,000 matches). Stem input improved vocal recovery across three
-separators on 17 tracks. The pooled PQ match was absent on 25
-MedleyDB tracks. The gate remains closed.
+On FOCUS (28 tracks/140 pairs), H-C1 improved Mel-SSIM over matched
+blend. The SNR interval included zero. Stem and label inputs separately
+raised ViSQOL by $0.03635$ $[0.02380,0.06000]$ and $0.00349$
+$[0.00114,0.00673]$ (9,537 and 10,000 matches). Stem input improved vocal
+recovery on 17 tracks across three separators. On 38 MedleyDB tracks,
+all separators placed $S$ closer to recorded vocals than $X$ for volume
+and farther for EQ and compression. Mean H-C1 PQ exceeded the blend
+maximum on 25 tracks. G1 remains closed.
 % C3-v35-046, matched_lsd_visqol.csv; C3-v35-077, ext-pq-mix-s001-s005-k4-r1/matched.csv.
 
 \clearpage

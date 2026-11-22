@@ -196,3 +196,7 @@ C1 loại các ID 1808180, 1879672, 1948933 và 2137220 sau bằng chứng độ
 ## 2026-11-22T21:32:59Z · C1-189 · Ghi chi phí kiểm thiết bị r2 trước khi chọn
 
 PR5 r2 dừng trước khi dựng bản phối vì driver thấy hai T4 và CUDA trong tiến trình thấy một. Lượt v1 có 0/168 hàng, kiểm thiết bị mất 2,14293675 giây cho cả chuỗi. C4 ghi chi phí kỹ thuật dùng chung một lần. C1 xét thời gian khi có PR5 và lần phục hồi C2 trên cùng cấu hình đã đăng ký, đủ định danh và đồng hồ cho các hàng thành công. Các kế hoạch về độ chính xác nay dùng kết quả C1-187 ở n=275/211, tách khỏi kết quả VAL thực nghiệm. [Chuỗi đo thời gian](../v35/sonic_val/README.md) · [Ước lượng thiết kế](../v35/SONIC_VAL_DESIGN.md#c1-187--độ-chính-xác-ở-cỡ-mẫu-hiệu-lực)
+
+## 2026-11-22T22:29:50Z · C1-190 · Đo thời gian sau hai lượt PR5 dừng trước nạp mô hình
+
+R2 và r3 đều tạo 0/168 hàng khi CUDA chỉ thấy một T4. C1 giữ phép đo hai chặng trên đúng 168 khóa. C2 có thể dùng bộ chạy PR5 đã khóa của C3 trên worker thuộc lease của mình, khi cả driver và CUDA thấy đủ hai T4. Mỗi lượt phục hồi ghi SHA-256 của manifest upstream đã đọc. C4 lưu chi phí kiểm thiết bị riêng và tính thời gian toàn chuỗi khi đủ chứng cứ. Ba dung sai chất lượng và thứ tự áp luật chọn đã được khóa từ C1-170. [Cấu hình và bằng chứng thời gian](../v35/sonic_val/README.md)

@@ -295,9 +295,9 @@ def bound_pr5_rows(runs, stages):
     for run in runs:
         loc = checked_locator(run["manifest"]["input_manifest"])
         src = by_key.get((loc["ref"], loc["version"]))
-        if src is None or loc["path"] != "selector_pr5/manifest.json":
+        if src is None or loc["path"] != "selector_pr5/manifest.json" or "sha256" not in loc:
             continue
-        if loc.get("sha256") and loc["sha256"] != src["file_sha256"]:
+        if loc["sha256"] != src["file_sha256"]:
             raise ValueError("C2 and C3 used different PR5 manifest bytes")
         available = {r["row_id"]: r for r in src["rows"] if r["status"] == "READY"}
         ready = {r["row_id"]: r["source_id"] for r in run["manifest"]["rows"] if r["status"] == "READY"}
@@ -331,13 +331,18 @@ def paired_pr5(runs, stages, ready, machine_keys, ids):
         if stages and (not runs or not ready):
             return None, None, "Chưa có hàng phục hồi C2 để ghép với PR5 đã đo"
         return None, None, "Chưa đủ thời gian PR5 và C2 trên cùng hàng"
-    used = {identity(checked_locator(r["manifest"]["input_manifest"])) for r in runs}
-    if any(path != "selector_pr5/manifest.json" for _, _, path in used):
-        return None, None, "Cần đối chiếu đường dẫn manifest PR5 mà C2 đã dùng"
     by_key = {(s["ref"], s["version"]): s for s in stages}
-    refs = {(ref, version) for ref, version, _ in used}
-    if not refs <= by_key.keys():
-        return None, None, "Thiếu manifest PR5 theo ref/version của C2"
+    refs = set()
+    for run in runs:
+        loc = checked_locator(run["manifest"]["input_manifest"])
+        if loc["path"] != "selector_pr5/manifest.json":
+            return None, None, "Cần đối chiếu đường dẫn manifest PR5 mà C2 đã dùng"
+        key = loc["ref"], loc["version"]
+        if key not in by_key:
+            return None, None, "Thiếu manifest PR5 theo ref/version của C2"
+        if "sha256" not in loc or loc["sha256"] != by_key[key]["file_sha256"]:
+            return None, None, "Cần SHA-256 khớp manifest PR5 cho từng lượt C2"
+        refs.add(key)
     # C3 may re-release a row from an older run. Account for its original load and wall once.
     # Explicitly supplied partial render attempts incurred model-to-export work even when
     # a retry regenerated every row. Allocation-only evidence never enters this collection.
@@ -409,7 +414,7 @@ def chain_sources(runs, stages):
         loc = checked_locator(run["manifest"]["input_manifest"])
         source = stage_refs.get((loc["ref"], loc["version"]))
         if source is not None and (loc["path"] != "selector_pr5/manifest.json"
-                                   or loc.get("sha256", source["file_sha256"]) != source["file_sha256"]):
+                                   or ("sha256" in loc and loc["sha256"] != source["file_sha256"])):
             raise ValueError("Render provenance differs from the supplied PR5 release")
         renders.append(dict(ref=run["key"][0], version=run["key"][1], path="selector/manifest.json",
                             sha256=run.get("manifest_sha256"), job_folder=run.get("job_folder"), input_manifest=loc))
@@ -543,7 +548,7 @@ def tables(ids, runs, stages, *, transport=None, quality_runs=None, quality_stag
             weight_sha256="|".join(sorted({a["weight_sha256"] for _, a in batches})),
             c2_refs="|".join(f"{r}@{v}" for r,v in sorted(run_keys)),
             pr5_refs="|".join(sorted(f"{s['ref']}@{s['version']}" for s in stages)),
-            time_note=reason or "PR5 và C2 đo ở hai worker, tổng nối tiếp gồm I/O trung gian"))
+            time_note=reason or "Tổng thời gian hai chặng PR5 và phục hồi, gồm I/O trung gian"))
     comparable = (shared_pr5["shared_pr5_matches_registered_hardware"] is True and common == ids.keys()
                   and all(row["full_staged_s"] is not None
                   and row["protocol_hardware_and_batch"] for row in summary))
