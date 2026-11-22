@@ -173,9 +173,17 @@ Stem ứng viên gần bản sạch hơn blend theo cả ba bộ tách trong to�
 
 ### Phục hồi giọng của cấu hình vòng hai so với E3 vòng một
 
-E3 vòng một có 229.856 tham số học và điểm vận hành đã khóa ở w=0,25. Cấu hình đầy đủ vòng hai có 459.812 tham số học và được khóa ở w=0,50. Khi đặt cả hai hệ ở w=0,50 trên 17 nguồn có giọng/119 biến thể, vòng hai phục hồi thêm một phần lỗi giọng. Hiệu bằng [d(E3,C) − d(ứng viên,C)] / [d(S,C) − F], với F là sàn của từng bộ tách. C3 đo được +3,09 điểm phần trăm [CI95 +1,36 đến +5,76] với HTDemucs, +2,49 [+1,41 đến +3,91] với SCNet-small và +2,10 [+1,16 đến +3,39] với Mel-Band RoFormer. Phép so dùng 10.000 lượt lấy lại nguồn. [Hiệu stem ghép ở cùng w của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-hc1-prompt32-r1/vocal_paired.csv)
+Tại PQ bản phối 7,16587 của 17 nguồn có giọng/119 biến thể, cấu hình đầy đủ vòng hai phục hồi thêm lỗi giọng so với E3 vòng một theo HTDemucs và SCNet-small. Với Mel-Band RoFormer, ước lượng điểm dương và CI95 chứa 0. E3 vòng một có 229.856 tham số học, khóa ở w=0,25. Cấu hình đầy đủ vòng hai có 459.812 tham số học, khóa ở w=0,50. Trong mỗi lượt, chúng tôi lấy trung bình các biến thể trong từng nguồn rồi cân đều các nguồn để tính cả tử số và mẫu số. Hiệu phục hồi bằng 100 × [d(E3,C) − d(ứng viên,C)] / [d(S,C) − F], tính bằng điểm phần trăm, với F là sàn của từng bộ tách. [Hiệu ở cùng w do C3 phát hành](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-hc1-prompt32-r1/vocal_paired.csv) · [So sánh ghép theo nguồn trên CPU Kaggle](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv)
 
-Ở cùng w, PQ của bản phối vòng hai trừ E3 là +0,00316 [CI95 −0,01200 đến +0,01710]. PQ 7,16587 của ứng viên khớp đường E3 trung bình ở w=0,48858 trên chính 17 nguồn này. Phép so stem tại PQ khớp dùng cùng lượt lấy lại nguồn, nội suy khoảng cách trên từng đoạn E3 có giao và lấy khoảng cách nhỏ nhất riêng cho mỗi bộ tách. [PQ của bản phối và miền khớp E3](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-fidelity-r1/collected/round2-e3-reference/result.json)
+| Bộ tách | Phục hồi thêm ở cùng w=0,50 [CI95] | Phục hồi thêm ở cùng PQ=7,16587 [CI95 có điều kiện] |
+|---|---:|---:|
+| HTDemucs | +3,09 [+1,36 đến +5,76] | +3,41 [+1,01 đến +5,75] |
+| SCNet-small | +2,49 [+1,41 đến +3,91] | +2,78 [+1,36 đến +4,18] |
+| Mel-Band RoFormer | +2,10 [+1,16 đến +3,39] | +2,50 [−0,79 đến +3,93] |
+
+Ở cùng w=0,50, PQ trung bình của E3 là 7,16271. Hiệu PQ của ứng viên trừ E3 là +0,00316 [CI95 −0,01200 đến +0,01710]. Khi ghép PQ, đường E3 trung bình có một nghiệm ở w=0,48858. Trong từng lượt lấy lại nguồn, mỗi bộ tách dùng khoảng cách E3 nhỏ nhất trong tất cả nghiệm PQ. Mẫu số phục hồi dương ở cả ba bộ tách. Các khoảng ghép PQ dùng 9.993 lượt có giao trong 10.000 lượt, seed 20261120. [PQ và miền khớp E3 của cùng panel](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-fidelity-r1/collected/round2-e3-reference/result.json)
+
+Ở cùng w, ứng viên gần stem sạch hơn E3 theo cả ba bộ tách trong 10.000/10.000 lượt. Ở cùng PQ, số tương ứng là 9.621/10.000, với bảy lượt thiếu giao. C2 tính phép so thăm dò này từ khoảng cách C3 đo trên các nguồn thuộc danh mục huấn luyện của SonicMaster. Hiệu đo thay đổi của toàn bộ cấu hình vòng hai so với vòng một. Để ước lượng phần phục hồi do nhãn lỗi và do stem đầu vào, C2 dùng hai ablation cùng kiến trúc và ngân sách huấn luyện. [Độ phủ và số lượt theo từng phép so](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv)
 
 ## Đóng góp của stem đầu vào và nhãn lỗi trên FOCUS
 
