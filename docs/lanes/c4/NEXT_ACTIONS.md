@@ -6,13 +6,13 @@
 |---|---|
 | DONE | Runner BLEND đọc danh sách C1-171 từ commit `3696f8f3b9`. Có 84 lô chứa 1.580 biến thể của 279 bài, tối đa 25.280 khóa. Fixture kiểm FLAC gốc, alias, nội điểm, resume và lỗi từng hàng. [Lệnh VAL](SONIC_VAL_BLEND_v35.md) |
 | IN PROGRESS | C4-v35-016 giao giao diện và tài khoản hoangan269 cho C3. Khi có ref/version/path X/S của mẫu đánh giá, đối chiếu lô giao nhau, render khóa mới, bàn giao manifest và chi phí. Độ phủ thực hiện giờ là 0/25.280. |
-| IN PROGRESS | C3 đã có đủ 1.280/2.560 khóa trên bốn shard s001–s004. S005–s008 còn 20 bài/80 biến thể cần X/S do C3 phát hành. Giao từng manifest và cập nhật [độ phủ](../../../outputs/lanes/c4/requests/v35_ext_blend.json) khi có kết quả. |
-| IN PROGRESS | C3-VAL24-NATIVE-R1-C4 đã giao X/C đủ 168/168 biến thể của 24 bài chọn. C2 và C3 dùng cùng quy ước C4-v35-015. Khi có manifest PR5 và timing.csv/result.json của C2, dựng lại [bảng timing](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv) và [bảng từng bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv) từ các lượt gốc. Theo C1-176, giao C1/C3 đường dẫn selector_timing.csv cùng ref/version của mọi lượt C2 và PR5 đóng góp, kể cả lượt lỗi và thử lại có số đo. Mỗi arm hiện có 0/168 hàng suy luận selector đã đo. |
+| DONE | C4-v35-023 giao C3 chỉ mục cuối s001–s008. Đã giao đủ 2.560 khóa trên 40 bài/160 biến thể, gồm 2.240 WAV và 320 alias. Cả tám shard có 0 hàng thiếu. [Chỉ mục cuối](../../../outputs/lanes/c4/requests/v35_ext_blend.json) |
+| IN PROGRESS | C3-VAL24-PR5-R1-C4 đã giao PR5 v1 đủ 24 bài/168 biến thể, thực cấp 1 T4. Bảng [theo arm](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv) và [theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv) ghi số đo chung. C2 có thể render ba arm chất lượng từ v1. C1-180 yêu cầu giữ riêng số đo một T4 và đường đo đăng ký hai T4. C1-181 chốt chuỗi đo riêng. C3 dự kiến cementtttt/sc203-c3-v34-val-selector-pr5-24-r2 và sẽ giao ref/version thực của upstream và downstream khi phát hành. C1-176 nhận các ref/version, bảng timing cuối và mẫu số thật. Hiện có 0/504 bản phối selector. |
 | DONE | Collector giao tin qua OUTBOX_C4 trước rồi ghi con trỏ cùng ID cho từng lane. Lệnh recover trong WAKE_READS sửa được gián đoạn giữa các lần ghi. |
 
 ## Đối chứng BLEND trên EXT
 
-SC203-20261122-C4 dùng thiết kế C1-163. Lượt phát triển đã khớp 16 điểm. Bốn shard EXT đầu tiên đã giao đủ 1.280 khóa, trong đó s002–s004 bổ sung 960 khóa trên 15 bài. C3 chấm từ các manifest private theo từng shard. [Độ phủ và khóa còn thiếu](../../../outputs/lanes/c4/requests/v35_ext_blend.json) · [Chi phí thực đo](EXT_BLEND_v35.md)
+SC203-20261122-C4 đã hoàn tất phần render và bàn giao EXT theo thiết kế C1-163. C3 có tám manifest private và dùng những hàng đủ điều kiện để chấm bản phối và giọng. [Độ phủ cuối](../../../outputs/lanes/c4/requests/v35_ext_blend.json) · [Chi phí từng shard](EXT_BLEND_v35.md)
 
 ## DEV_FIT32 và D3
 
