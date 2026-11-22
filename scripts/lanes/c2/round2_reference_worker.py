@@ -56,7 +56,7 @@ def direct_contrast(target, reference, metric, ids, counts, scores, stats):
     return dict(coverage, status='COMPLETE', delta=estimate['mean'], lo=estimate['lo'], hi=estimate['hi'])
 
 
-def matched_panel(matrix, grid, draws, match, crossings, metrics=CORE_METRICS[1:]):
+def matched_panel(matrix, grid, draws, match, crossings, metrics=CORE_METRICS[1:], *, fixed_index=None):
     """Match the panel PQ on each shared source draw and retain the point-estimate roots."""
     means = np.concatenate([matrix.mean(axis=0, keepdims=True), matrix[draws(len(matrix))].mean(axis=1)])
     # The C3 kernel maximizes control fidelity at each crossing. Return all effects in raw metric units.
@@ -92,6 +92,14 @@ def matched_panel(matrix, grid, draws, match, crossings, metrics=CORE_METRICS[1:
         lo, hi = np.quantile(signs[k] * supported[:, k], [.025, .975]) if len(supported) else (None, None)
         result[metric] = dict(delta=signs[k] * gaps[0, k] if np.isfinite(gaps[0, k]) else None,
                               conditional_lo=lo, conditional_hi=hi)
+        if fixed_index is not None:
+            # Subtract within the same source draw and restore the metric's native direction.
+            fixed_gap = candidate[:, k + 1] - curve[:, fixed_index, k + 1]
+            change = signs[k] * (gaps[:, k] - fixed_gap)
+            sampled = change[1:][keep]
+            low, high = np.quantile(sampled, [.025, .975]) if len(sampled) else (None, None)
+            result[metric].update(match_minus_fixed=change[0] if np.isfinite(change[0]) else None,
+                                  match_minus_fixed_lo=low, match_minus_fixed_hi=high)
     return result, locations
 
 
@@ -146,13 +154,13 @@ def main_round2_reference(spec, files):
     temp.replace(out / 'result.json')
 
 
-def match_complete_grid(matrix, grid, metrics, counts, draws, match, crossings):
+def match_complete_grid(matrix, grid, metrics, counts, draws, match, crossings, *, fixed_index=None):
     """Pair a metric group only on a fully scored panel, recording its own coverage."""
     target_ready = np.isfinite(matrix[:, 0]).all(axis=1)
     control_ready = np.isfinite(matrix[:, 1:]).all(axis=(1, 2))
     complete = target_ready & control_ready
     if complete.all():
-        result, locations = matched_panel(matrix, grid, draws, match, crossings, metrics)
+        result, locations = matched_panel(matrix, grid, draws, match, crossings, metrics, fixed_index=fixed_index)
         result['status'] = 'COMPLETE' if result['mean_crossings_w'] else 'NO_PANEL_PQ_CROSSING'
     else:
         status = 'INCOMPLETE_CONTROL_GRID' if target_ready.all() else 'INCOMPLETE_PAIRED_GRID'
@@ -195,7 +203,8 @@ def compare_sources(spec, files, draws, stats, match, crossings):
         counts = [count[sid] for sid in ids]
         matched, locations = match_complete_grid(core, grid, CORE_METRICS[1:], counts, draws, match, crossings)
         for j, metric in enumerate(spectral, start=len(CORE_METRICS)):
-            detail, chosen = match_complete_grid(matrix[:, :, [0, j]], grid, (metric,), counts, draws, match, crossings)
+            detail, chosen = match_complete_grid(matrix[:, :, [0, j]], grid, (metric,), counts, draws, match, crossings,
+                                                 fixed_index=spec.get('frozen_index'))
             delta = detail.pop(metric, dict(delta=None, conditional_lo=None, conditional_hi=None))
             if 'joint_fidelity_wins' in detail:
                 detail['favorable_draws'] = detail.pop('joint_fidelity_wins')
@@ -316,6 +325,9 @@ def quality_profile_rows(spec, files, panels, source_rows):
                     published = matching.get((scope, metric), {})
                     row.update(draws=value.get('draws', 0), supported_draws=value.get('supported_draws'),
                                missing_crossings=value.get('missing_crossings'), favorable_draws=value.get('favorable_draws'),
+                               match_minus_fixed=value.get('match_minus_fixed'),
+                               match_minus_fixed_lo=value.get('match_minus_fixed_lo'),
+                               match_minus_fixed_hi=value.get('match_minus_fixed_hi'),
                                k4_status=published.get('k4_status') if published.get('coverage') == 'FULL' else None)
                     if published.get('coverage') == 'PARTIAL':
                         output.append(released_spectral_subset(common, published))
@@ -359,9 +371,10 @@ def main_round2_quality(spec, files):
                 quality.extend(quality_profile_rows(one, files, panels, rows))
                 songs.extend(rows)
             tables.update({'panel_quality.csv': quality, 'paired_sources.csv': songs})
-            focus = {c: {r['metric']: r['delta'] for r in quality if r['scope'] == 'FOCUS_union'
-                         and r['control'] == c and r['comparison'] == 'matched_panel_pq'} for c in spec['control_grids']}
-            result.update(n_sources=32, n_pairs=224, n_profile_rows=len(quality), n_source_rows=len(songs), focus_matched_quality=focus)
+            focus = [r for r in quality if r['scope'] == 'FOCUS_union' and r['comparison'] == 'matched_panel_pq']
+            result.update(n_sources=32, n_pairs=224, n_profile_rows=len(quality), n_source_rows=len(songs))
+            for field, name in [('delta', 'focus_matched_quality'), ('match_minus_fixed', 'focus_quality_pq_adjustment')]:
+                result[name] = {c: {r['metric']: r[field] for r in focus if r['control'] == c} for c in spec['control_grids']}
         if 'xband_members' in spec:
             script_dir = root / 'scripts/lanes/c2'
             script_dir.mkdir(parents=True)

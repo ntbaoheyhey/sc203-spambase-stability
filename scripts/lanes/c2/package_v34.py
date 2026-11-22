@@ -97,7 +97,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
     elif entry == 'main_round2_source_pairs':
         planned_sources, purpose = 32, 'Pair frozen prompt-vocal with ' + spec['control'] + ' by source at equal strength and matched panel PQ'
     elif entry == 'main_round2_quality':
-        planned_sources, purpose = 32, 'Compare raw KL, LSD and ViSQOL across both frozen ablations and report paired panel FAD at equal strength'
+        planned_sources = 32
+        purpose = 'Measure how matching control PQ changes raw KL, LSD and ViSQOL contrasts and report FAD at equal strength'
         if spec.get('xband_only'):
             planned_sources, purpose = 28, 'Separate the locked xband contribution at FOCUS PQ from the quality effects at xband PQ'
     elif entry == 'main_round2_stem':
