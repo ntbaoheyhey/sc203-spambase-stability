@@ -1,3 +1,7 @@
+# Bàn giao C4 ngày 22/11/2026
+
+C4 đã giao đủ BLEND trên MedleyDB EXT (2.560 khóa, 40 bài) và SonicMaster VAL e001 (2.256 khóa, 24 bài). C3 có tám manifest cho mỗi tập. Mốc tiếp theo của C4 là bản phát hành X/S kế tiếp của C3 hoặc số đo selector từ C2/C3. Cập nhật mới nhất nằm trong [trạng thái lane](STATE_C4.md), [công việc tiếp theo](NEXT_ACTIONS.md) và [bàn giao e001](SONIC_VAL_BLEND_v35.md#bàn-giao-e001).
+
 # C4-v33: bộ nhớ tiếp tục
 
 C4 tiếp tục độc lập khi Antigravity không khả dụng. Đây là bộ nhớ, không phải lệnh dừng. Snapshot UTC 2026-11-20T14:33:48.224216+00:00; HEAD trước checkpoint này đã push/readback 730b897e937aeaf28ae59bd314739cbc7f36975d. Khoa học còn dang dở. Prompt là REQUEST_C4_v33.md, đã đối chiếu nguyên bytes với attachment của người dùng.
