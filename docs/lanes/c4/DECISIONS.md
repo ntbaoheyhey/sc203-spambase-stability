@@ -183,3 +183,9 @@ Mỗi tỷ lệ lấy phần giảm khoảng cách tới giọng tách từ bả
 Trong 9.950/9.950 lượt có giao PQ, cả ba bộ tách đều cho stem ứng viên gần tham chiếu hơn BLEND. Trên toàn bộ 10.000 lượt, có 8.880 lượt đạt cả tiêu chí bản phối lẫn giọng, 0 lượt chỉ đạt bản phối, 1.070 lượt chỉ đạt giọng và 50 lượt thiếu giao nên trượt cả hai. Tiêu chí bản phối yêu cầu Mel-SSIM và Multi-Mel-SNR cùng vượt BLEND ở PQ khớp và DFT0.
 
 C3 tính lại từ khoảng cách stem gốc. Cả ba hiệu phục hồi và phân loại từng lượt đều khớp. Kết quả mô tả endpoint theo bộ tách trên dữ liệu SonicMaster đã thấy khi huấn luyện. C1-143 giữ G1 đóng cho điểm đã khóa. Hai bảng gốc là `frozen_vocal_paired.csv` và `frozen_mix_vocal_joint.csv`. [Kết quả ghép và kiểm độc lập của C3, Kaggle v1](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/output)
+
+## C1-170 và C1-171 trên SonicMaster VAL
+
+Ngày 22/11, C4 giao C2/C3 biên đo chung cho ba bộ tách qua C4-v35-015. C3 đã đưa đủ C và X của 168 biến thể lên Kaggle trong 703,1594 giây CPU worker. Đó là chi phí vận chuyển và kiểm âm thanh. Suy luận PR5, thời gian nạp mô hình và thời gian phục hồi của ba arm sẽ lấy từ chính các lượt GPU có cùng hàng. Trong lần đối soát này C4 có 0 hàng timing selector từ C2. [Quy ước đã khóa](SELECTOR_TIMING_v35.md) · [Bảng thời gian và mẫu số](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
+
+C4 dùng trực tiếp cờ `focus_union` của C1-171 để dựng 84 lô cho 1.580 biến thể, giữ trọn từng bài và cùng X/S với H-C1. C4-v35-016 giao giao diện nhận manifest cho C3. Trên EXT, 20 biến thể của s001 vẫn là toàn bộ hàng đã có locator phát hành. Hai lượt tạo bảy shard tiếp theo còn QUEUED theo C3 lúc 14:26 UTC. Bước tiếp theo mở theo locator đầu vào thực tế. [Runner VAL](SONIC_VAL_BLEND_v35.md) · [Độ phủ EXT](../../../outputs/lanes/c4/requests/v35_ext_blend.json)

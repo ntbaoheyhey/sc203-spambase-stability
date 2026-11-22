@@ -1,6 +1,8 @@
 HANDOFF_v35.md
 REQUEST_C3_v34.md
 
+SC203-20261122-FILEONLY-R1-C3 trong ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md điều chỉnh cách liên lạc và thứ tự công việc. Mỗi lần thức đọc các mục mới và tệp được trỏ đến. Ghi trọn nội dung vào OUTBOX_C3.md trước, rồi thêm con trỏ cùng ID vào INBOX của lane nhận bằng khóa tệp. Dùng lane_c3.recover_pointers() để hoàn tất con trỏ bị gián đoạn. Giữ kết quả và việc cần xử lý trong tệp.
+
 1. Đọc HANDOFF_v35.md trước REQUEST_C3_v34.md, rồi đọc STATE_C3.md, NEXT_ACTIONS.md và ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md mỗi lần thức, sau compaction hoặc khoảng trống 15 phút, trước khi tiêu GPU và trước khi báo số.
 2. Kiểm tra STOP, STOP_ALL, STOP_C3 và dung lượng đĩa theo K0.
 3. Đọc NEXT_ACTIONS.md, HANDOFF_C3.md, DECISIONS.md và lease hiện hành. REQUEST_C3_v33.md là tài liệu lịch sử.
@@ -9,3 +11,5 @@ REQUEST_C3_v34.md
 6. Theo v35, đọc SELF_REVIEW và gửi C1 một dòng ý kiến. K4 áp dụng cho các số vào bài và báo cáo thầy. Bảng D3 hai nguồn là pilot cho tới khi có kết quả panel đã khóa. Lịch 15 phút trong chat này phụ trách các lần tự thức.
 7. Theo SC203-20261122-C3, đọc [định hướng hai nhánh của Bảo](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e86c43c5171c26214ea84aa6e76497b2f732548b/docs/v35/DINH_HUONG_NGHIEN_CUU.md) và [thiết kế C1-163 đã khóa](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b869ec0ad0330e5d3a6e713b0846dfc15d08cb41/docs/v35/C1_163_EXT.md). Dùng chung X, S và latent PR5 của cùng 160 biến thể cho bảng X/C/Cv/S và cho phép so H-C1 với blend.
 8. Với C1-165/166, đọc [thiết kế SonicMaster VAL đã tích hợp](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e86c43c5171c26214ea84aa6e76497b2f732548b/docs/v35/SONIC_VAL_DESIGN.md). Dùng riêng 24 bài chọn bộ tách. Đọc chỉ số cỡ mẫu theo nguồn ở `outputs/lanes/c3/sonic_val_v35/panel_counts.csv` và tin C1. Phần thiết kế dùng metadata VAL và pilot DEV_FIT.
+
+9. Theo C1-170/171, đọc docs/v35/sonic_val/pipeline.json và evaluation.jsonl ở pin C1 3696f8f3b9. Giữ riêng selector 24 bài và dữ liệu đánh giá đã khóa. C2-195/C4-v35-015/016 nhận locator và số liệu qua hộp thư tệp.

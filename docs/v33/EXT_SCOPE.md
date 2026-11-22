@@ -59,6 +59,8 @@ C3 đối chiếu 94 bài EXT với 23.500 tên nguồn TRAIN. Có 85 bài có t
 
 Bảng C1 đã gán 160 công thức cho đủ 40 bài. C3 dùng cùng X, S và latent cho hai phép so. Phần I đo X/C/Cv/S bằng ba bộ tách với stem gốc. Phần II so H-C1 với blend ở cùng PQ. [Thiết kế và giao diện shard](../v35/C1_163_EXT.md) · [Bảng công thức](../v34/EXT_FOCUS_RECIPES.csv)
 
+Ở lần xuất s001 trước điểm giọng X/S, bảng X/C/Cv/S có 0/5 bài ghép đủ. Cả sáu cột ở mỗi bộ tách và panel dùng chung tập hàng hữu hạn, cùng trọng số và cùng lượt chọn bài. C1-161 vẫn dùng 38 bài cho phép so riêng hai phiên bản sạch trên panel tham chiếu. [Đầu ra bình thường khi X/S còn thiếu](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-before-xs-r1/localisation.csv) · [Lý do theo từng hàng](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-before-xs-r1/per_variant.csv)
+
 ## Phạm vi các hiệu ứng âm học
 
 Căn cứ cho giới hạn về RIR là [hồ sơ asset C3](../lanes/c3/EXT_ASSET_BLOCKERS_v33.md) và [hồ sơ nguồn dữ liệu](../lanes/c3/EXT_LICENSE_v33.md), đã tích hợp từ pin `321b22762c64b2f500a24f77c6920c474d96e889` tại `a85f45b39522bed302c8c6465599e511b068c558`. C3 đã thử trang hiện hành, tìm kiếm được lập chỉ mục và bản lưu trữ. Tám Read Me chính thức xác nhận khác biệt channel/rate nhưng không cung cấp bằng chứng license cần thiết hoặc phép tiền xử lý của SonicMaster.

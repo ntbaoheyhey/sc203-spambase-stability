@@ -201,8 +201,8 @@ def submit(folder):
     owner,ref=m['account'],m['kernel_ref']
     c4_guard(owner,ref)
     meta=read_json(folder/'kernel-metadata.json')
-    ext_blend = m['authority'].get('phase') == 'v35-ext-blend'
-    if ext_blend:
+    frozen_blend = m['authority'].get('phase') in ('v35-ext-blend', 'v35-val-blend')
+    if frozen_blend:
         from ext_blend_job_v35 import validate_job, verify_mounts
         validate_job(folder, m, meta)
     elif (m['authority'].get('phase') not in ('v34-dev-fit','v35-d3') or m['authority']['split']!='DEV_FIT'
@@ -238,7 +238,7 @@ def submit(folder):
             raise RuntimeError('Kaggle session limit or insufficient session time')
         check_local(ROOT)
         c4_guard(owner,ref)
-        if ext_blend:
+        if frozen_blend:
             verify_mounts(api, m['source_versions'])
         from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest
         request=ApiSaveKernelRequest()

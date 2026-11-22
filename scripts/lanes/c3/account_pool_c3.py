@@ -57,6 +57,15 @@ def ext_shared_output(kind, ref):
     return kind == 'kernel' and bool(re.fullmatch(r'sc203-c3-v34-ext-shared-s00[1-8](?:-s00[1-8])?-r[1-9][0-9]*', slug))
 
 
+def selector_shared_output(kind, ref):
+    slug = ref.partition('/')[2]
+    return kind == 'kernel' and bool(re.fullmatch(r'sc203-c3-v34-val-selector-pr5-24-r[1-9][0-9]*', slug))
+
+
+def selector_stage_output(kind, ref):
+    return kind == 'kernel' and bool(re.fullmatch(r'sc203-c3-v34-val-selector-stage24-r[1-9][0-9]*', ref.partition('/')[2]))
+
+
 def validate_output_audience(record, kind, ref, recipients):
     """Only current C2/C4 viewers may receive a C3 v33 output release."""
     assert record['version'] >= 3 and record['authority'] == 'C1'
@@ -68,7 +77,9 @@ def validate_output_audience(record, kind, ref, recipients):
         ('kernel', 'lquangnhtt/sc203-v25-t6-vocals-train198-r1'): {'sirvesta128'},
         ('dataset', WHEELS_REF): {'sirvesta128', 'doanemily'},
     }
-    if (kind, ref) in legacy_readers:
+    if selector_shared_output(kind, ref) or selector_stage_output(kind, ref):
+        assert set(recipients) <= {'doanemily', 'hoangan269'}
+    elif (kind, ref) in legacy_readers:
         assert set(recipients) <= legacy_readers[kind,ref] & set(record['leases']['C2'])
         if 'doanemily' in recipients:
             assert record['version'] >= 4
@@ -101,7 +112,8 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
             internal_v34 = (not output_release and kind == 'kernel'
                             and owner in lease['leases']['C3']
                             and ref.startswith(owner + '/sc203-c3-v34-'))
-            shared_release = output_release and ext_shared_output(kind, ref)
+            shared_release = output_release and (ext_shared_output(kind, ref) or selector_shared_output(kind, ref)
+                                                 or selector_stage_output(kind, ref))
             wheels_release_v34 = output_release and kind=='dataset' and ref==WHEELS_REF and 'doanemily' in recipients
             save_legacy_record = not (internal_v34 or wheels_release_v34 or shared_release)
             if internal_v34 or shared_release:

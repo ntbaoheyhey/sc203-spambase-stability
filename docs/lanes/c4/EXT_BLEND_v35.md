@@ -15,6 +15,8 @@ Phép kiểm phát triển đã đạt trên một nguồn, một hàng có đ�
 
 Shard EXT đầu tiên s001 đã giao C3 đủ 320 khóa cho 5 bài/20 biến thể. Worker tạo 280 WAV trong 53,103 giây và tái dùng 40 locator đầu mút. Chỉ mục toàn panel ghi ref/version/path/SHA của từng manifest, các row_id còn thiếu và chi phí đo theo lượt. Thời gian worker cộng qua các lượt có result.json. [Chỉ mục tám shard](../../../outputs/lanes/c4/requests/v35_ext_blend.json) · [Chi phí s001](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-s001-7832aa0ef5d3-r1/collected/c4-ext-blend/result.json)
 
+Trên riêng 5 bài/20 biến thể của s001, C3-v35-060 đã kiểm độc lập đường BLEND. PQ trung bình của H-C1 là 6,90722, cao hơn PQ cực đại 6,77744 của BLEND. Theo luật C1-163, cả hai hiệu fidelity ở PQ trung bình của H-C1 đều chưa ước lượng được trên shard này. Có 865/10.000 lượt bootstrap theo bài đạt giao PQ. Phép so chính dùng panel 40 bài sau khi các shard được chấm. [Tọa độ 16 nút và ứng viên](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/83ce298eac92c06251fcd123d2893c618c89d58a/outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/arm_coordinates.csv) · [Miền giao và CI95 có điều kiện](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/83ce298eac92c06251fcd123d2893c618c89d58a/outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/matched.csv)
+
 Từ gốc worktree C4, dùng Python có Kaggle SDK của dự án. Lấy ba thành phần của locator từ thông báo phát hành của C3. Lệnh prepare có thể đọc trực tiếp JSON nhỏ từ đúng phiên bản Kaggle hoặc nhận bản JSON C3 đã thu làm đối số sau tên tài khoản. Worker đối chiếu SHA-256 với manifest thực tế trên Kaggle.
 
 ~~~sh

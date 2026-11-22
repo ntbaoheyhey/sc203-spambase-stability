@@ -63,7 +63,7 @@ def recorded_uses():
     return result, named
 
 
-def main():
+def val_rows():
     receipt = json.loads((META/'receipt.json').read_bytes())
     assert receipt['revision'] == REV and receipt['audio_accessed'] is False
     rows = defaultdict(list)
@@ -77,6 +77,11 @@ def main():
             if meta['split'] == 'val':
                 row = row_from_metadata(obj, shard, i, line)
                 rows[row['source_id']].append(row)
+    return rows
+
+
+def main():
+    rows = val_rows()
     known, named = recorded_uses()
     by_source = []
     for sid, variants in sorted(rows.items()):

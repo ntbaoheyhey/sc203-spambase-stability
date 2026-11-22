@@ -1,4 +1,6 @@
-# Bàn giao C3 · Vòng hai trên DEV_FIT32
+# Bàn giao C3 · SonicMaster VAL và MedleyDB
+
+Công việc hiện hành theo SC203-20261122-FILEONLY-R1-C3 nằm ở [NEXT_ACTIONS](NEXT_ACTIONS.md#sc203-20261122-fileonly-r1-c3). Bàn giao qua OUTBOX_C3.md và con trỏ cùng ID trong INBOX của lane nhận.
 
 C1-168 đã có [hai cột C/Cv cho 38 bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-clean-levels40-r1/SUMMARY.md). Trên riêng 5 bài/20 biến thể s001, PQ 6,90722 của H-C1 vượt miền trung bình của 16 nút blend. K4 xác nhận 865/10.000 lượt theo bài có giao và 9.135 lượt thiếu. [Bảng s001 cùng điều kiện lấy CI](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/matched.csv).
 

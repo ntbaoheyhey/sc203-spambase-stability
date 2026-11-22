@@ -49,11 +49,82 @@ class ExternalAnalysis(unittest.TestCase):
             table,detail=panel.localise(dict(catalog=sources,rows=rows,clean=clean),scores)
         self.assertEqual(len(detail),24)
         self.assertTrue(all(r['reason']=='V_BELOW_THRESHOLD' for r in detail if r['source_id']=='two'))
-        self.assertEqual(next(r for r in detail if r['row_id']=='one-comp' and r['model']==panel.MODELS[0])['reason'],'MISSING_X_OR_S')
+        self.assertEqual(next(r for r in detail if r['row_id']=='one-comp' and r['model']==panel.MODELS[0])['reason'],'MISSING_X')
         at=lambda group:next(r for r in table if r['panel']==group and r['model']==panel.MODELS[0]
                              and r['weighting']=='song' and r['endpoint']=='S_minus_X')
         self.assertEqual(at('pooled')['n_songs'],0)
         self.assertAlmostEqual(at('dark')['estimate'],-.2)
+
+
+    def test_four_versions_use_the_same_tracks_weights_and_draws(self):
+        artists = dict(a='duo', b='duo', c='solo1', d='solo2', quiet='guest')
+        active = ['a', 'b', 'c', 'd']
+        catalog = {sid: {'credited_artist': artist} for sid, artist in artists.items()}
+        rows = [dict(row_id=f'{sid}-{fault}', source_id=sid, effect=fault)
+                for sid in artists for fault in panel.EFFECTS]
+        clean, scores, expected = [], {}, {}
+        for i, (sid, artist) in enumerate(artists.items(), 1):
+            c, cv = i / 10, (i + 1) ** 2 / 100
+            for model in panel.MODELS:
+                clean.append(dict(source_id=sid, credited_artist=artist, model=model,
+                                  active=sid != 'quiet', upstream_stem_note='', d_clean_original=c,
+                                  d_codec_original=cv))
+            for j, fault in enumerate(panel.EFFECTS):
+                x, restored = (i + j) / 10, (2 * i + j) ** 2 / 100
+                expected[sid, fault] = [c, cv, x, restored, cv - c, restored - x]
+                for model in panel.MODELS:
+                    for arm, value in [('X', x), ('S', restored)]:
+                        scores[f'{sid}-{fault}', arm, model] = {'distance': value}
+
+        demucs, scnet, melband = panel.MODELS
+        del scores['c-comp', 'X', demucs]
+        scores['d-volume', 'S', scnet] = {'distance': None}
+        spec = dict(catalog=catalog, rows=rows, clean=clean)
+        with patch.object(panel, 'DRAWS', 97):
+            table, detail = panel.localise(spec, scores, {('d-volume', 'S', scnet): 'extraction failed'})
+
+        self.assertEqual(len(detail), len(rows) * len(panel.MODELS))
+        details = {(row['row_id'], row['model']): row for row in detail}
+        self.assertEqual(details['c-comp', demucs]['reason'], 'MISSING_X')
+        self.assertEqual(details['d-volume', scnet]['reason'], 'MISSING_S (extraction failed)')
+        self.assertIsNotNone(details['d-volume', scnet]['d_X'])
+        self.assertTrue(all(row['reason'] == 'V_BELOW_THRESHOLD' for row in detail if row['source_id'] == 'quiet'))
+
+        endpoints = ['C', 'Cv', 'X', 'S', 'Cv_minus_C', 'S_minus_X']
+        for model in (demucs, scnet, melband):
+            for group in ('pooled', *panel.EFFECTS):
+                tracks = active.copy()
+                if model == demucs and group in ('pooled', 'comp'):
+                    tracks.remove('c')
+                if model == scnet and group in ('pooled', 'volume'):
+                    tracks.remove('d')
+                faults = panel.EFFECTS if group == 'pooled' else [group]
+                rows_for_group = [r for r in detail if r['model'] == model and r['effect'] in faults]
+                flag = 'eligible_pooled' if group == 'pooled' else 'eligible_per_fault'
+                self.assertEqual({r['source_id'] for r in rows_for_group if r[flag]}, set(tracks))
+                songs = np.array([np.mean([expected[sid, fault] for fault in faults], axis=0) for sid in tracks])
+                names = sorted({artists[sid] for sid in tracks})
+                by_artist = np.array([songs[[artists[sid] == name for sid in tracks]].mean(axis=0) for name in names])
+                for weight, data in [('song', songs), ('artist', by_artist)]:
+                    ix = np.random.default_rng(20261120).integers(len(data), size=(97, len(data)))
+                    lo, hi = np.quantile(data[ix].mean(axis=1), [.025, .975], axis=0)
+                    summary = {r['endpoint']: r for r in table
+                               if (r['model'], r['panel'], r['weighting']) == (model, group, weight)}
+                    self.assertEqual(set(summary), set(endpoints))
+                    for j, endpoint in enumerate(endpoints):
+                        r = summary[endpoint]
+                        self.assertEqual((r['n_songs'], r['n_artists'], r['n_variants']),
+                                         (len(tracks), len(names), len(tracks) * len(faults)))
+                        np.testing.assert_allclose([r['estimate'], r['ci95_low'], r['ci95_high']],
+                                                   [data[:, j].mean(), lo[j], hi[j]], atol=1e-14)
+
+        clean[0]['d_clean_original'] = float('nan')
+        with patch.object(panel, 'DRAWS', 17):
+            _, detail = panel.localise(spec, scores)
+        nonfinite = next(r for r in detail if r['row_id'] == 'a-dark' and r['model'] == demucs)
+        self.assertEqual(nonfinite['reason'], 'NONFINITE_C')
+        self.assertIsNone(nonfinite['d_C'])
+        self.assertFalse(nonfinite['eligible_pooled'])
 
 
 if __name__=='__main__':

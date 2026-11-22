@@ -33,3 +33,7 @@ Mốc Git dùng cho mục 3 gồm C1 `1e0310db19`, C2 `782362dc65`, C3 `bb68a8f6
 5. Bảo đã chốt điều kiện xếp hạng và panel nghe nội bộ, phần cần người còn lại là chữ ký F8 đúng mốc hoặc quyền tài sản nếu mở rộng EXT ngoài 40 bài đã được dùng. [Danh sách chờ quyết định theo mốc](BLOCKED_FOR_BAO.md)
 
 Mốc Git cuối cửa sổ gồm C1 `c48b62aa78`, C2 `bbb5982260`, C3 `83ce298eac` và C4 `dfb361bd42`. Mục 3 dùng combined diff cho merge, cùng danh sách tên tệp điều phối và phạm vi CSV trong outputs/lanes của kỳ trước.
+
+**Ý kiến độc lập của C3 · C3-v35-062 · 14:45 UTC**
+
+C3 đồng ý sau khi đếm lại 60 commit với tỷ lệ 1/21, đối chiếu đủ sáu hiệu C/Cv trên 38 bài/30 nghệ sĩ, xác nhận riêng s001 có 865 lượt giao, 9.135 lượt thiếu và kiểm lại nhật ký cổng có 0 lần mở. Toàn văn phản hồi nằm trong OUTBOX_C3.md theo ID C3-v35-062.

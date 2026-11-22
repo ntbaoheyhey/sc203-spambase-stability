@@ -59,38 +59,55 @@ the target power at every planned sample size in simulation.
 \end{abstract}
 
 \section{Introduction}
-Music restoration should remove unwanted degradation while retaining the
-musical identity and detail of the recording. A generative system can
-produce a plausible result without preserving all of those details.
-SonicMaster~\cite{sonicmaster} provides a useful setting for studying this
-distinction: its prompt-conditioned latent model addresses 19 degradation
-types in five groups, followed by waveform reconstruction through an
-audio autoencoder. The waveform decoder sees the restored latent, but
-need not directly recover every detail still available in the input.
+SonicMaster~\cite{sonicmaster} restores 19 degradation types in
+five groups using a prompt-conditioned latent model. A plausible
+restoration can alter musical detail. The waveform decoder receives
+the restored latent, while the degraded recording $X$ may retain
+useful detail or carry unwanted noise, reverberation and clipping.
+We compare a decoder reading $X$ with blending $X$ and the frozen
+output $S$ at matched quality~\cite{blau} (Table~\ref{tab:matchedmethod}).
+We also localize vocal changes relative to clean $C$ with three separators.
 
-Let $C$ be the clean recording, $X$ its degraded observation, and $S$ the
-frozen system output. We ask whether an additional path from $X$ into
-the decoder can improve the fidelity--quality tradeoff. The path could
-also reintroduce noise, reverberation, clipping, or an unwanted spectral
-shape. Fidelity alone is therefore insufficient: copying $X$ can score
-well on some reference-based measures while failing the restoration task.
-The perception--distortion perspective~\cite{blau} motivates evaluating
-an operating curve instead of one favorable metric.
+SonicMasterDataset is the primary corpus. We reserved 24 validation
+tracks for input-separator selection and 307 separate tracks for evaluation
+(279 FOCUS, 213 vocal). Validation loss can guide upstream checkpoint
+choice, so exposure of the released weights remains uncertain.
+MedleyDB supplies recorded vocals for a supplementary check.
 
-We test whether the frozen decoder can preserve more detail than
-waveform blending at matched quality and use three separators to
-localize changes to vocals. We expect input access to help most for
-approximately reversible errors. SonicMaster validation has up to
-279 FOCUS tracks and 213 vocal tracks after history exclusions
-and reserving 24 for separator selection. Validation loss can guide
-upstream checkpoint choice, so exposure of the released weights
-remains uncertain. Recorded MedleyDB stems supply an external reference.
+\begin{table}[ht]
+\centering
+\renewcommand{\thetable}{M}
+\begingroup
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}Y c c@{}}
+\toprule
+Endpoint & SonicMaster Dev & MedleyDB s001\\
+\midrule
+Mel-SSIM & $+.070\,[.037,.090]$ & \pending\, $[-.217,-.010]$\\
+MMSNR (dB) & $+.268\,[-.027,.627]$ & \pending\, $[-14.282,-.082]$\\
+ViSQOL & $+.091\,[.048,.128]$ & \pending\, $[-.502,-.199]$\\
+HTDemucs vocal & $+.067\,[.051,.088]$ & \pending\\
+SCNet-small & $+.057\,[.037,.078]$ & \pending\\
+Mel-Band RF & $+.070\,[.055,.088]$ & \pending\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\caption{H-C1 against blend at matched mixture PQ. Positive values
+mean higher fidelity or smaller vocal distance. SonicMaster development
+used 28 tracks/140 mixtures (9,768 matches) and 17/119 vocals against
+separated clean vocals (9,950 matches). On s001 (5 tracks/20 mixtures),
+mean H-C1 PQ was 6.907 versus a blend maximum of 6.777. Of 10,000
+track draws, 865 matched and 9,135 missed. Artist weighting matched
+832 draws. Brackets give 95\% intervals within matched track draws.
+External vocal scores are pending.}
+\label{tab:matchedmethod}
+\end{table}
 
 \section{Related Work and Scope}
 LOUDAR~\cite{loudar} combines a diffusion prior with latent operator
-optimization. DiTSE and VoiceBridge~\cite{ditse,voicebridge} address
-fidelity in speech. Music adds overlapping instruments and voices
-whose relative levels and timbres can change under restoration.
+optimization. DiTSE and VoiceBridge~\cite{ditse,voicebridge} study
+speech fidelity. Music adds overlapping vocal and instrumental timbres.
 
 FlashSR~\cite{flashsr} supplies low-resolution waveform features to
 multiple layers of a music super-resolution vocoder.
@@ -102,12 +119,9 @@ observation: reverberant phase can impair speech quality.
 StableSR~\cite{stablesr} varies the strength of decoder conditioning
 to study the fidelity--realism tradeoff in images.
 
-These precedents motivate two distinct comparisons in music. A
-waveform blend tests how much of the same tradeoff is available
-through mixing alone. A matched adapter conditioned on $S$ tests
-whether the degraded observation $X$ supplies additional
-information. Both controls matter when the decoder may also
-benefit from adapting to predicted latents.
+Blending tests how much fidelity can be recovered by mixing alone.
+An otherwise matched adapter reading $S$ tests whether $X$ supplies
+information beyond adaptation to predicted latents.
 
 \clearpage
 \section{Input-Aware Decoding}
@@ -689,11 +703,10 @@ pooling variance for seven singleton profiles gave 21.79\% power
 for PQ at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
 
 % C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
-On MedleyDB, the clean codec increased each separator's distance
-to the recorded vocal (Table~\ref{tab:confirm}). Four degraded inputs
-per track extend the analysis to $X$, $S$ and H-C1 versus matched
-blend. One \splitname{Confirm} analysis is planned. The official
-run requires signed F8 and pinned system hashes.
+On MedleyDB, the clean-only analysis paired 38 tracks. The four-version
+analysis uses all four signals on the same tracks for every column
+(Table~\ref{tab:confirm}). One \splitname{Confirm} analysis is planned.
+The official run requires signed F8 and pinned system hashes.
 
 \begin{table}[ht]
 \centering
@@ -708,13 +721,16 @@ $C$ & \scoreci{.429}{.334}{.541} & \scoreci{.377}{.281}{.491} & \scoreci{.375}{.
 $C_v$ & \scoreci{.764}{.678}{.860} & \scoreci{.734}{.645}{.832} & \scoreci{.782}{.688}{.887}\\
 $\Delta$ track & \scoreci{.335}{.295}{.372} & \scoreci{.357}{.313}{.398} & \scoreci{.407}{.346}{.470}\\
 $\Delta$ artist & \scoreci{.341}{.293}{.388} & \scoreci{.367}{.313}{.418} & \scoreci{.415}{.338}{.493}\\
+\midrule
+Quartet tracks & 0/5 & 0/5 & 0/5\\
 \bottomrule
 \end{tabular*}
 \endgroup
-\caption{Distance to recorded vocal $v$ on 38/40 tracks (30 artist
-credits). $C,C_v$ weight tracks equally. For separator $z$,
-$\Delta=d(z(C_v),v)-d(z(C),v)$. Brackets give 95\% intervals
-from 10,000 track or artist-cluster resamples.}
+\caption{Clean-only distances to recorded vocal $v$ on 38/40 tracks
+(30 artist credits). The $C,C_v$ rows average tracks. For separator $z$, $\Delta=d(z(C_v),v)-d(z(C),v)$.
+Brackets use 10,000 track or artist draws (95\%). Before s001 had
+$X,S$ vocal scores, the quartet $X,C,C_v,S$ had zero paired tracks
+and no estimates or intervals.}
 \label{tab:confirm}
 \end{table}
 

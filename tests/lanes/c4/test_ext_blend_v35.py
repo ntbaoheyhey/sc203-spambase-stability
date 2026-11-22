@@ -23,8 +23,9 @@ def released(row_id):
                 reason="", x=locator(row_id+"/X.flac"), s=locator(row_id+"/S.wav"), latent=locator(row_id+"/z.npz"))
 
 
-def fake_audio(root, out, row, ref):
+def fake_audio(root, out, row, ref, *, native_input=False):
     records = []
+    (out / row["row_id"]).mkdir()
     for level in blend.LEVELS:
         audio = {0: row["s"], 100: row["x"]}.get(level)
         if audio is None:
@@ -158,7 +159,7 @@ class ExtBlendContract(unittest.TestCase):
             summary = dict(status="COMPLETE_C4_BLEND_GRID", all_pass=True, kernel_ref=ref, shard_id="s001",
                            design_commit=blend.DESIGN, split="EXT", n_ready_keys=16, n_expected_keys=16,
                            n_aliases=2, new_waveforms=14, n_new_rows=1, n_sources=1,
-                           new_waveform_bytes=112, wall_s=1.0)
+                           new_waveform_bytes=112, wall_s=1.0, cpu_s=0.8, gpu_h=0)
             (out / "result.json").write_text(json.dumps(summary))
             with (patch.object(jobs, "job_folder", return_value=folder),
                   patch.object(jobs, "recipes", return_value=recipe), patch.object(jobs, "save_coverage"),

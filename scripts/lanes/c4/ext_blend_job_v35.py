@@ -12,9 +12,11 @@ import subprocess
 import tempfile
 
 from dispatch_io import read_json, write_json
-from ext_blend_v35 import DESIGN, FREEZE, LEVELS, OUT, check_release, checked_locator, retained_rows
+from ext_blend_v35 import (DESIGN, FREEZE, LEVELS, OUT, VAL_DESIGN, VAL_OUT, check_release,
+                           checked_locator, retained_rows, same_file, val_release)
 from guards import ROOT, c4_guard, check_local, job_folder
 from package_c4 import build_source, unpack
+from sonic_val_roster_v35 import registered_batches
 
 
 BASE = Path("outputs/lanes/c4")
@@ -83,20 +85,31 @@ def development():
 def prior_manifests(shard, *, require_collected=False):
     """Earlier partial releases retain their waveform locators, including after a terminal worker error."""
     manifests = []
-    for folder in sorted(JOBS.glob(f"c4-v35-ext-blend-{shard}-*")):
+    is_val = shard.startswith("v")
+    design, out = (VAL_DESIGN, VAL_OUT) if is_val else (DESIGN, OUT)
+    family = "val" if is_val else "ext"
+    for folder in sorted(JOBS.glob(f"c4-v35-{family}-blend-{shard}-*")):
         job_path = folder / "manifest.json"
         if job_path.is_file():
             job = read_json(job_path)
-            if job["authority"]["design_commit"] != DESIGN:
+            if job["authority"]["design_commit"] != design:
                 continue
             if require_collected and not job.get("end_utc") and job["status"] != "SUBMISSION_REJECTED":
                 raise ValueError(f"Reconcile {folder.name} before starting another release for {shard}")
-        path = folder / "collected" / OUT / "manifest.json"
+        path = folder / "collected" / out / "manifest.json"
         if path.is_file():
             manifest = read_json(path)
-            if manifest["design_commit"] == DESIGN:
+            if manifest["design_commit"] == design:
                 manifests.append((folder, manifest))
-    return manifests
+    def issued(item):
+        folder, _ = item
+        job_path = folder / "manifest.json"
+        if job_path.is_file():
+            when = read_json(job_path).get("created_utc")
+            if when:
+                return datetime.fromisoformat(when).timestamp()
+        return (folder / "collected" / out / "manifest.json").stat().st_mtime
+    return sorted(manifests, key=issued)
 
 
 def source_versions(locator, rows):
@@ -143,26 +156,35 @@ def released_json(owner, locator):
     return bytes(payload)
 
 
-def prepare(owner, *, release_path=None, locator=None, attempt=1, viewer="vanthinhh"):
+def prepare(owner, *, release_path=None, locator=None, attempt=1, viewer="vanthinhh", val_shard=None):
     check_local(ROOT)
+    design, out = (VAL_DESIGN, VAL_OUT) if val_shard else (DESIGN, OUT)
+    lease = c4_guard(owner)
     if attempt < 1:
         raise ValueError("Attempt must be positive")
     if locator is None:
-        if release_path is not None:
-            raise ValueError("An EXT release needs its original locator")
+        if release_path is not None or val_shard:
+            raise ValueError("A production release needs its original locator")
         spec, release = development()
     else:
         checked_locator(locator)
+        if locator["ref"].split("/")[0] not in lease["leases"]["C3"]:
+            raise ValueError("Expected the private release issued by C3")
         data = Path(release_path).read_bytes() if release_path is not None else released_json(owner, locator)
         release = json.loads(data)
-        shard = release["shard_id"]
+        if val_shard:
+            expected = registered_batches()[val_shard]
+            release = val_release(release, val_shard, expected)
+        else:
+            expected = recipes(release["shard_id"])
         if locator.get("sha256", digest(data)) != digest(data):
             raise ValueError("Local input manifest does not match its published digest")
-        spec = dict(split="EXT", shard_id=shard, expected=recipes(shard), input_manifest=locator,
+        spec = dict(split="SONIC_VAL" if val_shard else "EXT", shard_id=release["shard_id"], expected=expected, input_manifest=locator,
                     manifest_sha256=digest(data))
     shard = spec["shard_id"]
-    inputs = check_release(release, DESIGN, shard, spec["expected"], development=shard == "dev")
-    name = f"c4-v35-ext-blend-{shard}"
+    inputs = check_release(release, design, shard, spec["expected"], require_latent=spec["split"] == "EXT")
+    family = "val" if val_shard else "ext"
+    name = f"c4-v35-{family}-blend-{shard}"
     if shard != "dev":
         release_key = (locator["ref"], locator["version"], locator["path"], spec["manifest_sha256"])
         name += "-" + digest(json.dumps(release_key).encode())[:12]
@@ -174,8 +196,8 @@ def prepare(owner, *, release_path=None, locator=None, attempt=1, viewer="vanthi
         fcntl.flock(lock, fcntl.LOCK_EX)
         if folder.exists():
             if not (folder / "manifest.json").is_file():
-                published = read_json(folder / "collected" / OUT / "manifest.json")
-                summary = read_json(folder / "collected" / OUT / "result.json")
+                published = read_json(folder / "collected" / out / "manifest.json")
+                summary = read_json(folder / "collected" / out / "result.json")
                 if published["input_manifest"] != spec["input_manifest"] or summary["kernel_ref"] != ref:
                     raise ValueError(f"Archived package differs at {folder}")
                 return folder
@@ -183,25 +205,35 @@ def prepare(owner, *, release_path=None, locator=None, attempt=1, viewer="vanthi
             if job["kernel_ref"] != ref or job["input_manifest"] != spec["input_manifest"] or job["manifest_sha256"] != spec["manifest_sha256"]:
                 raise ValueError(f"Conflicting prepared release at {folder}")
             return folder
-        previous = [] if shard == "dev" else [m for _, m in prior_manifests(shard, require_collected=True)]
-        done = retained_rows(previous, DESIGN, shard, spec["expected"])
+        collected = [] if shard == "dev" else prior_manifests(shard, require_collected=True)
+        previous = [m for _, m in collected]
+        done = retained_rows(previous, design, shard, spec["expected"])
+        for rid in inputs.keys() & done.keys():
+            if inputs[rid]["status"] != "READY" or any(
+                    not same_file(inputs[rid][arm], done[rid][0][arm]) for arm in ("x", "s")):
+                raise ValueError(f"C3 changed a previously rendered pair for {rid}")
+        if done.keys() == spec["expected"].keys():
+            for prior_folder, old in reversed(collected):
+                if len(retained_rows([old], design, shard, spec["expected"])) == len(done):
+                    return prior_folder
         versions = source_versions(spec["input_manifest"], [r for rid, r in inputs.items() if rid not in done])
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         files = {path: subprocess.check_output(["git", "show", f"{revision}:{path}"], text=True) for path in FILES}
         if any(Path(p).read_text() != s for p, s in files.items()):
             raise ValueError("Commit the worker source before packaging this version")
-        checkpoint = dict(design_commit=DESIGN, shard_id=shard, freeze_commit=FREEZE,
+        checkpoint = dict(design_commit=design, shard_id=shard, freeze_commit=FREEZE,
+                          issues={rid: issue for m in previous for rid, issue in m.get("issues", {}).items()},
                           source_inputs={rid: pair for rid, (pair, _) in done.items()},
                           rows=[row for _, grid in done.values() for row in grid])
-        spec.update(design_commit=DESIGN, freeze_commit=FREEZE, kernel_ref=ref, previous=[checkpoint] if done else [],
+        spec.update(design_commit=design, freeze_commit=FREEZE, kernel_ref=ref, previous=[checkpoint] if previous else [],
                     source_hashes={p: digest(s.encode()) for p, s in files.items()})
         script = build_source(files, spec, "ext_blend_v35")
         meta = dict(id=ref, title=ref.split("/")[1], code_file="run.py", language="python", kernel_type="script",
                     is_private=True, enable_gpu=False, enable_internet=False, kernel_sources=sorted(versions), dataset_sources=[])
-        authority = dict(phase="v35-ext-blend", arm="BLEND16", split=spec["split"], design_commit=DESIGN, freeze_commit=FREEZE)
+        authority = dict(phase=f"v35-{family}-blend", arm="BLEND16", split=spec["split"], design_commit=design, freeze_commit=FREEZE)
         job = dict(account=owner, kernel_ref=ref, status="PREPARED", study="C4", authority=authority,
                    code_commit=revision, script_sha256=digest(script.encode()), timeout_s=3600,
-                   result_path=OUT+"/result.json", collect_roots=[OUT], collect_paths=[OUT+"/result.json", OUT+"/manifest.json"],
+                   result_path=out+"/result.json", collect_roots=[out], collect_paths=[out+"/result.json", out+"/manifest.json"],
                    input_manifest=spec["input_manifest"], manifest_sha256=spec["manifest_sha256"], source_versions=versions,
                    start_utc=None, end_utc=None, shard_id=shard, claim_id="H-B", attempt=attempt, output_viewer=viewer,
                    created_utc=datetime.now(timezone.utc).isoformat(), new_test_compute=False)
@@ -215,9 +247,11 @@ def prepare(owner, *, release_path=None, locator=None, attempt=1, viewer="vanthi
 
 def validate_job(folder, job, meta):
     spec = unpack(folder / "run.py")["spec"]
-    if (job["authority"] != dict(phase="v35-ext-blend", arm="BLEND16", split=spec["split"],
-                                 design_commit=DESIGN, freeze_commit=FREEZE)
-            or spec["split"] not in ("EXT","DEV_FIT") or spec["design_commit"] != DESIGN
+    is_val = spec["split"] == "SONIC_VAL"
+    design, phase = (VAL_DESIGN, "v35-val-blend") if is_val else (DESIGN, "v35-ext-blend")
+    if (job["authority"] != dict(phase=phase, arm="BLEND16", split=spec["split"],
+                                 design_commit=design, freeze_commit=FREEZE)
+            or spec["split"] not in ("EXT","DEV_FIT","SONIC_VAL") or spec["design_commit"] != design
             or spec["freeze_commit"] != FREEZE or spec["kernel_ref"] != job["kernel_ref"]
             or spec["input_manifest"] != job["input_manifest"] or spec["manifest_sha256"] != job["manifest_sha256"]
             or not meta["is_private"] or meta["id"] != job["kernel_ref"] or meta["enable_gpu"]
@@ -227,6 +261,8 @@ def validate_job(folder, job, meta):
         raise ValueError("EXT membership differs from the frozen recipe table")
     if spec["split"] == "DEV_FIT" and spec["expected_pcm"] != development()[0]["expected_pcm"]:
         raise ValueError("Development control differs from the baseline evidence")
+    if is_val and spec["expected"] != registered_batches()[spec["shard_id"]]:
+        raise ValueError("VAL batch differs from the C1-165 registration")
 
 
 def verify_mounts(api, versions):
@@ -237,20 +273,21 @@ def verify_mounts(api, versions):
             raise ValueError(f"Expected private {ref} v{version}; reconcile the released mount")
 
 
-def coverage():
+def coverage(split="EXT"):
+    is_val = split == "SONIC_VAL"
+    design, out = (VAL_DESIGN, VAL_OUT) if is_val else (DESIGN, OUT)
+    batches = registered_batches() if is_val else {f"s{n:03}": recipes(f"s{n:03}") for n in range(1, 9)}
     shards = []
     sources = set()
     totals = dict(new_waveforms=0, new_waveform_bytes=0, worker_s=0.0, cpu_s=0.0, gpu_h=0.0)
-    for n in range(1, 9):
-        shard = f"s{n:03}"
-        expected = recipes(shard)
+    for shard, expected in batches.items():
         collected = prior_manifests(shard)
-        done = retained_rows([m for _, m in collected], DESIGN, shard, expected)
+        done = retained_rows([m for _, m in collected], design, shard, expected)
         sources.update(expected[rid]["source_id"] for rid in done)
         locators = []
         for folder, manifest in collected:
             ref = manifest.get("kernel_ref")
-            result_path = folder / "collected" / OUT / "result.json"
+            result_path = folder / "collected" / out / "result.json"
             measured = read_json(result_path) if result_path.is_file() else None
             if not ref:
                 ref = measured["kernel_ref"]
@@ -261,23 +298,28 @@ def coverage():
                 for key in cost:
                     totals[key] += cost[key]
             manifest_file = result_path.with_name("manifest.json")
-            locators.append(dict(ref=ref, version=1, path=OUT+"/manifest.json", sha256=digest(manifest_file.read_bytes()),
+            locators.append(dict(ref=ref, version=1, path=out+"/manifest.json", sha256=digest(manifest_file.read_bytes()),
                                  status=manifest["status"], measured_cost=cost))
-        shards.append(dict(shard_id=shard, expected_keys=320, ready_keys=16*len(done),
-                           missing_row_ids=sorted(expected.keys()-done.keys()), manifests=locators))
+        missing = sorted(expected.keys() - done.keys())
+        reasons = {row["row_id"]: row["reason"] for _, m in collected for row in m["rows"]
+                   if row["status"] != "READY"}
+        shards.append(dict(shard_id=shard, expected_keys=len(LEVELS)*len(expected), ready_keys=len(LEVELS)*len(done),
+                           missing_row_ids=missing, missing_reasons={rid: reasons.get(rid, "C3 chưa phát hành X/S")
+                           for rid in missing}, manifests=locators))
     ready = sum(s["ready_keys"] for s in shards)
     n_rows = ready // len(LEVELS)
-    return dict(design_commit=DESIGN, freeze_commit=FREEZE, expected_keys=2560, ready_keys=ready,
+    return dict(design_commit=design, freeze_commit=FREEZE, expected_keys=sum(s["expected_keys"] for s in shards), ready_keys=ready,
                 ready_rows=n_rows, ready_sources=len(sources), ready_aliases=2*n_rows, interior_waveforms=14*n_rows,
                 scoring_support=[0, 1320960], grid=[level/100 for level in LEVELS],
                 summed_reported_cost=totals, shards=shards)
 
 
-def save_coverage():
-    with (SCRATCH / "ext-blend-coverage.lock").open("a") as lock:
+def save_coverage(split="EXT"):
+    family = "val" if split == "SONIC_VAL" else "ext"
+    with (SCRATCH / f"{family}-blend-coverage.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        index = coverage()
-        write_json(BASE / "requests/v35_ext_blend.json", index)
+        index = coverage(split)
+        write_json(BASE / f"requests/v35_{family}_blend.json", index)
     return index
 
 
@@ -290,17 +332,22 @@ def deliver(folder, job):
         return False
     if job["version"] != 1:
         raise ValueError("This producer uses a fresh private ref for each attempt")
-    result_path = folder / "collected" / OUT / "result.json"
+    split, shard = job["authority"]["split"], job["shard_id"]
+    is_val = split == "SONIC_VAL"
+    design, out = (VAL_DESIGN, VAL_OUT) if is_val else (DESIGN, OUT)
+    result_path = folder / "collected" / out / "result.json"
     manifest_path = result_path.with_name("manifest.json")
     result, manifest = read_json(result_path), read_json(manifest_path)
-    split, shard = job["authority"]["split"], job["shard_id"]
-    expected = development()[0]["expected"] if split == "DEV_FIT" else recipes(shard)
+    if split == "DEV_FIT":
+        expected = development()[0]["expected"]
+    else:
+        expected = registered_batches()[shard] if is_val else recipes(shard)
     if (result["status"] != "COMPLETE_C4_BLEND_GRID" or not result["all_pass"]
             or result["kernel_ref"] != job["kernel_ref"] or result["shard_id"] != shard
-            or result["design_commit"] != DESIGN or result["split"] != split or manifest["split"] != split
+            or result["design_commit"] != design or result["split"] != split or manifest["split"] != split
             or manifest["input_manifest"] != job["input_manifest"] or manifest["scoring_support"] != [0, 1320960]):
         raise ValueError("Collected render differs from its job or source manifest")
-    grids = retained_rows([manifest], DESIGN, shard, expected)
+    grids = retained_rows([manifest], design, shard, expected)
     keys = {(r["row_id"], r["alpha"]) for r in manifest["rows"]}
     if (keys != {(rid, a/100) for rid in expected for a in LEVELS} or len(keys) != len(manifest["rows"])
             or result["n_ready_keys"] != len(grids)*16 or result["n_expected_keys"] != len(keys)
@@ -317,22 +364,28 @@ def deliver(folder, job):
         if result["dev_check"]["pcm_matches"] != 16 or result["dev_check"]["resume_new_bytes"] != 0:
             raise ValueError("Development control did not reproduce the grid and resume")
         detail += " Cả 16 hash PCM trên đoạn chấm khớp lưới cũ. Resume ghi thêm 0 byte."
-    record(folder, "Đối chứng BLEND của SC203-20261122-C4", "C1-163, BLEND 16 mức, 14 FLOAT và hai alias",
-           split, detail, claim_id="H-B", n_sources=result["n_sources"], gpu_hours=0, gpu_hours_basis="CPU")
-    if split == "EXT":
+    design_id = "C1-165" if is_val else "C1-163"
+    record(folder, "Đối chứng BLEND của SC203-20261122-C4", f"{design_id}, BLEND 16 mức, 14 FLOAT và hai alias",
+           split, detail, claim_id="H-B", n_sources=result["n_sources"], gpu_hours=0, gpu_hours_basis="CPU",
+           preserve_result_details=True)
+    if split in ("EXT", "SONIC_VAL"):
         from account_pool_c4 import grant_inputs
         ref = job["kernel_ref"]
         output_refs = {r["audio"]["ref"] for r in manifest["rows"] if r["status"] == "READY" and r["alias_of"] is None}
         grant_inputs(C3_VIEWERS | {job["output_viewer"]}, kernels=sorted(output_refs | {ref}), output_release=True)
         pin = digest(manifest_path.read_bytes())
         reason_counts = {status: sum(r["status"] == status for r in manifest["rows"]) for status in ("PENDING", "ERROR")}
-        append("C3", "C4-EXT-"+folder.name.removeprefix("c4-v35-ext-blend-"), "REQUEST",
-               f"SC203-20261122-C4. BLEND {shard} {manifest['status']} theo C1-163 {DESIGN}. "
-               f"Manifest private {ref} v1, path {OUT}/manifest.json, SHA256 {pin}. {detail} "
+        family = "val" if is_val else "ext"
+        save_coverage(split)
+        append("C3", f"C4-{family.upper()}-"+folder.name.removeprefix(f"c4-v35-{family}-blend-"), "REQUEST",
+               f"SC203-20261122-FILEONLY-R1-C4. BLEND {shard} {manifest['status']} theo {design_id} {design}. "
+               f"Manifest private {ref} v1, path {out}/manifest.json, SHA256 {pin}. {detail} "
+               f"{result['n_sources']} bài, {len(grids)} hàng READY, {len(grids)-result['n_new_rows']} hàng tái dùng. "
+               f"CPU {result['cpu_s']:.3f} giây, GPU {result['gpu_h']} giờ. "
                f"PENDING {reason_counts['PENDING']}, ERROR {reason_counts['ERROR']}. "
-               "Xin chấm các khóa READY trên cùng prefix [0,1320960) theo C1-163. "
+               f"Độ phủ tích lũy ở outputs/lanes/c4/requests/v35_{family}_blend.json. "
+               f"Xin chấm các khóa READY trên cùng prefix [0,1320960) theo {design_id}. "
                "Trường audio chứa ref/version/path của WAV hoặc locator gốc S/X ở hai đầu.")
-        save_coverage()
     return True
 
 
@@ -342,13 +395,16 @@ if __name__ == "__main__":
     dev = actions.add_parser("prepare-dev")
     dev.add_argument("owner")
     ext = actions.add_parser("prepare")
-    ext.add_argument("owner")
-    ext.add_argument("release", type=Path, nargs="?", help="Optional local copy of the C3 release JSON")
-    ext.add_argument("--ref", required=True)
-    ext.add_argument("--version", required=True, type=int)
-    ext.add_argument("--path", required=True)
-    ext.add_argument("--viewer", default="vanthinhh", help="C3 scoring account in the current lease")
-    for sub in (dev, ext):
+    val = actions.add_parser("prepare-val")
+    val.add_argument("--shard", required=True, help="C4 batch of registered VAL rows, e.g. v001")
+    for sub in (ext, val):
+        sub.add_argument("owner")
+        sub.add_argument("release", type=Path, nargs="?", help="Optional local copy of the C3 release JSON")
+        sub.add_argument("--ref", required=True)
+        sub.add_argument("--version", required=True, type=int)
+        sub.add_argument("--path", required=True)
+        sub.add_argument("--viewer", default="vanthinhh", help="C3 scoring account in the current lease")
+    for sub in (dev, ext, val):
         sub.add_argument("--attempt", type=int, default=1)
     send = actions.add_parser("submit")
     send.add_argument("folder", type=Path)
@@ -356,22 +412,26 @@ if __name__ == "__main__":
     give.add_argument("folder", type=Path)
     coverage_cmd = actions.add_parser("coverage")
     coverage_cmd.add_argument("--save", action="store_true", help="Update the C4 shard index")
+    coverage_cmd.add_argument("--val", action="store_true", help="Use the registered VAL method denominator")
     args = parser.parse_args()
     check_local(ROOT)
     if args.action == "prepare-dev":
         print(prepare(args.owner, attempt=args.attempt))
-    elif args.action == "prepare":
+    elif args.action in ("prepare", "prepare-val"):
         loc = dict(ref=args.ref, version=args.version, path=args.path)
-        print(prepare(args.owner, release_path=args.release, locator=loc, attempt=args.attempt, viewer=args.viewer))
+        print(prepare(args.owner, release_path=args.release, locator=loc, attempt=args.attempt, viewer=args.viewer,
+                      val_shard=getattr(args, "shard", None)))
     elif args.action == "submit":
         from launch_devfit_v34 import submit
         folder = job_folder(ROOT, args.folder)
-        if not (folder / "manifest.json").exists() and (folder / "collected" / OUT / "result.json").is_file():
-            print("Already collected", read_json(folder / "collected" / OUT / "result.json")["kernel_ref"])
+        out = VAL_OUT if folder.name.startswith("c4-v35-val-blend-") else OUT
+        if not (folder / "manifest.json").exists() and (folder / "collected" / out / "result.json").is_file():
+            print("Already collected", read_json(folder / "collected" / out / "result.json")["kernel_ref"])
         else:
             submit(folder)
     elif args.action == "deliver":
         folder = job_folder(ROOT, args.folder)
         print(deliver(folder, read_json(folder / "manifest.json")))
     else:
-        print(json.dumps(save_coverage() if args.save else coverage(), indent=2))
+        split = "SONIC_VAL" if args.val else "EXT"
+        print(json.dumps(save_coverage(split) if args.save else coverage(split), indent=2))

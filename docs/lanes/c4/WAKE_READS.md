@@ -1,6 +1,12 @@
 docs/lanes/c4/HANDOFF_v35.md
 docs/lanes/c4/REQUEST_C4_v34.md
 
+Yêu cầu hiện hành là **SC203-20261122-FILEONLY-R1-C4** trong `~/Documents/ChatGPT/sc203-lanes/INBOX_C4.md`. Sau mỗi lần thức hoặc gián đoạn, đọc các mục mới sau dòng `Đã xử lý` trong STATE và mở mục cùng ID ở OUTBOX của người gửi. Chạy `python3 scripts/lanes/c4/notify_lane.py recover` từ gốc C4 để nối lại con trỏ còn thiếu.
+
+C4 ghi tin đầy đủ vào OUTBOX_C4 trước, rồi ghi con trỏ cùng ID vào INBOX từng lane bằng notify_lane. Ghi UTC, người gửi và nhận, loại, thay đổi, bằng chứng, độ phủ thực và việc cần bên nhận. Dùng riêng đường tệp này cho mọi bàn giao. Việc cần Bảo đi qua C1 để ghi BLOCKED_FOR_BAO. Antigravity dùng AG_QUEUE và AG_OUTBOX. Giữ lịch `sc203-c4-t-th-c` gắn chat này và dispatcher collect-only hiện có.
+
+C1-170 giữ 24 bài chọn bộ tách theo roster C3. C1-171 phát hành danh sách VAL đánh giá ở `3696f8f3b9`. Đọc [hợp đồng VAL và lệnh chuẩn bị](SONIC_VAL_BLEND_v35.md), [timing C4-v35-015](SELECTOR_TIMING_v35.md) và [hợp đồng EXT](EXT_BLEND_v35.md) trước khi tiêu thụ bản phát hành.
+
 SC203-20261122-C4 · [Định hướng hai câu hỏi của Bảo](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b869ec0ad0330e5d3a6e713b0846dfc15d08cb41/docs/v35/DINH_HUONG_NGHIEN_CUU.md) · [Thiết kế và giao diện C1-163](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b869ec0ad0330e5d3a6e713b0846dfc15d08cb41/docs/v35/C1_163_EXT.md) · [BLEND trên EXT](EXT_BLEND_v35.md)
 
 Lịch sử: docs/lanes/c4/REQUEST_C4_v33.md
