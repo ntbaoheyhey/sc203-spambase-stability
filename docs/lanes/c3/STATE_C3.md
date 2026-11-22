@@ -1,6 +1,6 @@
 C1-161 đã khớp K4 120/120 hàng và 6/6 hiệu. Sau codec, giọng tách xa V gốc hơn ở cả ba bộ tách trên 38 bài/30 nghệ sĩ. HTDemucs +0,33464, SCNet-small +0,35702, Mel-Band RoFormer +0,40717. Sáu CI95 theo bài và nghệ sĩ đều nằm trên 0.
-UTC 2026-11-22T10:23:02Z
-Trên FOCUS 28 nguồn/140 cặp, ΔPQ trước DFT0 đạt +0,05127 [CI95 −0,08226 đến +0,17339]. Theo tỷ lệ nhãn của 231/256 nguồn có đại diện, hiệu là +0,12736 [CI95 có điều kiện +0,00244 đến +0,25055]. Tám ô thiếu gồm 25 nguồn và bảy ô đơn gồm 123 nguồn. Với Δ thật bằng 0, power ở n=231 đạt 33,83% / 21,79% / 11,01% khi hệ số SD ô đơn bằng 0/1/2.
+UTC 2026-11-22T10:42:30+00:00
+C1-165/166. Sau loại lịch sử và 24 bài chọn bộ tách, SonicMaster VAL còn tối đa 307/2.149, FOCUS 279/1.580 và vocal 213/1.491. R2 có 60 hàng độ rộng ghép PQ và 30 kịch bản A−B đúng panel vocal. Số điểm VAL đã mở bằng 0.
 Cùng PQ trên FOCUS, ΔLSD trừ blend là −2,54535 dB [CI95 −3,40535 đến −1,54606] trên 9.768 lượt có giao. Trước E3, ΔLSD là −0,02332 dB [−0,27530 đến +0,65172] trên 9.990 lượt. Mẫu số 10.000. Sáu hiệu trên ba panel đều qua K4.
 C1-150. So với bản bỏ nhãn, sai số bản đầy đủ tăng +0,00049014 ở xband/8 bài và +0,00049036 ở comp/5 bài. Hai CI95 nằm trên 0. Tám hiệu còn lại có CI95 chứa 0. Hai ablation C2-154/155 ở 42eb71dbfa.
 Hai ablation có đủ PQ/fast trên 32/224. ablations-paired32-r2 trả 10.164 hàng theo nguồn–arm–metric và 198 hàng xband. C1-149 khớp 6/6. Trên FOCUS, hai fidelity cùng dương trước bản bỏ stem trong 9.515/10.000 lượt (9.537 giao), trước bản bỏ nhãn trong 4.405/10.000 (10.000 giao). ΔPQ ở cùng w lần lượt +0,01983 và −0,00445. Tại giao PQ với bản bỏ stem, nhóm có giọng/nhạc cụ đóng góp +0,01664/+0,00860 Mel-SSIM và +0,04360/+0,06615 dB.

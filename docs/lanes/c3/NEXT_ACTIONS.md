@@ -8,6 +8,10 @@
 
 - C3-v35-054 đã giao [manifest s001 FINAL](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-shared-s001-r1/s001.json) cho C2/C4, đủ 20/20 hàng trên 5 bài. Hai lô kế tiếp mang tên `ext-shared-s002-s004-r1` và `ext-shared-s005-s008-r1`.
 
+## Thiết kế SonicMaster VAL
+
+C1-165/166 có 307 bài sau khi dành 24 bài vocal chọn bộ tách. FOCUS còn 279 bài, vocal còn 213. Bảng r2 có đủ 60 hàng độ rộng và 30 kịch bản A−B cho sáu panel vocal. [Cỡ mẫu, giả định và kết quả thiết kế](../../../outputs/lanes/c3/sonic_val_v35/SUMMARY.md)
+
 ## Vòng hai và D3 theo HANDOFF v35
 
 - **C1-160 khớp 2/2 trên FOCUS 28/140.** Phần thay đổi ViSQOL do ghép PQ trước bản bỏ stem là +0,01615 MOS-LQO [CI95 +0,00711 đến +0,03668], có 9.537/10.000 lượt giao. Trước bản bỏ nhãn là +0,00031 [−0,00234 đến +0,00384], có 10.000/10.000 lượt giao. [Hai hiệu cùng w, cùng PQ và phần thay đổi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-visqol-pq-adjust-focus-k4-r1/SUMMARY.md)
