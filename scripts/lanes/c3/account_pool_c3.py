@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -51,6 +52,11 @@ def member_keys(policy):
 WHEELS_REF = 'lquangnhtt/sc203-v25-analysis-wheels'
 
 
+def ext_shared_output(kind, ref):
+    slug = ref.partition('/')[2]
+    return kind == 'kernel' and bool(re.fullmatch(r'sc203-c3-v34-ext-shared-s00[1-8](?:-s00[1-8])?-r[1-9][0-9]*', slug))
+
+
 def validate_output_audience(record, kind, ref, recipients):
     """Only current C2/C4 viewers may receive a C3 v33 output release."""
     assert record['version'] >= 3 and record['authority'] == 'C1'
@@ -67,7 +73,7 @@ def validate_output_audience(record, kind, ref, recipients):
         if 'doanemily' in recipients:
             assert record['version'] >= 4
     else:
-        assert slug.startswith('sc203-c3-v33-'), 'Not a C3 v33 output'
+        assert slug.startswith('sc203-c3-v33-') or ext_shared_output(kind, ref), 'Not an authorized C3 output'
     audience = set(record['leases']['C2']) | set(record['leases']['C4'])
     assert recipients and set(recipients) <= audience, 'Output viewers must be current C2/C4 accounts'
 
@@ -95,15 +101,16 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
             internal_v34 = (not output_release and kind == 'kernel'
                             and owner in lease['leases']['C3']
                             and ref.startswith(owner + '/sc203-c3-v34-'))
+            shared_release = output_release and ext_shared_output(kind, ref)
             wheels_release_v34 = output_release and kind=='dataset' and ref==WHEELS_REF and 'doanemily' in recipients
-            save_legacy_record = not (internal_v34 or wheels_release_v34)
-            if internal_v34:
+            save_legacy_record = not (internal_v34 or wheels_release_v34 or shared_release)
+            if internal_v34 or shared_release:
                 # C3 owns these new outputs and serializes sharing within its own worktree.
                 shared = ROOT / '.qa/c3/v34-output-sharing.lock'
                 shared.parent.mkdir(parents=True, exist_ok=True)
             elif not shared.is_file():
                 raise RuntimeError('Missing shared resource lock; request C1 setup before grant')
-            with shared.open('a' if internal_v34 else 'r') as lock:
+            with shared.open('a' if internal_v34 or shared_release else 'r') as lock:
                 fcntl.flock(lock,fcntl.LOCK_EX)
                 api=authenticate(owner)
                 before_meta=metadata(api,kind,ref)
