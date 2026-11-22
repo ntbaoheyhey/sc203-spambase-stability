@@ -16,10 +16,30 @@ sys.path.insert(0, str(ROOT / "scripts/lanes/c4"))
 import ext_blend_v35 as blend
 import notify_lane as mail
 import selector_timing_v35 as timing
+import sonic_val_roster_v35 as roster
 from sonic_val_roster_v35 import registered_batches
 
 
 class FileDelivery(unittest.TestCase):
+    def test_supplement_preserves_earlier_publication_and_repairs_its_pointer(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(mail.Path, "home", return_value=Path(temp)):
+            shared = Path(temp) / "Documents/ChatGPT/sc203-lanes"
+            shared.mkdir(parents=True)
+            outbox, inbox = shared / "OUTBOX_C4.md", shared / "INBOX_C3.md"
+            with patch.object(mail, "pointer", side_effect=OSError("interrupted")), self.assertRaises(OSError):
+                mail.append("C3", "C4-old", "REQUEST", "Original manifest SHA")
+            original = outbox.read_bytes()
+            self.assertTrue(mail.append("C3", "C4-old", "REQUEST", "Original manifest SHA", initial_supplement="C1-186"))
+            self.assertEqual(outbox.read_bytes(), original)
+            self.assertEqual(inbox.read_text().count("ID C4-old TYPE"), 1)
+            self.assertTrue(mail.append("C3", "C4-new", "REQUEST", "New manifest SHA", initial_supplement="C1-186"))
+            self.assertFalse(mail.append("C3", "C4-new", "REQUEST", "New manifest SHA", initial_supplement="C1-186"))
+            self.assertEqual(outbox.read_text().count("C1-186"), 1)
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                mail.append("C3", "C4-old", "REQUEST", "Changed manifest SHA", initial_supplement="C1-186")
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                mail.append("C3", "C4-new", "REQUEST", "New manifest SHA", initial_supplement="Changed amendment")
+
     def test_interrupted_multicast_repairs_only_the_missing_pointer_and_preserves_legacy(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(mail.Path, "home", return_value=Path(folder)):
             shared = Path(folder) / "Documents/ChatGPT/sc203-lanes"
@@ -52,6 +72,32 @@ class FileDelivery(unittest.TestCase):
 
 
 class RegisteredVAL(unittest.TestCase):
+    def test_full_execution_grid_maps_to_the_pinned_analysis_rows_without_rebatching(self):
+        batches = registered_batches()
+        shards = [dict(shard_id=name, missing_row_ids=[]) for name in batches]
+        index = {}
+        roster.annotate_val_coverage(index, batches, shards)
+        original = index["execution_roster"]
+        scope = index["analysis_eligibility"]
+        self.assertEqual((original["expected_sources"], original["expected_rows"]), (279, 1580))
+        self.assertEqual((scope["expected_sources"], scope["ready_sources"], scope["expected_rows"], scope["ready_rows"],
+                          scope["expected_keys"], scope["ready_keys"]), (275, 275, 1562, 1562, 24992, 24992))
+        self.assertEqual((scope["vocal"]["ready_sources"], scope["vocal"]["ready_rows"]), (211, 1477))
+        self.assertEqual((scope["excluded_ready_keys"], scope["ready_aliases"], scope["interior_waveforms"]),
+                         (288, 3124, 21868))
+        changed = {s["shard_id"]: len(s["analysis_eligibility"]["excluded_row_ids"]) for s in shards
+                   if s["analysis_eligibility"]["excluded_row_ids"]}
+        self.assertEqual(changed, {"v051": 2, "v057": 7, "v061": 7, "v068": 2})
+        excluded = {"1808180", "1879672", "1948933", "2137220"}
+        self.assertEqual(set(scope["excluded_source_ids"]), excluded)
+        raw = roster.roster_bytes(original["manifest_commit"], original["manifest_path"], original["manifest_sha256"])
+        effective = roster.roster_bytes(scope["manifest_commit"], scope["manifest_path"], scope["manifest_sha256"])
+        self.assertEqual(effective, b"".join(line for line in raw.splitlines(keepends=True)
+                                             if json.loads(line)["source_id"] not in excluded))
+        self.assertEqual(len(effective.splitlines()), 2121)
+        self.assertEqual(len(set(timing.selector_ids().values())), 24)
+        self.assertFalse(excluded & set(timing.selector_ids().values()))
+
     def test_population_and_original_float_curve_through_a_partial_release(self):
         batches = registered_batches()
         rows = {r: v for batch in batches.values() for r, v in batch.items()}
