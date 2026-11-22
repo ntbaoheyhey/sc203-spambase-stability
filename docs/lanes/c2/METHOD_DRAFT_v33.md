@@ -275,7 +275,7 @@ Ví dụ, khi thêm stem, hiệu Multi-Mel-SNR đổi từ −0,03102 dB ở cù
 | Cùng w=0,50 | Bỏ nhãn | 10 | 9 | 6 | 35,3% [11,8% đến 58,8%] | 10.000 |
 | Cùng w=0,50 | Cả hai | 4 | 8 | 2 | 11,8% [0,0% đến 29,4%] | 10.000 |
 
-Bảng theo bài ghi hai hiệu fidelity bằng điểm bản đầy đủ trừ điểm đối chứng và ba hiệu giọng bằng khoảng cách đối chứng trừ khoảng cách bản đầy đủ. Giá trị dương biểu thị cải thiện ở cả năm cột. Mỗi bài quan sát được đếm một lần. Để ước lượng CI95 của tỷ lệ, C2 lấy lại nguồn có hoàn lại 10.000 lần, seed 20261120. Trong từng lượt, mỗi chỉ số dùng nghiệm PQ mạnh nhất của đối chứng trên panel lấy mẫu và áp cùng nghiệm cho mọi bài trong lượt đó. CI95 ghép PQ dùng các lượt có giao. Bản bỏ stem thiếu giao ở 249 lượt, bản bỏ nhãn có giao ở toàn bộ 10.000 lượt. Các số đếm theo bài này là kết quả thăm dò của C2. [Tỷ lệ và CI95 cho từng nhóm chỉ số](../../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/source_counts.csv)
+Bảng theo bài ghi hai hiệu fidelity bằng điểm bản đầy đủ trừ điểm đối chứng và ba hiệu giọng bằng khoảng cách đối chứng trừ khoảng cách bản đầy đủ. Giá trị dương biểu thị cải thiện ở cả năm cột. Mỗi bài quan sát được đếm một lần. Để ước lượng CI95 của tỷ lệ, C2 lấy lại nguồn có hoàn lại 10.000 lần, seed 20261120. Trong từng lượt, mỗi chỉ số dùng nghiệm PQ mạnh nhất của đối chứng trên panel lấy mẫu và áp cùng nghiệm cho mọi bài trong lượt đó. CI95 ghép PQ dùng các lượt có giao. Bản bỏ stem thiếu giao ở 249 lượt, bản bỏ nhãn có giao ở toàn bộ 10.000 lượt. C3-v35-043 đã tính lại độc lập ba hàng đạt cả năm chỉ số ở cùng PQ theo C2-171. Số đếm, tỷ lệ, CI95, độ phủ và cờ đạt của từng bài đều khớp. Hai bài đạt trước cả hai ablation có mã nguồn 1707899 và 1810489. [Ba hàng kiểm độc lập và cờ của từng nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/6e3a20d6d456d11a2d91c7023edba4c9d47e21c1/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-mix-sources17-k4-r1/frozen_vocal_mix_source_counts_k4.csv) · [Tỷ lệ và CI95 cho từng nhóm chỉ số](../../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/source_counts.csv)
 
 ## Đóng góp của stem đầu vào và nhãn lỗi trên FOCUS
 
@@ -336,6 +336,21 @@ Trên FOCUS, raw KL của cấu hình đầy đủ tại w=0,50 cao hơn S. Hi�
 | xband đơn | 8 / 9 | +823,10 [+362,74 đến +1274,10] | +65,58 [−9,22 đến +150,05] | +25,17 [−46,00 đến +76,71] |
 
 Trên FOCUS 28 nguồn/140 biến thể, C1 áp biên trên +274,33 × 10⁻⁶ cho hiệu so với S. Ước lượng điểm +278,08 × 10⁻⁶ vượt biên và CI95 bao trùm biên. Hai phép so với ablation ở cùng w còn chịu chênh lệch PQ giữa các mô hình. Trên tám nguồn/chín biến thể xband đơn, hiệu so với S đạt +823,10 × 10⁻⁶, còn hai CI95 của hiệu ablation đều chứa 0. [Biên và đối chứng đã khóa trên FOCUS](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_guards.csv)
+
+### Raw KL của bản phối tại PQ khớp
+
+Khi giữ nhãn lỗi và thêm stem, raw KL trung bình của bản đầy đủ cao hơn đối chứng ở cùng PQ trên cả ba panel DEV_FIT. Trên FOCUS, bản đầy đủ có Mel-SSIM và Multi-Mel-SNR cao hơn bản bỏ stem, đồng thời có phân bố phổ mel lệch bản sạch hơn theo raw KL. Ở cùng w=0,50, CI95 của hiệu KL trước bản bỏ stem trên FOCUS chứa 0. Bảng sau ghi raw KL bản đầy đủ trừ đối chứng tại PQ riêng của từng panel, theo đơn vị 10⁻⁶. Giá trị âm thuận lợi. [Các hiệu cùng w, cùng PQ và độ phủ](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/panel_quality.csv)
+
+| Panel (nguồn / biến thể) | PQ đích | Đối chứng | w đối chứng | Δ raw KL × 10⁶ [CI95 có điều kiện] | Số nguồn giảm KL | Lượt giao / thiếu giao |
+|---|---:|---|---:|---:|---:|---:|
+| DEV_FIT32 (32 / 224) | 7,56636 | Bỏ stem | 0,43067 | +36,87 [+14,75 đến +74,83] | 9 / 32 | 9.966 / 34 |
+| DEV_FIT32 (32 / 224) | 7,56636 | Bỏ nhãn | 0,52132 | −12,58 [−55,20 đến +7,17] | 20 / 32 | 10.000 / 0 |
+| FOCUS (28 / 140) | 7,53381 | Bỏ stem | 0,39662 | +82,97 [+39,24 đến +199,37] | 5 / 28 | 9.537 / 463 |
+| FOCUS (28 / 140) | 7,53381 | Bỏ nhãn | 0,52448 | −18,74 [−84,61 đến +223,90] | 21 / 28 | 10.000 / 0 |
+| Vocal (17 / 119) | 7,16587 | Bỏ stem | 0,40423 | +62,19 [+31,49 đến +138,49] | 2 / 17 | 9.751 / 249 |
+| Vocal (17 / 119) | 7,16587 | Bỏ nhãn | 0,52385 | −13,09 [−78,70 đến +146,51] | 11 / 17 | 10.000 / 0 |
+
+Trong mỗi lượt lấy lại nguồn, C2 chọn raw KL thấp nhất của đối chứng trong tất cả nghiệm PQ. Khoảng tin cậy lấy trên các lượt có giao trong 10.000 lượt, seed 20261120. Số nguồn giảm KL dùng chung nghiệm của đường trung bình trên panel. Trên FOCUS, full có KL thấp hơn trong 19/10.000 lượt trước bỏ stem và 8.008/10.000 lượt trước bỏ nhãn. C3 đã kiểm hai hiệu trước ablation ở cùng w trên FOCUS. Các hiệu KL ghép PQ ở đây là phân tích thăm dò của C2. [Hiệu của từng nguồn](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/paired_sources.csv)
 
 ### Sai số theo loại lỗi ở cùng cường độ
 

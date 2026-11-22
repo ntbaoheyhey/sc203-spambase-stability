@@ -805,3 +805,10 @@ Trên 17 bài/119 biến thể ở PQ 7,16587, số bài đạt cả năm chỉ 
 Trước khi tính CI95 mới, C2 giữ bản đầy đủ ở w=0,50 và 17 nguồn/119 biến thể của C2-166. Trong từng lượt nguồn, lấy hiệu ở cùng PQ trừ hiệu ở cùng w cho từng ablation. Phần chênh lệch đo thay đổi do dịch chính đối chứng dọc lưới w khi ghép PQ. Với giọng, cả hai hiệu dùng cùng khoảng cách S vượt sàn của bộ tách và cùng lượt nguồn. Với bản phối, dùng cùng Mel-SSIM và Multi-Mel-SNR. Mỗi chỉ số chọn nghiệm mạnh nhất trong lượt đó. Báo CI95 từ các hiệu ghép trên lượt có giao, cùng số lượt thiếu giao. C3-v35-042 đã khớp 12/12 hiệu theo nhóm lỗi.
 
 Trên panel vocal, dịch bản bỏ stem đến PQ của bản đầy đủ làm lợi thế giọng tăng thêm +2,82 [+1,67 đến +5,51], +2,79 [+1,63 đến +5,43] và +3,61 [+2,17 đến +6,92] điểm phần trăm theo ba bộ tách. Bản bỏ nhãn dịch chiều ngược lại, ba mức thay đổi là −0,27, −0,14 và −0,45 điểm. C2 diễn giải các số này cùng hiệu ở cùng w và độ phủ 9.751/10.000 hoặc 10.000/10.000 lượt. [Bảng ghép trên cùng lượt nguồn](METHOD_DRAFT_v33.md#phần-thay-đổi-khi-ghép-pq-của-đối-chứng)
+
+
+## 2026-11-22 — Raw KL của hai ablation tại PQ của từng panel
+
+Trước khi đọc hiệu KL ở PQ khớp, C2 giữ điểm đầy đủ w=0,50 và ba quần thể đã dùng cho C2-158/159. Raw KL thấp hơn là thuận lợi. Mỗi lượt lấy lại nguồn chọn giá trị KL thấp nhất ở tất cả nghiệm PQ của chính lưới đối chứng rồi tính raw KL bản đầy đủ trừ giá trị đó. Báo hiệu và CI95 có điều kiện theo đơn vị KL gốc, cùng số lượt giao, số lượt thiếu giao và số nguồn giảm KL ở nghiệm của đường trung bình. So ở cùng w dùng mọi lượt nguồn khi đủ điểm. ViSQOL dùng nghiệm có ViSQOL cao nhất. FAD-CLAP dùng nguyên hiệu ghép ở w=0,50 của C3 theo từng panel. C1 giữ phép kiểm raw KL trước S ở cùng w cho G1.
+
+Ở PQ 7,53381 trên FOCUS 28/140, full trừ bỏ stem có Δ raw KL +82,97 × 10⁻⁶ [CI95 có điều kiện +39,24 đến +199,37] trên 9.537 lượt giao, 5/28 bài giảm KL. Full trừ bỏ nhãn có hiệu −18,74 × 10⁻⁶ [−84,61 đến +223,90] trên 10.000 lượt giao, 21/28 bài giảm KL. Ba CI95 khi thêm stem đều dương trên ba panel. K4 C2-171 đã khớp cả ba tỷ lệ đạt năm chỉ số ở cùng PQ. [Bảng KL và độ phủ](METHOD_DRAFT_v33.md#raw-kl-của-bản-phối-tại-pq-khớp)

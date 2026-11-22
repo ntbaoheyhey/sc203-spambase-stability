@@ -34,6 +34,80 @@ def synthetic_table():
 
 
 class FrozenReferenceComparison(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The numerical worker uses NumPy')
+    def test_quality_profile_pairs_both_controls_and_keeps_missing_measurements_distinct(self):
+        table = csv.DictReader(io.StringIO(synthetic_table()))
+        buffers = {part: io.StringIO() for part in ('target', 'controls')}
+        writers = {name: csv.DictWriter(buf, fieldnames=table.fieldnames) for name, buf in buffers.items()}
+        for writer in writers.values():
+            writer.writeheader()
+        target = 'IAD_PLABELS_VSTEM_SONIC_w0500'
+        families = ['IAD_PLABELS_VNULL_SONIC', 'IAD_PNULL_VSTEM_SONIC']
+        for row in table:
+            is_target = row['arm'] == target
+            for arm in ([target] if is_target else [row['arm'].replace('IAD_SONIC', f) for f in families]):
+                record = dict(row, arm=arm)
+                w = int(arm.rsplit('_w', 1)[1]) / 1000
+                writer = writers['target' if is_target else 'controls']
+                if record['metric'] == 'pq':
+                    if is_target:
+                        record['value'] = 12 if record['scope'] == 'vocal_panel' else 7.5
+                    writer.writerow(dict(record, metric='kl', value=.0004 if is_target else .001 * w))
+                    writer.writerow(dict(record, metric='lsd', value=2.5 if is_target else 2 + w))
+                if record['metric'] == 'visqol' and (is_target or families[0] in arm):
+                    record.update(value=2.55 if is_target else 2 + w, complete=True, n_variants=record['n_eligible'])
+                writer.writerow(record)
+        pin, job = '7160e132b4', 'sc203-c3-quality-profile-fixture'
+        ref = families[0] + '_w0500'
+        fad = ('scope,arm,reference,n_sources,n_pairs,seed,draws,status,mean,lo,hi\n'
+               f'FOCUS_union,{target},{ref},28,140,20261120,10000,COMPLETE,.125,-.01,.15\n'
+               f'vocal_panel,{target},{ref},16,112,20261120,0,INSUFFICIENT_COMPLETE_SOURCES,,,\n')
+        fad_k4 = f'scope,arm,reference,k4_status\nFOCUS_union,{target},{ref},MATCH\n'
+        git_output = subprocess.check_output
+        def read_fixture(command, **kwargs):
+            path = command[-1]
+            if command[:2] == ['git', 'ls-tree'] and job in path:
+                return path + '\n' if path.rsplit('/', 1)[1] in ('fad32.csv', 'frozen_ablation_fad_k4.csv') else ''
+            if command[:2] == ['git', 'show']:
+                if path.endswith('/round_two_source_arm_metric.csv'):
+                    return buffers['controls' if job in path else 'target'].getvalue()
+                if path.endswith('/fad32.csv'):
+                    return fad
+                if path.endswith('/frozen_ablation_fad_k4.csv'):
+                    return fad_k4
+            return git_output(command, **kwargs)
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            jobs = Path(tmp)
+            args = SimpleNamespace(operating_release=(pin, job), job_id='c2-v34-quality-fixture',
+                                   account='hngnguynqucc', claim_id='H-C1/H-C2', timeout=600)
+            guard = SimpleNamespace(c2_guard=lambda account, ref: None)
+            with patch.object(pkg, 'JOBS', jobs), patch.dict(sys.modules, account_pool_c2=guard), \
+                    patch.object(subprocess, 'check_output', side_effect=read_fixture):
+                pkg.round2_reference(args, quality=True)
+            folder = jobs / args.job_id
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
+            with (folder / 'round2-quality/panel_quality.csv').open() as f:
+                rows = list(csv.DictReader(f))
+            lookup = {(r['scope'], r['control'], r['comparison'], r['metric']): r for r in rows}
+            self.assertEqual(len(lookup), 42)
+            kl = lookup['FOCUS_union', 'no-vocal', 'matched_panel_pq', 'kl']
+            self.assertAlmostEqual(float(kl['control_w']), .375)
+            self.assertAlmostEqual(float(kl['delta']), .000025)
+            self.assertEqual(kl['favorable_sources'], '0')
+            vis = lookup['FOCUS_union', 'no-vocal', 'matched_panel_pq', 'visqol']
+            self.assertAlmostEqual(float(vis['control_w']), .625)
+            self.assertAlmostEqual(float(vis['delta']), -.075)
+            missing = lookup['FOCUS_union', 'no-prompt', 'matched_panel_pq', 'visqol']
+            self.assertEqual((missing['n_sources'], missing['draws'], missing['missing_crossings'], missing['delta']), ('0','0','',''))
+            outside = lookup['vocal_panel', 'no-vocal', 'matched_panel_pq', 'kl']
+            self.assertEqual((outside['status'], outside['missing_crossings'], outside['delta']), ('NO_PANEL_PQ_CROSSING','10000',''))
+            measured = lookup['FOCUS_union', 'no-vocal', 'same_w', 'fad_clap']
+            self.assertEqual((float(measured['delta']), float(measured['lo']), float(measured['hi']), measured['k4_status']),
+                             (.125, -.01, .15, 'MATCH'))
+            self.assertEqual(lookup['vocal_panel','no-vocal','same_w','fad_clap']['n_sources'], '16')
+            self.assertEqual(lookup['FOCUS_union','no-prompt','same_w','fad_clap']['status'], 'NOT_RELEASED')
+            self.assertFalse(any(r['comparison'] != 'same_w' for r in rows if r['metric'] == 'fad_clap'))
+
     def test_w0_stem_reuse_requires_the_identical_registered_waveform_and_separator(self):
         off = 'IAD_PNULL_VSTEM_SONIC_w0000'
         control = dict(sha256='control-wav', pcm_float32_sha256='samples')

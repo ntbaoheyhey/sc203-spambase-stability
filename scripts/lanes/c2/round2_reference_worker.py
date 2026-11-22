@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from time import monotonic
 
 import numpy as np
 
@@ -13,7 +14,7 @@ PANEL_SIZES = {'DEV_FIT32': (32, 224), 'FOCUS_union': (28, 140), 'vocal_panel': 
 CORE_METRICS = ('pq', 'mel_ssim', 'mmsnr')
 DIRECT_METRICS = (*CORE_METRICS, 'lsd', 'kl', 'visqol')
 SPECTRAL_METRICS = ('lsd', 'visqol')
-FIDELITY_DIRECTION = {'mel_ssim': 1, 'mmsnr': 1, 'lsd': -1, 'visqol': 1}
+FIDELITY_DIRECTION = {'mel_ssim': 1, 'mmsnr': 1, 'lsd': -1, 'visqol': 1, 'kl': -1}
 
 
 def read_source_scores(body, arms, *, require_all_panels=True):
@@ -170,14 +171,15 @@ def compare_sources(spec, files, draws, stats, match, crossings):
     control_counts, control_values = read_source_scores(files['round_two_source_arm_metric.csv'], {target, *grid},
                                                        require_all_panels=False)
     same_w = grid.index(spec['same_w_control'])
-    metrics = (*CORE_METRICS, *SPECTRAL_METRICS)
+    spectral = (*SPECTRAL_METRICS, 'kl') if spec.get('include_kl') else SPECTRAL_METRICS
+    metrics = (*CORE_METRICS, *spectral)
     panels, rows = {}, []
     for scope, count in target_counts.items():
         if any(count.get(sid) != n for sid, n in control_counts[scope].items()):
             raise ValueError('Target and control disagree on source ID or eligible variant count on ' + scope)
         ids = sorted(count)
         values = target_values[scope].copy()
-        supplemental = {metric: 0 for metric in SPECTRAL_METRICS}
+        supplemental = {metric: 0 for metric in spectral}
         for key, value in control_values[scope].items():
             _, arm, metric = key
             if arm != target:
@@ -192,7 +194,7 @@ def compare_sources(spec, files, draws, stats, match, crossings):
             raise ValueError('Incomplete frozen target on ' + scope)
         counts = [count[sid] for sid in ids]
         matched, locations = match_complete_grid(core, grid, CORE_METRICS[1:], counts, draws, match, crossings)
-        for j, metric in enumerate(SPECTRAL_METRICS, start=len(CORE_METRICS)):
+        for j, metric in enumerate(spectral, start=len(CORE_METRICS)):
             detail, chosen = match_complete_grid(matrix[:, :, [0, j]], grid, (metric,), counts, draws, match, crossings)
             delta = detail.pop(metric, dict(delta=None, conditional_lo=None, conditional_hi=None))
             if 'joint_fidelity_wins' in detail:
@@ -222,7 +224,7 @@ def compare_sources(spec, files, draws, stats, match, crossings):
             summary['evaluated_sources'] = int(measured.sum())
             summary['evaluated_pairs'] = sum(count[sid] for sid, ok in zip(ids, measured) if ok)
             summary['both_higher_sources'] = int((primary[measured] > 0).all(axis=1).sum()) if measured.any() else None
-            for k, metric in enumerate(SPECTRAL_METRICS, start=len(CORE_METRICS) - 1):
+            for k, metric in enumerate(spectral, start=len(CORE_METRICS) - 1):
                 observed = np.isfinite(deltas[:, k])
                 summary[metric]['evaluated_sources'] = int(observed.sum())
                 summary[metric]['evaluated_pairs'] = sum(n for n, ok in zip(counts, observed) if ok)
@@ -261,5 +263,90 @@ def main_round2_source_pairs(spec, files):
                       target_release=spec['target_release'], control_release=[spec['c3_commit'], spec['c3_output']],
                       draws=spec['draws'], seed=spec['seed'], focus_both_higher_sources={
                           mode: focus[mode]['both_higher_sources'] for mode in ('same_w', 'matched_panel_pq')})
+        (stage / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+        stage.rename(out)
+
+
+def quality_profile_rows(spec, files, panels, source_rows):
+    """Keep per-source spectral contrasts and whole-panel FAD in their measured comparison modes."""
+    scope_root = {(r['scope'], r['comparison']): r for r in source_rows}
+    def released(name):
+        return csv.DictReader(io.StringIO(files.get(name, '')))
+
+    arm, ref = spec['selected_arm'], spec['same_w_control']
+    family = ref.rsplit('_w', 1)[0]
+    matching = {(r['scope'], r['metric']): r['k4_status'] for r in released('matched_lsd_visqol.csv')
+                if r['arm'] == arm and r['reference'] == family}
+    fad = {r['scope']: r for r in released('fad32.csv') if r['arm'] == arm and r['reference'] == ref}
+    fad_k4 = {r['scope']: r['k4_status'] for r in released('frozen_ablation_fad_k4.csv')
+              if r['arm'] == arm and r['reference'] == ref}
+    output = []
+    for scope, panel in panels.items():
+        common = dict(scope=scope, control=spec['control'], target_w=spec['selected_w'],
+                      target_panel_pq=panel['matched_panel_pq']['target_pq'],
+                      target_sources=panel['n_sources'], target_pairs=panel['n_pairs'], seed=spec['seed'],
+                      control_w=None, n_sources=None, n_pairs=None, evaluated_sources=None, favorable_sources=None,
+                      delta=None, lo=None, hi=None, draws=0, supported_draws=None, missing_crossings=None,
+                      favorable_draws=None, k4_status=None)
+        for mode in ('same_w', 'matched_panel_pq'):
+            matched = mode == 'matched_panel_pq'
+            for metric, unit in [('kl', 'raw_KL'), ('lsd', 'dB'), ('visqol', 'MOS-LQO')]:
+                value = panel[mode][metric]
+                row = dict(common, comparison=mode, metric=metric, unit=unit, status=value['status'],
+                           control_w=scope_root[scope, mode]['control_w_' + metric], delta=value['delta'],
+                           lo=value['conditional_lo' if matched else 'lo'], hi=value['conditional_hi' if matched else 'hi'],
+                           n_sources=value['complete_grid_sources' if matched else 'n_sources'],
+                           n_pairs=value['complete_grid_pairs' if matched else 'n_pairs'],
+                           evaluated_sources=value['evaluated_sources'], favorable_sources=value['favorable_sources'])
+                if matched:
+                    row.update(draws=value.get('draws', 0), supported_draws=value.get('supported_draws'),
+                               missing_crossings=value.get('missing_crossings'), favorable_draws=value.get('favorable_draws'),
+                               k4_status=matching.get((scope, metric)))
+                elif value['status'] == 'COMPLETE':
+                    row['draws'] = spec['draws']
+                output.append(row)
+
+        row = dict(common, comparison='same_w', metric='fad_clap', unit='FAD-CLAP', control_w=spec['selected_w'],
+                   status='NOT_RELEASED', k4_status=fad_k4.get(scope))
+        if scope in fad:
+            score = fad[scope]
+            row.update(status=score['status'], n_sources=int(score['n_sources']), n_pairs=int(score['n_pairs']),
+                       draws=int(score['draws']))
+            if score['status'] == 'COMPLETE':
+                values = [float(score[k]) for k in ('mean', 'lo', 'hi')]
+                if (not np.isfinite(values).all() or int(score['seed']) != spec['seed']
+                        or row['draws'] != spec['draws'] or (row['n_sources'], row['n_pairs']) != PANEL_SIZES[scope]):
+                    raise ValueError('Incomplete paired FAD distribution for ' + scope)
+                row.update(delta=values[0], lo=values[1], hi=values[2])
+        output.append(row)
+    return output
+
+
+def main_round2_quality(spec, files):
+    start = monotonic()
+    out = Path.cwd() / 'round2-quality'
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        root = Path(tmp)
+        methods = load_source_statistics(root, spec, files)
+        quality, songs = [], []
+        for control, grid in spec['control_grids'].items():
+            one = dict(spec, control=control, control_grid=grid, same_w_control=grid[spec['frozen_index']])
+            panels, rows = compare_sources(one, files, *methods)
+            quality.extend(quality_profile_rows(one, files, panels, rows))
+            songs.extend(rows)
+        stage = root / 'results'
+        stage.mkdir()
+        for name, table in [('panel_quality.csv', quality), ('paired_sources.csv', songs)]:
+            with (stage / name).open('w', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=table[0])
+                writer.writeheader()
+                writer.writerows(table)
+        focus = {c: {r['metric']: r['delta'] for r in quality if r['scope'] == 'FOCUS_union'
+                     and r['control'] == c and r['comparison'] == 'matched_panel_pq'} for c in spec['control_grids']}
+        result = dict(status='COMPLETE_PAIRED_QUALITY_PROFILE', n_sources=32, n_pairs=224,
+                      n_profile_rows=len(quality), n_source_rows=len(songs), focus_matched_quality=focus,
+                      selected_w=spec['selected_w'], freeze_commit=spec['freeze_commit'], target_release=spec['target_release'],
+                      control_release=[spec['c3_commit'], spec['c3_output']], draws=spec['draws'], seed=spec['seed'],
+                      wall_s=monotonic() - start)
         (stage / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
         stage.rename(out)

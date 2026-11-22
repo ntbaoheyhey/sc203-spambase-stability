@@ -94,6 +94,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         planned_sources, purpose = 32, 'Compare the frozen prompt-vocal point with E3 at fixed strengths and matched PQ'
     elif entry == 'main_round2_source_pairs':
         planned_sources, purpose = 32, 'Pair frozen prompt-vocal with ' + spec['control'] + ' by source at equal strength and matched panel PQ'
+    elif entry == 'main_round2_quality':
+        planned_sources, purpose = 32, 'Compare raw KL, LSD and ViSQOL across both frozen ablations and report paired panel FAD at equal strength'
     elif entry == 'main_round2_stem':
         planned_sources, purpose = 17, 'Compare frozen prompt-vocal stem recovery with ' + spec['control'] + ' on vocal sources'
     elif entry == 'main_vocal_mix_sources':
@@ -237,7 +239,7 @@ def round2_selection(args):
                 output, [output], gpu=False)
 
 
-def round2_reference(args, *, control=None, stem_releases=()):
+def round2_reference(args, *, control=None, stem_releases=(), quality=False):
     pin, root = operating_release(*args.operating_release)
     result_path = 'outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json'
     selection = json.loads(subprocess.check_output(['git', 'show', C2_ROUND2_FREEZE + ':' + result_path], cwd=ROOT))
@@ -256,13 +258,30 @@ def round2_reference(args, *, control=None, stem_releases=()):
                 selected_w=selection['selected_w'], seed=selection['seed'], draws=selection['draws'],
                 e3_grid=[pairs[arm] for arm in request['candidate_arms']], same_w_e3=pairs[target],
                 frozen_e3=comparisons['operating_point']['frozen_reference'])
-    if control is not None:
+    if control is not None or quality:
         plan = comparisons['round2_ablation']
         target_grid = plan['target_grid']
         target_pin, target_root = selection['c3_commit'], selection['c3_output']
+        if quality:
+            # This release supplies measured full-system ViSQOL even when C3 publishes control scores separately.
+            target_pin, target_root = operating_release('a7e312045e61573150567e8eed67f1077c78f987',
+                                                         'sc203-c3-v34-hc1-operating-quality32-k4-r1')
         files['target.csv'] = subprocess.check_output(
             ['git', 'show', target_pin + ':' + target_root + '/' + source_table], cwd=ROOT, text=True)
         spec.update(control=control, target_release=[target_pin, target_root])
+        if quality:
+            for name in ('fad32.csv', 'frozen_ablation_fad_k4.csv', 'matched_lsd_visqol.csv'):
+                path = root + '/' + name
+                listed = subprocess.check_output(['git', 'ls-tree', '--name-only', pin, '--', path], cwd=ROOT, text=True)
+                if listed.strip():
+                    files[name] = subprocess.check_output(['git', 'show', pin + ':' + path], cwd=ROOT, text=True)
+            grids = {name: plan['controls'][claim] for name, claim in ABLATION_CLAIMS.items()}
+            spec.update(control_grids=grids, frozen_index=target_grid.index(target), include_kl=True)
+            folder = 'round2-quality/'
+            result = folder + 'result.json'
+            package_job(args, spec, files, ['round2_reference_worker.py'], 'main_round2_quality', [], 'DEV_FIT',
+                        result, [result, folder + 'panel_quality.csv', folder + 'paired_sources.csv'], gpu=False)
+            return
         if control == 'both':
             if not stem_releases:
                 raise ValueError('Both ablations require their measured stem releases')
@@ -732,7 +751,7 @@ if __name__ == '__main__':
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
                                           'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
                                           'round2-xband','round2-xband-panel','round2-stem','round2-vocal-mix-sources',
-                                          'round2-vocal-pq-adjustment'), default='render')
+                                          'round2-vocal-pq-adjustment','round2-quality'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3', 'both'),
                         help='Source-paired reference for the frozen prompt-vocal operating point')
@@ -748,6 +767,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.claim_id is None:
         args.claim_id = dict(ABLATION_CLAIMS, e3='H-C1', both='H-C1/H-C2').get(args.control, 'C1b')
+        if args.task == 'round2-quality':
+            args.claim_id = 'H-C1/H-C2'
     if not args.job_id.startswith('c2-v34-') or Path(args.job_id).name != args.job_id:
         parser.error('Expected a C2 v34 job ID')
     if (args.task == 'train-round2') != bool(args.variant):
@@ -762,7 +783,7 @@ if __name__ == '__main__':
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
     if (args.task in ('round2-selection', 'round2-reference', 'round2-source-pairs', 'round2-stem',
                       'round2-xband', 'round2-xband-panel', 'round2-vocal-mix-sources',
-                      'round2-vocal-pq-adjustment')) != bool(args.operating_release):
+                      'round2-vocal-pq-adjustment', 'round2-quality')) != bool(args.operating_release):
         parser.error('Supply --operating-release C3_REVISION C3_JOB for a round-two operating table analysis')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
@@ -778,8 +799,8 @@ if __name__ == '__main__':
         round2_selection(args)
     elif args.task in ('round2-vocal-mix-sources', 'round2-vocal-pq-adjustment'):
         round2_vocal_mix_sources(args, adjustment=args.task == 'round2-vocal-pq-adjustment')
-    elif args.task in ('round2-reference', 'round2-source-pairs', 'round2-stem'):
-        round2_reference(args, control=args.control, stem_releases=args.stem_release)
+    elif args.task in ('round2-reference', 'round2-source-pairs', 'round2-stem', 'round2-quality'):
+        round2_reference(args, control=args.control, stem_releases=args.stem_release, quality=args.task == 'round2-quality')
     elif args.task in ('round2-xband', 'round2-xband-panel'):
         round2_xband(args, panel=args.task == 'round2-xband-panel')
     else:
