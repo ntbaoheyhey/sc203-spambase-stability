@@ -79,7 +79,41 @@ def design_passes(null, trial, margins):
     return four,ten
 
 
-def verify_design_power(spec, plan, members, raw, grid, out):
+def quality_design_inputs(members, raw, vectors, arm):
+    """Build source ViSQOL differences and a thin-SVD FAD calculation from raw FOCUS records."""
+    from fad_k4_v34 import sample_rows, svd_distance
+
+    _,focus=locked_focus(members)
+    by_source=defaultdict(list)
+    for key in sorted(focus):
+        by_source[members[key]['source_id']].append(key)
+    groups=[by_source[sid] for sid in sorted(by_source)]
+    visqol=np.array([math.fsum(raw[k,arm]['visqol']-raw[k,'S']['visqol'] for k in g)/len(g) for g in groups])
+    clean=np.array([vectors[g[0],'C'] for g in groups],dtype=float)
+    assert all(np.array_equal(vectors[k,'C'],clean[i]) for i,g in enumerate(groups) for k in g)
+    candidate,reference=[np.array([vectors[k,a] for g in groups for k in g],dtype=float) for a in (arm,'S')]
+    assert all(np.isfinite(x).all() for x in (visqol,clean,candidate,reference))
+    offsets=np.cumsum([0,*map(len,groups)])
+    indices=[np.arange(lo,hi) for lo,hi in zip(offsets,offsets[1:])]
+    def fad_gain(counts):
+        draw=np.repeat(np.arange(len(groups)),counts)
+        weights=sample_rows(draw,indices)
+        return svd_distance(reference,clean,weights)-svd_distance(candidate,clean,weights)
+    return visqol,fad_gain
+
+
+def full_design_passes(ten, calibration, trials, visqol, fad_gain):
+    n=calibration[0].sum()
+    passed=ten & tail_rejections(calibration@visqol/n,trials@visqol/n,.02,80)
+    # A failed scalar condition already excludes a trial from the intersection.
+    if passed.any():
+        null=np.asarray([fad_gain(counts) for counts in calibration])
+        test=np.asarray([fad_gain(counts) for counts in trials[passed]])
+        passed[passed]=tail_rejections(null,test,.02,80)
+    return passed
+
+
+def verify_design_power(spec, plan, members, raw, grid, out, *, vectors=None):
     release = spec['frozen_power_k4']
     coordinates,changes,margins = source_observations(members,raw,plan['arm'],grid,plan['limits'])
     n = len(coordinates)
@@ -87,13 +121,22 @@ def verify_design_power(spec, plan, members, raw, grid, out):
     if not np.isfinite(design_statistics(np.ones((1,n),dtype=int),coordinates,changes,shift)).all():
         raise ValueError('The design point lacks a mean PQ crossing or a complete FOCUS guard')
     rows=[]
+    full=vectors is not None
+    if full:
+        visqol,fad_gain=quality_design_inputs(members,raw,vectors,plan['arm'])
+    out.mkdir(exist_ok=True)
     with threadpool_limits(limits=1):
         for size in SIZES:
+            if full and str(size) not in release['rows']:
+                continue
             rng=np.random.Generator(np.random.PCG64(np.random.SeedSequence([SEED,size])))
             distributions=[]
+            banks=[]
             for _ in range(2):
                 counts=rng.multinomial(size,np.full(n,1/n),size=DRAWS)
                 distributions.append(design_statistics(counts,coordinates,changes,shift))
+                if full:
+                    banks.append(counts)
             null,trial=distributions
             # Centering subtracts the same fitted endpoint from null and trial; it cancels in the rank comparison.
             four,ten=design_passes(null,trial,margins)
@@ -108,16 +151,30 @@ def verify_design_power(spec, plan, members, raw, grid, out):
                      four_fidelity_passes=four_count,ten_test_passes=ten_count,power_four_fidelity=four_count/DRAWS,
                      ten_test_upper_bound=ten_count/DRAWS,four_fidelity_mc_lo=four_ci.low,four_fidelity_mc_hi=four_ci.high,
                      mc_lo=ten_ci.low,mc_hi=ten_ci.high,weight=plan['weight'],checkpoint_sha256=plan['checkpoint'],
-                     freeze_commit=plan['freeze_commit'],split_lock=spec['lock'],power_release_commit=release['commit'])
+                     freeze_commit=plan['freeze_commit'],split_lock=spec['lock'])
             reported=release['rows'][str(size)]
             exact=('arm','total','n_fit','n_pairs','seed','draws','grid_points','dft0_arm','dft0_w','fidelity_scenario',
-                   'guard_scenario','excluded_tests','unsupported_fidelity_draws','undefined_draws','four_fidelity_passes',
+                   'guard_scenario','unsupported_fidelity_draws','undefined_draws','four_fidelity_passes',
                    'ten_test_passes','freeze_commit','checkpoint_sha256','split_lock')
             numeric=('weight','assumed_pq_vs_dft','assumed_mel','assumed_mmsnr','power_four_fidelity','ten_test_upper_bound',
                      'four_fidelity_mc_lo','four_fidelity_mc_hi','mc_lo','mc_hi')
+            if full:
+                del row['excluded_tests']
+                passed=full_design_passes(ten,banks[0],banks[1],visqol,fad_gain)
+                successes=int(passed.sum())
+                ci=binomtest(successes,DRAWS).proportion_ci(.95,method='wilson')
+                row.update(full_rule_passes=successes,joint_power=successes/DRAWS,mc_lo=ci.low,mc_hi=ci.high,
+                           full_power_ref=release['ref'],reported_full_passes=reported['full_rule_passes'])
+                exact+=('full_rule_passes',)
+                numeric+=('joint_power',)
+            else:
+                row['power_release_commit']=release['commit']
+                exact+=('excluded_tests',)
             check_fields(row,reported,exact,numeric)
             row['reported_four_passes']=reported['four_fidelity_passes']
             row['reported_ten_passes']=reported['ten_test_passes']
             rows.append(row)
-    out.mkdir(exist_ok=True)
-    write(out/'frozen_design_power_k4.csv',rows)
+            filename='frozen_full_design_k4.csv' if full else 'frozen_design_power_k4.csv'
+            tmp=out/(filename+'.tmp')
+            write(tmp,rows)
+            tmp.replace(out/filename)

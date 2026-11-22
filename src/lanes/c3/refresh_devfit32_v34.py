@@ -159,6 +159,10 @@ def main(spec,out):
         profile_power(spec,scores,out)
         return
     spec['data']=[[k,a,v] for (k,a),v in scores.items()]
+    if spec.get('full_design_check'):
+        from frozen_power_k4_v35 import verify_design_power
+        verify_design_power(spec,spec['full_design_check'],members,scores,blend_grid(spec),out,vectors=embeddings)
+        return
     if spec.get('frozen_power'):
         from joint_power_v34 import summarize as joint_power
         out.mkdir(exist_ok=True)
