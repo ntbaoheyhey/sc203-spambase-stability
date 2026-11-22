@@ -117,7 +117,54 @@ def practical_covariances(members, scores, focus, arms, *, include_sd_ci=False):
     return result
 
 
+def source_draws(n):
+    return np.random.default_rng(SEED).integers(n, size=(DRAWS,n))
+
+
+def absolute_panel_scores(spec):
+    """Bootstrap the published per-song means on the exact two C1-156 masks."""
+    members = spec['rows']
+    _,vocal,focus = population(members)
+    masks = {'FOCUS_union':focus, 'vocal_panel':vocal}
+    counts = {label:Counter(members[key]['source_id'] for key in keys) for label,keys in masks.items()}
+    assert [(len(counts[s]),len(keys)) for s,keys in masks.items()] == [(28,140),(17,119)]
+    arms = operating_grid(spec)
+    values = defaultdict(dict)
+    for row in spec['panel_source_means']:
+        label,arm,metric,sid = (row[k] for k in ('scope','arm','metric','source_id'))
+        if label not in counts or sid not in counts[label] or arm not in arms or metric not in METRICS:
+            raise ValueError('Source row outside the requested H-C1 panel')
+        cell = values[label,arm,metric]
+        n = counts[label][sid]
+        if sid in cell or row['complete']!='True' or int(row['n_eligible'])!=n or int(row['n_variants'])!=n:
+            raise ValueError(f'Duplicate or incomplete source mean for {label} {arm} {metric} {sid}')
+        cell[sid] = float(row['value'])
+
+    rows = []
+    for label,groups in counts.items():
+        ids = sorted(groups)
+        sample = source_draws(len(ids))
+        pairs = sum(groups.values())
+        for arm in arms:
+            for metric in METRICS:
+                cell = values[label,arm,metric]
+                if cell.keys()!=groups.keys():
+                    raise ValueError(f'Missing source in {label} {arm} {metric}')
+                points = np.array([cell[sid] for sid in ids])
+                if not np.isfinite(points).all():
+                    raise ValueError(f'Nonfinite source mean in {label} {arm} {metric}')
+                lo,hi = np.quantile(points[sample].mean(axis=1), [.025,.975])
+                rows.append(dict(stratum='population',label=label,eligible_sources=len(ids),eligible_pairs=pairs,
+                                 arm=arm,reference='ABSOLUTE',metric=metric,n=len(ids),n_pairs=pairs,
+                                 mean=points.mean(),lo=lo,hi=hi))
+    return rows
+
+
 def main(spec,out):
+    if 'panel_source_means' in spec:
+        out.mkdir(exist_ok=True)
+        write(out/'focus_scores.csv',absolute_panel_scores(spec))
+        return
     rows=spec['rows']; scores={(k,a):v for k,a,v in spec['data']}
     grid = blend_grid(spec)
     single,vocal,focus=population(rows)
@@ -132,7 +179,7 @@ def main(spec,out):
     draws_by_n={}
     def draws(n):
         if n not in draws_by_n:
-            draws_by_n[n]=np.random.default_rng(SEED).integers(n,size=(DRAWS,n))
+            draws_by_n[n]=source_draws(n)
         return draws_by_n[n]
     for (kind,label),ids in strata.items():
         pairs_by_source=Counter(rows[k]['source_id'] for k in ids)

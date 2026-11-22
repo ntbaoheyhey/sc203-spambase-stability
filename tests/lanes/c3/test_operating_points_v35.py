@@ -2,6 +2,7 @@ import csv
 import json
 import sys
 import unittest
+from collections import Counter
 from contextlib import ExitStack, chdir
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,6 +12,43 @@ import numpy as np
 
 
 class OperatingPoints(unittest.TestCase):
+    def test_absolute_panel_intervals_weight_songs_and_preserve_locked_variant_counts(self):
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            import e0_focus_v34 as worker
+        members = {}
+        for source in range(32):
+            for variant in range(7):
+                dark = (17<=source<27 and variant<2) or (source==27 and variant==0)
+                members[source,variant] = dict(source_id=f'{source:02}',vocal_label='vocal' if source<17 else 'instrumental',
+                                               hidden_clipping=[False],types=['dark' if dark else 'noise'])
+        spec = dict(rows=members,e0_candidate_family='IAD_PLABELS_VSTEM_SONIC',panel_source_means=[])
+        _,vocal,focus = worker.population(members)
+        for label,keys in [('FOCUS_union',focus),('vocal_panel',vocal)]:
+            counts = Counter(members[k]['source_id'] for k in keys)
+            for arm in worker.operating_grid(spec):
+                for metric in worker.METRICS:
+                    for sid,n in counts.items():
+                        spec['panel_source_means'].append(dict(scope=label,arm=arm,metric=metric,source_id=sid,
+                                                             n_eligible=n,n_variants=n,complete='True',value=int(sid)))
+        with patch.object(worker,'DRAWS',37):
+            actual = worker.absolute_panel_scores(spec)
+            self.assertEqual(len(actual),30)
+            for label,n,pairs in [('FOCUS_union',28,140),('vocal_panel',17,119)]:
+                selected = [r for r in actual if r['label']==label]
+                self.assertEqual(len(selected),15)
+                indices = np.random.default_rng(worker.SEED).integers(n,size=(37,n))
+                expected = np.quantile(indices.mean(axis=1),[.025,.975])
+                for row in selected:
+                    self.assertEqual((row['reference'],row['n'],row['n_pairs'],row['mean']),('ABSOLUTE',n,pairs,(n-1)/2))
+                    np.testing.assert_allclose([row['lo'],row['hi']],expected)
+            first = spec['panel_source_means'].pop()
+            with self.assertRaisesRegex(ValueError,'Missing source'):
+                worker.absolute_panel_scores(spec)
+            spec['panel_source_means'].extend([first,first])
+            with self.assertRaisesRegex(ValueError,'Duplicate'):
+                worker.absolute_panel_scores(spec)
+
     @classmethod
     def setUpClass(cls):
         modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
