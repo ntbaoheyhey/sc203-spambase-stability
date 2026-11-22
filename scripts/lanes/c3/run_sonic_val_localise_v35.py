@@ -1,5 +1,7 @@
 """Prepare or run the held-out four-version vocal measurements from released C3 inputs."""
 import argparse
+import csv
+import fcntl
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +16,60 @@ from sonic_val_population_v35 import git
 WORKER = Path('src/lanes/c3/sonic_val_localise_v35.py')
 ROLE = 'held_out_for_design'
 SUPPORT = [0,1320960]
+
+
+def collect_localisation(owner, name):
+    folder = OUT / name
+    ref = owner + '/' + name
+    state, fetched = collect(owner, name, {'status.json'}, 'val_localisation', folder,
+                             include_failed=True, optional_on_failure={'status.json'}, allow_empty_failure=True)
+    if state not in {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}:
+        return
+
+    dataset = 'SonicMaster VAL vocal'
+    result_path = 'https://www.kaggle.com/code/' + ref + '/log'
+    configuration = 'C1-183, z(C), support [0,1320960)'
+    measured_tracks = ''
+    hours = 'UNKNOWN (no worker timing)'
+    observation = f'{state}. Lần thu terminal này chưa có status.json để xác định số bài và GPU-giờ.'
+    if 'status.json' in fetched:
+        path = folder / 'status.json'
+        status = json.loads(path.read_bytes())
+        if (status['ref'] != ref or status['version'] != 1 or status['role'] != ROLE
+                or status['roster_sha256'] != EVALUATION_SHA or status['scoring_support'] != SUPPORT
+                or status['reference'] != 'z(C)'):
+            raise ValueError('Localisation status belongs to another run or population')
+        retained, requested = status['n_retained'], status['requested']
+        ready, undefined, partial = status['n_ready'], status['n_undefined'], status['n_partial']
+        missing, errors = status['n_missing_inputs'], status['n_errors']
+        pending = requested - retained - missing - errors
+        if (requested != 3 * status['n_variants']
+                or min(ready, undefined, partial, missing, errors, pending) < 0
+                or retained != ready + undefined + partial
+                or not 0 <= status['n_reused'] <= retained <= requested):
+            raise ValueError('Inconsistent localisation coverage')
+        # A partial checkpoint reports the scoped track count, not how many distinct tracks it measured.
+        if retained == requested:
+            measured_tracks = status['n_tracks']
+        elif retained == 0:
+            measured_tracks = 0
+        hours = status['gpu_hours']
+        configuration += ', recipe ' + status['recipe']
+        dataset += f", phạm vi {status['n_tracks']} bài/{status['n_variants']} biến thể"
+        observation = (f"{state}, worker {status['status']}. Đã lưu {retained}/{requested} ô biến thể × bộ tách. "
+                       f"{ready} READY, {undefined} UNDEFINED, {partial} PARTIAL, {status['n_reused']} tái dùng. "
+                       f"{missing} thiếu đầu vào, {errors} lỗi và {pending} ô còn lại chưa có checkpoint.")
+        result_path = str(path)
+    with (OUT.parent / 'RUNS.csv').open('a+', newline='') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        stream.seek(0)
+        reader = csv.DictReader(stream)
+        if any(row['kaggle_ref'] == ref for row in reader):
+            return
+        csv.DictWriter(stream, fieldnames=reader.fieldnames).writerow(dict(
+            id=name, purpose='C1-171/183, khoanh vùng giọng X/C/Cv/S', configuration=configuration,
+            commit='C1 '+PIN, dataset=dataset, key_result=observation, gpu_hours=hours,
+            claim_id='C3,H-C1', n_sources=measured_tracks, kaggle_ref=ref, result_path=result_path))
 
 
 def paired_inputs(roster, stage, shared, codec, stage_digest):
@@ -129,7 +185,7 @@ if __name__=='__main__':
     if not args.name.startswith('sc203-c3-v34-val-loc-'):
         cli.error('Expected a VAL localisation job')
     if args.action=='collect':
-        collect(args.owner,args.name,{'status.json'},'val_localisation',OUT/args.name,include_failed=True)
+        collect_localisation(args.owner, args.name)
     else:
         if not args.stage or not args.pr5 or args.seconds<=300:
             cli.error('Supply both original manifests and sufficient worker time')

@@ -1,14 +1,22 @@
 """Check the VAL clean reference, direct distances, separator floors and compatible resume."""
 from copy import deepcopy
+from contextlib import ExitStack
+import csv
+import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT/'src/lanes/c3'),str(ROOT/'scripts/lanes/c3')]
 from run_sonic_eval_v35 import EVALUATION_SHA
 from run_sonic_selector_v35 import DESIGN, PIPELINE_SHA, REV
 from run_sonic_val_localise_v35 import paired_inputs
+import kaggle_v34
+import run_sonic_val_localise_v35 as launcher
 from sonic_val_localise_v35 import direct_distances, restore, separator_floors, slot_identity
 
 
@@ -70,11 +78,81 @@ class VocalReferences(unittest.TestCase):
             restore({},[saved],changed,('a','b'),'recipe')
 
 
+class LocalisationCollection(unittest.TestCase):
+    def setUp(self):
+        contexts = ExitStack()
+        self.addCleanup(contexts.close)
+        self.out = Path(contexts.enter_context(TemporaryDirectory())) / 'sonic_eval_v35'
+        self.ledger = self.out.parent / 'RUNS.csv'
+        with (ROOT/'outputs/lanes/c3/RUNS.csv').open() as original:
+            self.ledger.write_text(original.readline())
+        self.owner, self.name = 'vanthinhh', 'sc203-c3-v34-val-loc-synthetic-r1'
+        self.ref = self.owner + '/' + self.name
+        self.api = Mock()
+        self.files = [SimpleNamespace(file_name='val_localisation/records.jsonl', url='private-records')]
+        contexts.enter_context(patch.object(launcher, 'OUT', self.out))
+        contexts.enter_context(patch.object(kaggle_v34, 'guard'))
+        contexts.enter_context(patch.object(kaggle_v34, 'authenticate', return_value=self.api))
+        contexts.enter_context(patch.object(kaggle_v34, 'output_pages', return_value=[SimpleNamespace(files=self.files)]))
+        self.fetch = contexts.enter_context(patch('requests.get'))
+
+    def rows(self):
+        with self.ledger.open(newline='') as stream:
+            return list(csv.DictReader(stream))
+
+    def collect(self, state):
+        self.api.kernels_status.return_value.status.name = state
+        launcher.collect_localisation(self.owner, self.name)
+
+    def test_zero_output_and_active_run_never_use_old_local_status(self):
+        folder = self.out / self.name
+        folder.mkdir(parents=True)
+        (folder/'status.json').write_text('stale local file')
+        self.collect('QUEUED')
+        self.assertEqual(self.rows(), [])
+        self.collect('CANCELLED')
+        self.collect('CANCELLED')
+        self.fetch.assert_not_called()
+        record, = self.rows()
+        self.assertEqual((record['kaggle_ref'],record['n_sources']), (self.ref,''))
+        self.assertIn('CANCELLED', record['key_result'])
+        self.assertIn('UNKNOWN', record['gpu_hours'])
+        with self.assertRaisesRegex(RuntimeError, 'Missing output tables'):
+            self.collect('COMPLETE')
+
+    def test_partial_and_complete_checkpoint_use_only_technical_status(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        self.files.append(SimpleNamespace(file_name='val_localisation/status.json', url='technical'))
+        status = dict(ref=self.ref, version=1, role=launcher.ROLE, roster_sha256=EVALUATION_SHA,
+                      scoring_support=launcher.SUPPORT, reference='z(C)', n_tracks=2, n_variants=3,
+                      requested=9, n_retained=4, n_ready=3, n_undefined=1, n_partial=0, n_reused=1,
+                      n_missing_inputs=0, n_errors=2, status='PARTIAL', recipe='synthetic', gpu_hours=.125)
+        self.fetch.return_value.content = json.dumps(status).encode()
+        replace = Path.replace
+        published = Barrier(2)
+        def publish(path, target):
+            published.wait(timeout=5)
+            return replace(path, target)
+        with patch.object(Path, 'replace', publish), ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(self.collect, ['ERROR','ERROR']))
+        partial, = self.rows()
+        self.assertEqual((partial['n_sources'], partial['gpu_hours']), ('','0.125'))
+        self.assertIn('4/9', partial['key_result'])
+        self.assertIn('3 ô còn lại', partial['key_result'])
+        self.name += '-retry'
+        with self.assertRaisesRegex(ValueError, 'another run'):
+            self.collect('COMPLETE')
+        status.update(ref=self.owner+'/'+self.name, status='COMPLETE', n_retained=9, n_ready=8, n_errors=0)
+        self.fetch.return_value.content = json.dumps(status).encode()
+        self.collect('COMPLETE')
+        self.assertEqual(len(self.rows()), 2)
+        self.assertEqual(self.rows()[1]['n_sources'], '2')
+        self.assertTrue(all(call.args == ('technical',) for call in self.fetch.call_args_list))
+
+
 class PrivateTables(unittest.TestCase):
     def test_private_original_records_keep_missing_reason_and_clean_floor(self):
-        import csv
-        import json
-        from tempfile import TemporaryDirectory
         from run_sonic_val_analysis_v35 import CREDITS_SHA, registered_credits
         from run_sonic_eval_v35 import SHARDS,stage_spec
         from sonic_val_private_tables_v35 import analyse
