@@ -51,8 +51,12 @@ class NativeAliasTests(unittest.TestCase):
             self.blend['rows'].append(dict(labels,alias_of='X',alpha=1.,audio=released_x))
             self.blend['rows'].append(dict(labels,alias_of='S',alpha=0.,audio=released_s))
             self.blend['source_inputs'][key] = dict(x=released_x,s=released_s)
+            mix.update(audio_sha256=released_x['sha256'],clean_sha256=native['c']['sha256'])
             next(r for r in self.mix if r['arm']=='S' and r['row_id']==key).update(
                 audio_sha256=released_s['sha256'],clean_sha256=native['c']['sha256'])
+            for r in self.voice:
+                if r['row_id']==key and r['arm'] in ('X','S'):
+                    r.update(audio_sha256=(released_x if r['arm']=='X' else released_s)['sha256'],clean_sha256=native['c']['sha256'])
             for model in {r['separator'] for r in self.voice}:
                 nodes={r['arm']:r['d_to_C'] for r in self.voice if r['row_id']==key and r['separator']==model}
                 self.vocal_endpoints.append(dict(row_id=key,source_id=mix['source_id'],separator=model,reference='z(C)',
@@ -141,6 +145,108 @@ class NativeAliasTests(unittest.TestCase):
         next(r for r in options['mixture'] if r['arm']=='S')['audio_sha256']='6'*64
         with self.assertRaisesRegex(ValueError,'Mixture S differs'):
             evaluation_tables(self.roster,**options)
+
+    def test_private_mounts_match_descriptor_digests(self):
+        from sonic_val_private_tables_v35 import native_paths
+        root=self.paths['cache_dir']/'input'
+        refs=dict(cache='owner/cache',stage='owner/stage',shared='owner/pr5',blends=['other/blend'],version=1)
+        objects={'owner/cache':'val_native_scores/status.json','owner/stage':'val_eval_stage/manifest.json',
+                 'owner/pr5':'val_eval_pr5/manifest.json','other/blend':'c4-val-blend/manifest.json'}
+        hashes={}
+        for ref,path in objects.items():
+            dest=root/ref/path
+            dest.parent.mkdir(parents=True)
+            dest.write_text(json.dumps({'ref':ref}))
+            hashes[ref]=hashlib.sha256(dest.read_bytes()).hexdigest()
+        refs['metadata_sha256']=hashes
+        self.assertEqual(native_paths(root,refs)['shared_path'],root/'owner/pr5/val_eval_pr5/manifest.json')
+        (root/'other/blend/c4-val-blend/manifest.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError,'differ from the published'):
+            native_paths(root,refs)
+
+    def identity_reproduction(self):
+        """C1-184: both scalar checkpoints agree locally; the cross-stream identities still have to match."""
+        from sonic_val_private_tables_v35 import verify_method_checkpoint
+        from sonic_val_tables_v35 import H,MODELS,write_registered_tables
+
+        target='1234846_deg2';model=MODELS[0];second=MODELS[1]
+        mixture=[dict(r,audio_ref='mixture-producer/file',clean_ref='mixture-clean/file') for r in self.mix if r['arm']!='X']
+        original=[dict(r,audio_ref='vocal-producer/file',clean_ref='vocal-clean/file') for r in self.voice
+                  if r['separator']==model and r['arm'] not in ('X','S')]
+        other=[dict(r) for r in self.voice if r['separator']==second and r['arm'] not in ('X','S')]
+        folder=self.paths['cache_dir']
+        def checkpoint(name,rows,kind):
+            raw=[]
+            for row in rows:
+                identity=dict(role='held_out_for_design',source_id=row['source_id'],support=[0,1320960],
+                              c=dict(ref=row.get('clean_ref','clean'),sha256=row['clean_sha256']),
+                              audio=dict(ref=row.get('audio_ref','audio'),sha256=row['audio_sha256']))
+                parts=({'pq':{'pq':row['pq']},'fidelity':{k:row[k] for k in ('mel_ssim','mmsnr')}} if kind=='mixture'
+                       else {row['separator']:dict(distance=row['d_to_C'],distance_k4=row['d_to_C'])})
+                for component,values in parts.items():
+                    raw.append(dict(row_id=row['row_id'],arm=row['arm'],component=component,values=values,
+                                    recipe='synthetic',input_identity=identity))
+            path=folder/(name+'.jsonl')
+            path.write_text(''.join(json.dumps(r)+'\n' for r in raw))
+            return verify_method_checkpoint(path,rows,dict(recipe='synthetic',n_complete=len(raw)),kind)
+        checked_mix=checkpoint('original-mix',mixture,'mixture')
+        self.assertEqual(checked_mix,96)
+        checked_other=checkpoint('original-second',other,'vocal')
+        self.assertEqual(checked_other,45)
+        cases={}
+        points={}
+        arguments=[('control',None,None),('removed',H,'remove')]
+        arguments.extend((arm+'_'+field,arm,field) for arm in (H,'BLEND_025') for field in ('audio_sha256','clean_sha256'))
+        for label,arm,field in arguments:
+            primary=[dict(r) for r in original]
+            if arm:
+                row=next(r for r in primary if r['row_id']==target and r['arm']==arm)
+                if field=='remove':
+                    primary.remove(row)
+                else:
+                    row[field]='9'*64
+            checked=checkpoint('original-primary',primary,'vocal')
+            table=write_registered_tables(folder/label,self.roster,mixture=mixture,vocal=[*primary,*other],
+                                          localisation=self.vocal_endpoints,native_x_batches=[self.paths],
+                                          analyses=('mixture','vocal'),faults=('dark',),separators=(model,second),draws=17)
+            cell=next(r for r in table['matched'] if r['separator']==model)
+            member=next(r for r in table['membership'] if r['separator']==model and r['row_id']==target)
+            comparison=next(r for r in table['matched'] if r['separator']==second)
+            mix=next(r for r in table['matched'] if r['separator'] is None)
+            self.assertEqual((comparison['n_tracks'],comparison['n_variants'],mix['n_variants']),(2,3,3))
+            self.assertEqual((cell['n_tracks'],cell['n_variants'],member['weight']),(2,3,.25) if label=='control' else (2,2,0.))
+            if field not in (None,'remove'):
+                self.assertIn('IDENTITY_MISMATCH '+arm+'.'+field,member['reason'])
+                self.assertEqual(checked,45)
+            points[label]=[cell[k] for k in ('matching_pq','hc1_endpoint','alpha_roots','oriented_effect','n_cross','ci95_low','ci95_high')]
+            cases[label]=dict(primary_model=model,n_tracks=cell['n_tracks'],n_variants=cell['n_variants'],
+                              row_weight=member['weight'],synthetic_pq=cell['matching_pq'],n_cross=cell['n_cross'],
+                              original_mix_components=checked_mix,original_vocal_components=checked,
+                              other_separator_variants=comparison['n_variants'],mixture_variants=mix['n_variants'],reason=member['reason'])
+        for label in cases:
+            if label not in ('control','removed'):
+                self.assertEqual(points[label],points['removed'])
+        return dict(scope='SYNTHETIC C1-184; registered row IDs and artificial measurements only',
+                    measured_outcomes_read=0,target_row=target,draws=17,cases=cases)
+
+    def test_cross_stream_identity_before_matched_vocal_pq(self):
+        self.identity_reproduction()
+
+    def test_partial_retry_cannot_lend_its_identity_to_an_unidentified_scalar(self):
+        from sonic_val_tables_v35 import H,MODELS
+        model=MODELS[0];key='1234846_deg2'
+        mix=[dict(r) for r in self.mix];row=next(r for r in mix if r['row_id']==key and r['arm']==H)
+        identified=dict(row)
+        del row['clean_sha256']
+        only_fidelity=dict(identified,pq=None,reason='no PQ in this attempt')
+        options=dict(vocal=self.voice,faults=('dark',),separators=(model,),analyses=('vocal',),draws=17)
+        for order in ([*mix,only_fidelity],[only_fidelity,*mix]):
+            table=evaluation_tables(self.roster,mixture=order,**options)
+            self.assertEqual(table['matched'][0]['n_variants'],2)
+            row_status=next(r for r in table['membership'] if r['row_id']==key)
+            self.assertIn('MISSING_IDENTITY '+H+'.clean_sha256',row_status['reason'])
+        complete=evaluation_tables(self.roster,mixture=[*mix,only_fidelity,identified],**options)
+        self.assertEqual(complete['matched'][0]['n_variants'],3)
 
 
 if __name__=='__main__':

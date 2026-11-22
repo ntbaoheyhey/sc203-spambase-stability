@@ -1,6 +1,7 @@
 """Exercise the registered VAL table producer with the outcome-free C1-177 example."""
 import argparse
 import csv
+import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -33,12 +34,13 @@ def fixture_inputs(roster):
         loc.append(dict(base,separator=MODEL,reference='z(C)',d_X_C=.2*(j+1),d_C_C=0.,
                         d_Cv_C=(.2,.4,.8)[j],d_S_C=(.5,.6,.7)[j],d_S_Cv=(.35,.3,.42)[j]))
         for index,arm in enumerate((H,*ARMS)):
+            hashes=dict(audio_sha256=hashlib.sha256((r['row_id']+'/'+arm).encode()).hexdigest(),clean_sha256='c'*64)
             pq = (.8,2.2,-.5)[j] if arm==H else grid[index-1]
             mel = .5 if arm==H else float(ALPHA[index-1])
             snr = 3. if arm==H else 8*(1-float(ALPHA[index-1]))
-            mix.append(dict(base,arm=arm,pq=pq,mel_ssim=mel,mmsnr=snr))
+            mix.append(dict(base,**hashes,arm=arm,pq=pq,mel_ssim=mel,mmsnr=snr))
             for model in MODELS[:2]:
-                voice.append(dict(base,arm=arm,separator=model,reference='z(C)',d_to_C=.75 if arm==H else .1+mel))
+                voice.append(dict(base,**hashes,arm=arm,separator=model,reference='z(C)',d_to_C=.75 if arm==H else .1+mel))
     return rows,loc,mix,voice
 
 
@@ -137,9 +139,10 @@ def credit_fixture(draws=DRAWS):
         loc.append(dict(base,reference='z(C)',separator=MODEL,d_X_C=1.,d_C_C=0.,
                         d_Cv_C=target,d_S_C=.4,d_S_Cv=.1))
         for arm,alpha in zip((H,*ARMS),(None,*ALPHA)):
-            mix.append(dict(base,arm=arm,pq=target if arm==H else alpha,
+            hashes=dict(audio_sha256=hashlib.sha256((row['row_id']+'/'+arm).encode()).hexdigest(),clean_sha256='c'*64)
+            mix.append(dict(base,**hashes,arm=arm,pq=target if arm==H else alpha,
                             mel_ssim=.8 if arm==H else alpha,mmsnr=.7 if arm==H else 1.-alpha))
-            voice.append(dict(base,arm=arm,reference='z(C)',separator=MODEL,d_to_C=.25 if arm==H else 1.-alpha))
+            voice.append(dict(base,**hashes,arm=arm,reference='z(C)',separator=MODEL,d_to_C=.25 if arm==H else 1.-alpha))
     result = evaluation_tables(rows,localisation=loc,mixture=mix,vocal=voice,credits=credits,
                                faults=(None,),separators=(MODEL,),draws=draws)
     expected = dict(zip(WEIGHTINGS,[(4,6,1.1),(3,5,2./3),(3,5,.9)]))

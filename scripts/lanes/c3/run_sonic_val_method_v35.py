@@ -221,7 +221,8 @@ def specification(args):
         refs.update(pin['kernel_sources'])
         datasets = pin['dataset_sources']
     role = dict(release='C1-183',role=ROLE,ref=args.owner+'/'+args.name,roster_sha256=EVALUATION_SHA,pipeline_sha256=PIPELINE_SHA,
-                stage_ref=stage_ref,shared_ref=shared['ref'],shared_sha256=digest,scoring_support=SUPPORT,
+                stage_ref=stage_ref,stage_sha256=hashlib.sha256(stage_bytes).hexdigest(),
+                shared_ref=shared['ref'],shared_sha256=digest,scoring_support=SUPPORT,
                 manifests=inputs,worker_sha256=hashlib.sha256(worker.encode()).hexdigest(),helper_sha256=hashlib.sha256(helper.encode()).hexdigest())
     recipe = hashlib.sha256(json.dumps([PIN,EVALUATION_SHA,args.kind,components,files,pin,bundle,worker],
                                        sort_keys=True).encode()).hexdigest()
@@ -236,6 +237,30 @@ def specification(args):
                 pin=pin,bundle=bundle,components=components,files=files,resume=args.resume,
                 missing_at_release=missing,worker_seconds=args.seconds-300)
     return spec,sorted(refs),datasets,worker
+
+
+def write_alias_inputs(path, cache_ref, scope):
+    owner,slug=cache_ref.split('/')
+    guard(owner,cache_ref)
+    if not slug.startswith('sc203-c3-v34-val-native-x-') or not path.resolve().is_relative_to(OUT.resolve()):
+        raise ValueError('Expected a C1-174 cache and a C3 evaluation output path')
+    cache_bytes=(OUT/slug/'status.json').read_bytes()
+    cache=json.loads(cache_bytes)
+    original=cache['population']
+    if (cache['release']!='C1-174' or cache['version']!=1 or original['role']!=ROLE
+            or original['roster_sha256']!=EVALUATION_SHA or cache['scoring_support']!=SUPPORT
+            or original['stage_ref']!=scope['stage_ref'] or original['stage_sha256']!=scope['stage_sha256']):
+        raise ValueError('X cache and the published aliases belong to different native inputs')
+    blends={m['ref']:m['sha256'] for m in scope['manifests'] if m['path']=='c4-val-blend/manifest.json'}
+    if not blends:
+        raise ValueError('Expected at least one published C4 manifest')
+    descriptor=dict(version=1,cache=cache_ref,stage=scope['stage_ref'],shared=scope['shared_ref'],blends=sorted(blends),
+                    metadata_sha256={cache_ref:hashlib.sha256(cache_bytes).hexdigest(),
+                                     scope['stage_ref']:scope['stage_sha256'],scope['shared_ref']:scope['shared_sha256'],**blends})
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temporary=path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(descriptor,indent=2,sort_keys=True)+'\n')
+    temporary.replace(path)
 
 
 def record_terminal(owner, name, kind):
@@ -326,6 +351,8 @@ if __name__=='__main__':
     cli.add_argument('--blend-index',type=Path,help='C4 rolling publication index')
     cli.add_argument('--blend-shard',action='append',default=[],help='Select specific published C4 shards from the index')
     cli.add_argument('--worker-pin',help='Exact C3 commit for original worker/helper bytes on a retry')
+    cli.add_argument('--native-cache',help='Original C1-174 ref used with --aliases-out')
+    cli.add_argument('--aliases-out',type=Path,help='Write the private analysis --native-x descriptor in prepare mode')
     cli.add_argument('--include-s',action='store_true',help='Score canonical S once in the mixture batch')
     cli.add_argument('--resume',action='append',default=[])
     cli.add_argument('--seconds',type=int,default=14400)
@@ -334,6 +361,8 @@ if __name__=='__main__':
         cli.error('Use a full commit SHA for the score implementation')
     if args.blend_shard and not args.blend_index:
         cli.error('Shard selection requires the publication index')
+    if bool(args.aliases_out)!=bool(args.native_cache) or (args.aliases_out and args.action!='prepare'):
+        cli.error('Use --aliases-out and --native-cache together on prepare')
     guard(args.owner,args.owner+'/'+args.name)
     if not args.name.startswith('sc203-c3-v34-val-assess-'+args.kind+'-'):
         cli.error('Expected a private C3 held-out method scoring ref')
@@ -348,5 +377,7 @@ if __name__=='__main__':
         source=program(WORKER,spec,'val_method_scores',worker_source=worker)
         print(args.kind,len(spec['rows']),'variants',sum(len(r['arms']) for r in spec['rows'].values()),
               'released waveforms',len(source.encode()),'kernel bytes',flush=True)
+        if args.aliases_out:
+            write_alias_inputs(args.aliases_out,args.native_cache,spec['population'])
         if args.action=='submit':
             submit(args.owner,args.name,source,kernels=refs,datasets=datasets,gpu=args.kind=='vocal',timeout=args.seconds)
