@@ -30,31 +30,28 @@
 \noindent\textbf{Internal draft. Exploratory development results.}\par
 \begin{abstract}
 Generative music restoration can improve apparent quality while changing
-details of the original recording. A latent codec introduces an additional
-information bottleneck, but the degraded input may retain details that need
-not pass through it. We study input-aware decoding (IAD) for a frozen
-SonicMaster restorer and Oobleck autoencoder. Small residual adapters expose
-decoder features to a multiscale representation of the input, with a scalar
-controlling their contribution. The study separates oracle clean latents
-from predicted latents and compares IAD with decoder fine-tuning without
-input access, waveform blending, and restoration baselines. Its central
-question is whether input access improves fidelity at matched predicted
-quality across heterogeneous degradations, without copying the corruption.
-In a four-track pilot with clean latents, IAD exceeded blend on
-both fidelities at one matched-quality point. On 32 development
-tracks from the restorer's training catalog, swapping inputs
-with predicted latents fixed moved output toward the donor and
-increased clean-target error at every positive strength. Against
-a frozen 16-point blend grid, both conditional fidelity-gain intervals at
-$w=0.25$ were positive on 32 tracks and included zero on the
-prespecified 28-track FOCUS/vocal panel. On that panel, the
-intervals for a decoder with additional degradation labels and
-vocal features also included zero against the original IAD at
-matched quality. At matched mixture quality on 17 vocal tracks,
-the full model recovered 9.8--12.2 percentage points more excess
-vocal distance than blend. Adding vocal input with labels fixed
-improved recovery across all three separators. Intervals for adding
-labels with vocal input fixed spanned zero.
+details of the original recording. We study input-aware decoding (IAD)
+for a frozen SonicMaster restorer and Oobleck autoencoder. Residual
+adapters give the decoder access to multiscale features of the degraded
+input. We compare IAD with a waveform blend of that input and the
+SonicMaster output at matched Audiobox predicted quality (PQ).
+In a four-track pilot with clean latents, IAD exceeded blend on both
+fidelities at one matched point. On 32 development tracks from the
+restorer's training catalog, swapping inputs at fixed predicted latents
+moved the mixture-only model's output toward the donor and increased
+clean-target error at every positive strength tested.
+On the prespecified FOCUS panel (28 tracks, 140 pairs), the frozen
+decoder with degradation labels and an estimated vocal stem ($w=0.50$)
+improved Mel-SSIM by $0.070$ (95\% CI $[0.037,0.090]$) over matched
+blend. The Multi-Mel-SNR difference was $+0.268$~dB
+($[-0.027,0.627]$). Both intervals use
+the 9,768 of 10,000 track resamples with a PQ match.
+On 17 vocal tracks (119 pairs), the full model recovered 9.8--12.2
+percentage points more of the excess vocal distance than matched blend
+across three separators. Adding the stem with decoder labels fixed
+improved recovery for all three. Intervals for adding decoder labels
+with the stem present included zero. The full decision rule fell below
+the target power at every planned sample size in simulation.
 \end{abstract}
 
 \section{Introduction}
@@ -768,12 +765,14 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-E3 beat DFT0 on both fidelities at $w=0.25$. Its matched-blend
-intervals were positive on 32 tracks and spanned zero on FOCUS.
-On the 28 FOCUS tracks (140 pairs), prompt-vocal minus E3 at
-matched PQ was $+0.00278$ Mel-SSIM $[-0.02953,0.01377]$ and
+On 28 FOCUS tracks (140 pairs), the frozen decoder improved Mel-SSIM
+over matched blend. Its Multi-Mel-SNR interval included zero. Against
+mixture-only E3 at the same PQ, the estimated differences were
+$+0.00278$ Mel-SSIM $[-0.02953,0.01377]$ and
 $+0.01947$ dB Multi-Mel-SNR $[-0.02590,0.09652]$ (9,990 of
-10,000 draws). Additional vocal recovery awaits confirmation.
+10,000 draws). On 17 vocal tracks, adding the stem with decoder
+labels fixed improved recovery across all three separators. These
+results describe development tracks. The gate remains closed.
 
 \clearpage
 \bibliography{references}

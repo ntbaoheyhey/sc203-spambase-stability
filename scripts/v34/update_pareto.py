@@ -1825,9 +1825,11 @@ def frozen_spectral_comparisons(path, operating_path, selection, *, ablations=Fa
             f"[Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình]({report_link(path)})"]
 
 
-def frozen_matched_visqol(paths, operating_path, selection):
+def frozen_matched_visqol(paths, operating_path, selection, *, published_paths=()):
     """Read verified ViSQOL at matched mixture PQ on each comparator's measured tracks."""
-    candidates = [(path, row) for path in dict.fromkeys(paths) for row in optional_summary(path)
+    requested = dict.fromkeys(paths)
+    available = dict.fromkeys([*requested, *published_paths])
+    candidates = [(path, row) for path in available for row in optional_summary(path)
                   if row.get("metric") == "visqol" and row.get("k4_status") == "MATCH" and row.get("arm") == selection["selected_arm"]]
     if not candidates:
         return []
@@ -1886,11 +1888,17 @@ def frozen_matched_visqol(paths, operating_path, selection):
                 raise ValueError(f"Conflicting verified ViSQOL for the same tracks on {scope} for {ref}")
             continue
         cohorts[ids] = (line, path, counts, values)
+    if not any(path in requested for cohorts in comparisons.values() for _, path, _, _ in cohorts.values()):
+        return []
     rows, sources = [], []
     for scope in panels:
         for ref in controls:
             cohorts = comparisons.get((scope, ref), {})
-            maximal = [(line, path) for ids, (line, path, _, _) in cohorts.items() if not any(ids < other for other in cohorts)]
+            # An explicitly requested subset has its own target PQ. A larger published
+            # panel can accompany it, even when they use the same comparator.
+            requested_ids = {ids for ids, (_, path, _, _) in cohorts.items() if path in requested}
+            maximal = [(line, path) for ids, (line, path, _, _) in cohorts.items()
+                       if not any(ids < other for other in (requested_ids if ids in requested_ids else cohorts))]
             for index, (line, path) in enumerate(maximal, 1):
                 if len(maximal) > 1:
                     line = line.replace(f"| {panels[scope]} |", f"| {panels[scope]} · [tập {index}]({report_link(path)}) |", 1)
@@ -4010,7 +4018,7 @@ def main():
     parser.add_argument("--ablation-dir", type=Path,
                         help="C3's e3_paired.csv directory for trained no-prompt and no-vocal comparisons.")
     parser.add_argument("--matched-quality", action="append", type=Path, default=[], metavar="CSV",
-                        help="C3's verified matched_lsd_visqol.csv for frozen H-C1. Repeat for separate releases.")
+                        help="Add C3's verified matched-PQ ViSQOL for frozen H-C1. Repeat for separate releases.")
     parser.add_argument("--operating-dir", type=Path, action="append", default=[],
                         help="Add a C3 FOCUS operating_points.csv directory for the four paired fidelity contrasts.")
     parser.add_argument("--eq-dir", type=Path, help="C3 summary directory for the single-effect FOCUS EQ comparator")
@@ -4051,8 +4059,9 @@ def main():
             if not path.is_file():
                 parser.error(f"Missing matched quality release: {path}")
         quality_folders = dict.fromkeys([*(args.operating_dir or [profile]), ablation_dir, ablation_quality])
-        quality_files = args.matched_quality or [folder / "matched_lsd_visqol.csv" for folder in quality_folders]
-        matched_quality = frozen_matched_visqol(quality_files, verified_mixture, selected)
+        published = [folder / "matched_lsd_visqol.csv" for folder in quality_folders]
+        matched_quality = frozen_matched_visqol(args.matched_quality or published, verified_mixture, selected,
+                                                published_paths=published if args.matched_quality and current_dashboard else ())
     if args.matched_quality and not matched_quality:
         parser.error("No verified matched ViSQOL comparison for the frozen candidate in the supplied releases")
     candidate_power, candidate_arm = [], None

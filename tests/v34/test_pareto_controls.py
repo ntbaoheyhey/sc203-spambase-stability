@@ -565,9 +565,16 @@ class ParetoControls(unittest.TestCase):
             out = folder / "P1"
             cmd = [sys.executable, str(ROOT / "scripts/v34/update_pareto.py"),
                    str(base / "sc203-c3-v34-allarms-full32-r1/arm_summary.csv"), "--output", str(out), "--matched-quality"]
+            decoder_label_ablation = dict(r, reference="IAD_PNULL_VSTEM_SONIC", parameter="w", grid_points="5")
+            write_csv(first, [r, decoder_label_ablation])
             subprocess.run(cmd + [str(first)], cwd=ROOT, check=True)
             text = (out / "P1_PARETO.md").read_text()
-            self.assertIn("3500 / 10000 | 6500 | 1700 / 10000", text)
+            quality = text.split("### ViSQOL của bản phối ở cùng PQ với ứng viên đã khóa", 1)[1].split("\n### ", 1)[0]
+            self.assertEqual(quality.count("3500 / 10000 | 6500 | 1700 / 10000"), 2)
+            self.assertIn("| Bỏ nhãn, giữ stem | 2/28 |", quality)
+            self.assertIn("| Blend | 28/28 | 140/140 | 7.53381 | +0.09088", quality)
+            self.assertIn("| E3 | 28/28 | 140/140 | 7.53381 | -0.00178", quality)
+            self.assertIn("| Bản phối có giọng | Blend | 17/17 |", quality)
             self.assertIn("| Bản phối đạt | 8880 | 0 |", text)
             write_csv(first, [dict(r, source_ids="unknown " + ids[1])])
             with self.assertRaisesRegex(ValueError, "frozen source roster"):

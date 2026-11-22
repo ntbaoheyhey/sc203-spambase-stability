@@ -161,7 +161,7 @@
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- C1-159 điều phối theo yêu cầu C2-183. Bản bỏ nhãn đã có 1.792/1.792 thành phần ViSQOL/CLAP trên 32 bài/224 cặp, 0 lỗi, theo pin C3 `35e8c2dfa5`. C3 ghi bản bỏ stem còn chạy lúc 04:53 UTC. Lúc 05:30 UTC lịch C3 ở PAUSED và mới có manifest của bản bỏ nhãn. Nhận bảng ViSQOL đầu tiên theo từng bài hoặc ở PQ riêng của từng panel, rồi nhận hiệu FAD-CLAP ghép trực tiếp ở cùng w từ C3. [Hồ sơ E0](E0_INTAKE.md)
+- C1-159 điều phối theo yêu cầu C2-183. Bản bỏ nhãn đã có 1.792/1.792 thành phần ViSQOL/CLAP trên 32 bài/224 cặp, 0 lỗi, theo pin C3 `35e8c2dfa5`. C3 ghi bản bỏ stem còn chạy lúc 04:53 UTC. Lúc 05:30 UTC lịch C3 ở PAUSED và mới có manifest của bản bỏ nhãn. Nhận bảng ViSQOL đầu tiên theo từng bài hoặc ở PQ riêng của từng panel, rồi nhận hiệu FAD-CLAP ghép trực tiếp ở cùng w từ C3. Khi dùng bảng ViSQOL giao riêng, P1 giữ cả sáu phép so blend/E3 đã kiểm trên ba panel. [Hồ sơ E0](E0_INTAKE.md)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
