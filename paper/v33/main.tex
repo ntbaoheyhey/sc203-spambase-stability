@@ -50,8 +50,8 @@ $[-0.02953,0.01377]$ and $+0.01947$~dB $[-0.02590,0.09652]$
 9.8--12.2 percentage points more excess vocal distance than matched
 blend across three separators. Adding the stem with labels fixed improved
 recovery for all three. Intervals for adding labels with the stem fixed
-included zero. On 20 supplementary MedleyDB tracks, mean H-C1 PQ
-exceeded the blend range. Of 10,000 track resamples, 1,318 matched,
+included zero. On 25 supplementary MedleyDB tracks, mean H-C1 PQ
+exceeded the blend range. Of 10,000 track resamples, 160 matched,
 and none favored H-C1 on either mixture fidelity. Simulated power for
 the full decision rule fell below target at every planned sample size.
 \end{abstract}
@@ -86,8 +86,8 @@ resampled pilots, 198 yielded intervals (Mel-SSIM half-widths
 \cmidrule(l){3-5}
 Endpoint & Dev & $n$ & Pooled & Dark EQ\\
 \midrule
-Mel-SSIM & \scoreci{+.070}{.037}{.090} & 20 & \scoreci{\text{---}}{-.183}{-.084} & \scoreci{-.011}{-.196}{.030}\\
-MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & 20 & \scoreci{\text{---}}{-9.375}{-1.368} & \scoreci{-.610}{-12.509}{.054}\\
+Mel-SSIM & \scoreci{+.070}{.037}{.090} & 25 & \scoreci{\text{---}}{-.172}{-.072} & \scoreci{-.012}{-.199}{.024}\\
+MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & 25 & \scoreci{\text{---}}{-6.488}{-1.102} & \scoreci{-.559}{-12.653}{.030}\\
 ViSQOL & \scoreci{+.091}{.048}{.128} & 5 & \scoreci{\text{---}}{-.502}{-.199} & \scoreci{-.922}{-1.032}{-.607}\\
 HTDemucs & \scoreci{+.067}{.051}{.088} & 5 & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
 SCNet-small & \scoreci{+.057}{.037}{.078} & 5 & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
@@ -95,16 +95,16 @@ Mel-Band RF & \scoreci{+.070}{.055}{.088} & 5 & \scoreci{\text{---}}{-.131}{-.02
 \bottomrule
 \end{tabular*}
 \endgroup
-% C3-v35-070 and C3-v35-071: ext-matched-s001-all-k4-r1 and ext-pq-mix-s001-s004-k4-r2, matched.csv.
-\caption{Positive favors H-C1 over matched blend. SonicMaster Dev
-uses 28 tracks/140 mixtures (9,768 matches) and 17/119 vocals against
-$z(C)$ (9,950). Each MedleyDB track has four variants. At $n=20$
-(17 artists), pooled H-C1 PQ exceeded the blend maximum (7.464
-vs.\ 7.433). Among 10,000 draws, 1,318 matched by track and 2,037
-by artist, with zero positive draws for either metric. At $n=5$,
-865 and 832 matched, with 17 positive track draws per vocal endpoint
-against recorded stems. Only dark EQ matched by fault on both panels.
-Dashes mark absent mean crossings. Brackets give conditional 95\% track intervals.}
+% C3-v35-070 and C3-v35-077: ext-matched-s001-all-k4-r1 and ext-pq-mix-s001-s005-k4-r1, matched.csv.
+\caption{Positive favors H-C1 over blend. Dev covers 28 tracks/140
+mixtures (9,768 matches) and 17/119 vocals against $z(C)$ (9,950).
+MedleyDB has four variants per track. At $n=25$ (21 artists), mean PQ
+was 7.350 for H-C1 vs.\ a blend maximum of 7.301. Of 10,000 draws,
+160 matched by track and 260 by artist, none positive for either metric.
+At $n=5$, 865 and 832 matched, with 17 positive track draws per vocal
+endpoint against recorded stems. Dark EQ alone had a mean match by fault
+(9,996 track matches at $n=25$, 9,127 at $n=5$). Dashes mark absent
+mean matches, brackets conditional 95\% track intervals.}
 \label{tab:matchedmethod}
 \end{table}
 
@@ -798,9 +798,9 @@ pairs. The SNR interval included zero. With the other input fixed,
 stem and label gains in ViSQOL were $0.03635$ $[0.02380,0.06000]$
 and $0.00349$ $[0.00114,0.00673]$ MOS-LQO (95\% CIs on 9,537 and
 10,000 matches). Stem input improved vocal recovery across three
-separators on 17 tracks. The pooled PQ match was absent on 20
+separators on 17 tracks. The pooled PQ match was absent on 25
 MedleyDB tracks. The gate remains closed.
-% C3-v35-046, matched_lsd_visqol.csv; C3-v35-071, ext-pq-mix-s001-s004-k4-r2/matched.csv.
+% C3-v35-046, matched_lsd_visqol.csv; C3-v35-077, ext-pq-mix-s001-s005-k4-r1/matched.csv.
 
 \clearpage
 \bibliography{references}

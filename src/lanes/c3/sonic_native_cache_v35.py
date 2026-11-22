@@ -25,7 +25,7 @@ def identity(item, population):
                 x=item['x'],c=item['c'],scorer_sha256=population['scorer_sha256'])
 
 
-def read_native_batch(cache_dir, stage_path, shared_path, blend_paths):
+def read_native_batch(cache_dir, stage_path, shared_path, blend_paths, *, eligible_row_ids=None):
     """Read cached X scores and the clean/arm identities for each released S/X endpoint."""
     cache = Path(cache_dir)
     status = json.loads((cache/'status.json').read_bytes())
@@ -46,7 +46,8 @@ def read_native_batch(cache_dir, stage_path, shared_path, blend_paths):
             or stage['revision'] != population['revision'] or shared['dataset_revision'] != population['revision']
             or stage['version'] != 1 or shared['version'] != 1):
         raise ValueError('X cache and evaluation waveforms have different identities')
-    native = {r['row_id']: r for r in stage['rows'] if r['status']=='READY'}
+    native = {r['row_id']: r for r in stage['rows'] if r['status']=='READY'
+              and (eligible_row_ids is None or r['row_id'] in eligible_row_ids)}
     pr5 = {r['row_id']: r for r in shared['rows'] if r['status']=='READY'}
     if any(len(m['rows']) != len({r['row_id'] for r in m['rows']}) for m in (stage,shared)):
         raise ValueError('Duplicate registered input row')

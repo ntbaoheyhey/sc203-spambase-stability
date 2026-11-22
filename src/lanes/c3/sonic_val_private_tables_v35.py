@@ -33,10 +33,13 @@ def native_paths(root, batch):
                 blend_paths=[paths[ref] for ref in batch['blends']])
 
 
-def verify_method_checkpoint(path, rows, status, kind):
+def verify_method_checkpoint(path, rows, status, kind, *, population=None):
     """Check each method scalar against its original per-component private checkpoint."""
     raw={}
-    for r in read_records(path):
+    original=read_records(path)
+    for r in original:
+        if population is not None and not population.includes(r['row_id']):
+            continue
         slot=(r['row_id'],r['arm'],r['component'])
         if r['recipe']!=status['recipe'] or slot in raw:
             raise ValueError('Unexpected recipe or duplicate private method slot')
@@ -66,21 +69,26 @@ def verify_method_checkpoint(path, rows, status, kind):
                         or (other is not None and (not math.isfinite(other) or abs(other-value)>2e-12))):
                     raise ValueError('Direct vocal measurement differs from its independent recomputation')
             used.add(slot)
-    if used!=raw.keys() or len(raw)!=status['n_complete']:
+    if used!=raw.keys() or len(original)!=status['n_complete']:
         raise ValueError('Missing normalized method checkpoint slots')
     return len(used)
 
 
 def analyse(spec, root, out):
     from sonic_val_tables_v35 import ARMS, H, MODELS, write_registered_tables
+    from sonic_val_eligibility_v35 import ANALYSIS_SHA, AnalysisPopulation
+    if spec.get('analysis_manifest_sha256')!=ANALYSIS_SHA or 'analysis_row_ids' not in spec:
+        raise ValueError('Unexpected VAL analysis manifest')
+    population = AnalysisPopulation(spec['roster'],spec['analysis_row_ids'])
     measured = dict(localisation=[], mixture=[], vocal=[])
     reasons = {}
     method_missing = {'mixture':{},'vocal':{}}
     verified_components=0
+    execution_components=0
     for source in spec['streams']:
         kind, ref, relative = source['kind'],source['ref'],source['path']
         stream = mounted(root,ref,relative)
-        rows=read_records(stream)
+        rows=population.select(read_records(stream))
         measured[kind].extend(rows)
         if kind=='localisation':
             status = json.loads(stream.with_name('status.json').read_bytes())
@@ -88,11 +96,14 @@ def analyse(spec, root, out):
                     or status['roster_sha256']!=spec['roster_sha256'] or status['reference']!='z(C)'):
                 raise ValueError('Localisation status refers to another VAL run')
             for key,message in status['missing_rows'].items():
+                if not population.includes(key):
+                    continue
                 for model in MODELS:
                     reasons[key,model] = message
             for packed,message in status['errors'].items():
                 key,model = packed.split('|')
-                reasons[key,model] = message
+                if population.includes(key):
+                    reasons[key,model] = message
         elif relative in ('val_method_scores/mixture.jsonl','val_method_scores/vocal.jsonl'):
             status = json.loads(stream.with_name('result.json').read_bytes())
             scope = status['population']
@@ -100,12 +111,15 @@ def analyse(spec, root, out):
                     or scope['scoring_support']!=[0,1320960] or scope['roster_sha256']!=spec['roster_sha256']
                     or status['kind']!=('mix' if kind=='mixture' else 'vocal')):
                 raise ValueError('Method records belong to a different run, role or support')
-            verified_components+=verify_method_checkpoint(stream.with_name('records.jsonl'),rows,status,kind)
+            verified_components+=verify_method_checkpoint(stream.with_name('records.jsonl'),rows,status,kind,population=population)
+            execution_components+=status['n_complete']
             for key,arm,message in status['missing_at_release']:
+                if not population.includes(key):
+                    continue
                 for node in (H,*ARMS) if arm=='shared' else (arm,):
                     method_missing[kind][key,node]=message
     present = {(r['row_id'],r['separator']) for r in measured['localisation']}
-    sources = {r['row_id']:r['source_id'] for r in spec['roster']}
+    sources = {r['row_id']:r['source_id'] for r in population.rows}
     for kind,missing in method_missing.items():
         for (key,arm),message in missing.items():
             base = dict(row_id=key,source_id=sources[key],arm=arm,reason=message)
@@ -117,10 +131,15 @@ def analyse(spec, root, out):
         if (key,model) not in present:
             measured['localisation'].append(dict(row_id=key,source_id=sources[key],separator=model,reference='z(C)',reason=reason))
     batches = [native_paths(root,batch) for batch in spec['native_x']]
-    tables = write_registered_tables(out,spec['roster'],**measured,native_x_batches=batches,
+    tables = write_registered_tables(out,population,**measured,native_x_batches=batches,
                                     credits=spec['credits'],analyses=spec['analyses'],
                                     draws=spec['draws'],seed=spec['seed'])
     status = dict(status='COMPLETE',role='held_out_for_design',ref=spec['ref'],roster_sha256=spec['roster_sha256'],
+                  execution_manifest_sha256=spec['roster_sha256'],analysis_manifest_sha256=ANALYSIS_SHA,
+                  registration=population.coverage(spec['credits']),
+                  excluded_row_ids=sorted(population.execution.keys()-population.ids),
+                  exclusion_reason='C1_186_HISTORICAL_RECORDING_GROUP',
+                  execution_checkpoint_components=execution_components,eligible_method_components_verified=verified_components,
                   credit_sha256=spec['credit_sha256'],summary_rows={k:len(v) for k,v in tables.items()},
                   inputs=spec['streams'],native_x=spec['native_x'],original_method_components_verified=verified_components)
     (out/'status.json').write_text(json.dumps(status,indent=2,allow_nan=False)+'\n')

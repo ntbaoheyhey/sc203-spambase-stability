@@ -164,6 +164,32 @@ class NativeAliasTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'differ from the published'):
             native_paths(root,refs)
 
+    def test_excluded_native_alias_and_reused_localisation_cannot_enter_tables(self):
+        excluded=dict(self.roster[0],source_id='1879672',row_id='1879672_deg1')
+        def export(roster,extra_mix=(),extra_voice=(),extra_loc=()):
+            return evaluation_tables(roster,mixture=[*self.mix,*extra_mix],vocal=[*self.voice,*extra_voice],
+                                     localisation=[*self.vocal_endpoints,*extra_loc],native_x_batches=[self.paths],
+                                     faults=('dark',),separators=('htdemucs',),draws=11)
+        expected=export(self.roster)
+        key,sid=excluded['row_id'],excluded['source_id']
+        stage=json.loads(self.paths['stage_path'].read_bytes())
+        stage['rows'].append(dict(stage['rows'][0],row_id=key,source_id=sid))
+        save(self.paths['stage_path'],stage)
+        digest=hashlib.sha256(self.paths['stage_path'].read_bytes()).hexdigest()
+        self.status['population']['stage_sha256']=digest
+        save(self.paths['cache_dir']/'status.json',self.status)
+        shared=json.loads(self.paths['shared_path'].read_bytes())
+        shared.update(stage_sha256=digest)
+        shared['rows'].append(dict(shared['rows'][0],row_id=key,source_id=sid))
+        save(self.paths['shared_path'],shared)
+        for record in self.blend['rows'][:2]:
+            self.blend['rows'].append(dict(record,row_id=key,source_id=sid,alias_of='excluded-test'))
+        save(self.paths['blend_paths'][0],self.blend)
+        extra=lambda r:dict(r,row_id=key,source_id=sid)
+        actual=export([*self.roster,excluded],[extra(r) for r in self.mix[:2]],
+                      [extra(self.voice[0])],[extra(self.vocal_endpoints[0])])
+        self.assertEqual(expected,actual)
+
     def identity_reproduction(self):
         """C1-184: both scalar checkpoints agree locally; the cross-stream identities still have to match."""
         from sonic_val_private_tables_v35 import verify_method_checkpoint

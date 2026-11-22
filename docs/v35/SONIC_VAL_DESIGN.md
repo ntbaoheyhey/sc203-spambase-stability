@@ -76,10 +76,10 @@ Bản gốc ở lượt CPU riêng `vanthinhh/sc203-c3-v34-sonic-val-precision-r
 
 | Tệp trong `val_design/` | Nội dung |
 |---|---|
-| `localisation_scenarios.csv` | 30 kịch bản cho hiệu A − B trên sáu nhóm vocal. |
-| `primary_precision_k4.csv` | Năm endpoint ở n=275/211, gồm phân vị, min–max và số pilot có đủ lượt giao. |
-| `matched_precision.csv` | 60 hàng trên toàn bộ lưới cỡ mẫu của C1-165. |
-| `result.json` | Số bài và biến thể, định danh pilot và mã r2, kết quả đối chiếu độc lập. |
+| [localisation_scenarios.csv](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r3/localisation_scenarios.csv) | 30 kịch bản cho hiệu A − B trên sáu nhóm vocal. |
+| [primary_precision_k4.csv](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r3/primary_precision_k4.csv) | Năm endpoint ở n=275/211, gồm phân vị, min–max và số pilot có đủ lượt giao. |
+| [matched_precision.csv](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r3/matched_precision.csv) | 60 hàng trên toàn bộ lưới cỡ mẫu của C1-165. |
+| [result.json](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r3/result.json) | Số bài và biến thể, định danh pilot và mã r2, kết quả đối chiếu độc lập. |
 
 ## Diễn giải khi cỡ mẫu thiếu
 
