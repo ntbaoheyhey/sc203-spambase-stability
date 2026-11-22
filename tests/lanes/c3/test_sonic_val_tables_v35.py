@@ -1,0 +1,97 @@
+"""Regression checks for repeated VAL variants, endpoint-specific missingness and PQ crossings."""
+from collections import Counter
+from pathlib import Path
+import sys
+import unittest
+
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[3]
+sys.path[:0]=[str(ROOT/'src/lanes/c3'),str(ROOT/'scripts/lanes/c3')]
+from run_sonic_val_tables_v35 import IDS, MODEL, fixture_inputs, run_fixture
+from run_sonic_eval_v35 import SHARDS, stage_spec
+from sonic_val_tables_v35 import ANY_FOCUS_SINGLE, ARMS, H, MODELS, SEED, ValTables, evaluation_tables
+
+
+class ValTableTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.roster=stage_spec(SHARDS)['rows']
+
+    def test_c1_177_production_tables(self):
+        summary,rows=run_fixture(draws=701)
+        self.assertEqual(summary['repeated_single_fault_track_pairs'],25)
+        self.assertEqual(summary['variants_per_track_histogram'],{1:46,2:17,3:3,7:213})
+        self.assertEqual(Counter(r['case'] for r in rows),{'fixture_all_three':3,'fixture_missing_second_variant':3})
+        self.assertTrue(all(r['synthetic'] for r in rows))
+
+    def test_any_missing_primary_fidelity_excludes_both_on_that_row_only(self):
+        roster,_,mix,voice=fixture_inputs(self.roster)
+        next(r for r in mix if r['row_id']==IDS[1] and r['arm']==ARMS[4])['mmsnr']=float('inf')
+        tables=ValTables(roster,mixture=mix,vocal=voice)
+        outcomes,members=tables.matched_pq('dark',draws=101)
+        self.assertEqual({r['endpoint'] for r in outcomes},{'mel_ssim','mmsnr'})
+        self.assertTrue(all(r['n_tracks']==2 and r['n_variants']==2 for r in outcomes))
+        self.assertAlmostEqual(outcomes[0]['matching_pq'],.15)
+        self.assertEqual({r['row_id']:r['weight'] for r in members},{IDS[0]:.5,IDS[1]:0.,IDS[2]:.5})
+        self.assertIn(ARMS[4]+'.mmsnr',next(r['reason'] for r in members if r['row_id']==IDS[1]))
+        vocal,_=tables.matched_pq('dark',separator=MODEL,draws=101)
+        self.assertEqual(vocal[0]['n_variants'],3)
+        self.assertAlmostEqual(vocal[0]['matching_pq'],.5)
+
+    def test_pooled_has_no_point_even_if_some_draws_cross(self):
+        roster,_,mix,_=fixture_inputs(self.roster)
+        count=503
+        expected=np.random.default_rng(SEED).integers(2,size=(count,2))
+        for r in mix:
+            if r['arm']==H:
+                r['pq']=.7 if r['row_id']==IDS[2] else 1.7
+        results,_=ValTables(roster,mixture=mix).matched_pq(draws=count)
+        for r in results:
+            self.assertIsNone(r['oriented_effect'])
+            self.assertEqual(r['alpha_roots'],[])
+            self.assertEqual(r['n_cross'],int(np.all(expected==0,axis=1).sum()))
+            self.assertEqual(r['n_missing_intersection'],count-r['n_cross'])
+            self.assertIsNotNone(r['ci95_low'])
+        for r in mix:
+            if r['arm']==H:r['pq']=2.
+        results,_=ValTables(roster,mixture=mix).matched_pq(draws=count)
+        self.assertTrue(all(r['ci95_low'] is None and r['n_cross']==0 and r['n_missing_intersection']==count for r in results))
+
+    def test_direct_B_is_required_and_each_separator_has_its_own_intersection(self):
+        roster,loc,_,_=fixture_inputs(self.roster)
+        other=[dict(r,separator=MODELS[1]) for r in loc]
+        loc[1]['d_S_Cv']=None
+        calc=ValTables(roster,localisation=[*loc,*other,*other])
+        primary,member=calc.localise(MODEL,'dark',draws=99)
+        self.assertTrue(all(r['n_variants']==2 for r in primary))
+        self.assertIn('d_S_Cv',next(r['reason'] for r in member if r['row_id']==IDS[1]))
+        b=next(r for r in primary if r['endpoint']=='B')
+        self.assertAlmostEqual(b['estimate'],(.35+.42)/2)
+        self.assertTrue(all(r['n_variants']==3 for r in calc.localise(MODELS[1],'dark',draws=99)[0]))
+        with self.assertRaises(ValueError):
+            ValTables(roster,localisation=[*loc,dict(loc[0],d_X_C=10.)])
+        with self.assertRaises(ValueError):
+            ValTables(roster,localisation=[dict(loc[0],reference='recorded V')])
+
+    def test_empty_panel_has_no_draws_or_confidence_interval(self):
+        empty=ValTables(self.roster)
+        results,members=empty.localise(MODEL,'dark',draws=10)
+        self.assertTrue(all(r['n_registered_tracks']==36 and r['n_registered_variants']==39 for r in results))
+        self.assertTrue(all(r['n_tracks']==r['n_variants']==r['draws']==0 and r['ci95_low'] is None for r in results))
+        self.assertTrue(all(r['weight']==0 and r['reason'] for r in members))
+
+    def test_registered_vocal_single_fault_union_and_win_denominator(self):
+        tables=evaluation_tables(self.roster,faults=(ANY_FOCUS_SINGLE,),separators=(MODEL,),draws=7)
+        for cell in [*tables['localisation'],*tables['matched']]:
+            self.assertEqual((cell['panel'],cell['n_registered_tracks'],cell['n_registered_variants']),
+                             ('vocal_any_focus_single',140,190))
+        self.assertEqual(len(tables['matched']),1)
+        roster,_,mix,_=fixture_inputs(self.roster)
+        for cell in ValTables(roster,mixture=mix).matched_pq(draws=701)[0]:
+            self.assertGreater(cell['n_missing_intersection'],0)
+            self.assertEqual(cell['win_fraction_all_draws'],cell['n_positive']/701)
+
+
+if __name__=='__main__':
+    unittest.main()

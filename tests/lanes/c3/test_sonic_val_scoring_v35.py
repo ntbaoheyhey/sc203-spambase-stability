@@ -36,6 +36,20 @@ class SonicValScoring(unittest.TestCase):
         self.assertFalse(result['quality_survivors'])
         self.assertIsNone(result['fastest_supported_configuration'])
 
+    def test_reused_waveform_keeps_original_c2_producer(self):
+        from run_sonic_selector_scores_v35 import restored_audio
+        current='readerA/sc203-c2-v35-selector-val-r2'
+        prior='readerB/sc203-c2-v35-selector-val-r1'
+        owners={'readerA','readerB'}
+        audio=dict(ref=prior,version=1,path='selector/items/42_deg1/htdemucs/mix.wav',sha256='a'*64)
+        reused=dict(audio=audio,reused=True,measurement_ref=prior,measurement_version=1)
+        self.assertEqual(restored_audio(reused,current,owners),audio)
+        fresh=dict(audio=dict(audio,ref=current),reused=False)
+        self.assertEqual(restored_audio(fresh,current,owners),fresh['audio'])
+        for invalid in (dict(reused,reused=False),dict(reused,measurement_ref=current),
+                        dict(reused,measurement_version=2),dict(reused,audio=dict(audio,ref='outside/sc203-c2-v35-selector-r1'))):
+            with self.assertRaises(ValueError): restored_audio(invalid,current,owners)
+
     def test_timing_requires_disjoint_valid_measurements(self):
         spec=dict(models={'net':'A'},render_ref='c2/output',pr5='c3/pr5')
         data=[dict(row_id=str(i),model='net',pq=1.,visqol=1.,mel_ssim=.5) for i in range(168)]
@@ -98,6 +112,11 @@ class SonicValScoring(unittest.TestCase):
             self.assertEqual(status['n_paired_rows'],0)
             with (out/'coverage.csv').open() as f: row=next(csv.DictReader(f))
             self.assertEqual((row['mmsnr_status'],row['c_sha256']),('UNDEFINED',loc['sha256']))
+            from run_sonic_native_scores_v35 import check_coverage
+            check_coverage(spec,status,[row])
+            with self.assertRaises(ValueError): check_coverage(spec,status,[dict(row,c_sha256='changed')])
+            with self.assertRaises(ValueError): check_coverage(spec,status,[dict(row,pq=.9)])
+            with self.assertRaises(ValueError): check_coverage(spec,dict(status,n_paired_rows=1),[row])
 
     def test_overlap_distinguishes_identical_excerpts_and_repeated_variants(self):
         from sonic_val_clean_overlap_v35 import overlap_rows

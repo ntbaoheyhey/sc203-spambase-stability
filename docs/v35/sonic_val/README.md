@@ -25,6 +25,18 @@ Ba hàng sau thuộc panel **vocal, dark đơn** trên hai bài. Bảng là ví 
 | `1092626_deg1` | 1/2 | 1/2 |
 | **Bài / biến thể ghép** | **2 / 3** | **2 / 2** |
 
+**C1-178 · Độ nhạy theo tên nghệ sĩ.** C1 lập bảng credit theo `source_id` trước khi mở số đánh giá. Bảng có 331 hàng, SHA-256 `7612e04ebb65b3f2c30264a5acc4891fb2832a4044d29c3af510bbacce3df63e`. Tên đã xác minh được chuẩn hóa Unicode NFC và khoảng trắng, giữ dấu, chữ hoa/thường và tên nhóm. Đây là những tên ghi công quan sát được trong catalog. [Ánh xạ và nguồn cho từng bài](artist_credits.csv) · [Cách đối chiếu, bí danh và bốn mã còn thiếu](../../lanes/c1/learn/sonic_val_artist_credits_v35.md)
+
+| Vai trò / panel | Bài có credit / bài đăng ký | Biến thể có credit / đăng ký | Tên ghi công khác nhau |
+|---|---:|---:|---:|
+| Chọn bộ tách | 24 / 24 | 168 / 168 | 24 |
+| Đánh giá toàn bộ | 303 / 307 | 2.121 / 2.149 | 287 |
+| Đánh giá FOCUS/vocal | 275 / 279 | 1.552 / 1.580 | 261 |
+| Đánh giá vocal | 209 / 213 | 1.463 / 1.491 | 198 |
+| Vocal với ít nhất một lỗi đơn FOCUS | 138 / 140 | 187 / 190 | 133 |
+
+Có tám tên của mẫu chọn cũng xuất hiện ở 13 bài đánh giá FOCUS/vocal. Mỗi bài vẫn ở vai trò đã khóa. Với từng phép so, C3 giữ ước lượng chính cân đều tất cả các bài ghép đủ. Đối với phép nhạy, lấy giao của chính tập ghép đó với các bài có credit, báo cả ước lượng cân đều bài trên giao này. Sau khi trung bình trong từng bài, cân đều bài trong từng tên và cân đều các tên. Lấy lại theo tên ghi công, mang theo các bài và biến thể của tên đó. Phép so phương pháp tìm lại PQ đích và mọi nghiệm blend dưới mỗi bộ trọng số và trong mỗi lượt lấy lại. Bốn mã chưa xác minh được ghi riêng trong mẫu số. Lệnh `python3 scripts/v34/sonic_val_artist_credits.py` đếm lại độ phủ theo panel từ các roster đã khóa. [Bộ đọc ánh xạ và mẫu số](../../../scripts/v34/sonic_val_artist_credits.py)
+
 Manifest đánh giá đóng băng danh tính trước kết quả chọn. Chỉ 24 bài ở giai đoạn một đi vào quyết định bộ tách đầu vào. C3 có thể chuẩn bị dữ liệu cho các arm chính đã khóa. Điểm đánh giá giữ riêng khỏi quyết định chọn. Một phương án thay thế chỉ vào phép đánh giá mang tên riêng sau khi C1 áp quy tắc trên điểm ghép và thời gian của mẫu chọn. Các lần mở DEV_GATE, CONFIRM và OFFICIAL vẫn tuân theo hồ sơ riêng.
 
 C3 đã giao đủ X/C gốc trên 24/24 bài, 168/168 biến thể, bằng `cementtttt/sc203-c3-v34-val-selector-stage24-r1` v1. Locator private là `selector_stage/manifest.json`, SHA-256 `8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662`. Hai tài khoản tiêu thụ có quyền đọc. S, z_hat và thời gian PR5 được giao theo kết quả chạy riêng. Trên VAL, hợp FOCUS/vocal dùng các biến thể thật thuộc tập đã đăng ký của mỗi bài. Điều kiện đủ cả bốn lỗi cho một bài áp dụng cho thiết kế EXT cân bằng. [Các hàng X/C của giai đoạn chọn](../../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-stage24-r1/manifest.json)
@@ -51,3 +63,5 @@ Cả bốn ref dưới đây ở phiên bản private v1. Manifest trong mỗi r
 X là chính đầu mút blend α=1 ở gain gốc. C3 được lưu private Audiobox PQ của X, Mel-SSIM và Multi-Mel-SNR của X với C trên [0, 1.320.960), dùng bộ chấm của nghiên cứu đã khóa. Tệp cache nối từng giá trị với row_id, vai trò đánh giá, ref/version/path/hash của X và C, phiên bản scorer, cấu hình và support để tái dùng đúng hàng. C, S, Cv và H-C1 vẫn có các điều kiện riêng cho phép ghép. Trước quyết định chọn đầu vào, thông tin bàn giao cho người chọn chỉ gồm ref, tiến độ, độ phủ và lỗi kỹ thuật. Các giá trị held-out, so sánh hệ thống và phân tích theo lỗi ở lại kho private của C3. Quyết định chọn chỉ dùng điểm cùng thời gian của 24 bài C1-170. Hiệu đưa vào bài phải qua kiểm độc lập trên đúng các hàng ghép và đúng miền giao PQ. [Luật VAL](../SONIC_VAL_DESIGN.md) · [Nguồn và vai trò đã khóa](pipeline.json)
 
 C3-v35-065 xác nhận lúc 15:49 UTC ngày 22/11 rằng cả bốn job CPU private v1 cho đầu mút X đang RUNNING. Các lô e001, e002–e004, e005–e008 và e009–e012 dùng cùng tài khoản và hậu tố lô như bảng trên, với tên job `sc203-c3-v34-val-native-x-<lô>-r1`. Bốn yêu cầu bao phủ 1.580 hàng × 3 chỉ số, tức 4.740 ô cần chấm. Độ phủ hoàn tất sẽ lấy từ `val_native_scores/status.json` và `val_native_scores/coverage.csv`. Mã tính điểm ở `09201895531645ce3c20a337db874935d0aa9517`, SHA-256 của bộ chấm là `44795ceac8a5547fdc9b3b2529febc11eec2acff76e0021a0b973cb47181da98`. [Định nghĩa ba chỉ số và độ phủ](../../../src/lanes/c3/sonic_native_cache_v35.py)
+
+C3-v35-066 đã hoàn tất bốn lô C1-174. Đối chiếu trạng thái theo đúng ID cho 1.580/1.580 hàng trên 279 bài, 4.740/4.740 ô READY. Các số đo thực ở kho private của C3. Đường xuất bảng VAL của C3 cũng đã tái hiện cả hai trường hợp C1-177 bằng điểm giả, với cùng mẫu trong tám cột và hiệu. [Ví dụ trọng số đã chạy](../../../outputs/lanes/c3/sonic_eval_v35/c1-177-weighting-fixture/membership.csv) · [Một lô độ phủ kỹ thuật C1-174](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-native-x-e001-r1/status.json)

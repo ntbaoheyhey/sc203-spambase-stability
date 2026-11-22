@@ -2,11 +2,11 @@
   "design_commit": "b869ec0ad0330e5d3a6e713b0846dfc15d08cb41",
   "freeze_commit": "314f0566aab60d1fef38d19a3b8d8a14ba8e7362",
   "expected_keys": 2560,
-  "ready_keys": 320,
-  "ready_rows": 20,
-  "ready_sources": 5,
-  "ready_aliases": 40,
-  "interior_waveforms": 280,
+  "ready_keys": 1280,
+  "ready_rows": 80,
+  "ready_sources": 20,
+  "ready_aliases": 160,
+  "interior_waveforms": 1120,
   "scoring_support": [
     0,
     1320960
@@ -30,10 +30,10 @@
     1.0
   ],
   "summed_reported_cost": {
-    "new_waveforms": 280,
-    "new_waveform_bytes": 2958975040,
-    "worker_s": 53.103446437,
-    "cpu_s": 39.623056067,
+    "new_waveforms": 1120,
+    "new_waveform_bytes": 11835900160,
+    "worker_s": 178.19246817899997,
+    "cpu_s": 130.039595578,
     "gpu_h": 0.0
   },
   "shards": [
@@ -42,6 +42,7 @@
       "expected_keys": 320,
       "ready_keys": 320,
       "missing_row_ids": [],
+      "missing_reasons": {},
       "manifests": [
         {
           "ref": "hoangan269/sc203-c4-v35-ext-blend-s001-7832aa0ef5d3-r1",
@@ -62,86 +63,71 @@
     {
       "shard_id": "s002",
       "expected_keys": 320,
-      "ready_keys": 0,
-      "missing_row_ids": [
-        "EXT_MUSDBHQ_24c622c1b134b973e9d3_deg1",
-        "EXT_MUSDBHQ_24c622c1b134b973e9d3_deg2",
-        "EXT_MUSDBHQ_24c622c1b134b973e9d3_deg3",
-        "EXT_MUSDBHQ_24c622c1b134b973e9d3_deg4",
-        "EXT_MUSDBHQ_2912ba74eaa3592d93d9_deg1",
-        "EXT_MUSDBHQ_2912ba74eaa3592d93d9_deg2",
-        "EXT_MUSDBHQ_2912ba74eaa3592d93d9_deg3",
-        "EXT_MUSDBHQ_2912ba74eaa3592d93d9_deg4",
-        "EXT_MUSDBHQ_292c0f666f52ec5972b9_deg1",
-        "EXT_MUSDBHQ_292c0f666f52ec5972b9_deg2",
-        "EXT_MUSDBHQ_292c0f666f52ec5972b9_deg3",
-        "EXT_MUSDBHQ_292c0f666f52ec5972b9_deg4",
-        "EXT_MUSDBHQ_2bc5f2dd64cc10a137d9_deg1",
-        "EXT_MUSDBHQ_2bc5f2dd64cc10a137d9_deg2",
-        "EXT_MUSDBHQ_2bc5f2dd64cc10a137d9_deg3",
-        "EXT_MUSDBHQ_2bc5f2dd64cc10a137d9_deg4",
-        "EXT_MUSDBHQ_30113292f8f1094e014c_deg1",
-        "EXT_MUSDBHQ_30113292f8f1094e014c_deg2",
-        "EXT_MUSDBHQ_30113292f8f1094e014c_deg3",
-        "EXT_MUSDBHQ_30113292f8f1094e014c_deg4"
-      ],
-      "manifests": []
+      "ready_keys": 320,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-ext-blend-s002-a4f151406f94-r1",
+          "version": 1,
+          "path": "c4-ext-blend/manifest.json",
+          "sha256": "759435f41340098adf888a3fd4a11f546b719b0e0dcd15f090c10ff105814ce8",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 280,
+            "new_waveform_bytes": 2958975040,
+            "worker_s": 24.035476093,
+            "cpu_s": 13.878785109999999,
+            "gpu_h": 0
+          }
+        }
+      ]
     },
     {
       "shard_id": "s003",
       "expected_keys": 320,
-      "ready_keys": 0,
-      "missing_row_ids": [
-        "EXT_MUSDBHQ_302fa508c9bf43885c21_deg1",
-        "EXT_MUSDBHQ_302fa508c9bf43885c21_deg2",
-        "EXT_MUSDBHQ_302fa508c9bf43885c21_deg3",
-        "EXT_MUSDBHQ_302fa508c9bf43885c21_deg4",
-        "EXT_MUSDBHQ_3b92ea542a8b1dad9c87_deg1",
-        "EXT_MUSDBHQ_3b92ea542a8b1dad9c87_deg2",
-        "EXT_MUSDBHQ_3b92ea542a8b1dad9c87_deg3",
-        "EXT_MUSDBHQ_3b92ea542a8b1dad9c87_deg4",
-        "EXT_MUSDBHQ_4e98733b3fba65b71253_deg1",
-        "EXT_MUSDBHQ_4e98733b3fba65b71253_deg2",
-        "EXT_MUSDBHQ_4e98733b3fba65b71253_deg3",
-        "EXT_MUSDBHQ_4e98733b3fba65b71253_deg4",
-        "EXT_MUSDBHQ_51d4c789dc3d1e6fdd21_deg1",
-        "EXT_MUSDBHQ_51d4c789dc3d1e6fdd21_deg2",
-        "EXT_MUSDBHQ_51d4c789dc3d1e6fdd21_deg3",
-        "EXT_MUSDBHQ_51d4c789dc3d1e6fdd21_deg4",
-        "EXT_MUSDBHQ_5c55a42d3decf4689d38_deg1",
-        "EXT_MUSDBHQ_5c55a42d3decf4689d38_deg2",
-        "EXT_MUSDBHQ_5c55a42d3decf4689d38_deg3",
-        "EXT_MUSDBHQ_5c55a42d3decf4689d38_deg4"
-      ],
-      "manifests": []
+      "ready_keys": 320,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-ext-blend-s003-f570aa8f43c0-r1",
+          "version": 1,
+          "path": "c4-ext-blend/manifest.json",
+          "sha256": "d77ab47156233eaad623ecc64e53fc766d0d8f241a945e3c8bb076d520676ff3",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 280,
+            "new_waveform_bytes": 2958975040,
+            "worker_s": 48.907134592999995,
+            "cpu_s": 37.812649328999996,
+            "gpu_h": 0
+          }
+        }
+      ]
     },
     {
       "shard_id": "s004",
       "expected_keys": 320,
-      "ready_keys": 0,
-      "missing_row_ids": [
-        "EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg1",
-        "EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg2",
-        "EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg3",
-        "EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg4",
-        "EXT_MUSDBHQ_83401816b62fb6964c57_deg1",
-        "EXT_MUSDBHQ_83401816b62fb6964c57_deg2",
-        "EXT_MUSDBHQ_83401816b62fb6964c57_deg3",
-        "EXT_MUSDBHQ_83401816b62fb6964c57_deg4",
-        "EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg1",
-        "EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg2",
-        "EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg3",
-        "EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg4",
-        "EXT_MUSDBHQ_89f27e632e6eb11b689c_deg1",
-        "EXT_MUSDBHQ_89f27e632e6eb11b689c_deg2",
-        "EXT_MUSDBHQ_89f27e632e6eb11b689c_deg3",
-        "EXT_MUSDBHQ_89f27e632e6eb11b689c_deg4",
-        "EXT_MUSDBHQ_93b72a7abebd08e8407b_deg1",
-        "EXT_MUSDBHQ_93b72a7abebd08e8407b_deg2",
-        "EXT_MUSDBHQ_93b72a7abebd08e8407b_deg3",
-        "EXT_MUSDBHQ_93b72a7abebd08e8407b_deg4"
-      ],
-      "manifests": []
+      "ready_keys": 320,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-ext-blend-s004-71a95391e3bc-r1",
+          "version": 1,
+          "path": "c4-ext-blend/manifest.json",
+          "sha256": "daf8118e33a48cb48ef44a61dbc4d7384cdea298234e21364bf78165e3949ddd",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 280,
+            "new_waveform_bytes": 2958975040,
+            "worker_s": 52.14641105599998,
+            "cpu_s": 38.725105072000005,
+            "gpu_h": 0
+          }
+        }
+      ]
     },
     {
       "shard_id": "s005",
@@ -169,6 +155,28 @@
         "EXT_MUSDBHQ_af27ebe7a8550dd06c66_deg3",
         "EXT_MUSDBHQ_af27ebe7a8550dd06c66_deg4"
       ],
+      "missing_reasons": {
+        "EXT_MUSDBHQ_93ffa6fb7185d1f3beda_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_93ffa6fb7185d1f3beda_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_93ffa6fb7185d1f3beda_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_93ffa6fb7185d1f3beda_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_9473eee6b39796415e7d_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_9473eee6b39796415e7d_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_9473eee6b39796415e7d_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_9473eee6b39796415e7d_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_a2137644bad9febf953d_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_a2137644bad9febf953d_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_a2137644bad9febf953d_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_a2137644bad9febf953d_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_a52264c4fbc860e5c588_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_a52264c4fbc860e5c588_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_a52264c4fbc860e5c588_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_a52264c4fbc860e5c588_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_af27ebe7a8550dd06c66_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_af27ebe7a8550dd06c66_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_af27ebe7a8550dd06c66_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_af27ebe7a8550dd06c66_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S"
+      },
       "manifests": []
     },
     {
@@ -197,6 +205,28 @@
         "EXT_MUSDBHQ_d4cb241b4acbb45ec6d6_deg3",
         "EXT_MUSDBHQ_d4cb241b4acbb45ec6d6_deg4"
       ],
+      "missing_reasons": {
+        "EXT_MUSDBHQ_b680b7f867a51ade5ddf_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_b680b7f867a51ade5ddf_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_b680b7f867a51ade5ddf_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_b680b7f867a51ade5ddf_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_b8ac78160431ce807942_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_b8ac78160431ce807942_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_b8ac78160431ce807942_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_b8ac78160431ce807942_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_bcf61c3db36127ebb769_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_bcf61c3db36127ebb769_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_bcf61c3db36127ebb769_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_bcf61c3db36127ebb769_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ca987b60c7e0099703c3_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ca987b60c7e0099703c3_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ca987b60c7e0099703c3_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ca987b60c7e0099703c3_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_d4cb241b4acbb45ec6d6_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_d4cb241b4acbb45ec6d6_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_d4cb241b4acbb45ec6d6_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_d4cb241b4acbb45ec6d6_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S"
+      },
       "manifests": []
     },
     {
@@ -225,6 +255,28 @@
         "EXT_MUSDBHQ_eb04f9a12dc00f3bfe89_deg3",
         "EXT_MUSDBHQ_eb04f9a12dc00f3bfe89_deg4"
       ],
+      "missing_reasons": {
+        "EXT_MUSDBHQ_d7da980096a3a8cb6e1b_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_d7da980096a3a8cb6e1b_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_d7da980096a3a8cb6e1b_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_d7da980096a3a8cb6e1b_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_e33154fb71b0712e37d6_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_e33154fb71b0712e37d6_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_e33154fb71b0712e37d6_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_e33154fb71b0712e37d6_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ea0fb83061c23bfef4ce_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ea0fb83061c23bfef4ce_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ea0fb83061c23bfef4ce_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ea0fb83061c23bfef4ce_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ea3f65901f85376742ac_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ea3f65901f85376742ac_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ea3f65901f85376742ac_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ea3f65901f85376742ac_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_eb04f9a12dc00f3bfe89_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_eb04f9a12dc00f3bfe89_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_eb04f9a12dc00f3bfe89_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_eb04f9a12dc00f3bfe89_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S"
+      },
       "manifests": []
     },
     {
@@ -253,6 +305,28 @@
         "EXT_MUSDBHQ_f39a7a6f6b1c060685b6_deg3",
         "EXT_MUSDBHQ_f39a7a6f6b1c060685b6_deg4"
       ],
+      "missing_reasons": {
+        "EXT_MUSDBHQ_ebf840fe4240e076004f_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ebf840fe4240e076004f_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ebf840fe4240e076004f_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ebf840fe4240e076004f_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ef1e3a88ce47eccb950f_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ef1e3a88ce47eccb950f_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ef1e3a88ce47eccb950f_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ef1e3a88ce47eccb950f_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ef6888b8325fceeca86a_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ef6888b8325fceeca86a_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ef6888b8325fceeca86a_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_ef6888b8325fceeca86a_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_f0b7a5cc2341752cbfd6_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_f0b7a5cc2341752cbfd6_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_f0b7a5cc2341752cbfd6_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_f0b7a5cc2341752cbfd6_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_f39a7a6f6b1c060685b6_deg1": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_f39a7a6f6b1c060685b6_deg2": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_f39a7a6f6b1c060685b6_deg3": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S",
+        "EXT_MUSDBHQ_f39a7a6f6b1c060685b6_deg4": "C3 ch\u01b0a ph\u00e1t h\u00e0nh X/S"
+      },
       "manifests": []
     }
   ]

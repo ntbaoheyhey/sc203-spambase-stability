@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from build_scoring_batch_v34 import ASSETS, WHEELS
@@ -13,6 +14,19 @@ from run_sonic_selector_v35 import DESIGN, OUT, PIPELINE_SHA, ROSTER, ROSTER_SHA
 from sonic_val_population_v35 import git
 
 WORKER = Path('src/lanes/c3/sonic_selector_scores_v35.py')
+
+
+def restored_audio(row, render_ref, owners):
+    loc = locator(row['audio'])
+    producer, slug = loc['ref'].split('/')
+    if (producer not in owners or not slug.startswith('sc203-c2-v35-selector-') or loc['version'] != 1
+            or not re.fullmatch(r'[0-9a-f]{64}',loc.get('sha256',''))):
+        raise ValueError('Expected a checksummed private C2 selector waveform')
+    if ((not row.get('reused') and loc['ref'] != render_ref)
+            or row.get('measurement_ref') not in (None,loc['ref'])
+            or row.get('measurement_version') not in (None,loc['version'])):
+        raise ValueError('Restored waveform differs from its producing attempt')
+    return loc
 
 
 def specification(args):
@@ -37,7 +51,8 @@ def specification(args):
     m = json.loads(raw)
     origin = m['input_manifest']
     owner, slug = args.render_ref.split('/')
-    if (owner not in lease_record()['leases']['C2'] or not slug.startswith('sc203-c2-v35-selector-')
+    owners = set(lease_record()['leases']['C2'])
+    if (owner not in owners or not slug.startswith('sc203-c2-v35-selector-')
             or m.get('selection_release') != 'C1-170' or m['status'] not in ('PARTIAL','FINAL')
             or m['role'] != 'VAL_SELECTOR' or m['design_commit'] != DESIGN or m['pipeline_sha256'] != PIPELINE_SHA
             or m['roster_sha256'] != ROSTER_SHA or m['checkpoint_sha256'] != pipeline['primary_method']['checkpoint_sha256']
@@ -65,9 +80,7 @@ def specification(args):
                         or r['x_sha256'] != pr5[key]['x']['sha256'] or r['latent_sha256'] != pr5[key]['latent']['sha256']
                         or pr5[key]['x']['sha256'] != native[key]['x']['sha256']):
                     raise ValueError('C2 source, conditioning or weights differ for ' + key)
-                loc = locator(r['audio'])
-                if loc['ref'].split('/')[0] != owner or loc['version'] != 1 or not loc.get('sha256'):
-                    raise ValueError('Expected a versioned, checksummed private C2 output')
+                loc = restored_audio(r,args.render_ref,owners)
                 entry.update(reason='', audio=loc, clean=native[key]['c'])
                 refs.add(loc['ref'])
             records.append(entry)
