@@ -113,9 +113,11 @@ def validate_rows(rows, split):
         seen.add(key)
 
 
-def reusable(directory, identity):
+def reusable(directory, identity, row):
     record = json.loads((directory / "row.json").read_text())
-    if record["input_identity"] != identity or record["arm"] != ARM or record["w"] != 0.5:
+    if (record["input_identity"] != identity or record["row_id"] != row["row_id"]
+            or record["source_id"] != row["source_id"] or record["checkpoint_sha256"] != CHECKPOINT
+            or record["arm"] != ARM or record["w"] != 0.5):
         raise ValueError("Different inputs, code or frozen system")
     if file_hash(directory / "H-C1.wav") != record["sha256"]:
         raise ValueError("Incomplete or changed prior waveform")
@@ -136,8 +138,12 @@ def render_rows(spec, root, output, decoder, *, previous=None, reference_root=No
             z_path = checked_file(root, row["z_hat"])
             x_hash = row["x"].get("sha256") or file_hash(x_path)
             latent_hash = row["z_hat"].get("sha256") or file_hash(z_path)
-            bound_row = dict(row, x=dict(row["x"], sha256=x_hash), z_hat=dict(row["z_hat"], sha256=latent_hash))
-            identity = canonical_hash([spec["system"], spec["design_commit"], spec["recipe_sha256"], bound_row])
+            # A resumed C3 job can republish identical X and latent bytes under its own private ref.
+            # Keep the input content and registered row as the identity across these mount changes.
+            binding = [key, row["source_id"], row["split"], row["effect"], row["prompt"], x_hash, latent_hash]
+            if spec["split"] == "DEV_FIT":
+                binding.extend([row["s_float"]["sha256"], row["hc1_reference"]["sha256"]])
+            identity = canonical_hash([spec["system"], spec["design_commit"], spec["recipe_sha256"], binding])
             target = items / key
             prior_problem = None
             prior_dirs = [target]
@@ -147,7 +153,7 @@ def render_rows(spec, root, output, decoder, *, previous=None, reference_root=No
                 if not (old / "row.json").is_file():
                     continue
                 try:
-                    record = reusable(old, identity)
+                    record = reusable(old, identity, row)
                 except (OSError, KeyError, ValueError) as error:
                     prior_problem = str(error)
                     continue

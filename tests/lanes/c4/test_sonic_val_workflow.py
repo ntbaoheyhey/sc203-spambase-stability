@@ -129,12 +129,17 @@ class SelectorTimes(unittest.TestCase):
                  cuda_version="12.4", active_device="cuda:0", batch_rows=1, precision="FP32", tf32=True,
                  amp=False, warm_up_rows=0)
         self.stage = dict(ref="c3/pr5", version=1, file_sha256="c"*64, hardware=h, pr5_worker_wall_s=22, setup_s=5,
-                          model_load_s=3, rows=[dict(row_id=k, source_id=s, status="READY", timing_ref="c3/pr5")
-                                                for k,s in self.ids.items()])
+                          model_load_s=3, rows=[dict(row_id=k, source_id=s, status="READY", timing_ref="c3/pr5",
+                              latent=dict(ref="c3/pr5", version=1, path=f"selector_pr5/items/{k}/latents.npz"),
+                              input_io_s=0.1, pr5_inference_s=2.25, output_io_s=0.15, row_wall_s=2.5)
+                              for k,s in self.ids.items()])
 
     def test_same_inputs_and_disjoint_measured_stages(self):
         heads, rows = timing.tables(self.ids, [self.run], [self.stage])
         self.assertEqual(len(rows), 6)
+        self.assertTrue(all(r["paired_pr5_rows"] == 1 and r["paired_pr5_audio_s"] == 30
+                            and r["paired_pr5_inference_s"] == 2.25 and r["paired_staged_inference_s"] == 7.25
+                            and r["pr5_timing_refs"] == "c3/pr5@1" for r in rows))
         for h in heads:
             self.assertEqual((h["full_direct_s"], h["full_staged_s"], h["post_pr5_wall_s"]), (None,37,20))
             self.assertEqual(h["full_staged_s_per_audio_s"], 37/60)
@@ -150,6 +155,38 @@ class SelectorTimes(unittest.TestCase):
                 self.assertTrue(all(h["full_staged_s"] is None for h in heads))
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             timing.tables(self.ids, [self.run,self.run], [self.stage])
+
+    def test_native_staging_is_shared_and_kept_outside_restoration_wall(self):
+        ids = timing.selector_ids()
+        shared = timing.shared_native_stage(ids)
+        self.assertEqual((shared["shared_native_ready_tracks"], shared["shared_native_ready_rows"],
+                          shared["shared_native_audio_s"]), (24, 168, 5040))
+        self.assertAlmostEqual(shared["shared_native_transport_wall_s"], 703.159403298)
+        heads, _ = timing.tables(ids, [], [], transport=shared)
+        self.assertTrue(all(h["shared_native_audio_s"] == 5040 and h["native_audio_s"] == 0
+                            and h["post_pr5_wall_s"] is None and h["full_staged_s"] is None for h in heads))
+        heads, _ = timing.tables(self.ids, [self.run], [self.stage], transport={"shared_native_transport_wall_s":700})
+        self.assertTrue(all(h["full_staged_s"] == 37 for h in heads))
+
+    def test_pr5_retry_counts_both_workers_and_checks_source_row_clocks(self):
+        import copy
+        first = copy.deepcopy(self.stage)
+        first["ref"] = "c3/first"
+        orig = first["rows"][0]
+        orig.update(timing_ref=first["ref"], latent=dict(orig["latent"], ref=first["ref"]))
+        first["rows"][1].update(status="ERROR", reason="interrupted at export")
+        self.stage["rows"][0] = orig.copy()
+        runs = [self.run]
+        heads, tracks = timing.tables(self.ids, runs, [first, self.stage])
+        self.assertTrue(all(h["pr5_load_s"] == 6 and h["full_staged_s"] == 54 and h["native_audio_s"] == 60 for h in heads))
+        self.assertEqual(tracks[0]["pr5_timing_refs"], "c3/first@1")
+        heads, _ = timing.tables(self.ids, runs, [self.stage])
+        self.assertIsNone(heads[0]["full_staged_s"])
+        rid = orig["row_id"]
+        self.run["pr5_rows"] = {rid:dict(ref=first["ref"], version=1, **{k:orig[k] for k in ("input_io_s","pr5_inference_s","output_io_s","row_wall_s")})}
+        self.run["pr5_rows"][rid]["pr5_inference_s"] += 1
+        with self.assertRaisesRegex(ValueError, "C2 timing"):
+            timing.tables(self.ids, runs, [first, self.stage])
 
     def test_reads_c2_collection_format_and_refuses_a_dev_fixture(self):
         protocol = json.loads(subprocess.check_output(["git", "show", blend.VAL_ROSTER_PIN+":docs/v35/sonic_val/pipeline.json"]))

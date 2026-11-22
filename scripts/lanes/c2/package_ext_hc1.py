@@ -24,7 +24,8 @@ def at(commit, path):
 
 def pin(ref, version, path, digest=None):
     parts = Path(path)
-    if (not re.fullmatch(r"[\w.-]+/[\w.-]+", ref) or type(version) is not int or version < 1
+    if (not re.fullmatch(r"[\w.-]+/[\w.-]+", ref) or any(s in (".","..") for s in ref.split("/"))
+            or type(version) is not int or version < 1
             or not path or parts.is_absolute() or ".." in parts.parts or not parts.name):
         raise ValueError("Invalid private artifact locator")
     loc = {"ref": ref, "version": version, "path": path}
@@ -171,7 +172,14 @@ def main():
                 runtime=frozen["runtime"], separator=frozen["separator"],
                 system=dict(checkpoint_sha256=CHECKPOINT, w=0.5, freeze=C2_ROUND2_FREEZE,
                             numerical_code=frozen["code_commit"], modules=hashes, workers=implementation))
-    package_job(args, spec, files, workers, "main_ext_hc1", mounts, spec["split"], "hc1/result.json",
+    entry = "main_ext_hc1"
+    if spec.get("resume_ref"):
+        # This hook changes only the handoff. Keep the pinned numerical identity used by earlier jobs.
+        export_hook = "ext_resume_locator.py"
+        spec["origin_export_sha256"] = sha256((ROOT/"scripts/lanes/c2"/export_hook).read_bytes()).hexdigest()
+        workers.append(export_hook)
+        entry = "main_ext_resume"
+    package_job(args, spec, files, workers, entry, mounts, spec["split"], "hc1/result.json",
                 ["hc1/result.json","hc1/manifest.json"], datasets=meta["dataset_sources"])
 
 

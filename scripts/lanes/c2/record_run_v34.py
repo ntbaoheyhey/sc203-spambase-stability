@@ -39,7 +39,7 @@ def record_run(root, folder, manifest):
                                       'focus_minus_frozen_e3','xband_selected','focus_contributions','focus_both_higher_sources',
                                       'recovery_gain','all_five_sources','pq_adjustment','focus_matched_quality','focus_xband_kl',
                                       'mean_abs_gate_shift_pp','focus_quality_pq_adjustment','focus_off_quality','focus_joint_visqol',
-                                      'common_pq_draws','n_ready','reused','checks_passed')
+                                      'common_pq_draws','n_ready','reused','checks_passed','n_paired_rows','n_tracks_with_seven_paired')
                if k in result}
     if status == 'COMPLETE_HC1_RENDER' and result.get('split') == 'DEV_FIT':
         for comparison in ('off_vs_s_float', 'on_vs_frozen_render'):
@@ -48,6 +48,11 @@ def record_run(root, folder, manifest):
         for name, values in result['panels']['DEV_FIT32']['comparisons'].items():
             details[name] = {k: values[k] for k in ('mean_clip_rms', 'max_abs', 'pairs_above_one_lsb')}
     count = result.get('n_sources', result.get('sources', manifest.get('planned_sources','')))
+    val_study = bool(manifest.get('selector_request') or manifest.get('primary_request'))
+    if val_study:
+        count = result.get('n_sources', 0)
+        if not result:
+            details.update(n_ready=0, n_paired_rows=0)
     if 'n_train' in result and 'n_dev_fit' in result:
         count = result['n_train'] + result['n_dev_fit']
     if status == 'ERROR_GPU_ALLOCATION':
@@ -85,7 +90,7 @@ def record_run(root, folder, manifest):
         for i,old in enumerate(rows):
             if old['id']==job:
                 new['purpose'] = old['purpose'] or new['purpose']
-                if not result and old['n_sources']:
+                if not result and old['n_sources'] and not val_study:
                     new['n_sources'] = old['n_sources']
                 if status == 'ERROR_GPU_ALLOCATION' and not basis:
                     new['gpu_hours'], new['gpu_hours_basis'] = old['gpu_hours'],old['gpu_hours_basis']
