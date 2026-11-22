@@ -46,3 +46,5 @@ Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắ
 ~~~sh
 python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --output outputs/lanes/c4/sonic_val_v35
 ~~~
+
+Theo C2-207, chuỗi chất lượng dùng PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1 đã phát hành. C2 dự kiến render ba arm tại `doanemily/sc203-c2-v35-selector-val24-r1`. Chuỗi đo đăng ký dự kiến đi từ `cementtttt/sc203-c3-v34-val-selector-pr5-24-r2` tới `doanemily/sc203-c2-v35-selector-val24-timing-r1`. Cả hai ref của chuỗi đo và ref render chất lượng đang ở bước kế hoạch theo C2-207. Khi có kết quả, đầu vào của bảng là manifest PR5 của từng chuỗi cùng các thư mục `outputs/lanes/c2/jobs/c2-v35-selector-val24-r1` và `outputs/lanes/c2/jobs/c2-v35-selector-val24-timing-r1` trong checkout C2. Kiểm ref/version/SHA mà từng job thực sự đọc, rồi thêm các lượt thực tế nếu có retry. C3 chấm bản phối từ chuỗi chất lượng.
