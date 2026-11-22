@@ -12,6 +12,19 @@ Trong hồ sơ kiểm bản thu v14, 538 nguồn có fingerprint, tám cặp ứ
 
 Lệnh tái tạo là `python3 scripts/v34/release_sonic_val.py evaluation --output <tệp.jsonl>`. Mỗi hàng ghi đường dẫn Parquet, ordinal, digest sidecar, nhãn theo thứ tự gốc, prompt, khoảng cắt và cờ `focus_union`/`focus_fault`. X và C là hai cột của bản phát hành đã cắt đoạn 30 giây. C3 tạo S PCM16, Cv sạch và latent PR5 từ đúng cấu hình đã khóa. C2 và C4 chỉ tiêu thụ các hàng có locator phiên bản và trạng thái READY. Cả ba bộ tách đo cùng waveform ở bước đánh giá. Bảng X/C/Cv/S lấy chung hàng hữu hạn và cùng lượt chọn bài trong mỗi bộ tách và mỗi panel. Cột của phép so H-C1 trước blend dùng các lượt có giao tại PQ bản phối và báo cả lượt thiếu giao.
 
+**C1-177 · Mỗi bài có một phiếu trong bảng đánh giá.** Trên manifest C1-171, 46 bài có một biến thể thuộc hợp FOCUS/vocal, 17 bài có hai, 3 bài có ba và 213 bài vocal có bảy. Tổng cộng có 279 bài và 1.580 hàng. Trong bốn panel đơn lỗi, 25 cặp `(source_id, focus_fault)` có hai `row_id` khác nhau. Nếu chỉ giữ một hàng cho mỗi cặp khóa như vậy sẽ mất 25 biến thể. Điều kiện có đủ cả bốn lỗi đơn trong một bài giữ được 0/279 bài VAL. [Manifest đã khóa](evaluation.jsonl) · [Độ phủ theo vai trò và lỗi](../../../outputs/lanes/c3/sonic_val_v35/panel_counts.csv)
+
+Trong từng panel đã đăng ký, ghép các giá trị hữu hạn theo `row_id` cho đúng phép so. Mỗi bài còn ít nhất một hàng nhận trọng số bằng nhau. Chia đều trọng số của bài cho các hàng còn lại của nó. Khi bootstrap, lấy lại bài cùng tất cả các hàng đã ghép của bài đó. Ở bảng khoanh vùng, từng bộ tách dùng cùng các hàng, trọng số và lượt lấy bài cho bốn phiên bản và các hiệu ghép của chúng. Ở bảng phương pháp, hai fidelity chính của bản phối dùng cùng hàng có đủ H-C1 và cả lưới 16 nút. Khi ghép PQ cho giọng, lấy PQ bản phối trên chính tập hàng có đủ endpoint của bộ tách đang xét. [Luật đã đăng ký cho SonicMaster](../SONIC_VAL_DESIGN.md)
+
+Ba hàng sau thuộc panel **vocal, dark đơn** trên hai bài. Bảng là ví dụ giả lập về tình trạng thiếu dữ liệu, chỉ dùng định danh thật của biến thể. Các trọng số áp dụng trong ví dụ hai bài này.
+
+| Hàng | Đủ dữ liệu ở cả ba hàng | Thiếu S ở hàng thứ hai |
+|---|---:|---:|
+| `1234846_deg2` | 1/4 | 1/2 |
+| `1234846_deg3` | 1/4 | Loại khỏi phép so ghép |
+| `1092626_deg1` | 1/2 | 1/2 |
+| **Bài / biến thể ghép** | **2 / 3** | **2 / 2** |
+
 Manifest đánh giá đóng băng danh tính trước kết quả chọn. Chỉ 24 bài ở giai đoạn một đi vào quyết định bộ tách đầu vào. C3 có thể chuẩn bị dữ liệu cho các arm chính đã khóa. Điểm đánh giá giữ riêng khỏi quyết định chọn. Một phương án thay thế chỉ vào phép đánh giá mang tên riêng sau khi C1 áp quy tắc trên điểm ghép và thời gian của mẫu chọn. Các lần mở DEV_GATE, CONFIRM và OFFICIAL vẫn tuân theo hồ sơ riêng.
 
 C3 đã giao đủ X/C gốc trên 24/24 bài, 168/168 biến thể, bằng `cementtttt/sc203-c3-v34-val-selector-stage24-r1` v1. Locator private là `selector_stage/manifest.json`, SHA-256 `8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662`. Hai tài khoản tiêu thụ có quyền đọc. S, z_hat và thời gian PR5 được giao theo kết quả chạy riêng. Trên VAL, hợp FOCUS/vocal dùng các biến thể thật thuộc tập đã đăng ký của mỗi bài. Điều kiện đủ cả bốn lỗi cho một bài áp dụng cho thiết kế EXT cân bằng. [Các hàng X/C của giai đoạn chọn](../../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-stage24-r1/manifest.json)

@@ -174,6 +174,8 @@
 
 - **Chọn bộ tách đầu vào.** C3 cấp PR5, latent và thời gian cho cùng 168 hàng khi có chỗ GPU đã kiểm, sau đó C2 render ba arm và C3 chấm các bản phối cuối. Ghi 703,1594 giây worker cho một chặng vận chuyển X/C dùng chung. Độ phủ phục hồi và định thời gần nhất là 0/504. C1-176 đã nối điểm ghép của C3 với thời gian bao gồm các lượt thử lại của C4. Khi có hai bảng, chạy [lệnh áp luật chọn](../../scripts/v34/select_sonic_input.py) trên cùng 24 bài rồi ghi quyết định. [Luật chọn](../v35/SONIC_VAL_DESIGN.md) · [Nguồn đối soát số phiên](../lanes/c1/learn/kaggle_session_inventory_v35.md)
 
+- **Ghép hai bảng VAL, C1-177.** C3 có thể kiểm đường tổng hợp bằng ví dụ hai bài vocal/dark, với hai biến thể lỗi trùng loại trong cùng một bài và một điểm S giả định bị thiếu. Mỗi phép so ghép đúng hàng trước khi cân đều bài. Khi có đầu ra thật, báo lại mẫu số và ước lượng đã kiểm. [Trọng số và hai mẫu số mong đợi](../v35/sonic_val/README.md)
+
 - **Đầu mút X của đánh giá, C1-174.** C3-v35-065 báo bốn job CPU v1 RUNNING lúc 15:49 UTC, yêu cầu 4.740 ô trên 1.580 hàng. C3 thu thông tin hoàn tất và lý do thiếu trên từng hàng, giữ điểm riêng đến khi C1 ghi quyết định chọn. Các ô hiệu X/C/Cv/S và H-C1 so với blend cần điểm ghép và kiểm độc lập. C1-175 đã có fixture của C4-v35-021 cho việc khôi phục lưới blend sau lỗi worker. [Ref, phạm vi và dữ liệu được phép bàn giao](../v35/sonic_val/README.md)
 
 - Mốc tự review kế tiếp khoảng 01:42 UTC ngày 23/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
