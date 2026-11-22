@@ -23,6 +23,9 @@ def share(job, viewer):
     manifest=read_json(ROOT/'outputs/lanes/c2/jobs'/job/'manifest.json')
     owner, ref=manifest['account'],manifest['kernel_ref']
     lease=c2_guard(owner,ref)['leases']
+    from package_pr5_timing import REF as pr5_ref
+    is_pr5 = (ref == pr5_ref and manifest.get('pr5_timing_request') == 'C1-190'
+              and manifest['data_scope'] == 'VAL_SELECTOR' and viewer in ('vanthinhh', 'cementtttt'))
     is_render = manifest['data_scope'] == 'DEV_FIT' or (
         manifest['data_scope'] == 'EXT' and manifest.get('ext_request') == 'SC203-20261122-C2'
         and manifest.get('result_path') == 'hc1/result.json') or (
@@ -30,7 +33,7 @@ def share(job, viewer):
         and manifest.get('result_path') == 'selector/result.json') or (
         manifest['data_scope'] == 'VAL_PRIMARY' and manifest.get('primary_request') == 'C1-171'
         and manifest.get('result_path') == 'hc1_val/result.json')
-    if viewer not in lease['C2'] and not (is_render and viewer in lease['C3']):
+    if viewer not in lease['C2'] and not ((is_render or is_pr5) and viewer in lease['C3']):
         raise ValueError('Only authorized development, C1-163 or registered VAL render outputs can be granted to C3')
     with iam_lock_path('kernel',ref).open('r') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
@@ -60,7 +63,7 @@ def share(job, viewer):
             # The SDK replaces the members of listed roles only. Preserve every prior viewer.
             change.policy=IamPolicy.from_dict({'bindings':[binding]})
             current=c2_guard(owner,ref)['leases']
-            if viewer not in current['C2'] and not (is_render and viewer in current['C3']):
+            if viewer not in current['C2'] and not ((is_render or is_pr5) and viewer in current['C3']):
                 raise ValueError('Recipient lease changed')
             iam.set_iam_policy(change)
             updated=iam.get_iam_policy(get)

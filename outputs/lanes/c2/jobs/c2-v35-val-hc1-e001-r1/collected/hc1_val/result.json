@@ -1,0 +1,1608 @@
+{
+  "status": "COMPLETE_HC1_VAL_PRIMARY",
+  "population_keys": 1580,
+  "split": "VAL_PRIMARY",
+  "n_requested": 141,
+  "n_registered": 141,
+  "n_ready": 141,
+  "n_sources": 24,
+  "n_paired_rows": 141,
+  "paired_row_ids": [
+    "1059329_deg1",
+    "1059329_deg2",
+    "1059329_deg3",
+    "1059329_deg4",
+    "1059329_deg5",
+    "1059329_deg6",
+    "1059329_deg7",
+    "106585_deg1",
+    "106585_deg2",
+    "106585_deg3",
+    "106585_deg4",
+    "106585_deg5",
+    "106585_deg6",
+    "106585_deg7",
+    "10674_deg1",
+    "10674_deg2",
+    "10674_deg3",
+    "10674_deg4",
+    "10674_deg5",
+    "10674_deg6",
+    "10674_deg7",
+    "1075598_deg1",
+    "1075598_deg2",
+    "1075598_deg3",
+    "1075598_deg4",
+    "1075598_deg5",
+    "1075598_deg6",
+    "1075598_deg7",
+    "1077512_deg1",
+    "1077512_deg4",
+    "1082538_deg1",
+    "1082538_deg2",
+    "1082538_deg3",
+    "1082538_deg4",
+    "1082538_deg5",
+    "1082538_deg6",
+    "1082538_deg7",
+    "1092335_deg2",
+    "1092335_deg3",
+    "1092626_deg1",
+    "1092626_deg2",
+    "1092626_deg3",
+    "1092626_deg4",
+    "1092626_deg5",
+    "1092626_deg6",
+    "1092626_deg7",
+    "1106310_deg1",
+    "1106310_deg2",
+    "1106310_deg3",
+    "1106310_deg4",
+    "1106310_deg5",
+    "1106310_deg6",
+    "1106310_deg7",
+    "1107410_deg1",
+    "1107410_deg2",
+    "1107410_deg3",
+    "1107410_deg4",
+    "1107410_deg5",
+    "1107410_deg6",
+    "1107410_deg7",
+    "1114545_deg1",
+    "1114545_deg2",
+    "1114545_deg3",
+    "1114545_deg4",
+    "1114545_deg5",
+    "1114545_deg6",
+    "1114545_deg7",
+    "1116693_deg1",
+    "1116693_deg2",
+    "1116693_deg3",
+    "1116693_deg4",
+    "1116693_deg5",
+    "1116693_deg6",
+    "1116693_deg7",
+    "1117525_deg1",
+    "1117525_deg2",
+    "1117525_deg3",
+    "1117525_deg4",
+    "1117525_deg5",
+    "1117525_deg6",
+    "1117525_deg7",
+    "1120096_deg1",
+    "1120096_deg2",
+    "1120096_deg3",
+    "1120096_deg4",
+    "1120096_deg5",
+    "1120096_deg6",
+    "1120096_deg7",
+    "1131072_deg1",
+    "1131072_deg2",
+    "1131072_deg3",
+    "1131072_deg4",
+    "1131072_deg5",
+    "1131072_deg6",
+    "1131072_deg7",
+    "1133483_deg1",
+    "1133483_deg2",
+    "1133483_deg3",
+    "1133483_deg4",
+    "1133483_deg5",
+    "1133483_deg6",
+    "1133483_deg7",
+    "1134607_deg1",
+    "1134607_deg2",
+    "1134607_deg3",
+    "1134607_deg4",
+    "1134607_deg5",
+    "1134607_deg6",
+    "1134607_deg7",
+    "1149548_deg3",
+    "1155240_deg1",
+    "1155240_deg2",
+    "1155240_deg3",
+    "1155240_deg4",
+    "1155240_deg5",
+    "1155240_deg6",
+    "1155240_deg7",
+    "1155671_deg1",
+    "1155671_deg2",
+    "1155671_deg3",
+    "1155671_deg4",
+    "1155671_deg5",
+    "1155671_deg6",
+    "1155671_deg7",
+    "1157082_deg1",
+    "1157082_deg3",
+    "1163231_deg3",
+    "1168563_deg1",
+    "1168563_deg2",
+    "1168563_deg3",
+    "1168563_deg4",
+    "1168563_deg5",
+    "1168563_deg6",
+    "1168563_deg7",
+    "1171055_deg1",
+    "1171055_deg2",
+    "1171055_deg3",
+    "1171055_deg4",
+    "1171055_deg5",
+    "1171055_deg6",
+    "1171055_deg7"
+  ],
+  "n_tracks_with_seven_paired": 19,
+  "failures": [],
+  "reused": 0,
+  "n_pending": 0,
+  "arms": {
+    "htdemucs": {
+      "model": "htdemucs",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "settings": {
+        "model": "htdemucs",
+        "overlap": 0.25,
+        "split": true,
+        "shifts": 0,
+        "tta": false,
+        "normalization": "frozen H-C1 mono mean/std",
+        "sources": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
+        "segment_seconds": [
+          7.8
+        ],
+        "tf32": true,
+        "tf32_cudnn": true,
+        "dtype": "float32",
+        "amp": false,
+        "device": "cuda:0",
+        "batch_size": 1
+      },
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "allocated_gpus": 2,
+      "used_gpus": 1,
+      "warmup_calls": 0,
+      "weight_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+      "decoder_load_s": 15.040521746,
+      "separator_load_s": 1.250383976,
+      "post_pr5_wall_s": 1677.388142837,
+      "unique_ready": 141,
+      "n_attempted": 141,
+      "n_reused": 0,
+      "n_failed": 0,
+      "native_audio_s": 4230.0,
+      "new_native_audio_s": 4230.0,
+      "post_pr5_s_per_new_audio_s": 0.3965456602451537,
+      "directly_measured_full_pipeline_s": null,
+      "reconstructed_full_pipeline_s": null,
+      "pr5_time_reason": "This separate primary evaluation records the post-PR5 cost of the frozen method",
+      "tracks_with_seven_variants": 19,
+      "per_track": {
+        "1059329": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 85.988987035,
+          "row_wall_s": 87.98544368300001
+        },
+        "106585": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.410661443,
+          "row_wall_s": 82.23570600900001
+        },
+        "10674": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.114426714,
+          "row_wall_s": 82.154433359
+        },
+        "1075598": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.060916578,
+          "row_wall_s": 82.033311277
+        },
+        "1077512": {
+          "ready": 2,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 60.0,
+          "inference_s": 22.900617484,
+          "row_wall_s": 23.374139075
+        },
+        "1082538": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 79.993892457,
+          "row_wall_s": 82.110763205
+        },
+        "1092335": {
+          "ready": 2,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 60.0,
+          "inference_s": 22.815756407,
+          "row_wall_s": 23.320007454
+        },
+        "1092626": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.13855217899999,
+          "row_wall_s": 82.14599394300001
+        },
+        "1106310": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.205249771,
+          "row_wall_s": 82.261390462
+        },
+        "1107410": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.21965660799998,
+          "row_wall_s": 82.14955477299999
+        },
+        "1114545": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.21298849099999,
+          "row_wall_s": 82.12903859800001
+        },
+        "1116693": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.087991786,
+          "row_wall_s": 82.119539121
+        },
+        "1117525": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.186591227,
+          "row_wall_s": 82.06306897200001
+        },
+        "1120096": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.138774449,
+          "row_wall_s": 82.08696782599999
+        },
+        "1131072": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.16171250900001,
+          "row_wall_s": 82.45471609699999
+        },
+        "1133483": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.211529849,
+          "row_wall_s": 82.12460405399999
+        },
+        "1134607": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.26977163699999,
+          "row_wall_s": 82.252874815
+        },
+        "1149548": {
+          "ready": 1,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 30.0,
+          "inference_s": 11.477498721,
+          "row_wall_s": 11.942473482
+        },
+        "1155240": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.21002830100001,
+          "row_wall_s": 82.10128167799999
+        },
+        "1155671": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.196560643,
+          "row_wall_s": 82.185361422
+        },
+        "1157082": {
+          "ready": 2,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 60.0,
+          "inference_s": 22.91891847,
+          "row_wall_s": 23.424524929999997
+        },
+        "1163231": {
+          "ready": 1,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 30.0,
+          "inference_s": 11.465031349,
+          "row_wall_s": 11.801016971
+        },
+        "1168563": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.17148377000001,
+          "row_wall_s": 82.136498066
+        },
+        "1171055": {
+          "ready": 7,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 210.0,
+          "inference_s": 80.127998414,
+          "row_wall_s": 82.26462875700001
+        }
+      },
+      "attempt_error": null,
+      "reconstructed_s_per_audio_s": null
+    }
+  },
+  "dev_htdemucs_parity": [],
+  "checks_passed": null,
+  "input_stage": "released X and precomputed PR5 z_hat",
+  "common_setup_s": 144.161569025,
+  "wall_s": 1833.875820279,
+  "pr5_stage": {
+    "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+    "version": 1,
+    "recipe": "5e3d801b6fd6487ff86ec1d0abc376bc24fb9beb998ca32e16a2f7c4d26771ec",
+    "n_requested": 141,
+    "n_ready": 141,
+    "n_reused": 0,
+    "n_new": 141,
+    "hardware": {
+      "allocated_devices": [
+        "Tesla T4"
+      ],
+      "active_device": "cuda:0",
+      "batch_rows": 1,
+      "native_seconds_per_row": 30,
+      "precision": "FP32",
+      "tf32": true,
+      "amp": false,
+      "warm_up_rows": 0,
+      "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+      "timing_protocol": "C4-v35-015",
+      "matches_registered_hardware": false,
+      "active_gpu": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "chunk_starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ]
+    },
+    "setup_s": 64.3233259,
+    "model_load_s": 32.404330791,
+    "pr5_worker_wall_s": 2095.736341809
+  },
+  "native_stage_transport_s": null,
+  "pr5_rows": {
+    "1059329_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.145536377,
+      "pr5_inference_s": 15.896214308,
+      "output_io_s": 0.091902398,
+      "row_wall_s": 16.133653083
+    },
+    "1059329_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.247491842,
+      "pr5_inference_s": 11.089818018,
+      "output_io_s": 0.08114644,
+      "row_wall_s": 11.4184563
+    },
+    "1059329_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.108286831,
+      "pr5_inference_s": 11.422933704,
+      "output_io_s": 0.092287466,
+      "row_wall_s": 11.623508001
+    },
+    "1059329_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.151046518,
+      "pr5_inference_s": 11.778754878,
+      "output_io_s": 0.088866964,
+      "row_wall_s": 12.01866836
+    },
+    "1059329_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.114000461,
+      "pr5_inference_s": 12.12060133,
+      "output_io_s": 0.091122692,
+      "row_wall_s": 12.325724483
+    },
+    "1059329_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.19964958,
+      "pr5_inference_s": 12.610403942,
+      "output_io_s": 0.081128945,
+      "row_wall_s": 12.891182467
+    },
+    "1059329_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.115049441,
+      "pr5_inference_s": 13.339331251,
+      "output_io_s": 0.081697853,
+      "row_wall_s": 13.536078545
+    },
+    "106585_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.12781517,
+      "pr5_inference_s": 13.524925031,
+      "output_io_s": 0.088136281,
+      "row_wall_s": 13.740876482
+    },
+    "106585_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.086978694,
+      "pr5_inference_s": 12.801813459,
+      "output_io_s": 0.079765805,
+      "row_wall_s": 12.968557958
+    },
+    "106585_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.1262548,
+      "pr5_inference_s": 12.395640022,
+      "output_io_s": 0.079614454,
+      "row_wall_s": 12.601509276
+    },
+    "106585_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.125713505,
+      "pr5_inference_s": 12.306614107,
+      "output_io_s": 0.086112267,
+      "row_wall_s": 12.518439879
+    },
+    "106585_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.111206235,
+      "pr5_inference_s": 12.408735034,
+      "output_io_s": 0.088111031,
+      "row_wall_s": 12.6080523
+    },
+    "106585_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.156003171,
+      "pr5_inference_s": 12.585592642,
+      "output_io_s": 0.088120247,
+      "row_wall_s": 12.82971606
+    },
+    "106585_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.088297611,
+      "pr5_inference_s": 12.782102668,
+      "output_io_s": 0.075337389,
+      "row_wall_s": 12.945737668
+    },
+    "10674_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.124124329,
+      "pr5_inference_s": 12.749638359,
+      "output_io_s": 0.085445785,
+      "row_wall_s": 12.959208473
+    },
+    "10674_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.115519059,
+      "pr5_inference_s": 12.721980427,
+      "output_io_s": 0.085132544,
+      "row_wall_s": 12.92263203
+    },
+    "10674_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.20032284,
+      "pr5_inference_s": 12.603152906,
+      "output_io_s": 0.079128535,
+      "row_wall_s": 12.882604281
+    },
+    "10674_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.132227436,
+      "pr5_inference_s": 12.561098079,
+      "output_io_s": 0.082698859,
+      "row_wall_s": 12.776024374
+    },
+    "10674_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.106372239,
+      "pr5_inference_s": 12.578394792,
+      "output_io_s": 0.07983834,
+      "row_wall_s": 12.764605371
+    },
+    "10674_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.172233352,
+      "pr5_inference_s": 12.562413493,
+      "output_io_s": 0.078275007,
+      "row_wall_s": 12.812921852
+    },
+    "10674_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.146673821,
+      "pr5_inference_s": 12.591496377,
+      "output_io_s": 0.081243828,
+      "row_wall_s": 12.819414026
+    },
+    "1075598_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.090230884,
+      "pr5_inference_s": 12.563825736,
+      "output_io_s": 0.081474003,
+      "row_wall_s": 12.735530623
+    },
+    "1075598_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.18084176,
+      "pr5_inference_s": 12.567320658,
+      "output_io_s": 0.085346462,
+      "row_wall_s": 12.83350888
+    },
+    "1075598_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.231919498,
+      "pr5_inference_s": 12.562933897,
+      "output_io_s": 0.082284331,
+      "row_wall_s": 12.877137726
+    },
+    "1075598_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.234937302,
+      "pr5_inference_s": 12.584516808,
+      "output_io_s": 0.086550169,
+      "row_wall_s": 12.906004279
+    },
+    "1075598_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.136440406,
+      "pr5_inference_s": 12.607265905,
+      "output_io_s": 0.073825014,
+      "row_wall_s": 12.817531325
+    },
+    "1075598_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.145706561,
+      "pr5_inference_s": 12.616817638,
+      "output_io_s": 0.075834812,
+      "row_wall_s": 12.838359011
+    },
+    "1075598_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.100616513,
+      "pr5_inference_s": 12.750146926,
+      "output_io_s": 0.079215594,
+      "row_wall_s": 12.929979033
+    },
+    "1077512_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.178094509,
+      "pr5_inference_s": 12.660554481,
+      "output_io_s": 0.081147321,
+      "row_wall_s": 12.919796311
+    },
+    "1077512_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.112257074,
+      "pr5_inference_s": 12.686441871,
+      "output_io_s": 0.081109133,
+      "row_wall_s": 12.879808078
+    },
+    "1082538_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.103725276,
+      "pr5_inference_s": 12.734812384,
+      "output_io_s": 0.075295339,
+      "row_wall_s": 12.913832999
+    },
+    "1082538_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.114167788,
+      "pr5_inference_s": 12.684820809,
+      "output_io_s": 0.080072746,
+      "row_wall_s": 12.879061343
+    },
+    "1082538_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.098848643,
+      "pr5_inference_s": 12.585253418,
+      "output_io_s": 0.078186599,
+      "row_wall_s": 12.76228866
+    },
+    "1082538_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.112167255,
+      "pr5_inference_s": 12.574677756,
+      "output_io_s": 0.091967693,
+      "row_wall_s": 12.778812704
+    },
+    "1082538_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.172623613,
+      "pr5_inference_s": 12.576798662,
+      "output_io_s": 0.078699368,
+      "row_wall_s": 12.828121643
+    },
+    "1082538_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.083693328,
+      "pr5_inference_s": 12.555850008,
+      "output_io_s": 0.083677656,
+      "row_wall_s": 12.723220992
+    },
+    "1082538_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.232065928,
+      "pr5_inference_s": 12.635954315,
+      "output_io_s": 0.080055247,
+      "row_wall_s": 12.94807549
+    },
+    "1092335_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.079631485,
+      "pr5_inference_s": 12.536176592,
+      "output_io_s": 0.078329138,
+      "row_wall_s": 12.694137215
+    },
+    "1092335_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.12275371,
+      "pr5_inference_s": 12.566695435,
+      "output_io_s": 0.07229801,
+      "row_wall_s": 12.761747155
+    },
+    "1092626_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.118349393,
+      "pr5_inference_s": 12.593492731,
+      "output_io_s": 0.081139268,
+      "row_wall_s": 12.792981392
+    },
+    "1092626_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.142744005,
+      "pr5_inference_s": 12.573625564,
+      "output_io_s": 0.079845964,
+      "row_wall_s": 12.796215533
+    },
+    "1092626_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.14152976,
+      "pr5_inference_s": 12.573009743,
+      "output_io_s": 0.087738364,
+      "row_wall_s": 12.802277867
+    },
+    "1092626_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.101214968,
+      "pr5_inference_s": 12.591066073,
+      "output_io_s": 0.077108026,
+      "row_wall_s": 12.769389067
+    },
+    "1092626_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.098390846,
+      "pr5_inference_s": 12.652243694,
+      "output_io_s": 0.088784932,
+      "row_wall_s": 12.839419472
+    },
+    "1092626_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.112375675,
+      "pr5_inference_s": 12.680607807,
+      "output_io_s": 0.074796484,
+      "row_wall_s": 12.867779966
+    },
+    "1092626_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.160774135,
+      "pr5_inference_s": 12.761915661,
+      "output_io_s": 0.090309061,
+      "row_wall_s": 13.012998857
+    },
+    "1106310_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.186551158,
+      "pr5_inference_s": 12.636747656,
+      "output_io_s": 0.078073803,
+      "row_wall_s": 12.901372617
+    },
+    "1106310_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.11039609,
+      "pr5_inference_s": 12.643443487,
+      "output_io_s": 0.098655112,
+      "row_wall_s": 12.852494689
+    },
+    "1106310_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.1184114,
+      "pr5_inference_s": 12.566909579,
+      "output_io_s": 0.080206978,
+      "row_wall_s": 12.765527957
+    },
+    "1106310_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.092084272,
+      "pr5_inference_s": 12.576306515,
+      "output_io_s": 0.085347391,
+      "row_wall_s": 12.753738178
+    },
+    "1106310_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.177123174,
+      "pr5_inference_s": 12.605934982,
+      "output_io_s": 0.08024382,
+      "row_wall_s": 12.863301976
+    },
+    "1106310_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.205471953,
+      "pr5_inference_s": 12.624395655,
+      "output_io_s": 0.080539329,
+      "row_wall_s": 12.910406937
+    },
+    "1106310_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.156362284,
+      "pr5_inference_s": 12.719680709,
+      "output_io_s": 0.084629142,
+      "row_wall_s": 12.960672135
+    },
+    "1107410_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.240714404,
+      "pr5_inference_s": 12.596791805,
+      "output_io_s": 0.090134087,
+      "row_wall_s": 12.927640296
+    },
+    "1107410_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.157269039,
+      "pr5_inference_s": 12.624573028,
+      "output_io_s": 0.078042932,
+      "row_wall_s": 12.859884999
+    },
+    "1107410_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.16435799,
+      "pr5_inference_s": 12.640164443,
+      "output_io_s": 0.091396698,
+      "row_wall_s": 12.895919131
+    },
+    "1107410_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.147878127,
+      "pr5_inference_s": 12.659106616,
+      "output_io_s": 0.080156572,
+      "row_wall_s": 12.887141315
+    },
+    "1107410_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.125759282,
+      "pr5_inference_s": 12.685948783,
+      "output_io_s": 0.094385184,
+      "row_wall_s": 12.906093249
+    },
+    "1107410_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.094728751,
+      "pr5_inference_s": 12.651677281,
+      "output_io_s": 0.076247576,
+      "row_wall_s": 12.822653608
+    },
+    "1107410_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.242509113,
+      "pr5_inference_s": 12.684926701,
+      "output_io_s": 0.091535654,
+      "row_wall_s": 13.018971468
+    },
+    "1114545_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.119247631,
+      "pr5_inference_s": 12.611532083,
+      "output_io_s": 0.078100961,
+      "row_wall_s": 12.808880675
+    },
+    "1114545_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.113678847,
+      "pr5_inference_s": 12.557728636,
+      "output_io_s": 0.08135774,
+      "row_wall_s": 12.752765223
+    },
+    "1114545_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.152759072,
+      "pr5_inference_s": 12.587426045,
+      "output_io_s": 0.079844185,
+      "row_wall_s": 12.820029302
+    },
+    "1114545_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.182442242,
+      "pr5_inference_s": 12.550706468,
+      "output_io_s": 0.085086613,
+      "row_wall_s": 12.818235323
+    },
+    "1114545_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.117570271,
+      "pr5_inference_s": 12.626156801,
+      "output_io_s": 0.087444275,
+      "row_wall_s": 12.831171347
+    },
+    "1114545_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.161974727,
+      "pr5_inference_s": 12.655474003,
+      "output_io_s": 0.085706857,
+      "row_wall_s": 12.903155587
+    },
+    "1114545_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.250348529,
+      "pr5_inference_s": 12.663078532,
+      "output_io_s": 0.078102807,
+      "row_wall_s": 12.991529868
+    },
+    "1116693_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.11313643,
+      "pr5_inference_s": 12.623345615,
+      "output_io_s": 0.075058866,
+      "row_wall_s": 12.811540911
+    },
+    "1116693_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.201616808,
+      "pr5_inference_s": 12.624131308,
+      "output_io_s": 0.083700862,
+      "row_wall_s": 12.909448978
+    },
+    "1116693_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.211294915,
+      "pr5_inference_s": 12.67593181,
+      "output_io_s": 0.081337449,
+      "row_wall_s": 12.968564174
+    },
+    "1116693_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.133646481,
+      "pr5_inference_s": 12.680968885,
+      "output_io_s": 0.083669374,
+      "row_wall_s": 12.89828474
+    },
+    "1116693_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.139960984,
+      "pr5_inference_s": 12.689479797,
+      "output_io_s": 0.081269882,
+      "row_wall_s": 12.910710663
+    },
+    "1116693_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.200292204,
+      "pr5_inference_s": 12.662742951,
+      "output_io_s": 0.078399219,
+      "row_wall_s": 12.941434374
+    },
+    "1116693_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.173576527,
+      "pr5_inference_s": 12.746584727,
+      "output_io_s": 0.076322061,
+      "row_wall_s": 12.996483315
+    },
+    "1117525_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.10103442,
+      "pr5_inference_s": 12.655491611,
+      "output_io_s": 0.088220948,
+      "row_wall_s": 12.844746979
+    },
+    "1117525_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.098475106,
+      "pr5_inference_s": 12.641092308,
+      "output_io_s": 0.074817449,
+      "row_wall_s": 12.814384863
+    },
+    "1117525_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.116846949,
+      "pr5_inference_s": 12.653250038,
+      "output_io_s": 0.075500769,
+      "row_wall_s": 12.845597756
+    },
+    "1117525_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.124505896,
+      "pr5_inference_s": 12.615782952,
+      "output_io_s": 0.074122682,
+      "row_wall_s": 12.81441153
+    },
+    "1117525_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.162263106,
+      "pr5_inference_s": 12.605026714,
+      "output_io_s": 0.080568684,
+      "row_wall_s": 12.847858504
+    },
+    "1117525_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.088373262,
+      "pr5_inference_s": 12.588723081,
+      "output_io_s": 0.077609825,
+      "row_wall_s": 12.754706168
+    },
+    "1117525_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.106758001,
+      "pr5_inference_s": 12.645424142,
+      "output_io_s": 0.078885635,
+      "row_wall_s": 12.831067778
+    },
+    "1120096_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.180934205,
+      "pr5_inference_s": 12.57965928,
+      "output_io_s": 0.07649614,
+      "row_wall_s": 12.837089625
+    },
+    "1120096_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.247741675,
+      "pr5_inference_s": 12.570117085,
+      "output_io_s": 0.080451387,
+      "row_wall_s": 12.898310147
+    },
+    "1120096_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.108207289,
+      "pr5_inference_s": 12.59973735,
+      "output_io_s": 0.08085336,
+      "row_wall_s": 12.788797999
+    },
+    "1120096_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.157140962,
+      "pr5_inference_s": 12.606661043,
+      "output_io_s": 0.087743716,
+      "row_wall_s": 12.851545721
+    },
+    "1120096_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.185547212,
+      "pr5_inference_s": 12.621531787,
+      "output_io_s": 0.080991386,
+      "row_wall_s": 12.888070385
+    },
+    "1120096_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.165842364,
+      "pr5_inference_s": 12.635372454,
+      "output_io_s": 0.080960905,
+      "row_wall_s": 12.882175723
+    },
+    "1120096_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.077883778,
+      "pr5_inference_s": 12.659727661,
+      "output_io_s": 0.072583229,
+      "row_wall_s": 12.810194668
+    },
+    "1131072_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.101926226,
+      "pr5_inference_s": 12.641284441,
+      "output_io_s": 0.091137494,
+      "row_wall_s": 12.834348161
+    },
+    "1131072_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.198521652,
+      "pr5_inference_s": 12.666190535,
+      "output_io_s": 0.072264767,
+      "row_wall_s": 12.936976954
+    },
+    "1131072_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.165672968,
+      "pr5_inference_s": 12.67046785,
+      "output_io_s": 0.083958922,
+      "row_wall_s": 12.92009974
+    },
+    "1131072_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.11073942,
+      "pr5_inference_s": 12.689859092,
+      "output_io_s": 0.078964745,
+      "row_wall_s": 12.879563257
+    },
+    "1131072_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.142923312,
+      "pr5_inference_s": 12.69380564,
+      "output_io_s": 0.085025028,
+      "row_wall_s": 12.92175398
+    },
+    "1131072_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.107088229,
+      "pr5_inference_s": 12.659089087,
+      "output_io_s": 0.07652878,
+      "row_wall_s": 12.842706096
+    },
+    "1131072_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.148564347,
+      "pr5_inference_s": 12.726890634,
+      "output_io_s": 0.085251456,
+      "row_wall_s": 12.960706437
+    },
+    "1133483_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.119968944,
+      "pr5_inference_s": 12.61718829,
+      "output_io_s": 0.089670281,
+      "row_wall_s": 12.826827515
+    },
+    "1133483_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.18000879,
+      "pr5_inference_s": 12.582529699,
+      "output_io_s": 0.080852223,
+      "row_wall_s": 12.843390712
+    },
+    "1133483_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.091889394,
+      "pr5_inference_s": 12.611045021,
+      "output_io_s": 0.074823558,
+      "row_wall_s": 12.777757973
+    },
+    "1133483_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.152022365,
+      "pr5_inference_s": 12.648027841,
+      "output_io_s": 0.090125033,
+      "row_wall_s": 12.890175239
+    },
+    "1133483_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.162556925,
+      "pr5_inference_s": 12.662786556,
+      "output_io_s": 0.078021468,
+      "row_wall_s": 12.903364949
+    },
+    "1133483_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.116785901,
+      "pr5_inference_s": 12.669678385,
+      "output_io_s": 0.085605343,
+      "row_wall_s": 12.872069629
+    },
+    "1133483_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.109989097,
+      "pr5_inference_s": 12.688680428,
+      "output_io_s": 0.081082048,
+      "row_wall_s": 12.879751573
+    },
+    "1134607_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.16046742,
+      "pr5_inference_s": 12.639334283,
+      "output_io_s": 0.080617442,
+      "row_wall_s": 12.880419145
+    },
+    "1134607_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.246345416,
+      "pr5_inference_s": 12.624055469,
+      "output_io_s": 0.082242619,
+      "row_wall_s": 12.952643504
+    },
+    "1134607_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.144643589,
+      "pr5_inference_s": 12.626961757,
+      "output_io_s": 0.075857015,
+      "row_wall_s": 12.847462361
+    },
+    "1134607_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.193527008,
+      "pr5_inference_s": 12.647370928,
+      "output_io_s": 0.078793933,
+      "row_wall_s": 12.919691869
+    },
+    "1134607_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.118727182,
+      "pr5_inference_s": 12.666532783,
+      "output_io_s": 0.081899521,
+      "row_wall_s": 12.867159486
+    },
+    "1134607_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.188898342,
+      "pr5_inference_s": 12.653661875,
+      "output_io_s": 0.076435359,
+      "row_wall_s": 12.918995576
+    },
+    "1134607_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.106074385,
+      "pr5_inference_s": 12.733084596,
+      "output_io_s": 0.076112287,
+      "row_wall_s": 12.915271268
+    },
+    "1149548_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.153384317,
+      "pr5_inference_s": 12.644151845,
+      "output_io_s": 0.082175311,
+      "row_wall_s": 12.879711473
+    },
+    "1155240_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.123618223,
+      "pr5_inference_s": 12.607141867,
+      "output_io_s": 0.080619044,
+      "row_wall_s": 12.811379134
+    },
+    "1155240_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.15858693,
+      "pr5_inference_s": 12.620437617,
+      "output_io_s": 0.083864172,
+      "row_wall_s": 12.862888719
+    },
+    "1155240_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.162242253,
+      "pr5_inference_s": 12.649581003,
+      "output_io_s": 0.080616196,
+      "row_wall_s": 12.892439452
+    },
+    "1155240_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.089145682,
+      "pr5_inference_s": 12.626843966,
+      "output_io_s": 0.082524061,
+      "row_wall_s": 12.798513709
+    },
+    "1155240_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.205262405,
+      "pr5_inference_s": 12.662549907,
+      "output_io_s": 0.076577004,
+      "row_wall_s": 12.944389316
+    },
+    "1155240_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.108816022,
+      "pr5_inference_s": 12.695957928,
+      "output_io_s": 0.082896539,
+      "row_wall_s": 12.887670489
+    },
+    "1155240_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.09501656,
+      "pr5_inference_s": 12.701825515,
+      "output_io_s": 0.078459349,
+      "row_wall_s": 12.875301424
+    },
+    "1155671_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.156698963,
+      "pr5_inference_s": 12.660219104,
+      "output_io_s": 0.083116672,
+      "row_wall_s": 12.900034739
+    },
+    "1155671_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.083635205,
+      "pr5_inference_s": 12.676029879,
+      "output_io_s": 0.073607724,
+      "row_wall_s": 12.833272808
+    },
+    "1155671_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.152775361,
+      "pr5_inference_s": 12.670362279,
+      "output_io_s": 0.082938194,
+      "row_wall_s": 12.906075834
+    },
+    "1155671_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.097111337,
+      "pr5_inference_s": 12.657377741,
+      "output_io_s": 0.075351132,
+      "row_wall_s": 12.82984021
+    },
+    "1155671_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.179872684,
+      "pr5_inference_s": 12.672887963,
+      "output_io_s": 0.076156799,
+      "row_wall_s": 12.928917446
+    },
+    "1155671_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.159162969,
+      "pr5_inference_s": 12.68486231,
+      "output_io_s": 0.076504045,
+      "row_wall_s": 12.920529324
+    },
+    "1155671_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.133444664,
+      "pr5_inference_s": 12.810273591,
+      "output_io_s": 0.080771904,
+      "row_wall_s": 13.024490159
+    },
+    "1157082_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.190102907,
+      "pr5_inference_s": 12.638543847,
+      "output_io_s": 0.083655221,
+      "row_wall_s": 12.912301975
+    },
+    "1157082_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.14819855,
+      "pr5_inference_s": 12.623749871,
+      "output_io_s": 0.078497004,
+      "row_wall_s": 12.850445425
+    },
+    "1163231_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.167728395,
+      "pr5_inference_s": 12.588945711,
+      "output_io_s": 0.078616882,
+      "row_wall_s": 12.835290988
+    },
+    "1168563_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.172380398,
+      "pr5_inference_s": 12.584738408,
+      "output_io_s": 0.084631358,
+      "row_wall_s": 12.841750164
+    },
+    "1168563_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.185446681,
+      "pr5_inference_s": 12.580394261,
+      "output_io_s": 0.077543376,
+      "row_wall_s": 12.843384318
+    },
+    "1168563_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.252303321,
+      "pr5_inference_s": 12.584233431,
+      "output_io_s": 0.084694001,
+      "row_wall_s": 12.921230753
+    },
+    "1168563_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.191147245,
+      "pr5_inference_s": 12.564847313,
+      "output_io_s": 0.078299731,
+      "row_wall_s": 12.834294289
+    },
+    "1168563_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.159578271,
+      "pr5_inference_s": 12.640624737,
+      "output_io_s": 0.076329423,
+      "row_wall_s": 12.876532431
+    },
+    "1168563_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.137495713,
+      "pr5_inference_s": 12.613740713,
+      "output_io_s": 0.078578939,
+      "row_wall_s": 12.829815365
+    },
+    "1168563_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.152244357,
+      "pr5_inference_s": 12.68692353,
+      "output_io_s": 0.074917333,
+      "row_wall_s": 12.91408522
+    },
+    "1171055_deg1": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.164031205,
+      "pr5_inference_s": 12.573367503,
+      "output_io_s": 0.078053088,
+      "row_wall_s": 12.815451796
+    },
+    "1171055_deg2": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.131448133,
+      "pr5_inference_s": 12.629018991,
+      "output_io_s": 0.083010949,
+      "row_wall_s": 12.843478073
+    },
+    "1171055_deg3": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.112160654,
+      "pr5_inference_s": 12.598719288,
+      "output_io_s": 0.079408044,
+      "row_wall_s": 12.790287986
+    },
+    "1171055_deg4": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.212098738,
+      "pr5_inference_s": 12.592291387,
+      "output_io_s": 0.08050925,
+      "row_wall_s": 12.884899375
+    },
+    "1171055_deg5": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.152300937,
+      "pr5_inference_s": 12.649197027,
+      "output_io_s": 0.08089728,
+      "row_wall_s": 12.882395244
+    },
+    "1171055_deg6": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.133667086,
+      "pr5_inference_s": 12.6873152,
+      "output_io_s": 0.077673351,
+      "row_wall_s": 12.898655637
+    },
+    "1171055_deg7": {
+      "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "version": 1,
+      "input_io_s": 0.149940354,
+      "pr5_inference_s": 12.72562146,
+      "output_io_s": 0.082053958,
+      "row_wall_s": 12.957615772
+    }
+  },
+  "timing_protocol": "C4-v35-015",
+  "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "allocated_gpus": 2,
+  "active_gpus_per_arm": 1,
+  "gpu_h": 1.018819900155,
+  "gpu_hours_basis": "Measured worker wall times allocated devices; provider allocation lifetime unmeasured",
+  "quality_metrics_computed": 0
+}

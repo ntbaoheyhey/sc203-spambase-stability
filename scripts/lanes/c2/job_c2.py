@@ -339,7 +339,15 @@ def main():
                 (folder/'kernel-excerpt.log').write_text(log[:20000]+'\n[... full private log: see manifest.remote_log ...]\n'+log[-20000:])
             manifest['outputs'] = outputs; manifest['remote_only_outputs'] = remote_only; manifest['end_utc'] = now()
             result_path = folder/'collected'/manifest.get('result_path','t0/result.json')
-            if result_path.exists():
+            if manifest.get('pr5_timing_request') == 'C1-190':
+                from package_pr5_timing import collection
+                report = collection(folder, manifest)
+                manifest['pr5_timing'] = report
+                check_hours = report.get('allocation_check_gpu_hours')
+                manifest['gpu_hours'] = (check_hours + report.get('pr5_gpu_hours', 0)
+                                         if check_hours is not None else None)
+                manifest['failure_cause'] = None if report['status'] == 'FINAL' else report['status']
+            elif result_path.exists():
                 result = read_json(result_path)
                 wall_s = result.get('wall_s')
                 manifest['gpu_hours'] = result.get('gpu_h', wall_s*2/3600 if wall_s is not None else None)

@@ -100,6 +100,30 @@ class PrimaryMethodInputs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'generating attempt'):
             add_hc1(rows,self.h,other,self.upstream,self.pipeline,{'render'},missing)
 
+    def test_compact_primary_manifest_binds_format_to_original_waveform(self):
+        original = deepcopy(self.h['rows'][0])
+        compact = deepcopy(original)
+        for name in ('checkpoint_sha256', 'export', 'frames', 'channels', 'sample_rate'):
+            del compact[name]
+        manifest = dict(self.h, rows=[compact])
+
+        def use(report_rows):
+            rows, missing = self.rows()
+            report = dict(arm=H, model='htdemucs', rows=report_rows)
+            add_hc1(rows, manifest, self.hc1, self.upstream, self.pipeline, {'render'}, missing,
+                    read_arm=lambda: report)
+            return rows[self.key]['arms'][H]
+
+        self.assertEqual(use([original]), original['audio'])
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            use([original, original])
+        with self.assertRaisesRegex(ValueError, 'differs from release'):
+            use([dict(original, audio=dict(original['audio'], sha256='a'*64))])
+        with self.assertRaisesRegex(ValueError, 'Wrong primary render'):
+            use([dict(original, export='PCM_16')])
+        with self.assertRaisesRegex(ValueError, 'Wrong primary render'):
+            use([dict(original, checkpoint_sha256='a'*64)])
+
     def test_selector_and_changed_waveforms_are_rejected(self):
         rows,_=self.rows()
         with self.assertRaisesRegex(ValueError,'frozen primary'):

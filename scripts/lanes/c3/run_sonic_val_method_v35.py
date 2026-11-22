@@ -72,7 +72,62 @@ def add_arm(item, arm, loc):
         raise ValueError(f"Conflicting rendered waveform for {item['row_id']} {arm}")
 
 
-def add_hc1(rows, manifest, render_ref, upstream, freeze, owners, missing):
+HC1_FORMAT = ('checkpoint_sha256', 'export', 'frames', 'channels', 'sample_rate')
+
+
+def read_hc1_arm(viewer, ref, manifest_sha):
+    """Read only the issuing v1 manifest and its technical HTDemucs row report."""
+    import requests
+    from account_pool_c3 import metadata
+    from kaggle_access import authenticate, output_pages
+
+    guard(viewer)
+    api = authenticate(viewer)
+    wanted = {'hc1_val/manifest.json', 'hc1_val/arms/htdemucs.json'}
+    fetched = {}
+    for page in output_pages(api, ref):
+        for item in page.files or ():
+            if item.file_name not in wanted:
+                continue
+            try:
+                response = requests.get(item.url, timeout=90)
+                response.raise_for_status()
+            except requests.RequestException as exc:
+                raise RuntimeError(f'Cannot read H-C1 metadata {ref}/{item.file_name} ({type(exc).__name__})') from None
+            fetched[item.file_name] = response.content
+        if fetched.keys() == wanted:
+            break
+    if fetched.keys() != wanted or hashlib.sha256(fetched['hc1_val/manifest.json']).hexdigest() != manifest_sha:
+        raise ValueError('The HTDemucs report and released H-C1 manifest could not be bound to the same version')
+    meta = metadata(api, 'kernel', ref)
+    if not meta['private'] or meta['version'] != 1:
+        raise ValueError('Expected the released private H-C1 version 1')
+    raw = fetched['hc1_val/arms/htdemucs.json']
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
+
+
+def bind_hc1_format(released, report):
+    if report['arm'] != H or report['model'] != 'htdemucs':
+        raise ValueError('Wrong original arm report for held-out H-C1')
+    original = {r['row_id']: r for r in report['rows']}
+    if len(original) != len(report['rows']):
+        raise ValueError('Duplicate key in H-C1 arm report')
+    identity = ('source_id', 'arm', 'separator', 'w', 'status', 'audio', 'reused', 'measurement_ref',
+                'measurement_version', 'weight_sha256', 'types', 'prompt', 'x_sha256', 'latent_sha256')
+    for row in released:
+        if row['status'] != 'READY':
+            yield row
+            continue
+        detail = original.get(row['row_id'])
+        if (detail is None or not all(k in detail for k in HC1_FORMAT)
+                or any(detail.get(k) != row[k] for k in identity)
+                or any(k in row and row[k] != detail.get(k) for k in
+                       (*HC1_FORMAT, 'x', 'native_x', 'latent', 'clip_start', 'clip_end', 'metadata_row_sha256'))):
+            raise ValueError('Original H-C1 row differs from release: ' + row['row_id'])
+        yield {**row, **{k: detail[k] for k in HC1_FORMAT}}
+
+
+def add_hc1(rows, manifest, render_ref, upstream, freeze, owners, missing, *, read_arm=None):
     primary = freeze['primary_method']
     weights = {'htdemucs':freeze['separator_set']['weight_sha256']['htdemucs']}
     source = manifest['input_manifest']
@@ -85,10 +140,13 @@ def add_hc1(rows, manifest, render_ref, upstream, freeze, owners, missing):
             or (manifest['native_frames'],manifest['sample_rate'])!=(1323000,44100)
             or any(source.get(k)!=v for k,v in upstream.items())):
         raise ValueError('Expected the frozen primary H-C1 on this exact held-out PR5 manifest')
-    for r in manifest['rows']:
+    released = [r for r in manifest['rows'] if r['row_id'] in rows]
+    if any(r['status'] == 'READY' and not all(k in r for k in HC1_FORMAT) for r in released):
+        if read_arm is None:
+            raise ValueError('Compact H-C1 release requires its original HTDemucs row report')
+        released = bind_hc1_format(released, read_arm())
+    for r in released:
         key = r['row_id']
-        if key not in rows:
-            continue
         item = rows[key]
         if r['status']!='READY':
             missing.append([key,H,r['reason']])
@@ -181,8 +239,16 @@ def specification(args):
     inputs=[]
     for render_ref,path in args.hc1:
         raw=Path(path).read_bytes()
-        add_hc1(rows,json.loads(raw),render_ref,upstream,freeze,leases['C2'],missing)
-        inputs.append(dict(ref=render_ref,version=1,path='hc1_val/manifest.json',sha256=hashlib.sha256(raw).hexdigest()))
+        descriptor = dict(ref=render_ref, version=1, path='hc1_val/manifest.json',
+                          sha256=hashlib.sha256(raw).hexdigest())
+        def load_arm():
+            report, report_sha = read_hc1_arm(args.owner, render_ref, descriptor['sha256'])
+            descriptor['arm_report'] = dict(ref=render_ref, version=1, path='hc1_val/arms/htdemucs.json',
+                                            sha256=report_sha)
+            return report
+        add_hc1(rows,json.loads(raw),render_ref,upstream,freeze,leases['C2'],missing,
+                read_arm=load_arm)
+        inputs.append(descriptor)
     paths=list(args.blend)
     if args.blend_index:
         paths.extend(indexed_manifests(args.blend_index,args.blend_shard))
