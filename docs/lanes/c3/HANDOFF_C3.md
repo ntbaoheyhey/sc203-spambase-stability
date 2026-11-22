@@ -6,6 +6,8 @@ C3-v35-021 đã giao verdict cuối **KILL cho D3** trên 15 nguồn vocal/105 c
 
 Hai batch ViSQOL/CLAP của ablation đang chạy trên cementtttt. C3-v35-038 đã giao C2 đủ 4.284/4.284 khoảng cách stem của hai ablation và 612 hàng theo nguồn. [Khoảng cách từng bộ tách](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-ablations32-r1/SUMMARY.md) C2-163 đã có đủ 12 hiệu trên dark, comp và volume từ bốn batch PQ/fast gốc. [Kết quả theo loại lỗi và độ phủ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/SUMMARY.md)
 
+K4 giọng của hai ablation đã khớp 12/12 hiệu riêng và 3/3 hiệu chung. Trên 17/119 ở cùng PQ bản phối, hiệu trước bỏ stem là +5,15/+3,92/+4,75 điểm phần trăm, cả ba CI95 trước bỏ nhãn chứa 0. Có 9.751 lượt giao chung và 1.968/10.000 lượt cả ba stem gần sạch hơn cả hai ablation. [15 hiệu, CI95 và số lượt trên giao chung](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/SUMMARY.md)
+
 C1-153 đã khớp cả sáu hiệu H-C1 trước E3 trên 17/119. Tại PQ bản phối vocal, cả ba stem gần sạch hơn trong 9.621/10.000 lượt với 9.993 lượt giao. [Sáu hiệu giọng và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-stems17-k4-r1/SUMMARY.md) So với blend cùng PQ, K4 của H-C1 đã hoàn tất. [Phục hồi theo ba bộ tách so với blend](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/SUMMARY.md)
 
 Bảng 4 theo C1-146 đã có K4 của mười lượt, gồm hai lần lỗi cấp GPU và lượt nối 22 bước cuối của no-prompt. Bốn lô render có tỷ số giây worker trên giây nhạc đầu vào 0,8330 (prompt-vocal), 0,7991 (no-prompt), 0,7900 (no-vocal) và 1,4392 (D3). [Thời gian và GPU-giờ](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-round2-d3-cost-k4-r1/SUMMARY.md)

@@ -48,7 +48,7 @@ def main(spec,out):
         from frozen_vocal_controls_v35 import pair_target
         pair_target(spec['frozen_vocal_pair'],Path.cwd().parent/'input',out)
         return
-    if spec.get('frozen_e3_stems_k4'):
+    if spec.get('frozen_e3_stems_k4') or spec.get('ablation_stems_k4'):
         from frozen_vocal_controls_v35 import verify_e3_stems
         verify_e3_stems(spec,Path.cwd().parent/'input',out)
         return
