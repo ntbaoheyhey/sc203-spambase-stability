@@ -166,9 +166,9 @@
 
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
-- EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
+- **C1-161 · EXT.** C3 đo giọng tách từ bản phối sạch và từ bản phối qua codec so với stem giọng gốc trên danh mục 40 đoạn MedleyDB. Giao trước độ phủ đoạn có giọng theo năng lượng stem gốc. Ba bộ tách dùng cấu hình đã khóa, hiệu chính ghép theo bài và có phép nhạy cân đều tên nghệ sĩ. [Phép so với stem gốc](EXT_SCOPE.md#c1-161)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
 ## NOT STARTED
 
-- G1, CONFIRM, EXT chấm hệ đã freeze và OFFICIAL. Chỉ G1 KILL mới mở D2. MUSHRA ở P3 và F8 có chữ ký trước OFFICIAL.
+- G1, CONFIRM, phép so H-C1 với blend ở cùng PQ trên EXT và OFFICIAL. Chỉ G1 KILL mới mở D2. MUSHRA ở P3 và F8 có chữ ký trước OFFICIAL.

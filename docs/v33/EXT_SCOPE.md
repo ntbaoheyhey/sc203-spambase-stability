@@ -1,12 +1,31 @@
 # Phạm vi đánh giá EXT
 
-Đã chuẩn bị 40 đoạn MedleyDB cho đánh giá hệ đã khóa. Mỗi đoạn có bản phối sạch và stem giọng gốc. Hiện EXT có 0 lượt tạo lỗi, 0 lượt suy luận và 0 lượt chấm. [Tổng hợp đầu vào của C3](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/result.json)
+Đã chuẩn bị 40 đoạn MedleyDB cho đánh giá hệ đã khóa. Mỗi đoạn có bản phối sạch và stem giọng gốc. Khi C3 giao danh mục đầu vào, EXT có 0 lượt tạo lỗi, 0 lượt suy luận và 0 lượt chấm. [Tổng hợp đầu vào của C3](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/result.json)
 
 ## Danh mục 40 đoạn đã chuẩn bị
 
 Trong 100 bài đã chọn, sáu bài quá ngắn để cắt đủ 30 giây. Trong 94 bài đủ thời lượng, sổ quyền theo bài của dự án ghi điều khoản nghiên cứu phi thương mại cho 40 bài MedleyDB. 54 bài DSD còn cần xác nhận riêng. Mỗi hàng trong danh mục mới ghép một `source_id` với hai đường dẫn private trên Kaggle, khung bắt đầu/kết thúc của đoạn cắt đã khóa và nguồn điều khoản. Cả 40 cặp bản phối–stem cung cấp tổng cộng 1.200 giây nhạc đầu vào. Hai tệp của một bài cùng thuộc một đơn vị phân tích. [Danh sách 40 đoạn và stem gốc](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv) · [Sổ quyền theo bài](../../outputs/lanes/c3/ext_v34/license_retained.csv)
 
 Riêng trong 40 bài này, *Hop Along – Sister Cities* có đính chính của SigSep về nhạc cụ lọt vào stem giọng. Giữ ghi chú bên cạnh kết quả theo bài khi diễn giải khoảng cách đến stem gốc. Ghi chú tương tự cho *Chris Durban – Celebrate* thuộc phần DSD đang chờ điều khoản. [Hồ sơ C3](../lanes/c3/EXT_v34.md)
+
+<a id="c1-161"></a>
+
+## C1-161 · Giọng thu gốc trước và sau vòng codec sạch
+
+**Vòng codec của SonicMaster làm giọng tách từ bản phối gần hay xa stem thu gốc hơn?** C1 ghi phép so này trước khi có điểm EXT. Trên cả 40 đoạn đã chọn, gọi bản phối sạch là `C`, stem giọng gốc là `V` và bản phối qua codec là `Cv = D(E(C))` (arm `C_ORACLE_ROUNDTRIP`). C3 dùng VAE SonicMaster đã đóng băng với mode của posterior và giữ cấu hình đã khóa cho HTDemucs, SCNet-small và Mel-Band RoFormer. Đây là hai phiên bản đầu trong phép khoanh vùng trên nhạc ngoài Jamendo. [Quy ước bản qua codec](PRECISION_AND_EXPORT.md) · [Cấu hình bộ tách và cách đo](../lanes/c3/VOCAL_ENDPOINT_v34.md)
+
+Với từng bộ tách `z`, đo trên cùng 1.320.960 khung stereo đầu ở 44,1 kHz, cùng mốc thời gian và gain gốc. Lấy đúng prefix trước khi tách cả hai bản. Dùng hàm khoảng cách `d` của v29. [Định nghĩa và ngưỡng năng lượng](../../scripts/v29/localisation_metric_helpers.py)
+
+| Đại lượng theo bài và bộ tách | Cách đọc |
+|---|---|
+| `d(z(C), V)` | Sai lệch của giọng tách từ bản phối sạch so với stem ghi trong bộ dữ liệu. |
+| `d(z(Cv), V)` | Sai lệch sau khi bản phối đi qua codec. |
+| `d(z(Cv), V) − d(z(C), V)` | Hiệu chính ghép theo bài. Dấu dương nghĩa là giọng tách sau vòng codec xa stem gốc hơn. |
+| `d(z(Cv), z(C))` | Mức dịch chuyển khi dùng giọng tách từ phối sạch làm tham chiếu, để đối chiếu với phép khoanh vùng trước đây. |
+
+C3 ghi năng lượng trung bình bình phương của `V` trên cùng prefix cho đủ 40 bài. Đoạn có năng lượng dưới 10⁻¹⁰ được báo riêng. Trên các đoạn còn lại, mỗi bộ tách dùng các bài có đủ hai khoảng cách tới `V`. Báo số bài và lý do thiếu. Hiệu chính là trung bình của các hiệu từng bài. CI95 mô tả lấy percentile từ 10.000 lượt lấy lại bài, seed 20261120, dùng cùng bài cho hai phiên bản trong mỗi lượt. Báo riêng từng bộ tách và áp phép nhạy cân đều tên nghệ sĩ trên đúng các bài ghép được. Bảng theo bài giữ chú thích stem của *Hop Along – Sister Cities*. [Trọng số theo tên ghi công](STATS_PLAN.md#độ-nhạy-của-các-hiệu-ext-theo-tên-nghệ-sĩ-ghi-công)
+
+Kết quả đo tác động của vòng codec sạch lên đầu ra của từng bộ tách trong panel này. Các bài đến từ phần `train` của MUSDB18-HQ. Mức độ từng bộ tách đã thấy các bài này phụ thuộc dữ liệu huấn luyện của nó. Phép so H-C1 với blend sẽ dùng đầu vào lỗi và các hệ đã khóa, độc lập với dấu của hiệu C1-161. Quyết định G1 tiếp tục theo luật trên DEV_GATE. [Căn cứ chọn tham chiếu](../lanes/c1/learn/ext_original_vocal_v35.md) · [Luật G1](G1_RULE.md)
 
 ## Thành phần theo tên nghệ sĩ ghi công
 
