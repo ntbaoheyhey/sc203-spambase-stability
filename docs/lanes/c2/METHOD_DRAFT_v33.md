@@ -383,6 +383,18 @@ Trong phép so đồng thời, C2 lấy ViSQOL của bản đầy đủ trừ đ
 
 Riêng xband, thêm stem ở PQ 7,99359 cho ΔViSQOL +0,01485 [CI95 −0,01801 đến +0,07056] trong 9.327 lượt có giao. Thêm nhãn cho +0,00088 [−0,03842 đến +0,03998] trong 6.123 lượt có giao. [Hai đối chứng tại PQ riêng của xband](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-quality32-r1/collected/round2-quality/xband_joint.csv)
 
+### FAD-CLAP của hai đối chứng ở cùng cường độ
+
+Trên FOCUS (28 bài/140 biến thể), cả hai CI95 của hiệu FAD-CLAP đều chứa 0. Ba hệ dùng cùng w=0,50. Mỗi hiệu lấy FAD của bản đầy đủ trừ FAD của đối chứng trên cùng bản sạch. Giá trị dương nghĩa là phân bố embedding CLAP của bản đầy đủ xa phân bố bản sạch hơn. C3 cân đều các bài, chia đều trọng số của mỗi bài cho các biến thể và tính CI95 từ 10.000 lượt lấy lại cùng bài cho hai hệ, seed 20261120. C3 đã tính lại sáu hiệu và CI95 từ vector gốc bằng SVD. Cả sáu hàng đều đủ panel và được xác nhận `MATCH`. [Hiệu FAD ghép trên từng panel](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/d3b511db9223a105c7266989f4c50bb0c4487eee/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-quality-paired32-r1/fad32.csv) · [Kiểm chứng độc lập từ embedding gốc](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/d3b511db9223a105c7266989f4c50bb0c4487eee/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv)
+
+| Panel (bài / biến thể) | ΔFAD-CLAP khi thêm stem, giữ nhãn [CI95] | ΔFAD-CLAP khi thêm nhãn, giữ stem [CI95] |
+|---|---:|---:|
+| FOCUS (28 / 140) | +0,00592 [−0,00025 đến +0,01178] | −0,00195 [−0,00551 đến +0,00058] |
+| DEV_FIT32 (32 / 224) | +0,00593 [+0,00215 đến +0,01037] | −0,00094 [−0,00277 đến +0,00076] |
+| Bản phối có giọng (17 / 119) | +0,00376 [−0,00287 đến +0,01143] | −0,00260 [−0,00551 đến +0,00038] |
+
+Trên toàn DEV_FIT32, thêm stem làm FAD-CLAP tăng +0,00593 [CI95 +0,00215 đến +0,01037]. Ở cùng w trên đúng 32 bài, thêm stem làm ViSQOL tăng +0,01693 MOS-LQO [+0,01054 đến +0,02423]. ViSQOL ghi nhận bản phối gần waveform sạch hơn theo chỉ số này. FAD-CLAP ghi nhận khoảng cách lớn hơn ở mức phân bố của cả panel. Các bản ghi DEV_FIT thuộc danh mục SonicMaster đã thấy khi huấn luyện.
+
 ### Hiệu trên từng nguồn nhạc
 
 Ở PQ 7,53381 của toàn FOCUS, 22/28 nguồn tăng cả Mel-SSIM lẫn Multi-Mel-SNR khi thêm stem vào mô hình có nhãn. Khi thêm nhãn vào mô hình có stem, số tương ứng là 8/28. Để tính từng hiệu, chúng tôi lấy w đối chứng tại giao điểm của đường PQ trung bình của panel rồi áp w đó cho từng nguồn. Mỗi nguồn đóng góp một hiệu, sau khi lấy trung bình các biến thể đủ điều kiện của chính nguồn đó. Các số đếm dưới đây mô tả nguồn nhạc thực tế. Hai phép so có đủ điểm chính và LSD trên cả ba panel. C3 đã tính lại bốn số đếm ở PQ của toàn FOCUS từ điểm gốc. Dấu của các hiệu khớp trên từng bài. [K4 đếm nguồn của C1-151](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e9a30ef0139d4ff05372f34f7ac4cd3cde511f94/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv) · [Hiệu theo nguồn khi thêm stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-source-pairs-r1/collected/round2-source-pairs/paired_sources.csv) · [Hiệu theo nguồn khi thêm nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-source-pairs-r1/collected/round2-source-pairs/paired_sources.csv)
