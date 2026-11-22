@@ -93,14 +93,15 @@ Mel-Band RF & $+.070\,[.055,.088]$ & \pending\\
 \bottomrule
 \end{tabularx}
 \endgroup
-\caption{H-C1 against blend at matched mixture PQ. Positive values
-mean higher fidelity or smaller vocal distance. SonicMaster development
-used 28 tracks/140 mixtures (9,768 matches) and 17/119 vocals against
-separated clean vocals (9,950 matches). On s001 (5 tracks/20 mixtures),
-mean H-C1 PQ was 6.907 versus a blend maximum of 6.777. Of 10,000
-track draws, 865 matched and 9,135 missed. Artist weighting matched
-832 draws. Brackets give 95\% intervals within matched track draws.
-External vocal scores are pending.}
+\caption{At matched mixture PQ, positive effects mean higher H-C1
+fidelity or smaller vocal distance than blend. Development used
+28 tracks/140 mixtures (9,768 matches) and 17/119 vocals against
+$z(C)$ (9,950). On s001 (5 tracks/20 variants), mean H-C1 PQ was
+6.907, above the blend maximum of 6.777. The mixture point estimates
+are undefined. Of 10,000 draws, 865 matched by track and 832 by artist.
+Brackets give conditional 95\% track intervals. External vocal and
+primary SonicMaster VAL effects (279 mixture and 213 vocal tracks
+registered) await paired scores.}
 \label{tab:matchedmethod}
 \end{table}
 
@@ -703,10 +704,9 @@ pooling variance for seven singleton profiles gave 21.79\% power
 for PQ at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
 
 % C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
-On MedleyDB, the clean-only analysis paired 38 tracks. The four-version
-analysis uses all four signals on the same tracks for every column
-(Table~\ref{tab:confirm}). One \splitname{Confirm} analysis is planned.
-The official run requires signed F8 and pinned system hashes.
+Primary VAL uses each separator's clean vocal $z(C)$ on up to 213
+tracks. MedleyDB uses recorded vocals (Table~\ref{tab:confirm}).
+\splitname{Confirm} runs once. Official requires signed F8 and pinned hashes.
 
 \begin{table}[ht]
 \centering
@@ -723,14 +723,15 @@ $\Delta$ track & \scoreci{.335}{.295}{.372} & \scoreci{.357}{.313}{.398} & \scor
 $\Delta$ artist & \scoreci{.341}{.293}{.388} & \scoreci{.367}{.313}{.418} & \scoreci{.415}{.338}{.493}\\
 \midrule
 Quartet tracks & 0/5 & 0/5 & 0/5\\
+Quartet variants & 0/20 & 0/20 & 0/20\\
 \bottomrule
 \end{tabular*}
 \endgroup
-\caption{Clean-only distances to recorded vocal $v$ on 38/40 tracks
-(30 artist credits). The $C,C_v$ rows average tracks. For separator $z$, $\Delta=d(z(C_v),v)-d(z(C),v)$.
-Brackets use 10,000 track or artist draws (95\%). Before s001 had
-$X,S$ vocal scores, the quartet $X,C,C_v,S$ had zero paired tracks
-and no estimates or intervals.}
+\caption{MedleyDB distances to recorded vocal $v$. The $C,C_v$ levels
+average 38/40 tracks (30 artist credits). $\Delta=d(z(C_v),v)-d(z(C),v)$.
+Brackets give 95\% intervals over 10,000 track or artist draws. On s001,
+missing $X,S$ vocal scores left all four levels and the paired
+$C_v-C$ and $S-X$ contrasts unestimated.}
 \label{tab:confirm}
 \end{table}
 

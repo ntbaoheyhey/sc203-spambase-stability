@@ -2,7 +2,7 @@ Nhóm đã đóng D3 sau phép thử tách rồi phục hồi trên 15 bài có 
 
 # Báo cáo tiến độ cho thầy Triết và anh Minh Quân
 
-Cập nhật ngày 22/11/2026. SonicMasterDataset là dữ liệu chính cho cả phép khoanh vùng và phép thử H-C1. P1 dùng 32 bài phát triển. MedleyDB cung cấp phép kiểm bổ sung với giọng thu gốc. C3 đã tính lại các hiệu thực nghiệm được trích từ điểm gốc. CI95 của hiệu thực nghiệm lấy bài nhạc làm đơn vị độc lập. CI95 của power lượng hóa sai số Monte Carlo khi lấy lại bài theo phân bố DEV_FIT. Các số DEV_FIT là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster.
+Cập nhật ngày 23/11/2026 (giờ Việt Nam). SonicMasterDataset là dữ liệu chính cho cả phép khoanh vùng và phép thử H-C1. P1 dùng 32 bài phát triển. MedleyDB cung cấp phép kiểm bổ sung với giọng thu gốc. C3 đã tính lại các hiệu thực nghiệm được trích từ điểm gốc. CI95 của hiệu thực nghiệm lấy bài nhạc làm đơn vị độc lập. CI95 của power lượng hóa sai số Monte Carlo khi lấy lại bài theo phân bố DEV_FIT. Các số DEV_FIT là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster.
 
 ## Phần I · Theo định hướng của thầy Triết và anh Minh Quân
 
@@ -19,6 +19,8 @@ Với cả ba bộ tách, cả A lẫn B đều vượt sàn F. Các CI95 của 
 **Trên SonicMasterDataset, nhóm có thể giữ riêng bao nhiêu bài?** C3 đối chiếu 500 bài VAL, loại 169 bài có tên trong lịch sử đã rà và dành riêng 24 bài có giọng để so bộ tách ở đầu vào. Còn tối đa 307 bài đánh giá. Trong đó 213 bài có giọng phục vụ phép khoanh vùng, còn hợp FOCUS/vocal có 279 bài cho phép so phương pháp. Theo bốn lỗi dark, xband, compression và volume, số bài có giọng tương ứng là 36, 63, 45 và 28. Đây là kiểm kê trước khi chấm VAL. Mã huấn luyện của tác giả dùng validation loss khi theo dõi checkpoint, nên lịch sử phơi nhiễm của đúng trọng số vẫn cần chứng cứ. C1 phát hành 168 hàng chọn bộ tách trước 2.149 hàng đánh giá. [Thiết kế cỡ mẫu theo bài](../v35/SONIC_VAL_DESIGN.md) · [Định vị hàng và cấu hình](../v35/sonic_val/README.md)
 
 C3 đã đọc đủ cặp X/C của 24 bài chọn (168 biến thể) và 279 bài đánh giá FOCUS/vocal (1.580 biến thể). Cả 303 bài có mã băm PCM sạch khác nhau khi so toàn bộ đoạn 30 giây và khi chỉ so phần dùng để chấm. Phép kiểm này vẫn có thể bỏ sót hai đoạn cắt khác nhau hoặc hai bản mastering của cùng bản thu. Các biến thể dùng chung bài gốc vẫn được tính cùng một bài khi lấy mẫu lại. [Kết quả kiểm PCM theo vai trò và theo bài](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-clean-overlap-r1/SUMMARY.md)
+
+C3 đã chấm đủ đầu vào X của 1.580 biến thể đánh giá trên ba chỉ số bản phối, gồm Audiobox PQ, Mel-SSIM và Multi-Mel-SNR. Có đủ 4.740 phép đo. C3 giữ riêng các giá trị này khi nhóm chọn bộ tách bằng 24 bài đã dành trước. Bảng khoanh vùng cần điểm giọng ghép của X, C, Cv và S. Bảng phương pháp cần H-C1 và đủ lưới blend trên cùng hàng. [Phạm vi chấm và độ phủ đã đối chiếu](../v35/sonic_val/README.md)
 
 Nhóm muốn phân giải chênh lệch 0,05 đơn vị khoảng cách giọng giữa hai công đoạn, với nửa rộng CI95 là 0,025. Nếu SD ghép theo bài bằng 0,15 thì cần 141 bài. Nếu bằng 0,25 thì cần 387 bài, vượt 213 bài có giọng hiện có. Kịch bản thứ hai vẫn có 82,78% power để phát hiện hiệu 0,05 khác 0 ở n=213, nhưng nửa rộng dự kiến là 0,03377. Quyết định về độ lớn hiệu cần xét chính khoảng này. [Kịch bản cỡ mẫu của C3](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/localisation_scenarios.csv)
 
@@ -82,6 +84,8 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 ## Phần II · Mở rộng của nhóm
 
 **Quy mô SonicMaster VAL cho phép ước lượng H-C1 chính xác đến đâu?** Với 279 bài và phân bố của 28 bài FOCUS phát triển, C3 dự báo nửa rộng CI95 là 0,00625 Mel-SSIM và 0,10190 dB Multi-Mel-SNR. Khi lấy lại chính pilot 200 lần, dải nửa rộng của Mel-SSIM là 0,00402–0,03285, vượt mục tiêu 0,015 ở đầu trên. Tất cả 10.000 lượt của pilot cố định có giao PQ ở n=279. Khi đổi pilot, phân vị tỷ lệ có giao trải từ 61,04% đến 100%. Nhóm giữ đủ số bài hợp lệ và sẽ báo cả lượt thiếu giao. Đây là mô phỏng thiết kế trước kết quả VAL. [Mô phỏng của C3 theo bài, endpoint và cỡ mẫu](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
+
+Trên MedleyDB, nhóm đã chuẩn bị cùng đầu vào cho 40 bài × 4 lỗi. Ở bốn lô đầu (20 bài, 80 biến thể), C2 đã giao 80 bản phối H-C1 và C4 đã giao đủ 1.280 vị trí trên lưới blend. Các hiệu ở bảng dưới dùng năm bài của lô s001 đã được C3 kiểm độc lập. [Đầu ra H-C1 của lô s004](../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-s004-r1/collected/hc1/result.json) · [Chỉ mục các bản phối blend](../../outputs/lanes/c4/requests/v35_ext_blend.json)
 
 **Trên năm bài MedleyDB đầu tiên, lưới blend chưa đạt PQ trung bình của H-C1.** C3 đã kiểm độc lập 740 thành phần điểm bản phối của lô s001, gồm 5/40 bài và 20/160 biến thể theo thiết kế. Ở w=0,50, Audiobox PQ trung bình của H-C1 là 6,90722. Trên 16 mức blend, PQ trung bình trải từ 6,65511 ở X đến 6,77744 ở α=0,50. Vì vậy, phép nội suy đã khóa chưa cho ước lượng điểm H-C1 trừ blend ở cùng PQ trên đường trung bình của lô này. [Tọa độ của H-C1 và 16 nút blend](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/arm_coordinates.csv)
 

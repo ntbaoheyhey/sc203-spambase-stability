@@ -16,7 +16,8 @@ from sonic_selector_scores_v35 import paired, timing_evidence, write_csv
 
 
 @pytest.fixture
-def releases(tmp_path):
+def releases(tmp_path, request):
+    render_gpus, pr5_gpus = getattr(request, "param", (2, 2))
     raw = c1.frozen("docs/v35/sonic_val/pipeline.json")
     pipeline = json.loads(raw)
     registration = pipeline["selection"]
@@ -29,7 +30,7 @@ def releases(tmp_path):
     settings = dict(device="cuda:0", dtype="float32", batch_size=1, tf32=True, tf32_cudnn=True, amp=False)
     run = dict(key=(first_ref, 1), image="fixture", summary={}, rows=[],
                manifest=dict(input_manifest=locator, rows=[]))
-    hw = dict(image="fixture", active_gpu="Tesla T4", allocated_devices=["Tesla T4"]*2,
+    hw = dict(image="fixture", active_gpu="Tesla T4", allocated_devices=["Tesla T4"]*pr5_gpus,
               torch_version="2.5.1", cuda_version="12.4", active_device="cuda:0", batch_rows=1,
               precision="FP32", tf32=True, amp=False, warm_up_rows=0)
     stage = dict(ref=stage_ref, version=1, file_sha256=locator["sha256"], hardware=hw,
@@ -39,7 +40,7 @@ def releases(tmp_path):
         stage["rows"].append(dict(row_id=key, source_id=sid, status="READY", timing_ref=stage_ref,
                                   latent=latent, input_io_s=1, pr5_inference_s=2, output_io_s=1, row_wall_s=4))
     for j, m in enumerate(models):
-        run["summary"][m] = dict(settings=settings, gpu="Tesla T4", allocated_gpus=2, used_gpus=1,
+        run["summary"][m] = dict(settings=settings, gpu="Tesla T4", allocated_gpus=render_gpus, used_gpus=1,
                                  torch="2.5.1", cuda="12.4", warmup_calls=0, decoder_load_s=1,
                                  separator_load_s=2, post_pr5_wall_s=(2000, 1800, 1600)[j],
                                  weight_sha256=pipeline["separator_set"]["weight_sha256"][m])
@@ -139,3 +140,18 @@ def test_partial_scores_do_not_select_a_configuration(releases):
     path.write_text(json.dumps(summary))
     result = join(releases)
     assert (result["status"], result["configuration_id"]) == ("PENDING_SCORES", None)
+
+
+@pytest.mark.parametrize("releases", [(2, 1), (1, 1)], indirect=True,
+                         ids=["different-pr5-and-render-hardware", "one-t4-throughout"])
+def test_single_t4_pr5_keeps_quality_survivors_and_leaves_timing_open(releases):
+    _, times = releases
+    result = join(releases)
+    assert (result["paired_tracks"], result["paired_rows"]) == (24, 168)
+    assert result["quality_survivors"][-1] == ["htdemucs", "scnet_small"]
+    assert (result["status"], result["configuration_id"]) == ("PENDING_TIMING", None)
+    assert result["missing_comparable_time"] == result["quality_survivors"][-1]
+    if times[0]["protocol_hardware_and_batch"]:
+        assert all(row["full_staged_s"] is None for row in times)
+    else:
+        assert all(row["full_staged_s"] > 0 for row in times)
