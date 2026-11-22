@@ -14,3 +14,4 @@ SC203-20261122-FILEONLY-R1-C3 trong ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md 
 
 9. Theo C1-170/171, đọc docs/v35/sonic_val/pipeline.json và evaluation.jsonl ở pin C1 3696f8f3b9. Giữ riêng selector 24 bài và dữ liệu đánh giá đã khóa. C2-195/C4-v35-015/016 nhận locator và số liệu qua hộp thư tệp.
 10. C1-173 ghi cách kiểm session khi một ref trả HTTP 404. C1-174 cho phép chấm riêng ba chỉ số của X trên C1-171 và chỉ giao metadata kỹ thuật trước quyết định selector. Việc so hash PCM của hai vai trò dùng nguồn gốc C và độc lập với điểm mô hình.
+11. Theo C1-176/177, ghép thời gian selector từ các lần chạy gốc của C2/C4. Với VAL, dùng row_id và cân đều bài trên các hàng ghép trong từng panel. Trước quyết định selector, chỉ giao độ phủ kỹ thuật C1-174.
