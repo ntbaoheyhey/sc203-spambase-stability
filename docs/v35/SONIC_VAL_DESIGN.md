@@ -1,12 +1,12 @@
 # C1-165 · Cỡ mẫu trên SonicMasterDataset
 
-SonicMaster VAL cho phép thiết kế một phép đánh giá nội bộ trên tối đa 307 bài sau khi tách riêng mẫu chọn bộ tách. Hai câu hỏi có quần thể và yêu cầu độ chính xác khác nhau. C1 ghi các đích dưới đây trước khi mở điểm VAL. MedleyDB bổ sung phép đo tới giọng thu gốc. G1 tiếp tục có 0 lần mở DEV_GATE. [Định hướng của nhóm](DINH_HUONG_NGHIEN_CUU.md) · [Luật G1](../v33/G1_RULE.md)
+Sau khi tách mẫu chọn và đối chiếu bản thu với POOL_TRAIN, SonicMaster VAL có 303 bài đủ điều kiện đánh giá nội bộ. Bảng đầu trình bày lần đăng ký C1-171 theo ID nguồn. Hai câu hỏi có quần thể và yêu cầu độ chính xác khác nhau. C1 ghi các đích dưới đây trước khi mở điểm VAL. MedleyDB bổ sung phép đo tới giọng thu gốc. G1 tiếp tục có 0 lần mở DEV_GATE. [Định hướng của nhóm](DINH_HUONG_NGHIEN_CUU.md) · [Luật G1](../v33/G1_RULE.md)
 
 ## Nguồn nào có thể dùng
 
 Ở revision `04cc0dd51ff748b41373308d9ee152796c840233`, cột `meta.split` ghi 500 bài VAL, mỗi bài có bảy biến thể. C3 kiểm 1.894 sidecar, danh sách bảo vệ v33, hai manifest Kaggle và lịch sử của chúng, các phân vùng v33 và ID trong tên tệp kết quả. Hợp đã ghi nhận 169 bài VAL. C1 đối chiếu thêm 64 ID trong manifest VAL64 đã render, cả 64 đều thuộc hợp này. Trên 331 bài còn lại, C1 dành 24 bài có nhãn vocal để chọn bộ tách. Xếp tăng theo SHA-256 của chuỗi UTF-8 `SC203-VAL-SELECT-v1|<source_id>`, hòa thì xếp theo ID. Mọi biến thể, cửa sổ và stem của một bài đi cùng nhau. [Manifest VAL64](../../outputs/v16_20261108T162135Z/official-execution-preflight-v2/val_manifest.json) · [Kiểm kê nguồn đã bảo vệ](../../outputs/lanes/c3/splits_v33/protected_sources.json)
 
-| Quần thể | Bài / biến thể ngoài lịch sử đã rà | Bài / biến thể chọn bộ tách | Bài / biến thể còn để đánh giá | Bài có giọng trong số còn lại |
+| Quần thể | Bài / biến thể ngoài lịch sử đã rà | Bài / biến thể chọn bộ tách | Bài / biến thể đăng ký ở C1-171 | Bài có giọng ở C1-171 |
 |---|---:|---:|---:|---:|
 | Tất cả | 331 / 2.317 | 24 / 168 | 307 / 2.149 | 213 |
 | Có nhãn vocal | 237 / 1.659 | 24 / 168 | 213 / 1.491 | 213 |
@@ -22,7 +22,7 @@ Các con số trên là cận trên theo ID nguồn đã đối chiếu. Nhiều
 
 SHA-256 của checkpoint SonicMaster mà PR5 nạp là `d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4`, khớp định danh LFS của `model.safetensors` tại revision mô hình `93c7fa73c4dd446c9e656af34524b5f6a416afda`. Bài của tác giả mô tả cách lấy các trích đoạn Jamendo và huấn luyện mô hình. Cấu hình trỏ tới hai tệp cục bộ `trainset_pt.jsonl` và `valset_pt.jsonl`. Danh sách tệp ở revision mã và revision mô hình đã đối chiếu không chứa hai manifest này. Đã xác định được bộ trọng số dùng để phục hồi, còn việc một ID VAL cụ thể có tham gia học hoặc chọn bộ trọng số đó vẫn chưa xác định. [Pin tài sản của C3](../../src/lanes/c3/latent/sonicmaster_pins.json) · [Checkpoint của tác giả](https://huggingface.co/amaai-lab/SonicMaster/tree/93c7fa73c4dd446c9e656af34524b5f6a416afda) · [Cấu hình huấn luyện](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/configs/tangoflux_config.yaml#L4-L7) · [Bài báo của tác giả](https://proceedings.mlr.press/v306/melechovsky26a.html)
 
-C1-185 đã phát hiện 11 cặp ID có cùng tên chuẩn hóa và thời lượng giữa sáu bài đánh giá và split TRAIN công khai. C1 đã giao bảy cặp có đoạn chồng thời gian và peer thuộc riêng POOL_TRAIN để C3 kiểm danh tính bản thu trước khi mở số. Các phép đo được đối chiếu trên manifest đã khóa. Thay đổi mẫu số theo quy tắc nhóm bản thu cần bằng chứng xác minh cặp và phải ghi rõ các ID bị ảnh hưởng. [Phạm vi và định vị của các ứng viên](sonic_val/README.md#c1-185--kiểm-tra-bản-thu-qua-ranh-giới-trainval)
+C1-186 áp quy tắc nhóm bản thu sau khi C3 xác minh năm liên kết TRAIN/VAL trên bốn bài, trước khi C1 xem điểm đánh giá. Quần thể còn 303 bài / 2.121 biến thể, gồm 275 / 1.562 FOCUS/vocal và 211 / 1.477 vocal. Trong các lỗi đơn, dark còn 50 bài / 55 biến thể (35 bài vocal), xband 102 / 114 (63), compression 59 / 64 (44) và volume 37 / 40 (28). Đây là mức đủ điều kiện theo định danh trước khi ghép đủ điểm cho từng endpoint. Mẫu chọn có 24 bài / 168 biến thể. [Các bản thu đã kiểm](sonic_val/README.md#c1-186--quần-thể-đánh-giá-sau-đối-chiếu-bản-thu) · [Danh sách đánh giá](sonic_val/evaluation_c1_186.jsonl)
 
 ## Tách mẫu chọn bộ tách khỏi phép đo
 
@@ -32,11 +32,11 @@ Trên mẫu đánh giá, cả ba bộ tách được dùng như ba dụng cụ �
 
 ## Câu hỏi khoanh vùng theo hướng của thầy
 
-Trên tối đa 213 bài có giọng, với từng bộ tách z, tính A = d(z(Cv), z(C)) và B = d(z(S), z(Cv)) rồi lấy hiệu ghép A − B trong bài. Báo kèm khoảng cách của z(X), z(Cv) và z(S) tới z(C), chênh giữa S và X, cùng sàn của bộ tách theo định nghĩa đã khóa. Cv là vòng codec của bản sạch C. Giọng trên SonicMaster được tham chiếu bằng z(C). Phép thử bổ sung trên MedleyDB dùng stem giọng thu gốc V. Các khoảng cách mô tả thay đổi giữa phiên bản. Khoảng chứa 0 vẫn có thể bao gồm chênh lệch đáng kể theo cả hai chiều.
+Trên tối đa 211 bài có giọng theo C1-186, với từng bộ tách z, tính A = d(z(Cv), z(C)) và B = d(z(S), z(Cv)) rồi lấy hiệu ghép A − B trong bài. Báo kèm khoảng cách của z(X), z(Cv) và z(S) tới z(C), chênh giữa S và X, cùng sàn của bộ tách theo định nghĩa đã khóa. Cv là vòng codec của bản sạch C. Giọng trên SonicMaster được tham chiếu bằng z(C). Phép thử bổ sung trên MedleyDB dùng stem giọng thu gốc V. Các khoảng cách mô tả thay đổi giữa phiên bản. Khoảng chứa 0 vẫn có thể bao gồm chênh lệch đáng kể theo cả hai chiều.
 
 C1 chọn 0,05 đơn vị khoảng cách v29 làm hiệu đáng phân biệt trong thiết kế và đặt nửa độ rộng CI95 là 0,025. Đây là thang kỹ thuật, chưa hiệu chuẩn theo thính giác. Báo từng CI95 mô tả theo bộ tách. Nếu cần một kết luận kiểm định cho nhiều bộ tách hoặc nhiều loại, đăng ký trước họ phép kiểm và hiệu chỉnh tương ứng. Dùng kịch bản SD của hiệu ghép theo bài vì chưa có pilot phù hợp để ước lượng A − B cho đủ ba bộ tách trên quần thể mới.
 
-Với hiệu ghép gần chuẩn và các bài độc lập, nửa rộng dự kiến bằng phân vị 97,5% của phân phối t với n−1 bậc tự do × SD / √n. C3 kiểm power hai phía mức 0,05 tại hiệu thật 0,05 bằng phân phối F không trung tâm. Cỡ mẫu cần là số nguyên nhỏ nhất đạt nửa rộng 0,025. Ở n=213, SD tối đa để đạt đích này xấp xỉ 0,1851. [Ba mươi kịch bản sau khi sửa mẫu số vocal](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/localisation_scenarios.csv)
+Với hiệu ghép gần chuẩn và các bài độc lập, nửa rộng dự kiến bằng phân vị 97,5% của phân phối t với n−1 bậc tự do × SD / √n. C3 kiểm power hai phía mức 0,05 tại hiệu thật 0,05 bằng phân phối F không trung tâm. Cỡ mẫu cần là số nguyên nhỏ nhất đạt nửa rộng 0,025. Trong kịch bản đăng ký ban đầu ở n=213, SD tối đa để đạt đích này xấp xỉ 0,1851. [Ba mươi kịch bản sau khi sửa mẫu số vocal](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/localisation_scenarios.csv)
 
 | SD giả định của A − B trong bài | n cần | Nửa rộng ở 213 bài | Power phát hiện 0,05 ở 213 bài |
 |---:|---:|---:|---:|
@@ -50,11 +50,11 @@ Với SD giả định 0,15, hợp 140 bài vocal có ít nhất một lỗi đ�
 
 ## Câu hỏi phương pháp của nhóm
 
-Trên tối đa 279 bài thuộc hợp FOCUS/vocal, so H-C1 đã khóa với blend 16 mức tại Audiobox PQ của toàn bản phối. Đích thiết kế là 0,03 Mel-SSIM và 0,50 dB Multi-Mel-SNR, với nửa rộng CI95 tương ứng 0,015 và 0,25 dB. Trên tối đa 213 bài vocal, lợi ích là d(z(blend), z(C)) − d(z(H-C1), z(C)). Đích 0,05 với nửa rộng 0,025, báo riêng từng bộ tách. Đây là các đích thiết kế của nghiên cứu VAL. [Hệ và đối chứng đã khóa](C1_163_EXT.md)
+Trên tối đa 275 bài thuộc hợp FOCUS/vocal theo C1-186, so H-C1 đã khóa với blend 16 mức tại Audiobox PQ của toàn bản phối. Đích thiết kế là 0,03 Mel-SSIM và 0,50 dB Multi-Mel-SNR, với nửa rộng CI95 tương ứng 0,015 và 0,25 dB. Trên tối đa 213 bài vocal, lợi ích là d(z(blend), z(C)) − d(z(H-C1), z(C)). Đích 0,05 với nửa rộng 0,025, báo riêng từng bộ tách. Đây là các đích thiết kế của nghiên cứu VAL. [Hệ và đối chứng đã khóa](C1_163_EXT.md)
 
 Mỗi lượt lấy lại bài giữ toàn bộ đầu ra ghép và tìm lại mọi đoạn giao của lưới với PQ đích ngay trong lượt đó. Với nhiều nghiệm, chọn blend mạnh nhất ở từng endpoint. CI của hiệu được tính trên lượt có giao. Báo cả số lượt thiếu giao, tỷ lệ thắng trên **tất cả** lượt và phạm vi hàng ghép thực tế. Nếu điểm trung bình không cho giao, ghi hiệu tại PQ đó là chưa ước lượng được. Không nội suy ra ngoài lưới. Sai số chuẩn của trung bình trên từng biến thể sẽ đánh giá thấp độ bất định giữa bài.
 
-C3 lấy lại các bài từ pilot DEV_FIT bằng cùng chỉ số cho PQ, các arm và endpoint. Pilot gồm 28 bài FOCUS cho bản phối và 17 bài có giọng. Bảng dùng n khả dụng trong metadata. Cột giữa là nửa khoảng phân vị 2,5–97,5% của hiệu trong các lượt có giao, dự báo cho một mẫu mới có cùng phân bố với pilot. Cột cuối cho thấy thay đổi khi lấy lại chính pilot 200 lần, mỗi lần mô phỏng thêm 500 mẫu đích. Các đại lượng này dùng để lập kế hoạch. [Mô phỏng theo bài ở toàn bộ lưới n](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
+C3 lấy lại các bài từ pilot DEV_FIT bằng cùng chỉ số cho PQ, các arm và endpoint. Pilot gồm 28 bài FOCUS cho bản phối và 17 bài có giọng. Bảng giữ các cỡ mẫu mô phỏng trước kiểm bản thu, 279 và 213 bài. C1-186 có cỡ mẫu khả dụng lần lượt là 275 và 211. Cột giữa là nửa khoảng phân vị 2,5–97,5% của hiệu trong các lượt có giao, dự báo cho một mẫu mới có cùng phân bố với pilot. Cột cuối cho thấy thay đổi khi lấy lại chính pilot 200 lần, mỗi lần mô phỏng thêm 500 mẫu đích. Các đại lượng này dùng để lập kế hoạch. [Mô phỏng theo bài ở toàn bộ lưới n](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
 
 | Endpoint | n đích | Nửa rộng mong muốn | Nửa rộng mô phỏng có giao | Phân vị 2,5–97,5% của nửa rộng khi đổi pilot |
 |---|---:|---:|---:|---:|
@@ -68,6 +68,6 @@ Trên lưới đã mô phỏng, n=64 là cỡ nhỏ nhất đã thử đạt đ�
 
 ## Diễn giải khi cỡ mẫu thiếu
 
-Nếu độ rộng vượt đích, báo hiệu, khoảng và n thực, nêu những độ lớn vẫn phù hợp dữ liệu. Nếu thiếu giao PQ, phân biệt bằng chứng về miền PQ có thể so với bằng chứng về hiệu trên miền đó. Các kết quả theo lỗi có ít bài vocal là mô tả. Khi diễn giải ưu thế theo một lỗi, phải tìm giao tại PQ của chính panel đó và báo hỗ trợ cùng CI của nó. Kết quả gộp trên 279 bài chỉ mô tả quần thể gộp. Kiểm định toàn bộ G1 theo 12 điều kiện có mô phỏng và quyết định riêng. OFFICIAL cần F8 có chữ ký và hồ sơ các nguồn test đã xuất hiện trong lịch sử. [Kế hoạch OFFICIAL](../v33/F8_REQUEST_PACKAGE.md)
+Nếu độ rộng vượt đích, báo hiệu, khoảng và n thực, nêu những độ lớn vẫn phù hợp dữ liệu. Nếu thiếu giao PQ, phân biệt bằng chứng về miền PQ có thể so với bằng chứng về hiệu trên miền đó. Các kết quả theo lỗi có ít bài vocal là mô tả. Khi diễn giải ưu thế theo một lỗi, phải tìm giao tại PQ của chính panel đó và báo hỗ trợ cùng CI của nó. Ước lượng gộp mô tả các bài thực sự ghép đủ trong 275 bài FOCUS/vocal hợp lệ. Kiểm định toàn bộ G1 theo 12 điều kiện có mô phỏng và quyết định riêng. OFFICIAL cần F8 có chữ ký và hồ sơ các nguồn test đã xuất hiện trong lịch sử. [Kế hoạch OFFICIAL](../v33/F8_REQUEST_PACKAGE.md)
 
 Các phát hành theo vai trò, cách tái tạo từng định vị và phạm vi kiểm bản thu được ghi trong [sổ phát hành SonicMaster VAL](sonic_val/README.md).

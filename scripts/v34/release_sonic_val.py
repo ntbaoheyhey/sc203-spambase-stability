@@ -21,6 +21,7 @@ from splits_v33 import META, row_from_metadata
 ROLE_PIN = "e86c43c5171c26214ea84aa6e76497b2f732548b"
 ROLE_FILE = "outputs/lanes/c3/sonic_val_v35/source_history.csv"
 DUP_DIR = "outputs/v14_20261107T161546Z/near-duplicates"
+C1_185_PAIRS_SHA = "67f8dd57c666711931ed8e823f809202510e9631eb90039cdbe82a13bdee8896"
 STAGES = {"selection": "separator_selection", "evaluation": "held_out_for_design"}
 
 
@@ -107,7 +108,16 @@ def retained_sources(roles, history, pairs):
     return retained
 
 
-def release(meta_dir, stage):
+def c1_185_links(path):
+    """Read the verified edges from C3's completed, outcome-blind identity study."""
+    raw = path.read_bytes()
+    if digest(raw) != C1_185_PAIRS_SHA:
+        raise ValueError("Expected the C1-185 recording identity pairs.csv from C3")
+    return [(row["val_id"], row["train_id"]) for row in csv.DictReader(io.StringIO(raw.decode()))
+            if row["verdict"] == "VERIFIED_MATCH"]
+
+
+def release(meta_dir, stage, recording_pairs=()):
     tracks = published_val(meta_dir)
     roster = list(csv.DictReader(io.StringIO(pinned(ROLE_FILE).decode())))
     if len(roster) != len(tracks) or {r["source_id"] for r in roster} != set(tracks):
@@ -151,6 +161,7 @@ def release(meta_dir, stage):
         if roles[sid] != expected:
             raise ValueError(f"Source does not have its prespecified role: {sid}")
     fingerprints, pairs = duplicate_evidence()
+    pairs.extend(recording_pairs)
     retained = retained_sources(roles, historical_ids | fingerprints, pairs)
     ids = sorted(sid for sid in retained if roles[sid] == STAGES[stage])
     rows = [dict(row, design_role=roles[sid]) for sid in ids
@@ -209,14 +220,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=STAGES)
     parser.add_argument("--metadata", type=Path, default=META)
+    parser.add_argument("--c1-185-pairs", type=Path,
+                        help="Apply C3's verified TRAIN/VAL recording links to the original release")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--output", type=Path, help="Write the deterministic row manifest (JSONL)")
     action.add_argument("--verify-selector", type=Path, help="Audit C3's canonical selection manifest in place")
     args = parser.parse_args()
+    if args.c1_185_pairs and args.stage != "evaluation":
+        parser.error("C1-185 updates the evaluation release only")
     meta_dir = args.metadata.resolve()
     path = (args.output or args.verify_selector).resolve()
+    links = c1_185_links(args.c1_185_pairs) if args.c1_185_pairs else ()
     os.chdir(ROOT)  # The C3 historical-audit routine reads this repository's Git objects.
-    rows, summary = release(meta_dir, args.stage)
+    rows, summary = release(meta_dir, args.stage, links)
+    if args.c1_185_pairs:
+        summary.update(c1_185_pairs_sha256=C1_185_PAIRS_SHA,
+                       vocal_rows=sum(row["vocal_label"] == "vocal" for row in rows))
     if args.verify_selector:
         if args.stage != "selection":
             parser.error("--verify-selector applies to selection only")

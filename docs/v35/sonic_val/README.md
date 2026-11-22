@@ -1,5 +1,7 @@
 # Phát hành SonicMaster VAL
 
+**Mẫu đánh giá hiện hành theo C1-186 có 303 bài / 2.121 biến thể.** Trong đó 275 bài / 1.562 biến thể đủ điều kiện FOCUS/vocal và 211 bài / 1.477 biến thể có giọng. C1-170 tiếp tục dùng 24 bài riêng để chọn bộ tách. [Manifest đánh giá có định vị từng hàng](evaluation_c1_186.jsonl) · [Quyết định về bốn bản thu](#c1-186--quần-thể-đánh-giá-sau-đối-chiếu-bản-thu)
+
 **C1-170 · Chọn bộ tách đầu vào.** C1 đối chiếu roster của C3 với 1.894 sidecar ở revision `04cc0dd51ff748b41373308d9ee152796c840233`, từng định vị Parquet, thứ tự nhãn lỗi và lịch sử của đủ 500 nguồn VAL. Hợp lịch sử loại 169 bài. Quy tắc SHA-256 đã đăng ký chọn đúng 24 bài từ 237 bài vocal còn lại. Có đủ bảy biến thể cho từng bài, 168 hàng và 5.040 giây âm thanh đầu vào mỗi arm trước khi render. [Thiết kế đã khóa](../SONIC_VAL_DESIGN.md) · [Danh sách vai trò](../../../outputs/lanes/c3/sonic_val_v35/source_history.csv)
 
 Roster thực thi của C3 là [selector24.json](../../../outputs/lanes/c3/sonic_val_v35/selector24.json), SHA-256 `b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee`. C1 kiểm độc lập cả 168 ID, prompt, nhãn, đoạn và vị trí. Lệnh từ gốc checkout là `python3 scripts/v34/release_sonic_val.py selection --verify-selector <selector24.json>`. Mỗi hàng định vị X và C qua hai cột `input_flac` và `gt_flac` trong cùng file Parquet ở revision trên. Ordinal bắt đầu từ 0. C3 kiểm lại ID khi đọc file và phát hành riêng locator private có phiên bản cho X, S và latent đã thật sự tạo. [Mã kiểm và xuất danh sách](../../../scripts/v34/release_sonic_val.py) · [Cấu hình và phân vai](pipeline.json)
@@ -118,9 +120,38 @@ C1 đã tính trước tác động lớn nhất của riêng bảy cặp đang 
 
 | Điều kiện về danh tính bản thu | Toàn bộ đánh giá (bài / biến thể) | FOCUS hoặc vocal (bài / biến thể) | Vocal (bài / biến thể) |
 |---|---:|---:|---:|
-| Danh sách đăng ký đang dùng | 307 / 2.149 | 279 / 1.580 | 213 / 1.491 |
+| Danh sách C1-171 trước đối chiếu | 307 / 2.149 | 279 / 1.580 | 213 / 1.491 |
 | Giả sử cả bốn ID VAL đều có ít nhất một đối ứng TRAIN được xác minh | 303 / 2.121 | 275 / 1.562 | 211 / 1.477 |
 
-Cả bảy cặp đều nằm ngoài mẫu chọn 24 bài. Khi C3 trả kết quả, C1 áp quy tắc cho đúng các cặp có bằng chứng và công bố mẫu số thực tế.
+Cả bảy cặp đều nằm ngoài mẫu chọn 24 bài. Bảng ghi hai kịch bản đã tính trước khi biết kết quả. Quyết định C1-186 bên dưới dùng các cặp C3 đã xác minh.
 
 Từ gốc worktree, lệnh `python3 scripts/v34/sonic_val_recording_candidates.py --metadata-dir <thu_muc_sidecar>` xuất CSV ra stdout. Định vị Parquet và hai ordinal bắt đầu từ 0. SHA-256 của CSV gửi C3 là `6bb816308dabf0d5ced8b788675980f02f5ab2521d41ccdfb530306dc9701e07`.
+
+## C1-186 · Quần thể đánh giá sau đối chiếu bản thu
+
+C1 loại bốn ID VAL cùng 28 biến thể trước khi xem kết quả đánh giá. C3 đã kiểm đủ bảy cặp trên 11 hàng gốc của C1-185 và tính lại kết quả trên đúng hai đoạn âm thanh đã căn. Bốn ID VAL đều có ít nhất một đối ứng POOL_TRAIN trùng mẫu PCM stereo trên toàn đoạn đã căn. Quy tắc nhóm bản thu của C1-170/171 ưu tiên nguồn lịch sử, rồi mới xét vai trò chọn và đánh giá. [Bằng chứng từng cặp của C3](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-train-recording-id7-r1/pairs.csv) · [Quy tắc áp dụng](../../../scripts/v34/release_sonic_val.py)
+
+| ID VAL | ID POOL_TRAIN có liên kết được xác minh | Bằng chứng trên đoạn hoạt động | Lô C1-171 | Số hàng loại FOCUS/vocal · vocal |
+|---|---|---|---|---:|
+| 1808180 | 1534935 | PCM stereo trùng 29 giây | e007 | 2 · 0 |
+| 1879672 | 1907216 và 2035796 | PCM stereo trùng 6 giây với 1907216. Đoạn 28 giây với 2035796 đạt tiêu chí v14. | e008 | 7 · 7 |
+| 1948933 | 1948919 | PCM stereo trùng 5 giây | e009 | 7 · 7 |
+| 2137220 | 2137323 | PCM stereo trùng 15 giây | e010 | 2 · 0 |
+
+Hai cặp còn lại của 1879672 với 1557846 và 2218177 chưa phân định. Bốn cặp ngoài phạm vi so âm thanh của yêu cầu (hai đoạn rời và hai đối ứng bảo vệ) chỉ có metadata. Các đối ứng TRAIN được xác minh đều vắng trong log 147 nguồn E3 đã lấy mẫu. Mức phơi nhiễm của checkpoint SonicMaster gốc với từng ID vẫn chưa rõ.
+
+| Quần thể C1-186 | Bài / biến thể hợp lệ | Bài / biến thể có tên nghệ sĩ | Tên nghệ sĩ khác nhau |
+|---|---:|---:|---:|
+| Toàn bộ đánh giá | 303 / 2.121 | 299 / 2.093 | 285 |
+| FOCUS hoặc vocal | 275 / 1.562 | 271 / 1.534 | 258 |
+| Vocal | 211 / 1.477 | 207 / 1.449 | 196 |
+
+Bốn bài chưa rõ tên nghệ sĩ tiếp tục góp vào ước lượng chính cân đều bài khi đủ các phép đo ghép. C3 lấy giao với manifest C1-186 trước khi ghép X/C/Cv/S, tìm giao PQ của H-C1 với blend, gán trọng số và lấy mẫu lại. Mỗi endpoint tiếp tục có mẫu số thực và lý do thiếu riêng. Các lần render và chấm đã nộp giữ định danh, các lô vẫn theo thứ tự C1-171. E001 còn đủ 141 hàng. [Tên nghệ sĩ theo ID](artist_credits.csv) · [Cấu hình đã khóa](pipeline.json)
+
+Manifest [evaluation_c1_186.jsonl](evaluation_c1_186.jsonl) có SHA-256 `34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d`. Mỗi hàng giữ nguyên byte, thứ tự và định vị của C1-171. Từ gốc worktree, lệnh sau tái tạo danh sách từ metadata đã pin và kết luận độc lập của C3.
+
+```sh
+python3 scripts/v34/release_sonic_val.py evaluation \
+  --c1-185-pairs outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-train-recording-id7-r1/pairs.csv \
+  --output docs/v35/sonic_val/evaluation_c1_186.jsonl
+```

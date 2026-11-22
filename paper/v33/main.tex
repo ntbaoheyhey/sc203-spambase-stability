@@ -65,10 +65,10 @@ with blending $X$ and the frozen output $S$ at matched
 quality~\cite{blau} (Table~\ref{tab:matchedmethod}). Three separators
 measure vocal changes relative to clean $C$.
 
-SonicMasterDataset is the primary corpus. After 169 historical
-exclusions, we reserved 24 validation tracks for separator selection and
-307 for evaluation (279 FOCUS/vocal, 213 vocal). Upstream checkpoint
-exposure is uncertain. MedleyDB supplies recorded vocals.
+SonicMasterDataset is the primary corpus. We set aside 169 of 500
+validation tracks with prior project history and 24 for separator
+selection. Four others matched training-pool recordings, leaving 303
+for evaluation (275 FOCUS/vocal, 211 vocal). Base-checkpoint exposure is uncertain.
 
 \begin{table}[ht]
 \centering
@@ -282,10 +282,10 @@ Official & \pending & Signed authorization required\\
 \label{tab:protocol}
 \end{table}
 
-Development uses seven variants per training-catalog track. The 24
-selector and 279 FOCUS/vocal tracks had 303 distinct clean PCM hashes
-on each support (full clip and scored prefix). EXT uses 30-s mixtures
-and recorded vocals from the MUSDB18-HQ training split~\cite{musdbhq}.
+Each VAL track has seven variants. The original 24 selector and 279
+primary tracks had distinct full-clip and scored-prefix PCM hashes.
+Four matched 5--29~s of active stereo training audio exactly. EXT uses
+30-s mixtures and recorded vocals from MUSDB18-HQ's training split~\cite{musdbhq}.
 HTDemucs and SCNet-small trained on MUSDB~\cite{demucsweights,scnetweights}.
 
 \subsection{Canonical Rendering}
@@ -700,7 +700,7 @@ profiles gave 21.79\% PQ power at zero shift ($n=231$, margin
 $-0.05$, $\alpha=0.0125$).
 
 % C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
-Primary VAL uses $z(C)$ (213 registered vocal tracks), MedleyDB the
+Primary VAL uses $z(C)$ (211 eligible vocal tracks), MedleyDB the
 recorded stem (Table~\ref{tab:confirm}). \splitname{Confirm} runs once.
 Official requires signed F8 and pinned hashes.
 
