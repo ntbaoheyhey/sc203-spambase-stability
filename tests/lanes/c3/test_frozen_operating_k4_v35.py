@@ -10,6 +10,28 @@ import numpy as np
 
 
 class FrozenOperatingK4(unittest.TestCase):
+    def test_visqol_adjustment_uses_highest_control_and_paired_supported_draws(self):
+        modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
+        with patch.object(sys,'path',[str(modules),*sys.path]):
+            import frozen_operating_k4_v35 as worker
+        grid = [f'control_w{w:04d}' for w in (0,250,500,750,1000)]
+        means = np.zeros((4,6,2))
+        means[:,1:,0] = [0,2,0,2,0]
+        means[:,1:,1] = [2.,2.4,2.,3.,2.]
+        means[:,0] = [[2,4.],[1,3.4],[2,2.8],[3,4.4]]
+        prefix = dict(scope='FOCUS_union',control='no-vocal',arm='full_w0500',n_sources=3,n_pairs=6,seed=worker.SEED,draws=3)
+        common = dict(prefix,metric='visqol',unit='MOS-LQO',target_w=.5,target_panel_pq=2.)
+        report = dict(commit='pin',rows=[
+            dict(common,comparison='same_w',control_w=.5,delta=2.,lo=.83,hi=2.35),
+            dict(common,comparison='matched_panel_pq',control_w=.75,delta=1.,lo=-.1725,hi=.8725,
+                 supported_draws=2,missing_crossings=1,favorable_draws=1,match_minus_fixed=-1.,
+                 match_minus_fixed_lo=-.9875,match_minus_fixed_hi=-.5125)])
+        row, = worker.spectral_adjustment_rows(means,grid,prefix,report,metrics=('visqol',))
+        self.assertEqual((row['k4_status'],row['control_w'],row['favorable_draws']),('MATCH',.75,1))
+        report['rows'][1]['match_minus_fixed_hi'] = 0.
+        changed, = worker.spectral_adjustment_rows(means,grid,prefix,report,metrics=('visqol',))
+        self.assertEqual(changed['k4_status'],'REVIEW')
+
     def test_spectral_shift_uses_each_metrics_lowest_crossing_and_paired_draw_intervals(self):
         modules = Path(__file__).resolve().parents[3]/'src/lanes/c3'
         with patch.object(sys,'path',[str(modules),*sys.path]):
