@@ -73,6 +73,19 @@ def evaluation_variants(raw, selected):
     return group
 
 
+def primary_targets(roster, source_ids=()):
+    targets = {k:r for k,r in roster.items() if r["focus_union"]}
+    tracks = {r["source_id"] for r in targets.values()}
+    if len(targets) != 1580 or len(tracks) != 279:
+        raise ValueError("Expected the registered C1-171 method panel")
+    if source_ids:
+        subset = set(source_ids)
+        if len(subset) != len(source_ids) or not subset <= tracks:
+            raise ValueError("A primary batch must use distinct registered FOCUS/vocal sources")
+        targets = {k:r for k,r in targets.items() if r["source_id"] in subset}
+    return targets
+
+
 def original_selector_x(raw, roster):
     if sha256(raw).hexdigest() != NATIVE_SHA:
         raise ValueError("Expected the final released C3-VAL24-NATIVE-R1-C2 native manifest")
@@ -91,18 +104,29 @@ def original_selector_x(raw, roster):
     return native
 
 
-def selector_release(raw, roster, source, *, primary=False, native=None):
+def selector_release(raw, roster, source, *, primary=False, native=None, target_keys=None):
     manifest = json.loads(raw)
+    if primary and target_keys is None:
+        target_keys = primary_targets(roster).keys()
     role = "held_out_for_design" if primary else "separator_selection"
     split = "VAL_PRIMARY" if primary else "VAL_SELECTOR"
     allowed_designs = (DESIGN,EVAL_COMMIT) if primary else (DESIGN,)
     if (manifest.get("design_commit") not in allowed_designs or manifest.get("role") != role
-            or manifest.get("roster_sha256") != (EVAL_SHA if primary else ROW_ROSTER_SHA) or manifest.get("ref") != source["ref"]
-            or manifest.get("version") != source["version"] or manifest.get("native_frames") != 1323000
-            or manifest.get("scoring_support") != [0,1320960] or manifest.get("sample_rate") != 44100
-            or manifest.get("channels") != 2 or manifest.get("status") not in ("FINAL","PARTIAL")
-            or not manifest.get("rows") or manifest.get("n_requested") != len(manifest["rows"])):
-        raise ValueError("C3 PR5 header differs from its authorized role, source locator or native support")
+            or manifest.get("status") not in ("FINAL","PARTIAL") or not manifest.get("rows")):
+        raise ValueError("C3 PR5 header differs from the authorized VAL role")
+    revision = manifest.get("revision",manifest.get("dataset_revision"))
+    roster_pin = manifest.get("roster_sha256")
+    expected_pin = EVAL_SHA if primary else ROW_ROSTER_SHA
+    if ((revision is not None and revision != DATASET_REVISION)
+            or (roster_pin is not None and roster_pin != expected_pin)
+            or (roster_pin is None and (not primary or revision is None))):
+        raise ValueError("Different VAL revision or roster")
+    expected_header = dict(ref=source["ref"], version=source["version"], native_frames=1323000,
+                           scoring_support=[0,1320960], sample_rate=44100, channels=2,
+                           n_requested=len(manifest["rows"]))
+    for field, expected in expected_header.items():
+        if (not primary or field in manifest) and manifest.get(field) != expected:
+            raise ValueError("C3 PR5 release differs in " + field)
     rows, missing, seen = [], [], set()
     versions = {source["ref"]:source["version"]}
     for item in manifest["rows"]:
@@ -110,6 +134,8 @@ def selector_release(raw, roster, source, *, primary=False, native=None):
         if key in seen or key not in roster or str(roster[key]["source_id"]) != sid:
             raise ValueError("Duplicate or non-selector row: " + key)
         seen.add(key)
+        if target_keys is not None and key not in target_keys:
+            continue
         if item.get("split") not in (None, "val", "VAL", split, role):
             raise ValueError("Wrong split for selector input: " + key)
         if item["status"] != "READY":
@@ -125,11 +151,13 @@ def selector_release(raw, roster, source, *, primary=False, native=None):
         if types != roster[key]["types"] or item["prompt"] != roster[key]["prompt"]:
             raise ValueError("C3 labels or prompt differ from the registered variant: " + key)
         x, latent = locator(item["x"]), locator(item["latent"])
-        for obj, name in ((x,"X.flac"),(latent,"latents.npz")):
-            if (tuple(Path(obj["path"]).parts[-3:]) != ("items",key,name) or not obj.get("sha256")
-                    or (not primary and (obj["path"] != f"selector_pr5/items/{key}/{name}"
-                       or obj["ref"] != item.get("timing_ref") or x["version"] != latent["version"]))):
-                raise ValueError("X/latent locator belongs to another row or producing ref: " + key)
+        if item.get("reason","") != "":
+            raise ValueError("READY row has an upstream failure reason: " + key)
+        if not primary:
+            for obj, name in ((x,"X.flac"),(latent,"latents.npz")):
+                if (obj["path"] != f"selector_pr5/items/{key}/{name}" or not obj.get("sha256")
+                        or obj["ref"] != item.get("timing_ref") or x["version"] != latent["version"]):
+                    raise ValueError("Selector locator belongs to another row or producing ref: " + key)
         if native is not None and x["sha256"] != native[key]["sha256"]:
             raise ValueError("PR5 X differs from the registered native FLAC: " + key)
         time_keys=("input_io_s","pr5_inference_s","output_io_s","row_wall_s")
@@ -146,7 +174,7 @@ def selector_release(raw, roster, source, *, primary=False, native=None):
         rows.append(dict(row_id=key,source_id=sid,types=types,prompt=item["prompt"],
                          split=split,x=x,z_hat=latent,pr5_timing=timing,native_x=native[key] if native is not None else x,clip_start=roster[key]["clip_start"],
                          clip_end=roster[key]["clip_end"],metadata_row_sha256=roster[key]["metadata_row_sha256"]))
-    if manifest.get("n_ready") != len(rows):
+    if (not primary or "n_ready" in manifest) and manifest.get("n_ready") != sum(r["status"]=="READY" for r in manifest["rows"]):
         raise ValueError("C3 selector coverage differs from its READY keys")
     upstream = {k:manifest.get(k) for k in ("ref","version","recipe","n_requested","n_ready","n_reused",
                                                "n_new","hardware","setup_s","model_load_s","pr5_worker_wall_s")}
@@ -166,6 +194,11 @@ def prepare(args):
     models = ("htdemucs",) if primary else MODELS
     if primary:
         roster = evaluation_variants(at(EVAL_COMMIT,EVAL_FILE),roster)
+        target = primary_targets(roster, getattr(args,"source",None))
+    else:
+        if getattr(args,"source",None):
+            raise ValueError("--source is for complete-track batches on C1-171 only")
+        target = roster
     if args.fixture:
         if args.resume_job or any((args.input_ref,args.input_version,args.input_path)):
             raise ValueError("Fixture inputs and their versions are fixed")
@@ -183,7 +216,7 @@ def prepare(args):
         if not primary:
             raw_native = args.native_manifest.read_bytes() if args.native_manifest else at(NATIVE_COMMIT,NATIVE_PATH)
             native = original_selector_x(raw_native,roster)
-        spec = selector_release(raw,roster,source,primary=primary,native=native)
+        spec = selector_release(raw,roster,source,primary=primary,native=native,target_keys=target.keys() if primary else None)
         if native:
             spec["native_manifest"] = pin(NATIVE_REF,1,"selector_stage/manifest.json",NATIVE_SHA)
             spec["native_stage_wall_s"] = json.loads(raw_native)["wall_s"]
@@ -216,7 +249,8 @@ def prepare(args):
     spec.update(design_commit=DESIGN,dataset_revision=DATASET_REVISION,roster_sha256=EVAL_SHA if primary else ROW_ROSTER_SHA, source_history_sha256=sha256(roster_bytes).hexdigest(),
                 code_commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                 mode="frozen_primary_evaluation" if primary else "paired_input_separator",
-                output_name="hc1_val" if primary else "selector", registered_keys=len(roster)*len(models) if not args.fixture else len(spec["rows"])*3,
+                output_name="hc1_val" if primary else "selector", registered_keys=len(target)*len(models) if not args.fixture else len(spec["rows"])*3,
+                population_keys=1580 if primary else (504 if not args.fixture else len(spec["rows"])*3),
                 request=REQUEST, roster_commit=EVAL_COMMIT if primary else ROW_ROSTER_COMMIT, image=IMAGE,
                 selection_release="C1-171" if primary else "C1-170",pipeline_sha256="a25ea338d54805197e2f9c19f12700b74ce0944c6d890853a79ef8e0ebb3cc2e",
                 timing_protocol="C4-v35-015", timing_protocol_sha256="f2f4a62f8fc8fca09fb293bc3823a18075161e21b1d51be2a1a2902286a932fe", runtime=frozen["runtime"], separator=frozen["separator"],
@@ -255,6 +289,7 @@ if __name__ == "__main__":
     mode.add_argument("--fixture",action="store_true")
     mode.add_argument("--manifest",type=Path,help="C1-170 selector PR5 release")
     mode.add_argument("--evaluation-manifest",type=Path,help="C1-171 held-out PR5 release, original H-C1 only")
+    parser.add_argument("--source",action="append",help="Optional whole-track batch within the C1-171 FOCUS/vocal panel")
     parser.add_argument("--native-manifest",type=Path,help="Pinned C3 native selector manifest")
     parser.add_argument("--roster",type=Path,help="Local copy of the pinned C3 selector24.json if supplied")
     parser.add_argument("--input-ref")

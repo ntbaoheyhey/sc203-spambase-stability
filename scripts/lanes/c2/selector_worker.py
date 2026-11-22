@@ -122,6 +122,7 @@ def publish_selector(spec, out, summaries, started, allocated, setup_s, stage_er
     temp.replace(out/"timing.csv")
     wall=(perf_counter_ns()-started)/1e9
     result=dict(status="COMPLETE_SELECTOR_RENDER" if finished else "PARTIAL_RENDER",
+                population_keys=spec.get("population_keys"),
                 split=spec["split"],n_requested=len(rows),n_registered=spec.get("registered_keys",12 if spec["split"]=="DEV_FIT" else 504),
                 n_ready=ready,n_sources=len(sources),n_paired_rows=len(common),paired_row_ids=sorted(common),
                 n_tracks_with_seven_paired=complete_tracks,failures=error_rows,reused=sum(r["reused"] for r in rows),

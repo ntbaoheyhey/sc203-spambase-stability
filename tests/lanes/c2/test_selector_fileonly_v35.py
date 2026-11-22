@@ -145,7 +145,7 @@ def test_separate_c1_roles_and_primary_only_package(tmp_path):
     for primary, roster, role, digest in (
             (False,selected,"separator_selection",package.ROW_ROSTER_SHA),
             (True,held,"held_out_for_design",package.EVAL_SHA)):
-        row=next(iter(roster.values()))
+        row=next(r for r in roster.values() if not primary or r["focus_union"])
         key=row["row_id"]
         ref="source/one"; prefix=("eval_pr5/" if primary else "selector_pr5/")+"items/"+key+"/"
         source=package.pin(ref,1,prefix+"X.flac","f"*64 if primary else native[key]["sha256"])
@@ -163,9 +163,22 @@ def test_separate_c1_roles_and_primary_only_package(tmp_path):
             package.prepare(args)
         spec=writer.call_args.args[1]
         if primary:
-            assert spec["split"]=="VAL_PRIMARY" and spec["registered_keys"]==2149
+            assert spec["split"]=="VAL_PRIMARY" and spec["registered_keys"]==1580
             assert spec["models"]==("htdemucs",) and spec["output_name"]=="hc1_val" and not spec["assets"]
             assert writer.call_args.args[4]=="main_val_primary" and package.STAGE not in writer.call_args.args[5]
+            nonfocus=next(r for r in held.values() if not r["focus_union"])
+            extra=dict(rec,row_id=nonfocus["row_id"],source_id=nonfocus["source_id"],types=nonfocus["types"],
+                       prompt=nonfocus["prompt"])
+            larger=dict(m,rows=[rec,extra],n_requested=2,n_ready=2)
+            only=package.selector_release(json.dumps(larger).encode(),roster,package.pin(ref,1,"manifest.json"),
+                                          primary=True,target_keys=package.primary_targets(held))
+            assert [r["row_id"] for r in only["rows"]]==[key]
+            minimal={k:larger[k] for k in ("design_commit","role","status","rows")}
+            minimal["revision"]=package.DATASET_REVISION
+            accepted=package.selector_release(json.dumps(minimal).encode(),roster,
+                                              package.pin(ref,1,"release.json"),primary=True)
+            assert [r["row_id"] for r in accepted["rows"]]==[key]
+            assert len({r["source_id"] for r in package.primary_targets(held).values()})==279
         else:
             assert spec["split"]=="VAL_SELECTOR" and spec["registered_keys"]==504
             assert spec["models"]==package.MODELS and spec["rows"][0]["native_x"]==native[key]

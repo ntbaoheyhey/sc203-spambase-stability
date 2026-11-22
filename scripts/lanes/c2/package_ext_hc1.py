@@ -24,7 +24,8 @@ def at(commit, path):
 
 def pin(ref, version, path, digest=None):
     parts = Path(path)
-    if (not re.fullmatch(r"[\w.-]+/[\w.-]+", ref) or type(version) is not int or version < 1
+    if (not re.fullmatch(r"[\w.-]+/[\w.-]+", ref) or any(s in (".","..") for s in ref.split("/"))
+            or type(version) is not int or version < 1
             or not path or parts.is_absolute() or ".." in parts.parts or not parts.name):
         raise ValueError("Invalid private artifact locator")
     loc = {"ref": ref, "version": version, "path": path}
