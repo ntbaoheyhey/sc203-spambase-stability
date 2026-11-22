@@ -98,6 +98,11 @@ class SonicValScoring(unittest.TestCase):
             self.assertEqual(status['n_paired_rows'],0)
             with (out/'coverage.csv').open() as f: row=next(csv.DictReader(f))
             self.assertEqual((row['mmsnr_status'],row['c_sha256']),('UNDEFINED',loc['sha256']))
+            from run_sonic_native_scores_v35 import check_coverage
+            check_coverage(spec,status,[row])
+            with self.assertRaises(ValueError): check_coverage(spec,status,[dict(row,c_sha256='changed')])
+            with self.assertRaises(ValueError): check_coverage(spec,status,[dict(row,pq=.9)])
+            with self.assertRaises(ValueError): check_coverage(spec,dict(status,n_paired_rows=1),[row])
 
     def test_overlap_distinguishes_identical_excerpts_and_repeated_variants(self):
         from sonic_val_clean_overlap_v35 import overlap_rows

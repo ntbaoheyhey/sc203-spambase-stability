@@ -26,7 +26,8 @@ class SelectorRelease(unittest.TestCase):
                                       ('kernel', ref.replace('pr5-24', 'stage307'), {'doanemily'}),
                                       ('kernel', ref.replace('pr5-24', 'pr5-307'), {'hoangan269'}),
                                       ('kernel', primary.replace('e004','e013'), {'hoangan269'}),
-                                      ('kernel', primary, {'sirvesta128'})]:
+                                      ('kernel', primary, {'sirvesta128'}),
+                                      ('kernel', 'lquangnhtt/sc203-c3-v34-val-native-x-e001-r1', {'doanemily','hoangan269'})]:
             with self.assertRaises(AssertionError):
                 validate_output_audience(lease, kind, target, viewers)
 
