@@ -1,5 +1,5 @@
-C1-158 đã khớp 4/4 từ điểm gốc trên FOCUS 28/140. Ghép PQ trừ so cùng w trước bỏ stem làm hiệu LSD đổi −0,55926 dB và hiệu raw KL đổi +75,73 × 10⁻⁶. Trước bỏ nhãn, hai thay đổi là +0,06563 dB và −25,08 × 10⁻⁶. Độ phủ 9.537 và 10.000 trên 10.000 lượt.
-UTC 2026-11-22T06:25:21+00:00
+Chất lượng hai ablation đã đủ cả ba panel, 6/6 hiệu FAD cùng w và 6/6 hiệu ViSQOL cùng PQ khớp K4. Trên FOCUS, ΔFAD của H-C1 trước bỏ stem +0,00592 [−0,00025 đến +0,01178], trước bỏ nhãn −0,00195 [−0,00551 đến +0,00058].
+UTC 2026-11-22T07:06:28+00:00
 Trên FOCUS 28 nguồn/140 cặp, ΔPQ trước DFT0 đạt +0,05127 [CI95 −0,08226 đến +0,17339]. Theo tỷ lệ nhãn của 231/256 nguồn có đại diện, hiệu là +0,12736 [CI95 có điều kiện +0,00244 đến +0,25055]. Tám ô thiếu gồm 25 nguồn và bảy ô đơn gồm 123 nguồn. Với Δ thật bằng 0, power ở n=231 đạt 33,83% / 21,79% / 11,01% khi hệ số SD ô đơn bằng 0/1/2.
 Cùng PQ trên FOCUS, ΔLSD trừ blend là −2,54535 dB [CI95 −3,40535 đến −1,54606] trên 9.768 lượt có giao. Trước E3, ΔLSD là −0,02332 dB [−0,27530 đến +0,65172] trên 9.990 lượt. Mẫu số 10.000. Sáu hiệu trên ba panel đều qua K4.
 C1-150. So với bản bỏ nhãn, sai số bản đầy đủ tăng +0,00049014 ở xband/8 bài và +0,00049036 ở comp/5 bài. Hai CI95 nằm trên 0. Tám hiệu còn lại có CI95 chứa 0. Hai ablation C2-154/155 ở 42eb71dbfa.
