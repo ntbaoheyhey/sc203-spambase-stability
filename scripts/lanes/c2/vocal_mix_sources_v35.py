@@ -134,31 +134,104 @@ def analyze(sources, arms, scores, spec, resamples, crossings):
     return summaries, source_rows
 
 
+def recovery_denominators(sources, spec, body):
+    excess = {}
+    for r in csv.DictReader(io.StringIO(body)):
+        if r['arm'] != spec['selected_arm'] or r['model'] not in MODELS:
+            continue
+        key = r['source_id'], r['model']
+        value = float(r['denominator'])
+        if key in excess or not np.isfinite(value) or int(r['n_scored']) != spec['members'][key[0]]:
+            raise ValueError(f'Invalid or repeated S excess for {key}')
+        excess[key] = value
+    return np.array([[excess[sid, model] for model in MODELS] for sid in sources])
+
+
+def pq_adjustments(sources, arms, scores, excess, spec, resamples, match, crossings):
+    """Contrast matched and fixed control performance inside each paired song draw."""
+    def interval(values, mask):
+        return np.quantile(values[1:][mask], [.025, .975]) if mask.any() else (None, None)
+
+    n = len(sources)
+    indices = np.vstack((np.arange(n), resamples))
+    weights = (indices[:, :, None] == np.arange(n)).sum(axis=1) / n
+    means = np.einsum('bs,sak->bak', weights, scores)
+    # Vocal effects are percentage points of S excess. The two mix metrics retain their native units.
+    denominator = np.column_stack((np.ones((len(weights), 2)), weights @ excess))
+    multiplier = np.array([1., 1., 100., 100., 100.])
+    target_index = arms.index(spec['selected_arm'])
+    target = means[:, target_index]
+    rows = []
+    for control, grid in spec['control_grids'].items():
+        columns = [arms.index(a) for a in grid]
+        strengths = np.array([int(a.rsplit('_w', 1)[1]) / 1000 for a in grid])
+        fixed_index, = np.flatnonzero(strengths == spec['selected_w'])
+        fixed = target[:, 1:] - means[:, columns[fixed_index], 1:]
+        matched = match(target, means[:, columns])
+        _, w = matched_gains(scores[:, target_index], scores[:, columns], target[:1],
+                             means[:1, columns], strengths, crossings)
+        for j, metric in enumerate(METRICS):
+            den = denominator[:, j]
+            scale = np.divide(multiplier[j], den, out=np.full(len(den), np.nan), where=den > 0)
+            same_w, same_pq = fixed[:, j] * scale, matched[:, j] * scale
+            adjustment = (matched[:, j] - fixed[:, j]) * scale
+            supported = np.isfinite(matched[1:, j])
+            valid = supported & (den[1:] > 0)
+            point = np.isfinite(adjustment[0])
+            fixed_lo, fixed_hi = interval(same_w, den[1:] > 0)
+            matched_lo, matched_hi = interval(same_pq, valid)
+            lo, hi = interval(adjustment, valid)
+            unit = {'mel_ssim': 'index', 'mmsnr': 'dB'}.get(metric, 'percentage_points')
+            rows.append(dict(control=control, metric=metric, unit=unit,
+                             n_sources=n, n_pairs=sum(spec['members'].values()), target_pq=target[0, 0],
+                             frozen_w=spec['selected_w'], matched_w=w[0, j] if np.isfinite(w[0, j]) else None,
+                             fixed_control_pq=means[0, columns[fixed_index], 0], point_supported=bool(point),
+                             fixed_gain=same_w[0] if den[0] > 0 else None, fixed_lo=fixed_lo, fixed_hi=fixed_hi,
+                             matched_gain=same_pq[0] if point else None, matched_lo=matched_lo, matched_hi=matched_hi,
+                             match_minus_fixed=adjustment[0] if point else None, conditional_lo=lo, conditional_hi=hi,
+                             draws=len(resamples), seed=spec['seed'], pq_supported_draws=int(supported.sum()),
+                             missing_crossings=int((~supported).sum()), usable_draws=int(valid.sum()),
+                             undefined_den_on_supported=int((supported & ~valid).sum()),
+                             positive_adjustment_draws=int((valid & (adjustment[1:] > 0)).sum())))
+    return rows
+
+
 def main_vocal_mix_sources(spec, files):
     started = monotonic()
-    output = Path.cwd() / 'vocal-mix-sources'
+    adjustment = spec.get('analysis') == 'pq-adjustment'
+    output = Path.cwd() / ('vocal-pq-adjustment' if adjustment else 'vocal-mix-sources')
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         root = Path(tmp)
         for filename in ('matched_power_v34.py', 'e0_focus_v34.py', 'devfit32_tables_v34.py'):
             (root / filename).write_text(files[filename])
         sys.path.insert(0, str(root))
         from devfit32_tables_v34 import DRAWS, SEED, draws, write_csv
-        from matched_power_v34 import crossing_fractions
+        from matched_power_v34 import crossing_fractions, matched_fidelity
 
         if (DRAWS, SEED) != (spec['draws'], spec['seed']):
             raise ValueError('Source draws differ from the frozen comparison')
         sources, arms, scores = source_scores(spec, files)
-        summaries, rows = analyze(sources, arms, scores, spec, draws(len(sources)), crossing_fractions)
         stage = root / 'results'
         stage.mkdir()
-        write_csv(stage / 'source_counts.csv', summaries)
-        write_csv(stage / 'paired_songs.csv', rows)
-        result = dict(status='COMPLETE_VOCAL_MIX_SOURCES', n_sources=len(sources), n_pairs=sum(spec['members'].values()),
+        result = dict(n_sources=len(sources), n_pairs=sum(spec['members'].values()),
                       selected_w=spec['selected_w'], target_panel_pq=float(scores[:, 0, 0].mean()),
-                      all_five_sources={mode: {r['control']: r['observed_sources'] for r in summaries
-                                              if r['comparison'] == mode and r['outcome'] == 'all_five'}
-                                        for mode in ('same_w', 'matched_pq')}, draws=DRAWS, seed=SEED,
+                      draws=DRAWS, seed=SEED,
                       freeze_commit=spec['freeze_commit'], mixture_release=spec['mixture_release'],
-                      vocal_release=spec['vocal_release'], wall_s=monotonic() - started)
+                      vocal_release=spec['vocal_release'])
+        if adjustment:
+            excess = recovery_denominators(sources, spec, files['full.csv'])
+            rows = pq_adjustments(sources, arms, scores, excess, spec, draws(len(sources)), matched_fidelity, crossing_fractions)
+            write_csv(stage / 'paired_adjustments.csv', rows)
+            result.update(status='COMPLETE_VOCAL_PQ_ADJUSTMENT',
+                          pq_adjustment={name: {r['metric']: r['match_minus_fixed'] for r in rows if r['control'] == name}
+                                         for name in spec['control_grids']})
+        else:
+            summaries, rows = analyze(sources, arms, scores, spec, draws(len(sources)), crossing_fractions)
+            write_csv(stage / 'source_counts.csv', summaries)
+            write_csv(stage / 'paired_songs.csv', rows)
+            result.update(status='COMPLETE_VOCAL_MIX_SOURCES', all_five_sources={
+                mode: {r['control']: r['observed_sources'] for r in summaries if r['comparison'] == mode and r['outcome'] == 'all_five'}
+                for mode in ('same_w', 'matched_pq')})
+        result['wall_s'] = monotonic() - started
         (stage / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
         stage.rename(output)

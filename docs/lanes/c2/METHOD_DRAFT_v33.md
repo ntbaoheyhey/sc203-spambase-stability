@@ -248,6 +248,20 @@ Trên cùng 17 nguồn và 119 biến thể, có 9.751 lượt ghép được c�
 
 C3 đã tính lại các hiệu ở cùng w và cùng PQ từ khoảng cách của từng biến thể và điểm PQ. Cả 12 hiệu trước từng ablation và ba hiệu trước đối chứng mạnh hơn đều khớp, kể cả CI95, số lượt có giao và số lượt cả ba bộ tách cùng cải thiện. [Kết quả kiểm độc lập của C3 trên 17 nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/bb68a8f6ebaa67de949c29fc410229b24afaab5f/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/SUMMARY.md)
 
+### Phần thay đổi khi ghép PQ của đối chứng
+
+Trên 17 bài có giọng và 119 biến thể, bản bỏ stem ở w=0,50 có PQ 7,13271. Để so với bản đầy đủ ở PQ 7,16587, nghiệm trên đường trung bình của bản bỏ stem là w=0,40423. Việc dịch đối chứng tới nghiệm này làm lợi thế phục hồi giọng của bản đầy đủ tăng thêm 2,79 đến 3,61 điểm phần trăm, tùy bộ tách. Bản bỏ nhãn ở w=0,50 có PQ 7,17326 và khớp ở w=0,52385. Bảng ghi hiệu tại PQ khớp trừ hiệu ở cùng w, giữ nguyên bản đầy đủ trong cả hai phép so. [Các hiệu ở cùng w, ở cùng PQ và phần thay đổi](../../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-pq-adjust17-r1/collected/vocal-pq-adjustment/paired_adjustments.csv)
+
+| Chỉ số trên 17 bài / 119 biến thể | Phần thay đổi khi ghép PQ của bản bỏ stem [CI95] | Phần thay đổi khi ghép PQ của bản bỏ nhãn [CI95] |
+|---|---:|---:|
+| Mel-SSIM bản phối | +0,02157 [+0,01359 đến +0,04295] | −0,00291 [−0,01663 đến −0,00050] |
+| Multi-Mel-SNR bản phối, dB | +0,09526 [+0,05194 đến +0,17029] | +0,00414 [−0,00375 đến +0,05734] |
+| Phục hồi giọng theo HTDemucs, điểm phần trăm | +2,82 [+1,67 đến +5,51] | −0,27 [−1,13 đến −0,05] |
+| Phục hồi giọng theo SCNet-small, điểm phần trăm | +2,79 [+1,63 đến +5,43] | −0,14 [−0,46 đến +0,02] |
+| Phục hồi giọng theo Mel-Band RoFormer, điểm phần trăm | +3,61 [+2,17 đến +6,92] | −0,45 [−1,95 đến −0,09] |
+
+Ví dụ, khi thêm stem, hiệu Multi-Mel-SNR đổi từ −0,03102 dB ở cùng w thành +0,06424 dB ở cùng PQ. Cả ba hiệu giọng đã dương ở cùng w. Khi thêm nhãn, ba CI95 của hiệu giọng tại PQ khớp đều chứa 0. C2 tính phần thay đổi trên cùng lượt nguồn, với cùng mẫu số phục hồi của bộ tách, rồi lấy phân vị 2,5% và 97,5%. Cột bỏ stem dùng 9.751/10.000 lượt có giao, cột bỏ nhãn dùng đủ 10.000 lượt. Đây là kết quả thăm dò về ảnh hưởng của cách ghép đối chứng trên DEV_FIT.
+
 ### Số bài cải thiện đồng thời về giọng và bản phối
 
 Ở PQ 7,16587 trên 17 bài DEV_FIT có giọng, khi bổ sung stem đầu vào cho hệ đã có nhãn, 16 bài gần giọng sạch hơn theo cả ba bộ tách. Cả 14 bài tăng đồng thời Mel-SSIM và Multi-Mel-SNR cũng thuộc nhóm này. Khi thêm nhãn vào hệ đã có stem, 3 bài cải thiện cả năm chỉ số. Bản đầy đủ cải thiện cả năm chỉ số trước cả hai đối chứng trên 2 bài. [Các hiệu và nghiệm áp cho từng bài](../../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/paired_songs.csv)
@@ -362,7 +376,7 @@ Khi giữ nhãn lỗi và thêm stem, Mel-SSIM trung bình giảm trong nhóm `d
 | volume (17 / 18) | 7,76187 | Stem | +0,00325 [+0,00006 đến +0,01355] | +0,02460 [−0,02531 đến +0,31473] | 8.413 / 1.587 | 6.954 |
 | volume (17 / 18) | 7,76187 | Nhãn | −0,00489 [−0,02963 đến −0,00041] | −0,07697 [−0,34033 đến +0,00934] | 9.996 / 4 | 187 |
 
-C3 giữ bản đầy đủ ở w=0,50 và xét mọi giao điểm trên từng lưới đối chứng trong 10.000 lượt lấy lại nguồn, seed 20261120. Trên nhóm `dark`, bản bỏ nhãn có hai giao điểm trung bình. Mel-SSIM của đối chứng cao nhất ở w=0,84998 và Multi-Mel-SNR cao nhất ở w=0,49801.
+C3 giữ bản đầy đủ ở w=0,50 và xét mọi giao điểm trên từng lưới đối chứng trong 10.000 lượt lấy lại nguồn, seed 20261120. Trên nhóm `dark`, bản bỏ nhãn có hai giao điểm trung bình. Mel-SSIM của đối chứng cao nhất ở w=0,84998 và Multi-Mel-SNR cao nhất ở w=0,49801. C3-v35-042 đã kiểm lại từ bốn batch PQ/fast gốc. Cả 12 hiệu và CI95, nghiệm mạnh nhất theo chỉ số, số lượt giao và số lượt hai fidelity cùng dương đều khớp. [Bảng kiểm độc lập C1-154](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/242c08c826b9bae2935773eca138c822ba78c648/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-k4-r1/frozen_ablation_types_k4.csv)
 
 ### Đóng góp của xband tại PQ của toàn FOCUS
 

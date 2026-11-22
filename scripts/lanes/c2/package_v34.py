@@ -99,6 +99,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
     elif entry == 'main_vocal_mix_sources':
         planned_sources = len(spec['members'])
         purpose = 'Count vocal songs improving on both mixture fidelities and three stem distances against the ablations'
+        if spec.get('analysis') == 'pq-adjustment':
+            purpose = 'Measure how moving each ablation to matched panel PQ changes the frozen mixture and vocal contrasts'
     elif entry == 'main_round2_xband':
         planned_sources, purpose = 8, 'Compare xband fidelity and cosine error at matched PQ against E3 and frozen blend'
     elif entry == 'main_round2_xband_panel':
@@ -429,7 +431,7 @@ def package_round2_stem(args, spec, source_files, request, stem_releases):
                 result, [result, folder + 'paired_stems.csv'], gpu=False)
 
 
-def round2_vocal_mix_sources(args):
+def round2_vocal_mix_sources(args, *, adjustment=False):
     pin, root = operating_release(*args.operating_release)
 
     def read(revision, path):
@@ -464,10 +466,14 @@ def round2_vocal_mix_sources(args):
                 mixture_release=[pin, root], vocal_release=dict(revision=pin, jobs=stem_jobs),
                 selected_arm=target, selected_w=selection['selected_w'], draws=selection['draws'], seed=selection['seed'],
                 members=dict(members), control_grids=grids)
-    folder = 'vocal-mix-sources/'
+    if adjustment:
+        spec['analysis'] = 'pq-adjustment'
+        folder, tables = 'vocal-pq-adjustment/', ['paired_adjustments.csv']
+    else:
+        folder, tables = 'vocal-mix-sources/', ['source_counts.csv', 'paired_songs.csv']
     result = folder + 'result.json'
     package_job(args, spec, files, [worker], 'main_vocal_mix_sources', [], 'DEV_FIT', result,
-                [result, folder + 'source_counts.csv', folder + 'paired_songs.csv'], gpu=False)
+                [result, *(folder + table for table in tables)], gpu=False)
 
 
 def round2_xband(args, *, panel=False):
@@ -725,7 +731,8 @@ if __name__ == '__main__':
     parser.add_argument('--resume-job')
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
                                           'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
-                                          'round2-xband','round2-xband-panel','round2-stem','round2-vocal-mix-sources'), default='render')
+                                          'round2-xband','round2-xband-panel','round2-stem','round2-vocal-mix-sources',
+                                          'round2-vocal-pq-adjustment'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3', 'both'),
                         help='Source-paired reference for the frozen prompt-vocal operating point')
@@ -754,7 +761,8 @@ if __name__ == '__main__':
     if (args.task == 'round2-probes') != bool(args.probe_jobs):
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
     if (args.task in ('round2-selection', 'round2-reference', 'round2-source-pairs', 'round2-stem',
-                      'round2-xband', 'round2-xband-panel', 'round2-vocal-mix-sources')) != bool(args.operating_release):
+                      'round2-xband', 'round2-xband-panel', 'round2-vocal-mix-sources',
+                      'round2-vocal-pq-adjustment')) != bool(args.operating_release):
         parser.error('Supply --operating-release C3_REVISION C3_JOB for a round-two operating table analysis')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
@@ -768,8 +776,8 @@ if __name__ == '__main__':
         round2_probes(args)
     elif args.task == 'round2-selection':
         round2_selection(args)
-    elif args.task == 'round2-vocal-mix-sources':
-        round2_vocal_mix_sources(args)
+    elif args.task in ('round2-vocal-mix-sources', 'round2-vocal-pq-adjustment'):
+        round2_vocal_mix_sources(args, adjustment=args.task == 'round2-vocal-pq-adjustment')
     elif args.task in ('round2-reference', 'round2-source-pairs', 'round2-stem'):
         round2_reference(args, control=args.control, stem_releases=args.stem_release)
     elif args.task in ('round2-xband', 'round2-xband-panel'):
