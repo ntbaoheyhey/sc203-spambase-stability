@@ -621,6 +621,14 @@ class ParetoControls(unittest.TestCase):
                             "--output", str(out)], cwd=ROOT, check=True)
             report = (out / "P1_PARETO.md").read_text()
             self.assertTrue((out / "P1_ABLATIONS.png").is_file())
+        main_panel = report.split("## DEV_FIT32\n", 1)[1].split("## Bốn nguồn E2 ban đầu", 1)[0]
+        self.assertEqual(main_panel.count("| H-C1 w="), 5)
+        self.assertIn("| H-C1 w=0.5 | 32 | 7.566", main_panel)
+        pilot = report.split("## Bốn nguồn E2 ban đầu", 1)[1].split("## ", 1)[0]
+        self.assertNotIn("| H-C1 w=", pilot)
+        self.assertIn("frozen_vocal_mix_source_counts_k4.csv", report)
+        self.assertIn("| Bỏ stem | Multi-Mel-SNR (dB) | 7.13271 | 0.40423 | -0.03102 | +0.06424 | +0.09526 [+0.05194, +0.17029]", report)
+        self.assertIn("| FOCUS/vocal (28/140) | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | 5/28 | 9537/10000 |", report)
         self.assertIn("thêm stem khi giữ nhãn", report.splitlines()[0])
         self.assertIn("| Bản phối đạt | 8880 | 0 |", report)
         self.assertIn("| Bản phối chưa đạt | 1070 | 50 |", report)
@@ -640,6 +648,38 @@ class ParetoControls(unittest.TestCase):
         self.assertIn("| Bỏ stem, giữ nhãn | 7.99359 | -0.01273 [-0.06874, +0.09582]", report)
         self.assertIn("| Bỏ stem, giữ nhãn | mel_ssim | Có giọng (17/119) | +0.01664 [+0.00893, +0.03339] | +0.02740", report)
         self.assertIn("P1_ABLATION_SOURCES.png", report)
+
+    def test_paper_blend_figure_requires_three_verified_panels(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        path = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+        freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+        selected = json.loads(freeze.read_text())
+        rows = self.pareto.optional_summary(path)
+        points = self.pareto.frozen_panel_points(path, selected)
+        scores = {m: {"metric": m} for m in self.pareto.METRICS}
+        candidate = selected["selected_arm"]
+        release = base / "sc203-c3-v34-hc1-operating-quality32-k4-r1/arm_summary.csv"
+        with self.assertRaisesRegex(ValueError, "different PQ"):
+            self.pareto.add_prompt_vocal_curve(scores, release, dict(points["DEV_FIT32"], target_pq=1))
+        self.assertNotIn(candidate + "_mean", scores["pq"])
+        self.assertTrue(self.pareto.add_prompt_vocal_curve(scores, release, points["DEV_FIT32"]))
+        self.assertTrue(all(self.pareto.complete(scores, arm, 32) for arm in self.pareto.PROMPT_VOCAL))
+        self.assertEqual(scores["visqol"][candidate + "_pairs"], "224")
+        self.assertNotIn("S_mean", scores["pq"])
+
+        with TemporaryDirectory() as tmp:
+            figure = Path(tmp) / "frozen.pdf"
+            partial = Path(tmp) / "operating.csv"
+            write_csv(partial, [dict(r, k4_status="REVIEW") if r["scope"] == "vocal_panel" else r for r in rows])
+            with self.assertRaisesRegex(ValueError, "vocal_panel"):
+                self.pareto.plot_paper_frozen_blend(partial, selected, figure)
+            self.assertFalse(figure.exists())
+            inconsistent = [dict(r, missing_crossings="0") if r["scope"] == "FOCUS_union" else r for r in rows]
+            write_csv(partial, inconsistent)
+            with self.assertRaisesRegex(ValueError, "draw counts"):
+                self.pareto.plot_paper_frozen_blend(partial, selected, figure)
+            self.pareto.plot_paper_frozen_blend(path, selected, figure)
+            self.assertTrue(figure.read_bytes().startswith(b"%PDF"))
 
     def test_candidate_e0_preserves_e3_and_checks_the_frozen_point_before_writing(self):
         base = ROOT / "outputs/lanes/c3/devfit32_v34"

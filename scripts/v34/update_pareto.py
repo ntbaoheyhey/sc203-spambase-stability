@@ -25,6 +25,7 @@ ORACLE = [
 WEIGHTS = (0, 250, 500, 750, 1000)
 PRACTICAL = [f"IAD_SONIC_w{w:04d}" for w in WEIGHTS]
 IAD_S = [f"IAD_S_SONIC_w{w:04d}" for w in WEIGHTS]
+PROMPT_VOCAL = [f"IAD_PLABELS_VSTEM_SONIC_w{w:04d}" for w in WEIGHTS]
 SHUFFLE = [f"IAD_SHUFFLE_SONIC_w{w:04d}" for w in WEIGHTS]
 XBAND_MATCHED = Path("v34_xband_source_sensitivity/cosine_at_matched_pq.csv")
 STEMS_MATCHED = Path("v34_vocal_matched_controls/blend_grids_iads.csv")
@@ -46,6 +47,7 @@ LABELS = {
 LABELS["DFT0_SONIC"] = "DFT0 thực dụng"
 for family, name in [
     (PRACTICAL, "IAD thực dụng"),
+    (PROMPT_VOCAL, "H-C1"),
     (IAD_S, "IAD-S"),
     (SHUFFLE, "IAD-shuffle"),
 ]:
@@ -124,12 +126,42 @@ def controls(rows):
         a
         for a in arms
         if a.startswith("IAD")
-        and a not in ORACLE + PRACTICAL + IAD_S + SHUFFLE
+        and a not in ORACLE + PRACTICAL + IAD_S + SHUFFLE + PROMPT_VOCAL
         and a != "IAD_ORACLE_w0000"
     )
 
 
-def draw_panel(axes, rows, n, title):
+def add_prompt_vocal_curve(rows, release, point):
+    """Add complete 32-track H-C1 scores from C3's round-two release to the original all-arms table."""
+    if not point or not release.is_file():
+        return False
+    source = {r["metric"]: r for r in optional_summary(release) if r["cohort"] == "DEV_FIT32"}
+    n, pairs, arm = int(point["n_sources"]), int(point["n_pairs"]), point["arm"]
+    if (n, pairs) != (32, 224) or arm not in PROMPT_VOCAL or not all(m in source for m in METRICS):
+        return False
+    if not complete(source, arm, n):
+        return False
+    if not math.isclose(value(source["pq"], arm)[0], float(point["target_pq"]), rel_tol=0, abs_tol=1e-8):
+        raise ValueError("The round-two curve and the frozen 32-track point have different PQ")
+    for candidate in PROMPT_VOCAL:
+        if not complete(source, candidate, n):
+            continue
+        for metric in (*METRICS, "visqol"):
+            source_row = source.get(metric, {})
+            if value(source_row, candidate) is None:
+                continue
+            if (int(source_row[candidate + "_n"]), int(source_row[candidate + "_pairs"])) != (n, pairs):
+                continue
+            target = rows.setdefault(metric, {"metric": metric, "cohort": "DEV_FIT32"})
+            if (value(target, candidate) is not None and target.get(candidate + "_n") == str(n)
+                    and target.get(candidate + "_pairs") == str(pairs)):
+                continue
+            for suffix in ("_mean", "_lo", "_hi", "_n", "_pairs"):
+                target[candidate + suffix] = source_row[candidate + suffix]
+    return True
+
+
+def draw_panel(axes, rows, n, title, frozen_arm=None):
     blend = GATE_BLEND if any(complete(rows, arm, n) for arm in MIDPOINTS) else BLEND
     families = [
         (blend, "#16726c", "o"),
@@ -142,6 +174,7 @@ def draw_panel(axes, rows, n, title):
         (IAD_S, "#664499", "v"),
         (SHUFFLE, "#a13064", "X"),
         (["DFT0_SONIC"], "#6c5c50", "X"),
+        (PROMPT_VOCAL, "#be441f", "s"),
     ]
     family_labels = [
         "S, X và blend theo α",
@@ -154,6 +187,7 @@ def draw_panel(axes, rows, n, title):
         "IAD-S",
         "IAD-shuffle",
         "DFT0 thực dụng",
+        "H-C1 theo w",
     ]
     for arm in controls(rows):
         families.append(([arm], "#984687", "*"))
@@ -172,6 +206,8 @@ def draw_panel(axes, rows, n, title):
                 coords.append((x, y))
                 ax.hlines(y, xlo, xhi, color=color, alpha=0.28, linewidth=1)
                 ax.vlines(x, ylo, yhi, color=color, alpha=0.28, linewidth=1)
+                if n == 32 and arm == frozen_arm:
+                    ax.plot(x, y, "*", ms=12, mfc=color, mec="white", mew=.7, zorder=6)
                 if n == 32 and arm == PRACTICAL[-1]:
                     ax.annotate("w=1", (x, y), xytext=(-12, 12), textcoords="offset points",
                                 ha="right", color=color, fontsize=8)
@@ -192,6 +228,7 @@ def draw_panel(axes, rows, n, title):
                 [p[1] for p in coords],
                 color=color,
                 lw=1.7,
+                ls="--" if arms == PROMPT_VOCAL else "-",
                 marker=marker,
                 ms=5,
                 markeredgecolor="white",
@@ -211,7 +248,7 @@ def draw_panel(axes, rows, n, title):
             [],
             color=color,
             marker=marker,
-            linestyle="-" if len(arms) > 1 else "",
+            linestyle="--" if arms == PROMPT_VOCAL else ("-" if len(arms) > 1 else ""),
             label=label,
         )
         for (arms, color, marker), label in zip(families, family_labels)
@@ -328,7 +365,7 @@ def draw_matched_subsets(axes, xband, stem_panels):
 
 
 def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_name="lưới blend",
-         iads_range=None, eq_comparisons=None, conditioning=None, e2_rows=None, *, xband=(), stems=()):
+         iads_range=None, eq_comparisons=None, conditioning=None, e2_rows=None, *, xband=(), stems=(), frozen_arm=None):
     panels = [(rows, n, f"{'Panel ban đầu' if n == 4 else 'DEV_FIT32'} · {n} nguồn")]
     if n != 32 and all(complete(full_rows, arm, 32) for arm in ("S", "X")):
         panels.insert(0, (full_rows, 32, "DEV_FIT32 · 32 nguồn"))
@@ -348,7 +385,7 @@ def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_nam
                 ax.sharex(axes[0, 0])
             if i:
                 ax.sharey(axes[0, j])
-        for handle in draw_panel(axis_row, data, size, title):
+        for handle in draw_panel(axis_row, data, size, title, frozen_arm):
             handles[handle.get_label()] = handle
         if size == 32 and conditioning:
             q = value(data["pq"], PRACTICAL[1])[0]
@@ -412,6 +449,56 @@ def plot(rows, n, full_rows, path, blend_points=(), focus_support=None, grid_nam
     fig.text(0.073, (0.08 if focus_support else 0.19) / height, note, fontsize=9, va="bottom")
     fig.savefig(path, dpi=165, facecolor="white")
     plt.close(fig)
+
+
+def plot_paper_frozen_blend(path, selection, output):
+    """Plot paired, PQ-matched whole-mix effects from the independent frozen-point analysis."""
+    if not selection:
+        raise ValueError("A frozen candidate is required for the manuscript figure")
+    points = frozen_panel_points(path, selection)
+    panels = (("FOCUS_union", "FOCUS", selection["n_sources"], selection["n_pairs"]),
+              ("DEV_FIT32", "All", 32, 224), ("vocal_panel", "Vocal mixes", 17, 119))
+    ticks, effects = [], []
+    for scope, label, n, pairs in panels:
+        row = points.get(scope)
+        if (not row or row["status"] != "SUPPORTED" or row["seed"] != str(selection["seed"])
+                or (int(row["n_sources"]), int(row["n_pairs"])) != (n, pairs)
+                or float(row["weight"]) != selection["selected_w"]):
+            raise ValueError(f"Missing verified matched-blend result for the frozen point on {scope}")
+        matches, missing, draws = (int(row[k]) for k in ("supported_draws", "missing_crossings", "draws"))
+        if matches <= 0 or missing < 0 or matches + missing != draws or draws != selection["draws"]:
+            raise ValueError(f"Invalid matched-blend draw counts on {scope}")
+        ticks.append(f"{label} ({n})\n{matches:,} matches")
+        measurements = []
+        for metric in ("blend_mel_ssim", "blend_mmsnr"):
+            mean, low, high = (float(row[metric + suffix]) for suffix in ("", "_conditional_lo", "_conditional_hi"))
+            if not all(math.isfinite(x) for x in (mean, low, high)) or low > high:
+                raise ValueError(f"Invalid conditional interval for {metric} on {scope}")
+            measurements.append((mean, low, high))
+        effects.append(measurements)
+
+    with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 7, "pdf.fonttype": 42}):
+        fig, axes = plt.subplots(1, 2, figsize=(3.45, 1.42), sharey=True)
+        for j, (ax, title) in enumerate(zip(axes, ("ΔMel-SSIM", "ΔMulti-Mel-SNR (dB)"))):
+            ax.axvline(0, ls="--", color="0.55", lw=.7, zorder=0)
+            for i, measurements in enumerate(effects):
+                mean, low, high = measurements[j]
+                color = "#00645f" if i == 0 else "#414c58"
+                ax.hlines(i, low, high, color=color, lw=1.5)
+                ax.plot(mean, i, "D" if i == 0 else "o", color=color, ms=3.5)
+            ax.set_xlabel(title, fontsize=7)
+            ax.set_yticks(range(len(ticks)), ticks)
+            ax.tick_params(axis="y", length=0, labelsize=6.3)
+            ax.tick_params(axis="x", labelsize=6.2, length=2, width=.5)
+            ax.locator_params(axis="x", nbins=3)
+            ax.spines[["left", "top", "right"]].set_visible(False)
+            ax.spines["bottom"].set_linewidth(.5)
+            ax.margins(x=.08)
+        axes[0].set_ylim(len(ticks) - .53, -.53)
+        fig.subplots_adjust(left=.267, right=.98, top=.98, bottom=.28, wspace=.38)
+        metadata = {"CreationDate": None, "ModDate": None} if output.suffix.lower() == ".pdf" else {}
+        fig.savefig(output, metadata=metadata)
+        plt.close(fig)
 
 
 def plot_paper_oracle(rows, output):
@@ -1784,6 +1871,48 @@ def fixed_source_interval(row, field="mean_delta", *, digits=5):
     return effect
 
 
+def matched_ablation_kl(folder, selection, operating_path):
+    """Read C2's raw KL contrasts on the PQ curve of each trained control."""
+    manifest = folder / "result.json"
+    path = folder / "panel_quality.csv"
+    if not manifest.is_file() or not path.is_file():
+        return []
+    result = json.loads(manifest.read_text())
+    points = frozen_panel_points(operating_path, selection)
+    if (result.get("status") != "COMPLETE_PAIRED_QUALITY_PROFILE" or result.get("selected_w") != selection["selected_w"]
+            or result.get("seed") != selection["seed"] or result.get("draws") != selection["draws"]):
+        return []
+    controls = {"no-prompt": "Bỏ nhãn", "no-vocal": "Bỏ stem"}
+    scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
+    lines = []
+    for r in optional_summary(path):
+        if (r["metric"], r["comparison"], r["unit"], r["status"]) != ("kl", "matched_panel_pq", "raw_KL", "COMPLETE"):
+            continue
+        scope, control = r["scope"], r["control"]
+        point = points.get(scope)
+        if (scope not in scopes or control not in controls or not point or point["freeze_commit"] != result["freeze_commit"]
+                or any(r[k] != point[k] for k in ("n_sources", "n_pairs", "draws", "seed"))
+                or float(r["target_w"]) != selection["selected_w"]):
+            continue
+        if not math.isclose(float(r["target_panel_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-9):
+            raise ValueError(f"Raw KL uses a different PQ on {scope}")
+        scaled = [float(r[k]) * 1e6 for k in ("delta", "lo", "hi")]
+        lines.append(f"| {scopes[scope]} ({r['n_sources']}/{r['n_pairs']}) | {controls[control]} "
+                     f"| {float(r['target_panel_pq']):.5f} | {float(r['control_w']):.5f} "
+                     f"| {scaled[0]:+.2f} [{scaled[1]:+.2f}, {scaled[2]:+.2f}] "
+                     f"| {r['favorable_sources']}/{r['evaluated_sources']} | {r['supported_draws']}/{r['draws']} |")
+    if not lines:
+        return []
+    return ["", "### Raw KL khi thêm nhãn hoặc stem tại PQ của từng panel", "",
+            "C2 đo raw KL của H-C1 trừ hệ bỏ đầu vào tại cùng PQ bản phối. Giá trị âm và số bài có KL thấp hơn "
+            "cho biết lợi ích theo chỉ số này. Ước lượng và CI95 có điều kiện trong bảng dùng đơn vị 10⁻⁶ raw KL. "
+            "Phép kiểm G1 dùng đối chứng S trên FOCUS. Các hàng dưới đây mô tả hai ablation trên DEV_FIT.", "",
+            "| Panel (bài/cặp) | Đối chứng | PQ đích | w đối chứng | Δ raw KL, đơn vị 10⁻⁶ [CI95] "
+            "| Bài có KL thấp hơn / tổng | Có giao / tổng |",
+            "|---|---|---:|---:|---:|---:|---:|", *lines, "",
+            f"[Hiệu ghép theo panel của C2]({report_link(path)}) · [Hiệu theo bài]({report_link(folder / 'paired_sources.csv')})"]
+
+
 def matched_ablation_types(path, selection):
     """Display the separate quality match for each single-effect panel and endpoint."""
     rows = []
@@ -2382,17 +2511,68 @@ def frozen_paired_vocals(folder, selection, controls_path):
     return [*lines, "", " · ".join(links)]
 
 
-def vocal_mix_track_counts(folder, selection, operating_path):
-    """Report song counts separately from bootstrap wins for mean vocal recovery."""
-    summary, path = folder / "result.json", folder / "source_counts.csv"
+def selected_vocal_panel(folder, status, selection, operating_path):
+    """Match a delivered C2 comparison to the frozen vocal mixture point."""
+    summary = folder / "result.json"
     point = frozen_panel_points(operating_path, selection).get("vocal_panel")
-    if not point or not summary.is_file() or not path.is_file():
-        return []
+    if not point or not summary.is_file():
+        return None
     result = json.loads(summary.read_text())
-    if (result["status"] != "COMPLETE_VOCAL_MIX_SOURCES" or result["freeze_commit"] != point["freeze_commit"]
+    if (result["status"] != status or result["freeze_commit"] != point["freeze_commit"]
             or result["selected_w"] != selection["selected_w"] or result["seed"] != selection["seed"]
-            or result["draws"] != selection["draws"] or not math.isclose(result["target_panel_pq"], float(point["target_pq"]),
-                                                                         rel_tol=0, abs_tol=1e-9)):
+            or result["draws"] != selection["draws"] or not math.isclose(
+                result["target_panel_pq"], float(point["target_pq"]), rel_tol=0, abs_tol=1e-9)):
+        return None
+    return point
+
+
+def vocal_pq_adjustments(folder, selection, operating_path):
+    """Report paired changes caused by moving each ablation along its own PQ curve."""
+    point = selected_vocal_panel(folder, "COMPLETE_VOCAL_PQ_ADJUSTMENT", selection, operating_path)
+    if not point:
+        return []
+    path = folder / "paired_adjustments.csv"
+    metrics = {"mel_ssim": ("Mel-SSIM", "index"), "mmsnr": ("Multi-Mel-SNR (dB)", "dB"),
+               **{k: (v + " (điểm %)", "percentage_points") for k, v in SEPARATORS.items()}}
+    labels = {"no-vocal": "Bỏ stem", "no-prompt": "Bỏ nhãn"}
+    rows = []
+    for r in optional_summary(path):
+        metric = r["metric"]
+        if r["control"] not in labels or metric not in metrics or r["unit"] != metrics[metric][1]:
+            continue
+        if (any(r[k] != point[k] for k in ("n_sources", "n_pairs", "seed", "draws"))
+                or float(r["frozen_w"]) != selection["selected_w"]
+                or not math.isclose(float(r["target_pq"]), float(point["target_pq"]), rel_tol=0, abs_tol=1e-9)):
+            continue
+        supported, missing, usable, undefined, draws = (int(r[k]) for k in
+            ("pq_supported_draws", "missing_crossings", "usable_draws", "undefined_den_on_supported", "draws"))
+        if not 0 <= usable <= supported <= draws or supported + missing != draws or usable + undefined != supported:
+            raise ValueError("Invalid coverage for the paired PQ adjustment")
+        digits = 2 if metric in SEPARATORS else 5
+        fixed = f"{float(r['fixed_gain']):+.{digits}f}" if r["fixed_gain"] else "—"
+        matched = f"{float(r['matched_gain']):+.{digits}f}" if r["matched_gain"] else "—"
+        shift = effect_interval(r, "match_minus_fixed", "conditional_lo", "conditional_hi", digits=digits)
+        strength = f"{float(r['matched_w']):.5f}" if r["matched_w"] else "—"
+        rows.append(f"| {labels[r['control']]} | {metrics[metric][0]} | {float(r['fixed_control_pq']):.5f} "
+                    f"| {strength} | {fixed} | {matched} | {shift} | {supported}/{usable}/{draws} |")
+    if not rows:
+        return []
+    return ["", "### Ghép PQ của đối chứng làm thay đổi hiệu bao nhiêu?", "",
+            f"C2 giữ H-C1 ở w={selection['selected_w']:g}, PQ bản phối {float(point['target_pq']):.5f} "
+            f"trên {point['n_sources']} bài có giọng/{point['n_pairs']} cặp. Hiệu lấy hệ đầy đủ trừ đối chứng "
+            "đối với fidelity, hoặc phần giọng phục hồi thêm đối với stem. Trong từng lượt C2 lấy hiệu ở cùng PQ "
+            "trừ hiệu ở cùng w rồi tính CI95 của phần thay đổi trên các lượt dùng được. Đây là chẩn đoán thăm dò.", "",
+            "| Đối chứng | Chỉ số | PQ đối chứng ở cùng w | w khớp PQ | Hiệu ở cùng w | Hiệu ở cùng PQ "
+            "| Phần thay đổi [CI95] | Có giao / dùng được / tổng |",
+            "|---|---|---:|---:|---:|---:|---:|---:|", *rows, "",
+            f"[Mười hiệu ghép trên cùng lượt lấy lại bài của C2]({report_link(path)})"]
+
+
+def vocal_mix_track_counts(folder, selection, operating_path, *, verification=None):
+    """Report song counts separately from bootstrap wins for mean vocal recovery."""
+    path = folder / "source_counts.csv"
+    point = selected_vocal_panel(folder, "COMPLETE_VOCAL_MIX_SOURCES", selection, operating_path)
+    if not point:
         return []
     counts = {}
     for r in optional_summary(path):
@@ -2420,14 +2600,32 @@ def vocal_mix_track_counts(folder, selection, operating_path):
                         f"{fraction} | {r['supported_draws']}/{r['draws']} |")
     if not rows:
         return []
+    evidence = f"[Số bài và CI95 của C2]({report_link(path)}) · [Kết quả theo bài]({report_link(folder / 'paired_songs.csv')})"
+    confirmed = set()
+    for r in optional_summary(verification):
+        if (r["k4_status"] != "MATCH" or r["comparison"] != "matched_pq" or r["outcome"] != "all_five"
+                or r["arm"] != point["arm"] or r["freeze_commit"] != point["freeze_commit"]
+                or r["checkpoint_sha256"] != selection["checkpoint_sha256"] or float(r["target_w"]) != selection["selected_w"]):
+            continue
+        published = counts.get((r["control"], "matched_pq"), {}).get("all_five")
+        if not published:
+            continue
+        common = ("seed", "draws", "n_sources", "n_pairs", "observed_sources", "supported_draws", "missing_draws")
+        if any(r[k] != published[k] for k in common) or any(
+                not math.isclose(float(r[k]), float(published[k]), abs_tol=1e-10, rel_tol=0)
+                for k in ("fraction", "conditional_lo", "conditional_hi")):
+            raise ValueError("Independent vocal and mixture song-count estimates disagree with the displayed values")
+        confirmed.add(r["control"])
+    if confirmed == {"no-prompt", "no-vocal", "both"}:
+        evidence += f" · [C3 kiểm ba tỷ lệ đạt cả năm chỉ số ở cùng PQ]({report_link(verification)})"
     return ["", "### Bài nào cải thiện đồng thời ở giọng và bản phối?", "",
-            f"C2 đếm số bài ở PQ bản phối {result['target_panel_pq']:.5f} trên {point['n_sources']} bài có giọng/"
+            f"C2 đếm số bài ở PQ bản phối {float(point['target_pq']):.5f} trên {point['n_sources']} bài có giọng/"
             f"{point['n_pairs']} cặp. Hai chỉ số bản phối là Mel-SSIM và Multi-Mel-SNR. Ba chỉ số giọng là "
             "khoảng cách stem của từng bộ tách. Mỗi bài dùng nghiệm của panel cho từng chỉ số. "
             "CI95 của tỷ lệ bài dùng lượt có giao sau khi lấy lại bài và tìm lại nghiệm.", "",
             "| Phép so | Đối chứng | Hai fidelity tăng | Ba khoảng cách giảm | Đạt cả năm | Tỷ lệ đạt cả năm [CI95] | Lượt có thể so / tổng |",
             "|---|---|---:|---:|---:|---:|---:|", *rows, "",
-            f"[Số bài và CI95 của C2]({report_link(path)}) · [Kết quả theo bài]({report_link(folder / 'paired_songs.csv')})"]
+            evidence]
 
 
 def plot_vocal_ablation_recovery(groups, point, path):
@@ -3424,6 +3622,8 @@ def main():
         type=Path,
         help="C3's completed paired FAD analysis, delivered separately from the scalar scores",
     )
+    parser.add_argument("--paper-frozen-figure", type=Path, metavar="PDF",
+                        help="Export the independently checked matched-blend contrasts for the frozen candidate.")
     parser.add_argument("--post-summary", type=Path, help="C3's four-source POST PQ and ViSQOL summary")
     parser.add_argument("--comparison-dir", type=Path, help="C3 summary directory containing e3_paired.csv")
     parser.add_argument("--joint-dir", type=Path, help="C3 directory with joint controls and blend support on the matching grid")
@@ -3498,10 +3698,21 @@ def main():
     post_lines.extend(post_panel_contrasts(args.csv.with_name("focus_scores.csv")))
     if allarms:
         post_lines.extend(baseline_quality_summary(args.csv.parent))
+    if args.paper_frozen_figure:
+        try:
+            plot_paper_frozen_blend(verified_mixture, selected, args.paper_frozen_figure)
+        except ValueError as exc:
+            parser.error(str(exc))
     if args.paper_figure:
         plot_paper_oracle(panels["DEV_FIT_E2_4"], args.paper_figure)
     # E2 and the full cohort are distinct. Never draw a point with PQ from a subset.
     full = panels["DEV_FIT32"]
+    round_two_scores = profile / "arm_summary.csv"
+    frozen_arm = None
+    if allarms and selected:
+        checked_point = frozen_panel_points(verified_mixture, selected).get("DEV_FIT32")
+        if add_prompt_vocal_curve(full, round_two_scores, checked_point):
+            frozen_arm = selected["selected_arm"]
     if all(complete(full, a, 32) for a in BLEND) and any(
         complete(full, a, 32) for a in PRACTICAL[1:] + ORACLE[1:]
     ):
@@ -3635,7 +3846,7 @@ def main():
             base / "sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv"))
     e2_rows = panels.get("DEV_FIT_E2_4")
     plot(rows, n, full, out / fig_name, blend_points, focus_support, grid_name,
-         iads_range, eq_comparisons, conditioning_points, e2_rows, xband=xband, stems=stems)
+         iads_range, eq_comparisons, conditioning_points, e2_rows, xband=xband, stems=stems, frozen_arm=frozen_arm)
     e3_w1 = [r for r in paired if r.get("scope") == "DEV_FIT32" and r.get("arm") == PRACTICAL[-1]]
     vs_s = {r["metric"]: r for r in e3_w1 if r["reference"] == "S" and r["n_sources"] == "32"
             and r["n_pairs"] == "224" and r["mean_delta"]}
@@ -3812,8 +4023,13 @@ def main():
             frozen_mixture = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
             selection_lines.extend(ablation_stem_summary(
                 base / "sc203-c3-v34-hc1-ablation-stems17-k4-r1", selected, frozen_mixture, output=out))
+            selection_lines.extend(vocal_pq_adjustments(
+                jobs / "c2-v34-r2-vocal-pq-adjust17-r1/collected/vocal-pq-adjustment", selected, frozen_mixture))
             selection_lines.extend(vocal_mix_track_counts(
-                jobs / "c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources", selected, frozen_mixture))
+                jobs / "c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources", selected, frozen_mixture,
+                verification=base / "sc203-c3-v34-vocal-mix-sources17-k4-r1/frozen_vocal_mix_source_counts_k4.csv"))
+            selection_lines.extend(matched_ablation_kl(
+                jobs / "c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality", selected, frozen_mixture))
             selection_lines.extend(matched_ablation_types(
                 base / "sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv", selected))
             selection_lines.extend(ablation_vocal_groups(
@@ -3840,6 +4056,9 @@ def main():
            "|---|---:|---|---|---:|", *headline_rows, "", headline_source, ""]
           if headline_rows else []),
         f"![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới]({fig_name})",
+        *(["", f"Trên DEV_FIT32, đường đứt nối các mức w đã đo của H-C1 và ngôi sao đánh dấu "
+           f"w={selected['selected_w']:g} đã khóa. [Tọa độ, độ phủ và CI95 của C3]({report_link(round_two_scores)})"]
+          if frozen_arm else []),
         "",
         *operating_lines,
         *(matched_blend_success(c2_dir / "v34_blend16_support_partition.csv") if grid_sizes == {"16"} else []),
@@ -3848,7 +4067,7 @@ def main():
         "",
     ]
     base_arms = [
-        "C", *PRACTICAL, *GATE_BLEND, "Cv_FLOAT", "M1", "POST", "DFT0_SONIC",
+        "C", *PRACTICAL, *PROMPT_VOCAL, *GATE_BLEND, "Cv_FLOAT", "M1", "POST", "DFT0_SONIC",
         *IAD_S, *SHUFFLE, "DFT0_ORACLE", *ORACLE,
     ]
     cohorts = [("DEV_FIT32", full, 32)]
@@ -3874,7 +4093,8 @@ def main():
         "Điểm w=0 của E2 là D(E(C)). Cv(X) là D(E(X)). Dấu gạch biểu thị metric thiếu dữ liệu trên quần thể đang xét. "
         "Các điểm tọa độ tuyệt đối cần đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cùng nguồn và cặp. "
         "C là mốc sạch tự tham chiếu trong bảng. "
-        f"[Bảng điểm và độ phủ của C3]({report_link(args.csv)})",
+        f"[Bảng điểm và độ phủ của C3]({report_link(args.csv)})"
+        + (f" · [Các mức w của H-C1 trên 32 bài]({report_link(round_two_scores)})" if frozen_arm else ""),
         "",
         *post_lines,
         f"## Nội suy theo trung bình trên panel {n} nguồn ({len(blend)} mức blend)",

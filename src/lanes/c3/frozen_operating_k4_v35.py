@@ -145,19 +145,22 @@ def ablation_rows(means, prefix, family, published):
     return [*rows,row]
 
 
-def song_differences_at_panel_pq(values):
-    """Use the strongest panel control separately for Mel-SSIM, Multi-Mel-SNR and LSD."""
+def song_differences_at_panel_pq(values, *, panel=None, directions=(1,1,-1)):
+    """Apply each endpoint's strongest panel crossing to every song; ties keep the lowest w."""
     from iad_s_k4_v34 import crossing_segments
 
     if not np.isfinite(values).all():
         raise ValueError('Incomplete paired source grid')
-    panel=values.mean(axis=0)
+    if panel is None:
+        panel=values.mean(axis=0)
+    if len(directions)!=values.shape[2]-1:
+        raise ValueError('Expected one comparison direction for each endpoint')
     target,curve=panel[0],panel[1:]
     roots=sorted({(i,f) for i,lo,hi in crossing_segments(target[0],curve) for f in (lo,hi)})
     if not roots:
         return target[0],None,None
     scores=np.array([(1-f)*curve[i,1:]+f*curve[i+1,1:] for i,f in roots])
-    selected=np.argmax(scores*np.array([1,1,-1]),axis=0)
+    selected=np.argmax(scores*np.asarray(directions),axis=0)
     weights=[];differences=[]
     for j,index in enumerate(selected,start=1):
         i,f=roots[index]

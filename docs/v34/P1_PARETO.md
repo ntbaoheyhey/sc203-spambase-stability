@@ -259,6 +259,25 @@ Trên 17 bài/119 cặp, bản đầy đủ ở w=0.5 đạt PQ bản phối 7.1
 
 [Các hiệu trước từng ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_k4.csv) · [Hiệu trên giao chung](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_joint_k4.csv)
 
+### Ghép PQ của đối chứng làm thay đổi hiệu bao nhiêu?
+
+C2 giữ H-C1 ở w=0.5, PQ bản phối 7.16587 trên 17 bài có giọng/119 cặp. Hiệu lấy hệ đầy đủ trừ đối chứng đối với fidelity, hoặc phần giọng phục hồi thêm đối với stem. Trong từng lượt C2 lấy hiệu ở cùng PQ trừ hiệu ở cùng w rồi tính CI95 của phần thay đổi trên các lượt dùng được. Đây là chẩn đoán thăm dò.
+
+| Đối chứng | Chỉ số | PQ đối chứng ở cùng w | w khớp PQ | Hiệu ở cùng w | Hiệu ở cùng PQ | Phần thay đổi [CI95] | Có giao / dùng được / tổng |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Bỏ nhãn | Mel-SSIM | 7.17326 | 0.52385 | +0.00269 | -0.00022 | -0.00291 [-0.01663, -0.00050] | 10000/10000/10000 |
+| Bỏ nhãn | Multi-Mel-SNR (dB) | 7.17326 | 0.52385 | +0.00508 | +0.00922 | +0.00414 [-0.00375, +0.05734] | 10000/10000/10000 |
+| Bỏ nhãn | HTDemucs (điểm %) | 7.17326 | 0.52385 | +0.15 | -0.11 | -0.27 [-1.13, -0.05] | 10000/10000/10000 |
+| Bỏ nhãn | SCNet-small (điểm %) | 7.17326 | 0.52385 | +0.18 | +0.04 | -0.14 [-0.46, +0.02] | 10000/10000/10000 |
+| Bỏ nhãn | Mel-Band RoFormer (điểm %) | 7.17326 | 0.52385 | +0.36 | -0.09 | -0.45 [-1.95, -0.09] | 10000/10000/10000 |
+| Bỏ stem | Mel-SSIM | 7.13271 | 0.40423 | +0.00411 | +0.02569 | +0.02157 [+0.01359, +0.04295] | 9751/9751/10000 |
+| Bỏ stem | Multi-Mel-SNR (dB) | 7.13271 | 0.40423 | -0.03102 | +0.06424 | +0.09526 [+0.05194, +0.17029] | 9751/9751/10000 |
+| Bỏ stem | HTDemucs (điểm %) | 7.13271 | 0.40423 | +2.34 | +5.15 | +2.82 [+1.67, +5.51] | 9751/9751/10000 |
+| Bỏ stem | SCNet-small (điểm %) | 7.13271 | 0.40423 | +1.13 | +3.92 | +2.79 [+1.63, +5.43] | 9751/9751/10000 |
+| Bỏ stem | Mel-Band RoFormer (điểm %) | 7.13271 | 0.40423 | +1.15 | +4.75 | +3.61 [+2.17, +6.92] | 9751/9751/10000 |
+
+[Mười hiệu ghép trên cùng lượt lấy lại bài của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-pq-adjust17-r1/collected/vocal-pq-adjustment/paired_adjustments.csv)
+
 ### Bài nào cải thiện đồng thời ở giọng và bản phối?
 
 C2 đếm số bài ở PQ bản phối 7.16587 trên 17 bài có giọng/119 cặp. Hai chỉ số bản phối là Mel-SSIM và Multi-Mel-SNR. Ba chỉ số giọng là khoảng cách stem của từng bộ tách. Mỗi bài dùng nghiệm của panel cho từng chỉ số. CI95 của tỷ lệ bài dùng lượt có giao sau khi lấy lại bài và tìm lại nghiệm.
@@ -272,7 +291,22 @@ C2 đếm số bài ở PQ bản phối 7.16587 trên 17 bài có giọng/119 c�
 | Cùng w | Bỏ nhãn | 10/17 | 9/17 | 6/17 | 35.3% [11.8%, 58.8%] | 10000/10000 |
 | Cùng w | Cả hai đối chứng | 4/17 | 8/17 | 2/17 | 11.8% [0.0%, 29.4%] | 10000/10000 |
 
-[Số bài và CI95 của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/source_counts.csv) · [Kết quả theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/paired_songs.csv)
+[Số bài và CI95 của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/source_counts.csv) · [Kết quả theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/paired_songs.csv) · [C3 kiểm ba tỷ lệ đạt cả năm chỉ số ở cùng PQ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-mix-sources17-k4-r1/frozen_vocal_mix_source_counts_k4.csv)
+
+### Raw KL khi thêm nhãn hoặc stem tại PQ của từng panel
+
+C2 đo raw KL của H-C1 trừ hệ bỏ đầu vào tại cùng PQ bản phối. Giá trị âm và số bài có KL thấp hơn cho biết lợi ích theo chỉ số này. Ước lượng và CI95 có điều kiện trong bảng dùng đơn vị 10⁻⁶ raw KL. Phép kiểm G1 dùng đối chứng S trên FOCUS. Các hàng dưới đây mô tả hai ablation trên DEV_FIT.
+
+| Panel (bài/cặp) | Đối chứng | PQ đích | w đối chứng | Δ raw KL, đơn vị 10⁻⁶ [CI95] | Bài có KL thấp hơn / tổng | Có giao / tổng |
+|---|---|---:|---:|---:|---:|---:|
+| DEV_FIT32 (32/224) | Bỏ nhãn | 7.56636 | 0.52132 | -12.58 [-55.20, +7.17] | 20/32 | 10000/10000 |
+| FOCUS/vocal (28/140) | Bỏ nhãn | 7.53381 | 0.52448 | -18.74 [-84.61, +223.90] | 21/28 | 10000/10000 |
+| Bản phối có giọng (17/119) | Bỏ nhãn | 7.16587 | 0.52385 | -13.09 [-78.70, +146.51] | 11/17 | 10000/10000 |
+| DEV_FIT32 (32/224) | Bỏ stem | 7.56636 | 0.43067 | +36.87 [+14.75, +74.83] | 9/32 | 9966/10000 |
+| FOCUS/vocal (28/140) | Bỏ stem | 7.53381 | 0.39662 | +82.97 [+39.24, +199.37] | 5/28 | 9537/10000 |
+| Bản phối có giọng (17/119) | Bỏ stem | 7.16587 | 0.40423 | +62.19 [+31.49, +138.49] | 2/17 | 9751/10000 |
+
+[Hiệu ghép theo panel của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/panel_quality.csv) · [Hiệu theo bài](../../outputs/lanes/c2/jobs/c2-v34-r2-ablation-kl-pq32-r1/collected/round2-quality/paired_sources.csv)
 
 ### Hiệu của stem và nhãn ở PQ riêng của dark, comp và volume
 
@@ -374,6 +408,8 @@ Khi nhiều w của đối chứng cùng đạt PQ xband, C2 báo sai số cosin
 [Hiệu ghép và miền PQ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/e3_paired.csv) · [Phép tính lại từ PQ và fidelity gốc ở w=0,25](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-blend16-w025-k4-r1/e3_blend_k4.csv)
 
 ![PQ, fidelity và các hiệu E3 trừ blend trên các nguồn đủ lưới](P1_PARETO.png)
+
+Trên DEV_FIT32, đường đứt nối các mức w đã đo của H-C1 và ngôi sao đánh dấu w=0.5 đã khóa. [Tọa độ, độ phủ và CI95 của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/arm_summary.csv)
 
 
 ### Số lượt thắng đồng thời trước blend và DFT0 trên FOCUS/vocal
@@ -573,6 +609,11 @@ Tại w=0,25, hai lưới dùng cùng PQ đích, nguồn và lượt lấy mẫu
 | IAD thực dụng w=0.5 | 32 | 7.570 [7.327, 7.784] | 0.733 [0.714, 0.751] | 6.141 [5.536, 6.726] | 3.954 [3.874, 4.028] |
 | IAD thực dụng w=0.75 | 32 | 7.523 [7.277, 7.746] | 0.763 [0.744, 0.780] | 6.113 [5.510, 6.699] | 3.959 [3.877, 4.035] |
 | IAD thực dụng w=1 | 32 | 7.468 [7.215, 7.700] | 0.775 [0.756, 0.792] | 6.004 [5.390, 6.601] | 3.936 [3.851, 4.015] |
+| H-C1 w=0 | 32 | 7.636 [7.391, 7.840] | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] | 3.822 [3.745, 3.897] |
+| H-C1 w=0.25 | 32 | 7.620 [7.376, 7.827] | 0.678 [0.657, 0.698] | 5.972 [5.343, 6.569] | 3.897 [3.820, 3.970] |
+| H-C1 w=0.5 | 32 | 7.566 [7.324, 7.778] | 0.734 [0.715, 0.752] | 6.166 [5.552, 6.760] | 3.943 [3.861, 4.018] |
+| H-C1 w=0.75 | 32 | 7.504 [7.260, 7.725] | 0.764 [0.746, 0.781] | 6.112 [5.503, 6.709] | 3.938 [3.854, 4.017] |
+| H-C1 w=1 | 32 | 7.434 [7.181, 7.665] | 0.775 [0.757, 0.791] | 5.966 [5.352, 6.567] | 3.898 [3.810, 3.980] |
 | S | 32 | 7.636 [7.391, 7.840] | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] | 3.822 [3.745, 3.897] |
 | Blend α=0.05 | 32 | 7.632 [7.393, 7.834] | 0.634 [0.612, 0.658] | 5.584 [4.937, 6.215] | 3.821 [3.745, 3.895] |
 | Blend α=0.1 | 32 | 7.616 [7.381, 7.818] | 0.642 [0.619, 0.665] | 5.727 [5.077, 6.373] | 3.826 [3.751, 3.899] |
@@ -651,7 +692,7 @@ Tại w=0,25, hai lưới dùng cùng PQ đích, nguồn và lượt lấy mẫu
 | IAD oracle w=0.75 | 4 | 7.217 [6.058, 8.068] | 0.730 [0.699, 0.766] | 11.057 [8.998, 13.245] | 4.106 [4.056, 4.160] |
 | IAD oracle w=1 | 4 | 7.146 [5.934, 8.053] | 0.748 [0.718, 0.785] | 11.098 [9.010, 13.286] | 4.089 [4.066, 4.112] |
 
-Điểm w=0 của E2 là D(E(C)). Cv(X) là D(E(X)). Dấu gạch biểu thị metric thiếu dữ liệu trên quần thể đang xét. Các điểm tọa độ tuyệt đối cần đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cùng nguồn và cặp. C là mốc sạch tự tham chiếu trong bảng. [Bảng điểm và độ phủ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/arm_summary.csv)
+Điểm w=0 của E2 là D(E(C)). Cv(X) là D(E(X)). Dấu gạch biểu thị metric thiếu dữ liệu trên quần thể đang xét. Các điểm tọa độ tuyệt đối cần đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cùng nguồn và cặp. C là mốc sạch tự tham chiếu trong bảng. [Bảng điểm và độ phủ của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/arm_summary.csv) · [Các mức w của H-C1 trên 32 bài](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/arm_summary.csv)
 
 ## Bộ hậu lọc POST trên bốn nguồn E2
 

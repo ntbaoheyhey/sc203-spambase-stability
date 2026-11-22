@@ -2,6 +2,7 @@
 
 ## Vòng hai và D3 theo HANDOFF v35
 
+- **C2-171 đã khớp cả ba hàng theo bài.** Tại PQ bản phối 7,16587 trên 17 bài/119 biến thể, số bài cải thiện cả năm chỉ số khi so với bản bỏ stem, bản bỏ nhãn và cả hai là 14, 3 và 2. Các CI95 có điều kiện lần lượt là 58,8% đến 94,1%, 0,0% đến 41,2% và 0,0% đến 41,2%. Số lượt có giao lần lượt là 9.751, 10.000 và 9.751 trên 10.000. Cả 34 cờ theo bài và các nghiệm w đều khớp. [Bảng K4 theo bài](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-mix-sources17-k4-r1/SUMMARY.md)
 - **E0 toàn luật đã khớp K4 5/5.** Ở n=64/90/128/192/256, số lượt qua đủ 12 điều kiện đạt 9/47/277/1.055/2.291 trên 10.000. Các khoảng Wilson và số đếm qua bốn và mười điều kiện đều khớp. C1 có thể dùng năm hàng thiết kế cho báo cáo thầy. [Bảng K4 với CI95 Monte Carlo](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-full-design-k4-r1/SUMMARY.md)
 - **C1-153 đã khớp 6/6.** Ở cùng PQ bản phối vocal 7,16587, H-C1 tăng phần phục hồi so với E3 +3,41 / +2,78 / +2,50 điểm phần trăm. Có 9.993 lượt giao và 9.621 lượt cả ba stem gần sạch hơn trên 10.000. Ba hiệu ở cùng w=0,50 cũng khớp batch gốc. [Sáu hàng K4 và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-stems17-k4-r1/SUMMARY.md)
 - **C3-v35-038 đã giao stem của hai ablation.** Đủ 4.284 khoảng cách và 612 hàng nguồn, mỗi ablation tại từng w đủ 119/119 cặp theo từng bộ tách. C2 đã có đường dẫn Kaggle v1, bảng bản phối và các khoảng cách của H-C1. [Khoảng cách và số liệu theo bộ tách](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-ablations32-r1/SUMMARY.md)

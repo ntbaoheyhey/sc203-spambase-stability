@@ -80,21 +80,24 @@ def recovery_fields(ratios, supported):
                 lo_pp=None if lo is None else 100*lo,hi_pp=None if hi is None else 100*hi)
 
 
+def source_curves(groups, scores, distances, arms, mix_metrics=('pq',)):
+    curves = np.empty((len(groups),len(arms),len(mix_metrics)+len(STEM_MODELS)))
+    for i,sid in enumerate(sorted(groups)):
+        group = groups[sid]
+        for j,name in enumerate(arms):
+            curves[i,j,:len(mix_metrics)] = [math.fsum(scores[k,name][m] for k in group)/len(group) for m in mix_metrics]
+            # Maximizing negative distance picks the closest control for each separator.
+            curves[i,j,len(mix_metrics):] = [-math.fsum(distances[k,name,m][0] for k in group)/len(group) for m in STEM_MODELS]
+    return curves
+
+
 def stem_grid_rows(plan, groups, scores, distances, grid, sample, release, reference, stems, previous=None):
     from frozen_operating_k4_v35 import check_fields
-    ids = sorted(groups)
-    arm = plan['arm']
+    ids,arm = sorted(groups),plan['arm']
     n_pairs = sum(map(len, groups.values()))
-    curves = np.empty((len(ids), 1+len(grid), 1+len(STEM_MODELS)))
-    s_minus_floor = np.empty((len(ids), len(STEM_MODELS)))
-    for i,sid in enumerate(ids):
-        group = groups[sid]
-        for j,name in enumerate([arm,*grid]):
-            curves[i,j,0] = math.fsum(scores[k,name]['pq'] for k in group)/len(group)
-            # Maximizing negative distance picks the closest control for each separator.
-            curves[i,j,1:] = [-math.fsum(distances[k,name,m][0] for k in group)/len(group) for m in STEM_MODELS]
-        s_minus_floor[i] = [math.fsum(distances[k,'S',m][0]-distances[k,'S',m][1] for k in group)/len(group)
-                            for m in STEM_MODELS]
+    curves = source_curves(groups,scores,distances,[arm,*grid])
+    s_minus_floor = np.array([[math.fsum(distances[k,'S',m][0]-distances[k,'S',m][1] for k in groups[sid])/len(groups[sid])
+                              for m in STEM_MODELS] for sid in ids])
     fixed_knot, = [i for i,a in enumerate(grid) if a.rsplit('_w',1)[1]==arm.rsplit('_w',1)[1]]
     pq, roots, denominator, gains = e3_stem_draws(curves, s_minus_floor, sample, fixed_knot)
     reported = {(r['comparison'],r['model']): r for r in release['rows']}
@@ -171,6 +174,86 @@ def joint_stem_rows(masks, check, common, source_ids):
     return results
 
 
+def matched_song_masks(curves, selections):
+    """Choose controls on the resampled panel, then compare all five endpoints for each original song."""
+    from frozen_operating_k4_v35 import song_differences_at_panel_pq
+    passed = np.zeros((len(selections),len(curves)),dtype=bool)
+    supported = np.zeros(len(selections),dtype=bool)
+    point_weights = None
+    directions = np.ones(curves.shape[2]-1)
+    for draw,indices in enumerate(selections):
+        panel = curves[indices].mean(axis=0)
+        _,weights,gains = song_differences_at_panel_pq(curves,panel=panel,directions=directions)
+        if weights is None:
+            continue
+        supported[draw] = True
+        passed[draw] = (gains>0).all(axis=1)
+        if draw==0:
+            point_weights = weights
+    return supported,passed,point_weights
+
+
+def verify_vocal_mix_source_counts(plan, groups, scores, distances, grids, sample, check, out):
+    from frozen_operating_k4_v35 import check_fields
+    ids = sorted(groups)
+    n = len(ids)
+    selections = np.vstack((np.arange(n),sample))
+    report = check['report']
+    metrics = ('mel_ssim','mmsnr',*STEM_MODELS)
+    masks,weights,reported_flags,weight_errors = {},{},{},{}
+    n_pairs = sum(map(len, groups.values()))
+    target_pq = math.fsum(math.fsum(scores[k,plan['arm']]['pq'] for k in groups[s])/len(groups[s]) for s in ids)/n
+    for name,grid in grids.items():
+        curves = source_curves(groups,scores,distances,[plan['arm'],*grid],mix_metrics=('pq',*metrics[:2]))
+        support,flags,point_weights = matched_song_masks(curves,selections)
+        masks[name] = (support,flags)
+        weights[name] = point_weights
+        by_source = {r['source_id']:r for r in report['songs'] if r['control']==name}
+        assert set(by_source)==set(ids) and all(int(by_source[s]['n_variants'])==len(groups[s]) for s in ids)
+        bools = {'True': True, 'False': False}
+        reported_flags[name] = np.array([bools[by_source[s]['point_supported']] and bools[by_source[s]['all_five']]
+                                         for s in ids])
+        errors = []
+        for s in ids:
+            row = by_source[s]
+            if bools[row['point_supported']]!=bool(support[0]):
+                errors.append(math.inf)
+            elif point_weights is not None:
+                errors.extend(abs(w-float(row['control_w_'+metric])) for w,metric in zip(point_weights,metrics))
+        weight_errors[name] = errors
+    first,second = 'no-prompt','no-vocal'
+    masks['both'] = (masks[first][0] & masks[second][0],masks[first][1] & masks[second][1])
+    reported_flags['both'] = reported_flags[first] & reported_flags[second]
+    weight_errors['both'] = [*weight_errors[first],*weight_errors[second]]
+    rows = []
+    for name,(supported,flags) in masks.items():
+        # Count each occurrence of a song in its draw, including repeated source IDs.
+        totals = np.take_along_axis(flags,selections,axis=1).sum(axis=1)
+        keep = supported[1:]
+        lo,hi = interval(totals[1:][keep]/n)
+        observed = int(totals[0]) if supported[0] else None
+        winners = [sid for sid,won in zip(ids,flags[0]) if won]
+        mismatches = int(np.count_nonzero(flags[0]!=reported_flags[name]))
+        relevant = weights if name=='both' else {name:weights[name]}
+        row = dict(control=name,comparison='matched_pq',outcome='all_five',arm=plan['arm'],
+                   target_w=plan['weight'],freeze_commit=plan['freeze_commit'],checkpoint_sha256=plan['checkpoint'],
+                   c2_report_commit=report['commit'],n_sources=n,n_pairs=n_pairs,target_panel_pq=target_pq,
+                   point_supported=bool(supported[0]),observed_sources=observed,fraction=observed/n if observed is not None else None,
+                   conditional_lo=lo,conditional_hi=hi,draws=len(sample),seed=SEED,supported_draws=int(keep.sum()),
+                   missing_draws=int((~keep).sum()),observed_source_ids=' '.join(winners),
+                   point_control_weights=json.dumps({k:dict(zip(metrics,v)) if v is not None else None for k,v in relevant.items()}),
+                   source_flag_mismatches=mismatches)
+        old = dict(report['rows'][name],target_panel_pq=report['target_pq'])
+        old['observed_sources'] = int(old['observed_sources']) if old['observed_sources']!='' else None
+        check_fields(row,old,('control','comparison','outcome','n_sources','n_pairs','observed_sources','draws',
+                     'seed','supported_draws','missing_draws'),('target_panel_pq','fraction','conditional_lo','conditional_hi'),
+                     weight_errors[name])
+        if mismatches:
+            row['k4_status']='REVIEW'
+        rows.append(row)
+    write(out/'frozen_vocal_mix_source_counts_k4.csv',rows)
+
+
 def verify_e3_stems(spec, root, out):
     from scalar_k4_v34 import ARMS, read_component_batch, read_table
     members,plan,lock = spec['members'],spec['freeze'],spec['lock']
@@ -184,7 +267,8 @@ def verify_e3_stems(spec, root, out):
     sample = np.random.Generator(np.random.PCG64(SEED)).integers(len(groups),size=(DRAWS,len(groups)))
     arm, ref = plan['arm'], spec['stems']
     out.mkdir(exist_ok=True)
-    if 'ablation_stems_k4' not in spec:
+    check = spec.get('vocal_mix_sources_k4') or spec.get('ablation_stems_k4')
+    if not check:
         distances = read_stem_distances(root,members,[(ref,{'S',arm,*ARMS})],119)
         fixed_arm = 'IAD_SONIC_w'+arm.rsplit('_w',1)[1]
         previous = {r['model']:r for r in read_table(mounted(root,ref,'vocal_panel/vocal_paired.csv'))
@@ -192,7 +276,6 @@ def verify_e3_stems(spec, root, out):
         rows,_ = stem_grid_rows(plan,groups,scores,distances,ARMS,sample,spec['frozen_e3_stems_k4'],'E3',ref,previous)
         write(out/'frozen_e3_stems_k4.csv',rows)
         return
-    check = spec['ablation_stems_k4']
     grids = {}
     for control in check['controls']:
         family,batch = control['family'],control['ref']
@@ -207,6 +290,9 @@ def verify_e3_stems(spec, root, out):
     ablation_ref = check['stems']
     control_arms = {'S'}.union(*grids.values())
     distances = read_stem_distances(root,members,[(ref,{'S',arm}),(ablation_ref,control_arms)],119)
+    if spec.get('vocal_mix_sources_k4'):
+        verify_vocal_mix_source_counts(plan,groups,scores,distances,grids,sample,check,out)
+        return
     rows, masks = [], {}
     for control in check['controls']:
         name = control['name']

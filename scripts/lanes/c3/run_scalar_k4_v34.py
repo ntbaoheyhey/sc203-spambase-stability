@@ -344,6 +344,31 @@ def reported_e3_stems(freeze):
     return reported_stem_comparison(freeze,'ab8b713a7a5cdab3a00795ee8f0fec95e2ee805a','frozen-e3','e3')
 
 
+def reported_vocal_mix_sources(freeze):
+    pin = '782362dc65e322ea8ecfa3f3be2cd6249587907e'
+    folder = 'outputs/lanes/c2/jobs/c2-v34-r2-vocal-mix-sources17-r1/collected/vocal-mix-sources/'
+
+    def read(filename):
+        return subprocess.check_output(['git', 'show', pin + ':' + folder + filename], text=True)
+
+    result = json.loads(read('result.json'))
+    assert result['status'] == 'COMPLETE_VOCAL_MIX_SOURCES'
+    assert (result['freeze_commit'], result['selected_w']) == (freeze['freeze_commit'], freeze['weight'])
+    assert (result['n_sources'], result['n_pairs'], result['draws'], result['seed']) == (17, 119, 10000, 20261120)
+    selected = [r for r in csv.DictReader(io.StringIO(read('source_counts.csv')))
+                if (r['comparison'], r['outcome']) == ('matched_pq', 'all_five')]
+    rows = {r['control']: r for r in selected}
+    assert len(selected) == 3 and set(rows) == {'no-prompt', 'no-vocal', 'both'}
+    songs = [r for r in csv.DictReader(io.StringIO(read('paired_songs.csv'))) if r['comparison'] == 'matched_pq']
+    sources = {r['source_id'] for r in songs}
+    assert len(sources) == 17 and len(songs) == 34
+    assert {(r['control'], r['source_id']) for r in songs} == {
+        (name, sid) for name in ('no-prompt', 'no-vocal') for sid in sources}
+    assert all(float(r['target_w']) == freeze['weight'] and int(r['n_variants']) == 7
+               and float(r['target_panel_pq']) == result['target_panel_pq'] for r in songs)
+    return dict(commit=pin, target_pq=result['target_panel_pq'], rows=rows, songs=songs)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('submit','collect'))
@@ -372,10 +397,15 @@ if __name__ == '__main__':
                        help='Check C1-153 from full mix PQ and per-variant vocal distances to the clean reference')
     check.add_argument('--ablation-stems-k4',action='store_true',
                        help='Check the twelve C2-166 stem effects and the joint counts on the same resampled sources')
+    check.add_argument('--vocal-mix-sources-k4',action='store_true',
+                       help='Check C2-171 counts of songs gaining on both mixture and all three stem endpoints at matched PQ')
     check.add_argument('--ablation-types-k4',action='store_true',
                        help='Check the twelve C1-154 locked single-error effects and strongest matched weights from the original PQ/fast batches')
     args=parser.parse_args()
     if args.action=='collect':
+        if args.vocal_mix_sources_k4:
+            collect(args.owner,args.name,{'frozen_vocal_mix_source_counts_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+            raise SystemExit(0)
         if args.ablation_types_k4:
             collect(args.owner,args.name,{'frozen_ablation_types_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
             raise SystemExit(0)
@@ -440,7 +470,7 @@ if __name__ == '__main__':
             spec['analysis_files']={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names}
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')
             kernels=[control,*refs]
-        elif args.frozen_e3_stems_k4 or args.ablation_stems_k4:
+        elif args.frozen_e3_stems_k4 or args.ablation_stems_k4 or args.vocal_mix_sources_k4:
             freeze=frozen_round_two_plan(lock)
             stems='vanthinhh/sc203-c3-v34-vocal-hc1-prompt32-r1'
             names=('frozen_vocal_controls_v35','frozen_operating_k4_v35','blend_k4_v34','matched_power_v34',
@@ -448,8 +478,14 @@ if __name__ == '__main__':
             spec=dict(lock=lock,members=members,freeze=freeze,original=original,e3_plan=component_plan_id(original,lock,2240),stems=stems,
                       analysis_files={n+'.py':Path('src/lanes/c3',n+'.py').read_text() for n in names})
             kernels=[original,freeze['batch'],stems]
-            if args.ablation_stems_k4:
+            if args.ablation_stems_k4 or args.vocal_mix_sources_k4:
                 controls = ablation_components(lock)
+                ablation_stems = 'cementtttt/sc203-c3-v34-vocal-ablations32-r1'
+                kernels.extend([ablation_stems,*(c['ref'] for c in controls)])
+            if args.vocal_mix_sources_k4:
+                spec['vocal_mix_sources_k4'] = dict(controls=controls, stems=ablation_stems,
+                                                     report=reported_vocal_mix_sources(freeze))
+            elif args.ablation_stems_k4:
                 for control in controls:
                     control['report'] = reported_stem_comparison(freeze,'009a69cff6875fc47fb1884b9eb52fc99b515e60',
                                                                  control['name'],control['name'])
@@ -463,10 +499,8 @@ if __name__ == '__main__':
                 paired = subprocess.check_output(['git','show',joint_pin+':'+joint_folder+'paired_stems.csv'],text=True)
                 joint_rows = [r for r in csv.DictReader(io.StringIO(paired)) if r['reference']=='joint' and r['comparison']=='matched_pq']
                 assert len(joint_rows)==3 and len({r['model'] for r in joint_rows})==3
-                ablation_stems = 'cementtttt/sc203-c3-v34-vocal-ablations32-r1'
                 spec['ablation_stems_k4'] = dict(controls=controls,stems=ablation_stems,joint=joint,joint_rows=joint_rows,joint_commit=joint_pin,
                                                  joint_sha256=hashlib.sha256(body).hexdigest())
-                kernels.extend([ablation_stems,*(c['ref'] for c in controls)])
             else:
                 spec['frozen_e3_stems_k4'] = reported_e3_stems(freeze)
             worker=Path('src/lanes/c3/refresh_devfit32_v34.py')

@@ -31,8 +31,9 @@ class VocalMixSourceCounts(unittest.TestCase):
                 code = subprocess.check_output(['git', 'show', '7160e132b4:src/lanes/c3/' + name], cwd=ROOT)
                 (Path(tmp) / name).write_bytes(code)
             with patch.object(sys, 'path', [tmp, *sys.path]):
-                from matched_power_v34 import crossing_fractions
+                from matched_power_v34 import crossing_fractions, matched_fidelity
         cls.crossings = staticmethod(crossing_fractions)
+        cls.match = staticmethod(matched_fidelity)
 
     def test_common_panel_counts_include_repeated_songs_and_require_both_crossings(self):
         grids = {name: [f'{name}_w{w:04}' for w in (0, 500, 1000)] for name in ('no-vocal', 'no-prompt')}
@@ -83,3 +84,30 @@ class VocalMixSourceCounts(unittest.TestCase):
                                         curve.mean(axis=0)[None], strengths, self.crossings)
         np.testing.assert_array_equal(w, [[.5, .25]])
         np.testing.assert_array_equal(gains[0], [[-2., 1.], [9., 5.]])
+
+    def test_adjustment_uses_paired_draws_shared_denominator_and_in_domain_crossings(self):
+        sources = ['a', 'b']
+        grid = ['control_w0000', 'control_w0500', 'control_w1000']
+        arms = ['full_w0500', *grid]
+        spec = dict(members={'a': 1, 'b': 1}, selected_arm=arms[0], selected_w=.5,
+                    control_grids={'no-vocal': grid}, seed=1)
+        scores = np.zeros((2, 4, 6))
+        scores[:, 0, 0] = [.5, 1.5]
+        scores[:, 0, 1:] = [[100.] * 5, [200.] * 5]
+        scores[:, 1:, 0] = [0., .5, 1.]
+        scores[:, 1:, 1:] = np.array([0., 1., 2.])[None, :, None]
+        draws = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+        excess = np.array([[1., 1., 0.], [3., 3., 3.]])
+        rows = worker.pq_adjustments(sources, arms, scores, excess, spec, draws, self.match, self.crossings)
+        by_metric = {r['metric']: r for r in rows}
+        stem = by_metric['htdemucs']
+        self.assertEqual((stem['matched_w'], stem['pq_supported_draws'], stem['missing_crossings']), (1., 3, 1))
+        self.assertEqual((stem['unit'], stem['match_minus_fixed'], stem['conditional_lo']), ('percentage_points', -50., -50.))
+        self.assertAlmostEqual(stem['conditional_hi'], -2.5)
+        self.assertEqual(stem['matched_gain'] - stem['fixed_gain'], stem['match_minus_fixed'])
+        self.assertEqual(by_metric['mel_ssim']['match_minus_fixed'], -1.)
+        self.assertEqual(by_metric['melband_kj']['undefined_den_on_supported'], 1)
+        self.assertEqual(by_metric['melband_kj']['usable_draws'], 2)
+        scores[0, 0, 1:] += 1000
+        shifted = worker.pq_adjustments(sources, arms, scores, excess, spec, draws, self.match, self.crossings)
+        self.assertEqual([r['conditional_hi'] for r in rows], [r['conditional_hi'] for r in shifted])
