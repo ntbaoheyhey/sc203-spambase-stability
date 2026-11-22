@@ -164,6 +164,8 @@
 
 ## IN PROGRESS
 
+- Theo chỉ đạo của Bảo ngày 22/11, tiếp tục song song phép khoanh vùng X/C/Cv/S cho thầy Triết và anh Minh Quân, và phép thử bộ giải mã H-C1 trước đối chứng blend trên EXT. C1-163 khóa 160 row_id, hai bảng kết quả và giao diện X/S/latent trước điểm H-C1. C3 giao shard. C2 render H-C1 và C4 render blend, C3 chấm và kiểm độc lập. [Hợp đồng và lệnh tái tạo](../v35/C1_163_EXT.md) Trạng thái GPU C1-161 lúc 16h43 giờ Việt Nam là COMPLETE với 120/120 cặp bài × bộ tách đã đo và 114 cặp đủ điều kiện. C3 kiểm độc lập các hiệu từ stem gốc. [Đầu ra của từng lane và Antigravity](../v35/DINH_HUONG_NGHIEN_CUU.md)
+
 - Mốc tự review kế tiếp khoảng 13:42 UTC ngày 22/11. [Review và cách đếm](../v35/SELF_REVIEW.md)
 
 - **C1-161 · EXT.** C3-v35-049 đo đủ 40/40 stem gốc và C3-v35-050 giao bảng tích hợp theo C1-162. Có 38 đoạn đạt ngưỡng, đủ 30 tên nghệ sĩ. Tiếp theo, C3 giao khoảng cách tới stem gốc trước và sau vòng codec, số bài ghép được, CI95 theo bài và phép nhạy theo nghệ sĩ cho từng bộ tách. [Năng lượng stem gốc theo bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv) · [Thiết kế](EXT_SCOPE.md#c1-161)
@@ -171,4 +173,4 @@
 
 ## NOT STARTED
 
-- G1, CONFIRM, phép so H-C1 với blend ở cùng PQ trên EXT và OFFICIAL. Chỉ G1 KILL mới mở D2. MUSHRA ở P3 và F8 có chữ ký trước OFFICIAL.
+- G1, CONFIRM và OFFICIAL. Chỉ G1 KILL mới mở D2. MUSHRA ở P3 và F8 có chữ ký trước OFFICIAL.

@@ -16,6 +16,14 @@ Mốc P1 trên 32 nguồn phát triển, cập nhật ngày 22/11/2026 (giờ Vi
 
 Với cả ba bộ tách, cả A lẫn B đều vượt sàn F. Các CI95 của A − B đều chứa 0. Phép đo cho thấy giọng thay đổi ở cả hai công đoạn và chưa xác định được công đoạn nào trội hơn. Kết luận này lấy từ phân tích lịch sử đã khóa và được C3 kiểm độc lập. [Kiểm chứng của C3](../v32/C3_TEST60_INTAKE.md)
 
+**Bốn phiên bản trên cùng nhạc ngoài.** Trên 38 đoạn MedleyDB có stem gốc V đạt ngưỡng, C3 ghép bản lỗi X, bản sạch C, vòng codec sạch Cv và đầu ra SonicMaster S. Khoảng cách nhỏ hơn nghĩa là giọng tách gần V hơn. Bảng gộp cân đều bốn lỗi trong từng bài. C3 cũng giao cùng các cột cho dark, xband, comp và volume riêng. Cỡ mẫu và CI95 sẽ lấy từ các hàng ghép của từng bộ tách sau khi kiểm độc lập. Dấu gạch ngang đánh dấu ô đang đo. [Thiết kế và điều kiện ghép](../v35/C1_163_EXT.md)
+
+| Bộ tách | Bài/biến thể ghép | d(X,V) [CI95] | d(C,V) [CI95] | d(Cv,V) [CI95] | d(S,V) [CI95] | Cv−C / S−X [CI95] |
+|---|---:|---:|---:|---:|---:|---:|
+| HTDemucs | — | — | — | — | — | — |
+| SCNet-small | — | — | — | — | — | — |
+| Mel-Band RoFormer | — | — | — | — | — | — |
+
 **Tách rồi phục hồi có giúp giọng hát không?** Nhánh N của Method B đã đóng theo luật khoanh vùng. Trong D3, hai cách phối dùng chung giọng mà SonicMaster đã phục hồi từ đầu vào lỗi X. SEP_SM ghép giọng đó với phần nhạc nền của X cũng đã qua phục hồi. SEP_SM_V ghép với phần nền còn lại khi lấy bản phối S trừ đi giọng tách từ S. [Cách tạo hai bản phối](../../src/lanes/c4/baselines/v33_transforms.py)
 
 HTDemucs tách lại giọng từ từng bản phối cuối. Nhóm đo Multi-Mel-SNR so với giọng HTDemucs tách từ bản sạch C. Vì bộ tách nhận cả bản phối, thay phần nền có thể làm đổi điểm giọng dù hai cách phối dùng chung tín hiệu giọng đã phục hồi. Audiobox PQ chấm toàn bản phối. Hai hiệu đều so với S trên cùng biến thể lỗi. Để đi tiếp, hiệu PQ trung bình phải đạt ít nhất −0,05 và cận dưới CI95 của hiệu Multi-Mel-SNR giọng phải lớn hơn 0 dB. [Phép tách và chấm giọng](../../src/lanes/c3/eval/vocal_worker_v33.py)
@@ -41,6 +49,16 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 **Khoanh vùng loại lỗi.** Theo đề nghị của thầy, nhóm khóa bốn loại trước khi xem kết quả IAD theo loại. Dark và xband kiểm biến dạng âm sắc, compression kiểm thay đổi dải động, volume kiểm thay đổi mức âm. Nhóm lấy hợp các biến thể đơn thuộc bốn loại với panel có giọng, bỏ các hàng trùng và cân đều theo nguồn. Hợp DEV_FIT có 28 nguồn/140 cặp. [Tiêu chí và thành phần FOCUS đã khóa](FOCUS_v34.md)
 
 ## Phần II · Mở rộng của nhóm
+
+**H-C1 giữ bản phối và giọng tốt hơn blend ở cùng PQ bao nhiêu trên EXT?** H-C1 dùng w=0,50. Blend dùng 16 mức đã khóa. Hai hiệu bản phối lấy H-C1 trừ blend. Ba hiệu giọng lấy khoảng cách của blend tới stem gốc trừ khoảng cách của H-C1 tới cùng stem. Dấu dương thuận lợi cho H-C1. C3 sẽ báo riêng số bài ghép, PQ đích của chính panel, số lượt thiếu giao và CI95 có điều kiện. Dấu gạch ngang đánh dấu ô đang đo. [Phép so đã khóa](../v35/C1_163_EXT.md)
+
+| Chỉ số | Bài/biến thể ghép | PQ đích | Hiệu cân đều bài [CI95] | Hiệu cân đều tên nghệ sĩ [CI95] | Có giao / thiếu giao (10.000 lượt, cân theo bài) |
+|---|---:|---:|---:|---:|---:|
+| Mel-SSIM của bản phối | — | — | — | — | — |
+| Multi-Mel-SNR của bản phối (dB) | — | — | — | — | — |
+| Giọng theo HTDemucs | — | — | — | — | — |
+| Giọng theo SCNet-small | — | — | — | — | — |
+| Giọng theo Mel-Band RoFormer | — | — | — | — | — |
 
 **Đầu vào lỗi còn chứa chi tiết mà bộ giải mã có thể lấy lại.** Kết quả khoanh vùng và Phase R dẫn đến một phép thử trong đó nhóm giữ SonicMaster và VAE đóng băng, cho một adapter nhỏ trong decoder đọc đặc trưng của X. Hệ số w điều chỉnh sức ảnh hưởng của adapter. Đối chứng thực dụng đơn giản nhất là bản trộn (1 − α)S + αX. Nhóm so hai hệ ở cùng Audiobox PQ và lấy mức fidelity cao nhất của blend tại mọi nghiệm α cho từng thước đo. [Phase R](../v22/PHASE_R_FINAL.md) · [Phương pháp và các đối chứng](../v33/STATS_PLAN.md)
 

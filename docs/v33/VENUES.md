@@ -1,6 +1,8 @@
-# Venue, xếp hạng và hạn nộp — kiểm 20/11/2026
+# Venue, xếp hạng và hạn nộp
 
-Theo bàn giao v35, ISMIR 2027 là đích chính. Bảo còn xác nhận bảng và phiên bản HCMUS dùng cho yêu cầu A*/A. Không quy đổi CORE, CCF và SCImago thành một thứ hạng chung; không coi absence hoặc fetch failure là hạng thấp. Kết quả tra trực tiếp có thay đổi đáng chú ý: portal hiện dùng **ICORE2026**, ICASSP được ghi **Multiconference**, trong khi bản CORE2023 là B.
+Ngày 22/11/2026, Bảo xác nhận hội nghị cần có hạng CORE/ICORE chính thức cho định hướng Khoa học máy tính của cả ba thành viên. A/A* là mục tiêu trong bàn giao. ACM Multimedia là ứng viên A* theo ICORE2026. ISMIR là nơi tham khảo chuyên môn về âm nhạc. Truy vấn theo ISMIR và Music Information Retrieval trên cổng với mọi phiên bản trả về 0 mục. Bảng dưới giữ các kết quả đối chiếu trước đây. [ICORE của ACM Multimedia](https://portal.core.edu.au/conf-ranks/37/) · [Cổng xếp hạng](https://portal.core.edu.au/conf-ranks/)
+
+ACM Multimedia 2027 công bố hội nghị diễn ra tại Hong Kong ngày 8–12/11/2027. Ngày 22/11/2026 trang ban tổ chức mới có thông báo cho area chair và reviewer. CFP kỹ thuật năm 2026 ưu tiên đóng góp multimedia hoặc multimodal, đồng thời có xét bài xử lý một phương thức. C1 đối chiếu đóng góp thực nghiệm và CFP của kỳ nộp trước khi chọn venue cuối. [Ban tổ chức 2027](https://2027.acmmm.org/) · [CFP kỹ thuật 2026](https://2026.acmmm.org/site/cfp-guidelines.html)
 
 | Venue | CORE/ICORE | CCF | SCImago / giới hạn xác minh |
 |---|---|---|---|
