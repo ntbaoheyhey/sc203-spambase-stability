@@ -57,6 +57,8 @@ if __name__=='__main__':
                    help='Compare prompt-vocal with available ablations. Repeat for additional batches. Add --fad for the quality profile.')
     p.add_argument('--ablation-types-only',action='store_true',
                    help='Export the twelve C2-163 matched contrasts using the two completed PQ/fast ablation batches.')
+    p.add_argument('--ablation-fad-k4',action='store_true',
+                   help='Independently check the frozen same-weight FAD contrasts on the three DEV_FIT panels.')
     p.add_argument('--round-two-profile',metavar='QUALITY_BATCH',action='append',
                    help='Complete C2-144 across panels, types and groups with the frozen quality K4. Repeat for separate quality checkpoints.')
     p.add_argument('--pq-profile-only', action='store_true', help='Project marginal E3-DFT0 PQ power on represented label profiles')
@@ -87,9 +89,11 @@ if __name__=='__main__':
         args.batch = list(OPERATING_CONTROLS)
     if args.ablation_types_only and (not args.ablation_batch or args.fad or args.matched_lsd_visqol):
         p.error('--ablation-types-only requires PQ/fast --ablation-batch inputs')
+    if args.ablation_fad_k4 and not (args.ablation_batch and args.fad):
+        p.error('--ablation-fad-k4 requires --ablation-batch and --fad')
     if args.ablation_batch:
         allowed = {'action','owner','name','ablation_batch','ablation_types_only','fad',
-                   'prior_fad','matched_lsd_visqol'}
+                   'prior_fad','matched_lsd_visqol','ablation_fad_k4'}
         if any(value for key,value in vars(args).items() if key not in allowed):
             p.error('--ablation-batch uses the published prompt-vocal reference and the locked controls')
         args.grid_points = 16
@@ -236,6 +240,8 @@ if __name__=='__main__':
                 outputs={'ablation_matched_types.csv'}
             if args.fad:
                 outputs.update(('fad32.csv','source_arm_metric.csv','arm_summary.csv','iad_by_type_private.csv'))
+            if args.ablation_fad_k4:
+                outputs.add('frozen_ablation_fad_k4.csv')
         if args.frozen_joint_power or args.frozen_scalar_power:
             outputs={'frozen_scalar_power.csv' if args.frozen_scalar_power else 'joint_power.csv',
                      'frozen_focus_covariance.csv','frozen_trial_covariance.csv'}
@@ -298,6 +304,8 @@ if __name__=='__main__':
                     spec['ablation_contrasts'] = True
                     if args.ablation_types_only:
                         spec['ablation_types_only'] = plan['arm']
+                    if args.ablation_fad_k4:
+                        spec['ablation_fad_k4'] = dict(frozen,split_lock=spec['lock'])
                 args.e0_candidate_family = family
             elif args.frozen_joint_power or args.frozen_scalar_power or args.round_two_profile:
                 type_margins={v['label']:v['margin'] for v in plan['limits'].values() if 'label' in v}
@@ -365,7 +373,7 @@ if __name__=='__main__':
         if args.frozen_vocal_controls:
             names+=('frozen_vocal_controls_v35','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         if args.operating_points_only or args.round_two_profile or args.ablation_batch:names+=('operating_points_v35',)
-        if args.frozen_quality_k4 or args.round_two_profile:
+        if args.frozen_quality_k4 or args.round_two_profile or args.ablation_fad_k4:
             names+=('frozen_operating_k4_v35','fad_k4_v34','blend_k4_v34','iad_s_k4_v34','scalar_k4_v34')
         if args.pq_support:names+=('pq_support_v34',)
         if args.focus_eq_only or args.include_focus_eq:names+=('focus_eq_v34',)

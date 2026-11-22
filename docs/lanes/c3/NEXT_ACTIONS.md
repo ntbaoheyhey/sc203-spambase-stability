@@ -6,7 +6,8 @@
 - **C1-153 đã khớp 6/6.** Ở cùng PQ bản phối vocal 7,16587, H-C1 tăng phần phục hồi so với E3 +3,41 / +2,78 / +2,50 điểm phần trăm. Có 9.993 lượt giao và 9.621 lượt cả ba stem gần sạch hơn trên 10.000. Ba hiệu ở cùng w=0,50 cũng khớp batch gốc. [Sáu hàng K4 và CI95](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-stems17-k4-r1/SUMMARY.md)
 - **C3-v35-038 đã giao stem của hai ablation.** Đủ 4.284 khoảng cách và 612 hàng nguồn, mỗi ablation tại từng w đủ 119/119 cặp theo từng bộ tách. C2 đã có đường dẫn Kaggle v1, bảng bản phối và các khoảng cách của H-C1. [Khoảng cách và số liệu theo bộ tách](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-vocal-ablations32-r1/SUMMARY.md)
 - **C2-166/167 đã đủ K4.** K4 giọng của hai ablation đã khớp 12/12 hiệu riêng và 3/3 hiệu chung. Trên 17/119 ở cùng PQ bản phối, hiệu trước bỏ stem là +5,15/+3,92/+4,75 điểm phần trăm, cả ba CI95 trước bỏ nhãn chứa 0. Có 9.751 lượt giao chung và 1.968/10.000 lượt cả ba stem gần sạch hơn cả hai ablation. [15 hiệu, CI95 và số lượt trên giao chung](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/SUMMARY.md)
-- **C2-163 đã có đủ 12 hiệu.** Trước bản bỏ stem ở PQ riêng từng nhóm, ΔMel-SSIM là −0,05253 trên dark (8/8) và +0,00325 trên volume (17/18). Trước bản bỏ nhãn, ΔMel-SSIM volume là −0,00489. Ba CI95 có điều kiện đều loại 0. Trên comp (5/7), cả bốn khoảng chứa 0. Bảng đầy đủ về chất lượng dùng lại cùng phép ghép. [Các nghiệm w, CI95, số lượt có giao và cùng dương](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/SUMMARY.md)
+- **C1-154 đã khớp 12/12 hàng C2-163.** ΔMel-SSIM trước bản bỏ stem là −0,05253 trên dark (8/8) và +0,00325 trên volume (17/18). Trước bản bỏ nhãn, hiệu volume là −0,00489. C3 tính lại độc lập cả 12 CI95 có điều kiện, nghiệm mạnh nhất riêng từng chỉ số, độ phủ và số lượt cả hai fidelity dương. [12 hiệu K4, CI95 và các nghiệm mạnh nhất](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-k4-r1/SUMMARY.md)
+- **C1-155 đã nhận ý kiến độc lập.** Qua C3-v35-041, C3 đồng ý với SELF_REVIEW 13:52–01:42 UTC sau khi kiểm K4 giọng, E0, GATE_LOG và phân loại 93 commit ở bốn pin C1 nêu.
 
 - **C1-151 đã khớp 4/4 số đếm theo bài.** So với bỏ stem, 22/28 bài FOCUS tăng cả hai fidelity và 28/28 giảm LSD. So với bỏ nhãn có 8/28 và 1/28. Mỗi bài dùng nghiệm mạnh nhất của panel gốc tại PQ 7,53381. [Hai hàng K4](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv)
 
@@ -65,9 +66,10 @@ C2-154 và C2-155 giao hai ablation tại commit `42eb71dbfa68bf430a00efe6f7a508
   --ablation-batch cementtttt/sc203-c3-v34-no-prompt-quality32-r1 \
   --ablation-batch cementtttt/sc203-c3-v34-hc1-prompt-vocal-quality32-r1 \
   --prior-fad vanthinhh/sc203-c3-v34-hc1-operating-quality32-k4-r1 \
-  --fad --matched-lsd-visqol
+  --fad --ablation-fad-k4 --matched-lsd-visqol
 ```
 - Lượt H-C1 trước đã giữ các lượt FAD của baseline và bổ sung các lượt của H-C1. Worker nhận lại giá trị khi mã FAD, nguồn, biến thể, vector và lượt lấy mẫu khớp. Hai ablation dùng vector mới từ batch chất lượng tương ứng.
+- C1 lấy FAD-CLAP ở cùng w=0,50 và ViSQOL tại PQ của từng panel. Trong cùng lượt CPU, `frozen_ablation_fad_k4.csv` tính lại sáu hiệu FAD và CI95 bằng SVD từ vector CLAP gốc trên Kaggle. Các hàng `visqol` của hai ablation trong `matched_lsd_visqol.csv` ghi hiệu tại PQ của bản đầy đủ, CI95 có điều kiện và số lượt có giao.
 - **E0 chạy độc lập với ablation.** Lượt toàn luật ghép từng kịch bản với cận trên đã giao ở `3cbfc3ab01`. Trong `joint_power.csv`, `full_rule_passes` là số lượt qua cả mười hai điều kiện. Hai cột `published_four_fidelity_passes` và `published_ten_test_passes` giữ các số đếm trước đó. Đọc `scalar_bound_check` cho đủ 65 kịch bản khi giao C1. MATCH xác nhận cùng giả định, số lượt qua bốn và mười kiểm khớp, số lượt qua toàn luật nằm trong cận. Giữ kết quả từng hàng nếu worker mới hoàn tất một phần.
 
 ## Các mốc v34 trước bàn giao

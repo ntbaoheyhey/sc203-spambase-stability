@@ -70,7 +70,35 @@ def verify_e3_reference(spec, root, out):
     write(out/'frozen_e3_reference_k4.csv',rows)
 
 
-def ablation_rows(means, prefix, family, published):
+def endpoint_crossing_check(target_pq, curve, column, reported):
+    """Rebuild the mean-curve roots and their endpoint-specific maxima from scalar segments."""
+    from iad_s_k4_v34 import crossing_segments
+    segments = {}
+    for i,left,right in crossing_segments(target_pq,curve):
+        lo,hi = (i+left)/(len(curve)-1),(i+right)/(len(curve)-1)
+        start,stop = curve[i:i+2,column]
+        segments[lo,hi] = (start+left*(stop-start),start+right*(stop-start))
+    plateaus = [(lo,hi) for lo,hi in segments if lo<hi]
+    intervals = sorted((lo,hi) for lo,hi in segments if lo<hi or not any(a<=lo<=b for a,b in plateaus))
+    best = max((max(pair) for pair in segments.values()),default=None)
+    strongest, measured = set(), []
+    for lo,hi in intervals:
+        low_value,high_value = segments[lo,hi]
+        low_wins,high_wins = abs(low_value-best)<=1e-12,abs(high_value-best)<=1e-12
+        measured.append((lo,hi,low_value,high_value,bool(low_wins or high_wins)))
+        if low_wins or high_wins:
+            strongest.add((lo if low_wins else hi,hi if high_wins else lo))
+    prior = sorted(reported,key=lambda r:(r['w_lo'],r['w_hi']))
+    structure = len(prior)==len(measured)
+    errors = []
+    fields = ('w_lo','w_hi','fidelity_at_w_lo','fidelity_at_w_hi')
+    for values,old in zip(measured,prior):
+        structure &= values[-1]==old['attains_maximum']
+        errors.extend(abs(v-float(old[k])) for v,k in zip(values[:4],fields))
+    return sorted(strongest),structure,errors
+
+
+def matched_ablation_rows(means, prefix, family, published, *, verify_crossings=False):
     """Check every crossing on each draw, including draws whose mean-curve counterpart is absent."""
     from iad_s_k4_v34 import strength_intervals
 
@@ -88,9 +116,25 @@ def ablation_rows(means, prefix, family, published):
                    mean_delta=float(differences[0,j]) if roots else None,conditional_lo=lo,conditional_hi=hi,
                    target_pq=target[0,0],mean_w_intervals=json.dumps(roots),supported_draws=int(keep.sum()),
                    undefined_draws=int((~keep).sum()),joint_wins=wins)
-        check_fields(row,published[matched_ref,metric],counts+('supported_draws','undefined_draws','joint_wins'),
-                     ('mean_delta','conditional_lo','conditional_hi','target_pq'))
+        old = published[matched_ref,metric]
+        exact = counts+('supported_draws','undefined_draws','joint_wins')
+        structure, errors = True, []
+        if verify_crossings:
+            best,structure,errors = endpoint_crossing_check(target[0,0],curve[0],j+1,json.loads(old['mean_control_crossings']))
+            row.update(strongest_w_intervals=json.dumps(best),joint_supported_draws=int(keep.sum()),
+                       crossing_check='MATCH' if structure and max(errors,default=0.)<=1e-10 else 'REVIEW')
+            exact += ('scope','label','arm','reference','metric','target_sources','target_pairs','grid_points','joint_supported_draws')
+        check_fields(row,old,exact,('mean_delta','conditional_lo','conditional_hi','target_pq'),errors)
+        if not structure:
+            row['k4_status']='REVIEW'
         rows.append(row)
+    return rows
+
+
+def ablation_rows(means, prefix, family, published):
+    rows = matched_ablation_rows(means,prefix,family,published)
+    target,curve = means[:,0],means[:,1:]
+    counts = ('n_sources','n_pairs','seed','draws','status','coverage')
     strength = prefix['arm'].rsplit('_w',1)[1]
     grid_strengths = (0,250,500,750,1000)
     same_w = family+'_w'+strength
@@ -162,11 +206,16 @@ def verify_ablation_references(spec, root, out):
     raw = read_component_batch(root,spec['original'],lock,members,ARMS,expected_plan=spec['e3_plan'])
     raw.update(read_component_batch(root,plan['batch'],lock,members,plan['batch_arms'],expected_plan=plan['plan_id']))
     source_counts=spec.get('source_count_report')
-    if not source_counts:
+    type_report=spec.get('ablation_type_report')
+    if not source_counts and not type_report:
         comparison = read_table(mounted(root,spec['published'],'devfit32/e3_paired.csv'))
         reported = {(r['reference'],r['metric']):r for r in comparison
                     if r['scope']=='FOCUS_union' and not r['label'] and r['arm']==target}
-    _,focus = locked_focus(members)
+    singles,focus = locked_focus(members)
+    if type_report:
+        sizes = {'dark':(8,8),'comp':(5,7),'volume':(17,18)}
+        masks = {label:{k for k in singles if members[k]['types']==[label]} for label in sizes}
+        by_type = {label:{(r['reference'],r['metric']):r for r in type_report['rows'] if r['label']==label} for label in sizes}
     rows = []
     for control in spec['controls']:
         family,ref = control['family'],control['ref']
@@ -180,6 +229,17 @@ def verify_ablation_references(spec, root, out):
         if source_counts:
             rows.append(verify_source_counts(raw,members,focus,target,grid,source_counts))
             continue
+        if type_report:
+            for label,keys in masks.items():
+                means,n = panel_means(keys,members,raw,grid,candidates=[target])
+                assert (n,len(keys))==sizes[label] and len(means)==DRAWS+1
+                prefix = dict(scope='locked_single',label=label,coverage='FULL',arm=target,
+                              n_sources=n,n_pairs=len(keys),target_sources=n,target_pairs=len(keys),grid_points=len(grid),
+                              seed=SEED,draws=DRAWS,freeze_commit=plan['freeze_commit'],checkpoint_sha256=plan['checkpoint'],
+                              candidate_ref=plan['batch'],candidate_plan=plan['plan_id'],control_ref=ref,control_plan=control['plan_id'],
+                              split_lock=lock,report_commit=type_report['commit'])
+                rows.extend(matched_ablation_rows(means,prefix,family,by_type[label],verify_crossings=True))
+            continue
         means,n = panel_means(focus,members,raw,grid,candidates=[target])
         assert (n,len(focus),len(means))==(28,140,DRAWS+1)
         prefix = dict(scope='FOCUS_union',coverage='FULL',arm=target,n_sources=n,n_pairs=len(focus),
@@ -188,6 +248,8 @@ def verify_ablation_references(spec, root, out):
         rows.extend(ablation_rows(means,prefix,family,reported))
     out.mkdir(exist_ok=True)
     filename='frozen_ablation_source_counts.csv' if source_counts else 'frozen_ablation_k4.csv'
+    if type_report:
+        filename='frozen_ablation_types_k4.csv'
     write(out/filename,rows)
 
 
@@ -357,9 +419,8 @@ def verify_frozen(plan, members, raw, grid, out):
 
 def verify_quality(plan, members, raw, vectors, out):
     """Check ViSQOL by explicit source draws and FAD by thin SVD on the original CLAP features."""
-    from fad_k4_v34 import sample_rows, svd_distance
+    from fad_k4_v34 import paired_fad_values
     from scalar_k4_v34 import read_table
-    from threadpoolctl import threadpool_limits
 
     arm = plan['arm']
     _, focus = locked_focus(members)
@@ -393,17 +454,9 @@ def verify_quality(plan, members, raw, vectors, out):
             point = differences.mean()
             sampled = differences[draws].mean(axis=1)
         else:
-            offsets = np.cumsum([0,*map(len,groups)])
-            indices = [np.arange(left,right) for left,right in zip(offsets,offsets[1:])]
-            clean = np.asarray([vectors[g[0],'C'] for g in groups],dtype=np.float64)
-            assert all(np.array_equal(clean[i],vectors[k,'C']) for i,g in enumerate(groups) for k in g)
-            candidate, reference = [np.asarray([vectors[k,a] for g in groups for k in g],dtype=np.float64) for a in (arm,'S')]
-            def difference(draw):
-                weights = sample_rows(draw,indices)
-                return svd_distance(candidate,clean,weights)-svd_distance(reference,clean,weights)
-            with threadpool_limits(limits=1):
-                point = difference(np.arange(n))
-                sampled = np.asarray([difference(draw) for draw in draws])
+            fad = paired_fad_values(groups,vectors,(arm,'S'),draws)
+            delta = fad[arm]-fad['S']
+            point,sampled = delta[0],delta[1:]
         assert np.isfinite(point) and np.isfinite(sampled).all()
         lo,hi = bounds(sampled)
         row.update(status='COMPLETE',delta=point,lo=lo,hi=hi,supported_draws=len(sampled),
@@ -413,3 +466,45 @@ def verify_quality(plan, members, raw, vectors, out):
                      ('delta','lo','hi','point_margin'),tolerance=1e-8 if metric=='fad_clap' else 1e-10)
         rows.append(row)
     write(out/'frozen_quality_k4.csv',rows)
+
+
+def verify_ablation_fad(plan, members, vectors, published, out):
+    """Check full minus each ablation at the frozen strength without using cached FAD draws."""
+    from e3_comparisons_v34 import ABLATIONS
+    from fad_k4_v34 import paired_fad_values
+
+    arm = plan['arm']
+    strength = arm.rsplit('_w',1)[1]
+    controls = [f'{family}_w{strength}' for family in ABLATIONS]
+    old = {(r['scope'],r['reference']):r for r in published if r['arm']==arm and r['reference'] in controls}
+    _,focus = locked_focus(members)
+    vocal = [key for key,m in members.items() if m['vocal_label']=='vocal']
+    rows = []
+    for scope, keys in [('DEV_FIT32',members),('FOCUS_union',focus),('vocal_panel',vocal)]:
+        by_source = defaultdict(list)
+        for key in sorted(keys):
+            by_source[members[key]['source_id']].append(key)
+        groups = [by_source[sid] for sid in sorted(by_source)]
+        panel = {}
+        for control in controls:
+            complete = [group for group in groups if all((key,a) in vectors for key in group for a in ('C',arm,control))]
+            panel[control] = dict(plan,scope=scope,reference=control,metric='fad_clap',comparison='same_w',
+                                  design='paired_variants_equal_source',seed=SEED,planned_draws=DRAWS,
+                                  target_sources=len(groups),target_pairs=len(keys),n_sources=len(complete),
+                                  n_pairs=sum(map(len,complete)),status='INSUFFICIENT_COMPLETE_SOURCES',
+                                  draws=0,mean=None,lo=None,hi=None)
+        ready = [control for control,r in panel.items() if r['n_sources']==len(groups)]
+        if ready:
+            draws = np.random.Generator(np.random.PCG64(SEED)).integers(len(groups),size=(DRAWS,len(groups)))
+            fad = paired_fad_values(groups,vectors,[arm,*ready],draws)
+            for control in ready:
+                delta = fad[arm]-fad[control]
+                lo,hi = bounds(delta[1:])
+                panel[control].update(status='COMPLETE',draws=len(draws),mean=delta[0],lo=lo,hi=hi)
+        for control,row in panel.items():
+            check_fields(row,old.get((scope,control),{}),('scope','arm','reference','design','seed','target_sources',
+                         'target_pairs','n_sources','n_pairs','status','draws'),('mean','lo','hi'),tolerance=1e-8)
+            if row['status']=='INSUFFICIENT_COMPLETE_SOURCES' and row['k4_status']=='MATCH':
+                row['k4_status']='PENDING_QUALITY'
+            rows.append(row)
+    write(out/'frozen_ablation_fad_k4.csv',rows)

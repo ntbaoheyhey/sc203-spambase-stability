@@ -3,6 +3,7 @@ import csv
 import hashlib
 import inspect
 import json
+from itertools import chain
 from pathlib import Path
 
 import numpy as np
@@ -89,6 +90,29 @@ def svd_distance(candidate, clean, sample):
     means = mx-my
     value = means@means + np.einsum('ij,ij->',a,a) + np.einsum('ij,ij->',b,b) - 2*cross.sum()
     return max(0.,float(value))
+
+
+def paired_fad_values(groups, vectors, arms, draws):
+    """Rebuild each arm's FAD from raw features on the panel and the same paired source draws."""
+    from threadpoolctl import threadpool_limits
+    offsets = np.cumsum([0, *map(len, groups)])
+    indices = [np.arange(lo, hi) for lo, hi in zip(offsets, offsets[1:])]
+    clean = np.asarray([vectors[group[0], 'C'] for group in groups], dtype=np.float64)
+    if any(not np.array_equal(vectors[key, 'C'], clean[i]) for i, group in enumerate(groups) for key in group):
+        raise ValueError('Clean embedding varies across variants of one source')
+    ordered = [key for group in groups for key in group]
+    matrices = {arm: np.asarray([vectors[key, arm] for key in ordered], dtype=np.float64) for arm in arms}
+    values = {arm: np.empty(len(draws)+1) for arm in matrices}
+    with threadpool_limits(limits=1):
+        for i, draw in enumerate(chain([np.arange(len(groups))], draws)):
+            weights = sample_rows(draw, indices)
+            for arm, matrix in matrices.items():
+                values[arm][i] = svd_distance(matrix, clean, weights)
+            if i and i % 2000 == 0:
+                print('Paired FAD K4', len(groups), 'sources,', i, 'draws', flush=True)
+    if not all(np.isfinite(series).all() for series in values.values()):
+        raise ValueError('Nonfinite FAD from original embeddings')
+    return values
 
 
 def main(spec,out):
