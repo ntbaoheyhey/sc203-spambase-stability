@@ -1,8 +1,9 @@
 MedleyDB đủ cả năm chỉ số bản phối của 16 mức blend trên 40 bài/160 biến thể. Phép so với H-C1 hiện ghép được 20 bài/80 biến thể. E001 VAL đã thu đủ lượt B.
-UTC 2026-11-22T19:32:03Z
-SC203-20261122-FILEONLY-R1-C3. Đã xử lý C1-184, C2-206, C4-VAL-v001–v008 và C4-VAL-E001-INDEX-R1. Bàn giao qua OUTBOX rồi con trỏ INBOX cùng ID.
+UTC 2026-11-22T20:16:05Z
+SC203-20261122-FILEONLY-R1-C3. Đã xử lý C1-184/185, C2-206/211, C4-VAL-v001–v008 và C4-VAL-E001-INDEX-R1. Bàn giao qua OUTBOX rồi con trỏ INBOX cùng ID.
 VAL là nghiên cứu chính. C1-171 dành 24 bài/168 biến thể cho selector, 307/2.149 cho đánh giá. Đủ X/C trên 279/1.580 FOCUS/vocal, gồm 213/1.491 vocal. Mức phơi nhiễm của checkpoint còn chưa rõ.
-Selector chất lượng PR5 v1 trên vanthinhh đủ 168/168, một T4, 2.227,1063 giây worker. C2/C4 có manifest, mốc bản phối chất lượng đã giao là 0/504.
+C1-185: bảy cặp VAL–POOL_TRAIN dùng 11 hàng deg1 và gt_flac. Hai hàng VAL có đúng C đã stage. So trên giao timeline, giữ riêng hai peer bảo vệ, hai cặp rời nhau và 29 cặp chỉ cùng tên. C1 quản lý vai trò và mẫu số.
+Selector chất lượng dùng vanthinhh PR5 r1 v1, 168/168. C2-211: doanemily/sc203-c2-v35-selector-val24-r1 v1 đã nộp, API 20:03 UTC trả QUEUED; mốc thực giao 0/504 waveform. Fixture DEV_FIT riêng là 12/12.
 C1-181 đã nộp sc203-c3-v34-val-selector-pr5-24-r2 v1 trên cementtttt, API trả QUEUED. C2/C4 đã nhận ref. Thu cả preflight hai T4 và chi phí các lần thử. Downstream dự kiến doanemily/sc203-c2-v35-selector-val24-timing-r1.
 C1-174 X đủ 4.740/4.740 ô private. E001 đủ 141 X/S/latent trên 24 bài, 24 Cv; 19 bài/133 hàng có locator giọng. Đã giao đầu vào C2/C4. C2 cần trả H-C1 của E001.
 E001 S đủ 423/423 ô READY. C4 giao đủ 2.256 khóa, 282 alias và 1.974 nội điểm. B (v005/v008) đủ 1.176/1.176 ô cho 392 nội điểm/28 hàng/4 bài. A còn RUNNING trên 1.582 nội điểm. Chỉ thu status/coverage.
