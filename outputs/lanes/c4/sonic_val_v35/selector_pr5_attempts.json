@@ -1,0 +1,96 @@
+{
+  "protocol": "C4-v35-015",
+  "selector_roster_sha256": "b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee",
+  "attempts": [
+    {
+      "ref": "cementtttt/sc203-c3-v34-val-selector-pr5-24-r2",
+      "version": 1,
+      "quality_input": false,
+      "requested_rows": 168,
+      "ready_rows": 0,
+      "successful_native_audio_s": 0.0,
+      "allocation_check": {
+        "role": "separator_selection",
+        "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+        "protocol": "C4-v35-015",
+        "active_device": "cuda:0",
+        "batch_rows": 1,
+        "requested_rows": 168,
+        "driver_devices": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "cuda_devices": [
+          "Tesla T4"
+        ],
+        "status": "ALLOCATION_MISMATCH",
+        "reason": "TWO_T4_REQUIRED_BEFORE_PR5",
+        "allocation_check_s": 2.14293675,
+        "allocation_check_gpu_hours": 0.0011905204166666667,
+        "started_pr5": false,
+        "n_rendered": 0,
+        "path": "selector_pr5/hardware_check.json",
+        "sha256": "0c13e0df9553125eedbd3d44e30155ca0236658de1e4490b8b6ea8a8b7d15f32"
+      },
+      "pr5_manifest": null,
+      "pr5_wall_from_load_s": null,
+      "pr5_s_per_new_audio_s": null
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1",
+      "version": 1,
+      "quality_input": true,
+      "requested_rows": 168,
+      "ready_rows": 168,
+      "successful_native_audio_s": 5040.0,
+      "allocation_check": null,
+      "pr5_manifest": {
+        "path": "selector_pr5/manifest.json",
+        "sha256": "9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74",
+        "requested": 168,
+        "ready": 168,
+        "new_rows": 168,
+        "reused_rows": 0,
+        "new_audio_s": 5040,
+        "worker_wall_s": 2227.10630288,
+        "setup_s": 62.914820853,
+        "model_load_s": 31.685245658,
+        "gpu_hours": 0.6186406396888888,
+        "hardware": {
+          "allocated_devices": [
+            "Tesla T4"
+          ],
+          "active_device": "cuda:0",
+          "batch_rows": 1,
+          "native_seconds_per_row": 30,
+          "precision": "FP32",
+          "tf32": true,
+          "amp": false,
+          "warm_up_rows": 0,
+          "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+          "timing_protocol": "C4-v35-015",
+          "matches_registered_hardware": false,
+          "active_gpu": "Tesla T4",
+          "torch_version": "2.11.0+cu130",
+          "cuda_version": "13.0",
+          "chunk_starts": [
+            0,
+            880640
+          ],
+          "valid_samples": [
+            1320960,
+            442360
+          ]
+        },
+        "matches_protocol": false,
+        "timing_boundary": "before private PR5 runtime setup through export, readback and per-row checkpoints",
+        "status": "FINAL",
+        "native_stage_ref": "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+        "native_stage_sha256": "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662",
+        "pipeline_sha256": "a25ea338d54805197e2f9c19f12700b74ce0944c6d890853a79ef8e0ebb3cc2e"
+      },
+      "pr5_wall_from_load_s": 2164.191482027,
+      "pr5_s_per_new_audio_s": 0.42940307183075394
+    }
+  ]
+}

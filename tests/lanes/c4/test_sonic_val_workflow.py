@@ -236,6 +236,89 @@ class SelectorTimes(unittest.TestCase):
         self.assertTrue(all(h["full_staged_s"] == 37 and not h["protocol_hardware_and_batch"]
                             and not h["complete_comparable_pipeline_timing"] for h in heads))
 
+    def test_c1_189_default_export_records_zero_row_preflight_once_outside_arm_clocks(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            evidence = root / "hardware_check.json"
+            evidence.write_bytes(subprocess.check_output(["git", "show", f"{timing.CHECK_PIN}:{timing.CHECK_PATH}"]))
+            dest = root / "output"
+            cmd = [sys.executable, timing.__file__, "--pr5-hardware-check", str(evidence), "--output", str(dest)]
+            subprocess.run(cmd, cwd=ROOT, check=True)
+            history_bytes = (dest / timing.PR5_HISTORY).read_bytes()
+            attempts = json.loads(history_bytes)["attempts"]
+            self.assertEqual(len(attempts), 2)
+            failed, = [a for a in attempts if a["ref"] == timing.CHECK_REF]
+            self.assertEqual((failed["version"], failed["requested_rows"], failed["ready_rows"],
+                              failed["successful_native_audio_s"]), (1, 168, 0, 0))
+            hw = failed["allocation_check"]
+            self.assertEqual((hw["sha256"], hw["started_pr5"], hw["status"]), (timing.CHECK_SHA, False, "ALLOCATION_MISMATCH"))
+            self.assertEqual((hw["driver_devices"], hw["cuda_devices"]), (["Tesla T4"] * 2, ["Tesla T4"]))
+            self.assertEqual(hw["allocation_check_s"], 2.14293675)
+            self.assertAlmostEqual(hw["allocation_check_gpu_hours"], 2 * 2.14293675 / 3600)
+            self.assertIsNone(failed["pr5_manifest"])
+            self.assertIsNone(failed["pr5_wall_from_load_s"])
+            self.assertIsNone(failed["pr5_s_per_new_audio_s"])
+            with (dest / "selector_timing.csv").open() as stream:
+                heads = list(csv.DictReader(stream))
+            for row in heads:
+                self.assertEqual(row["shared_pr5_cost_history_sha256"], hashlib.sha256(history_bytes).hexdigest())
+                self.assertNotIn(timing.CHECK_REF, row["measured_chain"])
+                self.assertNotIn(timing.CHECK_REF, row["shared_pr5_attempts"])
+                self.assertEqual((row["shared_pr5_worker_wall_s"], row["shared_pr5_ready_rows"],
+                                  row["ready_rows"], row["full_staged_s_per_audio_s"]), ("2227.10630288", "168", "0", ""))
+            subprocess.run(cmd, cwd=ROOT, check=True)
+            self.assertEqual((dest / timing.PR5_HISTORY).read_bytes(), history_bytes)
+            reduced = json.loads(history_bytes)
+            reduced["attempts"].remove(next(a for a in reduced["attempts"] if a["ref"] == timing.CHECK_REF))
+            prior_csv = (dest / "selector_timing.csv").read_bytes()
+            with self.assertRaisesRegex(ValueError, "Include previously published"):
+                timing.write_timing(dest, [{"model": "fixture"}], [{"row": "fixture"}], reduced)
+            self.assertEqual((dest / timing.PR5_HISTORY).read_bytes(), history_bytes)
+            self.assertEqual((dest / "selector_timing.csv").read_bytes(), prior_csv)
+            evidence.write_bytes(evidence.read_bytes() + b"\n")
+            with self.assertRaisesRegex(ValueError, "C1-189 pin"):
+                timing.load_pr5_check(evidence)
+
+    def test_successful_allocation_check_joins_one_render_without_charging_preload(self):
+        check = dict(timing.load_pr5_check(), ref=self.stage["ref"], version=1, requested_rows=len(self.ids),
+                     image=self.stage["hardware"]["image"], status="ELIGIBLE", reason="", started_pr5=True,
+                     cuda_devices=["Tesla T4"] * 2, file_sha256="d"*64)
+        del check["n_rendered"]
+        self.stage.update(n_new=2, n_reused=0, new_audio_seconds=60)
+        history = timing.pr5_attempt_history(self.ids, [self.stage], [self.stage], [check, check])
+        item, = history["attempts"]
+        self.assertEqual((item["pr5_wall_from_load_s"], item["pr5_s_per_new_audio_s"]), (17, 17/60))
+        self.assertEqual(item["allocation_check"]["allocation_check_s"], 2.14293675)
+        heads, _ = timing.tables(self.ids, [self.run], [self.stage])
+        self.assertTrue(all(h["full_staged_s"] == 37 for h in heads))
+        pending, = timing.pr5_attempt_history(self.ids, [], [], [check])["attempts"]
+        self.assertIsNone(pending["ready_rows"])
+        self.assertIsNone(pending["pr5_wall_from_load_s"])
+        with self.assertRaisesRegex(ValueError, "Conflicting evidence"):
+            timing.pr5_attempt_history(self.ids, [], [], [check, dict(check, file_sha256="e"*64)])
+        with self.assertRaisesRegex(ValueError, "conflicts with its hardware"):
+            timing.pr5_attempt_history(self.ids, [], [self.stage], [dict(check, started_pr5=False)])
+
+    def test_after_load_failed_retry_charges_wall_once_and_keeps_unique_audio(self):
+        import copy
+        self.stage.update(stage_ref="c3/native", stage_sha256="a"*64, pipeline_sha256="b"*64,
+                          roster_sha256=timing.SELECTOR_SHA, dataset_revision=blend.VAL_REVISION)
+        failed = copy.deepcopy(self.stage)
+        failed.update(ref="c3/failed", status="PARTIAL", pr5_worker_wall_s=9, setup_s=4, model_load_s=1.5)
+        for row in failed["rows"]:
+            row.update(status="ERROR", reason="failed export")
+        heads, _ = timing.tables(self.ids, [self.run], [failed, self.stage])
+        for h in heads:
+            self.assertEqual((h["pr5_wall_from_load_s"], h["pr5_load_s"], h["full_staged_s"], h["native_audio_s"]),
+                             (22, 4.5, 42, 60))
+        failed["model_load_s"] = None
+        heads, _ = timing.tables(self.ids, [self.run], [failed, self.stage])
+        self.assertEqual(heads[0]["full_staged_s"], 42)
+        self.assertIsNone(heads[0]["pr5_load_s"])
+        failed["stage_sha256"] = "f"*64
+        heads, _ = timing.tables(self.ids, [self.run], [failed, self.stage])
+        self.assertIsNone(heads[0]["full_staged_s"])
+
     def test_distinct_timing_replicate_keeps_the_quality_upstream_and_render_separate(self):
         import copy
         quality = copy.deepcopy(self.run)
