@@ -48,7 +48,7 @@ def record_run(root, folder, manifest):
         for name, values in result['panels']['DEV_FIT32']['comparisons'].items():
             details[name] = {k: values[k] for k in ('mean_clip_rms', 'max_abs', 'pairs_above_one_lsb')}
     count = result.get('n_sources', result.get('sources', manifest.get('planned_sources','')))
-    val_study = bool(manifest.get('selector_request') or manifest.get('primary_request'))
+    val_study = bool(manifest.get('selector_request') or manifest.get('primary_request') or manifest.get('pr5_timing_request'))
     if val_study:
         count = result.get('n_sources', 0)
         if not result:
@@ -78,6 +78,15 @@ def record_run(root, folder, manifest):
         progress_path = folder/'collected/iad-render-runtime/progress.json'
         groups = json.loads(progress_path.read_text())['segments'] if progress_path.is_file() else []
         count = len({s for group in groups for s in group['sources']}) if groups else ''
+    if manifest.get('pr5_timing_request') == 'C1-190':
+        details = manifest.get('pr5_timing', {'n_ready': 0})
+        count, status = details.get('n_sources', 0), details.get('status', manifest['status'])
+        if details.get('allocation_check_gpu_hours') is not None:
+            hours = manifest['gpu_hours']
+            basis = 'Measured allocation check' + (' and PR5 worker GPU-hours' if 'pr5_gpu_hours' in details else ' only')
+        preflight = folder/'collected/selector_pr5/hardware_check.json'
+        if preflight.is_file() and (not result_path.is_file() or details.get('started_pr5') is False):
+            result_path = preflight
     rel = str(result_path.relative_to(root))
     package = str((folder/'run.py').relative_to(root))
     package_pin = subprocess.check_output(

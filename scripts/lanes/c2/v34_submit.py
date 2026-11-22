@@ -22,13 +22,17 @@ def submit(api, folder, manifest, image):
     transfer = manifest.get('ext_request') == 'SC203-20261122-C2'
     selector = manifest.get('selector_request') == 'SC203-20261122-FILEONLY-R1-C2'
     primary = manifest.get('primary_request') == 'C1-171'
+    pr5 = manifest.get('pr5_timing_request') == 'C1-190'
+    if pr5:
+        from package_pr5_timing import validate_job
+        validate_job(folder, manifest, meta, image)
     scopes = ('POOL_TRAIN', 'DEV_FIT', 'POOL_TRAIN+DEV_FIT')
     if (manifest['status'] != 'PREPARED' or (manifest['data_scope'] not in scopes and not
-            ((transfer and manifest['data_scope'] == 'EXT') or (selector and manifest['data_scope'] == 'VAL_SELECTOR')
+            ((transfer and manifest['data_scope'] == 'EXT') or ((selector or pr5) and manifest['data_scope'] == 'VAL_SELECTOR')
              or (primary and manifest['data_scope'] == 'VAL_PRIMARY')))
             or meta['id'] != ref or meta['title'] != ref.split('/')[1] or not meta['is_private']
             or meta['competition_sources'] or meta['enable_internet']
-            or set(meta['dataset_sources']) - {'lquangnhtt/sc203-v25-analysis-wheels'}):
+            or (not pr5 and set(meta['dataset_sources']) - {'lquangnhtt/sc203-v25-analysis-wheels'})):
         raise ValueError('Expected a fresh private offline experiment in the authorized C2 scope')
     if subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() != 'lane/c2-method-b':
         raise ValueError('Wrong lane worktree')
@@ -46,6 +50,13 @@ def submit(api, folder, manifest, image):
     available = quota(api)['available_hours']
     if not 0 < duration <= 39600 or (gpu and available * 3600 < duration):
         raise RuntimeError('Insufficient available session time for this experiment')
+    if pr5:
+        from account_pool_c2 import metadata
+        for kind in ('kernel', 'dataset'):
+            for input_ref in meta[kind + '_sources']:
+                mounted = metadata(api, kind, input_ref)
+                if not mounted['private'] or mounted['version'] != manifest['input_versions'][input_ref]:
+                    raise ValueError('C1-190 private input version differs: ' + input_ref)
     if transfer or selector or primary:
         from account_pool_c2 import metadata
         from frozen_training import read_spec
