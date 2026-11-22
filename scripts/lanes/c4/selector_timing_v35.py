@@ -548,7 +548,7 @@ def tables(ids, runs, stages, *, transport=None, quality_runs=None, quality_stag
             weight_sha256="|".join(sorted({a["weight_sha256"] for _, a in batches})),
             c2_refs="|".join(f"{r}@{v}" for r,v in sorted(run_keys)),
             pr5_refs="|".join(sorted(f"{s['ref']}@{s['version']}" for s in stages)),
-            time_note=reason or "PR5 và C2 đo ở hai worker, tổng nối tiếp gồm I/O trung gian"))
+            time_note=reason or "Tổng thời gian hai chặng PR5 và phục hồi, gồm I/O trung gian"))
     comparable = (shared_pr5["shared_pr5_matches_registered_hardware"] is True and common == ids.keys()
                   and all(row["full_staged_s"] is not None
                   and row["protocol_hardware_and_batch"] for row in summary))

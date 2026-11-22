@@ -202,6 +202,27 @@ class SelectorTimes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             timing.tables(self.ids, [self.run,self.run], [self.stage])
 
+    def test_same_worker_joins_two_stage_clocks_with_distinct_manifest_paths(self):
+        ref, version = self.run["key"]
+        self.stage.update(ref=ref, version=version)
+        self.run["manifest"]["input_manifest"].update(ref=ref, version=version)
+        for row in self.stage["rows"]:
+            row["timing_ref"] = ref
+            row["latent"].update(ref=ref, version=version)
+        heads, _ = timing.tables(self.ids, [self.run], [self.stage])
+        for row in heads:
+            sources = json.loads(row["measured_chain"])
+            upstream, = sources["pr5"]
+            restored, = sources["c2"]
+            self.assertEqual((upstream["ref"], upstream["path"]), (ref, "selector_pr5/manifest.json"))
+            self.assertEqual((restored["ref"], restored["path"]), (ref, "selector/manifest.json"))
+            self.assertEqual(restored["input_manifest"]["sha256"], upstream["sha256"])
+            self.assertEqual((row["pr5_wall_from_load_s"], row["post_pr5_wall_s"],
+                              row["full_staged_s"], row["native_audio_s"]), (17, 20, 37, 60))
+            self.assertIsNone(row["full_direct_s"])
+            self.assertTrue(row["complete_comparable_pipeline_timing"])
+            self.assertNotIn("hai worker", row["time_note"])
+
     def test_missing_c2_input_digest_keeps_stage_costs_and_leaves_pipeline_unpaired(self):
         from copy import deepcopy
 
