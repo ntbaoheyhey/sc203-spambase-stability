@@ -22,7 +22,7 @@ Với cả ba bộ tách, cả A lẫn B đều vượt sàn F. Các CI95 của 
 
 Trên danh sách chạy ban đầu, C3 đã chấm đủ đầu vào X của 1.580 biến thể trên ba chỉ số bản phối, gồm Audiobox PQ, Mel-SSIM và Multi-Mel-SNR. Có đủ 4.740 phép đo. C3 giữ riêng các giá trị này khi nhóm chọn bộ tách bằng 24 bài đã dành trước. Bảng khoanh vùng cần điểm giọng ghép của X, C, Cv và S. Bảng phương pháp cần H-C1 và đủ lưới blend trên cùng hàng. [Phạm vi chấm và độ phủ đã đối chiếu](../v35/sonic_val/README.md)
 
-Nhóm muốn phân giải chênh lệch 0,05 đơn vị khoảng cách giọng giữa hai công đoạn, với nửa rộng CI95 là 0,025. Nếu SD ghép theo bài bằng 0,15 thì cần 141 bài. Nếu bằng 0,25 thì cần 387 bài, vượt 211 bài có giọng đủ điều kiện. Mô phỏng trước kiểm bản thu cho kịch bản thứ hai có 82,78% power để phát hiện hiệu 0,05 khác 0 ở n=213, nhưng nửa rộng dự kiến là 0,03377. Quyết định về độ lớn hiệu cần xét chính khoảng này. [Kịch bản cỡ mẫu của C3](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/localisation_scenarios.csv)
+Với 211 bài có giọng, độ chính xác của phép khoanh vùng phụ thuộc vào mức dao động giữa các bài. Nhóm đặt đích nửa rộng CI95 là 0,025 cho hiệu A − B. Đại lượng A đo độ dịch giọng qua codec sạch, còn B đo độ dịch tiếp từ bản codec sang bản phục hồi. Nếu SD ghép theo bài là 0,15 thì cần 141 bài và nửa rộng dự kiến trên 211 bài là 0,02036. Nếu SD là 0,25 thì cần 387 bài. Với 211 bài, kịch bản này có 82,43% khả năng phát hiện hiệu thật 0,05 ở mức kiểm hai phía 5%, nhưng nửa rộng dự kiến là 0,03393. Trên 138 bài vocal có ít nhất một lỗi đơn FOCUS, khả năng phát hiện còn 64,54%. Ngay ở SD 0,15, các nhóm riêng theo lỗi có 28–63 bài, với nửa rộng dự kiến từ 0,03778 đến 0,05816, đều vượt đích 0,025. C3 đã tính và kiểm độc lập các kịch bản trước khi mở điểm VAL. [Cỡ mẫu, power và nửa rộng theo nhóm](../v35/SONIC_VAL_DESIGN.md#c1-187--độ-chính-xác-ở-cỡ-mẫu-hiệu-lực)
 
 **Trên MedleyDB, vòng codec sạch làm giọng tách xa stem thu gốc ở cả ba bộ tách.** C3 đo giọng tách từ bản sạch C và bản sạch sau vòng codec Cv, cùng so với stem giọng thu gốc V. Trong 40 bài, 38 bài có V đạt ngưỡng trên đoạn chấm, thuộc 30 tên nghệ sĩ. Mỗi bài đóng góp một cặp C/Cv. Hiệu Cv − C là thay đổi khoảng cách tới V trong cùng bài. Dấu dương nghĩa là giọng tách sau codec xa bản thu hơn. [Khoảng cách và độ phủ từng bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/distances_k4.csv)
 
@@ -102,7 +102,17 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 
 ## Phần II · Mở rộng của nhóm
 
-**Quy mô SonicMaster VAL cho phép ước lượng H-C1 chính xác đến đâu?** Trong mô phỏng ban đầu ở n=279, dùng phân bố của 28 bài FOCUS phát triển, C3 dự báo nửa rộng CI95 là 0,00625 Mel-SSIM và 0,10190 dB Multi-Mel-SNR. Khi lấy lại chính pilot 200 lần, dải nửa rộng của Mel-SSIM là 0,00402–0,03285, vượt mục tiêu 0,015 ở đầu trên. Tất cả 10.000 lượt của pilot cố định có giao PQ ở n=279. Khi đổi pilot, phân vị tỷ lệ có giao trải từ 61,04% đến 100%. Nhóm giữ đủ số bài hợp lệ và sẽ báo cả lượt thiếu giao. Các con số mô phỏng dùng n=279. Phân tích đánh giá lấy các hàng ghép được trong 275 bài FOCUS/vocal hợp lệ. [Mô phỏng của C3 theo bài, endpoint và cỡ mẫu](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
+**Với 275 bài FOCUS/vocal, độ chính xác dự kiến của Mel-SSIM phụ thuộc đáng kể vào các bài dùng làm pilot.** C3 mô phỏng phép so H-C1 với blend ở cùng PQ từ 28 bài DEV_FIT cho bản phối và 17 bài DEV_FIT cho giọng. Bảng ghi nửa rộng CI95 dự kiến trên các lượt tìm được giao PQ.
+
+| Thước đo | Bài pilot / bài thiết kế | Nửa rộng với pilot cố định | Phân vị 2,5–97,5% khi lấy lại pilot |
+|---|---:|---:|---:|
+| Mel-SSIM bản phối | 28 / 275 | 0,00629 | 0,00410–0,03232 |
+| Multi-Mel-SNR bản phối (dB) | 28 / 275 | 0,10275 | 0,05694–0,20821 |
+| Giọng theo HTDemucs | 17 / 211 | 0,00481 | 0,00311–0,01328 |
+| Giọng theo SCNet-small | 17 / 211 | 0,00559 | 0,00325–0,01324 |
+| Giọng theo Mel-Band RoFormer | 17 / 211 | 0,00460 | 0,00270–0,01178 |
+
+Cả 10.000 lượt của pilot cố định đều có giao PQ trên mỗi panel. Khi lấy lại pilot 200 lần, 198 pilot bản phối và cả 200 pilot giọng có đủ lượt giao để ước lượng nửa rộng. Trong 500 lượt mỗi pilot bản phối, số lượt giao trải từ 0 đến 500. Cận phân vị trên của Mel-SSIM là 0,03232, vượt đích 0,015. Hiệu thực tế trên VAL cần các bản H-C1 và blend ghép đủ ở từng endpoint. [Năm ước lượng và nguồn tính của C3](../v35/SONIC_VAL_DESIGN.md#câu-hỏi-phương-pháp-của-nhóm)
 
 Trên MedleyDB, nhóm đã chuẩn bị cùng đầu vào cho 40 bài × 4 lỗi. C4 đã giao đủ 2.560 vị trí trên lưới blend cho 40 bài. C3 đã đo đủ PQ, Mel-SSIM, Multi-Mel-SNR, LSD và raw KL ở mọi vị trí, tổng cộng 12.800 ô của đối chứng. C2 đã giao thêm 20 bản phối ở lô s005, nâng tổng số lên 100 bản phối H-C1 của 25 bài. Hai chỉ số fidelity chính của bản phối đã được C3 tính lại trên 20 bài đầu. Phép so ViSQOL và giọng tới stem thu gốc có kết quả ghép trên năm bài của lô s001. [Đầu ra H-C1 của lô s005](../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-s005-r1/collected/hc1/result.json) · [Chỉ mục các bản phối blend](../../outputs/lanes/c4/requests/v35_ext_blend.json) · [Độ phủ chấm năm chỉ số trên 40 bài](../lanes/c4/EXT_BLEND_v35.md)
 

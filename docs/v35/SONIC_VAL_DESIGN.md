@@ -36,35 +36,50 @@ Trên tối đa 211 bài có giọng theo C1-186, với từng bộ tách z, tí
 
 C1 chọn 0,05 đơn vị khoảng cách v29 làm hiệu đáng phân biệt trong thiết kế và đặt nửa độ rộng CI95 là 0,025. Đây là thang kỹ thuật, chưa hiệu chuẩn theo thính giác. Báo từng CI95 mô tả theo bộ tách. Nếu cần một kết luận kiểm định cho nhiều bộ tách hoặc nhiều loại, đăng ký trước họ phép kiểm và hiệu chỉnh tương ứng. Dùng kịch bản SD của hiệu ghép theo bài vì chưa có pilot phù hợp để ước lượng A − B cho đủ ba bộ tách trên quần thể mới.
 
-Với hiệu ghép gần chuẩn và các bài độc lập, nửa rộng dự kiến bằng phân vị 97,5% của phân phối t với n−1 bậc tự do × SD / √n. C3 kiểm power hai phía mức 0,05 tại hiệu thật 0,05 bằng phân phối F không trung tâm. Cỡ mẫu cần là số nguyên nhỏ nhất đạt nửa rộng 0,025. Trong kịch bản đăng ký ban đầu ở n=213, SD tối đa để đạt đích này xấp xỉ 0,1851. [Ba mươi kịch bản sau khi sửa mẫu số vocal](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/localisation_scenarios.csv)
+### C1-187 · Độ chính xác ở cỡ mẫu hiệu lực
 
-| SD giả định của A − B trong bài | n cần | Nửa rộng ở 213 bài | Power phát hiện 0,05 ở 213 bài |
+C3 tính lại độ chính xác theo danh sách C1-186 trước khi mở điểm VAL. Đối với hiệu ghép A − B gần chuẩn trên các bài độc lập, nửa rộng CI95 dự kiến bằng phân vị 97,5% của phân phối t với n−1 bậc tự do × SD / √n. Bảng dùng 211 bài vocal, hiệu thật giả định 0,05 và phép kiểm hai phía ở mức 5%. C3 kiểm độc lập phép tính power bằng tích phân theo biến chi bình phương. [Ba mươi kịch bản trên sáu nhóm vocal](#tệp-nguồn-c1-187)
+
+| SD giả định của A − B theo bài | Số bài cần để nửa rộng ≤ 0,025 | Nửa rộng ở 211 bài | Power phát hiện 0,05 ở 211 bài |
 |---:|---:|---:|---:|
-| 0,05 | 18 | 0,00675 | >99,99% |
-| 0,10 | 64 | 0,01351 | >99,99% |
-| 0,15 | 141 | 0,02026 | 99,80% |
-| 0,25 | 387 | 0,03377 | 82,78% |
-| 0,40 | 986 | 0,05403 | 44,29% |
+| 0,05 | 18 | 0,00679 | >99,99% |
+| 0,10 | 64 | 0,01357 | >99,99% |
+| 0,15 | 141 | 0,02036 | 99,79% |
+| 0,25 | 387 | 0,03393 | 82,43% |
+| 0,40 | 986 | 0,05428 | 43,95% |
 
-Với SD giả định 0,15, hợp 140 bài vocal có ít nhất một lỗi đơn FOCUS cho nửa rộng 0,02507, sát phía trên đích. Riêng dark, xband, compression, volume có 36/39, 63/72, 45/49 và 28/30 bài/biến thể vocal. Nửa rộng tương ứng là 0,05075, 0,03778, 0,04506 và 0,05816. Cả bốn phân tích theo loại thiếu độ chính xác đã đặt trong kịch bản này. Power phát hiện khác 0 và khả năng ước lượng độ lớn với sai số nhỏ là hai tiêu chí khác nhau.
+Với SD giả định 0,15, 138 bài vocal có ít nhất một lỗi đơn FOCUS (188 biến thể) cho nửa rộng 0,02525, sát phía trên đích 0,025. Riêng dark, xband, compression và volume có 35/38, 63/72, 44/48 và 28/30 bài/biến thể vocal. Nửa rộng lần lượt là 0,05153, 0,03778, 0,04560 và 0,05816. Cả bốn khoảng theo loại đều rộng hơn đích. Ở SD 0,25, power phát hiện hiệu 0,05 giảm từ 82,43% trên 211 bài xuống 64,54% trên 138 bài.
 
 ## Câu hỏi phương pháp của nhóm
 
-Trên tối đa 275 bài thuộc hợp FOCUS/vocal theo C1-186, so H-C1 đã khóa với blend 16 mức tại Audiobox PQ của toàn bản phối. Đích thiết kế là 0,03 Mel-SSIM và 0,50 dB Multi-Mel-SNR, với nửa rộng CI95 tương ứng 0,015 và 0,25 dB. Trên tối đa 213 bài vocal, lợi ích là d(z(blend), z(C)) − d(z(H-C1), z(C)). Đích 0,05 với nửa rộng 0,025, báo riêng từng bộ tách. Đây là các đích thiết kế của nghiên cứu VAL. [Hệ và đối chứng đã khóa](C1_163_EXT.md)
+Trên tối đa 275 bài thuộc hợp FOCUS/vocal theo C1-186, so H-C1 đã khóa với blend 16 mức tại Audiobox PQ của toàn bản phối. Đích thiết kế là 0,03 Mel-SSIM và 0,50 dB Multi-Mel-SNR, với nửa rộng CI95 tương ứng 0,015 và 0,25 dB. Trên tối đa 211 bài vocal, lợi ích là d(z(blend), z(C)) − d(z(H-C1), z(C)). Đích 0,05 với nửa rộng 0,025, báo riêng từng bộ tách. Đây là các đích thiết kế của nghiên cứu VAL. [Hệ và đối chứng đã khóa](C1_163_EXT.md)
 
 Mỗi lượt lấy lại bài giữ toàn bộ đầu ra ghép và tìm lại mọi đoạn giao của lưới với PQ đích ngay trong lượt đó. Với nhiều nghiệm, chọn blend mạnh nhất ở từng endpoint. CI của hiệu được tính trên lượt có giao. Báo cả số lượt thiếu giao, tỷ lệ thắng trên **tất cả** lượt và phạm vi hàng ghép thực tế. Nếu điểm trung bình không cho giao, ghi hiệu tại PQ đó là chưa ước lượng được. Không nội suy ra ngoài lưới. Sai số chuẩn của trung bình trên từng biến thể sẽ đánh giá thấp độ bất định giữa bài.
 
-C3 lấy lại các bài từ pilot DEV_FIT bằng cùng chỉ số cho PQ, các arm và endpoint. Pilot gồm 28 bài FOCUS cho bản phối và 17 bài có giọng. Bảng giữ các cỡ mẫu mô phỏng trước kiểm bản thu, 279 và 213 bài. C1-186 có cỡ mẫu khả dụng lần lượt là 275 và 211. Cột giữa là nửa khoảng phân vị 2,5–97,5% của hiệu trong các lượt có giao, dự báo cho một mẫu mới có cùng phân bố với pilot. Cột cuối cho thấy thay đổi khi lấy lại chính pilot 200 lần, mỗi lần mô phỏng thêm 500 mẫu đích. Các đại lượng này dùng để lập kế hoạch. [Mô phỏng theo bài ở toàn bộ lưới n](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
+C1-187 dùng các hồ sơ DEV_FIT đã khóa của 28 bài FOCUS cho bản phối và 17 bài có giọng cho stem. C3 lấy lại bài, giữ PQ và mọi endpoint của từng arm đi cùng nhau, rồi tìm lại giao PQ ở mỗi lượt. C3 đã kiểm độc lập 60 hàng trên lưới cỡ mẫu và phép lấy mẫu lồng nhau cho năm hàng dưới đây. Bản thiết kế r2 lưu kết quả ở n=279/213 trước khi đối chiếu bản thu. Ở 55 hàng có cùng endpoint và cỡ mẫu giữa r2 và r3, nửa rộng và số lượt giao khớp khi dùng cùng pilot và seed. [Kết quả C1-187 đã kiểm](#tệp-nguồn-c1-187) · [Tính toán r2 ban đầu](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
 
-| Endpoint | n đích | Nửa rộng mong muốn | Nửa rộng mô phỏng có giao | Phân vị 2,5–97,5% của nửa rộng khi đổi pilot |
+| Endpoint | Bài pilot / bài thiết kế | Nửa rộng mục tiêu | Nửa rộng CI95 có giao, pilot cố định | Phân vị 2,5–97,5% của nửa rộng khi lấy lại pilot |
 |---|---:|---:|---:|---:|
-| Mel-SSIM bản phối | 279 | 0,015 | 0,00625 | 0,00402–0,03285 |
-| Multi-Mel-SNR bản phối (dB) | 279 | 0,25 | 0,10190 | 0,05723–0,20825 |
-| Giọng theo HTDemucs | 213 | 0,025 | 0,00477 | 0,00309–0,01342 |
-| Giọng theo SCNet-small | 213 | 0,025 | 0,00556 | 0,00314–0,01314 |
-| Giọng theo Mel-Band RoFormer | 213 | 0,025 | 0,00460 | 0,00273–0,01279 |
+| Mel-SSIM bản phối | 28 / 275 | 0,015 | 0,00629 | 0,00410–0,03232 |
+| Multi-Mel-SNR bản phối (dB) | 28 / 275 | 0,25 | 0,10275 | 0,05694–0,20821 |
+| Giọng theo HTDemucs | 17 / 211 | 0,025 | 0,00481 | 0,00311–0,01328 |
+| Giọng theo SCNet-small | 17 / 211 | 0,025 | 0,00559 | 0,00325–0,01324 |
+| Giọng theo Mel-Band RoFormer | 17 / 211 | 0,025 | 0,00460 | 0,00270–0,01178 |
 
-Trên lưới đã mô phỏng, n=64 là cỡ nhỏ nhất đã thử đạt đích cho cả hai chỉ số bản phối với pilot cố định, có 24/10.000 lượt thiếu giao. Ở n=17, cả ba endpoint giọng đã đạt đích trung tâm, với 63/10.000 lượt thiếu giao. C1 giữ toàn bộ số bài đủ điều kiện để có độ phủ theo lỗi và giảm nhạy với ước lượng phương sai. Ở n=279 và 213, pilot cố định cho 10.000/10.000 lượt có giao. Khi thay pilot, khoảng phân vị tỷ lệ có giao là 61,04–100% cho bản phối và 99,07–100% cho giọng. Có 198/200 pilot bản phối và 200/200 pilot giọng cung cấp đủ lượt để tính nửa rộng. Cận trên khi đổi pilot vượt đích Mel-SSIM. Với phân bố VAL khác pilot, cả tỷ lệ có giao và độ rộng có thể đổi. Năm hàng trên cùng dựa vào các nguồn ghép, nên không cộng các power biên để suy ra một xác suất thắng chung.
+Ở 275 và 211 bài, cả 10.000 lượt theo pilot cố định đều có giao PQ. Khi lấy lại pilot 200 lần, mỗi lần chạy 500 lượt ở cỡ mẫu đích, 198/200 pilot bản phối và 200/200 pilot vocal có ít nhất hai lượt giao để ước lượng nửa rộng. Số lượt giao trải từ 0 đến 500 cho bản phối và 162 đến 500 cho giọng. Các phân vị 2,5–97,5% của tỷ lệ có giao tính trên đủ 200 pilot, lần lượt là 60,1–100% và 99,1–100%. Cận trên nửa rộng Mel-SSIM khi đổi pilot vượt đích 0,015. Với Multi-Mel-SNR, cận phân vị 97,5% là 0,20821 dB nhưng nửa rộng lớn nhất đạt 3,83828 dB. Kết quả thực trên VAL sẽ dùng các bài ghép đủ và báo tỷ lệ thiếu giao riêng.
+
+Trên lưới đã mô phỏng với pilot cố định, n=64 là cỡ nhỏ nhất đã thử đạt cả hai đích bản phối, với 24/10.000 lượt thiếu giao. Ở n=17, ba endpoint giọng cùng đạt đích, với 63/10.000 lượt thiếu giao. Các phép tính này hỗ trợ lập kế hoạch theo bài. Năm endpoint dùng nguồn ghép chung. [Toàn bộ lưới cỡ mẫu](#tệp-nguồn-c1-187) · [Nguồn đầu vào và phép kiểm độc lập](#tệp-nguồn-c1-187)
+
+### Tệp nguồn C1-187
+
+Bản gốc ở lượt CPU riêng `vanthinhh/sc203-c3-v34-sonic-val-precision-r3` v1. Thư mục `val_design/` chứa bốn tệp dưới đây. Lượt này dùng seed 20261120 và manifest C1-186 có SHA-256 `34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d`. [Lượt r3 trên Kaggle](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-sonic-val-precision-r3)
+
+| Tệp trong `val_design/` | Nội dung |
+|---|---|
+| `localisation_scenarios.csv` | 30 kịch bản cho hiệu A − B trên sáu nhóm vocal. |
+| `primary_precision_k4.csv` | Năm endpoint ở n=275/211, gồm phân vị, min–max và số pilot có đủ lượt giao. |
+| `matched_precision.csv` | 60 hàng trên toàn bộ lưới cỡ mẫu của C1-165. |
+| `result.json` | Số bài và biến thể, định danh pilot và mã r2, kết quả đối chiếu độc lập. |
 
 ## Diễn giải khi cỡ mẫu thiếu
 

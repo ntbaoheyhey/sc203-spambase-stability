@@ -57,18 +57,22 @@ the full decision rule fell below target at every planned sample size.
 \end{abstract}
 
 \section{Introduction}
-SonicMaster~\cite{sonicmaster} restores 19 degradation types in five
-groups from text prompts. Its waveform decoder receives a restored
-latent. The degraded input $X$ can retain musical detail alongside
-noise, reverberation or clipping. We compare input-aware decoding
-with blending $X$ and the frozen output $S$ at matched
+SonicMaster~\cite{sonicmaster} uses text prompts to restore 19 degradation
+types in five groups. Its decoder receives a restored latent. To test
+what musical detail survives in degraded $X$, we compare input-aware
+decoding with blending $X$ and frozen output $S$ at matched
 quality~\cite{blau} (Table~\ref{tab:matchedmethod}). Three separators
 measure vocal changes relative to clean $C$.
 
-SonicMasterDataset is the primary corpus. We set aside 169 of 500
-validation tracks with prior project history and 24 for separator
-selection. Four others matched training-pool recordings, leaving 303
-for evaluation (275 FOCUS/vocal, 211 vocal). Base-checkpoint exposure is uncertain.
+Of 500 primary SonicMasterDataset validation tracks, 169 had historical
+exclusions and four matched training-pool recordings. We reserved 24
+for separator selection and 303 for evaluation (275 FOCUS/vocal, 211
+vocal). Base-checkpoint exposure is uncertain.
+% C1-187, primary_precision_k4.csv. This projection uses DEV_FIT only.
+At $n=275$, a 28-track development pilot predicted matched-PQ 95\%
+half-widths of 0.0063 Mel-SSIM and 0.103~dB Multi-Mel-SNR. Of 200
+resampled pilots, 198 yielded intervals (Mel-SSIM half-widths
+0.0041--0.0323, central 95\%).
 
 \begin{table}[ht]
 \centering
@@ -109,18 +113,16 @@ LOUDAR~\cite{loudar} combines a diffusion prior with latent operator
 optimization. DiTSE and VoiceBridge~\cite{ditse,voicebridge} study
 speech fidelity. Music adds overlapping vocal and instrumental timbres.
 
-FlashSR~\cite{flashsr} supplies low-resolution waveform features to
-multiple layers of a music super-resolution vocoder.
-DisCoder~\cite{discoder} passes encoder features to an adapted music
-decoder. AudioGAR~\cite{audiogar} addresses a different source of
-error by training a decoder on latents produced along the path to
-generation. BaME~\cite{bame} illustrates a risk of reusing the
-observation: reverberant phase can impair speech quality.
-StableSR~\cite{stablesr} varies the strength of decoder conditioning
-to study the fidelity--realism tradeoff in images.
+FlashSR~\cite{flashsr} conditions several music super-resolution vocoder
+layers on low-resolution waveform features. DisCoder~\cite{discoder}
+feeds encoder features to an adapted music decoder.
+AudioGAR~\cite{audiogar} trains its decoder on intermediate generation
+latents. BaME~\cite{bame} shows how reusing reverberant phase can impair
+speech quality. StableSR~\cite{stablesr} varies decoder conditioning to
+study the fidelity--realism tradeoff in images.
 
-Blend measures fidelity recovered by mixing alone. An otherwise matched
-adapter reading $S$ tests for added information from $X$.
+Blend isolates gains from mixing. A matched adapter reading $S$
+tests what $X$ adds.
 
 \clearpage
 \section{Input-Aware Decoding}

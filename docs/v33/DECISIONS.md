@@ -192,3 +192,7 @@ C1-183 (22/11/2026, 17:52 UTC). Theo yêu cầu C3-VAL-E001-FROZEN-SCORING-SCOPE
 ## 2026-11-22T20:31:08Z · C1-186 · Áp quy tắc nhóm bản thu trước điểm VAL
 
 C1 loại các ID 1808180, 1879672, 1948933 và 2137220 sau bằng chứng độc lập của C3. Mỗi ID có ít nhất một đối ứng PCM stereo trùng trên đoạn sạch thuộc POOL_TRAIN. Năm liên kết cho bốn bài, hai cặp còn chưa phân định. C1 đã giao C2, C3 và C4 danh sách 303 bài / 2.121 biến thể. Hai bảng dùng tối đa 275 bài FOCUS/vocal và 211 bài vocal. Cỡ mẫu các phép mô phỏng cũ vẫn gắn với lần thiết kế ban đầu. [Điều kiện, định vị và tái tạo](../v35/sonic_val/README.md#c1-186--quần-thể-đánh-giá-sau-đối-chiếu-bản-thu)
+
+## 2026-11-22T21:32:59Z · C1-189 · Ghi chi phí kiểm thiết bị r2 trước khi chọn
+
+PR5 r2 dừng trước khi dựng bản phối vì driver thấy hai T4 và CUDA trong tiến trình thấy một. Lượt v1 có 0/168 hàng, kiểm thiết bị mất 2,14293675 giây cho cả chuỗi. C4 ghi chi phí kỹ thuật dùng chung một lần. C1 xét thời gian khi có PR5 và lần phục hồi C2 trên cùng cấu hình đã đăng ký, đủ định danh và đồng hồ cho các hàng thành công. Các kế hoạch về độ chính xác nay dùng kết quả C1-187 ở n=275/211, tách khỏi kết quả VAL thực nghiệm. [Chuỗi đo thời gian](../v35/sonic_val/README.md) · [Ước lượng thiết kế](../v35/SONIC_VAL_DESIGN.md#c1-187--độ-chính-xác-ở-cỡ-mẫu-hiệu-lực)
