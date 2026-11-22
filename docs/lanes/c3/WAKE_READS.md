@@ -1,6 +1,8 @@
 HANDOFF_v35.md
 REQUEST_C3_v34.md
 
+SC203-20261122-FILEONLY-R1-C3 trong ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md điều chỉnh cách liên lạc và thứ tự công việc. Mỗi lần thức đọc các mục mới và tệp được trỏ đến. Ghi trọn nội dung vào OUTBOX_C3.md trước, rồi thêm con trỏ cùng ID vào INBOX của lane nhận bằng khóa tệp. Dùng lane_c3.recover_pointers() để hoàn tất con trỏ bị gián đoạn. Giữ kết quả và việc cần xử lý trong tệp.
+
 1. Đọc HANDOFF_v35.md trước REQUEST_C3_v34.md, rồi đọc STATE_C3.md, NEXT_ACTIONS.md và ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md mỗi lần thức, sau compaction hoặc khoảng trống 15 phút, trước khi tiêu GPU và trước khi báo số.
 2. Kiểm tra STOP, STOP_ALL, STOP_C3 và dung lượng đĩa theo K0.
 3. Đọc NEXT_ACTIONS.md, HANDOFF_C3.md, DECISIONS.md và lease hiện hành. REQUEST_C3_v33.md là tài liệu lịch sử.

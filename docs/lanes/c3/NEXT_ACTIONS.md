@@ -1,5 +1,11 @@
 # Công việc C3
 
+## SC203-20261122-FILEONLY-R1-C3
+
+- Bảng X/C/Cv/S hiện dùng một tập bài và một bộ lượt bootstrap cho cả sáu cột của từng bộ tách. Phép thử có X thiếu ở HTDemucs, S thiếu ở SCNet, một stem thu dưới ngưỡng và hai bài cùng nghệ sĩ. Trên Kaggle thu `sc203-c3-v34-ext-loc-s001-before-xs-r1` qua `run_ext_summary_v35.py collect vanthinhh NAME --part localisation`. Đây là lần kiểm đường xuất thật s001 ở thời điểm mới có C/Cv. Khi lượt X/S của cementtttt xong, chạy lại phần localisation với ref giọng, kiểm thành viên và CI trong đầu ra trước khi giao C1.
+- Đã thu 320 ViSQOL và 340 thành phần CLAP (gồm 20 tham chiếu C) của s001, tổng cộng 660/660 và 0 lỗi. FAD đã thu [170 hàng tại các điểm thực đo](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-fad-s001-k4-r1/fad.csv), tất cả điểm đã kiểm bằng thin SVD từ vector gốc. Hai lô EXT s002–s008 và hai lô giọng s001 đã có ref v1.
+- SonicMaster VAL. [Roster 24 bài và 168 biến thể](../../../outputs/lanes/c3/sonic_val_v35/selector24.json) cố định prompt, thứ tự nhãn, hàng Parquet và đoạn chấm. Tái tạo bằng `python3 scripts/lanes/c3/run_sonic_selector_v35.py roster`. C2/C4 đã nhận qua tệp. Thu `cementtttt/sc203-c3-v34-val-selector-stage24-r1` bằng `collect-stage`, rồi tạo X, S và z_hat chung cùng thời gian PR5 trên các hàng READY. Giao locator thực và lý do thiếu cho doanemily/hoangan269. Tách 307 bài đánh giá khỏi mẫu chọn. [Cỡ mẫu và phạm vi của checkpoint tác giả](../../../outputs/lanes/c3/sonic_val_v35/SUMMARY.md)
+
 ## C1-161 trên 40 đoạn MedleyDB
 
 - Đã đo năng lượng stem giọng trên 40/40 đoạn. Có 38 đoạn đạt ngưỡng, đại diện đủ 30 nghệ sĩ. [Bảng năng lượng từng bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-energy40-r1/energy.csv)

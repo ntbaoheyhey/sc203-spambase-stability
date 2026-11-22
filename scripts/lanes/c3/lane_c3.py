@@ -2,20 +2,59 @@
 from datetime import datetime, timezone
 import fcntl
 import json
+import os
+import re
 from pathlib import Path
 import subprocess
 from guard_c3 import ROOT, LANES, lease_record
 
-def send(to,message_id,kind,body):
-    assert to in {"C1","C2","C4"} and len(body.splitlines())<=15
-    assert kind in {"INFO","FINDING","CHANGE_REQUEST","LEASE_REQUEST","MERGE_READY","ACK","REJECT","FREEZE"}
-    with (LANES/("INBOX_"+to+".md")).open("a+") as f:
-        fcntl.flock(f,fcntl.LOCK_EX);f.seek(0)
-        marker=f"FROM C3 TO {to} ID {message_id} TYPE {kind}"
-        if marker in f.read():return False
-        f.write(f"\n## {datetime.now(timezone.utc).isoformat()} {marker}\n{body.rstrip()}\n")
-        f.flush()
+HEADER = re.compile(r'^## (\S+) FROM C3 TO (C[124]) ID ([A-Za-z0-9._-]+) TYPE ([A-Z_]+)$', re.M)
+
+
+def append_item(path, header, body, *, validate_body=False):
+    match = HEADER.fullmatch(header)
+    if not match:
+        raise ValueError('Invalid C3 mailbox header')
+    with path.open('a+') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        stream.seek(0)
+        contents = stream.read()
+        for found in HEADER.finditer(contents):
+            if found[3] != match[3]:
+                continue
+            if found.group(2, 4) != match.group(2, 4):
+                raise ValueError('Mailbox ID already belongs to another item')
+            saved = contents[found.end():].split('\n## ', 1)[0].strip()
+            if validate_body and saved != body.strip():
+                raise ValueError('Mailbox ID already has a different body')
+            return False
+        stream.write(f'\n{header}\n\n{body.strip()}\n')
+        stream.flush()
+        os.fsync(stream.fileno())
     return True
+
+
+def point_to_outbox(header):
+    _, to, message_id, _ = HEADER.fullmatch(header).groups()
+    body = f'Full item {message_id} is in [OUTBOX_C3.md](OUTBOX_C3.md).'
+    return append_item(LANES / f'INBOX_{to}.md', header, body)
+
+
+def recover_pointers():
+    with (LANES / 'OUTBOX_C3.md').open() as stream:
+        fcntl.flock(stream, fcntl.LOCK_SH)
+        headers = [m[0] for m in HEADER.finditer(stream.read())]
+    return sum(point_to_outbox(header) for header in headers)
+
+
+def send(to, message_id, kind, body):
+    if not body.strip() or '\n## ' in body:
+        raise ValueError('Expected one nonempty mailbox item')
+    header = f'## {datetime.now(timezone.utc).isoformat()} FROM C3 TO {to} ID {message_id} TYPE {kind}'
+    created = append_item(LANES / 'OUTBOX_C3.md', header, body, validate_body=True)
+    delivered = point_to_outbox(header)
+    return created or delivered
+
 
 def update_status(pushed_head,work,need="none"):
     active=[]
