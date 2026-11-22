@@ -173,6 +173,35 @@ FAD-CLAP đo khoảng cách phân bố embedding tới bản sạch. Giá trị 
 | FOCUS (28 / 140) | −0,03703 [−0,08114 đến +0,00178] | +0,01100 [+0,00494 đến +0,01644] |
 | Bản phối có giọng (17 / 119) | −0,00994 [−0,03528 đến +0,02606] | +0,00811 [+0,00331 đến +0,01381] |
 
+### Chất lượng khi bật adapter so với mốc w=0
+
+Bật bản đầy đủ ở w=0,50 làm ViSQOL trên FOCUS tăng +0,13161 MOS-LQO [CI95 +0,09404 đến +0,16925] so với chính decoder khi tắt adapter. FAD-CLAP tăng +0,01490 [−0,01995 đến +0,04045]. C3 đã chấm mốc w=0 trên đủ 224 biến thể DEV_FIT thuộc danh mục SonicMaster đã thấy khi huấn luyện. Bản đầy đủ, bản bỏ stem và bản bỏ nhãn cho cùng PCM của E3 tại mốc này. Bảng đo tác động của việc bật toàn bộ cấu hình ở các mức w đã định. Phép so full với từng ablation đang bật đo đóng góp có điều kiện của từng đầu vào. [Waveform bỏ nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-fit32-r1/collected/iad-render-runtime/result.json) · [Waveform bỏ stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-fit32-r1/collected/iad-render-runtime/result.json)
+
+| Tập (bài / biến thể) | w của bản đầy đủ | ΔPQ [CI95] | ΔViSQOL (MOS-LQO) [CI95] | ΔFAD-CLAP [CI95] |
+|---|---:|---:|---:|---:|
+| FOCUS (28 / 140) | 0,25 | −0,01051 [−0,03425 đến +0,01270] | +0,08486 [+0,06074 đến +0,10852] | +0,00046 [−0,03346 đến +0,02321] |
+| FOCUS (28 / 140) | 0,50 | −0,04714 [−0,10573 đến +0,01462] | +0,13161 [+0,09404 đến +0,16925] | +0,01490 [−0,01995 đến +0,04045] |
+| FOCUS (28 / 140) | 0,75 | −0,09531 [−0,18602 đến +0,00023] | +0,12683 [+0,08225 đến +0,17283] | +0,03515 [+0,00554 đến +0,06296] |
+| FOCUS (28 / 140) | 1,00 | −0,16431 [−0,27201 đến −0,05114] | +0,09089 [+0,03841 đến +0,14482] | +0,06673 [+0,02170 đến +0,11133] |
+| DEV_FIT32 (32 / 224) | 0,50 | −0,06946 [−0,11864 đến −0,01696] | +0,12076 [+0,08550 đến +0,15599] | +0,02434 [+0,01036 đến +0,04257] |
+| Bản phối có giọng (17 / 119) | 0,50 | −0,09116 [−0,17529 đến +0,00546] | +0,13563 [+0,09270 đến +0,17669] | +0,02885 [+0,00413 đến +0,05706] |
+
+Mỗi hàng dùng các giá trị ở w được ghi trừ giá trị ở w=0 trên cùng nguồn và biến thể. C3 lấy lại nguồn 10.000 lần cho từng CI95. So với w=0, bốn CI95 của hiệu ViSQOL trên FOCUS đều nằm trên 0. Ở w=0,75 và 1, cả hai CI95 của hiệu FAD-CLAP so với mốc tắt cũng nằm trên 0. [Hiệu PQ và ViSQOL ghép theo nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/e3_paired.csv) · [Hiệu FAD-CLAP của cả phân bố trong từng lượt nguồn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/fad32.csv)
+
+Mốc tham chiếu giải thích sự đổi dấu của ước lượng FAD-CLAP trên FOCUS. C3 đo được w=0 trừ S là −0,05193 [CI95 −0,07717 đến −0,02179]. Cộng hiệu này với +0,01490 của bản đầy đủ trừ w=0 thu được −0,03703 của bản đầy đủ trừ S. S là bản PCM16 của tác giả, còn mốc tắt giữ cùng đường giải mã lại và định dạng FLOAT với ứng viên. [Ba hiệu FAD ghép trực tiếp](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/fad32.csv) · [Định nghĩa hai mốc waveform](#waveform-và-mốc-tham-chiếu)
+
+#### ViSQOL và PQ trên cùng bài khi bật bản đầy đủ
+
+Trên FOCUS, ViSQOL tăng trên 26/28 bài khi chuyển từ w=0 sang w=0,50. Trong số đó, 19 bài có Audiobox PQ giảm và bảy bài có PQ tăng. Trên 17 bài có giọng, 16 bài tăng ViSQOL, trong đó 15 bài có PQ giảm và một bài có PQ tăng.
+
+| Tập (bài / biến thể) | ViSQOL tăng | ViSQOL tăng và PQ giảm | ViSQOL tăng và PQ giữ hoặc tăng |
+|---|---:|---:|---:|
+| FOCUS (28 / 140) | 26/28 (92,9% [82,1 đến 100,0]) | 19/28 (67,9% [50,0 đến 85,7]) | 7/28 (25,0% [10,7 đến 42,9]) |
+| DEV_FIT32 (32 / 224) | 28/32 (87,5% [75,0 đến 96,9]) | 23/32 (71,9% [56,3 đến 87,5]) | 5/32 (15,6% [3,1 đến 28,1]) |
+| Bản phối có giọng (17 / 119) | 16/17 (94,1% [82,4 đến 100,0]) | 15/17 (88,2% [70,6 đến 100,0]) | 1/17 (5,9% [0,0 đến 17,6]) |
+
+C2 lấy điểm trung bình trên các biến thể của mỗi bài trong từng panel rồi mới so dấu. Tập biến thể của cùng một bài có thể khác giữa FOCUS và toàn DEV_FIT32. Mẫu số của mỗi tỷ lệ là toàn bộ số bài có đủ cặp ViSQOL và PQ trong panel đó. Các khoảng trong bảng là CI95 của tỷ lệ phần trăm từ 10.000 lượt lấy mẫu lại theo bài, seed 20261120. Ở cả ba panel, số bài tăng ViSQOL và có PQ bằng đúng mốc tắt là 0. Ở hai ablation, C3-v35-029 đã có PQ cho mọi bài. Số bài có đủ cặp ViSQOL giữa w=0,50 và w=0 của từng ablation hiện là 0. [Tỷ lệ, CI95 và số bài đủ từng chỉ số](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-off-quality32-r1/collected/round2-quality/off_quality.csv) · [Hiệu theo từng bài](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-off-quality32-r1/collected/round2-quality/off_quality_sources.csv)
+
 ### Power của toàn luật G1 tại điểm vòng hai đã khóa
 
 C3 mô phỏng đủ 12 điều kiện cho `prompt-vocal` w=0,50 trên phân bố 28 nguồn FOCUS/140 biến thể của DEV_FIT. Trong kịch bản thiết kế của C1, power tăng từ 0,09% ở n=64 lên 22,91% ở n=256. Mục tiêu trước cổng là 80%. Mô phỏng giả định ứng viên hơn blend khớp PQ và DFT0 w=1 ở cả hai fidelity. Hiệu giả định trước mỗi đối chứng là +0,03 Mel-SSIM và +0,5 dB Multi-Mel-SNR. Hiệu PQ trước DFT0 và các hiệu bảo vệ bằng 0. C3 dùng 10.000 lượt hiệu chuẩn và 10.000 lượt thử độc lập ở mỗi cỡ mẫu. Khoảng Wilson lượng hóa sai số Monte Carlo khi giữ cố định phân bố FIT và bộ hiệu chuẩn. [Toàn bộ 65 kịch bản](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7c4599e5663e9ea40e91b3094f046db092800b81/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv)

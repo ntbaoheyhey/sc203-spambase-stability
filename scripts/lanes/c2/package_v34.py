@@ -32,6 +32,7 @@ C2_ROUND2_FREEZE = '358a4e64bb7094e3f13d962421bdbb89daa95906'
 C2_ABLATION_RELEASE = '42eb71dbfa68bf430a00efe6f7a508f742b2b1c9'
 E3_OFF_ARM = 'IAD_SONIC_w0000'
 ABLATION_CLAIMS = {'no-prompt': 'H-C1', 'no-vocal': 'H-C2'}
+QUALITY_TASKS = ('round2-quality', 'round2-xband-quality', 'round2-off-quality')
 
 
 def sha(data):
@@ -101,6 +102,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         purpose = 'Measure how matching control PQ changes raw KL, LSD and ViSQOL contrasts and report FAD at equal strength'
         if spec.get('xband_only'):
             planned_sources, purpose = 28, 'Separate the locked xband contribution at FOCUS PQ from the quality effects at xband PQ'
+        elif spec.get('off_only'):
+            purpose = 'Measure which songs gain ViSQOL with lower or preserved PQ when the frozen adapters are activated'
     elif entry == 'main_round2_stem':
         planned_sources, purpose = 17, 'Compare frozen prompt-vocal stem recovery with ' + spec['control'] + ' on vocal sources'
     elif entry == 'main_vocal_mix_sources':
@@ -279,7 +282,7 @@ def round2_selection(args):
                 output, [output], gpu=False)
 
 
-def round2_reference(args, *, control=None, stem_releases=(), quality=False, xband_only=False):
+def round2_reference(args, *, control=None, stem_releases=(), quality=False, xband_only=False, off_only=False):
     pin, root = operating_release(*args.operating_release)
     result_path = 'outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json'
     selection = json.loads(subprocess.check_output(['git', 'show', C2_ROUND2_FREEZE + ':' + result_path], cwd=ROOT))
@@ -320,12 +323,20 @@ def round2_reference(args, *, control=None, stem_releases=(), quality=False, xba
             folder = 'round2-quality/'
             result = folder + 'result.json'
             collect = [result]
-            spec['xband_only'] = xband_only
+            spec.update(xband_only=xband_only, off_only=off_only)
             if not xband_only:
-                collect.extend([folder + 'panel_quality.csv', folder + 'paired_sources.csv'])
+                spec['off_arms'] = {name: [grid[spec['frozen_index']], grid[0]]
+                                    for name, grid in {'prompt-vocal': target_grid, **grids}.items()}
+                files['target_fad.csv'] = subprocess.check_output(
+                    ['git', 'show', target_pin + ':' + target_root + '/fad32.csv'], cwd=ROOT, text=True)
+                files['quality_off_v35.py'] = (SCRIPTS / 'quality_off_v35.py').read_text()
+                collect.extend([folder + 'off_quality.csv', folder + 'off_quality_sources.csv'])
+                if not off_only:
+                    collect.extend([folder + 'panel_quality.csv', folder + 'paired_sources.csv'])
             band_table = '/round_two_xband_variants.csv'
-            listed = subprocess.check_output(['git', 'ls-tree', '--name-only', pin, '--', root + band_table], cwd=ROOT, text=True)
-            if listed.strip():
+            has_band = not off_only and subprocess.check_output(
+                ['git', 'ls-tree', '--name-only', pin, '--', root + band_table], cwd=ROOT, text=True).strip()
+            if has_band:
                 spec['xband_members'] = {r['row_id']: r['source_id'] for r in request['items'] if r['split'] == 'DEV_FIT'
                                          and r['types'] == ['xband'] and not r['hidden_clipping'][0]}
                 for name, rev, directory in [('xband_target.csv', target_pin, target_root),
@@ -809,7 +820,7 @@ if __name__ == '__main__':
     parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke',
                                           'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
                                           'round2-xband','round2-xband-panel','round2-stem','round2-vocal-mix-sources',
-                                          'round2-vocal-pq-adjustment','round2-quality','round2-xband-quality','round2-gates'), default='render')
+                                          'round2-vocal-pq-adjustment',*QUALITY_TASKS,'round2-gates'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3', 'both'),
                         help='Source-paired reference for the frozen prompt-vocal operating point')
@@ -825,7 +836,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.claim_id is None:
         args.claim_id = dict(ABLATION_CLAIMS, e3='H-C1', both='H-C1/H-C2').get(args.control, 'C1b')
-        if args.task in ('round2-quality', 'round2-xband-quality'):
+        if args.task in QUALITY_TASKS:
             args.claim_id = 'H-C1/H-C2'
         elif args.task == 'round2-gates':
             args.claim_id = 'H-C1'
@@ -843,7 +854,7 @@ if __name__ == '__main__':
         parser.error('Use --probe-jobs FULL NO_PROMPT NO_VOCAL with --task round2-probes')
     if (args.task in ('round2-selection', 'round2-reference', 'round2-source-pairs', 'round2-stem',
                       'round2-xband', 'round2-xband-panel', 'round2-vocal-mix-sources',
-                      'round2-vocal-pq-adjustment', 'round2-quality', 'round2-xband-quality')) != bool(args.operating_release):
+                      'round2-vocal-pq-adjustment', *QUALITY_TASKS)) != bool(args.operating_release):
         parser.error('Supply --operating-release C3_REVISION C3_JOB for a round-two operating table analysis')
     if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
@@ -861,9 +872,10 @@ if __name__ == '__main__':
         round2_selection(args)
     elif args.task in ('round2-vocal-mix-sources', 'round2-vocal-pq-adjustment'):
         round2_vocal_mix_sources(args, adjustment=args.task == 'round2-vocal-pq-adjustment')
-    elif args.task in ('round2-reference', 'round2-source-pairs', 'round2-stem', 'round2-quality', 'round2-xband-quality'):
+    elif args.task in ('round2-reference', 'round2-source-pairs', 'round2-stem', *QUALITY_TASKS):
         round2_reference(args, control=args.control, stem_releases=args.stem_release,
-                         quality=args.task in ('round2-quality', 'round2-xband-quality'), xband_only=args.task == 'round2-xband-quality')
+                         quality=args.task in QUALITY_TASKS, xband_only=args.task == 'round2-xband-quality',
+                         off_only=args.task == 'round2-off-quality')
     elif args.task in ('round2-xband', 'round2-xband-panel'):
         round2_xband(args, panel=args.task == 'round2-xband-panel')
     else:

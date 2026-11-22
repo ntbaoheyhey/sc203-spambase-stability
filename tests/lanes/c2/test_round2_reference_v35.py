@@ -69,6 +69,7 @@ class FrozenReferenceComparison(unittest.TestCase):
         ref = families[0] + '_w0500'
         fad = ('scope,arm,reference,n_sources,n_pairs,seed,draws,status,mean,lo,hi\n'
                f'FOCUS_union,{target},{ref},28,140,20261120,10000,COMPLETE,.125,-.01,.15\n'
+               f'FOCUS_union,{target},IAD_PLABELS_VSTEM_SONIC_w0000,28,140,20261120,10000,COMPLETE,.055,.01,.09\n'
                f'vocal_panel,{target},{ref},16,112,20261120,0,INSUFFICIENT_COMPLETE_SOURCES,,,\n')
         fad_k4 = f'scope,arm,reference,k4_status\nFOCUS_union,{target},{ref},MATCH\n'
         spectral = io.StringIO()
@@ -126,6 +127,15 @@ class FrozenReferenceComparison(unittest.TestCase):
                 pkg.round2_reference(args, quality=True)
             folder = jobs / args.job_id
             subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
+            with (folder / 'round2-quality/off_quality.csv').open() as f:
+                activation = {(r['scope'], r['system']):r for r in csv.DictReader(f)}
+            activated = activation['FOCUS_union','no-vocal']
+            self.assertEqual((activated['n_sources'], activated['visqol_up'], activated['up_preserved_pq']), ('28','28','28'))
+            self.assertEqual(activated['fad_status'], 'NOT_RELEASED')
+            null = activation['FOCUS_union','no-prompt']
+            self.assertEqual((null['n_sources'], null['pq_sources'], null['up_lower_pq']), ('0','28',''))
+            full = activation['FOCUS_union','prompt-vocal']
+            self.assertEqual((full['status'], full['fad_status'], full['fad_delta']), ('MISSING','COMPLETE','0.055'))
             with (folder / 'round2-quality/panel_quality.csv').open() as f:
                 rows = list(csv.DictReader(f))
             lookup = {(r['scope'], r['control'], r['comparison'], r['metric']): r for r in rows}
