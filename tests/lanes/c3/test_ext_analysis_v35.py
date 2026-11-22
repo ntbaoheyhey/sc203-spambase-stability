@@ -7,12 +7,30 @@ from unittest.mock import patch
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[3]
-sys.path.insert(0,str(ROOT/'src/lanes/c3'))
+sys.path[:0] = [str(ROOT/'src/lanes/c3'), str(ROOT/'scripts/lanes/c3')]
 import ext_summary_v35 as panel
+import run_ext_summary_v35 as runner
 from sonic_val_precision_v35 import matched
 
 
 class ExternalAnalysis(unittest.TestCase):
+    def test_summary_uses_each_exact_producer_before_save(self):
+        same_owner = 'vanthinhh/sc203-c3-v34-ext-assess-mix-s001-blend-r1'
+        slug = 'sc203-c3-v34-ext-assess-mix-s002-s004-xs-r1'
+        wrong, original = 'vanthinhh/'+slug, 'cementtttt/'+slug
+        spec = dict(part='matched', refs=[same_owner, wrong])
+        def state(owner, ref):
+            self.assertEqual(owner, ref.split('/')[0])
+            return ('COMPLETE' if ref in (same_owner, original) else None), {}
+        with patch.object(runner, 'exact_ref_before_submit', side_effect=state), \
+             patch.object(runner, 'program', return_value='worker'), patch.object(runner, 'submit') as save:
+            with self.assertRaisesRegex(ValueError, wrong):
+                runner.submit_summary('vanthinhh', 'summary', spec)
+            save.assert_not_called()
+            spec['refs'] = [same_owner, original]
+            runner.submit_summary('vanthinhh', 'summary', spec)
+            save.assert_called_once_with('vanthinhh', 'summary', 'worker', kernels=[same_owner, original], timeout=2700)
+
     def test_all_roots_on_nonmonotone_curve(self):
         curve=np.zeros((17,3))
         curve[:,0]=np.r_[.5,[0,1,.5,.5]+[1]*12]

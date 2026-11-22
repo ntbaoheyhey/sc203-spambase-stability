@@ -30,32 +30,30 @@
 \maketitle
 \noindent\textbf{Internal draft. Exploratory development results.}\par
 \begin{abstract}
-Generative music restoration can improve apparent quality while changing
-details of the original recording. We study input-aware decoding (IAD)
-for a frozen SonicMaster restorer and Oobleck autoencoder. Residual
-adapters give the decoder access to multiscale features of the degraded
-input. We compare IAD with a waveform blend of that input and the
-SonicMaster output at matched Audiobox predicted quality (PQ).
-In a four-track pilot with clean latents, IAD exceeded blend on both
-fidelities at one matched point. On 32 development tracks from the
-restorer's training catalog, swapping inputs at fixed predicted latents
-moved the mixture-only model's output toward the donor and increased
+Generative music restoration can alter details of the original recording.
+We study input-aware decoding (IAD) for a frozen SonicMaster restorer
+and Oobleck autoencoder. Residual adapters read multiscale features
+of degraded audio. We compare IAD with a waveform blend at matched
+Audiobox predicted quality (PQ). On four tracks with clean latents, IAD
+exceeded blend on both fidelities at one match. On 32 development tracks
+from the restorer's training catalog, swapping inputs at fixed predicted
+latents moved the mixture-only output toward the donor and increased
 clean-target error at every positive strength tested.
-On the prespecified FOCUS panel (28 tracks, 140 pairs), the frozen
-decoder with degradation labels and an estimated vocal stem ($w=0.50$)
-improved Mel-SSIM by $0.070$ (95\% CI $[0.037,0.090]$) over matched
-blend. The Multi-Mel-SNR difference was $+0.268$~dB
-($[-0.027,0.627]$). Both intervals use
-the 9,768 of 10,000 track resamples with a PQ match. Against the
-mixture-only decoder, differences were $+0.00278$ Mel-SSIM
+On the prespecified FOCUS panel (28 tracks, 140 pairs), the decoder
+conditioned on degradation labels and an estimated vocal stem (H-C1,
+$w=0.50$) differed from matched blend by $+0.070$ Mel-SSIM
+(95\% CI $[0.037,0.090]$) and $+0.268$~dB Multi-Mel-SNR
+($[-0.027,0.627]$). Both intervals use 9,768/10,000 matched track draws. Against the mixture-only
+decoder, the differences were $+0.00278$ Mel-SSIM
 $[-0.02953,0.01377]$ and $+0.01947$~dB $[-0.02590,0.09652]$
-(9,990/10,000 matches).
-On 17 vocal tracks (119 pairs), the full model recovered 9.8--12.2
-percentage points more of the excess vocal distance than matched blend
-across three separators. Adding the stem with decoder labels fixed
-improved recovery for all three. Vocal recovery intervals for adding
-decoder labels with the stem present included zero. The full decision rule fell below
-the target power at every planned sample size in simulation.
+(9,990/10,000 matches). On 17 vocal tracks (119 pairs), H-C1 recovered
+9.8--12.2 percentage points more excess vocal distance than matched
+blend across three separators. Adding the stem with labels fixed improved
+recovery for all three. Intervals for adding labels with the stem fixed
+included zero. On 20 supplementary MedleyDB tracks, mean H-C1 PQ
+exceeded the blend range. Of 10,000 track resamples, 1,318 matched,
+and none favored H-C1 on either mixture fidelity. Simulated power for
+the full decision rule fell below target at every planned sample size.
 \end{abstract}
 
 \section{Introduction}
@@ -78,28 +76,31 @@ exposure is uncertain. MedleyDB supplies recorded vocals.
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{1pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
-Endpoint & SonicMaster Dev & s001 pooled & s001 dark EQ\\
+ & & \multicolumn{3}{c}{MedleyDB}\\
+\cmidrule(l){3-5}
+Endpoint & Dev & $n$ & Pooled & Dark EQ\\
 \midrule
-Mel-SSIM & \scoreci{+.070}{.037}{.090} & \scoreci{\text{---}}{-.217}{-.010} & \scoreci{+.005}{-.176}{.055}\\
-MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & \scoreci{\text{---}}{-14.282}{-.082} & \scoreci{-.261}{-10.824}{.734}\\
-ViSQOL & \scoreci{+.091}{.048}{.128} & \scoreci{\text{---}}{-.502}{-.199} & \scoreci{-.922}{-1.032}{-.607}\\
-HTDemucs & \scoreci{+.067}{.051}{.088} & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
-SCNet-small & \scoreci{+.057}{.037}{.078} & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
-Mel-Band RF & \scoreci{+.070}{.055}{.088} & \scoreci{\text{---}}{-.131}{-.024} & \scoreci{+.119}{-.184}{.213}\\
+Mel-SSIM & \scoreci{+.070}{.037}{.090} & 20 & \scoreci{\text{---}}{-.183}{-.084} & \scoreci{-.011}{-.196}{.030}\\
+MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & 20 & \scoreci{\text{---}}{-9.375}{-1.368} & \scoreci{-.610}{-12.509}{.054}\\
+ViSQOL & \scoreci{+.091}{.048}{.128} & 5 & \scoreci{\text{---}}{-.502}{-.199} & \scoreci{-.922}{-1.032}{-.607}\\
+HTDemucs & \scoreci{+.067}{.051}{.088} & 5 & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
+SCNet-small & \scoreci{+.057}{.037}{.078} & 5 & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
+Mel-Band RF & \scoreci{+.070}{.055}{.088} & 5 & \scoreci{\text{---}}{-.131}{-.024} & \scoreci{+.119}{-.184}{.213}\\
 \bottomrule
 \end{tabular*}
 \endgroup
-% C3-v35-070, sc203-c3-v34-ext-matched-s001-all-k4-r1/matched.csv.
-\caption{Positive favors H-C1 over blend at matched mixture PQ.
-Dev used 28 tracks/140 mixtures (9,768 matches) and 17/119 vocals
-against $z(C)$ (9,950). MedleyDB s001 used recorded vocals on five
-tracks. Pooled H-C1 PQ exceeded the blend maximum (6.907 vs.\ 6.777,
-20 variants). Of 10,000 draws, 865 matched by track and 832 by artist.
-Each separator favored H-C1 in 17/10,000 track draws. Only dark EQ
-matched by fault ($\alpha=.234$, 5 variants, 9,127 matches).
-Brackets are conditional 95\% track intervals.}
+% C3-v35-070 and C3-v35-071: ext-matched-s001-all-k4-r1 and ext-pq-mix-s001-s004-k4-r2, matched.csv.
+\caption{Positive favors H-C1 over matched blend. SonicMaster Dev
+uses 28 tracks/140 mixtures (9,768 matches) and 17/119 vocals against
+$z(C)$ (9,950). Each MedleyDB track has four variants. At $n=20$
+(17 artists), pooled H-C1 PQ exceeded the blend maximum (7.464
+vs.\ 7.433). Among 10,000 draws, 1,318 matched by track and 2,037
+by artist, with zero positive draws for either metric. At $n=5$,
+865 and 832 matched, with 17 positive track draws per vocal endpoint
+against recorded stems. Only dark EQ matched by fault on both panels.
+Dashes mark absent mean crossings. Brackets give conditional 95\% track intervals.}
 \label{tab:matchedmethod}
 \end{table}
 
@@ -118,9 +119,8 @@ observation: reverberant phase can impair speech quality.
 StableSR~\cite{stablesr} varies the strength of decoder conditioning
 to study the fidelity--realism tradeoff in images.
 
-Blending tests how much fidelity can be recovered by mixing alone.
-An otherwise matched adapter reading $S$ tests whether $X$ supplies
-information beyond adaptation to predicted latents.
+Blend measures fidelity recovered by mixing alone. An otherwise matched
+adapter reading $S$ tests for added information from $X$.
 
 \clearpage
 \section{Input-Aware Decoding}
@@ -450,10 +450,9 @@ DFT0 & \scoreci{-0.101}{-0.177}{-0.017} & \scoreci{-0.122}{-0.167}{-0.081} & \sc
 \bottomrule
 \end{tabular}
 \endgroup
-\caption{Absolute E3 scores use 32 tracks (224 pairs). Contrasts
-use these tracks or the FOCUS/vocal subset (28 tracks, 140 pairs).
-Brackets give pointwise 95\% intervals. Blend intervals use the
-indicated matches out of 10,000 draws. MMSNR is Multi-Mel-SNR.
+\caption{E3 levels use 32 tracks/224 pairs. Contrasts use all tracks
+or FOCUS/vocal (28/140). Brackets give pointwise 95\% intervals.
+Blend counts are matches in 10,000 draws. MMSNR denotes Multi-Mel-SNR.
 Lower FAD-CLAP is better.}
 \label{tab:primary}
 \end{table}
@@ -464,18 +463,16 @@ $+0.6341$ dB Multi-Mel-SNR ($[0.3018,0.9785]$), and
 $-0.16773$ PQ ($[-0.26043,-0.06742]$).
 
 \subsection{Matched-Quality Comparison}
-Each track draw yields a target PQ and blend curve. We interpolate
-all crossings, including both ends of flat matches, and take the
-highest blend fidelity per metric. We report coverage and conditional
-intervals. A draw without a crossing counts as a gate failure.
+Each draw yields a PQ target and a blend curve. We take the best blend
+per metric across all crossings, including both ends of a flat match.
+Intervals use matched draws. Missing crossings count as gate failures.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\columnwidth]{frozen_matched_blend.pdf}
-\caption{Frozen prompt-vocal ($w=0.50$) minus blend at each panel's
-mixture PQ. Rows give tracks and matches out of 10,000 draws.
-Bars show pointwise 95\% intervals on matched draws. All scores
-use whole mixes, and the track panels overlap.}
+\caption{Frozen prompt-vocal ($w=0.50$) minus matched blend.
+Rows count tracks and PQ matches in 10,000 draws. Bars give pointwise
+95\% intervals on matched draws for whole mixes. Panels overlap.}
 \label{fig:frozenblend}
 \end{figure}
 
@@ -489,34 +486,35 @@ At $w=0.25$, E3 matched blend at PQ 7.61925 on all tracks and
 Both FOCUS intervals spanned zero on both grids (Table~\ref{tab:primary}).
 
 % C3-v35-027: matched_lsd_visqol.csv, FOCUS_union, C2-147.
-On FOCUS (28 tracks, 140 pairs), prompt-vocal ($w=0.50$) minus
-matched blend (Figure~\ref{fig:frozenblend}) at PQ 7.53381 was $+0.07014$ Mel-SSIM (95\% CI
-$[0.03734,0.08959]$) and $+0.268$ dB Multi-Mel-SNR
-$[-0.027,0.627]$. Log-spectral distance changed by $-2.55$ dB
-$[-3.41,-1.55]$ and ViSQOL by $+0.09088$ $[0.04828,0.12767]$.
-Against E3 at that PQ, the latter changes were $-0.02$ dB
-$[-0.28,0.65]$ and $-0.00178$ $[-0.01227,0.01182]$. Intervals
-use 9,768 blend and 9,990 E3 matches from 10,000 draws.
+On FOCUS (28 tracks/140 pairs, PQ 7.53381), H-C1 minus matched
+blend (Figure~\ref{fig:frozenblend}) was $+0.07014$ Mel-SSIM
+$[0.03734,0.08959]$ and $+0.268$~dB Multi-Mel-SNR $[-0.027,0.627]$.
+LSD changed by $-2.55$~dB $[-3.41,-1.55]$ and ViSQOL by $+0.09088$
+$[0.04828,0.12767]$. Against E3 at the same PQ, the differences in LSD
+and ViSQOL were $-0.02$~dB $[-0.28,0.65]$ and $-0.00178$
+$[-0.01227,0.01182]$. The 95\% intervals use 9,768 blend and 9,990 E3
+matches out of 10,000 draws.
 % C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv.
 
+% C3-v35-072, ext-spectral-s001-s004-k4-r1/matched.csv, dark / lsd / song.
+On MedleyDB dark EQ (20 tracks), H-C1 exceeded matched blend in
+log-spectral distance by $12.85$~dB (95\% CI $[11.08,15.09]$,
+9,992/10,000 track matches).
+
 \subsection{Inference and Gate Status}
-Fixed weights average variants within tracks. All systems and
-metrics share 10,000 track draws (seed 20261120), including the
-embeddings used to recompute FAD.
+We average variants within track. All metrics, including FAD from
+embeddings, share 10,000 track resamples (seed 20261120).
+G1 weights tracks equally across single dark EQ, multiband EQ,
+compression and volume faults plus all variants of vocal tracks.
+Four one-sided Holm-adjusted tests compare both fidelities with matched
+blend and frozen DFT0. PQ tests noninferiority to DFT0. The remaining
+safeguards use $S$. Attribution to $X$ requires both fidelity gains over
+PQ-matched IAD-$S$. Shuffling tests source correspondence.
 
-
-G1 pools single-effect dark EQ, multiband EQ, dynamic range
-compression and volume examples with all variants of vocal tracks.
-Each track has equal weight. Holm adjustment covers four
-one-sided tests of fidelity against matched blend and fixed DFT0.
-PQ must be non-inferior to DFT0. The other safeguards use $S$.
-Attribution to $X$ requires gains over matched IAD-$S$ on both
-fidelities. Input shuffling tests source correspondence.
-
-Up to four gate events ($\alpha=0.0125$ each) require fresh
-panels or validated reuse. GO expands evaluation, ITERATE allows
-one revision and KILL starts an analysis study. Power kept G1
-closed for E3 and prompt-vocal at all five sizes.
+At most four gate events ($\alpha=0.0125$ each) use fresh panels or
+validated reuse. GO expands evaluation, ITERATE allows one revision
+and KILL starts an analysis study. Power at all five sizes kept G1
+closed for E3 and H-C1.
 
 \clearpage
 \section{Degradation Analysis and Ablations}
@@ -745,30 +743,30 @@ credit. For the clean-only panel $\Delta=C_v-C$. Brackets give pointwise
 \end{table}
 
 \subsection{Planned Human Study}
-After freeze, members of our three-person team may join an internal
-webMUSHRA study~\cite{mushra,webmushra}. Twelve confirmation tracks
-each provide a 10-s excerpt selected by metadata. Blinded trials compare
-$X$, $S$, IAD, blend and the best eligible baseline with open and hidden
-references and 3.5/7 kHz anchors. After screening and two practice trials,
-listeners rate two randomized blocks (14 trials, two repeats). We will
-report actual participation, exclusions and three within-listener contrasts
-averaged over the panel, resampling tracks with listeners held fixed.
+After freeze, volunteers from the three-person team may rate one
+metadata-selected 10-s excerpt per confirmation track (12 tracks)
+in webMUSHRA~\cite{mushra,webmushra}. Blinded trials include $X$,
+$S$, IAD, blend, the best eligible baseline, open and hidden references,
+and 3.5/7 kHz anchors. Screening and two practice trials precede two
+randomized blocks (14 trials, two repeats). We report participation,
+exclusions and three within-listener contrasts averaged over tracks.
+Intervals resample tracks with listeners fixed.
 
 \subsection{Limitations and Interpretation}
 One codec and restorer, synthetic errors and possible artist or
 training overlap limit transfer to historical recordings.
 
 % C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv.
-On 28 FOCUS tracks (140 pairs), H-C1 minus $S$ gave $+0.13156$
+On FOCUS (28 tracks/140 pairs), H-C1 minus $S$ was $+0.13156$
 ViSQOL $[0.09398,0.16919]$ and $-0.03703$ FAD-CLAP
 $[-0.08114,0.00178]$. Both 95\% CIs cleared their margins
-($-0.02$, $+0.02$). Six of eight safeguard estimates met their
-margins. Multiband EQ error and raw KL exceeded theirs, with both
-CIs spanning the threshold. At equal $w=0.50$, FAD-CLAP
-changed by $+0.00592$ $[-0.00025,0.01178]$ when adding the
-stem and $-0.00195$ $[-0.00551,0.00058]$ when adding decoder
-labels (10,000 paired track resamples). Across all 32 tracks (224
-pairs), adding the stem raised FAD-CLAP by $0.00593$ $[0.00215,0.01037]$.
+($-0.02$, $+0.02$). Six of eight safeguard estimates met their margins.
+Multiband EQ error and raw KL exceeded theirs, with both CIs spanning
+the threshold. At $w=0.50$, FAD-CLAP changed by $+0.00592$
+$[-0.00025,0.01178]$ with the stem added and $-0.00195$
+$[-0.00551,0.00058]$ with labels added (10,000 paired track draws).
+On all 32 tracks/224 pairs, adding the stem raised FAD-CLAP by
+$0.00593$ $[0.00215,0.01037]$.
 % C3-v35-047: sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv.
 
 E3 exceeded the FOCUS raw KL margin of $0.00027433$ over $S$
@@ -793,14 +791,14 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-On 28 FOCUS tracks (140 pairs), Mel-SSIM improved over matched
-blend. The SNR interval spanned zero. With the other input present,
-adding the stem or labels raised ViSQOL by
-$0.03635$ $[0.02380,0.06000]$ or $0.00349$ $[0.00114,0.00673]$
-MOS-LQO (95\% CIs on 9,537 and 10,000 PQ matches).
-% C3-v35-046: sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv.
-On 17 vocal tracks, stem input improved recovery across all three
-separators. The gate remains closed.
+H-C1 improved Mel-SSIM over matched blend on 28 FOCUS tracks/140
+pairs. The SNR interval included zero. With the other input fixed,
+stem and label gains in ViSQOL were $0.03635$ $[0.02380,0.06000]$
+and $0.00349$ $[0.00114,0.00673]$ MOS-LQO (95\% CIs on 9,537 and
+10,000 matches). Stem input improved vocal recovery across three
+separators on 17 tracks. The pooled PQ match was absent on 20
+MedleyDB tracks. The gate remains closed.
+% C3-v35-046, matched_lsd_visqol.csv; C3-v35-071, ext-pq-mix-s001-s004-k4-r2/matched.csv.
 
 \clearpage
 \bibliography{references}

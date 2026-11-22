@@ -1,4 +1,4 @@
-Nhóm đã đóng D3 sau phép thử tách rồi phục hồi trên 15 bài có giọng. Ở hướng giải mã có nhìn đầu vào, H-C1 vượt blend cùng PQ trên khoảng cách stem của cả ba bộ tách ở 17 bài DEV_FIT. Thêm stem đầu vào khi giữ nhãn lỗi cải thiện hai chỉ số fidelity của bản phối trên 28 bài FOCUS và tăng mức phục hồi giọng theo cả ba bộ tách trên 17 bài có giọng. Khi giữ stem, thêm nhãn làm ViSQOL của bản phối tăng nhẹ. CI95 của phần tăng do nhãn ở hai chỉ số fidelity chính và ở ba phép đo phục hồi giọng đều chứa 0. G1 vẫn đóng. [Kết quả D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Đối chiếu giọng theo bộ tách](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Hai phép ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv) · [Sáu hiệu ViSQOL ở cùng PQ do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv)
+Nhóm đã đóng D3 sau phép thử tách rồi phục hồi trên 15 bài có giọng. Ở hướng giải mã có nhìn đầu vào, H-C1 vượt blend cùng PQ trên khoảng cách stem của cả ba bộ tách ở 17 bài DEV_FIT. Thêm stem đầu vào khi giữ nhãn lỗi cải thiện hai chỉ số fidelity của bản phối trên 28 bài FOCUS và tăng mức phục hồi giọng theo cả ba bộ tách trên 17 bài có giọng. Khi giữ stem, thêm nhãn làm ViSQOL của bản phối tăng nhẹ. CI95 của phần tăng do nhãn ở hai chỉ số fidelity chính và ở ba phép đo phục hồi giọng đều chứa 0. Khi mở rộng phép so bản phối tới 20 bài MedleyDB, PQ trung bình của H-C1 vượt mức cao nhất của blend. Chỉ 1.318/10.000 lượt lấy lại bài có giao để so hai chỉ số fidelity. G1 vẫn đóng. [Kết quả D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Đối chiếu giọng theo bộ tách](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Hai phép ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv) · [Sáu hiệu ViSQOL ở cùng PQ do C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-visqol32-r1/matched_lsd_visqol.csv) · [Hai chỉ số bản phối trên 20 bài MedleyDB](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-s004-k4-r2/matched.csv)
 
 # Báo cáo tiến độ cho thầy Triết và anh Minh Quân
 
@@ -104,7 +104,38 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 
 **Quy mô SonicMaster VAL cho phép ước lượng H-C1 chính xác đến đâu?** Với 279 bài và phân bố của 28 bài FOCUS phát triển, C3 dự báo nửa rộng CI95 là 0,00625 Mel-SSIM và 0,10190 dB Multi-Mel-SNR. Khi lấy lại chính pilot 200 lần, dải nửa rộng của Mel-SSIM là 0,00402–0,03285, vượt mục tiêu 0,015 ở đầu trên. Tất cả 10.000 lượt của pilot cố định có giao PQ ở n=279. Khi đổi pilot, phân vị tỷ lệ có giao trải từ 61,04% đến 100%. Nhóm giữ đủ số bài hợp lệ và sẽ báo cả lượt thiếu giao. Đây là mô phỏng thiết kế trước kết quả VAL. [Mô phỏng của C3 theo bài, endpoint và cỡ mẫu](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-sonic-val-precision-r2/matched_precision.csv)
 
-Trên MedleyDB, nhóm đã chuẩn bị cùng đầu vào cho 40 bài × 4 lỗi. C4 đã giao đủ 2.560 vị trí trên lưới blend cho 40 bài. Đến lô s004, C2 đã giao 80 bản phối H-C1 của 20 bài đầu. Các hiệu ở bảng dưới dùng năm bài của lô s001 đã được C3 kiểm độc lập. [Đầu ra H-C1 của lô s004](../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-s004-r1/collected/hc1/result.json) · [Chỉ mục các bản phối blend](../../outputs/lanes/c4/requests/v35_ext_blend.json)
+Trên MedleyDB, nhóm đã chuẩn bị cùng đầu vào cho 40 bài × 4 lỗi. C4 đã giao đủ 2.560 vị trí trên lưới blend cho 40 bài. Đến lô s004, C2 đã giao 80 bản phối H-C1 của 20 bài đầu. Hai chỉ số fidelity chính của bản phối đã được C3 tính lại trên 20 bài đầu. Phép so ViSQOL và giọng tới stem thu gốc có kết quả ghép trên năm bài của lô s001. [Đầu ra H-C1 của lô s004](../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-s004-r1/collected/hc1/result.json) · [Chỉ mục các bản phối blend](../../outputs/lanes/c4/requests/v35_ext_blend.json)
+
+**Trên 20 bài MedleyDB đầu tiên, lưới blend vẫn chưa đạt PQ trung bình của H-C1.** Bốn lô s001–s004 có 20/40 bài, 17 tên nghệ sĩ và 80/160 biến thể theo thiết kế. Khi cân đều bài, PQ của H-C1 là 7,46387, còn 16 mức blend trải từ 7,26415 đến 7,43255. Khi cân đều 17 tên nghệ sĩ trên cùng 20 bài và 80 biến thể, PQ đích là 7,40467 và đường trung bình cũng thiếu giao. C3 đã kiểm 3.200 thành phần từ năm lượt chấm gốc. [Tọa độ trên 20 bài](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-s004-k4-r2/arm_coordinates.csv) · [Phạm vi và nguồn điểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-s004-k4-r2/result.json)
+
+Bảng ghi H-C1 trừ blend mạnh nhất tại cùng PQ bản phối cho từng chỉ số. Hàng gộp dùng bốn biến thể mỗi bài. Mỗi hàng theo lỗi dùng một biến thể mỗi bài. Dấu gạch ngang ở cột α và ở hiệu nghĩa là lưới trung bình thiếu giao. Các khoảng 95% chỉ dùng những lượt có giao.
+
+| Panel | Cân đều | PQ đích | α tại giao | ΔMel-SSIM [CI95 có giao] | ΔMulti-Mel-SNR, dB [CI95 có giao] | Lượt có giao / thiếu giao |
+|---|---|---:|---:|---:|---:|---:|
+| Gộp | Bài | 7,46387 | — | — [−0,18325 đến −0,08396] | — [−9,37543 đến −1,36839] | 1.318 / 8.682 |
+| Gộp | Nghệ sĩ | 7,40467 | — | — [−0,19204 đến −0,06912] | — [−11,17029 đến −1,10927] | 2.037 / 7.963 |
+| Dark | Bài | 7,45550 | 0,22229 | −0,01057 [−0,19613 đến +0,03000] | −0,61045 [−12,50866 đến +0,05449] | 9.992 / 8 |
+| Dark | Nghệ sĩ | 7,40069 | 0,20915 | +0,00008 [−0,19616 đến +0,03977] | −0,44732 [−12,73614 đến +0,20054] | 9.966 / 34 |
+| Xband | Bài | 7,39828 | — | — [+0,00665 đến +0,12934] | — [−0,51978 đến +0,73314] | 500 / 9.500 |
+| Xband | Nghệ sĩ | 7,33683 | — | — [−0,01365 đến +0,12835] | — [−0,67845 đến +0,68284] | 731 / 9.269 |
+| Compression | Bài | 7,44079 | — | — [−0,21664 đến −0,05573] | — [−0,81242 đến +0,50672] | 1.854 / 8.146 |
+| Compression | Nghệ sĩ | 7,38250 | — | — [−0,21893 đến +0,12526] | — [−1,04167 đến +0,56315] | 2.576 / 7.424 |
+| Volume | Bài | 7,56091 | — | — [−0,11856 đến +0,01675] | — [−21,09678 đến +0,27634] | 1.311 / 8.689 |
+| Volume | Nghệ sĩ | 7,49865 | — | — [−0,17448 đến +0,01583] | — [−31,01354 đến +0,26123] | 2.441 / 7.559 |
+
+Ở panel gộp, cả hai chỉ số đều có 0/10.000 lượt vừa có giao vừa cho H-C1 cao hơn blend, theo cả hai cách cân. Mẫu số đã đăng ký bao gồm 8.682 lượt thiếu giao theo bài hoặc 7.963 lượt thiếu giao theo nghệ sĩ. Dark là lỗi duy nhất cho ước lượng điểm trên lưới trung bình ở cả hai cách cân. Cả hai khoảng ở dark đều chứa 0. Lô s001 dưới đây là tập con của bốn lô này. [Hiệu, nghiệm α và mẫu số cho cả hai cách cân](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-s004-k4-r2/matched.csv)
+
+**Ở lỗi dark EQ trên 20 bài, H-C1 có sai số phổ lớn hơn blend tại cùng PQ.** Cân đều bài và ghép tại α=0,22229 cho khoảng cách phổ logarit (LSD) là 20,09680 dB với H-C1 và 7,24842 dB với blend. Bảng dưới lấy giá trị của blend trừ H-C1 cho cả ba thước đo sai số. Dấu âm nghĩa là H-C1 có sai số lớn hơn. [Tọa độ và phép đo được C3 kiểm độc lập](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-spectral-s001-s004-k4-r1/matched.csv)
+
+| Panel · bài / biến thể | Thước đo | Hiệu [CI95 có giao] theo bài | Hiệu [CI95 có giao] theo nghệ sĩ |
+|---|---|---:|---:|
+| Gộp · 20 / 80 | LSD (dB) | — [−12,77378 đến −9,66987] | — [−12,84058 đến −9,44486] |
+| Gộp · 20 / 80 | Raw KL | — [−0,00036555 đến +0,00035848] | — [−0,00039548 đến +0,00034311] |
+| Dark · 20 / 20 | LSD (dB) | −12,84838 [−15,08791 đến −11,07891] | −12,47387 [−14,80075 đến −10,64469] |
+| Dark · 20 / 20 | Raw KL | +0,00003226 [−0,00025161 đến +0,00038229] | +0,00003755 [−0,00028110 đến +0,00043909] |
+| Dark · 20 / 20 | Sai số tuyệt đối của dark | −0,001512 [−0,003395 đến −0,000419] | −0,001383 [−0,003511 đến −0,000282] |
+
+Các khoảng gộp dùng 1.318 lượt theo bài và 2.037 lượt theo nghệ sĩ. Các khoảng ở dark dùng 9.992 và 9.966 lượt tương ứng, trên 10.000 lượt mỗi cách cân. C3 đã đọc lại 4.860 thành phần từ tám lượt chấm gốc. Trong 20 bài, 19 bài có stem thu gốc đạt ngưỡng và 5 bài đã đủ điểm giọng cho phép ghép. Tệp độ phủ liệt kê 3.696 ô thành phần chưa có điểm và 204 ô có stem dưới ngưỡng. [Các hàng theo từng lỗi và trọng số](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-spectral-s001-s004-k4-r1/matched.csv) · [Lý do thiếu theo thành phần](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-spectral-s001-s004-k4-r1/missing.csv)
 
 **Trên năm bài MedleyDB đầu tiên, lưới blend chưa đạt PQ trung bình của H-C1.** C3 đã kiểm độc lập 740 thành phần điểm bản phối của lô s001, gồm 5/40 bài và 20/160 biến thể theo thiết kế. Ở w=0,50, Audiobox PQ trung bình của H-C1 là 6,90722. Trên 16 mức blend, PQ trung bình trải từ 6,65511 ở X đến 6,77744 ở α=0,50. Vì vậy, phép nội suy đã khóa chưa cho ước lượng điểm H-C1 trừ blend ở cùng PQ trên đường trung bình của lô này. [Tọa độ của H-C1 và 16 nút blend](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/arm_coordinates.csv)
 
