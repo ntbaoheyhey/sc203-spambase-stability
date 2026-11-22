@@ -108,14 +108,34 @@ class FrozenReferenceComparison(unittest.TestCase):
         control_job = 'sc203-c3-stem-control-fixture'
         target_job = 'sc203-c3-stem-target-fixture'
         e3_job = 'sc203-c3-stem-e3-fixture'
+        joint_job = 'sc203-c3-stem-joint-fixture'
+        label_arms = dict(zip(grid, plan['controls']['H-C1']))
+        joint_pq = io.StringIO()
+        reader = csv.DictReader(io.StringIO(pq['control']))
+        writer = csv.DictWriter(joint_pq, fieldnames=reader.fieldnames, lineterminator='\n')
+        writer.writeheader()
+        for row in reader:
+            writer.writerow(row)
+            writer.writerow(dict(row, arm=label_arms[row['arm']], value=float(row['value']) + 1))
+        label_distances = [json.dumps(dict(row, arm=label_arms[row['arm']]))
+                           for row in map(json.loads, stems['control'].splitlines())]
         git_output = subprocess.check_output
 
+        control_blob = 'e' * 40
+
         def read_fixture(command, **options):
+            if command == ['git', 'cat-file', 'blob', control_blob]:
+                return stems['control']
             if command[:2] == ['git', 'show']:
                 key = command[2]
                 part = 'control' if control_job in key else 'target'
                 if key.endswith(':scripts/lanes/c2/compare_vocal_matched_pq.py'):
                     return (pkg.SCRIPTS / 'compare_vocal_matched_pq.py').read_text()
+                if joint_job in key:
+                    if key.endswith('/round_two_source_arm_metric.csv'):
+                        return joint_pq.getvalue()
+                    if key.endswith('/distances.jsonl'):
+                        return '\n'.join([stems['control'], *label_distances])
                 if e3_job in key:
                     if key.endswith('/round_two_source_arm_metric.csv'):
                         return pq['control'].replace('IAD_PLABELS_VNULL_SONIC_w', 'IAD_SONIC_w')
@@ -145,7 +165,8 @@ class FrozenReferenceComparison(unittest.TestCase):
                     patch.object(subprocess, 'check_output', side_effect=read_fixture):
                 with self.assertRaisesRegex(ValueError, 'No shared vocal source'):
                     pkg.round2_reference(args, control='no-vocal', stem_releases=[(pin, target_job)])
-                pkg.round2_reference(args, control='no-vocal', stem_releases=[(pin, target_job), (pin, control_job)])
+                pkg.round2_reference(args, control='no-vocal',
+                                     stem_releases=[(pin, target_job), ('blob:' + control_blob, control_job)])
                 args.job_id = 'c2-v34-stem-fixed-only-fixture'
                 pkg.round2_reference(args, control='no-vocal',
                                      stem_releases=[(pin, target_job), (pin, 'sc203-c3-stem-fixed-only-fixture')])
@@ -154,12 +175,15 @@ class FrozenReferenceComparison(unittest.TestCase):
                     (pin, control_job), (pin, 'sc203-c3-stem-conflict-fixture'), (pin, target_job)])
                 args.job_id, args.operating_release = 'c2-v34-stem-e3-fixture', (pin, e3_job)
                 pkg.round2_reference(args, control='e3', stem_releases=[(pin, e3_job)])
+                args.job_id, args.operating_release = 'c2-v34-stem-joint-fixture', (pin, joint_job)
+                pkg.round2_reference(args, control='both', stem_releases=[(pin, target_job), (pin, joint_job)])
             folder = jobs / 'c2-v34-stem-fixture'
             meta = pkg.read_json(folder / 'kernel-metadata.json')
             self.assertTrue(meta['is_private'])
             self.assertFalse(meta['enable_gpu'] or meta['enable_internet'] or meta['kernel_sources'] or meta['dataset_sources'])
             subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
             result = pkg.read_json(folder / 'round2-stem/result.json')
+            self.assertEqual(result['stem_releases'][1], ['blob:' + control_blob, pkg.c3_score_directory(control_job)])
             self.assertEqual((result['n_sources'], result['n_pairs'], result['eligible_sources'], result['eligible_pairs']),
                              (3, 21, 17, 119))
             self.assertEqual(result['matched_grid_sources'], 2)
@@ -192,6 +216,16 @@ class FrozenReferenceComparison(unittest.TestCase):
                 e3_rows = list(csv.DictReader(f))
             self.assertEqual({r['reference'] for r in e3_rows}, {'E3'})
             self.assertEqual({r['comparison'] for r in e3_rows}, {'same_w', 'same_w_on_matched_sources', 'matched_pq'})
+            folder = jobs / 'c2-v34-stem-joint-fixture'
+            subprocess.run([sys.executable, '-B', 'run.py'], cwd=folder, check=True)
+            joint = pkg.read_json(folder / 'round2-stem/result.json')
+            self.assertEqual((joint['fixed_sources'], joint['matched_grid_sources'], joint['n_pairs']), (3, 2, 14))
+            self.assertGreater(joint['draws_first_only'], 0)
+            self.assertGreater(joint['draws_second_only'], 0)
+            self.assertEqual(joint['draws_neither'], 0)
+            self.assertEqual(joint['draws'], joint['draws_both'] + joint['draws_first_only'] + joint['draws_second_only'])
+            self.assertEqual(joint['all_three_closer_draws'], joint['supported_draws'])
+            self.assertTrue(all(abs(value - 1/3) < 1e-12 for value in joint['recovery_gain'].values()))
 
     @unittest.skipUnless(importlib.util.find_spec('numpy'), 'The numerical worker uses NumPy')
     def test_packaged_job_keeps_pairing_roots_and_missing_support(self):

@@ -10,6 +10,7 @@ import io
 import json
 from math import isfinite
 from pathlib import Path
+import re
 import subprocess
 import zlib
 
@@ -183,13 +184,32 @@ def round2_probes(args):
                 output + 'result.json', [output + 'result.json', output + 'paired_train_probes.csv'], gpu=False)
 
 
-def operating_release(revision, job):
+def c3_score_directory(job):
     if Path(job).name != job or not job.startswith('sc203-c3-'):
         raise ValueError('Expected a released C3 DEV_FIT job directory')
+    return 'outputs/lanes/c3/devfit32_v34/' + job
+
+
+def operating_release(revision, job):
+    root = c3_score_directory(job)
     pin = subprocess.check_output(['git', 'rev-parse', '--verify', '--end-of-options', revision + '^{commit}'],
                                   cwd=ROOT, text=True).strip()
-    root = 'outputs/lanes/c3/devfit32_v34/' + job
     return pin, root
+
+
+def stem_distances_release(revision, job):
+    """Accept the immutable distance table when C3 has released it ahead of its next commit."""
+    if revision.startswith('blob:'):
+        root = c3_score_directory(job)
+        oid = revision.removeprefix('blob:')
+        if not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})', oid):
+            raise ValueError('Expected a full Git blob ID for the released distances.jsonl')
+        command = ['git', 'cat-file', 'blob', oid]
+        pin = revision
+    else:
+        pin, root = operating_release(revision, job)
+        command = ['git', 'show', pin + ':' + root + '/distances.jsonl']
+    return pin, root, subprocess.check_output(command, cwd=ROOT, text=True)
 
 
 def round2_selection(args):
@@ -234,18 +254,23 @@ def round2_reference(args, *, control=None, stem_releases=()):
     if control is not None:
         plan = comparisons['round2_ablation']
         target_grid = plan['target_grid']
+        target_pin, target_root = selection['c3_commit'], selection['c3_output']
+        files['target.csv'] = subprocess.check_output(
+            ['git', 'show', target_pin + ':' + target_root + '/' + source_table], cwd=ROOT, text=True)
+        spec.update(control=control, target_release=[target_pin, target_root])
+        if control == 'both':
+            if not stem_releases:
+                raise ValueError('Both ablations require their measured stem releases')
+            spec['joint_grids'] = {name: plan['controls'][claim] for name, claim in ABLATION_CLAIMS.items()}
+            package_round2_stem(args, spec, files, request, stem_releases)
+            return
         if control == 'e3':
             reference, grid = 'E3', spec['e3_grid']
         else:
             reference = ABLATION_CLAIMS[control]
             grid = plan['controls'][reference]
-        # C3 can deliver one control before the other or in a separate score release.
-        target_pin, target_root = selection['c3_commit'], selection['c3_output']
-        files['target.csv'] = subprocess.check_output(
-            ['git', 'show', target_pin + ':' + target_root + '/' + source_table], cwd=ROOT, text=True)
         same_w = grid[target_grid.index(target)]
-        spec.update(control=control, contrast=reference, control_grid=grid, same_w_control=same_w,
-                    target_release=[target_pin, target_root])
+        spec.update(contrast=reference, control_grid=grid, same_w_control=same_w)
         if stem_releases:
             package_round2_stem(args, spec, files, request, stem_releases)
             return
@@ -304,9 +329,11 @@ def package_round2_stem(args, spec, source_files, request, stem_releases):
     def released(pin, path):
         return subprocess.check_output(['git', 'show', pin + ':' + path], cwd=ROOT, text=True)
 
-    target, grid = spec['selected_arm'], spec['control_grid']
+    target = spec['selected_arm']
+    grids = spec.get('joint_grids') or {spec['control']: spec['control_grid']}
+    grid_arms = set().union(*grids.values())
     target_arms = {'S', target}
-    arms = target_arms.union(grid)
+    arms = target_arms | grid_arms
     members = [{key: r[key] for key in ('source_id', 'row_id', 'vocal_label')} for r in request['items']]
     vocal_rows = {r['row_id']: r['source_id'] for r in members if r['vocal_label'] == 'vocal'}
     groups = {}
@@ -326,7 +353,7 @@ def package_round2_stem(args, spec, source_files, request, stem_releases):
                             extrasaction='ignore', lineterminator='\n')
     writer.writeheader()
     pq_keys = set()
-    for table, wanted in [('target.csv', target_arms), ('round_two_source_arm_metric.csv', set(grid))]:
+    for table, wanted in [('target.csv', target_arms), ('round_two_source_arm_metric.csv', grid_arms)]:
         for row in csv.DictReader(io.StringIO(source_files[table])):
             sid = row['source_id']
             if (row['metric'] == 'pq' and row['arm'] in wanted and sid in groups and row['complete'] == 'True'
@@ -340,9 +367,9 @@ def package_round2_stem(args, spec, source_files, request, stem_releases):
     measured, distance_rows, pins = set(), [], []
     e3_rows, anchors = [], set()
     for revision, job in stem_releases:
-        pin, root = operating_release(revision, job)
+        pin, root, distances = stem_distances_release(revision, job)
         pins.append([pin, root])
-        for line in released(pin, root + '/distances.jsonl').splitlines():
+        for line in distances.splitlines():
             row = json.loads(line)
             key, arm, model = row['row_id'], row['arm'], row['model']
             if (key not in vocal_rows or vocal_rows[key] != row['source_id']
@@ -356,31 +383,43 @@ def package_round2_stem(args, spec, source_files, request, stem_releases):
             elif arm == E3_OFF_ARM:
                 e3_rows.append(row)
 
-    off_arm, = [arm for arm in grid if arm.endswith('_w0000')]
-    spec['w0_reuse'] = dict(source_arm=E3_OFF_ARM, control_arm=off_arm, distances=0, variants=0,
-                            ambiguous_distances=0)
-    if any((row['row_id'], off_arm, row['model']) not in measured for row in e3_rows):
-        control_name = spec['control'].replace('-', '_')
+    reuse_by_control = {}
+    fixed_controls = set()
+    for control, grid in grids.items():
+        off_arm, = [arm for arm in grid if arm.endswith('_w0000')]
+        same_w, = [arm for arm in grid if arm.rsplit('_', 1)[1] == target.rsplit('_', 1)[1]]
+        fixed_controls.add(same_w)
+        reuse = dict(source_arm=E3_OFF_ARM, control_arm=off_arm, distances=0, variants=0, ambiguous_distances=0)
+        reuse_by_control[control] = reuse
+        if control == 'e3' or all((r['row_id'], off_arm, r['model']) in measured for r in e3_rows):
+            continue
+        control_name = control.replace('-', '_')
         control_path = f'outputs/lanes/c2/requests/v34_r2_{control_name}_devfit32_full.json'
         control_request = json.loads(released(C2_ABLATION_RELEASE, control_path))
         reused, ambiguous = reuse_w0_stems(control_request, off_arm, e3_rows, measured, anchors)
         for row in reused:
             measured.add((row['row_id'], off_arm, row['model']))
             distance_rows.append(json.dumps(row, allow_nan=False))
-        spec['w0_reuse'].update(distances=len(reused), variants=len({row['row_id'] for row in reused}),
-                                ambiguous_distances=ambiguous, request=[C2_ABLATION_RELEASE, control_path])
+        reuse.update(distances=len(reused), variants=len({row['row_id'] for row in reused}),
+                     ambiguous_distances=ambiguous, request=[C2_ABLATION_RELEASE, control_path])
+    if 'joint_grids' in spec:
+        spec['w0_reuse_by_control'] = reuse_by_control
+    else:
+        spec['w0_reuse'] = reuse_by_control[spec['control']]
 
     def covered_sources(wanted):
         return sum(all((sid, arm) in pq_keys for arm in wanted)
                    and all((key, arm, model) in measured for key in keys for arm in wanted for model in models)
                    for sid, keys in groups.items())
 
-    fixed_sources = covered_sources(target_arms | {spec['same_w_control']})
+    fixed_sources = covered_sources(target_arms | fixed_controls)
     if not fixed_sources:
         raise ValueError('No shared vocal source with mix PQ and three measured separators at the frozen strength')
     files['distances.jsonl'] = '\n'.join(distance_rows) + '\n'
     spec['stem_releases'] = pins
     spec['fixed_sources'], spec['grid_sources'] = fixed_sources, covered_sources(arms)
+    if 'joint_grids' in spec and not spec['grid_sources']:
+        raise ValueError('Joint comparison requires a shared vocal source with both complete control grids')
     folder = 'round2-stem/'
     result = folder + 'result.json'
     package_job(args, spec, files, ['round2_stem_worker.py'], 'main_round2_stem', [], 'DEV_FIT',
@@ -644,10 +683,10 @@ if __name__ == '__main__':
                                           'w0-reference','round2-probes','round2-selection','round2-reference','round2-source-pairs',
                                           'round2-xband','round2-xband-panel','round2-stem'), default='render')
     parser.add_argument('--variant', choices=ROUND2_VARIANTS)
-    parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3'),
+    parser.add_argument('--control', choices=(*ABLATION_CLAIMS, 'e3', 'both'),
                         help='Source-paired reference for the frozen prompt-vocal operating point')
     parser.add_argument('--stem-release', action='append', nargs=2, metavar=('C3_REVISION', 'C3_JOB'),
-                        help='C3 DEV_FIT release containing distances.jsonl (repeat for separate score batches)')
+                        help='C3 commit or blob:<full Git ID> of its released distances.jsonl (repeat for separate batches)')
     parser.add_argument('--x-source', choices=('x','s_reencode','shuffled'), default='x')
     parser.add_argument('--training-job')
     parser.add_argument('--probe-jobs', nargs=3, metavar=('FULL', 'NO_PROMPT', 'NO_VOCAL'),
@@ -657,13 +696,15 @@ if __name__ == '__main__':
     parser.add_argument('--render-devices',type=int,choices=(1,2),default=1)
     args = parser.parse_args()
     if args.claim_id is None:
-        args.claim_id = dict(ABLATION_CLAIMS, e3='H-C1').get(args.control, 'C1b')
+        args.claim_id = dict(ABLATION_CLAIMS, e3='H-C1', both='H-C1/H-C2').get(args.control, 'C1b')
     if not args.job_id.startswith('c2-v34-') or Path(args.job_id).name != args.job_id:
         parser.error('Expected a C2 v34 job ID')
     if (args.task == 'train-round2') != bool(args.variant):
         parser.error('Choose one --variant for --task train-round2')
     if (args.task in ('round2-source-pairs', 'round2-stem')) != bool(args.control):
         parser.error('Choose one --control for round2-source-pairs or round2-stem')
+    if args.control == 'both' and args.task != 'round2-stem':
+        parser.error('Use --control both with the joint round2-stem comparison')
     if (args.task == 'round2-stem') != bool(args.stem_release):
         parser.error('Supply C3 stem distances with --stem-release for round2-stem')
     if (args.task == 'round2-probes') != bool(args.probe_jobs):
