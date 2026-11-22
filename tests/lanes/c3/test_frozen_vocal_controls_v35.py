@@ -11,6 +11,35 @@ import numpy as np
 
 
 class FrozenVocal(unittest.TestCase):
+    def test_joint_ablation_uses_shared_draws_and_the_closest_control_per_separator(self):
+        modules = Path(__file__).resolve().parents[3] / 'src/lanes/c3'
+        first = np.array([[.2,.5,.3], [.1,.4,.3], [.9,.8,.7], [np.nan]*3, [.5,-.5,.4], [np.nan]*3])
+        second = np.array([[.7,.2,.6], [.6,.2,.5], [np.nan]*3, [.8,.8,.8], [.4,.4,.1], [np.nan]*3])
+        masks = {}
+        for control,ratios in [('no-prompt',first),('no-vocal',second)]:
+            supported = np.isfinite(ratios[1:]).all(axis=1)
+            closer = supported & (ratios[1:]>0).all(axis=1)
+            masks[control] = {'matched_pq':(supported,closer,ratios)}
+        common = dict(n_sources=2,n_pairs=2,draws=5,seed=20261120,target_mix_pq=1.)
+        counts = dict(common,first_control='no-prompt',second_control='no-vocal',supported_draws=2,missing_draws=3,
+                      all_three_closer_draws=1,draws_first_only=1,draws_second_only=1,draws_both=2,draws_neither=1)
+        with patch.object(sys, 'path', [str(modules), *sys.path]):
+            import frozen_vocal_controls_v35 as worker
+            reports = []
+            joint_values = np.array([[.1,.2,.3],[.4,-.5,.1]])
+            for j,model in enumerate(worker.STEM_MODELS):
+                lo,hi = np.percentile(joint_values[:,j],[2.5,97.5])
+                reports.append(dict(counts,model=model,reference='joint',comparison='matched_pq',source_ids='a b',
+                                    undefined_den_on_supported_draws=0,recovery_gain=[.2,.2,.3][j],
+                                    conditional_lo_recovery=lo,conditional_hi_recovery=hi))
+            check = dict(joint=counts,joint_rows=reports)
+            result = worker.joint_stem_rows(masks,check,common,['a','b'])
+            self.assertEqual([r['k4_status'] for r in result], ['MATCH']*3)
+            self.assertEqual([r['delta_r_pp'] for r in result], [20.,20.,30.])
+            counts['draws_first_only'] = 2
+            self.assertEqual([r['k4_status'] for r in worker.joint_stem_rows(masks,check,common,['a','b'])],
+                             ['REVIEW']*3)
+
     def test_e3_matched_distance_uses_each_separators_closest_root(self):
         modules = Path(__file__).resolve().parents[3] / 'src/lanes/c3'
         controls = np.array([[0., -1., -1., -1.], [2., -.5, -1., -1.1],

@@ -10,6 +10,7 @@ from matched_power_v34 import METRICS, crossing_fractions, matched_fidelity
 
 PROMPT_VOCAL = 'IAD_PLABELS_VSTEM_SONIC'
 ABLATIONS = ('IAD_PNULL_VSTEM_SONIC', 'IAD_PLABELS_VNULL_SONIC')
+ABLATION_TYPES = ('dark', 'comp', 'volume')
 STRENGTHS = (0,250,500,750,1000)
 
 
@@ -152,6 +153,11 @@ def summarize(spec, out, *, target_arms=None):
         labels = sorted({label for row in members.values() for label in row['types']})
         scopes.extend(('type', label, {k for k,r in members.items() if label in r['types']}) for label in labels)
         scopes.extend(('locked_single', label, {k for k in singles if members[k]['types']==[label]}) for label in TYPES)
+    only_types = bool(spec.get('ablation_types_only'))
+    if only_types:
+        if not focus_locked or arms != [PROMPT_VOCAL+'_w0500']:
+            raise ValueError('C2-163 needs the locked single-error masks and the frozen prompt-vocal arm')
+        scopes = [panel for panel in scopes if panel[0]=='locked_single' and panel[1] in ABLATION_TYPES]
     rows, crossings, draw_roots = [], [], {}
     for scope, label, ids in scopes:
         count_by_source = Counter(members[key]['source_id'] for key in ids)
@@ -161,7 +167,8 @@ def summarize(spec, out, *, target_arms=None):
                 return dict(scope=scope, label=label, arm=arm, coverage=coverage_status, n_sources=len(sources), target_sources=len(count_by_source),
                             n_pairs=sum(count_by_source[s] for s in sources), target_pairs=len(ids))
 
-            for reference in practical_references(arm,declared):
+            direct_references = () if only_types else practical_references(arm,declared)
+            for reference in direct_references:
                 for metric in ('mel_ssim','mmsnr','lsd','kl','pq','visqol'):
                     data, sources = paired_matrix(members,scores,ids,[arm,reference],[metric],return_sources=True)
                     diff = data[:,0,0] - data[:,1,0]
@@ -173,11 +180,11 @@ def summarize(spec, out, *, target_arms=None):
                                      paired_source_sd=float(diff.std(ddof=1)) if n>1 else None,
                                      status='FULL' if n==len(count_by_source) else ('PARTIAL' if n else 'MISSING')))
 
-            matched_controls = [('BLEND_AT_MATCHED_PQ', blend_grid(spec))]
+            matched_controls = [] if only_types else [('BLEND_AT_MATCHED_PQ', blend_grid(spec))]
             if has_iad_s and arm.startswith('IAD_SONIC_w') and scope in ('DEV_FIT32','FOCUS_union'):
                 matched_controls.append(('IAD_S_AT_MATCHED_PQ', iad_s_grid))
             large_panel = scope in ('DEV_FIT32', 'FOCUS_union', 'vocal_panel')
-            frozen_single = (scope == 'locked_single' and label in ('dark', 'comp', 'volume')
+            frozen_single = (scope == 'locked_single' and label in ABLATION_TYPES
                              and arm == PROMPT_VOCAL + '_w0500')
             if arm.startswith(PROMPT_VOCAL+'_w') and (large_panel or frozen_single):
                 for family in ABLATIONS:
@@ -237,6 +244,11 @@ def summarize(spec, out, *, target_arms=None):
                                      draws=len(estimates), supported_draws=len(valid), undefined_draws=missing, seed=20261120,
                                      status='SUPPORTED' if supported else ('OUTSIDE_SUPPORT' if n else 'MISSING'),
                                      **details))
+    if only_types:
+        if len(rows) != len(ABLATION_TYPES) * len(ABLATIONS) * len(METRICS[1:]):
+            raise ValueError('C2-163 needs both ablation curves on all three masks')
+        write(out/'ablation_matched_types.csv',rows)
+        return
     write(out/'e3_paired.csv',rows or [dict(status='NO_PRACTICAL_ARM_SCORES_YET')])
     if spec.get('export_blend_crossings'):
         write(out/'e3_blend_crossings.csv',crossings or [dict(status='MISSING')])

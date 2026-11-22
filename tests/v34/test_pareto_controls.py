@@ -362,6 +362,24 @@ class ParetoControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "different PQ targets"):
                 render(path, mix)
 
+    def test_vocal_ablation_counts_use_their_own_matches_and_the_joint_control(self):
+        base = ROOT / "outputs/lanes/c3/devfit32_v34"
+        operating = base / "sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv"
+        release = base / "sc203-c3-v34-hc1-ablation-stems17-k4-r1"
+        freeze = ROOT / "outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json"
+        selected = json.loads(freeze.read_text())
+        lines = self.pareto.ablation_stem_summary(release, selected, operating)
+        self.assertTrue(any("Cùng PQ | Bỏ stem" in s and "9751/10000 | 9738/10000" in s for s in lines))
+        self.assertTrue(any("Cùng PQ | Bỏ nhãn" in s and "10000/10000 | 1972/10000" in s for s in lines))
+        self.assertTrue(any("Mạnh hơn trong hai ablation" in s and "9751/10000 | 1968/10000" in s for s in lines))
+        self.assertEqual(self.pareto.ablation_stem_summary(release, dict(selected, checkpoint_sha256="other"), operating), [])
+
+        path = base / "sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv"
+        lines = self.pareto.matched_ablation_types(path, selected)
+        dark = [s for s in lines if "dark (8/8)" in s and "Bỏ nhãn" in s]
+        self.assertTrue(any("Mel-SSIM | 0.84998" in s for s in dark))
+        self.assertTrue(any("Multi-Mel-SNR, dB | 0.49801" in s for s in dark))
+
     def test_round_two_xband_uses_distinct_panel_and_subset_pq(self):
         jobs = ROOT / "outputs/lanes/c2/jobs"
         panel = jobs / "c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv"

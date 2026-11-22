@@ -1,4 +1,4 @@
-Nhóm đã đóng D3 sau phép thử tách rồi phục hồi trên 15 bài có giọng. Ở hướng giải mã có nhìn đầu vào, H-C1 vượt blend cùng PQ trên khoảng cách stem của cả ba bộ tách ở 17 bài DEV_FIT. Trên 28 bài FOCUS, giữ stem đem lại lợi ích fidelity khi đã có nhãn lỗi. Lợi ích thêm của nhãn khi đã có stem còn chưa rõ. G1 vẫn đóng. [Kết quả D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Đối chiếu giọng theo bộ tách](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Hai phép ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
+Nhóm đã đóng D3 sau phép thử tách rồi phục hồi trên 15 bài có giọng. Ở hướng giải mã có nhìn đầu vào, H-C1 vượt blend cùng PQ trên khoảng cách stem của cả ba bộ tách ở 17 bài DEV_FIT. Thêm stem đầu vào khi giữ nhãn lỗi cải thiện hai chỉ số fidelity của bản phối trên 28 bài FOCUS và tăng mức phục hồi giọng theo cả ba bộ tách trên 17 bài có giọng. Phần tăng thêm do nhãn ở cùng PQ còn chưa rõ. G1 vẫn đóng. [Kết quả D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv) · [Đối chiếu giọng theo bộ tách](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv) · [Hai phép ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv)
 
 # Báo cáo tiến độ cho thầy Triết và anh Minh Quân
 
@@ -104,6 +104,16 @@ CI95 của H-C1 dùng đủ 10.000 lượt. Hai cột có blend dùng 9.950 lư�
 | Cùng w=0,50 | +3,09 [+1,36 đến +5,76] | +2,49 [+1,41 đến +3,91] | +2,10 [+1,16 đến +3,39] | 10.000 | 10.000 |
 
 Mỗi ô là số điểm phần trăm phục hồi thêm so với E3 và CI95 theo bài. Ở cùng PQ, khoảng của HTDemucs và SCNet-small nằm trên 0, còn khoảng của Mel-Band RoFormer chứa 0. Bảy lượt thiếu giao đóng góp 0 lần thắng. C3 đã tính lại cả sáu hiệu từ khoảng cách stem và PQ gốc. [Kết quả độc lập C1-153](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-stems17-k4-r1/frozen_e3_stems_k4.csv)
+
+**Đầu vào nào giúp phục hồi giọng?** Khi giữ nhãn và thêm stem, cả ba bộ tách cho thấy giọng gần bản sạch hơn ở cùng PQ bản phối. Khi giữ stem và thêm nhãn, cả ba khoảng tin cậy chứa 0. Đích PQ là 7,16587 của H-C1 ở w=0,50 trên 17 bài có giọng/119 biến thể. Đường trung bình của hệ bỏ stem đạt đích ở w=0,40423, còn hệ bỏ nhãn ở w=0,52385.
+
+| Đối chứng tại cùng PQ | HTDemucs | SCNet-small | Mel-Band RoFormer | Lượt có giao / 10.000 | Lượt cả ba giảm khoảng cách / 10.000 |
+|---|---:|---:|---:|---:|---:|
+| Bỏ stem, giữ nhãn | +5,15 [+2,81 đến +9,27] | +3,92 [+2,43 đến +6,73] | +4,75 [+3,02 đến +8,23] | 9.751 | 9.738 |
+| Bỏ nhãn, giữ stem | −0,11 [−0,99 đến +0,20] | +0,04 [−0,33 đến +0,34] | −0,09 [−1,66 đến +0,33] | 10.000 | 1.972 |
+| Đối chứng mạnh hơn ở từng lượt và từng bộ tách | −0,11 [−0,73 đến +0,20] | +0,04 [−0,27 đến +0,33] | −0,09 [−1,15 đến +0,33] | 9.751 | 1.968 |
+
+Hiệu là số điểm phần trăm phục hồi thêm của hệ đầy đủ, với CI95 có điều kiện trên các lượt có giao. Có 249 lượt chỉ ghép được hệ bỏ nhãn. Hàng cuối dùng cùng lượt lấy lại bài cho cả hai đối chứng và chọn khoảng cách stem thấp hơn trước khi tính hiệu. Các phép so này tách được đóng góp của mỗi thành phần khi thành phần kia có mặt. [C3 kiểm độc lập 12 hiệu ở cùng PQ và cùng w](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_k4.csv) · [Ba hiệu trên lượt có cả hai đối chứng](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_joint_k4.csv)
 
 **Thành phần nào giúp bản phối trên FOCUS?** Khi giữ nhãn lỗi, cấu hình đầy đủ có Mel-SSIM và Multi-Mel-SNR cao hơn hệ bỏ stem ở cùng PQ. Khi giữ stem, cả hai khoảng tin cậy của phần lợi ích do thêm nhãn đều chứa 0. Hai phép so dùng cùng 28 bài/140 cặp và đích PQ 7,53381 của H-C1. Đây là tác dụng của từng thành phần trong cấu hình có thành phần kia.
 

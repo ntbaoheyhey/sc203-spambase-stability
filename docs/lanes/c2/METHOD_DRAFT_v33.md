@@ -169,6 +169,8 @@ C3 mô phỏng đủ 12 điều kiện cho `prompt-vocal` w=0,50 trên phân b�
 
 Cột mười điều kiện thêm PQ, raw KL và bốn sai số thuộc tính vào bốn kiểm fidelity. Cột cuối thêm ViSQOL và FAD-CLAP trên cùng lượt nguồn. Ở n=256, cận trên trước đây là 3.404/10.000 lượt. Có 2.291 lượt đạt thêm cả hai điều kiện chất lượng. Nếu giữ nguyên các giả định khác và dùng riêng hiệu raw KL quan sát trên FOCUS (+0,00027808), số lượt qua mười điều kiện giảm còn 29, số lượt qua đủ mười hai còn 26/10.000, tức 0,26% [CI95 Monte Carlo 0,18% đến 0,38%]. C1-143 giữ G1 đóng. Số lần mở và số điểm DEV_GATE đều bằng 0. [Giả định và tử số của từng kịch bản](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7c4599e5663e9ea40e91b3094f046db092800b81/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv)
 
+C3 đã tính lại độc lập các tử số và khoảng Wilson cho cả năm cỡ mẫu trong kịch bản thiết kế. [Kết quả kiểm chứng E0](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/129e4ef274ded929f785a4046df82febfa5ebdbe/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv)
+
 ## Chi phí render trên DEV_FIT32
 
 C4 đo thời gian HTDemucs là 1,61 và 1,59 giây cho hai clip X TRAIN dài khoảng 30 giây, với FP32 trên một T4. SCNet-small là phương án dự phòng cho nhánh đầu vào. [Phép đo thời gian và các bộ tách](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b1b851777e888d74a0c8c237def62cbbb6fe394e/docs/lanes/c4/SEPARATOR_NOTE_v34.md)
@@ -228,6 +230,21 @@ Tại PQ bản phối 7,16587 của 17 nguồn có giọng/119 biến thể, c�
 Ở cùng w, ứng viên gần stem sạch hơn E3 theo cả ba bộ tách trong 10.000/10.000 lượt. Ở cùng PQ, số tương ứng là 9.621/10.000, với bảy lượt thiếu giao. C3 đã tính lại cả sáu hiệu cùng w và cùng PQ từ điểm từng biến thể cho C1-153. Các hiệu, khoảng tin cậy, số lượt có giao và số lượt cả ba stem gần sạch hơn đều khớp. [K4 độc lập của C3](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-hc1-e3-stems17-k4-r1/output)
 
 C2 tính phép so thăm dò này từ khoảng cách C3 đo trên các nguồn thuộc danh mục huấn luyện của SonicMaster. Hiệu đo thay đổi của toàn bộ cấu hình vòng hai so với vòng một. Để ước lượng phần phục hồi do nhãn lỗi và do stem đầu vào, C2 dùng hai ablation cùng kiến trúc và ngân sách huấn luyện. [Độ phủ và số lượt theo từng phép so](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv)
+
+### Đóng góp của stem và nhãn lỗi vào phục hồi giọng
+
+Ở PQ bản phối 7,16587 trên 17 nguồn DEV_FIT có giọng, thêm stem vào mô hình đã có nhãn lỗi giúp phục hồi thêm 3,92 đến 5,15 điểm phần trăm theo ba bộ tách. Khi thêm nhãn vào mô hình đã có stem, cả ba CI95 chứa 0. Mỗi phép so dùng cùng bản đầy đủ đã khóa ở w=0,50. Mẫu số của phần phục hồi là khoảng cách từ S đến giọng sạch vượt sàn của từng bộ tách. Bảng ghi hiệu ghép theo nguồn, bằng điểm phần trăm. [Giữ nhãn và thêm stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-stem17-r1/collected/round2-stem/paired_stems.csv) · [Giữ stem và thêm nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-stem17-r1/collected/round2-stem/paired_stems.csv)
+
+| Thành phần thêm vào | Phép so trên 17 nguồn / 119 biến thể | HTDemucs [CI95] | SCNet-small [CI95] | Mel-Band RoFormer [CI95] | Lượt tính được / cả ba dương trên 10.000 lượt |
+|---|---|---:|---:|---:|---:|
+| Stem đầu vào | Cùng PQ, w đối chứng 0,40423 | +5,15 [+2,81 đến +9,27] | +3,92 [+2,43 đến +6,73] | +4,75 [+3,02 đến +8,23] | 9.751 / 9.738 |
+| Nhãn lỗi | Cùng PQ, w đối chứng 0,52385 | −0,11 [−0,99 đến +0,20] | +0,04 [−0,33 đến +0,34] | −0,09 [−1,66 đến +0,33] | 10.000 / 1.972 |
+| Stem đầu vào | Cùng w=0,50 | +2,34 [+0,60 đến +5,20] | +1,13 [+0,33 đến +2,38] | +1,15 [+0,35 đến +2,51] | 10.000 / 9.989 |
+| Nhãn lỗi | Cùng w=0,50 | +0,15 [−0,12 đến +0,42] | +0,18 [−0,05 đến +0,43] | +0,36 [+0,16 đến +0,62] | 10.000 / 8.188 |
+
+C3 đo trực tiếp đủ 17/17 nguồn và 119/119 biến thể ở w=0,50 cũng như ở cả năm mức w của từng đối chứng. Tại cùng w, PQ của bản bỏ stem là 7,13271 và của bản bỏ nhãn là 7,17326. Khi ghép PQ, mỗi bộ tách dùng nghiệm cho khoảng cách của đối chứng đến giọng sạch nhỏ nhất trong từng lượt lấy lại nguồn, với seed 20261120. CI95 dùng các lượt có giao. Khi thêm stem, 249 lượt thiếu giao đóng góp 0 vào số lượt cả ba hiệu dương. Các mẫu số phục hồi dương ở mọi lượt có giao. SonicMaster đã thấy các nguồn DEV_FIT khi huấn luyện. [Khoảng cách C3 đã phát hành](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-vocal-ablations32-r1/output) · [Độ phủ khi bỏ stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-vocal-stem17-r1/collected/round2-stem/result.json) · [Độ phủ khi bỏ nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-no-prompt-stem17-r1/collected/round2-stem/result.json)
+
+Trên cùng 17 nguồn và 119 biến thể, có 9.751 lượt ghép được cả hai đường ablation. Trong 249 lượt còn lại chỉ đường của bản bỏ nhãn đạt PQ đích. Ứng viên gần giọng sạch hơn cả hai đối chứng theo cả ba bộ tách trong 1.968/10.000 lượt. Với từng bộ tách, nếu lấy đối chứng có khoảng cách nhỏ nhất ở cùng PQ trong mỗi lượt, phần phục hồi thêm lần lượt là −0,11 [CI95 có điều kiện −0,73 đến +0,20], +0,04 [−0,27 đến +0,33] và −0,09 [−1,15 đến +0,33] điểm phần trăm. [Hiệu trên cùng lượt nguồn](../../../outputs/lanes/c2/jobs/c2-v34-r2-joint-ablation-stem17-r1/collected/round2-stem/paired_stems.csv) · [Số lượt có giao chung](../../../outputs/lanes/c2/jobs/c2-v34-r2-joint-ablation-stem17-r1/collected/round2-stem/result.json)
 
 ## Đóng góp của stem đầu vào và nhãn lỗi trên FOCUS
 
@@ -314,6 +331,21 @@ Trên tám biến thể chỉ mang lỗi `dark` của tám nguồn, cấu hình 
 | volume | 17 / 18 | 7,76187 | +0,01134 [−0,07489 đến +0,02362] | −0,18979 [−14,64587 đến +0,40858] | 8.121 |
 
 Ở `comp`, PQ đích 7,98377 cao hơn mức lớn nhất 7,91480 trên đường blend trung bình. Dấu — biểu thị hiệu điểm chưa xác định. Các khoảng của hàng này mô tả riêng 1.259 lượt bootstrap có giao. Ở `volume`, cả hai khoảng chứa 0 trên 8.121 lượt có giao. Các phép so theo loại sử dụng cùng điểm vận hành của ứng viên đã khóa trên toàn FOCUS.
+
+### Hai ablation ở PQ riêng của dark, comp và volume
+
+Khi giữ nhãn lỗi và thêm stem, Mel-SSIM giảm trên tám nguồn chỉ có lỗi `dark` và tăng trên 17 nguồn có lỗi `volume` đơn. Khi giữ stem và thêm nhãn, Mel-SSIM giảm trên `volume`. Sáu CI95 của hiệu Multi-Mel-SNR chứa 0. Trên năm nguồn có lỗi `comp` đơn, cả hai đường ablation đều đạt PQ trung bình 7,98377. Cả bốn CI95 trên nhóm này chứa 0. [Bảng C3 cho C2-163](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/5620143f62a9d1845afec9fe7ce766b3247f8d39/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv)
+
+| Lỗi đơn (nguồn / biến thể) | PQ nhóm | Thành phần thêm vào | ΔMel-SSIM [CI95 có điều kiện] | ΔMulti-Mel-SNR, dB [CI95 có điều kiện] | Có giao / thiếu giao | Cả hai dương / 10.000 |
+|---|---:|---|---:|---:|---:|---:|
+| dark (8 / 8) | 7,92003 | Stem | −0,05253 [−0,06248 đến −0,00619] | −0,22856 [−0,53556 đến +0,00748] | 8.784 / 1.216 | 19 |
+| dark (8 / 8) | 7,92003 | Nhãn | −0,05176 [−0,06327 đến +0,00447] | +0,04005 [−0,34055 đến +0,07945] | 9.928 / 72 | 1.159 |
+| comp (5 / 7) | 7,98377 | Stem | −0,01050 [−0,09145 đến +0,00168] | −0,01412 [−0,64613 đến +0,08918] | 9.579 / 421 | 749 |
+| comp (5 / 7) | 7,98377 | Nhãn | −0,00136 [−0,09820 đến +0,00231] | −0,02887 [−0,79417 đến +0,00661] | 9.832 / 168 | 1.337 |
+| volume (17 / 18) | 7,76187 | Stem | +0,00325 [+0,00006 đến +0,01355] | +0,02460 [−0,02531 đến +0,31473] | 8.413 / 1.587 | 6.954 |
+| volume (17 / 18) | 7,76187 | Nhãn | −0,00489 [−0,02963 đến −0,00041] | −0,07697 [−0,34033 đến +0,00934] | 9.996 / 4 | 187 |
+
+C3 giữ bản đầy đủ ở w=0,50 và xét mọi giao điểm trên từng lưới đối chứng trong 10.000 lượt lấy lại nguồn, seed 20261120. Trên nhóm `dark`, bản bỏ nhãn có hai giao điểm trung bình. Mel-SSIM của đối chứng cao nhất ở w=0,84998 và Multi-Mel-SNR cao nhất ở w=0,49801.
 
 ### Đóng góp của xband tại PQ của toàn FOCUS
 

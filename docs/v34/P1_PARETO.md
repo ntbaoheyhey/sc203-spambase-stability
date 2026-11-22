@@ -243,6 +243,41 @@ Hiệu lấy LSD của H-C1 trừ LSD của đối chứng. Giá trị âm nghĩ
 
 [Hiệu ghép từ điểm gốc, độ phủ và các nghiệm trung bình](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/matched_lsd_visqol.csv)
 
+### Đóng góp của stem và nhãn vào phục hồi giọng
+
+Trên 17 bài/119 cặp, bản đầy đủ ở w=0.5 đạt PQ bản phối 7.16587. ΔR là số điểm phần trăm phục hồi thêm. Ở cùng PQ, CI95 dùng lượt có giao. Trên giao chung, mỗi bộ tách chọn khoảng cách nhỏ nhất trong cả hai đối chứng ngay trong từng lượt. Mỗi lượt thiếu giao đóng góp 0 lần thắng.
+
+| Phép so | Đối chứng | HTDemucs ΔR [CI95] | SCNet-small ΔR [CI95] | Mel-Band RoFormer ΔR [CI95] | Có thể so / tổng | Cả ba khoảng cách giảm / tổng |
+|---|---|---:|---:|---:|---:|---:|
+| Cùng PQ | Bỏ stem, giữ nhãn | +5.15 [+2.81, +9.27] | +3.92 [+2.43, +6.73] | +4.75 [+3.02, +8.23] | 9751/10000 | 9738/10000 |
+| Cùng w | Bỏ stem, giữ nhãn | +2.34 [+0.60, +5.20] | +1.13 [+0.33, +2.38] | +1.15 [+0.35, +2.51] | 10000/10000 | 9989/10000 |
+| Cùng PQ | Bỏ nhãn, giữ stem | -0.11 [-0.99, +0.20] | +0.04 [-0.33, +0.34] | -0.09 [-1.66, +0.33] | 10000/10000 | 1972/10000 |
+| Cùng w | Bỏ nhãn, giữ stem | +0.15 [-0.12, +0.42] | +0.18 [-0.05, +0.43] | +0.36 [+0.16, +0.62] | 10000/10000 | 8188/10000 |
+| Cùng PQ | Mạnh hơn trong hai ablation | -0.11 [-0.73, +0.20] | +0.04 [-0.27, +0.33] | -0.09 [-1.15, +0.33] | 9751/10000 | 1968/10000 |
+
+[Các hiệu trước từng ablation](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_k4.csv) · [Hiệu trên giao chung](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-ablation-stems17-k4-r1/frozen_ablation_stems_joint_k4.csv)
+
+### Hiệu của stem và nhãn ở PQ riêng của dark, comp và volume
+
+Mỗi nhóm chỉ gồm các biến thể đơn lỗi. C3 lấy trung bình trong bài rồi cân đều bài. Đích PQ của bản đầy đủ và đường đối chứng được ước lượng lại trong từng nhóm. Nếu có nhiều nghiệm, Mel-SSIM và Multi-Mel-SNR có thể đạt cực đại ở các w khác nhau. Các CI95 thăm dò dùng lượt có giao.
+
+| Loại (bài/cặp) | PQ đích | Đối chứng | Chỉ số | w mạnh nhất của đối chứng | Hiệu [CI95] | Có giao / tổng |
+|---|---:|---|---|---:|---:|---:|
+| dark (8/8) | 7.92003 | Bỏ nhãn, giữ stem | Mel-SSIM | 0.84998 | -0.05176 [-0.06327, +0.00447] | 9928 / 10000 |
+| dark (8/8) | 7.92003 | Bỏ nhãn, giữ stem | Multi-Mel-SNR, dB | 0.49801 | +0.04005 [-0.34055, +0.07945] | 9928 / 10000 |
+| dark (8/8) | 7.92003 | Bỏ stem, giữ nhãn | Mel-SSIM | 0.84856 | -0.05253 [-0.06248, -0.00619] | 8784 / 10000 |
+| dark (8/8) | 7.92003 | Bỏ stem, giữ nhãn | Multi-Mel-SNR, dB | 0.84856 | -0.22856 [-0.53556, +0.00748] | 8784 / 10000 |
+| comp (5/7) | 7.98377 | Bỏ nhãn, giữ stem | Mel-SSIM | 0.53051 | -0.00136 [-0.09820, +0.00231] | 9832 / 10000 |
+| comp (5/7) | 7.98377 | Bỏ nhãn, giữ stem | Multi-Mel-SNR, dB | 0.53051 | -0.02887 [-0.79417, +0.00661] | 9832 / 10000 |
+| comp (5/7) | 7.98377 | Bỏ stem, giữ nhãn | Mel-SSIM | 0.57528 | -0.01050 [-0.09145, +0.00168] | 9579 / 10000 |
+| comp (5/7) | 7.98377 | Bỏ stem, giữ nhãn | Multi-Mel-SNR, dB | 0.57528 | -0.01412 [-0.64613, +0.08918] | 9579 / 10000 |
+| volume (17/18) | 7.76187 | Bỏ nhãn, giữ stem | Mel-SSIM | 0.58882 | -0.00489 [-0.02963, -0.00041] | 9996 / 10000 |
+| volume (17/18) | 7.76187 | Bỏ nhãn, giữ stem | Multi-Mel-SNR, dB | 0.58882 | -0.07697 [-0.34033, +0.00934] | 9996 / 10000 |
+| volume (17/18) | 7.76187 | Bỏ stem, giữ nhãn | Mel-SSIM | 0.50330 | +0.00325 [+0.00006, +0.01355] | 8413 / 10000 |
+| volume (17/18) | 7.76187 | Bỏ stem, giữ nhãn | Multi-Mel-SNR, dB | 0.50330 | +0.02460 [-0.02531, +0.31473] | 8413 / 10000 |
+
+[Hiệu, nghiệm và số lượt cùng tăng theo loại lỗi](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-matched-types-r1/ablation_matched_types.csv)
+
 ### Đóng góp của bài có giọng và bài nhạc cụ vào fidelity bản phối
 
 Các hiệu đều dùng PQ của toàn FOCUS. C3 chọn nghiệm riêng cho từng chỉ số trên toàn panel, rồi dùng chính nghiệm đó trong cả hai nhóm. Đóng góp giữ trọng số của nhóm trong FOCUS. Trung bình trong nhóm chia đóng góp cho tỷ trọng bài của nhóm trên từng lượt. Hai đóng góp cộng lại cho hiệu toàn FOCUS đã được kiểm ở C1-149. Các CI95 dùng lượt có giao PQ. Trung bình trong nhóm còn cần lượt lấy lại có ít nhất một bài thuộc nhóm ấy.

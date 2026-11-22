@@ -38,95 +38,189 @@ def e3_stem_draws(curves, s_minus_floor, sample, fixed_knot):
     return target[0,0],roots,denominator,{'matched_pq':matched,'same_w':fixed}
 
 
-def verify_e3_stems(spec,root,out):
-    from frozen_operating_k4_v35 import check_fields
-    from scalar_k4_v34 import ARMS, read_component_batch, read_table
+STEM_MODELS = ('htdemucs', 'scnet_small', 'melband_kj')
 
-    members,plan=spec['members'],spec['freeze']
-    arm=plan['arm']
-    scores=read_component_batch(root,spec['original'],spec['lock'],members,ARMS,expected_plan=spec['e3_plan'])
-    scores.update(read_component_batch(root,plan['batch'],spec['lock'],members,plan['batch_arms'],expected_plan=plan['plan_id']))
-    groups=defaultdict(list)
-    for key,m in sorted(members.items()):
-        if m['vocal_label']=='vocal':
-            groups[m['source_id']].append(key)
-    ids=sorted(groups)
-    assert len(ids)==17 and all(len(g)==7 for g in groups.values())
-    models=('htdemucs','scnet_small','melband_kj')
-    needed={'S',arm,*ARMS}
-    ref=spec['stems']
-    path=mounted(root,ref,'vocal_panel/distances.jsonl')
-    status=json.loads(path.with_name('result.json').read_text())
-    assert status['status']=='COMPLETE' and not status['failures'] and set(status['models'])==set(models)
-    distances,clean_pins,arm_pins,recipes={},{},{},set()
-    with path.open() as stream:
-        for r in map(json.loads,stream):
-            key,a,model=r['row_id'],r['arm'],r['model']
-            if a not in needed:
-                continue
-            assert model in models and members[key]['source_id']==r['source_id'] and members[key]['vocal_label']=='vocal'
-            assert clean_pins.setdefault(key,r['clean_sha'])==r['clean_sha']
-            assert arm_pins.setdefault((key,a),r['arm_sha'])==r['arm_sha']
-            assert (key,a,model) not in distances and all(math.isfinite(r[k]) for k in ('distance','floor'))
-            distances[key,a,model]=(r['distance'],r['floor'])
-            recipes.add(r['recipe'])
-    assert len(recipes)==1 and len(distances)==119*len(needed)*len(models)
-    curves=np.empty((len(ids),1+len(ARMS),1+len(models)))
-    s_minus_floor=np.empty((len(ids),len(models)))
+
+def read_stem_distances(root, members, inputs, n_pairs):
+    distances, clean_pins, arm_pins, recipes = {}, {}, {}, set()
+    for ref, arms in inputs:
+        path = mounted(root, ref, 'vocal_panel/distances.jsonl')
+        status = json.loads(path.with_name('result.json').read_text())
+        assert status['status']=='COMPLETE' and not status['failures'] and set(status['models'])==set(STEM_MODELS)
+        seen = set()
+        with path.open() as stream:
+            for record in map(json.loads, stream):
+                key, arm, model = record['row_id'], record['arm'], record['model']
+                if arm not in arms:
+                    continue
+                assert model in STEM_MODELS and members[key]['source_id']==record['source_id'] and members[key]['vocal_label']=='vocal'
+                assert clean_pins.setdefault(key, record['clean_sha'])==record['clean_sha']
+                assert arm_pins.setdefault((key,arm), record['arm_sha'])==record['arm_sha']
+                identity = (key, arm, model)
+                point = (record['distance'], record['floor'])
+                assert identity not in seen and all(map(math.isfinite, point))
+                seen.add(identity)
+                prior = distances.setdefault(identity, point)
+                if not all(math.isclose(x, y, rel_tol=0, abs_tol=1e-10) for x,y in zip(prior, point)):
+                    raise ValueError('Conflicting shared stem measurement '+str(identity))
+                recipes.add(record['recipe'])
+        assert len(seen)==n_pairs*len(arms)*len(STEM_MODELS)
+    assert len(recipes)==1
+    return distances
+
+
+def recovery_fields(ratios, supported):
+    good = supported & np.isfinite(ratios[1:])
+    undefined = int((supported & ~good).sum())
+    lo,hi = interval(ratios[1:][good]) if not undefined else (None,None)
+    point = ratios[0] if np.isfinite(ratios[0]) else None
+    return dict(undefined_den_on_supported_draws=undefined,recovery_gain=point,
+                conditional_lo_recovery=lo,conditional_hi_recovery=hi,
+                delta_r_pp=None if point is None else 100*point,
+                lo_pp=None if lo is None else 100*lo,hi_pp=None if hi is None else 100*hi)
+
+
+def stem_grid_rows(plan, groups, scores, distances, grid, sample, release, reference, stems, previous=None):
+    from frozen_operating_k4_v35 import check_fields
+    ids = sorted(groups)
+    arm = plan['arm']
+    n_pairs = sum(map(len, groups.values()))
+    curves = np.empty((len(ids), 1+len(grid), 1+len(STEM_MODELS)))
+    s_minus_floor = np.empty((len(ids), len(STEM_MODELS)))
     for i,sid in enumerate(ids):
-        g=groups[sid]
-        for j,a in enumerate([arm,*ARMS]):
-            curves[i,j,0]=math.fsum(scores[k,a]['pq'] for k in g)/len(g)
-            curves[i,j,1:]=[-math.fsum(distances[k,a,m][0] for k in g)/len(g) for m in models]
-        s_minus_floor[i]=[math.fsum(distances[k,'S',m][0]-distances[k,'S',m][1] for k in g)/len(g) for m in models]
-    fixed_arm='IAD_SONIC_w'+arm.rsplit('_w',1)[1]
-    sample=np.random.Generator(np.random.PCG64(SEED)).integers(len(ids),size=(DRAWS,len(ids)))
-    pq,roots,den,gains=e3_stem_draws(curves,s_minus_floor,sample,ARMS.index(fixed_arm))
-    release=spec['frozen_e3_stems_k4']
-    reported={(r['comparison'],r['model']):r for r in release['rows']}
-    previous={r['model']:r for r in read_table(path.with_name('vocal_paired.csv'))
-              if r['arm']==arm and r['reference_arm']==fixed_arm and r['metric']=='recovery_delta'}
-    rows=[]
+        group = groups[sid]
+        for j,name in enumerate([arm,*grid]):
+            curves[i,j,0] = math.fsum(scores[k,name]['pq'] for k in group)/len(group)
+            # Maximizing negative distance picks the closest control for each separator.
+            curves[i,j,1:] = [-math.fsum(distances[k,name,m][0] for k in group)/len(group) for m in STEM_MODELS]
+        s_minus_floor[i] = [math.fsum(distances[k,'S',m][0]-distances[k,'S',m][1] for k in group)/len(group)
+                            for m in STEM_MODELS]
+    fixed_knot, = [i for i,a in enumerate(grid) if a.rsplit('_w',1)[1]==arm.rsplit('_w',1)[1]]
+    pq, roots, denominator, gains = e3_stem_draws(curves, s_minus_floor, sample, fixed_knot)
+    reported = {(r['comparison'],r['model']): r for r in release['rows']}
+    rows, masks = [], {}
     for mode,gain in gains.items():
-        supported=np.isfinite(gain).all(axis=1)
-        keep=supported[1:]
-        wins=int((keep & (gain[1:]>0).all(axis=1)).sum())
-        ratio=np.divide(gain,den,out=np.full_like(gain,np.nan),where=den>0.)
-        for j,model in enumerate(models):
-            good=keep & np.isfinite(ratio[1:,j])
-            undefined=int((keep & ~good).sum())
-            lo,hi=interval(ratio[1:,j][good]) if not undefined else (None,None)
-            point=ratio[0,j] if np.isfinite(ratio[0,j]) else None
-            row=dict(comparison=mode,model=model,arm=arm,reference='E3',n_sources=len(ids),n_pairs=119,
-                     target_mix_pq=pq,point_supported=bool(supported[0]),draws=DRAWS,seed=SEED,
-                     supported_draws=int(keep.sum()),missing_draws=int((~keep).sum()),all_three_closer_draws=wins,
-                     undefined_den_on_supported_draws=undefined,recovery_gain=point,
-                     conditional_lo_recovery=lo,conditional_hi_recovery=hi,
-                     delta_r_pp=None if point is None else 100*point,
-                     lo_pp=None if lo is None else 100*lo,hi_pp=None if hi is None else 100*hi,
-                     mean_e3_w_intervals=json.dumps(roots) if mode=='matched_pq' else None,
-                     freeze_commit=plan['freeze_commit'],c2_report_commit=release['commit'],original_stems=ref)
-            old=reported[mode,model]
+        support = np.isfinite(gain).all(axis=1)
+        keep = support[1:]
+        wins = keep & (gain[1:]>0).all(axis=1)
+        ratio = np.divide(gain,denominator,out=np.full_like(gain,np.nan),where=denominator>0)
+        masks[mode] = (keep,wins,ratio)
+        for j,model in enumerate(STEM_MODELS):
+            row = dict(comparison=mode,model=model,arm=arm,reference=reference,n_sources=len(ids),n_pairs=n_pairs,
+                       target_mix_pq=pq,point_supported=bool(support[0]),draws=len(sample),seed=SEED,
+                       supported_draws=int(keep.sum()),missing_draws=int((~keep).sum()),all_three_closer_draws=int(wins.sum()))
+            row.update(recovery_fields(ratio[:,j],keep))
+            root_field = 'mean_e3_w_intervals' if reference=='E3' else 'mean_control_w_intervals'
+            row[root_field] = json.dumps(roots) if mode=='matched_pq' else None
+            row.update(freeze_commit=plan['freeze_commit'],c2_report_commit=release['commit'],original_stems=stems)
+            old = reported[mode,model]
             assert old['source_ids'].split()==ids
-            extra=[]
-            if mode=='same_w':
-                fixed=previous[model]
+            extra = []
+            if mode=='matched_pq':
+                intervals = json.loads(old['mean_crossing_intervals'])[reference]
+                assert len(intervals)==len(roots)
+                extra = [abs(x-y) for a,b in zip(intervals,roots) for x,y in zip(a,b)]
+            elif previous is not None:
                 for column,field in [('mean','recovery_gain'),('lo','conditional_lo_recovery'),('hi','conditional_hi_recovery')]:
-                    value,prior=row[field],fixed[column]
+                    value,prior = row[field],previous[model][column]
                     if value is None or prior=='':
                         extra.append(0. if value is None and prior=='' else math.inf)
                     else:
                         extra.append(abs(float(prior)-value))
-            else:
-                intervals=json.loads(old['mean_crossing_intervals'])['E3']
-                assert len(intervals)==len(roots)
-                extra=[abs(x-y) for a,b in zip(intervals,roots) for x,y in zip(a,b)]
-            check_fields(row,old,('comparison','model','n_sources','n_pairs','point_supported','draws','seed',
+            check_fields(row,old,('comparison','model','reference','n_sources','n_pairs','point_supported','draws','seed',
                          'supported_draws','missing_draws','all_three_closer_draws','undefined_den_on_supported_draws'),
                          ('target_mix_pq','recovery_gain','conditional_lo_recovery','conditional_hi_recovery'),extra)
             rows.append(row)
+    return rows,masks
+
+
+def joint_stem_rows(masks, check, common, source_ids):
+    from frozen_operating_k4_v35 import check_fields
+    expected = check['joint']
+    first,second = expected['first_control'],expected['second_control']
+    assert {first,second}==set(masks)
+    first_support,first_wins,first_ratio = masks[first]['matched_pq']
+    second_support,second_wins,second_ratio = masks[second]['matched_pq']
+    assert len(first_support)==len(second_support)==common['draws']
+    both = first_support & second_support
+    row = dict(common,first_control=first,second_control=second,
+               supported_draws=int(both.sum()),missing_draws=int((~both).sum()),
+               all_three_closer_draws=int((both & first_wins & second_wins).sum()),
+               draws_first_only=int((first_support & ~second_support).sum()),
+               draws_second_only=int((second_support & ~first_support).sum()),
+               draws_both=int(both.sum()),draws_neither=int((~first_support & ~second_support).sum()))
+    check_fields(row,expected,('n_sources','n_pairs','draws','seed','first_control','second_control','supported_draws',
+                 'missing_draws','all_three_closer_draws','draws_first_only','draws_second_only','draws_both','draws_neither'),
+                 ('target_mix_pq',))
+    counts_status = row['k4_status']
+    minimum = np.minimum(first_ratio,second_ratio)
+    published = {r['model']:r for r in check['joint_rows']}
+    results = []
+    for j,model in enumerate(STEM_MODELS):
+        old = published[model]
+        assert old['source_ids'].split()==source_ids
+        result = dict(row,model=model,reference='joint',comparison='matched_pq',joint_counts_k4=counts_status)
+        result.update(recovery_fields(minimum[:,j],both))
+        check_fields(result,old,('model','reference','comparison','n_sources','n_pairs','draws','seed','supported_draws',
+                     'missing_draws','all_three_closer_draws','undefined_den_on_supported_draws'),
+                     ('target_mix_pq','recovery_gain','conditional_lo_recovery','conditional_hi_recovery'),
+                     [row['max_abs_difference']])
+        if counts_status!='MATCH':
+            result['k4_status']='REVIEW'
+        results.append(result)
+    return results
+
+
+def verify_e3_stems(spec, root, out):
+    from scalar_k4_v34 import ARMS, read_component_batch, read_table
+    members,plan,lock = spec['members'],spec['freeze'],spec['lock']
+    scores = read_component_batch(root,spec['original'],lock,members,ARMS,expected_plan=spec['e3_plan'])
+    scores.update(read_component_batch(root,plan['batch'],lock,members,plan['batch_arms'],expected_plan=plan['plan_id']))
+    groups = defaultdict(list)
+    for key,member in sorted(members.items()):
+        if member['vocal_label']=='vocal':
+            groups[member['source_id']].append(key)
+    assert len(groups)==17 and all(len(group)==7 for group in groups.values())
+    sample = np.random.Generator(np.random.PCG64(SEED)).integers(len(groups),size=(DRAWS,len(groups)))
+    arm, ref = plan['arm'], spec['stems']
     out.mkdir(exist_ok=True)
-    write(out/'frozen_e3_stems_k4.csv',rows)
+    if 'ablation_stems_k4' not in spec:
+        distances = read_stem_distances(root,members,[(ref,{'S',arm,*ARMS})],119)
+        fixed_arm = 'IAD_SONIC_w'+arm.rsplit('_w',1)[1]
+        previous = {r['model']:r for r in read_table(mounted(root,ref,'vocal_panel/vocal_paired.csv'))
+                    if r['arm']==arm and r['reference_arm']==fixed_arm and r['metric']=='recovery_delta'}
+        rows,_ = stem_grid_rows(plan,groups,scores,distances,ARMS,sample,spec['frozen_e3_stems_k4'],'E3',ref,previous)
+        write(out/'frozen_e3_stems_k4.csv',rows)
+        return
+    check = spec['ablation_stems_k4']
+    grids = {}
+    for control in check['controls']:
+        family,batch = control['family'],control['ref']
+        grid = [f'{family}_w{w:04d}' for w in (0,250,500,750,1000)]
+        scores.update(read_component_batch(root,batch,lock,members,grid[1:],expected_plan=control['plan_id']))
+        manifest = json.loads(mounted(root,batch,'batch_v34/result.json').read_text())
+        aliases = {tuple(alias) for alias in manifest['pcm_aliases']}
+        assert aliases=={(key,grid[0],ARMS[0]) for key in members}
+        for key,alias,original in aliases:
+            scores[key,alias] = scores[key,original]
+        grids[control['name']] = grid
+    ablation_ref = check['stems']
+    control_arms = {'S'}.union(*grids.values())
+    distances = read_stem_distances(root,members,[(ref,{'S',arm}),(ablation_ref,control_arms)],119)
+    rows, masks = [], {}
+    for control in check['controls']:
+        name = control['name']
+        part, masks[name] = stem_grid_rows(plan,groups,scores,distances,grids[name],sample,control['report'],
+                                          control['reference'],ref)
+        for row in part:
+            row.update(control=name,control_stems=ablation_ref)
+        rows.extend(part)
+    common = dict(arm=arm,freeze_commit=plan['freeze_commit'],n_sources=len(groups),n_pairs=sum(map(len,groups.values())),
+                  draws=len(sample),seed=SEED,target_mix_pq=rows[0]['target_mix_pq'],joint_report_commit=check['joint_commit'],
+                  joint_report_sha256=check['joint_sha256'])
+    joint = joint_stem_rows(masks,check,common,sorted(groups))
+    write(out/'frozen_ablation_stems_k4.csv',rows)
+    write(out/'frozen_ablation_stems_joint_k4.csv',joint)
 
 
 def summarize(spec,scores,out):

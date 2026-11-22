@@ -48,7 +48,7 @@ def main(spec,out):
         from frozen_vocal_controls_v35 import pair_target
         pair_target(spec['frozen_vocal_pair'],Path.cwd().parent/'input',out)
         return
-    if spec.get('frozen_e3_stems_k4'):
+    if spec.get('frozen_e3_stems_k4') or spec.get('ablation_stems_k4'):
         from frozen_vocal_controls_v35 import verify_e3_stems
         verify_e3_stems(spec,Path.cwd().parent/'input',out)
         return
@@ -212,6 +212,9 @@ def main(spec,out):
         if not practical_families(arm for _,arm in scores).intersection(ABLATIONS):
             raise ValueError('The supplied batches contain no scored round-two ablation')
         out.mkdir(exist_ok=True)
+        if spec.get('ablation_types_only'):
+            compare_arms(spec,out,target_arms=[spec['ablation_types_only']])
+            return
         export_round_two_inputs(members,scores,aliases,out)
         compare_arms(spec,out,target_arms=operating_grid(spec))
         if spec.get('run_fad'):

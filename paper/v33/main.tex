@@ -50,10 +50,11 @@ $w=0.25$ were positive on 32 tracks and included zero on the
 prespecified 28-track FOCUS/vocal panel. On that panel, the
 intervals for a decoder with additional degradation labels and
 vocal features also included zero against the original IAD at
-matched quality. Keeping labels fixed, the vocal input improved
-both fidelity measures. On 17 vocal tracks, the full model
-recovered 9.8--12.2 percentage points more excess vocal distance
-than matched blend across three separators.
+matched quality. At matched mixture quality on 17 vocal tracks,
+the full model recovered 9.8--12.2 percentage points more excess
+vocal distance than blend. Adding vocal input with labels fixed
+improved recovery across all three separators. Intervals for adding
+labels with vocal input fixed spanned zero.
 \end{abstract}
 
 \section{Introduction}
@@ -111,12 +112,10 @@ benefit from adapting to predicted latents.
 \clearpage
 \section{Input-Aware Decoding}
 \subsection{Frozen System and Information Paths}
-Write $E$ and $D$ for the original codec encoder and decoder, and $R$
-for the latent restorer. Define $X_v=D(E(X))$ and the clean oracle
-$C_{\mathrm{orc}}=D(E(C))$. The transport name \texttt{Cv\_FLOAT}
-denotes $X_v$, not the clean oracle. The practical latent is
-$\hat z=R(X,p)$ for prompt $p$.
-The method output is
+Let $E,D$ denote the codec and $R$ the latent restorer. The
+degraded round trip $X_v=D(E(X))$ is stored as \texttt{Cv\_FLOAT}.
+The clean oracle is $D(E(C))$. For prompt $p$ and predicted
+latent $\hat z=R(X,p)$, the output is
 \begin{equation}
 Y_w=D_\theta(\hat z;E_{\mathrm{feat}}(X),w),\qquad w\in[0,1].
 \end{equation}
@@ -189,15 +188,11 @@ before the conditioning test (Section~\ref{sec:conditioning}).
 Resumption uses saved checkpoints, probes and RNG state.
 
 \subsection{No-Input Baseline and Later Extensions}
-DFT0 disables input access on the same code path. With $R$ and
-$E$ frozen, it trains all 78,122,626 decoder parameters. This
-tests decoder adaptation alone with more capacity than IAD.
-
-The second-round candidate gates residuals with degradation labels
-and encodes the vocal estimated by HTDemucs from $X$. Two matched
-training ablations zero either the label vector or the vocal input
-while retaining the other. These comparisons isolate each component
-with its partner active.
+DFT0 freezes $R$ and $E$, disables input access and trains all
+78,122,626 decoder parameters. The second-round candidate gates
+residuals with degradation labels and encodes the HTDemucs vocal
+from $X$. Two training ablations zero the labels or the vocal
+input while retaining the other.
 
 % C1-149: sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv.
 At the full model's PQ on 28 FOCUS tracks (140 pairs), adding
@@ -212,6 +207,16 @@ adding vocal input improved both fidelities on 22 of 28 tracks
 and reduced LSD on all 28. Adding labels did so on eight tracks
 and one track, respectively.
 % C1-151: sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv.
+
+% C3-v35-040: frozen_ablation_stems_k4.csv and frozen_ablation_stems_joint_k4.csv.
+On 17 vocal tracks (119 pairs), at mixture PQ 7.16587, adding
+vocal input recovered 5.15 $[2.81,9.27]$, 3.92 $[2.43,6.73]$ and
+4.75 $[3.02,8.23]$ additional percentage points of excess vocal
+distance for HTDemucs, SCNet-small and Mel-Band RoFormer.
+Adding labels gave $-0.11$ $[-0.99,0.20]$, $+0.04$
+$[-0.33,0.34]$ and $-0.09$ $[-1.66,0.33]$ points. Intervals use
+9,751 and 10,000 matched draws, respectively. All three distances
+improved over both ablations on 1,968 of 10,000 draws.
 
 \subsection{Closest-Work Comparison}
 \begin{table}[ht]
@@ -468,21 +473,19 @@ were $+0.0622$ Mel-SSIM (95\% CI $[0.0144,0.1007]$) and
 $+4.83$ dB Multi-Mel-SNR ($[2.77,7.34]$). At $w=0.5$
 and $0.75$, 1,239 and 34 draws lacked a crossing.
 
-At $w=0.25$, practical E3 reached PQ 7.61925 on all 32 tracks
-and 7.57027 on FOCUS. The corresponding blend coefficients were
-0.09079 and 0.10564 on the frozen grid (0.08554 and 0.10532 on
-the 11-point grid). Both FOCUS intervals included zero on each
-grid (Table~\ref{tab:primary}).
+At $w=0.25$, E3 matched blend at PQ 7.61925 on all tracks and
+7.57027 on FOCUS ($\alpha=0.09079,0.10564$ on the frozen grid).
+Both FOCUS intervals spanned zero on both grids (Table~\ref{tab:primary}).
 
 % C3-v35-027: matched_lsd_visqol.csv, FOCUS_union, C2-147.
-On 28 FOCUS tracks (140 pairs), log-spectral distance for
-prompt-vocal ($w=0.50$) minus matched blend was $-2.55$~dB
-(95\% CI $[-3.41,-1.55]$). Against E3
-the difference was $-0.02$~dB $[-0.28,0.65]$. At the same
-mixture PQ (7.53381), ViSQOL changed by $+0.09088$
-$[0.04828,0.12767]$ against blend and $-0.00178$
-$[-0.01227,0.01182]$ against E3. Intervals use 9,768 and
-9,990 matched draws of 10,000, respectively.
+On FOCUS (28 tracks, 140 pairs), prompt-vocal ($w=0.50$) minus
+blend at PQ 7.53381 was $+0.07014$ Mel-SSIM (95\% CI
+$[0.03734,0.08959]$) and $+0.268$ dB Multi-Mel-SNR
+$[-0.027,0.627]$. Log-spectral distance changed by $-2.55$ dB
+$[-3.41,-1.55]$ and ViSQOL by $+0.09088$ $[0.04828,0.12767]$.
+Against E3 at that PQ, the latter changes were $-0.02$ dB
+$[-0.28,0.65]$ and $-0.00178$ $[-0.01227,0.01182]$. Intervals
+use 9,768 blend and 9,990 E3 matches from 10,000 draws.
 % C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv.
 
 \subsection{Inference and Gate Status}
