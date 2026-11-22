@@ -202,6 +202,32 @@ class SelectorTimes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             timing.tables(self.ids, [self.run,self.run], [self.stage])
 
+    def test_missing_c2_input_digest_keeps_stage_costs_and_leaves_pipeline_unpaired(self):
+        from copy import deepcopy
+
+        no_digest = deepcopy(self.run)
+        del no_digest["manifest"]["input_manifest"]["sha256"]
+        heads, tracks = timing.tables(self.ids, [no_digest], [self.stage])
+        for row in heads:
+            self.assertEqual((row["ready_rows"], row["post_pr5_wall_s"], row["shared_pr5_wall_from_load_s"]),
+                             (2, 20, 17))
+            self.assertIsNone(row["pr5_wall_from_load_s"])
+            self.assertIsNone(row["full_staged_s_per_audio_s"])
+            self.assertFalse(row["complete_comparable_pipeline_timing"])
+            self.assertIn("SHA-256", row["time_note"])
+        for row in tracks:
+            self.assertEqual((row["inference_s"], row["shared_pr5_inference_s"], row["paired_pr5_rows"]),
+                             (5, 2.25, 0))
+            self.assertIsNone(row["paired_staged_inference_s"])
+
+        # A retry can point to the same version while omitting the digest of its own input.
+        no_digest["key"] = ("c2/retry", 1)
+        for row in no_digest["manifest"]["rows"]:
+            row["reused"] = True
+        heads, tracks = timing.tables(self.ids, [self.run, no_digest], [self.stage])
+        self.assertTrue(all(row["post_pr5_wall_s"] == 40 and row["full_staged_s"] is None for row in heads))
+        self.assertTrue(all(row["paired_pr5_rows"] == 1 for row in tracks))
+
     def test_native_staging_is_shared_and_kept_outside_restoration_wall(self):
         ids = timing.selector_ids()
         shared = timing.shared_native_stage(ids)

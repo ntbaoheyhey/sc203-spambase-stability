@@ -21,6 +21,8 @@ C4 dùng `--pr5-manifest` cho các lượt thực sự tạo hoặc thử tạo 
 
 C1-189 gắn lượt đo sau PR5 của C2 với manifest thực sự hoàn tất 168 hàng trên thiết bị đã đăng ký. C3 sẽ công bố ref, phiên bản, SHA và phần cứng của lượt đủ điều kiện. Bộ chọn chất lượng vẫn dùng PR5 r1 v1 của vanthinhh và các bản phối C2 tương ứng.
 
+Mỗi lượt C2, kể cả lượt tái dùng toàn bộ bản phối, ghi SHA-256 của manifest PR5 đã đọc trong `input_manifest.sha256`. Khi thiếu SHA này, C4 báo số hàng và thời gian riêng của C2 và PR5. Các hàng của lượt đó thiếu thời gian suy luận ghép theo bài, và toàn chuỗi thiếu thời gian đủ điều kiện cho bước chọn của C1. [Phép thử với lượt đầu và lượt tái dùng](../../../tests/lanes/c4/test_sonic_val_workflow.py)
+
 ## Đo sau PR5 trên mẫu phát triển DEV_FIT
 
 C2-212 đã giao đủ 12 bản phục hồi trên bốn biến thể thuộc ba bài DEV_FIT, dùng cùng X, latent PR5 và prompt cho cả ba bộ tách. Mỗi bộ tách xử lý 120 giây âm thanh gốc. Worker được cấp hai Tesla T4 và dùng một thiết bị trên `cuda:0` cho mỗi phương án, batch 1, FP32/TF32, AMP tắt và 0 lượt warm-up. [Lượt phát triển private của C2, phiên bản 1](https://www.kaggle.com/code/doanemily/sc203-c2-v35-selector-dev4-r1/output)
