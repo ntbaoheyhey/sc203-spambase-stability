@@ -111,7 +111,7 @@ Mỗi panel có 10.000 lượt lấy lại nguồn. E3 vượt DFT0 ở cả hai
 
 Trên FOCUS (28 nguồn/140 biến thể), quy tắc C2-141 chọn điểm mô tả w = 0,50 cho `prompt-vocal`. Ba mức w = 0,25, 0,50 và 0,75 thuộc biên Pareto. Tại w = 0,50, PQ bản phối đạt 7,53381, khớp blend ở α = 0,23590. Ứng viên có cả Mel-SSIM và Multi-Mel-SNR cao hơn cả blend và DFT0 trong 9.363/10.000 lượt. Có 232 lượt thiếu giao, mỗi lượt đóng góp 0 lượt thắng. Hiệu trước blend là +0,07014 Mel-SSIM [CI95 có điều kiện +0,03734 đến +0,08959] và +0,26838 dB [−0,02743 đến +0,62657]. [Điểm của ứng viên](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_points.csv)
 
-Cả bốn mức w dương đều vượt biên sai số xband theo điểm ước lượng. Ở w = 0,50 trên tám nguồn/chín biến thể xband đơn, sai số cosin tăng +0,00966209 so với S [CI95 +0,00155975 đến +0,02557389], với biên +0,00507621. Raw KL trên FOCUS tăng +0,00027808 [+0,00018413 đến +0,00038193], với biên +0,00027433. Sáu trong tám guard đã có điểm. ViSQOL và FAD-CLAP đang được chấm. Các điều kiện đã vượt biên giải thích vì sao C2 dùng nhánh mô tả. C3 đã tính lại số lượt thắng từ điểm gốc ở cả ba panel và xác nhận sáu guard đã đo tại w = 0,50. [Guard trên FOCUS](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_guards.csv) · [Quyết định trên Kaggle](../../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json) · [Kiểm độc lập của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a984b754dca266ba3de8b162374bf0d2d71e4d9c/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/SUMMARY.md)
+Cả bốn mức w dương đều vượt biên sai số xband theo điểm ước lượng. Ở w = 0,50 trên tám nguồn/chín biến thể xband đơn, sai số cosin tăng +0,00966209 so với S [CI95 +0,00155975 đến +0,02557389], với biên +0,00507621. Raw KL trên FOCUS tăng +0,00027808 [+0,00018413 đến +0,00038193], với biên +0,00027433. Khi khóa ứng viên, C3 đã chấm sáu trong tám chỉ số bảo vệ. Bản E0 toàn luật sau đó bổ sung ViSQOL và FAD-CLAP. Các điều kiện đã vượt biên giải thích vì sao C2 dùng nhánh mô tả. C3 đã tính lại số lượt thắng từ điểm gốc ở cả ba panel và xác nhận sáu guard đã đo tại w = 0,50. [Guard trên FOCUS](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2c3ad082ea8d3a8c28e7e04d56604cad3c6553c4/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_guards.csv) · [Quyết định trên Kaggle](../../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json) · [Kiểm độc lập của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a984b754dca266ba3de8b162374bf0d2d71e4d9c/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/SUMMARY.md)
 
 So với đường E3 vòng một tại cùng PQ trên FOCUS (28 nguồn/140 biến thể), hai CI95 của hiệu `prompt-vocal` trừ E3 đều chứa 0. PQ đích 7,53381 khớp đường E3 trung bình ở w = 0,50198. Hiệu Mel-SSIM là +0,00278 [−0,02953 đến +0,01377] và hiệu Multi-Mel-SNR là +0,01947 dB [−0,02590 đến +0,09652]. Hai khoảng dùng 9.990 lượt có giao. Ứng viên cao hơn E3 ở cả hai chỉ số trong 6.480/10.000 lượt. C3 tính lại từ bản ghi điểm gốc của hai hệ với cùng lượt lấy mẫu nguồn. [Phép tính độc lập của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a984b754dca266ba3de8b162374bf0d2d71e4d9c/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv)
 
@@ -126,6 +126,48 @@ Chúng tôi cũng đã thử kỹ thuật feature matching bằng loss L1 giữa
 | Bản phối có giọng (17 / 119) | −3,21775 [−4,29902 đến −1,96259] | 9.950 | −0,08885 [−0,27115 đến +0,37082] | 9.993 |
 
 Trên cả ba panel, ứng viên có LSD thấp hơn blend ở mọi lượt có giao. Cả ba CI95 của hiệu so với E3 đều chứa 0. Trên FOCUS, khi cân đều 28 nguồn, PQ bản phối của ứng viên trừ PQ của DFT0 cố định ở w=1 là +0,05127 điểm [CI95 −0,08226 đến +0,17339]. [Kết quả C3-v35-027](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/97387e63d2caf4352ecff190544d224ba4f35fd0/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/SUMMARY.md)
+
+### Chất lượng và ViSQOL của cấu hình đầy đủ tại w=0,50
+
+Trên FOCUS 28 nguồn/140 biến thể, cả hai chỉ số bảo vệ mới đều đạt biên điểm trước S. ViSQOL của bản phối tăng +0,13156 MOS-LQO [CI95 +0,09398 đến +0,16919], với biên dưới −0,02. Hiệu FAD-CLAP là −0,03703 [−0,08114 đến +0,00178], với biên trên +0,02. C3 đã tính lại hai hiệu và các khoảng. Sáu trong tám chỉ số bảo vệ đạt biên điểm ở cấu hình đã khóa. Hai chỉ số vượt biên là raw KL và sai số cosin xband. [Hai phép kiểm chất lượng của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv) · [Tám biên điểm tại w=0,50](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/operating_guards.csv)
+
+Ở PQ trung bình của từng panel, ViSQOL bản phối của ứng viên cao hơn blend trong tất cả các lượt có giao ở cả ba panel. Trước E3, hiệu trung bình âm trên DEV_FIT32 và CI95 nằm dưới 0. Trên FOCUS và bản phối có giọng, hai CI95 chứa 0. Mỗi lượt dùng nghiệm cho ViSQOL đối chứng cao nhất. Bảng ghi hiệu ứng viên trừ đối chứng theo MOS-LQO. Các số đếm dùng cùng mẫu số 10.000 lượt theo nguồn. [Giá trị tại các nghiệm, CI95 có điều kiện và độ phủ](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv)
+
+| Panel (nguồn / biến thể) | ΔViSQOL so blend [CI95] | Có giao / hiệu dương | ΔViSQOL so E3 [CI95] | Có giao / hiệu dương |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 (32 / 224) | +0,09670 [+0,06854 đến +0,12482] | 9.973 / 9.973 | −0,01115 [−0,02308 đến −0,00128] | 10.000 / 139 |
+| FOCUS (28 / 140) | +0,09088 [+0,04828 đến +0,12767] | 9.768 / 9.768 | −0,00178 [−0,01227 đến +0,01182] | 9.990 / 4.880 |
+| Bản phối có giọng (17 / 119) | +0,10067 [+0,06351 đến +0,13437] | 9.950 / 9.950 | −0,00061 [−0,01480 đến +0,01360] | 9.993 / 4.860 |
+
+Khi so riêng với E3, ViSQOL bản phối của ứng viên cao hơn trên 9/28 nguồn FOCUS ở cùng PQ của panel và 8/17 nguồn có giọng ở PQ riêng của panel đó. Các số đếm bên dưới dùng w đối chứng tại nghiệm của đường PQ trung bình trên mỗi panel. Với từng nguồn, C2 lấy trung bình các biến thể đủ điều kiện của nguồn đó. Cột cuối yêu cầu cùng một nguồn tăng cả Mel-SSIM và Multi-Mel-SNR. [Hiệu của từng nguồn trước E3](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-quality-sources-r1/collected/round2-source-pairs/paired_sources.csv)
+
+| Panel (nguồn / biến thể) | ViSQOL tăng ở cùng w | ViSQOL tăng ở cùng PQ | LSD giảm ở cùng PQ | Cả hai fidelity chính tăng ở cùng PQ |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 (32 / 224) | 9/32 | 11/32 | 10/32 | 7/32 |
+| FOCUS (28 / 140) | 9/28 | 9/28 | 19/28 | 14/28 |
+| Bản phối có giọng (17 / 119) | 6/17 | 8/17 | 15/17 | 11/17 |
+
+FAD-CLAP đo khoảng cách phân bố embedding tới bản sạch. Giá trị thấp hơn là thuận lợi. Ở cùng w=0,50, bản đầy đủ có FAD-CLAP cao hơn E3 trên cả ba panel. Mỗi lượt lấy lại nguồn giữ cặp biến thể giữa hai hệ và cân đều nguồn. [Hiệu FAD-CLAP trên cùng biến thể](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/a7e312045e61573150567e8eed67f1077c78f987/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/fad32.csv)
+
+| Panel (nguồn / biến thể) | ΔFAD-CLAP so S [CI95] | ΔFAD-CLAP so E3 ở w=0,50 [CI95] |
+|---|---:|---:|
+| DEV_FIT32 (32 / 224) | −0,02697 [−0,04946 đến +0,00004] | +0,01062 [+0,00702 đến +0,01388] |
+| FOCUS (28 / 140) | −0,03703 [−0,08114 đến +0,00178] | +0,01100 [+0,00494 đến +0,01644] |
+| Bản phối có giọng (17 / 119) | −0,00994 [−0,03528 đến +0,02606] | +0,00811 [+0,00331 đến +0,01381] |
+
+### Power của toàn luật G1 tại điểm vòng hai đã khóa
+
+C3 mô phỏng đủ 12 điều kiện cho `prompt-vocal` w=0,50 trên phân bố 28 nguồn FOCUS/140 biến thể của DEV_FIT. Trong kịch bản thiết kế của C1, power tăng từ 0,09% ở n=64 lên 22,91% ở n=256. Mục tiêu trước cổng là 80%. Mô phỏng giả định ứng viên hơn blend khớp PQ và DFT0 w=1 ở cả hai fidelity. Hiệu giả định trước mỗi đối chứng là +0,03 Mel-SSIM và +0,5 dB Multi-Mel-SNR. Hiệu PQ trước DFT0 và các hiệu bảo vệ bằng 0. C3 dùng 10.000 lượt hiệu chuẩn và 10.000 lượt thử độc lập ở mỗi cỡ mẫu. Khoảng Wilson lượng hóa sai số Monte Carlo khi giữ cố định phân bố FIT và bộ hiệu chuẩn. [Toàn bộ 65 kịch bản](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7c4599e5663e9ea40e91b3094f046db092800b81/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv)
+
+| n nguồn mô phỏng | Qua bốn kiểm fidelity / 10.000 | Qua mười điều kiện / 10.000 | Qua đủ mười hai / 10.000 | Power toàn luật [CI95 Monte Carlo] |
+|---:|---:|---:|---:|---:|
+| 64 | 8.396 | 56 | 9 | 0,09% [0,05% đến 0,17%] |
+| 90 | 9.154 | 162 | 47 | 0,47% [0,35% đến 0,62%] |
+| 128 | 9.642 | 830 | 277 | 2,77% [2,47% đến 3,11%] |
+| 192 | 9.923 | 1.982 | 1.055 | 10,55% [9,96% đến 11,17%] |
+| 256 | 9.991 | 3.404 | 2.291 | 22,91% [22,10% đến 23,74%] |
+
+Cột mười điều kiện thêm PQ, raw KL và bốn sai số thuộc tính vào bốn kiểm fidelity. Cột cuối thêm ViSQOL và FAD-CLAP trên cùng lượt nguồn. Ở n=256, cận trên trước đây là 3.404/10.000 lượt. Có 2.291 lượt đạt thêm cả hai điều kiện chất lượng. Nếu giữ nguyên các giả định khác và dùng riêng hiệu raw KL quan sát trên FOCUS (+0,00027808), số lượt qua mười điều kiện giảm còn 29, số lượt qua đủ mười hai còn 26/10.000, tức 0,26% [CI95 Monte Carlo 0,18% đến 0,38%]. C1-143 giữ G1 đóng. Số lần mở và số điểm DEV_GATE đều bằng 0. [Giả định và tử số của từng kịch bản](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7c4599e5663e9ea40e91b3094f046db092800b81/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv)
 
 ## Chi phí render trên DEV_FIT32
 
@@ -183,7 +225,9 @@ Tại PQ bản phối 7,16587 của 17 nguồn có giọng/119 biến thể, c�
 
 Ở cùng w=0,50, PQ trung bình của E3 là 7,16271. Hiệu PQ của ứng viên trừ E3 là +0,00316 [CI95 −0,01200 đến +0,01710]. Khi ghép PQ, đường E3 trung bình có một nghiệm ở w=0,48858. Trong từng lượt lấy lại nguồn, mỗi bộ tách dùng khoảng cách E3 nhỏ nhất trong tất cả nghiệm PQ. Mẫu số phục hồi dương ở cả ba bộ tách. Các khoảng ghép PQ dùng 9.993 lượt có giao trong 10.000 lượt, seed 20261120. [PQ và miền khớp E3 của cùng panel](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-fidelity-r1/collected/round2-e3-reference/result.json)
 
-Ở cùng w, ứng viên gần stem sạch hơn E3 theo cả ba bộ tách trong 10.000/10.000 lượt. Ở cùng PQ, số tương ứng là 9.621/10.000, với bảy lượt thiếu giao. C2 tính phép so thăm dò này từ khoảng cách C3 đo trên các nguồn thuộc danh mục huấn luyện của SonicMaster. Hiệu đo thay đổi của toàn bộ cấu hình vòng hai so với vòng một. Để ước lượng phần phục hồi do nhãn lỗi và do stem đầu vào, C2 dùng hai ablation cùng kiến trúc và ngân sách huấn luyện. [Độ phủ và số lượt theo từng phép so](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv)
+Ở cùng w, ứng viên gần stem sạch hơn E3 theo cả ba bộ tách trong 10.000/10.000 lượt. Ở cùng PQ, số tương ứng là 9.621/10.000, với bảy lượt thiếu giao. C3 đã tính lại cả sáu hiệu cùng w và cùng PQ từ điểm từng biến thể cho C1-153. Các hiệu, khoảng tin cậy, số lượt có giao và số lượt cả ba stem gần sạch hơn đều khớp. [K4 độc lập của C3](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-hc1-e3-stems17-k4-r1/output)
+
+C2 tính phép so thăm dò này từ khoảng cách C3 đo trên các nguồn thuộc danh mục huấn luyện của SonicMaster. Hiệu đo thay đổi của toàn bộ cấu hình vòng hai so với vòng một. Để ước lượng phần phục hồi do nhãn lỗi và do stem đầu vào, C2 dùng hai ablation cùng kiến trúc và ngân sách huấn luyện. [Độ phủ và số lượt theo từng phép so](../../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv)
 
 ## Đóng góp của stem đầu vào và nhãn lỗi trên FOCUS
 
@@ -258,6 +302,19 @@ Trên biến thể chỉ có một loại lỗi, thêm nhãn khi có stem làm t
 
 Trên năm nguồn/bảy biến thể chỉ bị nén (`comp`), Mel-SSIM và Multi-Mel-SNR của bản đầy đủ đều tăng ở w=0,50. So với bản bỏ stem, hai hiệu là +0,00912 [CI95 +0,00519 đến +0,01268] và +0,09492 dB [+0,07225 đến +0,11759]. So với bản bỏ nhãn, hai hiệu là +0,00647 [+0,00526 đến +0,00769] và +0,01579 dB [+0,01020 đến +0,02093]. Với `dark` và `xband` đơn, CI95 của hiệu Multi-Mel-SNR ở cùng w chứa 0 trước cả hai đối chứng. [Các hiệu fidelity theo loại đơn](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_paired.csv)
 
+### So với blend ở PQ riêng của bốn loại lỗi đơn
+
+Trên tám biến thể chỉ mang lỗi `dark` của tám nguồn, cấu hình đầy đủ w=0,50 có Multi-Mel-SNR thấp hơn blend ở cùng PQ. Trên chín biến thể `xband` đơn của tám nguồn, hiệu Multi-Mel-SNR mang dấu dương. Mỗi hàng dùng mặt nạ lỗi đơn đã khóa của C1, loại các biến thể có clipping ẩn, rồi ghép lưới blend 16 mức tại PQ của ứng viên trong chính nhóm đó. Hiệu lấy điểm ứng viên trừ đối chứng mạnh nhất tại các nghiệm PQ, riêng cho mỗi chỉ số. Các CI95 chỉ dùng lượt có giao. [Hiệu ghép theo loại đơn của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/7160e132b43e01a426c344dde7de5407abf9fe51/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-ablations-paired32-r2/e3_paired.csv)
+
+| Lỗi đơn | Nguồn / biến thể | PQ đích | ΔMel-SSIM [CI95 có điều kiện] | ΔMulti-Mel-SNR, dB [CI95 có điều kiện] | Có giao / 10.000 lượt |
+|---|---:|---:|---:|---:|---:|
+| dark | 8 / 8 | 7,92003 | −0,08358 [−0,11341 đến +0,02283] | −8,04725 [−10,01130 đến −3,51957] | 8.428 |
+| xband | 8 / 9 | 7,99359 | −0,09583 [−0,12755 đến +0,13838] | +2,87561 [+0,09465 đến +3,84357] | 7.395 |
+| comp | 5 / 7 | 7,98377 | — [−0,02496 đến +0,05120] | — [+2,01329 đến +9,83707] | 1.259 |
+| volume | 17 / 18 | 7,76187 | +0,01134 [−0,07489 đến +0,02362] | −0,18979 [−14,64587 đến +0,40858] | 8.121 |
+
+Ở `comp`, PQ đích 7,98377 cao hơn mức lớn nhất 7,91480 trên đường blend trung bình. Dấu — biểu thị hiệu điểm chưa xác định. Các khoảng của hàng này mô tả riêng 1.259 lượt bootstrap có giao. Ở `volume`, cả hai khoảng chứa 0 trên 8.121 lượt có giao. Các phép so theo loại sử dụng cùng điểm vận hành của ứng viên đã khóa trên toàn FOCUS.
+
 ### Đóng góp của xband tại PQ của toàn FOCUS
 
 Phần lớn mức tăng fidelity khi thêm stem xuất hiện ở 131 biến thể ngoài nhóm xband đơn. Để phân rã hiệu ở PQ 7,53381 của toàn FOCUS, chúng tôi giữ nguyên mẫu số biến thể trong từng nguồn, cân đều 28 nguồn và dùng cùng nghiệm đối chứng cho hai phần của mỗi chỉ số. Chín biến thể xband đơn thuộc tám nguồn chiếm 12,84% trọng số. 131 biến thể còn lại thuộc 27 nguồn và gồm cả các biến thể nhiều lỗi. Hai phần cộng thành hiệu toàn panel trước khi làm tròn. [Phân rã theo từng panel và w so với bản bỏ stem](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel/full_vs_no_vocal.csv) · [Bản bỏ nhãn](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-panel-r1/collected/round2-xband-panel/full_vs_no_prompt.csv)
@@ -281,3 +338,7 @@ Nếu chỉ xét chín biến thể xband đơn của tám nguồn, PQ đích c�
 | Bỏ nhãn | 0,49824 và 0,50045 | +0,00385 [−0,07418 đến +0,03758] | −0,00655 [−0,04051 đến +0,30884] | 6.123 / 1.243 |
 
 Trong 1.216 lượt trước bản bỏ stem và 1.105 lượt trước bản bỏ nhãn, bản đầy đủ tăng cả hai fidelity đồng thời có sai số cosin cao hơn tại mọi nghiệm đối chứng. Mỗi số dùng mẫu số 10.000 lượt theo nguồn. Cả phép phân rã tại PQ toàn FOCUS và phép so tại PQ riêng của xband đều là kết quả thăm dò sau khi khóa ứng viên. [Số lượt theo từng đối chứng](../../../outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/result.json)
+
+Trên cùng tám nguồn/chín biến thể xband, ViSQOL của ứng viên trừ blend 16 mức tại PQ riêng 7,99359 là +0,02933 MOS-LQO [CI95 có điều kiện −0,15587 đến +0,23476]. Đường blend trung bình khớp tại α=0,90696. Trong 10.000 lượt theo nguồn, 7.395 lượt có giao, 837 lượt ứng viên tăng cả Mel-SSIM và Multi-Mel-SNR, và 650 lượt tăng thêm cả ViSQOL. Trong 449 lượt, ba fidelity đều tăng và sai số cosin cao hơn ở mọi nghiệm blend. [ViSQOL và ba fidelity trước blend trên xband](../../../outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/full_vs_blend16.csv)
+
+Đích PQ 7,99359 thấp hơn mức nhỏ nhất 8,00146 của đường E3 trung bình trên xband. Có 4.024/10.000 lượt bootstrap khớp được E3. Khoảng phân vị của hiệu ViSQOL trên các lượt đó là [−0,04007 đến +0,07524] MOS-LQO. Có 2.589/10.000 lượt mà cả ba fidelity của ứng viên cao hơn E3 tại PQ khớp. Nếu giữ cả hai hệ ở w=0,50, hiệu ViSQOL là +0,00079 [CI95 −0,02224 đến +0,02661]. [Đường E3, độ phủ và các số đếm](../../../outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/full_vs_e3.csv)

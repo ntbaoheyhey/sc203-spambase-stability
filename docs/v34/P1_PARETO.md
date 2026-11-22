@@ -6,7 +6,18 @@ Các kết quả là thăm dò trên nhạc thuộc danh mục huấn luyện c�
 
 ## Ứng viên prompt-vocal ở điểm đã khóa
 
-Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. Ở điểm đã khóa, KL cũng vượt biên. Sáu trong tám chỉ số bảo vệ đã có điểm. ViSQOL và FAD-CLAP được chấm riêng. [FREEZE theo quy tắc C2-141](../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json) · [K4 điểm đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv) · [K4 sáu chỉ số bảo vệ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_guard_k4.csv)
+Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. Ở điểm đã khóa, KL cũng vượt biên. Khi chọn w, C2 có sáu trong tám chỉ số bảo vệ. ViSQOL và FAD-CLAP được chấm riêng. [FREEZE theo quy tắc C2-141](../../outputs/lanes/c2/jobs/c2-v34-r2-selection-focus-r1/collected/round2-selection/result.json) · [K4 điểm đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_operating_k4.csv) · [K4 sáu chỉ số bảo vệ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-k4-r1/frozen_guard_k4.csv)
+
+### ViSQOL và FAD-CLAP của điểm prompt-vocal đã khóa
+
+Hai hiệu lấy ứng viên trừ S trên FOCUS/vocal. CI95 dùng cùng các lượt lấy lại bài. ViSQOL cao hơn và FAD-CLAP thấp hơn là thuận lợi.
+
+| Chỉ số | Nguồn · cặp có điểm / đủ điều kiện | Hiệu [CI95] đã kiểm | Phía trong biên | K4 |
+|---|---:|---:|---:|---|
+| ViSQOL | 28/28 · 140/140 | +0.13156 [+0.09398, +0.16919] | > -0.02 | Khớp |
+| FAD-CLAP | 28/28 · 140/140 | -0.03703 [-0.08114, +0.00178] | < +0.02 | Khớp |
+
+[Kết quả tính lại của C3 tại đúng checkpoint](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv)
 
 Trước E3 tại cùng PQ trên 28 nguồn/140 cặp FOCUS, prompt-vocal đạt +0.00278 Mel-SSIM [-0.02953, +0.01377] và +0.01947 dB Multi-Mel-SNR [-0.02590, +0.09652]. CI95 dùng 9990/10000 lượt có giao. Cả hai hiệu dương trong 6480/10000 lượt. [Phép so đã được C3 tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-reference-k4-r1/frozen_e3_reference_k4.csv)
 
@@ -72,7 +83,19 @@ H-C1 đạt đồng thời hai điều kiện trong 8880/10000 lượt. Bản ph
 | Cùng w | 17 / 119 | 7.16587 | 0.5 | +3.09 [+1.36, +5.76] | +2.49 [+1.41, +3.91] | +2.10 [+1.16, +3.39] | 10000/10000 | 0 | 10000/10000 |
 | Cùng PQ | 17 / 119 | 7.16587 | 0.48858 | +3.41 [+1.01, +5.75] | +2.78 [+1.36, +4.18] | +2.50 [-0.79, +3.93] | 9993/10000 | 7 | 9621/10000 |
 
-E3 đã khóa ở w=0,25 cho vòng một. Hai hàng trên mô tả thay đổi của toàn cấu hình. [Phép so nguồn ghép của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv)
+E3 đã khóa ở w=0,25 cho vòng một. Hai hàng trên mô tả thay đổi của toàn cấu hình. [Phép so nguồn ghép của C2](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv) · [Sáu hiệu do C3 tính lại độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-stems17-k4-r1/frozen_e3_stems_k4.csv)
+
+### Số bài có ViSQOL cao hơn E3
+
+C2 áp nghiệm của đường PQ trung bình từng panel cho mọi bài trong panel đó. Các số đếm thăm dò dùng bài làm đơn vị. Ba panel có bài trùng nhau.
+
+| Panel | Bài / cặp | PQ đích | Bài tăng ở cùng w / tổng | Bài tăng ở cùng PQ / tổng |
+|---|---:|---:|---:|---:|
+| DEV_FIT32 | 32 / 224 | 7.56636 | 9 / 32 | 11 / 32 |
+| FOCUS/vocal | 28 / 140 | 7.53381 | 9 / 28 | 9 / 28 |
+| Bản phối có giọng | 17 / 119 | 7.16587 | 6 / 17 | 8 / 17 |
+
+[Điểm theo từng bài và nghiệm của đối chứng E3](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-quality-sources-r1/collected/round2-source-pairs/paired_sources.csv)
 
 ### Đóng góp của xband vào hiệu prompt-vocal trừ E3 trên FOCUS
 
@@ -96,7 +119,14 @@ C2 dựng lại đường PQ trên tám nguồn và chín biến thể xband đ�
 | Blend 16 | 7.99359 | -0.09583 [-0.12755, +0.13838] | +2.87561 [+0.09465, +3.84357] | 7395/10000 | 837/10000 |
 | E3 | 7.99359 | — [-0.07918, +0.11467] | — [+0.02724, +0.50441] | 4024/10000 | 2652/10000 |
 
-[So với Blend 16 trên tám nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-fit8-r1/collected/round2-xband/full_vs_blend16.csv) · [So với E3 trên tám nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-fit8-r1/collected/round2-xband/full_vs_e3.csv)
+C2 cũng đo ViSQOL tại PQ riêng của xband. Khoảng phân vị dùng các lượt giao, kể cả khi đường PQ trung bình thiếu nghiệm. Cột cuối đếm lượt tăng đồng thời Mel-SSIM, Multi-Mel-SNR và ViSQOL.
+
+| Đối chứng | ΔViSQOL MOS-LQO [CI95 có điều kiện] | Có giao / tổng | Ba chỉ số tăng / tổng |
+|---|---:|---:|---:|
+| Blend 16 | +0.02933 [-0.15587, +0.23476] | 7395 / 10000 | 650 / 10000 |
+| E3 | — [-0.04007, +0.07524] | 4024 / 10000 | 2589 / 10000 |
+
+[So với Blend 16 trên tám nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/full_vs_blend16.csv) · [So với E3 trên tám nguồn](../../outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/full_vs_e3.csv)
 
 ### Cận trên power toàn luật của prompt-vocal ở điểm đã khóa
 
@@ -132,6 +162,21 @@ Mỗi ô ghi số lượt qua mười kiểm trên 10.000 lượt và cận trê
 Trên 28 bài FIT/140 cặp, cân theo nhãn của 231/256 nguồn GATE có đại diện cho ΔPQ H-C1 trừ DFT0 bằng +0.12736 [+0.00244, +0.25055]. CI95 giữ cố định số nguồn đích từng ô và tâm của 7 ô chỉ có một bài FIT (123 nguồn đích). Còn 25 nguồn thuộc ô vắng ở FIT.
 
 Nếu ΔPQ thật bằng 0 và SD của ô đơn bằng SD gộp, power của riêng kiểm không kém hơn là 21.79% ở n=231 (biên -0.05, α một phía 0.0125). [Mọi giả định về hiệu thật và SD của ô đơn](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-pq-profile-r1/dft0_pq_power.csv)
+
+### ViSQOL của bản phối ở cùng PQ với ứng viên đã khóa
+
+Hiệu lấy ViSQOL của H-C1 trừ đối chứng. Mỗi lượt chọn ViSQOL cao nhất trong mọi nghiệm của đường đối chứng tại PQ đích. Mỗi hàng dùng các bài có đủ điểm cho phép so đó. Tập con có PQ đích và đường đối chứng riêng. Hiệu điểm để trống khi đường trung bình thiếu giao. CI95 dùng các lượt có giao. Mẫu số của số lượt thuận gồm cả lượt thiếu giao.
+
+| Panel | Đối chứng | Bài có điểm / đích | Cặp có điểm / đích | PQ đích | ΔViSQOL, MOS-LQO [CI95] | Có giao / tổng | Thiếu giao | ViSQOL cao hơn / tổng |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| FOCUS/vocal | Blend | 28/28 | 140/140 | 7.53381 | +0.09088 [+0.04828, +0.12767] | 9768 / 10000 | 232 | 9768 / 10000 |
+| FOCUS/vocal | E3 | 28/28 | 140/140 | 7.53381 | -0.00178 [-0.01227, +0.01182] | 9990 / 10000 | 10 | 4880 / 10000 |
+| DEV_FIT32 | Blend | 32/32 | 224/224 | 7.56636 | +0.09670 [+0.06854, +0.12482] | 9973 / 10000 | 27 | 9973 / 10000 |
+| DEV_FIT32 | E3 | 32/32 | 224/224 | 7.56636 | -0.01115 [-0.02308, -0.00128] | 10000 / 10000 | 0 | 139 / 10000 |
+| Bản phối có giọng | Blend | 17/17 | 119/119 | 7.16587 | +0.10067 [+0.06351, +0.13437] | 9950 / 10000 | 50 | 9950 / 10000 |
+| Bản phối có giọng | E3 | 17/17 | 119/119 | 7.16587 | -0.00061 [-0.01480, +0.01360] | 9993 / 10000 | 7 | 4860 / 10000 |
+
+[Bảng C3 · sc203-c3-v34-hc1-operating-quality32-k4-r1](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv)
 
 ### Đóng góp của nhãn lỗi và nhánh giọng ở điểm đã khóa
 
@@ -364,10 +409,10 @@ Các dòng dưới có ước lượng điểm ngoài biên hoặc CI95 chạm h
 
 | Hệ và w | Đã đo / 8 | Điểm trong biên / đã đo | Điểm ngoài biên | Còn thiếu |
 |---|---:|---:|---|---|
-| H-C1 prompt-vocal w=0.25 | 6/8 | 5/6 | xband | ViSQOL (0/28 nguồn), FAD-CLAP (0/28 nguồn) |
-| H-C1 prompt-vocal w=0.5 | 6/8 | 4/6 | KL, xband | ViSQOL (0/28 nguồn), FAD-CLAP (0/28 nguồn) |
-| H-C1 prompt-vocal w=0.75 | 6/8 | 4/6 | KL, xband | ViSQOL (0/28 nguồn), FAD-CLAP (0/28 nguồn) |
-| H-C1 prompt-vocal w=1 | 6/8 | 3/6 | PQ, KL, xband | ViSQOL (0/28 nguồn), FAD-CLAP (0/28 nguồn) |
+| H-C1 prompt-vocal w=0.25 | 8/8 | 7/8 | xband | — |
+| H-C1 prompt-vocal w=0.5 | 8/8 | 6/8 | KL, xband | — |
+| H-C1 prompt-vocal w=0.75 | 8/8 | 6/8 | KL, xband | — |
+| H-C1 prompt-vocal w=1 | 8/8 | 5/8 | PQ, KL, xband | — |
 
 Các dòng dưới có ước lượng điểm ngoài biên hoặc CI95 chạm hay vượt biên. PQ dùng hiệu so với DFT0, các chỉ số còn lại dùng hiệu so với S. C3 lấy lại cùng 28 nguồn FOCUS cho mọi chỉ số. Với mỗi thuộc tính, CI95 dùng các lượt có ít nhất một nguồn mang lỗi đơn tương ứng.
 
@@ -384,11 +429,12 @@ Các dòng dưới có ước lượng điểm ngoài biên hoặc CI95 chạm h
 | H-C1 prompt-vocal w=0.75 | xband | 8 / 9 | +0.013089 [+0.002823, +0.031475] | < +0.005076 | 9998/10000 |
 | H-C1 prompt-vocal w=1 | PQ | 28 / 140 | -0.065907 [-0.239572, +0.100862] | > -0.050000 | 10000/10000 |
 | H-C1 prompt-vocal w=1 | KL | 28 / 140 | +0.000778 [+0.000563, +0.001020] | < +0.000274 | 10000/10000 |
+| H-C1 prompt-vocal w=1 | FAD-CLAP | 28 / 140 | +0.014794 [-0.016110, +0.046905] | < +0.020000 | 10000/10000 |
 | H-C1 prompt-vocal w=1 | dark | 8 / 8 | +0.000705 [-0.000753, +0.002751] | < +0.001759 | 10000/10000 |
 | H-C1 prompt-vocal w=1 | xband | 8 / 9 | +0.016242 [+0.004156, +0.036469] | < +0.005076 | 9998/10000 |
 | H-C1 prompt-vocal w=1 | volume | 17 / 18 | +0.003282 [-0.003288, +0.010139] | < +0.009284 | 10000/10000 |
 
-[Điểm và CI95, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv) · [Nghiệm PQ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv) · [Điểm và CI95, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_points.csv) · [Nghiệm PQ, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-focus-r1/operating_guards.csv)
+[Điểm và CI95, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_points.csv) · [Nghiệm PQ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, E3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-operating-e3-focus-r1/operating_guards.csv) · [Điểm và CI95, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/operating_points.csv) · [Nghiệm PQ, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/operating_crossings.csv) · [Biên chất lượng và độ phủ, H-C1 prompt-vocal](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/operating_guards.csv)
 
 ### Bản phối và stem giọng trên cùng lượt nguồn
 
@@ -452,7 +498,7 @@ C3 lấy lại 28 nguồn/140 cặp. Các cột đếm dùng cùng 10000 lượt
 
 Cả năm cỡ mẫu đều dưới mục tiêu 80% theo mô hình FIT.
 
-[Mô phỏng của C3 trên từng cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv) · [Luật chọn n](../v33/G1_RULE.md)
+[Mô phỏng của C3 trên từng cỡ mẫu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv) · [Luật chọn n](../v33/G1_RULE.md) · [Năm cỡ mẫu do C3 tính lại độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv)
 
 ### Độ nhạy khi tăng từ 11 lên 16 mức blend
 
@@ -1555,7 +1601,7 @@ Mỗi hiệu lấy FAD của E3 đến phân phối sạch trừ FAD của hệ 
 
 ![Các hiệu FAD-CLAP theo hệ tham chiếu và CI95](P1_FAD_E3.png)
 
-C3 đã tái lập 0 hiệu so với S từ embedding gốc bằng SVD và ước lượng thêm 0 hiệu so với E3 w=0 bằng cùng lượt lấy mẫu. Biên lập kế hoạch +0,02 áp dụng cho hiệu E3 trừ S trên hợp FOCUS/vocal. E3 w=0 dùng cùng renderer FLOAT với các mức w dương. S là tham chiếu PCM16. Các panel chồng lấn theo nguồn. Cột bản phối có giọng dùng embedding của cả bản phối. [FAD-CLAP của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/fad32.csv) · [Hai tham chiếu waveform tại w=0](../v33/PRECISION_AND_EXPORT.md)
+Biên lập kế hoạch +0,02 áp dụng cho hiệu E3 trừ S trên hợp FOCUS/vocal. E3 w=0 dùng cùng renderer FLOAT với các mức w dương. S là tham chiếu PCM16. Các panel chồng lấn theo nguồn. Cột bản phối có giọng dùng embedding của cả bản phối. [FAD-CLAP của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-allarms-full32-r1/fad32.csv) · [Hai tham chiếu waveform tại w=0](../v33/PRECISION_AND_EXPORT.md)
 
 Hàng cuối của hình lấy FAD của shuffle trừ FAD của E3 đúng X tại cùng w. Mỗi hàng dùng chung thang dọc giữa ba panel. [Hiệu FAD của phép hoán đổi](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-quality32-r2/fad32.csv)
 

@@ -1496,7 +1496,7 @@ def xband_contributions(path, *, prompt_vocal_weight=None):
 
 def xband_at_own_pq(folder, weight, *, ablations=False):
     """Use the eight-source target PQ and retain missing intersections on the mean curve."""
-    lines, errors, links = [], [], []
+    lines, errors, quality, links = [], [], [], []
     required = {"scope": "locked_single_xband", "n_sources": "8", "n_pairs": "9",
                 "target_family": "IAD_PLABELS_VSTEM_SONIC", "comparison": "matched_pq"}
     controls = ([(f"full_vs_{slug.replace('-', '_')}.csv", family, ABLATION_LABELS[family])
@@ -1517,6 +1517,10 @@ def xband_at_own_pq(folder, weight, *, ablations=False):
                 worst = operating_effect(row, "delta_cosine_vs_max_control", "cosine_vs_max_control_conditional")
                 errors.append(f"| {label} | {best} | {worst} | {row['higher_error_than_all_controls_draws']}/{row['draws']} | "
                               f"{row['both_fidelities_higher_and_error_higher_draws']}/{row['draws']} |")
+            if "delta_visqol" in row:
+                effect = operating_effect(row, "delta_visqol", "visqol_conditional")
+                quality.append(f"| {label} | {effect} | {row['supported_draws']} / {row['draws']} | "
+                               f"{row['all_three_fidelities_higher_draws']} / {row['draws']} |")
             links.append(f"[So với {label} trên tám nguồn]({report_link(path)})")
     if not lines:
         return []
@@ -1527,6 +1531,12 @@ def xband_at_own_pq(folder, weight, *, ablations=False):
             "CI95 chỉ dùng các lượt có giao. Mẫu số của số lượt cùng thắng gồm cả các lượt thiếu giao.", "",
             "| Đối chứng | PQ đích xband | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Có giao / tổng | Cùng tăng / tổng |",
             "|---|---:|---:|---:|---:|---:|", *lines]
+    if quality:
+        report.extend(("", "C2 cũng đo ViSQOL tại PQ riêng của xband. Khoảng phân vị dùng các lượt giao, "
+                       "kể cả khi đường PQ trung bình thiếu nghiệm. Cột cuối đếm lượt tăng đồng thời "
+                       "Mel-SSIM, Multi-Mel-SNR và ViSQOL.", "",
+                       "| Đối chứng | ΔViSQOL MOS-LQO [CI95 có điều kiện] | Có giao / tổng | Ba chỉ số tăng / tổng |",
+                       "|---|---:|---:|---:|", *quality))
     if errors:
         report.extend(("", "Khi nhiều w của đối chứng cùng đạt PQ xband, C2 báo sai số cosin của bản đầy đủ "
                        "trừ cả giá trị nhỏ nhất lẫn lớn nhất trong các nghiệm. Các CI95 dùng các lượt có giao. "
@@ -1845,6 +1855,44 @@ def ablation_vocal_groups(path, selection, operating_path):
             "Có giao / tổng | Lượt cho trung bình nhóm |", "|---|---|---|---:|---:|---:|---:|", *rows, "",
             "FOCUS lấy cả bảy biến thể của bài có giọng và chỉ lấy các biến thể đơn đã chọn ở bài nhạc cụ. "
             f"Hai nhóm vì vậy cũng khác cơ cấu lỗi. [Phân rã bản phối của C3]({report_link(path)})"]
+
+
+def e3_visqol_track_counts(folder, selection, operating_path):
+    """Count tracks at each panel's mixture PQ using C2's delivered comparison."""
+    path = folder / "result.json"
+    if not path.is_file():
+        return []
+    result = json.loads(path.read_text())
+    points = frozen_panel_points(operating_path, selection)
+    if (result.get("status") != "COMPLETE_ROUND2_SOURCE_PAIRS" or result.get("control") != "e3"
+            or result.get("selected_arm") != selection["selected_arm"] or result.get("selected_w") != selection["selected_w"]
+            or result.get("seed") != selection["seed"]):
+        return []
+    rows = []
+    for scope, label in (("DEV_FIT32", "DEV_FIT32"), ("FOCUS_union", "FOCUS/vocal"), ("vocal_panel", "Bản phối có giọng")):
+        point = points.get(scope)
+        panel = result["panels"].get(scope)
+        if not point or not panel or point["freeze_commit"] != result.get("freeze_commit"):
+            continue
+        fixed = panel["same_w"].get("visqol", {})
+        matched = panel["matched_panel_pq"].get("visqol", {})
+        if any(r.get("status") != "COMPLETE" for r in (fixed, matched)):
+            continue
+        n, pairs = int(point["n_sources"]), int(point["n_pairs"])
+        if any((r["evaluated_sources"], r["evaluated_pairs"]) != (n, pairs) for r in (fixed, matched)):
+            continue
+        if not math.isclose(matched["target_pq"], float(point["target_pq"]), abs_tol=1e-9, rel_tol=0):
+            raise ValueError(f"ViSQOL track counts use a different target PQ for {scope}")
+        rows.append(f"| {label} | {n} / {pairs} | {matched['target_pq']:.5f} | "
+                    f"{fixed['favorable_sources']} / {n} | {matched['favorable_sources']} / {n} |")
+    if not rows:
+        return []
+    return ["", "### Số bài có ViSQOL cao hơn E3", "",
+            "C2 áp nghiệm của đường PQ trung bình từng panel cho mọi bài trong panel đó. "
+            "Các số đếm thăm dò dùng bài làm đơn vị. Ba panel có bài trùng nhau.", "",
+            "| Panel | Bài / cặp | PQ đích | Bài tăng ở cùng w / tổng | Bài tăng ở cùng PQ / tổng |",
+            "|---|---:|---:|---:|---:|", *rows, "",
+            f"[Điểm theo từng bài và nghiệm của đối chứng E3]({report_link(folder / 'paired_sources.csv')})"]
 
 
 def ablation_source_counts(jobs, selection, operating_path, out):
@@ -3057,8 +3105,9 @@ def fad_results(path, out, shuffle_file=None):
     if off in references:
         reproduced = sum(r["status"] == "MATCH" for r in results.values())
         added = sum(r["status"] == "INDEPENDENT_ESTIMATE" for r in results.values())
-        verification = (f"C3 đã tái lập {reproduced} hiệu so với S từ embedding gốc bằng SVD và ước lượng thêm "
-                        f"{added} hiệu so với E3 w=0 bằng cùng lượt lấy mẫu. ")
+        if reproduced or added:
+            verification = (f"C3 đã tái lập {reproduced} hiệu so với S từ embedding gốc bằng SVD và ước lượng thêm "
+                            f"{added} hiệu so với E3 w=0 bằng cùng lượt lấy mẫu. ")
     lines.extend(["", f"![Các hiệu FAD-CLAP theo hệ tham chiếu và CI95]({figure})", "",
                   verification + "Biên lập kế hoạch +0,02 áp dụng cho hiệu E3 trừ S trên hợp FOCUS/vocal. "
                   "E3 w=0 dùng cùng renderer FLOAT với các mức w dương. S là tham chiếu PCM16. "
@@ -3261,6 +3310,9 @@ def main():
         bound_selection = selected if selected and family == selected["selected_arm"].rsplit("_w", 1)[0] else None
         try:
             candidate_power = design_power_summary(Path(power_file), candidate_arm, selection=bound_selection)
+            design_k4 = base / "sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv"
+            if bound_selection and Path(power_file).resolve() == released_power and design_k4.is_file():
+                candidate_power[-1] += f" · [Năm cỡ mẫu do C3 tính lại độc lập]({report_link(design_k4)})"
         except ValueError as exc:
             parser.error(str(exc))
     post_path = args.post_summary or base / "sc203-c3-v34-post4-complements-r1/post_summary.csv"
@@ -3494,7 +3546,7 @@ def main():
                     f"({selected['n_sources']} nguồn/{selected['n_pairs']} cặp). Ở điểm đó, "
                     f"{point['joint_wins']}/{selected['draws']} lượt thắng cả hai fidelity trước blend và DFT0.")
             selection_lines = ["", "Trong gói dùng khi FREEZE, cả bốn w dương vượt biên điểm xband. Ở điểm đã khóa, "
-                               "KL cũng vượt biên. Sáu trong tám chỉ số bảo vệ đã có điểm. ViSQOL và FAD-CLAP "
+                               "KL cũng vượt biên. Khi chọn w, C2 có sáu trong tám chỉ số bảo vệ. ViSQOL và FAD-CLAP "
                                "được chấm riêng. "
                                f"[FREEZE theo quy tắc C2-141]({report_link(freeze)})"]
             freeze_k4 = base / "sc203-c3-v34-hc1-frozen0500-k4-r1"
@@ -3523,13 +3575,21 @@ def main():
             selection_lines.extend(frozen_vocal_reference(vocal_control_path, operating_path, selected))
             selection_lines.extend(paired_vocal_lines)
             xband_jobs = c2_dir / "jobs"
-            selection_lines.extend(frozen_e3_stems(
-                xband_jobs / "c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem", selected, operating_path))
+            e3_stems = frozen_e3_stems(
+                xband_jobs / "c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem", selected, operating_path)
+            stem_k4 = base / "sc203-c3-v34-hc1-e3-stems17-k4-r1/frozen_e3_stems_k4.csv"
+            if e3_stems and stem_k4.is_file():
+                e3_stems[-1] += f" · [Sáu hiệu do C3 tính lại độc lập]({report_link(stem_k4)})"
+            selection_lines.extend(e3_stems)
+            selection_lines.extend(e3_visqol_track_counts(
+                xband_jobs / "c2-v34-r2-frozen-e3-quality-sources-r1/collected/round2-source-pairs", selected, operating_path))
             selection_lines.extend(xband_contributions(
                 xband_jobs / "c2-v34-r2-xband-panels-r1/collected/round2-xband-panel/full_vs_e3.csv",
                 prompt_vocal_weight=selected["selected_w"]))
-            selection_lines.extend(xband_at_own_pq(
-                xband_jobs / "c2-v34-r2-xband-fit8-r1/collected/round2-xband", selected["selected_w"]))
+            xband_release = xband_jobs / "c2-v34-r2-xband-quality-r1/collected/round2-xband"
+            if not (xband_release / "full_vs_blend16.csv").is_file():
+                xband_release = xband_jobs / "c2-v34-r2-xband-fit8-r1/collected/round2-xband"
+            selection_lines.extend(xband_at_own_pq(xband_release, selected["selected_w"]))
             selection_lines.extend(scalar_power_bound(
                 base / "sc203-c3-v34-hc1-frozen0500-scalar-power-r1/frozen_scalar_power.csv", selected))
             selection_lines.extend(frozen_pq_profile(pq_profile / "dft0_pq_power.csv", selected))

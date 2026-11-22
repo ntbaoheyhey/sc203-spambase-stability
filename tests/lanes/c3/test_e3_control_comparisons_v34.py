@@ -44,6 +44,42 @@ class VocalControl(unittest.TestCase):
 
 
 class StrengthMatch(unittest.TestCase):
+    def test_frozen_ablation_uses_the_pq_and_single_errors_of_each_requested_type(self):
+        modules = Path(fad.__file__).parent
+        members, data = {}, []
+        curve = [(0., 0., 8.), (1., 1., 5.), (0., 2., 3.), (1., 3., 1.), (0., 0., 0.)]
+        with patch.object(sys, 'path', [str(modules), *sys.path]), tempfile.TemporaryDirectory() as dest:
+            import e3_comparisons_v34 as worker
+            target = worker.PROMPT_VOCAL + '_w0500'
+            def add(key, sid, label, pq, clipped=False):
+                members[key] = dict(source_id=sid, vocal_label='vocal', types=[label], hidden_clipping=[clipped])
+                data.append([key, target, dict(pq=pq, mel_ssim=4., mmsnr=7.)])
+                for family in worker.ABLATIONS:
+                    for w, (quality, mel, snr) in zip(worker.STRENGTHS, curve):
+                        data.append([key, f'{family}_w{w:04d}', dict(pq=quality, mel_ssim=mel, mmsnr=snr)])
+            for i in range(28):
+                add(f'noise-{i}', str(i), 'noise', 3.)
+            for label, pq in [('dark', 1.), ('comp', .5), ('volume', 0.)]:
+                for i in range(2):
+                    for j in range(i+1):
+                        add(f'{label}-{i}-{j}', str(i), label, pq)
+            add('excluded', '0', 'dark', 50., clipped=True)
+            spec = dict(rows=members, data=data, focus_pin='0096927e2665a03bf21786d93b3a0c1c21c72ce6')
+            with patch.object(worker, 'draws', lambda n: np.tile(np.arange(n), (4, 1))):
+                worker.summarize(spec, Path(dest), target_arms=[target])
+            with (Path(dest)/'e3_paired.csv').open() as stream:
+                selected = [row for row in csv.DictReader(stream) if row['scope']=='locked_single'
+                            and row['reference'] in {f+'_AT_MATCHED_PQ' for f in worker.ABLATIONS}]
+        self.assertEqual(len(selected), 12)
+        for row in selected:
+            self.assertEqual((row['n_sources'], row['n_pairs'], row['joint_supported_draws']), ('2', '3', '4'))
+            self.assertEqual(float(row['target_pq']), {'dark':1., 'comp':.5, 'volume':0.}[row['label']])
+            if row['label']=='dark':
+                self.assertEqual(float(row['mean_delta']), {'mel_ssim':1., 'mmsnr':2.}[row['metric']])
+                self.assertEqual(row['joint_wins'], '4')
+            if row['label']=='volume':
+                self.assertEqual(row['joint_wins'], '0')
+
     def test_correct_x_uses_the_ordered_iad_s_grid_and_never_bridges_missing_rows(self):
         members, data = {}, []
         strengths = (0,250,500,750,1000)

@@ -1,0 +1,63 @@
+{
+  "lane": "C2",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "account": "vientaifjs",
+  "kernel_ref": "vientaifjs/sc203-c2-v34-r2-xband-quality-r1",
+  "purpose": "Compare xband fidelity and cosine error at matched PQ against E3 and frozen blend",
+  "planned_sources": 8,
+  "data_scope": "DEV_FIT",
+  "claim_id": "H-C1",
+  "code_commit": "ab8b713a7a5cdab3a00795ee8f0fec95e2ee805a",
+  "script_sha256": "d66f63277e08db94cd2da821026162dde989432e64ccacc2eb2b47551854d828",
+  "timeout_s": 1200,
+  "status": "COMPLETE",
+  "created_utc": "2026-11-22T00:26:37.410591+00:00",
+  "result_path": "round2-xband/result.json",
+  "collect_roots": [
+    "round2-xband"
+  ],
+  "collect_paths": [
+    "round2-xband/result.json",
+    "round2-xband/full_vs_e3.csv",
+    "round2-xband/full_vs_blend16.csv",
+    "round2-xband/e3_vs_blend16.csv"
+  ],
+  "start_utc": "2026-11-22T00:30:09.112851+00:00",
+  "version": 1,
+  "kernel_id": 146524929,
+  "last_checked_utc": "2026-11-22T00:30:59.655098+00:00",
+  "remote_log": {
+    "kernel_ref": "vientaifjs/sc203-c2-v34-r2-xband-quality-r1",
+    "bytes": 798,
+    "sha256": "91223e7d804e387a6a75352ced966e32f12e89dae8a5b7dabe304de4fedaf542",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/e3_vs_blend16.csv",
+      "bytes": 4428,
+      "sha256": "ae099fb693edd3e4f67e1e3fc87601434ba648f5a18c291d66951fc0784fec0d"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/full_vs_blend16.csv",
+      "bytes": 4813,
+      "sha256": "3293851b3a523c3525fffc1ff1126fb3de3af51a9dd2431e4eaab69f298f53bd"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/full_vs_e3.csv",
+      "bytes": 5113,
+      "sha256": "043c6e533ee069635932057f40acdedcfd298a4d426aa1c6e509307a38c0d28b"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-xband-quality-r1/collected/round2-xband/result.json",
+      "bytes": 911,
+      "sha256": "6467a2531295cff62baa884f0c59f46ee09918b0a5e56ec73b8de56974d621c2"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-22T00:31:01.932004+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": null,
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
+  "failure_cause": null
+}

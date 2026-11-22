@@ -50,7 +50,7 @@ C3-v35-034 đã ghép ViSQOL và FAD-CLAP vào cùng lượt nguồn của mư�
 | 192 | 9.923 | 1.982 | 1.055 | 10,55 [9,96 đến 11,17] |
 | 256 | 9.991 | 3.404 | 2.291 | 22,91 [22,10 đến 23,74] |
 
-Ở n=256, 1.113 lượt đã qua mười kiểm trượt ít nhất một trong hai điều kiện ViSQOL và FAD-CLAP. Cả năm n đều dưới mục tiêu 80% trong mô hình FIT. C1-143 giữ G1 đóng cho cấu hình này. C3 đang tính lại độc lập năm hàng thiết kế trước khi cập nhật số cho thầy và bản thảo. [65 kịch bản E0 của điểm đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv)
+Ở n=256, 1.113 lượt đã qua mười kiểm trượt ít nhất một trong hai điều kiện ViSQOL và FAD-CLAP. Cả năm n đều dưới mục tiêu 80% trong mô hình FIT. C1-143 giữ G1 đóng cho cấu hình này. C3-v35-037 đã tái lập các tử số qua 4, 10 và 12 kiểm cùng khoảng Wilson của toàn luật ở cả năm n. [Năm hàng kiểm độc lập](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv) · [65 kịch bản E0 của điểm đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv)
 
 ### Độ nhạy của PQ theo nhãn ở điểm H-C1 đã khóa
 

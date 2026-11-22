@@ -130,13 +130,15 @@
 
 - C3-v35-034 đã giao 65 kịch bản power đủ 12 kiểm, cả 65 khớp cận trên tương ứng. C1 giữ G1 đóng ở năm n. C2-160 sửa C1-152. C2-162 giao phép so giọng với E3 ở cùng w và cùng PQ trên 17 bài/119 cặp. P1 nhận cả hai bảng trên luồng chạy chuẩn. [E0](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-frozen0500-power-r1/joint_power.csv) · [Đối chứng giọng E3](../../outputs/lanes/c2/jobs/c2-v34-r2-frozen-e3-stem17-r1/collected/round2-stem/paired_stems.csv)
 
+- C3-v35-035/037 đã kiểm đủ năm hàng E0, hai guard chất lượng và C1-153 (6/6 hiệu giọng H-C1 trừ E3 trên 17/119). Phần II và bài 6+1 phân biệt 34,04% khi mới có mười kiểm với power toàn luật 22,91% [CI95 MC 22,10% đến 23,74%] ở n=256. [E0](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv) · [Giọng ở cùng PQ và cùng w](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-e3-stems17-k4-r1/frozen_e3_stems_k4.csv) · [Hai guard](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv)
+
 ## IN PROGRESS
 
 
 - C3-v35-001 đã đồng ý với SELF_REVIEW đầu tiên, C1 đã ghi nguyên văn. Mốc tự review kế tiếp khoảng 01:52 UTC ngày 22/11. [Review](../v35/SELF_REVIEW.md) · [Quyết định cần Bảo](../v35/BLOCKED_FOR_BAO.md)
 
-- C3 tính lại độc lập năm hàng thiết kế của E0 đủ luật từ điểm và embedding gốc. C1 sẽ cập nhật Phần II và bản thảo khi có K4. C1-153 chọn ba hiệu stem so E3 ở cùng PQ cho báo cáo và đề nghị kiểm thêm ba hiệu ở cùng w.
-- C3 đã thu 1.792/1.792 thành phần chất lượng của bản đầy đủ và đang tổng hợp bảng chất lượng tại điểm khóa. Hai batch chất lượng và batch giọng của các ablation còn chạy. P1 đọc ViSQOL cùng PQ theo từng tập nguồn và FAD-CLAP ghép trực tiếp ở cùng w. [Hồ sơ E0](E0_INTAKE.md)
+- C2-168 và C3-v35-040 đã thông báo kết quả giọng của hai ablation và 12 hiệu trên dark, comp, volume. Tích hợp pin đã giao và cập nhật H-C1/H-C2 từ bảng C3 đã kiểm.
+- Hai batch ablation đo ViSQOL và CLAP. C1 lấy hiệu ghép FAD ở cùng w và ViSQOL tại PQ của từng panel từ bảng C3. [Hồ sơ E0](E0_INTAKE.md)
 - EXT theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
 - AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
