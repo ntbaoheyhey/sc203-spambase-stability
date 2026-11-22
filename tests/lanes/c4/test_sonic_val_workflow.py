@@ -168,6 +168,47 @@ class SelectorTimes(unittest.TestCase):
         heads, _ = timing.tables(self.ids, [self.run], [self.stage], transport={"shared_native_transport_wall_s":700})
         self.assertTrue(all(h["full_staged_s"] == 37 for h in heads))
 
+    def test_one_t4_pr5_is_reported_before_c2_without_admitting_it_for_selection(self):
+        self.stage["hardware"].update(allocated_devices=["Tesla T4"], matches_registered_hardware=False)
+        heads, tracks = timing.tables(self.ids, [], [self.stage])
+        for row in heads:
+            self.assertEqual((row["shared_pr5_ready_rows"], row["shared_pr5_native_audio_s"]), (2,60))
+            self.assertEqual((row["shared_pr5_worker_wall_s"], row["shared_pr5_setup_s"],
+                              row["shared_pr5_model_load_s"], row["shared_pr5_wall_from_load_s"]), (22,5,3,17))
+            attempt, = json.loads(row["shared_pr5_attempts"])
+            self.assertEqual(attempt["hardware"]["allocated_devices"], ["Tesla T4"])
+            self.assertFalse(row["shared_pr5_matches_registered_hardware"])
+            self.assertIsNone(row["full_staged_s"])
+        for row in tracks:
+            self.assertEqual((row["shared_pr5_timed_rows"], row["shared_pr5_inference_s"]), (1,2.25))
+            self.assertEqual(row["paired_pr5_rows"], 0)
+        heads,_ = timing.tables(self.ids, [self.run], [self.stage])
+        self.assertTrue(all(h["full_staged_s"] is None and not h["complete_comparable_pipeline_timing"] for h in heads))
+        for arm in self.run["summary"].values():
+            arm["allocated_gpus"] = 1
+        heads,_ = timing.tables(self.ids, [self.run], [self.stage])
+        self.assertTrue(all(h["full_staged_s"] == 37 and not h["protocol_hardware_and_batch"]
+                            and not h["complete_comparable_pipeline_timing"] for h in heads))
+
+    def test_distinct_timing_replicate_keeps_the_quality_upstream_and_render_separate(self):
+        import copy
+        quality = copy.deepcopy(self.run)
+        quality["key"] = ("c2/quality", 1)
+        original = copy.deepcopy(self.stage)
+        original.update(ref="c3/quality-inputs", file_sha256="d"*64, pr5_worker_wall_s=111)
+        original["hardware"]["allocated_devices"] = ["Tesla T4"]
+        quality["manifest"]["input_manifest"].update(ref=original["ref"], sha256=original["file_sha256"])
+        heads,_ = timing.tables(self.ids, [self.run], [self.stage], quality_runs=[quality], quality_stages=[original])
+        for h in heads:
+            q, t = json.loads(h["quality_chain"]), json.loads(h["measured_chain"])
+            self.assertEqual((q["c2"][0]["ref"], q["pr5"][0]["ref"], q["pr5"][0]["worker_wall_s"]),
+                             ("c2/quality", "c3/quality-inputs", 111))
+            self.assertEqual((t["c2"][0]["ref"], t["pr5"][0]["ref"], h["pr5_refs"], h["full_staged_s"]),
+                             ("c2/selector", "c3/pr5", "c3/pr5@1", 37))
+            self.assertEqual(h["shared_pr5_worker_wall_s"], 22)
+        with self.assertRaisesRegex(ValueError, "actual upstream"):
+            timing.tables(self.ids, [self.run], [self.stage], quality_runs=[quality], quality_stages=[self.stage])
+
     def test_pr5_retry_counts_both_workers_and_checks_source_row_clocks(self):
         import copy
         first = copy.deepcopy(self.stage)
@@ -180,6 +221,7 @@ class SelectorTimes(unittest.TestCase):
         heads, tracks = timing.tables(self.ids, runs, [first, self.stage])
         self.assertTrue(all(h["pr5_load_s"] == 6 and h["full_staged_s"] == 54 and h["native_audio_s"] == 60 for h in heads))
         self.assertEqual(tracks[0]["pr5_timing_refs"], "c3/first@1")
+        self.assertEqual((tracks[0]["shared_pr5_timed_observations"], tracks[0]["shared_pr5_inference_s"]), (1,2.25))
         heads, _ = timing.tables(self.ids, runs, [self.stage])
         self.assertIsNone(heads[0]["full_staged_s"])
         rid = orig["row_id"]

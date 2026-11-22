@@ -10,9 +10,10 @@ import sys
 import numpy as np
 
 from run_sonic_eval_v35 import EVALUATION_SHA, OUT, SHARDS, stage_spec
+from run_sonic_val_analysis_v35 import CREDITS_PIN, CREDITS_SHA, registered_credits
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'src/lanes/c3'))
-from sonic_val_tables_v35 import ALPHA, ARMS, DRAWS, H, LOCAL_ENDPOINTS, MODELS, SEED, write_registered_tables
+from sonic_val_tables_v35 import ALPHA, ARMS, DRAWS, H, LOCAL_ENDPOINTS, MODELS, SEED, WEIGHTINGS, evaluation_tables, write_registered_tables
 
 FIXTURE_PIN = 'deea6910debeae6a94d71ca227beff2f12aee23c'
 IDS = ('1234846_deg2','1234846_deg3','1092626_deg1')
@@ -120,15 +121,84 @@ def run_fixture(draws=DRAWS):
     return metadata, member_rows
 
 
+def credit_fixture(draws=DRAWS):
+    """Use registered names and synthetic values to check nested weights and whole-credit draws."""
+    credits = registered_credits()
+    sources = ('2041004','2056818','47393','1460025')
+    counts = (2,1,2,1)
+    targets = dict(zip(sources,(.1,.3,1.6,2.4)))
+    assert [credits[s]['credited_artist'] for s in sources]==['Courtney Nord','Courtney Nord','2Inventions','']
+    full = stage_spec(SHARDS)['rows']
+    rows = [r for sid,count in zip(sources,counts) for r in [a for a in full if a['source_id']==sid][:count]]
+    loc, mix, voice = [],[],[]
+    for row in rows:
+        base = {k:row[k] for k in ('row_id','source_id')}
+        target = targets[row['source_id']]
+        loc.append(dict(base,reference='z(C)',separator=MODEL,d_X_C=1.,d_C_C=0.,
+                        d_Cv_C=target,d_S_C=.4,d_S_Cv=.1))
+        for arm,alpha in zip((H,*ARMS),(None,*ALPHA)):
+            mix.append(dict(base,arm=arm,pq=target if arm==H else alpha,
+                            mel_ssim=.8 if arm==H else alpha,mmsnr=.7 if arm==H else 1.-alpha))
+            voice.append(dict(base,arm=arm,reference='z(C)',separator=MODEL,d_to_C=.25 if arm==H else 1.-alpha))
+    result = evaluation_tables(rows,localisation=loc,mixture=mix,vocal=voice,credits=credits,
+                               faults=(None,),separators=(MODEL,),draws=draws)
+    expected = dict(zip(WEIGHTINGS,[(4,6,1.1),(3,5,2./3),(3,5,.9)]))
+    cases = {}
+    for weighting,(tracks,variants,target) in expected.items():
+        cells = [r for r in result['matched'] if r['weighting']==weighting]
+        assert len(cells)==3 and all((r['n_tracks'],r['n_variants'],r['n_credits'])==(tracks,variants,2) for r in cells)
+        assert all(abs(r['matching_pq']-target)<1e-12 and r['n_cross']+r['n_missing_intersection']==draws for r in cells)
+        a = next(r for r in result['localisation'] if r['weighting']==weighting and r['endpoint']=='A')
+        assert abs(a['estimate']-target)<1e-12
+        cases[weighting] = dict(n_tracks=tracks,n_variants=variants,n_credits=2,
+                                synthetic_pq=target,n_cross=cells[0]['n_cross'],n_missing=cells[0]['n_missing_intersection'])
+    # Lexicographic credit order is 2Inventions then Courtney Nord.
+    index = np.random.default_rng(SEED).integers(2,size=(draws,2))
+    pq = np.array([1.6,.2])[index].mean(axis=1)
+    supported = pq[pq<=1.]
+    effects = {'mel_ssim':.8-supported,'mmsnr':.7-(1.-supported),'d_to_C':1.-supported-.25}
+    for cell in result['matched']:
+        if cell['weighting']!='equal_credit':
+            continue
+        effect = effects[cell['endpoint']]
+        assert cell['n_cross']==len(supported) and abs(cell['alpha_roots'][0]-.9)<1e-12
+        np.testing.assert_allclose([cell['ci95_low'],cell['ci95_high']],np.quantile(effect,[.025,.975]),atol=1e-12)
+        assert abs(cell['win_fraction_all_draws']-np.sum(effect>0)/draws)<1e-12
+    membership = [r for r in result['membership'] if r['analysis']=='localisation']
+    for r in membership:
+        if r['source_id']==sources[-1]:
+            assert r['credit_reason'] and (r['included']==(r['weighting']=='equal_track_all'))
+    for sid,per_row in zip(sources,(.125,.25,.25,0.)):
+        assert all(r['weight']==per_row for r in membership if r['source_id']==sid and r['weighting']=='equal_credit')
+    # Asymmetric missingness must change only this separator's method/PQ population.
+    for record in voice:
+        if record['source_id']==sources[2] and record['arm']==H:
+            record['d_to_C']=None
+    reduced = evaluation_tables(rows,mixture=mix,vocal=voice,credits=credits,
+                                faults=(None,),separators=(MODEL,),analyses=('mixture','vocal'),draws=23)
+    voice_result = next(r for r in reduced['matched'] if r['weighting']=='equal_credit' and r['separator']==MODEL)
+    mixture_result = next(r for r in reduced['matched'] if r['weighting']=='equal_credit' and not r['separator'])
+    assert (voice_result['n_credits'],voice_result['n_tracks'],voice_result['n_variants'])==(1,2,3)
+    assert abs(voice_result['matching_pq']-.2)<1e-12 and abs(mixture_result['matching_pq']-.9)<1e-12
+    meta=dict(scope='SYNTHETIC C1-178; registered identities and names only',measured_outcomes_read=0,
+              credit_commit=CREDITS_PIN,credit_sha256=CREDITS_SHA,draws=draws,seed=SEED,cases=cases,
+              checked_whole_credit_intervals=True,checked_separator_specific_credit_population=True)
+    return meta,membership
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=('fixture',))
-    p.parse_args()
-    result, members = run_fixture()
-    out = OUT / 'c1-177-weighting-fixture'
+    p.add_argument('action',choices=('fixture','credit-fixture'))
+    args=p.parse_args()
+    if args.action=='credit-fixture':
+        result,members=credit_fixture()
+        out=OUT/'c1-178-credit-fixture'
+    else:
+        result,members=run_fixture()
+        out=OUT/'c1-177-weighting-fixture'
     out.mkdir(exist_ok=True, parents=True)
     (out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     with (out/'membership.csv').open('w',newline='') as f:
         wr=csv.DictWriter(f,fieldnames=list(members[0]),lineterminator='\n')
         wr.writeheader();wr.writerows(members)
-    print('C1-177 outcome-free example',result['fixture_cases'],out)
+    print(args.action, 'outcome-free', out)

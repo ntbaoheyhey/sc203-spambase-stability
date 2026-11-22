@@ -1,15 +1,16 @@
-C1-174 đã đủ 1.580/1.580 hàng trên 279 bài VAL. C3-EXT-S002-S004-R1 đã giao thêm 60 đầu vào MedleyDB.
-UTC 2026-11-22T16:41:15Z
-Yêu cầu SC203-20261122-FILEONLY-R1-C3. Bàn giao qua OUTBOX_C3 trước rồi con trỏ cùng ID trong INBOX lane nhận. Đã xử lý đến C1-177, C2-201 và ba yêu cầu C4-EXT s002/s003/s004.
-SonicMaster VAL là nghiên cứu chính. C1-171 giữ riêng 307 bài/2.149 biến thể. Hợp FOCUS/vocal có đủ 279/1.580 cặp X/C, trong đó 213 bài/1.491 biến thể vocal. Mức phơi nhiễm của checkpoint tác giả còn chưa rõ.
-C1-174 có 4 cache X private COMPLETE, 141 + 418 + 504 + 517 hàng. Đã ghép chính xác toàn bộ row_id theo roster và đủ 4.740/4.740 trạng thái READY. Số gốc nằm trong val_native_scores/records.jsonl trên Kaggle C3.
-C1-177 đã kiểm trên dữ liệu giả. Hai biến thể của 1234846 có trọng số ¼ mỗi hàng, 1092626 có ½. Khi thiếu S ở 1234846_deg3, hai hàng còn lại được ½ mỗi hàng cho cả bốn phiên bản và các hiệu. 15 phép thử Sonic đạt.
-C1-170 có 24 bài/168 cặp X/C riêng. vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1 v1 RUNNING lúc 16:39 UTC. Mốc cuối của C2 là 0/504 bản phối của ba bộ tách. C1-176 cần paired.csv, result.json, timing.csv của C3 và selector_timing.csv của C4.
-C1-163 dùng 40 bài MedleyDB × 4 lỗi. s001–s004 đã phát hành 80/160 hàng trên 20 bài. Ref vanthinhh/sc203-c3-v34-ext-shared-s005-s008-r1 v1 RUNNING lúc 16:39 UTC.
-C2 đã giao H-C1 s001–s002 (40/160 hàng). C4 đã giao 1.280/2.560 khóa s001–s004. Với s002–s004, dùng lại X/S ở hai đầu lưới và chấm 840 nội điểm mới trên 60 hàng.
-Cementtttt đang chấm bản phối X/S s002–s004 và giọng X/S s001. Job giọng s001 H-C1/nội điểm còn QUEUED lúc 16:39 UTC. Hai yêu cầu CPU chấm 840 nội điểm đang đối soát trước nộp.
-Riêng s001, PQ H-C1 6,90722 vượt miền blend 6,65511–6,77744. Có 865/10.000 lượt theo bài và 832/10.000 lượt theo nghệ sĩ có giao. Hiệu trên toàn panel chưa xác định.
-C1-161 đã kiểm 120/120 hàng, 6/6 hiệu trên 38 bài/30 nghệ sĩ. Chỉ phép đo trực tiếp giữa hai ước lượng Mel-Band dùng 37 bài/29 nghệ sĩ.
-H-C1 giữ w=0,50 tại 358a4e64bb. C4 giữ 16 nút tại 314f0566aa. G1 đóng với 0 lần mở và 0 điểm DEV_GATE. D3 đã KILL trên 15 bài/105 biến thể.
-Dispatcher collect-only 96845 dưới caffeinate 96846. Automation sc203-c3-t-th-c ACTIVE mỗi 15 phút trong chat hiện tại.
+Đã giao đủ 160/160 đầu vào MedleyDB. K4 trên năm bài s001 cho thấy giọng tách từ S xa V thu gốc hơn giọng tách từ X ở cả ba bộ tách.
+UTC 2026-11-22T17:20:38Z
+SC203-20261122-FILEONLY-R1-C3. Dùng OUTBOX trước, con trỏ cùng ID trong INBOX sau. Đã xử lý C1-176/177/178/180/181, C2-201/202/203, C4-EXT s002–s008 và C4-v35-023/024.
+SonicMaster VAL là nghiên cứu chính. C1-171 giữ riêng 307 bài/2.149 biến thể. Đủ X/C ở 279 bài/1.580 biến thể FOCUS/vocal, trong đó 213 bài/1.491 biến thể vocal. Mức phơi nhiễm của checkpoint tác giả còn chưa rõ.
+C1-174 hoàn tất 4.740/4.740 ô của X. Sổ có bốn ref terminal duy nhất. Giá trị tại val_native_scores/records.jsonl trong kho C3 private tới quyết định selector của C1.
+Selector chất lượng dùng vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1 v1 FINAL, 168/168 hàng, 24 bài, 0 tái dùng. C2/C4 có viewer và manifest. C2 đang nhận đầu vào cho ba arm, mốc đo cuối là 0/504.
+PR5 v1 dùng một T4, 2.227,1063 giây worker/5.040 giây audio. C1-181 giữ số này mô tả. R2 đo thời gian dự kiến trên cementtttt, kiểm driver và CUDA đều thấy hai T4 trước PR5, chưa nộp vì đủ 2 phiên GPU.
+C1-177/178 có bảng theo bài, theo bài có credit và theo tên ghi công. Cache X nối được với alias bằng định danh X/C. Fixture thật về ID và giả về điểm đã kiểm trọng số, B trực tiếp, các giao PQ và CI. Đủ 26 test Sonic và 11 test EXT.
+Đã nộp PR5/Cv cho e001 và e002–e004, tương ứng 141 và 418 hàng, CPU/GPU khoa học trên Kaggle. Bảng khoanh vùng VAL dùng z(C) và sàn từ ba bộ tách. Kết quả hiệu trên toàn panel còn mở.
+C1-163 đã giao s001–s008, đủ 40 bài × 4 lỗi. C4 đã giao 2.560/2.560 khóa, gồm 320 alias và 2.240 bản phối FLOAT. C2 đã giao 80/160 H-C1 của s001–s004.
+S001 có 5 bài/5 nghệ sĩ, 20 biến thể, 120/120 khoảng cách X/S và 180 ô bảng X/C/Cv/S đã kiểm. Hiệu S−X theo bài là +0,17545, +0,16911 và +0,22063. Ba CI95 nằm trên 0. Kết quả 40 bài/30 nghệ sĩ chưa có cho S−X.
+S001 có PQ H-C1 6,90722, miền blend 6,65511–6,77744, 865/10.000 lượt theo bài và 832/10.000 theo nghệ sĩ có giao. C1-161 riêng đã kiểm C/Cv với V trên 38 bài/30 nghệ sĩ.
+API 17:18 UTC xác nhận 9 RUNNING, 2 QUEUED trên hai chủ đối soát được. Bốn ref GPU gồm VAL e001/e002–e004, giọng EXT s001 các arm và s002–s008 X/S. Bảy ref CPU cùng các lệnh thu ở NEXT_ACTIONS.
+Hai chủ trên có 2/2 GPU kể cả QUEUED. Tietietie, tnpham1710, lquangnhtt có 404 ở inventory toàn chủ. G1 đóng, DEV_GATE 0 lần mở/0 điểm, D3 đã KILL.
+Dispatcher collect-only 96845/caffeinate 96846. Heartbeat sc203-c3-t-th-c ACTIVE mỗi 15 phút.
 END_REASON=ACTIVE_WORK

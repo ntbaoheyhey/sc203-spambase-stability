@@ -99,7 +99,7 @@ fidelity or smaller vocal distance than blend. Development used
 $z(C)$ (9,950). On s001 (5 tracks/20 variants), mean H-C1 PQ was
 6.907, above the blend maximum of 6.777. The mixture point estimates
 are undefined. Of 10,000 draws, 865 matched by track and 832 by artist.
-Brackets give conditional 95\% track intervals. External vocal and
+Brackets give conditional 95\% track intervals. External H-C1 vocal and
 primary SonicMaster VAL effects (279 mixture and 213 vocal tracks
 registered) await paired scores.}
 \label{tab:matchedmethod}
@@ -711,27 +711,32 @@ tracks. MedleyDB uses recorded vocals (Table~\ref{tab:confirm}).
 \begin{table}[ht]
 \centering
 \begingroup
-\small
-\setlength{\tabcolsep}{2pt}
+\footnotesize
+\setlength{\tabcolsep}{1pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
  & HTDemucs & SCNet-small & Mel-Band RF\\
 \midrule
-$C$ & \scoreci{.429}{.334}{.541} & \scoreci{.377}{.281}{.491} & \scoreci{.375}{.264}{.506}\\
-$C_v$ & \scoreci{.764}{.678}{.860} & \scoreci{.734}{.645}{.832} & \scoreci{.782}{.688}{.887}\\
-$\Delta$ track & \scoreci{.335}{.295}{.372} & \scoreci{.357}{.313}{.398} & \scoreci{.407}{.346}{.470}\\
-$\Delta$ artist & \scoreci{.341}{.293}{.388} & \scoreci{.367}{.313}{.418} & \scoreci{.415}{.338}{.493}\\
+\multicolumn{4}{@{}l}{\emph{s001 quartet (5 tracks, 20 variants, 5 artist credits)}}\\
+$X$ & $.906$ & $.871$ & $.882$\\
+$C$ & $.460$ & $.390$ & $.376$\\
+$C_v$ & $.856$ & $.821$ & $.940$\\
+$S$ & $1.081$ & $1.040$ & $1.102$\\
+$C_v-C$ & $.397\,[.353,.441]$ & $.431\,[.383,.492]$ & $.564\,[.421,.800]$\\
+$S-X$ & $.175\,[.095,.264]$ & $.169\,[.096,.263]$ & $.221\,[.108,.370]$\\
 \midrule
-Quartet tracks & 0/5 & 0/5 & 0/5\\
-Quartet variants & 0/20 & 0/20 & 0/20\\
+\multicolumn{4}{@{}l}{\emph{Clean codec round trip (38 tracks, 30 artist credits)}}\\
+$C\to C_v$ & $.429\to.764$ & $.377\to.734$ & $.375\to.782$\\
+$C_v-C$, track & $.335\,[.295,.372]$ & $.357\,[.313,.398]$ & $.407\,[.346,.470]$\\
+$C_v-C$, artist & $.341\,[.293,.388]$ & $.367\,[.313,.418]$ & $.415\,[.338,.493]$\\
 \bottomrule
 \end{tabular*}
 \endgroup
-\caption{MedleyDB distances to recorded vocal $v$. The $C,C_v$ levels
-average 38/40 tracks (30 artist credits). $\Delta=d(z(C_v),v)-d(z(C),v)$.
-Brackets give 95\% intervals over 10,000 track or artist draws. On s001,
-missing $X,S$ vocal scores left all four levels and the paired
-$C_v-C$ and $S-X$ contrasts unestimated.}
+\caption{MedleyDB vocal distances to the recorded stem. On s001,
+restored $S$ was farther than degraded $X$ for all three separators.
+Each contrast pairs the same tracks. Track and artist weights give the
+same s001 point estimates. The clean-only panel uses 38/40 tracks.
+Brackets give descriptive 95\% intervals from 10,000 resamples.}
 \label{tab:confirm}
 \end{table}
 

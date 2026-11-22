@@ -13,7 +13,7 @@ C4 giao cho C3 một đường BLEND cố định trên chính X và S dùng cho
 
 Phép kiểm phát triển đã đạt trên một nguồn, một hàng có đủ cả 16 điểm. Lượt CPU private hoangan269/sc203-c4-v35-ext-blend-dev-r1 v1 dùng mã b0e6a822fa. Cả 16 hash trên đoạn chấm khớp bản DEV_FIT đã giao. Chạy lại từ manifest giữ nguyên 16 locator và ghi thêm 0 byte. [Kết quả và chi phí thực đo](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-dev-r1/collected/c4-ext-blend/result.json)
 
-C4 đã giao cho C3 đủ 1.280 khóa BLEND trên 20/40 bài EXT và 80/160 biến thể. Bốn shard s001–s004 đều đủ 16 nút cho từng biến thể. Còn 80 biến thể của s005–s008 cần C3 phát hành X/S. Chỉ mục ghi từng row_id còn thiếu và ref/version/path/SHA của các manifest đã giao. [Chỉ mục độ phủ](../../../outputs/lanes/c4/requests/v35_ext_blend.json)
+C4 đã giao cho C3 toàn bộ đường BLEND ở **2.560/2.560 khóa** trên 40 bài MedleyDB. Cả 160 biến thể đều đủ 16 nút, mỗi bài có đủ bốn lỗi. Tám manifest FINAL có danh sách hàng thiếu trống. C4-v35-023 giao chỉ mục cuối, trong đó có ref, version, path và SHA-256 cho từng manifest. C3 dùng các hàng ghép được để xác định mẫu số của từng phép chấm. [Chỉ mục tám shard](../../../outputs/lanes/c4/requests/v35_ext_blend.json)
 
 | Shard và kết quả worker | Bài | Biến thể | Khóa READY | WAV nội điểm | Alias S/X | Giây worker | Giây CPU |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -21,8 +21,12 @@ C4 đã giao cho C3 đủ 1.280 khóa BLEND trên 20/40 bài EXT và 80/160 bi�
 | [s002](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-s002-a4f151406f94-r1/collected/c4-ext-blend/result.json) | 5 | 20 | 320 | 280 | 40 | 24,035 | 13,879 |
 | [s003](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-s003-f570aa8f43c0-r1/collected/c4-ext-blend/result.json) | 5 | 20 | 320 | 280 | 40 | 48,907 | 37,813 |
 | [s004](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-s004-71a95391e3bc-r1/collected/c4-ext-blend/result.json) | 5 | 20 | 320 | 280 | 40 | 52,146 | 38,725 |
+| [s005](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-s005-7eea850b8b43-r1/collected/c4-ext-blend/result.json) | 5 | 20 | 320 | 280 | 40 | 49,242 | 36,542 |
+| [s006](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-s006-a9774af62be8-r1/collected/c4-ext-blend/result.json) | 5 | 20 | 320 | 280 | 40 | 57,319 | 45,361 |
+| [s007](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-s007-92fdd1cb05a8-r1/collected/c4-ext-blend/result.json) | 5 | 20 | 320 | 280 | 40 | 53,286 | 38,458 |
+| [s008](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-s008-0075f4c351ac-r1/collected/c4-ext-blend/result.json) | 5 | 20 | 320 | 280 | 40 | 57,466 | 45,443 |
 
-Mỗi hàng là một lượt CPU private. Riêng s002–s004 dùng chung đầu vào v1 do C3 phát hành theo C3-EXT-S002-S004-R1-C4. Ba lượt đã ghi 840 WAV (8.876.925.120 byte), tái dùng 120 đầu mút, mất tổng 125,089 giây worker và 90,417 giây CPU. Cả 960 khóa đều READY. C3 có quyền đọc kết quả trên vanthinhh và cementtttt. Cộng cả s001, bốn lượt dùng 178,192 giây worker, 130,040 giây CPU và 0 GPU-giờ.
+Mỗi hàng là một lượt CPU private trên hoangan269. Tám lượt đã ghi 2.240 WAV FLOAT32 với tổng 23.671.800.320 byte, tái dùng 320 locator S/X và dùng 395,506 giây worker, 295,844 giây CPU, 0 GPU-giờ. Riêng s005–s008 bổ sung 1.280 khóa trên 20 bài, gồm 1.120 WAV và 160 alias, trong 217,313 giây worker. Hai tài khoản chấm vanthinhh và cementtttt có quyền đọc các manifest và WAV. SHA-256 của chỉ mục đã giao là `ad2d2687a133a896bed1ed7fd532baca4e4c5ed0b540801c112258a7ba23b442`.
 
 Trên riêng 5 bài/20 biến thể của s001, C3-v35-060 đã kiểm độc lập đường BLEND. PQ trung bình của H-C1 là 6,90722, cao hơn PQ cực đại 6,77744 của BLEND. Theo luật C1-163, cả hai hiệu fidelity ở PQ trung bình của H-C1 đều chưa ước lượng được trên shard này. Có 865/10.000 lượt bootstrap theo bài đạt giao PQ. Phép so chính dùng panel 40 bài sau khi các shard được chấm. [Tọa độ 16 nút và ứng viên](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/83ce298eac92c06251fcd123d2893c618c89d58a/outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/arm_coordinates.csv) · [Miền giao và CI95 có điều kiện](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/83ce298eac92c06251fcd123d2893c618c89d58a/outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/matched.csv)
 

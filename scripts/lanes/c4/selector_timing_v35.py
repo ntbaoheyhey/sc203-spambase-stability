@@ -18,6 +18,9 @@ ROSTER_PATH = "outputs/lanes/c3/sonic_val_v35/selector24.json"
 NATIVE_COMMIT = "cf3bdaa3af1fe3a742aa8d8eb45ce6cd9516f4cd"
 NATIVE_PATH = "outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-stage24-r1/manifest.json"
 NATIVE_SHA = "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662"
+PR5_BLOB = "4b2e3512c3149fbd1d295225755c08990277efe4"
+PR5_SHA = "9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74"
+PR5_PATH = "outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-pr5-24-r1/manifest.json"
 CHECKPOINT = "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db"
 MODELS = ("htdemucs", "scnet_small", "melband_kj")
 FIELDS = ("read_s", "separator_s", "decoder_s", "inference_s", "write_readback_s", "row_wall_s")
@@ -59,7 +62,8 @@ def shared_native_stage(ids):
 def load_c2(folder):
     job = json.loads((folder / "manifest.json").read_bytes())
     where = folder / "collected/selector"
-    manifest = json.loads((where / "manifest.json").read_bytes())
+    manifest_bytes = (where / "manifest.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
     result = json.loads((where / "result.json").read_bytes())
     with (where / "timing.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -89,11 +93,25 @@ def load_c2(folder):
     if result.get("image") not in (None, image):
         raise ValueError("C2 reports a different image from its submitted job")
     return dict(key=(job["kernel_ref"], job["version"]), image=image, summary=result["arms"],
+                job_folder=folder.name, manifest_sha256=hashlib.sha256(manifest_bytes).hexdigest(),
                 manifest=manifest, rows=rows, pr5_rows=result.get("pr5_rows", {}))
 
 
-def load_pr5(path):
-    raw = path.read_bytes()
+def load_pr5(path=None):
+    if path is None:
+        # The release may reach the inbox before C3 has pushed its Git copy.
+        blob = subprocess.run(["git", "cat-file", "blob", PR5_BLOB], capture_output=True)
+        if blob.returncode == 0:
+            raw = blob.stdout
+        else:
+            copy = Path(__file__).resolve().parents[3].parent / "lane-c3-verify" / PR5_PATH
+            if not copy.is_file():
+                raise FileNotFoundError("Supply C3's published v1 JSON with --quality-pr5-manifest")
+            raw = copy.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != PR5_SHA:
+            raise ValueError("PR5 manifest differs from C3-VAL24-PR5-R1-C4")
+    else:
+        raw = path.read_bytes()
     m = json.loads(raw)
     if (m["role"] != "separator_selection" or m["design_commit"] != VAL_DESIGN
             or m["roster_sha256"] != SELECTOR_SHA or m["native_frames"] != FULL
@@ -115,6 +133,58 @@ def pr5_machine(h):
     return (h["image"], h["active_gpu"], len(devices), 1, h["torch_version"], h["cuda_version"],
             h["active_device"], h["batch_rows"], h["precision"].lower().replace("fp32", "float32"),
             h["tf32"], h["amp"], h["warm_up_rows"], h["tf32"])
+
+
+def registered_machine(config):
+    if config is None:
+        return False
+    h = dict(zip(CONFIG_FIELDS, config))
+    return ("T4" in h["gpu"] and h["allocated_gpus"] == 2 and h["used_gpus"] == h["batch_size"] == 1
+            and h["device"] == "cuda:0" and h["warmup_calls"] == 0 and h["dtype"] == "float32"
+            and h["amp"] is False and h["tf32_matmul"] is True and h["tf32_cudnn"] is True)
+
+
+def shared_pr5_measurements(stages, ids):
+    """Preserve each upstream attempt and its observed hardware even before C2 supplies a row."""
+    attempts, ready_ids = [], set()
+    clocks = defaultdict(dict)
+    for stage in sorted(stages, key=lambda s: (s["ref"], s["version"])):
+        h = stage["hardware"]
+        ready = [row for row in stage["rows"] if row["status"] == "READY"]
+        if any(ids.get(row["row_id"]) != row["source_id"] for row in stage["rows"]):
+            raise ValueError("Shared PR5 timings contain an unregistered source")
+        ready_ids.update(row["row_id"] for row in ready)
+        for row in ready:
+            if row.get("pr5_inference_s") is None:
+                continue
+            origin = checked_locator(row["latent"])
+            if row["timing_ref"] != origin["ref"]:
+                raise ValueError("Wrong PR5 timing origin")
+            key = (row["row_id"], origin["ref"], origin["version"])
+            value = seconds(row["pr5_inference_s"])
+            if clocks[row["source_id"]].setdefault(key, value) != value:
+                raise ValueError(f"Conflicting PR5 inference clock for {key}")
+        attempts.append(dict(ref=stage["ref"], version=stage["version"], path="selector_pr5/manifest.json",
+            sha256=stage["file_sha256"], requested=len(stage["rows"]), ready=len(ready),
+            new_rows=stage.get("n_new"), reused_rows=stage.get("n_reused"), new_audio_s=stage.get("new_audio_seconds"),
+            worker_wall_s=stage.get("pr5_worker_wall_s"), setup_s=stage.get("setup_s"),
+            model_load_s=stage.get("model_load_s"), gpu_hours=stage.get("gpu_hours"), hardware=h,
+            matches_protocol=registered_machine(pr5_machine(h)) and h.get("matches_registered_hardware", True),
+            timing_boundary=stage.get("timing_boundary")))
+
+    def supplied_total(field):
+        if attempts and all(a[field] is not None for a in attempts):
+            return math.fsum(seconds(a[field]) for a in attempts)
+        return None
+
+    wall, setup = supplied_total("worker_wall_s"), supplied_total("setup_s")
+    summary = dict(shared_pr5_ready_rows=len(ready_ids), shared_pr5_ready_tracks=len({ids[r] for r in ready_ids}),
+                   shared_pr5_native_audio_s=len(ready_ids)*FULL/RATE, shared_pr5_worker_wall_s=wall,
+                   shared_pr5_setup_s=setup, shared_pr5_model_load_s=supplied_total("model_load_s"),
+                   shared_pr5_wall_from_load_s=seconds(wall-setup) if wall is not None and setup is not None else None,
+                   shared_pr5_matches_registered_hardware=all(a["matches_protocol"] for a in attempts) if attempts else None,
+                   shared_pr5_attempts=json.dumps(attempts, sort_keys=True, ensure_ascii=False))
+    return summary, clocks
 
 
 def bound_pr5_rows(runs, stages):
@@ -157,6 +227,8 @@ def bound_pr5_rows(runs, stages):
 
 def paired_pr5(runs, stages, ready, machine_keys, ids):
     if not runs or not ready or not stages:
+        if stages and (not runs or not ready):
+            return None, None, "Chưa có hàng phục hồi C2 để ghép với PR5 đã đo"
         return None, None, "Chưa đủ thời gian PR5 và C2 trên cùng hàng"
     used = {identity(checked_locator(r["manifest"]["input_manifest"])) for r in runs}
     if any(path != "selector_pr5/manifest.json" for _, _, path in used):
@@ -206,10 +278,42 @@ def paired_pr5(runs, stages, ready, machine_keys, ids):
     return wall, load, ""
 
 
-def tables(ids, runs, stages, *, transport=None):
+def chain_sources(runs, stages):
+    """Identify only the supplied releases and the actual upstream input of each render."""
+    stage_refs = {(s["ref"], s["version"]): s for s in stages}
+    if len(stage_refs) != len(stages) or len({r["key"] for r in runs}) != len(runs):
+        raise ValueError("Duplicate release in the supplied chain")
+    pr5 = [dict(ref=s["ref"], version=s["version"], path="selector_pr5/manifest.json",
+                sha256=s["file_sha256"], native_stage_ref=s.get("stage_ref"), native_stage_sha256=s.get("stage_sha256"),
+                ready_rows=sum(r["status"] == "READY" for r in s["rows"]),
+                worker_wall_s=s.get("pr5_worker_wall_s"), setup_s=s.get("setup_s"), model_load_s=s.get("model_load_s"),
+                allocated_devices=s["hardware"].get("allocated_devices", []))
+           for s in sorted(stages, key=lambda s: (s["ref"], s["version"]))]
+    renders = []
+    for run in sorted(runs, key=lambda r: r["key"]):
+        loc = checked_locator(run["manifest"]["input_manifest"])
+        source = stage_refs.get((loc["ref"], loc["version"]))
+        if source is not None and (loc["path"] != "selector_pr5/manifest.json"
+                                   or loc.get("sha256", source["file_sha256"]) != source["file_sha256"]):
+            raise ValueError("Render provenance differs from the supplied PR5 release")
+        renders.append(dict(ref=run["key"][0], version=run["key"][1], path="selector/manifest.json",
+                            sha256=run.get("manifest_sha256"), job_folder=run.get("job_folder"), input_manifest=loc))
+    return dict(pr5=pr5, c2=renders)
+
+
+def tables(ids, runs, stages, *, transport=None, quality_runs=None, quality_stages=None):
     run_keys = {r["key"] for r in runs}
     if len(run_keys) != len(runs) or len({(s["ref"], s["version"]) for s in stages}) != len(stages):
         raise ValueError("Duplicate timing release")
+    quality_stages = stages if quality_stages is None else quality_stages
+    quality_upstreams = {(s["ref"], s["version"]) for s in quality_stages}
+    if quality_runs is None:
+        quality_runs = [r for r in runs if identity(r["manifest"]["input_manifest"])[:2] in quality_upstreams]
+    if any(identity(r["manifest"]["input_manifest"])[:2] not in quality_upstreams for r in quality_runs):
+        raise ValueError("Supply the actual upstream version for each quality render")
+    quality_sources = chain_sources(quality_runs, quality_stages)
+    measured_sources = chain_sources(runs, stages)
+    shared_pr5, source_clocks = shared_pr5_measurements(stages, ids)
     pr5_rows = bound_pr5_rows(runs, stages)
     measurements = defaultdict(dict)
     failures = defaultdict(list)
@@ -292,20 +396,21 @@ def tables(ids, runs, stages, *, transport=None):
             staged_infer = None
             if upstream and all(t[2] is not None and configs[model] == {t[2]} for t in upstream.values()):
                 staged_infer = pr5_infer + sum(observed[k][2]["inference_s"] for k in upstream)
+            shared_times = source_clocks.get(sid, {})
+            shared_keys = {key[0] for key in shared_times}
             tracks.append(dict(separator=model, source_id=sid, ready_rows=len(have), planned_rows=len(expected),
                                audio_s=len(have)*FULL/RATE, **sums, paired_pr5_rows=len(upstream),
                                paired_pr5_audio_s=len(upstream)*FULL/RATE, paired_pr5_inference_s=pr5_infer,
                                paired_staged_inference_s=staged_infer,
+                               shared_pr5_timed_rows=len(shared_keys), shared_pr5_timed_observations=len(shared_times),
+                               shared_pr5_timed_audio_s=len(shared_keys)*FULL/RATE,
+                               shared_pr5_inference_s=math.fsum(shared_times.values()) if shared_times else None,
                                pr5_timing_refs="|".join(sorted({t[1] for t in upstream.values()})),
                                missing_pr5_for_ready_rows="|".join(k for k in have if k not in upstream),
                                missing=json.dumps(missing, ensure_ascii=False)))
         same = len(configs[model]) == 1 and all(configs[other] == configs[model] for other in MODELS)
         hardware = [dict(zip(CONFIG_FIELDS, config)) for config in sorted(configs[model])]
-        on_protocol = (same and "T4" in hardware[0]["gpu"] and hardware[0]["allocated_gpus"] == 2
-                       and hardware[0]["used_gpus"] == hardware[0]["batch_size"] == 1
-                       and hardware[0]["device"] == "cuda:0" and hardware[0]["warmup_calls"] == 0
-                       and hardware[0]["dtype"] == "float32" and hardware[0]["amp"] is False
-                       and hardware[0]["tf32_matmul"] and hardware[0]["tf32_cudnn"])
+        on_protocol = same and all(registered_machine(c) for c in configs[model])
         arm_settings = sorted({json.dumps(a["settings"], sort_keys=True) for _, a in batches})
         summary.append(dict(separator=model, planned_tracks=len(set(ids.values())), complete_tracks=complete,
             planned_rows=len(ids), ready_rows=len(observed), paired_rows=len(common), missing_rows=len(ids)-len(observed),
@@ -322,12 +427,18 @@ def tables(ids, runs, stages, *, transport=None):
             hardware=json.dumps(hardware), separator_settings="|".join(arm_settings),
             weight_sha256="|".join(sorted({a["weight_sha256"] for _, a in batches})),
             c2_refs="|".join(f"{r}@{v}" for r,v in sorted(run_keys)),
-            pr5_refs="|".join(f"{s['ref']}@{s['version']}" for s in stages),
+            pr5_refs="|".join(sorted(f"{s['ref']}@{s['version']}" for s in stages)),
             time_note=reason or "PR5 và C2 đo ở hai worker, tổng nối tiếp gồm I/O trung gian"))
-    comparable = (common == ids.keys() and all(row["full_staged_s"] is not None
+    comparable = (shared_pr5["shared_pr5_matches_registered_hardware"] is True and common == ids.keys()
+                  and all(row["full_staged_s"] is not None
                   and row["protocol_hardware_and_batch"] for row in summary))
     for row in summary:
         row["complete_comparable_pipeline_timing"] = comparable
+        row["quality_chain"] = json.dumps(quality_sources, sort_keys=True)
+        row["measured_chain"] = json.dumps(measured_sources, sort_keys=True)
+        row.update(shared_pr5)
+        if shared_pr5["shared_pr5_matches_registered_hardware"] is False:
+            row["time_note"] += ". Cấu hình PR5 thực tế khác cấu hình đăng ký."
         if transport is not None:
             row.update(transport)
     return summary, tracks
@@ -335,13 +446,21 @@ def tables(ids, runs, stages, *, transport=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--c2-job", type=Path, action="append", default=[], help="C2 job directory, include all attempts")
-    p.add_argument("--pr5-manifest", type=Path, action="append", default=[], help="C3 selector_pr5/manifest.json")
+    p.add_argument("--c2-job", type=Path, action="append", default=[], help="Measured C2 job directory, include all attempts")
+    p.add_argument("--pr5-manifest", type=Path, action="append", help="C3 selector_pr5/manifest.json; default is the published v1")
+    p.add_argument("--quality-c2-job", type=Path, action="append", help="C2 job used for quality if separate from timing")
+    p.add_argument("--quality-pr5-manifest", type=Path, action="append", help="Actual quality upstream if different from the published v1")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     ids = selector_ids()
-    summary, tracks = tables(ids, [load_c2(d) for d in args.c2_job], [load_pr5(d) for d in args.pr5_manifest],
-                             transport=shared_native_stage(ids))
+    quality_stages = [load_pr5(d) for d in args.quality_pr5_manifest] if args.quality_pr5_manifest else [load_pr5()]
+    stages = [load_pr5(d) for d in args.pr5_manifest] if args.pr5_manifest else quality_stages
+    quality_runs = [load_c2(d) for d in args.quality_c2_job] if args.quality_c2_job else None
+    runs = [load_c2(d) for d in args.c2_job]
+    if not runs and not args.pr5_manifest and quality_runs:
+        runs = quality_runs
+    summary, tracks = tables(ids, runs, stages,
+                             transport=shared_native_stage(ids), quality_runs=quality_runs, quality_stages=quality_stages)
     args.output.mkdir(parents=True, exist_ok=True)
     for name, rows in (("selector_timing.csv", summary), ("selector_tracks.csv", tracks)):
         dest = args.output / name

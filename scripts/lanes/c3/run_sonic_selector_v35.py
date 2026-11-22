@@ -16,6 +16,7 @@ ROLE = 'separator_selection'
 ROSTER = OUT / 'selector24.json'
 STAGE = Path('src/lanes/c3/sonic_selector_stage_v35.py')
 RENDER = Path('src/lanes/c3/sonic_selector_pr5_v35.py')
+TIMING = Path('src/lanes/c3/sonic_selector_timing_v35.py')
 PR5_PIN = '83ce298eac92c06251fcd123d2893c618c89d58a'
 PIPELINE_SHA = 'a25ea338d54805197e2f9c19f12700b74ce0944c6d890853a79ef8e0ebb3cc2e'
 ROSTER_SHA = 'b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee'
@@ -95,7 +96,13 @@ def submit_render(args, data, roster_sha, *, evaluation=False):
                      'c3_request.py','render.py','vendor/__init__.py','vendor/fullsong_chunking.py'):
             files['ext_oracle/' + name] = clean_pinned('src/lanes/c2/iad/' + name)
         files['sonic_val_codec_v35.py'] = (RENDER.parent/'sonic_val_codec_v35.py').read_text()
-    recipe = hashlib.sha256(json.dumps([roster_sha, PIPELINE_SHA, PR5_PIN, files, IMAGE, RENDER.read_text()],
+    worker_source = RENDER.read_text()
+    if getattr(args,'registered_timing',False):
+        if evaluation:
+            raise ValueError('The separately timed attempt belongs to the selector role')
+        worker_source += '\n_frozen_pr5_main = main\n' + TIMING.read_text()
+        worker_source += '\ndef main(spec,out):\n    return timed_render(spec,out,_frozen_pr5_main)\n'
+    recipe = hashlib.sha256(json.dumps([roster_sha, PIPELINE_SHA, PR5_PIN, files, IMAGE, worker_source],
                                        sort_keys=True).encode()).hexdigest()
     previous, used, clean_done = [], {}, set()
     kernels = {stage['ref'], RUNTIME}
@@ -131,7 +138,8 @@ def submit_render(args, data, roster_sha, *, evaluation=False):
                 files=files, previous=previous, worker_seconds=args.seconds - 300,
                 offline_bootstrap=dict(bootstrap, account=args.owner),
                 runtime_sha256='3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb')
-    submit(args.owner, args.name, program(RENDER, spec, 'val_eval_pr5' if evaluation else 'selector_pr5'), kernels=sorted(kernels),
+    submit(args.owner,args.name,program(RENDER,spec,'val_eval_pr5' if evaluation else 'selector_pr5',
+                                        worker_source=worker_source),kernels=sorted(kernels),
            datasets=[WHEELS], gpu=True, timeout=args.seconds)
 
 
@@ -170,6 +178,12 @@ def release_render(args, data, roster_sha, *, evaluation=False, directory=None):
     manifest, _ = read_result((directory or OUT) / args.name / 'manifest.json', roster_sha, prefix, role)
     ref = args.owner + '/' + args.name
     expected = {r['row_id']: r for r in data['rows']}
+    if getattr(args,'registered_timing',False):
+        check=json.loads(((directory or OUT)/args.name/'hardware_check.json').read_bytes())
+        if (check['ref']!=ref or check['status']!='ELIGIBLE' or not check['started_pr5']
+                or not manifest['hardware']['matches_registered_hardware']
+                or manifest['hardware']['allocated_devices']!=check['cuda_devices']):
+            raise ValueError('The timing chain needs the measured two-T4 upstream allocation')
     rows = {r['row_id']: r for r in manifest['rows']}
     if (manifest['ref'] != ref or manifest['pipeline_sha256'] != PIPELINE_SHA
             or manifest['dataset_revision'] != REV or manifest['scoring_support'] != [0, 1320960]
@@ -210,9 +224,12 @@ def main():
     p.add_argument('--resume', action='append', default=[])
     p.add_argument('--stage-manifest', type=Path)
     p.add_argument('--previous-manifest', action='append', type=Path, default=[])
+    p.add_argument('--registered-timing',action='store_true',help='C1-180 separate two-T4 timing attempt')
     p.add_argument('--viewer', action='append', choices=('doanemily', 'hoangan269'), default=[])
     p.add_argument('--seconds', type=int, default=5400)
     args = p.parse_args()
+    if args.registered_timing and args.action not in ('submit-pr5','collect-pr5','release-pr5'):
+        p.error('The timing allocation check applies to a PR5 selector run')
     if args.action == 'submit-pr5' and (not args.stage_manifest or args.seconds <= 300):
         p.error('submit-pr5 requires the collected stage manifest and more than 300 seconds')
     if args.viewer and args.action not in ('release-stage','release-pr5'):
@@ -233,6 +250,17 @@ def main():
         collect(args.owner, args.name, {'manifest.json'}, 'selector_stage', OUT / args.name, include_failed=True)
         return
     if args.action == 'collect-pr5':
+        if args.registered_timing:
+            collect(args.owner,args.name,{'hardware_check.json'},'selector_pr5',OUT/args.name,include_failed=True)
+            path=OUT/args.name/'hardware_check.json'
+            if not path.is_file():
+                return
+            check=json.loads(path.read_bytes())
+            if check['ref']!=args.owner+'/'+args.name or check['protocol']!='C4-v35-015':
+                raise ValueError('Unexpected allocation evidence')
+            if not check['started_pr5']:
+                print(check['status'],check['reason'],'0 rendered')
+                return
         collect(args.owner, args.name, {'manifest.json'}, 'selector_pr5', OUT / args.name, include_failed=True)
         return
     raw = ROSTER.read_bytes()

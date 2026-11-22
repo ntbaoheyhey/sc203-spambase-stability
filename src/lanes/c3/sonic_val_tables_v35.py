@@ -12,6 +12,7 @@ from sonic_val_precision_v35 import matched
 LOCAL_FIELDS = ('d_X_C', 'd_C_C', 'd_Cv_C', 'd_S_C', 'd_S_Cv')
 LOCAL_ENDPOINTS = ('X', 'C', 'Cv', 'S', 'A', 'B', 'A_minus_B', 'S_minus_X')
 ANY_FOCUS_SINGLE = 'any_focus_single'
+WEIGHTINGS = ('equal_track_all', 'equal_track_credit_known', 'equal_credit')
 
 
 def finite(record, field):
@@ -37,43 +38,68 @@ class TrackPanel:
         for start in range(0, draws, 64):
             direct = self.means[index[start:start+64]].mean(axis=1)
             if not np.allclose(direct, values[start:start+64], rtol=1e-12, atol=2e-12):
-                raise ValueError('Resampled complete tracks differ from the multiplicity calculation')
+                raise ValueError('Resampled units differ from the multiplicity calculation')
         return values
 
 
-def group_tracks(roster, values, reasons):
-    groups = defaultdict(list)
+def group_tracks(roster, values, reasons, credits=None, weighting=WEIGHTINGS[0]):
+    if weighting not in WEIGHTINGS or (weighting != 'equal_track_all' and credits is None):
+        raise ValueError('Unknown weighting or missing registered credits')
+    paired = defaultdict(list)
     for row in roster:
-        key = row['row_id']
-        if key in values:
-            groups[row['source_id']].append(key)
-    means = np.asarray([np.mean([values[key] for key in groups[sid]], axis=0) for sid in sorted(groups)])
+        if row['row_id'] in values:
+            paired[row['source_id']].append(row['row_id'])
+    def credit(sid):
+        return credits[sid]['credited_artist'] if credits is not None else ''
+    omitted = {sid for sid in paired if not credit(sid)} if credits is not None else set()
+    tracks = {sid:ids for sid,ids in paired.items() if weighting=='equal_track_all' or sid not in omitted}
+    units = defaultdict(list)
+    unit_of = {sid:credit(sid) if weighting=='equal_credit' else sid for sid in tracks}
+    for sid in sorted(tracks):
+        units[unit_of[sid]].append(sid)
+    track_means = {sid:np.mean([values[k] for k in keys],axis=0) for sid,keys in tracks.items()}
+    means = np.asarray([np.mean([track_means[sid] for sid in units[key]],axis=0) for key in sorted(units)])
     members = []
     for row in roster:
         key, sid = row['row_id'], row['source_id']
-        n = len(groups.get(sid, ()))
-        included = key in values
-        members.append(dict(row_id=key, source_id=sid, included=included, retained_variants_in_track=n,
-                            weight=1 / (len(groups)*n) if included else 0.0,
-                            reason='' if included else reasons[key]))
-    counts = dict(n_registered_tracks=len({r['source_id'] for r in roster}), n_registered_variants=len(roster),
-                  n_tracks=len(groups), n_variants=len(values), n_missing_variants=len(roster)-len(values))
+        n = len(tracks.get(sid, ()))
+        included = key in values and sid in tracks
+        credit_reason = credits[sid]['reason'] if credits is not None else ''
+        reason = reasons.get(key,'')
+        if key in values and not included:
+            reason = credit_reason
+        members.append(dict(row_id=key, source_id=sid, weighting=weighting, credited_artist=credit(sid),
+                            credit_reason=credit_reason, included=included, retained_variants_in_track=n,
+                            weight=1/(len(units)*len(units[unit_of[sid]])*n) if included else 0., reason=reason))
+    retained = sum(map(len,tracks.values()))
+    counts = dict(weighting=weighting, resampling_unit='credited_artist' if weighting=='equal_credit' else 'track',
+                  n_registered_tracks=len({r['source_id'] for r in roster}), n_registered_variants=len(roster),
+                  n_primary_tracks=len(paired), n_primary_variants=len(values), n_tracks=len(tracks), n_variants=retained,
+                  n_credits=len({credit(s) for s in tracks if credit(s)}) if credits is not None else None,
+                  n_missing_credit_tracks=len(omitted) if credits is not None else None,
+                  n_missing_credit_variants=sum(len(paired[sid]) for sid in omitted) if credits is not None else None,
+                  n_missing_variants=len(roster)-retained)
     if len(means):
         weighted = sum(r['weight']*values[r['row_id']] for r in members if r['included'])
-        if not np.allclose(weighted, means.mean(axis=0), rtol=1e-12, atol=2e-12):
-            raise ValueError('Explicit row weights differ from equal-track averages')
-    return TrackPanel(means, members, counts)
+        if not np.allclose(weighted,means.mean(axis=0),rtol=1e-12,atol=2e-12):
+            raise ValueError('Explicit row weights differ from nested unit averages')
+    return TrackPanel(means,members,counts)
 
 
 class ValTables:
     """Inputs contain one scalar record per row and arm or separator, all on the registered support."""
-    def __init__(self, roster, *, localisation=(), mixture=(), vocal=()):
+    def __init__(self, roster, *, localisation=(), mixture=(), vocal=(), credits=None):
+        self.credits = credits
         self.roster = {}
         for r in roster:
             key = r['row_id']
             if (key in self.roster or r['design_role'] != 'held_out_for_design' or r['inner_split'] != 'val'
                     or not key.startswith(r['source_id']+'_deg')):
                 raise ValueError('Unexpected or duplicate registered VAL row')
+            if credits is not None:
+                credit = credits[r['source_id']]
+                if bool(credit['credited_artist']) == bool(credit['reason']):
+                    raise ValueError('Expected a verified credit or its registered missing reason')
             self.roster[key] = r
         self.local = self._index(localisation, ('row_id','separator'))
         self.mix = self._index(mixture, ('row_id','arm'))
@@ -110,35 +136,40 @@ class ValTables:
                 and (not vocal or r['vocal_label']=='vocal')
                 and r['focus_fault'] in allowed]
 
-    def localise(self, separator, fault=None, *, draws=DRAWS, seed=SEED):
+    def localise(self, separator, fault=None, *, draws=DRAWS, seed=SEED, weighting=WEIGHTINGS[0], floor=False):
         if separator not in MODELS:
             raise ValueError('Unregistered measurement separator')
         rows = self._rows(True, fault)
         values, reasons = {}, {}
+        fields = (*LOCAL_FIELDS,'floor') if floor else LOCAL_FIELDS
+        endpoints = ('floor',) if floor else LOCAL_ENDPOINTS
         for row in rows:
             key = row['row_id']
             record = self.local.get((key,separator), {})
-            distances = [finite(record,f) for f in LOCAL_FIELDS]
-            missing = [f for f,v in zip(LOCAL_FIELDS,distances) if v is None]
+            distances = [finite(record,f) for f in fields]
+            missing = [f for f,v in zip(fields,distances) if v is None]
             if missing:
-                reasons[key] = record.get('reason') or 'MISSING_OR_NONFINITE ' + ','.join(missing)
+                reasons[key] = record.get('reason') or (record.get('floor_reason') if floor else '') or 'MISSING_OR_NONFINITE ' + ','.join(missing)
                 continue
-            x, c, cv, restored, direct_b = distances
-            values[key] = np.array([x, c, cv, restored, cv, direct_b, cv-direct_b, restored-x])
-        panel = group_tracks(rows, values, reasons)
+            if floor:
+                values[key] = np.array([distances[-1]])
+            else:
+                x, c, cv, restored, direct_b = distances
+                values[key] = np.array([x, c, cv, restored, cv, direct_b, cv-direct_b, restored-x])
+        panel = group_tracks(rows, values, reasons, self.credits, weighting)
         samples = panel.bootstrap(draws, seed)
         name = 'vocal' if fault is None else 'vocal_'+fault
         table = []
         if len(samples):
             means = panel.means.mean(axis=0)
             low, high = np.quantile(samples, [.025,.975], axis=0)
-        for j, endpoint in enumerate(LOCAL_ENDPOINTS):
+        for j, endpoint in enumerate(endpoints):
             table.append(dict(panel=name, separator=separator, reference='z(C)', endpoint=endpoint, **panel.counts,
                               estimate=float(means[j]) if len(samples) else None, ci95_low=float(low[j]) if len(samples) else None,
                               ci95_high=float(high[j]) if len(samples) else None, draws=len(samples), seed=seed))
         return table, panel.membership
 
-    def matched_pq(self, fault=None, *, separator=None, draws=DRAWS, seed=SEED):
+    def matched_pq(self, fault=None, *, separator=None, draws=DRAWS, seed=SEED, weighting=WEIGHTINGS[0]):
         if separator is not None and separator not in MODELS:
             raise ValueError('Unregistered measurement separator')
         is_voice = separator is not None
@@ -163,7 +194,7 @@ class ValTables:
                 reasons[key] = 'MISSING_OR_NONFINITE '+','.join(missing)
             else:
                 values[key] = np.array(curve)
-        panel = group_tracks(rows, values, reasons)
+        panel = group_tracks(rows, values, reasons, self.credits, weighting)
         boot = panel.bootstrap(draws, seed)
         name = ('vocal' if fault is None else 'vocal_'+fault) if is_voice else (fault or 'focus_union')
         root_alphas, plateaus = [], []
@@ -196,26 +227,35 @@ class ValTables:
         return table, panel.membership
 
 
-def evaluation_tables(roster, *, localisation=(), mixture=(), vocal=(), faults=(None,*EFFECTS,ANY_FOCUS_SINGLE), separators=MODELS,
+def evaluation_tables(roster, *, localisation=(), mixture=(), vocal=(), credits=None, native_x_batches=(),
+                      faults=(None,*EFFECTS,ANY_FOCUS_SINGLE), separators=MODELS,
                       analyses=('localisation','mixture','vocal'), draws=DRAWS, seed=SEED):
     """Run the registered VAL comparisons and preserve membership for every comparison."""
-    if draws < 1 or not set(analyses) <= {'localisation','mixture','vocal'}:
+    if draws < 1 or not set(analyses) <= {'localisation','floor','mixture','vocal'}:
         raise ValueError('Invalid VAL resampling or analysis request')
-    producer = ValTables(roster,localisation=localisation,mixture=mixture,vocal=vocal)
-    tables = {'localisation':[], 'matched':[], 'membership':[]}
+    from sonic_native_cache_v35 import read_aliased_x
+    mixtures = list(mixture)
+    for batch in native_x_batches:
+        mixtures.extend(read_aliased_x(**batch))
+    producer = ValTables(roster,localisation=localisation,mixture=mixtures,vocal=vocal,credits=credits)
+    tables = {'localisation':[], 'floors':[], 'matched':[], 'membership':[]}
     def add(kind, label, output):
         summary, membership = output
         tables[kind].extend(summary)
         tables['membership'].extend(dict(analysis=label,panel=summary[0]['panel'],separator=summary[0]['separator'],**r)
                                     for r in membership)
-    for fault in faults:
-        if 'mixture' in analyses and fault != ANY_FOCUS_SINGLE:
-            add('matched','mix_primary',producer.matched_pq(fault,draws=draws,seed=seed))
-        for separator in separators:
-            if 'localisation' in analyses:
-                add('localisation','localisation',producer.localise(separator,fault,draws=draws,seed=seed))
-            if 'vocal' in analyses:
-                add('matched','vocal_method',producer.matched_pq(fault,separator=separator,draws=draws,seed=seed))
+    for weighting in WEIGHTINGS if credits is not None else WEIGHTINGS[:1]:
+        options = dict(draws=draws,seed=seed,weighting=weighting)
+        for fault in faults:
+            if 'mixture' in analyses and fault != ANY_FOCUS_SINGLE:
+                add('matched','mix_primary',producer.matched_pq(fault,**options))
+            for separator in separators:
+                if 'localisation' in analyses:
+                    add('localisation','localisation',producer.localise(separator,fault,**options))
+                if 'floor' in analyses:
+                    add('floors','separator_floor',producer.localise(separator,fault,floor=True,**options))
+                if 'vocal' in analyses:
+                    add('matched','vocal_method',producer.matched_pq(fault,separator=separator,**options))
     return tables
 
 
