@@ -107,19 +107,35 @@ class ValTables:
 
     def _index(self, records, fields):
         result = {}
+        metrics = LOCAL_FIELDS+('floor',) if 'arm' not in fields else (('d_to_C',) if 'separator' in fields else ('pq','mel_ssim','mmsnr'))
         for r in records:
             row = self.roster.get(r['row_id'])
             key = tuple(r[field] for field in fields)
             if row is None or row['source_id'] != r['source_id']:
                 raise ValueError('Unknown or mismatched VAL measurement')
-            if key in result:
-                if result[key] != r:
-                    raise ValueError('Conflicting VAL measurements for the same key')
-                continue
+            if r.get('role','held_out_for_design')!='held_out_for_design' or r.get('scoring_support',[0,1320960])!=[0,1320960]:
+                raise ValueError('Unexpected VAL role or scoring support')
             if 'separator' in fields and (r['separator'] not in MODELS or r['reference'] != 'z(C)'):
                 raise ValueError('Expected the same measurement separator on the clean reference')
             if 'arm' in fields and r['arm'] not in (H, *ARMS):
                 raise ValueError('Unexpected frozen arm or blend node')
+            if key in result and result[key]!=r:
+                old=result[key]
+                for field in ('recipe','clean_sha256','audio_sha256','input_sha256'):
+                    if field in old and field in r and old[field]!=r[field]:
+                        raise ValueError('Conflicting VAL waveform or recipe for the same key')
+                merged=dict(old,**r)
+                for metric in metrics:
+                    a,b=finite(old,metric),finite(r,metric)
+                    if a is not None and b is not None and a!=b:
+                        raise ValueError('Conflicting VAL measurements for the same key')
+                    if a is not None:
+                        merged[metric]=a
+                if any(finite(merged,metric) is None for metric in metrics):
+                    merged['reason']=' | '.join(sorted({v['reason'] for v in (old,r) if v.get('reason')}))
+                else:
+                    merged['reason']=''
+                r=merged
             result[key] = r
         return result
 
@@ -186,8 +202,9 @@ class ValTables:
                 pq = finite(mix,'pq')
                 endpoints = [finite(record,f) for f in fields]
                 if pq is None:
-                    missing.append(arm+'.pq')
-                missing.extend(arm+'.'+f for f,v in zip(fields,endpoints) if v is None)
+                    missing.append(arm+'.pq'+(' '+mix['reason'] if mix.get('reason') else ''))
+                missing.extend(arm+'.'+f+(' '+record['reason'] if record.get('reason') else '')
+                               for f,v in zip(fields,endpoints) if v is None)
                 if pq is not None and all(v is not None for v in endpoints):
                     curve.append([pq, *(v*direction for v in endpoints)])
             if missing:
@@ -233,11 +250,40 @@ def evaluation_tables(roster, *, localisation=(), mixture=(), vocal=(), credits=
     """Run the registered VAL comparisons and preserve membership for every comparison."""
     if draws < 1 or not set(analyses) <= {'localisation','floor','mixture','vocal'}:
         raise ValueError('Invalid VAL resampling or analysis request')
-    from sonic_native_cache_v35 import read_aliased_x
+    from sonic_native_cache_v35 import read_native_batch
     mixtures = list(mixture)
+    voices = list(vocal)
+    locations = list(localisation)
+    endpoints = {}
     for batch in native_x_batches:
-        mixtures.extend(read_aliased_x(**batch))
-    producer = ValTables(roster,localisation=localisation,mixture=mixtures,vocal=vocal,credits=credits)
+        cached,aliases = read_native_batch(**batch)
+        mixtures.extend(cached)
+        for key,identity in aliases.items():
+            if endpoints.setdefault(key,identity)!=identity:
+                raise ValueError('Conflicting canonical endpoints across VAL releases')
+    if native_x_batches:
+        for i,row in enumerate(mixtures):
+            key = row['row_id'],row['arm']
+            if key[1]!='S' or all(finite(row,m) is None for m in ('pq','mel_ssim','mmsnr')):
+                continue
+            if key not in endpoints:
+                mixtures[i] = dict(row_id=key[0],source_id=row['source_id'],arm='S',reason='MISSING_REGISTERED_S_ALIAS')
+            elif (row.get('clean_sha256'),row.get('audio_sha256'))!=endpoints[key]:
+                raise ValueError('Mixture S differs from its frozen blend alias')
+    if 'vocal' in analyses and endpoints:
+        for record in locations:
+            for arm,field in [('X','d_X_C'),('S','d_S_C')]:
+                key = record['row_id'],arm
+                if key not in endpoints or field not in record:
+                    continue
+                checksums = record['input_sha256']
+                if (checksums['c'],checksums[arm.lower()])!=endpoints[key]:
+                    raise ValueError('Localisation waveform differs from the frozen blend endpoint')
+                voices.append(dict(row_id=key[0],source_id=record['source_id'],arm=arm,separator=record['separator'],
+                                   reference=record['reference'],d_to_C=record[field],
+                                   clean_sha256=checksums['c'],audio_sha256=checksums[arm.lower()],
+                                   reason=(record.get('reason') or '') if record[field] is None else ''))
+    producer = ValTables(roster,localisation=locations,mixture=mixtures,vocal=voices,credits=credits)
     tables = {'localisation':[], 'floors':[], 'matched':[], 'membership':[]}
     def add(kind, label, output):
         summary, membership = output

@@ -1,0 +1,4789 @@
+{
+  "design_commit": "e86c43c5171c26214ea84aa6e76497b2f732548b",
+  "pipeline_sha256": "a25ea338d54805197e2f9c19f12700b74ce0944c6d890853a79ef8e0ebb3cc2e",
+  "dataset_revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+  "role": "held_out_for_design",
+  "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+  "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+  "version": 1,
+  "recipe": "5e3d801b6fd6487ff86ec1d0abc376bc24fb9beb998ca32e16a2f7c4d26771ec",
+  "roster_sha256": "62b453c08515a07e2335814fbb8b957de8bcc230275d43e95a6ddaafe4413c37",
+  "stage_ref": "vanthinhh/sc203-c3-v34-val-eval-stage-e001-r1",
+  "stage_sha256": "1bad69b519605d06da9951cb51cc9775000d9fdabe8c3dba715b1d8784d896f6",
+  "status": "FINAL",
+  "scoring_support": [
+    0,
+    1320960
+  ],
+  "native_frames": 1323000,
+  "sample_rate": 44100,
+  "channels": 2,
+  "n_requested": 141,
+  "n_ready": 141,
+  "n_reused": 0,
+  "n_new": 141,
+  "n_sources_ready": 24,
+  "hardware": {
+    "allocated_devices": [
+      "Tesla T4"
+    ],
+    "active_device": "cuda:0",
+    "batch_rows": 1,
+    "native_seconds_per_row": 30,
+    "precision": "FP32",
+    "tf32": true,
+    "amp": false,
+    "warm_up_rows": 0,
+    "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+    "timing_protocol": "C4-v35-015",
+    "matches_registered_hardware": false,
+    "active_gpu": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "chunk_starts": [
+      0,
+      880640
+    ],
+    "valid_samples": [
+      1320960,
+      442360
+    ]
+  },
+  "setup_s": 64.3233259,
+  "model_load_s": 32.404330791,
+  "pr5_worker_wall_s": 2095.736341809,
+  "timing_boundary": "before private PR5 runtime setup through export, readback and per-row checkpoints",
+  "new_audio_seconds": 4230,
+  "gpu_hours": 0.5821489838358334,
+  "rows": [
+    {
+      "row_id": "1059329_deg1",
+      "source_id": "1059329",
+      "prompt": "Make the sound less squashed and more open.",
+      "types": [
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg1/X.flac",
+        "sha256": "585a017d37f1bb95ac95cc19dbc49088fb17c8b5ab17a47902d98601a249f186"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg1/S.wav",
+        "sha256": "7e261c8ebcddfe55fa3533ebb5d59694e9233c2eaa1723853084c8fb9920e07b"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg1/latents.npz",
+        "sha256": "2953f939c1fa4c4defbf54bf0c165dfec3ac9accd79716c1705d3b6183785b48"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.145536377,
+      "pr5_inference_s": 15.896214308,
+      "output_io_s": 0.091902398,
+      "row_wall_s": 16.133653083
+    },
+    {
+      "row_id": "1059329_deg2",
+      "source_id": "1059329",
+      "prompt": "Strengthen the vocal clarity and focus.",
+      "types": [
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg2/X.flac",
+        "sha256": "cc260c35bffda62f079a79813de290c4d97ce2cf886541a39b7186b30f228ae4"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg2/S.wav",
+        "sha256": "9eda307300ce538151d5e318bc06648870cbb95aa509def8b4da04d29e13e55c"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg2/latents.npz",
+        "sha256": "098651716f5613052daa0a9eb547d6a5e5be5f5bbd223fa834ea0854d639af7e"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.247491842,
+      "pr5_inference_s": 11.089818018,
+      "output_io_s": 0.08114644,
+      "row_wall_s": 11.4184563
+    },
+    {
+      "row_id": "1059329_deg3",
+      "source_id": "1059329",
+      "prompt": "Tighten the spatial feel of the audio.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg3/X.flac",
+        "sha256": "bec476e25ae0f026b78411ac75225b167dbefcffcf8305792a303c780cfe0760"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg3/S.wav",
+        "sha256": "40b47ab501c21689af21e79cda87d87f475ef9d6856b57726ba23850f441f706"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg3/latents.npz",
+        "sha256": "d4d03545bc337493f564794f7b6c4ee974c175039b4fa43e3503e9efbcc9a666"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.108286831,
+      "pr5_inference_s": 11.422933704,
+      "output_io_s": 0.092287466,
+      "row_wall_s": 11.623508001
+    },
+    {
+      "row_id": "1059329_deg4",
+      "source_id": "1059329",
+      "prompt": "Add more impact and dynamic punch to the sound.",
+      "types": [
+        "punch"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg4/X.flac",
+        "sha256": "8bab771d17c9c705a3b80ed8d1850cca7e2fc1ec9113ed6d96f178bb39a5dcf5"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg4/S.wav",
+        "sha256": "e5a7fd614308bbf63c79166c8ba7460df6d6dac83f936d33092b35974fac44ba"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg4/latents.npz",
+        "sha256": "0cb83aff514bdfea20a9b10c43a806fc97a090ad3535c22358c12e708c7a5f4f"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.151046518,
+      "pr5_inference_s": 11.778754878,
+      "output_io_s": 0.088866964,
+      "row_wall_s": 12.01866836
+    },
+    {
+      "row_id": "1059329_deg5",
+      "source_id": "1059329",
+      "prompt": "Make the sound more vivid and lively. Increase the dynamic range.",
+      "types": [
+        "bright",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg5/X.flac",
+        "sha256": "1d72715ce2593749ba7e5f2f0bfffbdcc332b8883582032b704c383c8f3ef2f2"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg5/S.wav",
+        "sha256": "0810cc9b7cf6d6f43b11109e87a28b47cb3b6795ef688a8fdb2e3fd8962e5c26"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg5/latents.npz",
+        "sha256": "c35ee48ba9ce648c81a82b36ef804a9bf78a9bc82975ddb136fd3a978f335619"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.114000461,
+      "pr5_inference_s": 12.12060133,
+      "output_io_s": 0.091122692,
+      "row_wall_s": 12.325724483
+    },
+    {
+      "row_id": "1059329_deg6",
+      "source_id": "1059329",
+      "prompt": "Please, reduce the strong echo in this song. Reduce the over-compression for a more natural feel.",
+      "types": [
+        "big",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg6/X.flac",
+        "sha256": "bfcfac4c58d33f8ab8d07c06158816dcdd6992f240d9a522713ed51ee9a7cf11"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg6/S.wav",
+        "sha256": "136f13ba0aae57f15f356597a0221b45aeb04cf54426f1b17007cd2248ec6896"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg6/latents.npz",
+        "sha256": "3bd38c90f072d03ef6bbf0b0009d2341bcd234034ef765d36c56669aff20339d"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.19964958,
+      "pr5_inference_s": 12.610403942,
+      "output_io_s": 0.081128945,
+      "row_wall_s": 12.891182467
+    },
+    {
+      "row_id": "1059329_deg7",
+      "source_id": "1059329",
+      "prompt": "Bring the sound closer and more focused. Remove the clipping. Make the audio sound like it was recorded with a higher-quality microphone.",
+      "types": [
+        "mic",
+        "mix",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg7/X.flac",
+        "sha256": "cef2f4615fd948703cefd33761e0aa79e7f9c94cc4f89e1799184e321a058a4c"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg7/S.wav",
+        "sha256": "dd16ad6a005ff0d6f2ed4d67f8a84bfbc56570ba2b98a8ea3c80d93bfb5d1778"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1059329_deg7/latents.npz",
+        "sha256": "2b6adebe828332db5a0b6f4aec27433e5f3d3324ce6c0c34b642847e27d93103"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.115049441,
+      "pr5_inference_s": 13.339331251,
+      "output_io_s": 0.081697853,
+      "row_wall_s": 13.536078545
+    },
+    {
+      "row_id": "106585_deg1",
+      "source_id": "106585",
+      "prompt": "Remove excess reverb and make it sound cleaner.",
+      "types": [
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg1/X.flac",
+        "sha256": "18daf40159d4bd4729e847ac854a907520578571d951c8139ab5ee62a6507e14"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg1/S.wav",
+        "sha256": "da4eb862a7223eca83ab16b1e99e2401e71bb73a655a56c266c7956a9e0b8fb8"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg1/latents.npz",
+        "sha256": "7aec9d45b4c51bae5809ab89fcb92f9afdc4c29a6f1ab76db7a9db40c0eb12f5"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.12781517,
+      "pr5_inference_s": 13.524925031,
+      "output_io_s": 0.088136281,
+      "row_wall_s": 13.740876482
+    },
+    {
+      "row_id": "106585_deg2",
+      "source_id": "106585",
+      "prompt": "Can you make this audio stereo, please?",
+      "types": [
+        "stereo"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg2/X.flac",
+        "sha256": "0ab9693db5a3c851fbacf6bd3f6dc734903a54f46c0998a233f7e80c75921302"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg2/S.wav",
+        "sha256": "9d14f90646d0ecf263b83b613952e7d466921d34ddf208a58885c97690526673"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg2/latents.npz",
+        "sha256": "6d980de021c66f967d50eeab41493a5166cf09ad3f91619711830861d97460b3"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.086978694,
+      "pr5_inference_s": 12.801813459,
+      "output_io_s": 0.079765805,
+      "row_wall_s": 12.968557958
+    },
+    {
+      "row_id": "106585_deg3",
+      "source_id": "106585",
+      "prompt": "Make the audio feel more spacious and extended.",
+      "types": [
+        "airy"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg3/X.flac",
+        "sha256": "7ee155e3639aac366ac60321f06a8b81812e71aa698ef347d8aa0b2348003d6d"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg3/S.wav",
+        "sha256": "44be67294780c445ffe4bae821e4885a59111c6bffb6c356a58c106b01cef6b1"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg3/latents.npz",
+        "sha256": "8089d20491d33f14aeef439a69d7e2e444d285a3a6cadee36aba52b3e91e7362"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.1262548,
+      "pr5_inference_s": 12.395640022,
+      "output_io_s": 0.079614454,
+      "row_wall_s": 12.601509276
+    },
+    {
+      "row_id": "106585_deg4",
+      "source_id": "106585",
+      "prompt": "Bring back the snap and attack of transients.",
+      "types": [
+        "punch"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg4/X.flac",
+        "sha256": "23c97d29e6a67814726bd0c77f34a2b342fff896b52cbda0a155605494c2853e"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg4/S.wav",
+        "sha256": "68163c38a8f30beccef0f5b7030fea0d277694aa71d55fbfa934e533b4562e86"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg4/latents.npz",
+        "sha256": "35e615ddf5db3bb08419a8d002b88615e6e556373e6aaf6525760a4556da1db6"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.125713505,
+      "pr5_inference_s": 12.306614107,
+      "output_io_s": 0.086112267,
+      "row_wall_s": 12.518439879
+    },
+    {
+      "row_id": "106585_deg5",
+      "source_id": "106585",
+      "prompt": "Make the sound more natural and less clipped. Remove the church effect, please, lol.",
+      "types": [
+        "real",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg5/X.flac",
+        "sha256": "6e551c1345835f72566de21c6bcca6e88376e6131c235ee6fcdba1541a898142"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg5/S.wav",
+        "sha256": "daeb4dad1b848913ca23da30904513162b2a7a8f4e23268036cf23a508bbcc0a"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg5/latents.npz",
+        "sha256": "481e0f8a80333959ec67f5f3ef9d1bad54dbd63a0e1ba8809c3018d0d87d5fde"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.111206235,
+      "pr5_inference_s": 12.408735034,
+      "output_io_s": 0.088111031,
+      "row_wall_s": 12.6080523
+    },
+    {
+      "row_id": "106585_deg6",
+      "source_id": "106585",
+      "prompt": "Remove the echo! Clean up the muddiness in the low-mids.",
+      "types": [
+        "real",
+        "mud"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg6/X.flac",
+        "sha256": "be9e04e4404e0ba3330697ecbe228f07cc81a9146cb9de336c15403aa1793b8d"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg6/S.wav",
+        "sha256": "89753f25219e743ad98a9051952f82724133a7354df7ea83dd292628e18e55e6"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg6/latents.npz",
+        "sha256": "968bfc9167c85344a1d8d720cafad395b30284b8281d8d48ba67bff02afd6ca8"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.156003171,
+      "pr5_inference_s": 12.585592642,
+      "output_io_s": 0.088120247,
+      "row_wall_s": 12.82971606
+    },
+    {
+      "row_id": "106585_deg7",
+      "source_id": "106585",
+      "prompt": "Make the audio tighter and less murky. Make the audio sound more dry and direct. Can you make this audio stereo, please?",
+      "types": [
+        "real",
+        "mud",
+        "stereo"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg7/X.flac",
+        "sha256": "5b4577d49cfe2a7644933abffe06250cc989cb169527c6ce94e6c99871992271"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg7/S.wav",
+        "sha256": "ce7690b358aa36a2284bd34ce6209236234c94f5206ca4e0362e151cc69a12ca"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/106585_deg7/latents.npz",
+        "sha256": "82b45c31a7b51ff8a02e5fc9481b03159a0e3f629b83ae0b011ab0dc076e472e"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.088297611,
+      "pr5_inference_s": 12.782102668,
+      "output_io_s": 0.075337389,
+      "row_wall_s": 12.945737668
+    },
+    {
+      "row_id": "10674_deg1",
+      "source_id": "10674",
+      "prompt": "Can you please make this sound brighter?",
+      "types": [
+        "bright"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg1/X.flac",
+        "sha256": "bf94fc78b23e0765665941fd56fa8de25f3833e00c17518ab73de6230cade657"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg1/S.wav",
+        "sha256": "a1f1ac47a564957128ed05ffa1bfa08dcddc129feaad308e894e422534fb7aa5"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg1/latents.npz",
+        "sha256": "03f2cf545ebff167916313bd60f73e0011ea959037f933378d3be27ff4c036bb"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.124124329,
+      "pr5_inference_s": 12.749638359,
+      "output_io_s": 0.085445785,
+      "row_wall_s": 12.959208473
+    },
+    {
+      "row_id": "10674_deg2",
+      "source_id": "10674",
+      "prompt": "Can you remove the excess reverb in this audio, please?",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg2/X.flac",
+        "sha256": "28896df2c8c683aaeb927237e86766658f5259846fa4e4469ee5fc4fccabcaec"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg2/S.wav",
+        "sha256": "d7d41578b33f62a2464b96654ddad9e28968e2bdd08b9e65ff7d17e5f742b9f7"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg2/latents.npz",
+        "sha256": "535130d4f3fa9d4692163e21701254ef6548ada754e1e81871b562a24590710c"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.115519059,
+      "pr5_inference_s": 12.721980427,
+      "output_io_s": 0.085132544,
+      "row_wall_s": 12.92263203
+    },
+    {
+      "row_id": "10674_deg3",
+      "source_id": "10674",
+      "prompt": "Enhance the sense of space in the highs.",
+      "types": [
+        "airy"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg3/X.flac",
+        "sha256": "fd33eb20cfa3695f95d0e6e54a53becf835f122c099682d27cf23ba8a96091b6"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg3/S.wav",
+        "sha256": "b85fb155aff1cb38efacad9ac5f3a6a87d198288f4e16fdff0a5b8a53c263098"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg3/latents.npz",
+        "sha256": "c1a7a2fef35c893259f3b2ff8dee5b247c96c9c642bbf026baa2bd5a554d6422"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.20032284,
+      "pr5_inference_s": 12.603152906,
+      "output_io_s": 0.079128535,
+      "row_wall_s": 12.882604281
+    },
+    {
+      "row_id": "10674_deg4",
+      "source_id": "10674",
+      "prompt": "Make the sound more natural and less clipped.",
+      "types": [
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg4/X.flac",
+        "sha256": "db3d4e9e7e993cb19faa3d69993c92b85218c9540427fdb356910e8442eb85fc"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg4/S.wav",
+        "sha256": "4c8d4278f354c16886e30376d66f1d60ed41c7fd572310717193b1ffee9fdf01"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg4/latents.npz",
+        "sha256": "358c621dc69dfe2072ce98a56aa38f4c4211e39dd78b0b8c5c7515bdc2664070"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.132227436,
+      "pr5_inference_s": 12.561098079,
+      "output_io_s": 0.082698859,
+      "row_wall_s": 12.776024374
+    },
+    {
+      "row_id": "10674_deg5",
+      "source_id": "10674",
+      "prompt": "Tighten the spatial feel of the audio. Make the EQ curve smoother and more natural.",
+      "types": [
+        "xband",
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg5/X.flac",
+        "sha256": "a740e16fd9d138e1e540c00e8d561ec47d49669cc4eb2c9a9afc9f9a0364aed8"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg5/S.wav",
+        "sha256": "b0c0aebcd5a8f1b1cfa8c000e3fa0b9e83094963830c10c3c9e33d9d99aac95d"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg5/latents.npz",
+        "sha256": "3b885fdace47cf45048dc9a77f83ca74cee9c3460cd442ec3749ef26c566d48f"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.106372239,
+      "pr5_inference_s": 12.578394792,
+      "output_io_s": 0.07983834,
+      "row_wall_s": 12.764605371
+    },
+    {
+      "row_id": "10674_deg6",
+      "source_id": "10674",
+      "prompt": "Round out the sound with more body. Make drums and hits sound more aggressive and tight.",
+      "types": [
+        "dark",
+        "punch"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg6/X.flac",
+        "sha256": "1be9cbd5a542ba3dc2765a2b14d46f5e348b4580625da9d6c23e15132269c2c3"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg6/S.wav",
+        "sha256": "4fcb046e23541d4cf5befa8a0310b1c3b4ff30e588b668690925294d21bed306"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg6/latents.npz",
+        "sha256": "3a4179e7e73faa2316b3e362592bed84e8ce960ce792ead171752644407d1843"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.172233352,
+      "pr5_inference_s": 12.562413493,
+      "output_io_s": 0.078275007,
+      "row_wall_s": 12.812921852
+    },
+    {
+      "row_id": "10674_deg7",
+      "source_id": "10674",
+      "prompt": "Make the voice clearer and more present. Remove the church effect, please, lol. Increase the dynamic range.",
+      "types": [
+        "mix",
+        "comp",
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg7/X.flac",
+        "sha256": "140c43f96860392540eea6b71a639f27d5639aaf920c2536119d71affb69900d"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg7/S.wav",
+        "sha256": "1adba4bd87dc8b32a74846039917b9e9d75af60508d9fc290433c877cce3cac0"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/10674_deg7/latents.npz",
+        "sha256": "64ba7edab2af8f70160a8ba770e28d94d70ceb84419b1c8382487de8b4d60394"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.146673821,
+      "pr5_inference_s": 12.591496377,
+      "output_io_s": 0.081243828,
+      "row_wall_s": 12.819414026
+    },
+    {
+      "row_id": "1075598_deg1",
+      "source_id": "1075598",
+      "prompt": "Enhance the stereo field for a more immersive sound.",
+      "types": [
+        "stereo"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg1/X.flac",
+        "sha256": "4a2fc25ed208bf9bca14dfa0e54ea4ca0521a4498535eee28366f4db8d5eef3d"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg1/S.wav",
+        "sha256": "03a7b7185d35e6d093aba897a1f7ab785238629a55dfae07a0ab3663ea32ad81"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg1/latents.npz",
+        "sha256": "96c3b795269789bb8d90af161dd6c396ef7ce742c63bee0515ec6b6375baa063"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.090230884,
+      "pr5_inference_s": 12.563825736,
+      "output_io_s": 0.081474003,
+      "row_wall_s": 12.735530623
+    },
+    {
+      "row_id": "1075598_deg2",
+      "source_id": "1075598",
+      "prompt": "Please, reduce the strong echo in this song.",
+      "types": [
+        "big"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg2/X.flac",
+        "sha256": "212d62be987828b2b400b6085754a8e8083fee00374c00d5d2d911a9f221e7e1"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg2/S.wav",
+        "sha256": "5eec86bb8b9eba66942d2531cf92f900418309ff3e4ba04866838dce6e06e3a6"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg2/latents.npz",
+        "sha256": "dc1bc3c658f08132c14ae1b5fffb8b78b436a875a37f01052864e6efc6cff923"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.18084176,
+      "pr5_inference_s": 12.567320658,
+      "output_io_s": 0.085346462,
+      "row_wall_s": 12.83350888
+    },
+    {
+      "row_id": "1075598_deg3",
+      "source_id": "1075598",
+      "prompt": "Reduce the roominess or echo.",
+      "types": [
+        "small"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg3/X.flac",
+        "sha256": "2d647becbde776ffe78371651a5eda30c999314b5a44afd342387d9fc33cb063"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg3/S.wav",
+        "sha256": "eb97444ba041b3cd8f84647d49f166258547c1c9819538d1380fff176c9201e0"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg3/latents.npz",
+        "sha256": "80115df0a019114ca908348ea97ef0bc0f47f2372d48950b8c35a3387edcb871"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.231919498,
+      "pr5_inference_s": 12.562933897,
+      "output_io_s": 0.082284331,
+      "row_wall_s": 12.877137726
+    },
+    {
+      "row_id": "1075598_deg4",
+      "source_id": "1075598",
+      "prompt": "Remove excess reverb and make it sound cleaner.",
+      "types": [
+        "big"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg4/X.flac",
+        "sha256": "6a298b76f837576957193c22f7bf4a0a44b03468a2f0934480798df54ff0b3e6"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg4/S.wav",
+        "sha256": "d7e65b74518e1c9cbfcde86edd4b6379ce4dcaeae9967001e343905372fa2719"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg4/latents.npz",
+        "sha256": "8531bda482d25274e1d930ee348b9edbaa261392d65e55c07d70e02263cfd3ce"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.234937302,
+      "pr5_inference_s": 12.584516808,
+      "output_io_s": 0.086550169,
+      "row_wall_s": 12.906004279
+    },
+    {
+      "row_id": "1075598_deg5",
+      "source_id": "1075598",
+      "prompt": "Please, dereverb this audio. Make the audio feel more spacious and open.",
+      "types": [
+        "stereo",
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg5/X.flac",
+        "sha256": "d064c909a1a09d0a6575ef8b745d95afdbefa3c2667232c7763eb49dcdf50e60"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg5/S.wav",
+        "sha256": "7977941c6c0c23769eb986f277e0ad2610b705c7ec8bbde3446db366f706d01d"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg5/latents.npz",
+        "sha256": "cf04c21dbbf0d36d95d0c4d10b7a4d2803b3ca388f9179f8fdd70fe19a0acf01"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.136440406,
+      "pr5_inference_s": 12.607265905,
+      "output_io_s": 0.073825014,
+      "row_wall_s": 12.817531325
+    },
+    {
+      "row_id": "1075598_deg6",
+      "source_id": "1075598",
+      "prompt": "Please, dereverb this audio. Bring more focus and definition to the details.",
+      "types": [
+        "real",
+        "clarity"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg6/X.flac",
+        "sha256": "3d60ecb956b8280c9b55e358e66563611064d5ba5f64a91cae4bd3af5572736d"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg6/S.wav",
+        "sha256": "6663e01ab8fa54dfcd45c07807a11e894dc2c05bc16c95d8133cdf0faef8c13c"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg6/latents.npz",
+        "sha256": "4fa02f058b49b4fabc5599341adce5b758ef903b2cbe3c574ce8927433d9c275"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.145706561,
+      "pr5_inference_s": 12.616817638,
+      "output_io_s": 0.075834812,
+      "row_wall_s": 12.838359011
+    },
+    {
+      "row_id": "1075598_deg7",
+      "source_id": "1075598",
+      "prompt": "Make the sound more natural and less clipped. Alter the left and right channels to give this recording a spatial feel. Make the audio clearer and more intelligible.",
+      "types": [
+        "stereo",
+        "clarity",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg7/X.flac",
+        "sha256": "ebfc4ae83838c654c08639a20e8b4b1fa68b95eaeb2527eaa2e0fbb5083c4c8a"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg7/S.wav",
+        "sha256": "11dce8cab665c400da214425d6264fd21d44da864d49a85998c3aa059c86c268"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1075598_deg7/latents.npz",
+        "sha256": "d33570da0b1b6217ad135179984325ce1bf17829badd6ad7b8b0fddbc9f45cc5"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.100616513,
+      "pr5_inference_s": 12.750146926,
+      "output_io_s": 0.079215594,
+      "row_wall_s": 12.929979033
+    },
+    {
+      "row_id": "1077512_deg1",
+      "source_id": "1077512",
+      "prompt": "Smooth out the highs with deeper low-end support.",
+      "types": [
+        "dark"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1077512_deg1/X.flac",
+        "sha256": "cc2d3e6e26cf93ab1a61e6269d9d2ab26e5cae9ec36993e681c8784b6e637b3a"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1077512_deg1/S.wav",
+        "sha256": "c700b3210cb9cbb527b71cfa52eac9f00199df82aac30b4303b043e0bbdbfadf"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1077512_deg1/latents.npz",
+        "sha256": "f8075e78c3543e804f6743a4ab31b85fad7dff46db43b396b76da2f0ea5d4df2"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.178094509,
+      "pr5_inference_s": 12.660554481,
+      "output_io_s": 0.081147321,
+      "row_wall_s": 12.919796311
+    },
+    {
+      "row_id": "1077512_deg4",
+      "source_id": "1077512",
+      "prompt": "Make the audio darker by suppressing the higher frequencies.",
+      "types": [
+        "dark"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1077512_deg4/X.flac",
+        "sha256": "5285eee032a74e40336e273ac88df1a5e1529bf39c9d1dfbf79ef4dbfde01c2e"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1077512_deg4/S.wav",
+        "sha256": "9fa967a19fbbaf149698d5331f44ef2bc46ad0d3a48e128b0670a4e974ff3a37"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1077512_deg4/latents.npz",
+        "sha256": "2156d1405fe849f1b007cb33a53d3d2eb358e4d9c956942c3742f9f116dc3bed"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.112257074,
+      "pr5_inference_s": 12.686441871,
+      "output_io_s": 0.081109133,
+      "row_wall_s": 12.879808078
+    },
+    {
+      "row_id": "1082538_deg1",
+      "source_id": "1082538",
+      "prompt": "This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "big"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg1/X.flac",
+        "sha256": "76871cb6d670ba9982d36371a560cf82a26d00ccaaa92c6cad462df1ebf96108"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg1/S.wav",
+        "sha256": "f972dcfbf0bd23112c65e961dcdf6e77eb35278dd607338b4e52bb460b2c9a20"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg1/latents.npz",
+        "sha256": "57522284d5959e7ff1142cbf0f32f77e07a9c943bff3e7f0699ee58a428c6d29"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.103725276,
+      "pr5_inference_s": 12.734812384,
+      "output_io_s": 0.075295339,
+      "row_wall_s": 12.913832999
+    },
+    {
+      "row_id": "1082538_deg2",
+      "source_id": "1082538",
+      "prompt": "Can you remove the loud hissing in this song?",
+      "types": [
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg2/X.flac",
+        "sha256": "0cc29841ee96593f46c3adf73647f732de85c2367ffd5f3ef11cce6e18460f79"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg2/S.wav",
+        "sha256": "28e5be12c55624e5085f70d1151f345be30081932f3f884c96e442dbbc869601"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg2/latents.npz",
+        "sha256": "64495da3c1b64903bad723da41c8bd7f497bb1134e61f08ecefafe028481d54c"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.114167788,
+      "pr5_inference_s": 12.684820809,
+      "output_io_s": 0.080072746,
+      "row_wall_s": 12.879061343
+    },
+    {
+      "row_id": "1082538_deg3",
+      "source_id": "1082538",
+      "prompt": "Bring more focus and definition to the details.",
+      "types": [
+        "clarity"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg3/X.flac",
+        "sha256": "d5125c786801a489e356f7496b50437bbba94059003bd7941d104bbffe619160"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg3/S.wav",
+        "sha256": "a2ff1281c6da1df27e9613fe495980c9929fe2eead1267c09719a6881acf0630"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg3/latents.npz",
+        "sha256": "caa3a9fcdddf4bbd064b67f5b4d0b83539cdc3b05fb06d466c35a0acb423cb93"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.098848643,
+      "pr5_inference_s": 12.585253418,
+      "output_io_s": 0.078186599,
+      "row_wall_s": 12.76228866
+    },
+    {
+      "row_id": "1082538_deg4",
+      "source_id": "1082538",
+      "prompt": "Tighten the spatial feel of the audio.",
+      "types": [
+        "small"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg4/X.flac",
+        "sha256": "9cdc82de8ec0ad71fe7bd6ff3cf36aa920cec94a0084f4b9577426ed63375948"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg4/S.wav",
+        "sha256": "1d077f04c853a41479ff04134023b8c401abc62fccb05dc08145b5f460c33142"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg4/latents.npz",
+        "sha256": "3a496f18d00b17f0b959e52927d31b47cc6272a410a7cf5c2c81cb548267ac79"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.112167255,
+      "pr5_inference_s": 12.574677756,
+      "output_io_s": 0.091967693,
+      "row_wall_s": 12.778812704
+    },
+    {
+      "row_id": "1082538_deg5",
+      "source_id": "1082538",
+      "prompt": "Reinforce the low frequencies for more energy. Please, dereverb this audio.",
+      "types": [
+        "boom",
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg5/X.flac",
+        "sha256": "8881af68bfa272dce9c1e53e6c68a3ad4e2adaa6e4c85f8d523de85ad08e56f8"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg5/S.wav",
+        "sha256": "0de16b084e07abe9f18438821edacfddb65b3b99ee8ab4e912372462b156379a"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg5/latents.npz",
+        "sha256": "ef81bc3291e27a9cb6d8b58b75f59f486f9bc88ca93a74f6a18319efa4662eaa"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.172623613,
+      "pr5_inference_s": 12.576798662,
+      "output_io_s": 0.078699368,
+      "row_wall_s": 12.828121643
+    },
+    {
+      "row_id": "1082538_deg6",
+      "source_id": "1082538",
+      "prompt": "Balance the EQ, please. Normalize the audio volume.",
+      "types": [
+        "xband",
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg6/X.flac",
+        "sha256": "4d206a6cf50ff9f751c917f6e04258163fb2757672d5e07ea13c4e665d94a1d7"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg6/S.wav",
+        "sha256": "20f1003e59df56ad1fa13af9e4185f2f2778a7eda3b0174ee1e373337d442242"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg6/latents.npz",
+        "sha256": "967ec2ab9d7a2173d87aaffe7e1a7bec67f090aec7a7fdd61f41a1a6557ab61c"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.083693328,
+      "pr5_inference_s": 12.555850008,
+      "output_io_s": 0.083677656,
+      "row_wall_s": 12.723220992
+    },
+    {
+      "row_id": "1082538_deg7",
+      "source_id": "1082538",
+      "prompt": "Can you remove the loud hissing in this song? Make the audio more punchy and energetic. Can you please make this song sound more clear?",
+      "types": [
+        "clarity",
+        "punch",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg7/X.flac",
+        "sha256": "74ac15fd5da80561be56c13514f3a47259030f832004275a417e90e9c03f9eda"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg7/S.wav",
+        "sha256": "7050bbfb9815d123a255605ce5fc85e5ca8c27f0a808b3eb4f1b945c4f523aee"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1082538_deg7/latents.npz",
+        "sha256": "9457b227ca4ec4574f9d151d7f9389333f9bffdc337939ea01a0ccd6c7d2f29c"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.232065928,
+      "pr5_inference_s": 12.635954315,
+      "output_io_s": 0.080055247,
+      "row_wall_s": 12.94807549
+    },
+    {
+      "row_id": "1092335_deg2",
+      "source_id": "1092335",
+      "prompt": "Increase the overall level.",
+      "types": [
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092335_deg2/X.flac",
+        "sha256": "a063d8d21f7d83a38cdfb5d40f37111ee43abdaabc2f422d9243588073e7563b"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092335_deg2/S.wav",
+        "sha256": "ff270817fef7b3a4047ca14fd254dd510d18db85f9c3b9ea9df79c62c8a76cd0"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092335_deg2/latents.npz",
+        "sha256": "450ff1c9df591887847a2213ea4be250ab91ce72080a99874849868048ce6c80"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.079631485,
+      "pr5_inference_s": 12.536176592,
+      "output_io_s": 0.078329138,
+      "row_wall_s": 12.694137215
+    },
+    {
+      "row_id": "1092335_deg3",
+      "source_id": "1092335",
+      "prompt": "Can you make this sound louder, please?",
+      "types": [
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092335_deg3/X.flac",
+        "sha256": "7e55055bb19018516d26fd2188c1014bce9820b8f9e82e37a5c12018a31b7141"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092335_deg3/S.wav",
+        "sha256": "9a52a92b0daffbb34bf33aca642d04ce42fa805154e88f510474301c7f27082e"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092335_deg3/latents.npz",
+        "sha256": "d2fa4831cbaa120c1d463230f5e8b1920012e888654129aef3c0740705480382"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.12275371,
+      "pr5_inference_s": 12.566695435,
+      "output_io_s": 0.07229801,
+      "row_wall_s": 12.761747155
+    },
+    {
+      "row_id": "1092626_deg1",
+      "source_id": "1092626",
+      "prompt": "Soften the harshness with a warmer tone.",
+      "types": [
+        "dark"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg1/X.flac",
+        "sha256": "bbbedb7f3ccb70e06901c5ec54de792b2a9168d081490c4900dfce2715927de4"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg1/S.wav",
+        "sha256": "c0157cda2c5a257726ccb352fa902e8420de9fda8d6cfe6ad443dbfea794a5eb"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg1/latents.npz",
+        "sha256": "3622c1a98579458a21553f081243e9acc9340701100dcb7db13daf88bf363d53"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.118349393,
+      "pr5_inference_s": 12.593492731,
+      "output_io_s": 0.081139268,
+      "row_wall_s": 12.792981392
+    },
+    {
+      "row_id": "1092626_deg2",
+      "source_id": "1092626",
+      "prompt": "Balance the EQ, please.",
+      "types": [
+        "mic"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg2/X.flac",
+        "sha256": "4c42b7bf01beab8410bc36572b47d9647ff6b6f36ec5fb37948a589f7df5bd1f"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg2/S.wav",
+        "sha256": "21fac696da5c6ebcb0b5cf38f6c27b281c5acc8fde021dd9f5c979b9c4e967f1"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg2/latents.npz",
+        "sha256": "dfc6599988c518a8775c00816242729906dbc80e463d0ec17bb2b9e1c5c85e52"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.142744005,
+      "pr5_inference_s": 12.573625564,
+      "output_io_s": 0.079845964,
+      "row_wall_s": 12.796215533
+    },
+    {
+      "row_id": "1092626_deg3",
+      "source_id": "1092626",
+      "prompt": "Remove the clipping.",
+      "types": [
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg3/X.flac",
+        "sha256": "fc0cebad5125fc04ba37014d0ef101be79c0676057846ce74460d8b50bb8d2a0"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg3/S.wav",
+        "sha256": "5f231c2fb79989e177d6592095e5003e5944a1b85d78505a12fdbe698abe48fb"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg3/latents.npz",
+        "sha256": "0608cef30765f62cf7f1e569217047560dcdc4aafb6dbc29164f27dd9e7d60c8"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.14152976,
+      "pr5_inference_s": 12.573009743,
+      "output_io_s": 0.087738364,
+      "row_wall_s": 12.802277867
+    },
+    {
+      "row_id": "1092626_deg4",
+      "source_id": "1092626",
+      "prompt": "Increase the overall level.",
+      "types": [
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg4/X.flac",
+        "sha256": "86c5dc1865b0968ea7bd2aace5155f3d8bbb1e70105153a5225ba636fc46ee3a"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg4/S.wav",
+        "sha256": "9a29f2b2ee77c34d214b99f35787c50eac30fde0afe17d848b04f962c7198506"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg4/latents.npz",
+        "sha256": "e3f925c127e6d8fec876f08bdea2293666d5311215727ae7fa4f6133d8b74b0f"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.101214968,
+      "pr5_inference_s": 12.591066073,
+      "output_io_s": 0.077108026,
+      "row_wall_s": 12.769389067
+    },
+    {
+      "row_id": "1092626_deg5",
+      "source_id": "1092626",
+      "prompt": "Can you fix the strong compression effect in this audio by expanding the dynamic range? Make this feel more airy, please.",
+      "types": [
+        "airy",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg5/X.flac",
+        "sha256": "4b16cb9cac4adfed9e9e515152e851ae96ab1f84a2fbf1ac1105e78d598c0764"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg5/S.wav",
+        "sha256": "73174f68df4a981e2840b28ec6d9d34feab30fce0473471278ca9205bfad3461"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg5/latents.npz",
+        "sha256": "cd53df7a86d666d9b5a6b07f5b76c877795e2dfddc62756a312b79949ce5a6f9"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.098390846,
+      "pr5_inference_s": 12.652243694,
+      "output_io_s": 0.088784932,
+      "row_wall_s": 12.839419472
+    },
+    {
+      "row_id": "1092626_deg6",
+      "source_id": "1092626",
+      "prompt": "Give the audio a warm analog feel. Make drums and hits sound more aggressive and tight.",
+      "types": [
+        "warm",
+        "punch"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg6/X.flac",
+        "sha256": "d599bc86fb1d052f84d867bf1c28e1db8c1113b82e15b96b59e7c75bf8bc3c78"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg6/S.wav",
+        "sha256": "49ab21c66ccb4cbbdcfb0ca63b400524fb0546abe7bfc20783dc90ea43ef1873"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg6/latents.npz",
+        "sha256": "2ba80b25cf5703572c45c4d11f9d8656b49910181e8b5420ef7829685f6a0c5c"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.112375675,
+      "pr5_inference_s": 12.680607807,
+      "output_io_s": 0.074796484,
+      "row_wall_s": 12.867779966
+    },
+    {
+      "row_id": "1092626_deg7",
+      "source_id": "1092626",
+      "prompt": "Can you remove the excess reverb in this audio, please? Increase the percussive clarity and definition. Reduce the clipping and reconstruct the lost audio, please.",
+      "types": [
+        "punch",
+        "big",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg7/X.flac",
+        "sha256": "afb5930e6d20fae659943d94d4f8bad53f5cd264ae738fe9a30fb1acab0fffdf"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg7/S.wav",
+        "sha256": "2dae795bef8a7ed9eb25b0d8a5195a0c4a92fe26e456550b826830be1c0e4b5f"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1092626_deg7/latents.npz",
+        "sha256": "abcd971436ecade17aeae44e88a25622fdec804bb13ec43e3aba420f71de05c5"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.160774135,
+      "pr5_inference_s": 12.761915661,
+      "output_io_s": 0.090309061,
+      "row_wall_s": 13.012998857
+    },
+    {
+      "row_id": "1106310_deg1",
+      "source_id": "1106310",
+      "prompt": "This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg1/X.flac",
+        "sha256": "f10b31027bfee612f4be709ec921c75d38eb5c5095051e97f1900946fe7aaf7b"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg1/S.wav",
+        "sha256": "54557ffe69bbf00fd4ae40e495390910eb834f85330471d7ea55a596990cc6ec"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg1/latents.npz",
+        "sha256": "0d0d91d0cab07e2552c91ba5969abc21bcda1090adb23d8a73451d77abd3f963"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.186551158,
+      "pr5_inference_s": 12.636747656,
+      "output_io_s": 0.078073803,
+      "row_wall_s": 12.901372617
+    },
+    {
+      "row_id": "1106310_deg2",
+      "source_id": "1106310",
+      "prompt": "Reduce the over-compression for a more natural feel.",
+      "types": [
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg2/X.flac",
+        "sha256": "a7879a12a9dcfbdc25004ccd9901a576d1c9a037ecac58b838d7684c38ae4035"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg2/S.wav",
+        "sha256": "bedaaeaa8b4c6d2e5dbe04c1bea3cf06764116c026fc1c47d10fd3fb9fda2d24"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg2/latents.npz",
+        "sha256": "c55d994c92f8bb52fae88937d952a982f854d96ace04ee71d135f452664926ca"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.11039609,
+      "pr5_inference_s": 12.643443487,
+      "output_io_s": 0.098655112,
+      "row_wall_s": 12.852494689
+    },
+    {
+      "row_id": "1106310_deg3",
+      "source_id": "1106310",
+      "prompt": "Reduce the roominess or echo.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg3/X.flac",
+        "sha256": "ac7dcabe79c2ac0972aa809ac16bca7c5b966adfab02e3b9c24b52eaaaf14bd3"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg3/S.wav",
+        "sha256": "3e51f22d5479e722417f0f36441a0c3f8e373aa850bf18d4fe9f317c2d1fbcd4"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg3/latents.npz",
+        "sha256": "5d066ecb22fc57be514d2844794d9fe70409858560aca01fbec6b620b85f6233"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.1184114,
+      "pr5_inference_s": 12.566909579,
+      "output_io_s": 0.080206978,
+      "row_wall_s": 12.765527957
+    },
+    {
+      "row_id": "1106310_deg4",
+      "source_id": "1106310",
+      "prompt": "Disentangle the left and right channels to give this song a stereo feeling.",
+      "types": [
+        "stereo"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg4/X.flac",
+        "sha256": "83837d236a413946df24910490208c12119988b1f5e8ae9effd6a66a571bdeb8"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg4/S.wav",
+        "sha256": "ed9806a008e135ad5cc32668b6f6353604bc0793b8b5989dde1da93c98d42f96"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg4/latents.npz",
+        "sha256": "b65ae58e7bb9c42a62629e73026840ff7c59de371fcfa26491ee846ee876678c"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.092084272,
+      "pr5_inference_s": 12.576306515,
+      "output_io_s": 0.085347391,
+      "row_wall_s": 12.753738178
+    },
+    {
+      "row_id": "1106310_deg5",
+      "source_id": "1106310",
+      "prompt": "Reduce the roominess or echo. Balance the EQ, please.",
+      "types": [
+        "real",
+        "mic"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg5/X.flac",
+        "sha256": "f8f2c30d52626816c14d0eea6f6bb2fd6bd7852a9a584cb5d0ce4a81da876486"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg5/S.wav",
+        "sha256": "47795aac2f6903729cd05de44cba6e15dad7e120f1a3d9277e3a442f6066e3a6"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg5/latents.npz",
+        "sha256": "1d24f784183d257ff3b6707425d2de1fc3fe809654061ac121be6e72875368d0"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.177123174,
+      "pr5_inference_s": 12.605934982,
+      "output_io_s": 0.08024382,
+      "row_wall_s": 12.863301976
+    },
+    {
+      "row_id": "1106310_deg6",
+      "source_id": "1106310",
+      "prompt": "This song has too much of reverb present, can you please reduce it? Improve the naturalness of the recording.",
+      "types": [
+        "real",
+        "mic"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg6/X.flac",
+        "sha256": "df8db8619ec97889ea11d4a2d6bf7f0deab8190f3cd556c364ec3cab23573e53"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg6/S.wav",
+        "sha256": "def38e827e2d724d1fa065fe62c899ea65b960cf7926ddc5f0a3fd7d46c8dacf"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg6/latents.npz",
+        "sha256": "24fabd7794c189773b6117d3b1446ba68945ebe85f2565fdf8473a53aff4f9af"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.205471953,
+      "pr5_inference_s": 12.624395655,
+      "output_io_s": 0.080539329,
+      "row_wall_s": 12.910406937
+    },
+    {
+      "row_id": "1106310_deg7",
+      "source_id": "1106310",
+      "prompt": "Adjust the tonal balance for a more pleasing sound. Make the audio smoother and less distorted. This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "big",
+        "xband",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg7/X.flac",
+        "sha256": "30041e49f1e4bbba33e395f2c900b7d039b6d3df9c59c6ea246ad079582ebd3e"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg7/S.wav",
+        "sha256": "4349096c3c423cd4dd2f1dd16d03db0a9a96951ee4e1f3c36eee6167be59bf66"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1106310_deg7/latents.npz",
+        "sha256": "b9524fba840e264f6b2fd0232670bbaecf30afc603dc6bd9d524ffe6657f60a1"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.156362284,
+      "pr5_inference_s": 12.719680709,
+      "output_io_s": 0.084629142,
+      "row_wall_s": 12.960672135
+    },
+    {
+      "row_id": "1107410_deg1",
+      "source_id": "1107410",
+      "prompt": "Tighten the spatial feel of the audio.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg1/X.flac",
+        "sha256": "48691b0341b2181e7b7e03c6fd4836266ec4c498f2322187d4faa36eb7faacd4"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg1/S.wav",
+        "sha256": "d9879f1604142494e5156efd7a3c7cf1c4b3aebb355a6a4ce7276abed34a6a39"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg1/latents.npz",
+        "sha256": "a7d1657bc7c3640c702326420216e83a77f3290dbd208b8b6a9eadcf6be5cbd6"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.240714404,
+      "pr5_inference_s": 12.596791805,
+      "output_io_s": 0.090134087,
+      "row_wall_s": 12.927640296
+    },
+    {
+      "row_id": "1107410_deg2",
+      "source_id": "1107410",
+      "prompt": "Emphasize the vocals by raising the level of the mid frequencies specific for vocals.",
+      "types": [
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg2/X.flac",
+        "sha256": "39065f5b3d76a69a7bd98a37214d40eb200f78bbed7f1ba15587d835309376f3"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg2/S.wav",
+        "sha256": "00573cdb74eb6a1ce7c2b07c56813f01365710e90d28852653059c1e71a7757c"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg2/latents.npz",
+        "sha256": "98648d1577ad870f819a93491803b6770b258257f56550fddad9db3770a71c34"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.157269039,
+      "pr5_inference_s": 12.624573028,
+      "output_io_s": 0.078042932,
+      "row_wall_s": 12.859884999
+    },
+    {
+      "row_id": "1107410_deg3",
+      "source_id": "1107410",
+      "prompt": "Make the sound more natural and less clipped.",
+      "types": [
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg3/X.flac",
+        "sha256": "8dfa18daf8554a8977e03a3e9436c9debd9f90afd02a3fb8bec132a7369ca29f"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg3/S.wav",
+        "sha256": "01dbd9540a0028dfb96a1259d1797df87ab62e7d383d03b6fd0e2fdd567a2334"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg3/latents.npz",
+        "sha256": "c0495a84460d5345e85f810af125aa8a3c2b32787d4e9e68c563b0c8f953bdaf"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.16435799,
+      "pr5_inference_s": 12.640164443,
+      "output_io_s": 0.091396698,
+      "row_wall_s": 12.895919131
+    },
+    {
+      "row_id": "1107410_deg4",
+      "source_id": "1107410",
+      "prompt": "Balance the tonal spectrum of the audio.",
+      "types": [
+        "xband"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg4/X.flac",
+        "sha256": "e946d67400e55022c658cc3c8f759ed90a497f6bfddf2c88718e88a67bd782a6"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg4/S.wav",
+        "sha256": "758c123d9936eed4b2849789bd392fe0c3fa62ee2c836ae827d775141363f99d"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg4/latents.npz",
+        "sha256": "ef908a48237700d01561c474d48c4951b9b833cd68c1ae47e3711b128d689085"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.147878127,
+      "pr5_inference_s": 12.659106616,
+      "output_io_s": 0.080156572,
+      "row_wall_s": 12.887141315
+    },
+    {
+      "row_id": "1107410_deg5",
+      "source_id": "1107410",
+      "prompt": "Can you remove the loud hissing in this song? Bring the vocals forward in the mix.",
+      "types": [
+        "clip",
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg5/X.flac",
+        "sha256": "2cb7bc01947d7600a9562b1632fad36131b9bc0750a392ef0347e9ac554863db"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg5/S.wav",
+        "sha256": "9658adeb1c5817880626e0e939c7376eb5e06db3b72e0d18b007ddff7a6ea721"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg5/latents.npz",
+        "sha256": "a23dbca6a43fd9494fb1e9328fbf43072bde41fde7b9a6814175cad320e74da5"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.125759282,
+      "pr5_inference_s": 12.685948783,
+      "output_io_s": 0.094385184,
+      "row_wall_s": 12.906093249
+    },
+    {
+      "row_id": "1107410_deg6",
+      "source_id": "1107410",
+      "prompt": "Improve the balance in this song. Increase the dynamic range.",
+      "types": [
+        "comp",
+        "mic"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg6/X.flac",
+        "sha256": "54a3d094a9b6292db68aa1ae6d8c6705990a1cef77539ef1d7499123d83118ba"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg6/S.wav",
+        "sha256": "018e3dedc07e4a439cf103e1c5dbc07dc8277e06f12c0d77cc77946b31fc3fe5"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg6/latents.npz",
+        "sha256": "48ab6f0c55fd4939e716b2169a543b9bbcef23280428146e2cb4c78889b1ef83"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.094728751,
+      "pr5_inference_s": 12.651677281,
+      "output_io_s": 0.076247576,
+      "row_wall_s": 12.822653608
+    },
+    {
+      "row_id": "1107410_deg7",
+      "source_id": "1107410",
+      "prompt": "Smooth out the highs with deeper low-end support. Increase the percussive clarity and definition. Clean up the harshness in the signal.",
+      "types": [
+        "dark",
+        "clip",
+        "punch"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg7/X.flac",
+        "sha256": "309e00f72ffbe8720bc42c3ea3c53ed0176150627bb8a476e21c60c097dfd280"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg7/S.wav",
+        "sha256": "0e34ec21064434cfada038fcda9bfa044bfa9400808b917c9a123b1ffe70a072"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1107410_deg7/latents.npz",
+        "sha256": "cae76dbed3d109d514dab4423c4186d05ab691ee07073cb3f04fbc57ccec6748"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.242509113,
+      "pr5_inference_s": 12.684926701,
+      "output_io_s": 0.091535654,
+      "row_wall_s": 13.018971468
+    },
+    {
+      "row_id": "1114545_deg1",
+      "source_id": "1114545",
+      "prompt": "Reduce the level of muddiness in this audio by lowering the low-mid frequencies.",
+      "types": [
+        "mud"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg1/X.flac",
+        "sha256": "655da104975fedbc5cd4cc41bd27b608f6d3d228c3eccbd7e8feb5a72d686f01"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg1/S.wav",
+        "sha256": "5f609b688719676eb6c789a1234c6893b76dd2af5b41119aebe554af5d84f4c3"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg1/latents.npz",
+        "sha256": "6f0effea6ca5b87721b3307784a1be850591a4c177d5f71c52e9a66cfd3a3e67"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.119247631,
+      "pr5_inference_s": 12.611532083,
+      "output_io_s": 0.078100961,
+      "row_wall_s": 12.808880675
+    },
+    {
+      "row_id": "1114545_deg2",
+      "source_id": "1114545",
+      "prompt": "Increase the brightness!",
+      "types": [
+        "bright"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg2/X.flac",
+        "sha256": "eeb562d28ee503921d5e5f2838d8ae45d24fc4db15dd8500b288d45b05393b3f"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg2/S.wav",
+        "sha256": "f2d6ebd8fadee82bcfc1b8adee0827876ac3c96808e0d0458f362174eca1de86"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg2/latents.npz",
+        "sha256": "90ba880ad3a39dc0d39cfc559764c6e4afffd9db49bcd8a0f0576fee7a1a6567"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.113678847,
+      "pr5_inference_s": 12.557728636,
+      "output_io_s": 0.08135774,
+      "row_wall_s": 12.752765223
+    },
+    {
+      "row_id": "1114545_deg3",
+      "source_id": "1114545",
+      "prompt": "This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg3/X.flac",
+        "sha256": "2effcac36221faf0a41ad31501b59d005235f2417d53cd1b66663b96eb053f59"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg3/S.wav",
+        "sha256": "9c6a7ca0f4f9c477579196eac5dd770393a254632ce16e3b7eab793701fb4c72"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg3/latents.npz",
+        "sha256": "792f1ccd2677fdb8ed11d786a9eda552e86421fc962e62fbb351835528fb9f34"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.152759072,
+      "pr5_inference_s": 12.587426045,
+      "output_io_s": 0.079844185,
+      "row_wall_s": 12.820029302
+    },
+    {
+      "row_id": "1114545_deg4",
+      "source_id": "1114545",
+      "prompt": "Remove the echo!",
+      "types": [
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg4/X.flac",
+        "sha256": "d761181c3bb310d28ba04d5db4a9fb88e352c90810000c833e86a2f50c85cf12"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg4/S.wav",
+        "sha256": "c8c76afecd202feec6aaac9cbda50b92db754c7479aaf99a3051791621564473"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg4/latents.npz",
+        "sha256": "858bb75926635b9e6ae1e3ffa4b327eedf4b36ececea49c93e6cf6359719781f"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.182442242,
+      "pr5_inference_s": 12.550706468,
+      "output_io_s": 0.085086613,
+      "row_wall_s": 12.818235323
+    },
+    {
+      "row_id": "1114545_deg5",
+      "source_id": "1114545",
+      "prompt": "Decompress the audio, please. Can you make this song sound less muddy, please?",
+      "types": [
+        "mud",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg5/X.flac",
+        "sha256": "3aba4fa23d259991783b0f210d62fc799a27b0a38b2aec94d41b92c46c217d20"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg5/S.wav",
+        "sha256": "6e8824df50332594a47561f5dc5f458b99e6f757be5a5a1df0041551fd33676f"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg5/latents.npz",
+        "sha256": "19b28eb395702615301508418b1087b5fc369caba3e4beccda149f693490955a"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.117570271,
+      "pr5_inference_s": 12.626156801,
+      "output_io_s": 0.087444275,
+      "row_wall_s": 12.831171347
+    },
+    {
+      "row_id": "1114545_deg6",
+      "source_id": "1114545",
+      "prompt": "Give the mix a breathier, more open feel. Decompress the audio, please.",
+      "types": [
+        "airy",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg6/X.flac",
+        "sha256": "5acfe395a59ba31b3250a1ec24cef7313929603104fb951c974d5a9f454c2dd3"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg6/S.wav",
+        "sha256": "2d9cbc94049dd87b40ef15d86f0e3e1c3d07d2416467d64ce1e5a70d5f93e10f"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg6/latents.npz",
+        "sha256": "7e7096a7d6f9d942a31c69a3f4c665457986d874f0e3a4d42d01f361c1fba692"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.161974727,
+      "pr5_inference_s": 12.655474003,
+      "output_io_s": 0.085706857,
+      "row_wall_s": 12.903155587
+    },
+    {
+      "row_id": "1114545_deg7",
+      "source_id": "1114545",
+      "prompt": "Please, dereverb this audio. Can you please correct the equalization? Make the sound more natural and less clipped.",
+      "types": [
+        "small",
+        "xband",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg7/X.flac",
+        "sha256": "d1001ee27d8eb4e9a8dd121f30b3a1233adc9e65d1ed79aaa09ef6ecccc02c1c"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg7/S.wav",
+        "sha256": "fb7438fb6a95c921f3daa6ca43537e51b7e0fb9bbf6d11d77bbf8ab835528183"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1114545_deg7/latents.npz",
+        "sha256": "25764dff98a1ee1671109de53fb3ed8e1d29aabff6a194651e1d4957ab13253d"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.250348529,
+      "pr5_inference_s": 12.663078532,
+      "output_io_s": 0.078102807,
+      "row_wall_s": 12.991529868
+    },
+    {
+      "row_id": "1116693_deg1",
+      "source_id": "1116693",
+      "prompt": "Make the mix sound less cloudy.",
+      "types": [
+        "clarity"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg1/X.flac",
+        "sha256": "000f57ee602d15d28670f2fed3037b41c5d9b38d21305f54c995c5ed1c3d900e"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg1/S.wav",
+        "sha256": "dd23b63a4dde238e5a68c9925e7e97912520c7831c0f940d8f0fb7eb58674a2b"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg1/latents.npz",
+        "sha256": "00bf4623aacf9fbf8922e44101bb407c66f6e1209289369b2fd9c6eb5d739000"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.11313643,
+      "pr5_inference_s": 12.623345615,
+      "output_io_s": 0.075058866,
+      "row_wall_s": 12.811540911
+    },
+    {
+      "row_id": "1116693_deg2",
+      "source_id": "1116693",
+      "prompt": "Balance the EQ, please.",
+      "types": [
+        "mic"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg2/X.flac",
+        "sha256": "233c9fb37b91b56fdc959b0d11f742b08cc9913fab6b736a6bd54e30757a7503"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg2/S.wav",
+        "sha256": "359682b5ceab93182a0a267d9551a1baf1dca68758c223a7c71d0e5483a4666e"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg2/latents.npz",
+        "sha256": "ce7ba3be15b3278963fa98cb9e94b5de0be4a4f9d624fcaaf4ecb8a3dd4de7e3"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.201616808,
+      "pr5_inference_s": 12.624131308,
+      "output_io_s": 0.083700862,
+      "row_wall_s": 12.909448978
+    },
+    {
+      "row_id": "1116693_deg3",
+      "source_id": "1116693",
+      "prompt": "Please, reduce the strong echo in this song.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg3/X.flac",
+        "sha256": "34921929aaa6ed7bf8d874bdd8b9aac92050d50d0a0c575393f0b7ec1cb6a5ab"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg3/S.wav",
+        "sha256": "a1675835f64ce333cb87ab82d2102d603286aaef2f64d5d208f8e9a1ecdab77b"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg3/latents.npz",
+        "sha256": "871f4da8b0a5315cad6b083cd04505bc42aa685a5e0439265b1e34fbaabca0e9"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.211294915,
+      "pr5_inference_s": 12.67593181,
+      "output_io_s": 0.081337449,
+      "row_wall_s": 12.968564174
+    },
+    {
+      "row_id": "1116693_deg4",
+      "source_id": "1116693",
+      "prompt": "Please, dereverb this audio.",
+      "types": [
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg4/X.flac",
+        "sha256": "73f7161c0ca076c0c0ef2a6278e48011a582d253e2281401683a5688eb204e7b"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg4/S.wav",
+        "sha256": "1fa918ae0d0cdd0204e3bcfe1b26e672236c10ee86a68cb6e2e24012542496fe"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg4/latents.npz",
+        "sha256": "a0704f1b38a084e6b685771b6a846ee6eb7e3f63f7b62fc05edb1716b0d1f602"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.133646481,
+      "pr5_inference_s": 12.680968885,
+      "output_io_s": 0.083669374,
+      "row_wall_s": 12.89828474
+    },
+    {
+      "row_id": "1116693_deg5",
+      "source_id": "1116693",
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please. Tighten the spatial feel of the audio.",
+      "types": [
+        "real",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg5/X.flac",
+        "sha256": "fcfdd3348e95730b5b313a26c4ad95ab692e9a9cb6e8bcd2967c63124359bce0"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg5/S.wav",
+        "sha256": "d7242576369e858bcc4db9f50d069bc4182d8b1b5aedb686cc93ac772ccff212"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg5/latents.npz",
+        "sha256": "6ea1396f9994ab655219ac2a83a513a9b75d4cf8be4790f22028b4b5ee8371c6"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.139960984,
+      "pr5_inference_s": 12.689479797,
+      "output_io_s": 0.081269882,
+      "row_wall_s": 12.910710663
+    },
+    {
+      "row_id": "1116693_deg6",
+      "source_id": "1116693",
+      "prompt": "Remove excess reverb and make it sound cleaner. Make the audio clearer and more intelligible.",
+      "types": [
+        "clarity",
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg6/X.flac",
+        "sha256": "648ce01a5d7fa1a85bee92d989a67ba0523784c1161ca792d851e28c093107b0"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg6/S.wav",
+        "sha256": "a70d8b590ee191beff2d8d7c8f7d5b464957d5338f19763adf57c36766ad7940"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg6/latents.npz",
+        "sha256": "b63ebdcb0e6cf22c958be42b63666598cb5596c57734498d19b1f36fc8c3cfce"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.200292204,
+      "pr5_inference_s": 12.662742951,
+      "output_io_s": 0.078399219,
+      "row_wall_s": 12.941434374
+    },
+    {
+      "row_id": "1116693_deg7",
+      "source_id": "1116693",
+      "prompt": "Can you fix the strong compression effect in this audio by expanding the dynamic range? Reduce the roominess or echo. Can you please make this song sound more clear?",
+      "types": [
+        "clarity",
+        "mix",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg7/X.flac",
+        "sha256": "19a45ac46e603e5c513a83c3e3e3a57c933a0b4ae55a06a6d7aa41286be5a3d2"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg7/S.wav",
+        "sha256": "b723bfef912ae1356e5cc0cb4531ee776fd9b19991d5160d1c0ebe9f19555bea"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1116693_deg7/latents.npz",
+        "sha256": "4019ea06f196f9cf62d3247333958611fd92d6bed5b29381b8f294b4a238b11c"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.173576527,
+      "pr5_inference_s": 12.746584727,
+      "output_io_s": 0.076322061,
+      "row_wall_s": 12.996483315
+    },
+    {
+      "row_id": "1117525_deg1",
+      "source_id": "1117525",
+      "prompt": "Remove the church effect, please, lol.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg1/X.flac",
+        "sha256": "00b9cb6f26f984303786ee512cc2b11915d251c74669c9c914971cc7b3e64321"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg1/S.wav",
+        "sha256": "bab9ccff0abde2c873c4d125986ae1d7640bb4235de1098f1f23cae40f683745"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg1/latents.npz",
+        "sha256": "e7dc83bb5dd6ae1a66eaf8fc104030f5863a41327da5d3f65f484d869a2eaab4"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.10103442,
+      "pr5_inference_s": 12.655491611,
+      "output_io_s": 0.088220948,
+      "row_wall_s": 12.844746979
+    },
+    {
+      "row_id": "1117525_deg2",
+      "source_id": "1117525",
+      "prompt": "Reduce the roominess or echo.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg2/X.flac",
+        "sha256": "450f221cf033a1dd8fdf0f20a8f9335bfb1ff8632ae96706ef4c748714bcbde0"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg2/S.wav",
+        "sha256": "824c1e18047a180fb9cf1ddec5c70e5165f6250898d05f72e0485518838c8ee9"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg2/latents.npz",
+        "sha256": "c065b1ad183859e55c30cf5dffb126ecad024bd93230f8cb233f7c291ab072f7"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.098475106,
+      "pr5_inference_s": 12.641092308,
+      "output_io_s": 0.074817449,
+      "row_wall_s": 12.814384863
+    },
+    {
+      "row_id": "1117525_deg3",
+      "source_id": "1117525",
+      "prompt": "Emphasize the vocals by raising the level of the mid frequencies specific for vocals.",
+      "types": [
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg3/X.flac",
+        "sha256": "2689692e999f2e0c8dd3a6607d0ff9ea1fff7c6da93b2d52d997d5a94d32a501"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg3/S.wav",
+        "sha256": "2b263d6a211afd1160f4491d9217608cb2fbc27cceadfad1af11e1b8e0c801cd"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg3/latents.npz",
+        "sha256": "8beaf82431b7837dc8debf8534ea060f82c31a4b8b1ca32b30f96454ed323446"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.116846949,
+      "pr5_inference_s": 12.653250038,
+      "output_io_s": 0.075500769,
+      "row_wall_s": 12.845597756
+    },
+    {
+      "row_id": "1117525_deg4",
+      "source_id": "1117525",
+      "prompt": "Reduce the roominess or echo.",
+      "types": [
+        "small"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg4/X.flac",
+        "sha256": "7d6d3ef5f8e218e3c21a55e4774ba252e2efb6309bbd55630049a742aaa7d7c1"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg4/S.wav",
+        "sha256": "9ed0c99d08913e5fa963ab62b884ae2d20e97e4ef33eac8e8a991b41ae200bfb"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg4/latents.npz",
+        "sha256": "450fe13d244d2fb722308bb16c543c4c7032a0190b63f1155556f094e30d92ab"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.124505896,
+      "pr5_inference_s": 12.615782952,
+      "output_io_s": 0.074122682,
+      "row_wall_s": 12.81441153
+    },
+    {
+      "row_id": "1117525_deg5",
+      "source_id": "1117525",
+      "prompt": "Fix the digital distortion. Bring the sound closer and more focused.",
+      "types": [
+        "real",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg5/X.flac",
+        "sha256": "b9f7dc811f19b4e735bc33c5228ed8fbb4ba0f3ca4943e5e8070ebbe4f1fe5f4"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg5/S.wav",
+        "sha256": "b903e9dbcf67345d80334f67560f247de0fb753eab65aaaf0a047638f98612a4"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg5/latents.npz",
+        "sha256": "ffc5ecdf74580f5f285f505ae1ea91d5b24a7ed50587dec31788067008270f95"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.162263106,
+      "pr5_inference_s": 12.605026714,
+      "output_io_s": 0.080568684,
+      "row_wall_s": 12.847858504
+    },
+    {
+      "row_id": "1117525_deg6",
+      "source_id": "1117525",
+      "prompt": "Boost the volume so it stands out more. Make the sound warmer and more inviting.",
+      "types": [
+        "warm",
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg6/X.flac",
+        "sha256": "be3cee4aed0fc3981c5fd92d41c3e29b36443749baef2a105e2adce869a6dd32"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg6/S.wav",
+        "sha256": "074508fc3ac9a67e71179c9b110e92ccbe325a997df4905750ca7a4bace543e9"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg6/latents.npz",
+        "sha256": "3a5bc36b0fe92b77c5f75cc25a3903372b2e0203a94372c4a6bfb0e9a3d1c8be"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.088373262,
+      "pr5_inference_s": 12.588723081,
+      "output_io_s": 0.077609825,
+      "row_wall_s": 12.754706168
+    },
+    {
+      "row_id": "1117525_deg7",
+      "source_id": "1117525",
+      "prompt": "Enhance the loudness without distorting the signal. Clear up the low-mid buildup. Reduce the roominess or echo.",
+      "types": [
+        "mix",
+        "mud",
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg7/X.flac",
+        "sha256": "babffccd0cc2387407abc24490957773f86f15e9f60fe5fa279af6e710602226"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg7/S.wav",
+        "sha256": "43e588cb80cc2fe99d5a8975b485b8c58bd20534c363eff5b79f19ad1c2d2bf2"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1117525_deg7/latents.npz",
+        "sha256": "eec78447a68117fa7ea4882b241631f63e422088e3187d732b9cab39d80900ef"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.106758001,
+      "pr5_inference_s": 12.645424142,
+      "output_io_s": 0.078885635,
+      "row_wall_s": 12.831067778
+    },
+    {
+      "row_id": "1120096_deg1",
+      "source_id": "1120096",
+      "prompt": "Remove the echo!",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg1/X.flac",
+        "sha256": "297c06ad9e67d09a29c119a2d6ab180d021ffbf42113402a024cb80679a60bce"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg1/S.wav",
+        "sha256": "4f2919eb79c147e26417d125081be42ec34d439c3397aeff5447988f2fefe168"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg1/latents.npz",
+        "sha256": "f89154faabbdf4435d9e2ed81dbd71c0140562c58267712ca55d4e51dde23fc2"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.180934205,
+      "pr5_inference_s": 12.57965928,
+      "output_io_s": 0.07649614,
+      "row_wall_s": 12.837089625
+    },
+    {
+      "row_id": "1120096_deg2",
+      "source_id": "1120096",
+      "prompt": "Increase the vocal presence by enhancing the midrange.",
+      "types": [
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg2/X.flac",
+        "sha256": "80a6ea1dca4925077929c41f791f1c33db3a1168b29addb27c753a1f88a8be10"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg2/S.wav",
+        "sha256": "0734cfda1b760a1eec1b710721da921f6edc73f884e750e4c49cfb64c352bdb8"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg2/latents.npz",
+        "sha256": "fb3a85a34b1eadcf6e3472607240682438d953f0b20d4229ff7c634fde3c7e15"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.247741675,
+      "pr5_inference_s": 12.570117085,
+      "output_io_s": 0.080451387,
+      "row_wall_s": 12.898310147
+    },
+    {
+      "row_id": "1120096_deg3",
+      "source_id": "1120096",
+      "prompt": "Reduce the over-compression for a more natural feel.",
+      "types": [
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg3/X.flac",
+        "sha256": "6b3e15a9ae0fb5b4f15addb6df342bb5cd8ca2b2717d73176c9d19d431ca4426"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg3/S.wav",
+        "sha256": "99c0c997e713e20772cd1f8cfa64a0a7178261e77c6cb3721b1ab1b03d92f5f8"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg3/latents.npz",
+        "sha256": "07f39fe5fa19e1308dd4c7f34e0f1945e0dfd9e320d1740f1de11adeb8202611"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.108207289,
+      "pr5_inference_s": 12.59973735,
+      "output_io_s": 0.08085336,
+      "row_wall_s": 12.788797999
+    },
+    {
+      "row_id": "1120096_deg4",
+      "source_id": "1120096",
+      "prompt": "This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg4/X.flac",
+        "sha256": "bab93e19c08a66b5bac25c6210b34d6c7cede9a3725022f6237af2443dce079f"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg4/S.wav",
+        "sha256": "e0754f59d4fda0cc4de57ea0a8357aa57ec6ab0328eab431c8282e2044b45d7f"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg4/latents.npz",
+        "sha256": "d5643db394b3db01a6bf57431e876cf0c1ddd1b7d53514c75aa9aec21281a021"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.157140962,
+      "pr5_inference_s": 12.606661043,
+      "output_io_s": 0.087743716,
+      "row_wall_s": 12.851545721
+    },
+    {
+      "row_id": "1120096_deg5",
+      "source_id": "1120096",
+      "prompt": "Make the audio darker by suppressing the higher frequencies. Remove the echo!",
+      "types": [
+        "real",
+        "dark"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg5/X.flac",
+        "sha256": "b6bd7388bc4a61a33c32e7a79b1b80bd1ce920da47864773833d55b69d2d9302"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg5/S.wav",
+        "sha256": "6cf7954bf9c8641a4f6058a106f8b17a04414e41ef6edb0ed2875020756aaf62"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg5/latents.npz",
+        "sha256": "4e406e9f643b5c3cdfaad71bc80976a29957029b6f150307b2ef47963113dc7f"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.185547212,
+      "pr5_inference_s": 12.621531787,
+      "output_io_s": 0.080991386,
+      "row_wall_s": 12.888070385
+    },
+    {
+      "row_id": "1120096_deg6",
+      "source_id": "1120096",
+      "prompt": "Tighten the spatial feel of the audio. Soften the tone with a bit more body.",
+      "types": [
+        "real",
+        "warm"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg6/X.flac",
+        "sha256": "a69f390f419884be5859d8ac6d88c916716bda7d0f3160ca499315dfc2056cdb"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg6/S.wav",
+        "sha256": "e48c801ec21f1b670e0f5b3a7a1a59f4545a8fed474f39089f0df1033a3b252e"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg6/latents.npz",
+        "sha256": "3ef2104727f270b7946613bf19000c940ab2ef0601562157180171159241ba28"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.165842364,
+      "pr5_inference_s": 12.635372454,
+      "output_io_s": 0.080960905,
+      "row_wall_s": 12.882175723
+    },
+    {
+      "row_id": "1120096_deg7",
+      "source_id": "1120096",
+      "prompt": "Enhance the loudness without distorting the signal. Reduce the coloration added by the microphone. Reduce the roominess or echo.",
+      "types": [
+        "real",
+        "mic",
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg7/X.flac",
+        "sha256": "44225daa4110d281e0a6e846ae603f3e3e92a73c1386fca9880ff11fe3408e09"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg7/S.wav",
+        "sha256": "407ccf4c27013066b573c4413f912024a49eb55ba1e4556cb2746923828b5977"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1120096_deg7/latents.npz",
+        "sha256": "1779e9c77ae035f3f1784c11cb417b63f5b5c97a3acfabbb36a5590db655eb15"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.077883778,
+      "pr5_inference_s": 12.659727661,
+      "output_io_s": 0.072583229,
+      "row_wall_s": 12.810194668
+    },
+    {
+      "row_id": "1131072_deg1",
+      "source_id": "1131072",
+      "prompt": "Bring the sound closer and more focused.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg1/X.flac",
+        "sha256": "3b8f0876b4397cffd06b89d99cf0a47d03273222c0e9f990af7dc457361c326e"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg1/S.wav",
+        "sha256": "ffd9ed83245a4f57713f5e93a082534efe2a240dd1fcdc9657bfa58f977ab136"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg1/latents.npz",
+        "sha256": "39ba6b1ed5b51ffddf8293536dffae9989ff762233352611cef480576af62227"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.101926226,
+      "pr5_inference_s": 12.641284441,
+      "output_io_s": 0.091137494,
+      "row_wall_s": 12.834348161
+    },
+    {
+      "row_id": "1131072_deg2",
+      "source_id": "1131072",
+      "prompt": "Tighten the articulation in the sound.",
+      "types": [
+        "clarity"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg2/X.flac",
+        "sha256": "09f580b6d59ab2f90d873adc820ce0cab4ce48266a8ed2b937973e2084d37652"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg2/S.wav",
+        "sha256": "866ba30dd6fa9c57484d988fb3ef13f2b9b55b33bccf3c662d6f4e8fc378e309"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg2/latents.npz",
+        "sha256": "57b2dda2d7eec24b63059929e1bb528767c5ffd4ce082f55a4297414cdffc7bd"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.198521652,
+      "pr5_inference_s": 12.666190535,
+      "output_io_s": 0.072264767,
+      "row_wall_s": 12.936976954
+    },
+    {
+      "row_id": "1131072_deg3",
+      "source_id": "1131072",
+      "prompt": "Make the voice clearer and more present.",
+      "types": [
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg3/X.flac",
+        "sha256": "31a146b19a83a127b77b4942c37aadc54e0d14e995a0d46ac16b711f6f10ae09"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg3/S.wav",
+        "sha256": "34c96c70efa8133d24b33571111ab432671f52be01c39cd4063706cfc70cd471"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg3/latents.npz",
+        "sha256": "4add9a9a340452afde47dfd5341ce868ef95310ec3672ebcf3f255bbd449d4b0"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.165672968,
+      "pr5_inference_s": 12.67046785,
+      "output_io_s": 0.083958922,
+      "row_wall_s": 12.92009974
+    },
+    {
+      "row_id": "1131072_deg4",
+      "source_id": "1131072",
+      "prompt": "Please, reduce the strong echo in this song.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg4/X.flac",
+        "sha256": "0f7bb392767bff267c15c4b31e97bbe514203d8ca588bb18c6b8691db2e28f71"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg4/S.wav",
+        "sha256": "bce15bff6db9b3b09f610f78ff22b214fedfc6d43a9cc824c88427ccadba02f8"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg4/latents.npz",
+        "sha256": "e23c464c81d7dbab66d4a5f8b6fd215f2e3c1dbfc1b7547369ba63a8789e21f7"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.11073942,
+      "pr5_inference_s": 12.689859092,
+      "output_io_s": 0.078964745,
+      "row_wall_s": 12.879563257
+    },
+    {
+      "row_id": "1131072_deg5",
+      "source_id": "1131072",
+      "prompt": "Make the sound less squashed and more open. Add weight and depth to the bottom end.",
+      "types": [
+        "comp",
+        "boom"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg5/X.flac",
+        "sha256": "b92e5afd1950877fe264eb775d31d3a766e3d2daf23c7f47d1922727d9114aac"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg5/S.wav",
+        "sha256": "c6523d342cbd8e1cbb232c812d64d424b9a30cbc6eed722a823dcce2cfba7098"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg5/latents.npz",
+        "sha256": "3e59439a3f46dbcf2bab3f0bd0148f4934bea46e52cd1dead1edc2d6e839e5f1"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.142923312,
+      "pr5_inference_s": 12.69380564,
+      "output_io_s": 0.085025028,
+      "row_wall_s": 12.92175398
+    },
+    {
+      "row_id": "1131072_deg6",
+      "source_id": "1131072",
+      "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please. Clean this off any echoes!",
+      "types": [
+        "big",
+        "xband"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg6/X.flac",
+        "sha256": "4ce126c3f0d2eb14e45a2fd67532afe51c7ad6710e7fd32707f22af78c8a0054"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg6/S.wav",
+        "sha256": "effd979cb6bf095ec89e33960d65adb6ec7176bd4fd9b771af1d06d75224b882"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg6/latents.npz",
+        "sha256": "9e0737d1793260372a25d0b862d2d1697f870459f6ee6ec7b5f70fc9fc70f22d"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.107088229,
+      "pr5_inference_s": 12.659089087,
+      "output_io_s": 0.07652878,
+      "row_wall_s": 12.842706096
+    },
+    {
+      "row_id": "1131072_deg7",
+      "source_id": "1131072",
+      "prompt": "Give the mix a breathier, more open feel. Can you fix the strong compression effect in this audio by expanding the dynamic range? Remove excess reverb and make it sound cleaner.",
+      "types": [
+        "real",
+        "airy",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg7/X.flac",
+        "sha256": "8bc4e5b23a9c0011716e5b14172e518ffd7feb5f51114d3f1a188d012cb82fe2"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg7/S.wav",
+        "sha256": "b338282ccc2687f2d885ea8b88a10d9fc9eb9cbe16f8aa5052511848c415436b"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1131072_deg7/latents.npz",
+        "sha256": "58553564222ad54b7dc8da0f3c87aa48550945fcc1b6741db4628743d75a8b54"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.148564347,
+      "pr5_inference_s": 12.726890634,
+      "output_io_s": 0.085251456,
+      "row_wall_s": 12.960706437
+    },
+    {
+      "row_id": "1133483_deg1",
+      "source_id": "1133483",
+      "prompt": "Lift the treble for a more open tone.",
+      "types": [
+        "bright"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg1/X.flac",
+        "sha256": "1180d35858593e3b791135220560cfbd771a7c5916f8d29d97df137ae95591f4"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg1/S.wav",
+        "sha256": "0f2d166981b8e3c3ec5b972551a43485c876556e00d9c4378e70b408dd74cc41"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg1/latents.npz",
+        "sha256": "f218905cc9ef5c9a1a62a18fd014b15b2025603eac868ae76480055785cb1a2b"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.119968944,
+      "pr5_inference_s": 12.61718829,
+      "output_io_s": 0.089670281,
+      "row_wall_s": 12.826827515
+    },
+    {
+      "row_id": "1133483_deg2",
+      "source_id": "1133483",
+      "prompt": "Make the audio smoother and less distorted.",
+      "types": [
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg2/X.flac",
+        "sha256": "86e52196481f0ad6e8046886b5ae2534366ac290ba62c6be33ead4d4a29223f3"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg2/S.wav",
+        "sha256": "906ae0998168c8a88e9c7a83d875fd153e1c769b5e182af622620a7bc1a7713c"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg2/latents.npz",
+        "sha256": "decff4e28e1bdc85323956bc59f5632a7650c6b4bcabf67dca49a27c22457c92"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.18000879,
+      "pr5_inference_s": 12.582529699,
+      "output_io_s": 0.080852223,
+      "row_wall_s": 12.843390712
+    },
+    {
+      "row_id": "1133483_deg3",
+      "source_id": "1133483",
+      "prompt": "Enhance the loudness without distorting the signal.",
+      "types": [
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg3/X.flac",
+        "sha256": "e4aeeb86017156708b8436f46b13d79c86836894c78f72f6346ee9189d1c953c"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg3/S.wav",
+        "sha256": "33bf48bcc8bb8db2a073568ca82e87645334cbc16063192ec835501be8bbb1d3"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg3/latents.npz",
+        "sha256": "f427247dc70e4c16f241cda0aae5b1c16e5cb36f1249ac3f6faa6d7d0e7dc705"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.091889394,
+      "pr5_inference_s": 12.611045021,
+      "output_io_s": 0.074823558,
+      "row_wall_s": 12.777757973
+    },
+    {
+      "row_id": "1133483_deg4",
+      "source_id": "1133483",
+      "prompt": "Disentangle the left and right channels to give this song a stereo feeling.",
+      "types": [
+        "stereo"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg4/X.flac",
+        "sha256": "93616b5688b00d6a8fea377dd554b75f17c6aca3868adbc2d25cf3a59703ce37"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg4/S.wav",
+        "sha256": "e0799dff4f89c18cbba09ae11549baedaf63990ae604db3def72cbd6ca56aec2"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg4/latents.npz",
+        "sha256": "f00933ce2ffa27d98eca5b9e96cfe58996a2de753af5117db7e8112aefe886b4"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.152022365,
+      "pr5_inference_s": 12.648027841,
+      "output_io_s": 0.090125033,
+      "row_wall_s": 12.890175239
+    },
+    {
+      "row_id": "1133483_deg5",
+      "source_id": "1133483",
+      "prompt": "Let the audio breathe more and improve the dynamics. Enhance the presence of the upper frequencies.",
+      "types": [
+        "bright",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg5/X.flac",
+        "sha256": "813c506a30190bcb24325f483c0200772a7d30ba132280e0f47fa4d5b0650b88"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg5/S.wav",
+        "sha256": "554f19b3a42ab2e9c7481173dd32fe45ebe60da65a21e16777687464c897fe4f"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg5/latents.npz",
+        "sha256": "b935390e38a5e5209898516971f8b30a6585134e0b9f4b02f262fd42198f06e0"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.162556925,
+      "pr5_inference_s": 12.662786556,
+      "output_io_s": 0.078021468,
+      "row_wall_s": 12.903364949
+    },
+    {
+      "row_id": "1133483_deg6",
+      "source_id": "1133483",
+      "prompt": "Make the audio sound like it was recorded with a higher-quality microphone. Make the audio smoother and less distorted.",
+      "types": [
+        "mic",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg6/X.flac",
+        "sha256": "d08b4b097080da0f8c55c8deb830ff8834109b38e2d729a2cdc3f3603ce116d1"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg6/S.wav",
+        "sha256": "5ac8388785389d2d80eded4a0f9134759e405441173598744c67e77a6b0d3b4c"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg6/latents.npz",
+        "sha256": "c85d6b67e4a46fa08cc4d1aea68785b4d0b83f7af38b96b5e628e20059db060c"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.116785901,
+      "pr5_inference_s": 12.669678385,
+      "output_io_s": 0.085605343,
+      "row_wall_s": 12.872069629
+    },
+    {
+      "row_id": "1133483_deg7",
+      "source_id": "1133483",
+      "prompt": "Decompress the audio, please. Remove the church effect, please, lol. Balance the EQ, please.",
+      "types": [
+        "mix",
+        "xband",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg7/X.flac",
+        "sha256": "7b24c3d8377f2456b23bde062e5d7f64b39dfe6eb75eff3a863b64ebc8228a85"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg7/S.wav",
+        "sha256": "abc9854a42ddf608d1d68e4dc6e634e01d1be06570c89188d520df00741c8146"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1133483_deg7/latents.npz",
+        "sha256": "fd921750c85db0ceb8e19c5ccf87852d6b46f0fdbc56ec20a9a69ab7eda432a8"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.109989097,
+      "pr5_inference_s": 12.688680428,
+      "output_io_s": 0.081082048,
+      "row_wall_s": 12.879751573
+    },
+    {
+      "row_id": "1134607_deg1",
+      "source_id": "1134607",
+      "prompt": "Restore the dynamics of the audio.",
+      "types": [
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg1/X.flac",
+        "sha256": "770e4c19c85c1238928b01cb1c3af458046efb87b1f4960f24ae548eebc5b25f"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg1/S.wav",
+        "sha256": "364e20c3e01448093145da59fc32b7f4e8fb76ae0361fea9f10e75dbe6a83c36"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg1/latents.npz",
+        "sha256": "809649c40bd80bc6afc331a135d5055bd858350728236397246d6908a20bcaaa"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.16046742,
+      "pr5_inference_s": 12.639334283,
+      "output_io_s": 0.080617442,
+      "row_wall_s": 12.880419145
+    },
+    {
+      "row_id": "1134607_deg2",
+      "source_id": "1134607",
+      "prompt": "Remove the clipping.",
+      "types": [
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg2/X.flac",
+        "sha256": "eb4f27531fe4db4225a2c020f0aca54650b833d9d6abcf83d13ad67c4e65b573"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg2/S.wav",
+        "sha256": "675ce23907b60857edba9ff90ab1de9fdfc7ee45e9320852b008d61734b46b96"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg2/latents.npz",
+        "sha256": "ab2c508f623e3e89d697535f639e52ffcf26bf16adfb0358e966688463a135ba"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.246345416,
+      "pr5_inference_s": 12.624055469,
+      "output_io_s": 0.082242619,
+      "row_wall_s": 12.952643504
+    },
+    {
+      "row_id": "1134607_deg3",
+      "source_id": "1134607",
+      "prompt": "Balance the EQ, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg3/X.flac",
+        "sha256": "d47dd5e15ab609f2f0e68f020e034922e6ae7747b132b6280d834cab9dae98ef"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg3/S.wav",
+        "sha256": "1ab68bf2b0227204130fd7cfe5e0c74eb9becd903bb8f1b8dbbd7cff6303b8e7"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg3/latents.npz",
+        "sha256": "29d88a1cbea7b9a8348688792e4e680495797a45ca8755654dc675a7d1ff1dc1"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.144643589,
+      "pr5_inference_s": 12.626961757,
+      "output_io_s": 0.075857015,
+      "row_wall_s": 12.847462361
+    },
+    {
+      "row_id": "1134607_deg4",
+      "source_id": "1134607",
+      "prompt": "Let the audio breathe more and improve the dynamics.",
+      "types": [
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg4/X.flac",
+        "sha256": "384f48462313b61bd5172566f83453e7981d526fdbe2749dec7eec176cce0f72"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg4/S.wav",
+        "sha256": "062623437e9ea7785d2135bbfff95489743c4409f5a8b01eb7f7f73ddbd8a78e"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg4/latents.npz",
+        "sha256": "561aebcbdf2842d1173eed5a09e8da72753828106464b3a57933414026e5e84f"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.193527008,
+      "pr5_inference_s": 12.647370928,
+      "output_io_s": 0.078793933,
+      "row_wall_s": 12.919691869
+    },
+    {
+      "row_id": "1134607_deg5",
+      "source_id": "1134607",
+      "prompt": "Can you remove the loud hissing in this song? Bring in more low-mid richness to make the sound darker.",
+      "types": [
+        "dark",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg5/X.flac",
+        "sha256": "19e15cf97b152ec6887760b4f97aed174df9ea724d2ff22d3c8dad3af87c123a"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg5/S.wav",
+        "sha256": "da0a0ca9e5b71119dab66efb32da0abe6e13d9775e86f9626488d545af96adf6"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg5/latents.npz",
+        "sha256": "24f4255e3c247f21e73aa4d1b90e04bc66679b5fa6bf59101a7d7a98cdfca423"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.118727182,
+      "pr5_inference_s": 12.666532783,
+      "output_io_s": 0.081899521,
+      "row_wall_s": 12.867159486
+    },
+    {
+      "row_id": "1134607_deg6",
+      "source_id": "1134607",
+      "prompt": "Make the audio sound more dry and direct. Remove the compression, please.",
+      "types": [
+        "comp",
+        "big"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg6/X.flac",
+        "sha256": "becafcd02af5e7c2be902469a2fed8d6901dc794553008dea16fefc339f15cc1"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg6/S.wav",
+        "sha256": "6b5ba69674e3ba3dab8dd5a946ac1c9d4f0dd7f2044390d43628c986b6fd6bd0"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg6/latents.npz",
+        "sha256": "e1b6c724b1f280971230270caa0042f25bcb341e7756dcb1362041f770ca3e3d"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.188898342,
+      "pr5_inference_s": 12.653661875,
+      "output_io_s": 0.076435359,
+      "row_wall_s": 12.918995576
+    },
+    {
+      "row_id": "1134607_deg7",
+      "source_id": "1134607",
+      "prompt": "Can you make this song sound less muddy, please? Make the sound less squashed and more open. This audio is clipping, can you please remove it?",
+      "types": [
+        "mud",
+        "comp",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg7/X.flac",
+        "sha256": "44e381d330b43432a9eece172fdb407cf8ac3c77410bdd53bd5bcda4021aa244"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg7/S.wav",
+        "sha256": "94e13934f48fba66dfec7c205dc62bfd121638ac57033eb0c7915fb91a1e23f8"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1134607_deg7/latents.npz",
+        "sha256": "118f8c24b0c4864a39f02d2cbad81f34c4c102044d3475c508fa9b4488e8ec66"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.106074385,
+      "pr5_inference_s": 12.733084596,
+      "output_io_s": 0.076112287,
+      "row_wall_s": 12.915271268
+    },
+    {
+      "row_id": "1149548_deg3",
+      "source_id": "1149548",
+      "prompt": "Reduce the over-compression for a more natural feel.",
+      "types": [
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1149548_deg3/X.flac",
+        "sha256": "a1b5f2fa9318a2a55078ac7442bff7d4d6f4764a8b51a57f3166dfc233bb8469"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1149548_deg3/S.wav",
+        "sha256": "fdb5c929d9ae1ad0b00e51155c94dee02a3a56d5ca10b646b823b669fcba0aca"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1149548_deg3/latents.npz",
+        "sha256": "1e3a296489219c0b6984bcf31f6e84985a5d2c4db9e9960e8daaabef650675a1"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.153384317,
+      "pr5_inference_s": 12.644151845,
+      "output_io_s": 0.082175311,
+      "row_wall_s": 12.879711473
+    },
+    {
+      "row_id": "1155240_deg1",
+      "source_id": "1155240",
+      "prompt": "Give the audio a warm analog feel.",
+      "types": [
+        "warm"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg1/X.flac",
+        "sha256": "4c9f6288306d2428ba2fed9aabde190c5b250cb25162967c194cc75773ba80ed"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg1/S.wav",
+        "sha256": "4e90e4821a3978bd7065297c44a4f895c6b6bd931e36cb257e17306d18b34221"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg1/latents.npz",
+        "sha256": "20df97e8c03d14cccd0297d80c8ec362c443cda15e9cc6ca6832bbbfd6627170"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.123618223,
+      "pr5_inference_s": 12.607141867,
+      "output_io_s": 0.080619044,
+      "row_wall_s": 12.811379134
+    },
+    {
+      "row_id": "1155240_deg2",
+      "source_id": "1155240",
+      "prompt": "Emphasize the bass and low-mid frequencies to give this a more warm feel.",
+      "types": [
+        "warm"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg2/X.flac",
+        "sha256": "0e54424bec104365d7dfdd42e74e3359ce62f6c64e00c490a3f30e26761508c9"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg2/S.wav",
+        "sha256": "46c8bffde305bd16ddc20f86dc31bfce73079d854f9f4af68fbcf7f1ac72adec"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg2/latents.npz",
+        "sha256": "6ffd6e7faafd476ef9d4e33590f5aab6f80a44b2f5573ecc416febf63e58eb99"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.15858693,
+      "pr5_inference_s": 12.620437617,
+      "output_io_s": 0.083864172,
+      "row_wall_s": 12.862888719
+    },
+    {
+      "row_id": "1155240_deg3",
+      "source_id": "1155240",
+      "prompt": "Tighten the spatial feel of the audio.",
+      "types": [
+        "small"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg3/X.flac",
+        "sha256": "6acdefe03834f4c682b61921afdc2e7a636fa67081020da8ac8ffee18edebc7b"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg3/S.wav",
+        "sha256": "b0dc7f5def345c8d83d0035919f8e723a47fbc72cb3275c074732a6b2d311b92"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg3/latents.npz",
+        "sha256": "b398338eadaffbd88670605ddc0b9532d3a857a08d34ea69a4fd9a615c5679a9"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.162242253,
+      "pr5_inference_s": 12.649581003,
+      "output_io_s": 0.080616196,
+      "row_wall_s": 12.892439452
+    },
+    {
+      "row_id": "1155240_deg4",
+      "source_id": "1155240",
+      "prompt": "Enhance the loudness without distorting the signal.",
+      "types": [
+        "volume"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg4/X.flac",
+        "sha256": "38e7b3b871d8ecbd2e4d9d07f867f73861592a4041832fb5a2cb88125c5570fe"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg4/S.wav",
+        "sha256": "18e74d34dcfe81f2971281ba00c1edd220bafdcf16a412236f8b85e38d32d8cb"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg4/latents.npz",
+        "sha256": "9f0dc79686d430248810d750fc3444c6fb40364f856b69e00cb16ec83ddf1c06"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.089145682,
+      "pr5_inference_s": 12.626843966,
+      "output_io_s": 0.082524061,
+      "row_wall_s": 12.798513709
+    },
+    {
+      "row_id": "1155240_deg5",
+      "source_id": "1155240",
+      "prompt": "Remove excess reverb and make it sound cleaner. Bring a sense of space and dimension in the mix.",
+      "types": [
+        "real",
+        "stereo"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg5/X.flac",
+        "sha256": "be6176e4ec68f7da5395097753a632f7e02887d3c1710372b29ed589066d9a34"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg5/S.wav",
+        "sha256": "71a3cd4c15463f49ed395b19197d1d8c94e713bd1e561f66d69fc236b8d729e1"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg5/latents.npz",
+        "sha256": "7bb53fe1faef5405f6e074ae7f09e37c5a9598cfbf6689ff8fb8cf98f4a1a9cc"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.205262405,
+      "pr5_inference_s": 12.662549907,
+      "output_io_s": 0.076577004,
+      "row_wall_s": 12.944389316
+    },
+    {
+      "row_id": "1155240_deg6",
+      "source_id": "1155240",
+      "prompt": "Make this audio sound brighter by emphasizing the high frequencies. Can you fix the strong compression effect in this audio by expanding the dynamic range?",
+      "types": [
+        "bright",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg6/X.flac",
+        "sha256": "d650f85cd23d37f3504f8a294768abecf72be1f9455acb00538f5304ef489da3"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg6/S.wav",
+        "sha256": "dce9a91b769954199fdf9db233174c43adff351831e82258072b953a04cc7fd5"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg6/latents.npz",
+        "sha256": "dc935ac6bc10458f4708b66412c9204299294da62b4e9c643d17e3f1bbdd8356"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.108816022,
+      "pr5_inference_s": 12.695957928,
+      "output_io_s": 0.082896539,
+      "row_wall_s": 12.887670489
+    },
+    {
+      "row_id": "1155240_deg7",
+      "source_id": "1155240",
+      "prompt": "Can you make this audio stereo, please? Make the audio smoother and less distorted. Please, reduce the strong echo in this song.",
+      "types": [
+        "big",
+        "stereo",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg7/X.flac",
+        "sha256": "660446512ecce023991efdfc74750ba696807812a3de9ad2a0ddf4b808336714"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg7/S.wav",
+        "sha256": "94f2f7ed3e4c5820561d45d99bda0f6ca691c91a1762f411a1c5ca9ceebbdfb8"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155240_deg7/latents.npz",
+        "sha256": "24dc23f11113b19aeba997bd8749269f2c1e5bae4d7d074551a30074964ce496"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.09501656,
+      "pr5_inference_s": 12.701825515,
+      "output_io_s": 0.078459349,
+      "row_wall_s": 12.875301424
+    },
+    {
+      "row_id": "1155671_deg1",
+      "source_id": "1155671",
+      "prompt": "Give the mix a breathier, more open feel.",
+      "types": [
+        "airy"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg1/X.flac",
+        "sha256": "85c3273ea817fd5b5c8c04628ef5a70c062a15e346fcd1024ffdec9f61bff668"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg1/S.wav",
+        "sha256": "d6561297620ff25b83f544b5b38ab6d896d85d4884bceea20a73e2751f8ee79b"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg1/latents.npz",
+        "sha256": "ece00afd2a393ad7d4d985641c7146e75b3509ef71bc2066387b1a0a707c4dc7"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.156698963,
+      "pr5_inference_s": 12.660219104,
+      "output_io_s": 0.083116672,
+      "row_wall_s": 12.900034739
+    },
+    {
+      "row_id": "1155671_deg2",
+      "source_id": "1155671",
+      "prompt": "Enhance the stereo field for a more immersive sound.",
+      "types": [
+        "stereo"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg2/X.flac",
+        "sha256": "6291a28c40b81c517cfc3236f1e9a03735e42aaa8d1a8116df99910d62cf4a66"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg2/S.wav",
+        "sha256": "b64a1fb0cb579b3278b168c9cae8bed0270947964ce94ec90983be7b634b3497"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg2/latents.npz",
+        "sha256": "e7b462d46dc42f98e0ce55ce044e06ab31f3c8b896701174eddbf94ff66cf9d2"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.083635205,
+      "pr5_inference_s": 12.676029879,
+      "output_io_s": 0.073607724,
+      "row_wall_s": 12.833272808
+    },
+    {
+      "row_id": "1155671_deg3",
+      "source_id": "1155671",
+      "prompt": "Make the audio sound like it was recorded with a higher-quality microphone.",
+      "types": [
+        "mic"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg3/X.flac",
+        "sha256": "413289c2ddf6caed5c7daebb95e1dfc140c206427df1c43ea0926b0453d5a946"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg3/S.wav",
+        "sha256": "9f1968644df11c02628f9b2dac72a8908ffdf8a8e5e027b4b231a680dc7b2b94"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg3/latents.npz",
+        "sha256": "a40ec14283dfde7a9b6d6ec7b323a402871fefd1d6db5decb8ea83ee739ba70f"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.152775361,
+      "pr5_inference_s": 12.670362279,
+      "output_io_s": 0.082938194,
+      "row_wall_s": 12.906075834
+    },
+    {
+      "row_id": "1155671_deg4",
+      "source_id": "1155671",
+      "prompt": "Can you amplify the vocals, please?",
+      "types": [
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg4/X.flac",
+        "sha256": "5ad1f36272bbe9449fa209aa2892ee4bee43a407aa20fd452d51439ff3872fc7"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg4/S.wav",
+        "sha256": "dfad7294168ad4e2e0677081d91801018f55ddb0492f13ccf4754342d5e3107e"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg4/latents.npz",
+        "sha256": "41828df47ebb87ad198fe30bb40aa3693e565c194a699b0954e703f4cdaef7f8"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.097111337,
+      "pr5_inference_s": 12.657377741,
+      "output_io_s": 0.075351132,
+      "row_wall_s": 12.82984021
+    },
+    {
+      "row_id": "1155671_deg5",
+      "source_id": "1155671",
+      "prompt": "Balance the EQ, please. Make the transients sharper, please.",
+      "types": [
+        "punch",
+        "xband"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg5/X.flac",
+        "sha256": "0eda2e3344976a9dd27bd6ae373a0cf666af6951394bf1af915756795e83bf7b"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg5/S.wav",
+        "sha256": "02118d7e39a5a1281edb2d35d1d6ef73a5c3b4294f51767cf5a2fc9c33b0c922"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg5/latents.npz",
+        "sha256": "956c7260e7a210773956d1a5a766f8a033f69fcd43b89712d631e8d5a6238682"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.179872684,
+      "pr5_inference_s": 12.672887963,
+      "output_io_s": 0.076156799,
+      "row_wall_s": 12.928917446
+    },
+    {
+      "row_id": "1155671_deg6",
+      "source_id": "1155671",
+      "prompt": "Make the audio sound more dry and direct. Add some brightness to the high end.",
+      "types": [
+        "big",
+        "bright"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg6/X.flac",
+        "sha256": "52e286ccdb4005b6928a8749706e81920bab8f38fd40eb39580884e5f0e87eb0"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg6/S.wav",
+        "sha256": "120b7914554ee67d3aa810d88e9e4895aaf38cc24b45e7ed765973b7cbed5bd3"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg6/latents.npz",
+        "sha256": "54e8a0340e75cf212fc3d24b5566ad9b1dca0c88653ae331f1e2422f72a254ad"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.159162969,
+      "pr5_inference_s": 12.68486231,
+      "output_io_s": 0.076504045,
+      "row_wall_s": 12.920529324
+    },
+    {
+      "row_id": "1155671_deg7",
+      "source_id": "1155671",
+      "prompt": "Reduce the level of muddiness in this audio by lowering the low-mid frequencies. Disentangle the left and right channels to give this song a stereo feeling. Remove the compression, please.",
+      "types": [
+        "mud",
+        "stereo",
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg7/X.flac",
+        "sha256": "83519d11b74b4e5fa3bdb9c4617761745fba10142d126c6d6191705805be3a7b"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg7/S.wav",
+        "sha256": "fd4e21da63eea3370870bc01562df58117dfdccff52a445f8e82852086a2bc8c"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1155671_deg7/latents.npz",
+        "sha256": "5efca683ba039114c7ed7b272aafbee37a1169db4861c5dd9d17e82b04fa04da"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.133444664,
+      "pr5_inference_s": 12.810273591,
+      "output_io_s": 0.080771904,
+      "row_wall_s": 13.024490159
+    },
+    {
+      "row_id": "1157082_deg1",
+      "source_id": "1157082",
+      "prompt": "Bring back the contrast in volume.",
+      "types": [
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1157082_deg1/X.flac",
+        "sha256": "9f6005bff22c831ce9c7f327b398f9e73d50b48a13845acf19da2856fa3f54a3"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1157082_deg1/S.wav",
+        "sha256": "27ec0f45eb9b4f0dabb1c3e03b4e68e28c1590b62c232348040e3d2890466f2d"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1157082_deg1/latents.npz",
+        "sha256": "18dee0ff4a536513e28c1954487b14b59fac53b94385eb48df8a5b40b1daf245"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.190102907,
+      "pr5_inference_s": 12.638543847,
+      "output_io_s": 0.083655221,
+      "row_wall_s": 12.912301975
+    },
+    {
+      "row_id": "1157082_deg3",
+      "source_id": "1157082",
+      "prompt": "Let the audio breathe more and improve the dynamics.",
+      "types": [
+        "comp"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1157082_deg3/X.flac",
+        "sha256": "5eac66ca548b6aec170bd464cab31a275fa20c201293bbf6e9bf1f9eebb343bc"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1157082_deg3/S.wav",
+        "sha256": "355b13f0bce3681b9ed9c1003124a3586afe43cd9e851646289f819b8deb3ef3"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1157082_deg3/latents.npz",
+        "sha256": "5b75df614e72165bfe58317f37e5a0bf8c04fdb768b13631424063a3ed887b78"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.14819855,
+      "pr5_inference_s": 12.623749871,
+      "output_io_s": 0.078497004,
+      "row_wall_s": 12.850445425
+    },
+    {
+      "row_id": "1163231_deg3",
+      "source_id": "1163231",
+      "prompt": "Soften the harshness with a warmer tone.",
+      "types": [
+        "dark"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1163231_deg3/X.flac",
+        "sha256": "73b38a584d0eb17f6dd37bb9def3b0cca2364014bf348edb961ae80c3d38e178"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1163231_deg3/S.wav",
+        "sha256": "646909394be420e76bb92d79c400285e67d83cec1311db34613bc4be284308fe"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1163231_deg3/latents.npz",
+        "sha256": "2db27f4c94d1f981d8e612d85a0b70ac1f22b763304f75a285297ad2206278e6"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.167728395,
+      "pr5_inference_s": 12.588945711,
+      "output_io_s": 0.078616882,
+      "row_wall_s": 12.835290988
+    },
+    {
+      "row_id": "1168563_deg1",
+      "source_id": "1168563",
+      "prompt": "Make the mix sound less boxy and congested.",
+      "types": [
+        "mud"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg1/X.flac",
+        "sha256": "fdf95bc9279a332c7438a91568fd2ea999d24d2c5654ce4218a0f6b2ccad9a60"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg1/S.wav",
+        "sha256": "f11617ce19b32e86e925c2f059cf9b39e1dc2d216ed258f0670cdddba7943fa5"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg1/latents.npz",
+        "sha256": "1d7c646f68f5fdcafb35a246a2b830d23421effc10032a9715118afd9b8dedbb"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.172380398,
+      "pr5_inference_s": 12.584738408,
+      "output_io_s": 0.084631358,
+      "row_wall_s": 12.841750164
+    },
+    {
+      "row_id": "1168563_deg2",
+      "source_id": "1168563",
+      "prompt": "Make the audio sound more dry and direct.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg2/X.flac",
+        "sha256": "306d1d73aded41d51f08dd9892fa7896e13535baf777842f8914cd1aa58f8f47"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg2/S.wav",
+        "sha256": "8a8add3bcc0cdd85cb1159b3160f7226934f5b09b20e0fc545fef0cc5b50a816"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg2/latents.npz",
+        "sha256": "347e966738915dbb37486d5a590460c05d5dcb192b2f7afc5a6064c20732f663"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.185446681,
+      "pr5_inference_s": 12.580394261,
+      "output_io_s": 0.077543376,
+      "row_wall_s": 12.843384318
+    },
+    {
+      "row_id": "1168563_deg3",
+      "source_id": "1168563",
+      "prompt": "Make the tone more neutral and balanced.",
+      "types": [
+        "mic"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg3/X.flac",
+        "sha256": "f2bb667a206a4806b374927888a8574fc16d1dea0327dc0f3b408456d8771a24"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg3/S.wav",
+        "sha256": "86b3e53b7995f435b32236cb73754bdd69854b6d017353674da972676f289ab6"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg3/latents.npz",
+        "sha256": "ca7272d83f4716af4c6ed4f110c9a9b44725a5f758f9f45c17ac0b1ef52bac9d"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.252303321,
+      "pr5_inference_s": 12.584233431,
+      "output_io_s": 0.084694001,
+      "row_wall_s": 12.921230753
+    },
+    {
+      "row_id": "1168563_deg4",
+      "source_id": "1168563",
+      "prompt": "Add some brightness to the high end.",
+      "types": [
+        "bright"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg4/X.flac",
+        "sha256": "ca87322ad6197c27d2f3521072f631f2e6d59c54f4aedad48cb0007563034a8e"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg4/S.wav",
+        "sha256": "12340e63e30dc0df05dfe1228253e6a4cc88d123612fa712762f791d638a1857"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg4/latents.npz",
+        "sha256": "3f320b282ed2981a3c6a111c9412fd3215d39ea609106b0ded1c33e005cf2bbb"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.191147245,
+      "pr5_inference_s": 12.564847313,
+      "output_io_s": 0.078299731,
+      "row_wall_s": 12.834294289
+    },
+    {
+      "row_id": "1168563_deg5",
+      "source_id": "1168563",
+      "prompt": "Clear up the low-mid buildup. Make the audio sound more dry and direct.",
+      "types": [
+        "mud",
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg5/X.flac",
+        "sha256": "da78d36b784e3169a1c0dc0cbdfbfa1143fbe1c8797e8fc58122e554d38b87c9"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg5/S.wav",
+        "sha256": "a6e0d104705eb51a4c53cebd344fa29f93da3ee0f955e9b23d7e251d358c0977"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg5/latents.npz",
+        "sha256": "85b44a8e5bd60282e2da8658a74067d3605316665b703b4df751770bb5cf5478"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.159578271,
+      "pr5_inference_s": 12.640624737,
+      "output_io_s": 0.076329423,
+      "row_wall_s": 12.876532431
+    },
+    {
+      "row_id": "1168563_deg6",
+      "source_id": "1168563",
+      "prompt": "Remove excess reverb and make it sound cleaner. Bring the vocals forward in the mix.",
+      "types": [
+        "mix",
+        "vocal"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg6/X.flac",
+        "sha256": "74013b7544f9ee48b3e5ba3f9a0f361ed2b234454e5ad5a2b5762cef6b7c3397"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg6/S.wav",
+        "sha256": "1c90502e62e3186c3bd5c1c26921f2b2ad5c33fd3bdebac231895dd45f0b35a9"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg6/latents.npz",
+        "sha256": "67dc76b01f1ea457774c8a35f3a75826b103ac83e667e249ad25905095ad99a6"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.137495713,
+      "pr5_inference_s": 12.613740713,
+      "output_io_s": 0.078578939,
+      "row_wall_s": 12.829815365
+    },
+    {
+      "row_id": "1168563_deg7",
+      "source_id": "1168563",
+      "prompt": "Make the audio tighter and less murky. Make the audio smoother and less distorted. Alter the left and right channels to give this recording a spatial feel.",
+      "types": [
+        "mud",
+        "stereo",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg7/X.flac",
+        "sha256": "016af934647923f637cd35c2a3745e6a559982b8e5dfaa3138dc8fab94e2af7c"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg7/S.wav",
+        "sha256": "839d4e783bfe6de81327f46e4827df01105bb00697f71c86cc6cf03be0fb8bc6"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1168563_deg7/latents.npz",
+        "sha256": "181c56c714cf0a5dbfcf291ed0836f1c9af56ca0ae42a949d39f097b5dd468df"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.152244357,
+      "pr5_inference_s": 12.68692353,
+      "output_io_s": 0.074917333,
+      "row_wall_s": 12.91408522
+    },
+    {
+      "row_id": "1171055_deg1",
+      "source_id": "1171055",
+      "prompt": "Increase the perceived airiness, please.",
+      "types": [
+        "airy"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg1/X.flac",
+        "sha256": "f5fb0e23a5bae87f10a16eb56c68ec7226d8368ff620b53adcb2f0f7ce991450"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg1/S.wav",
+        "sha256": "7716a545a7213ef9a7d5c0bfd55e6ce7ca0b2f08cee9bfd2e18adc7c6e0f76f6"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg1/latents.npz",
+        "sha256": "f1557edca63ce04be835ffb60bf52f35f068063cad7f39dd4cfe80354edf4a73"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.164031205,
+      "pr5_inference_s": 12.573367503,
+      "output_io_s": 0.078053088,
+      "row_wall_s": 12.815451796
+    },
+    {
+      "row_id": "1171055_deg2",
+      "source_id": "1171055",
+      "prompt": "Can you remove the excess reverb in this audio, please?",
+      "types": [
+        "big"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg2/X.flac",
+        "sha256": "f411a16e6ff3857ba08e11ed384f731ef64f5cf3a7c84757201f1a36ea0da129"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg2/S.wav",
+        "sha256": "222a0e17120f64068abe3d785b3e8f762518e808bc81513e22d5771aa3e47974"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg2/latents.npz",
+        "sha256": "97ea53c9dcab577126daa422e9bf45b299b64564f932a035ef8d5a30758d0317"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.131448133,
+      "pr5_inference_s": 12.629018991,
+      "output_io_s": 0.083010949,
+      "row_wall_s": 12.843478073
+    },
+    {
+      "row_id": "1171055_deg3",
+      "source_id": "1171055",
+      "prompt": "Make the audio sound more dry and direct.",
+      "types": [
+        "mix"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg3/X.flac",
+        "sha256": "414b7ab6c610c2bb39ccc16701cab1c106d84263218d1dad108e941b25d8cd1b"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg3/S.wav",
+        "sha256": "930952db9e7c0b7c53645dbea78141b69dd07f2b16c44aaefe17df4b435af521"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg3/latents.npz",
+        "sha256": "0344c5928ccbb73fec36a1c00dd052154afd20f671d7961c8b1219a450937c2e"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.112160654,
+      "pr5_inference_s": 12.598719288,
+      "output_io_s": 0.079408044,
+      "row_wall_s": 12.790287986
+    },
+    {
+      "row_id": "1171055_deg4",
+      "source_id": "1171055",
+      "prompt": "Clean this off any echoes!",
+      "types": [
+        "real"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg4/X.flac",
+        "sha256": "249ecfdb3d6356b6a431b22a7276c940350a70d089f7c8c679b8a77329b584de"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg4/S.wav",
+        "sha256": "b9d11961c1329b141c70af138bb1e9e67f7d65452713ab1734f7a3a96347b6dc"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg4/latents.npz",
+        "sha256": "4e1182fd4c9391778089b392ed564b219c7d5061afb4ba410bcba4c1032bd137"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.212098738,
+      "pr5_inference_s": 12.592291387,
+      "output_io_s": 0.08050925,
+      "row_wall_s": 12.884899375
+    },
+    {
+      "row_id": "1171055_deg5",
+      "source_id": "1171055",
+      "prompt": "Tighten the spatial feel of the audio. Balance the EQ, please.",
+      "types": [
+        "big",
+        "xband"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg5/X.flac",
+        "sha256": "33394794ac4df94ac3f6bc4b7c2e44827daad8f6decb01efcabcd6d7c97d57b9"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg5/S.wav",
+        "sha256": "49eadd7a55f8fa9472b8b0d2adacda8bdb5d1e4bb04bf422db7d81d4bcc44595"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg5/latents.npz",
+        "sha256": "6ca9ba06a3aa81af890837ca3f773f011b37b73248eec3d494adc2d1a671ad89"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.152300937,
+      "pr5_inference_s": 12.649197027,
+      "output_io_s": 0.08089728,
+      "row_wall_s": 12.882395244
+    },
+    {
+      "row_id": "1171055_deg6",
+      "source_id": "1171055",
+      "prompt": "Add some low-mid warmth to the mix. Bring the sound closer and more focused.",
+      "types": [
+        "real",
+        "warm"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg6/X.flac",
+        "sha256": "f18e1bddf8b3ec291695d1b0268dfdbb8df1d66a704cf5ad4b400a633e0fe103"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg6/S.wav",
+        "sha256": "8c758fbc10f5931d02bc48dbd19e71cbea44465b9aa04a7c64f5be9afac8a8a6"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg6/latents.npz",
+        "sha256": "43e1a60929914cde75904f060cfb1dcf2ceb9058d8ea64131d2a6281c7d14cbb"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.133667086,
+      "pr5_inference_s": 12.6873152,
+      "output_io_s": 0.077673351,
+      "row_wall_s": 12.898655637
+    },
+    {
+      "row_id": "1171055_deg7",
+      "source_id": "1171055",
+      "prompt": "Make the sound more natural and less clipped. Add more impact and dynamic punch to the sound. Please, dereverb this audio.",
+      "types": [
+        "real",
+        "punch",
+        "clip"
+      ],
+      "status": "READY",
+      "reason": "",
+      "x": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg7/X.flac",
+        "sha256": "8df485c3bb6eddc157aa3dee899c301dd50b8b13f9f9d388ebbb6c7f1dd3dce3"
+      },
+      "s": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg7/S.wav",
+        "sha256": "f825cc5790ddf21623acca64a58dd73b6cebfa2a775479cf4e2acd5998615011"
+      },
+      "latent": {
+        "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+        "version": 1,
+        "path": "val_eval_pr5/items/1171055_deg7/latents.npz",
+        "sha256": "1e397f3dc837994dcdf7e641542d0691046a9b26d7da35495589233b3c420678"
+      },
+      "timing_ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+      "input_io_s": 0.149940354,
+      "pr5_inference_s": 12.72562146,
+      "output_io_s": 0.082053958,
+      "row_wall_s": 12.957615772
+    }
+  ]
+}

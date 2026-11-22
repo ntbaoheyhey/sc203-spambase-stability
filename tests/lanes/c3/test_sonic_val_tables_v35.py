@@ -26,6 +26,16 @@ class ValTableTests(unittest.TestCase):
         self.assertEqual(Counter(r['case'] for r in rows),{'fixture_all_three':3,'fixture_missing_second_variant':3})
         self.assertTrue(all(r['synthetic'] for r in rows))
 
+    def test_complementary_retry_values_preserve_waveform_identity(self):
+        roster,_,mix,_=fixture_inputs(self.roster)
+        baseline=mix[0]
+        first=dict(baseline,mel_ssim=None,mmsnr=None,reason='FIDELITY_PENDING',audio_sha256='a'*64)
+        next_attempt=dict(baseline,pq=None,reason='PQ_REUSED',audio_sha256='a'*64)
+        combined=ValTables(roster,mixture=[first,next_attempt,*mix[1:]])
+        self.assertEqual(combined.matched_pq(draws=31),ValTables(roster,mixture=mix).matched_pq(draws=31))
+        with self.assertRaisesRegex(ValueError,'waveform or recipe'):
+            ValTables(roster,mixture=[first,dict(next_attempt,audio_sha256='b'*64)])
+
     def test_any_missing_primary_fidelity_excludes_both_on_that_row_only(self):
         roster,_,mix,voice=fixture_inputs(self.roster)
         next(r for r in mix if r['row_id']==IDS[1] and r['arm']==ARMS[4])['mmsnr']=float('inf')

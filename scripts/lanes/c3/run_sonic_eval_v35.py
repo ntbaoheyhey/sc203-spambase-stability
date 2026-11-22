@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from run_sonic_selector_v35 import DATASET, DESIGN, PIPELINE_SHA, REV, ROSTER, ROSTER_SHA, STAGE, release_render, submit_render
+from run_sonic_selector_v35 import DATASET, DESIGN, PIPELINE_SHA, REV, ROSTER, ROSTER_SHA, STAGE, record_pr5, release_render, submit_render
 from sonic_val_population_v35 import git
 
 PIN = '3696f8f3b91fa6f845835fa2fc24acfa289d9786'
@@ -110,6 +110,7 @@ def main():
     if a.action == 'collect-pr5':
         collect(a.owner,a.name,{'manifest.json','codec.json'},'val_eval_pr5',OUT / a.name,
                 include_failed=True,optional_on_failure={'codec.json'})
+        record_pr5(OUT,a.owner,a.name)
         return
     spec = stage_spec(shards)
     if a.action == 'submit-pr5':

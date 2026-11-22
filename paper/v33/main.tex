@@ -68,40 +68,40 @@ We compare a decoder reading $X$ with blending $X$ and the frozen
 output $S$ at matched quality~\cite{blau} (Table~\ref{tab:matchedmethod}).
 We also localize vocal changes relative to clean $C$ with three separators.
 
-SonicMasterDataset is the primary corpus. We reserved 24 validation
-tracks for input-separator selection and 307 separate tracks for evaluation
-(279 FOCUS/vocal, 213 vocal). Validation loss can guide upstream checkpoint
-choice, so exposure of the released weights remains uncertain.
-MedleyDB supplies recorded vocals for a supplementary check.
+SonicMasterDataset is primary. We reserved 24 validation tracks for
+input-separator selection and 307 for evaluation (279 FOCUS/vocal,
+213 vocal). Validation loss can guide upstream checkpoint choice, so
+exposure of the released weights is uncertain. MedleyDB supplies
+recorded vocals.
 
 \begin{table}[ht]
 \centering
 \renewcommand{\thetable}{M}
 \begingroup
-\small
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\columnwidth}{@{}Y c c@{}}
+\footnotesize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-Endpoint & SonicMaster Dev & MedleyDB s001\\
+Endpoint & SonicMaster Dev & s001 pooled & s001 dark EQ\\
 \midrule
-Mel-SSIM & $+.070\,[.037,.090]$ & \pending\, $[-.217,-.010]$\\
-MMSNR (dB) & $+.268\,[-.027,.627]$ & \pending\, $[-14.282,-.082]$\\
-ViSQOL & $+.091\,[.048,.128]$ & \pending\, $[-.502,-.199]$\\
-HTDemucs vocal & $+.067\,[.051,.088]$ & \pending\\
-SCNet-small & $+.057\,[.037,.078]$ & \pending\\
-Mel-Band RF & $+.070\,[.055,.088]$ & \pending\\
+Mel-SSIM & \scoreci{+.070}{.037}{.090} & \scoreci{\text{---}}{-.217}{-.010} & \scoreci{+.005}{-.176}{.055}\\
+MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & \scoreci{\text{---}}{-14.282}{-.082} & \scoreci{-.261}{-10.824}{.734}\\
+ViSQOL & \scoreci{+.091}{.048}{.128} & \scoreci{\text{---}}{-.502}{-.199} & \scoreci{-.922}{-1.032}{-.607}\\
+HTDemucs & $+.067\,[.051,.088]$ & \pending & \pending\\
+SCNet-small & $+.057\,[.037,.078]$ & \pending & \pending\\
+Mel-Band RF & $+.070\,[.055,.088]$ & \pending & \pending\\
 \bottomrule
-\end{tabularx}
+\end{tabular*}
 \endgroup
-\caption{At matched mixture PQ, positive effects mean higher H-C1
-fidelity or smaller vocal distance than blend. Development used
-28 tracks/140 mixtures (9,768 matches) and 17/119 vocals against
-$z(C)$ (9,950). On s001 (5 tracks/20 variants), mean H-C1 PQ was
-6.907, above the blend maximum of 6.777. The mixture point estimates
-are undefined. Of 10,000 draws, 865 matched by track and 832 by artist.
-Brackets give conditional 95\% track intervals. External H-C1 vocal and
-primary SonicMaster VAL effects (279 mixture and 213 vocal tracks
-registered) await paired scores.}
+% C3, sc203-c3-v34-ext-quality-matched-s001-r1/matched.csv.
+\caption{Positive effects favor H-C1 over matched blend. Development
+had 9,768 matches on 28 tracks/140 mixtures and 9,950 for vocals
+against $z(C)$ on 17/119. On five MedleyDB tracks (s001), pooled
+H-C1 PQ exceeded the blend maximum (6.907 vs.\ 6.777, 20 variants,
+865 track and 832 artist matches). Only dark EQ matched by fault
+($\alpha=.234$, 5 variants, 9,127 matches). Brackets are 95\% track
+intervals conditional on a match in 10,000 draws. External vocals and
+primary VAL await paired scores.}
 \label{tab:matchedmethod}
 \end{table}
 
@@ -690,25 +690,25 @@ D3 & 0.000 & 2.519 & 1.4392\\
 
 \subsection{Confirmation and Transfer}
 % C3-v35-037, sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv.
-On 28 FOCUS tracks (140 pairs), we modeled gains of 0.03 Mel-SSIM
-and 0.5 dB against both comparators with zero safeguard shifts.
-At $n=256$, 9,991/10,000 draws passed four fidelity tests, 3,404
-passed ten tests and 2,291 passed all twelve. The ten-test ceiling
-kept the gate closed. Full-rule power at $n=64,90,128,192,256$ was
-0.09, 0.47, 2.77, 10.55 and 22.91\% (95\% Monte Carlo interval
-at 256, 22.10--23.74\%).
+The simulation on 28 FOCUS tracks (140 pairs) assumes gains of
+0.03 Mel-SSIM and 0.5 dB over both comparators and zero safeguard
+shifts. At $n=256$, four, ten and all twelve tests passed in 9,991,
+3,404 and 2,291 of 10,000 draws. The ten-test ceiling kept the gate
+closed. Full-rule power at $n=64,90,128,192,256$ was 0.09, 0.47,
+2.77, 10.55 and 22.91\% (95\% Monte Carlo interval at 256,
+22.10--23.74\%).
 
 % C1-148: dft0_pq_power.csv, ZERO, represented label profiles.
-FIT label profiles covered 231/256 gate tracks. At zero PQ shift,
-pooling variance for seven singleton profiles gave 21.79\% power
-for PQ at $n=231$ (margin $-0.05$, $\alpha=0.0125$).
+FIT label profiles covered 231/256 gate tracks. Pooling seven singleton
+profiles gave 21.79\% PQ power at zero shift ($n=231$, margin
+$-0.05$, $\alpha=0.0125$).
 
 % C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
-Primary VAL uses each separator's clean vocal $z(C)$ on up to 213
-tracks. MedleyDB uses recorded vocals (Table~\ref{tab:confirm}).
-\splitname{Confirm} runs once. Official requires signed F8 and pinned hashes.
+Primary VAL uses $z(C)$ (213 registered vocal tracks), MedleyDB the
+recorded stem (Table~\ref{tab:confirm}). \splitname{Confirm} runs once.
+Official requires signed F8 and pinned hashes.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \begingroup
 \footnotesize
@@ -718,25 +718,29 @@ tracks. MedleyDB uses recorded vocals (Table~\ref{tab:confirm}).
  & HTDemucs & SCNet-small & Mel-Band RF\\
 \midrule
 \multicolumn{4}{@{}l}{\emph{s001 quartet (5 tracks, 20 variants, 5 artist credits)}}\\
-$X$ & $.906$ & $.871$ & $.882$\\
-$C$ & $.460$ & $.390$ & $.376$\\
-$C_v$ & $.856$ & $.821$ & $.940$\\
-$S$ & $1.081$ & $1.040$ & $1.102$\\
+$X\to S$ & $.906\to1.081$ & $.871\to1.040$ & $.882\to1.102$\\
+$C\to C_v$ & $.460\to.856$ & $.390\to.821$ & $.376\to.940$\\
 $C_v-C$ & $.397\,[.353,.441]$ & $.431\,[.383,.492]$ & $.564\,[.421,.800]$\\
 $S-X$ & $.175\,[.095,.264]$ & $.169\,[.096,.263]$ & $.221\,[.108,.370]$\\
+\multicolumn{4}{@{}l}{\emph{$S-X$ by fault (5 tracks, 5 variants per row)}}\\
+Dark EQ & $.38\,[.26,.46]$ & $.38\,[.25,.50]$ & $.45\,[.30,.58]$\\
+Xband & $.20\,[.05,.37]$ & $.17\,[.05,.28]$ & $.23\,[.03,.47]$\\
+Comp. & $.48\,[.34,.62]$ & $.49\,[.34,.64]$ & $.53\,[.35,.69]$\\
+Volume & $-.36\,[-.57,-.14]$ & $-.36\,[-.57,-.14]$ & $-.32\,[-.57,-.08]$\\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Clean codec round trip (38 tracks, 30 artist credits)}}\\
 $C\to C_v$ & $.429\to.764$ & $.377\to.734$ & $.375\to.782$\\
-$C_v-C$, track & $.335\,[.295,.372]$ & $.357\,[.313,.398]$ & $.407\,[.346,.470]$\\
-$C_v-C$, artist & $.341\,[.293,.388]$ & $.367\,[.313,.418]$ & $.415\,[.338,.493]$\\
+$\Delta$, track & $.335\,[.295,.372]$ & $.357\,[.313,.398]$ & $.407\,[.346,.470]$\\
+$\Delta$, artist & $.341\,[.293,.388]$ & $.367\,[.313,.418]$ & $.415\,[.338,.493]$\\
 \bottomrule
 \end{tabular*}
 \endgroup
-\caption{MedleyDB vocal distances to the recorded stem. On s001,
-restored $S$ was farther than degraded $X$ for all three separators.
-Each contrast pairs the same tracks. Track and artist weights give the
-same s001 point estimates. The clean-only panel uses 38/40 tracks.
-Brackets give descriptive 95\% intervals from 10,000 resamples.}
+% C3-v35-067, sc203-c3-v34-ext-loc-s001-k4-r1/localisation.csv.
+\caption{Mean vocal distance to the recorded stem. Every separator
+gave a smaller distance after volume correction and a larger distance
+for the other three faults. Each s001 track has a distinct artist
+credit. For the clean-only panel $\Delta=C_v-C$. Brackets give pointwise
+95\% intervals from 10,000 track or credited-artist resamples.}
 \label{tab:confirm}
 \end{table}
 

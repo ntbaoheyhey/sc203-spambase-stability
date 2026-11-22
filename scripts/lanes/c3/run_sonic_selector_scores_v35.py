@@ -19,6 +19,8 @@ WORKER = Path('src/lanes/c3/sonic_selector_scores_v35.py')
 def restored_audio(row, render_ref, owners):
     loc = locator(row['audio'])
     producer, slug = loc['ref'].split('/')
+    if re.fullmatch(r'sc203-c2-v35-selector-val24-timing-r[1-9][0-9]*',slug):
+        raise ValueError('A separate timing replicate cannot supply selector quality scores')
     if (producer not in owners or not slug.startswith('sc203-c2-v35-selector-') or loc['version'] != 1
             or not re.fullmatch(r'[0-9a-f]{64}',loc.get('sha256',''))):
         raise ValueError('Expected a checksummed private C2 selector waveform')
@@ -30,6 +32,10 @@ def restored_audio(row, render_ref, owners):
 
 
 def specification(args):
+    raw = args.render_manifest.read_bytes()
+    m = json.loads(raw)
+    if m.get('selector_purpose') not in (None,'quality'):
+        raise ValueError('Selector quality scoring needs the original quality render')
     source = ROSTER.read_bytes()
     if hashlib.sha256(source).hexdigest() != ROSTER_SHA:
         raise ValueError('Selector score request differs from the frozen roster')
@@ -47,8 +53,6 @@ def specification(args):
     model_arms = pipeline['selection']['input_separator_arm_ids']
     weights = pipeline['separator_set']['weight_sha256']
     expected = {r['row_id']: r for r in sources}
-    raw = args.render_manifest.read_bytes()
-    m = json.loads(raw)
     origin = m['input_manifest']
     owner, slug = args.render_ref.split('/')
     owners = set(lease_record()['leases']['C2'])

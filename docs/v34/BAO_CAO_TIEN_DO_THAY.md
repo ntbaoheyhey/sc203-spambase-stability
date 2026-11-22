@@ -65,6 +65,17 @@ Khi cân đều nghệ sĩ, sáu ước lượng điểm của từng bộ tách
 | SCNet-small | +0,43134 [+0,38309 đến +0,49213] | +0,16911 [+0,09738 đến +0,26337] |
 | Mel-Band RoFormer | +0,56399 [+0,42092 đến +0,79995] | +0,22063 [+0,10840 đến +0,37005] |
 
+**Lỗi âm lượng có chiều thay đổi khác ba lỗi còn lại.** Trên cùng năm bài của lô s001, cả ba bộ tách đều cho khoảng cách trung bình tới giọng thu gốc giảm từ X sang S khi lỗi là volume. Khoảng cách tăng với dark, xband và compression. Mỗi bài góp một biến thể vào từng hàng. C và Cv dùng chung giữa bốn lỗi của bài nên hiệu Cv − C đã ghi ở bảng gộp cũng áp dụng cho từng hàng này.
+
+| Lỗi · 5 bài / 5 biến thể | S − X theo HTDemucs [CI95] | SCNet-small [CI95] | Mel-Band RoFormer [CI95] |
+|---|---:|---:|---:|
+| Dark | +0,37981 [+0,26429 đến +0,45550] | +0,37739 [+0,24643 đến +0,50152] | +0,45247 [+0,30115 đến +0,57597] |
+| Xband | +0,20289 [+0,04613 đến +0,36666] | +0,16777 [+0,04910 đến +0,28289] | +0,22994 [+0,03462 đến +0,47498] |
+| Compression | +0,47611 [+0,34301 đến +0,61541] | +0,49249 [+0,34380 đến +0,64118] | +0,52501 [+0,35123 đến +0,68874] |
+| Volume | −0,35700 [−0,56940 đến −0,13879] | −0,36122 [−0,56939 đến −0,14315] | −0,32490 [−0,57227 đến −0,07753] |
+
+Dấu âm nghĩa là giọng tách từ S gần stem thu gốc hơn so với giọng tách từ X. Mỗi khoảng là CI95 mô tả cho một bộ tách và một lỗi, từ 10.000 lượt lấy lại bài. Năm bài này cũng là năm tên nghệ sĩ riêng biệt. Thước đo so dạng sóng ở gain gốc, nên thay đổi mức âm cũng có thể làm thay đổi khoảng cách. [Định nghĩa khoảng cách](../../scripts/v29/localisation_metric_helpers.py) · [Mức của cả bốn phiên bản, hai hiệu ghép và CI95 theo bài hoặc nghệ sĩ cho từng lỗi](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-k4-r1/localisation.csv)
+
 **Tách rồi phục hồi có giúp giọng hát không?** Nhánh N của Method B đã đóng theo luật khoanh vùng. Trong D3, hai cách phối dùng chung giọng mà SonicMaster đã phục hồi từ đầu vào lỗi X. SEP_SM ghép giọng đó với phần nhạc nền của X cũng đã qua phục hồi. SEP_SM_V ghép với phần nền còn lại khi lấy bản phối S trừ đi giọng tách từ S. [Cách tạo hai bản phối](../../src/lanes/c4/baselines/v33_transforms.py)
 
 HTDemucs tách lại giọng từ từng bản phối cuối. Nhóm đo Multi-Mel-SNR so với giọng HTDemucs tách từ bản sạch C. Vì bộ tách nhận cả bản phối, thay phần nền có thể làm đổi điểm giọng dù hai cách phối dùng chung tín hiệu giọng đã phục hồi. Audiobox PQ chấm toàn bản phối. Hai hiệu đều so với S trên cùng biến thể lỗi. Để đi tiếp, hiệu PQ trung bình phải đạt ít nhất −0,05 và cận dưới CI95 của hiệu Multi-Mel-SNR giọng phải lớn hơn 0 dB. [Phép tách và chấm giọng](../../src/lanes/c3/eval/vocal_worker_v33.py)
@@ -112,12 +123,14 @@ C3 đã thu 320 giá trị ViSQOL của blend và 340 thành phần CLAP, gồm 
 
 Khi ghép riêng từng lỗi ở PQ của chính lỗi đó, chỉ dark có giao trên đường trung bình (α=0,23441). Mỗi hàng dưới đây gồm năm bài và một biến thể mỗi bài. Dấu gạch ngang ở ước lượng điểm nghĩa là PQ trung bình nằm ngoài lưới. Dải trong ngoặc lấy từ các lượt có giao của chính hàng đó.
 
-| Lỗi · 5 bài / 5 biến thể mỗi hàng | PQ đích | ΔMel-SSIM, điểm [khoảng 95% có giao] | ΔMulti-Mel-SNR (dB), điểm [khoảng 95% có giao] | Có giao / thiếu giao, cân đều bài |
-|---|---:|---:|---:|---:|
-| Dark | 6,85768 | +0,00493 [−0,17625 đến +0,05466] | −0,26115 [−10,82434 đến +0,73385] | 9.127 / 873 |
-| Xband | 6,71732 | — [−0,00677 đến +0,15758] | — [−1,25076 đến +0,69599] | 3.244 / 6.756 |
-| Compression | 6,89998 | — [−0,18857 đến +0,11128] | — [−0,53191 đến +1,04229] | 2.695 / 7.305 |
-| Volume | 7,15392 | — [−0,27043 đến +0,03136] | — [−48,56210 đến +0,27454] | 894 / 9.106 |
+| Lỗi · 5 bài / 5 biến thể mỗi hàng | PQ đích | ΔMel-SSIM, điểm [khoảng 95% có giao] | ΔMulti-Mel-SNR (dB), điểm [khoảng 95% có giao] | ΔViSQOL (MOS-LQO), điểm [khoảng 95% có giao] | Có giao / thiếu giao, cân đều bài |
+|---|---:|---:|---:|---:|---:|
+| Dark | 6,85768 | +0,00493 [−0,17625 đến +0,05466] | −0,26115 [−10,82434 đến +0,73385] | −0,92227 [−1,03161 đến −0,60670] | 9.127 / 873 |
+| Xband | 6,71732 | — [−0,00677 đến +0,15758] | — [−1,25076 đến +0,69599] | — [−0,06408 đến +0,18150] | 3.244 / 6.756 |
+| Compression | 6,89998 | — [−0,18857 đến +0,11128] | — [−0,53191 đến +1,04229] | — [−1,27664 đến −0,15016] | 2.695 / 7.305 |
+| Volume | 7,15392 | — [−0,27043 đến +0,03136] | — [−48,56210 đến +0,27454] | — [−0,05907 đến +0,20012] | 894 / 9.106 |
+
+Ở lỗi dark, ViSQOL của H-C1 thấp hơn blend tại cùng PQ trên năm bài. Hai CI95 của Mel-SSIM và Multi-Mel-SNR ở hàng này đều chứa 0. [Điểm và khoảng có điều kiện của từng lỗi](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-quality-matched-s001-r1/matched.csv)
 
 Bảng sẽ được cập nhật trên các bài ghép đủ của toàn panel. Với giọng, dấu dương nghĩa là giọng của H-C1 gần stem thu gốc V hơn giọng của blend tại PQ bản phối trên cùng các hàng. Điểm bản phối của năm bài đầu chưa trả lời câu hỏi trên 40 bài hoặc trên panel giọng. [Thiết kế C1-163](../v35/C1_163_EXT.md)
 
