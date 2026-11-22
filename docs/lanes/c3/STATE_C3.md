@@ -1,16 +1,15 @@
-Phần I MedleyDB đã xong trên 38 bài/30 nghệ sĩ/152 biến thể ghép đủ trong 40 bài đăng ký. Cả ba bộ tách cho S xa stem gốc hơn X khi gộp bốn lỗi, riêng volume cho hướng ngược lại.
-UTC 2026-11-22T23:08:59Z
-SC203-20261122-FILEONLY-R1-C3. Đã xử lý C1-184–192, C1-186-PIN, C1-188-CLOSED, C2-206/211/214/216/217/220/224 và C4-VAL-C1-186-INDEX-R1 và v008/v009 của lô C4 962c0e92b6db. Bàn giao bằng OUTBOX rồi con trỏ INBOX cùng ID.
-C1-186 tại 541cd94dc9 giữ 303 bài/2.121 biến thể. FOCUS/vocal còn 275/1.562, vocal còn 211/1.477. Hai tập có credit tương ứng 271 bài/1.534 hàng/258 tên và 207/1.449/196. C1-185 có 5 liên kết trên 4 ID VAL và 2 cặp chưa phân định.
-C1-187 dùng 28/17 bài pilot DEV_FIT từ r2. K4 khớp 60 hàng thiết kế, 5 endpoint với 200 × 500 lượt và 30 kịch bản khoanh vùng. Mỗi endpoint có 10.000/10.000 lượt giao từ pilot cố định. Pilot ngoài dùng được 198/200 ở bản phối và 200/200 ở vocal. Số điểm VAL đã mở bằng 0.
-C1 đã đóng C1-188 trên nhánh tích hợp. C3-v35-075/076/077 có trong 8f132fee9b và C3-v35-078 đã tích hợp ở bfc9ba620b. Fixture dùng 0 điểm VAL thật.
-Selector chất lượng có 168/168 đầu vào PR5 r1. Lượt phục hồi chất lượng trên doanemily đang RUNNING, mốc giao 0/504. C2-216 đã giao đủ 141/141 H-C1 E001, 24 bài, gồm 19 bài/133 hàng vocal.
-C1-190/191 và C2-217/220. Đã giao script PR5 đã khóa, C2 chạy trên doanemily. C3 xác minh v1 thật: đủ 168 row_id/prompt/nhãn, tất cả PENDING, 0 locator, driver 2 T4 và CUDA 1. Kiểm thiết bị 2,210345251 giây. Thời gian từ nạp model còn thiếu.
-E001: 423/423 ô H-C1 và 6.768/6.768 ô blend READY trên 24 bài/141 hàng, 2.397 khóa waveform. Bảng mix private C1-186 dùng bốn stream và cache X, chỉ thu coverage/status. Quartet 19 bài và lô vocal H-C1 + nội điểm A (3.045 ô) đang chạy.
-PR5 e002–e004 đã giao 418 hàng trên 72 bài cùng 72 Cv sạch (57 bài/399 hàng vocal). Cộng e001 đủ 96 bài/559 hàng. PR5 e005–e008 và e009–e012 còn RUNNING. Đã nộp chấm kín S e002–e004 cho 418 hàng/1.254 ô, API trả RUNNING. C4-v008/v009 của lô mới có 406 nội điểm trên 29 hàng e002 đưa vào lô mix A.
-MedleyDB đủ 160 X/S/latent và 2.560 khóa blend với năm chỉ số bản phối. C2-224 giao s006, H-C1 có 120/160 waveform trên 30/40 bài. S005 đã có đủ 100 thành phần; s006 có 20 waveform mới đưa vào lượt điểm bản phối.
-K4 s001–s005 dùng tám ref gốc trên 25 bài/21 nghệ sĩ/100 biến thể. PQ H-C1 7,34979 vượt miền 7,13492–7,30122. Hiệu gộp chưa xác định. Có 160/10.000 lượt theo bài và 260/10.000 theo nghệ sĩ có giao. Cả hai endpoint có 0 lượt vừa có giao vừa có hiệu dương.
-Phần I giọng EXT đã thu đủ X/S cho 40 bài. Khi cân đều bài, S−X lần lượt +0,10345/+0,09877/+0,11870. Cả ba CI95 trên 0. Giữ hai đoạn im và ghi chú Sister Cities. C1-161 riêng 38/30, dịch chuyển Mel-Band trực tiếp 37/29.
-Phần II so H-C1 với blend tại PQ khớp có đủ vocal và ViSQOL trên 5 bài s001. Hai lượt chất lượng nội điểm EXT đang RUNNING. Bảng FAD 20 bài chờ 840 vector nội điểm s002–s004.
-G1 đóng, DEV_GATE 0 lần mở và 0 điểm. D3 đã KILL trên 15 bài/105 biến thể DEV_FIT. Giữ heartbeat sc203-c3-t-th-c mỗi 15 phút và dispatcher collect-only dưới caffeinate.
+SonicMaster VAL đã có đủ đầu vào PR5 và Cv cho cả 12 shard. E001 đã ghép đủ H-C1 và 16 nút blend trên 24 bài/141 biến thể ở cả ba cách cân.
+UTC 2026-11-22T23:47:51Z
+SC203-20261122-FILEONLY-R1-C3. Thư đã xử lý tới C1-195, gồm C1-192-CLOSED và C1-193, C2-225/227 cùng các mục C4 v008–v019 và v030 thuộc lô 962c0e92b6db. Ghi trọn mục trong OUTBOX rồi đặt con trỏ cùng ID ở INBOX.
+C1-186 tại 541cd94dc9 giữ 303 bài/2.121 biến thể sau khi loại bốn ID trùng bản thu. FOCUS hoặc vocal có 275/1.562, vocal có 211/1.477. Hai tập biết credit lần lượt có 271 bài/1.534 hàng/258 tên và 207/1.449/196.
+E005–E008 đủ 504/504 trên 96 bài, 96 Cv, trong đó 495 hàng/94 bài đủ điều kiện. E009–E012 đủ 517/517 trên 87 bài, 87 Cv, gồm 508 hàng/85 bài đủ điều kiện. C2 và C4 đã nhận hai lô bằng tệp. Tổng 279 bài/1.580 hàng thực thi, 275 bài/1.562 hàng đủ điều kiện và đủ 211 bài/1.477 hàng vocal.
+C1-192 đã tích hợp tại ad4a73204f. E001 có 7.191/7.191 ô READY ở 17 arm. Bảng thật đã kiểm 4.512 thành phần gốc, xuất 15 hàng coverage. Ba cách cân đều giữ 24 bài/141 hàng/24 credit. Còn 1.421 hàng đủ điều kiện thiếu phép đo trong bảng này. Chỉ thu status/coverage trước quyết định selector.
+C1-195 đã gắn đường dẫn WAV với row_id và bộ tách. Đạt 12/12 locator DEV_FIT gốc và 12/12 ca tái dùng, từ chối cả hai hoán đổi của C1. Bộ kiểm thử đã chạy đạt 81/81.
+Selector chất lượng có 168/168 đầu vào PR5. C2 báo lúc 23:40 UTC đã giao 0/504 waveform. C3 r2/r3 và PR5 thời gian C2 v1 đều có hai T4 qua driver, một qua CUDA, 0/168 hàng. Thời gian từ nạp model chưa xác định.
+VAL lúc 23:45 UTC ngày 22/11. Quartet E001 và vocal A/B đang RUNNING. E002–E004 đã có 1.254/1.254 ô S trên 72 bài/418 hàng. Hai lô blend A/B và S E005–E008 đang RUNNING. Hai lô blend dùng 406 và 2.198 nội điểm riêng. Các giao mới sau B ghi ở NEXT_ACTIONS.
+MedleyDB Phần I đã ghép đủ 38 bài/30 nghệ sĩ/152 biến thể trong 40 bài đăng ký. S xa stem thu gốc V hơn X ở cả ba bộ tách khi gộp bốn lỗi. Riêng volume đảo hướng. Giữ mẫu số 37/29 cho dịch chuyển trực tiếp của Mel-Band.
+MedleyDB Phần II có 2.560 khóa blend và 120/160 bản H-C1 từ C2. S006 đã có đủ 100/100 thành phần trên năm bài/20 biến thể. Nguồn K4 đã đủ cho 30 bài. K4 tại cùng PQ gần nhất vẫn là 25 bài/21 nghệ sĩ, 160/10.000 lượt cân bài và 260/10.000 lượt cân nghệ sĩ có giao. Hiệu gộp trên đường trung bình chưa xác định.
+Vocal và ViSQOL ở PQ khớp mới đủ năm bài. Hai lượt chất lượng nội điểm EXT đang chạy. FAD 20 bài có 600/1.440 dấu CLAP. C2-225 đã nhận quyền private, C2-227 báo S007 được 0/20 trên sirvesta128. C2 chuẩn bị S007 r2 và S008 r1 trên doanemily.
+C1-187 đã kiểm 60 hàng thiết kế, năm endpoint và 30 kịch bản trên pilot DEV_FIT, mở 0 điểm VAL. G1 đóng, DEV_GATE 0 lần mở/0 điểm. D3 đã KILL trên 15 bài/105 biến thể. OFFICIAL cần F8 đã ký.
+Heartbeat sc203-c3-t-th-c mỗi 15 phút. Dispatcher collect-only dưới caffeinate. Danh sách ref và cách thu ở NEXT_ACTIONS.
 END_REASON=ACTIVE_WORK
