@@ -25,6 +25,7 @@ FILES = ("scripts/lanes/c4/ext_blend_v35.py", "scripts/lanes/c4/sonicmaster_cli_
          "scripts/lanes/c4/dispatch_io.py", "src/lanes/c4/baselines/v33_transforms.py")
 DEV_ROW = "1184762_deg1"
 DEV_REF = "vanthinhh/sc203-c3-v33-latent-fit4-r1"
+DEV_EVIDENCE = "16ff8a219dceab81e292d5895d0d52d3ca37552e"
 
 
 def digest(data):
@@ -48,9 +49,12 @@ def recipes(shard):
 
 
 def development():
+    def frozen_record(path):
+        return json.loads(subprocess.check_output(["git", "show", f"{DEV_EVIDENCE}:{path}"]))
+
     dev = BASE / "inputs/v33"
-    row = next(r for r in read_json(dev / "devfit_p001.json")["rows"] if r["pair_id"] == DEV_ROW)
-    release = read_json(dev / "devfit_p001_delivery.json")["releases"]["latent"]
+    row = next(r for r in frozen_record(dev / "devfit_p001.json")["rows"] if r["pair_id"] == DEV_ROW)
+    release = frozen_record(dev / "devfit_p001_delivery.json")["releases"]["latent"]
     if release["ref"] != DEV_REF or release["version"] != 1:
         raise ValueError("Unexpected development input source")
     recipe = dict(row_id=DEV_ROW, source_id=row["source_id"], effect="DEV_FIT", prompt=row["prompt"])
@@ -58,9 +62,9 @@ def development():
     for arm in ("X", "S"):
         pin = row["inputs"][arm]
         item[arm.lower()] = dict(ref=DEV_REF, version=1, path=pin["path"], sha256=pin["sha256"])
-    coarse = read_json(JOBS / "c4-v33-blend_m1-p001-r1/collected/c4-v33-fit/result.json")
+    coarse = frozen_record(JOBS / "c4-v33-blend_m1-p001-r1/collected/c4-v33-fit/result.json")
     coarse_row = next(r for r in coarse["rows"] if r["pair_id"] == DEV_ROW)
-    mid = read_json(JOBS / "c4-v34-blend-mid32-r1/collected/c4-v34/result.json")
+    mid = frozen_record(JOBS / "c4-v34-blend-mid32-r1/collected/c4-v34/result.json")
     mid_row = next(r for r in mid["rows"] if r["row_id"] == DEV_ROW)
     pcm = {}
     for level in LEVELS:
@@ -79,14 +83,18 @@ def prior_manifests(shard, *, require_collected=False):
     """Earlier partial releases retain their waveform locators, including after a terminal worker error."""
     manifests = []
     for folder in sorted(JOBS.glob(f"c4-v35-ext-blend-{shard}-*")):
-        job = read_json(folder / "manifest.json")
-        if job["authority"]["design_commit"] != DESIGN:
-            continue
-        if require_collected and not job.get("end_utc") and job["status"] != "SUBMISSION_REJECTED":
-            raise ValueError(f"Reconcile {folder.name} before starting another release for {shard}")
+        job_path = folder / "manifest.json"
+        if job_path.is_file():
+            job = read_json(job_path)
+            if job["authority"]["design_commit"] != DESIGN:
+                continue
+            if require_collected and not job.get("end_utc") and job["status"] != "SUBMISSION_REJECTED":
+                raise ValueError(f"Reconcile {folder.name} before starting another release for {shard}")
         path = folder / "collected" / OUT / "manifest.json"
         if path.is_file():
-            manifests.append((folder, read_json(path)))
+            manifest = read_json(path)
+            if manifest["design_commit"] == DESIGN:
+                manifests.append((folder, manifest))
     return manifests
 
 
@@ -104,15 +112,47 @@ def source_versions(locator, rows):
     return versions
 
 
-def prepare(owner, *, release_path=None, locator=None, attempt=1):
+def released_json(owner, locator):
+    """Fetch only the small JSON at the exact published version. Signed URLs stay in memory."""
+    import requests
+    from kagglesdk.kernels.types.kernels_api_service import ApiDownloadKernelOutputRequest
+    from account_pool_c4 import metadata
+    from kaggle_access import authenticate
+    checked_locator(locator)
+    c4_guard(owner)
+    if Path(locator["path"]).suffix != ".json":
+        raise ValueError("The release locator must identify a JSON manifest")
+    api = authenticate(owner)
+    if not metadata(api, "kernel", locator["ref"])["private"]:
+        raise ValueError("Expected a private release")
+    request = ApiDownloadKernelOutputRequest()
+    request.owner_slug, request.kernel_slug = locator["ref"].split("/")
+    request.version_number, request.file_path = locator["version"], locator["path"]
+    payload = bytearray()
+    try:
+        with api.build_kaggle_client() as client:
+            with client.kernels.kernels_api_client.download_kernel_output(request) as response:
+                response.raise_for_status()
+                for chunk in response.iter_content(65536):
+                    payload.extend(chunk)
+                    if len(payload) >= 5_000_000:
+                        raise ValueError("Release exceeds the project's small-metadata limit")
+    except requests.RequestException as exc:
+        raise RuntimeError(f"Unable to read the released JSON: {type(exc).__name__}") from None
+    return bytes(payload)
+
+
+def prepare(owner, *, release_path=None, locator=None, attempt=1, viewer="vanthinhh"):
     check_local(ROOT)
     if attempt < 1:
         raise ValueError("Attempt must be positive")
-    if release_path is None:
+    if locator is None:
+        if release_path is not None:
+            raise ValueError("An EXT release needs its original locator")
         spec, release = development()
     else:
         checked_locator(locator)
-        data = Path(release_path).read_bytes()
+        data = Path(release_path).read_bytes() if release_path is not None else released_json(owner, locator)
         release = json.loads(data)
         shard = release["shard_id"]
         if locator.get("sha256", digest(data)) != digest(data):
@@ -123,7 +163,8 @@ def prepare(owner, *, release_path=None, locator=None, attempt=1):
     inputs = check_release(release, DESIGN, shard, spec["expected"], development=shard == "dev")
     name = f"c4-v35-ext-blend-{shard}"
     if shard != "dev":
-        name += "-" + spec["manifest_sha256"][:12]
+        release_key = (locator["ref"], locator["version"], locator["path"], spec["manifest_sha256"])
+        name += "-" + digest(json.dumps(release_key).encode())[:12]
     folder = JOBS / f"{name}-r{attempt}"
     ref = owner + "/sc203-" + folder.name
     c4_guard(owner, ref)
@@ -131,6 +172,12 @@ def prepare(owner, *, release_path=None, locator=None, attempt=1):
     with (SCRATCH / f"ext-blend-{shard}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if folder.exists():
+            if not (folder / "manifest.json").is_file():
+                published = read_json(folder / "collected" / OUT / "manifest.json")
+                summary = read_json(folder / "collected" / OUT / "result.json")
+                if published["input_manifest"] != spec["input_manifest"] or summary["kernel_ref"] != ref:
+                    raise ValueError(f"Archived package differs at {folder}")
+                return folder
             job = read_json(folder / "manifest.json")
             if job["kernel_ref"] != ref or job["input_manifest"] != spec["input_manifest"] or job["manifest_sha256"] != spec["manifest_sha256"]:
                 raise ValueError(f"Conflicting prepared release at {folder}")
@@ -142,7 +189,10 @@ def prepare(owner, *, release_path=None, locator=None, attempt=1):
         files = {path: subprocess.check_output(["git", "show", f"{revision}:{path}"], text=True) for path in FILES}
         if any(Path(p).read_text() != s for p, s in files.items()):
             raise ValueError("Commit the worker source before packaging this version")
-        spec.update(design_commit=DESIGN, freeze_commit=FREEZE, kernel_ref=ref, previous=previous,
+        checkpoint = dict(design_commit=DESIGN, shard_id=shard, freeze_commit=FREEZE,
+                          source_inputs={rid: pair for rid, (pair, _) in done.items()},
+                          rows=[row for _, grid in done.values() for row in grid])
+        spec.update(design_commit=DESIGN, freeze_commit=FREEZE, kernel_ref=ref, previous=[checkpoint] if done else [],
                     source_hashes={p: digest(s.encode()) for p, s in files.items()})
         script = build_source(files, spec, "ext_blend_v35")
         meta = dict(id=ref, title=ref.split("/")[1], code_file="run.py", language="python", kernel_type="script",
@@ -152,7 +202,7 @@ def prepare(owner, *, release_path=None, locator=None, attempt=1):
                    code_commit=revision, script_sha256=digest(script.encode()), timeout_s=3600,
                    result_path=OUT+"/result.json", collect_roots=[OUT], collect_paths=[OUT+"/result.json", OUT+"/manifest.json"],
                    input_manifest=spec["input_manifest"], manifest_sha256=spec["manifest_sha256"], source_versions=versions,
-                   start_utc=None, end_utc=None, shard_id=shard, claim_id="H-B", attempt=attempt,
+                   start_utc=None, end_utc=None, shard_id=shard, claim_id="H-B", attempt=attempt, output_viewer=viewer,
                    created_utc=datetime.now(timezone.utc).isoformat(), new_test_compute=False)
         staging = Path(tempfile.mkdtemp(dir=SCRATCH, prefix=name+"-"))
         (staging / "run.py").write_text(script)
@@ -195,8 +245,10 @@ def coverage():
         done = retained_rows([m for _, m in collected], DESIGN, shard, expected)
         locators = []
         for folder, manifest in collected:
-            job = read_json(folder / "manifest.json")
-            locators.append(dict(ref=job["kernel_ref"], version=job["version"], path=OUT+"/manifest.json",
+            ref = manifest.get("kernel_ref")
+            if not ref:
+                ref = read_json(folder / "collected" / OUT / "result.json")["kernel_ref"]
+            locators.append(dict(ref=ref, version=1, path=OUT+"/manifest.json",
                                  status=manifest["status"]))
         shards.append(dict(shard_id=shard, expected_keys=320, ready_keys=16*len(done),
                            missing_row_ids=sorted(expected.keys()-done.keys()), manifests=locators))
@@ -245,7 +297,10 @@ def deliver(folder, job):
     record(folder, "Đối chứng BLEND của SC203-20261122-C4", "C1-163, BLEND 16 mức, 14 FLOAT và hai alias",
            split, detail, claim_id="H-B", n_sources=result["n_sources"], gpu_hours=0, gpu_hours_basis="CPU")
     if split == "EXT":
+        from account_pool_c4 import grant_inputs
         ref = job["kernel_ref"]
+        output_refs = {r["audio"]["ref"] for r in manifest["rows"] if r["status"] == "READY" and r["alias_of"] is None}
+        grant_inputs({job["output_viewer"]}, kernels=sorted(output_refs | {ref}), output_release=True)
         pin = digest(manifest_path.read_bytes())
         reason_counts = {status: sum(r["status"] == status for r in manifest["rows"]) for status in ("PENDING", "ERROR")}
         append("C3", "C4-EXT-"+folder.name.removeprefix("c4-v35-ext-blend-"), "REQUEST",
@@ -264,10 +319,11 @@ if __name__ == "__main__":
     dev.add_argument("owner")
     ext = actions.add_parser("prepare")
     ext.add_argument("owner")
-    ext.add_argument("release", type=Path)
+    ext.add_argument("release", type=Path, nargs="?", help="Optional local copy of the C3 release JSON")
     ext.add_argument("--ref", required=True)
     ext.add_argument("--version", required=True, type=int)
     ext.add_argument("--path", required=True)
+    ext.add_argument("--viewer", default="vanthinhh", help="C3 scoring account in the current lease")
     for sub in (dev, ext):
         sub.add_argument("--attempt", type=int, default=1)
     send = actions.add_parser("submit")
@@ -281,10 +337,14 @@ if __name__ == "__main__":
         print(prepare(args.owner, attempt=args.attempt))
     elif args.action == "prepare":
         loc = dict(ref=args.ref, version=args.version, path=args.path)
-        print(prepare(args.owner, release_path=args.release, locator=loc, attempt=args.attempt))
+        print(prepare(args.owner, release_path=args.release, locator=loc, attempt=args.attempt, viewer=args.viewer))
     elif args.action == "submit":
         from launch_devfit_v34 import submit
-        submit(job_folder(ROOT, args.folder))
+        folder = job_folder(ROOT, args.folder)
+        if not (folder / "manifest.json").exists() and (folder / "collected" / OUT / "result.json").is_file():
+            print("Already collected", read_json(folder / "collected" / OUT / "result.json")["kernel_ref"])
+        else:
+            submit(folder)
     elif args.action == "deliver":
         folder = job_folder(ROOT, args.folder)
         print(deliver(folder, read_json(folder / "manifest.json")))

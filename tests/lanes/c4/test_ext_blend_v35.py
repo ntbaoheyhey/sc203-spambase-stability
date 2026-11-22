@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/lanes/c4"))
 import ext_blend_v35 as blend
 from ext_blend_job_v35 import source_versions
+from account_pool_c4 import ext_output_audience
+from guards import validate_lease
 
 
 def locator(path, version=1):
@@ -72,6 +74,17 @@ class ExtBlendContract(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Two versions"):
             source_versions(locator("manifest.json"),[dict(self.r1,x=locator("X.flac",2))])
 
+    def test_enriching_the_same_locator_keeps_the_original_ready_grid(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(blend, "render_row", side_effect=fake_audio):
+            out = Path(temp)
+            partial, *_ = blend.render(self.spec, self.release([self.r1], "PARTIAL"), [], out, out)
+            with_hash = dict(self.r1, x=dict(self.r1["x"], sha256="a"*64))
+            new_release = self.release([with_hash, self.r2], "FINAL")
+            final, fresh, reused, _ = blend.render(self.spec, new_release, [partial], out, out)
+        self.assertEqual((fresh, reused), (1, 1))
+        self.assertEqual(partial["rows"][:16], final["rows"][:16])
+        self.assertFalse(blend.same_file(with_hash["x"], dict(with_hash["x"], sha256="b"*64)))
+
     def test_locator_resolves_the_named_mount(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
@@ -82,6 +95,22 @@ class ExtBlendContract(unittest.TestCase):
             self.assertEqual(blend.mount_path(root,locator("items/s.txt")).read_text(),"frozen-release")
             with self.assertRaises(ValueError):
                 blend.checked_locator(locator("../s.txt"))
+            with self.assertRaises(ValueError):
+                blend.checked_locator(dict(locator("s.txt"), ref="../.."))
+
+    def test_private_release_is_owned_by_c4_and_viewed_only_by_c3(self):
+        lease = dict(authority="C1", version=4, leases={"C3": ["scorer"], "C4": ["renderer"]})
+        ref = "renderer/sc203-c4-v35-ext-blend-s001-0123456789ab-r1"
+        def checked(account=None, kernel_ref=None):
+            return validate_lease(lease, account, kernel_ref)
+        with patch("account_pool_c4.c4_guard", side_effect=checked):
+            ext_output_audience({"scorer"}, [ref])
+            with self.assertRaises(ValueError):
+                ext_output_audience({"outsider"}, [ref])
+            with self.assertRaises(ValueError):
+                ext_output_audience({"scorer"}, ["renderer/sc203-c4-v35-ext-blend-dev-r1"])
+            with self.assertRaises(RuntimeError):
+                ext_output_audience({"scorer"}, [ref.replace("renderer/", "elsewhere/")])
 
 
 if __name__ == "__main__":

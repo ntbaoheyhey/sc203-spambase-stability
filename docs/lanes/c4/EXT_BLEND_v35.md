@@ -11,14 +11,16 @@ C4 giao cho C3 một đường BLEND cố định trên chính X và S dùng cho
 
 ## Chạy lại theo shard
 
-Từ gốc worktree C4, dùng Python có Kaggle SDK của dự án. Lấy ba thành phần của locator từ thông báo phát hành của C3. Bản JSON nhỏ ở máy điều phối và manifest trên Kaggle được đối chiếu bằng SHA-256.
+Phép kiểm phát triển đã đạt trên một nguồn, một hàng có đủ cả 16 điểm. Lượt CPU private hoangan269/sc203-c4-v35-ext-blend-dev-r1 v1 dùng mã b0e6a822fa. Cả 16 hash trên đoạn chấm khớp bản DEV_FIT đã giao. Chạy lại từ manifest giữ nguyên 16 locator và ghi thêm 0 byte. [Kết quả và chi phí thực đo](../../../outputs/lanes/c4/jobs/c4-v35-ext-blend-dev-r1/collected/c4-ext-blend/result.json)
+
+Từ gốc worktree C4, dùng Python có Kaggle SDK của dự án. Lấy ba thành phần của locator từ thông báo phát hành của C3. Lệnh prepare có thể đọc trực tiếp JSON nhỏ từ đúng phiên bản Kaggle hoặc nhận bản JSON C3 đã thu làm đối số sau tên tài khoản. Worker đối chiếu SHA-256 với manifest thực tế trên Kaggle.
 
 ~~~sh
 python scripts/lanes/c4/ext_blend_job_v35.py prepare-dev hoangan269
 python scripts/lanes/c4/ext_blend_job_v35.py submit outputs/lanes/c4/jobs/c4-v35-ext-blend-dev-r1
-python scripts/lanes/c4/ext_blend_job_v35.py prepare "$c4_owner" "$c3_manifest_file" --ref "$c3_ref" --version "$c3_version" --path "$c3_manifest_path"
+python scripts/lanes/c4/ext_blend_job_v35.py prepare "$c4_owner" --ref "$c3_ref" --version "$c3_version" --path "$c3_manifest_path"
 python scripts/lanes/c4/ext_blend_job_v35.py submit "$c4_job_folder"
 python scripts/lanes/c4/ext_blend_job_v35.py coverage
 ~~~
 
-Lệnh prepare trả thư mục lượt chạy. Lệnh submit đối soát ref có sẵn, lease, phiên hoạt động kể cả QUEUED, quota và phiên bản nguồn private. Một checkpoint metadata được ghi sau mỗi hàng đủ 16 điểm. Lượt tiếp theo của cùng shard đọc các manifest đã thu và tái dùng locator cũ của hàng đã xong. Hai lượt của cùng shard được điều phối nối tiếp. Dispatcher thu manifest và result.json. Khi lượt EXT hoàn tất, collector cập nhật RUNS.csv và gửi C3 ref/version/path cùng độ phủ. Có thể gọi lại lệnh deliver trên thư mục lượt đã thu với cùng mã bàn giao.
+Lệnh prepare trả thư mục lượt chạy. Lệnh submit đối soát ref có sẵn, lease, phiên hoạt động kể cả QUEUED, quota và phiên bản nguồn private. Một checkpoint metadata được ghi sau mỗi hàng đủ 16 điểm. Lượt tiếp theo của cùng shard đọc các manifest đã thu và tái dùng locator cũ của hàng đã xong. Hai lượt của cùng shard được điều phối nối tiếp. Dispatcher thu manifest và result.json. Khi lượt EXT hoàn tất, collector cập nhật RUNS.csv, cấp quyền đọc private cho tài khoản chấm của C3 và gửi ref/version/path cùng độ phủ. Tài khoản nhận mặc định là vanthinhh. Tham số --viewer nhận tài khoản khác trong lease C3 khi lane chỉ định. Có thể gọi lại lệnh deliver trên thư mục lượt đã thu với cùng mã bàn giao.

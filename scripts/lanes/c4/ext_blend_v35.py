@@ -21,6 +21,8 @@ OUT = "c4-ext-blend"
 def checked_locator(loc):
     if not isinstance(loc, dict) or not re.fullmatch(r"[\w.-]+/[\w.-]+", loc.get("ref", "")):
         raise ValueError(f"Invalid Kaggle output locator: {loc}")
+    if any(part in (".", "..") for part in loc["ref"].split("/")):
+        raise ValueError("Expected a Kaggle owner and kernel slug")
     path = loc.get("path")
     if (type(loc.get("version")) is not int or loc["version"] < 1 or not isinstance(path, str)
             or not path or Path(path).is_absolute() or ".." in Path(path).parts):
@@ -32,6 +34,11 @@ def checked_locator(loc):
 
 def identity(loc):
     return loc["ref"], loc["version"], loc["path"]
+
+
+def same_file(left, right):
+    return (identity(left) == identity(right)
+            and not (left.get("sha256") and right.get("sha256") and left["sha256"] != right["sha256"]))
 
 
 def check_release(release, design, shard, expected, *, development=False):
@@ -179,7 +186,7 @@ def render(spec, release, previous, root, out):
                 state = row["status"] if row and row["status"] != "READY" else "PENDING"
                 reason = row["reason"] if row and row["reason"] else "Awaiting input or completed render"
                 records.extend(output_row(recipe, a, state, reason=reason) for a in LEVELS)
-        manifest = dict(design_commit=design, shard_id=shard, status=status,
+        manifest = dict(design_commit=design, shard_id=shard, status=status, kernel_ref=spec["kernel_ref"],
                         input_manifest=spec["input_manifest"], split=spec["split"], freeze_commit=FREEZE,
                         scoring_support=[0, SUPPORT], rows=records,
                         source_inputs={rid: pair for rid, (pair, _) in done.items()})
@@ -188,7 +195,7 @@ def render(spec, release, previous, root, out):
 
     for rid in sorted(done.keys() & inputs.keys()):
         row = inputs[rid]
-        if row["status"] != "READY" or any(done[rid][0][k] != row[k] for k in ("x", "s")):
+        if row["status"] != "READY" or any(not same_file(done[rid][0][k], row[k]) for k in ("x", "s")):
             raise ValueError(f"C3 changed an already rendered input for {rid}")
     for rid, row in inputs.items():
         if row["status"] != "READY" or rid in done:

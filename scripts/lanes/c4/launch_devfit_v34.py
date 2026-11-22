@@ -229,8 +229,6 @@ def submit(folder):
             return
         if m['status']!='PREPARED':
             raise ValueError('Prior submission intent or terminal outcome; reconcile before submitting')
-        if ext_blend:
-            verify_mounts(api, m['source_versions'])
         active=live_capacity(owner,api)
         available=quota(api)['available_hours']
         print(ref,'GPU sessions',active['gpu'],'CPU sessions',active['cpu'],'quota hours',available,flush=True)
@@ -240,6 +238,8 @@ def submit(folder):
             raise RuntimeError('Kaggle session limit or insufficient session time')
         check_local(ROOT)
         c4_guard(owner,ref)
+        if ext_blend:
+            verify_mounts(api, m['source_versions'])
         from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest
         request=ApiSaveKernelRequest()
         request.slug,request.new_title=ref,meta['title']
