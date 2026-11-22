@@ -1,0 +1,88 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts/lanes/c4"))
+import ext_blend_v35 as blend
+from ext_blend_job_v35 import source_versions
+
+
+def locator(path, version=1):
+    return dict(ref="source/frozen-release", version=version, path=path)
+
+
+def released(row_id):
+    return dict(row_id=row_id, source_id="track", effect="dark", prompt="same prompt", status="READY",
+                reason="", x=locator(row_id+"/X.flac"), s=locator(row_id+"/S.wav"), latent=locator(row_id+"/z.npz"))
+
+
+def fake_audio(root, out, row, ref):
+    records = []
+    for level in blend.LEVELS:
+        audio = {0: row["s"], 100: row["x"]}.get(level)
+        if audio is None:
+            audio = dict(ref=ref, version=1, path=f"{row['row_id']}/a{level}.wav")
+        records.append(blend.output_row(row, level, "READY", audio, support_pcm_float32_sha256="f"*64))
+    return records, 14*8
+
+
+class ExtBlendContract(unittest.TestCase):
+    def setUp(self):
+        self.r1, self.r2 = released("r1"), released("r2")
+        self.expected = {r["row_id"]: {k:r[k] for k in ("row_id","source_id","effect","prompt")} for r in (self.r1,self.r2)}
+        self.spec = dict(split="EXT", design_commit=blend.DESIGN, shard_id="s001", expected=self.expected,
+                         input_manifest=locator("manifest.json"), kernel_ref="c4/render-part-one")
+
+    def release(self, rows, status):
+        return dict(design_commit=blend.DESIGN, shard_id="s001", status=status, rows=rows)
+
+    def test_partial_resume_preserves_every_published_key_and_endpoint(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(blend,"render_row",side_effect=fake_audio) as worker:
+            out=Path(temp)
+            partial, new, reused, _ = blend.render(self.spec, self.release([self.r1],"PARTIAL"), [], out, out)
+            self.assertEqual((new,reused), (1,0))
+            original = partial["rows"][:16]
+            self.assertEqual(original[0]["audio"],self.r1["s"])
+            self.assertEqual(original[-1]["audio"],self.r1["x"])
+            self.assertTrue(all(r["status"]=="PENDING" and r["audio"] is None for r in partial["rows"][16:]))
+            spec=dict(self.spec,kernel_ref="c4/render-part-two",input_manifest=locator("final.json"))
+            final,new,reused,_=blend.render(spec,self.release([self.r1,self.r2],"FINAL"),[partial],out,out)
+            self.assertEqual(final["rows"][:16],original)
+            self.assertEqual((new,reused,worker.call_count),(1,1,2))
+            self.assertEqual(len({(r["row_id"],r["alpha"]) for r in final["rows"]}),32)
+            self.assertEqual({r["audio"]["ref"] for r in final["rows"][17:31]}, {spec["kernel_ref"]})
+            bad=dict(self.r1,s=locator("another-S.wav"))
+            with self.assertRaisesRegex(ValueError,"already rendered"):
+                blend.render(spec,self.release([bad,self.r2],"FINAL"),[final],out,out)
+
+    def test_missing_input_and_conflicting_releases(self):
+        error=dict(self.r2,status="ERROR",s=None,latent=None,reason="SM5 export failed")
+        with tempfile.TemporaryDirectory() as temp, patch.object(blend,"render_row",side_effect=fake_audio):
+            out=Path(temp)
+            final,*_=blend.render(self.spec,self.release([self.r1,error],"FINAL"),[],out,out)
+        self.assertEqual(len([r for r in final["rows"] if r["status"]=="ERROR" and r["reason"]]),16)
+        for release in [self.release([self.r1],"FINAL"), self.release([self.r1,self.r1],"PARTIAL"),
+                        self.release([dict(self.r1,prompt="different")],"PARTIAL"),
+                        self.release([dict(self.r1,status="PENDING",reason="missing"),self.r2],"FINAL")]:
+            with self.assertRaises(ValueError):
+                blend.check_release(release,blend.DESIGN,"s001",self.expected)
+        with self.assertRaisesRegex(ValueError,"Two versions"):
+            source_versions(locator("manifest.json"),[dict(self.r1,x=locator("X.flac",2))])
+
+    def test_locator_resolves_the_named_mount(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            for slug in ["frozen-release","other"]:
+                file=root / "notebooks/source" / slug / "items/s.txt"
+                file.parent.mkdir(parents=True)
+                file.write_text(slug)
+            self.assertEqual(blend.mount_path(root,locator("items/s.txt")).read_text(),"frozen-release")
+            with self.assertRaises(ValueError):
+                blend.checked_locator(locator("../s.txt"))
+
+
+if __name__ == "__main__":
+    unittest.main()

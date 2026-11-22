@@ -1,0 +1,5 @@
+# Giữ đúng hai đầu đường BLEND trên EXT
+
+**Trước khi thử trên DEV_FIT.** Câu hỏi là liệu alpha 0 và 1 có thể trỏ thẳng tới hai tệp C3 đã phát hành mà vẫn cho cùng mẫu trên đoạn chấm. Hai tệp đầu vào có 1.323.000 khung, còn bằng chứng của lưới đã khóa dùng 1.320.960 khung. So hash PCM float32 của đúng đoạn chấm ở cả 16 nút với một hàng DEV_FIT đã đo. So riêng locator của hai đầu với S và X. Nếu một nút lệch, kiểm thứ tự hai đầu, đoạn chấm, dtype và lần ghi/đọc trước khi dùng runner trên EXT. [Worker ở các nút phần mười](../../../../scripts/lanes/c4/v33_fit_worker.py) · [Năm nội điểm bổ sung](../../../../scripts/lanes/c4/blend_midpoints_v34.py) · [Cấu hình đã khóa](../BASELINE_FREEZE_v34.md)
+
+Blau và Michaeli phân biệt độ méo so với tín hiệu tham chiếu và chất lượng cảm nhận. Trong phép thử của nhóm, giữ đủ đường BLEND cho C3 ghép ở PQ của H-C1. Cùng một alpha áp dụng cho mọi hàng. Nếu H-C1 chưa vượt đường BLEND trên EXT, phần kết luận về khả năng chuyển sang nhạc ngoài phải phản ánh kết quả đó. [Blau và Michaeli, CVPR 2018](https://openaccess.thecvf.com/content_cvpr_2018/html/Blau_The_Perception-Distortion_Tradeoff_CVPR_2018_paper.html)

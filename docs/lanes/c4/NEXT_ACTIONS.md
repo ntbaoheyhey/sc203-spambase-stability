@@ -1,4 +1,10 @@
-# Công việc C4 trên DEV_FIT32
+# Công việc C4
+
+## Đối chứng BLEND trên EXT
+
+SC203-20261122-C4 đang triển khai theo C1-163. C4 kiểm hai đầu và 14 nội điểm trên ví dụ DEV_FIT đã có. Khi C3 giao shard, C4 render các hàng READY ở đúng pin thiết kế, giữ nguyên các locator đã bàn giao, rồi chuyển manifest và chi phí cho C3. Đích là 160 hàng × 16 mức. [Hợp đồng runner](EXT_BLEND_v35.md)
+
+## DEV_FIT32 và D3
 
 D3-v35 đã đóng với kết luận KILL cho cả hai phương án trên 15 nguồn vocal. C3 đã kiểm độc lập kết quả để C1 dùng cho báo cáo thầy. Các baseline DFT0, BLEND 16 mức, M1, POST và DeepAFx-ST đã có bảng so sánh trên các panel đã định. [Kết quả và quyết định](DECISIONS.md)
 
