@@ -55,6 +55,10 @@ def main(spec,out):
     out.mkdir(exist_ok=True)
     read=native_reader(root)
     native_cache=spec.get('population',{}).get('release')=='C1-174'
+    val_method=spec.get('population',{}).get('release')=='C1-183'
+    if val_method:
+        from sonic_native_cache_v35 import fidelity
+        from sonic_val_method_scores_v35 import waveform_identity, write_normalized, public_status
     if native_cache:
         from sonic_native_cache_v35 import coverage, fidelity, identity
         if spec['kind']!='mix' or spec['components']!=['pq','fidelity'] or any(set(r['arms'])!={'X'} for r in spec['rows'].values()):
@@ -63,7 +67,7 @@ def main(spec,out):
     expected={(key,arm,c) for key,item in rows.items() for arm in item['arms'] for c in components}
     if spec['kind']=='mix' and 'clap' in components:
         expected.update((k,'C','clap') for k in rows)
-    records={};errors={};ngpu=0
+    records={};errors={};ngpu=0;reused=0
     def waveform(loc):
         return read(loc['ref'],loc['path'],loc.get('sha256'))
     def reference(item,role):
@@ -82,6 +86,11 @@ def main(spec,out):
         if 'population' in spec:
             summary['population']=spec['population']
         temp=out/'result.tmp';temp.write_text(json.dumps(summary,allow_nan=False,indent=2)+'\n');temp.replace(out/'result.json')
+        if val_method:
+            if final:
+                write_normalized(out,spec,records,errors)
+            public_status(out,spec,summary,records,errors,reused,final)
+            return
         if final:
             tmp=out/'measurements.tmp'
             fields=['row_id','source_id','credited_artist','effect','arm','component','metric','value','reason']
@@ -107,6 +116,8 @@ def main(spec,out):
             entry=dict(row_id=key,arm=arm,component=comp,values=values,reason=reason,recipe=spec['recipe'])
             if native_cache:
                 entry['input_identity']=identity(rows[key],spec['population'])
+            if val_method:
+                entry['input_identity']=waveform_identity(rows[key],arm,spec['population']['role'])
             stream.write(json.dumps(entry,allow_nan=False)+'\n');records[slot]=entry
         for ref in spec['resume']:
             slug=ref.split('/')[1]
@@ -114,14 +125,28 @@ def main(spec,out):
             with prior.open() as f:
                 for line in f:
                     r=json.loads(line);slot=(r['row_id'],r['arm'],r['component'])
+                    if val_method and slot not in expected:
+                        continue
                     if slot not in expected or r['recipe']!=spec['recipe']:raise ValueError('Incompatible score checkpoint')
                     if native_cache and r.get('input_identity')!=identity(rows[slot[0]],spec['population']):
                         raise ValueError('Original X/C or scorer differs from cached endpoint')
+                    if val_method and r.get('input_identity')!=waveform_identity(rows[slot[0]],slot[1],spec['population']['role']):
+                        raise ValueError('Original clean reference or rendered waveform differs from checkpoint')
                     if slot in records:
                         if r!=records[slot]:raise ValueError('Conflicting score checkpoint')
                     else:save(slot,r['values'],r['reason'])
+        reused=len(records)
         try:
-            if spec['kind']=='vocal':
+            if val_method and spec['kind']=='vocal':
+                from src.lanes.c3.eval.extractors import prepare_runtime
+                from sonic_val_method_scores_v35 import score_vocal
+                assets,_=prepare_runtime(spec['pin'],spec['bundle'])
+                import torch
+                ngpu=torch.cuda.device_count()
+                if not ngpu:
+                    raise RuntimeError('GPU required for the frozen measurement separators')
+                score_vocal(spec,records,errors,waveform,save,output,deadline,assets,ngpu)
+            elif spec['kind']=='vocal':
                 from src.lanes.c3.eval.extractors import prepare_runtime,ResidualExtractor
                 from localisation_metric_helpers import distance
                 from ext_codec_verify_v35 import independent_distance,agrees

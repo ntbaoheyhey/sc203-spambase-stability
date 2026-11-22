@@ -25,7 +25,8 @@ class NativeAliasTests(unittest.TestCase):
         folder = Path(temp.name)
         self.paths = dict(cache_dir=folder, stage_path=folder/'stage.json', shared_path=folder/'shared.json',
                           blend_paths=[folder/'blend.json',folder/'blend.json'])
-        self.roster,_,self.mix,_ = fixture_inputs(stage_spec(SHARDS)['rows'])
+        self.roster,_,self.mix,self.voice = fixture_inputs(stage_spec(SHARDS)['rows'])
+        self.vocal_endpoints=[]
         base = dict(role='held_out_for_design',version=1,scoring_support=[0,1320960])
         stage = dict(base,ref='owner/native',revision='revision',rows=[])
         shared = dict(base,dataset_revision='revision',stage_ref=stage['ref'],ref='owner/render',rows=[],
@@ -45,9 +46,17 @@ class NativeAliasTests(unittest.TestCase):
             native = dict(labels,x=x,c=dict(x,path=f'{key}/C.flac',sha256='c'*64))
             stage['rows'].append(native)
             released_x = dict(x,ref=shared['ref'],path='pr5/'+x['path'])
-            shared['rows'].append(dict(labels,x=released_x))
+            released_s = dict(released_x,path='pr5/'+key+'/S.wav',sha256='e'*64)
+            shared['rows'].append(dict(labels,x=released_x,s=released_s))
             self.blend['rows'].append(dict(labels,alias_of='X',alpha=1.,audio=released_x))
-            self.blend['source_inputs'][key] = dict(x=released_x)
+            self.blend['rows'].append(dict(labels,alias_of='S',alpha=0.,audio=released_s))
+            self.blend['source_inputs'][key] = dict(x=released_x,s=released_s)
+            next(r for r in self.mix if r['arm']=='S' and r['row_id']==key).update(
+                audio_sha256=released_s['sha256'],clean_sha256=native['c']['sha256'])
+            for model in {r['separator'] for r in self.voice}:
+                nodes={r['arm']:r['d_to_C'] for r in self.voice if r['row_id']==key and r['separator']==model}
+                self.vocal_endpoints.append(dict(row_id=key,source_id=mix['source_id'],separator=model,reference='z(C)',
+                    d_X_C=nodes['X'],d_S_C=nodes['S'],input_sha256=dict(x=x['sha256'],s=released_s['sha256'],c=native['c']['sha256'])))
             for part,fields in [('pq',['pq']),('fidelity',['mel_ssim','mmsnr'])]:
                 self.records.append(dict(row_id=key,arm='X',component=part,values={k:mix[k] for k in fields},
                                          input_identity=identity(native,scope),recipe=self.status['recipe']))
@@ -104,6 +113,34 @@ class NativeAliasTests(unittest.TestCase):
         self.persist()
         with self.assertRaisesRegex(ValueError,'evaluation blend'):
             read_aliased_x(**self.paths)
+
+    def test_method_reuses_two_vocal_aliases_without_requiring_other_quartet_distances(self):
+        model=self.vocal_endpoints[0]['separator']
+        options=dict(faults=('dark',),separators=(model,),analyses=('vocal',),draws=49)
+        expected=evaluation_tables(self.roster,mixture=self.mix,vocal=self.voice,**options)
+        inputs=dict(mixture=[r for r in self.mix if r['arm']!='X'],
+                    vocal=[r for r in self.voice if r['arm'] not in ('X','S')],
+                    localisation=self.vocal_endpoints,native_x_batches=[self.paths])
+        actual=evaluation_tables(self.roster,**inputs,**options)
+        self.assertEqual(actual,expected)
+        self.vocal_endpoints[0]['input_sha256']['s']='7'*64
+        with self.assertRaisesRegex(ValueError,'Localisation waveform'):
+            evaluation_tables(self.roster,**inputs,**options)
+
+    def test_scored_S_enters_method_table_only_after_its_alias_is_released(self):
+        removed=self.blend['rows'].pop(1)
+        self.persist()
+        options=dict(mixture=[r for r in self.mix if r['arm']!='X'],native_x_batches=[self.paths],
+                     faults=('dark',),analyses=('mixture',),draws=51)
+        table=evaluation_tables(self.roster,**options)
+        self.assertEqual(table['matched'][0]['n_variants'],2)
+        row=next(r for r in table['membership'] if r['row_id']==removed['row_id'])
+        self.assertIn('MISSING_REGISTERED_S_ALIAS',row['reason'])
+        self.blend['rows'].append(removed)
+        self.persist()
+        next(r for r in options['mixture'] if r['arm']=='S')['audio_sha256']='6'*64
+        with self.assertRaisesRegex(ValueError,'Mixture S differs'):
+            evaluation_tables(self.roster,**options)
 
 
 if __name__=='__main__':

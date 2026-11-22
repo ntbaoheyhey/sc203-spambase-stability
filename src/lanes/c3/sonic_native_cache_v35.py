@@ -25,8 +25,8 @@ def identity(item, population):
                 x=item['x'],c=item['c'],scorer_sha256=population['scorer_sha256'])
 
 
-def read_aliased_x(cache_dir, stage_path, shared_path, blend_paths):
-    """Join original private C1-174 score components to released alpha=1 waveforms."""
+def read_native_batch(cache_dir, stage_path, shared_path, blend_paths):
+    """Read cached X scores and the clean/arm identities for each released S/X endpoint."""
     cache = Path(cache_dir)
     status = json.loads((cache/'status.json').read_bytes())
     population = status['population']
@@ -50,7 +50,7 @@ def read_aliased_x(cache_dir, stage_path, shared_path, blend_paths):
     pr5 = {r['row_id']: r for r in shared['rows'] if r['status']=='READY'}
     if any(len(m['rows']) != len({r['row_id'] for r in m['rows']}) for m in (stage,shared)):
         raise ValueError('Duplicate registered input row')
-    aliases = set()
+    endpoints = {}
     for path in blend_paths:
         manifest = json.loads(Path(path).read_bytes())
         if (manifest['split'] != 'SONIC_VAL' or manifest['role'] != role or manifest['freeze_commit'] != BLEND_FREEZE
@@ -59,15 +59,18 @@ def read_aliased_x(cache_dir, stage_path, shared_path, blend_paths):
             raise ValueError('Expected a frozen evaluation blend manifest')
         for row in manifest['rows']:
             key = row['row_id']
-            if row['status'] != 'READY' or row['alpha'] != 1 or key not in native:
+            if row['status'] != 'READY' or row['alpha'] not in (0,1) or key not in native:
                 continue
             released = pr5.get(key)
+            arm = 'X' if row['alpha']==1 else 'S'
+            asset = arm.lower()
             if (released is None or released['source_id'] != native[key]['source_id']
-                    or row['source_id'] != released['source_id'] or row['alias_of'] != 'X'
+                    or row['source_id'] != released['source_id'] or row['alias_of'] != arm
                     or released['x']['sha256'] != native[key]['x']['sha256']
-                    or row['audio'] != released['x'] or manifest['source_inputs'][key]['x'] != released['x']):
-                raise ValueError(f'Blend X is not the original staged input for {key}')
-            aliases.add(key)
+                    or row['audio'] != released[asset] or manifest['source_inputs'][key][asset] != released[asset]):
+                raise ValueError(f'Blend {arm} is not the original staged input for {key}')
+            endpoints[key,arm] = (native[key]['c']['sha256'],released[asset]['sha256'])
+    aliases = {key for key,arm in endpoints if arm=='X'}
     joined = {k:dict(row_id=k,source_id=native[k]['source_id'],arm='X') for k in sorted(aliases)}
     with (cache/'records.jsonl').open() as stream:
         for line in stream:
@@ -92,7 +95,11 @@ def read_aliased_x(cache_dir, stage_path, shared_path, blend_paths):
         for key,row in joined.items():
             if any(row.get(metric) is None for metric in METRICS):
                 raise ValueError(f'Complete private X cache lacks a finite measurement for {key}')
-    return list(joined.values())
+    return list(joined.values()),endpoints
+
+
+def read_aliased_x(cache_dir, stage_path, shared_path, blend_paths):
+    return read_native_batch(cache_dir,stage_path,shared_path,blend_paths)[0]
 
 
 def coverage(spec, records, errors, out, final):

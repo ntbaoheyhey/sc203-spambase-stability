@@ -1,5 +1,6 @@
 """Aggregate original private VAL score records. Only technical status is collected by default."""
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -20,14 +21,55 @@ def read_records(path):
         return [json.loads(line) for line in stream if line.strip()]
 
 
+def verify_method_checkpoint(path, rows, status, kind):
+    """Check each method scalar against its original per-component private checkpoint."""
+    raw={}
+    for r in read_records(path):
+        slot=(r['row_id'],r['arm'],r['component'])
+        if r['recipe']!=status['recipe'] or slot in raw:
+            raise ValueError('Unexpected recipe or duplicate private method slot')
+        raw[slot]=r
+    used=set()
+    for row in rows:
+        metrics=(('pq','pq','pq'),('fidelity','mel_ssim','mel_ssim'),('fidelity','mmsnr','mmsnr')) if kind=='mixture' else (
+            (row['separator'],'distance','d_to_C'),)
+        for component,field,exported in metrics:
+            slot=row['row_id'],row['arm'],component
+            record=raw.get(slot)
+            if not record:
+                if row.get(exported) is not None or not row.get('reason'):
+                    raise ValueError('Normalized value lacks its original observation')
+                continue
+            identity=record['input_identity']
+            if (identity['role']!='held_out_for_design' or identity['support']!=[0,1320960]
+                    or identity['source_id']!=row['source_id'] or identity['c']['sha256']!=row['clean_sha256']
+                    or identity['audio']['sha256']!=row['audio_sha256']):
+                raise ValueError('Normalized method source, support or waveform differs from the original')
+            value=record['values'][field]
+            if value!=row.get(exported) or (value is not None and not math.isfinite(value)):
+                raise ValueError('Normalized method measurement differs from the original')
+            if kind=='vocal':
+                other=record['values']['distance_k4']
+                if ((other is None)!=(value is None)
+                        or (other is not None and (not math.isfinite(other) or abs(other-value)>2e-12))):
+                    raise ValueError('Direct vocal measurement differs from its independent recomputation')
+            used.add(slot)
+    if used!=raw.keys() or len(raw)!=status['n_complete']:
+        raise ValueError('Missing normalized method checkpoint slots')
+    return len(used)
+
+
 def analyse(spec, root, out):
-    from sonic_val_tables_v35 import MODELS, write_registered_tables
+    from sonic_val_tables_v35 import ARMS, H, MODELS, write_registered_tables
     measured = dict(localisation=[], mixture=[], vocal=[])
     reasons = {}
+    method_missing = {'mixture':{},'vocal':{}}
+    verified_components=0
     for source in spec['streams']:
         kind, ref, relative = source['kind'],source['ref'],source['path']
         stream = mounted(root,ref,relative)
-        measured[kind].extend(read_records(stream))
+        rows=read_records(stream)
+        measured[kind].extend(rows)
         if kind=='localisation':
             status = json.loads(stream.with_name('status.json').read_bytes())
             if (status['ref']!=ref or status['role']!='held_out_for_design' or status['scoring_support']!=[0,1320960]
@@ -39,8 +81,26 @@ def analyse(spec, root, out):
             for packed,message in status['errors'].items():
                 key,model = packed.split('|')
                 reasons[key,model] = message
+        elif relative in ('val_method_scores/mixture.jsonl','val_method_scores/vocal.jsonl'):
+            status = json.loads(stream.with_name('result.json').read_bytes())
+            scope = status['population']
+            if (scope['release']!='C1-183' or scope['role']!='held_out_for_design' or scope['ref']!=ref
+                    or scope['scoring_support']!=[0,1320960] or scope['roster_sha256']!=spec['roster_sha256']
+                    or status['kind']!=('mix' if kind=='mixture' else 'vocal')):
+                raise ValueError('Method records belong to a different run, role or support')
+            verified_components+=verify_method_checkpoint(stream.with_name('records.jsonl'),rows,status,kind)
+            for key,arm,message in status['missing_at_release']:
+                for node in (H,*ARMS) if arm=='shared' else (arm,):
+                    method_missing[kind][key,node]=message
     present = {(r['row_id'],r['separator']) for r in measured['localisation']}
     sources = {r['row_id']:r['source_id'] for r in spec['roster']}
+    for kind,missing in method_missing.items():
+        for (key,arm),message in missing.items():
+            base = dict(row_id=key,source_id=sources[key],arm=arm,reason=message)
+            if kind=='mixture':
+                measured[kind].append(base)
+            else:
+                measured[kind].extend(dict(base,separator=m,reference='z(C)') for m in MODELS)
     for (key,model),reason in reasons.items():
         if (key,model) not in present:
             measured['localisation'].append(dict(row_id=key,source_id=sources[key],separator=model,reference='z(C)',reason=reason))
@@ -55,7 +115,7 @@ def analyse(spec, root, out):
                                     draws=spec['draws'],seed=spec['seed'])
     status = dict(status='COMPLETE',role='held_out_for_design',ref=spec['ref'],roster_sha256=spec['roster_sha256'],
                   credit_sha256=spec['credit_sha256'],summary_rows={k:len(v) for k,v in tables.items()},
-                  inputs=spec['streams'],native_x=spec['native_x'])
+                  inputs=spec['streams'],native_x=spec['native_x'],original_method_components_verified=verified_components)
     (out/'status.json').write_text(json.dumps(status,indent=2,allow_nan=False)+'\n')
 
 
