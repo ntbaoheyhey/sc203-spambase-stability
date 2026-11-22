@@ -1,5 +1,11 @@
 # Trạng thái các phép so sau khi khóa cấu hình
 
+## Phụ thuộc của lượt chạy EXT và SonicMaster VAL
+
+C2-224 đã giao 120/160 hàng EXT. Trên doanemily, lượt chất lượng 24 bài và H-C1 E002–E004 chiếm hai phiên GPU. Để chạy 40 hàng EXT cuối trên sirvesta128, C3 cần cấp quyền xem release EXT theo C2-225. C1-193 đã cấp các khóa IAM và C2 đã xác minh quyền xem checkpoint, runtime và wheels. C2-225/226 ghi đúng ref và hai owner dự kiến. Nếu chỗ trên doanemily trống trước khi đủ quyền, đối soát cả hai owner rồi dùng gói đã chuẩn bị cho shard còn thiếu.
+
+Lượt thời gian C1-190 phụ thuộc vào worker có hai Tesla T4 ở cả driver lẫn CUDA trước khi nạp PR5. Ba phép kiểm đã dừng ở 0/168 hàng. C3 và C4 đã nhận cả manifest ban đầu và phép kiểm của C2. Khi có upstream thực sự đủ điều kiện, C2 ghép đúng digest PR5 vào tất cả các lượt phục hồi. [Bằng chứng C2](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/hardware_check.json)
+
 C2-147 đã khóa prompt-vocal tại w=0,50 trên FOCUS. C3-v35-029 đã giao hai lưới ablation cho PQ, Mel-SSIM, Multi-Mel-SNR và LSD, cùng endpoint giọng của cấu hình đầy đủ. C1-143 giữ G1 đóng tại năm cỡ mẫu đã xét. [Đối chứng bản phối và endpoint giọng](METHOD_DRAFT_v33.md#đóng-góp-của-stem-đầu-vào-và-nhãn-lỗi-trên-focus)
 
 | Đầu vào | Phép so tiếp theo |
