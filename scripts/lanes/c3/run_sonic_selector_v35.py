@@ -54,25 +54,32 @@ def roster():
                 scoring_support=[0, 1320960], rows=rows)
 
 
-def read_result(path, roster_sha, prefix):
+def read_result(path, roster_sha, prefix, role=ROLE):
     from guard_c3 import guard
     raw = path.read_bytes()
     result = json.loads(raw)
     owner, slug = result['ref'].split('/')
     guard(owner, result['ref'])
-    if (not slug.startswith(prefix) or result['version'] != 1 or result['role'] != ROLE
+    if (not slug.startswith(prefix) or result['version'] != 1 or result['role'] != role
             or result['roster_sha256'] != roster_sha or result['design_commit'] != DESIGN):
         raise ValueError('Wrong selector manifest')
     return result, hashlib.sha256(raw).hexdigest()
 
 
-def submit_render(args, data, roster_sha):
+def submit_render(args, data, roster_sha, *, evaluation=False):
     from kaggle_v34 import program, submit
     from job_c3 import IMAGE
     from run_ext_shared_v35 import CORE, RUNTIME, WHEELS
-    if not re.fullmatch(r'sc203-c3-v34-val-selector-pr5-24-r[1-9][0-9]*', args.name):
-        raise ValueError('Unexpected selector render ref')
-    stage, stage_sha = read_result(args.stage_manifest, roster_sha, 'sc203-c3-v34-val-selector-stage')
+    from account_pool_c3 import selector_shared_output, val_eval_shared_output
+    role = 'held_out_for_design' if evaluation else ROLE
+    authorized = val_eval_shared_output if evaluation else selector_shared_output
+    ref = args.owner + '/' + args.name
+    if not authorized('kernel', ref) or data['role'] != role:
+        raise ValueError('Unexpected VAL role or render ref')
+    stage_prefix = 'sc203-c3-v34-val-eval-stage-' if evaluation else 'sc203-c3-v34-val-selector-stage24-'
+    render_prefix = 'sc203-c3-v34-val-eval-pr5-' if evaluation else 'sc203-c3-v34-val-selector-pr5-24-'
+    stage_roster = data['roster_sha256'] if evaluation else roster_sha
+    stage, stage_sha = read_result(args.stage_manifest, stage_roster, stage_prefix, role)
     by_key = {r['row_id']: r for r in stage['rows']}
     if len(by_key) != len(stage['rows']) or by_key.keys() != {r['row_id'] for r in data['rows']}:
         raise ValueError('Stage omitted registered selector rows')
@@ -82,13 +89,19 @@ def submit_render(args, data, roster_sha):
         if Path(name).suffix in ('.py', '.json', '.yaml', '.md', '.txt') or Path(name).name == 'LICENSE':
             files[name] = git('show', PR5_PIN + ':' + name).decode()
     files['ext_shared_v35.py'] = git('show', PR5_PIN + ':src/lanes/c3/ext_shared_v35.py').decode()
+    if evaluation:
+        from run_ext_codec_v35 import pinned as clean_pinned
+        for name in ('__init__.py','data.py','model.py','train.py','checkpoint.py','round2.py','conditioning.py',
+                     'c3_request.py','render.py','vendor/__init__.py','vendor/fullsong_chunking.py'):
+            files['ext_oracle/' + name] = clean_pinned('src/lanes/c2/iad/' + name)
+        files['sonic_val_codec_v35.py'] = (RENDER.parent/'sonic_val_codec_v35.py').read_text()
     recipe = hashlib.sha256(json.dumps([roster_sha, PIPELINE_SHA, PR5_PIN, files, IMAGE, RENDER.read_text()],
                                        sort_keys=True).encode()).hexdigest()
-    previous, used = [], {}
+    previous, used, clean_done = [], {}, set()
     kernels = {stage['ref'], RUNTIME}
     for path in args.previous_manifest:
-        old, checksum = read_result(path, roster_sha, 'sc203-c3-v34-val-selector-pr5-24-')
-        if old['recipe'] != recipe:
+        old, checksum = read_result(path, roster_sha, render_prefix, role)
+        if old['recipe'] != recipe or {r['row_id'] for r in old['rows']} != by_key.keys():
             raise ValueError('Selector checkpoint uses another recipe')
         for row in old['rows']:
             if row['status'] == 'READY':
@@ -98,18 +111,27 @@ def submit_render(args, data, roster_sha):
                 if key not in available or row['x']['sha256'] != by_key[key]['x']['sha256']:
                     raise ValueError('Selector stage differs from prior rendered X')
                 used[key] = row
-        previous.append(dict(ref=old['ref'], sha256=checksum))
+        source = dict(ref=old['ref'],sha256=checksum)
+        if evaluation and path.with_name('codec.json').is_file():
+            raw = path.with_name('codec.json').read_bytes()
+            codec = json.loads(raw)
+            if codec['ref'] != old['ref'] or codec['recipe'] != recipe or codec['role'] != role:
+                raise ValueError('Clean reference checkpoint belongs to another run')
+            source['codec_sha256'] = hashlib.sha256(raw).hexdigest()
+            clean_done.update(r['c']['sha256'] for r in codec['rows'] if r['status']=='READY')
+        previous.append(source)
         kernels.add(old['ref'])
-    if not (available - used.keys()):
+    missing_clean = {by_key[k]['c']['sha256'] for k in available} - clean_done if evaluation else set()
+    if not (available - used.keys() or missing_clean):
         raise ValueError('No new selector rows ready for PR5')
     bootstrap = json.loads(files[str(CORE / 'c1_metric_pins.json')])['offline_bootstrap']
-    spec = dict(ref=args.owner + '/' + args.name, design_commit=DESIGN, recipe=recipe, image=IMAGE, revision=REV,
+    spec = dict(ref=ref, role=role, stage_roster_sha256=stage_roster, design_commit=DESIGN, recipe=recipe, image=IMAGE, revision=REV,
                 pipeline_sha256=PIPELINE_SHA,
                 roster_sha256=roster_sha, stage=stage['ref'], stage_sha256=stage_sha, items=data['rows'],
                 files=files, previous=previous, worker_seconds=args.seconds - 300,
                 offline_bootstrap=dict(bootstrap, account=args.owner),
                 runtime_sha256='3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb')
-    submit(args.owner, args.name, program(RENDER, spec, 'selector_pr5'), kernels=sorted(kernels),
+    submit(args.owner, args.name, program(RENDER, spec, 'val_eval_pr5' if evaluation else 'selector_pr5'), kernels=sorted(kernels),
            datasets=[WHEELS], gpu=True, timeout=args.seconds)
 
 
@@ -139,9 +161,13 @@ def release_stage(args, data, roster_sha):
     print(manifest['status'], len(ready), '/', len(rows), 'native selector pairs ready')
 
 
-def release_render(args, data, roster_sha):
-    from account_pool_c3 import grant_outputs, selector_shared_output
-    manifest, _ = read_result(OUT / args.name / 'manifest.json', roster_sha, 'sc203-c3-v34-val-selector-pr5-24-')
+def release_render(args, data, roster_sha, *, evaluation=False, directory=None):
+    from account_pool_c3 import grant_outputs, selector_shared_output, val_eval_shared_output
+    role = 'held_out_for_design' if evaluation else ROLE
+    authorized = val_eval_shared_output if evaluation else selector_shared_output
+    prefix = 'sc203-c3-v34-val-eval-pr5-' if evaluation else 'sc203-c3-v34-val-selector-pr5-24-'
+    layout = 'val_eval_pr5' if evaluation else 'selector_pr5'
+    manifest, _ = read_result((directory or OUT) / args.name / 'manifest.json', roster_sha, prefix, role)
     ref = args.owner + '/' + args.name
     expected = {r['row_id']: r for r in data['rows']}
     rows = {r['row_id']: r for r in manifest['rows']}
@@ -162,10 +188,10 @@ def release_render(args, data, roster_sha):
         if (row['reason'] or not all(math.isfinite(v) and v >= 0 for v in parts)
                 or not math.isclose(sum(parts), row['row_wall_s'], abs_tol=1e-6)):
             raise ValueError('Selector row timing differs')
-        for role, name in [('x','X.flac'), ('s','S.wav'), ('latent','latents.npz')]:
-            loc = row[role]
-            if (not selector_shared_output('kernel', loc['ref']) or loc['ref'] != row['timing_ref']
-                    or loc['version'] != 1 or loc['path'] != f'selector_pr5/items/{key}/{name}'
+        for asset, name in [('x','X.flac'), ('s','S.wav'), ('latent','latents.npz')]:
+            loc = row[asset]
+            if (not authorized('kernel', loc['ref']) or loc['ref'] != row['timing_ref']
+                    or loc['version'] != 1 or loc['path'] != f'{layout}/items/{key}/{name}'
                     or not re.fullmatch(r'[a-f0-9]{64}', loc['sha256'])):
                 raise ValueError('Invalid selector waveform or latent locator')
             refs.add(loc['ref'])
@@ -173,7 +199,7 @@ def release_render(args, data, roster_sha):
         raise ValueError('No usable selector release or coverage mismatch')
     if args.viewer:
         grant_outputs(args.viewer, kernels=sorted(refs))
-    print(manifest['status'], ready, '/', len(rows), 'selector rows ready')
+    print(manifest['status'], ready, '/', len(rows), role, 'rows ready')
 
 
 def main():

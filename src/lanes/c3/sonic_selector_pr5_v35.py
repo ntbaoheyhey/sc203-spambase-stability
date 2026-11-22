@@ -1,4 +1,4 @@
-"""Render the common staged PR5 input once per registered selector row on cuda:0."""
+"""Render original staged SonicMaster VAL rows in a single frozen role on cuda:0."""
 import json
 from pathlib import Path
 import shutil
@@ -26,11 +26,15 @@ def main(spec, out):
     out.mkdir(exist_ok=True)
     schedule = spec['items']
     stage_ref = spec['stage']
-    mounted, = [p for p in root.rglob('selector_stage/manifest.json') if stage_ref.split('/')[1] in p.parts]
+    role = spec['role']
+    if (role, out.name) not in {('separator_selection','selector_pr5'),('held_out_for_design','val_eval_pr5')}:
+        raise ValueError('Wrong destination for the registered PR5 role')
+    stage_directory = 'selector_stage' if role == 'separator_selection' else 'val_eval_stage'
+    mounted, = [p for p in root.rglob(stage_directory + '/manifest.json') if stage_ref.split('/')[1] in p.parts]
     if digest(mounted) != spec['stage_sha256']:
         raise ValueError('Selector stage manifest differs')
     stage = json.loads(mounted.read_text())
-    if stage['role'] != 'separator_selection' or stage['roster_sha256'] != spec['roster_sha256'] or stage['ref'] != stage_ref:
+    if stage['role'] != role or stage['roster_sha256'] != spec['stage_roster_sha256'] or stage['ref'] != stage_ref:
         raise ValueError('Unexpected stage role, roster or producing ref')
     staged = {r['row_id']: r for r in stage['rows']}
     rows = {r['row_id']: dict(row_id=r['row_id'], source_id=r['source_id'], prompt=r['prompt'], types=r['types'],
@@ -42,13 +46,17 @@ def main(spec, out):
             raise ValueError('Staged source differs')
         if staged[key]['status'] != 'READY':
             rows[key].update(status=staged[key]['status'], reason=staged[key]['reason'])
+    references = None
+    if role == 'held_out_for_design':
+        from sonic_val_codec_v35 import CleanReferences
+        references = CleanReferences(spec,out,mounted,staged,root)
     # Prior manifests have been hashed by the submitter; retain original producing refs and timings.
     for prior in spec['previous']:
-        src, = [p for p in root.rglob('selector_pr5/manifest.json') if prior['ref'].split('/')[1] in p.parts]
+        src, = [p for p in root.rglob(out.name + '/manifest.json') if prior['ref'].split('/')[1] in p.parts]
         if digest(src) != prior['sha256']:
             raise ValueError('Selector PR5 checkpoint digest differs')
         old = json.loads(src.read_text())
-        if old['recipe'] != spec['recipe'] or old['roster_sha256'] != spec['roster_sha256'] or old['ref'] != prior['ref']:
+        if old['role'] != role or old['recipe'] != spec['recipe'] or old['roster_sha256'] != spec['roster_sha256'] or old['ref'] != prior['ref']:
             raise ValueError('Selector PR5 checkpoint uses a different recipe')
         for row in old['rows']:
             key = row['row_id']
@@ -82,7 +90,7 @@ def main(spec, out):
         elapsed = (stop - started) / 1e9
         json_file(out/'manifest.json', dict(
             design_commit=spec['design_commit'], pipeline_sha256=spec['pipeline_sha256'], dataset_revision=spec['revision'],
-            role='separator_selection', ref=spec['ref'], version=1,
+            role=role, revision=spec['revision'], ref=spec['ref'], version=1,
             recipe=spec['recipe'], roster_sha256=spec['roster_sha256'], stage_ref=stage_ref,
             stage_sha256=spec['stage_sha256'], status='FINAL' if len(ready) == len(rows) else 'PARTIAL',
             scoring_support=[0, 1320960], native_frames=1323000, sample_rate=44100, channels=2,
@@ -111,7 +119,7 @@ def main(spec, out):
             t0 = clock()
             try:
                 origin = staged[key]['x']
-                relative = Path('selector_stage') / 'items' / key / 'X.flac'
+                relative = Path(stage_directory) / 'items' / key / 'X.flac'
                 if origin['ref'] != stage_ref or origin['version'] != 1 or origin['path'] != relative.as_posix():
                     raise ValueError('Invalid X locator')
                 src = mounted.parent.parent / relative
@@ -147,5 +155,13 @@ def main(spec, out):
                                  attempt_s=(clock()-t0)/1e9, timing_ref=spec['ref'])
             save()
             print('SELECTOR_PR5', key, rows[key]['status'], flush=True)
+        if references is not None:
+            try:
+                references.render(nets[1], nets[2], deadline)
+            except (OSError,RuntimeError,ValueError) as exc:
+                for row in references.rows.values():
+                    if row['status'] == 'PENDING':
+                        row.update(status='ERROR',reason=f'{type(exc).__name__} {str(exc)[:160]}')
+                references.save()
     finally:
         save(clock())

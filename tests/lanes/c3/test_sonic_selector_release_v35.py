@@ -20,9 +20,13 @@ class SelectorRelease(unittest.TestCase):
         ref = 'lquangnhtt/sc203-c3-v34-val-selector-pr5-24-r1'
         validate_output_audience(lease, 'kernel', ref, {'doanemily', 'hoangan269'})
         validate_output_audience(lease, 'kernel', ref.replace('pr5-24', 'stage24'), {'doanemily'})
+        primary = 'lquangnhtt/sc203-c3-v34-val-eval-pr5-e002-e004-r1'
+        validate_output_audience(lease, 'kernel', primary, {'doanemily','hoangan269'})
         for kind, target, viewers in [('kernel', ref, {'sirvesta128'}), ('dataset', ref, {'doanemily'}),
                                       ('kernel', ref.replace('pr5-24', 'stage307'), {'doanemily'}),
-                                      ('kernel', ref.replace('pr5-24', 'pr5-307'), {'hoangan269'})]:
+                                      ('kernel', ref.replace('pr5-24', 'pr5-307'), {'hoangan269'}),
+                                      ('kernel', primary.replace('e004','e013'), {'hoangan269'}),
+                                      ('kernel', primary, {'sirvesta128'})]:
             with self.assertRaises(AssertionError):
                 validate_output_audience(lease, kind, target, viewers)
 

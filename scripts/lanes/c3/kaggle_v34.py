@@ -20,9 +20,10 @@ TABLES = {'baseline_by_type.csv', 'source_arm_metric.csv', 'arm_summary.csv', 'e
 REFERENCE_VISQOL = 'vanthinhh/sc203-c3-v34-reference-visqol-resume-r1'
 
 
-def program(worker, spec, destination='devfit32'):
+def program(worker, spec, destination='devfit32', *, worker_source=None):
     encoded = base64.b64encode(zlib.compress(json.dumps(spec, separators=(',', ':'), allow_nan=False).encode(), 9)).decode()
-    code = worker.read_text() + (
+    source = worker.read_text() if worker_source is None else worker_source
+    code = source + (
         "\nif __name__ == '__main__':\n"
         "    import base64,json,zlib\n"
         "    from pathlib import Path\n"
