@@ -20,9 +20,10 @@ def submit(api, folder, manifest, image):
     account, ref = manifest['account'], manifest['kernel_ref']
     c2_guard(account, ref)
     transfer = manifest.get('ext_request') == 'SC203-20261122-C2'
+    selector = manifest.get('selector_request') == 'SC203-20261122-FILEONLY-R1-C2'
     scopes = ('POOL_TRAIN', 'DEV_FIT', 'POOL_TRAIN+DEV_FIT')
     if (manifest['status'] != 'PREPARED' or (manifest['data_scope'] not in scopes and not
-            (transfer and manifest['data_scope'] == 'EXT'))
+            ((transfer and manifest['data_scope'] == 'EXT') or (selector and manifest['data_scope'] == 'VAL_SELECTOR')))
             or meta['id'] != ref or meta['title'] != ref.split('/')[1] or not meta['is_private']
             or meta['competition_sources'] or meta['enable_internet']
             or set(meta['dataset_sources']) - {'lquangnhtt/sc203-v25-analysis-wheels'}):
@@ -43,14 +44,20 @@ def submit(api, folder, manifest, image):
     available = quota(api)['available_hours']
     if not 0 < duration <= 39600 or (gpu and available * 3600 < duration):
         raise RuntimeError('Insufficient available session time for this experiment')
-    if transfer:
+    if transfer or selector:
         from account_pool_c2 import metadata
         from frozen_training import read_spec
         from package_ext_hc1 import CHECKPOINT
         _, spec = read_spec(source)
+        if selector:
+            from package_selector import DESIGN, MODELS, ROW_ROSTER_SHA
+            if (spec['design_commit'] != DESIGN or spec['roster_sha256'] != ROW_ROSTER_SHA
+                    or tuple(spec['models']) != MODELS or spec['split'] not in ('DEV_FIT','VAL_SELECTOR')):
+                raise ValueError('Unexpected selector design or source population')
+        entry = 'main_selector' if selector else 'main_ext_hc1'
         if (spec['split'] != manifest['data_scope'] or spec['system']['checkpoint_sha256'] != CHECKPOINT
                 or spec['system']['w'] != 0.5 or spec['input_versions'] != manifest['input_versions']
-                or not source.rstrip().endswith('main_ext_hc1(SPEC,FILES)')):
+                or not source.rstrip().endswith(entry+'(SPEC,FILES)')):
             raise ValueError('Unexpected frozen H-C1 package')
         for input_ref, version in spec['input_versions'].items():
             mounted = metadata(api, 'kernel', input_ref)

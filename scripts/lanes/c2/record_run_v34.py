@@ -39,7 +39,7 @@ def record_run(root, folder, manifest):
                                       'focus_minus_frozen_e3','xband_selected','focus_contributions','focus_both_higher_sources',
                                       'recovery_gain','all_five_sources','pq_adjustment','focus_matched_quality','focus_xband_kl',
                                       'mean_abs_gate_shift_pp','focus_quality_pq_adjustment','focus_off_quality','focus_joint_visqol',
-                                      'common_pq_draws','n_ready','reused','checks_passed')
+                                      'common_pq_draws','n_ready','reused','checks_passed','n_paired_rows','n_tracks_with_seven_paired')
                if k in result}
     if status == 'COMPLETE_HC1_RENDER' and result.get('split') == 'DEV_FIT':
         for comparison in ('off_vs_s_float', 'on_vs_frozen_render'):

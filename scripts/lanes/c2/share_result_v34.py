@@ -25,7 +25,9 @@ def share(job, viewer):
     lease=c2_guard(owner,ref)['leases']
     is_render = manifest['data_scope'] == 'DEV_FIT' or (
         manifest['data_scope'] == 'EXT' and manifest.get('ext_request') == 'SC203-20261122-C2'
-        and manifest.get('result_path') == 'hc1/result.json')
+        and manifest.get('result_path') == 'hc1/result.json') or (
+        manifest['data_scope'] == 'VAL_SELECTOR' and manifest.get('selector_request') == 'SC203-20261122-FILEONLY-R1-C2'
+        and manifest.get('result_path') == 'selector/result.json')
     if viewer not in lease['C2'] and not (is_render and viewer in lease['C3']):
         raise ValueError('C3 viewers require a DEV_FIT render or the authorized frozen C1-163 transfer')
     with iam_lock_path('kernel',ref).open('r') as lock:
