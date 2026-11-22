@@ -12,6 +12,7 @@ from run_sonic_val_tables_v35 import IDS, MODEL, credit_fixture, fixture_inputs,
 from run_sonic_val_analysis_v35 import registered_credits
 from run_sonic_eval_v35 import SHARDS, stage_spec
 from sonic_val_tables_v35 import ANY_FOCUS_SINGLE, ARMS, H, MODELS, SEED, WEIGHTINGS, ValTables, evaluation_tables, group_tracks
+from sonic_val_eligibility_v35 import AnalysisPopulation
 
 
 class ValTableTests(unittest.TestCase):
@@ -88,7 +89,7 @@ class ValTableTests(unittest.TestCase):
     def test_empty_panel_has_no_draws_or_confidence_interval(self):
         empty=ValTables(self.roster)
         results,members=empty.localise(MODEL,'dark',draws=10)
-        self.assertTrue(all(r['n_registered_tracks']==36 and r['n_registered_variants']==39 for r in results))
+        self.assertTrue(all(r['n_registered_tracks']==35 and r['n_registered_variants']==38 for r in results))
         self.assertTrue(all(r['n_tracks']==r['n_variants']==r['draws']==0 and r['ci95_low'] is None for r in results))
         self.assertTrue(all(r['weight']==0 and r['reason'] for r in members))
 
@@ -96,7 +97,7 @@ class ValTableTests(unittest.TestCase):
         tables=evaluation_tables(self.roster,faults=(ANY_FOCUS_SINGLE,),separators=(MODEL,),draws=7)
         for cell in [*tables['localisation'],*tables['matched']]:
             self.assertEqual((cell['panel'],cell['n_registered_tracks'],cell['n_registered_variants']),
-                             ('vocal_any_focus_single',140,190))
+                             ('vocal_any_focus_single',138,188))
         self.assertEqual(len(tables['matched']),1)
         roster,_,mix,_=fixture_inputs(self.roster)
         for cell in ValTables(roster,mixture=mix).matched_pq(draws=701)[0]:
@@ -106,11 +107,12 @@ class ValTableTests(unittest.TestCase):
     def test_registered_credits_preserve_tracks_and_recompute_supported_draws(self):
         example,_ = credit_fixture(draws=701)
         self.assertEqual(example['cases']['equal_credit']['n_credits'],2)
-        values = {r['row_id']:np.array([0.]) for r in self.roster}
+        eligible = AnalysisPopulation(self.roster).rows
+        values = {r['row_id']:np.array([0.]) for r in eligible}
         credits = registered_credits()
-        counts = [group_tracks(self.roster,values,{},credits,w).counts for w in WEIGHTINGS]
+        counts = [group_tracks(eligible,values,{},credits,w).counts for w in WEIGHTINGS]
         self.assertEqual([(r['n_tracks'],r['n_variants'],r['n_credits']) for r in counts],
-                         [(279,1580,261),(275,1552,261),(275,1552,261)])
+                         [(275,1562,258),(271,1534,258),(271,1534,258)])
         self.assertTrue(all(r['n_missing_credit_tracks']==4 and r['n_missing_credit_variants']==28 for r in counts))
 
 

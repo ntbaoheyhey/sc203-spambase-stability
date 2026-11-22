@@ -153,7 +153,7 @@ class LocalisationCollection(unittest.TestCase):
 
 class PrivateTables(unittest.TestCase):
     def test_private_original_records_keep_missing_reason_and_clean_floor(self):
-        from run_sonic_val_analysis_v35 import CREDITS_SHA, registered_credits
+        from run_sonic_val_analysis_v35 import ANALYSIS_SHA, CREDITS_SHA, registered_credits
         from run_sonic_eval_v35 import SHARDS,stage_spec
         from sonic_val_private_tables_v35 import analyse
         from sonic_val_tables_v35 import MODELS
@@ -161,6 +161,7 @@ class PrivateTables(unittest.TestCase):
         rows=[r for r in stage_spec(SHARDS)['rows'] if r['source_id'] in ('2041004','2056818','47393','1460025')]
         spec=dict(ref='worker/result',streams=[dict(kind='localisation',ref=ref,path='val_localisation/records.jsonl')],
                   roster=rows,credits=registered_credits(),roster_sha256=EVALUATION_SHA,credit_sha256=CREDITS_SHA,
+                  analysis_manifest_sha256=ANALYSIS_SHA,analysis_row_ids=[r['row_id'] for r in rows],
                   native_x=[],analyses=['localisation','floor'],draws=31,seed=20261120)
         skipped=rows[0]['row_id']
         with TemporaryDirectory() as tmp:

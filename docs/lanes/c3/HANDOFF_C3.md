@@ -1,6 +1,8 @@
 # Bàn giao C3 · SonicMaster VAL và MedleyDB
 
-C1-185 đã xác minh năm liên kết bản thu trên bốn ID VAL. Các đoạn trùng PCM stereo dài 29, 6, 5 và 15 giây. Cặp 1879672/2035796 đạt tiêu chí v14 trên 28 giây. Hai peer khác của 1879672 chưa phân định. C1 đã nhận bằng chứng để áp quy tắc nhóm bản thu. C2-211 đã nộp lượt chất lượng selector trên doanemily; mốc đã giao là 0/504 waveform. [Danh tính và tọa độ bảy cặp](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-train-recording-id7-r1/pairs.csv)
+C1-186 đã áp quy tắc nhóm bản thu. Danh sách phân tích còn 303 bài/2.121 biến thể; hai panel chính còn 275/1.562 và 211/1.477 trước khi xét độ phủ thực đo. Mười hai shard giữ nguyên mã thực thi. Hai bảng dùng SHA-256 của danh sách hiệu lực và original row_id trước mọi phép ghép, cân credit và bootstrap. [Kiểm toàn lưới kỹ thuật với dữ liệu giả](../../../outputs/lanes/c3/sonic_eval_v35/c1-186-eligibility-fixture/result.json)
+
+C1-185 đã xác minh năm liên kết bản thu trên bốn ID VAL. Các đoạn trùng PCM stereo dài 29, 6, 5 và 15 giây. Cặp 1879672/2035796 đạt tiêu chí v14 trên 28 giây. Hai peer khác của 1879672 chưa phân định. C1 đã áp quy tắc cho bốn ID này. C2-211 đã nộp lượt chất lượng selector trên doanemily; mốc đã giao là 0/504 waveform. [Danh tính và tọa độ bảy cặp](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-train-recording-id7-r1/pairs.csv)
 
 Trên 20 bài MedleyDB, PQ trung bình của H-C1 vượt miền của 16 nút blend. K4 đã tính hai endpoint bản phối cho 20 bài và ba endpoint giọng cho 5 bài đầu. C1-184 đã sửa phép ghép giọng với PQ trên SonicMaster VAL tại `1785fe18895203497b3801f3f81c4a90eca61b52`, giao C1 qua C3-v35-070. [Bảng bản phối trên 20 bài](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-s004-k4-r2/matched.csv) · [Việc của C3](NEXT_ACTIONS.md#sc203-20261122-fileonly-r1-c3)
 

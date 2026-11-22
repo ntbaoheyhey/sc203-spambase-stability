@@ -1,19 +1,24 @@
 """C1-171/177 paired VAL tables. Each row ID is a variant and each eligible track has one vote."""
 import math
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 import numpy as np
 
 from ext_summary_v35 import ALPHA, ARMS, DRAWS, EFFECTS, H, MODELS, SEED, all_roots, draw_means, independent_effect
 from sonic_val_precision_v35 import matched
+from sonic_val_eligibility_v35 import ANALYSIS_SHA, AnalysisPopulation, describe
+from sonic_native_cache_v35 import EVALUATION_ROSTER
 
 
 LOCAL_FIELDS = ('d_X_C', 'd_C_C', 'd_Cv_C', 'd_S_C', 'd_S_Cv')
 LOCAL_ENDPOINTS = ('X', 'C', 'Cv', 'S', 'A', 'B', 'A_minus_B', 'S_minus_X')
 ANY_FOCUS_SINGLE = 'any_focus_single'
 WEIGHTINGS = ('equal_track_all', 'equal_track_credit_known', 'equal_credit')
+TECHNICAL_REASONS = frozenset(('MISSING_OR_NONFINITE','MISSING_IDENTITY','IDENTITY_MISMATCH','MISSING_CV',
+                               'MISSING_X_C_OR_S','CLEAN_SEPARATOR_UNAVAILABLE','CROSS_C_BELOW_THRESHOLD',
+                               'BOTH_STEMS_BELOW_THRESHOLD','PENDING','UNDEFINED','ERROR'))
 
 
 def finite(record, field):
@@ -79,11 +84,17 @@ def group_tracks(roster, values, reasons, credits=None, weighting=WEIGHTINGS[0])
         if key in values and not included:
             reason = credit_reason
         members.append(dict(row_id=key, source_id=sid, weighting=weighting, credited_artist=credit(sid),
-                            credit_reason=credit_reason, included=included, retained_variants_in_track=n,
+                            credit_reason=credit_reason, finite_paired=key in values,
+                            measurement_reason=reasons.get(key,''), included=included, retained_variants_in_track=n,
                             weight=1/(len(units)*len(units[unit_of[sid]])*n) if included else 0., reason=reason))
     retained = sum(map(len,tracks.values()))
+    eligible = describe(roster,credits)
     counts = dict(weighting=weighting, resampling_unit='credited_artist' if weighting=='equal_credit' else 'track',
-                  n_registered_tracks=len({r['source_id'] for r in roster}), n_registered_variants=len(roster),
+                  n_registered_tracks=eligible['tracks'], n_registered_variants=eligible['variants'],
+                  n_eligible_credit_known_tracks=eligible.get('credit_known_tracks'),
+                  n_eligible_credit_known_variants=eligible.get('credit_known_variants'),
+                  n_eligible_credits=eligible.get('distinct_credits'),
+                  n_measurement_missing_variants=len(roster)-len(values),
                   n_primary_tracks=len(paired), n_primary_variants=len(values), n_tracks=len(tracks), n_variants=retained,
                   n_credits=len({credit(s) for s in tracks if credit(s)}) if credits is not None else None,
                   n_missing_credit_tracks=len(omitted) if credits is not None else None,
@@ -100,17 +111,13 @@ class ValTables:
     """Inputs contain one scalar record per row and arm or separator, all on the registered support."""
     def __init__(self, roster, *, localisation=(), mixture=(), vocal=(), credits=None):
         self.credits = credits
-        self.roster = {}
-        for r in roster:
-            key = r['row_id']
-            if (key in self.roster or r['design_role'] != 'held_out_for_design' or r['inner_split'] != 'val'
-                    or not key.startswith(r['source_id']+'_deg')):
-                raise ValueError('Unexpected or duplicate registered VAL row')
-            if credits is not None:
+        self.population = roster if isinstance(roster,AnalysisPopulation) else AnalysisPopulation(roster)
+        self.roster = {r['row_id']:r for r in self.population.rows}
+        if credits is not None:
+            for r in self.population.rows:
                 credit = credits[r['source_id']]
                 if bool(credit['credited_artist']) == bool(credit['reason']):
                     raise ValueError('Expected a verified credit or its registered missing reason')
-            self.roster[key] = r
         self.local = self._index(localisation, ('row_id','separator'))
         self.mix = self._index(mixture, ('row_id','arm'))
         self.voice = self._index(vocal, ('row_id','arm','separator'))
@@ -120,10 +127,9 @@ class ValTables:
         metrics = LOCAL_FIELDS+('floor',) if 'arm' not in fields else (('d_to_C',) if 'separator' in fields else ('pq','mel_ssim','mmsnr'))
         paired_metric = 'd_to_C' if 'separator' in fields else 'pq'
         for r in records:
-            row = self.roster.get(r['row_id'])
+            if not self.population.includes(r['row_id'],r['source_id']):
+                continue
             key = tuple(r[field] for field in fields)
-            if row is None or row['source_id'] != r['source_id']:
-                raise ValueError('Unknown or mismatched VAL measurement')
             if r.get('role','held_out_for_design')!='held_out_for_design' or r.get('scoring_support',[0,1320960])!=[0,1320960]:
                 raise ValueError('Unexpected VAL role or scoring support')
             if 'separator' in fields and (r['separator'] not in MODELS or r['reference'] != 'z(C)'):
@@ -281,13 +287,14 @@ def evaluation_tables(roster, *, localisation=(), mixture=(), vocal=(), credits=
     if draws < 1 or not set(analyses) <= {'localisation','floor','mixture','vocal'}:
         raise ValueError('Invalid VAL resampling or analysis request')
     from sonic_native_cache_v35 import read_native_batch
-    supplied = list(mixture)
+    population = roster if isinstance(roster,AnalysisPopulation) else AnalysisPopulation(roster)
+    supplied = population.select(mixture)
     mixtures = []
-    voices = list(vocal)
-    locations = list(localisation)
+    voices = population.select(vocal)
+    locations = population.select(localisation)
     endpoints = {}
     for batch in native_x_batches:
-        cached,aliases = read_native_batch(**batch)
+        cached,aliases = read_native_batch(**batch,eligible_row_ids=population.ids)
         mixtures.extend(cached)
         for key,identity in aliases.items():
             if endpoints.setdefault(key,identity)!=identity:
@@ -324,13 +331,29 @@ def evaluation_tables(roster, *, localisation=(), mixture=(), vocal=(), credits=
                                    reference=record['reference'],d_to_C=record[field],
                                    clean_sha256=checksums['c'],audio_sha256=checksums[arm.lower()],
                                    reason=(record.get('reason') or '') if record[field] is None else ''))
-    producer = ValTables(roster,localisation=locations,mixture=mixtures,vocal=voices,credits=credits)
-    tables = {'localisation':[], 'floors':[], 'matched':[], 'membership':[]}
+    producer = ValTables(population,localisation=locations,mixture=mixtures,vocal=voices,credits=credits)
+    tables = {'localisation':[], 'floors':[], 'matched':[], 'membership':[], 'coverage':[]}
     def add(kind, label, output):
         summary, membership = output
-        tables[kind].extend(summary)
-        tables['membership'].extend(dict(analysis=label,panel=summary[0]['panel'],separator=summary[0]['separator'],**r)
-                                    for r in membership)
+        manifests = dict(execution_manifest_sha256=EVALUATION_ROSTER,analysis_manifest_sha256=ANALYSIS_SHA)
+        tables[kind].extend(dict(r,**manifests) for r in summary)
+        cell = summary[0]
+        comparison = dict(analysis=label,panel=cell['panel'],separator=cell['separator'])
+        tables['membership'].extend(dict(**comparison,**r) for r in membership)
+        # Keep original per-row reasons private. Public coverage only carries known technical codes.
+        missing_codes = Counter()
+        for r in membership:
+            if not r['finite_paired']:
+                codes = TECHNICAL_REASONS.intersection(r['measurement_reason'].replace('|',' ').split())
+                missing_codes.update(codes or {'MEASUREMENT_UNAVAILABLE'})
+        tables['coverage'].append(dict(**comparison,weighting=cell['weighting'],**manifests,
+            eligible_tracks=cell['n_registered_tracks'],eligible_variants=cell['n_registered_variants'],
+            eligible_credit_known_tracks=cell['n_eligible_credit_known_tracks'],
+            eligible_credit_known_variants=cell['n_eligible_credit_known_variants'],eligible_credits=cell['n_eligible_credits'],
+            finite_paired_tracks=cell['n_primary_tracks'],finite_paired_variants=cell['n_primary_variants'],
+            missing_measurement_variants=cell['n_measurement_missing_variants'],rows_by_missing_reason=dict(sorted(missing_codes.items())),
+            finite_missing_credit_tracks=cell['n_missing_credit_tracks'],finite_missing_credit_variants=cell['n_missing_credit_variants'],
+            retained_tracks=cell['n_tracks'],retained_variants=cell['n_variants'],retained_credits=cell['n_credits']))
     for weighting in WEIGHTINGS if credits is not None else WEIGHTINGS[:1]:
         options = dict(draws=draws,seed=seed,weighting=weighting)
         for fault in faults:
@@ -363,6 +386,6 @@ def write_registered_tables(out, roster, **inputs):
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
             writer.writeheader()
             for row in rows:
-                writer.writerow({k:json.dumps(v,separators=(',',':')) if isinstance(v,list) else v for k,v in row.items()})
+                writer.writerow({k:json.dumps(v,separators=(',',':')) if isinstance(v,(list,dict)) else v for k,v in row.items()})
         tmp.replace(target)
     return tables

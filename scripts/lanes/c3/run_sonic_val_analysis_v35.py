@@ -5,15 +5,35 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import sys
 
 from guard_c3 import guard,lease_record
 from kaggle_v34 import collect,program,submit
-from run_sonic_eval_v35 import EVALUATION_SHA, OUT, SHARDS, stage_spec
+from run_sonic_eval_v35 import EVALUATION_SHA, OUT, PIN
 from sonic_val_population_v35 import git
 
 CREDITS_PIN = '3071e92aef64bd68f770500e9b8f0cb7c04cd16e'
 CREDITS_SHA = '7612e04ebb65b3f2c30264a5acc4891fb2832a4044d29c3af510bbacce3df63e'
 WORKER = Path('src/lanes/c3/sonic_val_private_tables_v35.py')
+C1_186_PIN = '541cd94dc9a4ac648ef8da477e4a5c164ccd1180'
+sys.path.insert(0,str(WORKER.resolve().parent))
+from sonic_val_eligibility_v35 import ANALYSIS_SHA, AnalysisPopulation
+
+
+def analysis_registration():
+    original = git('show',PIN+':docs/v35/sonic_val/evaluation.jsonl')
+    effective = git('show',C1_186_PIN+':docs/v35/sonic_val/evaluation_c1_186.jsonl')
+    if (hashlib.sha256(original).hexdigest()!=EVALUATION_SHA
+            or hashlib.sha256(effective).hexdigest()!=ANALYSIS_SHA):
+        raise ValueError('Unexpected execution or effective analysis manifest')
+    lines = original.splitlines(keepends=True)
+    fields = ('row_id','source_id','design_role','inner_split','focus_union','focus_fault','vocal_label')
+    roster = [{k:r[k] for k in fields} for r in map(json.loads,lines)]
+    ids = [json.loads(line)['row_id'] for line in effective.splitlines()]
+    population = AnalysisPopulation(roster,ids)
+    if b''.join(line for row,line in zip(roster,lines) if row['row_id'] in population.ids)!=effective:
+        raise ValueError('C1-186 changed an execution row or its order')
+    return roster, ids
 
 
 def registered_credits():
@@ -69,13 +89,28 @@ def specification(args):
                 raise ValueError('Expected the private C4 evaluation comparator')
         refs.update([batch['cache'],batch['stage'],batch['shared'],*batch['blends']])
         batches.append(batch)
-    fields = ('row_id','source_id','design_role','inner_split','focus_union','focus_fault','vocal_label')
-    roster = [{k:r[k] for k in fields} for r in stage_spec(SHARDS)['rows']]
-    modules = ('sonic_val_tables_v35','ext_summary_v35','sonic_val_precision_v35','sonic_native_cache_v35')
+    roster, eligible = analysis_registration()
+    modules = ('sonic_val_tables_v35','ext_summary_v35','sonic_val_precision_v35','sonic_native_cache_v35',
+               'sonic_val_eligibility_v35')
     files = {m+'.py':(WORKER.parent/(m+'.py')).read_text() for m in modules}
     return dict(ref=args.owner+'/'+args.name,streams=streams,native_x=batches,roster=roster,
+                analysis_row_ids=eligible,analysis_manifest_sha256=ANALYSIS_SHA,
                 roster_sha256=EVALUATION_SHA,credits=registered_credits(),credit_sha256=CREDITS_SHA,
                 analyses=analyses,draws=10000,seed=20261120,files=files),sorted(refs)
+
+
+def collect_analysis(owner, name, *, tables=False):
+    target=OUT/name
+    _,fetched=collect(owner,name,{'status.json'},'val_tables',target)
+    if 'status.json' not in fetched:
+        return
+    status=json.loads((target/'status.json').read_bytes())
+    if (status['ref']!=owner+'/'+name or status.get('execution_manifest_sha256')!=EVALUATION_SHA
+            or status.get('analysis_manifest_sha256')!=ANALYSIS_SHA):
+        raise ValueError('VAL table output belongs to a different analysis release')
+    names={key+'.csv' for key,n in status['summary_rows'].items() if n and (tables or key=='coverage')}
+    if names:
+        collect(owner,name,names,'val_tables',target)
 
 
 if __name__=='__main__':
@@ -95,9 +130,4 @@ if __name__=='__main__':
         spec,refs=specification(args)
         submit(args.owner,args.name,program(WORKER,spec,'val_tables'),kernels=refs,timeout=7200)
     else:
-        target=OUT/args.name
-        collect(args.owner,args.name,{'status.json'},'val_tables',target)
-        if args.tables and (target/'status.json').is_file():
-            status=json.loads((target/'status.json').read_bytes())
-            names={key+'.csv' for key,n in status['summary_rows'].items() if n}
-            collect(args.owner,args.name,names,'val_tables',target)
+        collect_analysis(args.owner,args.name,tables=args.tables)
