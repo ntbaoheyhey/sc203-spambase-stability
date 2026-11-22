@@ -126,6 +126,34 @@ def source_versions(locator, rows):
     return versions
 
 
+def handoff_id(folder):
+    family = "val" if folder.name.startswith("c4-v35-val-blend-") else "ext"
+    return f"C4-{family.upper()}-" + folder.name.removeprefix(f"c4-v35-{family}-blend-")
+
+
+def delivered_grid(folder, manifest, result, sent_ids=()):
+    if not result or result.get("status") != "COMPLETE_C4_BLEND_GRID" or result.get("all_pass") is not True:
+        return False
+    ref = result.get("kernel_ref", "")
+    if ref.partition("/")[2] != "sc203-" + folder.name or manifest.get("kernel_ref") not in (None, ref):
+        return False
+    job = folder / "manifest.json"
+    if not job.is_file():
+        return True  # Archived releases keep the collected result and grid in Git.
+    if handoff_id(folder) in sent_ids:
+        return True  # The collector appends the pointer before it closes the local job.
+    state = read_json(job)
+    return state["status"] == "COMPLETE" and bool(state.get("end_utc"))
+
+
+def covers_release(manifest, inputs, done, status):
+    if (manifest["source_inputs"].keys() != done.keys()
+            or (status == "FINAL" and manifest["status"] != "FINAL")):
+        return False
+    states = {r["row_id"]: (r["status"], r["reason"]) for r in manifest["rows"] if r["alpha"] == 0}
+    return all(states.get(rid) == (r["status"], r["reason"]) for rid, r in inputs.items())
+
+
 def released_json(owner, locator):
     """Fetch only the small JSON at the exact published version. Signed URLs stay in memory."""
     import requests
@@ -212,10 +240,12 @@ def prepare(owner, *, release_path=None, locator=None, attempt=1, viewer="vanthi
             if inputs[rid]["status"] != "READY" or any(
                     not same_file(inputs[rid][arm], done[rid][0][arm]) for arm in ("x", "s")):
                 raise ValueError(f"C3 changed a previously rendered pair for {rid}")
-        if done.keys() == spec["expected"].keys():
-            for prior_folder, old in reversed(collected):
-                if len(retained_rows([old], design, shard, spec["expected"])) == len(done):
-                    return prior_folder
+        if collected:
+            prior_folder, old = collected[-1]
+            result_path = prior_folder / "collected" / out / "result.json"
+            result = read_json(result_path) if result_path.is_file() else None
+            if delivered_grid(prior_folder, old, result) and covers_release(old, inputs, done, release["status"]):
+                return prior_folder
         versions = source_versions(spec["input_manifest"], [r for rid, r in inputs.items() if rid not in done])
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         files = {path: subprocess.check_output(["git", "show", f"{revision}:{path}"], text=True) for path in FILES}
@@ -274,38 +304,53 @@ def verify_mounts(api, versions):
 
 
 def coverage(split="EXT"):
+    from notify_lane import inbox_ids
     is_val = split == "SONIC_VAL"
     design, out = (VAL_DESIGN, VAL_OUT) if is_val else (DESIGN, OUT)
     batches = registered_batches() if is_val else {f"s{n:03}": recipes(f"s{n:03}") for n in range(1, 9)}
     shards = []
     sources = set()
     totals = dict(new_waveforms=0, new_waveform_bytes=0, worker_s=0.0, cpu_s=0.0, gpu_h=0.0)
+    sent = inbox_ids("C3")
     for shard, expected in batches.items():
         collected = prior_manifests(shard)
-        done = retained_rows([m for _, m in collected], design, shard, expected)
-        sources.update(expected[rid]["source_id"] for rid in done)
-        locators = []
+        locators, delivered, checkpoints = [], [], []
+        reasons = {}
         for folder, manifest in collected:
             ref = manifest.get("kernel_ref")
             result_path = folder / "collected" / out / "result.json"
             measured = read_json(result_path) if result_path.is_file() else None
-            if not ref:
+            if not ref and measured:
                 ref = measured["kernel_ref"]
             cost = None
-            if measured is not None:
-                cost = dict(new_waveforms=measured["new_waveforms"], new_waveform_bytes=measured["new_waveform_bytes"],
-                            worker_s=measured["wall_s"], cpu_s=measured["cpu_s"], gpu_h=measured["gpu_h"])
-                for key in cost:
-                    totals[key] += cost[key]
+            if measured:
+                reported = dict(new_waveforms=measured.get("new_waveforms"), new_waveform_bytes=measured.get("new_waveform_bytes"),
+                                worker_s=measured.get("wall_s"), cpu_s=measured.get("cpu_s"), gpu_h=measured.get("gpu_h"))
+                if any(value is not None for value in reported.values()):
+                    cost = reported
+                    for key, value in cost.items():
+                        if value is not None:
+                            totals[key] += value
             manifest_file = result_path.with_name("manifest.json")
-            locators.append(dict(ref=ref, version=1, path=out+"/manifest.json", sha256=digest(manifest_file.read_bytes()),
-                                 status=manifest["status"], measured_cost=cost))
+            item = dict(ref=ref, version=1, path=out+"/manifest.json", sha256=digest(manifest_file.read_bytes()),
+                        status=manifest["status"], measured_cost=cost)
+            if delivered_grid(folder, manifest, measured, sent):
+                delivered.append(manifest)
+                locators.append(item)
+            else:
+                checkpoints.append(item)
+                reasons.update({rid: "C4 đã ghi đủ lưới vào checkpoint, chưa giao manifest cho C3"
+                                for rid in manifest["source_inputs"]})
+            reasons.update({row["row_id"]: row["reason"] for row in manifest["rows"] if row["status"] != "READY"})
+        done = retained_rows(delivered, design, shard, expected)
+        sources.update(expected[rid]["source_id"] for rid in done)
         missing = sorted(expected.keys() - done.keys())
-        reasons = {row["row_id"]: row["reason"] for _, m in collected for row in m["rows"]
-                   if row["status"] != "READY"}
-        shards.append(dict(shard_id=shard, expected_keys=len(LEVELS)*len(expected), ready_keys=len(LEVELS)*len(done),
-                           missing_row_ids=missing, missing_reasons={rid: reasons.get(rid, "C3 chưa phát hành X/S")
-                           for rid in missing}, manifests=locators))
+        entry = dict(shard_id=shard, expected_keys=len(LEVELS)*len(expected), ready_keys=len(LEVELS)*len(done),
+                     missing_row_ids=missing, missing_reasons={rid: reasons.get(rid, "C3 chưa phát hành X/S")
+                     for rid in missing}, manifests=locators)
+        if checkpoints:
+            entry["unreleased_checkpoints"] = checkpoints
+        shards.append(entry)
     ready = sum(s["ready_keys"] for s in shards)
     n_rows = ready // len(LEVELS)
     return dict(design_commit=design, freeze_commit=FREEZE, expected_keys=sum(s["expected_keys"] for s in shards), ready_keys=ready,
@@ -376,8 +421,7 @@ def deliver(folder, job):
         pin = digest(manifest_path.read_bytes())
         reason_counts = {status: sum(r["status"] == status for r in manifest["rows"]) for status in ("PENDING", "ERROR")}
         family = "val" if is_val else "ext"
-        save_coverage(split)
-        append("C3", f"C4-{family.upper()}-"+folder.name.removeprefix(f"c4-v35-{family}-blend-"), "REQUEST",
+        append("C3", handoff_id(folder), "REQUEST",
                f"SC203-20261122-FILEONLY-R1-C4. BLEND {shard} {manifest['status']} theo {design_id} {design}. "
                f"Manifest private {ref} v1, path {out}/manifest.json, SHA256 {pin}. {detail} "
                f"{result['n_sources']} bài, {len(grids)} hàng READY, {len(grids)-result['n_new_rows']} hàng tái dùng. "
@@ -386,6 +430,7 @@ def deliver(folder, job):
                f"Độ phủ tích lũy ở outputs/lanes/c4/requests/v35_{family}_blend.json. "
                f"Xin chấm các khóa READY trên cùng prefix [0,1320960) theo {design_id}. "
                "Trường audio chứa ref/version/path của WAV hoặc locator gốc S/X ở hai đầu.")
+        save_coverage(split)
     return True
 
 
