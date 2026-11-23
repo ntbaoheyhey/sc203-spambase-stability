@@ -37,6 +37,20 @@ class ValTableTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'waveform or recipe'):
             ValTables(roster,mixture=[first,dict(next_attempt,audio_sha256='b'*64)])
 
+    def test_legacy_release_notice_yields_to_an_observed_partial_measurement(self):
+        roster, _, mix, _ = fixture_inputs(self.roster)
+        measured = dict(mix[0], mmsnr=None, reason='FIDELITY_ERROR')
+        key = measured['row_id'], measured['arm']
+        notice = dict(row_id=key[0], source_id=measured['source_id'], arm=key[1],
+                      reason='Awaiting waveform', release_missing=True)
+        self.assertEqual(ValTables(roster, mixture=[notice]).mix[key]['reason'], 'Awaiting waveform')
+        for observations in ([notice, measured], [measured, notice]):
+            result = ValTables(roster, mixture=observations).mix[key]
+            self.assertEqual(result['reason'], 'FIDELITY_ERROR')
+            self.assertEqual(result['pq'], measured['pq'])
+            self.assertIsNone(result['mmsnr'])
+            self.assertNotIn('release_missing', result)
+
     def test_any_missing_primary_fidelity_excludes_both_on_that_row_only(self):
         roster,_,mix,voice=fixture_inputs(self.roster)
         next(r for r in mix if r['row_id']==IDS[1] and r['arm']==ARMS[4])['mmsnr']=float('inf')

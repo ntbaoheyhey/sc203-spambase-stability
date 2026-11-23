@@ -21,29 +21,30 @@ from prepare_c2_selector_pr5_v35 import ORIGINAL_REF, ORIGINAL_SPEC_SHA, TARGET_
 
 class TimingAllocation(unittest.TestCase):
     def test_c2_runner_preserves_the_issued_workload(self):
-        with TemporaryDirectory() as temporary:
-            out = Path(temporary) / 'c2'
-            package = write_package(out)
-            self.assertEqual(write_package(out), package)
-            source = (out / 'run.py').read_bytes()
-            self.assertEqual(hashlib.sha256(source).hexdigest(), package['source_sha256'])
-            worker, entry = source.rsplit(b"\nif __name__ == '__main__':\n", 1)
-            self.assertEqual(hashlib.sha256(worker).hexdigest(), WORKER_SHA)
-            calls = [node for node in ast.walk(ast.parse(source)) if isinstance(node, ast.Call)
-                     and isinstance(node.func, ast.Attribute) and node.func.attr == 'b64decode'
-                     and isinstance(node.args[0], ast.Constant)]
-            self.assertEqual(len(calls), 1)
-            spec = json.loads(zlib.decompress(base64.b64decode(calls[0].args[0].value)))
-            self.assertIn(b"main(spec, Path('selector_pr5'))", entry)
-            self.assertEqual((spec['ref'], spec['offline_bootstrap']['account']), (TARGET_REF, 'doanemily'))
-            self.assertEqual((len({r['row_id'] for r in spec['items']}), spec['previous']), (168, []))
-            spec['ref'] = ORIGINAL_REF
-            spec['offline_bootstrap']['account'] = 'vanthinhh'
-            canonical = json.dumps(spec, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
-            self.assertEqual(hashlib.sha256(canonical).hexdigest(), ORIGINAL_SPEC_SHA)
-            (out / 'run.py').write_text('different package')
-            with self.assertRaisesRegex(ValueError, 'different or incomplete'):
-                write_package(out)
+        for target in (TARGET_REF, 'doanemily/sc203-c2-v35-selector-pr5-timing-r2'):
+            with TemporaryDirectory() as temporary:
+                out = Path(temporary) / target.rsplit('/', 1)[1]
+                package = write_package(out, target)
+                self.assertEqual(write_package(out, target), package)
+                source = (out / 'run.py').read_bytes()
+                self.assertEqual(hashlib.sha256(source).hexdigest(), package['source_sha256'])
+                worker, entry = source.rsplit(b"\nif __name__ == '__main__':\n", 1)
+                self.assertEqual(hashlib.sha256(worker).hexdigest(), WORKER_SHA)
+                calls = [node for node in ast.walk(ast.parse(source)) if isinstance(node, ast.Call)
+                         and isinstance(node.func, ast.Attribute) and node.func.attr == 'b64decode'
+                         and isinstance(node.args[0], ast.Constant)]
+                self.assertEqual(len(calls), 1)
+                spec = json.loads(zlib.decompress(base64.b64decode(calls[0].args[0].value)))
+                self.assertIn(b"main(spec, Path('selector_pr5'))", entry)
+                self.assertEqual((spec['ref'], spec['offline_bootstrap']['account']), (target, 'doanemily'))
+                self.assertEqual((len({r['row_id'] for r in spec['items']}), spec['previous']), (168, []))
+                spec['ref'] = ORIGINAL_REF
+                spec['offline_bootstrap']['account'] = 'vanthinhh'
+                canonical = json.dumps(spec, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+                self.assertEqual(hashlib.sha256(canonical).hexdigest(), ORIGINAL_SPEC_SHA)
+                (out / 'run.py').write_text('different package')
+                with self.assertRaisesRegex(ValueError, 'different or incomplete'):
+                    write_package(out, target)
 
     def test_allocation_is_observed_before_render(self):
         spec=dict(ref='owner/timing',role='separator_selection',image='pinned',items=list(range(168)))

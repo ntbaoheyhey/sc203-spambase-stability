@@ -122,7 +122,7 @@ def analyse(spec, root, out):
     sources = {r['row_id']:r['source_id'] for r in population.rows}
     for kind,missing in method_missing.items():
         for (key,arm),message in missing.items():
-            base = dict(row_id=key,source_id=sources[key],arm=arm,reason=message)
+            base = dict(row_id=key,source_id=sources[key],arm=arm,reason=message,release_missing=True)
             if kind=='mixture':
                 measured[kind].append(base)
             else:

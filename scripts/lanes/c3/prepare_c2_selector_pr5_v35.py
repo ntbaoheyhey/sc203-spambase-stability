@@ -1,4 +1,4 @@
-"""Build the C1-190 PR5 timing script for the C2-217 producer, entirely offline."""
+"""Build the frozen C1-190 PR5 timing script for a registered C2 attempt offline."""
 import argparse
 import hashlib
 import json
@@ -12,6 +12,10 @@ from run_sonic_selector_v35 import RENDER, ROSTER, ROSTER_SHA, render_package
 
 ORIGINAL_REF = 'vanthinhh/sc203-c3-v34-val-selector-pr5-24-r3'
 TARGET_REF = 'doanemily/sc203-c2-v35-selector-pr5-timing-r1'
+REQUESTS = {
+    TARGET_REF: 'C1-190 / C2-217',
+    'doanemily/sc203-c2-v35-selector-pr5-timing-r2': 'C1-190 / C2-234',
+}
 STAGE_REF = 'cementtttt/sc203-c3-v34-val-selector-stage24-r1'
 STAGE_SHA = '8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662'
 ORIGINAL_SOURCE_SHA = 'b7e0d665c1dc4c6e1927a7f5b1a157b74811a82ca55f45a6c11577e0c68d4f8d'
@@ -19,7 +23,9 @@ ORIGINAL_SPEC_SHA = 'b5e894121fa51ed830a50c5f6100990606998508a643c5b31fb5ef6b844
 WORKER_SHA = '428c63faaa0258401fcc3c85d6c278492e8be047850085971d90a73facfbc2f1'
 
 
-def build():
+def build(target_ref=TARGET_REF):
+    if target_ref not in REQUESTS:
+        raise ValueError('Unregistered C2 timing attempt')
     roster = ROSTER.read_bytes()
     stage_dir = ROSTER.parent / STAGE_REF.split('/')[1]
     stage = (stage_dir / 'manifest.json').read_bytes()
@@ -32,11 +38,11 @@ def build():
     if hashlib.sha256(original_spec).hexdigest() != ORIGINAL_SPEC_SHA or hashlib.sha256(worker.encode()).hexdigest() != WORKER_SHA:
         raise ValueError('The PR5 workload differs from the issued r3 v1 source')
     # Output locators and account attribution must name the worker which actually runs PR5.
-    spec['ref'] = TARGET_REF
-    spec['offline_bootstrap'] = dict(spec['offline_bootstrap'], account=TARGET_REF.split('/')[0])
+    spec['ref'] = target_ref
+    spec['offline_bootstrap'] = dict(spec['offline_bootstrap'], account=target_ref.split('/')[0])
     source = program(RENDER, spec, 'selector_pr5', worker_source=worker).encode()
     package = dict(
-        request='C1-190 / C2-217', ref=TARGET_REF, code_file='run.py',
+        request=REQUESTS[target_ref], ref=target_ref, code_file='run.py',
         source_sha256=hashlib.sha256(source).hexdigest(), original_ref=ORIGINAL_REF,
         original_version=1, original_source_sha256=ORIGINAL_SOURCE_SHA, worker_sha256=WORKER_SHA,
         recipe=spec['recipe'], image=spec['image'], docker_image_pinning_type='original',
@@ -53,8 +59,8 @@ def build():
     return source, package
 
 
-def write_package(destination):
-    source, package = build()
+def write_package(destination, target_ref=TARGET_REF):
+    source, package = build(target_ref)
     files = {'run.py': source, 'package.json': (json.dumps(package, indent=2) + '\n').encode()}
     if destination.exists():
         if all((destination / n).is_file() and (destination / n).read_bytes() == raw for n, raw in files.items()):
@@ -73,5 +79,7 @@ def write_package(destination):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--out', type=Path, required=True)
-    released = write_package(cli.parse_args().out)
+    cli.add_argument('--ref', choices=REQUESTS, default=TARGET_REF)
+    args = cli.parse_args()
+    released = write_package(args.out, args.ref)
     print(released['ref'], released['source_sha256'], released['n_rows'], 'selector rows')
