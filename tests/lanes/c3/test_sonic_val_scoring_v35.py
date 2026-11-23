@@ -48,6 +48,19 @@ class SonicValScoring(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'swapped'):
                 verify_complete_selection(folder)
 
+            rows[0]['arm'] = arms[rows[0]['model']]
+            partial = [dict(row, visqol=row['visqol'] if i < 477 else '', mel_ssim='')
+                       for i, row in enumerate(rows)]
+            write_csv(folder/'measurements.csv', partial[0].keys(), partial)
+            (folder/'paired.csv').unlink()
+            (folder/'result.json').write_text(json.dumps(dict(
+                status='PARTIAL', roster_sha256=ROSTER_SHA, pipeline_sha256=PIPELINE_SHA,
+                expected_measurements=1512, completed_measurements=981)))
+            with redirect_stdout(io.StringIO()) as output:
+                verify_complete_selection(folder)
+            self.assertIn('PARTIAL', output.getvalue())
+            self.assertIn('981/1512 finite values (pq 504/504, visqol 477/504, mel_ssim 0/504)', output.getvalue())
+
     def test_distinct_timing_chain_never_supplies_quality(self):
         from types import SimpleNamespace
         from run_sonic_selector_scores_v35 import restored_audio, specification
