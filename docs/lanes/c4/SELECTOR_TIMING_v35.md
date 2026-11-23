@@ -25,6 +25,10 @@ C4 dùng `--pr5-manifest` cho các lượt thực sự tạo hoặc thử tạo 
 
 C2-239 giao `doanemily/sc203-c2-v35-selector-pr5-timing-r2` v1. Driver thấy hai Tesla T4, CUDA thấy một. Worker dừng trước nạp PR5, 0/168 hàng và 0 giây âm thanh. Kiểm thiết bị mất 2,221024818 giây, tương ứng 0,001233902677 GPU-giờ. Manifest PARTIAL có trường `pr5_worker_wall_s` bằng 4,988 µs. Nguồn tiến trình của trị số này chưa xác minh. Thời gian ghi tệp, khởi tạo, render và tốc độ của nhánh dừng chưa xác định. Bốn lần kiểm thiết bị dùng tổng 8,975425262 giây và 0,004986347368 GPU-giờ. Bằng chứng phần cứng có SHA-256 `ccdd65fbdb2a3ba56bdd14c50f912659dc4e5c119f62f88bfd1214ac520e0064`, manifest có SHA-256 `9575c7d6069c7f595ad99927ce1337640fb0e0a7f3de61987ea75ced70917863`. [Kết quả private của lượt C2 r2](https://www.kaggle.com/code/doanemily/sc203-c2-v35-selector-pr5-timing-r2/output)
 
+Theo C1-203, `device_probe.cuda_devices` của lượt chất lượng C2-232 ghi hai T4 ở tiến trình cha. Biến `CUDA_VISIBLE_DEVICES` chưa được đặt lúc vào phiên đó. Ở lượt PR5 timing r2 trên doanemily, `cuda_devices` ghi một T4 từ tiến trình Torch con, còn driver ghi hai T4. Tệp r2 thiếu phép đo CUDA của tiến trình cha cùng phiên. [Preflight của lượt chất lượng](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/1a3c9c6dd9515f493e556562e79b5587f6a44ca0/outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/collected/selector/preflight.json) · [Phép đọc CUDA trong tiến trình con](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/37e9911e9aa2392a123731770cd8b7c13aae9548/src/lanes/c3/sonic_selector_timing_v35.py)
+
+C2 và C3 đang chuẩn bị quan sát cha/con trên cùng worker trước khi chương trình giới hạn xử lý ở `cuda:0`. Khi có bản phát hành, C4 gắn phép quan sát với tệp kiểm phần cứng và manifest PR5 bằng mã lượt, ref/version và SHA được giao. Chi phí chẩn đoán có đồng hồ riêng. Phép chọn theo thời gian vẫn cần 168 hàng PR5 trên cấu hình đăng ký và chặng phục hồi đọc chính manifest đó.
+
 Lệnh sau tái tạo bảng từ năm lượt PR5 và 504 bản phục hồi do C2-233 phát hành. Khi bổ sung lượt đo riêng, tiếp tục truyền lượt chất lượng này để giữ nguồn của các bản phối C3 chấm.
 
 ~~~sh
