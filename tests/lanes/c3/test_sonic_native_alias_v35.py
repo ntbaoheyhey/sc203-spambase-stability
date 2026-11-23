@@ -146,6 +146,45 @@ class NativeAliasTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Mixture S differs'):
             evaluation_tables(self.roster,**options)
 
+    def test_extended_pack_reuses_original_bytes_without_the_old_mount(self):
+        from sonic_val_private_tables_v35 import write_alias_pack
+        from run_sonic_val_analysis_v35 import ALIAS_PACK_PREFIX, bind_alias_pack
+        from unittest.mock import patch
+
+        root = self.paths['cache_dir']
+        old_ref, new_ref = 'other/old', 'other/new'
+        old_raw, new_raw = [json.dumps({'kernel_ref': ref}).encode() for ref in (old_ref, new_ref)]
+        old_sha, new_sha = [hashlib.sha256(raw).hexdigest() for raw in (old_raw, new_raw)]
+        first_root, next_root = root/'first', root/'next'
+        for directory, ref, raw in ((first_root, old_ref, old_raw), (next_root, new_ref, new_raw)):
+            path = directory/ref/'c4-val-blend/manifest.json'
+            path.parent.mkdir(parents=True)
+            path.write_bytes(raw)
+        parent_ref = 'owner/' + ALIAS_PACK_PREFIX + 'original-r1'
+        parent = next_root/parent_ref/'val_aliases'
+        write_alias_pack(first_root, parent, dict(ref=parent_ref, alias_sources={old_ref: old_sha}))
+
+        sources = {old_ref: old_sha, new_ref: new_sha}
+        spec = dict(ref='owner/' + ALIAS_PACK_PREFIX + 'extended-r1', alias_sources=sources)
+        refs = set(sources)
+        with patch('run_sonic_val_analysis_v35.guard'):
+            bind_alias_pack(parent/'index.json', sources, spec, refs)
+        self.assertEqual(refs, {parent_ref, new_ref})
+        self.assertFalse((next_root/old_ref).exists())
+        out = root/'extended'
+        write_alias_pack(next_root, out, spec)
+        index = json.loads((out/'index.json').read_bytes())
+        self.assertEqual(index['manifest_sha256'], sources)
+        self.assertEqual(index['source_pack'], spec['alias_pack'])
+        self.assertEqual((out/'manifests'/(old_sha + '.json')).read_bytes(), old_raw)
+        self.assertEqual((out/'manifests'/(new_sha + '.json')).read_bytes(), new_raw)
+
+        (parent/'manifests'/(old_sha + '.json')).write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'Original C4 manifest differs'):
+            write_alias_pack(next_root, root/'bad', spec)
+        with patch('run_sonic_val_analysis_v35.guard'), self.assertRaisesRegex(ValueError, 'separate private'):
+            bind_alias_pack(parent/'index.json', sources, dict(ref=parent_ref), set(sources))
+
     def test_private_mounts_match_descriptor_digests(self):
         from sonic_val_private_tables_v35 import native_paths, packed_alias_paths, write_alias_pack
         root=self.paths['cache_dir']/'input'

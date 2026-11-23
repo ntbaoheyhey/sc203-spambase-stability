@@ -26,13 +26,17 @@ def write_alias_pack(root, out, spec):
     """Copy released C4 metadata byte for byte on the private worker."""
     directory = out / 'manifests'
     directory.mkdir(parents=True, exist_ok=True)
+    prior = packed_alias_paths(root, spec.get('alias_pack'))
     for ref, expected in spec['alias_sources'].items():
-        raw = mounted(root, ref, 'c4-val-blend/manifest.json').read_bytes()
+        path = prior[ref] if ref in prior else mounted(root, ref, 'c4-val-blend/manifest.json')
+        raw = path.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         if digest != expected or json.loads(raw)['kernel_ref'] != ref:
             raise ValueError(f'Original C4 manifest differs for {ref}')
         (directory / (digest + '.json')).write_bytes(raw)
     index = dict(ref=spec['ref'], version=1, manifest_sha256=spec['alias_sources'])
+    if spec.get('alias_pack'):
+        index['source_pack'] = spec['alias_pack']
     (out / 'index.json').write_text(json.dumps(index, sort_keys=True, indent=2) + '\n')
 
 

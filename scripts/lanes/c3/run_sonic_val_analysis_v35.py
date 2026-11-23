@@ -82,6 +82,23 @@ def alias_pack_sources(paths):
     return sources
 
 
+def bind_alias_pack(path, expected, spec, refs):
+    """Replace matching C4 mounts with a previously collected private pack."""
+    raw = path.read_bytes()
+    index = json.loads(raw)
+    ref = index['ref']
+    owner, slug = ref.split('/')
+    guard(owner, ref)
+    if not slug.startswith(ALIAS_PACK_PREFIX) or index['version'] != 1 or ref == spec['ref']:
+        raise ValueError('Expected a separate private C3 alias pack at version one')
+    packed = expected.keys() & index['manifest_sha256'].keys()
+    if not packed or any(expected[k] != index['manifest_sha256'][k] for k in packed):
+        raise ValueError('Packed C4 releases differ from the requested originals')
+    refs.difference_update(packed)
+    refs.add(ref)
+    spec['alias_pack'] = dict(ref=ref, version=1, sha256=hashlib.sha256(raw).hexdigest())
+
+
 def specification(args):
     streams = [s for k in ('localisation','mixture','vocal') for s in streams_for(k,getattr(args,k))]
     analyses = []
@@ -119,20 +136,7 @@ def specification(args):
                 roster_sha256=EVALUATION_SHA,credits=registered_credits(),credit_sha256=CREDITS_SHA,
                 analyses=analyses,draws=10000,seed=20261120,files=files)
     if getattr(args, 'alias_pack', None):
-        raw = args.alias_pack.read_bytes()
-        index = json.loads(raw)
-        ref = index['ref']
-        owner, slug = ref.split('/')
-        guard(owner, ref)
-        if not slug.startswith(ALIAS_PACK_PREFIX) or index['version'] != 1:
-            raise ValueError('Expected a private C3 alias pack at version one')
-        expected = alias_pack_sources(args.native_x)
-        packed = expected.keys() & index['manifest_sha256'].keys()
-        if not packed or any(expected[k] != index['manifest_sha256'][k] for k in packed):
-            raise ValueError('Packed C4 releases differ from the table inputs')
-        refs.difference_update(packed)
-        refs.add(ref)
-        spec['alias_pack'] = dict(ref=ref, version=1, sha256=hashlib.sha256(raw).hexdigest())
+        bind_alias_pack(args.alias_pack, alias_pack_sources(args.native_x), spec, refs)
     return spec, sorted(refs)
 
 
@@ -158,7 +162,7 @@ if __name__=='__main__':
     for name in ('mixture','vocal'):
         cli.add_argument('--'+name,action='append',default=[],help='C3 ref::relative normalized scalar JSONL path')
     cli.add_argument('--native-x',type=Path,action='append',default=[],help='JSON object with cache, stage, shared and blends refs')
-    cli.add_argument('--alias-pack',type=Path,help='Collected index.json of an immutable private C4 manifest pack')
+    cli.add_argument('--alias-pack',type=Path,help='Reuse manifests from this collected index.json in a table or a new pack')
     cli.add_argument('--tables',action='store_true',help='Collect results after C1 has recorded the selector decision')
     args=cli.parse_args()
     guard(args.owner,args.owner+'/'+args.name)
@@ -170,7 +174,10 @@ if __name__=='__main__':
         if args.action == 'pack-aliases':
             sources = alias_pack_sources(args.native_x)
             spec = dict(ref=args.owner+'/'+args.name, alias_sources=sources)
-            submit(args.owner,args.name,program(WORKER,spec,'val_aliases'),kernels=sorted(sources),timeout=1800)
+            refs = set(sources)
+            if args.alias_pack:
+                bind_alias_pack(args.alias_pack, sources, spec, refs)
+            submit(args.owner,args.name,program(WORKER,spec,'val_aliases'),kernels=sorted(refs),timeout=1800)
         else:
             collect(args.owner,args.name,{'index.json'},'val_aliases',OUT/args.name)
     elif args.action=='submit':
