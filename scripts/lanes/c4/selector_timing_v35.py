@@ -120,6 +120,10 @@ def load_pr5(path=None):
             raise ValueError("PR5 manifest differs from C3-VAL24-PR5-R1-C4")
     else:
         raw = path.read_bytes()
+    return decode_pr5_manifest(raw)
+
+
+def decode_pr5_manifest(raw):
     m = json.loads(raw)
     if (m["role"] != "separator_selection" or m["design_commit"] != VAL_DESIGN
             or m["roster_sha256"] != SELECTOR_SHA or m["native_frames"] != FULL
@@ -155,28 +159,59 @@ def load_pr5_check(path=None):
     return dict(check, file_sha256=sha)
 
 
-def adjacent_pr5_evidence(path, check):
+def pr5_sibling_files(path, check):
+    """Read small reports once and check the original digests when a collector inventory is present."""
+    folder = path.parent.resolve()
+    names = ("manifest.json", "device_pair.json", "gate_child.json", "gate_spawn.json", "gate_parent.json")
+    files = {name: (folder / name).read_bytes() for name in names if (folder / name).is_file()}
+    if folder.parts[-2:] != ("collected", "selector_pr5"):
+        return files
+    inventory_path = folder.parent.parent / "manifest.json"
+    if not inventory_path.is_file():
+        return files
+    job = json.loads(inventory_path.read_bytes())
+    required = []
+    report_names = {*names, "hardware_check.json"}
+    for output in job.get("outputs") or ():
+        recorded = Path(output["path"])
+        if recorded.parent.parts[-2:] == ("collected", "selector_pr5") and recorded.name in report_names:
+            required.append((recorded.name, output["sha256"]))
+    if not required:
+        return files
+    if (job.get("kernel_ref"), job.get("version")) != (check["ref"], check["version"]):
+        raise ValueError("C2 collection and PR5 hardware check identify different releases")
+
+    digests = {name: hashlib.sha256(raw).hexdigest() for name, raw in files.items()}
+    digests["hardware_check.json"] = check["file_sha256"]
+    problems = [f"{name} (SHA-256 {digest})" for name, digest in required if digests.get(name) != digest]
+    if problems:
+        raise ValueError(f"Missing or changed original PR5 evidence for {check['ref']} v{check['version']}: "
+                         + ", ".join(problems))
+    return files
+
+
+def adjacent_pr5_evidence(path, check, files=None):
     """Read a C1-203 report and any co-released zero-row manifest beside the issued gate."""
+    if files is None:
+        files = pr5_sibling_files(path, check)
     key = check["ref"], check["version"]
-    pair_path = path.with_name("device_pair.json")
     pair = None
-    if pair_path.is_file():
-        raw = pair_path.read_bytes()
+    if "device_pair.json" in files:
+        raw = files["device_pair.json"]
         pair = dict(json.loads(raw), file_sha256=hashlib.sha256(raw).hexdigest())
         if (pair["ref"], pair["version"]) != key:
             raise ValueError("Device-pair report and adjacent hardware check identify different releases")
-    manifest_path = path.with_name("manifest.json")
-    if check["started_pr5"] or not manifest_path.is_file():
+    if check["started_pr5"] or "manifest.json" not in files:
         return pair, None
+    raw = files["manifest.json"]
     if pair and not pair["original_outputs"]["manifest.json"]["bound"]:
-        raw = manifest_path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != pair["original_outputs"]["manifest.json"]["issued_sha256"]:
             raise ValueError("Unbound manifest differs from the bytes observed by the device-pair worker")
         previous = json.loads(raw)
         if ((previous.get("ref"), previous.get("version")) != key
                 or previous.get("attempt_id") is not None or previous.get("n_ready") != 0):
             return pair, None  # Retain the digest without attributing another attempt's rows or time.
-    pending = load_pr5(manifest_path)
+    pending = decode_pr5_manifest(raw)
     if (pending["ref"], pending["version"]) != key:
         raise ValueError("Pending PR5 manifest and adjacent hardware check identify different releases")
     return pair, pending
@@ -821,16 +856,16 @@ if __name__ == "__main__":
     for path in sorted(check_paths):
         check = load_pr5_check(path)
         checks.append(check)
-        pair, pending = adjacent_pr5_evidence(path, check)
+        files = pr5_sibling_files(path, check)
+        pair, pending = adjacent_pr5_evidence(path, check, files)
         if pair is not None:
             device_pairs.append(pair)
         if pending is not None:
             pending_manifests.append(pending)
         for name, records in (("gate_child.json", gate_children), ("gate_spawn.json", gate_spawns),
                               ("gate_parent.json", gate_parents)):
-            trace_path = path.with_name(name)
-            if trace_path.is_file():
-                raw = trace_path.read_bytes()
+            if name in files:
+                raw = files[name]
                 trace = json.loads(raw)
                 if (trace["ref"], trace["version"]) != (check["ref"], check["version"]):
                     raise ValueError(f"{name} and adjacent hardware check identify different releases")
