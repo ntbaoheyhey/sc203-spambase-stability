@@ -357,16 +357,28 @@ class SelectorTimes(unittest.TestCase):
         history = timing.pr5_attempt_history(self.ids, [], [], [check, check], initial_manifests=[stage, stage])
         item, = history["attempts"]
         self.assertEqual((item["ready_rows"], item["successful_native_audio_s"]), (0, 0))
-        self.assertEqual(item["initial_manifest"]["sha256"], stage["file_sha256"])
-        self.assertEqual(item["initial_manifest"]["initialization_wall_s"], 0.000004304)
-        self.assertEqual(item["initial_manifest"]["pending_rows"], len(self.ids))
+        proof = item["pending_manifest"]
+        self.assertEqual(proof["sha256"], stage["file_sha256"])
+        self.assertEqual(proof["reported_pr5_worker_wall_s"], 0.000004304)
+        self.assertEqual(proof["clock_process_attribution"], "UNVERIFIED")
+        self.assertNotIn("initialization_wall_s", proof)
+        self.assertEqual(proof["pending_rows"], len(self.ids))
         self.assertTrue(all(item[k] is None for k in ("pr5_manifest", "pr5_wall_from_load_s", "pr5_s_per_new_audio_s")))
         for invalid in [dict(stage, model_load_s=1), dict(stage, n_new=1), dict(stage, rows=self.stage["rows"])]:
             with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "stopped hardware check"):
                 timing.pr5_attempt_history(self.ids, [], [], [check], initial_manifests=[invalid])
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
+            legacy_item = dict(item)
+            legacy_item.pop("pending_manifest")
+            legacy_item["initial_manifest"] = dict(path=proof["path"], sha256=proof["sha256"],
+                                                   initialization_wall_s=0.000004304)
+            legacy = dict(history, attempts=[legacy_item])
+            timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], legacy)
             timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], history)
+            saved, = json.loads((dest / timing.PR5_HISTORY).read_bytes())["attempts"]
+            self.assertNotIn("initial_manifest", saved)
+            self.assertEqual(saved["pending_manifest"], proof)
             check_only = timing.pr5_attempt_history(self.ids, [], [], [check])
             with self.assertRaisesRegex(ValueError, "Include previously published"):
                 timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], check_only)

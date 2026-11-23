@@ -52,6 +52,19 @@ Trong lượt v008, C4 đã tạo 196 WAV nội điểm cho 14 biến thể mớ
 
 V030 đã giao 144/320 khóa cho C3 trên ba bài/chín biến thể của e002–e004. Có 126 WAV nội điểm và 18 alias. 176 khóa còn lại thuộc 11 biến thể e005–e008. Khi các hàng đó được phát hành, worker dùng lại chín hàng đã hoàn tất từ manifest v1 có SHA-256 `9b5d9a6eac62cf06420c29704e00dc1015e6d07be7f2345d0c6c1631211b2cd2`. [Kết quả worker v030](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v030-962c0e92b6db-r1/collected/c4-val-blend/result.json)
 
+## Đầu vào e005–e012 và chỉ mục C1-198
+
+C3 đã phát hành X/S cho toàn bộ 279 bài và 1.580 biến thể của C1-171. Mẫu phân tích C1-186 có đủ 275 bài và 1.562 biến thể, trong đó có 211 bài và 1.477 biến thể vocal. Chỉ mục C1-198 ghi locator native, PR5 và codec của bốn nhóm, SHA-256 `2eb27b343d5e0a98bbbc152e4326483dedcf4b7eb4e94e4ec6e14304ecbf1df0`. [Chỉ mục đầu vào do C1 khóa](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e283c4a1e182827f13a827f401718ec752c1ad5e/docs/v35/sonic_val/pr5_releases.json)
+
+| Nhóm | Ref Kaggle v1 | SHA-256 của val_eval_pr5/manifest.json | Bài / hàng thực thi | Bài / hàng phân tích | Khóa BLEND dự kiến, thực thi / phân tích |
+|---|---|---|---:|---:|---:|
+| e005–e008 | `vanthinhh/sc203-c3-v34-val-eval-pr5-e005-e008-r1` | `11da8a5ce40c4720270def12b206e58184ca0fe88323600c9a2d86f892f92da9` | 96 / 504 | 94 / 495 | 8.064 / 7.920 |
+| e009–e012 | `cementtttt/sc203-c3-v34-val-eval-pr5-e009-e012-r1` | `737d3deba03658d695e4fbffbfd71720709050dd76db22bc515130a461355889` | 87 / 517 | 85 / 508 | 8.272 / 8.128 |
+
+E005–e008 có 65 bài/455 biến thể vocal hợp lệ. E009–e012 có 70 bài/490 biến thể vocal hợp lệ. C4 giữ từng row_id trong lô thực thi gốc, kể cả 18 hàng nằm ngoài mẫu phân tích. Hai nhóm cuối đã đóng gói theo v030–v057 và v058–v084. V030 bổ sung 11 hàng và tái dùng chín hàng đã giao. Chỉ mục đầu ra ghi riêng số khóa C3 thực sự nhận ở mỗi lô. [Chỉ mục bàn giao BLEND](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+Lượt bổ sung v030 đã giao đủ 320/320 khóa. C4 giữ nguyên 144 bản ghi row_id/alpha từ e002–e004 và thêm 176 khóa từ 11 hàng mới, gồm 154 WAV và 22 alias. Manifest FINAL có SHA-256 `cd1a7cdf151f7c7e02b4fb6d0c84175dc79b9174f240ee3c8474012ff9184a2b`. [Kết quả bổ sung v030](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v030-f09cc5c23dcb-r1/collected/c4-val-blend/result.json)
+
 ## Sử dụng runner với bản phát hành kế tiếp
 
 **Dữ liệu giao từ C3.** C4 cần locator private có ref, version và path của JSON chứa đúng X và S dùng cho H-C1. Runner đọc `design_commit=e86c43c5171c26214ea84aa6e76497b2f732548b`, `revision=04cc0dd51ff748b41373308d9ee152796c840233`, `role=held_out_for_design`, `status` và `rows`. Mỗi hàng mang row_id, source_id, prompt, mảng types theo đúng thứ tự, status, reason, x và s. Với hàng READY, hai locator phải có phiên bản. C4 cũng nhận pin phát hành C1-171 ở design_commit và digest roster C1-171 thay cho trường revision. Worker đối chiếu digest của chính JSON trên Kaggle. Chỉ mở FLAC X gốc và WAV S PCM16 đọc lại. Mọi nút dùng cùng gain và đoạn [0, 1.320.960) của 1.323.000 khung stereo 44,1 kHz. Hai đầu mút trỏ về tệp gốc. 14 nội điểm dùng cùng hàm float64 và WAV FLOAT32 của FREEZE. [Runner](../../../scripts/lanes/c4/ext_blend_v35.py) · [Bằng chứng 16 nút trên DEV_FIT](EXT_BLEND_v35.md)

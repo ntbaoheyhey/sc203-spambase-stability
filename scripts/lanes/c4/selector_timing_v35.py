@@ -200,8 +200,8 @@ def by_version(items):
     return indexed
 
 
-def initial_pr5_record(stage, check, ids):
-    """Describe a manifest written before the allocation check stopped model loading."""
+def pending_pr5_record(stage, check, ids):
+    """Keep a co-released PARTIAL manifest without attributing its clock to the stopped worker."""
     rows = stage["rows"]
     expected = check["requested_rows"]
     if (check["started_pr5"] or stage["status"] != "PARTIAL"
@@ -212,10 +212,11 @@ def initial_pr5_record(stage, check, ids):
                    or row.get("s") is not None or row.get("latent") is not None for row in rows)
             or any(stage[field] != 0 for field in ("n_ready", "n_new", "n_reused", "new_audio_seconds"))
             or stage["setup_s"] is not None or stage["model_load_s"] is not None):
-        raise ValueError("Initial PR5 manifest conflicts with the stopped hardware check")
+        raise ValueError("Pending PR5 manifest conflicts with the stopped hardware check")
     return dict(path="selector_pr5/manifest.json", sha256=stage["file_sha256"], status=stage["status"],
                 pending_rows=expected, new_rows=0, reused_rows=0, new_audio_s=0,
-                setup_s=None, model_load_s=None, initialization_wall_s=seconds(stage["pr5_worker_wall_s"]))
+                setup_s=None, model_load_s=None, reported_pr5_worker_wall_s=seconds(stage["pr5_worker_wall_s"]),
+                clock_process_attribution="UNVERIFIED")
 
 
 def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *, initial_manifests=()):
@@ -223,9 +224,9 @@ def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *
     quality = by_version(quality_stages)
     renders = by_version([*quality_stages, *measured_stages])
     checks = by_version(hardware_checks)
-    initial = by_version(initial_manifests)
-    if not initial.keys() <= checks.keys():
-        raise ValueError("Initial PR5 manifest needs its own versioned hardware check")
+    pending_manifests = by_version(initial_manifests)
+    if not pending_manifests.keys() <= checks.keys():
+        raise ValueError("Pending PR5 manifest needs its own versioned hardware check")
     attempts = []
     for key in sorted(renders.keys() | checks.keys()):
         stage, check = renders.get(key), checks.get(key)
@@ -270,8 +271,8 @@ def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *
                              ready_rows=ready, successful_native_audio_s=ready * FULL / RATE if ready is not None else None,
                              allocation_check=observation, pr5_manifest=render,
                              pr5_wall_from_load_s=from_load, pr5_s_per_new_audio_s=rate))
-        if key in initial:
-            attempts[-1]["initial_manifest"] = initial_pr5_record(initial[key], check, ids)
+        if key in pending_manifests:
+            attempts[-1]["pending_manifest"] = pending_pr5_record(pending_manifests[key], check, ids)
     return dict(protocol="C4-v35-015", selector_roster_sha256=SELECTOR_SHA, attempts=attempts)
 
 
@@ -611,9 +612,11 @@ def write_timing(output, summary, tracks, history):
                 current = {(a["ref"], a["version"]): a for a in history["attempts"]}
                 for old in json.loads(prior.read_bytes())["attempts"]:
                     key = old["ref"], old["version"]
-                    for field in ("allocation_check", "pr5_manifest", "initial_manifest"):
+                    for field in ("allocation_check", "pr5_manifest", "pending_manifest", "initial_manifest"):
                         proof = old.get(field)
-                        new = current.get(key, {}).get(field)
+                        # Earlier exports called the same pinned bytes an initial manifest.
+                        published_field = "pending_manifest" if field == "initial_manifest" else field
+                        new = current.get(key, {}).get(published_field)
                         if proof and (not new or new["sha256"] != proof["sha256"]):
                             raise ValueError(f"Include previously published {key} {proof['path']} ({proof['sha256']})")
             for name in (PR5_HISTORY, "selector_tracks.csv", "selector_timing.csv"):
@@ -647,15 +650,15 @@ if __name__ == "__main__":
         if sibling.is_file():
             check_paths.add(sibling)
     checks = [load_pr5_check()]
-    initial_manifests = []
+    pending_manifests = []
     for path in sorted(check_paths):
         check = load_pr5_check(path)
         checks.append(check)
         sibling = path.with_name("manifest.json")
         if not check["started_pr5"] and sibling.is_file():
-            initial = load_pr5(sibling)
-            if (initial["ref"], initial["version"]) != (check["ref"], check["version"]):
-                raise ValueError("Initial PR5 manifest and adjacent hardware check identify different releases")
-            initial_manifests.append(initial)
-    history = pr5_attempt_history(ids, quality_stages, stages, checks, initial_manifests=initial_manifests)
+            pending = load_pr5(sibling)
+            if (pending["ref"], pending["version"]) != (check["ref"], check["version"]):
+                raise ValueError("Pending PR5 manifest and adjacent hardware check identify different releases")
+            pending_manifests.append(pending)
+    history = pr5_attempt_history(ids, quality_stages, stages, checks, initial_manifests=pending_manifests)
     write_timing(args.output, summary, tracks, history)
