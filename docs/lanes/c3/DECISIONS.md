@@ -1,5 +1,24 @@
 # C3 decisions
 
+## 23/11/2026, 22:30 UTC · Mẫu giọng sau khi nối E004
+
+Trong hai giờ qua, C3 chưa đo thêm biến thể giọng. Lúc 22:30 UTC, vanthinhh còn −3,136 giờ GPU và cementtttt còn −2,303 giờ. Ba tài khoản dự phòng trả HTTP 404 khi kiểm kê toàn bộ phiên. Phần C1-233 đã vào nhánh tích hợp ở `2bad9d0f4c`. C1 đã đưa đối chiếu với đích độ chính xác vào báo cáo ở `e1eddf2735`. Trên mẫu gộp, hai chỉ số bản phối đạt đích nửa rộng. Cả ba CI95 của A−B trên 115 bài và cả ba CI95 của giọng phương pháp trên 19 bài đều rộng hơn đích 0,025. [Bảng C1-233 đã kiểm](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/SUMMARY.md)
+
+Với H-A, C3 dùng các hàng thành viên trên Kaggle để đếm số **bài** thực sự có quartet và sàn chung theo từng lỗi ở từng lô. Số biến thể còn thiếu có thể gồm nhiều biến thể cùng một bài. Phép đếm mới dùng nhãn lỗi đã đăng ký của C1-186 và giao sáu tập mã biến thể của ba bộ tách. Với H-B, bảng R11 đã đủ trên 275 bài. Lượt CPU sau khi E004 có thêm điểm chỉ cần ba luồng quartet để cập nhật phép khoanh vùng.
+
+Lượt CPU private v1 `cementtttt/sc203-c3-v34-val-tables-quartet-support-focus-r1` (kernel 146985333) đã đếm trực tiếp trên bảng thành viên gốc E001–E008. Mỗi ô dưới đây ghi **số bài chưa góp biến thể nào cho lỗi đó / số biến thể còn thiếu**. Chẳng hạn, vẫn còn 42 biến thể EQ đa dải, nhưng chỉ 38 bài đăng ký cho lỗi này chưa góp biến thể nào. Một bài có thể mang nhiều lỗi qua các biến thể khác nhau.
+
+| Lô còn thiếu | Dark EQ | EQ đa dải | Nén | Âm lượng |
+| --- | ---: | ---: | ---: | ---: |
+| E004 | 0 / 0 | 2 / 2 | 1 / 1 | 0 / 0 |
+| E007–E008 | 3 / 3 | 7 / 8 | 3 / 4 | 4 / 4 |
+| E009–E012 | 9 / 9 | 29 / 32 | 15 / 17 | 9 / 10 |
+| Toàn mẫu | 12 / 12 | 38 / 42 | 19 / 22 | 13 / 14 |
+
+C3 đã đối chiếu 13 hàng với độ phủ quartet và sàn của cả ba bộ tách. Trên toàn mẫu, số bài đã góp/đăng ký theo từng lỗi lần lượt là 23/35, 25/63, 25/44 và 15/28, khớp các mẫu số ở bảng sàn C1-233. [Độ phủ theo lô và lỗi](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-focus-r1/coverage.csv) · [Nguồn private và phiên bản](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-focus-r1/status.json)
+
+Giữ ưu tiên GPU cho 135 ô E004. Nếu cả 45 biến thể đều ghép đủ, riêng lần nối này bổ sung 6 bài vào mẫu vocal và 3 bài vào nhóm một lỗi FOCUS. Các mức 121 bài/847 biến thể và 75 bài/101 biến thể là số dự kiến trong trường hợp đó. [Checkpoint và lệnh cho lần xuất kế tiếp](NEXT_ACTIONS.md#phát-hành-bảng-sonicmaster-val-theo-c1-233)
+
 ## 23/11/2026, 19:35 UTC · Thứ tự tiếp tục chấm giọng
 
 Trong hai giờ qua, độ phủ quartet X/C/Cv/S và sàn vẫn là 802/1.477 biến thể vocal. Hai tài khoản chính còn âm quota GPU. Cả ba tài khoản dự phòng đều trả HTTP 404 khi kiểm kê phiên. Đối soát lúc 19:21 UTC cho thấy cả 86 ref chấm hoặc tổng hợp trong năm nhóm đã có mục kết quả. Lượt phục hồi selector dùng PR5 r8 vẫn chạy trên tài khoản producer. [Độ phủ theo lô](../../../outputs/lanes/c3/sonic_eval_v35/quartet_focus_coverage_by_shard.csv)

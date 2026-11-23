@@ -257,7 +257,7 @@ def quartet_support_spec(ref, source_table):
         raise ValueError('Expected the registered quartet and separator-floor table')
     registration, eligible = analysis_registration()
     eligible = set(eligible)
-    vocal = {r['row_id']: r['source_id'] for r in registration
+    vocal = {r['row_id']: r for r in registration
              if r['row_id'] in eligible and r['focus_union'] and r['vocal_label'] == 'vocal'}
     credits = registered_credits()
     roster = {}
@@ -265,9 +265,10 @@ def quartet_support_spec(ref, source_table):
         for row in stage_spec([shard])['rows']:
             key, sid = row['row_id'], row['source_id']
             if key in vocal:
-                if key in roster or sid != vocal[key]:
+                if key in roster or sid != vocal[key]['source_id']:
                     raise ValueError('A quartet row belongs to another track or two stage shards')
-                roster[key] = dict(source_id=sid, shard=shard, credit=credits[sid]['credited_artist'])
+                roster[key] = dict(source_id=sid, shard=shard, credit=credits[sid]['credited_artist'],
+                                   focus_fault=vocal[key]['focus_fault'])
     if roster.keys() != vocal.keys():
         raise ValueError('Stage shards do not cover the registered vocal population')
     freeze = json.loads(git('show', PIN + ':docs/v35/sonic_val/pipeline.json'))
