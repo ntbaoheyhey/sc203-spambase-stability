@@ -50,6 +50,8 @@ def member_keys(policy):
         for b in data.get('bindings',[])}
 
 WHEELS_REF = 'lquangnhtt/sc203-v25-analysis-wheels'
+C1_203_STAGE = 'cementtttt/sc203-c3-v34-val-selector-stage24-r1'
+C1_203_READER = 'hngnguynqucc'
 
 
 def ext_shared_output(kind, ref):
@@ -83,7 +85,10 @@ def validate_output_audience(record, kind, ref, recipients):
         ('dataset', WHEELS_REF): {'sirvesta128', 'doanemily'},
     }
     if selector_shared_output(kind, ref) or selector_stage_output(kind, ref) or val_eval_shared_output(kind, ref):
-        assert set(recipients) <= {'doanemily', 'hoangan269'}
+        viewers = {'doanemily', 'hoangan269'}
+        if ref == C1_203_STAGE and record['version'] >= 4 and C1_203_READER in record['leases']['C2']:
+            viewers.add(C1_203_READER)
+        assert set(recipients) <= viewers
     elif (kind, ref) in legacy_readers:
         assert set(recipients) <= legacy_readers[kind,ref] & set(record['leases']['C2'])
         if 'doanemily' in recipients:
@@ -132,6 +137,8 @@ def grant_inputs(recipients, kernels=(), datasets=(), *, output_release=False):
                 api=authenticate(owner)
                 before_meta=metadata(api,kind,ref)
                 assert before_meta['private'], 'Expected existing private SC203 input'
+                if output_release and ref == C1_203_STAGE and C1_203_READER in recipients:
+                    assert before_meta['version'] == 1, 'C1-203 uses the original native selector stage v1'
                 rid=KaggleResourceId();rid.id=before_meta['id']
                 rid.type=getattr(KaggleResourceType,'KAGGLE_RESOURCE_TYPE_'+('DATASETS' if kind=='dataset' else 'KERNELS'))
                 get=GetIamPolicyRequest();get.resource_id=rid
