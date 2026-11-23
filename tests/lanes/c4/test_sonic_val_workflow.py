@@ -406,6 +406,60 @@ class SelectorTimes(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Include previously published"):
                 timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], check_only)
 
+    def test_device_pair_keeps_diagnostic_and_gate_costs_separate_for_one_attempt(self):
+        ref, attempt = self.stage["ref"], "a" * 32
+        check = dict(timing.load_pr5_check(), ref=ref, attempt_id=attempt, requested_rows=len(self.ids),
+                     image=self.stage["hardware"]["image"])
+        proc = dict(ref=ref, version=1, attempt_id=attempt, pid=9, ppid=7, cuda_visible_devices_at_entry=None)
+        pair = dict(ref=ref, version=1, attempt_id=attempt, file_sha256="d" * 64, frozen_source_sha256="e" * 64,
+                    parent=proc, child=dict(proc, pid=10, ppid=9), pr5_entry=proc, diagnostic_wall_s=12,
+                    diagnostic_gpu_hours=24/3600, original_outputs={
+                        "hardware_check.json": dict(bound=True, issued_sha256=check["file_sha256"]),
+                        "manifest.json": dict(bound=False, issued_sha256="f" * 64)})
+        history = timing.pr5_attempt_history(self.ids, [], [], [check, check], device_pairs=[pair, pair])
+        item, = history["attempts"]
+        self.assertEqual(item["device_pair"]["diagnostic_wall_s"], 12)
+        self.assertEqual(item["device_pair"]["diagnostic_gpu_hours"], 24/3600)
+        self.assertEqual(item["allocation_check"]["allocation_check_s"], check["allocation_check_s"])
+        self.assertEqual((item["ready_rows"], item["successful_native_audio_s"]), (0, 0))
+        self.assertIsNone(item["pr5_wall_from_load_s"])
+        self.assertIsNone(item["pr5_s_per_new_audio_s"])
+        with self.assertRaisesRegex(ValueError, "different parent"):
+            timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[dict(pair, child=dict(proc, ppid=2))])
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], history)
+            with self.assertRaisesRegex(ValueError, "device_pair.json"):
+                timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}],
+                                    timing.pr5_attempt_history(self.ids, [], [], [check]))
+
+        check = dict(check, started_pr5=True, status="ELIGIBLE", reason="", cuda_devices=["Tesla T4"]*2)
+        stage = dict(self.stage, attempt_id=attempt)
+        with self.assertRaisesRegex(ValueError, "not bound"):
+            timing.pr5_attempt_history(self.ids, [], [stage], [check], device_pairs=[pair])
+        pair["original_outputs"]["manifest.json"] = dict(bound=True, issued_sha256=stage["file_sha256"])
+        history = timing.pr5_attempt_history(self.ids, [], [stage], [check], device_pairs=[pair])
+        self.assertEqual(history["attempts"][0]["pr5_wall_from_load_s"], stage["pr5_worker_wall_s"] - stage["setup_s"])
+        for other in (dict(stage, file_sha256="b" * 64), dict(stage, attempt_id="c" * 32)):
+            with self.assertRaisesRegex(ValueError, "different issued manifest"):
+                timing.pr5_attempt_history(self.ids, [], [other], [check], device_pairs=[pair])
+
+    def test_foreign_unbound_manifest_contributes_only_its_observed_digest(self):
+        check = dict(ref="c2/paired", version=1, started_pr5=False)
+        old = b'{"ref":"c2/previous","version":1,"n_ready":1}'
+        sha = hashlib.sha256(old).hexdigest()
+        pair = dict(ref=check["ref"], version=1, original_outputs={"manifest.json": dict(bound=False, issued_sha256=sha)})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "manifest.json").write_bytes(old)
+            (root / "device_pair.json").write_text(json.dumps(pair))
+            report, pending = timing.adjacent_pr5_evidence(root / "hardware_check.json", check)
+            self.assertIsNone(pending)
+            self.assertEqual(report["original_outputs"]["manifest.json"]["issued_sha256"], sha)
+            (root / "manifest.json").write_bytes(old + b"\n")
+            with self.assertRaisesRegex(ValueError, "Unbound manifest differs"):
+                timing.adjacent_pr5_evidence(root / "hardware_check.json", check)
+
     def test_after_load_failed_retry_charges_wall_once_and_keeps_unique_audio(self):
         import copy
         self.stage.update(stage_ref="c3/native", stage_sha256="a"*64, pipeline_sha256="b"*64,

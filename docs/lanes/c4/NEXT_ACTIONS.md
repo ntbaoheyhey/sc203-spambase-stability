@@ -1,3 +1,5 @@
+Theo SC203-20261123-TWO-LANES-C1, C1 vận hành các gói đối chứng trong checkout này. Đã giao 11.712/25.280 khóa chạy trên 128 bài/732 biến thể. C1-186 giữ 11.600/24.992 khóa trên 127 bài/725 biến thể. Có 112 khóa thuộc các hàng đã loại.
+
 # Công việc C4
 
 ## SC203-20261122-FILEONLY-R1-C4
@@ -8,7 +10,7 @@
 | DONE | VAL e001 đã giao đủ 2.256 khóa cho C3 trên 24 bài/141 biến thể. Tám lô v001–v008 có 282 alias X/S và 1.974 WAV nội điểm. Dispatcher đã giao cả v005 theo C3-VAL-E001-V005-PUBLISH-R1 sau khi C4 đối chiếu phiên bản đang có trên Kaggle. [Đầu vào, độ phủ và chi phí e001](SONIC_VAL_BLEND_v35.md#bàn-giao-e001) |
 | IN PROGRESS | C3 đã phát hành X/S cho đủ 84 lô, 1.580 biến thể thực thi và 1.562 biến thể hợp lệ. E002–e004 có 418/418 hàng chạy/hợp lệ, e005–e008 có 504/495 và e009–e012 có 517/508. C4 đang nộp và giao từng lô trên hoangan269. V008 tái dùng 112 khóa e001, v030 đợt sau tái dùng 144 khóa đã giao. [Nguồn của từng lô](SONIC_VAL_BLEND_v35.md) · [Độ phủ thực tế](../../../outputs/lanes/c4/requests/v35_val_blend.json) |
 | DONE | C4-v35-023 giao C3 chỉ mục cuối s001–s008. Đã giao đủ 2.560 khóa trên 40 bài/160 biến thể, gồm 2.240 WAV và 320 alias. Cả tám shard có 0 hàng thiếu. [Chỉ mục cuối](../../../outputs/lanes/c4/requests/v35_ext_blend.json) |
-| IN PROGRESS | C2-233 đã giao 504/504 bản phối chất lượng trên 24 bài. C4 đã tổng hợp đủ thời gian hậu PR5 cho 168 hàng mỗi bộ tách và 72 hàng theo bài. PR5 chất lượng dùng một T4, C2 được cấp hai T4. Chuỗi thời gian đăng ký cần PR5 đủ điều kiện và tất cả lượt C2 đọc đúng manifest đó. C3 chấm ba chỉ số chất lượng trên bản phối đã giao. [Thời gian VAL thực đo](SELECTOR_TIMING_v35.md#thời-gian-phục-hồi-trên-mẫu-chọn-val) |
+| IN PROGRESS | C2-233 có 504/504 bản phối chất lượng trên 24 bài và C4 có 72 hàng timing theo bài. C2-246 đã giao phép đo cha/con r3 cùng phiên. Phép kiểm riêng của PR5 dừng ở 0/168 hàng. C4 đã ghi riêng chi phí chẩn đoán và kiểm thiết bị. Khi có PR5 đủ điều kiện và chặng C2 đọc chính manifest ấy, cập nhật thời gian toàn chuỗi. [Dữ liệu và lệnh xuất](SELECTOR_TIMING_v35.md) |
 | DONE | Collector giao tin qua OUTBOX_C4 trước rồi ghi con trỏ cùng ID cho từng lane. Lệnh recover trong WAKE_READS sửa được gián đoạn giữa các lần ghi. Bộ thu dùng cùng khóa manifest với bộ nộp và khôi phục phiên bản từ ref Kaggle trước khi lấy hai tệp JSON. |
 
 ## Đối chứng BLEND trên EXT
