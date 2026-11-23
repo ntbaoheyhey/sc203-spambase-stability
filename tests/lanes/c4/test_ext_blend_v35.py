@@ -267,6 +267,33 @@ class ExtBlendContract(unittest.TestCase):
                 self.assertIn(text, body)
             self.assertEqual((shared / "INBOX_C3.md").read_text().count("ID " + jobs.handoff_id(folder) + " TYPE"), 1)
 
+    def test_archived_partial_does_not_replace_a_newer_live_checkpoint_reason(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(blend, "render_row", side_effect=fake_audio):
+            root = Path(temp)
+            old = root / "jobs/c4-v35-ext-blend-s001-first-r1"
+            new = root / "jobs/c4-v35-ext-blend-s001-second-r1"
+            previous = []
+            for folder, reason in ((old, "Awaiting S"), (new, "Input failed")):
+                out = folder / "collected" / blend.OUT
+                out.mkdir(parents=True)
+                release = self.release([self.r1, dict(self.r2, status="ERROR", reason=reason, s=None)], "PARTIAL")
+                spec = dict(self.spec, kernel_ref="renderer/sc203-" + folder.name,
+                            input_manifest=locator(folder.name + "/inputs.json"))
+                manifest, *_ = blend.render(spec, release, previous, root, out)
+                previous.append(manifest)
+            jobs.write_json(old / "collected" / blend.OUT / "result.json", dict(
+                kernel_ref=previous[0]["kernel_ref"], status="COMPLETE_C4_BLEND_GRID", all_pass=True))
+            (root / "RUNS.csv").write_text("id\n" + old.name + "\n")
+            jobs.write_json(new / "manifest.json", dict(authority={"design_commit": blend.DESIGN}, status="ERROR",
+                            created_utc="2026-11-23T10:00:00+00:00", end_utc="2026-11-23T10:02:00+00:00"))
+            with (patch.object(jobs, "JOBS", root / "jobs"), patch("notify_lane.inbox_ids", return_value=set()),
+                  patch.object(jobs, "recipes", side_effect=lambda shard: self.expected if shard == "s001" else {})):
+                ordered = jobs.prior_manifests("s001", require_collected=True)
+                coverage = jobs.coverage()["shards"][0]
+            self.assertEqual([folder for folder, _ in ordered], [old, new])
+            self.assertEqual(coverage["missing_reasons"]["r2"], "Input failed")
+            self.assertEqual([loc["ref"] for loc in coverage["manifests"]], [previous[0]["kernel_ref"]])
+
     def test_last_row_checkpoint_after_worker_failure_needs_a_publishable_retry(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
@@ -311,10 +338,12 @@ class ExtBlendContract(unittest.TestCase):
 
                 # Both archived snapshots contain every row. Only the retry was published.
                 (root / "RUNS.csv").write_text("id\n" + retry.name + "\n")
-                job_path.unlink()
                 (retry / "manifest.json").unlink()
                 os.utime(checkpoint / "manifest.json", (20, 20))
                 os.utime(out / "manifest.json", (10, 10))
+                self.assertEqual(jobs.prepare("renderer", release_path=source, locator=loc,
+                                              val_shard="v001", attempt=3), retry)
+                job_path.unlink()
                 self.assertEqual(jobs.prepare("renderer", release_path=source, locator=loc,
                                               val_shard="v001", attempt=3), retry)
 

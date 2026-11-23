@@ -123,12 +123,28 @@ def prior_manifests(shard, *, require_collected=False):
     if all(folder.name in published for folder, _ in manifests):
         return sorted(manifests, key=lambda item: published[item[0].name])
 
-    # Incomplete archives can include unrecorded checkpoints. Every continuation
-    # inherits all complete grids. At equal coverage, prefer a final release.
+    def publication_position(folder):
+        if folder.name in published:
+            return published[folder.name], 0
+        # A failure may have no ledger row, even when a later retry of the
+        # very same input is already archived. Keep it on its side of that retry.
+        stem, _, number = folder.name.rpartition("-r")
+        if number.isdecimal():
+            attempt = int(number)
+            prefix = stem + "-r"
+            siblings = [(int(name[len(prefix):]), position) for name, position in published.items()
+                        if name.startswith(prefix) and name[len(prefix):].isdecimal()]
+            if siblings:
+                nearest, position = min(siblings, key=lambda item: abs(item[0] - attempt))
+                return position, attempt - nearest
+        # A locally issued checkpoint of a new input extends the archived history.
+        return (len(published) if folder in created else -1), 0
+
+    # Every continuation inherits all complete grids, including failed workers' grids.
     def progress(item):
         folder, manifest = item
-        return (len(manifest["source_inputs"]), manifest["status"] == "FINAL",
-                published.get(folder.name, -1), created.get(folder, 0), folder.name)
+        return (len(manifest["source_inputs"]), publication_position(folder), created.get(folder, 0),
+                manifest["status"] == "FINAL", folder.name)
 
     return sorted(manifests, key=progress)
 
