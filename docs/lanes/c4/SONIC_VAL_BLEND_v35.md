@@ -61,7 +61,11 @@ C3 chia các bài FOCUS hoặc vocal trong C1-171 theo thứ tự `source_id`, m
 | e011 | v072–v079 | 24 / 168 | 24 / 168 | 2.688 |
 | e012 | v080–v084 | 15 / 99 | 15 / 99 | 1.584 |
 
-Khi v068 đến C3 lúc 05:34:36 UTC ngày 23/11, e005 và e009 đã đủ 2.160 và 2.128 khóa hợp lệ. Cả 268 biến thể của hai shard có H-C1 dùng đúng X. E006 có 1.424/1.840 khóa trên 17 bài/89 biến thể. V043 và v044 chứa bảy bài/26 biến thể còn lại của e006. E010 có 816/1.728 khóa trên 14 bài/51 biến thể, phần còn lại thuộc v069–v071. Riêng v068 có 288 khóa trên bốn bài/18 biến thể. Hai hàng `2137220_deg2` và `2137220_deg4` nằm ngoài C1-186, nên v068 đóng góp 256 khóa hợp lệ trên ba bài/16 biến thể. C3 ghi riêng số biến thể thực sự có điểm trên cả 17 phương án và số có giao PQ. [Chỉ mục giao cho C3](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Độ phủ điểm tại mốc C3-v35-092](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/39bb992a809120a85702e1dd85fb6fca2ed43fcc/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
+Sau v043 và v069, C3 có H-C1 và đủ 16 mức BLEND trên cùng X cho 1.001 biến thể hợp lệ của 183 bài. Trong đó có 938 biến thể của 134 bài vocal. Mốc bàn giao là 05:59:57 UTC ngày 23/11, tổng cộng 16.016/24.992 khóa hợp lệ. E005 đủ 2.160 khóa trên 24 bài/135 biến thể và e009 đủ 2.128 khóa trên 23 bài/133 biến thể. [Chỉ mục giao cho C3](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+V043 bổ sung 304 khóa trên sáu bài/19 biến thể cho e006. E006 đã có 1.728/1.840 khóa trên 23 bài/108 biến thể. V044 chứa bảy biến thể còn lại của bài `1708338` cùng 14 biến thể của hai bài đầu e007. V069 bổ sung 240 khóa trên ba bài/15 biến thể cho e010. E010 đã có 1.056/1.728 khóa trên 17 bài/66 biến thể, còn v070 và v071. Trong v068, hai hàng `2137220_deg2` và `2137220_deg4` nằm ngoài C1-186. [Kết quả v043](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v043-f09cc5c23dcb-r1/collected/c4-val-blend/result.json) · [Kết quả v069](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v069-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
+
+C3 báo cáo độ phủ đo lường theo từng phép so. Ở C3-v35-093, mỗi bộ tách có đủ X/C/Cv/S trên 115 bài/802 biến thể vocal. Phép so H-C1 với BLEND trên giọng có số đo trên 19 bài/126 biến thể trước khi xét giao PQ. [Độ phủ vocal tại mốc C3-v35-093](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2ebf1983d5c3f0d40fda50250d57001300b14b45/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
 
 ## Bản phát hành e002–e004
 
