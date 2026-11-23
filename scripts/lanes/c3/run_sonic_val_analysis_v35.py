@@ -10,7 +10,7 @@ import sys
 
 from guard_c3 import guard,lease_record
 from kaggle_v34 import collect,program,submit
-from run_sonic_eval_v35 import EVALUATION_SHA, OUT, PIN
+from run_sonic_eval_v35 import EVALUATION_SHA, OUT, PIN, SHARDS, stage_spec
 from sonic_val_population_v35 import git
 
 CREDITS_PIN = '3071e92aef64bd68f770500e9b8f0cb7c04cd16e'
@@ -140,6 +140,42 @@ def specification(args):
     return spec, sorted(refs)
 
 
+def quartet_support_spec(ref, source_table):
+    """Describe the frozen vocal population and bind the source membership to its v1 export."""
+    source_owner, slug = source_table.split('/')
+    guard(source_owner, source_table)
+    if ref == source_table or not re.fullmatch(r'sc203-c3-v34-val-tables-[a-z0-9-]+', slug):
+        raise ValueError('Expected a separate C3 evaluation table')
+    folder = OUT / slug
+    raw = (folder / 'status.json').read_bytes()
+    parent = json.loads(raw)
+    if (parent['ref'] != source_table or parent['status'] != 'COMPLETE' or parent['role'] != 'held_out_for_design'
+            or parent['execution_manifest_sha256'] != EVALUATION_SHA or parent['analysis_manifest_sha256'] != ANALYSIS_SHA
+            or parent['credit_sha256'] != CREDITS_SHA or not parent['summary_rows'].get('membership')
+            or not parent['summary_rows'].get('localisation') or not parent['summary_rows'].get('floors')):
+        raise ValueError('Expected the registered quartet and separator-floor table')
+    registration, eligible = analysis_registration()
+    eligible = set(eligible)
+    vocal = {r['row_id']: r['source_id'] for r in registration
+             if r['row_id'] in eligible and r['focus_union'] and r['vocal_label'] == 'vocal'}
+    credits = registered_credits()
+    roster = {}
+    for shard in SHARDS:
+        for row in stage_spec([shard])['rows']:
+            key, sid = row['row_id'], row['source_id']
+            if key in vocal:
+                if key in roster or sid != vocal[key]:
+                    raise ValueError('A quartet row belongs to another track or two stage shards')
+                roster[key] = dict(source_id=sid, shard=shard, credit=credits[sid]['credited_artist'])
+    if roster.keys() != vocal.keys():
+        raise ValueError('Stage shards do not cover the registered vocal population')
+    freeze = json.loads(git('show', PIN + ':docs/v35/sonic_val/pipeline.json'))
+    source = dict(ref=source_table, version=1, status_sha256=hashlib.sha256(raw).hexdigest(),
+                  coverage_sha256=hashlib.sha256((folder / 'coverage.csv').read_bytes()).hexdigest())
+    return dict(ref=ref, source_table=source, roster=roster, shards=SHARDS,
+                models=freeze['evaluation']['measurement_separators'])
+
+
 def collect_analysis(owner, name, *, tables=False):
     target=OUT/name
     _,fetched=collect(owner,name,{'status.json'},'val_tables',target)
@@ -156,19 +192,31 @@ def collect_analysis(owner, name, *, tables=False):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action',choices=('submit','collect','pack-aliases','collect-aliases'))
+    cli.add_argument('action',choices=('submit','collect','pack-aliases','collect-aliases','quartet-support'))
     cli.add_argument('owner');cli.add_argument('name')
     cli.add_argument('--localisation',action='append',default=[],help='C3 private localisation ref')
     for name in ('mixture','vocal'):
         cli.add_argument('--'+name,action='append',default=[],help='C3 ref::relative normalized scalar JSONL path')
     cli.add_argument('--native-x',type=Path,action='append',default=[],help='JSON object with cache, stage, shared and blends refs')
     cli.add_argument('--alias-pack',type=Path,help='Reuse manifests from this collected index.json in a table or a new pack')
+    cli.add_argument('--source-table',help='Completed private v1 table containing the original quartet membership')
     cli.add_argument('--tables',action='store_true',help='Collect results after C1 has recorded the selector decision')
     args=cli.parse_args()
     guard(args.owner,args.owner+'/'+args.name)
     if not args.name.startswith('sc203-c3-v34-val-tables-'):
         cli.error('Expected a VAL evaluation tables job')
-    if args.action in ('pack-aliases', 'collect-aliases'):
+    if args.action=='quartet-support':
+        if not args.source_table or not args.name.startswith('sc203-c3-v34-val-tables-quartet-support-'):
+            cli.error('Supply a source table and a separate quartet-support job name')
+        spec = quartet_support_spec(args.owner+'/'+args.name, args.source_table)
+        from account_pool_c3 import metadata
+        from kaggle_access import authenticate
+        source = metadata(authenticate(args.owner), 'kernel', args.source_table)
+        if not source['private'] or source['version'] != 1:
+            raise ValueError('Expected version one of the private source table')
+        worker = WORKER.with_name('sonic_quartet_coverage_v35.py')
+        submit(args.owner,args.name,program(worker,spec,'val_tables'),kernels=[args.source_table],timeout=1800)
+    elif args.action in ('pack-aliases', 'collect-aliases'):
         if not args.name.startswith(ALIAS_PACK_PREFIX):
             cli.error('Expected a private C3 VAL alias pack ref')
         if args.action == 'pack-aliases':
