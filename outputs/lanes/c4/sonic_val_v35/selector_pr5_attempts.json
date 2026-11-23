@@ -890,6 +890,291 @@
       }
     },
     {
+      "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8",
+      "version": 1,
+      "quality_input": false,
+      "requested_rows": 168,
+      "ready_rows": 168,
+      "successful_native_audio_s": 5040.0,
+      "allocation_check": {
+        "role": "separator_selection",
+        "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+        "protocol": "C4-v35-015",
+        "active_device": "cuda:0",
+        "batch_rows": 1,
+        "requested_rows": 168,
+        "driver_devices": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "cuda_devices": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "status": "ELIGIBLE",
+        "reason": "",
+        "gate_clock": {
+          "start": {
+            "perf_ns": 240155385749,
+            "unix_ns": 1795452057356191308
+          },
+          "end": {
+            "perf_ns": 242455863961,
+            "unix_ns": 1795452059656668730
+          }
+        },
+        "allocation_check_s": 2.300478212,
+        "allocation_check_gpu_hours": 0.001278043451111111,
+        "started_pr5": true,
+        "attempt_id": "929966281ab447f599f8693b433cb638",
+        "path": "selector_pr5/hardware_check.json",
+        "sha256": "1b48e43c47f8fdead1293cbcbc77977376724b27a540febf5491052f6535d21d"
+      },
+      "pr5_manifest": {
+        "path": "selector_pr5/manifest.json",
+        "sha256": "c0a2980f3cdd811e1cb2946c0af465c1e265da57c55a1071041e0788568e2283",
+        "requested": 168,
+        "ready": 168,
+        "new_rows": 168,
+        "reused_rows": 0,
+        "new_audio_s": 5040,
+        "worker_wall_s": 2243.521348986,
+        "setup_s": 47.599877688,
+        "model_load_s": 33.308412433,
+        "gpu_hours": 1.2464007494366665,
+        "hardware": {
+          "allocated_devices": [
+            "Tesla T4",
+            "Tesla T4"
+          ],
+          "active_device": "cuda:0",
+          "batch_rows": 1,
+          "native_seconds_per_row": 30,
+          "precision": "FP32",
+          "tf32": true,
+          "amp": false,
+          "warm_up_rows": 0,
+          "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+          "timing_protocol": "C4-v35-015",
+          "matches_registered_hardware": true,
+          "active_gpu": "Tesla T4",
+          "torch_version": "2.11.0+cu130",
+          "cuda_version": "13.0",
+          "chunk_starts": [
+            0,
+            880640
+          ],
+          "valid_samples": [
+            1320960,
+            442360
+          ]
+        },
+        "matches_protocol": true,
+        "timing_boundary": "before private PR5 runtime setup through export, readback and per-row checkpoints",
+        "status": "FINAL",
+        "native_stage_ref": "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+        "native_stage_sha256": "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662",
+        "pipeline_sha256": "a25ea338d54805197e2f9c19f12700b74ce0944c6d890853a79ef8e0ebb3cc2e"
+      },
+      "pr5_wall_from_load_s": 2195.9214712979997,
+      "pr5_s_per_new_audio_s": 0.435698704622619,
+      "device_pair": {
+        "attempt_id": "929966281ab447f599f8693b433cb638",
+        "path": "selector_pr5/device_pair.json",
+        "sha256": "88efa63367c0712fa53ea08d09717dc9377dbfaf6e5a552864bda1bc6975ad0e",
+        "frozen_source_sha256": "21008da5022ddaedb3065033f7a74d8656996f8122c929809b3341a095d629de",
+        "original_outputs": {
+          "hardware_check.json": {
+            "before_sha256": null,
+            "frozen_sha256": "1f8a66a67addecaf458c000292b0da4514323220b147ce5d4068d08145b39716",
+            "issued_sha256": "1b48e43c47f8fdead1293cbcbc77977376724b27a540febf5491052f6535d21d",
+            "bound": true,
+            "raw_path": "929966281ab447f599f8693b433cb638_frozen_hardware_check.json"
+          },
+          "manifest.json": {
+            "before_sha256": null,
+            "frozen_sha256": "045d66e5ac56b03b7ab6578b87ed8fa28e8da78118455dcc948e99a05abf33f3",
+            "issued_sha256": "c0a2980f3cdd811e1cb2946c0af465c1e265da57c55a1071041e0788568e2283",
+            "bound": true,
+            "raw_path": "929966281ab447f599f8693b433cb638_frozen_manifest.json"
+          }
+        },
+        "child_error": null,
+        "pr5_exit_code": 0,
+        "diagnostic_wall_s": 4.189135878999991,
+        "diagnostic_gpu_hours": 0.002327297710555551,
+        "launcher": {
+          "pid": 7,
+          "ppid": 1,
+          "cuda_visible_devices_at_entry": null,
+          "nvidia_visible_devices_at_entry": "all",
+          "torch_imported_at_entry": false
+        },
+        "parent": {
+          "pid": 38,
+          "ppid": 7,
+          "cuda_visible_devices_at_entry": null,
+          "nvidia_visible_devices_at_entry": "all",
+          "torch_imported_at_entry": false,
+          "driver_devices": [
+            {
+              "index": 0,
+              "uuid": "GPU-4c324027-0c61-de9d-61dd-ccc00c2efdd1",
+              "name": "Tesla T4"
+            },
+            {
+              "index": 1,
+              "uuid": "GPU-9cd56912-68c8-c14d-d0f6-0465771eadb6",
+              "name": "Tesla T4"
+            }
+          ],
+          "cuda_devices": [
+            {
+              "index": 0,
+              "name": "Tesla T4",
+              "uuid": "4c324027-0c61-de9d-61dd-ccc00c2efdd1"
+            },
+            {
+              "index": 1,
+              "name": "Tesla T4",
+              "uuid": "9cd56912-68c8-c14d-d0f6-0465771eadb6"
+            }
+          ],
+          "torch_version": "2.11.0+cu130",
+          "cuda_version": "13.0",
+          "errors": {}
+        },
+        "child": {
+          "pid": 39,
+          "ppid": 38,
+          "cuda_visible_devices_at_entry": null,
+          "nvidia_visible_devices_at_entry": "all",
+          "torch_imported_at_entry": false,
+          "driver_devices": [
+            {
+              "index": 0,
+              "uuid": "GPU-4c324027-0c61-de9d-61dd-ccc00c2efdd1",
+              "name": "Tesla T4"
+            },
+            {
+              "index": 1,
+              "uuid": "GPU-9cd56912-68c8-c14d-d0f6-0465771eadb6",
+              "name": "Tesla T4"
+            }
+          ],
+          "cuda_devices": [
+            {
+              "index": 0,
+              "name": "Tesla T4",
+              "uuid": "4c324027-0c61-de9d-61dd-ccc00c2efdd1"
+            },
+            {
+              "index": 1,
+              "name": "Tesla T4",
+              "uuid": "9cd56912-68c8-c14d-d0f6-0465771eadb6"
+            }
+          ],
+          "torch_version": "2.11.0+cu130",
+          "cuda_version": "13.0",
+          "errors": {}
+        },
+        "pr5_entry": {
+          "pid": 38,
+          "ppid": 7,
+          "cuda_visible_devices_at_entry": null,
+          "nvidia_visible_devices_at_entry": "all",
+          "torch_imported_at_entry": false
+        }
+      },
+      "gate_child": {
+        "path": "selector_pr5/gate_child.json",
+        "sha256": "d4916b5d117c4a21c5ada5373adaaadada82f728d3fcfb887687e84216b65640",
+        "timing_scope": "INCLUDED_IN_ALLOCATION_CHECK",
+        "attempt_id": "929966281ab447f599f8693b433cb638",
+        "pid": 54,
+        "ppid": 38,
+        "torch_imported_at_entry": false,
+        "cuda_visible_devices_at_entry": null,
+        "nvidia_visible_devices_at_entry": "all",
+        "cuda_visible_devices_after_import": null,
+        "torch_version": "2.11.0+cu130",
+        "cuda_version": "13.0",
+        "gate_names": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "cuda_uuids": [
+          "4c324027-0c61-de9d-61dd-ccc00c2efdd1",
+          "9cd56912-68c8-c14d-d0f6-0465771eadb6"
+        ],
+        "cuda_runtime_count_after_gate": 2,
+        "started_unix_ns": 1795452057451559806,
+        "ended_unix_ns": 1795452059205461864,
+        "errors": {},
+        "initial_exec_mask": {
+          "status": "OBSERVED",
+          "values": []
+        },
+        "mask_at_python_entry": {
+          "python": null,
+          "libc": null
+        },
+        "started_perf_ns": 240250755673,
+        "ended_perf_ns": 242004656662
+      },
+      "gate_spawn": {
+        "path": "selector_pr5/gate_spawn.json",
+        "sha256": "d16b3f7b17b5a77bd971b711a0a8be2fcff1127b9b8f84a4f9c000db733bbf70",
+        "timing_scope": "INCLUDED_IN_ALLOCATION_CHECK",
+        "attempt_id": "929966281ab447f599f8693b433cb638",
+        "pid": 38,
+        "ppid": 7,
+        "env_argument": "inherited",
+        "mask": {
+          "python": null,
+          "libc": null
+        },
+        "before_call_unix_ns": 1795452057391395549,
+        "after_call_unix_ns": 1795452059656374350,
+        "call_start": {
+          "perf_ns": 240190591615,
+          "unix_ns": 1795452057391395549
+        },
+        "call_end": {
+          "perf_ns": 242455569779,
+          "unix_ns": 1795452059656374350
+        }
+      },
+      "gate_parent": {
+        "path": "selector_pr5/gate_parent.json",
+        "sha256": "9e57096b0e3f3d34c6ddb21cb6a4ce29f36f9ad0aa67723ede8c3cb4d13ff8cb",
+        "attempt_id": "929966281ab447f599f8693b433cb638",
+        "pid": 38,
+        "ppid": 7,
+        "trace_start_perf_ns": 240137630159,
+        "allocation_start_perf_ns": 240155385749,
+        "before_allocation_check_s": 0.01775559,
+        "before_allocation_gpu_hours": 9.864216666666668e-06,
+        "allocation_sample_unix_ns": 1795452057356241937,
+        "trace_stop_unix_ns": 1795452057391195287,
+        "pre_spawn_sample_unix_ns": 1795452057391088593,
+        "pre_spawn_sample_mask": {
+          "python": null,
+          "libc": null
+        },
+        "parent_stop_to_call_unix_s": 0.000200262,
+        "allocation_sample_to_call_end_unix_s": 2.300132413,
+        "pre_spawn_observations_agree": true,
+        "shared_sample": {
+          "sample_id": "929966281ab447f599f8693b433cb638/38/before_spawn/240190242294",
+          "sha256": "56206bfc28b8fb8716f2f24d011a466c8042162c880af6282f69c35940e82725",
+          "read_elapsed_ns": 42202,
+          "gate_elapsed_ns": 2300478212,
+          "gate_wall_minus_elapsed_ns": -790
+        }
+      }
+    },
+    {
       "ref": "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1",
       "version": 1,
       "quality_input": true,
