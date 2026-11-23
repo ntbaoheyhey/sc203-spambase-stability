@@ -508,6 +508,46 @@ class SelectorTimes(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "different issued manifest"):
                 timing.pr5_attempt_history(self.ids, [], [other], [check], device_pairs=[pair])
 
+    def test_shared_pr5_sample_and_child_use_monotonic_time_across_clock_steps(self):
+        identity = dict(ref="c2/clocked", version=1, attempt_id="attempt", pid=9)
+        mask = dict(python=None, libc=None)
+
+        def point(tick, step=0):
+            return dict(perf_ns=tick, unix_ns=1000 + tick + step)
+
+        def capture(read_start):
+            sample = dict(identity, sample_id=f"attempt/9/before_spawn/{read_start}",
+                          read_start=point(read_start), read_end=point(120), mask=mask)
+            raw = json.dumps(sample, sort_keys=True, separators=(",", ":")).encode()
+            return dict(sample=sample, sha256=hashlib.sha256(raw).hexdigest())
+
+        shared = capture(115)
+        parent = dict(identity, ppid=7, file_sha256="a"*64, trace_start_perf_ns=50, allocation_start_perf_ns=100,
+                      before_allocation_check_s=50e-9, trace_stop_perf_ns=125, trace_stop_unix_ns=1125,
+                      samples=[dict(point(101), stage="allocation_start"),
+                               dict(point(120), stage="before_spawn", mask=mask, shared=shared)])
+        for shift in (0, -35_900_000_000, 35_900_000_000):
+            with self.subTest(shift=shift):
+                spawn = dict(identity, ppid=7, file_sha256="b"*64, env_argument="inherited", mask=mask, shared=shared,
+                             call_start=point(130), call_end=point(190, shift),
+                             before_call_unix_ns=1130, after_call_unix_ns=1190+shift)
+                child = dict(attempt_id="attempt", ppid=9, started_perf_ns=140, ended_perf_ns=180,
+                             started_unix_ns=1140, ended_unix_ns=1180+shift)
+                check = dict(driver_devices=["Tesla T4"]*2, gate_clock=dict(start=point(100), end=point(200, shift)),
+                             allocation_check_s=100e-9)
+                result = timing.gate_spawn_record(spawn, child, clocked=True)
+                self.assertEqual(result["timing_scope"], "INCLUDED_IN_ALLOCATION_CHECK")
+                measured = timing.gate_parent_record(parent, spawn, check)["shared_sample"]
+                self.assertEqual(measured, dict(sample_id="attempt/9/before_spawn/115", sha256=shared["sha256"],
+                                                gate_elapsed_ns=100, read_elapsed_ns=5, gate_wall_minus_elapsed_ns=shift))
+        for different_sample in (capture(116), dict(shared, sha256="f"*64)):
+            with self.assertRaisesRegex(ValueError, "same original sample"):
+                timing.gate_parent_record(parent, dict(spawn, shared=different_sample), check)
+        with self.assertRaisesRegex(ValueError, "monotonic timestamps"):
+            timing.gate_spawn_record(spawn, dict(child, started_perf_ns=129), clocked=True)
+        with self.assertRaisesRegex(ValueError, "allocation stopwatch"):
+            timing.gate_parent_record(parent, spawn, dict(check, allocation_check_s=110e-9))
+
     def test_foreign_unbound_manifest_contributes_only_its_observed_digest(self):
         check = dict(ref="c2/paired", version=1, started_pr5=False)
         old = b'{"ref":"c2/previous","version":1,"n_ready":1}'
