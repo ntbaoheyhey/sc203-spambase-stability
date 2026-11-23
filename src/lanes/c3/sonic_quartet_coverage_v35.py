@@ -49,6 +49,12 @@ def quartet_coverage(members, published, roster, models, shards, *, mixture_rows
     common = set.intersection(*quartet)
     any_quartet = set.union(*quartet)
     common_floor = set.intersection(common, *floors)
+    # Earlier submitted rosters predate the C1-186 fault field in this export.
+    labels = {key: r['focus_fault'] for key, r in roster.items() if 'focus_fault' in r}
+    if labels and labels.keys() != roster.keys():
+        raise ValueError('Incomplete registered FOCUS labels')
+    single_focus = {key for key, fault in labels.items() if fault is not None}
+    faults = sorted({labels[key] for key in single_focus})
     if mixture_rows is not None and any(key not in roster or roster[key]['source_id'] != source
                                         for key, source in mixture_rows.items()):
         raise ValueError('Mixture support does not match the registered vocal row and track')
@@ -71,6 +77,20 @@ def quartet_coverage(members, published, roster, models, shards, *, mixture_rows
                    tracks_no_variants=len(tracks) - len(retained),
                    credit_known_tracks=len({r['source_id'] for r in known}),
                    credit_known_variants=len(known), distinct_credits=len({r['credit'] for r in known}))
+        if labels:
+            eligible_focus = keys & single_focus
+            measured_focus = joint & single_focus
+            missing_focus = eligible_focus - measured_focus
+            missing_by_fault = Counter(labels[k] for k in missing_focus)
+            row.update(eligible_focus_single_tracks=len({roster[k]['source_id'] for k in eligible_focus}),
+                       eligible_focus_single_variants=len(eligible_focus),
+                       common_focus_single_tracks=len({roster[k]['source_id'] for k in measured_focus}),
+                       common_focus_single_variants=len(measured_focus),
+                       missing_focus_single_variants=len(missing_focus))
+            for fault in faults:
+                row[f'eligible_{fault}_tracks'] = len({roster[k]['source_id'] for k in eligible_focus if labels[k] == fault})
+                row[f'common_{fault}_tracks'] = len({roster[k]['source_id'] for k in measured_focus if labels[k] == fault})
+                row[f'missing_{fault}_variants'] = missing_by_fault[fault]
         if mixture_rows is not None:
             measured = keys & mixture_rows.keys()
             matched = joint & measured

@@ -45,6 +45,21 @@ class ValTableTests(unittest.TestCase):
         self.assertEqual((total['tracks_all_variants'], total['tracks_some_variants'], total['tracks_no_variants']),
                          (1, 1, 1))
         self.assertEqual((total['some_but_not_all_separators'], total['credit_known_variants']), (2, 2))
+        self.assertNotIn('common_focus_single_variants', total)
+        faults = {'a1': 'dark', 'a2': 'dark', 'b1': None, 'b2': 'xband', 'c1': 'comp', 'c2': 'volume'}
+        tagged = {k: dict(r, focus_fault=faults[k], shard='e001' if r['source_id'] == 'a' else 'e002')
+                  for k, r in roster.items()}
+        first, second, pooled = quartet_coverage(members, margins, tagged, models, ['e001', 'e002'])
+        self.assertEqual((pooled['eligible_focus_single_tracks'], pooled['eligible_focus_single_variants']), (3, 5))
+        self.assertEqual((first['common_focus_single_tracks'], first['common_focus_single_variants']), (1, 2))
+        self.assertEqual((second['common_focus_single_variants'], second['missing_focus_single_variants']), (0, 3))
+        self.assertEqual((first['eligible_dark_tracks'], first['common_dark_tracks']), (1, 1))
+        self.assertEqual((second['eligible_comp_tracks'], second['common_comp_tracks']), (1, 0))
+        self.assertEqual([pooled['missing_' + fault + '_variants'] for fault in ('dark', 'xband', 'comp', 'volume')],
+                         [0, 1, 1, 1])
+        del tagged['b1']['focus_fault']
+        with self.assertRaisesRegex(ValueError, 'Incomplete registered FOCUS'):
+            quartet_coverage(members, margins, tagged, models, ['e001', 'e002'])
         mixture = {'a2': 'a', 'b1': 'b', 'c1': 'c'}
         joined = quartet_coverage(members, margins, roster, models, ['e001'], mixture_rows=mixture)[-1]
         self.assertEqual((joined['mix_17_variants'], joined['quartet_floor_mix_17_variants'],

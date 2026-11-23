@@ -14,6 +14,23 @@ Cả hai lượt private v1 đã COMPLETE và ghi MATCH. C3 đã phát hành 432
 
 Tiếp tục quartet từ các checkpoint E002–E004 và E005–E008, sau đó E009–E012 khi có suất GPU đã kiểm kê. Lần xuất kế tiếp cần ghi mức thay đổi của 115 bài/802 biến thể hiện có, đồng thời giữ tệp C1-233 làm mốc. Sau quartet, ưu tiên 304 ô còn lại ở giọng phương pháp E001.
 
+**Lần nối E004.** Checkpoint private v1 của E002–E004 trên cementtttt đã lưu 1.062/1.197 ô READY. Lượt GPU r2 dùng lại checkpoint này theo mục 12 bên dưới. Nếu cả 135 ô còn lại hữu hạn và C3 ghép đủ quartet lẫn sàn cho từng biến thể ở cả ba bộ tách, riêng E004 sẽ đưa mẫu chung từ 115 bài/802 biến thể lên 121/847. Mẫu giọng có một lỗi FOCUS khi đó sẽ tăng từ 72/98 lên 75/101. Mốc hiện có của E004 là 12/18 bài và 81/126 biến thể vocal, trong đó mẫu đơn FOCUS có 6/9 bài và 7/10 biến thể. [Độ phủ trước khi nối](../../../outputs/lanes/c3/sonic_eval_v35/quartet_focus_coverage_by_shard.csv)
+
+Khi r2 có thêm hàng, dựng bảng quartet và sàn trong một lượt CPU với ba luồng dưới đây. Lượt r2 đã mang theo các hàng kế thừa của E002–E004. Hai biến shell chỉ tài khoản thực tế giữ r2 và tài khoản đủ chỗ cho lượt CPU. Ví dụ dùng cementtttt cho cả hai.
+
+```zsh
+c3gpu=cementtttt
+c3cpu=cementtttt
+c3python=../research-v5-panel/.qa/v15-remote/bin/python
+"$c3python" scripts/lanes/c3/run_sonic_val_analysis_v35.py submit \
+  "$c3cpu" sc203-c3-v34-val-tables-loc-e001-e008-r2 \
+  --localisation vanthinhh/sc203-c3-v34-val-loc-e001-r1 \
+  --localisation "$c3gpu/sc203-c3-v34-val-loc-e002-e004-r2" \
+  --localisation vanthinhh/sc203-c3-v34-val-loc-e005-e008-r1
+```
+
+Dùng `collect` mặc định để lấy trạng thái và độ phủ. Trong phép đối chiếu `quartet-support`, bộ đọc private đếm trực tiếp các mã biến thể có cả quartet và sàn ở đủ ba bộ tách. Theo từng lô và từng lỗi FOCUS, cột `eligible_…_tracks` đếm tất cả bài đăng ký có lỗi đó, `common_…_tracks` đếm bài có ít nhất một biến thể ghép đủ và `missing_…_variants` đếm biến thể còn thiếu. Một bài có thể góp vào nhiều loại lỗi. Dùng độ phủ thực thu khi báo mức tăng.
+
 ### C1-225 · Dấu thay đổi giọng theo bài trên MedleyDB
 
 Với dark EQ, cả ba bộ tách cho giọng trong S xa stem giọng thu V hơn trong X ở 35/38 bài. Với lỗi âm lượng, cả ba cho giọng trong S gần V hơn ở 33/38 bài. C1 đặt phép kiểm mô tả này sau khi biết các hiệu trung bình của C1-163. Mỗi lỗi có 40 bài đăng ký. Hai bài có V dưới ngưỡng hoạt động. Cả 38 bài của 30 nghệ sĩ còn lại đều có ba hiệu hữu hạn, mỗi bài có một biến thể cho mỗi lỗi.
