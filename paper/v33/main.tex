@@ -85,24 +85,24 @@ Endpoint & Dev & $n$ & Pooled & Dark EQ\\
 Mel-SSIM & \scoreci{+.070}{.037}{.090} & 40 & \scoreci{\text{---}}{-.139}{-.078} & \scoreci{-.013}{-.173}{+.021}\\
 MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & 40 & \scoreci{\text{---}}{-3.856}{-1.741} & \scoreci{-.756}{-10.456}{-.170}\\
 LSD (dB) & \scoreci{+2.55}{1.55}{3.41} & 40 & \scoreci{\text{---}}{-12.13}{-10.15} & \scoreci{-12.69}{-13.87}{-11.41}\\
-ViSQOL & \scoreci{+.091}{.048}{.128} & 20 & \scoreci{\text{---}}{-.777}{-.494} & \scoreci{-.943}{-1.162}{-.726}\\
+ViSQOL & \scoreci{+.091}{.048}{.128} & 40 & \scoreci{\text{---}}{-.617}{-.472} & \scoreci{-.844}{-.979}{-.695}\\
 HTDemucs & \scoreci{+.067}{.051}{.088} & 5 & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
 SCNet-small & \scoreci{+.057}{.037}{.078} & 5 & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
 Mel-Band RF & \scoreci{+.070}{.055}{.088} & 5 & \scoreci{\text{---}}{-.131}{-.024} & \scoreci{+.119}{-.184}{.213}\\
 \bottomrule
 \end{tabular*}
 \endgroup
-% C3 K4: s001-s008 for fidelity and LSD, s001-s004 for ViSQOL, s001 for vocals.
+% C3 K4: ext-matched-s001-s008 and ext-visqol-s001-s008; vocal matches use s001.
 \caption{Positive favors H-C1 (blend minus H-C1 for LSD and vocals).
-Dev matched 9,768/10,000 draws on 28 tracks/140 mixes and 9,950 on
-17/119 vocals against $z(C)$. MedleyDB uses four faults per track
-and recorded stems. Of 10,000 pooled track/artist draws, 131/362
-matched at $n=40$ (30 artists, H-C1 PQ 7.431, blend peak 7.388),
-1,318/2,037 for ViSQOL (20 tracks/17 artists) and 865/832 for
-vocals (5/5). H-C1 won 0 pooled draws per mixture row and 17 track
-draws per vocal row. Only dark EQ matched at mean PQ by fault
-(10,000, 9,992 and 9,127 track matches at $n=40,20,5$). Dashes
-mark missing points and brackets give conditional 95\% track intervals.}
+Dev matched 9,768/10,000 draws on 28 tracks/140 mixes and 9,950
+on 17/119 vocals versus $z(C)$. MedleyDB uses four faults per track
+and recorded stems. Pooled track/artist matches per 10,000 were
+131/362 for mixes (40 tracks/30 artists, H-C1 PQ 7.431, blend peak
+7.388) and 865/832 for vocals (5/5). Each mix row had zero pooled
+track wins, each vocal row 17. Only dark EQ matched at mean PQ.
+Its ViSQOL effect by artist was $-.830\,[-.961,-.643]$ (all draws
+matched by either weight). Dashes indicate missing points.
+Brackets in the table give conditional 95\% track intervals.}
 \label{tab:matchedmethod}
 \end{table}
 
@@ -376,19 +376,21 @@ support, precision and gain.
 
 \subsection{Metrics and Evaluator Status}
 We measure fidelity with Mel-SSIM, Multi-Mel-SNR, ViSQOL,
-LSD, and vocal proxies. Quality measures are Audiobox PQ,
-FAD-CLAP, and KL. The 19 degradation metrics check for
-corruption copied from $X$. Primary scores use raw alignment.
-Aligned scores serve as a sensitivity check.
+LSD and vocal distances, and quality with Audiobox PQ, FAD-CLAP
+and KL. Nineteen fault metrics check for corruption copied from $X$.
+Primary scores use raw alignment, with aligned sensitivity checks.
 
-We checked 28 items from four tracks and eight fast/full prefixes.
-The 32-track panel (224 pairs) covers $C,X,D(E(X)),S$, E3 and IAD-$S$.
+We checked 28 items (4 tracks) and 8 fast/full prefixes. DEV\_FIT32
+covers $C,X,D(E(X)),S$, E3 and IAD-$S$ on 224 pairs. Primary VAL
+has all 17 inputs on 133 tracks/761 variants. PQ and both fidelities
+cover all blend nodes on 97/561 and H-C1 plus blend on 51/297,
+before PQ matching.
 
 With $P(u)$ the mean square over samples and channels, we use
 $d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$.
-Against extracted clean vocals, recovery is
+Vocal recovery is
 $\overline{d(S)-d(Y)}/\overline{d(S)-F}$ for positive denominators.
-Bars average tracks, $F$ is the separator floor, and E2 replaces $S$ with $C_v$.
+Bars average tracks, $F$ is the separator floor, and E2 uses $C_v$ for $S$.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
@@ -495,7 +497,7 @@ $[-0.28,0.65]$ and $\Delta$ViSQOL was $-0.00178$ $[-0.01227,0.01182]$.
 Intervals use 9,768 blend and 9,990 E3 matches per 10,000 draws.
 % C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv.
 
-% C3 ext-matched-s001-s008 K4, dark / song and artist.
+% C3-v35-086/089, dark / song and artist.
 For MedleyDB dark EQ, H-C1 minus blend was $-0.76$~dB Multi-Mel-SNR
 $[-10.46,-0.17]$ by track ($n=40$) and $-0.54$ $[-11.67,0.08]$ by
 artist ($n=30$). H-C1 had $12.69$~dB higher LSD by track
@@ -519,10 +521,9 @@ H-C1 at all five sizes.
 \clearpage
 \section{Degradation Analysis and Ablations}
 \subsection{Preliminary Oracle Pilot}
-Table~\ref{tab:e2pilot} reports every prescribed positive $w$ on
-four \splitname{Dev\_Fit} tracks (28 pairs). All arms use clean
-latents, raw alignment and common scoring support. Pointwise
-intervals use 10,000 draws of equally weighted track means.
+Table~\ref{tab:e2pilot} covers all positive $w$ on four
+\splitname{Dev\_Fit} tracks (28 pairs), using clean latents, raw
+alignment, common support and 10,000 equal-track draws.
 
 \input{e2_pilot_table}
 
@@ -532,17 +533,15 @@ and $0.5$. At $w=1$, raw KL increased by $0.000358$ versus the
 clean oracle (95\% CI $[0.000172,0.000518]$). We interpolated the
 blend curve at the oracle output's PQ for the four-track comparison.
 
-On the four oracle tracks, signed and absolute lag estimates
-and their source-bootstrap intervals were zero at eight-sample
-resolution. RMS ratios varied with $w$, and some samples reached
-full scale. These diagnostics used raw waveforms without alignment,
-gain fitting, or exclusions.
+On four oracle tracks, signed and absolute lag and their bootstrap
+intervals were zero at eight-sample resolution. RMS ratios varied
+with $w$ and some samples reached full scale. We used all raw
+waveforms at their original gain and alignment.
 
 \subsection{Distributional Quality with Predicted Latents}
-Table~\ref{tab:fad} compares FAD-CLAP to clean music across E3,
-the released PCM16 waveform $S$ and the adapter-off render $Y_0$.
-We recomputed both paired contrasts from the original embeddings
-using the same track draws.
+Table~\ref{tab:fad} compares E3, released PCM16 $S$ and adapter-off
+$Y_0$ against clean music using the original embeddings and paired
+track draws.
 
 % C3-v34-033, vanthinhh/sc203-c3-v34-fad-k4-r1.
 % outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv
@@ -574,11 +573,11 @@ self-comparison.}
 \endgroup
 \end{table}
 
-At $w=0.25$, the FAD interval against $Y_0$ included zero.
-At $w=1$, FAD increased relative to $Y_0$. Re-extraction with
-the same model reproduced the largest saved embedding gap when
-switching from FLOAT to PCM16. Its contribution to the panel
-FAD remains unresolved.
+Re-extraction reproduced the largest FLOAT/PCM16 embedding gap.
+Its contribution to panel FAD remains unresolved.
+On 40 MedleyDB tracks (160 variants), paired fixed-node FAD-CLAP
+was higher for $S$ than H-C1 by $.025\,[.019,.039]$ and lower for
+$X$ by $.044\,[.019,.076]$ (95\% track intervals).
 
 \subsection{Conditioning Controls}
 \label{sec:conditioning}
@@ -699,9 +698,9 @@ profiles gave 21.79\% PQ power at zero shift ($n=231$, margin
 $-0.05$, $\alpha=0.0125$).
 
 % C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
-Each VAL separator uses its own $z(C)$. The first batch paired
-19/211 vocal tracks (133 variants) across all four versions.
-MedleyDB uses recorded stems (Table~\ref{tab:confirm}).
+Each VAL separator uses its own $z(C)$ (70 vocal tracks/487 variants
+paired across four versions, 69/480 across 68 credited artists).
+MedleyDB uses recorded stems.
 
 \begin{table}[!ht]
 \centering
@@ -732,11 +731,11 @@ H-C1 & $.955$ & $.935$ & $.921$\\
 \end{tabular*}
 \endgroup
 % C3-EXT-QUARTET40-K4-R1-C1: ext-loc-s001-s008-k4-r1/localisation.csv.
-\caption{Vocal distance to recorded stems. All four versions share
-38 active-vocal tracks. For all separators, restoration increased
-distance for dark EQ, multiband EQ and compression and reduced it
-for volume. Brackets give pointwise 95\% intervals from 10,000
-track or artist draws.}
+\caption{Vocal distance to recorded stems on 38 active-vocal tracks.
+$X$ is the degraded mix, $C$ the clean mix, $C_v$ its VAE round trip,
+and $S$ the SonicMaster restoration of $X$. Positive differences
+mean farther from the recorded vocal. Brackets give pointwise
+95\% intervals from 10,000 track or artist draws.}
 \label{tab:confirm}
 \end{table}
 
@@ -789,14 +788,14 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-On FOCUS (28 tracks/140 pairs), H-C1 improved Mel-SSIM over matched
-blend. The SNR interval included zero. Stem and label inputs separately
-raised ViSQOL by $0.03635$ $[0.02380,0.06000]$ and $0.00349$
-$[0.00114,0.00673]$ (9,537 and 10,000 matches). Stem input improved vocal
-recovery on 17 tracks across three separators. On 38 MedleyDB tracks,
-all separators placed $S$ closer to recorded vocals than $X$ for volume
-and farther for EQ and compression. Mean H-C1 PQ exceeded the blend
-maximum on 40 tracks. G1 remains closed.
+On FOCUS (28 tracks/140 pairs), H-C1 improved matched Mel-SSIM.
+The SNR interval included zero. Stem and label inputs raised ViSQOL
+by $0.03635$ $[0.02380,0.06000]$ and $0.00349$ $[0.00114,0.00673]$
+(9,537 and 10,000 matches). Stems improved vocal recovery across all
+three separators on 17 tracks. On 38 MedleyDB tracks, $S$ was closer
+to recorded vocals than $X$ for volume and farther for EQ and
+compression (Table~\ref{tab:confirm}). Mean PQ had no match on 40
+tracks. G1 remains closed.
 % C3-v35-046, matched_lsd_visqol.csv and C3-v35-086, ext-matched-s001-s008-k4-r1/matched.csv.
 
 \clearpage

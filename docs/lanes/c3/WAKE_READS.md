@@ -1,5 +1,4 @@
-Read SC203-20261123-TWO-LANES-C3 in ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md and the current two-lane handoff at ~/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/TWO_LANE_HANDOFF_20261123.md before using the historical assignments below.
-Theo phân công hai lane, đọc mục SC203-20261123-TWO-LANES-C3 đầu NEXT_ACTIONS trước các chỉ dẫn lịch sử. Chỉ C1 nhận phát hiện và yêu cầu mới của C3. Mục này ghi pin K4 MedleyDB 40 bài, bộ chọn riêng và các ref VAL đang chạy.
+Đọc SC203-20261123-FOUR-LANES-C3 trong ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md, toàn văn cùng ID trong OUTBOX_DIEU_PHOI.md và handoff ~/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md. C3 chấm độc lập và giữ kín điểm đánh giá. Đọc selector, STATE_C3 và đầu NEXT_ACTIONS mỗi lần thức. Phương pháp đi qua C2, baseline qua C4 và quyết định qua C1 bằng tệp khóa. Giữ đúng heartbeat C3 đang chạy.
 
 HANDOFF_v35.md
 REQUEST_C3_v34.md

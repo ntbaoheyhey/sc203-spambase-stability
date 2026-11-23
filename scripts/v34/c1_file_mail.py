@@ -28,10 +28,26 @@ def append_locked(file, text):
     os.fsync(file.fileno())
 
 
+def repair_pointer(coord, stamp, lane, key, kind):
+    with (coord / f"INBOX_{lane}.md").open("r+") as inbox:
+        fcntl.flock(inbox, fcntl.LOCK_EX)
+        header = f"## {stamp} FROM C1 TO {lane} ID {key} TYPE {kind}"
+        old = re.search(rf"^## \S+ FROM C1 TO {lane} ID {re.escape(key)} TYPE \S+$",
+                        inbox.read(), re.M)
+        if old:
+            if old[0] != header:
+                raise ValueError(f"Inbox ID collision for {lane}: {key}")
+            return False
+        append_locked(inbox, header + f"\n\nSee OUTBOX_C1.md, ID {key}, for the full {kind} item.")
+        return True
+
+
 def deliver(coord, message=None):
     """Persist the full item before pointers. Replaying identical mail is idempotent."""
-    handoff = coord.parent / "sc203/.worktrees/research-v5-panel/docs/v35/TWO_LANE_HANDOFF_20261123.md"
-    active = {"C3"} if handoff.is_file() else LANES
+    docs = coord.parent / "sc203/.worktrees/research-v5-panel/docs/v35"
+    two_lanes = ((docs / "TWO_LANE_HANDOFF_20261123.md").is_file()
+                 and not (docs / "FOUR_LANE_HANDOFF_20261123.md").is_file())
+    active = {"C3"} if two_lanes else LANES
     with (coord / "OUTBOX_C1.md").open("r+") as outbox:
         fcntl.flock(outbox, fcntl.LOCK_EX)
         items = list(records(outbox.read()))
@@ -53,18 +69,8 @@ def deliver(coord, message=None):
                 items.append((stamp, recipients, key, kind, body))
         for stamp, recipients, key, kind, _ in items:
             for lane in recipients:
-                if lane not in active:
-                    continue
-                with (coord / f"INBOX_{lane}.md").open("r+") as inbox:
-                    fcntl.flock(inbox, fcntl.LOCK_EX)
-                    header = f"## {stamp} FROM C1 TO {lane} ID {key} TYPE {kind}"
-                    old = re.search(rf"^## \S+ FROM C1 TO {lane} ID {re.escape(key)} TYPE \S+$",
-                                    inbox.read(), re.M)
-                    if old:
-                        if old[0] != header:
-                            raise ValueError(f"Inbox ID collision for {lane}: {key}")
-                        continue
-                    append_locked(inbox, header + f"\n\nSee OUTBOX_C1.md, ID {key}, for the full {kind} item.")
+                if lane in active:
+                    repair_pointer(coord, stamp, lane, key, kind)
 
 
 if __name__ == "__main__":

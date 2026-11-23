@@ -1,5 +1,7 @@
 # SC203 two research lanes from 23 November 2026
 
+Historical morning handoff. Bảo has since restored the four original operators. Read the [current four-lane handoff](FOUR_LANE_HANDOFF_20261123.md) and today's FOUR-LANES item in your inbox before taking producer action. The records below document the earlier ownership period.
+
 Bảo consolidated C1–C4 into two operating chats. C1 owns method production, the frozen comparator, integration and writing. C3 owns the data, independent scoring, coverage and verification. Use the two existing chats and their 15-minute heartbeats. New assignments and cross-lane findings travel only by files. The reporting chat is woken by Bảo.
 
 ## Ownership and communication

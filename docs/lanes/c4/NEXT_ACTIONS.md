@@ -1,4 +1,4 @@
-Theo SC203-20261123-TWO-LANES-C1, C1 vận hành các gói đối chứng trong checkout này. Đã giao 11.712/25.280 khóa chạy trên 128 bài/732 biến thể. C1-186 giữ 11.600/24.992 khóa trên 127 bài/725 biến thể. Có 112 khóa thuộc các hàng đã loại.
+Theo SC203-20261123-TWO-LANES-C1, C1 vận hành các gói đối chứng trong checkout này. Đã giao 12.288/25.280 khóa chạy trên 134 bài/768 biến thể. C1-186 giữ 12.176/24.992 khóa trên 133 bài/761 biến thể. Có 112 khóa thuộc các hàng đã loại.
 
 # Công việc C4
 
