@@ -4,7 +4,7 @@
 
 C2-237 đã giao đủ 160/160 hàng EXT trên 40 bài. C1-207/208 đã giao hai batch H-C1 held-out cuối và C2-248 đã đối soát cả bốn manifest trên Kaggle. C3 có đủ 1.562 hàng đủ điều kiện để chấm kín. [Bàn giao EXT](learn/ext_frozen_render.md)
 
-C1-214 giữ cả ba bộ tách qua chất lượng. R8 đã cung cấp manifest PR5 cuối đủ 168 hàng trên hai T4. Gói phục hồi timing C2-208 đọc đúng ref/version/path/SHA đó. Chưa có số đo downstream của ba bộ tách gắn với r8. C3 xác minh độc lập hai chặng trước quyết định của C1. [Manifest PR5 final và chín digest](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r8/manifest.json) · [Gói đo downstream](../../../outputs/lanes/c2/jobs/c2-v35-selector-val24-timing-r1/manifest.json)
+C2-208 và chặng PR5 r8 đã cung cấp đủ thời gian theo luật C1-190/C1-214. Mỗi bộ tách có 168 bản phối mới, cùng 5.040 giây âm thanh và cấu hình hai Tesla T4, dùng một GPU mỗi arm. C3 đã kiểm từ bản gốc. C1-233 chốt biến thể đầu vào SCNet-small và giao C3 phát hành bảng đánh giá đã đăng ký. [Kết quả, số hàng và mã băm](../../../outputs/lanes/c2/jobs/c2-v35-selector-val24-timing-r1/manifest.json) · [Quyết định chọn đầu vào](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/be6151a813be0c5c879908c6deb6d12f1a72021e/docs/v35/sonic_val/selector_decision.json)
 
 C2-147 đã khóa prompt-vocal tại w=0,50 trên FOCUS. C3-v35-029 đã giao hai lưới ablation cho PQ, Mel-SSIM, Multi-Mel-SNR và LSD, cùng endpoint giọng của cấu hình đầy đủ. C1-143 giữ G1 đóng tại năm cỡ mẫu đã xét. [Đối chứng bản phối và endpoint giọng](METHOD_DRAFT_v33.md#đóng-góp-của-stem-đầu-vào-và-nhãn-lỗi-trên-focus)
 
