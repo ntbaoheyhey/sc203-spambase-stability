@@ -245,6 +245,9 @@ class ExtBlendContract(unittest.TestCase):
             self.assertNotIn(eligible, scope["missing_row_ids"])
             self.assertEqual(set(scope["excluded_row_ids"]), {excluded, "1808180_deg4"})
             body = (shared / "OUTBOX_C4.md").read_text()
+            self.assertIn(f"Theo C1-171, đã giao 2/{len({r['source_id'] for r in batch.values()})} bài, "
+                          "2/21 biến thể, 32/336 khóa.", body)
+            self.assertIn(f"Theo C1-186, đã giao 1/{scope['expected_sources']} bài, 1/19 biến thể, 16/304 khóa.", body)
             for text in ("32/336", "16/304", excluded, jobs.ANALYSIS_PIN, jobs.ANALYSIS_SHA, blend.VAL_ROSTER_SHA):
                 self.assertIn(text, body)
             self.assertEqual((shared / "INBOX_C3.md").read_text().count("ID " + jobs.handoff_id(folder) + " TYPE"), 1)

@@ -119,10 +119,14 @@ def recover():
     return repaired
 
 
-def append(lane, message_id, kind, body, *, initial_supplement=""):
+def append(lane, message_id, kind, body, *, initial_supplement="", coverage_summary=""):
     """Include a supplement on first publication and preserve an exact earlier unsupplemented item on replay."""
     original = body.strip()
     message = original + "\n\n" + initial_supplement.strip() if initial_supplement.strip() else original
+    versions = {original, message}
+    if coverage_summary:
+        message += "\n\n" + coverage_summary.strip()
+        versions.add(message)
     recipients = sorted({lane} if isinstance(lane, str) else set(lane))
     if (not recipients or not set(recipients) <= LANES or not re.fullmatch(r"C4-[\w.-]+", message_id)
             or kind not in KINDS or not original or HEADER.search(message)):
@@ -133,20 +137,23 @@ def append(lane, message_id, kind, body, *, initial_supplement=""):
     if four_lane_handoff(root):
         if "C3" in recipients:
             bodies = {value.removeprefix("SC203-20261122-FILEONLY-R1-C4. ")
-                      for value in (original, message)}
+                      for value in versions}
             forwarded = repair_forwarded(directory, root, message_id, kind, bodies)
             if message_id in forwarded:
                 delivered = forwarded[message_id]
                 recipients.remove("C3")
                 if not recipients:
                     return delivered
+        if message.startswith("SC203-20261122-FILEONLY-R1-C4. "):
+            message = "SC203-20261123-FOUR-LANES-C4. " + message.split(". ", 1)[1]
+            versions.add(message)
     elif root:
         if recipients != ["C3"]:
             raise ValueError("The two-lane handoff routes new producer releases from C1 to C3")
         with locked(directory / "OUTBOX_C4.md") as historical:
             for stamp, targets, mid, saved_kind, saved_body in entries(historical.read()):
                 if mid == message_id and "C3" in targets.split(","):
-                    if saved_kind != kind or saved_body not in (message, original):
+                    if saved_kind != kind or saved_body not in versions:
                         raise ValueError(f"Conflicting legacy release {message_id}")
                     return pointer(directory, stamp, "C3", message_id, kind)
         with locked(directory / "INBOX_C3.md") as inbox:
@@ -165,7 +172,7 @@ def append(lane, message_id, kind, body, *, initial_supplement=""):
         new = []
         for target in recipients:
             if target in existing:
-                if existing[target][1:] not in ((kind, message), (kind, original)):
+                if existing[target][1] != kind or existing[target][2] not in versions:
                     raise ValueError(f"Conflicting mail for {target}, ID {message_id}")
                 continue
             # Legacy full deliveries are already complete. Never replay them as new.

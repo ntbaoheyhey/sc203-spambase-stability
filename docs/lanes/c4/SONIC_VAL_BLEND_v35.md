@@ -48,6 +48,8 @@ Có hai lô nhận hàng từ hai nhóm. Với v008, e001 đã giao bảy biến
 
 ## Bản phát hành e002–e004
 
+C4 đã hoàn tất e002–e004 sau khi nhận lại quyền vận hành. V028 và v029 được giao trực tiếp cho C3 dưới ID C4-VAL-v028-962c0e92b6db-r1 và C4-VAL-v029-962c0e92b6db-r1. Mỗi manifest private v1 có 336 khóa trên ba bài và 21 biến thể. Toàn nhóm đã có 6.688/6.688 khóa trên 72 bài/418 biến thể ở cả hai quần thể. Cả 418 biến thể đều có bản H-C1 cùng SHA của X để C3 chấm. [Chỉ mục nguồn và độ phủ](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Kết quả v029](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v029-962c0e92b6db-r1/collected/c4-val-blend/result.json)
+
 C3 đã giao 418/418 cặp X/S trên 72 bài, trong đó có 399 biến thể vocal trên 57 bài. Tất cả 418 hàng thuộc mẫu C1-186. Manifest đầu vào là `val_eval_pr5/manifest.json` của `cementtttt/sc203-c3-v34-val-eval-pr5-e002-e004-r1` v1, SHA-256 `bad696280eb3c00ba83b7a4b500f8079ca35663d8a67dfc60060e4d1f6ef7bc4`. Lưới mới có 6.688 khóa dự kiến trên các lô v008–v030. C4 giao từng manifest qua outbox khi có đầu ra thực. [Chỉ mục các lô đã giao](../../../outputs/lanes/c4/requests/v35_val_blend.json)
 
 Trong lượt v008, C4 đã tạo 196 WAV nội điểm cho 14 biến thể mới và tái dùng 112 khóa e001 của bảy biến thể. C3 nhận manifest v1 FINAL với 336 khóa trên 21 biến thể qua C4-VAL-v008-962c0e92b6db-r1. Mức tăng của chỉ mục là 224 khóa. [Kết quả worker v008](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v008-962c0e92b6db-r1/collected/c4-val-blend/result.json)
