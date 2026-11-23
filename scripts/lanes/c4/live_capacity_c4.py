@@ -1,6 +1,7 @@
 """Read live owned kernel states before admission; never submit or cancel here."""
 from datetime import datetime, timezone
 import time
+from dispatch_io import read_retry_delay
 from kaggle_access import authenticate
 
 
@@ -16,7 +17,7 @@ def capacity_read(call, sleep=time.sleep):
                 raise
             if attempt==2:
                 raise
-            sleep([15,45][attempt])
+            sleep(read_retry_delay(error, (15, 45)[attempt]))
 
 
 def live_capacity(account, api=None, *, sleep=time.sleep):
@@ -54,7 +55,8 @@ def live_capacity(account, api=None, *, sleep=time.sleep):
     return dict(observed_utc=datetime.now(timezone.utc).isoformat(), account=account,
         scope='Fully paginated owned kernels; live latest-session API states; includes QUEUED',
         inventory_count=len(refs), pages=page, fully_paginated=True,
-        every_listed_status_read=True,read_retry_policy='At most3 transient read attempts;15/45s; unreadable remains fail-closed',
+        every_listed_status_read=True,
+        read_retry_policy='Up to 3 read attempts with 15/45s minimum backoff and Retry-After. Unreadable sessions defer submission.',
         active=active, out_of_scope_active_count=outside_active,
         cpu=sum(not r['enable_gpu'] for r in active)+outside_active,
         gpu=sum(r['enable_gpu'] for r in active)+outside_active,

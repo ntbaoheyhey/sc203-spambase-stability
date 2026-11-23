@@ -146,6 +146,34 @@ class AuthorityTests(unittest.TestCase):
 
 
 class CapacityTests(unittest.TestCase):
+    def test_status_and_capacity_respect_retry_after_dates_and_seconds(self):
+        from unittest.mock import Mock
+        from requests import Response
+        from requests.exceptions import HTTPError
+        from dispatch_io import read_retry_delay, read_status
+        from live_capacity_c4 import capacity_read
+
+        def limited(value):
+            response = Response()
+            response.status_code = 429
+            response.headers["Retry-After"] = value
+            return HTTPError(response=response)
+
+        with patch("time.time", return_value=0):
+            failures = [limited("10"), limited("Thu, 01 Jan 1970 00:01:05 GMT")]
+            api = Mock()
+            api.kernels_status.side_effect = [*failures, types.SimpleNamespace(status=types.SimpleNamespace(name="COMPLETE"))]
+            pauses = []
+            state = read_status("owner", "owner/sc203-example", authenticate=lambda _: api, sleep=pauses.append)
+            self.assertEqual((state, pauses, api.kernels_status.call_count), ("COMPLETE", [10, 65], 3))
+
+            request = Mock(side_effect=[*failures, "COMPLETE"])
+            pauses = []
+            self.assertEqual(capacity_read(request, pauses.append), "COMPLETE")
+            self.assertEqual((pauses, request.call_count), ([15, 65], 3))
+            self.assertEqual(read_retry_delay(limited("invalid"), 15), 15)
+            self.assertEqual(read_retry_delay(limited("86400"), 15), 86400)
+
     def test_transient_reads_retry_but_unreadable_status_never_passes(self):
         from requests.exceptions import HTTPError
         from live_capacity_c4 import capacity_read

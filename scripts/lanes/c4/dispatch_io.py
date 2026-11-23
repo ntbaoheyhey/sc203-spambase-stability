@@ -23,6 +23,27 @@ def write_json(path,value):
         if os.path.exists(name):os.unlink(name)
 
 
+def read_retry_delay(error, minimum):
+    """Use the longer of the normal read backoff and the server's Retry-After delay."""
+    from datetime import timezone
+    from email.utils import parsedate_to_datetime
+
+    headers = getattr(getattr(error, "response", None), "headers", None) or {}
+    value = headers.get("Retry-After")
+    if not isinstance(value, str):
+        return minimum
+    value = value.strip()
+    try:
+        if value.isascii() and value.isdecimal():
+            return max(minimum, int(value))
+        until = parsedate_to_datetime(value)
+        if until.tzinfo is None:
+            until = until.replace(tzinfo=timezone.utc)
+        return max(minimum, until.timestamp() - time.time())
+    except (ValueError, TypeError, OverflowError, OSError):
+        return minimum
+
+
 def read_status(account,ref,*,authenticate=None,sleep=time.sleep):
     from requests.exceptions import ConnectionError,Timeout,HTTPError
     if authenticate is None:
@@ -34,9 +55,10 @@ def read_status(account,ref,*,authenticate=None,sleep=time.sleep):
             status=getattr(getattr(error,'response',None),'status_code',None)
             if isinstance(error,HTTPError) and status not in [408,429,500,502,503,504]:raise
             if attempt==2:raise
+            delay = read_retry_delay(error, (5, 15)[attempt])
             print(json.dumps(dict(event='STATUS_READ_RETRY',account=account,kernel_ref=ref,
-                attempt=attempt+1,error=type(error).__name__,http_status=status)),flush=True)
-            sleep([5,15][attempt])
+                attempt=attempt+1,error=type(error).__name__,http_status=status,retry_in_s=delay)),flush=True)
+            sleep(delay)
 
 
 def owned_sc203_refs(account):
