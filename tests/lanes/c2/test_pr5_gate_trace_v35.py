@@ -50,7 +50,7 @@ def test_gate_trace_keeps_the_registered_pr5_and_both_clocks():
 
 @pytest.mark.parametrize("spawn_trace,condition", [
     (False, "same"), (False, "cwd_module"), (False, "child_mask"),
-    (True, "same"), (True, "parent_native_mask"), (True, "child_mask")])
+    (True, "same"), (True, "parent_native_mask"), (True, "parent_python_mask"), (True, "child_mask")])
 def test_identify_which_process_observed_the_visible_cards(tmp_path, spawn_trace, condition, monkeypatch):
     source, package = build(spawn_trace=spawn_trace)
     destination = R3.with_name(package["ref"].split("/sc203-")[1])
@@ -64,6 +64,8 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, spawn_trace
             "_frozen_pr5_main = fixture_render\n")
     if condition == "parent_native_mask":
         stub += "import os\nos.putenv('CUDA_VISIBLE_DEVICES', '0')\n"
+    elif condition == "parent_python_mask":
+        stub += "import os\nos.environ['CUDA_VISIBLE_DEVICES']='0'\n"
     inner = pack(traced + stub, spec, inner_entry)
     payload.update(frozen_source=inner, frozen_source_sha256=hashlib.sha256(inner.encode()).hexdigest())
     worker = tmp_path / "launcher.py"
@@ -123,7 +125,8 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, spawn_trace
     assert child["gate_names"] == gate["cuda_devices"] == ["Tesla T4"] * (2 if condition == "same" else 1)
     assert child["cuda_runtime_count_after_gate"] == len(child["cuda_uuids"]) == len(child["gate_names"])
     assert child["torch_file"] == str((work if condition == "cwd_module" else shared) / "torch.py")
-    assert child["cuda_visible_devices_at_entry"] == ("0" if condition in ("child_mask", "parent_native_mask") else None)
+    parent_masked = condition in ("parent_python_mask", "parent_native_mask")
+    assert child["cuda_visible_devices_at_entry"] == ("0" if parent_masked or condition == "child_mask" else None)
     assert child["path0"] == "" and child["started_unix_ns"] <= child["ended_unix_ns"]
     assert package["gate_child_report"] == "selector_pr5/gate_child.json"
     if condition != "same":
@@ -137,10 +140,11 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, spawn_trace
         assert comparison["gate_runtime_count"] == 1 and str(tmp_path) not in json.dumps(comparison)
         if spawn_trace:
             boundary = result["mask_boundary"]
-            parent_native = condition == "parent_native_mask"
             assert result["gate_spawn_status"] == "OBSERVED"
-            assert boundary["before_spawn"] == {"python": None, "libc": "0" if parent_native else None}
-            assert boundary["child_exec"] == {"status": "OBSERVED", "values": ["0"] if parent_native else []}
+            assert boundary["pr5_entry"] is None
+            assert boundary["before_spawn"] == {"python": "0" if condition == "parent_python_mask" else None,
+                                                "libc": "0" if parent_masked else None}
+            assert boundary["child_exec"] == {"status": "OBSERVED", "values": ["0"] if parent_masked else []}
             assert boundary["child_python_entry"] == {"python": "0", "libc": "0"}
             spawn_path = out / "gate_spawn.json"
             spawn = json.loads(spawn_path.read_bytes())
