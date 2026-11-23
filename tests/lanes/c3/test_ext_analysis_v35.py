@@ -145,5 +145,72 @@ class ExternalAnalysis(unittest.TestCase):
         self.assertFalse(nonfinite['eligible_pooled'])
 
 
+class VocalAgreement(unittest.TestCase):
+    def test_input_binding_uses_the_published_k4_table(self):
+        spec = runner.agreement_specification('cementtttt/sc203-c3-v34-ext-vocal-signs-40-k4-r1')
+        self.assertEqual(list(spec['catalog']), sorted(spec['catalog']))
+        self.assertEqual(list(spec['energies']), sorted(spec['energies']))
+        self.assertEqual(spec['detail_sha256'], '36ce1b56440ee5d54d015e97d2756d430f16a261ad74437e97cdd586c4cef7f2')
+        self.assertEqual(spec['source_versions'], {s:1 for s in [*spec['refs'],spec['agreement_parent']]})
+        active = {r['source_id'] for r in spec['clean'] if r['active']}
+        self.assertEqual((len(spec['rows']),len(active),len({spec['catalog'][s]['credited_artist'] for s in active})),
+                         (160,38,30))
+
+    def test_four_categories_and_unrounded_values(self):
+        near = np.nextafter(1., 2.) - 1.
+        for changes, label in [([near, near, near], 'positive'), ([-near]*3, 'negative'),
+                               ([near, 0., -near], 'zero'), ([near, -near, near], 'mixed'),
+                               ([near, None, 0.], 'missing'), ([np.inf, -near, near], 'missing')]:
+            with self.subTest(changes=changes):
+                self.assertEqual(panel.vocal_direction(changes), label)
+
+    def test_shared_song_draws_and_equal_artist_sensitivity(self):
+        artists = {'a':'duo','b':'duo','c':'solo','d':'quiet'}
+        catalog = {s:{'credited_artist':a} for s,a in artists.items()}
+        active = {s:s!='d' for s in artists}
+        labels = {'a':'positive','b':'positive','c':'negative','d':'negative'}
+        cells = {(s,f):label for s,label in labels.items() for f in panel.EFFECTS}
+        cells['b','xband']='missing'
+        cells['a','comp']='zero'
+        cells['c','comp']='mixed'
+        with patch.object(panel,'DRAWS',120):
+            table = {(r['fault'],r['weighting']):r for r in panel.agreement_rates(cells,catalog,active)}
+            idx = panel.indices(3)
+        self.assertAlmostEqual(table['dark','song']['positive_rate'],2/3)
+        self.assertEqual(table['dark','artist']['positive_rate'],.5)
+        self.assertEqual(table['comp','song']['any_zero'],1)
+        self.assertEqual(table['comp','song']['mixed'],1)
+        self.assertEqual(table['xband','song']['reference_inactive'],1)
+        self.assertEqual(table['xband','song']['missing_or_nonfinite'],1)
+        self.assertEqual(table['xband','artist']['positive_rate'],.5)
+        for fault,values in [('dark',[1.,1.,0.]),('xband',[1.,np.nan,0.])]:
+            sampled=np.array(values)[idx]
+            kept=sampled[np.isfinite(sampled).any(axis=1)]
+            result=table[fault,'song']
+            self.assertEqual(result['valid_draws'],len(kept))
+            np.testing.assert_allclose([result['positive_ci95_low'],result['positive_ci95_high']],
+                                       np.quantile(np.nanmean(kept,axis=1),[.025,.975]))
+
+    def test_raw_checkpoint_disagreement_and_paired_missing_values(self):
+        spec={'catalog':{'a':{'credited_artist':'A'}},'clean':[{'source_id':'a','active':True}],
+              'rows':[dict(source_id='a',row_id=f,effect=f) for f in panel.EFFECTS]}
+        scores, detail = {}, []
+        for fault in panel.EFFECTS:
+            for model in panel.MODELS:
+                value=None if (fault,model)==('dark','htdemucs') else 1.1
+                detail.append(dict(row_id=fault,model=model,source_id='a',effect=fault,credited_artist='A',
+                                   active='True',d_X='1',d_S='' if value is None else str(value)))
+                scores[fault,'X',model]={'distance':1.}
+                scores[fault,'S',model]={'distance':value}
+        with patch.object(panel,'DRAWS',8):
+            table=panel.vocal_agreement(spec,scores,detail)
+        self.assertEqual(table[0]['missing_or_nonfinite'],1)
+        self.assertIsNone(table[0]['positive_rate'])
+        self.assertEqual(table[0]['valid_draws'],0)
+        scores['comp','S','htdemucs']['distance']=1.100001
+        with self.assertRaisesRegex(ValueError,'original X/S'):
+            panel.vocal_agreement(spec,scores,detail)
+
+
 if __name__=='__main__':
     unittest.main()
