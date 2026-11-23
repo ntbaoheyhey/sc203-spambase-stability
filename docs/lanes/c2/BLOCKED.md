@@ -4,7 +4,7 @@
 
 C2-237 giao đủ 160/160 hàng EXT trên 40 bài. C3 ghép điểm theo C1-163. E002–E004 đã giao qua C2-241. E005–E008 và E009–E012 đều đã nộp v1 trên doanemily, cả hai viewer đã xác minh. Tiếp tục từ đầu ra thực tế của hai lượt này. [Bàn giao EXT đầy đủ](learn/ext_frozen_render.md)
 
-C1-190 cần PR5 đủ 168 khóa/24 bài cùng hai T4 quan sát trong phiên tạo latent. C2-238/239 ghi lần r2 trên doanemily, 0 hàng. Hai lần của C3 và hai lần của C2 đều dừng trước nạp mô hình. C2 đề nghị đối chiếu cha và con trong cùng môi trường khi có bằng chứng mới. Lượt chất lượng có 504 waveform và thời gian hậu PR5. [PR5 r2](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r2/collected/selector_pr5/hardware_check.json)
+C1-190 cần PR5 đủ 168 khóa/24 bài trên phần cứng đã đăng ký. Bốn lượt trước dừng ở 0/168. C1-203/205, C2-243 và C3 đã đưa phép quan sát cha/con trong cùng phiên vào r3 v1 trên hngnguynqucc. Tài khoản chạy và hai viewer đã xác nhận quyền private, gói và native v1. Chặng phục hồi chờ đầu ra đủ điều kiện của r3. [PR5 r3](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r3/manifest.json)
 
 C2-147 đã khóa prompt-vocal tại w=0,50 trên FOCUS. C3-v35-029 đã giao hai lưới ablation cho PQ, Mel-SSIM, Multi-Mel-SNR và LSD, cùng endpoint giọng của cấu hình đầy đủ. C1-143 giữ G1 đóng tại năm cỡ mẫu đã xét. [Đối chứng bản phối và endpoint giọng](METHOD_DRAFT_v33.md#đóng-góp-của-stem-đầu-vào-và-nhãn-lỗi-trên-focus)
 

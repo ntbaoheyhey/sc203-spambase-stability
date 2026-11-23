@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -301,7 +302,9 @@ def main():
                 for entry in page.files:
                     rel = Path(entry.file_name)
                     assert not rel.is_absolute() and '..' not in rel.parts
-                    if collect_paths and rel.as_posix() not in collect_paths:
+                    raw_pr5 = manifest.get('device_report') and re.fullmatch(
+                        r'selector_pr5/[0-9a-f]{32}_frozen_(hardware_check|manifest)\.json', rel.as_posix())
+                    if collect_paths and rel.as_posix() not in collect_paths and not raw_pr5:
                         continue
                     # Audio remains private on Kaggle; small science tables/logs only.
                     # Per-stem cache records stay remote; per_source.jsonl has their hashes.
@@ -334,7 +337,6 @@ def main():
                     outputs.append(dict(path=str(dest),bytes=size,sha256=digest.hexdigest()))
             # Kernel logs do not contain credentials; keep only worker output, no signed URLs.
             log = '\n'.join(logs)
-            import re
             log = re.sub(r'https?://\S+', '[URL]', log)
             encoded_log = log.encode()
             manifest['remote_log'] = dict(kernel_ref=manifest['kernel_ref'],bytes=len(encoded_log),
@@ -352,8 +354,10 @@ def main():
                 report = collection(folder, manifest)
                 manifest['pr5_timing'] = report
                 check_hours = report.get('allocation_check_gpu_hours')
-                manifest['gpu_hours'] = (check_hours + report.get('pr5_gpu_hours', 0)
-                                         if check_hours is not None else None)
+                diagnostic_hours = report.get('diagnostic_gpu_hours') if manifest.get('device_report') else 0
+                render_hours = report.get('pr5_gpu_hours') if report.get('started_pr5') else 0
+                times = (check_hours, render_hours, diagnostic_hours)
+                manifest['gpu_hours'] = sum(times) if all(t is not None for t in times) else None
                 manifest['failure_cause'] = None if report['status'] == 'FINAL' else report['status']
             elif result_path.exists():
                 result = read_json(result_path)

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 
 from dispatch_io_c2 import read_json, write_json
@@ -14,6 +15,7 @@ PACKAGE_SHA = '0228374400afb60966005c698fcf782ff49bba9504fe47facbb52be0789ce89c'
 ISSUED_PACKAGES = {
     REF: PACKAGE_SHA,
     'doanemily/sc203-c2-v35-selector-pr5-timing-r2': '47bef45c77b4e2dfd607eb5c96eccf6677103be20d801f9b3db72aeb50f033f8',
+    'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r3': '360b0c6c6f15d5941da0b112feef4370d294e767d189b9dcdd0958e8d4e1d27d',
 }
 PR5_PIN = '83ce298eac92c06251fcd123d2893c618c89d58a'
 
@@ -43,6 +45,9 @@ def job_fields(package):
                     input_versions={source_ref: 1 for source_ref in package['kernel_sources'] + package['dataset_sources']},
                     result_path=package['output_manifest'], collect_roots=['selector_pr5'],
                     collect_paths=[package['output_manifest'], package['hardware_check']])
+    if 'device_report' in package:
+        manifest['device_report'] = package['device_report']
+        manifest['collect_paths'].append(package['device_report'])
     return meta, manifest
 
 
@@ -73,6 +78,50 @@ def prepare(release):
     return dest
 
 
+def device_pair_evidence(collected, package):
+    path = collected / package['device_report']
+    if not path.is_file():
+        return dict(device_pair_status='MISSING', bound_outputs=[])
+    raw = path.read_bytes()
+    pair = json.loads(raw)
+    ref, attempt = package['ref'], pair['attempt_id']
+    if ((pair['ref'], pair['version'], pair['frozen_source_sha256']) !=
+            (ref, 1, package['frozen_source_sha256']) or not re.fullmatch(r'[0-9a-f]{32}', attempt)):
+        raise ValueError('Device report identifies a different frozen PR5 attempt')
+    result = dict(device_pair_status='PARTIAL', attempt_id=attempt,
+                  device_pair_sha256=hashlib.sha256(raw).hexdigest(), bound_outputs=[],
+                  diagnostic_gpu_hours=pair.get('diagnostic_gpu_hours'))
+    for key in ('parent', 'child', 'pr5_entry'):
+        proc = pair.get(key)
+        if proc and (proc['ref'], proc['version'], proc['attempt_id']) != (ref, 1, attempt):
+            raise ValueError('Paired process belongs to a different attempt')
+    parent, child, entry = (pair.get(k) for k in ('parent', 'child', 'pr5_entry'))
+    if parent and child and entry:
+        if child['ppid'] != parent['pid'] or parent['pid'] != entry['pid'] or child['pid'] == parent['pid']:
+            raise ValueError('Device observations do not trace to the same PR5 worker')
+        if all(proc.get('driver_devices') is not None and proc.get('cuda_devices') is not None
+               and 'cuda_visible_devices_at_entry' in proc and proc.get('torch_version')
+               and proc.get('cuda_version') for proc in (parent, child)):
+            result['device_pair_status'] = 'OBSERVED'
+    for name in ('hardware_check.json', 'manifest.json'):
+        bound = pair.get('original_outputs', {}).get(name, {})
+        if not bound.get('bound'):
+            continue
+        frozen_name = f'{attempt}_frozen_{name}'
+        if bound['raw_path'] != frozen_name:
+            raise ValueError('Unexpected path for raw PR5 evidence')
+        frozen = (path.parent / frozen_name).read_bytes()
+        issued = (path.parent / name).read_bytes()
+        tagged = json.loads(issued)
+        if (hashlib.sha256(frozen).hexdigest() != bound['frozen_sha256']
+                or hashlib.sha256(issued).hexdigest() != bound['issued_sha256']
+                or tagged.pop('attempt_id', None) != attempt or json.loads(frozen) != tagged
+                or (tagged.get('ref'), tagged.get('version')) != (ref, 1)):
+            raise ValueError('PR5 evidence disagrees with the original bytes or attempt')
+        result['bound_outputs'].append(name)
+    return result
+
+
 def collection(folder, manifest):
     package = issued_package(folder)
     ref = package['ref']
@@ -81,8 +130,9 @@ def collection(folder, manifest):
     collected = folder / 'collected'
     check_path = collected / package['hardware_check']
     render_path = collected / package['output_manifest']
+    pair = device_pair_evidence(collected, package) if 'device_report' in package else {}
     if not check_path.is_file():
-        return dict(status='HARDWARE_CHECK_UNAVAILABLE', n_ready=0, n_sources=0)
+        return dict(pair, status='HARDWARE_CHECK_UNAVAILABLE', n_ready=0, n_sources=0)
     check = read_json(check_path)
     if ((check['ref'], check['version']) != (ref, manifest['version'])
             or check['protocol'] != 'C4-v35-015' or check['requested_rows'] != package['n_rows']):
@@ -96,12 +146,17 @@ def collection(folder, manifest):
             raise ValueError('Started PR5 without the registered two driver and two CUDA-visible T4s')
     elif check.get('n_rendered') != 0:
         raise ValueError('Stopped PR5 preflight reported rendered rows')
-    report = dict(status=check['status'], started_pr5=check['started_pr5'], n_ready=0, n_sources=0,
+    report = dict(pair, status=check['status'], started_pr5=check['started_pr5'], n_ready=0, n_sources=0,
                   hardware_check_sha256=hashlib.sha256(check_path.read_bytes()).hexdigest(),
                   allocation_check_s=check['allocation_check_s'],
                   allocation_check_gpu_hours=check['allocation_check_gpu_hours'])
+    if pair and 'hardware_check.json' not in pair['bound_outputs']:
+        return dict(report, status='UNBOUND_HARDWARE_CHECK')
     if not render_path.is_file():
         return dict(report, status='PR5_MANIFEST_UNAVAILABLE') if check['started_pr5'] else report
+    if pair and 'manifest.json' not in pair['bound_outputs']:
+        report['unbound_manifest_sha256'] = hashlib.sha256(render_path.read_bytes()).hexdigest()
+        return dict(report, status='UNBOUND_PR5_MANIFEST') if check['started_pr5'] else report
     result = read_json(render_path)
     if ((result['ref'], result['version']) != (ref, manifest['version'])
             or result['recipe'] != package['recipe'] or result['roster_sha256'] != package['roster_sha256']
@@ -121,6 +176,8 @@ def collection(folder, manifest):
     report.update({k: result[k] for k in ('status', 'n_ready', 'n_new', 'n_reused', 'setup_s',
                                           'model_load_s', 'pr5_worker_wall_s', 'new_audio_seconds')})
     report.update(n_sources=result['n_sources_ready'], pr5_gpu_hours=result['gpu_hours'])
+    if pair and pair['device_pair_status'] != 'OBSERVED':
+        report['status'] = 'PENDING_DEVICE_PAIR'
     if result['setup_s'] is not None and result['model_load_s'] is not None:
         report['from_model_load_s'] = result['pr5_worker_wall_s'] - result['setup_s']
     return report
