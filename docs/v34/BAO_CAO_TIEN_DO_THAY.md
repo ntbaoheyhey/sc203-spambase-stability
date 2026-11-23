@@ -19,6 +19,8 @@ Cập nhật ngày 24/11/2026 (giờ Việt Nam). SonicMasterDataset là dữ li
 | A − B | −0,121 [−0,163 đến −0,079] | −0,107 [−0,145 đến −0,069] | −0,112 [−0,148 đến −0,076] |
 | Khoảng cách tới mốc sạch ở S trừ ở X | −0,014 [−0,044 đến 0,015] | −0,017 [−0,045 đến 0,011] | 0,004 [−0,027 đến 0,034] |
 
+Trước khi mở điểm, nhóm chọn 0,05 làm độ lớn chênh lệch cần phân biệt trên thang khoảng cách giọng và 0,025 làm đích nửa rộng CI95. Trên 115 bài đã đo, ngay cả cận trên của cả ba khoảng A − B cũng dưới −0,05. Nửa rộng theo thứ tự các bộ tách trong bảng là 0,0418, 0,0379 và 0,0357. Cả ba khoảng còn rộng hơn đích. [Thiết kế trước khi mở điểm](../v35/SONIC_VAL_DESIGN.md) · [Đối chiếu các cận chưa làm tròn](../v35/sonic_val/README.md#độ-chính-xác-quan-sát-trên-val)
+
 Khi cân đều 111 nghệ sĩ trên 113 bài/788 biến thể có ghi công, A − B vẫn âm ở cả ba bộ tách. Theo thứ tự các cột trên, các hiệu là −0,120 [−0,162 đến −0,079], −0,106 [−0,144 đến −0,068], −0,113 [−0,149 đến −0,076]. Trên toàn mẫu đã đo, cả ba CI95 của S − X chứa 0 ở cả hai cách cân. [Bốn mức và các hiệu ghép](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv) · [Sàn của từng bộ tách](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/floors.csv)
 
 **Chiều thay đổi phụ thuộc loại lỗi.** Trong 98 biến thể có đúng một lỗi FOCUS của 72 bài, A − B đổi sang dương ở cả ba bộ tách. Khi cân đều bài, các hiệu là 0,130 [0,060 đến 0,195], 0,149 [0,095 đến 0,200], 0,168 [0,113 đến 0,223]. Khi cân đều 70 nghệ sĩ (71 bài/97 biến thể), các hiệu là 0,132 [0,061 đến 0,199], 0,150 [0,096 đến 0,203], 0,167 [0,110 đến 0,223]. Bảng dưới đo S − X. Giá trị dương nghĩa là giọng sau phục hồi xa z(C) hơn giọng tách từ bản lỗi.
@@ -175,6 +177,8 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 
 **Trên 275 bài FOCUS hoặc có giọng, H-C1 gốc vượt đường blend ở cả Mel-SSIM và Multi-Mel-SNR khi ghép đúng Audiobox PQ của bản phối.** Hai hệ dùng cùng 1.562 biến thể. H-C1 giữ HTDemucs ở đầu vào và w=0,50. Cân đều bài cho PQ đích 7,5512 và giao ở α=0,2372. H-C1 trừ blend là +0,0907 Mel-SSIM [CI95 +0,0843 đến +0,0975] và +0,2458 dB Multi-Mel-SNR [+0,1607 đến +0,3312]. Khi cân đều 258 nghệ sĩ trên 271 bài/1.534 biến thể có ghi công, các hiệu là +0,0897 [+0,0831 đến +0,0965] và +0,2353 dB [+0,1504 đến +0,3237]. Cả 10.000 lượt của mỗi cách cân đều có giao.
 
+Ở cả hai cách cân, toàn bộ CI95 của mức tăng Mel-SSIM nằm trên +0,03, mức nhóm dùng để thiết kế nghiên cứu. Với Multi-Mel-SNR, toàn bộ CI95 nằm giữa 0 và mức thiết kế +0,50 dB. Cả hai chỉ số đều đạt độ chính xác đã đặt trước. Nửa rộng CI95 khi cân bài và cân nghệ sĩ lần lượt là 0,0066 và 0,0067 cho Mel-SSIM (đích 0,015), 0,0853 và 0,0866 dB cho Multi-Mel-SNR (đích 0,25 dB). [Mức hiệu và đích độ chính xác](../v35/SONIC_VAL_DESIGN.md#câu-hỏi-phương-pháp-của-nhóm) · [Kết quả bản phối R11](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv)
+
 Trong từng panel, nhóm tính trung bình trong bài trước khi cân bài hoặc cân nghệ sĩ. Nhóm tìm mọi nghiệm trên lưới 16 mức ở PQ của H-C1 và chọn mức blend tốt nhất cho từng chỉ số trong các nghiệm. Cột CI95 chỉ dùng các lượt có giao. Cột cuối đếm các lượt vừa có giao vừa thuận H-C1 trên toàn bộ 10.000 lượt. [Bảng R11 đã được C3 tái lập từ 56 luồng gốc](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv) · [Kiểm chứng độc lập của R11](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-233-r11-k4-r1/check.json)
 
 | Panel và cách cân | Bài / biến thể / nghệ sĩ có ghi công | PQ đích · α tại giao trung bình | Lượt có / thiếu giao | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt thắng Mel / SNR trong 10.000 |
@@ -205,6 +209,8 @@ R11 bao phủ 79.662 phép đo bản phối, gồm ba chỉ số trên H-C1 và 
 | HTDemucs | 0,0456 [0,0177 đến 0,0763] | 0,0456 [0,0179 đến 0,0762] |
 | SCNet-small | 0,0378 [0,0103 đến 0,0697] | 0,0378 [0,0108 đến 0,0696] |
 | Mel-Band RoFormer KJ | 0,0489 [0,0196 đến 0,0813] | 0,0489 [0,0205 đến 0,0813] |
+
+Trong 19 bài E001 đã đo, cả ba khoảng theo bài đều chứa mức lợi ích thiết kế +0,05. Nửa rộng lần lượt là 0,0293, 0,0297 và 0,0309, đều vượt đích 0,025. Các khoảng này dựa trên 9.973 lượt có giao ở mẫu E001. [Đích của phép so giọng](../v35/SONIC_VAL_DESIGN.md#câu-hỏi-phương-pháp-của-nhóm) · [Khoảng ước lượng và số lượt có giao](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/method_vocal_matched_e001.csv)
 
 Riêng chín biến thể đơn FOCUS của bảy bài/bảy nghệ sĩ có PQ đích 7,5202 và thiếu giao trên đường trung bình. Trong 10.000 lượt, 142 lượt theo bài và 130 theo nghệ sĩ có giao. Các khoảng dưới đây mô tả riêng những lượt đó. Hiệu tại PQ trung bình của panel này chưa ước lượng được.
 

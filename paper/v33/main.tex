@@ -30,11 +30,9 @@
 \maketitle
 \noindent\textbf{Internal draft. Development and validation results.}\par
 \begin{abstract}
-Where does vocal change enter a music restoration pipeline, and can
-a frozen decoder recover fidelity beyond blending at matched predicted
-quality? On 802 variants from 115 SonicMasterDataset vocal tracks,
-three separators measured the same degraded, clean, codec-round-tripped
-and restored excerpts against their own clean-mix vocal estimates.
+On 115 SonicMasterDataset vocal tracks (802 variants), three separators
+extracted vocals from the same degraded, clean, codec-round-tripped and
+restored excerpts, each using its clean-mix vocal estimate as reference.
 The codec-to-restoration distance exceeded the clean codec round-trip
 distance for all three. The direction reversed on 98 single-FOCUS
 variants from 72 tracks. Pooled restoration-minus-input vocal distances
@@ -67,9 +65,12 @@ vocal). Base-checkpoint exposure is uncertain.
 Mean VAL mixture PQ (7.551) matched at $\alpha=.237$.
 Weighting 258 credited artists equally (271 tracks, 1,534 variants)
 gave H-C1 gains of .0897 Mel-SSIM $[.0831,.0965]$ and .235~dB
-$[.150,.324]$. Dark-EQ SNR favored blend by 2.27~dB (50 tracks).
-For compression, mean PQ had no match and only 117/101 of 10,000
-track/artist draws crossed.
+$[.150,.324]$. Under both weightings the pooled intervals met the
+planned half-widths (.015 Mel-SSIM, .25~dB SNR). The Mel-SSIM
+intervals lay above the target gain of .03 and the SNR intervals
+between 0 and the target of .50~dB. Dark-EQ SNR favored blend
+by 2.27~dB (50 tracks). For compression, mean PQ had no match
+and only 117/101 of 10,000 track/artist draws crossed.
 
 \begin{table}[ht]
 \centering
@@ -327,13 +328,15 @@ clean distances. Brackets are paired 95\% track intervals.}
 \label{tab:audit}
 \end{table}
 
-On VAL (Table~\ref{tab:audit}), equal weighting of 111 artists
-(113 tracks, 788 variants) gave $A-B$ estimates of $-.120$, $-.106$ and $-.113$ in table order, with
-all 95\% intervals below zero. On 98 single-FOCUS variants
-(72 tracks), it was positive for all three. The pooled $S-X$
-intervals included zero. By fault, all three track intervals
-were positive for dark EQ, negative for compression and volume,
-and included zero for multiband EQ.
+On VAL, all three track intervals for $A-B$ lay below $-.05$
+(Table~\ref{tab:audit}). Their half-widths (.036--.042) exceeded
+the .025 target. Weighting 111 artists equally (113 tracks,
+788 variants) gave $-.120$, $-.106$ and $-.113$ in table order,
+with all intervals below zero. Quartets and floors covered 98/188
+single-FOCUS variants (72/138 tracks), with all three $A-B$ intervals
+above zero. Pooled $S-X$
+intervals spanned zero. Track intervals were positive for dark EQ,
+negative for compression and volume, and spanned zero for multiband EQ.
 
 % C1-119: sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv.
 On two oracle tracks (14 pairs), E2 recovered 27--36\% of the
@@ -376,8 +379,7 @@ check supplement raw scoring. The fast/full audit covered 28 items and eight pre
 % C3-v35-108: r11 at 8741cdc78e, including the original E012 T v1 coverage.
 All 17 systems have pre-match mixture PQ, Mel-SSIM and Multi-Mel-SNR
 on 275 VAL FOCUS/vocal tracks (1,562 variants), including 271 tracks
-and 1,534 variants from 258 credited artists. The three separators share
-single-FOCUS vocal quartets and floors on 72/138 tracks and 98/188 variants.
+and 1,534 variants from 258 credited artists.
 
 % C1-233 and C3-v35-114. The quality and timing runs used the same roster.
 On 24 selection tracks (168 variants), the largest mean gaps in PQ,
@@ -697,12 +699,12 @@ Pooling seven singleton FIT label profiles gave 21.79\% zero-shift
 PQ power on 231/256 gate tracks (margin $-0.05$, $\alpha=0.0125$).
 
 % C3-VAL-QUARTET-JOINT-SUPPORT-C1 and C3-VAL-E001-VOCAL-COMMON-126-C1.
-On E001, 19 tracks by 19 artists contribute 126/133 vocal variants.
-At mean mixture PQ 7.381, $\alpha=.1834$ matched. Artist-weighted
-95\% intervals for blend minus H-C1 distance were [.018,.076],
-[.011,.070] and [.020,.081] in Table~\ref{tab:audit} order.
-The nine single-FOCUS variants (seven tracks) had no mean PQ
-match and only 142/130 track/artist draws crossed.
+E001 paired 126/133 vocal variants (19 tracks, 19 artists) at
+PQ 7.381 ($\alpha=.1834$). All three positive track intervals contained
+the planned .05 gain, with half-widths .029--.031 (target
+.025). Artist intervals in Table~\ref{tab:audit} order were [.018,.076],
+[.011,.070] and [.020,.081]. Nine single-FOCUS variants (seven
+tracks) had no mean match (142/130 track/artist crossings per 10,000).
 
 \begin{table}[!ht]
 \centering
@@ -793,13 +795,13 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-On VAL, $B>A$ across measured vocals and $A>B$ for single-FOCUS
-variants. At matched PQ, H-C1 improved both pooled mixture fidelities
-under track and artist weighting, but dark-EQ SNR favored blend.
-Compression had no mean intersection. All three vocal measures
-favored H-C1 on 19 E001 tracks. MedleyDB multiband EQ moved all three
-farther from the recorded stem on 66\% of tracks (95\% CI 50--79\%)
-or 75\% (60--90\%) by artist (post hoc). G1 remains closed.
+On VAL, $B>A$ for pooled vocals and $A>B$ for single-FOCUS variants.
+Both pooled mixture metrics favored H-C1 at matched PQ under either
+weighting, as did all three E001 vocal measures (19 tracks).
+Dark-EQ SNR favored blend. Compression had no mean PQ match.
+For MedleyDB multiband EQ, all three vocal estimates moved farther
+from the recorded stem on 66\% [50--79\%] of tracks or 75\%
+[60--90\%] by artist (post hoc, 95\% CIs). G1 remains closed.
 % C3-v35-046, matched_lsd_visqol.csv and C3-v35-086, ext-matched-s001-s008-k4-r1/matched.csv.
 
 \clearpage

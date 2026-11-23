@@ -25,6 +25,23 @@ H-C1 với đầu vào HTDemucs và 16 mức blend giữ cùng đoạn, gain và
 | Nén | 3 / 3 / 3 | Chưa có giao | 754 / 9.246 | 754 / 9.246 |
 | Âm lượng | 3 / 3 / 3 | Chưa có giao | 2.626 / 7.374 | 2.573 / 7.427 |
 
+### Độ chính xác quan sát trên VAL
+
+C3-C1-233-OBSERVED-PRECISION-C1 đối chiếu các CI95 đã kiểm ở C3-v35-115 với các đích C1-187 ghi trước khi mở điểm. Nửa rộng bằng một nửa hiệu giữa cận trên và cận dưới, tính từ các cận chưa làm tròn. Với H-C1 so với blend, CI95 dùng các lượt bootstrap có giao PQ. [Thiết kế VAL](../SONIC_VAL_DESIGN.md) · [Các bảng và nguồn kiểm độc lập](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/SUMMARY.md)
+
+| Phép so trên mẫu gộp | Đích nửa rộng CI95 | Nửa rộng khi cân bài | Nửa rộng khi cân nghệ sĩ |
+|---|---:|---:|---:|
+| A − B · HTDemucs | 0,025 | 0,0418 | 0,0419 |
+| A − B · SCNet-small | 0,025 | 0,0379 | 0,0378 |
+| A − B · Mel-Band RoFormer KJ | 0,025 | 0,0357 | 0,0363 |
+| Bản phối · Mel-SSIM | 0,015 | 0,0066 | 0,0067 |
+| Bản phối · Multi-Mel-SNR (dB) | 0,25 | 0,0853 | 0,0866 |
+| Giọng E001 · HTDemucs | 0,025 | 0,0293 | 0,0291 |
+| Giọng E001 · SCNet-small | 0,025 | 0,0297 | 0,0294 |
+| Giọng E001 · Mel-Band RoFormer KJ | 0,025 | 0,0309 | 0,0304 |
+
+Trên 115 bài/802 biến thể, cả ba CI95 cân bài của A − B nằm hoàn toàn dưới −0,05. Khi cân nghệ sĩ, phép khoanh vùng dùng 113 bài/788 biến thể của 111 nghệ sĩ. R11 có 275 bài/1.562 biến thể, hay 271 bài/1.534 biến thể của 258 nghệ sĩ khi cân nghệ sĩ. Cả 10.000 lượt ở mỗi cách cân đều có giao. Các CI95 của mức tăng Mel-SSIM đều nằm trên +0,03, trong khi các CI95 của mức tăng Multi-Mel-SNR đều nằm giữa 0 và +0,50 dB. Ở E001, cả ba khoảng theo bài đều dương và chứa mức lợi ích thiết kế +0,05 trên 19 bài/126 biến thể. Có 9.973 lượt theo bài và 9.975 lượt theo nghệ sĩ có giao trên 10.000. [Hiệu A − B](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv) · [Bản phối R11](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv) · [Giọng E001](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/method_vocal_matched_e001.csv)
+
 ## Quyết định C1-233 trên 24 bài chọn bộ tách
 
 Cả ba bộ tách qua các bước PQ, ViSQOL và Mel-SSIM trên 504 bản phục hồi của lượt chất lượng. Để phân xử bằng thời gian, lượt đo riêng tạo mới 504 bản phục hồi trên cùng 24 bài và 168 biến thể cho mỗi bộ tách. C3 đối chiếu 504 bản ghi gốc, các định vị WAV và 72 hàng thời gian theo bài. C1 ghi quyết định ở `be6151a813` trước khi cho phép C3 giao các hiệu trên C1-186. Biến thể được chọn mang mã `IAD_PLABELS_VSTEM_SONIC_w0500__INPUT_SCNET_SMALL`. [Chín trung bình và CI95](../../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-scores-24-r2/paired.csv) · [Quyết định](selector_decision.json) · [Đối chiếu gốc của C3](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/verification.json)
