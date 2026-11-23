@@ -282,32 +282,30 @@ Official & \pending & Signed F8 and pinned hashes\\
 \label{tab:protocol}
 \end{table}
 
-Each VAL track has seven variants. The original 24 selector and 279
+Each VAL track has seven variants. All 24 selection and 279 original
 primary tracks had distinct full-clip and scored-prefix PCM hashes.
-Four matched 5--29~s of active stereo training audio exactly. EXT uses
-30-s mixtures and recorded vocals from MUSDB18-HQ's training split~\cite{musdbhq}.
+Four exactly matched 5--29~s of active training audio in stereo.
+EXT uses 30-s mixes and recorded vocals from MUSDB18-HQ train~\cite{musdbhq}.
 HTDemucs and SCNet-small trained on MUSDB~\cite{demucsweights,scnetweights}.
 
 \subsection{Canonical Rendering}
-PR5 uses FP32 with autocast off and matmul/cuDNN TF32 enabled.
-Blending, projection and probes reload PCM16 $S$ and export FLOAT.
-We distinguish internal FLOAT decoder outputs. All arms process
-1,323,000 stereo frames at 44.1 kHz and score $[0,1{,}320{,}960)$.
+PR5 uses FP32, autocast off and matmul/cuDNN TF32 on. Blending,
+projection and probes reload PCM16 $S$ and export FLOAT. We track
+internal FLOAT outputs separately. Each arm processes 1,323,000
+stereo frames at 44.1 kHz and scores $[0,1{,}320{,}960)$.
 Full-song tests also assess chunk boundaries.
 
 
 \subsection{Analysis of the Codec, Vocal Stages, and Chunking}
-On 100 training tracks, the codec term accounted for 97.87\%
-(95\% CI [97.20, 98.46]) of the Mel-SSIM drop on the Phase R
-rendering path.
+On 100 Phase R training tracks, the codec accounted for 97.87\%
+of the Mel-SSIM drop (95\% CI [97.20, 98.46]).
 
 Three separators extracted vocals from degraded $X$, clean $C$,
-its codec round trip $C_v=D(E(C))$, and restored $S$. On the
-48 vocal tracks in the locked test60 panel, both distances,
-$A=d(C_v,C)$ and $B=d(S,C_v)$, exceeded the separator floor.
-All three paired intervals for $A-B$ spanned zero
-(Table~\ref{tab:audit}). The prespecified rule identified no
-dominant stage and closed Method B's stage-selected route.
+its codec round trip $C_v=D(E(C))$, and restored $S$. On 48 vocal
+test60 tracks, $A=d(C_v,C)$ and $B=d(S,C_v)$ exceeded the
+separator floor. All three paired $A-B$ intervals spanned zero
+(Table~\ref{tab:audit}), closing Method B's stage-selected route
+under its prespecified rule.
 
 \begin{table}[ht]
 \centering
@@ -352,12 +350,10 @@ both mixture fidelities to beat blend and DFT0, and vocals closer
 to the clean-mix vocals than blend for all three separators.
 
 % C1-153, sc203-c3-v34-hc1-e3-stems17-k4-r1/frozen_e3_stems_k4.csv.
-At prompt-vocal's mixture PQ, E3 matched at $w=0.48858$ on these
-17 tracks. Additional recovery over E3 was 3.41 $[1.01,5.75]$,
-2.78 $[1.36,4.18]$ and 2.50 $[-0.79,3.93]$ percentage points
-for HTDemucs, SCNet-small and Mel-Band RoFormer. The 95\% intervals
-use 9,993 matches. All three favored prompt-vocal on 9,621 of
-10,000 draws.
+On these 17 tracks, E3 matched prompt-vocal PQ at $w=0.48858$.
+Prompt-vocal gained 3.41 $[1.01,5.75]$, 2.78 $[1.36,4.18]$ and
+2.50 $[-0.79,3.93]$ recovery points in Table~\ref{tab:audit}
+order (9,993 matches). All three favored it in 9,621/10,000 draws.
 
 % C3-v35-021, sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv.
 % The original two-track pilot is separate (sc203-c3-v34-d3-k4-r1/d3_k4.csv).
@@ -370,9 +366,8 @@ $-0.176$ dB $[-0.963,0.433]$ and $-0.029$ PQ $[-0.084,0.026]$.
 Only the latter met the mean PQ threshold ($-0.05$).
 Both lower vocal bounds fell below zero, closing D3.
 
-Removing a redundant final chunk changed tail quality on 64 training
-tracks. All arms share PR5 boundaries at the tested duration,
-support, precision and gain.
+Removing a redundant last chunk changed tail quality on 64 training
+tracks. All arms share PR5 boundaries, duration, support, precision and gain.
 
 \subsection{Metrics and Evaluator Status}
 We measure fidelity with Mel-SSIM, Multi-Mel-SNR, ViSQOL,
@@ -382,9 +377,13 @@ Primary scores use raw alignment, with aligned sensitivity checks.
 
 We checked 28 items (4 tracks) and 8 fast/full prefixes. DEV\_FIT32
 covers $C,X,D(E(X)),S$, E3 and IAD-$S$ on 224 pairs. Primary VAL
-has all 17 inputs on 189 tracks/1,043 variants. Before PQ matching,
-139 tracks/803 variants have PQ and both primary fidelity measures
-for H-C1 and every blend node.
+has 17 inputs on 201 tracks/1,122 variants. All 17 have PQ and both
+primary fidelities on 183 tracks/1,007 variants before PQ matching.
+
+On 24 separate selection tracks (168 variants), changing H-C1's input
+separator gave maximum mean differences of 0.0070 PQ, 0.0037 ViSQOL
+and 0.0014 Mel-SSIM. All three separators passed the sequential
+tolerances (0.05, 0.02, 0.015). End-to-end timing remains pending.
 
 With $P(u)$ the mean square over samples and channels, we use
 $d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$.
@@ -698,9 +697,9 @@ profiles gave 21.79\% PQ power at zero shift ($n=231$, margin
 $-0.05$, $\alpha=0.0125$).
 
 % C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
-Each VAL separator uses its own $z(C)$ (115 vocal tracks/802 variants
-paired across four versions, 113/788 across 111 credited artists).
-MedleyDB uses recorded stems.
+All 211 vocal VAL tracks (1,477 variants) have the four inputs. Each
+separator paired 115 tracks/802 variants against its own $z(C)$
+(113/788 across 111 credited artists). MedleyDB uses recorded stems.
 
 \begin{table}[!ht]
 \centering

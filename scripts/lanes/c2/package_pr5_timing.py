@@ -18,6 +18,7 @@ ISSUED_PACKAGES = {
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r3': '360b0c6c6f15d5941da0b112feef4370d294e767d189b9dcdd0958e8d4e1d27d',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4': '08041ba7d673ff68ea749bd95e6af9c6128cc596972a4f0842d0df5f5fdc4e0c',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r5': '7860ac9281e7f90bc22313a785474fe4b292788cad828c9181393a3ad41bffb4',
+    'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6': 'fcf32a30517a97ea7c474b695a9c23f47fb500a0e378685133cf3219226c63b4',
 }
 PR5_PIN = '83ce298eac92c06251fcd123d2893c618c89d58a'
 
@@ -54,6 +55,9 @@ def job_fields(package):
         manifest['collect_paths'].append(package['gate_child_report'])
     if 'gate_spawn_report' in package:
         manifest['collect_paths'].append(package['gate_spawn_report'])
+    if 'gate_parent_report' in package:
+        manifest['gate_parent_report'] = package['gate_parent_report']
+        manifest['collect_paths'].append(package['gate_parent_report'])
     return meta, manifest
 
 
@@ -153,6 +157,41 @@ def spawn_mask_evidence(path, child, pr5_entry):
     return result
 
 
+def parent_mask_evidence(path, report, check):
+    if not path.is_file():
+        return dict(gate_parent_status='MISSING')
+    raw = path.read_bytes()
+    trace = json.loads(raw)
+    result = dict(gate_parent_status='UNBOUND', gate_parent_sha256=hashlib.sha256(raw).hexdigest())
+    boundary = report.get('mask_boundary')
+    if (not boundary or report.get('gate_child_status') != 'OBSERVED'
+            or any(trace.get(k) != check.get(k) for k in ('ref', 'version', 'attempt_id'))
+            or not trace.get('attempt_id') or trace.get('pid') != boundary['parent_pid']):
+        return result
+    result['gate_parent_status'] = 'PARTIAL'
+    samples = trace.get('samples', [])
+    stages = ['pr5_entry', 'before_run_path', 'script_entry', 'gate_entry', 'allocation_start',
+              'before_driver', 'after_driver', 'before_spawn']
+    if [row['stage'] for row in samples] != stages:
+        return result
+    start, stop = trace['trace_start_unix_ns'], trace['trace_stop_unix_ns']
+    times = [start, *[row['unix_ns'] for row in samples], stop, boundary['before_call_unix_ns']]
+    if times != sorted(times) or any(not start <= row['unix_ns'] <= stop for row in trace['mapping_calls']):
+        return result
+    pre_gate = (trace['allocation_start_perf_ns'] - trace['trace_start_perf_ns']) / 1e9
+    if pre_gate < 0 or pre_gate != trace['before_allocation_check_s']:
+        return result
+    profile = trace['profile_state']
+    result.update(gate_parent_status='OBSERVED' if profile == 'released' else 'STAGES_ONLY',
+                  parent_profile_state=profile, parent_mapping_call_count=len(trace['mapping_calls']),
+                  parent_stage_masks={row['stage']: row['mask'] for row in samples},
+                  last_parent_sample_matches_spawn=samples[-1]['mask'] == boundary['before_spawn'],
+                  parent_before_allocation_s=pre_gate,
+                  parent_before_allocation_gpu_hours=(pre_gate * len(check['driver_devices']) / 3600
+                                                      if check.get('driver_devices') else None))
+    return result
+
+
 def collection(folder, manifest):
     package = issued_package(folder)
     ref = package['ref']
@@ -217,6 +256,8 @@ def collection(folder, manifest):
                     errors=child.get('errors', {}))
             if bound and 'gate_spawn_report' in package:
                 report.update(spawn_mask_evidence(collected / package['gate_spawn_report'], child, entry))
+    if 'gate_parent_report' in package:
+        report.update(parent_mask_evidence(collected / package['gate_parent_report'], report, check))
     if pair and 'hardware_check.json' not in pair['bound_outputs']:
         return dict(report, status='UNBOUND_HARDWARE_CHECK')
     if not render_path.is_file():
@@ -245,6 +286,8 @@ def collection(folder, manifest):
     report.update(n_sources=result['n_sources_ready'], pr5_gpu_hours=result['gpu_hours'])
     if pair and pair['device_pair_status'] != 'OBSERVED':
         report['status'] = 'PENDING_DEVICE_PAIR'
+    if str(report.get('parent_profile_state', '')).startswith('release_failed_'):
+        report['status'] = 'PENDING_PARENT_TRACE'
     if result['setup_s'] is not None and result['model_load_s'] is not None:
         report['from_model_load_s'] = result['pr5_worker_wall_s'] - result['setup_s']
     return report

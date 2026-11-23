@@ -356,7 +356,8 @@ def main():
                 check_hours = report.get('allocation_check_gpu_hours')
                 diagnostic_hours = report.get('diagnostic_gpu_hours') if manifest.get('device_report') else 0
                 render_hours = report.get('pr5_gpu_hours') if report.get('started_pr5') else 0
-                times = (check_hours, render_hours, diagnostic_hours)
+                before_check = report.get('parent_before_allocation_gpu_hours') if manifest.get('gate_parent_report') else 0
+                times = (check_hours, render_hours, diagnostic_hours, before_check)
                 manifest['gpu_hours'] = sum(times) if all(t is not None for t in times) else None
                 manifest['failure_cause'] = None if report['status'] == 'FINAL' else report['status']
             elif result_path.exists():

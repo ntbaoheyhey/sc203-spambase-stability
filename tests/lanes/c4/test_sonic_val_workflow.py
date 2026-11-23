@@ -428,8 +428,14 @@ class SelectorTimes(unittest.TestCase):
         spawn = dict(ref=ref, version=1, attempt_id=attempt, file_sha256="2"*64, pid=9, ppid=7,
                      env_argument="inherited", mask={"python": None, "libc": None},
                      before_call_unix_ns=90, after_call_unix_ns=210)
+        parent = dict(ref=ref, version=1, attempt_id=attempt, file_sha256="3"*64, pid=9, ppid=7,
+                      trace_start_perf_ns=1_000_000_000, allocation_start_perf_ns=1_025_000_000,
+                      before_allocation_check_s=0.025, trace_stop_unix_ns=50,
+                      samples=[dict(stage="allocation_start", unix_ns=20),
+                               dict(stage="before_spawn", unix_ns=48, mask={"python": "0", "libc": "0"})])
         history = timing.pr5_attempt_history(self.ids, [], [], [check, check], device_pairs=[pair, pair],
-                                             gate_children=[trace, trace], gate_spawns=[spawn, spawn])
+                                             gate_children=[trace, trace], gate_spawns=[spawn, spawn],
+                                             gate_parents=[parent, parent])
         item, = history["attempts"]
         self.assertEqual(item["gate_child"]["timing_scope"], "INCLUDED_IN_ALLOCATION_CHECK")
         self.assertEqual(item["gate_child"]["sha256"], trace["file_sha256"])
@@ -437,6 +443,24 @@ class SelectorTimes(unittest.TestCase):
         self.assertEqual(item["gate_spawn"]["timing_scope"], "INCLUDED_IN_ALLOCATION_CHECK")
         self.assertEqual(item["gate_spawn"]["sha256"], spawn["file_sha256"])
         self.assertEqual(item["gate_spawn"]["mask"], {"python": None, "libc": None})
+        self.assertEqual(item["gate_parent"]["sha256"], parent["file_sha256"])
+        self.assertEqual(item["gate_parent"]["before_allocation_check_s"], 0.025)
+        self.assertAlmostEqual(item["gate_parent"]["before_allocation_gpu_hours"], 0.025*2/3600)
+        self.assertEqual(item["gate_parent"]["pre_spawn_sample_unix_ns"], 48)
+        self.assertEqual(item["gate_parent"]["pre_spawn_sample_mask"], {"python": "0", "libc": "0"})
+        self.assertFalse(item["gate_parent"]["pre_spawn_observations_agree"])
+        with self.assertRaisesRegex(ValueError, "matching spawn"):
+            timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[pair],
+                                       gate_children=[trace], gate_parents=[parent])
+        later_call = dict(spawn, before_call_unix_ns=35_000_000_050, after_call_unix_ns=38_000_000_020)
+        observed = timing.gate_parent_record(parent, later_call, check)
+        self.assertEqual(observed["before_allocation_check_s"], 0.025)
+        self.assertEqual(observed["parent_stop_to_call_unix_s"], 35)
+        self.assertEqual(observed["allocation_sample_to_call_end_unix_s"], 38)
+        for change in (dict(pid=10), dict(attempt_id="f"*32), dict(before_allocation_check_s=35),
+                       dict(samples=[]), dict(samples=parent["samples"]*2)):
+            with self.subTest(parent_change=change), self.assertRaises(ValueError):
+                timing.gate_parent_record(dict(parent, **change), spawn, check)
         self.assertEqual(item["gate_child"]["initial_exec_mask"]["values"], [])
         self.assertEqual(item["gate_child"]["mask_at_python_entry"]["libc"], "0")
         for bad_spawn in (dict(spawn, pid=7), dict(spawn, attempt_id="f"*32), dict(spawn, before_call_unix_ns=101),
@@ -459,6 +483,10 @@ class SelectorTimes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
             timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], history)
+            with self.assertRaisesRegex(ValueError, "gate_parent.json"):
+                without_parent = timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[pair],
+                                                            gate_children=[trace], gate_spawns=[spawn])
+                timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], without_parent)
             with self.assertRaisesRegex(ValueError, "gate_spawn.json"):
                 without_spawn = timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[pair], gate_children=[trace])
                 timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], without_spawn)

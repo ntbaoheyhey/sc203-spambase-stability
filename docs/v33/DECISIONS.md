@@ -200,3 +200,7 @@ PR5 r2 dừng trước khi dựng bản phối vì driver thấy hai T4 và CUDA
 ## 2026-11-22T22:29:50Z · C1-190 · Đo thời gian sau hai lượt PR5 dừng trước nạp mô hình
 
 R2 và r3 đều tạo 0/168 hàng khi CUDA chỉ thấy một T4. C1 giữ phép đo hai chặng trên đúng 168 khóa. C2 có thể dùng bộ chạy PR5 đã khóa của C3 trên worker thuộc lease của mình, khi cả driver và CUDA thấy đủ hai T4. Mỗi lượt phục hồi ghi SHA-256 của manifest upstream đã đọc. C4 lưu chi phí kiểm thiết bị riêng và tính thời gian toàn chuỗi khi đủ chứng cứ. Ba dung sai chất lượng và thứ tự áp luật chọn đã được khóa từ C1-170. [Cấu hình và bằng chứng thời gian](../v35/sonic_val/README.md)
+
+## 2026-11-23T07:17:41Z · C1-214 · Bước chất lượng của phép chọn bộ tách
+
+C1 áp ba ngưỡng đã đăng ký lên r2 v1 do C3 kiểm độc lập. Cả ba bộ tách HTDemucs, SCNet-small và Mel-Band RoFormer KJ qua từng bước trên đúng 24 bài/168 biến thể, 504 bản phối. Chênh lớn nhất lần lượt là 0,007030 PQ, 0,003676 ViSQOL và 0,001437 Mel-SSIM. Trạng thái PENDING_TIMING, ID cấu hình để trống. C1-214 đã giao kết quả bước này và ba thời gian còn thiếu cho C2/C3/C4. C1 dùng tỷ số thời gian toàn chuỗi theo C1-190 khi C4 xác minh đủ bằng chứng trên cả ba phương án. C3 giữ các kết quả C1-186 qua quyết định chọn chính thức. [Chín trung bình và CI95 của C3](../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-scores-24-r2/paired.csv) · [Bộ luật và đầu vào r2](../v35/sonic_val/README.md) · [Thời gian C4](../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)

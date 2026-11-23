@@ -1,6 +1,6 @@
-Đọc SC203-20261123-FOUR-LANES-C3 trong ~/Documents/ChatGPT/sc203-lanes/INBOX_C3.md, toàn văn cùng ID trong OUTBOX_DIEU_PHOI.md và handoff ~/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md. C3 chấm độc lập và giữ kín điểm đánh giá. Đọc selector, STATE_C3 và đầu NEXT_ACTIONS mỗi lần thức. Phương pháp đi qua C2, baseline qua C4 và quyết định qua C1 bằng tệp khóa. Giữ đúng heartbeat C3 đang chạy.
+Đọc `REQUEST_C3_v34.md`, `HANDOFF_v35.md`, phân công SC203-20261123-FOUR-LANES-C3 trong INBOX_C3.md và toàn văn cùng ID trong OUTBOX_DIEU_PHOI.md. Handoff hiện hành là `../research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md` tính từ gốc worktree C3. Đọc STATE_C3, đầu NEXT_ACTIONS và thư mới mỗi lần thức. C3 chấm độc lập và giữ kín kết quả C1-186. C2 phụ trách phương pháp, C4 phụ trách blend và kiểm thời gian, C1 quyết định bộ tách.
 
-Selector r1 đã kết thúc với 981/1.512 số hữu hạn, 0 bài ghép đủ. C3-SELECTOR24-QUALITY-PARTIAL-R1-C1 đã giao độ phủ cho C1. Ref đang tiếp tục là cementtttt/sc203-c3-v34-val-selector-scores-24-r2 v1. Dùng bộ thu selector khi r2 terminal và kiểm đủ chín trung bình trước khi giao C1.
+Selector r2 private v1 đã COMPLETE trên 24 bài/168 biến thể/504 bản phối, đủ 1.512 phép đo. C1 đã nhận C3-SELECTOR24-QUALITY-R2-FINAL-C1 và ghi PENDING_TIMING trong C1-214. Ba bộ tách đều qua ba ngưỡng. Khi thu bảng C1-186, dùng bộ thu mặc định chỉ lấy status và coverage tới khi C1 giao quyết định chính thức. Độ phủ từng lần xuất và các ref đang chạy nằm ở đầu NEXT_ACTIONS.
 
 HANDOFF_v35.md
 REQUEST_C3_v34.md

@@ -1,4 +1,5 @@
 """Run the C2 gate-child trace through the paired observers, exec and the actual -c call."""
+import ast
 import hashlib
 import io
 import json
@@ -15,6 +16,17 @@ from package_gate_trace import GATE_CODE, R3, REF, build, pack, unpack
 from package_pr5_timing import issued_package
 import package_pr5_timing
 from pr5_spawn_mask import initial_cuda_mask
+from pr5_parent_trace import ParentMaskTrace
+
+
+def test_parent_observer_leaves_existing_profiler_in_place(tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, "getprofile", lambda: object())
+    monkeypatch.setattr(sys, "setprofile", lambda _: pytest.fail("replaced another profiler"))
+    context = dict(ref="fixture/selector", version=1, attempt_id="d"*32, report=str(tmp_path/"device_pair.json"))
+    trace = ParentMaskTrace(context, lambda: {"python": None, "libc": None})
+    trace.record("before_spawn")
+    result = json.loads((tmp_path/"gate_parent.json").read_bytes())
+    assert result["profile_state"] == "existing_profiler" and trace.finished
 
 
 def test_exec_mask_preserves_absent_empty_and_duplicate_fields(monkeypatch):
@@ -48,11 +60,31 @@ def test_gate_trace_keeps_the_registered_pr5_and_both_clocks():
     assert entry == original_entry and spec4 == dict(spec3, ref=REF)
 
 
-@pytest.mark.parametrize("spawn_trace,condition", [
-    (False, "same"), (False, "cwd_module"), (False, "child_mask"),
-    (True, "same"), (True, "parent_native_mask"), (True, "parent_python_mask"), (True, "child_mask")])
-def test_identify_which_process_observed_the_visible_cards(tmp_path, spawn_trace, condition, monkeypatch):
-    source, package = build(spawn_trace=spawn_trace)
+def test_parent_markers_leave_the_r5_gate_and_numerical_worker_in_place():
+    source5, _ = build(spawn_trace=True)
+    source6, package = build(parent_trace=True)
+    inner5, spec5, entry5 = unpack(unpack(source5)[1]["frozen_source"])
+    inner6, spec6, entry6 = unpack(unpack(source6)[1]["frozen_source"])
+    assert spec6 == dict(spec5, ref=package["ref"]) and entry5 == entry6
+    tree = ast.parse(inner6)
+    tree.body = [node for node in tree.body if not (isinstance(node, ast.FunctionDef) and node.name == "mark_parent")]
+
+    class RemoveStageSamples(ast.NodeTransformer):
+        def visit_Expr(self, node):
+            if isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name) and node.value.func.id == "mark_parent":
+                return None
+            return node
+
+    assert ast.dump(RemoveStageSamples().visit(tree)) == ast.dump(ast.parse(inner5))
+
+
+@pytest.mark.parametrize("mode,condition", [
+    ("gate", "same"), ("gate", "cwd_module"), ("gate", "child_mask"),
+    ("spawn", "same"), ("spawn", "parent_native_mask"), ("spawn", "parent_python_mask"), ("spawn", "child_mask"),
+    ("parent", "same"), ("parent", "parent_native_mask"), ("parent", "parent_python_mask"), ("parent", "child_mask")])
+def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condition, monkeypatch):
+    spawn_trace = mode in ("spawn", "parent")
+    source, package = build(spawn_trace=spawn_trace, parent_trace=mode == "parent")
     destination = R3.with_name(package["ref"].split("/sc203-")[1])
     assert (destination / "run.py").read_text() == source
     assert issued_package(destination) == package
@@ -60,8 +92,11 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, spawn_trace
     traced, spec, inner_entry = unpack(payload["frozen_source"])
     # Replace only the numerical workload beyond the gate for this CPU fixture.
     stub = ("\ndef fixture_render(spec, out):\n"
+            "    assert sys.getprofile() is None\n"
             "    (out / 'manifest.json').write_text(json.dumps(dict(ref=spec['ref'],version=1)))\n"
             "_frozen_pr5_main = fixture_render\n")
+    if mode == "parent":
+        stub += "import os\nos.environ['C2_FIXTURE_UNRELATED']='fixture'\n"
     if condition == "parent_native_mask":
         stub += "import os\nos.putenv('CUDA_VISIBLE_DEVICES', '0')\n"
     elif condition == "parent_python_mask":
@@ -129,6 +164,21 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, spawn_trace
     assert child["cuda_visible_devices_at_entry"] == ("0" if parent_masked or condition == "child_mask" else None)
     assert child["path0"] == "" and child["started_unix_ns"] <= child["ended_unix_ns"]
     assert package["gate_child_report"] == "selector_pr5/gate_child.json"
+    if mode == "parent":
+        record = json.loads((out / "gate_parent.json").read_bytes())
+        assert record["pid"] == pair["pr5_entry"]["pid"] and record["attempt_id"] == pair["attempt_id"]
+        assert record["profile_state"] == "released"
+        stages = {row["stage"]: row["mask"] for row in record["samples"]}
+        assert stages["script_entry"]["python"] is None
+        assert stages["gate_entry"]["python"] == ("0" if condition == "parent_python_mask" else None)
+        if condition == "parent_python_mask":
+            call, = record["mapping_calls"]
+            assert call["operation"] == "set" and call["requested_mask"] == "0"
+            site = call["callers"][0]
+            assert site["file"] == "registered_pr5.py" and site["function"] == "<module>"
+            assert "os.environ['CUDA_VISIBLE_DEVICES']='0'" in inner.splitlines()[site["line"]-1]
+        else:
+            assert record["mapping_calls"] == []
     if condition != "same":
         fixture_package = dict(package, frozen_source_sha256=payload["frozen_source_sha256"])
         monkeypatch.setattr(package_pr5_timing, "issued_package", lambda _: fixture_package)
@@ -146,6 +196,13 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, spawn_trace
                                                 "libc": "0" if parent_masked else None}
             assert boundary["child_exec"] == {"status": "OBSERVED", "values": ["0"] if parent_masked else []}
             assert boundary["child_python_entry"] == {"python": "0", "libc": "0"}
+            if mode == "parent":
+                assert result["gate_parent_status"] == "OBSERVED" and result["last_parent_sample_matches_spawn"]
+                assert result["parent_mapping_call_count"] == int(condition == "parent_python_mask")
+                assert result["parent_before_allocation_gpu_hours"] == pytest.approx(result["parent_before_allocation_s"] * 2/3600)
+                record["attempt_id"] = "other"
+                (out/"gate_parent.json").write_text(json.dumps(record))
+                assert package_pr5_timing.collection(tmp_path, {"version": 1})["gate_parent_status"] == "UNBOUND"
             spawn_path = out / "gate_spawn.json"
             spawn = json.loads(spawn_path.read_bytes())
             limited = dict(child, initial_exec_mask={"status": "UNAVAILABLE", "reason": "PermissionError"})
