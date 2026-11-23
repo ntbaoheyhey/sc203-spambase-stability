@@ -115,9 +115,18 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 
 ## Phần II · Mở rộng của nhóm
 
-**Trên SonicMaster VAL, 195 bài/1.085 biến thể có đủ ba phép đo bản phối cho H-C1 và 16 mức blend trước khi tìm giao PQ.** H-C1 đã có trên 275 bài/1.562 biến thể đủ điều kiện. C3-v35-097 ghép đủ 17 đầu vào trên 210 bài/1.179 biến thể. Riêng nhóm có giọng, 159 bài/1.113 biến thể đủ đầu vào và 146 bài/1.022 biến thể có đủ Audiobox PQ, Mel-SSIM và Multi-Mel-SNR ở cả 17 phương án. [Độ phủ theo lô](../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
+**Trên SonicMaster VAL, 210 bài/1.179 biến thể đã có đủ ba phép đo bản phối cho H-C1 và 16 mức blend trước khi tìm giao PQ.** H-C1 đã có trên 275 bài/1.562 biến thể đủ điều kiện. C3-v35-098 ghép đủ 17 đầu vào trên 220 bài/1.238 biến thể. Khi cần ghi công, mẫu đủ điểm giữ 207 bài/1.158 biến thể thuộc 199 nghệ sĩ. Riêng nhóm có giọng, 167 bài/1.169 biến thể đủ đầu vào và 159 bài/1.113 biến thể đủ Audiobox PQ, Mel-SSIM và Multi-Mel-SNR ở cả 17 phương án. [Độ phủ theo lô](../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
 
-Bảng r4 ghép 192 bài/1.064 biến thể khi cân đều bài, trong đó 190 bài/1.050 biến thể có tên của 183 nghệ sĩ. Sau khi xuất bảng, C3 thu thêm 21 biến thể của ba bài, nâng mẫu đủ phép đo lên 195/1.085. E010 đã đo đủ ở cả 17 phương án trên 23 bài/108 biến thể hợp lệ. Phép so khoảng cách giọng của H-C1 với blend giữ 19 bài/126 biến thể ở từng bộ tách. C3 giữ các trị số đánh giá và số giao PQ đến khi C1 chốt bộ tách trên tập chọn riêng. [Mẫu ghép bản phối theo bài và nghệ sĩ](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r4/coverage.csv) · [Mẫu ghép khoảng cách giọng](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
+Bảng r4 ghép 192 bài/1.064 biến thể khi cân đều bài, trong đó 190 bài/1.050 biến thể có tên của 183 nghệ sĩ. Sau khi xuất bảng, C3 thu thêm điểm trên 115 biến thể, nâng mẫu đủ phép đo lên 210 bài/1.179 biến thể. Còn 59 biến thể có đủ đầu vào cần chấm. E010 đã đo đủ ở cả 17 phương án trên 23 bài/108 biến thể hợp lệ. Khi so khoảng cách giọng của H-C1 với blend trong E001, cả ba bộ tách đo đủ trên cùng 126/133 biến thể của 19 bài trước ghép PQ. Trong đó 17 bài đủ bảy biến thể, một bài có bốn và một bài có ba. C3 giữ các trị số đánh giá và số giao PQ đến khi C1 chốt bộ tách trên tập chọn riêng. [Mẫu ghép bản phối theo bài và nghệ sĩ](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r4/coverage.csv) · [Mẫu ghép khoảng cách giọng](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
+
+Theo từng lỗi đơn FOCUS, bảng phân biệt các bài đã có H-C1 và đủ 16 mức trộn giữa bản phối lỗi X với bản SonicMaster phục hồi S, và các bài đã có đủ ba chỉ số trên cả 17 phương án. Số đầu vào lấy ở mốc C4 v075. Số đo lấy từ lần xuất r4 trước khi tìm giao PQ. Mỗi bài có thể góp biến thể cho nhiều nhóm lỗi. [Đầu vào theo lỗi của C4](../../outputs/lanes/c4/requests/v35_val_blend.json) · [Số đo ghép theo lỗi của C3](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r4/coverage.csv)
+
+| Lỗi đơn | Đủ điều kiện, bài / biến thể | Có H-C1 và 16 mức blend, bài / biến thể | Đã ghép đủ ba chỉ số ở r4, bài / biến thể |
+|---|---:|---:|---:|
+| Dark EQ | 50 / 55 | 41 / 45 | 33 / 36 |
+| EQ đa dải | 102 / 114 | 79 / 89 | 69 / 78 |
+| Nén dải động | 59 / 64 | 48 / 51 | 40 / 43 |
+| Âm lượng | 37 / 40 | 31 / 33 | 28 / 30 |
 
 **Đổi bộ tách giọng ở đầu vào H-C1, cả ba phương án đều được giữ lại theo luật chất lượng đã đăng ký.** Nhóm dùng 24 bài có giọng dành riêng để chọn bộ tách. Trên cùng 168 biến thể, mỗi bộ tách lấy giọng đầu vào từ đúng bản phối lỗi X. H-C1 giữ nguyên checkpoint, latent và w=0,50. Bảng đo bản phối cuối của 504 lần phục hồi. ViSQOL và Mel-SSIM dùng bản phối sạch C làm tham chiếu. Mỗi bài có cùng trọng số, CI95 lấy lại bài 10.000 lượt.
 

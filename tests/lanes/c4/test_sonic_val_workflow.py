@@ -87,6 +87,11 @@ class RegisteredVAL(unittest.TestCase):
         self.assertEqual((scope["expected_sources"], scope["ready_sources"], scope["expected_rows"], scope["ready_rows"],
                           scope["expected_keys"], scope["ready_keys"]), (275, 275, 1562, 1562, 24992, 24992))
         self.assertEqual((scope["vocal"]["ready_sources"], scope["vocal"]["ready_rows"]), (211, 1477))
+        panels = scope["focus_faults"]
+        counts = {fault: (p["ready_sources"], p["ready_rows"], p["vocal"]["ready_sources"], p["vocal"]["ready_rows"])
+                  for fault, p in panels.items()}
+        self.assertEqual(counts, {"dark": (50, 55, 35, 38), "xband": (102, 114, 63, 72),
+                                  "comp": (59, 64, 44, 48), "volume": (37, 40, 28, 30)})
         self.assertEqual((scope["excluded_ready_keys"], scope["ready_aliases"], scope["interior_waveforms"]),
                          (288, 3124, 21868))
         groups = index["input_releases"]["groups"]
@@ -105,6 +110,22 @@ class RegisteredVAL(unittest.TestCase):
         self.assertEqual(len(effective.splitlines()), 2121)
         self.assertEqual(len(set(timing.selector_ids().values())), 24)
         self.assertFalse(excluded & set(timing.selector_ids().values()))
+
+    def test_partial_compression_coverage_uses_the_registered_single_fault(self):
+        population = roster.analysis_primary_rows()
+        vocal_rows = [row for row in population.values() if row["vocal_label"] == "vocal"]
+        single_comp = next(row["row_id"] for row in vocal_rows if row["focus_fault"] == "comp")
+        clipped_comp = next(row["row_id"] for row in vocal_rows if row["types"] == ["comp"] and row["hidden_clipping"][0])
+        ready = {single_comp, clipped_comp}
+        batches = registered_batches()
+        shards = [dict(shard_id=name, missing_row_ids=sorted(rows.keys() - ready)) for name, rows in batches.items()]
+        index = {}
+        roster.annotate_val_coverage(index, batches, shards)
+        scope = index["analysis_eligibility"]
+        self.assertEqual(scope["vocal"]["ready_keys"], 32)
+        comp = scope["focus_faults"]["comp"]
+        self.assertEqual((comp["ready_sources"], comp["ready_rows"], comp["vocal"]["ready_keys"]), (1, 1, 16))
+        self.assertEqual(comp["expected_rows"], 64)
 
     def test_population_and_original_float_curve_through_a_partial_release(self):
         batches = registered_batches()
@@ -507,6 +528,46 @@ class SelectorTimes(unittest.TestCase):
         for other in (dict(stage, file_sha256="b" * 64), dict(stage, attempt_id="c" * 32)):
             with self.assertRaisesRegex(ValueError, "different issued manifest"):
                 timing.pr5_attempt_history(self.ids, [], [other], [check], device_pairs=[pair])
+
+    def test_shared_pr5_sample_and_child_use_monotonic_time_across_clock_steps(self):
+        identity = dict(ref="c2/clocked", version=1, attempt_id="attempt", pid=9)
+        mask = dict(python=None, libc=None)
+
+        def point(tick, step=0):
+            return dict(perf_ns=tick, unix_ns=1000 + tick + step)
+
+        def capture(read_start):
+            sample = dict(identity, sample_id=f"attempt/9/before_spawn/{read_start}",
+                          read_start=point(read_start), read_end=point(120), mask=mask)
+            raw = json.dumps(sample, sort_keys=True, separators=(",", ":")).encode()
+            return dict(sample=sample, sha256=hashlib.sha256(raw).hexdigest())
+
+        shared = capture(115)
+        parent = dict(identity, ppid=7, file_sha256="a"*64, trace_start_perf_ns=50, allocation_start_perf_ns=100,
+                      before_allocation_check_s=50e-9, trace_stop_perf_ns=125, trace_stop_unix_ns=1125,
+                      samples=[dict(point(101), stage="allocation_start"),
+                               dict(point(120), stage="before_spawn", mask=mask, shared=shared)])
+        for shift in (0, -35_900_000_000, 35_900_000_000):
+            with self.subTest(shift=shift):
+                spawn = dict(identity, ppid=7, file_sha256="b"*64, env_argument="inherited", mask=mask, shared=shared,
+                             call_start=point(130), call_end=point(190, shift),
+                             before_call_unix_ns=1130, after_call_unix_ns=1190+shift)
+                child = dict(attempt_id="attempt", ppid=9, started_perf_ns=140, ended_perf_ns=180,
+                             started_unix_ns=1140, ended_unix_ns=1180+shift)
+                check = dict(driver_devices=["Tesla T4"]*2, gate_clock=dict(start=point(100), end=point(200, shift)),
+                             allocation_check_s=100e-9)
+                result = timing.gate_spawn_record(spawn, child, clocked=True)
+                self.assertEqual(result["timing_scope"], "INCLUDED_IN_ALLOCATION_CHECK")
+                measured = timing.gate_parent_record(parent, spawn, check)["shared_sample"]
+                self.assertEqual(measured, dict(sample_id="attempt/9/before_spawn/115", sha256=shared["sha256"],
+                                                gate_elapsed_ns=100, read_elapsed_ns=5, gate_wall_minus_elapsed_ns=shift))
+        for different_sample in (capture(116), dict(shared, sha256="f"*64)):
+            with self.assertRaisesRegex(ValueError, "same original sample"):
+                timing.gate_parent_record(parent, dict(spawn, shared=different_sample), check)
+        with self.assertRaisesRegex(ValueError, "monotonic timestamps"):
+            timing.gate_spawn_record(spawn, dict(child, started_perf_ns=129), clocked=True)
+        with self.assertRaisesRegex(ValueError, "allocation stopwatch"):
+            timing.gate_parent_record(parent, spawn, dict(check, allocation_check_s=110e-9))
 
     def test_foreign_unbound_manifest_contributes_only_its_observed_digest(self):
         check = dict(ref="c2/paired", version=1, started_pr5=False)

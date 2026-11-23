@@ -21,6 +21,19 @@ V061 là lô đầu đã giao có hàng ngoài mẫu phân tích. C3 nhận 336/
 
 Trong v068, hai biến thể `2137220_deg2` và `2137220_deg4` chiếm 32 khóa ngoài C1-186. C3 nhận 288 khóa thực thi trên bốn bài/18 biến thể, trong đó có 256 khóa hợp lệ trên ba bài/16 biến thể. [Kết quả v068](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v068-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
 
+### Đầu vào trên bốn panel đơn lỗi
+
+Đến v075, C4 đã đối chiếu X/S và X của H-C1 theo từng `row_id`. Trường `analysis_eligibility.focus_faults` đếm các bài và biến thể có đủ mức BLEND trên mẫu C1-186. Cả 17 phương án đã có đầu vào trên các hàng này. Số bên phải dấu gạch là tổng đã đăng ký cho từng panel. C3 kiểm độ phủ điểm và giao PQ ở bước chấm. [Chỉ mục VAL](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+| Lỗi đơn | Bài có đủ đầu vào | Biến thể có đủ đầu vào | Bài vocal có đủ đầu vào | Biến thể vocal có đủ đầu vào |
+|---|---:|---:|---:|---:|
+| dark | 41/50 | 45/55 | 30/35 | 33/38 |
+| xband | 79/102 | 89/114 | 48/63 | 55/72 |
+| comp | 48/59 | 51/64 | 35/44 | 37/48 |
+| volume | 31/37 | 33/40 | 23/28 | 24/30 |
+
+Các panel dùng trường `focus_fault` trong danh sách C1-186. Có 17 biến thể vocal trên 16 bài mang nhãn `types=["comp"]` đồng thời có cờ clipping. Chúng thuộc panel vocal chung và được loại khi tính panel nén đơn lỗi. Nhiều biến thể của cùng một bài giữ các `row_id` riêng. [Quy tắc gán lỗi đơn của C1](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/541cd94dc9a4ac648ef8da477e4a5c164ccd1180/scripts/v34/release_sonic_val.py#L142)
+
 ## Bàn giao e001
 
 C3 đã nhận đủ 2.256 khóa BLEND của 141 biến thể trên 24 bài trong lần phát hành e001. Đầu vào là `vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1` v1, tệp `val_eval_pr5/manifest.json`, SHA-256 `2682ef44c8e113bccf707c39eebc7be8334fc6f9c712053f75f9b695d07eb197`. Có 19 bài với 133 biến thể vocal. Cả 141 hàng đều thuộc mẫu phân tích C1-186. C1-170 dùng 24 bài khác để chọn bộ tách.
@@ -90,6 +103,8 @@ Bảy manifest private v1 từ v065 đến v071 đóng góp lần lượt 16, 27
 Tại mốc này, e001–e006 và e009–e010 đều đủ H-C1 và 16 mức BLEND trên tổng cộng 190 bài/1.050 biến thể hợp lệ. E007 đã có thêm năm bài/30 biến thể. Chỉ mục C4 có 195 bài/1.080 biến thể hợp lệ. Độ phủ PQ, Mel-SSIM và Multi-Mel-SNR trên cả 17 phương án ở mốc độc lập C3-v35-095 là 139 bài/803 biến thể trước ghép PQ. [Bảng đo của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/ef09176ae318650f5a579e63906d1151b93f2aa3/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
 
 C3-VAL-E010-MIX-COVERAGE-C4 xác nhận e010 đã đủ ba chỉ số bản phối cho cả H-C1 và 16 mức BLEND trên 23 bài/108 biến thể hợp lệ, gồm 22 tên ghi công. Mỗi chỉ số PQ, Mel-SSIM và Multi-Mel-SNR có 1.836 ô READY, tổng cộng 5.508 ô trước khi xét giao PQ. Riêng 14 bài vocal/98 biến thể có 13 tên ghi công và 1.666 ô của từng chỉ số bản phối. Trước lô F/G đã có 51 biến thể đủ số đo. F bổ sung 36 biến thể, G bổ sung 21 biến thể khác. Hai bảng `val_method_scores/coverage.csv` v1 có SHA-256 lần lượt là `a8046cf4a9ff3d651740ad38927545908255ab2e59535de46abd10d8f19011cf` và `fb17a39a80fc236d6f875aaebfb5f3ca308e739ba8f29e563da05560fb7f677d`. [Độ phủ lô F của C3](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-val-assess-mix-e009-e012-blend-f-r1/output) · [Độ phủ lô G của C3](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-val-assess-mix-e009-e012-blend-g-r1/output)
+
+C3-v35-097 ghi 195 bài/1.085 biến thể đã có PQ, Mel-SSIM và Multi-Mel-SNR trên cả 17 phương án, trong 210 bài/1.179 biến thể đã có đủ đầu vào ở mốc đó. Riêng vocal có 146 bài/1.022 biến thể đủ ba số đo bản phối. Bảng r4 được đóng gói trước đó giữ 192 bài/1.064 biến thể khi cân đều bài. Khi cần credit, bảng giữ 190 bài/1.050 biến thể và 183 tên ghi công. Đây là độ phủ trước giao PQ. [Độ phủ kỹ thuật C3-v35-097](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/8eb4f7a72a0410050613d2ad3eac70db144bb4fe/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv) · [Bảng r4](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/8eb4f7a72a0410050613d2ad3eac70db144bb4fe/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r4/coverage.csv)
 
 ## Bản phát hành e002–e004
 

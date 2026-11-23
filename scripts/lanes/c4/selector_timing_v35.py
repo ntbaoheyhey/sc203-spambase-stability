@@ -331,21 +331,61 @@ def gate_child_record(trace, pair, check):
     fields = ("attempt_id", "pid", "ppid", "torch_imported_at_entry", "cuda_visible_devices_at_entry",
               "nvidia_visible_devices_at_entry", "cuda_visible_devices_after_import", "torch_version", "cuda_version",
               "gate_names", "cuda_uuids", "cuda_runtime_count_after_gate", "started_unix_ns", "ended_unix_ns", "errors",
-              "initial_exec_mask", "mask_at_python_entry")
+              "initial_exec_mask", "mask_at_python_entry", "started_perf_ns", "ended_perf_ns")
     return dict(path="selector_pr5/gate_child.json", sha256=trace["file_sha256"],
                 timing_scope="INCLUDED_IN_ALLOCATION_CHECK", **{key: trace[key] for key in fields if key in trace})
 
 
-def gate_spawn_record(spawn, child):
+def require_ordered_ns(*values):
+    if any(type(value) is not int for value in values) or list(values) != sorted(values):
+        raise ValueError("PR5 monotonic timestamps are missing or out of order")
+
+
+def gate_spawn_record(spawn, child, *, clocked=False):
     """Keep the parent-side observation of this child call within the original gate clock."""
     if (spawn["attempt_id"] != child["attempt_id"] or spawn["pid"] != child["ppid"]
-            or spawn["env_argument"] != "inherited"
-            or not spawn["before_call_unix_ns"] <= child["started_unix_ns"]
-                   <= child["ended_unix_ns"] <= spawn["after_call_unix_ns"]):
-        raise ValueError("Parent spawn trace does not enclose the registered gate child")
+            or spawn["env_argument"] != "inherited"):
+        raise ValueError("Parent spawn trace identifies a different gate child")
     fields = ("attempt_id", "pid", "ppid", "env_argument", "mask", "before_call_unix_ns", "after_call_unix_ns")
+    if clocked or "call_start" in spawn or "call_end" in spawn:
+        start, end = spawn["call_start"], spawn["call_end"]
+        require_ordered_ns(start["perf_ns"], child["started_perf_ns"], child["ended_perf_ns"], end["perf_ns"])
+        if (start["unix_ns"], end["unix_ns"]) != (spawn["before_call_unix_ns"], spawn["after_call_unix_ns"]):
+            raise ValueError("PR5 call timestamps differ from their recorded clock pairs")
+        fields += ("call_start", "call_end")
+    elif not spawn["before_call_unix_ns"] <= child["started_unix_ns"] <= child["ended_unix_ns"] <= spawn["after_call_unix_ns"]:
+        raise ValueError("Parent spawn trace does not enclose the registered gate child")
     return dict(path="selector_pr5/gate_spawn.json", sha256=spawn["file_sha256"],
                 timing_scope="INCLUDED_IN_ALLOCATION_CHECK", **{k: spawn[k] for k in fields})
+
+
+def shared_gate_sample(parent, before_spawn, spawn, check):
+    """Bind the original parent sample and allocation stopwatch on the same monotonic axis."""
+    captured = before_spawn["shared"]
+    sample = captured["sample"]
+    raw = json.dumps(sample, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    if captured != spawn["shared"] or digest != captured["sha256"]:
+        raise ValueError("PR5 parent and spawn must contain the same original sample and SHA-256")
+    start, end = sample["read_start"], sample["read_end"]
+    gate = check["gate_clock"]
+    identity = ("ref", "version", "attempt_id", "pid")
+    expected_id = f"{parent['attempt_id']}/{parent['pid']}/before_spawn/{start['perf_ns']}"
+    if (any(sample[key] != parent[key] for key in identity) or sample["sample_id"] != expected_id
+            or before_spawn["mask"] != sample["mask"] or spawn["mask"] != sample["mask"]
+            or any(before_spawn[k] != end[k] for k in ("unix_ns", "perf_ns"))):
+        raise ValueError("PR5 shared sample differs from the original attempt or parent observation")
+    gate_start, gate_end = gate["start"], gate["end"]
+    clocks = (gate_start, start, end, spawn["call_start"], spawn["call_end"], gate_end)
+    if any(type(clock["unix_ns"]) is not int for clock in clocks):
+        raise ValueError("Missing PR5 wall-clock observation")
+    require_ordered_ns(*(clock["perf_ns"] for clock in clocks))
+    require_ordered_ns(end["perf_ns"], parent["trace_stop_perf_ns"], spawn["call_start"]["perf_ns"])
+    elapsed = gate_end["perf_ns"] - gate_start["perf_ns"]
+    if gate_start["perf_ns"] != parent["allocation_start_perf_ns"] or elapsed != round(check["allocation_check_s"] * 1e9):
+        raise ValueError("PR5 shared sample belongs to a different allocation stopwatch")
+    return dict(sample_id=expected_id, sha256=digest, read_elapsed_ns=end["perf_ns"] - start["perf_ns"],
+                gate_elapsed_ns=elapsed, gate_wall_minus_elapsed_ns=gate_end["unix_ns"] - gate_start["unix_ns"] - elapsed)
 
 
 def gate_parent_record(parent, spawn, check):
@@ -369,6 +409,9 @@ def gate_parent_record(parent, spawn, check):
         raise ValueError("Missing parent timing boundary")
     allocation_ns = boundaries["allocation_start"]["unix_ns"]
     before_spawn = boundaries["before_spawn"]
+    clock_info = {}
+    if "gate_clock" in check or "shared" in before_spawn or "shared" in spawn:
+        clock_info["shared_sample"] = shared_gate_sample(parent, before_spawn, spawn, check)
     mask = {key: before_spawn["mask"][key] for key in ("python", "libc")}
     physical_devices = len(check["driver_devices"])
     return dict(path="selector_pr5/gate_parent.json", sha256=parent["file_sha256"],
@@ -381,7 +424,8 @@ def gate_parent_record(parent, spawn, check):
                 pre_spawn_sample_unix_ns=before_spawn["unix_ns"], pre_spawn_sample_mask=mask,
                 parent_stop_to_call_unix_s=(spawn["before_call_unix_ns"] - parent["trace_stop_unix_ns"]) / 1e9,
                 allocation_sample_to_call_end_unix_s=(spawn["after_call_unix_ns"] - allocation_ns) / 1e9,
-                pre_spawn_observations_agree=all(value == spawn["mask"][key] for key, value in mask.items()))
+                pre_spawn_observations_agree=all(value == spawn["mask"][key] for key, value in mask.items()),
+                **clock_info)
 
 
 def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *, initial_manifests=(),
@@ -456,7 +500,7 @@ def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *
         if key in traces:
             attempts[-1]["gate_child"] = gate_child_record(traces[key], pairs[key], check)
         if key in spawns:
-            attempts[-1]["gate_spawn"] = gate_spawn_record(spawns[key], traces[key])
+            attempts[-1]["gate_spawn"] = gate_spawn_record(spawns[key], traces[key], clocked="gate_clock" in check)
         if key in parents:
             attempts[-1]["gate_parent"] = gate_parent_record(parents[key], spawns[key], check)
     return dict(protocol="C4-v35-015", selector_roster_sha256=SELECTOR_SHA, attempts=attempts)

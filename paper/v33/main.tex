@@ -377,8 +377,8 @@ Primary scores use raw alignment, with aligned sensitivity checks.
 
 We checked 28 items (4 tracks) and 8 fast/full prefixes. DEV\_FIT32
 covers $C,X,D(E(X)),S$, E3 and IAD-$S$ on 224 pairs. Primary VAL
-has 17 inputs on 210 tracks/1,179 variants. All 17 have PQ and both
-primary fidelities on 195 tracks/1,085 variants before PQ matching.
+has 17 inputs on 220 tracks/1,238 variants. All 17 have PQ and both
+primary fidelities on 210 tracks/1,179 variants before PQ matching.
 
 On 24 separate selection tracks (168 variants), changing H-C1's input
 separator gave maximum mean differences of 0.0070 PQ, 0.0037 ViSQOL
@@ -684,12 +684,12 @@ D3 & 0.000 & 2.519 & 1.4392\\
 
 \subsection{Confirmation and Transfer}
 % C3-v35-037, sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv.
-On 28 FOCUS tracks (140 pairs), we simulated gains of 0.03 Mel-SSIM
-and 0.5 dB over both comparators, holding safeguard effects at zero.
+On 28 FOCUS tracks (140 pairs), simulated gains over both comparators
+were 0.03 Mel-SSIM and 0.5 dB, with zero safeguard shifts.
 At $n=256$, 9,991, 3,404 and 2,291 of 10,000 draws passed four,
-ten and twelve tests, respectively. Full-rule power at
-$n=64,90,128,192,256$ was 0.09, 0.47, 2.77, 10.55 and 22.91\%
-(95\% Monte Carlo interval at 256, 22.10--23.74\%).
+ten and twelve tests. Full-rule power at $n=64,90,128,192,256$
+was 0.09, 0.47, 2.77, 10.55 and 22.91\% (Monte Carlo 95\%
+interval at 256, 22.10--23.74\%).
 
 % C1-148: dft0_pq_power.csv, ZERO, represented label profiles.
 FIT label profiles covered 231/256 gate tracks. Pooling seven singleton
@@ -697,9 +697,10 @@ profiles gave 21.79\% PQ power at zero shift ($n=231$, margin
 $-0.05$, $\alpha=0.0125$).
 
 % C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
-All 211 vocal VAL tracks (1,477 variants) have the four inputs. Each
-separator paired 115 tracks/802 variants against its own $z(C)$
-(113/788 across 111 credited artists). MedleyDB uses recorded stems.
+Four inputs cover 211 vocal VAL tracks/1,477 variants. Each separator
+paired 115/802 against its own $z(C)$ (113/788, 111 credited artists).
+For H-C1 versus blend, all three share 126/133 E001 variants on
+19 tracks before PQ matching. MedleyDB uses recorded stems.
 
 \begin{table}[!ht]
 \centering
@@ -730,11 +731,10 @@ H-C1 & $.955$ & $.935$ & $.921$\\
 \end{tabular*}
 \endgroup
 % C3-EXT-QUARTET40-K4-R1-C1: ext-loc-s001-s008-k4-r1/localisation.csv.
-\caption{Vocal distance to recorded stems on 38 active-vocal tracks.
+\caption{Vocal distance to recorded stems on 38 tracks with active vocals.
 $X$ is the degraded mix, $C$ the clean mix, $C_v$ its VAE round trip,
-and $S$ the SonicMaster restoration of $X$. Positive differences
-mean farther from the recorded vocal. Brackets give pointwise
-95\% intervals from 10,000 track or artist draws.}
+and $S$ the SonicMaster restoration of $X$. Positive means farther from
+the stem. Pointwise 95\% intervals use 10,000 track or artist draws.}
 \label{tab:confirm}
 \end{table}
 
