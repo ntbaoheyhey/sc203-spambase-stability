@@ -106,10 +106,19 @@ def annotate_val_coverage(index, batches, shards):
                                      manifest_sha256=VAL_ROSTER_SHA, expected_rows=len(source_by_id),
                                      expected_sources=len(set(source_by_id.values())))
     scope = analysis_grid(population, source_by_id, all_ready)
-    vocal = {rid for rid in population.keys() & source_by_id.keys() if population[rid]["vocal_label"] == "vocal"}
+    eligible = population.keys() & source_by_id.keys()
+    vocal = {rid for rid in eligible if population[rid]["vocal_label"] == "vocal"}
     scope.update(decision="C1-186", manifest_commit=ANALYSIS_PIN, manifest_path=ANALYSIS_PATH, manifest_sha256=ANALYSIS_SHA,
                  excluded_source_ids=sorted({source_by_id[rid] for rid in scope["excluded_row_ids"]}),
                  vocal=eligible_counts(population, vocal, vocal & all_ready))
+    panels = {}
+    for fault in ("dark", "xband", "comp", "volume"):
+        rows = {rid for rid in eligible if population[rid]["focus_fault"] == fault}
+        vocal_rows = rows & vocal
+        counts = eligible_counts(population, rows, rows & all_ready)
+        counts["vocal"] = eligible_counts(population, vocal_rows, vocal_rows & all_ready)
+        panels[fault] = counts
+    scope["focus_faults"] = panels
     index["analysis_eligibility"] = scope
     annotate_input_releases(index, shards, source_by_id, population, all_ready)
 

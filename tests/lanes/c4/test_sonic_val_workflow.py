@@ -87,6 +87,11 @@ class RegisteredVAL(unittest.TestCase):
         self.assertEqual((scope["expected_sources"], scope["ready_sources"], scope["expected_rows"], scope["ready_rows"],
                           scope["expected_keys"], scope["ready_keys"]), (275, 275, 1562, 1562, 24992, 24992))
         self.assertEqual((scope["vocal"]["ready_sources"], scope["vocal"]["ready_rows"]), (211, 1477))
+        panels = scope["focus_faults"]
+        counts = {fault: (p["ready_sources"], p["ready_rows"], p["vocal"]["ready_sources"], p["vocal"]["ready_rows"])
+                  for fault, p in panels.items()}
+        self.assertEqual(counts, {"dark": (50, 55, 35, 38), "xband": (102, 114, 63, 72),
+                                  "comp": (59, 64, 44, 48), "volume": (37, 40, 28, 30)})
         self.assertEqual((scope["excluded_ready_keys"], scope["ready_aliases"], scope["interior_waveforms"]),
                          (288, 3124, 21868))
         groups = index["input_releases"]["groups"]
@@ -105,6 +110,22 @@ class RegisteredVAL(unittest.TestCase):
         self.assertEqual(len(effective.splitlines()), 2121)
         self.assertEqual(len(set(timing.selector_ids().values())), 24)
         self.assertFalse(excluded & set(timing.selector_ids().values()))
+
+    def test_partial_compression_coverage_uses_the_registered_single_fault(self):
+        population = roster.analysis_primary_rows()
+        vocal_rows = [row for row in population.values() if row["vocal_label"] == "vocal"]
+        single_comp = next(row["row_id"] for row in vocal_rows if row["focus_fault"] == "comp")
+        clipped_comp = next(row["row_id"] for row in vocal_rows if row["types"] == ["comp"] and row["hidden_clipping"][0])
+        ready = {single_comp, clipped_comp}
+        batches = registered_batches()
+        shards = [dict(shard_id=name, missing_row_ids=sorted(rows.keys() - ready)) for name, rows in batches.items()]
+        index = {}
+        roster.annotate_val_coverage(index, batches, shards)
+        scope = index["analysis_eligibility"]
+        self.assertEqual(scope["vocal"]["ready_keys"], 32)
+        comp = scope["focus_faults"]["comp"]
+        self.assertEqual((comp["ready_sources"], comp["ready_rows"], comp["vocal"]["ready_keys"]), (1, 1, 16))
+        self.assertEqual(comp["expected_rows"], 64)
 
     def test_population_and_original_float_curve_through_a_partial_release(self):
         batches = registered_batches()

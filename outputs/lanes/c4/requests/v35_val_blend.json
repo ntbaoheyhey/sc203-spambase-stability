@@ -2,11 +2,11 @@
   "design_commit": "e86c43c5171c26214ea84aa6e76497b2f732548b",
   "freeze_commit": "314f0566aab60d1fef38d19a3b8d8a14ba8e7362",
   "expected_keys": 25280,
-  "ready_keys": 19616,
-  "ready_rows": 1226,
-  "ready_sources": 219,
-  "ready_aliases": 2452,
-  "interior_waveforms": 17164,
+  "ready_keys": 19952,
+  "ready_rows": 1247,
+  "ready_sources": 222,
+  "ready_aliases": 2494,
+  "interior_waveforms": 17458,
   "scoring_support": [
     0,
     1320960
@@ -30,10 +30,10 @@
     1.0
   ],
   "summed_reported_cost": {
-    "new_waveforms": 17164,
-    "new_waveform_bytes": 181385169952,
-    "worker_s": 3130.7506400730003,
-    "cpu_s": 2344.1458729020005,
+    "new_waveforms": 17458,
+    "new_waveform_bytes": 184492093744,
+    "worker_s": 3156.8284916670004,
+    "cpu_s": 2358.9007481200006,
     "gpu_h": 0.0
   },
   "execution_roster": {
@@ -48,11 +48,11 @@
     "expected_sources": 275,
     "expected_rows": 1562,
     "expected_keys": 24992,
-    "ready_sources": 217,
-    "ready_rows": 1217,
-    "ready_keys": 19472,
-    "ready_aliases": 2434,
-    "interior_waveforms": 17038,
+    "ready_sources": 220,
+    "ready_rows": 1238,
+    "ready_keys": 19808,
+    "ready_aliases": 2476,
+    "interior_waveforms": 17332,
     "excluded_row_ids": [
       "1808180_deg2",
       "1808180_deg4",
@@ -89,11 +89,93 @@
       "expected_sources": 211,
       "expected_rows": 1477,
       "expected_keys": 23632,
-      "ready_sources": 164,
-      "ready_rows": 1148,
-      "ready_keys": 18368,
-      "ready_aliases": 2296,
-      "interior_waveforms": 16072
+      "ready_sources": 167,
+      "ready_rows": 1169,
+      "ready_keys": 18704,
+      "ready_aliases": 2338,
+      "interior_waveforms": 16366
+    },
+    "focus_faults": {
+      "dark": {
+        "expected_sources": 50,
+        "expected_rows": 55,
+        "expected_keys": 880,
+        "ready_sources": 41,
+        "ready_rows": 45,
+        "ready_keys": 720,
+        "ready_aliases": 90,
+        "interior_waveforms": 630,
+        "vocal": {
+          "expected_sources": 35,
+          "expected_rows": 38,
+          "expected_keys": 608,
+          "ready_sources": 30,
+          "ready_rows": 33,
+          "ready_keys": 528,
+          "ready_aliases": 66,
+          "interior_waveforms": 462
+        }
+      },
+      "xband": {
+        "expected_sources": 102,
+        "expected_rows": 114,
+        "expected_keys": 1824,
+        "ready_sources": 79,
+        "ready_rows": 89,
+        "ready_keys": 1424,
+        "ready_aliases": 178,
+        "interior_waveforms": 1246,
+        "vocal": {
+          "expected_sources": 63,
+          "expected_rows": 72,
+          "expected_keys": 1152,
+          "ready_sources": 48,
+          "ready_rows": 55,
+          "ready_keys": 880,
+          "ready_aliases": 110,
+          "interior_waveforms": 770
+        }
+      },
+      "comp": {
+        "expected_sources": 59,
+        "expected_rows": 64,
+        "expected_keys": 1024,
+        "ready_sources": 48,
+        "ready_rows": 51,
+        "ready_keys": 816,
+        "ready_aliases": 102,
+        "interior_waveforms": 714,
+        "vocal": {
+          "expected_sources": 44,
+          "expected_rows": 48,
+          "expected_keys": 768,
+          "ready_sources": 35,
+          "ready_rows": 37,
+          "ready_keys": 592,
+          "ready_aliases": 74,
+          "interior_waveforms": 518
+        }
+      },
+      "volume": {
+        "expected_sources": 37,
+        "expected_rows": 40,
+        "expected_keys": 640,
+        "ready_sources": 31,
+        "ready_rows": 33,
+        "ready_keys": 528,
+        "ready_aliases": 66,
+        "interior_waveforms": 462,
+        "vocal": {
+          "expected_sources": 28,
+          "expected_rows": 30,
+          "expected_keys": 480,
+          "ready_sources": 23,
+          "ready_rows": 24,
+          "ready_keys": 384,
+          "ready_aliases": 48,
+          "interior_waveforms": 336
+        }
+      }
     }
   },
   "input_releases": {
@@ -176,11 +258,11 @@
         },
         "input_ready_rows": 517,
         "analysis_input_ready_rows": 508,
-        "delivered_rows": 313,
-        "awaiting_output_rows": 204,
-        "delivered_sources": 57,
-        "delivered_keys": 5008,
-        "analysis_delivered_keys": 4864
+        "delivered_rows": 334,
+        "awaiting_output_rows": 183,
+        "delivered_sources": 60,
+        "delivered_keys": 5344,
+        "analysis_delivered_keys": 5200
       }
     ]
   },
@@ -3321,89 +3403,38 @@
     {
       "shard_id": "v075",
       "expected_keys": 336,
-      "ready_keys": 0,
-      "missing_row_ids": [
-        "2237931_deg1",
-        "2237931_deg2",
-        "2237931_deg3",
-        "2237931_deg4",
-        "2237931_deg5",
-        "2237931_deg6",
-        "2237931_deg7",
-        "2238453_deg1",
-        "2238453_deg2",
-        "2238453_deg3",
-        "2238453_deg4",
-        "2238453_deg5",
-        "2238453_deg6",
-        "2238453_deg7",
-        "2238974_deg1",
-        "2238974_deg2",
-        "2238974_deg3",
-        "2238974_deg4",
-        "2238974_deg5",
-        "2238974_deg6",
-        "2238974_deg7"
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v075-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "f14534c17d2375c8c5d9072b8f3058dda81a805d8932715d366f13d2036bdbf3",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 26.07785159399998,
+            "cpu_s": 14.754875218,
+            "gpu_h": 0
+          }
+        }
       ],
-      "missing_reasons": {
-        "2237931_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2237931_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2237931_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2237931_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2237931_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2237931_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2237931_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238453_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238453_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238453_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238453_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238453_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238453_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238453_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238974_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238974_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238974_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238974_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238974_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238974_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2238974_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND."
-      },
-      "manifests": [],
       "analysis_eligibility": {
         "expected_sources": 3,
         "expected_rows": 21,
         "expected_keys": 336,
-        "ready_sources": 0,
-        "ready_rows": 0,
-        "ready_keys": 0,
-        "ready_aliases": 0,
-        "interior_waveforms": 0,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
         "excluded_row_ids": [],
         "excluded_expected_keys": 0,
         "excluded_ready_keys": 0,
-        "missing_row_ids": [
-          "2237931_deg1",
-          "2237931_deg2",
-          "2237931_deg3",
-          "2237931_deg4",
-          "2237931_deg5",
-          "2237931_deg6",
-          "2237931_deg7",
-          "2238453_deg1",
-          "2238453_deg2",
-          "2238453_deg3",
-          "2238453_deg4",
-          "2238453_deg5",
-          "2238453_deg6",
-          "2238453_deg7",
-          "2238974_deg1",
-          "2238974_deg2",
-          "2238974_deg3",
-          "2238974_deg4",
-          "2238974_deg5",
-          "2238974_deg6",
-          "2238974_deg7"
-        ]
+        "missing_row_ids": []
       }
     },
     {

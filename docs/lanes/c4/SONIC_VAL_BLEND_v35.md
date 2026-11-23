@@ -21,6 +21,19 @@ V061 là lô đầu đã giao có hàng ngoài mẫu phân tích. C3 nhận 336/
 
 Trong v068, hai biến thể `2137220_deg2` và `2137220_deg4` chiếm 32 khóa ngoài C1-186. C3 nhận 288 khóa thực thi trên bốn bài/18 biến thể, trong đó có 256 khóa hợp lệ trên ba bài/16 biến thể. [Kết quả v068](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v068-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
 
+### Đầu vào trên bốn panel đơn lỗi
+
+Đến v075, C4 đã đối chiếu X/S và X của H-C1 theo từng `row_id`. Trường `analysis_eligibility.focus_faults` đếm các bài và biến thể có đủ mức BLEND trên mẫu C1-186. Cả 17 phương án đã có đầu vào trên các hàng này. Số bên phải dấu gạch là tổng đã đăng ký cho từng panel. C3 kiểm độ phủ điểm và giao PQ ở bước chấm. [Chỉ mục VAL](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+| Lỗi đơn | Bài có đủ đầu vào | Biến thể có đủ đầu vào | Bài vocal có đủ đầu vào | Biến thể vocal có đủ đầu vào |
+|---|---:|---:|---:|---:|
+| dark | 41/50 | 45/55 | 30/35 | 33/38 |
+| xband | 79/102 | 89/114 | 48/63 | 55/72 |
+| comp | 48/59 | 51/64 | 35/44 | 37/48 |
+| volume | 31/37 | 33/40 | 23/28 | 24/30 |
+
+Các panel dùng trường `focus_fault` trong danh sách C1-186. Có 17 biến thể vocal trên 16 bài mang nhãn `types=["comp"]` đồng thời có cờ clipping. Chúng thuộc panel vocal chung và được loại khi tính panel nén đơn lỗi. Nhiều biến thể của cùng một bài giữ các `row_id` riêng. [Quy tắc gán lỗi đơn của C1](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/541cd94dc9a4ac648ef8da477e4a5c164ccd1180/scripts/v34/release_sonic_val.py#L142)
+
 ## Bàn giao e001
 
 C3 đã nhận đủ 2.256 khóa BLEND của 141 biến thể trên 24 bài trong lần phát hành e001. Đầu vào là `vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1` v1, tệp `val_eval_pr5/manifest.json`, SHA-256 `2682ef44c8e113bccf707c39eebc7be8334fc6f9c712053f75f9b695d07eb197`. Có 19 bài với 133 biến thể vocal. Cả 141 hàng đều thuộc mẫu phân tích C1-186. C1-170 dùng 24 bài khác để chọn bộ tách.
