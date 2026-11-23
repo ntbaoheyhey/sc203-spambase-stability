@@ -245,6 +245,19 @@ R10 ở v057/v082 dùng 54 luồng, có 48.976 thành phần hợp lệ trong 49
 
 C3-VAL-E001-VOCAL-COMMON-126-C1 xác minh ba bộ tách có cùng 126 row_id trong 133 biến thể có giọng của E001 khi so H-C1 với blend trước ghép PQ. Có 17 bài đủ bảy biến thể, một bài có bốn và một bài có ba. Lô A thiếu bốn hàng và lô B thiếu ba hàng khác. Hai checkpoint gốc có lần lượt 2.867 và 2.814 ô READY, còn 304/5.985 ô của H-C1 và 14 mức blend nội suy trên bảy hàng này. X và S dùng số đo gốc của phép khoanh vùng. [Độ phủ lô A](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-vocal-e001-hc1-blend-a-r1/coverage.csv) · [Độ phủ lô B](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-vocal-e001-blend-b-r1/coverage.csv)
 
+**Trong E001, cả chín biến thể có giọng và đúng một lỗi FOCUS đều ghép đủ trước khi tìm giao PQ.** C3-C1-224-E001-FOCUS-C1 xác nhận cả ba bộ tách đã đo giọng từ bản lỗi X, bản sạch C, bản sạch qua VAE Cv, bản SonicMaster phục hồi S và sàn trên chín biến thể này. Cùng các đoạn đó cũng đủ khoảng cách giọng và ba chỉ số bản phối cho H-C1 và cả 16 mức blend. Bảy bài thuộc bảy nghệ sĩ. Một bài có thể góp vào nhiều hàng lỗi. [Mẫu giọng của phương pháp theo lỗi, bộ tách và cách cân](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv) · [Quartet và sàn E001](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-r1/coverage.csv) · [Ba chỉ số bản phối](../../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
+
+| Panel có giọng | Đủ điều kiện trên toàn VAL, bài / biến thể | Đủ điều kiện ở E001, bài / biến thể | E001 ghép đủ, bài / biến thể / nghệ sĩ |
+|---|---:|---:|---:|
+| Toàn bộ vocal | 211 / 1.477 | 19 / 133 | 19 / 126 / 19 |
+| Hợp bốn lỗi đơn | 138 / 188 | 7 / 9 | 7 / 9 / 7 |
+| Dark EQ | 35 / 38 | 1 / 1 | 1 / 1 / 1 |
+| EQ đa dải | 63 / 72 | 2 / 2 | 2 / 2 / 2 |
+| Nén dải động | 44 / 48 | 3 / 3 | 3 / 3 / 3 |
+| Âm lượng | 28 / 30 | 3 / 3 | 3 / 3 / 3 |
+
+Trong bảy biến thể E001 còn cần đo cho panel vocal, lô A thiếu 178 thành phần và lô B thiếu 126. Cả bảy thuộc phần còn lại của panel vocal ngoài bốn lỗi đơn trong bảng.
+
 ### Mẫu giọng chung của ba bộ tách
 
 Cả 211 bài có giọng và 1.477 biến thể đã có bản phối lỗi X, bản phối sạch C, bản sạch qua VAE Cv và bản SonicMaster phục hồi S trên cùng đoạn. Trong mẫu đầu vào này, 207 bài/1.449 biến thể có ghi công cho 196 nghệ sĩ. C3 đã ghép X và S với cùng điều kiện lỗi, Cv với cùng bản sạch. [Quần thể C1-186](evaluation_c1_186.jsonl) · [Bốn bản phát hành đầu vào](pr5_releases.json)
