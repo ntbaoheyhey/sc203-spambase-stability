@@ -99,6 +99,24 @@ def bind_alias_pack(path, expected, spec, refs):
     spec['alias_pack'] = dict(ref=ref, version=1, sha256=hashlib.sha256(raw).hexdigest())
 
 
+def embed_native_manifests(spec, refs, root=OUT):
+    """Include the published stage and PR5 metadata without mounting their audio outputs."""
+    manifests = {}
+    for batch in spec['native_x']:
+        for role in ('stage', 'shared'):
+            ref = batch[role]
+            raw = (root / ref.split('/')[1] / 'manifest.json').read_bytes()
+            if (hashlib.sha256(raw).hexdigest() != batch['metadata_sha256'][ref]
+                    or json.loads(raw)['ref'] != ref):
+                raise ValueError(f'Native manifest differs from the published descriptor for {ref}')
+            manifests[ref] = raw.decode('utf-8')
+    if not manifests:
+        raise ValueError('Embedding native manifests requires a native X descriptor')
+    spec['native_manifest_text'] = manifests
+    stream_refs = {stream['ref'] for stream in spec['streams']}
+    refs.difference_update(manifests.keys() - stream_refs)
+
+
 def specification(args):
     streams = [s for k in ('localisation','mixture','vocal') for s in streams_for(k,getattr(args,k))]
     analyses = []
@@ -137,6 +155,8 @@ def specification(args):
                 analyses=analyses,draws=10000,seed=20261120,files=files)
     if getattr(args, 'alias_pack', None):
         bind_alias_pack(args.alias_pack, alias_pack_sources(args.native_x), spec, refs)
+    if getattr(args, 'embed_native_manifests', False):
+        embed_native_manifests(spec, refs)
     return spec, sorted(refs)
 
 
@@ -199,9 +219,17 @@ if __name__=='__main__':
         cli.add_argument('--'+name,action='append',default=[],help='C3 ref::relative normalized scalar JSONL path')
     cli.add_argument('--native-x',type=Path,action='append',default=[],help='JSON object with cache, stage, shared and blends refs')
     cli.add_argument('--alias-pack',type=Path,help='Reuse manifests from this collected index.json in a table or a new pack')
+    cli.add_argument('--embed-native-manifests',action='store_true',
+                     help='Include exact published stage and PR5 manifest bytes in the private table package')
     cli.add_argument('--source-table',help='Completed private v1 table containing the original quartet membership')
+    cli.add_argument('--mixture-snapshot',nargs=2,metavar=('C3_PIN','C4_PIN'),
+                     help='Intersect quartet membership with all 17 finite mixture arms in a published C3/C4 snapshot')
     cli.add_argument('--tables',action='store_true',help='Collect results after C1 has recorded the selector decision')
     args=cli.parse_args()
+    if args.embed_native_manifests and args.action != 'submit':
+        cli.error('Embedding native manifests applies to a private table submission')
+    if args.mixture_snapshot and args.action != 'quartet-support':
+        cli.error('A mixture support intersection requires the private quartet job')
     guard(args.owner,args.owner+'/'+args.name)
     if not args.name.startswith('sc203-c3-v34-val-tables-'):
         cli.error('Expected a VAL evaluation tables job')
@@ -209,6 +237,9 @@ if __name__=='__main__':
         if not args.source_table or not args.name.startswith('sc203-c3-v34-val-tables-quartet-support-'):
             cli.error('Supply a source table and a separate quartet-support job name')
         spec = quartet_support_spec(args.owner+'/'+args.name, args.source_table)
+        if args.mixture_snapshot:
+            from sonic_mixture_coverage_v35 import frozen_vocal_mixture_support
+            spec['mixture_rows'], spec['mixture_snapshot'] = frozen_vocal_mixture_support(*args.mixture_snapshot)
         from account_pool_c3 import metadata
         from kaggle_access import authenticate
         source = metadata(authenticate(args.owner), 'kernel', args.source_table)

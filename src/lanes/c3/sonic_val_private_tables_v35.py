@@ -4,6 +4,7 @@ import hashlib
 import math
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 
 def mounted(root, ref, relative):
@@ -57,11 +58,17 @@ def packed_alias_paths(root, locator):
     return paths
 
 
-def native_paths(root, batch, packed=None):
+def native_paths(root, batch, packed=None, *, native_text=None, staging=None):
     packed = packed or {}
     overrides = {ref: packed[ref] for ref in batch['blends'] if ref in packed}
+    if native_text is not None:
+        for ref in (batch['stage'], batch['shared']):
+            raw = native_text[ref].encode('utf-8')
+            path = staging / (hashlib.sha256(raw).hexdigest() + '.json')
+            path.write_bytes(raw)
+            overrides[ref] = path
     if overrides and 'metadata_sha256' not in batch:
-        raise ValueError('Packed aliases require the original published descriptor hashes')
+        raise ValueError('Packed inputs require the original published descriptor hashes')
     roles={batch['cache']:'val_native_scores/status.json',batch['stage']:'val_eval_stage/manifest.json',
            batch['shared']:'val_eval_pr5/manifest.json',**{ref:'c4-val-blend/manifest.json' for ref in batch['blends']}}
     paths = {ref: overrides[ref] if ref in overrides else mounted(root, ref, name) for ref, name in roles.items()}
@@ -170,10 +177,13 @@ def analyse(spec, root, out):
         if (key,model) not in present:
             measured['localisation'].append(dict(row_id=key,source_id=sources[key],separator=model,reference='z(C)',reason=reason))
     packed = packed_alias_paths(root, spec.get('alias_pack'))
-    batches = [native_paths(root,batch,packed) for batch in spec['native_x']]
-    tables = write_registered_tables(out,population,**measured,native_x_batches=batches,
-                                    credits=spec['credits'],analyses=spec['analyses'],
-                                    draws=spec['draws'],seed=spec['seed'])
+    native_text = spec.get('native_manifest_text')
+    with TemporaryDirectory() as staging:
+        batches = [native_paths(root, batch, packed, native_text=native_text, staging=Path(staging))
+                   for batch in spec['native_x']]
+        tables = write_registered_tables(out,population,**measured,native_x_batches=batches,
+                                        credits=spec['credits'],analyses=spec['analyses'],
+                                        draws=spec['draws'],seed=spec['seed'])
     status = dict(status='COMPLETE',role='held_out_for_design',ref=spec['ref'],roster_sha256=spec['roster_sha256'],
                   execution_manifest_sha256=spec['roster_sha256'],analysis_manifest_sha256=ANALYSIS_SHA,
                   registration=population.coverage(spec['credits']),
@@ -184,6 +194,9 @@ def analyse(spec, root, out):
                   inputs=spec['streams'],native_x=spec['native_x'],original_method_components_verified=verified_components)
     if spec.get('alias_pack'):
         status['alias_pack'] = spec['alias_pack']
+    if native_text is not None:
+        status['embedded_native_manifest_sha256'] = {
+            ref: hashlib.sha256(raw.encode('utf-8')).hexdigest() for ref, raw in native_text.items()}
     (out/'status.json').write_text(json.dumps(status,indent=2,allow_nan=False)+'\n')
 
 

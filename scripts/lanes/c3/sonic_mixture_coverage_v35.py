@@ -2,7 +2,9 @@
 
 import csv
 import hashlib
+import io
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -31,7 +33,7 @@ def bound_json(path, digest):
     return json.loads(raw)
 
 
-def released_group(root, group, descriptor, leases, freeze):
+def released_group(root, group, descriptor, leases, freeze, *, c4_jobs=C4_JOBS):
     stage_ref, shared_ref = descriptor['stage'], descriptor['shared']
     hashes = descriptor['metadata_sha256']
     stage_name = stage_ref.split('/')[1]
@@ -64,7 +66,7 @@ def released_group(root, group, descriptor, leases, freeze):
         owner, slug = ref.split('/')
         if owner not in leases['C4'] or not slug.startswith('sc203-c4-v35-val-blend-'):
             raise ValueError(f'Unexpected producer in {ref}')
-        path = C4_JOBS / slug.removeprefix('sc203-') / 'collected/c4-val-blend/manifest.json'
+        path = c4_jobs / slug.removeprefix('sc203-') / 'collected/c4-val-blend/manifest.json'
         manifest = bound_json(path, hashes[ref])
         if manifest['kernel_ref'] != ref:
             raise ValueError(f'Incorrect blend manifest for {ref}')
@@ -152,7 +154,7 @@ def panel_counts(group, membership, roster, credits):
         yield result
 
 
-def coverage(root=OUT):
+def coverage_with_vocal_rows(root, c4_jobs):
     leases = lease_record()['leases']
     freeze = json.loads(git('show', PIN + ':docs/v35/sonic_val/pipeline.json'))
     original, allowed = analysis_registration()
@@ -163,7 +165,7 @@ def coverage(root=OUT):
     table = []
     for group in GROUPS:
         descriptor = json.loads((root / (group + '-native-aliases.json')).read_bytes())
-        registered, rows, inputs = released_group(root, group, descriptor, leases, freeze)
+        registered, rows, inputs = released_group(root, group, descriptor, leases, freeze, c4_jobs=c4_jobs)
         measured = measured_slots(root, group, descriptor, rows)
         membership = group_membership(registered & roster.keys(), inputs, measured)
         if totals['eligible'] & membership['eligible']:
@@ -174,7 +176,57 @@ def coverage(root=OUT):
     if totals['eligible'] != roster.keys():
         raise ValueError('Missing registered FOCUS/vocal rows across PR5 groups')
     table.extend(panel_counts('e001-e012', totals, roster, credits))
-    return table
+    ready = {k: roster[k]['source_id'] for k in sorted(totals['mix_ready_17'])
+             if roster[k]['vocal_label'] == 'vocal'}
+    return table, ready
+
+
+def coverage(root=OUT):
+    return coverage_with_vocal_rows(root, C4_JOBS)[0]
+
+
+def frozen_vocal_mixture_support(c3_pin, c4_pin):
+    """Rebuild technical availability from the exact two releases named by the coordinator."""
+    if not all(re.fullmatch(r'[0-9a-f]{40}', pin) for pin in (c3_pin, c4_pin)):
+        raise ValueError('Use full C3 and C4 commit IDs for a mixture snapshot')
+    files = git('ls-tree', '-r', '--name-only', c3_pin, '--', str(OUT)).decode().splitlines()
+    selected = {Path('c1-192-e001-hc1-format/htdemucs.technical.json')}
+    blends = set()
+    for group in GROUPS:
+        descriptor = Path(group + '-native-aliases.json')
+        batch = json.loads(git('show', f'{c3_pin}:{OUT / descriptor}'))
+        selected.add(descriptor)
+        for role, name in [('cache', 'status.json'), ('cache', 'coverage.csv'),
+                           ('stage', 'manifest.json'), ('shared', 'manifest.json')]:
+            selected.add(Path(batch[role].split('/')[1]) / name)
+        blends.update(batch['blends'])
+        for file in map(Path, files):
+            if file.name == 'coverage.csv' and file.parent.name.startswith(f'sc203-c3-v34-val-assess-mix-{group}-'):
+                relative = file.relative_to(OUT)
+                selected.update((relative, relative.with_name('status.json')))
+    with TemporaryDirectory() as folder:
+        root = Path(folder) / 'c3'
+        jobs = Path(folder) / 'c4'
+        for relative in sorted(selected):
+            path = root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(git('show', f'{c3_pin}:{OUT / relative}'))
+        for ref in sorted(blends):
+            slug = ref.split('/')[1].removeprefix('sc203-')
+            relative = Path(slug) / 'collected/c4-val-blend/manifest.json'
+            path = jobs / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(git('show', f'{c4_pin}:outputs/lanes/c4/jobs/{relative}'))
+        table, ready = coverage_with_vocal_rows(root, jobs)
+    published = git('show', f'{c3_pin}:{OUT}/mixture_technical_coverage.csv')
+    output = io.StringIO(newline='')
+    writer = csv.DictWriter(output, fieldnames=table[0], lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(table)
+    if output.getvalue().encode() != published:
+        raise ValueError('The original per-row inputs do not reproduce the published mixture coverage')
+    return ready, dict(c3_pin=c3_pin, c4_pin=c4_pin, coverage_sha256=hashlib.sha256(published).hexdigest(),
+                       finite_vocal_tracks=len(set(ready.values())), finite_vocal_variants=len(ready))
 
 
 if __name__ == '__main__':
