@@ -23,17 +23,33 @@ C2-221 và C2-229. Lượt `doanemily/sc203-c2-v35-selector-pr5-timing-r1` v1 d�
 
 C4 dùng `--pr5-manifest` cho các lượt thực sự tạo hoặc thử tạo PR5 của chuỗi đo, kể cả lượt PARTIAL trên cùng đầu vào và cùng cấu hình. Phần thời gian từ lúc bắt đầu nạp mô hình đến xuất cuối được cộng một lần cho mỗi lượt có đóng góp. Mẫu số đếm mỗi row_id hoàn tất một lần. Khi thiếu đồng hồ cần để xác định biên thời gian, tổng tương ứng để trống. Tệp kiểm phần cứng nằm cạnh manifest được đọc tự động. Với lượt dừng riêng, truyền `--pr5-hardware-check` cho từng tệp đã phát hành. Lượt r2 theo C1-189 được đọc mặc định từ pin C3, SHA-256 `0c13e0df9553125eedbd3d44e30155ca0236658de1e4490b8b6ea8a8b7d15f32`. Khi cập nhật lịch sử hiện có, truyền đủ bằng chứng cũ và mới. [Mã tổng hợp và xuất bảng](../../../scripts/lanes/c4/selector_timing_v35.py)
 
-Từ gốc worktree C4, lệnh sau tái tạo bảng hiện tại gồm bốn lượt PR5 và 0/504 bản phục hồi đã phát hành.
+Lệnh sau tái tạo bảng từ bốn lượt PR5 và 504 bản phục hồi do C2-233 phát hành. Khi bổ sung lượt đo riêng, tiếp tục truyền lượt chất lượng này để giữ nguồn của các bản phối C3 chấm.
 
 ~~~sh
 r3_check=../lane-c3-verify/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-pr5-24-r3/hardware_check.json
 c2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/hardware_check.json
-python3 scripts/lanes/c4/selector_timing_v35.py --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --output outputs/lanes/c4/sonic_val_v35
+quality_job=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-val24-r1
+quality_pr5=../lane-c3-verify/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-pr5-24-r1/manifest.json
+python3 scripts/lanes/c4/selector_timing_v35.py --quality-c2-job "$quality_job" --quality-pr5-manifest "$quality_pr5" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 C1-190 cho phép bộ chạy PR5 đã khóa của C3 chạy trên worker thuộc lease C2. Hai chặng có thể dùng chung một phiên bản kernel. Chặng đầu xuất `selector_pr5/manifest.json` và tính SHA trước khi chặng phục hồi bắt đầu. Chặng phục hồi ghi ref/version/path/SHA đó vào `selector/manifest.json`. C4 cộng thời gian PR5 từ khi nạp mô hình đến xuất latent với thời gian phục hồi từ khi nạp đến xuất bản phối. Hai đồng hồ có biên rời nhau. Mỗi bộ tách đủ 24 bài/168 hàng có mẫu số duy nhất 5.040 giây. C3 kiểm các khóa, X, prompt, nhãn, cấu hình và đoạn chấm. Chuỗi chất lượng giữ PR5 r1 v1 của vanthinhh và những bản phối C2 do C3 chấm.
 
 Mỗi lượt C2, kể cả lượt tái dùng toàn bộ bản phối, ghi SHA-256 của manifest PR5 đã đọc trong `input_manifest.sha256`. Khi thiếu SHA này, C4 báo số hàng và thời gian riêng của C2 và PR5. Các hàng của lượt đó thiếu thời gian suy luận ghép theo bài, và toàn chuỗi thiếu thời gian đủ điều kiện cho bước chọn của C1. [Phép thử với lượt đầu và lượt tái dùng](../../../tests/lanes/c4/test_sonic_val_workflow.py)
+
+## Thời gian phục hồi trên mẫu chọn VAL
+
+C2-233 giao 504/504 bản phối của 24 bài. Mỗi bộ tách phục hồi đủ 168 biến thể, tổng 5.040 giây âm thanh gốc, với 0 lỗi và 0 hàng dùng lại. Lượt `doanemily/sc203-c2-v35-selector-val24-r1` v1 đọc đúng manifest PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1. SHA-256 của manifest bản phối là `e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef`. [Bằng chứng của C2](https://github.com/ntbaoheyhey/sc203-spambase-stability/tree/065606bf23ff33f8d5084695c3f234bbee0967a7/outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/collected/selector)
+
+| Bộ tách | Nạp decoder (s) | Nạp bộ tách (s) | Từ nạp đến xuất sau PR5 (s) | Giây hậu PR5 / giây âm thanh |
+|---|---:|---:|---:|---:|
+| HTDemucs | 14,441 | 1,075 | 2.026,745 | 0,402132 |
+| SCNet-small | 12,555 | 0,252 | 1.936,013 | 0,384130 |
+| Mel-Band RoFormer KJ | 12,595 | 4,107 | 4.058,916 | 0,805341 |
+
+Tiến trình cha của C2 thấy hai Tesla T4 ở cả driver và CUDA, mỗi arm dùng một GPU trên `cuda:0`. Cả worker chạy 8.157,397 giây, trong đó thiết lập chung mất 120,791 giây. C2 ghi 4,531887 GPU-giờ trên hai thiết bị. PR5 của chuỗi chất lượng được cấp một T4. Do hai chặng có cấu hình khác nhau, thời gian toàn chuỗi dùng cho quyết định C1 còn thiếu ở cả ba arm. [Bảng theo bộ tách](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
+
+Bảng từng bài có 72 hàng, gồm 24 bài cho mỗi bộ tách. Mỗi hàng cộng thời gian tách và giải mã của bảy biến thể trên 210 giây âm thanh. Thời gian PR5 theo cùng row_id được giữ riêng. C1 cần điểm ghép PQ, ViSQOL, Mel-SSIM của C3 và thời gian toàn chuỗi đủ điều kiện để áp quy tắc chọn. [Bảng theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
 
 ## Đo sau PR5 trên mẫu phát triển DEV_FIT
 
@@ -55,4 +71,4 @@ Thời gian suy luận theo bài cộng thời gian tách và giải mã của c
 
 Toàn worker chạy 391,543 giây, trong đó 139,284 giây dành cho thiết lập chung. Từ thời gian worker và hai GPU được cấp, C2 tính 0,217524 GPU-giờ. Các số trong hai bảng lấy từ `selector/result.json`, SHA-256 `1fcc5d5e70c75da3b59dda7d969ca25a5694d26ca85576313571c5db662c8375`. Bảng từng biến thể nằm ở `selector/timing.csv`. Chi phí tạo latent PR5 và thời gian toàn pipeline của mẫu phát triển chưa được đo cùng các hàng này.
 
-Quyết định chọn bộ tách dùng mẫu VAL riêng gồm 24 bài/168 biến thể. Tại mốc C2-212, lượt chất lượng `doanemily/sc203-c2-v35-selector-val24-r1` v1 đã nộp với đúng PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1. C2 ghi nhận RUNNING lúc 21:48 UTC ngày 22/11. Tại mốc này, 0/504 bản phục hồi đã phát hành. Chuỗi đo đã đăng ký cần manifest PR5 đã chạy đủ điều kiện thiết bị và lượt phục hồi C2 đọc chính manifest đó. [Bảng thời gian VAL](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
+Mẫu DEV_FIT có ba bài. Mẫu chọn VAL có 24 bài riêng đã khóa trước. C1 áp các dung sai chất lượng trên bản phối của mẫu VAL. [Kết quả thời gian của lượt VAL](#thời-gian-phục-hồi-trên-mẫu-chọn-val)

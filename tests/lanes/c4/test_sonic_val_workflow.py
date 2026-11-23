@@ -346,6 +346,25 @@ class SelectorTimes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicts with its hardware"):
             timing.pr5_attempt_history(self.ids, [], [self.stage], [dict(check, started_pr5=False)])
 
+    def test_timing_reexport_preserves_the_published_quality_render(self):
+        job = dict(ref="c2/quality", version=1, sha256="a" * 64)
+        history = dict(attempts=[])
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            row = dict(quality_chain=json.dumps({"c2": [job]}), measured_chain="quality")
+            timing.write_timing(dest, [row], [{"track": "fixture"}], history)
+            for omitted_or_changed in ([], [dict(job, sha256="b" * 64)]):
+                before = (dest / "selector_timing.csv").read_bytes()
+                replacement = dict(row, quality_chain=json.dumps({"c2": omitted_or_changed}))
+                with self.assertRaisesRegex(ValueError, "previously published C2 quality render"):
+                    timing.write_timing(dest, [replacement], [{"track": "fixture"}], history)
+                self.assertEqual((dest / "selector_timing.csv").read_bytes(), before)
+            timing.write_timing(dest, [dict(row, measured_chain="replicate")], [{"track": "fixture"}], history)
+            with (dest / "selector_timing.csv").open() as stream:
+                saved, = csv.DictReader(stream)
+            self.assertEqual(saved["measured_chain"], "replicate")
+            self.assertEqual(json.loads(saved["quality_chain"])["c2"], [job])
+
     def test_stopped_preflight_keeps_its_pending_manifest_outside_render_clocks(self):
         check = dict(timing.load_pr5_check(), ref=self.stage["ref"], requested_rows=len(self.ids),
                      image=self.stage["hardware"]["image"])

@@ -619,6 +619,17 @@ def write_timing(output, summary, tracks, history):
                         new = current.get(key, {}).get(published_field)
                         if proof and (not new or new["sha256"] != proof["sha256"]):
                             raise ValueError(f"Include previously published {key} {proof['path']} ({proof['sha256']})")
+            arm_path = output / "selector_timing.csv"
+            if arm_path.is_file():
+                with arm_path.open(newline="") as stream:
+                    previous_row = next(csv.DictReader(stream), {})
+                previous_quality = json.loads(previous_row.get("quality_chain") or "{}").get("c2", [])
+                current_quality = json.loads(summary[0].get("quality_chain") or "{}").get("c2", [])
+                current_digests = {(job["ref"], job["version"]): job.get("sha256") for job in current_quality}
+                for job in previous_quality:
+                    key = job["ref"], job["version"]
+                    if job.get("sha256") and current_digests.get(key) != job["sha256"]:
+                        raise ValueError(f"Include previously published C2 quality render {key} ({job['sha256']})")
             for name in (PR5_HISTORY, "selector_tracks.csv", "selector_timing.csv"):
                 (staged / name).replace(output / name)
         finally:
