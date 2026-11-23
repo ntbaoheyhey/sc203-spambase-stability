@@ -1,0 +1,2330 @@
+{
+  "design_commit": "e86c43c5171c26214ea84aa6e76497b2f732548b",
+  "pipeline_sha256": "a25ea338d54805197e2f9c19f12700b74ce0944c6d890853a79ef8e0ebb3cc2e",
+  "dataset_revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+  "role": "separator_selection",
+  "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+  "ref": "doanemily/sc203-c2-v35-selector-pr5-timing-r2",
+  "version": 1,
+  "recipe": "2ac8779f5144a12dbfb5d77d190ac35b5b32fa02edfbc83f5019089a0f08971e",
+  "roster_sha256": "b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee",
+  "stage_ref": "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+  "stage_sha256": "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662",
+  "status": "PARTIAL",
+  "scoring_support": [
+    0,
+    1320960
+  ],
+  "native_frames": 1323000,
+  "sample_rate": 44100,
+  "channels": 2,
+  "n_requested": 168,
+  "n_ready": 0,
+  "n_reused": 0,
+  "n_new": 0,
+  "n_sources_ready": 0,
+  "hardware": {
+    "allocated_devices": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "active_device": "cuda:0",
+    "batch_rows": 1,
+    "native_seconds_per_row": 30,
+    "precision": "FP32",
+    "tf32": true,
+    "amp": false,
+    "warm_up_rows": 0,
+    "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+    "timing_protocol": "C4-v35-015",
+    "matches_registered_hardware": true
+  },
+  "setup_s": null,
+  "model_load_s": null,
+  "pr5_worker_wall_s": 4.988e-06,
+  "timing_boundary": "before private PR5 runtime setup through export, readback and per-row checkpoints",
+  "new_audio_seconds": 0,
+  "gpu_hours": 2.7711111111111113e-09,
+  "rows": [
+    {
+      "row_id": "322355_deg1",
+      "source_id": "322355",
+      "prompt": "Remove the clipping.",
+      "types": [
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "322355_deg2",
+      "source_id": "322355",
+      "prompt": "Tighten the spatial feel of the audio.",
+      "types": [
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "322355_deg3",
+      "source_id": "322355",
+      "prompt": "Tighten the articulation in the sound.",
+      "types": [
+        "clarity"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "322355_deg4",
+      "source_id": "322355",
+      "prompt": "Add depth and separation between left and right.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "322355_deg5",
+      "source_id": "322355",
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please. Even out the EQ.",
+      "types": [
+        "xband",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "322355_deg6",
+      "source_id": "322355",
+      "prompt": "Improve the naturalness of the recording. Clean up the harshness in the signal.",
+      "types": [
+        "mic",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "322355_deg7",
+      "source_id": "322355",
+      "prompt": "Clean up the muddiness in the low-mids. Increase the punchiness of the song by emphasizing the transients. This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "mud",
+        "punch",
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1884713_deg1",
+      "source_id": "1884713",
+      "prompt": "This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1884713_deg2",
+      "source_id": "1884713",
+      "prompt": "This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1884713_deg3",
+      "source_id": "1884713",
+      "prompt": "Increase the warmth, please.",
+      "types": [
+        "warm"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1884713_deg4",
+      "source_id": "1884713",
+      "prompt": "Disentangle the left and right channels to give this song a stereo feeling.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1884713_deg5",
+      "source_id": "1884713",
+      "prompt": "Balance the EQ, please. Enhance the stereo field for a more immersive sound.",
+      "types": [
+        "stereo",
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1884713_deg6",
+      "source_id": "1884713",
+      "prompt": "Remove the church effect, please, lol. Disentangle the left and right channels to give this song a stereo feeling.",
+      "types": [
+        "stereo",
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1884713_deg7",
+      "source_id": "1884713",
+      "prompt": "Remove excess reverb and make it sound cleaner. Increase the dynamic range. Improve the naturalness of the recording.",
+      "types": [
+        "mix",
+        "mic",
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1700524_deg1",
+      "source_id": "1700524",
+      "prompt": "Make the mix sound less cloudy.",
+      "types": [
+        "clarity"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1700524_deg2",
+      "source_id": "1700524",
+      "prompt": "Bring a sense of space and dimension in the mix.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1700524_deg3",
+      "source_id": "1700524",
+      "prompt": "Make the audio smoother and less distorted.",
+      "types": [
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1700524_deg4",
+      "source_id": "1700524",
+      "prompt": "Remove the echo!",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1700524_deg5",
+      "source_id": "1700524",
+      "prompt": "Improve the balance in this song. Make it sound spacious!",
+      "types": [
+        "stereo",
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1700524_deg6",
+      "source_id": "1700524",
+      "prompt": "Clean this off any echoes! Improve the balance in the audio by fixing the chaotic equalizer, please.",
+      "types": [
+        "real",
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1700524_deg7",
+      "source_id": "1700524",
+      "prompt": "Enhance the stereo field for a more immersive sound. This song has too much of reverb present, can you please reduce it? Make the audio smoother and less distorted.",
+      "types": [
+        "big",
+        "stereo",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1587909_deg1",
+      "source_id": "1587909",
+      "prompt": "Round out the sound with more body.",
+      "types": [
+        "dark"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1587909_deg2",
+      "source_id": "1587909",
+      "prompt": "Remove the compression, please.",
+      "types": [
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1587909_deg3",
+      "source_id": "1587909",
+      "prompt": "Make the audio sound more dry and direct.",
+      "types": [
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1587909_deg4",
+      "source_id": "1587909",
+      "prompt": "Increase the punchiness of the song by emphasizing the transients.",
+      "types": [
+        "punch"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1587909_deg5",
+      "source_id": "1587909",
+      "prompt": "Restore the dynamics of the audio. Even out the EQ.",
+      "types": [
+        "xband",
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1587909_deg6",
+      "source_id": "1587909",
+      "prompt": "Clean up the noisiness in the audio. This song has too much of reverb present, can you please reduce it?",
+      "types": [
+        "real",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1587909_deg7",
+      "source_id": "1587909",
+      "prompt": "Please, dereverb this audio. Add some low-mid warmth to the mix. Clean up the noisiness in the audio.",
+      "types": [
+        "warm",
+        "real",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2228539_deg1",
+      "source_id": "2228539",
+      "prompt": "Make the audio feel more spacious and open.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2228539_deg2",
+      "source_id": "2228539",
+      "prompt": "Can you make this more bassy, please?",
+      "types": [
+        "boom"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2228539_deg3",
+      "source_id": "2228539",
+      "prompt": "Boost the volume so it stands out more.",
+      "types": [
+        "volume"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2228539_deg4",
+      "source_id": "2228539",
+      "prompt": "Can you remove the excess reverb in this audio, please?",
+      "types": [
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2228539_deg5",
+      "source_id": "2228539",
+      "prompt": "Can you fix the strong compression effect in this audio by expanding the dynamic range? Give the mix a breathier, more open feel.",
+      "types": [
+        "airy",
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2228539_deg6",
+      "source_id": "2228539",
+      "prompt": "Restore the dynamics of the audio. Make this sound balanced, please.",
+      "types": [
+        "xband",
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2228539_deg7",
+      "source_id": "2228539",
+      "prompt": "Tighten the spatial feel of the audio. Bring in more low-mid richness to make the sound darker. Make the sound more natural and less clipped.",
+      "types": [
+        "mix",
+        "dark",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2214560_deg1",
+      "source_id": "2214560",
+      "prompt": "Adjust the tonal balance for a more pleasing sound.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2214560_deg2",
+      "source_id": "2214560",
+      "prompt": "Restore the dynamics of the audio.",
+      "types": [
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2214560_deg3",
+      "source_id": "2214560",
+      "prompt": "Make this song sound more boomy by amplifying the low end bass frequencies.",
+      "types": [
+        "boom"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2214560_deg4",
+      "source_id": "2214560",
+      "prompt": "Restore the dynamics of the audio.",
+      "types": [
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2214560_deg5",
+      "source_id": "2214560",
+      "prompt": "Fix the digital distortion. Bring a sense of space and dimension in the mix.",
+      "types": [
+        "stereo",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2214560_deg6",
+      "source_id": "2214560",
+      "prompt": "Balance the tonal spectrum of the audio. Can you make this sound louder, please?",
+      "types": [
+        "xband",
+        "volume"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "2214560_deg7",
+      "source_id": "2214560",
+      "prompt": "Make the audio sound more dry and direct. Please make this sound better than a phone recording. Give this song a punch!",
+      "types": [
+        "real",
+        "punch",
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "690831_deg1",
+      "source_id": "690831",
+      "prompt": "Increase the overall level.",
+      "types": [
+        "volume"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "690831_deg2",
+      "source_id": "690831",
+      "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "690831_deg3",
+      "source_id": "690831",
+      "prompt": "Please, dereverb this audio.",
+      "types": [
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "690831_deg4",
+      "source_id": "690831",
+      "prompt": "Reduce the coloration added by the microphone.",
+      "types": [
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "690831_deg5",
+      "source_id": "690831",
+      "prompt": "Make the audio sound like it was recorded with a higher-quality microphone. Tighten the spatial feel of the audio.",
+      "types": [
+        "real",
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "690831_deg6",
+      "source_id": "690831",
+      "prompt": "Can you fix the strong compression effect in this audio by expanding the dynamic range? Remove the echo!",
+      "types": [
+        "small",
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "690831_deg7",
+      "source_id": "690831",
+      "prompt": "Please, reduce the strong echo in this song. Remove the clipping. Correct the unnatural frequency emphasis.",
+      "types": [
+        "big",
+        "xband",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1562734_deg1",
+      "source_id": "1562734",
+      "prompt": "Disentangle the left and right channels to give this song a stereo feeling.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1562734_deg2",
+      "source_id": "1562734",
+      "prompt": "Make this sound balanced, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1562734_deg3",
+      "source_id": "1562734",
+      "prompt": "Enhance the presence of the upper frequencies.",
+      "types": [
+        "bright"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1562734_deg4",
+      "source_id": "1562734",
+      "prompt": "Make this sound balanced, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1562734_deg5",
+      "source_id": "1562734",
+      "prompt": "This song has too much of reverb present, can you please reduce it? Add depth and separation between left and right.",
+      "types": [
+        "real",
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1562734_deg6",
+      "source_id": "1562734",
+      "prompt": "Can you make this audio stereo, please? Increase the warmth, please.",
+      "types": [
+        "warm",
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1562734_deg7",
+      "source_id": "1562734",
+      "prompt": "Fix the digital distortion. Make it sound spacious! Can you reduce the brightness, please?",
+      "types": [
+        "stereo",
+        "dark",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1966895_deg1",
+      "source_id": "1966895",
+      "prompt": "Bring a sense of space and dimension in the mix.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1966895_deg2",
+      "source_id": "1966895",
+      "prompt": "Add some low-mid warmth to the mix.",
+      "types": [
+        "warm"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1966895_deg3",
+      "source_id": "1966895",
+      "prompt": "Make this sound balanced, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1966895_deg4",
+      "source_id": "1966895",
+      "prompt": "Remove the echo!",
+      "types": [
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1966895_deg5",
+      "source_id": "1966895",
+      "prompt": "Increase the boominess, please! Add depth and separation between left and right.",
+      "types": [
+        "stereo",
+        "boom"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1966895_deg6",
+      "source_id": "1966895",
+      "prompt": "Give me more bass! Make drums and hits sound more aggressive and tight.",
+      "types": [
+        "boom",
+        "punch"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1966895_deg7",
+      "source_id": "1966895",
+      "prompt": "Can you amplify the vocals, please? Enhance the stereo field for a more immersive sound. Decompress the audio, please.",
+      "types": [
+        "comp",
+        "stereo",
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1189079_deg1",
+      "source_id": "1189079",
+      "prompt": "Can you please correct the equalization?",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1189079_deg2",
+      "source_id": "1189079",
+      "prompt": "Increase the amplitude.",
+      "types": [
+        "volume"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1189079_deg3",
+      "source_id": "1189079",
+      "prompt": "Make this sound balanced, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1189079_deg4",
+      "source_id": "1189079",
+      "prompt": "Remove the church effect, please, lol.",
+      "types": [
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1189079_deg5",
+      "source_id": "1189079",
+      "prompt": "Balance the EQ, please. Reduce the clipping and reconstruct the lost audio, please.",
+      "types": [
+        "mic",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1189079_deg6",
+      "source_id": "1189079",
+      "prompt": "Clean this off any echoes! Can you amplify the vocals, please?",
+      "types": [
+        "real",
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1189079_deg7",
+      "source_id": "1189079",
+      "prompt": "Can you please make this song sound more clear? Fix the digital distortion. Tighten the spatial feel of the audio.",
+      "types": [
+        "real",
+        "clarity",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1903376_deg1",
+      "source_id": "1903376",
+      "prompt": "Adjust the tonal balance for a more pleasing sound.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1903376_deg2",
+      "source_id": "1903376",
+      "prompt": "Increase the clarity of this song by emphasizing treble frequencies.",
+      "types": [
+        "clarity"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1903376_deg3",
+      "source_id": "1903376",
+      "prompt": "Bring the vocals forward in the mix.",
+      "types": [
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1903376_deg4",
+      "source_id": "1903376",
+      "prompt": "This audio is clipping, can you please remove it?",
+      "types": [
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1903376_deg5",
+      "source_id": "1903376",
+      "prompt": "Please, reduce the strong echo in this song. Can you please make this sound brighter?",
+      "types": [
+        "bright",
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1903376_deg6",
+      "source_id": "1903376",
+      "prompt": "Reduce the over-compression for a more natural feel. Can you please make this song sound more clear?",
+      "types": [
+        "clarity",
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1903376_deg7",
+      "source_id": "1903376",
+      "prompt": "Make the audio smoother and less distorted. Make this sound darker! Reduce the roominess or echo.",
+      "types": [
+        "big",
+        "dark",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1187332_deg1",
+      "source_id": "1187332",
+      "prompt": "Increase the warmth, please.",
+      "types": [
+        "warm"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1187332_deg2",
+      "source_id": "1187332",
+      "prompt": "Increase the clarity of this song by emphasizing treble frequencies.",
+      "types": [
+        "clarity"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1187332_deg3",
+      "source_id": "1187332",
+      "prompt": "Please, reduce the strong echo in this song.",
+      "types": [
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1187332_deg4",
+      "source_id": "1187332",
+      "prompt": "Make the audio sound more dry and direct.",
+      "types": [
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1187332_deg5",
+      "source_id": "1187332",
+      "prompt": "Increase the dynamic range. Lift the treble for a more open tone.",
+      "types": [
+        "comp",
+        "bright"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1187332_deg6",
+      "source_id": "1187332",
+      "prompt": "Strengthen the vocal clarity and focus. Reduce the over-compression for a more natural feel.",
+      "types": [
+        "comp",
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1187332_deg7",
+      "source_id": "1187332",
+      "prompt": "Reduce the roominess or echo. Reduce the over-compression for a more natural feel. Make this sound darker!",
+      "types": [
+        "dark",
+        "comp",
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1899089_deg1",
+      "source_id": "1899089",
+      "prompt": "Increase the dynamic range.",
+      "types": [
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1899089_deg2",
+      "source_id": "1899089",
+      "prompt": "Correct the unnatural frequency emphasis.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1899089_deg3",
+      "source_id": "1899089",
+      "prompt": "Widen the stereo image.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1899089_deg4",
+      "source_id": "1899089",
+      "prompt": "Reduce the coloration added by the microphone.",
+      "types": [
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1899089_deg5",
+      "source_id": "1899089",
+      "prompt": "Make this sound more fresh and airy by emphasizing the high end frequencies. Disentangle the left and right channels to give this song a stereo feeling.",
+      "types": [
+        "stereo",
+        "airy"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1899089_deg6",
+      "source_id": "1899089",
+      "prompt": "Decrease the muddiness! Enhance the stereo field for a more immersive sound.",
+      "types": [
+        "mud",
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1899089_deg7",
+      "source_id": "1899089",
+      "prompt": "Can you please make this sound brighter? Make the transients sharper, please. Bring the sound closer and more focused.",
+      "types": [
+        "mix",
+        "punch",
+        "bright"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698933_deg1",
+      "source_id": "1698933",
+      "prompt": "Bring back the contrast in volume.",
+      "types": [
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698933_deg2",
+      "source_id": "1698933",
+      "prompt": "Can you remove the excess reverb in this audio, please?",
+      "types": [
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698933_deg3",
+      "source_id": "1698933",
+      "prompt": "Increase the dynamic range.",
+      "types": [
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698933_deg4",
+      "source_id": "1698933",
+      "prompt": "Can you please correct the equalization?",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698933_deg5",
+      "source_id": "1698933",
+      "prompt": "Alter the left and right channels to give this recording a spatial feel. Increase the amplitude.",
+      "types": [
+        "volume",
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698933_deg6",
+      "source_id": "1698933",
+      "prompt": "Add weight and depth to the bottom end. Make the sound more natural and less clipped.",
+      "types": [
+        "boom",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698933_deg7",
+      "source_id": "1698933",
+      "prompt": "Enhance the loudness without distorting the signal. Balance the EQ, please. Remove the echo!",
+      "types": [
+        "volume",
+        "mic",
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1321458_deg1",
+      "source_id": "1321458",
+      "prompt": "Improve the naturalness of the recording.",
+      "types": [
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1321458_deg2",
+      "source_id": "1321458",
+      "prompt": "Make this sound balanced, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1321458_deg3",
+      "source_id": "1321458",
+      "prompt": "Enhance the stereo field for a more immersive sound.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1321458_deg4",
+      "source_id": "1321458",
+      "prompt": "Remove the church effect, please, lol.",
+      "types": [
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1321458_deg5",
+      "source_id": "1321458",
+      "prompt": "Please, dereverb this audio. Can you make this song sound warmer, please?",
+      "types": [
+        "big",
+        "warm"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1321458_deg6",
+      "source_id": "1321458",
+      "prompt": "Can you fix the strong compression effect in this audio by expanding the dynamic range? Smooth out the highs with deeper low-end support.",
+      "types": [
+        "dark",
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1321458_deg7",
+      "source_id": "1321458",
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please. Balance the EQ, please. Bring the sound closer and more focused.",
+      "types": [
+        "real",
+        "mic",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1824327_deg1",
+      "source_id": "1824327",
+      "prompt": "Can you amplify the vocals, please?",
+      "types": [
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1824327_deg2",
+      "source_id": "1824327",
+      "prompt": "Please, reduce the strong echo in this song.",
+      "types": [
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1824327_deg3",
+      "source_id": "1824327",
+      "prompt": "Make the vocals stand out more.",
+      "types": [
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1824327_deg4",
+      "source_id": "1824327",
+      "prompt": "Reduce the roominess or echo.",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1824327_deg5",
+      "source_id": "1824327",
+      "prompt": "Bring more focus and definition to the details. Bring back the contrast in volume.",
+      "types": [
+        "comp",
+        "clarity"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1824327_deg6",
+      "source_id": "1824327",
+      "prompt": "Make the audio smoother and less distorted. Improve the balance in the audio by fixing the chaotic equalizer, please.",
+      "types": [
+        "clip",
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1824327_deg7",
+      "source_id": "1824327",
+      "prompt": "Increase the percussive clarity and definition. This song has too much of reverb present, can you please reduce it? Please make this sound better than a phone recording.",
+      "types": [
+        "big",
+        "mic",
+        "punch"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698946_deg1",
+      "source_id": "1698946",
+      "prompt": "Tighten the spatial feel of the audio.",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698946_deg2",
+      "source_id": "1698946",
+      "prompt": "Tighten the spatial feel of the audio.",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698946_deg3",
+      "source_id": "1698946",
+      "prompt": "Add some brightness to the high end.",
+      "types": [
+        "bright"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698946_deg4",
+      "source_id": "1698946",
+      "prompt": "Make the audio feel more spacious and open.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698946_deg5",
+      "source_id": "1698946",
+      "prompt": "Make the EQ curve smoother and more natural. Can you remove the loud hissing in this song?",
+      "types": [
+        "clip",
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698946_deg6",
+      "source_id": "1698946",
+      "prompt": "Clean this off any echoes! Balance the EQ, please.",
+      "types": [
+        "xband",
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1698946_deg7",
+      "source_id": "1698946",
+      "prompt": "Clean this off any echoes! Can you remove the loud hissing in this song? Increase the boominess, please!",
+      "types": [
+        "clip",
+        "mix",
+        "boom"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1399567_deg1",
+      "source_id": "1399567",
+      "prompt": "Please, dereverb this audio.",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1399567_deg2",
+      "source_id": "1399567",
+      "prompt": "Can you remove the loud hissing in this song?",
+      "types": [
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1399567_deg3",
+      "source_id": "1399567",
+      "prompt": "Increase the vocal presence by enhancing the midrange.",
+      "types": [
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1399567_deg4",
+      "source_id": "1399567",
+      "prompt": "Make the vocals stand out more.",
+      "types": [
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1399567_deg5",
+      "source_id": "1399567",
+      "prompt": "This audio is clipping, can you please remove it? Reduce the roominess or echo.",
+      "types": [
+        "clip",
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1399567_deg6",
+      "source_id": "1399567",
+      "prompt": "Boost the bass presence. Clean this off any echoes!",
+      "types": [
+        "big",
+        "boom"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1399567_deg7",
+      "source_id": "1399567",
+      "prompt": "Clean this off any echoes! Emphasize the bass and low-mid frequencies to give this a more warm feel. Bring back the contrast in volume.",
+      "types": [
+        "real",
+        "comp",
+        "warm"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1620656_deg1",
+      "source_id": "1620656",
+      "prompt": "Add some brightness to the high end.",
+      "types": [
+        "bright"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1620656_deg2",
+      "source_id": "1620656",
+      "prompt": "Bring the vocals forward in the mix.",
+      "types": [
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1620656_deg3",
+      "source_id": "1620656",
+      "prompt": "Can you please correct the equalization?",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1620656_deg4",
+      "source_id": "1620656",
+      "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1620656_deg5",
+      "source_id": "1620656",
+      "prompt": "Increase the warmth, please. Remove excess reverb and make it sound cleaner.",
+      "types": [
+        "warm",
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1620656_deg6",
+      "source_id": "1620656",
+      "prompt": "Make the audio feel more spacious and open. Remove the church effect, please, lol.",
+      "types": [
+        "stereo",
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1620656_deg7",
+      "source_id": "1620656",
+      "prompt": "Can you make this audio stereo, please? Please, dereverb this audio. Make the EQ curve smoother and more natural.",
+      "types": [
+        "stereo",
+        "small",
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1122187_deg1",
+      "source_id": "1122187",
+      "prompt": "Make the mix sound less boxy and congested.",
+      "types": [
+        "mud"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1122187_deg2",
+      "source_id": "1122187",
+      "prompt": "Remove the echo!",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1122187_deg3",
+      "source_id": "1122187",
+      "prompt": "Make this audio sound brighter by emphasizing the high frequencies.",
+      "types": [
+        "bright"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1122187_deg4",
+      "source_id": "1122187",
+      "prompt": "Can you remove the loud hissing in this song?",
+      "types": [
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1122187_deg5",
+      "source_id": "1122187",
+      "prompt": "Remove the harshness or boxiness from the mic coloration. Can you make this audio stereo, please?",
+      "types": [
+        "stereo",
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1122187_deg6",
+      "source_id": "1122187",
+      "prompt": "Clean up the harshness in the signal. Make the audio sound more dry and direct.",
+      "types": [
+        "real",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1122187_deg7",
+      "source_id": "1122187",
+      "prompt": "Normalize the audio volume. Widen the stereo image. Remove the compression, please.",
+      "types": [
+        "volume",
+        "stereo",
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1725750_deg1",
+      "source_id": "1725750",
+      "prompt": "Clean this off any echoes!",
+      "types": [
+        "big"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1725750_deg2",
+      "source_id": "1725750",
+      "prompt": "Reduce the gritty or crushed character.",
+      "types": [
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1725750_deg3",
+      "source_id": "1725750",
+      "prompt": "Improve the balance in this song.",
+      "types": [
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1725750_deg4",
+      "source_id": "1725750",
+      "prompt": "Soften the harshness with a warmer tone.",
+      "types": [
+        "dark"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1725750_deg5",
+      "source_id": "1725750",
+      "prompt": "Increase the clarity! Remove excess reverb and make it sound cleaner.",
+      "types": [
+        "clarity",
+        "mix"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1725750_deg6",
+      "source_id": "1725750",
+      "prompt": "Please, reduce the strong echo in this song. The volume is low, make this louder please!",
+      "types": [
+        "volume",
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1725750_deg7",
+      "source_id": "1725750",
+      "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please. Decompress the audio, please. Reduce the roominess or echo.",
+      "types": [
+        "real",
+        "comp",
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1861067_deg1",
+      "source_id": "1861067",
+      "prompt": "Enhance the stereo field for a more immersive sound.",
+      "types": [
+        "stereo"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1861067_deg2",
+      "source_id": "1861067",
+      "prompt": "Please, dereverb this audio.",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1861067_deg3",
+      "source_id": "1861067",
+      "prompt": "Emphasize the vocals by raising the level of the mid frequencies specific for vocals.",
+      "types": [
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1861067_deg4",
+      "source_id": "1861067",
+      "prompt": "Bring the sound closer and more focused.",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1861067_deg5",
+      "source_id": "1861067",
+      "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please. Remove the compression, please.",
+      "types": [
+        "comp",
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1861067_deg6",
+      "source_id": "1861067",
+      "prompt": "Make drums and hits sound more aggressive and tight. Lift the treble for a more open tone.",
+      "types": [
+        "bright",
+        "punch"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "1861067_deg7",
+      "source_id": "1861067",
+      "prompt": "Make this sound balanced, please. Make the audio smoother and less distorted. Reduce the roominess or echo.",
+      "types": [
+        "real",
+        "xband",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "769144_deg1",
+      "source_id": "769144",
+      "prompt": "Make the audio sound like it was recorded with a higher-quality microphone.",
+      "types": [
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "769144_deg2",
+      "source_id": "769144",
+      "prompt": "Bring back the contrast in volume.",
+      "types": [
+        "comp"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "769144_deg3",
+      "source_id": "769144",
+      "prompt": "Make the mix sound less boxy and congested.",
+      "types": [
+        "mud"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "769144_deg4",
+      "source_id": "769144",
+      "prompt": "Sharpen the overall sound.",
+      "types": [
+        "clarity"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "769144_deg5",
+      "source_id": "769144",
+      "prompt": "Reduce the roominess or echo. Adjust the tonal balance for a more pleasing sound.",
+      "types": [
+        "real",
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "769144_deg6",
+      "source_id": "769144",
+      "prompt": "Remove the echo! This audio was recorded with a phone, can you fix that, please?",
+      "types": [
+        "real",
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "769144_deg7",
+      "source_id": "769144",
+      "prompt": "Correct the unnatural frequency emphasis. Remove excess reverb and make it sound cleaner. Increase the percussive clarity and definition.",
+      "types": [
+        "mix",
+        "xband",
+        "punch"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "28109_deg1",
+      "source_id": "28109",
+      "prompt": "Tighten the spatial feel of the audio.",
+      "types": [
+        "real"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "28109_deg2",
+      "source_id": "28109",
+      "prompt": "Balance the EQ, please.",
+      "types": [
+        "xband"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "28109_deg3",
+      "source_id": "28109",
+      "prompt": "Improve the balance in this song.",
+      "types": [
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "28109_deg4",
+      "source_id": "28109",
+      "prompt": "Improve the naturalness of the recording.",
+      "types": [
+        "mic"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "28109_deg5",
+      "source_id": "28109",
+      "prompt": "Strengthen the vocal clarity and focus. Alter the left and right channels to give this recording a spatial feel.",
+      "types": [
+        "stereo",
+        "vocal"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "28109_deg6",
+      "source_id": "28109",
+      "prompt": "Make the sound more natural and less clipped. Make the audio tighter and less murky.",
+      "types": [
+        "mud",
+        "clip"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    },
+    {
+      "row_id": "28109_deg7",
+      "source_id": "28109",
+      "prompt": "Alter the left and right channels to give this recording a spatial feel. Reinforce the low frequencies for more energy. Please, dereverb this audio.",
+      "types": [
+        "stereo",
+        "real",
+        "boom"
+      ],
+      "status": "PENDING",
+      "reason": "NOT_RENDERED",
+      "x": null,
+      "s": null,
+      "latent": null
+    }
+  ]
+}

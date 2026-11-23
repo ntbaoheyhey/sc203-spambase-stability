@@ -23,8 +23,8 @@ def share(job, viewer):
     manifest=read_json(ROOT/'outputs/lanes/c2/jobs'/job/'manifest.json')
     owner, ref=manifest['account'],manifest['kernel_ref']
     lease=c2_guard(owner,ref)['leases']
-    from package_pr5_timing import REF as pr5_ref
-    is_pr5 = (ref == pr5_ref and manifest.get('pr5_timing_request') == 'C1-190'
+    from package_pr5_timing import ISSUED_PACKAGES
+    is_pr5 = (ref in ISSUED_PACKAGES and manifest.get('pr5_timing_request') == 'C1-190'
               and manifest['data_scope'] == 'VAL_SELECTOR' and viewer in ('vanthinhh', 'cementtttt'))
     is_render = manifest['data_scope'] == 'DEV_FIT' or (
         manifest['data_scope'] == 'EXT' and manifest.get('ext_request') == 'SC203-20261122-C2'
