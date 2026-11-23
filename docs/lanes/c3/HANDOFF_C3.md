@@ -1,5 +1,11 @@
 # Bàn giao C3 · SonicMaster VAL và MedleyDB
 
+## C1-233 · Kết quả đánh giá đã kiểm lại từ đầu ra gốc
+
+Trên 115 bài/802 biến thể vocal, hiệu A−B ở HTDemucs, SCNet-small và Mel-Band RoFormer KJ lần lượt là −0,1211 [−0,1631 đến −0,0795], −0,1072 [−0,1447 đến −0,0689] và −0,1121 [−0,1478 đến −0,0764] khi cân bài. A đo khoảng cách Cv tới C, B đo S tới Cv, sau cùng một bộ tách. Trong 72 bài/98 biến thể chỉ mang một lỗi FOCUS, cả ba hiệu trung bình đều dương. Còn 675 biến thể vocal cần GPU. [Quartet, sàn, bốn lỗi riêng và độ nhạy theo nghệ sĩ](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/SUMMARY.md)
+
+Ở PQ bản phối của H-C1 gốc dùng đầu vào HTDemucs, trên 275 bài/1.562 biến thể, H-C1 trừ blend đạt +0,0907 [0,0843 đến 0,0975] Mel-SSIM và +0,2458 [0,1607 đến 0,3312] dB Multi-Mel-SNR. Có 10.000/10.000 lượt giao khi cân bài. Riêng giọng phương pháp E001 có 19 bài/126 biến thể và 9.973/10.000 lượt giao theo bài. C1 chọn SCNet-small cho biến thể đầu vào trên 24 bài riêng ở `be6151a813`. Hai lượt CPU K4 dùng private v1 trên cementtttt và khớp số từ các luồng gốc. [Bản phối R11](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv) · [Giọng H-C1/blend E001](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/method_vocal_matched_e001.csv)
+
 ## C1-232 · Thời gian toàn chuỗi trên 24 bài
 
 C3 đã kiểm đủ **3/3 tỷ số** trên cùng 168 biến thể. SCNet-small có thời gian thấp nhất. Mỗi dòng cộng 2.195,921471298 giây PR5 r8 với đồng hồ thực của lượt phục hồi dùng đúng manifest r8, rồi chia cho 5.040 giây âm thanh của bộ tách đó.

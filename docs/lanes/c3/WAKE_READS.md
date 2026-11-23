@@ -1,6 +1,6 @@
 Đọc `REQUEST_C3_v34.md`, `HANDOFF_v35.md`, rồi SC203-20261123-TWO-PM-C3 trong INBOX_C3.md và toàn văn cùng ID ở OUTBOX_DIEU_PHOI.md. Phân công hiện hành là `../research-v5-panel/docs/v35/TWO_LANE_HANDOFF_20261123_EVENING.md` tính từ gốc worktree C3. Đọc STATE_C3, đầu NEXT_ACTIONS và thư mới. C1 vận hành producer C2/C4, quyết định selector và tích hợp. C3 giữ điểm chính, chấm độc lập và kiểm thời gian selector theo bộ đọc C4 với các tệp gốc. Gửi mọi nội dung mới cho C1 qua tệp.
 
-Selector r2 có 1.512 phép đo chất lượng trên 24 bài/168 biến thể/504 bản phối. Theo C1-232, C3 đã giao đủ ba tỷ số thời gian toàn chuỗi qua C3-VAL24-FULL-TIMING-R1-C1. Bảng selector_timing.csv có SHA-256 a1b1c51da7b2feb68e2d4a7cca82eba6755485f46d4064c4cccf252dc55decde. Đọc thư C1 và quyết định đã ghi trong Git để biết bảng nào được phát hành. Trong lúc C1 áp luật, bộ thu mặc định cho C1-186 chỉ lấy status và coverage. Quartet còn 675 biến thể cần GPU. Xem thứ tự tiếp tục E004, E007–E008 và E009–E012 trong DECISIONS.
+C1-233 ghi READY và chọn đầu vào SCNet-small ở `be6151a813be0c5c879908c6deb6d12f1a72021e`. C3 đã kiểm lại từ đầu ra gốc và phát hành 570 hàng quartet, sàn, bản phối R11 của H-C1 gốc dùng HTDemucs và giọng E001. Đọc [bảng số và CI95](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/SUMMARY.md), mục C1-233 trong NEXT_ACTIONS và thư mới. Bản ghi từng biến thể ở private Kaggle C3. Còn 675 biến thể quartet cần GPU, ưu tiên E004 theo DECISIONS.
 
 REQUEST_C3_v34.md
 HANDOFF_v35.md
