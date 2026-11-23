@@ -87,11 +87,13 @@ def development():
 def prior_manifests(shard, *, require_collected=False):
     """Earlier partial releases retain their waveform locators, including after a terminal worker error."""
     manifests = []
+    created = {}
     is_val = shard.startswith("v")
     design, out = (VAL_DESIGN, VAL_OUT) if is_val else (DESIGN, OUT)
     family = "val" if is_val else "ext"
     for folder in sorted(JOBS.glob(f"c4-v35-{family}-blend-{shard}-*")):
         job_path = folder / "manifest.json"
+        job = {}
         if job_path.is_file():
             job = read_json(job_path)
             if job["authority"]["design_commit"] != design:
@@ -103,15 +105,32 @@ def prior_manifests(shard, *, require_collected=False):
             manifest = read_json(path)
             if manifest["design_commit"] == design:
                 manifests.append((folder, manifest))
-    def issued(item):
-        folder, _ = item
-        job_path = folder / "manifest.json"
-        if job_path.is_file():
-            when = read_json(job_path).get("created_utc")
-            if when:
-                return datetime.fromisoformat(when).timestamp()
-        return (folder / "collected" / out / "manifest.json").stat().st_mtime
-    return sorted(manifests, key=issued)
+                if job.get("created_utc"):
+                    created[folder] = datetime.fromisoformat(job["created_utc"]).timestamp()
+    if len(manifests) < 2:
+        return manifests
+    if len(created) == len(manifests):
+        return sorted(manifests, key=lambda item: created[item[0]])
+
+    # Collected JSONs survive a checkout. The run ledger keeps publication order
+    # across checkouts and later updates to a run's metrics keep its original row.
+    ledger = JOBS.parent / "RUNS.csv"
+    published = {}
+    if ledger.is_file():
+        with ledger.open(newline="") as stream:
+            fcntl.flock(stream, fcntl.LOCK_SH)
+            published = {row["id"]: i for i, row in enumerate(csv.DictReader(stream))}
+    if all(folder.name in published for folder, _ in manifests):
+        return sorted(manifests, key=lambda item: published[item[0].name])
+
+    # Incomplete archives can include unrecorded checkpoints. Every continuation
+    # inherits all complete grids. At equal coverage, prefer a final release.
+    def progress(item):
+        folder, manifest = item
+        return (len(manifest["source_inputs"]), manifest["status"] == "FINAL",
+                published.get(folder.name, -1), created.get(folder, 0), folder.name)
+
+    return sorted(manifests, key=progress)
 
 
 def source_versions(locator, rows):

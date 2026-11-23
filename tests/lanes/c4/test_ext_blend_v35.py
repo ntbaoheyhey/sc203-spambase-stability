@@ -160,18 +160,23 @@ class ExtBlendContract(unittest.TestCase):
     def test_panel_index_counts_each_key_once_after_archived_partial_release(self):
         panels = {}
         with tempfile.TemporaryDirectory() as temp, patch.object(blend, "render_row", side_effect=fake_audio):
-            root = Path(temp)
+            root = Path(temp) / "jobs"
+            publication = []
             for n in range(1, 9):
                 shard = f"s{n:03}"
                 rows = [dict(released(f"{shard}_r{i}"), source_id=f"{shard}_track{i//4}") for i in range(20)]
                 panels[shard] = {r["row_id"]: r for r in rows}
                 previous = []
-                pieces = [("p1", rows[:4], "PARTIAL"), ("final", rows, "FINAL")] if n == 1 else [("final", rows, "FINAL")]
+                pieces = [("final", rows, "FINAL")]
+                if n == 1:
+                    unavailable = dict(rows[4], status="ERROR", reason="Input read failed", x=None, s=None, latent=None)
+                    pieces = [("p1", rows[:4], "PARTIAL"), ("amended", [*rows[:4], unavailable], "PARTIAL"), *pieces]
                 for suffix, available, status in pieces:
                     name = f"c4-v35-ext-blend-{shard}-{suffix}"
                     ref = "renderer/sc203-" + name
                     out = root / name / "collected" / blend.OUT
                     out.mkdir(parents=True)
+                    publication.append(name)
                     spec = dict(self.spec, expected=panels[shard], shard_id=shard, kernel_ref=ref)
                     release = dict(design_commit=blend.DESIGN, shard_id=shard, status=status, rows=available)
                     manifest, fresh, _, size = blend.render(spec, release, previous, root, out)
@@ -179,12 +184,22 @@ class ExtBlendContract(unittest.TestCase):
                     (out / "result.json").write_text(json.dumps(dict(kernel_ref=ref, status="COMPLETE_C4_BLEND_GRID",
                         all_pass=True, new_waveforms=14*fresh,
                         new_waveform_bytes=size, wall_s=1, cpu_s=0.5, gpu_h=0)))
-            with patch.object(jobs, "JOBS", root), patch.object(jobs, "recipes", side_effect=panels.__getitem__):
+            (root.parent / "RUNS.csv").write_text("id\n" + "\n".join(publication) + "\n")
+            with (patch.object(jobs, "JOBS", root), patch.object(jobs, "recipes", side_effect=panels.__getitem__),
+                  patch("notify_lane.inbox_ids", return_value=set())):
                 index = jobs.coverage()
+                for stamp, name in enumerate(reversed(publication), start=1):
+                    os.utime(root / name / "collected" / blend.OUT / "manifest.json", (stamp, stamp))
+                replay = jobs.coverage()
+                self.assertEqual(json.dumps(replay), json.dumps(index))
+                self.assertEqual([p.name for p, _ in jobs.prior_manifests("s001", require_collected=True)],
+                                 publication[:3])
+                self.assertEqual([loc["ref"] for loc in replay["shards"][0]["manifests"]],
+                                 ["renderer/sc203-" + name for name in publication[:3]])
         self.assertEqual((index["ready_sources"], index["ready_rows"], index["ready_keys"]), (40, 160, 2560))
         self.assertEqual((index["ready_aliases"], index["interior_waveforms"]), (320, 2240))
         self.assertEqual(index["summed_reported_cost"]["new_waveforms"], 2240)
-        self.assertEqual(index["summed_reported_cost"]["worker_s"], 9)
+        self.assertEqual(index["summed_reported_cost"]["worker_s"], 10)
         self.assertTrue(all(not s["missing_row_ids"] for s in index["shards"]))
         self.assertNotIn("analysis_eligibility", index)
 
@@ -293,6 +308,15 @@ class ExtBlendContract(unittest.TestCase):
                 failed, = delivered["shards"][0]["unreleased_checkpoints"]
                 self.assertEqual(failed["ref"], package["kernel_ref"])
                 self.assertIsNone(failed["measured_cost"])
+
+                # Both archived snapshots contain every row. Only the retry was published.
+                (root / "RUNS.csv").write_text("id\n" + retry.name + "\n")
+                job_path.unlink()
+                (retry / "manifest.json").unlink()
+                os.utime(checkpoint / "manifest.json", (20, 20))
+                os.utime(out / "manifest.json", (10, 10))
+                self.assertEqual(jobs.prepare("renderer", release_path=source, locator=loc,
+                                              val_shard="v001", attempt=3), retry)
 
     def test_packaging_refuses_wrong_branch_and_uncommitted_worker_bytes(self):
         with tempfile.TemporaryDirectory() as tmp, packaging_checkout(Path(tmp).resolve()):

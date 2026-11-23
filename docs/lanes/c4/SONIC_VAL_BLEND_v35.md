@@ -256,6 +256,12 @@ C3-VAL24-TIMING-ISSUED-R2-C4 ghi nhận cementtttt/sc203-c3-v34-val-selector-pr5
 
 C2-233 đã giao đủ 504 bản phối selector trên 168 biến thể và 24 bài. C4 dùng đồng hồ nguyên gốc của từng arm để lập 72 hàng theo bài. PR5 chất lượng dùng một T4, C2 dùng một thiết bị trong hai T4 được cấp. Cột thời gian toàn chuỗi so sánh được còn thiếu. [Bảng thời gian VAL theo C4-v35-015](SELECTOR_TIMING_v35.md#thời-gian-phục-hồi-trên-mẫu-chọn-val)
 
+## Dựng lại chỉ mục từ bản lưu Git
+
+Để dựng chỉ mục của một mốc, dùng `RUNS.csv` và các cặp `collected/c4-val-blend/{manifest,result}.json` tại cùng commit. Lệnh `python3 scripts/lanes/c4/ext_blend_job_v35.py coverage --val` xuất JSON ra stdout. Sổ chạy giữ thứ tự phát hành khi bản lưu chỉ có hai JSON đã thu. V008 giữ 112 khóa từ đợt đầu và v030 giữ 144 khóa. [Sổ chạy](../../../outputs/lanes/c4/RUNS.csv) · [Phép thử với bản phát hành từng phần và lần chạy lại](../../../tests/lanes/c4/test_ext_blend_v35.py)
+
+C4 đã dựng lại mốc `aebe267f71` từ 158 JSON và mốc `0b3374479d` từ 162 JSON. Mỗi mốc cho cùng số byte và SHA-256 với bản đã giao khi đặt thời gian sửa tệp theo thứ tự phát hành, đảo ngược hoặc đặt bằng nhau. Hai SHA-256 lần lượt là `3af44c47c893f4d467da220ed216fd0ae2dd20301cd011053836399a023afd4a` và `1ff944efc0037dbbf6addeaa6b4d07382d9ec3cc8a69a4f7b99b4c9ad4fe85af`. [Chỉ mục ở v054/v080](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/aebe267f711b4339df9485a64a6318037d1090a0/outputs/lanes/c4/requests/v35_val_blend.json) · [Chỉ mục ở v055/v081](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/0b3374479daab70124f17b492d6091df3abf6c78/outputs/lanes/c4/requests/v35_val_blend.json)
+
 ## Lịch sử bàn giao khi C1 vận hành hai lane
 
 Đã giao 11.712/25.280 khóa chạy trên 128 bài/732 biến thể. C1-186 giữ 11.600/24.992 khóa trên 127 bài/725 biến thể. Có 112 khóa thuộc các hàng đã loại. Bản phát hành mới giữ ref, phiên bản và ID lô. Trong giai đoạn hai lane, C1 đã ghi toàn văn vào OUTBOX_C1 và con trỏ cùng ID vào INBOX_C3. Chín ID được chuyển theo đường này vẫn thuộc bản phát hành gốc của C1. Từ bàn giao C1-FOUR-LANE-TRANSFER-20261123, C4 gửi lô mới trực tiếp từ OUTBOX_C4 tới INBOX_C3. [Chỉ mục lưới](../../../outputs/lanes/c4/requests/v35_val_blend.json)
