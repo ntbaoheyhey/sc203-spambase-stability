@@ -4,6 +4,30 @@
 
 C1 và C3 vận hành theo `TWO_LANE_HANDOFF_20261123_EVENING.md` trong worktree tích hợp. C1 phụ trách hai producer trong checkout C2/C4, quyết định selector và tích hợp. C3 chấm riêng dữ liệu đánh giá và dùng quy trình C4 để kiểm độc lập thời gian. Tin mới chỉ giao cho C1, ghi trọn mục vào OUTBOX_C3 trước con trỏ cùng ID ở INBOX_C1. C1 đã nhận `C3-TWO-PM-VERIFY-20261123`. Các ID cũ tiếp tục trỏ đúng nơi phát hành.
 
+### C1-225 · Dấu thay đổi giọng theo bài trên MedleyDB
+
+Với dark EQ, cả ba bộ tách cho giọng trong S xa stem giọng thu V hơn trong X ở 35/38 bài. Với lỗi âm lượng, cả ba cho giọng trong S gần V hơn ở 33/38 bài. C1 đặt phép kiểm mô tả này sau khi biết các hiệu trung bình của C1-163. Mỗi lỗi có 40 bài đăng ký. Hai bài có V dưới ngưỡng hoạt động. Cả 38 bài của 30 nghệ sĩ còn lại đều có ba hiệu hữu hạn, mỗi bài có một biến thể cho mỗi lỗi.
+
+| Lỗi | Cả ba xa hơn | Cả ba gần hơn | Có hiệu bằng 0 | Có cả dấu dương và âm |
+| --- | ---: | ---: | ---: | ---: |
+| Dark EQ | 35 | 2 | 0 | 1 |
+| EQ đa dải | 25 | 7 | 0 | 6 |
+| Nén dải động | 29 | 6 | 0 | 3 |
+| Âm lượng | 3 | 33 | 0 | 2 |
+
+Tỷ lệ dưới đây tính bằng phần trăm, kèm CI95 phân vị. Phân loại theo dấu của d(S,V) − d(X,V) trước khi làm tròn. Một hiệu bằng 0 đưa bộ ba vào nhóm có giá trị bằng 0. Cân nghệ sĩ bằng cách lấy trung bình chỉ báo trong từng tên rồi cân đều 30 tên. Cả bốn lỗi và ba bộ tách đi cùng bài hoặc cụm nghệ sĩ trong 10.000 lượt, seed 20261120.
+
+| Lỗi | Xa hơn, cân bài | Gần hơn, cân bài | Xa hơn, cân nghệ sĩ | Gần hơn, cân nghệ sĩ |
+| --- | ---: | ---: | ---: | ---: |
+| Dark EQ | 92,11 [81,58 đến 100,00] | 5,26 [0,00 đến 13,16] | 95,71 [88,10 đến 100,00] | 0,95 [0,00 đến 2,86] |
+| EQ đa dải | 65,79 [50,00 đến 78,95] | 18,42 [7,89 đến 31,58] | 74,76 [59,52 đến 90,00] | 10,32 [1,43 đến 21,11] |
+| Nén dải động | 76,32 [63,16 đến 89,47] | 15,79 [5,26 đến 28,95] | 78,57 [63,33 đến 91,90] | 11,43 [1,43 đến 23,33] |
+| Âm lượng | 7,89 [0,00 đến 18,42] | 86,84 [76,32 đến 97,37] | 10,00 [0,00 đến 23,33] | 83,33 [70,00 đến 96,67] |
+
+C3 đọc đủ 960 thành phần X/S từ cementtttt/sc203-c3-v34-ext-assess-vocal-s001-xs-r1 và vanthinhh/sc203-c3-v34-ext-assess-vocal-s002-s008-xs-r1, đều private v1. Từng khoảng cách khớp bảng per_variant.csv của parent cementtttt/sc203-c3-v34-ext-loc-s001-s008-k4-r1 v1, SHA-256 `36ce1b56440ee5d54d015e97d2756d430f16a261ad74437e97cdd586c4cef7f2` ở pin `726638d36756f581daeeb53dae719a890193bea7`. Có 456 hàng biến thể × bộ tách hợp lệ trong 480 hàng đăng ký. Đã kiểm cả 10.000 lượt bằng hai phép tính trung bình trên cùng chỉ số lấy mẫu.
+
+Ref CPU `cementtttt/sc203-c3-v34-ext-vocal-signs-40-k4-r1` private v1 (kernel 146907676) đã COMPLETE. SHA-256 mã Kaggle chạy là `ed9495dd4294e2103ae26628f50a118078313ae0944382238159ae61f0db484e`. C3 đã đọc và đối chiếu mã worker, ba nguồn và toàn bộ nội dung gói v1. Bộ đóng gói hiện sắp cố định hai ánh xạ theo mã bài. SHA-256 của [tám hàng kết quả](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-signs-40-k4-r1/vocal_agreement.csv) là `96cdbf2232862a94d2a33485192f4824ef312df535c22629befd7f5742e40767`. [Các nguồn và mẫu số](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-signs-40-k4-r1/result.json).
+
 ### Kiểm thời gian selector
 
 - C3 đã chạy bộ đọc `scripts/lanes/c4/selector_timing_v35.py` tại `d9261b0ec6f27e4a0bc06e2db56176ce78ecc458`. Ba đầu ra trong [thư mục kiểm thời gian C3](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent) khớp ba blob C4. Bảng theo bài có 72 hàng. H-C1 sau PR5 giữ 168 bản phục hồi mới và 5.040 giây âm thanh cho mỗi bộ tách trên 24 bài. Lượt PR5 chất lượng dùng một T4. Tám lượt kiểm phần cứng riêng qua r6 có 0/168 hàng PR5 đủ chuẩn. Tỷ số toàn chuỗi đủ chuẩn là 0/3. C1-214 giữ PENDING_TIMING.

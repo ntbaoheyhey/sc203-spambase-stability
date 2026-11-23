@@ -30,12 +30,13 @@
 \maketitle
 \noindent\textbf{Internal draft. Exploratory development results.}\par
 \begin{abstract}
-We apply three vocal separators to degraded, clean, codec-round-tripped
-and restored versions of the same excerpts. All three share 802 variants
-from 115 SonicMasterDataset tracks. Each separator uses its clean-mix
-vocal estimate as reference. On 38 MedleyDB tracks, restoration increased mean vocal
-distance to recorded stems under EQ and compression and reduced it
-under volume changes. We compare an input-aware decoder (IAD) for
+Three vocal separators compare degraded, clean, codec-round-tripped and
+restored mixes on 802 paired variants from 115 SonicMasterDataset
+tracks, each separator using its clean-mix vocal estimate as reference.
+In a post hoc MedleyDB check, all three vocal estimates moved farther
+from the recorded stem after restoration on 35/38 dark-EQ, 25/38
+multiband-EQ and 29/38 compression tracks, and closer on 33/38 volume
+tracks. We compare an input-aware decoder (IAD) for
 frozen SonicMaster/Oobleck with waveform blending at matched Audiobox
 predicted quality (PQ). On the prespecified development
 FOCUS panel (28 tracks, 140 pairs), the decoder
@@ -791,12 +792,13 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-Relative to $X$, $S$ increased mean vocal distance to recorded stems under
-EQ and compression and reduced it under volume changes for all three
-separators and both weightings (Table~\ref{tab:confirm}). Pooled mean
-PQ had no match on 40 tracks. On 28 FOCUS tracks, H-C1 exceeded matched
-blend on Mel-SSIM. The SNR interval included zero. Stem and label
-ViSQOL gains were $.03635$ $[.02380,.06000]$ and $.00349$ $[.00114,.00673]$
+% C1-225, post hoc MedleyDB sign agreement at C3-v35-110.
+For multiband EQ in Table~\ref{tab:confirm}, all three vocal distances
+increased after restoration on 66\% of tracks (95\% CI 50--79\%),
+or 75\% (60--90\%) with equal artist weights (post hoc). Pooled mean PQ had no match across 40 tracks.
+On 28 FOCUS tracks, H-C1 exceeded matched blend on Mel-SSIM.
+The SNR interval spanned zero. Stem and label ViSQOL gains were
+$.03635$ $[.02380,.06000]$ and $.00349$ $[.00114,.00673]$
 (9,537 and 10,000 matches). Stems improved recovery on 17 vocal tracks.
 G1 remains closed.
 % C3-v35-046, matched_lsd_visqol.csv and C3-v35-086, ext-matched-s001-s008-k4-r1/matched.csv.

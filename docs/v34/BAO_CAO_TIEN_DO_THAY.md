@@ -1,6 +1,6 @@
 # Báo cáo tiến độ cho thầy Triết và anh Minh Quân
 
-Trên SonicMasterDataset, cả ba bộ tách đã đo cùng 802 biến thể của 115 bài, mỗi biến thể có đủ bốn phiên bản. Mỗi bộ lấy giọng do chính nó tách từ bản phối sạch làm mốc. Trên 38 bài MedleyDB có giọng thu gốc, cả ba bộ tách cho cùng chiều thay đổi khi lấy trung bình trong từng loại lỗi. So với đầu vào lỗi, khoảng cách trung bình từ giọng tách đến bản thu tăng sau phục hồi ở EQ tối, EQ đa dải và nén dải động, còn ở lỗi âm lượng thì giảm. Phần I trình bày độ lớn và CI95 của các hiệu ghép. [Mẫu giọng chung theo lô](../v35/sonic_val/README.md#mẫu-giọng-chung-của-ba-bộ-tách) · [Hiệu ghép trên MedleyDB](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-s008-k4-r1/localisation.csv)
+Trên SonicMasterDataset, cả ba bộ tách đã đo cùng 802 biến thể của 115 bài, mỗi biến thể có đủ bốn phiên bản. Mỗi bộ lấy giọng do chính nó tách từ bản phối sạch làm mốc. Sau khi biết hiệu trung bình theo từng lỗi trên MedleyDB, nhóm kiểm thêm chiều thay đổi trên từng bài trong 38 bài có giọng thu gốc. So với bản phối lỗi, cả ba bộ tách cùng đo giọng sau phục hồi xa bản thu hơn ở 35/38 bài với EQ tối, 25/38 với EQ đa dải và 29/38 với nén dải động. Với lỗi âm lượng, cả ba cùng đo giọng gần bản thu hơn ở 33/38 bài. [Mẫu giọng chung trên SonicMasterDataset](../v35/sonic_val/README.md#mẫu-giọng-chung-của-ba-bộ-tách) · [Số bài, tỷ lệ và CI95 do C3 kiểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-signs-40-k4-r1/vocal_agreement.csv)
 
 Cập nhật ngày 23/11/2026 (giờ Việt Nam). SonicMasterDataset là dữ liệu chính cho cả phép khoanh vùng và phép thử H-C1. P1 dùng 32 bài phát triển. MedleyDB cung cấp phép kiểm bổ sung với giọng thu gốc. C3 đã tính lại các hiệu thực nghiệm được trích từ điểm gốc. CI95 chính của hiệu thực nghiệm lấy bài nhạc làm đơn vị độc lập. Phép kiểm độ nhạy trên MedleyDB lấy lại nghệ sĩ. CI95 của power lượng hóa sai số Monte Carlo khi lấy lại bài theo phân bố DEV_FIT. Các số DEV_FIT là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster.
 
@@ -92,6 +92,28 @@ Khi cân đều 30 nghệ sĩ, hiệu S − X vẫn dương ở cả ba bộ tá
 | Âm lượng | Nghệ sĩ | −0,34383 [−0,41920 đến −0,26328] | −0,36067 [−0,43435 đến −0,28243] | −0,33418 [−0,41002 đến −0,25479] |
 
 Khoảng cách được đo ở mức âm gốc, nên hiệu S − X cũng phản ánh thay đổi mức âm. Dấu của hiệu cho biết chiều thay đổi khoảng cách tới giọng thu. Cảm nhận giọng robot hoặc rè cần phép nghe ở P3. Hai stem dưới ngưỡng thuộc *Goodbye Bolero* và *You Listen*. Chúng tạo 24 hàng biến thể × bộ tách bị loại, tương ứng 48 thành phần X/S. [Các thành phần dưới ngưỡng](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-s008-k4-r1/missing.csv) · [Nguồn điểm và phạm vi](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-s008-k4-r1/result.json) · [Định nghĩa khoảng cách](../../scripts/v29/localisation_metric_helpers.py)
+
+**Ba bộ tách có đồng thuận về chiều thay đổi trên từng bài?** Nhóm đặt phép kiểm mô tả này sau khi biết 12 hiệu trung bình theo lỗi ở bảng trên. Với mỗi bài và mỗi lỗi, C3 so khoảng cách từ giọng tách của bản SonicMaster phục hồi S tới giọng thu gốc V với khoảng cách từ giọng tách của bản lỗi X tới cùng V. Cả 38 bài có stem hoạt động đều có đủ ba hiệu hữu hạn trên từng lỗi. Hiệu dương ở cả ba bộ tách nghĩa là giọng sau phục hồi xa V hơn theo cả ba phép đo. Hiệu âm ở cả ba nghĩa là gần hơn. [Quyết định C1-225](../v33/DECISIONS.md) · [Số bài, tỷ lệ và CI95 do C3 kiểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-signs-40-k4-r1/vocal_agreement.csv)
+
+| Lỗi ở bản phối đầu vào | Cả ba cùng xa giọng thu hơn sau phục hồi | Cả ba cùng gần hơn | Có dấu trái nhau | Có hiệu bằng 0 |
+|---|---:|---:|---:|---:|
+| EQ tối | 35 | 2 | 1 | 0 |
+| EQ đa dải | 25 | 7 | 6 | 0 |
+| Nén dải động | 29 | 6 | 3 | 0 |
+| Âm lượng | 3 | 33 | 2 | 0 |
+
+EQ đa dải có nhiều bài trái dấu nhất trong bốn lỗi. Trên sáu bài này, ít nhất một bộ tách cho thấy giọng gần V hơn sau phục hồi và một bộ khác cho thấy giọng xa V hơn. Bảng dưới cân đều 38 bài hoặc tính tỷ lệ trong từng nghệ sĩ rồi cân đều 30 nghệ sĩ. Mỗi CI95 dùng 10.000 lượt lấy lại theo đơn vị tương ứng, giữ ba bộ tách và bốn lỗi đi cùng nhau.
+
+| Lỗi ở bản phối đầu vào | Đơn vị cân | Cả ba cùng xa giọng thu hơn, % [CI95] | Cả ba cùng gần hơn, % [CI95] |
+|---|---|---:|---:|
+| EQ tối | Bài | 92,11 [81,58 đến 100,00] | 5,26 [0,00 đến 13,16] |
+| EQ tối | Nghệ sĩ | 95,71 [88,10 đến 100,00] | 0,95 [0,00 đến 2,86] |
+| EQ đa dải | Bài | 65,79 [50,00 đến 78,95] | 18,42 [7,89 đến 31,58] |
+| EQ đa dải | Nghệ sĩ | 74,76 [59,52 đến 90,00] | 10,32 [1,43 đến 21,11] |
+| Nén dải động | Bài | 76,32 [63,16 đến 89,47] | 15,79 [5,26 đến 28,95] |
+| Nén dải động | Nghệ sĩ | 78,57 [63,33 đến 91,90] | 11,43 [1,43 đến 23,33] |
+| Âm lượng | Bài | 7,89 [0,00 đến 18,42] | 86,84 [76,32 đến 97,37] |
+| Âm lượng | Nghệ sĩ | 10,00 [0,00 đến 23,33] | 83,33 [70,00 đến 96,67] |
 
 **Tách rồi phục hồi có giúp giọng hát không?** Nhánh N của Method B đã đóng theo luật khoanh vùng. Trong D3, hai cách phối dùng chung giọng mà SonicMaster đã phục hồi từ đầu vào lỗi X. SEP_SM ghép giọng đó với phần nhạc nền của X cũng đã qua phục hồi. SEP_SM_V ghép với phần nền còn lại khi lấy bản phối S trừ đi giọng tách từ S. [Cách tạo hai bản phối](../../src/lanes/c4/baselines/v33_transforms.py)
 

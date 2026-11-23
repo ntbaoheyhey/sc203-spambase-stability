@@ -1,5 +1,6 @@
 """Paired by-song and by-artist tables from the C1-163 original scalar checkpoints."""
 import csv
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -136,6 +137,111 @@ def localise(spec, scores, reasons=None):
     return table, detail
 
 
+def finite_distance(value):
+    if value is None or value == '':
+        return None
+    number = float(value)
+    return number if math.isfinite(number) else None
+
+
+def vocal_direction(changes):
+    """Classify a paired triplet before rounding. A tie takes precedence over mixed signs."""
+    if any(value is None or not math.isfinite(value) for value in changes):
+        return 'missing'
+    if any(value == 0 for value in changes):
+        return 'zero'
+    if all(value > 0 for value in changes):
+        return 'positive'
+    if all(value < 0 for value in changes):
+        return 'negative'
+    return 'mixed'
+
+
+def agreement_rates(classes, catalog, active):
+    songs = sorted(sid for sid in catalog if active[sid])
+    artists = [catalog[sid]['credited_artist'] for sid in songs]
+    # Third channel counts paired songs. Each draw samples a whole four-fault array.
+    flags = np.zeros((len(songs), len(EFFECTS), 3))
+    counts = []
+    for col, fault in enumerate(EFFECTS):
+        labels = [classes[sid, fault] for sid in songs]
+        for idx, label in enumerate(labels):
+            flags[idx, col] = (label == 'positive', label == 'negative', label != 'missing')
+        n = {label: labels.count(label) for label in ('positive', 'negative', 'zero', 'mixed', 'missing')}
+        paired = sum(n[k] for k in ('positive', 'negative', 'zero', 'mixed'))
+        if paired + n['missing'] != len(songs):
+            raise ValueError('Invalid paired vocal classification')
+        counts.append(dict(fault=fault, registered_songs=len(catalog), reference_inactive=len(catalog)-len(songs),
+                           active_songs=len(songs), missing_or_nonfinite=n['missing'], paired_songs=paired,
+                           paired_artists=len({artist for artist, label in zip(artists, labels) if label != 'missing'}),
+                           all_positive=n['positive'], all_negative=n['negative'], any_zero=n['zero'], mixed=n['mixed']))
+
+    def rates(totals):
+        numerator, denominator = totals[..., :2], totals[..., 2:]
+        return np.divide(numerator, denominator, out=np.full_like(numerator, np.nan), where=denominator > 0)
+
+    table = []
+    for weight in ('song', 'artist'):
+        if songs:
+            units = population(flags, artists, weight).copy()
+            # Each contributing artist has one vote after averaging their paired songs.
+            units[..., :2] = np.nan_to_num(rates(units))
+            units[..., 2] = units[..., 2] > 0
+            index = indices(len(units))
+            observed = rates(units.mean(axis=0))
+            draws = rates(draw_means(units, index))
+            direct = rates(units[index].mean(axis=1))
+            if not np.allclose(draws, direct, rtol=0, atol=2e-12, equal_nan=True):
+                raise ValueError('Paired cluster bootstrap differs on independent readback')
+        for col, count in enumerate(counts):
+            row = dict(count, weighting=weight, draws=DRAWS if songs else 0, seed=SEED)
+            ok = np.isfinite(draws[:, col, 0]) if songs else np.zeros(0, dtype=bool)
+            row['valid_draws'] = int(ok.sum())
+            for pos, label in enumerate(('positive', 'negative')):
+                values = draws[ok, col, pos] if songs else []
+                estimate = float(observed[col, pos]) if count['paired_songs'] else None
+                lo, hi = point_and_interval(values)
+                row.update({label+'_rate': estimate, label+'_ci95_low': lo, label+'_ci95_high': hi})
+            table.append(row)
+    return table
+
+
+def vocal_agreement(spec, scores, detail):
+    catalog = spec['catalog']
+    active = {r['source_id']: r['active'] for r in spec['clean']}
+    if set(active) != set(catalog) or any(active[r['source_id']] != r['active'] for r in spec['clean']):
+        raise ValueError('Reference activity differs across analysis separators')
+    recipe = {r['row_id']: (r['source_id'], r['effect']) for r in spec['rows']}
+    if (len(recipe) != len(spec['rows']) or len(set(recipe.values())) != len(recipe)
+            or set(recipe.values()) != {(s, f) for s in catalog for f in EFFECTS}):
+        raise ValueError('Expected one registered variant per song and fault')
+    expected = {(key, arm, model) for key in recipe for arm in ('X', 'S') for model in MODELS}
+    if set(scores) != expected:
+        raise ValueError('Original X/S checkpoints differ from the registered keys')
+    paired = {}
+    for r in detail:
+        key, model = r['row_id'], r['model']
+        sid, fault = recipe[key]
+        if ((sid, fault) != (r['source_id'], r['effect']) or model not in MODELS
+                or r['credited_artist'] != catalog[sid]['credited_artist']
+                or r['active'] != str(active[sid]) or (key, model) in paired):
+            raise ValueError('Unpaired or repeated row in the original distance table')
+        x, s = (finite_distance(r['d_'+arm]) for arm in ('X', 'S'))
+        rx, rs = (finite_distance(scores[key, arm, model]['distance']) for arm in ('X', 'S'))
+        if (x, s) != (rx, rs):
+            raise ValueError('Published distance differs from the original X/S checkpoint')
+        delta = None if s is None or x is None else finite_distance(s-x)
+        # Check the subtraction against a direct comparison of the unrounded checkpoint pair.
+        sign = None if rs is None or rx is None else int(rs > rx) - int(rs < rx)
+        if delta is not None and int(delta > 0) - int(delta < 0) != sign:
+            raise ValueError('Direction differs on original checkpoint readback')
+        paired[key, model] = delta
+    if len(paired) != len(recipe) * len(MODELS):
+        raise ValueError('Missing published row for a registered variant and separator')
+    classes = {pair: vocal_direction([paired[key, m] for m in MODELS]) for key, pair in recipe.items()}
+    return agreement_rates(classes, catalog, active)
+
+
 def matched_tables(spec,scores):
     from sonic_val_precision_v35 import matched
     all_tables=[];source_points=[]
@@ -264,7 +370,10 @@ def main(spec,out):
     for ref in spec['refs']:
         slug=ref.split('/')[1]
         path,=[p for p in root.rglob('ext_scores/records.jsonl') if slug in p.parts]
-        summary=json.loads((path.parent/'result.json').read_text())
+        raw_summary=(path.parent/'result.json').read_bytes()
+        if spec['part']=='vocal-agreement' and hashlib.sha256(raw_summary).hexdigest()!=spec['result_sha256'][ref]:
+            raise ValueError('Original vocal checkpoint status differs from the published version')
+        summary=json.loads(raw_summary)
         if summary['design_commit']!=spec['design']:raise ValueError('Another design in score source')
         for missing_key,role,reason in summary.get('missing_at_release',[]):
             reasons[missing_key,role,'release']=reason
@@ -293,6 +402,23 @@ def main(spec,out):
             if 'distance' in vals and vals['distance'] is not None and abs(vals['distance']-vals['distance_k4'])>2e-12:
                 raise ValueError('Original vocal distance disagrees with K4')
             scores[slot]=vals
+    if spec['part']=='vocal-agreement':
+        ref=spec['agreement_parent']
+        parent,=[p for p in root.rglob('ext_analysis/per_variant.csv') if ref.split('/')[1] in p.parts]
+        raw=parent.read_bytes()
+        if (hashlib.sha256(raw).hexdigest()!=spec['detail_sha256']
+                or hashlib.sha256(parent.with_name('result.json').read_bytes()).hexdigest()!=spec['result_sha256'][ref]):
+            raise ValueError('Distance table or parent status differs from the registered K4 export')
+        with parent.open(newline='') as stream, threadpool_limits(limits=1):
+            table=vocal_agreement(spec,scores,csv.DictReader(stream))
+        write(out/'vocal_agreement.csv',table)
+        report=dict(status='COMPLETE', decision='C1-225', design=spec['design'], part=spec['part'],
+                    ref=spec['ref'], source_pin=spec['source_pin'], source_versions=spec['source_versions'],
+                    result_sha256=spec['result_sha256'], per_variant_sha256=spec['detail_sha256'],
+                    raw_xs_slots=len(scores), detail_rows=len(spec['rows'])*len(MODELS), summary_rows=len(table),
+                    bootstrap_draws=DRAWS, seed=SEED, gpu_hours=0)
+        (out/'result.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+        return
     missing=[]
     for item in spec['rows']:
         key,sid=item['row_id'],item['source_id']
