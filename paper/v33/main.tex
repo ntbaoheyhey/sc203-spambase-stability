@@ -31,9 +31,9 @@
 \noindent\textbf{Internal draft. Exploratory development results.}\par
 \begin{abstract}
 We apply three vocal separators to degraded, clean, codec-round-tripped
-and restored versions of the same excerpts. Each separator has paired
-measurements on 115 SonicMasterDataset tracks against its clean-mix
-vocal estimate. On 38 MedleyDB tracks, restoration increased vocal
+and restored versions of the same excerpts. All three share 802 variants
+from 115 SonicMasterDataset tracks. Each separator uses its clean-mix
+vocal estimate as reference. On 38 MedleyDB tracks, restoration increased vocal
 distance to recorded stems under EQ and compression and reduced it
 under volume changes. We compare an input-aware decoder (IAD) for
 frozen SonicMaster/Oobleck with waveform blending at matched Audiobox
@@ -689,15 +689,15 @@ was 0.09, 0.47, 2.77, 10.55 and 22.91\% (Monte Carlo 95\%
 interval at 256, 22.10--23.74\%).
 
 % C1-148: dft0_pq_power.csv, ZERO, represented label profiles.
-FIT label profiles covered 231/256 gate tracks. Pooling seven singleton
-profiles gave 21.79\% PQ power at zero shift ($n=231$, margin
-$-0.05$, $\alpha=0.0125$).
+Pooling seven singleton FIT label profiles gave 21.79\% zero-shift
+PQ power on 231/256 gate tracks (margin $-0.05$, $\alpha=0.0125$).
 
-% C1-161 / C3-v35-059. Independent clean-reference levels and paired changes.
-Four inputs cover 211 vocal VAL tracks/1,477 variants. Each separator
-paired 115/802 against its own $z(C)$ (113/788, 111 credited artists).
-For H-C1 versus blend, all three share 126/133 E001 variants on
-19 tracks before PQ matching. MedleyDB uses recorded stems.
+% C3-VAL-QUARTET-JOINT-SUPPORT-C1 and C3-VAL-E001-VOCAL-COMMON-126-C1.
+Across separators, 114 vocal VAL tracks contribute seven quartets
+and floors, one contributes four and 96 contribute none (802/1,477
+variants). Each separator uses its own $z(C)$. Artist weights retain 113
+tracks/788 variants from 111 artists. The method comparison shares
+126/133 E001 variants from 19 tracks before PQ matching.
 
 \begin{table}[!ht]
 \centering
@@ -733,11 +733,11 @@ H-C1 & $.955$ & $.935$ & $.921$\\
 \end{tabular*}
 \endgroup
 % C3-EXT-QUARTET40-K4-R1-C1: ext-loc-s001-s008-k4-r1/localisation.csv.
-\caption{Vocal distance to recorded stems on 38 tracks with active vocals.
-$X$ is the degraded mix, $C$ the clean mix, $C_v$ its VAE round trip,
-and $S$ the SonicMaster restoration of $X$. Positive means farther from
-the stem. Each fault contributes one variant per track. Pointwise 95\%
-intervals use 10,000 track or artist draws.}
+\caption{Vocal distance to recorded stems on 38 tracks, one variant per
+fault per track. $X$ is the degraded mix, $C$ the clean mix, $C_v$ its
+VAE round trip and $S$ the SonicMaster restoration of $X$. Positive
+effects mean farther from the stem. Pointwise 95\% intervals use
+10,000 track or artist draws.}
 \label{tab:confirm}
 \end{table}
 
@@ -750,8 +750,7 @@ randomized blocks (14 trials, two repeats). We report participation,
 exclusions and three within-listener contrasts averaged over tracks.
 Intervals resample tracks with listeners fixed.
 
-\subsection{Limitations and Interpretation}
-One codec and restorer, synthetic errors and possible artist or
+\noindent\textbf{Limitations.} One codec and restorer, synthetic errors and possible artist or
 training overlap limit transfer to historical recordings.
 
 % C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv.

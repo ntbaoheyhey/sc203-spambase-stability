@@ -235,15 +235,23 @@ Bốn bài có đủ 17 đầu vào nhưng thiếu tên nghệ sĩ. Khi yêu c�
 
 C3-VAL-E001-VOCAL-COMMON-126-C1 xác minh ba bộ tách có cùng 126 row_id trong 133 biến thể có giọng của E001 khi so H-C1 với blend trước ghép PQ. Có 17 bài đủ bảy biến thể, một bài có bốn và một bài có ba. Lô A thiếu bốn hàng và lô B thiếu ba hàng khác. Hai checkpoint gốc có lần lượt 2.867 và 2.814 ô READY, còn 304/5.985 ô của H-C1 và 14 mức blend nội suy trên bảy hàng này. X và S dùng số đo gốc của phép khoanh vùng. [Độ phủ lô A](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-vocal-e001-hc1-blend-a-r1/coverage.csv) · [Độ phủ lô B](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-vocal-e001-blend-b-r1/coverage.csv)
 
-C3-VAL-QUARTET-INPUT-COVERAGE-C1 xác nhận cả 1.477 biến thể của 211 bài có giọng đều có bản phối lỗi X, bản phối sạch C, bản sạch qua VAE Cv và bản SonicMaster phục hồi S trên đúng cùng đoạn. Có 207 bài/1.449 biến thể thuộc 196 tên nghệ sĩ. C3 đã đối chiếu SHA của X giữa stage và PR5, liên kết S với cùng điều kiện lỗi, và liên kết Cv với C. Các phép đo theo từng bộ tách có tiến độ dưới đây. [Mẫu đánh giá C1-186](evaluation_c1_186.jsonl) · [Nguồn của bốn phiên bản](pr5_releases.json) · [Số hàng ghép đủ ở từng bộ tách](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
+### Mẫu giọng chung của ba bộ tách
 
-| Nhóm lô | Bài có đủ bản lỗi, bản sạch, bản sạch qua VAE và bản phục hồi | Biến thể đủ bốn đầu vào | Biến thể đã đo đủ bốn phiên bản và sàn ở mỗi bộ tách |
-|---|---:|---:|---:|
-| E001 | 19 | 133 | 133 |
-| E002–E004 | 57 | 399 | 354 |
-| E005–E008 | 65 | 455 | 315 |
-| E009–E012 | 70 | 490 | 0 |
-| Toàn bộ | 211 | 1.477 | 802 |
+Cả 211 bài có giọng và 1.477 biến thể đã có bản phối lỗi X, bản phối sạch C, bản sạch qua VAE Cv và bản SonicMaster phục hồi S trên cùng đoạn. Trong mẫu đầu vào này, 207 bài/1.449 biến thể có ghi công cho 196 nghệ sĩ. C3 đã ghép X và S với cùng điều kiện lỗi, Cv với cùng bản sạch. [Quần thể C1-186](evaluation_c1_186.jsonl) · [Bốn bản phát hành đầu vào](pr5_releases.json)
+
+**Cả ba bộ tách có phép đo của bốn phiên bản và sàn trên đúng cùng 802 biến thể của 115 bài.** C3 lấy giao sáu tập mã biến thể trong bảng thành viên gốc, gồm phép so bốn phiên bản và phép đo sàn cho mỗi bộ tách. Mỗi bộ dùng giọng do chính nó tách từ bản sạch, z(C), làm tham chiếu. Trong 115 bài, 114 bài góp đủ bảy biến thể và một bài E004 góp bốn. Khi cân đều bài, bốn biến thể đã đo xác định trung bình của bài E004. Còn 96 bài chưa góp biến thể. Hai cách cân cần ghi công cùng giữ 113 bài/788 biến thể của 111 nghệ sĩ. [Độ phủ theo panel, bộ tách và cách cân](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
+
+| Lô | Bài có bốn đầu vào | Biến thể có bốn đầu vào | Biến thể đo đủ ở cả ba bộ tách | Bài đủ bảy | Bài đủ một phần | Bài chưa có hàng ghép |
+|---|---:|---:|---:|---:|---:|
+| E001–E003 | 58 | 406 | 406 | 58 | 0 | 0 |
+| E004 | 18 | 126 | 81 | 11 | 1 | 6 |
+| E005–E006 | 33 | 231 | 231 | 33 | 0 | 0 |
+| E007 | 18 | 126 | 84 | 12 | 0 | 6 |
+| E008 | 14 | 98 | 0 | 0 | 0 | 14 |
+| E009–E012 | 70 | 490 | 0 | 0 | 0 | 70 |
+| Toàn bộ | 211 | 1.477 | 802 | 114 | 1 | 96 |
+
+C3-VAL-QUARTET-JOINT-SUPPORT-C1 xác nhận 13 hàng của tệp kỹ thuật `val_tables/coverage.csv` trong `cementtttt/sc203-c3-v34-val-tables-quartet-support-r1` private v1, SHA-256 `afec324ccd86734089f11076bafcc6762dd632a4f3990702743d5e3c5bd3f48f`. Trong 675 biến thể còn cần đo, E004 có 45, E007 có 42, E008 có 98 và E009–E012 có 490. C3 giữ trị số khoảng cách và sàn trên Kaggle qua quyết định chọn bộ tách.
 
 **Tái tạo bảng độ phủ từ nhánh tích hợp.** Ở mốc C3 `82d118dac6` và C4 `abfecea916`, chạy tại gốc worktree C1 trong môi trường Python của dự án có NumPy. Lệnh đọc trạng thái phép đo và các manifest đã tích hợp. Mười hàng kết quả phải khớp bảng theo lô và theo panel.
 
