@@ -1,0 +1,108 @@
+"""Count shared vocal-quartet rows in an original private VAL membership table."""
+import csv
+import hashlib
+import io
+import json
+from collections import Counter
+from pathlib import Path
+
+
+def quartet_coverage(members, published, roster, models, shards):
+    cells = {(analysis, model) for analysis in ('localisation', 'separator_floor') for model in models}
+    seen = {cell: set() for cell in cells}
+    finite = {cell: set() for cell in cells}
+
+    def selected(row):
+        return (row['analysis'] in ('localisation', 'separator_floor')
+                and row['panel'] == 'vocal' and row['weighting'] == 'equal_track_all')
+
+    for row in filter(selected, members):
+        cell = row['analysis'], row['separator']
+        key = row['row_id']
+        if cell not in cells or key not in roster or key in seen[cell]:
+            raise ValueError('Unexpected or duplicate quartet membership row')
+        registered = roster[key]
+        if (row['source_id'] != registered['source_id'] or row['credited_artist'] != registered['credit']
+                or row['included'] not in ('True', 'False') or row['finite_paired'] != row['included']):
+            raise ValueError('Membership differs from the registered identity or equal-track inclusion')
+        seen[cell].add(key)
+        if row['included'] == 'True':
+            finite[cell].add(key)
+
+    checked = set()
+    for row in filter(selected, published):
+        cell = row['analysis'], row['separator']
+        if cell not in cells or cell in checked or seen[cell] != roster.keys():
+            raise ValueError('Incomplete quartet membership or duplicate coverage cell')
+        tracks = {roster[key]['source_id'] for key in finite[cell]}
+        if (int(row['eligible_variants']) != len(roster) or int(row['finite_paired_tracks']) != len(tracks)
+                or int(row['finite_paired_variants']) != len(finite[cell])):
+            raise ValueError('Per-separator membership differs from the original coverage export')
+        checked.add(cell)
+    if checked != cells:
+        raise ValueError('Missing original quartet or floor coverage')
+
+    quartet = [finite['localisation', model] for model in models]
+    floors = [finite['separator_floor', model] for model in models]
+    if any(not floor <= paired for floor, paired in zip(floors, quartet)):
+        raise ValueError('A separator floor requires a finite quartet on the same row')
+    common = set.intersection(*quartet)
+    any_quartet = set.union(*quartet)
+    common_floor = set.intersection(common, *floors)
+    result = []
+    for shard in (*shards, 'all'):
+        keys = {k for k, r in roster.items() if shard == 'all' or r['shard'] == shard}
+        tracks = Counter(roster[k]['source_id'] for k in keys)
+        joint = keys & common_floor
+        retained = Counter(roster[k]['source_id'] for k in joint)
+        whole = sum(retained[s] == count for s, count in tracks.items())
+        known = [roster[k] for k in joint if roster[k]['credit']]
+        row = dict(shard=shard, eligible_tracks=len(tracks), eligible_variants=len(keys))
+        for model, paired in zip(models, quartet):
+            row[model + '_quartet_variants'] = len(keys & paired)
+        row.update(common_quartet_tracks=len({roster[k]['source_id'] for k in keys & common}),
+                   common_quartet_variants=len(keys & common),
+                   some_but_not_all_separators=len((keys & any_quartet) - common),
+                   common_quartet_floor_tracks=len(retained), common_quartet_floor_variants=len(joint),
+                   tracks_all_variants=whole, tracks_some_variants=len(retained) - whole,
+                   tracks_no_variants=len(tracks) - len(retained),
+                   credit_known_tracks=len({r['source_id'] for r in known}),
+                   credit_known_variants=len(known), distinct_credits=len({r['credit'] for r in known}))
+        result.append(row)
+    return result
+
+
+def main(spec, out):
+    cwd = Path.cwd()
+    root = cwd.parent / 'input'
+    if cwd.parent != Path(cwd.anchor) / 'kaggle' or cwd.name != 'working' or not root.is_dir():
+        raise RuntimeError('Read assessment membership on private Kaggle')
+    parent = spec['source_table']
+    slug = parent['ref'].split('/')[1]
+    paths = [p for p in root.rglob('val_tables/status.json') if slug in p.parts]
+    if len(paths) != 1:
+        raise ValueError('Expected one original private table')
+    folder = paths[0].parent
+    raw = paths[0].read_bytes()
+    coverage = (folder / 'coverage.csv').read_bytes()
+    if (hashlib.sha256(raw).hexdigest() != parent['status_sha256']
+            or hashlib.sha256(coverage).hexdigest() != parent['coverage_sha256']):
+        raise ValueError('The mounted source table differs from the collected version')
+    original = json.loads(raw)
+    if original['ref'] != parent['ref'] or original['status'] != 'COMPLETE':
+        raise ValueError('Unexpected source table identity or state')
+    membership = (folder / 'membership.csv').read_bytes()
+    rows = quartet_coverage(csv.DictReader(io.StringIO(membership.decode())),
+                            csv.DictReader(io.StringIO(coverage.decode())),
+                            spec['roster'], spec['models'], spec['shards'])
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / 'coverage.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    status = {k: original[k] for k in ('role', 'execution_manifest_sha256', 'analysis_manifest_sha256',
+                                         'credit_sha256')}
+    status.update(status='COMPLETE', ref=spec['ref'], source_table=parent,
+                  membership_sha256=hashlib.sha256(membership).hexdigest(), numeric_values_released=False,
+                  summary_rows={'coverage': len(rows)})
+    (out / 'status.json').write_text(json.dumps(status, indent=2) + '\n')

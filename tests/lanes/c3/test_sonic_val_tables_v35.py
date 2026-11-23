@@ -13,12 +13,40 @@ from run_sonic_val_analysis_v35 import registered_credits
 from run_sonic_eval_v35 import SHARDS, stage_spec
 from sonic_val_tables_v35 import ANY_FOCUS_SINGLE, ARMS, H, MODELS, SEED, WEIGHTINGS, ValTables, evaluation_tables, group_tracks
 from sonic_val_eligibility_v35 import AnalysisPopulation
+from sonic_quartet_coverage_v35 import quartet_coverage
 
 
 class ValTableTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.roster=stage_spec(SHARDS)['rows']
+
+    def test_joint_quartet_counts_use_row_ids_and_require_the_floor_separately(self):
+        roster = {s + str(i): dict(source_id=s, credit='' if s == 'b' else s.upper(), shard='e001')
+                  for s in 'abc' for i in (1, 2)}
+        models = ('htdemucs', 'scnet_small', 'melband_kj')
+        common = {'a1', 'a2', 'b1', 'c1'}
+        members, margins = [], []
+        for model, extra in zip(models, ('c2', 'b2', 'c2')):
+            for analysis in ('localisation', 'separator_floor'):
+                keys = common | {extra}
+                if model == 'htdemucs' and analysis == 'separator_floor':
+                    keys.remove('c1')
+                cell = dict(analysis=analysis, separator=model, panel='vocal', weighting='equal_track_all')
+                margins.append(dict(cell, eligible_variants=len(roster), finite_paired_variants=len(keys),
+                                    finite_paired_tracks=len({roster[k]['source_id'] for k in keys})))
+                for key, track in roster.items():
+                    members.append(dict(cell, row_id=key, source_id=track['source_id'],
+                                        credited_artist=track['credit'], included=str(key in keys),
+                                        finite_paired=str(key in keys)))
+        total = quartet_coverage(members, margins, roster, models, ['e001'])[-1]
+        self.assertEqual([total[m + '_quartet_variants'] for m in models], [5, 5, 5])
+        self.assertEqual((total['common_quartet_variants'], total['common_quartet_floor_variants']), (4, 3))
+        self.assertEqual((total['tracks_all_variants'], total['tracks_some_variants'], total['tracks_no_variants']),
+                         (1, 1, 1))
+        self.assertEqual((total['some_but_not_all_separators'], total['credit_known_variants']), (2, 2))
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            quartet_coverage(members[1:], margins, roster, models, ['e001'])
 
     def test_c1_177_production_tables(self):
         summary,rows=run_fixture(draws=701)
