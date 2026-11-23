@@ -1,0 +1,290 @@
+{
+  "requests": [
+    "C1-190",
+    "C1-214",
+    "C1-229",
+    "C1-230"
+  ],
+  "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8",
+  "version": 1,
+  "kernel_id": 146925093,
+  "private": true,
+  "platform_status": "COMPLETE",
+  "independent_viewer": "vanthinhh",
+  "viewer_utc": "2026-11-23T17:20:42.046523+00:00",
+  "producer_collected_utc": "2026-11-23T17:19:50.170231+00:00",
+  "source_sha256": "5fbb1e3d2d4b9c8ff8a85b54280e7c0e425b5c45d490efbb76934181ff885636",
+  "producer_package_commit": "3311f6447ee1fc210a9770c962564866b51068cc",
+  "attempt_id": "929966281ab447f599f8693b433cb638",
+  "output_files": 574,
+  "original_json": {
+    "929966281ab447f599f8693b433cb638_frozen_hardware_check.json": {
+      "bytes": 802,
+      "sha256": "1f8a66a67addecaf458c000292b0da4514323220b147ce5d4068d08145b39716"
+    },
+    "929966281ab447f599f8693b433cb638_frozen_manifest.json": {
+      "bytes": 209747,
+      "sha256": "045d66e5ac56b03b7ab6578b87ed8fa28e8da78118455dcc948e99a05abf33f3"
+    },
+    "device_pair.json": {
+      "bytes": 4254,
+      "sha256": "88efa63367c0712fa53ea08d09717dc9377dbfaf6e5a552864bda1bc6975ad0e"
+    },
+    "gate_child.json": {
+      "bytes": 1053,
+      "sha256": "d4916b5d117c4a21c5ada5373adaaadada82f728d3fcfb887687e84216b65640"
+    },
+    "gate_parent.json": {
+      "bytes": 2671,
+      "sha256": "9e57096b0e3f3d34c6ddb21cb6a4ce29f36f9ad0aa67723ede8c3cb4d13ff8cb"
+    },
+    "gate_spawn.json": {
+      "bytes": 1144,
+      "sha256": "d16b3f7b17b5a77bd971b711a0a8be2fcff1127b9b8f84a4f9c000db733bbf70"
+    },
+    "hardware_check.json": {
+      "bytes": 854,
+      "sha256": "1b48e43c47f8fdead1293cbcbc77977376724b27a540febf5491052f6535d21d"
+    },
+    "manifest.json": {
+      "bytes": 209799,
+      "sha256": "c0a2980f3cdd811e1cb2946c0af465c1e265da57c55a1071041e0788568e2283"
+    },
+    "runtime_preparation.json": {
+      "bytes": 708,
+      "sha256": "d9218e972f422a244bb7f37e03ae7e2beec641612cfb01d3d0cafe426ff90c16"
+    }
+  },
+  "roster": {
+    "role": "separator_selection",
+    "sha256": "b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee",
+    "native_stage": {
+      "ref": "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+      "version": 1,
+      "manifest_sha256": "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662"
+    },
+    "tracks": 24,
+    "variants": 168,
+    "rows_per_track": 7,
+    "all_row_ids_source_ids_prompts_ordered_faults_match": true,
+    "manifest_order_matches_registration": true,
+    "stage_x_digests_matched": 168
+  },
+  "pr5": {
+    "status": "FINAL",
+    "manifest_sha256": "c0a2980f3cdd811e1cb2946c0af465c1e265da57c55a1071041e0788568e2283",
+    "requested": 168,
+    "ready": 168,
+    "new": 168,
+    "reused": 0,
+    "eligible_tracks": 24,
+    "eligible_rows": 168,
+    "listed_locators_per_role": {
+      "x": 168,
+      "s": 168,
+      "latent": 168
+    },
+    "media_verification": "Exact output paths, manifest digests and 168 X digests against the native stage. Media stayed on the private worker.",
+    "worker_s": 2243.521348986,
+    "worker_setup_s": 47.599877688,
+    "model_load_s": 33.308412433,
+    "from_model_load_to_export_s": 2195.921471298,
+    "pr5_s_per_native_audio_s": 0.43569870462261906,
+    "native_audio_s": 5040,
+    "per_row_sums_s": {
+      "input_io_s": 26.41679504,
+      "pr5_inference_s": 2122.060379251,
+      "output_io_s": 13.816039489,
+      "row_wall_s": 2162.29321378
+    },
+    "max_per_row_accounting_error_s": 0.0
+  },
+  "hardware": {
+    "status": "ELIGIBLE",
+    "driver": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "cuda": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "matched_driver_cuda_uuids": [
+      "4c324027-0c61-de9d-61dd-ccc00c2efdd1",
+      "9cd56912-68c8-c14d-d0f6-0465771eadb6"
+    ],
+    "configuration": {
+      "allocated_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "active_device": "cuda:0",
+      "batch_rows": 1,
+      "native_seconds_per_row": 30,
+      "precision": "FP32",
+      "tf32": true,
+      "amp": false,
+      "warm_up_rows": 0,
+      "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+      "timing_protocol": "C4-v35-015",
+      "matches_registered_hardware": true,
+      "active_gpu": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "chunk_starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ]
+    },
+    "parent_pid": 38,
+    "diagnostic_child_pid": 39,
+    "gate_child_pid": 54
+  },
+  "runtime_preparation": {
+    "status": "COMPLETE",
+    "installed": true,
+    "bootstrap": {
+      "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+      "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+      "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441"
+    },
+    "archive_sha256": "9d2fd976c0eb7c40f5117d591c295579a80a03c248237f1f917d6afd137ce352",
+    "expected_sha256": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "elapsed_s": 59.302697924,
+    "ends_before_gate_s": 4.473654935,
+    "accounting": "Separate pre-gate interval outside the measured PR5 stage."
+  },
+  "clock_binding": {
+    "parent_shared_sample_sha256": "56206bfc28b8fb8716f2f24d011a466c8042162c880af6282f69c35940e82725",
+    "monotonic_ns": {
+      "preparation_start": 176379032890,
+      "preparation_end": 235681730814,
+      "parent_trace_start": 240137630159,
+      "gate_start": 240155385749,
+      "parent_read_start": 240190242294,
+      "parent_read_end": 240190284496,
+      "parent_trace_stop": 240190391436,
+      "parent_call_start": 240190591615,
+      "gate_child_start": 240250755673,
+      "gate_child_end": 242004656662,
+      "parent_call_end": 242455569779,
+      "gate_end": 242455863961
+    },
+    "device_pair_diagnostic_s": 4.189135878999991,
+    "allocation_check_s": 2.300478212,
+    "parent_call_s": 2.264978164,
+    "gate_child_s": 1.753900989,
+    "exec_and_python_mask_matched": true,
+    "child_interval_contained_in_parent_call": true,
+    "allocated_gate_bound_to_parent": true,
+    "issued_hardware_and_manifest_bound": true
+  },
+  "prior_timing_attempts": [
+    {
+      "ref": "cementtttt/sc203-c3-v34-val-selector-pr5-24-r2",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "0c13e0df9553125eedbd3d44e30155ca0236658de1e4490b8b6ea8a8b7d15f32"
+    },
+    {
+      "ref": "doanemily/sc203-c2-v35-selector-pr5-timing-r1",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "3176c44404f03d57c84c798c3153e2dba646a995f07b98668fdc8e9d9d487a13"
+    },
+    {
+      "ref": "doanemily/sc203-c2-v35-selector-pr5-timing-r2",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "ccdd65fbdb2a3ba56bdd14c50f912659dc4e5c119f62f88bfd1214ac520e0064"
+    },
+    {
+      "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r3",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "0d6e63cab05e16aef897662494e73b995a664ca7e9987cb97eb5d3c17fb68b66"
+    },
+    {
+      "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "23cf519d289d0436aacc8ae490cdbb4bfdda9e9137e253c33549b659aa4056e9"
+    },
+    {
+      "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r5",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "bdb4e6ddf905d7d1e89aaa30a7d6f63d7148b1713c2f0a0087bc4ba8166a1fdc"
+    },
+    {
+      "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "715b1b496c5ce475cf132ec323a1203e077a362b1b85824f5ea6c863f0c5e845"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r3",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "72c53e5f1375ecbcc9a062ba4f3852aa7fe0ff59d5e6ec11ed8c2e7ec0ab864f"
+    },
+    {
+      "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7",
+      "version": 1,
+      "eligible_rows": 0,
+      "hardware_check_sha256": "3fca3ba5d05345aa491dd34ef30b91202d49d08ca7281e5947bd683d5956bc5a",
+      "verification_sha256": "f1616fe3b4c0781b3ee92f9d3537428265d42dd878e492875b8b8bcba934db20",
+      "clock_binding": "UNBOUND"
+    }
+  ],
+  "frozen_reader": {
+    "commit": "d9261b0ec6f27e4a0bc06e2db56176ce78ecc458",
+    "source_sha256": "339dc8d96a2cacf717af8c70a7a53aa7e5a5d833372c9864d6eb43d6c8b1b9c8",
+    "accepted_history": "Default C1-189, C3 r3, C2 r1–r6 and r8 with the original quality PR5 and render.",
+    "exports_sha256": {
+      "selector_pr5_attempts.json": "1ab73eaef4ad13f656c3584d1b2450c8d6831e4ddee7271f3d4e7ff12afe78ff",
+      "selector_timing.csv": "1e29478373f52d346edba84571e7c029231e55c14a3a949239d586ed8e6d87e2",
+      "selector_tracks.csv": "3d958f5fee1624c102c0ec47b561e04c26da20b78618f991a3db799584be0aab"
+    },
+    "including_r7": "Rejected at gate_spawn_record: PR5 monotonic timestamps are missing or out of order. Original r7 evidence retained separately."
+  },
+  "downstream": {
+    "published_quality_ref": "doanemily/sc203-c2-v35-selector-val24-r1",
+    "quality_version": 1,
+    "quality_manifest_sha256": "e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef",
+    "consumed_upstream": {
+      "ref": "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1",
+      "version": 1,
+      "path": "selector_pr5/manifest.json",
+      "sha256": "9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74"
+    },
+    "quality_ready_rows_by_arm": {
+      "htdemucs": 168,
+      "scnet_small": 168,
+      "melband_kj": 168
+    },
+    "measured_upstream": {
+      "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8",
+      "version": 1,
+      "path": "selector_pr5/manifest.json",
+      "sha256": "c0a2980f3cdd811e1cb2946c0af465c1e265da57c55a1071041e0788568e2283"
+    },
+    "planned_job_ref": "doanemily/sc203-c2-v35-selector-val24-timing-r1",
+    "planned_source_sha256": "7707c9d61609580225fe95bb15a4f6fa9359dfc3df6535f7b0abbba368ee5e5a",
+    "planned_manifest_matches": true,
+    "bound_completed_arms": 0,
+    "required_arms": 3,
+    "comparable_whole_chain_ratios": 0,
+    "whole_chain_s_per_audio_s": {
+      "htdemucs": null,
+      "scnet_small": null,
+      "melband_kj": null
+    },
+    "c1_selector_status": "PENDING_TIMING",
+    "configuration_id": null
+  }
+}

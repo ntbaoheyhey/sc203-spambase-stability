@@ -30,6 +30,8 @@ Ref CPU `cementtttt/sc203-c3-v34-ext-vocal-signs-40-k4-r1` private v1 (kernel 14
 
 ### Kiểm thời gian selector
 
+C3 đã giao kết quả độc lập của r8 theo C1-230. C3 xác minh 168/168 hàng PR5 mới trên đúng 24 bài, hai T4, 5.040 giây âm thanh và 2.195,921471298 giây từ nạp mô hình tới xuất cuối. Tỷ số riêng chặng này là 0,435698705 giây/giây. C1 giữ `PENDING_TIMING` với 0/3 tỷ số toàn chuỗi. C1 vận hành `doanemily/sc203-c2-v35-selector-val24-timing-r1`. Khi có bản phát hành, C3 kiểm ref/version/path/SHA của manifest r8 trong đầu ra, đủ 168 hàng mới của từng bộ tách, cấu hình thực cấp và biên đồng hồ. [Bản kiểm độc lập C1-230](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/selector_pr5_r8_verification.json)
+
 - C3 đã chạy bộ đọc `scripts/lanes/c4/selector_timing_v35.py` tại `d9261b0ec6f27e4a0bc06e2db56176ce78ecc458`. Ba đầu ra trong [thư mục kiểm thời gian C3](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent) khớp ba blob C4. Bảng theo bài có 72 hàng. H-C1 sau PR5 giữ 168 bản phục hồi mới và 5.040 giây âm thanh cho mỗi bộ tách trên 24 bài. Lượt PR5 chất lượng dùng một T4. Tám lượt kiểm phần cứng riêng qua r6 có 0/168 hàng PR5 đủ chuẩn. Tỷ số toàn chuỗi đủ chuẩn là 0/3. C1-214 giữ PENDING_TIMING.
 - Viewer C3 vanthinhh đã đọc lại năm tệp gốc private v1 từ stage, PR5 dùng cho chất lượng và lượt phục hồi doanemily. SHA-256 của ba manifest lần lượt là `8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662`, `9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74` và `e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef`. Hai tệp C2 còn lại là result.json và timing.csv. Cả năm khớp các đầu vào của phép kiểm C3.
 - **C1-227/C1-228.** C3 xác nhận private r7 v1 đã COMPLETE trên Kaggle. Có 0/168 hàng PR5 đủ chuẩn trên 24 bài và 0/3 tỷ số toàn chuỗi. C1 giữ PENDING_TIMING. Viewer vanthinhh khớp bảy JSON với manifest của C2 tại `2670bca2e58ecdaf06f62617bef32db9e6bfd182`. Có 62 tệp đầu ra. Mã lượt là `40d6c16aa3ca4cc9b32259c9fc431a64`. Cả 168 row_id, bài, prompt và thứ tự lỗi trùng roster chọn riêng. Manifest PARTIAL có 168 hàng PENDING, các locator X/S/latent trống và 0 giây âm thanh. Đồng hồ 4,136 µs có phạm vi tiến trình chưa xác minh. [Bản kiểm độc lập của C3](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/selector_pr5_r7_verification.json).
@@ -54,7 +56,16 @@ PYTHONDONTWRITEBYTECODE=1 "$c3python" ../lane-c4-baselines/scripts/lanes/c4/sele
 
 Để tái hiện phép kiểm r7, dùng lệnh trên với đủ các lượt C2 từ 1 tới 7 và một thư mục xuất tạm trong C3. Bộ đọc từ chối ghép đồng hồ và ba tệp đã kiểm qua r6 giữ nguyên digest. Kết quả và các biên gốc của r7 ở tệp kiểm độc lập bên trên.
 
-C1-229 đã đăng ký r8 private v1 trên hngnguynqucc. C3 đã kiểm mã Kaggle, 24 bài/168 đầu vào và manifest stage v1. Khi r8 kết thúc, dùng viewer C3 để đối chiếu các tệp gốc với bộ thu C2, gồm `runtime_preparation.json`, kiểm thiết bị thực cấp, đồng hồ và manifest của PR5. Kiểm ref/version/path/SHA của manifest này ở cả ba lượt phục hồi trước khi giao tỷ số toàn chuỗi theo C1-190/C1-214. [Bàn giao r8 và các checkpoint vocal](HANDOFF_C3.md)
+Để tái lập kết quả r8, dùng các biến `c3python`, `c2jobs` và mảng `c3checks` của lệnh qua r6 ở trên. Bộ đọc dùng manifest r8 cho thời gian PR5 và nguồn thực của lượt phục hồi cũ cho phần chất lượng. Ba SHA-256 của kết quả xuất nằm trong bản kiểm C1-230.
+
+```zsh
+r8out=$(mktemp -d .qa/c3/selector-r8.XXXXXXXX)
+PYTHONDONTWRITEBYTECODE=1 "$c3python" ../lane-c4-baselines/scripts/lanes/c4/selector_timing_v35.py \
+  --pr5-manifest "$c2jobs/c2-v35-selector-pr5-timing-r8/collected/selector_pr5/manifest.json" \
+  --quality-c2-job "$c2jobs/c2-v35-selector-val24-r1" "${c3checks[@]}" --output "$r8out"
+```
+
+Cả tám lượt timing qua r6 khớp lịch sử đã giao. Thêm bản ghi đầy đủ của r7 vào lệnh này gây lỗi thứ tự đồng hồ đã xác minh tại `gate_spawn_record`. Tệp kiểm r8 lưu cả chín lượt timing cũ và digest bản kiểm r7. [Bàn giao r8 và các checkpoint vocal](HANDOFF_C3.md)
 
 ### Việc hiện hành
 
