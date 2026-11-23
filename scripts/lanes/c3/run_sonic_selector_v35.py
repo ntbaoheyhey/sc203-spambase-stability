@@ -273,7 +273,7 @@ def main():
     p.add_argument('--stage-manifest', type=Path)
     p.add_argument('--previous-manifest', action='append', type=Path, default=[])
     p.add_argument('--registered-timing',action='store_true',help='C1-180 separate two-T4 timing attempt')
-    p.add_argument('--viewer', action='append', choices=('doanemily', 'hoangan269'), default=[])
+    p.add_argument('--viewer', action='append', choices=('doanemily', 'hoangan269', 'hngnguynqucc'), default=[])
     p.add_argument('--seconds', type=int, default=5400)
     args = p.parse_args()
     if args.registered_timing and args.action not in ('submit-pr5','collect-pr5','release-pr5'):

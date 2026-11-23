@@ -1,6 +1,8 @@
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import runpy
 import shutil
 import sys
 
@@ -9,6 +11,49 @@ import pytest
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/lanes/c2'))
 import package_pr5_timing as pr5
+
+
+@pytest.mark.parametrize("initial_mask,visible", [(None, 1), ("1,0", 2)])
+def test_r2_preflight_child_inherits_mask_before_pr5_setup(tmp_path, monkeypatch, initial_mask, visible):
+    """Exercise the issued subprocess call with a synthetic driver and Torch, before model setup."""
+    release = ROOT / "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r2"
+    package = pr5.issued_package(release)
+    worker = runpy.run_path(str(release / "run.py"))
+    driver = tmp_path / "nvidia-smi"
+    driver.write_text("#!/bin/sh\nprintf 'Tesla T4\\nTesla T4\\n'\n")
+    driver.chmod(0o700)
+    trace = tmp_path / "child.json"
+    (tmp_path / "torch.py").write_text(
+        "import json, os, sys\n"
+        "from pathlib import Path\n"
+        "from types import SimpleNamespace\n"
+        "view = dict(pid=os.getpid(), ppid=os.getppid(), executable=sys.executable,\n"
+        "            mask=os.getenv('CUDA_VISIBLE_DEVICES'))\n"
+        "Path(os.environ['C2_FIXTURE_TRACE']).write_text(json.dumps(view))\n"
+        "cuda = SimpleNamespace(device_count=lambda: int(os.environ['C2_FIXTURE_COUNT']),\n"
+        "                       get_device_name=lambda i: 'Tesla T4')\n"
+    )
+    monkeypatch.setenv("PATH", str(tmp_path) + os.pathsep + os.environ["PATH"])
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))
+    monkeypatch.setenv("C2_FIXTURE_TRACE", str(trace))
+    monkeypatch.setenv("C2_FIXTURE_COUNT", str(visible))
+    if initial_mask is None:
+        monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    else:
+        monkeypatch.setenv("CUDA_VISIBLE_DEVICES", initial_mask)
+
+    out = tmp_path / "selector_pr5"
+    spec = dict(ref=package["ref"], role=package["role"], image=package["image"], items=range(168))
+    render_calls = []
+    worker["timed_render"](spec, out, lambda *_: render_calls.append(True))
+    child = json.loads(trace.read_bytes())
+    guard = json.loads((out / "hardware_check.json").read_bytes())
+    assert child["ppid"] == os.getpid() and child["pid"] != child["ppid"]
+    assert child["mask"] == os.getenv("CUDA_VISIBLE_DEVICES") == initial_mask
+    assert child["executable"] == sys.executable
+    assert guard["driver_devices"] == ["Tesla T4"] * 2
+    assert guard["cuda_devices"] == ["Tesla T4"] * visible
+    assert guard["started_pr5"] == bool(render_calls) == (visible == 2)
 
 
 @pytest.fixture(params=sorted(pr5.ISSUED_PACKAGES))
@@ -38,6 +83,7 @@ def test_only_the_issued_worker_and_mounts_can_run(job):
         pr5.issued_package(job)
 
 
+@pytest.mark.parametrize("job", [ref for ref in pr5.ISSUED_PACKAGES if ref.startswith("doanemily/")], indirect=True)
 def test_unmeasured_render_and_original_clocks(job):
     package = pr5.issued_package(job)
     dest = job/'collected/selector_pr5'
@@ -77,3 +123,39 @@ def test_unmeasured_render_and_original_clocks(job):
     assert report['manifest_sha256'] == sha256(raw).hexdigest()
     with pytest.raises(ValueError):
         pr5.collection(job, {'version': 2})
+
+
+@pytest.mark.parametrize("job", ["hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r3"], indirect=True)
+def test_paired_worker_uses_bound_bytes_and_keeps_stale_manifest_separate(job):
+    package = pr5.issued_package(job)
+    dest = job / "collected/selector_pr5"
+    ref, attempt = package["ref"], "a1" * 16
+    check = dict(ref=ref, version=1, protocol="C4-v35-015", requested_rows=168, started_pr5=False,
+                 n_rendered=0, status="ALLOCATION_MISMATCH", allocation_check_s=2., allocation_check_gpu_hours=2/900)
+    raw_name = attempt + "_frozen_hardware_check.json"
+    raw = json.dumps(check).encode()
+    issued = json.dumps(dict(check, attempt_id=attempt)).encode()
+    (dest / raw_name).write_bytes(raw)
+    (dest / "hardware_check.json").write_bytes(issued)
+    (dest / "manifest.json").write_bytes(b'{"from":"previous attempt"}')
+    assert pr5.collection(job, {"version": 1})["status"] == "UNBOUND_HARDWARE_CHECK"
+
+    proc = dict(ref=ref, version=1, attempt_id=attempt, pid=10, ppid=5,
+                cuda_visible_devices_at_entry=None, torch_version="fixture", cuda_version="fixture",
+                driver_devices=[{"name": "T4"}]*2, cuda_devices=[{"name": "T4"}]*2)
+    pair = dict(ref=ref, version=1, attempt_id=attempt, frozen_source_sha256=package["frozen_source_sha256"],
+                diagnostic_gpu_hours=0.001, parent=proc, child=dict(proc, pid=11, ppid=10),
+                pr5_entry=dict(proc, role="pr5", torch_imported_at_entry=False), original_outputs={
+                    "hardware_check.json": dict(bound=True, raw_path=raw_name,
+                                                frozen_sha256=sha256(raw).hexdigest(),
+                                                issued_sha256=sha256(issued).hexdigest()),
+                    "manifest.json": dict(bound=False)})
+    (dest / "device_pair.json").write_text(json.dumps(pair))
+    report = pr5.collection(job, {"version": 1})
+    assert report["status"] == "ALLOCATION_MISMATCH" and report["device_pair_status"] == "OBSERVED"
+    assert report["bound_outputs"] == ["hardware_check.json"] and report["attempt_id"] == attempt
+    assert report["unbound_manifest_sha256"] == sha256((dest / "manifest.json").read_bytes()).hexdigest()
+    assert "pr5_gpu_hours" not in report
+    (dest / raw_name).write_bytes(issued)
+    with pytest.raises(ValueError, match="original bytes"):
+        pr5.collection(job, {"version": 1})

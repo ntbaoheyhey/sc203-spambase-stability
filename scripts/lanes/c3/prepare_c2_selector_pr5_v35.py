@@ -12,9 +12,12 @@ from run_sonic_selector_v35 import RENDER, ROSTER, ROSTER_SHA, render_package
 
 ORIGINAL_REF = 'vanthinhh/sc203-c3-v34-val-selector-pr5-24-r3'
 TARGET_REF = 'doanemily/sc203-c2-v35-selector-pr5-timing-r1'
+PAIR_REF = 'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r3'
+PAIR_WORKER = RENDER.with_name('sonic_selector_device_pair_v35.py')
 REQUESTS = {
     TARGET_REF: 'C1-190 / C2-217',
     'doanemily/sc203-c2-v35-selector-pr5-timing-r2': 'C1-190 / C2-234',
+    PAIR_REF: 'C1-190 / C1-203 / C2-243',
 }
 STAGE_REF = 'cementtttt/sc203-c3-v34-val-selector-stage24-r1'
 STAGE_SHA = '8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662'
@@ -56,6 +59,15 @@ def build(target_ref=TARGET_REF):
         hardware_check='selector_pr5/hardware_check.json',
         timing_from_model_load='pr5_worker_wall_s - setup_s',
     )
+    if target_ref == PAIR_REF:
+        observer = PAIR_WORKER.read_text()
+        frozen_sha = package['source_sha256']
+        payload = dict(ref=target_ref, version=1, observer_source=observer, frozen_source=source.decode(),
+                       frozen_source_sha256=frozen_sha)
+        source = program(PAIR_WORKER, payload, 'selector_pr5', worker_source=observer).encode()
+        package.update(source_sha256=hashlib.sha256(source).hexdigest(), frozen_source_sha256=frozen_sha,
+                       observer_sha256=hashlib.sha256(observer.encode()).hexdigest(),
+                       device_report='selector_pr5/device_pair.json', attempt_field='attempt_id')
     return source, package
 
 

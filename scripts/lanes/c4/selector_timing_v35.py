@@ -155,6 +155,33 @@ def load_pr5_check(path=None):
     return dict(check, file_sha256=sha)
 
 
+def adjacent_pr5_evidence(path, check):
+    """Read a C1-203 report and any co-released zero-row manifest beside the issued gate."""
+    key = check["ref"], check["version"]
+    pair_path = path.with_name("device_pair.json")
+    pair = None
+    if pair_path.is_file():
+        raw = pair_path.read_bytes()
+        pair = dict(json.loads(raw), file_sha256=hashlib.sha256(raw).hexdigest())
+        if (pair["ref"], pair["version"]) != key:
+            raise ValueError("Device-pair report and adjacent hardware check identify different releases")
+    manifest_path = path.with_name("manifest.json")
+    if check["started_pr5"] or not manifest_path.is_file():
+        return pair, None
+    if pair and not pair["original_outputs"]["manifest.json"]["bound"]:
+        raw = manifest_path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != pair["original_outputs"]["manifest.json"]["issued_sha256"]:
+            raise ValueError("Unbound manifest differs from the bytes observed by the device-pair worker")
+        previous = json.loads(raw)
+        if ((previous.get("ref"), previous.get("version")) != key
+                or previous.get("attempt_id") is not None or previous.get("n_ready") != 0):
+            return pair, None  # Retain the digest without attributing another attempt's rows or time.
+    pending = load_pr5(manifest_path)
+    if (pending["ref"], pending["version"]) != key:
+        raise ValueError("Pending PR5 manifest and adjacent hardware check identify different releases")
+    return pair, pending
+
+
 def machine(run, arm):
     s = arm["settings"]
     return (run["image"], arm["gpu"], arm["allocated_gpus"], arm["used_gpus"], arm["torch"], arm["cuda"],
@@ -219,12 +246,55 @@ def pending_pr5_record(stage, check, ids):
                 clock_process_attribution="UNVERIFIED")
 
 
-def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *, initial_manifests=()):
+def device_pair_record(pair, check, render, pending):
+    """Join the C1-203 diagnostic to issued bytes without adding its cost to a rendering clock."""
+    attempt = pair["attempt_id"]
+    attempt_key = (check["ref"], check["version"], check.get("attempt_id"))
+    outputs = pair["original_outputs"]
+    if (not attempt or (pair["ref"], pair["version"], attempt) != attempt_key
+            or not outputs["hardware_check.json"]["bound"]
+            or (render is not None and not outputs["manifest.json"]["bound"])
+            or (outputs["manifest.json"]["bound"] and not check["started_pr5"])):
+        raise ValueError("Device-pair report is not bound to the issued PR5 attempt")
+    for name, artifact in (("hardware_check.json", check), ("manifest.json", render or pending)):
+        if artifact is None:
+            continue
+        binding = outputs[name]
+        if (binding["issued_sha256"] != artifact["file_sha256"]
+                or binding["bound"] and artifact.get("attempt_id") != attempt):
+            raise ValueError(f"Device-pair report identifies different issued {name}")
+
+    observation = dict(attempt_id=attempt, path="selector_pr5/device_pair.json", sha256=pair["file_sha256"],
+                       frozen_source_sha256=pair["frozen_source_sha256"], original_outputs=outputs,
+                       child_error=pair.get("child_error"), pr5_exit_code=pair.get("pr5_exit_code"))
+    for name in ("diagnostic_wall_s", "diagnostic_gpu_hours"):
+        value = pair.get(name)
+        observation[name] = None if value is None else seconds(value)
+    for role in ("launcher", "parent", "child", "pr5_entry"):
+        proc = pair.get(role)
+        if proc is not None:
+            if (proc["ref"], proc["version"], proc["attempt_id"]) != attempt_key:
+                raise ValueError(f"Device-pair {role} belongs to a different attempt")
+            observation[role] = {k: proc[k] for k in ("pid", "ppid", "cuda_visible_devices_at_entry",
+                "torch_imported_at_entry", "driver_devices", "cuda_devices", "torch_version", "cuda_version", "errors")
+                if k in proc}
+    parent, child, entry = (pair.get(role) for role in ("parent", "child", "pr5_entry"))
+    if parent and child and child["ppid"] != parent["pid"]:
+        raise ValueError("Device-pair child belongs to a different parent")
+    if parent and entry and (entry["pid"], entry["ppid"]) != (parent["pid"], parent["ppid"]):
+        raise ValueError("PR5 entry differs from the observed parent after exec")
+    return observation
+
+
+def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *, initial_manifests=(), device_pairs=()):
     """One record per shared kernel version, including preflights that never entered model loading."""
     quality = by_version(quality_stages)
     renders = by_version([*quality_stages, *measured_stages])
     checks = by_version(hardware_checks)
     pending_manifests = by_version(initial_manifests)
+    pairs = by_version(device_pairs)
+    if not pairs.keys() <= checks.keys():
+        raise ValueError("Supply the issued PR5 hardware check for each device-pair report")
     if not pending_manifests.keys() <= checks.keys():
         raise ValueError("Pending PR5 manifest needs its own versioned hardware check")
     attempts = []
@@ -273,6 +343,8 @@ def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *
                              pr5_wall_from_load_s=from_load, pr5_s_per_new_audio_s=rate))
         if key in pending_manifests:
             attempts[-1]["pending_manifest"] = pending_pr5_record(pending_manifests[key], check, ids)
+        if key in pairs:
+            attempts[-1]["device_pair"] = device_pair_record(pairs[key], check, stage, pending_manifests.get(key))
     return dict(protocol="C4-v35-015", selector_roster_sha256=SELECTOR_SHA, attempts=attempts)
 
 
@@ -612,7 +684,7 @@ def write_timing(output, summary, tracks, history):
                 current = {(a["ref"], a["version"]): a for a in history["attempts"]}
                 for old in json.loads(prior.read_bytes())["attempts"]:
                     key = old["ref"], old["version"]
-                    for field in ("allocation_check", "pr5_manifest", "pending_manifest", "initial_manifest"):
+                    for field in ("allocation_check", "pr5_manifest", "pending_manifest", "initial_manifest", "device_pair"):
                         proof = old.get(field)
                         # Earlier exports called the same pinned bytes an initial manifest.
                         published_field = "pending_manifest" if field == "initial_manifest" else field
@@ -662,14 +734,15 @@ if __name__ == "__main__":
             check_paths.add(sibling)
     checks = [load_pr5_check()]
     pending_manifests = []
+    device_pairs = []
     for path in sorted(check_paths):
         check = load_pr5_check(path)
         checks.append(check)
-        sibling = path.with_name("manifest.json")
-        if not check["started_pr5"] and sibling.is_file():
-            pending = load_pr5(sibling)
-            if (pending["ref"], pending["version"]) != (check["ref"], check["version"]):
-                raise ValueError("Pending PR5 manifest and adjacent hardware check identify different releases")
+        pair, pending = adjacent_pr5_evidence(path, check)
+        if pair is not None:
+            device_pairs.append(pair)
+        if pending is not None:
             pending_manifests.append(pending)
-    history = pr5_attempt_history(ids, quality_stages, stages, checks, initial_manifests=pending_manifests)
+    history = pr5_attempt_history(ids, quality_stages, stages, checks, initial_manifests=pending_manifests,
+                                  device_pairs=device_pairs)
     write_timing(args.output, summary, tracks, history)

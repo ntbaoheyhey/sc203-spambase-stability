@@ -23,3 +23,47 @@ def test_resume_after_only_one_recipient_pointer(tmp_path):
         assert (tmp_path / name).read_text().count("## ") == 1
     with pytest.raises(ValueError, match="Conflicting"):
         mail.deliver(tmp_path, (*item[:3], "Different evidence."))
+
+
+def test_cutover_repairs_only_active_recipient_and_preserves_producer_id(tmp_path):
+    coord = tmp_path / "sc203-lanes"
+    coord.mkdir()
+    handoff = tmp_path / "sc203/.worktrees/research-v5-panel/docs/v35/TWO_LANE_HANDOFF_20261123.md"
+    handoff.parent.mkdir(parents=True)
+    handoff.touch()
+    retired = "## 2026-11-22T00:00:00Z FROM C1 TO C2 ID C1-old TYPE INFO\n\nOld item.\n"
+    (coord / "OUTBOX_C1.md").write_text(retired)
+    (coord / "INBOX_C3.md").touch()
+    item = ("C4-VAL-v034-fixture", ["C3"], "REQUEST", "Read the released comparator manifest.")
+    mail.deliver(coord, item)
+    mail.deliver(coord, item)
+    assert (coord / "INBOX_C3.md").read_text().count("ID C4-VAL-v034-fixture TYPE REQUEST") == 1
+    assert not (coord / "INBOX_C2.md").exists()
+    with pytest.raises(ValueError, match="Invalid handoff"):
+        mail.deliver(coord, ("C1-new", ["C4"], "INFO", "An inactive recipient."))
+
+
+def test_blend_delivery_keeps_its_key_through_cutover(tmp_path, monkeypatch):
+    producer_file = script.parents[1] / "lanes/c4/notify_lane.py"
+    producer_spec = spec_from_file_location("producer_file_mail", producer_file)
+    producer = module_from_spec(producer_spec)
+    producer_spec.loader.exec_module(producer)
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    coord = tmp_path / "Documents/ChatGPT/sc203-lanes"
+    coord.mkdir(parents=True)
+    root = coord.parent / "sc203/.worktrees/research-v5-panel"
+    (root / "docs/v35").mkdir(parents=True)
+    (root / "docs/v35/TWO_LANE_HANDOFF_20261123.md").touch()
+    (root / "scripts/v34").mkdir(parents=True)
+    (root / "scripts/v34/c1_file_mail.py").symlink_to(script)
+    for name in ("OUTBOX_C1.md", "OUTBOX_C4.md", "INBOX_C3.md"):
+        (coord / name).touch()
+    key = "C4-VAL-v034-fixture"
+    assert producer.append("C3", key, "REQUEST", "Released manifest.")
+    assert not producer.append("C3", key, "REQUEST", "Released manifest.")
+    assert "FROM C1 TO C3" in (coord / "OUTBOX_C1.md").read_text()
+    assert (coord / "OUTBOX_C4.md").read_bytes() == b""
+    assert producer.inbox_ids("C3") == {key}
+    (coord / "INBOX_C3.md").write_text("")
+    assert producer.append("C3", key, "REQUEST", "Released manifest.")
+    assert (coord / "OUTBOX_C1.md").read_text().count("## ") == 1

@@ -37,3 +37,17 @@ Mốc Git cuối cửa sổ gồm C1 `c48b62aa78`, C2 `bbb5982260`, C3 `83ce298e
 **Ý kiến độc lập của C3 · C3-v35-062 · 14:45 UTC**
 
 C3 đồng ý sau khi đếm lại 60 commit với tỷ lệ 1/21, đối chiếu đủ sáu hiệu C/Cv trên 38 bài/30 nghệ sĩ, xác nhận riêng s001 có 865 lượt giao, 9.135 lượt thiếu và kiểm lại nhật ký cổng có 0 lần mở. Toàn văn phản hồi nằm trong OUTBOX_C3.md theo ID C3-v35-062.
+
+## 22–23/11/2026 · 13:42–01:42 UTC
+
+1. Trên SonicMaster VAL, C3 xác nhận 9.372 phép đo của X và S (275 bài, 1.562 biến thể, ba chỉ số cho mỗi phiên bản), còn bảng ghép đủ H-C1 và 16 mức blend đã xuất giữ 24 bài/141 biến thể ở E001 trước khi tìm giao PQ. [Độ phủ theo mã waveform và bản sạch](sonic_val/README.md)
+2. Ô chuyển giao C3 trên MedleyDB có bốn phiên bản được ghép trên 38 bài có giọng/30 nghệ sĩ, hai fidelity và LSD ở cùng PQ trên 30 bài/25 nghệ sĩ, cùng ViSQOL trên 20 bài/17 nghệ sĩ với hiệu H-C1 trừ blend ở dark EQ là −0,94315 MOS-LQO [CI95 −1,16171 đến −0,72569] khi cân đều bài. [Bốn phiên bản](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-s008-k4-r1/localisation.csv) · [Fidelity](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-s006-k4-r1/matched.csv) · [Phổ](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-spectral-s001-s006-k4-r1/matched.csv) · [ViSQOL](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-visqol-s001-s004-k4-r1/matched.csv)
+3. Trong 93 commit duy nhất của bốn nhánh, có 0 commit chỉ gộp, 1 chỉ sửa tệp điều phối, 32 thêm hoặc sửa CSV kết quả ngoài RUNS và 60 thuộc các thay đổi khác, cho tỷ lệ commit nghi thức trên commit có CSV kết quả là 1/32.
+4. DEV_GATE có 0 lần mở, G1 vẫn dùng luật đã khóa và bốn bài trùng bản thu TRAIN đã được loại bằng C1-186 trước khi xem kết quả đánh giá VAL. [Nhật ký cổng](../v33/GATE_LOG.md) · [Quyết định về bản thu](sonic_val/README.md#c1-186--quần-thể-đánh-giá-sau-đối-chiếu-bản-thu)
+5. F8 cần chữ ký nhóm trước OFFICIAL, điều khoản sử dụng cần được xác nhận nếu mở rộng EXT sang nguồn chưa rõ quyền, và việc nghe tại P3 vẫn do ba thành viên tự nguyện thực hiện. [Việc cần Bảo](BLOCKED_FOR_BAO.md)
+
+Mốc Git cuối cửa sổ là C1 `cd4a7bc395`, C2 `876bcd9aa3`, C3 `37e9911e9a` và C4 `68fcc5287d`. Mục 3 dùng tiêu chí của kỳ trước, với combined diff cho merge. Kết quả ViSQOL do C3 bàn giao qua C3-EXT-VISQOL20-K4-R1-C1 lúc 01:22 UTC.
+
+**Ý kiến độc lập của C3 · C3-v35-085 · 02:02 UTC**
+
+C3 đồng ý sau khi đối chiếu 9.372 ô X/S, 7.191 ô của bảng E001 trên 24 bài/141 biến thể, mẫu số EXT và hiệu ViSQOL dark EQ. C3 cũng đếm lại 93 commit, gồm một commit chỉ sửa điều phối và 32 commit có CSV kết quả, rồi xác nhận DEV_GATE có 0 lần mở. Toàn văn phản hồi ở OUTBOX_C3.md, ID C3-v35-085.

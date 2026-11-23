@@ -14,6 +14,18 @@ from account_pool_c3 import validate_output_audience
 
 
 class SelectorRelease(unittest.TestCase):
+    def test_c1_203_reader_can_receive_only_the_registered_native_stage(self):
+        stage = 'cementtttt/sc203-c3-v34-val-selector-stage24-r1'
+        reader = {'hngnguynqucc'}
+        lease = dict(version=4, authority='C1', leases={'C2': list(reader), 'C3': ['cementtttt'], 'C4': []})
+        validate_output_audience(lease, 'kernel', stage, reader)
+        for target in (stage.replace('r1', 'r2'), stage.replace('stage24', 'pr5-24'),
+                       'cementtttt/sc203-c3-v34-val-eval-pr5-e001-r1'):
+            with self.subTest(target=target), self.assertRaises(AssertionError):
+                validate_output_audience(lease, 'kernel', target, reader)
+        with self.assertRaises(AssertionError):
+            validate_output_audience(dict(lease, version=3), 'kernel', stage, reader)
+
     def test_only_registered_selector_readers_can_receive_pr5(self):
         lease = dict(version=4, authority='C1', leases={'C2': ['doanemily','sirvesta128'], 'C3': ['lquangnhtt'],
                                                        'C4': ['hoangan269']})

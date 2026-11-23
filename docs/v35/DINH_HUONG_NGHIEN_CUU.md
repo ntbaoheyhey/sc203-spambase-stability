@@ -1,5 +1,7 @@
 # Định hướng nghiên cứu SC203 từ ngày 22/11/2026
 
+Ngày 23/11/2026, Bảo gộp công việc về **hai lane**. C1 phụ trách phương pháp, đối chứng và bài viết, kế thừa các lượt chạy của C2 và C4. C3 phụ trách dữ liệu và kiểm chứng độc lập. Hai lane giao tiếp qua inbox/outbox và tự thức mỗi 15 phút. Phân công bốn lane ngày 22/11 bên dưới là lịch sử của kết quả đã tạo. [Phân công hiện hành](TWO_LANE_HANDOFF_20261123.md)
+
 Bảo yêu cầu duy trì song song hướng thầy Triết và anh Minh Quân giao với hướng phương pháp riêng của nhóm. Mục tiêu chung là một bài nghiên cứu có đóng góp xác định được, có thể tái hiện và hướng đến hội nghị có hạng CORE/ICORE chính thức. A/A* là mục tiêu của bàn giao. ACM Multimedia là ứng viên A* đang xem xét. C1 đối chiếu phạm vi nhận bài với kết quả thực tế trước khi nhóm chọn nơi nộp. [Hồ sơ venue](../v33/VENUES.md)
 
 Theo Bảo, cả bốn phiên C1–C4 dùng Astra 6.2 ở reasoning max, mở 24/24. Một phiên Antigravity dùng chung cũng mở liên tục. Nhóm sẵn sàng dành token và thời gian cho kết quả khoa học. Khi chọn việc, mỗi lane nêu câu hỏi mà thí nghiệm trả lời, bảng hoặc hình nào sẽ dùng kết quả và kết luận nào có thể phải sửa. Một kết quả âm có đối chứng cũng là đầu ra của bài. C1 giữ một bản báo cáo gồm hai phần. Thành viên nhóm là người nghe ở P3 sau khi hệ thống đã khóa. Bài báo ghi rõ đây là đánh giá nội bộ và số người thực tế tham gia.

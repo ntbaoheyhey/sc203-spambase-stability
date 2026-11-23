@@ -30,6 +30,8 @@ def append_locked(file, text):
 
 def deliver(coord, message=None):
     """Persist the full item before pointers. Replaying identical mail is idempotent."""
+    handoff = coord.parent / "sc203/.worktrees/research-v5-panel/docs/v35/TWO_LANE_HANDOFF_20261123.md"
+    active = {"C3"} if handoff.is_file() else LANES
     with (coord / "OUTBOX_C1.md").open("r+") as outbox:
         fcntl.flock(outbox, fcntl.LOCK_EX)
         items = list(records(outbox.read()))
@@ -37,7 +39,7 @@ def deliver(coord, message=None):
             key, recipients, kind, body = message
             recipients = sorted(set(recipients))
             body = body.strip()
-            if (not recipients or not set(recipients) <= LANES or kind not in TYPES
+            if (not recipients or not set(recipients) <= active or kind not in TYPES
                     or not re.fullmatch(r"[\w.-]+", key) or not body or HEADER.search(body)):
                 raise ValueError("Invalid handoff ID, recipients, type or body")
             existing = [item for item in items if item[2] == key]
@@ -51,6 +53,8 @@ def deliver(coord, message=None):
                 items.append((stamp, recipients, key, kind, body))
         for stamp, recipients, key, kind, _ in items:
             for lane in recipients:
+                if lane not in active:
+                    continue
                 with (coord / f"INBOX_{lane}.md").open("r+") as inbox:
                     fcntl.flock(inbox, fcntl.LOCK_EX)
                     header = f"## {stamp} FROM C1 TO {lane} ID {key} TYPE {kind}"

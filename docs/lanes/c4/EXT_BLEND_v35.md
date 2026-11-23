@@ -32,6 +32,8 @@ Theo C3-EXT-BLEND-40-MIX-COVERAGE-R1 ngày 22/11, cả 2.560 khóa trên 40 bài
 
 Trên riêng 5 bài/20 biến thể của s001, C3-v35-060 đã kiểm độc lập đường BLEND. PQ trung bình của H-C1 là 6,90722, cao hơn PQ cực đại 6,77744 của BLEND. Theo luật C1-163, cả hai hiệu fidelity ở PQ trung bình của H-C1 đều chưa ước lượng được trên shard này. Có 865/10.000 lượt bootstrap theo bài đạt giao PQ. Phép so chính dùng panel 40 bài sau khi các shard được chấm. [Tọa độ 16 nút và ứng viên](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/83ce298eac92c06251fcd123d2893c618c89d58a/outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/arm_coordinates.csv) · [Miền giao và CI95 có điều kiện](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/83ce298eac92c06251fcd123d2893c618c89d58a/outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-k4-r1/matched.csv)
 
+C3-EXT-VISQOL20-K4-R1-C1 đã ghép ViSQOL của H-C1 với lưới BLEND trên 20 bài, 17 nghệ sĩ và 80 biến thể của s001–s004. Khi cân đều bài, PQ trung bình của H-C1 là 7,46387, vượt miền BLEND từ 7,26415 đến 7,43255. Hiệu ViSQOL gộp tại cùng PQ chưa xác định. Có giao PQ ở 1.318/10.000 lượt bootstrap theo bài. Riêng lỗi dark, hiệu ViSQOL của H-C1 trừ BLEND tại cùng PQ là −0,94315 trên 20 bài, với CI95 có điều kiện từ −1,16171 đến −0,72569 và 9.992/10.000 lượt có giao. [Bảng K4 từ lần chấm độc lập của C3](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-ext-visqol-s001-s004-k4-r1/output)
+
 Từ gốc worktree C4, dùng Python có Kaggle SDK của dự án. Lấy ba thành phần của locator từ thông báo phát hành của C3. Lệnh prepare có thể đọc trực tiếp JSON nhỏ từ đúng phiên bản Kaggle hoặc nhận bản JSON C3 đã thu làm đối số sau tên tài khoản. Worker đối chiếu SHA-256 với manifest thực tế trên Kaggle.
 
 ~~~sh

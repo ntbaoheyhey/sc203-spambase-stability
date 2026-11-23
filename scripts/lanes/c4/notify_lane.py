@@ -6,6 +6,7 @@ import fcntl
 import os
 from pathlib import Path
 import re
+import runpy
 
 LANES = {"C1", "C2", "C3"}
 KINDS = {"INFO", "ACK", "REJECT", "FINDING", "MERGE_READY", "FREEZE", "CHANGE_REQUEST", "REQUEST"}
@@ -13,6 +14,12 @@ HEADER = re.compile(
     r"^## ([^\s]+) FROM C4 TO (C[1-3](?:,C[1-3])*) ID (C4-[\w.-]+) TYPE ([\w-]+)[ \t]*$",
     re.MULTILINE,
 )
+C1_POINTER = re.compile(r"^## \S+ FROM C1 TO C3 ID (C4-[\w.-]+) TYPE \S+$", re.MULTILINE)
+
+
+def integration_checkout(directory):
+    root = directory.parent / "sc203/.worktrees/research-v5-panel"
+    return root if (root / "docs/v35/TWO_LANE_HANDOFF_20261123.md").is_file() else None
 
 
 @contextmanager
@@ -43,7 +50,11 @@ def inbox_ids(lane):
         return set()
     with path.open(encoding="utf-8") as inbox:
         fcntl.flock(inbox, fcntl.LOCK_SH)
-        return {m[3] for m in HEADER.finditer(inbox.read()) if lane in m[2].split(",")}
+        content = inbox.read()
+        ids = {m[3] for m in HEADER.finditer(content) if lane in m[2].split(",")}
+        if lane == "C3":
+            ids.update(C1_POINTER.findall(content))
+        return ids
 
 
 def pointer(directory, stamp, lane, message_id, kind):
@@ -64,11 +75,13 @@ def entries(text):
 def recover():
     """Run on wake, including after a crash between the outbox and any inbox."""
     directory = Path.home() / "Documents/ChatGPT/sc203-lanes"
+    active = {"C3"} if integration_checkout(directory) else LANES
     repaired = 0
     with locked(directory / "OUTBOX_C4.md") as outbox:
         for stamp, recipients, message_id, kind, _ in entries(outbox.read()):
             for lane in recipients.split(","):
-                repaired += pointer(directory, stamp, lane, message_id, kind)
+                if lane in active:
+                    repaired += pointer(directory, stamp, lane, message_id, kind)
     return repaired
 
 
@@ -81,6 +94,25 @@ def append(lane, message_id, kind, body, *, initial_supplement=""):
             or kind not in KINDS or not original or HEADER.search(message)):
         raise ValueError("Invalid C4 lane mail")
     directory = Path.home() / "Documents/ChatGPT/sc203-lanes"
+    root = integration_checkout(directory)
+    if root:
+        if recipients != ["C3"]:
+            raise ValueError("The two-lane handoff routes new producer releases from C1 to C3")
+        with locked(directory / "OUTBOX_C4.md") as historical:
+            for stamp, targets, mid, saved_kind, saved_body in entries(historical.read()):
+                if mid == message_id and "C3" in targets.split(","):
+                    if saved_kind != kind or saved_body not in (message, original):
+                        raise ValueError(f"Conflicting legacy release {message_id}")
+                    return pointer(directory, stamp, "C3", message_id, kind)
+        with locked(directory / "INBOX_C3.md") as inbox:
+            if received(inbox, "C3", message_id):
+                return False
+            inbox.seek(0)
+            acknowledged = message_id in C1_POINTER.findall(inbox.read())
+        deliver = runpy.run_path(str(root / "scripts/v34/c1_file_mail.py"))["deliver"]
+        body = message.removeprefix("SC203-20261122-FILEONLY-R1-C4. ")
+        deliver(directory, (message_id, recipients, kind, "SC203-20261123-TWO-LANES-C1. " + body))
+        return not acknowledged
     with locked(directory / "OUTBOX_C4.md") as outbox:
         existing = {target: (stamp, saved_kind, saved_body)
                     for stamp, targets, mid, saved_kind, saved_body in entries(outbox.read())
