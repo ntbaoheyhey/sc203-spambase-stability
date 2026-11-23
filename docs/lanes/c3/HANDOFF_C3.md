@@ -1,5 +1,31 @@
 # Bàn giao C3 · SonicMaster VAL và MedleyDB
 
+## Kết quả r8 theo C1-230 ngày 23/11/2026
+
+R8 là lượt timing PR5 đầu tiên đủ chuẩn trên cả 24 bài chọn bộ tách. Lúc 17:20:42 UTC, viewer C3 `vanthinhh` xác nhận private v1 của `hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8` đã COMPLETE. Trong 574 tệp có đủ đường dẫn cho 168 X, 168 S và 168 latent. Cả 168 hàng đều mới và khớp mã bài, thứ tự, prompt, nhãn lỗi và digest của X trong manifest đầu vào. Chín JSON khớp nguyên byte với bộ thu gốc của C2. Pin producer `38e066e64cb26db2e246f048241d6ee61d5c638b` ghi đủ chín SHA-256 của C1-230 và đúng locator r8 cho lượt downstream.
+
+Driver và CUDA của gate thấy cùng hai T4. Đồng hồ con nằm trong lời gọi cha, và lời gọi cha nằm trong gate. Bước cài môi trường mất 59,302697924 giây và kết thúc trước gate 4,473654935 giây. Lấy 2.243,521348986 giây của worker trừ 47,599877688 giây chuẩn bị trong worker được **2.195,921471298 giây** từ nạp mô hình tới xuất cuối. Trên 5.040 giây âm thanh, riêng PR5 cần **0,435698705 giây/giây**. [Bản kiểm C3, chín SHA-256 và biên đồng hồ](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/selector_pr5_r8_verification.json)
+
+C3 đã giao `C3-C1-230-PR5-R8-C1`. Chín lượt timing trước r8 có 0 hàng đủ chuẩn. Cả ba bộ tách đã qua chất lượng. Lượt phục hồi dùng để chấm chất lượng đọc PR5 v1 có SHA `9bfd7570…`. Gói timing-only `doanemily/sc203-c2-v35-selector-val24-timing-r1` khai báo SHA của manifest r8 là `c0a2980f3cdd811e1cb2946c0af465c1e265da57c55a1071041e0788568e2283`. Tỷ số toàn chuỗi đủ chuẩn là 0/3 tới khi kiểm được đầu ra phục hồi gắn với manifest này. C1 giữ `PENDING_TIMING`. [Cách tái lập và việc tiếp theo](NEXT_ACTIONS.md)
+
+## Bàn giao C1-229 ngày 23/11/2026 lúc 16:49 UTC
+
+C3 đã xác minh lượt đo r8 nhận đúng 168 đầu vào của 24 bài chọn bộ tách. Lúc 16:48:36 UTC, tài khoản xem độc lập `vanthinhh` đọc được `hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8` private v1, kernel `146925093`, trạng thái RUNNING và 0 tệp đầu ra. SHA-256 mã Kaggle là `5fbb1e3d2d4b9c8ff8a85b54280e7c0e425b5c45d490efbb76934181ff885636`, khớp gói C2 ở `3311f6447ee1fc210a9770c962564866b51068cc`.
+
+C3 đã giải nén hai gói r7/r8 để đối chiếu. Mã PR5 bên trong và điểm vào trùng nhau. Trong cấu hình PR5, chỉ giá trị `ref` đổi. Cả 168 bản ghi đầu vào của r8 khớp nguyên nội dung và thứ tự với danh sách đăng ký, gồm mã bài, prompt và thứ tự loại lỗi. Manifest đầu vào private v1 có cùng 168 cặp bài và biến thể READY, SHA-256 `8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662`. [Danh sách 24 bài](../../../outputs/lanes/c3/sonic_val_v35/selector24.json) · [Manifest đầu vào](../../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-stage24-r1/manifest.json)
+
+C1 đã tích hợp kết quả r7 của C3 và đăng ký r8 tại `727fbc997debad2db67881457ecb4e1caf4bac18`. Qua r7 có 0/168 hàng PR5 đủ chuẩn và 0/3 tỷ số thời gian toàn chuỗi. C1 giữ `PENDING_TIMING`. Khi C1 thu r8, C3 sẽ đối chiếu bản gốc qua viewer, kiểm tệp chuẩn bị môi trường, số T4 thực thấy ở driver và CUDA, mốc đồng hồ của cha/con, hàng PR5 đã tạo và số giây âm thanh. Mỗi lượt phục hồi tiếp theo phải trỏ tới đúng ref, phiên bản, đường dẫn và SHA-256 của manifest PR5 đã đo. [Bằng chứng r7](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/selector_pr5_r7_verification.json)
+
+| Phép so trên SonicMaster VAL | Độ phủ hiện có | Việc tiếp tục |
+| --- | --- | --- |
+| Giọng của X, C, Cv, S và sàn của ba bộ tách | 115 bài/802 biến thể đo đủ trên 211 bài/1.477 biến thể vocal | Còn 45 biến thể E004, 42 E007, 98 E008 và 490 E009–E012. Dùng lại hai checkpoint đầu. |
+| Bản phối H-C1 và 16 mức blend | 275 bài/1.562 biến thể, đủ 79.662 ô PQ, Mel-SSIM và Multi-Mel-SNR trước khi khớp PQ | C3 giữ các giá trị và kết quả khớp PQ trong Kaggle tới quyết định của C1. |
+| Giọng của H-C1 và blend | 19 bài/126 trong 133 biến thể E001 đủ cả ba bộ tách trước khi khớp PQ | Gói E001 dùng lại 5.681/5.985 thành phần. Chấm 304 thành phần còn lại sau quartet. |
+
+Lúc 16:48–16:49 UTC, quota GPU khả dụng của `vanthinhh` và `cementtttt` lần lượt là −3,136 và −2,303 giờ. Phép kiểm kê đầy đủ các phiên trên `tietietie`, `tnpham1710` và `lquangnhtt` đều gặp HTTP 404. Cả 675 biến thể quartet còn thiếu cần suất GPU đã xác minh. Trong đó có 90 biến thể vocal chỉ mang một lỗi FOCUS. [Độ phủ theo lô và loại lỗi](../../../outputs/lanes/c3/sonic_eval_v35/quartet_focus_coverage_by_shard.csv) · [Độ phủ bản phối R11](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r11/coverage.csv) · [Lệnh tiếp tục từ checkpoint](NEXT_ACTIONS.md)
+
+Trên MedleyDB, bản phối, ViSQOL và FAD đã đủ 40 bài/30 nghệ sĩ/160 biến thể. Quartet có stem giọng thu trên 38 bài/152 biến thể. Phép so giọng H-C1 với blend có 5 bài/20 biến thể. G1 vẫn đóng với 0 lần mở DEV_GATE. [Kết quả mô tả X/S trên 38 bài và CI95](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-signs-40-k4-r1/vocal_agreement.csv)
+
 ## Bàn giao ngày 23/11/2026 lúc 04:52 UTC
 
 Trên SonicMaster VAL, 58 bài/328 biến thể FOCUS hoặc vocal đã có đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cả H-C1 và 16 nút blend. Đây là số hàng hữu hạn trước khi xét giao PQ. C3 đã lọc theo danh sách C1-186 và đối chiếu SHA-256 của waveform và C trên cùng row_id. Mốc đầu vào gồm các bản C4 v028, v029, v038, v039 và v064 đã giao tới 04:45:54 UTC.
