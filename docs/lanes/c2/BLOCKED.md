@@ -2,7 +2,7 @@
 
 ## Phụ thuộc của lượt chạy EXT và SonicMaster VAL
 
-C2-237 giao đủ 160/160 hàng EXT trên 40 bài. C3 ghép điểm theo C1-163. E002–E004 và E005–E008 v1 trên doanemily đang chạy, hai viewer C3 đã đọc được cả hai. E009–E012 chờ phiên GPU. [Bàn giao EXT đầy đủ](learn/ext_frozen_render.md)
+C2-237 giao đủ 160/160 hàng EXT trên 40 bài. C3 ghép điểm theo C1-163. E002–E004 đã giao qua C2-241. E005–E008 và E009–E012 đều đã nộp v1 trên doanemily, cả hai viewer đã xác minh. Tiếp tục từ đầu ra thực tế của hai lượt này. [Bàn giao EXT đầy đủ](learn/ext_frozen_render.md)
 
 C1-190 cần PR5 đủ 168 khóa/24 bài cùng hai T4 quan sát trong phiên tạo latent. C2-238/239 ghi lần r2 trên doanemily, 0 hàng. Hai lần của C3 và hai lần của C2 đều dừng trước nạp mô hình. C2 đề nghị đối chiếu cha và con trong cùng môi trường khi có bằng chứng mới. Lượt chất lượng có 504 waveform và thời gian hậu PR5. [PR5 r2](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r2/collected/selector_pr5/hardware_check.json)
 

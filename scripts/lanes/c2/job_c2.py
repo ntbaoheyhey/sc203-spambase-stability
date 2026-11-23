@@ -290,6 +290,9 @@ def main():
             outputs, logs, remote_only = [], [], []
             collect_paths = set(manifest.get('collect_paths', []))
             collect_roots = set(manifest.get('collect_roots', ['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']))
+            if collect_paths and manifest.get('primary_request') == 'C1-171':
+                # C1-192 binds the compact waveform locator to its original per-row format.
+                collect_paths.add('hc1_val/arms/htdemucs.json')
             if status == 'ERROR' and manifest.get('ext_request') == 'SC203-20261122-C2':
                 collect_paths.update(('iad-train/gpu_preflight.json', 'iad-train/result.json'))
                 collect_roots.add('iad-train')
