@@ -195,6 +195,7 @@ class ExtBlendContract(unittest.TestCase):
         eligible = next(rid for rid, row in batch.items() if row["source_id"] != "1808180")
         rows = [dict(batch[rid], status="READY", reason="", x=locator(rid + "/X.flac"), s=locator(rid + "/S.wav"))
                 for rid in (excluded, eligible)]
+        rows.append(dict(batch["1808180_deg4"], status="ERROR", reason="Input read failed", x=None, s=None))
         name = "c4-v35-val-blend-v051-partial-r1"
         ref = "renderer/sc203-" + name
         release = dict(design_commit=blend.VAL_DESIGN, shard_id=shard, status="PARTIAL", rows=rows)
@@ -233,6 +234,13 @@ class ExtBlendContract(unittest.TestCase):
             scope = raw["analysis_eligibility"]
             self.assertEqual((raw["expected_keys"], scope["expected_keys"], scope["ready_rows"]), (336, 304, 1))
             self.assertIn("1808180_deg4", raw["missing_row_ids"])
+            self.assertEqual(raw["missing_reasons"]["1808180_deg4"], "Input read failed")
+            self.assertEqual({reason for rid, reason in raw["missing_reasons"].items() if rid != "1808180_deg4"},
+                             {"C3 đã phát hành X/S. C4 chưa giao lưới BLEND."})
+            groups = index["input_releases"]["groups"]
+            self.assertEqual([g["input_ready_rows"] for g in groups], [141, 418, 504, 517])
+            self.assertEqual([g["delivered_keys"] for g in groups], [0, 0, 32, 0])
+            self.assertEqual((groups[2]["analysis_delivered_keys"], groups[2]["awaiting_output_rows"]), (16, 502))
             self.assertNotIn("1808180_deg4", scope["missing_row_ids"])
             self.assertNotIn(eligible, scope["missing_row_ids"])
             self.assertEqual(set(scope["excluded_row_ids"]), {excluded, "1808180_deg4"})

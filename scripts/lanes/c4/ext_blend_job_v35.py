@@ -349,13 +349,15 @@ def coverage(split="EXT"):
                 checkpoints.append(item)
                 reasons.update({rid: "C4 đã ghi đủ lưới vào checkpoint, chưa giao manifest cho C3"
                                 for rid in manifest["source_inputs"]})
-            reasons.update({row["row_id"]: row["reason"] for row in manifest["rows"] if row["status"] != "READY"})
+            reasons.update({row["row_id"]: row["reason"] for row in manifest["rows"] if row["status"] != "READY"
+                            and (not is_val or row["reason"] != "Awaiting input or completed render")})
         done = retained_rows(delivered, design, shard, expected)
         sources.update(expected[rid]["source_id"] for rid in done)
         missing = sorted(expected.keys() - done.keys())
+        fallback = None if is_val else "C3 chưa phát hành X/S"
         entry = dict(shard_id=shard, expected_keys=len(LEVELS)*len(expected), ready_keys=len(LEVELS)*len(done),
-                     missing_row_ids=missing, missing_reasons={rid: reasons.get(rid, "C3 chưa phát hành X/S")
-                     for rid in missing}, manifests=locators)
+                     missing_row_ids=missing, missing_reasons={rid: reasons.get(rid, fallback) for rid in missing},
+                     manifests=locators)
         if checkpoints:
             entry["unreleased_checkpoints"] = checkpoints
         shards.append(entry)

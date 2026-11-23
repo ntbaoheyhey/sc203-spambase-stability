@@ -85,6 +85,10 @@ class RegisteredVAL(unittest.TestCase):
         self.assertEqual((scope["vocal"]["ready_sources"], scope["vocal"]["ready_rows"]), (211, 1477))
         self.assertEqual((scope["excluded_ready_keys"], scope["ready_aliases"], scope["interior_waveforms"]),
                          (288, 3124, 21868))
+        groups = index["input_releases"]["groups"]
+        self.assertEqual([g["delivered_keys"] for g in groups], [2256, 6688, 8064, 8272])
+        self.assertEqual([g["analysis_delivered_keys"] for g in groups], [2256, 6688, 7920, 8128])
+        self.assertTrue(all(g["awaiting_output_rows"] == 0 for g in groups))
         changed = {s["shard_id"]: len(s["analysis_eligibility"]["excluded_row_ids"]) for s in shards
                    if s["analysis_eligibility"]["excluded_row_ids"]}
         self.assertEqual(changed, {"v051": 2, "v057": 7, "v061": 7, "v068": 2})

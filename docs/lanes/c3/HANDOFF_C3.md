@@ -1,5 +1,11 @@
 # Bàn giao C3 · SonicMaster VAL và MedleyDB
 
+## Hai đầu mút X và S trên toàn bộ SonicMaster VAL
+
+C3 đã đối chiếu độ phủ gốc của PQ, Mel-SSIM và Multi-Mel-SNR cho cả X và S trên 12 shard. 9.480 ô ở 279 bài/1.580 biến thể chạy đều READY. Lọc theo row_id C1-186 giữ 9.372 ô ở 275 bài/1.562 biến thể FOCUS hoặc vocal. Trong đó có đủ 211 bài/1.477 biến thể vocal. Mỗi hàng khớp SHA của C ở stage gốc và SHA của chính X hoặc S ở PR5. Các số đo cùng bảng hiệu trên tập đánh giá tiếp tục ở Kaggle riêng cho tới quyết định chọn bộ tách. [S E005–E008](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-mix-e005-e008-s-r1/coverage.csv) · [S E009–E012](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-mix-e009-e012-s-r1/coverage.csv)
+
+C4 đã phát hành cả hai alias đúng locator trên 141, 285, 26 và 42 hàng của bốn lô. Hợp này có 494 row_id đủ điều kiện. E001 đã có đủ H-C1 cùng 16 nút blend trên 24 bài/141 hàng. C2-241 đã giao 418 H-C1 E002–E004 trên 72 bài để C3 tiếp tục chấm. C1-201 xác nhận hai bảng MedleyDB 30 bài và độ phủ quartet E001 đã tích hợp tại `f4c7b31919c38871e16b19e6d6440543091bfb28`. [Alias E002–E004](../../../outputs/lanes/c3/sonic_eval_v35/e002-e004-native-aliases.json) · [Alias E005–E008](../../../outputs/lanes/c3/sonic_eval_v35/e005-e008-native-aliases.json) · [Alias E009–E012](../../../outputs/lanes/c3/sonic_eval_v35/e009-e012-native-aliases.json)
+
 ## Kết quả trên 30 bài MedleyDB và trạng thái VAL ngày 23/11
 
 Trên 30 bài/25 nghệ sĩ/120 biến thể MedleyDB S001–S006, PQ bình quân theo bài của H-C1 đạt 7,37324, cao hơn cả 16 nút blend (7,16190–7,32962). Hiệu fidelity gộp tại cùng PQ trên đường trung bình chưa xác định. Trong 10.000 lượt bootstrap, 177 lượt theo bài và 453 lượt theo nghệ sĩ có giao. Trên 177 lượt theo bài, CI95 của H-C1 trừ blend là [−0,15191, −0,07855] Mel-SSIM và [−3,78760, −1,35817] dB Multi-Mel-SNR. Cả hai endpoint có 0/10.000 lượt vừa có giao vừa có hiệu dương ở cả hai cách cân. K4 đọc chín ref gốc. [Bảng theo bài, nghệ sĩ và lỗi](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-pq-mix-s001-s006-k4-r1/matched.csv)
