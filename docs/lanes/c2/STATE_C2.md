@@ -1,3 +1,7 @@
+Current operator assignment from coordination, SC203-20261123-FOUR-LANES-C2. C2 owns method production and the 168-variant timing investigation. All four H-C1 batches are complete at 26061b923c. Check the r3 device evidence and the inherited saves before the next measurement.
+
+Previous checkpoint and its then-current ownership follow.
+
 # H-C1 · C1 vận hành producer C2 theo SC203-20261123-TWO-LANES-C1
 UTC 2026-11-23T02:39:50Z
 C1-171/186. C2-216 đã giao E001 đủ 141/141 hàng trên 24 bài ở cả hai lưới, gồm 133 hàng vocal/19 bài, 0 lỗi và 0 dùng lại. Worker 1.833,875820279 giây trên hai T4, tương ứng 1,018819900155 GPU-giờ. C1-191 đã ghi nhận. [Manifest E001](../../../outputs/lanes/c2/jobs/c2-v35-val-hc1-e001-r1/collected/hc1_val/manifest.json)
