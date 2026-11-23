@@ -102,7 +102,8 @@ def test_shared_observation_preserves_all_168_inputs_and_the_registered_gate():
     ("gate", "same"), ("gate", "cwd_module"), ("gate", "child_mask"),
     ("spawn", "same"), ("spawn", "parent_native_mask"), ("spawn", "parent_python_mask"), ("spawn", "child_mask"),
     ("parent", "same"), ("parent", "parent_native_mask"), ("parent", "parent_python_mask"), ("parent", "child_mask"),
-    ("shared", "same"), ("shared", "parent_native_mask"), ("shared", "parent_python_mask"), ("shared", "child_mask")])
+    ("shared", "same"), ("shared", "parent_native_mask"), ("shared", "parent_python_mask"), ("shared", "child_mask"),
+    ("shared", "bootstrap_restart")])
 def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condition, monkeypatch):
     parent_trace = mode in ("parent", "shared")
     spawn_trace = mode == "spawn" or parent_trace
@@ -117,6 +118,17 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condi
             "    assert sys.getprofile() is None\n"
             "    (out / 'manifest.json').write_text(json.dumps(dict(ref=spec['ref'],version=1)))\n"
             "_frozen_pr5_main = fixture_render\n")
+    if condition == "bootstrap_restart":
+        # Model the pinned asset setup's cuda:0 policy and configure()'s one-time interpreter restart.
+        stub = (
+            "\ndef fixture_render(spec, out):\n"
+            "    import os\n"
+            "    (out / 'first_gate.json').write_bytes((out / 'hardware_check.json').read_bytes())\n"
+            "    (out / 'manifest.json').write_text(json.dumps(dict(ref=spec['ref'], version=1)))\n"
+            "    os.environ['CUDA_VISIBLE_DEVICES'] = '0'\n"
+            "    os.execv(sys.executable, [sys.executable, *sys.argv])\n"
+            "_frozen_pr5_main = fixture_render\n"
+        )
     if parent_trace:
         stub += "import os\nos.environ['C2_FIXTURE_UNRELATED']='fixture'\n"
     if condition == "parent_native_mask":
@@ -175,6 +187,21 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condi
         assert len(pair[role]["cuda_devices"]) == 2
         assert pair[role]["torch_file"] == str(shared / "torch.py")
         assert pair[role]["cuda_visible_devices_at_entry"] is None
+    if condition == "bootstrap_restart":
+        first = json.loads((out / "first_gate.json").read_bytes())
+        spawn = json.loads((out / "gate_spawn.json").read_bytes())
+        parent = json.loads((out / "gate_parent.json").read_bytes())
+        assert first["status"] == "ELIGIBLE" and first["started_pr5"]
+        assert gate["status"] == "ALLOCATION_MISMATCH" and not gate["started_pr5"]
+        assert spawn["shared"] == parent["samples"][-1]["shared"]
+        assert spawn["shared"]["sample"]["mask"] == {"python": None, "libc": None}
+        assert first["gate_clock"]["start"]["perf_ns"] == parent["allocation_start_perf_ns"]
+        assert spawn["call_end"]["perf_ns"] <= first["gate_clock"]["end"]["perf_ns"]
+        assert first["gate_clock"]["end"]["perf_ns"] < gate["gate_clock"]["start"]["perf_ns"]
+        assert gate["gate_clock"]["start"]["perf_ns"] <= child["started_perf_ns"] <= child["ended_perf_ns"] <= gate["gate_clock"]["end"]["perf_ns"]
+        assert child["cuda_visible_devices_at_entry"] == "0" and child["gate_names"] == ["Tesla T4"]
+        assert (out / "manifest.json").is_file()
+        return
     assert gate["started_pr5"] == (condition == "same") == (out / "manifest.json").exists()
     assert child["attempt_id"] == gate["attempt_id"] == pair["attempt_id"]
     assert child["ref"] == package["ref"] and child["version"] == 1
