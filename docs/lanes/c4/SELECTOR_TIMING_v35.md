@@ -43,7 +43,18 @@ C4 đã đối chiếu sáu tệp gốc với SHA-256 trong sổ job của C2. P
 
 Trong bảy lượt dừng trước nạp PR5, tổng thời gian kiểm cấp phát là 15,648975930 giây (0,008693875517 GPU-giờ). Ba lượt có thêm phép quan sát cặp, tổng cộng 41,283863829 giây (0,022935479905 GPU-giờ). Mẫu số âm thanh thành công của bảy lượt này là 0 giây. [Chi phí theo từng phiên bản](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json)
 
-Lệnh sau tái tạo bảng từ tám phiên bản PR5 và 504 bản phối chất lượng. Khi dùng checkout mới, lấy các tệp đi kèm từ đúng phiên bản private của mỗi lượt. Với r4 cần `device_pair.json` và `gate_child.json`. Với r5 cần thêm `gate_spawn.json`. Đặt các tệp này trong thư mục chứa `hardware_check.json` và manifest của chính lượt đó. Lịch sử r5 có SHA-256 `e2c463cdf2b40a205e898b8d5627aea1a1913752de973cbd932b25e1e214401c`, bảng arm có SHA-256 `9e0ed36035c0b0ed29ef689c4abd5874860f3775d45177707d6d491c9311acc4`. Bảng 72 hàng theo bài có SHA-256 `20ca03c0a96c1f13442acc94e82f46cbede440d6de16ec06a82e0de62cf699cd`. [Bảng thời gian theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
+C2-260 giao `hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6` v1, mã lượt `a61c67f675be4c8bbf3e7e8738cd7c47`. C4 đối chiếu bảy SHA-256 của C2, đúng 168 hàng của 24 bài, cùng prompt, thứ tự nhãn và đoạn chấm. Driver ghi hai Tesla T4, tiến trình kiểm PR5 thấy một. R6 dừng trước nạp mô hình, 0/168 hàng và 0 giây âm thanh. Manifest PARTIAL có 168 hàng PENDING, tất cả locator X/S/latent trống. Đồng hồ 4,830 µs trong manifest chưa xác định được nguồn render. [Đầu ra r6 v1 của C2](https://www.kaggle.com/code/hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6/output)
+
+| Thành phần kỹ thuật r6 | Giây theo đồng hồ đơn điệu | GPU-giờ theo hai T4 vật lý |
+|---|---:|---:|
+| Quan sát cặp tiến trình | 10,280653183 | 0,005711473991 |
+| Khoảng ở cha trước đồng hồ kiểm cấp phát | 0,026254695 | 0,000014585942 |
+| Kiểm cấp phát | 2,114807350 | 0,001174892972 |
+| Tổng ba thành phần | 12,421715228 | 0,006900952904 |
+
+Thời gian lời gọi tạo con (2,076990296 giây) và thời gian trong con (1,629413609 giây) đều đã nằm trong phép kiểm cấp phát. Hai bản ghi quan sát trước lúc tạo con cho kết quả khác nhau. Bản ghi ở cha có mốc lịch riêng cho mẫu cuối. Mốc trong bản ghi tạo con xác định đầu khoảng gọi, còn giá trị quan sát đi kèm thiếu đồng hồ riêng. Theo đồng hồ lịch, cuối bản ghi của cha cách đầu lời gọi 35,893665999 giây, và mốc bắt đầu kiểm trong bản ghi của cha cách cuối lời gọi 38,017291397 giây. Bảng lưu riêng hai khoảng lịch này để đối chiếu. Chi phí trong bảng trên lấy từ ba khoảng đơn điệu. Cả ba tỷ số thời gian toàn chuỗi trên giây âm thanh vẫn để trống. C1-214 ghi `PENDING_TIMING` và `configuration_id=null` sau khi cả ba arm qua ba ngưỡng chất lượng. [Lịch sử chín phiên bản](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json) · [Bảng ba arm](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
+
+Lệnh sau tái tạo bảng từ chín phiên bản PR5 và 504 bản phối chất lượng. Dùng đúng các bản gốc đi kèm `hardware_check.json` của từng phiên bản. R4 có `device_pair.json` và `gate_child.json`, r5 bổ sung `gate_spawn.json`, r6 bổ sung `gate_parent.json`. SHA-256 lịch sử đến r6 là `aebd5d82fffee35418b0ef4a723199b4f68e9201704e5ad0ed8782907ad5f564`, bảng arm là `762bad9018421b5e803beb45151f23acead642d8a88a0eb1693765808043c1d2`. Bảng 72 hàng theo bài có SHA-256 `20ca03c0a96c1f13442acc94e82f46cbede440d6de16ec06a82e0de62cf699cd`. [Số đo theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
 
 ~~~sh
 r3_check=../lane-c3-verify/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-pr5-24-r3/hardware_check.json
@@ -52,9 +63,10 @@ c2_r2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing
 c2_r3_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r3/collected/selector_pr5/hardware_check.json
 c2_r4_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/hardware_check.json
 c2_r5_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r5/collected/selector_pr5/hardware_check.json
+c2_r6_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/collected/selector_pr5/hardware_check.json
 quality_job=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-val24-r1
 quality_pr5=../lane-c3-verify/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-pr5-24-r1/manifest.json
-python3 scripts/lanes/c4/selector_timing_v35.py --quality-c2-job "$quality_job" --quality-pr5-manifest "$quality_pr5" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --pr5-hardware-check "$c2_r5_check" --output outputs/lanes/c4/sonic_val_v35
+python3 scripts/lanes/c4/selector_timing_v35.py --quality-c2-job "$quality_job" --quality-pr5-manifest "$quality_pr5" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --pr5-hardware-check "$c2_r5_check" --pr5-hardware-check "$c2_r6_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 C1-190 cho phép bộ chạy PR5 đã khóa của C3 chạy trên worker thuộc lease C2. Hai chặng có thể dùng chung một phiên bản kernel. Chặng đầu xuất `selector_pr5/manifest.json` và tính SHA trước khi chặng phục hồi bắt đầu. Chặng phục hồi ghi ref/version/path/SHA đó vào `selector/manifest.json`. C4 cộng thời gian PR5 từ khi nạp mô hình đến xuất latent với thời gian phục hồi từ khi nạp đến xuất bản phối. Hai đồng hồ có biên rời nhau. Mỗi bộ tách đủ 24 bài/168 hàng có mẫu số duy nhất 5.040 giây. C3 kiểm các khóa, X, prompt, nhãn, cấu hình và đoạn chấm. Chuỗi chất lượng giữ PR5 r1 v1 của vanthinhh và những bản phối C2 do C3 chấm.

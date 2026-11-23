@@ -2,11 +2,11 @@
   "design_commit": "e86c43c5171c26214ea84aa6e76497b2f732548b",
   "freeze_commit": "314f0566aab60d1fef38d19a3b8d8a14ba8e7362",
   "expected_keys": 25280,
-  "ready_keys": 17760,
-  "ready_rows": 1110,
-  "ready_sources": 200,
-  "ready_aliases": 2220,
-  "interior_waveforms": 15540,
+  "ready_keys": 18096,
+  "ready_rows": 1131,
+  "ready_sources": 203,
+  "ready_aliases": 2262,
+  "interior_waveforms": 15834,
   "scoring_support": [
     0,
     1320960
@@ -30,10 +30,10 @@
     1.0
   ],
   "summed_reported_cost": {
-    "new_waveforms": 15540,
-    "new_waveform_bytes": 164223114720,
-    "worker_s": 2853.07569552,
-    "cpu_s": 2145.109893167001,
+    "new_waveforms": 15834,
+    "new_waveform_bytes": 167330038512,
+    "worker_s": 2905.809486852,
+    "cpu_s": 2183.908997476001,
     "gpu_h": 0.0
   },
   "execution_roster": {
@@ -48,11 +48,11 @@
     "expected_sources": 275,
     "expected_rows": 1562,
     "expected_keys": 24992,
-    "ready_sources": 198,
-    "ready_rows": 1101,
-    "ready_keys": 17616,
-    "ready_aliases": 2202,
-    "interior_waveforms": 15414,
+    "ready_sources": 201,
+    "ready_rows": 1122,
+    "ready_keys": 17952,
+    "ready_aliases": 2244,
+    "interior_waveforms": 15708,
     "excluded_row_ids": [
       "1808180_deg2",
       "1808180_deg4",
@@ -89,11 +89,11 @@
       "expected_sources": 211,
       "expected_rows": 1477,
       "expected_keys": 23632,
-      "ready_sources": 148,
-      "ready_rows": 1036,
-      "ready_keys": 16576,
-      "ready_aliases": 2072,
-      "interior_waveforms": 14504
+      "ready_sources": 151,
+      "ready_rows": 1057,
+      "ready_keys": 16912,
+      "ready_aliases": 2114,
+      "interior_waveforms": 14798
     }
   },
   "input_releases": {
@@ -176,11 +176,11 @@
         },
         "input_ready_rows": 517,
         "analysis_input_ready_rows": 508,
-        "delivered_rows": 250,
-        "awaiting_output_rows": 267,
-        "delivered_sources": 48,
-        "delivered_keys": 4000,
-        "analysis_delivered_keys": 3856
+        "delivered_rows": 271,
+        "awaiting_output_rows": 246,
+        "delivered_sources": 51,
+        "delivered_keys": 4336,
+        "analysis_delivered_keys": 4192
       }
     ]
   },
@@ -3333,89 +3333,38 @@
     {
       "shard_id": "v072",
       "expected_keys": 336,
-      "ready_keys": 0,
-      "missing_row_ids": [
-        "2196977_deg1",
-        "2196977_deg2",
-        "2196977_deg3",
-        "2196977_deg4",
-        "2196977_deg5",
-        "2196977_deg6",
-        "2196977_deg7",
-        "2198444_deg1",
-        "2198444_deg2",
-        "2198444_deg3",
-        "2198444_deg4",
-        "2198444_deg5",
-        "2198444_deg6",
-        "2198444_deg7",
-        "220937_deg1",
-        "220937_deg2",
-        "220937_deg3",
-        "220937_deg4",
-        "220937_deg5",
-        "220937_deg6",
-        "220937_deg7"
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v072-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "6612dd0b9e9cd3d7a4cb93e448e3fe147dcd97e25ba1ad7ea903433904d5b9a8",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 52.73379133200001,
+            "cpu_s": 38.799104309,
+            "gpu_h": 0
+          }
+        }
       ],
-      "missing_reasons": {
-        "2196977_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2196977_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2196977_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2196977_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2196977_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2196977_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2196977_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2198444_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2198444_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2198444_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2198444_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2198444_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2198444_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2198444_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "220937_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "220937_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "220937_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "220937_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "220937_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "220937_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "220937_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND."
-      },
-      "manifests": [],
       "analysis_eligibility": {
         "expected_sources": 3,
         "expected_rows": 21,
         "expected_keys": 336,
-        "ready_sources": 0,
-        "ready_rows": 0,
-        "ready_keys": 0,
-        "ready_aliases": 0,
-        "interior_waveforms": 0,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
         "excluded_row_ids": [],
         "excluded_expected_keys": 0,
         "excluded_ready_keys": 0,
-        "missing_row_ids": [
-          "2196977_deg1",
-          "2196977_deg2",
-          "2196977_deg3",
-          "2196977_deg4",
-          "2196977_deg5",
-          "2196977_deg6",
-          "2196977_deg7",
-          "2198444_deg1",
-          "2198444_deg2",
-          "2198444_deg3",
-          "2198444_deg4",
-          "2198444_deg5",
-          "2198444_deg6",
-          "2198444_deg7",
-          "220937_deg1",
-          "220937_deg2",
-          "220937_deg3",
-          "220937_deg4",
-          "220937_deg5",
-          "220937_deg6",
-          "220937_deg7"
-        ]
+        "missing_row_ids": []
       }
     },
     {

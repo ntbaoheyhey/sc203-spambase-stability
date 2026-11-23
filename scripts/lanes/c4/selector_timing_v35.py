@@ -313,8 +313,44 @@ def gate_spawn_record(spawn, child):
                 timing_scope="INCLUDED_IN_ALLOCATION_CHECK", **{k: spawn[k] for k in fields})
 
 
+def gate_parent_record(parent, spawn, check):
+    """Bind the pre-check cost and keep wall-clock comparisons separate from elapsed time."""
+    identity_fields = ("attempt_id", "pid", "ppid")
+    if any(parent[k] != spawn[k] for k in identity_fields):
+        raise ValueError("Parent timing and spawn records identify different processes or attempts")
+    elapsed = seconds(parent["before_allocation_check_s"])
+    duration_ns = parent["allocation_start_perf_ns"] - parent["trace_start_perf_ns"]
+    if duration_ns < 0 or not math.isclose(elapsed, duration_ns / 1e9, rel_tol=0, abs_tol=1e-9):
+        raise ValueError("Parent pre-check duration differs from its monotonic timestamps")
+
+    boundaries = {}
+    for sample in parent["samples"]:
+        stage = sample["stage"]
+        if stage in ("allocation_start", "before_spawn"):
+            if stage in boundaries:
+                raise ValueError(f"Duplicate parent timing boundary {stage}")
+            boundaries[stage] = sample
+    if len(boundaries) != 2:
+        raise ValueError("Missing parent timing boundary")
+    allocation_ns = boundaries["allocation_start"]["unix_ns"]
+    before_spawn = boundaries["before_spawn"]
+    mask = {key: before_spawn["mask"][key] for key in ("python", "libc")}
+    physical_devices = len(check["driver_devices"])
+    return dict(path="selector_pr5/gate_parent.json", sha256=parent["file_sha256"],
+                **{k: parent[k] for k in identity_fields},
+                trace_start_perf_ns=parent["trace_start_perf_ns"],
+                allocation_start_perf_ns=parent["allocation_start_perf_ns"],
+                before_allocation_check_s=elapsed,
+                before_allocation_gpu_hours=elapsed * physical_devices / 3600 if physical_devices else None,
+                allocation_sample_unix_ns=allocation_ns, trace_stop_unix_ns=parent["trace_stop_unix_ns"],
+                pre_spawn_sample_unix_ns=before_spawn["unix_ns"], pre_spawn_sample_mask=mask,
+                parent_stop_to_call_unix_s=(spawn["before_call_unix_ns"] - parent["trace_stop_unix_ns"]) / 1e9,
+                allocation_sample_to_call_end_unix_s=(spawn["after_call_unix_ns"] - allocation_ns) / 1e9,
+                pre_spawn_observations_agree=all(value == spawn["mask"][key] for key, value in mask.items()))
+
+
 def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *, initial_manifests=(),
-                        device_pairs=(), gate_children=(), gate_spawns=()):
+                        device_pairs=(), gate_children=(), gate_spawns=(), gate_parents=()):
     """One record per shared kernel version, including preflights that never entered model loading."""
     quality = by_version(quality_stages)
     renders = by_version([*quality_stages, *measured_stages])
@@ -323,6 +359,9 @@ def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *
     pairs = by_version(device_pairs)
     traces = by_version(gate_children)
     spawns = by_version(gate_spawns)
+    parents = by_version(gate_parents)
+    if not parents.keys() <= spawns.keys():
+        raise ValueError("Supply the matching spawn record for each parent timing record")
     if not spawns.keys() <= traces.keys():
         raise ValueError("Supply the registered gate child for each parent spawn trace")
     if not traces.keys() <= pairs.keys():
@@ -383,6 +422,8 @@ def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *
             attempts[-1]["gate_child"] = gate_child_record(traces[key], pairs[key], check)
         if key in spawns:
             attempts[-1]["gate_spawn"] = gate_spawn_record(spawns[key], traces[key])
+        if key in parents:
+            attempts[-1]["gate_parent"] = gate_parent_record(parents[key], spawns[key], check)
     return dict(protocol="C4-v35-015", selector_roster_sha256=SELECTOR_SHA, attempts=attempts)
 
 
@@ -723,7 +764,7 @@ def write_timing(output, summary, tracks, history):
                 for old in json.loads(prior.read_bytes())["attempts"]:
                     key = old["ref"], old["version"]
                     for field in ("allocation_check", "pr5_manifest", "pending_manifest", "initial_manifest",
-                                  "device_pair", "gate_child", "gate_spawn"):
+                                  "device_pair", "gate_child", "gate_spawn", "gate_parent"):
                         proof = old.get(field)
                         # Earlier exports called the same pinned bytes an initial manifest.
                         published_field = "pending_manifest" if field == "initial_manifest" else field
@@ -776,6 +817,7 @@ if __name__ == "__main__":
     device_pairs = []
     gate_children = []
     gate_spawns = []
+    gate_parents = []
     for path in sorted(check_paths):
         check = load_pr5_check(path)
         checks.append(check)
@@ -784,7 +826,8 @@ if __name__ == "__main__":
             device_pairs.append(pair)
         if pending is not None:
             pending_manifests.append(pending)
-        for name, records in (("gate_child.json", gate_children), ("gate_spawn.json", gate_spawns)):
+        for name, records in (("gate_child.json", gate_children), ("gate_spawn.json", gate_spawns),
+                              ("gate_parent.json", gate_parents)):
             trace_path = path.with_name(name)
             if trace_path.is_file():
                 raw = trace_path.read_bytes()
@@ -793,5 +836,6 @@ if __name__ == "__main__":
                     raise ValueError(f"{name} and adjacent hardware check identify different releases")
                 records.append(dict(trace, file_sha256=hashlib.sha256(raw).hexdigest()))
     history = pr5_attempt_history(ids, quality_stages, stages, checks, initial_manifests=pending_manifests,
-                                  device_pairs=device_pairs, gate_children=gate_children, gate_spawns=gate_spawns)
+                                  device_pairs=device_pairs, gate_children=gate_children, gate_spawns=gate_spawns,
+                                  gate_parents=gate_parents)
     write_timing(args.output, summary, tracks, history)
