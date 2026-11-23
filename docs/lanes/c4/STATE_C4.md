@@ -14,7 +14,7 @@ C2 ghi r7 private v1 (146833398) QUEUED lúc 2026-11-23T12:41:04.536710+00:00. C
 Ba thành phần r6 là 10,280653183 giây chẩn đoán, 0,026254695 giây trước kiểm và 2,114807350 giây kiểm cấp phát, tổng 0,006900952904 GPU-giờ. Chênh đồng hồ lịch 35,893665999 và 38,017291397 giây được giữ riêng. Đồng hồ PARTIAL 4,830 µs chưa quy cho render. SHA lịch sử aebd5d82fffee35418b0ef4a723199b4f68e9201704e5ad0ed8782907ad5f564.
 EXT đã giao đủ 2.560/2.560 khóa trên 40 bài/160 biến thể, 2.240 WAV và 320 alias. Cả 160 bản H-C1 ở 1a3c9c6dd9 dùng tám manifest X/S/latent gốc của C3. Panel giọng C1-163 có tối đa 38 bài/152 biến thể. D3 giữ KILL trên 15 bài/105 cặp. G1, OFFICIAL và các cohort được bảo vệ theo điều kiện đã khóa. C3 nhận và chấm độc lập.
 C3-v35-104 ở 5cca98a259 xác nhận 260 bài/1.463 biến thể E001–E011 đủ 17 đầu vào. Bảng bản phối r9 tại v055/v081 có 260 bài/1.479 biến thể đã đo đủ trước giao PQ. Mẫu có credit giữ 256 bài/1.451 biến thể/245 tên.
-Việc tiếp theo là đọc báo cáo gốc của C2 khi r7 kết thúc, đối chiếu roster, phần cứng, SHA và khoảng đo. Khi đủ PR5 và downstream cùng manifest, xuất bảng thời gian cho C1. C3 giữ kết quả đánh giá theo quy ước bốn lane.
+C1 đã kiểm r7 trong checkout C4. Bộ đọc tái tạo ba tệp r6, từ chối ghép khoảng gọi cha và con ở r7 do lệch thứ tự đơn điệu 31,972130406 giây. R7 có 0/168 hàng PR5 và 0 giây âm thanh, cả ba tỷ số toàn chuỗi còn thiếu. C1-227 giao C3 kiểm độc lập. [Giải thích và lệnh tái hiện](SELECTOR_TIMING_v35.md)
 Bốn panel đơn lỗi dark, xband, comp và volume đủ đầu vào cho lần lượt 55, 114, 64 và 40 biến thể. Trong tập vocal tương ứng có 38, 72, 48 và 30 biến thể.
 Mẫu có credit giữ 271 bài/1.534 biến thể/258 tên. Riêng vocal giữ 207 bài/1.449 biến thể/196 tên.
 END_REASON=ACTIVE_WORK
