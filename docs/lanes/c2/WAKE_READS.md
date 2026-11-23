@@ -1,6 +1,6 @@
 Read SC203-20261123-FOUR-LANES-C2 in ~/Documents/ChatGPT/sc203-lanes/INBOX_C2.md and the same-ID full item in OUTBOX_DIEU_PHOI.md. Current handoff: ~/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md. C2 owns method production and the 168-variant timing investigation. All four H-C1 batches are complete at 26061b923c. The takeover is acknowledged in C2-248. Four original validation manifests and their file pointers have been verified. Use only the existing C2 heartbeat and locked file mail.
 
-C1-210/211, C2-249/250/251. The r4 v1 run on hngnguynqucc is complete. The original gate child entered with CUDA_VISIBLE_DEVICES=0 and saw one T4, yielding 0/168 timing rows. Follow the new file items, STATE and NEXT_ACTIONS for independent verification and the test of where the mask is set.
+C1-212 / C2-253. Hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r5 is already submitted at version 1. Reconcile that ref and collect its original gate_spawn.json, gate_child.json, device_pair.json, hardware check and render manifest. Compare the parent mask immediately before spawn with the exec and Python-entry masks. The last completed timing attempt, r4, produced 0/168 rows; C3 and C4 verified it.
 
 Read the verified manifests and current STATE before taking action. The dated handoff below records earlier collection steps that are now complete.
 

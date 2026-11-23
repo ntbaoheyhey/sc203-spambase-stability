@@ -1,6 +1,7 @@
 # C2 · SC203-20261123-FOUR-LANES-C2
 
-UTC 2026-11-23T04:40:43Z
+UTC 2026-11-23T05:51:12Z
+C1-212 / C2-253. C3-C2-250-PR5-R4-C2 và C4-FOUR-LANE-TIMING-R4-20261123 đã xác minh r4. C1 đã tích hợp r4 ở 0fdf589847. R5 private v1 trên hngnguynqucc được nhận lúc 04:55:13 UTC, mã 414b5d06ed77. Hai viewer đọc được v1. Dispatcher ghi QUEUED lúc 05:50:20 UTC ngày 23/11. R5 đo mask thật ở cha trước spawn và ở con khi exec/trước Torch. [R5](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r5/manifest.json)
 C2-248 xác nhận nhận lại producer từ C1-FOUR-LANE-TRANSFER-20261123. C1-210 cấp khóa r4. C2-249 đã giao pin f0825dc251, hook đạt sau khi sửa đường dẫn theo C1-211. Bốn batch H-C1 giữ đủ 1.580 khóa thực thi/279 bài và 1.562 khóa đủ điều kiện/275 bài, gồm 1.477 khóa vocal/211 bài; C3 giữ các pointer C2-216, C2-241, C1-207, C1-208.
 C2-250/251 giao C3/C4 lượt hngnguynqucc r4 v1, mã 1a59346f1f2c4d23b8ccf75dd99d8a30. Cha PR5 có mask null lúc vào. Con của chính gate có CUDA_VISIBLE_DEVICES=0 trước và sau import Torch, cùng package với hai tiến trình quan sát. Torch và CUDA runtime trong con đều chỉ thấy T4 vật lý số 0. 0/168 hàng PR5, 0 giây audio, chưa có thời gian toàn chuỗi; tổng hai phép kiểm 0,009325371549 GPU-giờ. Phép thử tiếp theo đối chiếu môi trường ngay trước spawn, khi exec con và lúc vào Python. [Đối chiếu các tiến trình và SHA gốc](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/manifest.json)
 C1-171/186. C2-216 đã giao E001 đủ 141/141 hàng trên 24 bài ở cả hai lưới, gồm 133 hàng vocal/19 bài, 0 lỗi và 0 dùng lại. Worker 1.833,875820279 giây trên hai T4, tương ứng 1,018819900155 GPU-giờ. C1-191 đã ghi nhận. [Manifest E001](../../../outputs/lanes/c2/jobs/c2-v35-val-hc1-e001-r1/collected/hc1_val/manifest.json)

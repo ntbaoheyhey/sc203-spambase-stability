@@ -17,6 +17,7 @@ ISSUED_PACKAGES = {
     'doanemily/sc203-c2-v35-selector-pr5-timing-r2': '47bef45c77b4e2dfd607eb5c96eccf6677103be20d801f9b3db72aeb50f033f8',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r3': '360b0c6c6f15d5941da0b112feef4370d294e767d189b9dcdd0958e8d4e1d27d',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4': '08041ba7d673ff68ea749bd95e6af9c6128cc596972a4f0842d0df5f5fdc4e0c',
+    'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r5': '7860ac9281e7f90bc22313a785474fe4b292788cad828c9181393a3ad41bffb4',
 }
 PR5_PIN = '83ce298eac92c06251fcd123d2893c618c89d58a'
 
@@ -51,6 +52,8 @@ def job_fields(package):
         manifest['collect_paths'].append(package['device_report'])
     if 'gate_child_report' in package:
         manifest['collect_paths'].append(package['gate_child_report'])
+    if 'gate_spawn_report' in package:
+        manifest['collect_paths'].append(package['gate_spawn_report'])
     return meta, manifest
 
 
@@ -125,6 +128,31 @@ def device_pair_evidence(collected, package):
     return result
 
 
+def spawn_mask_evidence(path, child, pr5_entry):
+    if not path.is_file():
+        return dict(gate_spawn_status='MISSING')
+    raw = path.read_bytes()
+    spawn = json.loads(raw)
+    result = dict(gate_spawn_status='UNBOUND', gate_spawn_sha256=hashlib.sha256(raw).hexdigest())
+    if (any(spawn[k] != child[k] for k in ('ref', 'version', 'attempt_id'))
+            or spawn['pid'] != child['ppid'] or spawn['pid'] != pr5_entry['pid']
+            or spawn['env_argument'] != 'inherited'
+            or not spawn['before_call_unix_ns'] <= child['started_unix_ns']
+                   <= child['ended_unix_ns'] <= spawn['after_call_unix_ns']):
+        return result
+    parent = spawn['mask']
+    initial = child['initial_exec_mask']
+    entry = child['mask_at_python_entry']
+    result.update(gate_spawn_status='PARTIAL', mask_boundary=dict(
+        parent_pid=spawn['pid'], child_pid=child['pid'], pr5_entry=pr5_entry['cuda_visible_devices_at_entry'],
+        before_spawn=parent, child_exec=initial, child_python_entry=entry,
+        before_call_unix_ns=spawn['before_call_unix_ns'], after_call_unix_ns=spawn['after_call_unix_ns']))
+    if (initial.get('status') == 'OBSERVED' and len(initial['values']) <= 1
+            and 'libc' in parent and 'libc' in entry and entry['python'] == child['cuda_visible_devices_at_entry']):
+        result['gate_spawn_status'] = 'OBSERVED'
+    return result
+
+
 def collection(folder, manifest):
     package = issued_package(folder)
     ref = package['ref']
@@ -187,6 +215,8 @@ def collection(folder, manifest):
                     gate_runtime_count=child.get('cuda_runtime_count_after_gate'),
                     started_unix_ns=child['started_unix_ns'], ended_unix_ns=child['ended_unix_ns'],
                     errors=child.get('errors', {}))
+            if bound and 'gate_spawn_report' in package:
+                report.update(spawn_mask_evidence(collected / package['gate_spawn_report'], child, entry))
     if pair and 'hardware_check.json' not in pair['bound_outputs']:
         return dict(report, status='UNBOUND_HARDWARE_CHECK')
     if not render_path.is_file():
