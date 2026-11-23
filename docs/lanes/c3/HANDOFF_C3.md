@@ -1,5 +1,24 @@
 # Bàn giao C3 · SonicMaster VAL và MedleyDB
 
+## Bàn giao ngày 23/11/2026 lúc 04:52 UTC
+
+Trên SonicMaster VAL, 58 bài/328 biến thể FOCUS hoặc vocal đã có đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cả H-C1 và 16 nút blend. Đây là số hàng hữu hạn trước khi xét giao PQ. C3 đã lọc theo danh sách C1-186 và đối chiếu SHA-256 của waveform và C trên cùng row_id. Mốc đầu vào gồm các bản C4 v028, v029, v038, v039 và v064 đã giao tới 04:45:54 UTC.
+
+| Phạm vi bản phối | 17 đầu vào có sẵn | Đủ ba chỉ số ở 16 nút blend | Đủ ba chỉ số ở cả 17 phương án |
+| --- | ---: | ---: | ---: |
+| FOCUS hoặc vocal, 275 bài/1.562 biến thể | 148 bài/850 biến thể | 113/644 | 58/328 |
+| Chỉ vocal, 211 bài/1.477 biến thể | 115 bài/805 biến thể | 87/609 | 44/308 |
+
+Hai checkpoint bổ sung là E002–E004 blend-F (2.184 ô trên 52 biến thể/9 bài) và E009–E012 blend-C (1.302 ô trên 31 biến thể/7 bài). Trong 850 hàng có đầu vào, hai bài 1460025 và 1630038 thiếu tên ghi công, mỗi bài bảy hàng. [Độ phủ theo từng nhóm shard](../../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
+
+Bảng ghép riêng trên Kaggle dùng 13 luồng điểm trước hai checkpoint này. Bộ thu mặc định lấy status.json và coverage.csv. Cả ba cách cân giữ 51 bài/297 biến thể/50 tên ghi công, với 1.265/1.562 hàng thiếu phép đo cần thiết. Bảng có 15 hàng độ phủ và đã kiểm 12.892 thành phần đủ điều kiện trong 13.160 thành phần thực thi. SHA-256 của coverage.csv là a7df69389161a7fb3e5fb3768fc30fdd374d2676b810fa54d43b08d2cd48118e. Điểm và giao PQ của tập đánh giá thuộc quyền giữ kín của C3 tới khi C1 ghi quyết định selector. [Bảng kỹ thuật Kaggle](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r1/coverage.csv)
+
+Quartet X/C/Cv/S và sàn đã xác minh trên 70 bài/487 biến thể cho mỗi bộ tách. Hai checkpoint GPU mới ghi một lần trong RUNS.csv. Quartet E005–E008 đạt 945/1.386 ô (441 ô còn lại). Giọng E001 blend-B đạt 2.814/2.940 ô (42 ô còn lại trên mỗi bộ tách). Cả hai có 0 lỗi. Bước ghép tiếp theo dùng ba ref quartet gốc và hai ref giọng E001 A/B để xác định mẫu số chung với H-C1. [Quartet E005–E008](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-loc-e005-e008-r1/status.json) · [Giọng E001 B](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-assess-vocal-e001-blend-b-r1/status.json)
+
+Lúc 04:51:51 UTC, cementtttt/sc203-c3-v34-val-selector-scores-24-r1 còn RUNNING. C3 đã dùng viewer vanthinhh để khớp năm tệp r4 với SHA trong C2-250. Cha PR5 và con quan sát thấy cùng hai T4. Con chạy gate có CUDA_VISIBLE_DEVICES=0 trước và sau import Torch, thấy đúng T4 vật lý số 0. Roster vẫn đủ 24 bài/168 hàng, timing PR5 hợp lệ 0/168. C3 đã trả C2 bằng C3-C2-250-PR5-R4-C2. C2 vận hành runner, C4 kiểm timing độc lập, C1 quyết định selector. [Các bước kế tiếp](NEXT_ACTIONS.md)
+
+Ở EXT, MedleyDB có đủ chỉ số bản phối, ViSQOL và FAD trên 40 bài/30 nghệ sĩ/160 biến thể. PQ gộp của H-C1 vượt miền blend. Có giao trong 131/10.000 lượt cân bài và 362/10.000 lượt cân nghệ sĩ. Quartet dùng stem V gốc có 38 bài/30 nghệ sĩ/152 biến thể. So giọng tại PQ khớp có 5 bài/5 nghệ sĩ/20 biến thể. C1 đã tích hợp C3-v35-091 (9ed2035a79) vào lịch sử a6cbf47912.
+
 ## ViSQOL và FAD trên 20 bài MedleyDB
 
 Trên 20 bài/17 nghệ sĩ/80 biến thể S001–S004, PQ trung bình theo bài của H-C1 là 7,46387, vượt miền blend 7,26415–7,43255. Hiệu ViSQOL gộp H-C1 trừ blend tại cùng PQ trên đường trung bình chưa xác định. CI95 có điều kiện theo bài là [−0,77715, −0,49445] trên 1.318/10.000 lượt có giao. Khi cân nghệ sĩ, CI95 là [−0,75287, −0,45524] trên 2.037/10.000 lượt có giao. Cả hai cách cân có 0/10.000 lượt vừa có giao vừa có hiệu dương. Riêng dark có 20 bài/20 biến thể, hiệu theo bài −0,94315 [CI95 −1,16171 đến −0,72569] với 9.992/10.000 lượt có giao. K4 đọc chín ref gốc, kiểm đủ 1.360 ô ViSQOL của 17 arm. Ba endpoint giọng tại cùng PQ hiện có năm bài S001. [Bảng ViSQOL theo lỗi và cách cân](../../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-visqol-s001-s004-k4-r1/matched.csv)

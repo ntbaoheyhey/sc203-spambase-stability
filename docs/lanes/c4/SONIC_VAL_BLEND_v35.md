@@ -103,7 +103,8 @@ r3_check=../lane-c3-verify/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selec
 c2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/hardware_check.json
 c2_r2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r2/collected/selector_pr5/hardware_check.json
 c2_r3_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r3/collected/selector_pr5/hardware_check.json
-python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --output outputs/lanes/c4/sonic_val_v35
+c2_r4_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/hardware_check.json
+python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Truyền từng lượt bổ sung bằng cách lặp lại đối số tương ứng. Cột `post_pr5_wall_s` gồm nạp mô hình và I/O của C2. Cột `full_staged_s` cộng thời gian này với `pr5_worker_wall_s − setup_s` của lượt PR5 thực tế, gồm nạp PR5, dựng S và xuất latent trung gian. Hai chặng có biên đo rời nhau, kể cả khi cùng một phiên bản kernel chạy cả hai theo C1-190. Lần đo trọn pipeline bằng một đồng hồ có cột riêng. Mỗi bảng theo dõi số hàng so được và ref/version gốc. [Phép thử công thức, resume và dữ liệu thiếu](learn/sonic_val_timing_v35.md)
@@ -125,7 +126,7 @@ Theo C1-181, C3 dự kiến dùng `cementtttt/sc203-c3-v34-val-selector-pr5-24-r
 Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắn với bộ render chất lượng và cộng thời gian từ các worker đo thực. Lặp lại đối số tương ứng cho từng lần thử có đóng góp. Nếu cùng một lần chạy phục vụ hai mục đích, có thể dùng cùng bằng chứng cho cả hai.
 
 ~~~sh
-python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --output outputs/lanes/c4/sonic_val_v35
+python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Theo C2-207, chuỗi chất lượng dùng PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1 đã phát hành. C2 dự kiến render ba arm tại `doanemily/sc203-c2-v35-selector-val24-r1`. Chuỗi đo đăng ký dự kiến đi từ `cementtttt/sc203-c3-v34-val-selector-pr5-24-r2` tới `doanemily/sc203-c2-v35-selector-val24-timing-r1`. Đó là trạng thái kế hoạch tại thời điểm C2-207. Khi có kết quả, đầu vào của bảng là manifest PR5 của từng chuỗi cùng các thư mục `outputs/lanes/c2/jobs/c2-v35-selector-val24-r1` và `outputs/lanes/c2/jobs/c2-v35-selector-val24-timing-r1` trong checkout C2. Kiểm ref/version/SHA mà từng job thực sự đọc, rồi thêm các lượt thực tế nếu có retry. C3 chấm bản phối từ chuỗi chất lượng.

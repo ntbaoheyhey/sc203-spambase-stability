@@ -420,8 +420,19 @@ class SelectorTimes(unittest.TestCase):
                     diagnostic_gpu_hours=24/3600, original_outputs={
                         "hardware_check.json": dict(bound=True, issued_sha256=check["file_sha256"]),
                         "manifest.json": dict(bound=False, issued_sha256="f" * 64)})
-        history = timing.pr5_attempt_history(self.ids, [], [], [check, check], device_pairs=[pair, pair])
+        trace = dict(ref=ref, version=1, attempt_id=attempt, file_sha256="1"*64, pid=63, ppid=9,
+                     gate_names=check["cuda_devices"], cuda_visible_devices_at_entry="0",
+                     cuda_visible_devices_after_import="0", started_unix_ns=100, ended_unix_ns=200)
+        history = timing.pr5_attempt_history(self.ids, [], [], [check, check], device_pairs=[pair, pair],
+                                             gate_children=[trace, trace])
         item, = history["attempts"]
+        self.assertEqual(item["gate_child"]["timing_scope"], "INCLUDED_IN_ALLOCATION_CHECK")
+        self.assertEqual(item["gate_child"]["sha256"], trace["file_sha256"])
+        self.assertEqual(item["gate_child"]["cuda_visible_devices_at_entry"], "0")
+        for mismatch in (dict(trace, ref="other/run"), dict(trace, ppid=99), dict(trace, attempt_id="b"*32),
+                         dict(trace, gate_names=["Tesla T4"]*2)):
+            with self.subTest(mismatch=mismatch), self.assertRaises(ValueError):
+                timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[pair], gate_children=[mismatch])
         self.assertEqual(item["device_pair"]["diagnostic_wall_s"], 12)
         self.assertEqual(item["device_pair"]["diagnostic_gpu_hours"], 24/3600)
         self.assertEqual(item["allocation_check"]["allocation_check_s"], check["allocation_check_s"])
@@ -433,6 +444,9 @@ class SelectorTimes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
             timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], history)
+            with self.assertRaisesRegex(ValueError, "gate_child.json"):
+                without_trace = timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[pair])
+                timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], without_trace)
             with self.assertRaisesRegex(ValueError, "device_pair.json"):
                 timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}],
                                     timing.pr5_attempt_history(self.ids, [], [], [check]))
