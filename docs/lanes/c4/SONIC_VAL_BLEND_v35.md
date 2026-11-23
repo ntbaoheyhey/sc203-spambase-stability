@@ -4,6 +4,8 @@ C4 dựng BLEND trên cùng X và S của H-C1 theo 84 lô C1-171. Lưới thự
 
 Runner lấy hàng có `focus_union=true` trực tiếp từ manifest C1, SHA-256 `62b453c08515a07e2335814fbb8b957de8bcc230275d43e95a6ddaafe4413c37`. C4 đóng gói theo thứ tự source_id, tối đa 21 biến thể mỗi lượt CPU và giữ trọn mỗi bài trong một lượt. 84 lô `v001…v084` có thể nhận dữ liệu từ bất kỳ shard nào của C3. Tên lô của C4 chỉ xác định cách lưu đầu ra. [Mã chia lô từ manifest gốc](../../../scripts/lanes/c4/sonic_val_roster_v35.py)
 
+C3 đã nhận đủ 12/12 shard. Trên 275 bài/1.562 biến thể hợp lệ, H-C1 và cả 16 mức BLEND dùng cùng đầu vào. [Bàn giao cuối và chi phí](#bàn-giao-e012-và-toàn-bộ-val)
+
 ## Quần thể phân tích C1-186
 
 C1 áp dụng ưu tiên nhóm bản thu trước khi mở điểm VAL, sau khi C3 xác minh năm liên kết với POOL_TRAIN trên bốn bài. C1 loại cả bảy biến thể của mỗi bài khỏi mẫu phân tích. Toàn mẫu đánh giá chuyển từ 307 bài/2.149 biến thể sang 303 bài/2.121 biến thể. Trong lưới FOCUS/vocal, 18 biến thể thuộc bốn bài này chiếm 288 khóa. C3 dùng cùng row_id gốc cho bảng X/C/Cv/S và phép so H-C1 với BLEND tại PQ khớp. Danh sách nằm trong manifest `docs/v35/sonic_val/evaluation_c1_186.jsonl` tại commit `541cd94dc9a4ac648ef8da477e4a5c164ccd1180`, SHA-256 `34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d`. Mỗi endpoint còn phụ thuộc vào các hàng có đủ đo lường ghép cặp. [Quyết định và bằng chứng bản thu](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/541cd94dc9a4ac648ef8da477e4a5c164ccd1180/docs/v35/sonic_val/README.md#c1-186--quần-thể-đánh-giá-sau-đối-chiếu-bản-thu)
@@ -135,6 +137,23 @@ Trước v051, C3-VAL-REMAINING-V076-C4 ghi 104 biến thể e007 đã đo đủ
 | e012 | 0 / 99 | 1.386 |
 | Tổng ba shard | 114 / 377 | 3.682 |
 
+### Bàn giao e008
+
+C3 nhận đủ e008 lúc 12:06:17 UTC ngày 23/11. Cả 24 bài/117 biến thể C1-171 có 1.872 khóa BLEND. C1-186 giữ 23 bài/110 biến thể với 1.760 khóa, gồm 1.540 WAV nội điểm và 220 alias. Cả 23 bài có tên nghệ sĩ, với 22 tên khác nhau. Trong panel vocal có 14 bài/98 biến thể. C4 đã ghép đúng X/S của C3 và X/latent của H-C1 trên toàn bộ 117 hàng thực thi. [Chỉ mục theo shard](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Danh sách phân tích C1-186](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/541cd94dc9a4ac648ef8da477e4a5c164ccd1180/docs/v35/sonic_val/evaluation_c1_186.jsonl)
+
+| Lô C4 | Khóa thực thi thuộc e008 | Khóa C1-186 thuộc e008 |
+|---|---:|---:|
+| v051 | 144 | 144 |
+| v052 | 272 | 272 |
+| v053 | 336 | 336 |
+| v054 | 256 | 256 |
+| v055 | 336 | 336 |
+| v056 | 240 | 240 |
+| v057 | 288 | 176 |
+| Tổng | 1.872 | 1.760 |
+
+V057 bổ sung 11 biến thể hợp lệ của ba bài. Bảy biến thể của bài `1879672` có 112 khóa chỉ tính vào thực thi. Worker dùng 47,835 giây thực, 34,512 giây CPU và 0 GPU-giờ cho 252 WAV nội điểm mới. C4-VAL-E008-BLOCK-R1 giao bảy locator, phiên bản và SHA-256 cho C1 và C3. Sau mốc này, toàn bộ 288 khóa nằm ngoài quần thể phân tích đã có đầu vào. Phần còn thiếu là 576 khóa trên sáu bài/36 biến thể e012. [Kết quả v057](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v057-f09cc5c23dcb-r1/collected/c4-val-blend/result.json) · [Manifest v057](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v057-f09cc5c23dcb-r1/collected/c4-val-blend/manifest.json)
+
 ### Bàn giao e010
 
 C3 đã nhận đủ 1.760/1.760 khóa BLEND trên 24 bài/110 biến thể của e010 lúc 06:50:45 UTC ngày 23/11. Sau khi áp C1-186, còn 1.728/1.728 khóa trên 23 bài/108 biến thể. Cả 108 biến thể đều có H-C1 dùng cùng X. Panel vocal của e010 gồm 14 bài/98 biến thể. Bản ghi C3 dùng để chấm gồm 1.512 WAV nội điểm, 108 alias X và 108 alias S. [Chỉ mục và SHA-256 từng manifest](../../../outputs/lanes/c4/requests/v35_val_blend.json)
@@ -160,6 +179,22 @@ C4 đối chiếu X/S của từng hàng với manifest PR5 e009–e012 của C3
 C3-VAL-REMAINING-V078-C4 ghi 204 hàng còn cần nội điểm ở mốc v052/v078. V053 giao 21 hàng e008 và v079 giao 21 hàng e011. Sau v079, mười trong 12 shard VAL có đủ toàn bộ đầu vào BLEND và H-C1. E008 còn 63 biến thể cần 882 nội điểm và e012 còn 99 biến thể cần 1.386 nội điểm. [Chỉ mục theo shard C3](../../../outputs/lanes/c4/requests/v35_val_blend.json)
 
 V080 là lô đầu của e012. C3 nhận đủ 336 khóa trên ba bài vocal/21 biến thể lúc 10:55:36 UTC. Cả 12 shard đã có đầu vào H-C1 và BLEND, trong đó mười shard đã đủ toàn bộ. E008 còn 47 biến thể hợp lệ và e012 còn 78, tổng cộng cần 1.750 nội điểm. [Manifest v080](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v080-5b346ac4ab2c-r1/collected/c4-val-blend/manifest.json)
+
+### Bàn giao e012 và toàn bộ VAL
+
+C3 nhận đủ năm manifest e012 lúc 12:36:57 UTC ngày 23/11. Tất cả 99 biến thể của 15 bài có đủ H-C1 và 16 mức BLEND trên cùng X/S và latent PR5. C1-171 và C1-186 đều có 1.584 khóa, gồm 1.386 WAV nội điểm và 198 alias. Cả 15 bài có credit, với 14 tên nghệ sĩ. Panel vocal gồm 14 bài/98 biến thể. Hai lượt cuối đáp ứng yêu cầu C3-VAL-E001-E011-INPUTS-C4. [Chỉ mục VAL](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+| Lô C4 | Bài | Biến thể | Khóa | Kernel private v1 | SHA-256 manifest |
+|---|---:|---:|---:|---:|---|
+| [v080](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v080-5b346ac4ab2c-r1/collected/c4-val-blend/result.json) | 3 | 21 | 336 | 146863598 | `fd22ae72aa5b3327b3c07ebc95bd70340733a432597837e5cac23e9008891c56` |
+| [v081](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v081-5b346ac4ab2c-r1/collected/c4-val-blend/result.json) | 3 | 21 | 336 | 146868469 | `7e617f41ddd4067865716c364cd72288dba3847b4dbca8227dc5383627c0e19b` |
+| [v082](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v082-5b346ac4ab2c-r1/collected/c4-val-blend/result.json) | 3 | 21 | 336 | 146873678 | `f763f248750a6f164fd524eb703bf409deb2e21dd918ee7b09286bba1b7dfe23` |
+| [v083](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v083-5b346ac4ab2c-r1/collected/c4-val-blend/result.json) | 3 | 15 | 240 | 146878908 | `e3c2106a141710b3d724c8bc419c796ba758a40ec0e18267a5b548df68c3680c` |
+| [v084](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v084-5b346ac4ab2c-r1/collected/c4-val-blend/result.json) | 3 | 21 | 336 | 146881555 | `37a1dd9e0476b710b37b2189e1481cf02cb2669ff429598aeefb29d3e1f92659` |
+
+Đủ 84 lô đã khóa trong 86 gói private v1. V008 và v030 giữ lại lần lượt 112 và 144 khóa đã phát hành. Lưới thực thi có 25.280 khóa trên 279 bài/1.580 biến thể. Mẫu phân tích giữ 24.992 khóa trên 275 bài/1.562 biến thể, gồm 21.868 WAV nội điểm và 3.124 alias. Panel vocal có 211 bài/1.477 biến thể. Các mẫu cần credit lần lượt giữ 271 bài/1.534 biến thể/258 tên trên toàn panel và 207 bài/1.449 biến thể/196 tên trên panel vocal. Cả 24 bài chọn separator nằm ngoài bộ 279 bài thực thi. [Danh sách C1-186](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/541cd94dc9a4ac648ef8da477e4a5c164ccd1180/docs/v35/sonic_val/evaluation_c1_186.jsonl) · [Danh sách C1-178](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3071e92aef64bd68f770500e9b8f0cb7c04cd16e/docs/v35/sonic_val/artist_credits.csv)
+
+Tổng từ 86 kết quả worker là 22.120 WAV nội điểm mới, 233.759.028.160 byte WAV, 4.028,837 giây thực cộng theo từng worker, 3.009,176 giây CPU và 0 GPU-giờ. Có 3.160 đầu mút lấy từ X/S gốc. Chỉ mục cuối có SHA-256 `86eb06711b18f53769be884aaac9d89bdf1cee524175bb93c5619024eec9f182`. C3 phụ trách chấm điểm và xác định số bài có giao PQ. [Sổ chạy](../../../outputs/lanes/c4/RUNS.csv) · [Kết quả v084](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v084-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
 
 ## Bản phát hành e002–e004
 

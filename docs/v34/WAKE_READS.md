@@ -1,6 +1,6 @@
 docs/v34/REQUEST_C1_v34.md
 
-Phân công hiện hành là SC203-20261123-FOUR-LANES-C1 trong ~/Documents/ChatGPT/sc203-lanes/INBOX_C1.md, toàn văn cùng ID trong OUTBOX_DIEU_PHOI.md. Đọc [bàn giao bốn luồng](../v35/FOUR_LANE_HANDOFF_20261123.md). C1-FOUR-LANE-TRANSFER-20261123 đã giao quyền sản xuất cho C2 và C4. Kiểm thư mới từ mốc trong STATE_C1, dùng hộp thư tệp và nhịp 15 phút hiện có.
+Phân công hiện hành là SC203-20261123-TWO-PM-C1 trong ~/Documents/ChatGPT/sc203-lanes/INBOX_C1.md, toàn văn cùng ID trong OUTBOX_DIEU_PHOI.md. Đọc [bàn giao buổi tối](../v35/TWO_LANE_HANDOFF_20261123_EVENING.md). C1 đã nhận hai checkout C2/C4 qua C1-TWO-PM-TAKEOVER-20261123. Đọc cả thư đến muộn tại INBOX_C2/C4 và các mục gốc trong OUTBOX_C2/C4. Dùng lại hai bộ thu có khóa và các lease gốc. C1 và C3 trao đổi qua tệp. C3 kiểm thời gian độc lập từ các đầu ra gốc. Nhịp kiểm tra là 15 phút.
 
 ~/Documents/ChatGPT/sc203-lanes/INBOX_C1.md — SC203-20261122-FILEONLY-R1-C1, mục tiếng Anh ngày 22/11 13:41:43 UTC; đọc nguyên văn khi khởi động và sau compact.
 docs/v35/HANDOFF_v35.md
