@@ -1,5 +1,9 @@
-"""Synthetic checks for C1-163 matching, quiet references, grouped weights and historical source counts."""
+"""Checks for C1-163 matching, quiet references, grouped weights and historical source counts."""
+import csv
+import io
+import json
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 from unittest.mock import patch
@@ -147,12 +151,28 @@ class ExternalAnalysis(unittest.TestCase):
 
 class VocalAgreement(unittest.TestCase):
     def test_input_binding_uses_the_published_k4_table(self):
-        spec = runner.agreement_specification('cementtttt/sc203-c3-v34-ext-vocal-signs-40-k4-r1')
+        folder = 'outputs/lanes/c3/ext_v34'
+        name = 'sc203-c3-v34-ext-vocal-signs-40-k4-r1'
+        result_pin = '0a2156390f653bcc94b5ef898b8685f4385f4f11'
+        result = json.loads(subprocess.check_output(['git', 'show', f'{result_pin}:{folder}/{name}/result.json'], cwd=ROOT))
+        # Only the operator's environment check is a fixture. The specification reads the Git evidence.
+        with patch.object(runner, 'guard', autospec=True):
+            spec = runner.agreement_specification('cementtttt/'+name)
+        for field in ('ref', 'source_pin', 'source_versions', 'result_sha256'):
+            self.assertEqual(spec[field], result[field], field)
         self.assertEqual(list(spec['catalog']), sorted(spec['catalog']))
         self.assertEqual(list(spec['energies']), sorted(spec['energies']))
         self.assertEqual(spec['detail_sha256'], '36ce1b56440ee5d54d015e97d2756d430f16a261ad74437e97cdd586c4cef7f2')
         self.assertEqual(spec['source_versions'], {s:1 for s in [*spec['refs'],spec['agreement_parent']]})
         active = {r['source_id'] for r in spec['clean'] if r['active']}
+        parent = spec['agreement_parent'].split('/')[1]
+        detail = subprocess.check_output(['git', 'show', f"{spec['source_pin']}:{folder}/{parent}/per_variant.csv"],
+                                         cwd=ROOT, encoding='utf-8')
+        registered = {(r['row_id'], r['source_id'], r['effect'], r['credited_artist'], r['active'] == 'True')
+                      for r in csv.DictReader(io.StringIO(detail))}
+        packaged = {(r['row_id'], r['source_id'], r['effect'], spec['catalog'][r['source_id']]['credited_artist'],
+                     r['source_id'] in active) for r in spec['rows']}
+        self.assertEqual(packaged, registered)
         self.assertEqual((len(spec['rows']),len(active),len({spec['catalog'][s]['credited_artist'] for s in active})),
                          (160,38,30))
 
