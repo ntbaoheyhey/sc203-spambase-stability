@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 
-def quartet_coverage(members, published, roster, models, shards):
+def quartet_coverage(members, published, roster, models, shards, *, mixture_rows=None):
     cells = {(analysis, model) for analysis in ('localisation', 'separator_floor') for model in models}
     seen = {cell: set() for cell in cells}
     finite = {cell: set() for cell in cells}
@@ -49,6 +49,9 @@ def quartet_coverage(members, published, roster, models, shards):
     common = set.intersection(*quartet)
     any_quartet = set.union(*quartet)
     common_floor = set.intersection(common, *floors)
+    if mixture_rows is not None and any(key not in roster or roster[key]['source_id'] != source
+                                        for key, source in mixture_rows.items()):
+        raise ValueError('Mixture support does not match the registered vocal row and track')
     result = []
     for shard in (*shards, 'all'):
         keys = {k for k, r in roster.items() if shard == 'all' or r['shard'] == shard}
@@ -68,6 +71,17 @@ def quartet_coverage(members, published, roster, models, shards):
                    tracks_no_variants=len(tracks) - len(retained),
                    credit_known_tracks=len({r['source_id'] for r in known}),
                    credit_known_variants=len(known), distinct_credits=len({r['credit'] for r in known}))
+        if mixture_rows is not None:
+            measured = keys & mixture_rows.keys()
+            matched = joint & measured
+            credited = [roster[key] for key in matched if roster[key]['credit']]
+            row.update(mix_17_tracks=len({roster[key]['source_id'] for key in measured}),
+                       mix_17_variants=len(measured),
+                       quartet_floor_mix_17_tracks=len({roster[key]['source_id'] for key in matched}),
+                       quartet_floor_mix_17_variants=len(matched),
+                       quartet_floor_missing_mix_17=len(joint - matched),
+                       matched_credit_tracks=len({r['source_id'] for r in credited}),
+                       matched_credit_variants=len(credited), matched_credits=len({r['credit'] for r in credited}))
         result.append(row)
     return result
 
@@ -94,7 +108,7 @@ def main(spec, out):
     membership = (folder / 'membership.csv').read_bytes()
     rows = quartet_coverage(csv.DictReader(io.StringIO(membership.decode())),
                             csv.DictReader(io.StringIO(coverage.decode())),
-                            spec['roster'], spec['models'], spec['shards'])
+                            spec['roster'], spec['models'], spec['shards'], mixture_rows=spec.get('mixture_rows'))
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'coverage.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
@@ -105,4 +119,6 @@ def main(spec, out):
     status.update(status='COMPLETE', ref=spec['ref'], source_table=parent,
                   membership_sha256=hashlib.sha256(membership).hexdigest(), numeric_values_released=False,
                   summary_rows={'coverage': len(rows)})
+    if 'mixture_snapshot' in spec:
+        status['mixture_snapshot'] = spec['mixture_snapshot']
     (out / 'status.json').write_text(json.dumps(status, indent=2) + '\n')

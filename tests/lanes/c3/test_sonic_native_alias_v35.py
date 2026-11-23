@@ -185,6 +185,45 @@ class NativeAliasTests(unittest.TestCase):
         with patch('run_sonic_val_analysis_v35.guard'), self.assertRaisesRegex(ValueError, 'separate private'):
             bind_alias_pack(parent/'index.json', sources, dict(ref=parent_ref), set(sources))
 
+    def test_embedded_stage_and_pr5_use_original_bytes_and_keep_score_mounts(self):
+        from run_sonic_val_analysis_v35 import embed_native_manifests
+        from sonic_val_private_tables_v35 import native_paths
+        root = self.paths['cache_dir']
+        collected, mounted = root / 'collected', root / 'mounts'
+        descriptor = dict(cache='owner/cache', stage='owner/stage', shared='owner/pr5',
+                          blends=['producer/blend'], version=1, metadata_sha256={})
+        metadata = {}
+        for role in ('stage', 'shared'):
+            ref = descriptor[role]
+            path = collected / ref.split('/')[1] / 'manifest.json'
+            path.parent.mkdir(parents=True)
+            raw = (json.dumps({'ref': ref, 'label': 'giọng'}, ensure_ascii=False) + '\r\n').encode()
+            path.write_bytes(raw)
+            metadata[ref] = raw
+            descriptor['metadata_sha256'][ref] = hashlib.sha256(raw).hexdigest()
+        for ref, relative in [('owner/cache', 'val_native_scores/status.json'),
+                              ('producer/blend', 'c4-val-blend/manifest.json')]:
+            path = mounted / ref / relative
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b'{}')
+            descriptor['metadata_sha256'][ref] = hashlib.sha256(b'{}').hexdigest()
+        spec = dict(native_x=[descriptor], streams=[{'ref': 'owner/original-scores'}])
+        refs = set(descriptor['metadata_sha256']) | {'owner/original-scores'}
+        embed_native_manifests(spec, refs, root=collected)
+        self.assertEqual(refs, {'owner/cache', 'producer/blend', 'owner/original-scores'})
+        staging = root / 'staging'
+        staging.mkdir()
+        paths = native_paths(mounted, descriptor, native_text=spec['native_manifest_text'], staging=staging)
+        self.assertEqual(paths['stage_path'].read_bytes(), metadata['owner/stage'])
+        self.assertEqual(paths['shared_path'].read_bytes(), metadata['owner/pr5'])
+        self.assertEqual(paths['cache_dir'], mounted / 'owner/cache/val_native_scores')
+        spec['native_manifest_text']['owner/pr5'] += ' '
+        with self.assertRaisesRegex(ValueError, 'differ from the published'):
+            native_paths(mounted, descriptor, native_text=spec['native_manifest_text'], staging=staging)
+        (collected / 'stage/manifest.json').write_bytes(b'{}')
+        with self.assertRaisesRegex(ValueError, 'differs from the published descriptor'):
+            embed_native_manifests(spec, refs, root=collected)
+
     def test_private_mounts_match_descriptor_digests(self):
         from sonic_val_private_tables_v35 import native_paths, packed_alias_paths, write_alias_pack
         root=self.paths['cache_dir']/'input'

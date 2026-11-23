@@ -45,6 +45,14 @@ class ValTableTests(unittest.TestCase):
         self.assertEqual((total['tracks_all_variants'], total['tracks_some_variants'], total['tracks_no_variants']),
                          (1, 1, 1))
         self.assertEqual((total['some_but_not_all_separators'], total['credit_known_variants']), (2, 2))
+        mixture = {'a2': 'a', 'b1': 'b', 'c1': 'c'}
+        joined = quartet_coverage(members, margins, roster, models, ['e001'], mixture_rows=mixture)[-1]
+        self.assertEqual((joined['mix_17_variants'], joined['quartet_floor_mix_17_variants'],
+                          joined['quartet_floor_missing_mix_17']), (3, 2, 1))
+        self.assertEqual((joined['matched_credit_tracks'], joined['matched_credit_variants'],
+                          joined['matched_credits']), (1, 1, 1))
+        with self.assertRaisesRegex(ValueError, 'registered vocal row and track'):
+            quartet_coverage(members, margins, roster, models, ['e001'], mixture_rows={'a1': 'b'})
         with self.assertRaisesRegex(ValueError, 'Incomplete'):
             quartet_coverage(members[1:], margins, roster, models, ['e001'])
 
