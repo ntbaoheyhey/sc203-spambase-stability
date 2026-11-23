@@ -53,8 +53,15 @@ def analysis_grid(population, expected, ready):
 def annotate_input_releases(index, shards, source_by_id, population, delivered):
     """Attribute each row to its canonical X/S release, including rows in split C4 batches."""
     releases = json.loads(roster_bytes(INPUTS_PIN, INPUTS_PATH, INPUTS_SHA))
+    # C3 assigned each consecutive 24 tracks before C1-186 excluded any tracks.
+    tracks = sorted({row["source_id"] for batch in registered_batches().values() for row in batch.values()})
+    shard_by_track = {track: f"e{i // 24 + 1:03d}" for i, track in enumerate(tracks)}
+    registered = defaultdict(set)
+    for rid, track in source_by_id.items():
+        registered[shard_by_track[track]].add(rid)
     pending_reasons = {}
     groups = []
+    by_shard = {}
     for release in releases["batch_releases"]:
         pr5 = release["pr5"]
         slug = pr5["ref"].split("/")[1]
@@ -65,7 +72,8 @@ def annotate_input_releases(index, shards, source_by_id, population, delivered):
             rid = row["row_id"]
             if rid not in source_by_id:
                 continue
-            if rid in pending_reasons or source_by_id[rid] != row["source_id"]:
+            if (rid in pending_reasons or source_by_id[rid] != row["source_id"]
+                    or shard_by_track[source_by_id[rid]] not in release["shards"]):
                 raise ValueError(f"Conflicting C1-198 input for {rid}")
             if row["status"] == "READY":
                 ready_inputs.add(rid)
@@ -73,6 +81,15 @@ def annotate_input_releases(index, shards, source_by_id, population, delivered):
             else:
                 pending_reasons[rid] = row["reason"]
         ready_outputs = ready_inputs & delivered
+        for name in release["shards"]:
+            rows = registered[name]
+            eligible = rows & population.keys()
+            ready = rows & ready_outputs
+            eligible_ready = eligible & ready
+            missing = len(eligible) - len(eligible_ready)
+            by_shard[name] = dict(execution_rows=len(rows), delivered_execution_rows=len(ready),
+                                  analysis_rows=len(eligible), delivered_analysis_rows=len(eligible_ready),
+                                  missing_analysis_rows=missing, missing_interior_waveforms=missing * (len(LEVELS) - 2))
         groups.append(dict(shards=release["shards"], pr5=pr5, input_ready_rows=len(ready_inputs),
                            analysis_input_ready_rows=len(ready_inputs & population.keys()), delivered_rows=len(ready_outputs),
                            awaiting_output_rows=len(ready_inputs - ready_outputs),
@@ -86,7 +103,7 @@ def annotate_input_releases(index, shards, source_by_id, population, delivered):
             if reason is None:
                 reasons[rid] = pending_reasons.get(rid, "Chưa có hàng X/S trong chỉ mục C1-198.")
     index["input_releases"] = dict(decision=releases["release"], manifest_commit=INPUTS_PIN,
-                                   manifest_path=INPUTS_PATH, manifest_sha256=INPUTS_SHA, groups=groups)
+                                   manifest_path=INPUTS_PATH, manifest_sha256=INPUTS_SHA, groups=groups, by_shard=by_shard)
 
 
 def annotate_val_coverage(index, batches, shards):
