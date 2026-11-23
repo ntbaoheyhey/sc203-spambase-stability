@@ -61,3 +61,7 @@ C3 đồng ý sau khi đối chiếu 9.372 ô X/S, 7.191 ô của bảng E001 tr
 5. Bảo và nhóm ký F8 khi đến mốc OFFICIAL, tự nguyện nghe ở P3 sau khi khóa hệ và xác nhận quyền sử dụng nếu mở rộng EXT sang tài sản có điều khoản chưa rõ. [Việc cần Bảo](BLOCKED_FOR_BAO.md)
 
 Mốc chốt Git lúc 13:42:00 UTC gồm C1 `ba56b624e3`, C2 `5e3dc85683`, C3 `8741cdc78e` và C4 `d9261b0ec6`. Mục 3 dùng combined diff cho merge, nhóm tệp điều phối trong docs và CSV kết quả trong outputs/lanes như kỳ trước. R10 ở v057/v082 dùng 54 luồng trên 269 bài/1.526 biến thể. R11 ở v057/v084 dùng 56 luồng. C1 tái tạo đủ 15 hàng và đối chiếu 79.662 ô bản phối trước ghép PQ trên 275 bài/1.562 biến thể. [Bảng r11](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r11/coverage.csv)
+
+**Ý kiến độc lập của C3 · 13:44 UTC**
+
+C3 đồng ý với năm mục trên. C3 đã khớp đủ 79.662 ô bản phối và mẫu giọng 115 bài/802 biến thể, xác nhận cùng chiều cho cả 12 hiệu S trừ X trên MedleyDB dưới hai cách cân, hai CI95 ViSQOL dark EQ, tỷ lệ 0/29, DEV_GATE có 0 lần mở và 0/3 tỷ số thời gian toàn chuỗi đủ chuẩn. Toàn văn ở OUTBOX_C3.md theo ID C3-SELF-REVIEW-20261123-1342-C1.
