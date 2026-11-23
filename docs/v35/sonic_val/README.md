@@ -201,15 +201,15 @@ Trong từng mục của chỉ mục, `native` định vị C/X, `pr5` định v
 
 ### Đầu vào và phép đo trên đủ 12 lô
 
-C4 đã giao 20.624/25.280 khóa chạy trên 228 bài/1.289 biến thể tại pin `abfecea916`. C1-186 giữ 20.480/24.992 khóa trên 226 bài/1.280 biến thể có H-C1 và đủ 16 mức blend từ cùng X. Trong đó có 173 bài/1.211 biến thể có giọng. Hai lô v050 và v076 mỗi lô bổ sung 336 khóa trên ba bài/21 biến thể có giọng. Còn 4.512 khóa phân tích trên 282 biến thể ở mốc này. [Chỉ mục blend](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Phạm vi các lô](../../lanes/c4/SONIC_VAL_BLEND_v35.md)
+C4 đã giao 21.296/25.280 khóa chạy trên 237 bài/1.331 biến thể tại pin `412faba5c1`. C1-186 giữ 21.120/24.992 khóa trên 234 bài/1.320 biến thể có H-C1 và đủ 16 mức blend từ cùng X, trong đó có 178 bài/1.246 biến thể có giọng. V051 bổ sung 19 biến thể hợp lệ, gồm mười ở E007 và chín ở E008. V077 thêm 21 biến thể vocal ở E011. E007 đã có đủ 17 đầu vào trên 23 bài/135 biến thể hợp lệ. Còn 242 biến thể cần 3.388 waveform ở 14 mức trộn nội suy, gồm 101 biến thể ở E008, 42 ở E011 và 99 ở E012. [Chỉ mục blend theo 12 lô gốc](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Phạm vi các lô](../../lanes/c4/SONIC_VAL_BLEND_v35.md)
 
 Các nhóm dưới đây dùng trường `focus_fault` đã đăng ký trong C1-186. Có 17 biến thể có giọng trên 16 bài mang một nhãn nén dải động cùng cờ clipping. Quy tắc đơn lỗi loại chúng khỏi hàng nén dải động và giữ chúng trong nhóm có giọng. Bảng là độ phủ đầu vào tại C4. [Quy tắc gán lỗi](../../../scripts/v34/release_sonic_val.py)
 
 | Lỗi đơn | Đủ điều kiện, bài / biến thể | Có đủ 17 đầu vào, bài / biến thể | Có giọng đủ điều kiện, bài / biến thể | Có giọng đủ 17 đầu vào, bài / biến thể |
 |---|---:|---:|---:|---:|
-| Dark EQ | 50 / 55 | 43 / 47 | 35 / 38 | 32 / 35 |
-| EQ đa dải | 102 / 114 | 81 / 92 | 63 / 72 | 50 / 58 |
-| Nén dải động | 59 / 64 | 48 / 51 | 44 / 48 | 35 / 37 |
+| Dark EQ | 50 / 55 | 44 / 48 | 35 / 38 | 32 / 35 |
+| EQ đa dải | 102 / 114 | 85 / 96 | 63 / 72 | 52 / 60 |
+| Nén dải động | 59 / 64 | 53 / 57 | 44 / 48 | 38 / 41 |
 | Âm lượng | 37 / 40 | 33 / 36 | 28 / 30 | 25 / 27 |
 
 C3-v35-099 xác nhận qua v050/v075 có 223 bài/1.259 biến thể đủ 17 đầu vào. C3 ghép mã biến thể với SHA của waveform và bản sạch để đếm đủ Audiobox PQ, Mel-SSIM và Multi-Mel-SNR trên từng phương án. Hai lô sau r5 bổ sung 714 ô ở E007 và 882 ô ở E011. Mẫu đủ phép đo tăng thêm 38 biến thể, lên 217 bài/1.217 biến thể. Bảng ghi số bài / biến thể trước khi tìm giao PQ. [Độ phủ kỹ thuật theo lô và panel](../../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)

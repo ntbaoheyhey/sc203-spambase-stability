@@ -78,14 +78,18 @@ Khi cân đều 30 nghệ sĩ, hiệu S − X vẫn dương ở cả ba bộ tá
 | SCNet-small | +0,36659 [+0,31285 đến +0,41761] | +0,13727 [+0,09265 đến +0,18214] |
 | Mel-Band RoFormer | +0,41517 [+0,33755 đến +0,49286] | +0,15805 [+0,10806 đến +0,21089] |
 
-**Riêng lỗi volume, S gần stem thu gốc hơn X ở cả ba bộ tách.** Với dark, xband và compression, cả chín CI95 theo bài của S − X đều nằm trên 0. Mỗi ô bên dưới dùng một biến thể của mỗi bài và 10.000 lượt lấy lại bài.
+**Với lỗi âm lượng, cả ba bộ tách đều cho thấy giọng sau phục hồi gần giọng thu gốc hơn. Với hai lỗi EQ và lỗi nén dải động, giọng sau phục hồi xa bản thu hơn.** Chiều của cả 12 hiệu ghép giữ nguyên khi chuyển từ cân đều 38 bài sang cân đều 30 nghệ sĩ. Mỗi lỗi có một biến thể trên mỗi bài. Mỗi ô ghi hiệu khoảng cách và CI95 riêng cho bộ tách và lỗi đó, từ 10.000 lượt lấy lại bài hoặc nghệ sĩ. Khi lấy lại một nghệ sĩ, C3 giữ các bài của nghệ sĩ đó đi cùng nhau. [Hiệu ghép theo lỗi và đơn vị cân](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-s008-k4-r1/localisation.csv)
 
-| Bản SonicMaster phục hồi trừ bản phối lỗi (S − X) · 38 bài/38 biến thể mỗi lỗi | HTDemucs [CI95] | SCNet-small [CI95] | Mel-Band RoFormer [CI95] |
-|---|---:|---:|---:|
-| Dark | +0,30469 [+0,23337 đến +0,36878] | +0,30435 [+0,23149 đến +0,37141] | +0,32685 [+0,24767 đến +0,40159] |
-| Xband | +0,16638 [+0,09905 đến +0,23256] | +0,15079 [+0,08529 đến +0,21597] | +0,17341 [+0,10142 đến +0,24555] |
-| Compression | +0,32794 [+0,21899 đến +0,43273] | +0,34419 [+0,23173 đến +0,45209] | +0,35555 [+0,24079 đến +0,46387] |
-| Volume | −0,38522 [−0,45287 đến −0,31426] | −0,40425 [−0,47445 đến −0,33413] | −0,38100 [−0,45309 đến −0,30763] |
+| Bản SonicMaster phục hồi trừ bản phối lỗi (S − X), cùng so với giọng thu gốc | Đơn vị cân | HTDemucs [CI95] | SCNet-small [CI95] | Mel-Band RoFormer [CI95] |
+|---|---|---:|---:|---:|
+| Dark EQ | Bài | +0,30469 [+0,23337 đến +0,36878] | +0,30435 [+0,23149 đến +0,37141] | +0,32685 [+0,24767 đến +0,40159] |
+| Dark EQ | Nghệ sĩ | +0,33387 [+0,27045 đến +0,39848] | +0,33619 [+0,26738 đến +0,40587] | +0,35496 [+0,27631 đến +0,43341] |
+| EQ đa dải | Bài | +0,16638 [+0,09905 đến +0,23256] | +0,15079 [+0,08529 đến +0,21597] | +0,17341 [+0,10142 đến +0,24555] |
+| EQ đa dải | Nghệ sĩ | +0,20879 [+0,14249 đến +0,27937] | +0,19229 [+0,12900 đến +0,25967] | +0,21871 [+0,14661 đến +0,29611] |
+| Nén dải động | Bài | +0,32794 [+0,21899 đến +0,43273] | +0,34419 [+0,23173 đến +0,45209] | +0,35555 [+0,24079 đến +0,46387] |
+| Nén dải động | Nghệ sĩ | +0,36215 [+0,24694 đến +0,47241] | +0,38126 [+0,26574 đến +0,49241] | +0,39271 [+0,27684 đến +0,50775] |
+| Âm lượng | Bài | −0,38522 [−0,45287 đến −0,31426] | −0,40425 [−0,47445 đến −0,33413] | −0,38100 [−0,45309 đến −0,30763] |
+| Âm lượng | Nghệ sĩ | −0,34383 [−0,41920 đến −0,26328] | −0,36067 [−0,43435 đến −0,28243] | −0,33418 [−0,41002 đến −0,25479] |
 
 Khoảng cách được đo ở mức âm gốc, nên hiệu S − X cũng phản ánh thay đổi mức âm. Dấu của hiệu cho biết chiều thay đổi khoảng cách tới giọng thu. Cảm nhận giọng robot hoặc rè cần phép nghe ở P3. Hai stem dưới ngưỡng thuộc *Goodbye Bolero* và *You Listen*. Chúng tạo 24 hàng biến thể × bộ tách bị loại, tương ứng 48 thành phần X/S. [Các thành phần dưới ngưỡng](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-s008-k4-r1/missing.csv) · [Nguồn điểm và phạm vi](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-s008-k4-r1/result.json) · [Định nghĩa khoảng cách](../../scripts/v29/localisation_metric_helpers.py)
 
@@ -121,13 +125,13 @@ Bảng r5 do C3 kiểm từ 36 luồng điểm gốc bao phủ 210 bài/1.179 bi
 
 Để so **khoảng cách giọng** của H-C1 với blend tại E001, cả ba bộ tách có phép đo trên cùng 126/133 biến thể của 19 bài trước ghép PQ. Trong đó 17 bài đủ bảy biến thể, một bài có bốn và một bài có ba. C3 giữ các trị số đánh giá và số lần đường blend cắt mức PQ của H-C1 đến khi C1 chốt bộ tách trên tập chọn riêng. [Mẫu ghép khoảng cách giọng](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
 
-Bảng dưới ghi số bài và biến thể của bốn lỗi đơn FOCUS. Cột đầu vào dùng bản giao v050/v076 của C4. Ở mốc này, 226 bài/1.280 biến thể có đủ H-C1 và 16 mức blend, gồm 21 biến thể E011 C4 giao sau mốc đo C3-v35-099. Hai cột phép đo dùng bảng r5, trước khi tìm giao PQ. Một bài có thể góp biến thể cho nhiều nhóm lỗi. [Đầu vào theo lỗi](../../outputs/lanes/c4/requests/v35_val_blend.json) · [Mẫu có phép đo theo lỗi và ghi công](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r5/coverage.csv)
+Bảng dưới ghi số bài và biến thể của bốn lỗi đơn FOCUS. Cột đầu vào lấy từ v051/v077 của C4. Tại mốc này, 234 bài/1.320 biến thể có đủ H-C1 và 16 mức blend, trong đó 178 bài/1.246 biến thể có giọng. Các lô C4 giao sau mốc đo C3-v35-099 bổ sung đầu vào cho 61 biến thể. Hai cột phép đo dùng bảng r5, trước khi tìm giao PQ. Một bài có thể góp biến thể cho nhiều nhóm lỗi. [Đầu vào theo lỗi](../../outputs/lanes/c4/requests/v35_val_blend.json) · [Mẫu có phép đo theo lỗi và ghi công](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r5/coverage.csv)
 
 | Lỗi đơn | Đủ điều kiện, bài / biến thể | Có H-C1 và 16 mức blend, bài / biến thể | Đủ ba chỉ số ở r5, bài / biến thể | Mẫu r5 có ghi công, bài / biến thể / nghệ sĩ |
 |---|---:|---:|---:|---:|
-| Dark EQ | 50 / 55 | 43 / 47 | 39 / 43 | 38 / 42 / 38 |
-| EQ đa dải | 102 / 114 | 81 / 92 | 72 / 81 | 72 / 81 / 71 |
-| Nén dải động | 59 / 64 | 48 / 51 | 47 / 50 | 47 / 50 / 47 |
+| Dark EQ | 50 / 55 | 44 / 48 | 39 / 43 | 38 / 42 / 38 |
+| EQ đa dải | 102 / 114 | 85 / 96 | 72 / 81 | 72 / 81 / 71 |
+| Nén dải động | 59 / 64 | 53 / 57 | 47 / 50 | 47 / 50 / 47 |
 | Âm lượng | 37 / 40 | 33 / 36 | 30 / 32 | 30 / 32 / 30 |
 
 **Đổi bộ tách giọng ở đầu vào H-C1, cả ba phương án đều được giữ lại theo luật chất lượng đã đăng ký.** Nhóm dùng 24 bài có giọng dành riêng để chọn bộ tách. Trên cùng 168 biến thể, mỗi bộ tách lấy giọng đầu vào từ đúng bản phối lỗi X. H-C1 giữ nguyên checkpoint, latent và w=0,50. Bảng đo bản phối cuối của 504 lần phục hồi. ViSQOL và Mel-SSIM dùng bản phối sạch C làm tham chiếu. Mỗi bài có cùng trọng số, CI95 lấy lại bài 10.000 lượt.

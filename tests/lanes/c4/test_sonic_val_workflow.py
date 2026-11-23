@@ -111,6 +111,26 @@ class RegisteredVAL(unittest.TestCase):
         self.assertEqual(len(set(timing.selector_ids().values())), 24)
         self.assertFalse(excluded & set(timing.selector_ids().values()))
 
+    def test_c3_shard_demand_at_v076_and_the_v051_boundary(self):
+        batches = registered_batches()
+        shards = [dict(shard_id=name, missing_row_ids=list(rows) if "v051" <= name <= "v057" or name > "v076" else [])
+                  for name, rows in batches.items()]
+        index = {}
+        roster.annotate_val_coverage(index, batches, shards)
+        source_shards = index["input_releases"]["by_shard"]
+        missing = {name: s["missing_analysis_rows"] for name, s in source_shards.items() if s["missing_analysis_rows"]}
+        self.assertEqual(missing, {"e007": 10, "e008": 110, "e011": 63, "e012": 99})
+        self.assertEqual(sum(s["missing_interior_waveforms"] for s in source_shards.values()), 282 * 14)
+
+        next(s for s in shards if s["shard_id"] == "v051")["missing_row_ids"] = []
+        roster.annotate_val_coverage(index, batches, shards)
+        source_shards = index["input_releases"]["by_shard"]
+        self.assertEqual(source_shards["e007"], dict(execution_rows=137, delivered_execution_rows=137,
+                         analysis_rows=135, delivered_analysis_rows=135, missing_analysis_rows=0, missing_interior_waveforms=0))
+        self.assertEqual(source_shards["e008"]["delivered_analysis_rows"], 9)
+        self.assertEqual(source_shards["e008"]["missing_interior_waveforms"], 101 * 14)
+        self.assertEqual(sum(s["missing_interior_waveforms"] for s in source_shards.values()), 263 * 14)
+
     def test_partial_compression_coverage_uses_the_registered_single_fault(self):
         population = roster.analysis_primary_rows()
         vocal_rows = [row for row in population.values() if row["vocal_label"] == "vocal"]

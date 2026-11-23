@@ -96,6 +96,21 @@ Tại mốc C3-v35-094, e001–e005 đã có PQ, Mel-SSIM và Multi-Mel-SNR trê
 
 Ở C3-v35-093, mỗi bộ tách có đủ X/C/Cv/S trên 115 bài/802 biến thể vocal. Phép so H-C1 với BLEND trên giọng có số đo trên 19 bài/126 biến thể trước khi xét giao PQ. [Độ phủ giọng tại mốc C3-v35-093](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2ebf1983d5c3f0d40fda50250d57001300b14b45/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
 
+### Bàn giao e007
+
+C3 đã nhận đủ 16 mức BLEND của e007 lúc 09:18:01 UTC ngày 23/11. Lưới thực thi có 2.192 khóa trên 24 bài/137 biến thể. Trong mẫu C1-186, cả 23 bài/135 biến thể có đủ H-C1 và BLEND trên cùng X. Đối chứng có 2.160 khóa, gồm 1.890 WAV nội điểm, 135 alias X và 135 alias S. Panel vocal giữ 18 bài/126 biến thể. C4 đối chiếu X/S theo bốn trường ref, phiên bản, đường dẫn và SHA-256. H-C1 dùng đúng X và latent của bản PR5 gốc. [Đầu vào H-C1 của C2](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/26061b923c73785596782f9df8ff707a0f0d88e0/outputs/lanes/c2/jobs/c2-v35-val-hc1-e005-e008-r1/collected/hc1_val/manifest.json)
+
+Các lô v044–v051 đóng góp lần lượt 224, 256, 336, 336, 240, 272, 336 và 160 khóa hợp lệ cho e007. Trong v051, hai hàng `1808180_deg2` và `1808180_deg4` thêm 32 khóa chỉ thuộc lưới thực thi. Lô này đồng thời giao 144 khóa hợp lệ đầu của e008 trên ba bài/chín biến thể. Toàn bộ v051 có 336 khóa thực thi trên sáu bài/21 biến thể, trong đó 304 khóa hợp lệ trên năm bài/19 biến thể. Manifest private v1 có SHA-256 `a25b56e2f1d028adb577b8214e9948fa78ee6018620f6d65f35a71da5bd257ed`. [Manifest v051](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v051-f09cc5c23dcb-r1/collected/c4-val-blend/manifest.json)
+
+Trước v051, C3-VAL-REMAINING-V076-C4 ghi 104 biến thể e007 đã đo đủ ba chỉ số bản phối trên 17 phương án, 21 đang chấm và 10 còn thiếu nội điểm. V051 đã giao đủ 10 biến thể này. Ở cùng mốc v076 trên toàn VAL, C3 ghi 1.217 biến thể đã đo đủ, 63 đang chấm và 282 cần waveform. Bảng sau tính số waveform còn cần bàn giao sau v051. Chỉ mục `input_releases.by_shard` dùng thứ tự bài của C1-171 để giữ đúng ranh giới shard C3, sau đó lọc các hàng C1-186. Mỗi hàng hợp lệ còn thiếu cần 14 nội điểm. [Chỉ mục theo shard C3](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+| Shard còn thiếu | Biến thể đã nhận / đăng ký | Nội điểm còn cần bàn giao |
+|---|---:|---:|
+| e008 | 9 / 110 | 1.414 |
+| e011 | 105 / 168 | 882 |
+| e012 | 0 / 99 | 1.386 |
+| Tổng ba shard | 114 / 377 | 3.682 |
+
 ### Bàn giao e010
 
 C3 đã nhận đủ 1.760/1.760 khóa BLEND trên 24 bài/110 biến thể của e010 lúc 06:50:45 UTC ngày 23/11. Sau khi áp C1-186, còn 1.728/1.728 khóa trên 23 bài/108 biến thể. Cả 108 biến thể đều có H-C1 dùng cùng X. Panel vocal của e010 gồm 14 bài/98 biến thể. Bản ghi C3 dùng để chấm gồm 1.512 WAV nội điểm, 108 alias X và 108 alias S. [Chỉ mục và SHA-256 từng manifest](../../../outputs/lanes/c4/requests/v35_val_blend.json)
@@ -161,6 +176,8 @@ python scripts/lanes/c4/ext_blend_job_v35.py coverage --val --save
 Trong `c4-val-blend/manifest.json`, từng khóa ghi nguồn waveform hoặc alias, tình trạng và nguyên nhân thiếu. Lượt bổ sung giữ các locator đã phát hành. Collector cấp quyền đọc cho các tài khoản chấm của C3, lưu chi phí và độ phủ, rồi ghi tin vào OUTBOX_C4 và con trỏ vào INBOX_C3 theo cùng ID. Chỉ mục VAL được ghi khi có kết quả. C3 dựng đường BLEND tại PQ của bản phối, báo số bài và biến thể ghép được cùng tỷ lệ giao, bao gồm các lượt thiếu giao trong mẫu số. [Hợp đồng về hai câu hỏi nghiên cứu](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3696f8f3b91fa6f845835fa2fc24acfa289d9786/docs/v35/sonic_val/pipeline.json)
 
 Bộ nộp, lệnh kiểm trạng thái và bộ thu lần lượt giữ cùng một khóa cho từng job BLEND. Nếu lần ghi sau khi Kaggle nhận job bị gián đoạn, bộ thu lấy lại ID và phiên bản từ ref private, đối chiếu SHA-256 mã chạy rồi đọc hai tệp JSON theo số phiên bản. Lệnh `deliver` cũng dùng quy trình thu này với job COMPLETE còn thiếu thông tin bàn giao. Trên v005, cả manifest và kết quả đọc theo v1 đều khớp bản đã giao cho C3. [Bộ thu](../../../scripts/lanes/c4/job_c4.py) · [Phép thử nộp và đọc trạng thái đồng thời](../../../tests/lanes/c4/test_dispatch_read_recovery.py)
+
+Ở v077, Kaggle trả HTTP 429 cùng `Retry-After: 10` khi đọc trạng thái. Bộ thu lấy lại đúng private v1, kernel 146848513, và giao cho C3 lúc 09:33:00 UTC. Trong cùng một lệnh đọc, hàm kiểm trạng thái và hàm kiểm số phiên nay chọn khoảng dài hơn giữa thời gian chờ sẵn có và giá trị `Retry-After` do máy chủ trả về. Hai hàm nhận cả số giây lẫn mốc giờ HTTP. [Kiểm trạng thái](../../../scripts/lanes/c4/dispatch_io.py) · [Kiểm số phiên](../../../scripts/lanes/c4/live_capacity_c4.py)
 
 **Bảng timing cho mẫu chọn.** C2 đo thời gian worker và từng biến thể khi phục hồi. C3 đo chặng PR5 trên cùng hàng. Trình tổng hợp nhận các thư mục job C2 bằng `--c2-job` và từng manifest PR5 bằng `--pr5-manifest`, kể cả các lượt đã dùng để resume. Nó ghép ref, version và digest, kiểm tập khóa, cấu hình thiết bị và tính một lần cho mỗi giây đầu vào đã hoàn tất. Bảng theo bài giữ từng ID còn thiếu và nguyên nhân. Cột tổng nối tiếp chỉ có số khi hai chặng cùng phạm vi. [Quy ước thời gian C4-v35-015](SELECTOR_TIMING_v35.md) · [Mã tổng hợp](../../../scripts/lanes/c4/selector_timing_v35.py) · [Bảng theo bộ tách](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv) · [Bảng theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
 

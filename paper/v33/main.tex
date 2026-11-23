@@ -656,7 +656,6 @@ on both panels.
 
 \clearpage
 \section{Confirmation, Listening, and Reporting}
-\subsection{Compute and Reproducibility Record}
 % C1-146, sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv and cost_attempts.csv.
 Table~\ref{tab:cost} covers 2,000 steps per adapter on 147 tracks
 using two T4s, including a label-ablation restart at step 1,978.
@@ -681,9 +680,8 @@ D3 & 0.000 & 2.519 & 1.4392\\
 \label{tab:cost}
 \end{table}
 
-\subsection{Confirmation and Transfer}
 % C3-v35-037, sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv.
-On 28 FOCUS tracks (140 pairs), simulated gains over both comparators
+\noindent\textbf{Confirmation design.} On 28 FOCUS tracks (140 pairs), simulated gains over both comparators
 were 0.03 Mel-SSIM and 0.5 dB, with zero safeguard shifts.
 At $n=256$, 9,991, 3,404 and 2,291 of 10,000 draws passed four,
 ten and twelve tests. Full-rule power at $n=64,90,128,192,256$
@@ -718,11 +716,16 @@ $S-X$ & $.103\,[.056,.150]$ & $.099\,[.049,.146]$ & $.119\,[.065,.171]$\\
 \multicolumn{4}{@{}l}{\emph{Artist-weighted paired effects (30 artists)}}\\
 $C_v-C$ & $.341\,[.293,.388]$ & $.367\,[.313,.418]$ & $.415\,[.338,.493]$\\
 $S-X$ & $.140\,[.096,.187]$ & $.137\,[.093,.182]$ & $.158\,[.108,.211]$\\
-\multicolumn{4}{@{}l}{\emph{$S-X$ by fault (38 tracks, one variant per track)}}\\
+\multicolumn{4}{@{}l}{\emph{$S-X$ by fault, equal weight across 38 tracks}}\\
 Dark EQ & $.30\,[.23,.37]$ & $.30\,[.23,.37]$ & $.33\,[.25,.40]$\\
 Xband & $.17\,[.10,.23]$ & $.15\,[.09,.22]$ & $.17\,[.10,.25]$\\
 Comp. & $.33\,[.22,.43]$ & $.34\,[.23,.45]$ & $.36\,[.24,.46]$\\
 Volume & $-.39\,[-.45,-.31]$ & $-.40\,[-.47,-.33]$ & $-.38\,[-.45,-.31]$\\
+\multicolumn{4}{@{}l}{\emph{$S-X$ by fault, equal weight across 30 artists}}\\
+Dark EQ & $.33\,[.27,.40]$ & $.34\,[.27,.41]$ & $.35\,[.28,.43]$\\
+Xband & $.21\,[.14,.28]$ & $.19\,[.13,.26]$ & $.22\,[.15,.30]$\\
+Comp. & $.36\,[.25,.47]$ & $.38\,[.27,.49]$ & $.39\,[.28,.51]$\\
+Volume & $-.34\,[-.42,-.26]$ & $-.36\,[-.43,-.28]$ & $-.33\,[-.41,-.25]$\\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Frozen decoder (s001 only, 5 tracks, 20 variants)}}\\
 H-C1 & $.955$ & $.935$ & $.921$\\
@@ -733,12 +736,12 @@ H-C1 & $.955$ & $.935$ & $.921$\\
 \caption{Vocal distance to recorded stems on 38 tracks with active vocals.
 $X$ is the degraded mix, $C$ the clean mix, $C_v$ its VAE round trip,
 and $S$ the SonicMaster restoration of $X$. Positive means farther from
-the stem. Pointwise 95\% intervals use 10,000 track or artist draws.}
+the stem. Each fault contributes one variant per track. Pointwise 95\%
+intervals use 10,000 track or artist draws.}
 \label{tab:confirm}
 \end{table}
 
-\subsection{Planned Human Study}
-After freeze, volunteers from the three-person team may rate one
+\noindent\textbf{Listening study.} After freeze, volunteers from the three-person team may rate one
 metadata-selected 10-s excerpt per confirmation track (12 tracks)
 in webMUSHRA~\cite{mushra,webmushra}. Blinded trials include $X$,
 $S$, IAD, blend, the best eligible baseline, open and hidden references,
@@ -786,14 +789,14 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-On FOCUS (28 tracks/140 pairs), H-C1 improved matched Mel-SSIM.
-The SNR interval included zero. Stem and label inputs raised ViSQOL
-by $0.03635$ $[0.02380,0.06000]$ and $0.00349$ $[0.00114,0.00673]$
-(9,537 and 10,000 matches). Stems improved vocal recovery across all
-three separators on 17 tracks. On 38 MedleyDB tracks, $S$ was closer
-to recorded vocals than $X$ for volume and farther for EQ and
-compression (Table~\ref{tab:confirm}). Mean PQ had no match on 40
-tracks. G1 remains closed.
+Relative to $X$, $S$ increased vocal distance to recorded stems under
+EQ and compression and reduced it under volume changes for all three
+separators and both weightings (Table~\ref{tab:confirm}). Pooled mean
+PQ had no match on 40 tracks. On 28 FOCUS tracks, H-C1 exceeded matched
+blend on Mel-SSIM. The SNR interval included zero. Stem and label
+ViSQOL gains were $.03635$ $[.02380,.06000]$ and $.00349$ $[.00114,.00673]$
+(9,537 and 10,000 matches). Stems improved recovery on 17 vocal tracks.
+G1 remains closed.
 % C3-v35-046, matched_lsd_visqol.csv and C3-v35-086, ext-matched-s001-s008-k4-r1/matched.csv.
 
 \clearpage
