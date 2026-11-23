@@ -28,31 +28,29 @@
 \sloppy
 \begin{document}
 \maketitle
-\noindent\textbf{Internal draft. Exploratory development results.}\par
+\noindent\textbf{Internal draft. Development and validation results.}\par
 \begin{abstract}
-Three vocal separators compare degraded, clean, codec-round-tripped and
-restored mixes on 802 paired variants from 115 SonicMasterDataset
-tracks, each separator using its clean-mix vocal estimate as reference.
-In a post hoc MedleyDB check, all three vocal estimates moved farther
-from the recorded stem after restoration on 35/38 dark-EQ, 25/38
-multiband-EQ and 29/38 compression tracks, and closer on 33/38 volume
-tracks. We compare an input-aware decoder (IAD) for
-frozen SonicMaster/Oobleck with waveform blending at matched Audiobox
-predicted quality (PQ). On the prespecified development
-FOCUS panel (28 tracks, 140 pairs), the decoder
-conditioned on degradation labels and an estimated vocal stem (H-C1,
-$w=0.50$) differed from matched blend by $+0.070$ Mel-SSIM
-(95\% CI $[0.037,0.090]$) and $+0.268$~dB Multi-Mel-SNR
-($[-0.027,0.627]$). Both intervals use 9,768/10,000 matched track draws. Against the mixture-only
-decoder, the differences were $+0.00278$ Mel-SSIM
-$[-0.02953,0.01377]$ and $+0.01947$~dB $[-0.02590,0.09652]$
-(9,990/10,000 matches). On 17 vocal tracks (119 pairs), H-C1 recovered
-9.8--12.2 percentage points more excess vocal distance than matched
-blend across three separators. With the other input fixed, stem gains
-were positive for all three and label intervals included zero. On 40 supplementary MedleyDB tracks, mean H-C1 PQ
-exceeded the blend range. Of 10,000 track draws, 131 matched and none
-favored H-C1 on either fidelity. Simulated full-rule power fell below
-target at all planned sizes.
+Where does vocal change enter a music restoration pipeline, and can
+a frozen decoder recover fidelity beyond blending at matched predicted
+quality? On 802 variants from 115 SonicMasterDataset vocal tracks,
+three separators measured the same degraded, clean, codec-round-tripped
+and restored excerpts against their own clean-mix vocal estimates.
+The codec-to-restoration distance exceeded the clean codec round-trip
+distance for all three. The direction reversed on 98 single-FOCUS
+variants from 72 tracks. Pooled restoration-minus-input vocal distances
+had 95\% intervals spanning zero. All three moved farther from the
+clean reference for dark EQ and closer for compression and volume.
+On a supplementary panel with recorded stems, all three moved farther
+after dark EQ restoration on 35/38 tracks and closer for volume on 33/38.
+At matched mixture Audiobox predicted quality (PQ), the frozen
+input-aware decoder H-C1 exceeded the 16-level blend curve on 275
+validation tracks (1,562 variants) by .0907 Mel-SSIM (95\% CI
+[.0843,.0975]) and .246~dB Multi-Mel-SNR ([.161,.331]).
+Dark-EQ SNR favored blend, and compression had no mean PQ match.
+On 19 validation tracks with method-vocal measurements (126 variants),
+all three separators measured H-C1 closer to the clean-mix reference.
+Pooled mean PQ had no match on 40 supplementary MedleyDB tracks.
+The development gate remains unopened.
 \end{abstract}
 
 \section{Introduction}
@@ -66,11 +64,12 @@ Of 500 primary SonicMasterDataset validation tracks, 169 had historical
 exclusions and four matched training-pool recordings. We reserved 24
 for separator selection and 303 for evaluation (275 FOCUS/vocal, 211
 vocal). Base-checkpoint exposure is uncertain.
-% C1-187, primary_precision_k4.csv. This projection uses DEV_FIT only.
-At $n=275$, a 28-track development pilot predicted matched-PQ 95\%
-half-widths of 0.0063 Mel-SSIM and 0.103~dB Multi-Mel-SNR. Of 200
-resampled pilots, 198 yielded intervals (Mel-SSIM half-widths
-0.0041--0.0323, central 95\%).
+Mean VAL mixture PQ (7.551) matched at $\alpha=.237$.
+Weighting 258 credited artists equally (271 tracks, 1,534 variants)
+gave H-C1 gains of .0897 Mel-SSIM $[.0831,.0965]$ and .235~dB
+$[.150,.324]$. Dark-EQ SNR favored blend by 2.27~dB (50 tracks).
+For compression, mean PQ had no match and only 117/101 of 10,000
+track/artist draws crossed.
 
 \begin{table}[ht]
 \centering
@@ -78,33 +77,32 @@ resampled pilots, 198 yielded intervals (Mel-SSIM half-widths
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{1pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
- & & \multicolumn{3}{c}{MedleyDB}\\
-\cmidrule(l){3-5}
-Endpoint & Dev & $n$ & Pooled & Dark EQ\\
+ & SonicMaster & \multicolumn{2}{c}{MedleyDB}\\
+\cmidrule(lr){2-2}\cmidrule(l){3-4}
+Endpoint & VAL & Pooled & Dark EQ\\
 \midrule
-Mel-SSIM & \scoreci{+.070}{.037}{.090} & 40 & \scoreci{\text{---}}{-.139}{-.078} & \scoreci{-.013}{-.173}{+.021}\\
-MMSNR (dB) & \scoreci{+.268}{-.027}{.627} & 40 & \scoreci{\text{---}}{-3.856}{-1.741} & \scoreci{-.756}{-10.456}{-.170}\\
-LSD (dB) & \scoreci{+2.55}{1.55}{3.41} & 40 & \scoreci{\text{---}}{-12.13}{-10.15} & \scoreci{-12.69}{-13.87}{-11.41}\\
-ViSQOL & \scoreci{+.091}{.048}{.128} & 40 & \scoreci{\text{---}}{-.617}{-.472} & \scoreci{-.844}{-.979}{-.695}\\
-HTDemucs & \scoreci{+.067}{.051}{.088} & 5 & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
-SCNet-small & \scoreci{+.057}{.037}{.078} & 5 & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
-Mel-Band RF & \scoreci{+.070}{.055}{.088} & 5 & \scoreci{\text{---}}{-.131}{-.024} & \scoreci{+.119}{-.184}{.213}\\
+Mel-SSIM & \scoreci{.091}{.084}{.097} & \scoreci{\text{---}}{-.139}{-.078} & \scoreci{-.013}{-.173}{+.021}\\
+MMSNR (dB) & \scoreci{.246}{.161}{.331} & \scoreci{\text{---}}{-3.856}{-1.741} & \scoreci{-.756}{-10.456}{-.170}\\
+LSD (dB) & \textit{n/a} & \scoreci{\text{---}}{-12.13}{-10.15} & \scoreci{-12.69}{-13.87}{-11.41}\\
+ViSQOL & \textit{n/a} & \scoreci{\text{---}}{-.617}{-.472} & \scoreci{-.844}{-.979}{-.695}\\
+HTDemucs & \scoreci{.046}{.018}{.076} & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
+SCNet-small & \scoreci{.038}{.010}{.070} & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
+Mel-Band RF & \scoreci{.049}{.020}{.081} & \scoreci{\text{---}}{-.131}{-.024} & \scoreci{+.119}{-.184}{.213}\\
 \bottomrule
 \end{tabular*}
 \endgroup
 % C3 K4: ext-matched-s001-s008 and ext-visqol-s001-s008; vocal matches use s001.
-\caption{Positive favors H-C1 (blend minus H-C1 for LSD and vocals).
-Dev matched 9,768/10,000 draws on 28 tracks/140 mixes and 9,950
-on 17/119 vocals versus $z(C)$. MedleyDB uses four faults per track
-and recorded stems. Pooled track/artist matches per 10,000 were
-131/362 for mixes (40 tracks/30 artists, H-C1 PQ 7.431, blend peak
-7.388) and 865/832 for vocals (5/5). Each mix row had zero pooled
-track wins, each vocal row 17. Only dark EQ matched at mean PQ.
-Its ViSQOL effect by artist was $-.830\,[-.961,-.643]$ (all draws
-matched by either weight). Dashes indicate missing points.
-Brackets in the table give conditional 95\% track intervals.}
+\caption{H-C1 versus blend at equal mixture PQ. Positive favors H-C1
+(blend minus H-C1 for LSD and vocals). Brackets are conditional 95\%
+track intervals. VAL matches per 10,000 track/artist draws were
+10,000/10,000 for mixes (275 tracks, 1,562 variants) and
+9,973/9,975 for E001 vocals (19 tracks, 126 variants).
+MedleyDB uses recorded stems. Pooled matches were 131/362
+for mixes (40 tracks/30 artists) and 865/832 for vocals (5/5).
+Only dark EQ matched MedleyDB mean PQ. Dashes mark missing mean
+intersections, \textit{n/a} endpoints outside the VAL release.}
 \label{tab:matchedmethod}
 \end{table}
 
@@ -302,67 +300,70 @@ Full-song tests also assess chunk boundaries.
 On 100 Phase R training tracks, the codec accounted for 97.87\%
 of the Mel-SSIM drop (95\% CI [97.20, 98.46]).
 
-Three separators extracted vocals from degraded $X$, clean $C$,
-its codec round trip $C_v=D(E(C))$, and restored $S$. On 48 vocal
-test60 tracks, $A=d(C_v,C)$ and $B=d(S,C_v)$ exceeded the
-separator floor. All three paired $A-B$ intervals spanned zero
-(Table~\ref{tab:audit}), closing Method B's stage-selected route
-under its prespecified rule.
+Each separator $z$ compares the same excerpt of $X,C,C_v,S$.
+On 48 historical test60 vocal tracks, both $A=d(z(C_v),z(C))$
+and $B=d(z(S),z(C_v))$ exceeded the floor and every paired
+$A-B$ interval included zero, closing Method B's stage-selected route.
 
+% C3-C1-233-QUARTET-E001-C1, localisation.csv and floors.csv.
 \begin{table}[ht]
-\centering
-\begin{tabularx}{\columnwidth}{@{}Y r l@{}}
+\centering\begingroup
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-Separator & $A-B$ & Paired 95\% CI\\
+ & HTDemucs & SCNet-small & Mel-Band RF\\
 \midrule
-HTDemucs & $+0.007$ & $[-0.058,\ 0.072]$\\
-SCNet-small & $-0.004$ & $[-0.074,\ 0.064]$\\
-Mel-Band RoFormer & $+0.022$ & $[-0.043,\ 0.086]$\\
+$X \to S$ & $1.031\to1.017$ & $1.027\to1.010$ & $1.017\to1.021$\\
+$C \to C_v$ & $0\to.735$ & $0\to.733$ & $0\to.747$\\
+Floor $F$ & .384 & .376 & .380\\
+$B$ & .857 & .840 & .859\\
+$A-B$ & \scoreci{-.121}{-.163}{-.079} & \scoreci{-.107}{-.145}{-.069} & \scoreci{-.112}{-.148}{-.076}\\
 \bottomrule
-\end{tabularx}
-\caption{Whole-clip vocal localization on 48 tracks.}
+\end{tabular*}\endgroup
+\caption{SonicMaster VAL, 115 vocal tracks (802 variants).
+The first two rows give distances to each separator's own $z(C)$.
+$F$ takes the maximum of training calibration and cross-separator
+clean distances. Brackets are paired 95\% track intervals.}
 \label{tab:audit}
 \end{table}
 
+On VAL (Table~\ref{tab:audit}), equal weighting of 111 artists
+(113 tracks, 788 variants) gave $A-B$ estimates of $-.120$, $-.106$ and $-.113$ in table order, with
+all 95\% intervals below zero. On 98 single-FOCUS variants
+(72 tracks), it was positive for all three. The pooled $S-X$
+intervals included zero. By fault, all three track intervals
+were positive for dark EQ, negative for compression and volume,
+and included zero for multiband EQ.
+
 % C1-119: sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv.
-On two oracle tracks (14 pairs, shared $E(C)$), E2 at $w=1$
-recovered 27.0\% $[24.5,34.4]$, 27.1\% $[22.7,44.0]$ and
-35.5\% $[31.1,48.5]$ of excess $C_v$ distance in
-Table~\ref{tab:audit} order (pointwise track intervals).
+On two oracle tracks (14 pairs), E2 recovered 27--36\% of the
+excess $C_v$ distance across the three separators.
 
 % C1-132: sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv.
 % C1-134: sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv.
 % C1-141: sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv.
 % C3-v35-028: sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv and frozen_mix_vocal_joint.csv.
-On 17 vocal tracks (119 pairs), E3 ($w=0.25$) recovered
-9.34\% $[6.97,11.77]$, 10.24\% $[7.82,12.99]$ and
-11.02\% $[7.98,14.37]$ of the excess vocal distance of $S$
-in the same separator order. At E3's mixture PQ (7.23186,
-$\alpha=0.11227$), gains over blend were 4.65 $[2.17,7.33]$,
-4.84 $[2.36,7.77]$ and 5.22 $[2.72,8.34]$ percentage points.
-Prompt-vocal ($w=0.50$) gained 11.67 $[8.79,16.25]$,
-9.80 $[6.62,13.58]$ and 12.19 $[9.82,15.44]$ points over
-blend at its own PQ (7.16587, $\alpha=0.24284$). Intervals for E3 and H-C1 use 9,282 and 9,950
-matched draws. In 8,812 and 8,880 of 10,000 draws, respectively,
-both mixture fidelities exceeded blend and DFT0 and all three
-vocal estimates lay closer to their clean-mix references than blend.
+On 17 development vocal tracks (119 pairs), E3 ($w=0.25$)
+gained 4.65, 4.84 and 5.22 recovery points over matched blend
+(9,282 draws). H-C1 ($w=0.50$) gained 11.67 $[8.79,16.25]$,
+9.80 $[6.62,13.58]$ and 12.19 $[9.82,15.44]$ points
+(9,950 draws). In 8,880/10,000 draws H-C1 exceeded blend and
+DFT0 on both mixture fidelities and all three vocal distances
+favored H-C1 over blend.
 
-% C1-153, sc203-c3-v34-hc1-e3-stems17-k4-r1/frozen_e3_stems_k4.csv.
-On these 17 tracks, E3 matched prompt-vocal PQ at $w=0.48858$.
-Prompt-vocal gained 3.41 $[1.01,5.75]$, 2.78 $[1.36,4.18]$ and
-2.50 $[-0.79,3.93]$ recovery points in Table~\ref{tab:audit}
-order (9,993 matches). All three favored it in 9,621/10,000 draws.
+% C1-153, frozen_e3_stems_k4.csv.
+At H-C1's PQ, its gains over E3 were 3.41 $[1.01,5.75]$,
+2.78 $[1.36,4.18]$ and 2.50 $[-0.79,3.93]$ recovery points
+(9,993 matched draws).
 
 % C3-v35-021, sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv.
 % The original two-track pilot is separate (sc203-c3-v34-d3-k4-r1/d3_k4.csv).
-After a two-track D3 pilot (14 pairs), we fixed a panel of 15
-other vocal tracks (105 pairs). Relative to $S$, restoring both
-stems changed HTDemucs vocal Multi-Mel-SNR against $C$ by
-$+0.091$ dB (95\% CI $[-0.400,0.527]$) and mixture PQ by
-$-0.059$ $[-0.202,0.059]$. Replacing only the vocal gave
-$-0.176$ dB $[-0.963,0.433]$ and $-0.029$ PQ $[-0.084,0.026]$.
-Only the latter met the mean PQ threshold ($-0.05$).
-Both lower vocal bounds fell below zero, closing D3.
+After a two-track pilot, D3 tested 15 other vocal tracks (105
+pairs). Restoring both stems changed HTDemucs vocal Multi-Mel-SNR
+by $+.091$ dB $[-.400,.527]$ and mixture PQ by $-.059$ $[-.202,.059]$
+relative to $S$. Vocal-only changes were $-.176$ dB $[-.963,.433]$
+and $-.029$ PQ $[-.084,.026]$. Both lower vocal bounds fell below
+zero, closing D3.
 
 Removing a redundant last chunk changed tail quality on 64 training
 tracks. All arms share PR5 boundaries, duration, support, precision and gain.
@@ -370,8 +371,7 @@ tracks. All arms share PR5 boundaries, duration, support, precision and gain.
 \subsection{Metrics and Evaluator Status}
 We measure Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD, vocal distance,
 Audiobox PQ, FAD-CLAP and KL. Nineteen fault metrics and a realignment
-check supplement raw scoring. The fast/full audit covered 28 items on
-four tracks and eight prefixes. DEV\_FIT32 has 224 pairs.
+check supplement raw scoring. The fast/full audit covered 28 items and eight prefixes.
 
 % C3-v35-108: r11 at 8741cdc78e, including the original E012 T v1 coverage.
 All 17 systems have pre-match mixture PQ, Mel-SSIM and Multi-Mel-SNR
@@ -697,12 +697,12 @@ Pooling seven singleton FIT label profiles gave 21.79\% zero-shift
 PQ power on 231/256 gate tracks (margin $-0.05$, $\alpha=0.0125$).
 
 % C3-VAL-QUARTET-JOINT-SUPPORT-C1 and C3-VAL-E001-VOCAL-COMMON-126-C1.
-All three separators share 802/1,477 quartets and floors against their
-own $z(C)$ (114 tracks with seven, one with four, 96 with none).
-Credits retain 788 variants, 113 tracks and 111/196 artists. All 17
-systems have mixture scores on all 1,477. Before PQ matching, E001 has
-H-C1/blend vocal distances on 126/133 variants (19 tracks by 19 artists),
-including all nine with one FOCUS fault (seven tracks).
+On E001, 19 tracks by 19 artists contribute 126/133 vocal variants.
+At mean mixture PQ 7.381, $\alpha=.1834$ matched. Artist-weighted
+95\% intervals for blend minus H-C1 distance were [.018,.076],
+[.011,.070] and [.020,.081] in Table~\ref{tab:audit} order.
+The nine single-FOCUS variants (seven tracks) had no mean PQ
+match and only 142/130 track/artist draws crossed.
 
 \begin{table}[!ht]
 \centering
@@ -793,15 +793,13 @@ $[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
 compression (5 tracks, 7 pairs) and volume included zero.
 
 \section{Conclusion}
-% C1-225, post hoc MedleyDB sign agreement at C3-v35-110.
-For multiband EQ in Table~\ref{tab:confirm}, all three vocal distances
-increased after restoration on 66\% of tracks (95\% CI 50--79\%),
-or 75\% (60--90\%) with equal artist weights (post hoc). Pooled mean PQ had no match across 40 tracks.
-On 28 FOCUS tracks, H-C1 exceeded matched blend on Mel-SSIM.
-The SNR interval spanned zero. Stem and label ViSQOL gains were
-$.03635$ $[.02380,.06000]$ and $.00349$ $[.00114,.00673]$
-(9,537 and 10,000 matches). Stems improved recovery on 17 vocal tracks.
-G1 remains closed.
+On VAL, $B>A$ across measured vocals and $A>B$ for single-FOCUS
+variants. At matched PQ, H-C1 improved both pooled mixture fidelities
+under track and artist weighting, but dark-EQ SNR favored blend.
+Compression had no mean intersection. All three vocal measures
+favored H-C1 on 19 E001 tracks. MedleyDB multiband EQ moved all three
+farther from the recorded stem on 66\% of tracks (95\% CI 50--79\%)
+or 75\% (60--90\%) by artist (post hoc). G1 remains closed.
 % C3-v35-046, matched_lsd_visqol.csv and C3-v35-086, ext-matched-s001-s008-k4-r1/matched.csv.
 
 \clearpage

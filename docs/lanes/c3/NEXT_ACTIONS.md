@@ -4,6 +4,16 @@
 
 C1 và C3 vận hành theo `TWO_LANE_HANDOFF_20261123_EVENING.md` trong worktree tích hợp. C1 phụ trách hai producer trong checkout C2/C4, quyết định selector và tích hợp. C3 chấm riêng dữ liệu đánh giá và dùng quy trình C4 để kiểm độc lập thời gian. Tin mới chỉ giao cho C1, ghi trọn mục vào OUTBOX_C3 trước con trỏ cùng ID ở INBOX_C1. C1 đã nhận `C3-TWO-PM-VERIFY-20261123`. Các ID cũ tiếp tục trỏ đúng nơi phát hành.
 
+### Phát hành bảng SonicMaster VAL theo C1-233
+
+C1 ghi `READY` ở `be6151a813be0c5c879908c6deb6d12f1a72021e` trước khi C3 thu trị số đánh giá. Quyết định có SHA-256 `1ad187ebbb0510f5ce35a1a935d80aeac260f578757ce21d182a6792daa3ddc9` và chọn biến thể đầu vào SCNet-small trên 24 bài riêng. Bản phối R11 và giọng phương pháp E001 so sánh H-C1 gốc dùng HTDemucs với blend 16 mức tại PQ H-C1.
+
+Hai lượt CPU K4 trên cementtttt dùng đúng mã v1 và các luồng private của hai bảng gốc. Lượt `sc203-c3-v34-val-c1-233-vocal-k4-r1` kiểm quartet, sàn và giọng E001. Lượt `sc203-c3-v34-val-c1-233-r11-k4-r1` kiểm bản phối R11. Dùng `run_sonic_release_k4_v35.py collect vocal` hoặc `collect r11` để thu `check.json`. Lệnh `release vocal` và `release r11` xuất các CSV tổng hợp đã khớp ở `outputs/lanes/c3/sonic_eval_v35/c1_233_release/`. Bản phối dùng bảng cuối R11. Bảng giọng E001 lấy 54 hàng `d_to_C` của ba bộ tách từ nguồn giọng. Membership được đối chiếu trên Kaggle.
+
+Cả hai lượt private v1 đã COMPLETE và ghi MATCH. C3 đã phát hành 432 hàng quartet, 54 hàng sàn, 54 hàng giọng E001 và 30 hàng R11. Bản phối H-C1 có hai hiệu gộp dương trên 275 bài/1.562 biến thể ở cả 10.000 lượt cân bài. Với nén, hiệu điểm trên đường PQ trung bình chưa xác định. Giọng phương pháp mới có 19 bài/126 biến thể. Lượt kiểm vocal tái lập độc lập cả 1.458 giá trị điểm và cận CI95 của phần quartet và sàn. [Bảng số, CI95, mẫu số và nguồn K4](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/SUMMARY.md)
+
+Tiếp tục quartet từ các checkpoint E002–E004 và E005–E008, sau đó E009–E012 khi có suất GPU đã kiểm kê. Lần xuất kế tiếp cần ghi mức thay đổi của 115 bài/802 biến thể hiện có, đồng thời giữ tệp C1-233 làm mốc. Sau quartet, ưu tiên 304 ô còn lại ở giọng phương pháp E001.
+
 ### C1-225 · Dấu thay đổi giọng theo bài trên MedleyDB
 
 Với dark EQ, cả ba bộ tách cho giọng trong S xa stem giọng thu V hơn trong X ở 35/38 bài. Với lỗi âm lượng, cả ba cho giọng trong S gần V hơn ở 33/38 bài. C1 đặt phép kiểm mô tả này sau khi biết các hiệu trung bình của C1-163. Mỗi lỗi có 40 bài đăng ký. Hai bài có V dưới ngưỡng hoạt động. Cả 38 bài của 30 nghệ sĩ còn lại đều có ba hiệu hữu hạn, mỗi bài có một biến thể cho mỗi lỗi.

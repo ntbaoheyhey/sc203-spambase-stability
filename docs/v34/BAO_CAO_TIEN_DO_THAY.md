@@ -1,12 +1,44 @@
 # Báo cáo tiến độ cho thầy Triết và anh Minh Quân
 
-Trên SonicMasterDataset, cả ba bộ tách đã đo cùng 802 biến thể của 115 bài, mỗi biến thể có đủ bốn phiên bản. Mỗi bộ lấy giọng do chính nó tách từ bản phối sạch làm mốc. Sau khi biết hiệu trung bình theo từng lỗi trên MedleyDB, nhóm kiểm thêm chiều thay đổi trên từng bài trong 38 bài có giọng thu gốc. So với bản phối lỗi, cả ba bộ tách cùng đo giọng sau phục hồi xa bản thu hơn ở 35/38 bài với EQ tối, 25/38 với EQ đa dải và 29/38 với nén dải động. Với lỗi âm lượng, cả ba cùng đo giọng gần bản thu hơn ở 33/38 bài. [Mẫu giọng chung trên SonicMasterDataset](../v35/sonic_val/README.md#mẫu-giọng-chung-của-ba-bộ-tách) · [Số bài, tỷ lệ và CI95 do C3 kiểm](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-vocal-signs-40-k4-r1/vocal_agreement.csv)
+Trên 115 bài SonicMasterDataset đã đo (802 biến thể), cả ba bộ tách cho thấy giọng thay đổi nhiều hơn từ bản sạch qua VAE (Cv) đến bản phục hồi (S) so với từ bản sạch (C) đến Cv. Khi chỉ xét 98 biến thể có đúng một lỗi FOCUS, chiều chênh lệch đảo lại. Với EQ tối, phục hồi làm giọng tách xa mốc sạch hơn. Với nén dải động và âm lượng, giọng tách gần mốc sạch hơn. [Khoảng cách ghép và CI95 của C3](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv)
 
 Cập nhật ngày 24/11/2026 (giờ Việt Nam). SonicMasterDataset là dữ liệu chính cho cả phép khoanh vùng và phép thử H-C1. P1 dùng 32 bài phát triển. MedleyDB cung cấp phép kiểm bổ sung với giọng thu gốc. C3 đã tính lại các hiệu thực nghiệm được trích từ điểm gốc. CI95 chính của hiệu thực nghiệm lấy bài nhạc làm đơn vị độc lập. Phép kiểm độ nhạy trên MedleyDB lấy lại nghệ sĩ. CI95 của power lượng hóa sai số Monte Carlo khi lấy lại bài theo phân bố DEV_FIT. Các số DEV_FIT là thăm dò trên nhạc thuộc danh mục huấn luyện của SonicMaster.
 
 ## Phần I · Theo định hướng của thầy Triết và anh Minh Quân
 
-**Giọng thay đổi ở công đoạn nào?** Nhóm dùng HTDemucs, SCNet-small và Mel-Band RoFormer để tách giọng từ cùng đoạn của bốn phiên bản gồm bản lỗi X, bản sạch C, bản sạch đi một vòng qua VAE (Cv) và bản SonicMaster phục hồi (S). Trên panel khoanh vùng lịch sử test60, 48 nguồn có giọng tạo thành nhóm chính. A đo khoảng cách giọng giữa Cv và C, B đo khoảng cách giữa S và Cv, F là sàn của phép đo theo bộ tách. [Thiết kế và kết luận đã khóa](../v32/LOCALISATION_INTERPRETATION.md)
+**Giọng thay đổi bao nhiêu khi đi từ C sang Cv, rồi từ Cv sang S?** Với từng bộ tách z, nhóm đo cùng đoạn của X, C, Cv và S. Mốc là giọng z(C) của chính bộ đó. A đo khoảng cách giữa z(Cv) và z(C). B đo trực tiếp khoảng cách giữa z(S) và z(Cv). Ở C, khoảng cách tới chính nó bằng 0. Sàn F lấy giá trị lớn nhất giữa mức hiệu chuẩn trên TRAIN và hai khoảng cách tới giọng do hai bộ tách còn lại tách từ C. Mỗi bài góp một trung bình của các biến thể đã đo. CI95 lấy lại bài 10.000 lượt.
+
+| SonicMaster VAL · 115 bài / 802 biến thể | HTDemucs [CI95] | SCNet-small [CI95] | Mel-Band RoFormer KJ [CI95] |
+|---|---:|---:|---:|
+| Bản lỗi X đến mốc sạch | 1,031 [1,006 đến 1,056] | 1,027 [1,002 đến 1,052] | 1,017 [0,991 đến 1,043] |
+| Bản sạch C đến mốc sạch | 0,000 [0,000 đến 0,000] | 0,000 [0,000 đến 0,000] | 0,000 [0,000 đến 0,000] |
+| Bản qua VAE Cv đến mốc sạch (A) | 0,735 [0,691 đến 0,782] | 0,733 [0,694 đến 0,774] | 0,747 [0,704 đến 0,793] |
+| Bản phục hồi S đến mốc sạch | 1,017 [0,986 đến 1,049] | 1,010 [0,983 đến 1,038] | 1,021 [0,991 đến 1,050] |
+| Sàn F | 0,384 [0,330 đến 0,445] | 0,376 [0,321 đến 0,437] | 0,380 [0,327 đến 0,440] |
+| Từ Cv đến S (B) | 0,857 [0,823 đến 0,891] | 0,840 [0,812 đến 0,869] | 0,859 [0,826 đến 0,893] |
+| A − B | −0,121 [−0,163 đến −0,079] | −0,107 [−0,145 đến −0,069] | −0,112 [−0,148 đến −0,076] |
+| Khoảng cách tới mốc sạch ở S trừ ở X | −0,014 [−0,044 đến 0,015] | −0,017 [−0,045 đến 0,011] | 0,004 [−0,027 đến 0,034] |
+
+Khi cân đều 111 nghệ sĩ trên 113 bài/788 biến thể có ghi công, A − B vẫn âm ở cả ba bộ tách. Theo thứ tự các cột trên, các hiệu là −0,120 [−0,162 đến −0,079], −0,106 [−0,144 đến −0,068], −0,113 [−0,149 đến −0,076]. Trên toàn mẫu đã đo, cả ba CI95 của S − X chứa 0 ở cả hai cách cân. [Bốn mức và các hiệu ghép](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv) · [Sàn của từng bộ tách](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/floors.csv)
+
+**Chiều thay đổi phụ thuộc loại lỗi.** Trong 98 biến thể có đúng một lỗi FOCUS của 72 bài, A − B đổi sang dương ở cả ba bộ tách. Khi cân đều bài, các hiệu là 0,130 [0,060 đến 0,195], 0,149 [0,095 đến 0,200], 0,168 [0,113 đến 0,223]. Khi cân đều 70 nghệ sĩ (71 bài/97 biến thể), các hiệu là 0,132 [0,061 đến 0,199], 0,150 [0,096 đến 0,203], 0,167 [0,110 đến 0,223]. Bảng dưới đo S − X. Giá trị dương nghĩa là giọng sau phục hồi xa z(C) hơn giọng tách từ bản lỗi.
+
+| Lỗi và đơn vị cân | Bài / biến thể | Nghệ sĩ có ghi công | HTDemucs [CI95] | SCNet-small [CI95] | Mel-Band RoFormer KJ [CI95] |
+|---|---:|---:|---:|---:|---:|
+| Một lỗi FOCUS · bài | 72 / 98 | 70 | −0,104 [−0,182 đến −0,021] | −0,138 [−0,202 đến −0,071] | −0,104 [−0,177 đến −0,029] |
+| Một lỗi FOCUS · nghệ sĩ | 71 / 97 | 70 | −0,104 [−0,185 đến −0,019] | −0,139 [−0,206 đến −0,070] | −0,104 [−0,179 đến −0,026] |
+| EQ tối · bài | 23 / 26 | 22 | 0,193 [0,054 đến 0,352] | 0,113 [0,012 đến 0,222] | 0,171 [0,062 đến 0,292] |
+| EQ tối · nghệ sĩ | 22 / 25 | 22 | 0,207 [0,066 đến 0,368] | 0,122 [0,014 đến 0,236] | 0,185 [0,073 đến 0,308] |
+| EQ đa dải · bài | 25 / 30 | 25 | 0,006 [−0,074 đến 0,081] | 0,010 [−0,069 đến 0,085] | 0,025 [−0,055 đến 0,102] |
+| EQ đa dải · nghệ sĩ | 25 / 30 | 25 | 0,006 [−0,074 đến 0,080] | 0,010 [−0,069 đến 0,084] | 0,025 [−0,055 đến 0,101] |
+| Nén · bài | 25 / 26 | 25 | −0,302 [−0,404 đến −0,190] | −0,305 [−0,397 đến −0,202] | −0,285 [−0,392 đến −0,163] |
+| Nén · nghệ sĩ | 25 / 26 | 25 | −0,302 [−0,404 đến −0,187] | −0,305 [−0,399 đến −0,201] | −0,285 [−0,393 đến −0,163] |
+| Âm lượng · bài | 15 / 16 | 15 | −0,430 [−0,548 đến −0,293] | −0,463 [−0,547 đến −0,374] | −0,434 [−0,542 đến −0,309] |
+| Âm lượng · nghệ sĩ | 15 / 16 | 15 | −0,430 [−0,548 đến −0,293] | −0,463 [−0,547 đến −0,374] | −0,434 [−0,541 đến −0,309] |
+
+Cả ba bộ tách đo được giọng ở S xa mốc sạch hơn X với EQ tối và gần hơn với nén hoặc âm lượng. Ở EQ đa dải, các CI95 đều chứa 0. Các panel lỗi có thể trùng bài. MedleyDB ở phần sau dùng stem giọng thu thực tế V và cung cấp một phép kiểm với tham chiếu khác. [Đủ 432 hàng theo panel, bộ tách và cách cân](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv) · [Đối chiếu đầu ra gốc của C3](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-233-vocal-k4-r1/check.json)
+
+**Đối chiếu với panel lịch sử test60.** Nhóm dùng HTDemucs, SCNet-small và Mel-Band RoFormer để tách giọng từ cùng đoạn của bốn phiên bản gồm bản lỗi X, bản sạch C, bản sạch đi một vòng qua VAE (Cv) và bản SonicMaster phục hồi (S). Trên panel khoanh vùng lịch sử test60, 48 nguồn có giọng tạo thành nhóm chính. A đo khoảng cách giọng giữa Cv và C, B đo khoảng cách giữa S và Cv, F là sàn của phép đo theo bộ tách. [Thiết kế và kết luận đã khóa](../v32/LOCALISATION_INTERPRETATION.md)
 
 | Bộ tách · 48 nguồn có giọng, đã qua cổng khoanh vùng | A · vòng VAE sạch so với bản sạch | B · bản SonicMaster phục hồi so với vòng VAE sạch | F · sàn bộ tách | A − B [CI95 ghép theo nguồn] |
 |---|---:|---:|---:|---:|
@@ -33,7 +65,7 @@ C3 đã phát hành bốn phiên bản cho 275 bài đánh giá FOCUS hoặc voc
 | Âm lượng | 28 / 30 | 15 / 16 | 15 / 16 | 15 / 28 |
 | Có một lỗi FOCUS | 138 / 188 | 72 / 98 | 71 / 97 | 70 / 131 |
 
-Mẫu số ở cột cuối là số tên nghệ sĩ khác nhau trong từng panel. Mỗi nghệ sĩ có ít nhất một biến thể đủ phép đo góp một trung bình khi cân đều theo nghệ sĩ. Hai bài với 14 biến thể thiếu tên nghệ sĩ vẫn góp vào phép cân theo bài. Một bài có thể xuất hiện ở nhiều hàng lỗi. Còn 675 biến thể cần đo giọng và sàn ở cả ba bộ tách. Trong đó, 90 biến thể có đúng một lỗi FOCUS. E004 còn 45 biến thể vocal (3 thuộc bốn lỗi đơn), E007 còn 42 (7), E008 còn 98 (12) và E009–E012 còn 490 (68). Cả 675 đã có đủ ba chỉ số bản phối trên H-C1 và 16 mức blend ở đúng đoạn nhạc. C1 đã ghi quyết định chọn bộ tách và yêu cầu C3 giao sàn, khoảng cách giọng, hiệu ghép và CI95 trên các đoạn đã đối chiếu. C3 ưu tiên đo tiếp 45 biến thể ở E004. [Độ phủ theo lỗi, bộ tách và cách cân](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv) · [Số đo bản phối trên toàn bộ mẫu có giọng](../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv) · [Số biến thể còn thiếu theo lô và lỗi](../../outputs/lanes/c3/sonic_eval_v35/quartet_focus_coverage_by_shard.csv)
+Mẫu số ở cột cuối là số tên nghệ sĩ khác nhau trong từng panel. Mỗi nghệ sĩ có ít nhất một biến thể đủ phép đo góp một trung bình khi cân đều theo nghệ sĩ. Hai bài với 14 biến thể thiếu tên nghệ sĩ vẫn góp vào phép cân theo bài. Một bài có thể xuất hiện ở nhiều hàng lỗi. Còn 675 biến thể cần đo giọng và sàn ở cả ba bộ tách. Trong đó, 90 biến thể có đúng một lỗi FOCUS. E004 còn 45 biến thể vocal (3 thuộc bốn lỗi đơn), E007 còn 42 (7), E008 còn 98 (12) và E009–E012 còn 490 (68). Cả 675 đã có đủ ba chỉ số bản phối trên H-C1 và 16 mức blend ở đúng đoạn nhạc. C3 ưu tiên 135 phép đo còn lại ở E004 (45 biến thể × ba bộ tách). [Độ phủ theo lỗi, bộ tách và cách cân](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv) · [Số đo bản phối trên toàn bộ mẫu có giọng](../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv) · [Số biến thể còn thiếu theo lô và lỗi](../../outputs/lanes/c3/sonic_eval_v35/quartet_focus_coverage_by_shard.csv)
 
 Với 211 bài có giọng, độ chính xác của phép khoanh vùng phụ thuộc vào mức dao động giữa các bài. Nhóm đặt đích nửa rộng CI95 là 0,025 cho hiệu A − B. Đại lượng A đo độ dịch giọng qua codec sạch, còn B đo độ dịch tiếp từ bản codec sang bản phục hồi. Nếu SD ghép theo bài là 0,15 thì cần 141 bài và nửa rộng dự kiến trên 211 bài là 0,02036. Nếu SD là 0,25 thì cần 387 bài. Với 211 bài, kịch bản này có 82,43% khả năng phát hiện hiệu thật 0,05 ở mức kiểm hai phía 5%, nhưng nửa rộng dự kiến là 0,03393. Trên 138 bài vocal có ít nhất một lỗi đơn FOCUS, khả năng phát hiện còn 64,54%. Ngay ở SD 0,15, các nhóm riêng theo lỗi có 28–63 bài, với nửa rộng dự kiến từ 0,03778 đến 0,05816, đều vượt đích 0,025. C3 đã tính và kiểm độc lập các kịch bản trước khi mở điểm VAL. [Cỡ mẫu, power và nửa rộng theo nhóm](../v35/SONIC_VAL_DESIGN.md#c1-187--độ-chính-xác-ở-cỡ-mẫu-hiệu-lực)
 
@@ -141,13 +173,47 @@ Cả hai trung bình PQ qua ngưỡng trên pilot. [Bốn hiệu pilot đã ki�
 
 ## Phần II · Mở rộng của nhóm
 
-**Trên SonicMaster VAL, cả 275 bài/1.562 biến thể thuộc FOCUS hoặc có giọng đã có đủ ba chỉ số bản phối cho H-C1 và 16 mức trộn giữa bản lỗi X và bản SonicMaster phục hồi S.** Trước khi ghép PQ, C3 đã đo Audiobox PQ, Mel-SSIM và Multi-Mel-SNR trên toàn bộ mẫu này. Khi cần ghi công, mẫu giữ 271 bài/1.534 biến thể của 258 nghệ sĩ. Riêng 211 bài có giọng đã đủ số đo **của bản phối** trên 1.477 biến thể, trong đó 207 bài/1.449 biến thể thuộc 196 nghệ sĩ có ghi công. Lượt E012 T hoàn tất 21 biến thể cuối sau mốc 272 bài/1.541 biến thể của C3-v35-107. [Mẫu số và hai mốc đo](../v35/sonic_val/README.md#đầu-vào-và-phép-đo-trên-đủ-12-lô)
+**Trên 275 bài FOCUS hoặc có giọng, H-C1 gốc vượt đường blend ở cả Mel-SSIM và Multi-Mel-SNR khi ghép đúng Audiobox PQ của bản phối.** Hai hệ dùng cùng 1.562 biến thể. H-C1 giữ HTDemucs ở đầu vào và w=0,50. Cân đều bài cho PQ đích 7,5512 và giao ở α=0,2372. H-C1 trừ blend là +0,0907 Mel-SSIM [CI95 +0,0843 đến +0,0975] và +0,2458 dB Multi-Mel-SNR [+0,1607 đến +0,3312]. Khi cân đều 258 nghệ sĩ trên 271 bài/1.534 biến thể có ghi công, các hiệu là +0,0897 [+0,0831 đến +0,0965] và +0,2353 dB [+0,1504 đến +0,3237]. Cả 10.000 lượt của mỗi cách cân đều có giao.
 
-C3 đã kiểm đủ 79.662 phép đo bản phối cho bảng r11. Mỗi biến thể có ba chỉ số trên 17 phương án. Bảng r10 trước đó có 269 bài/1.526 biến thể, trong đó 265 bài/1.498 biến thể thuộc 252 nghệ sĩ có ghi công. Hai lượt E012 S và T bổ sung lần lượt 15 và 21 biến thể vào r11. C1-233 đã cho phép phát hành các hiệu ghép của H-C1 gốc với đầu vào HTDemucs. Mẫu sau ghép, số lượt có giao trên 10.000 và CI95 có điều kiện theo bài và theo nghệ sĩ phụ thuộc vào kết quả đối chiếu của C3. [Bảng r11 đã kiểm](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r11/coverage.csv) · [Bảng r10](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r10/coverage.csv)
+Trong từng panel, nhóm tính trung bình trong bài trước khi cân bài hoặc cân nghệ sĩ. Nhóm tìm mọi nghiệm trên lưới 16 mức ở PQ của H-C1 và chọn mức blend tốt nhất cho từng chỉ số trong các nghiệm. Cột CI95 chỉ dùng các lượt có giao. Cột cuối đếm các lượt vừa có giao vừa thuận H-C1 trên toàn bộ 10.000 lượt. [Bảng R11 đã được C3 tái lập từ 56 luồng gốc](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv) · [Kiểm chứng độc lập của R11](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-233-r11-k4-r1/check.json)
+
+| Panel và cách cân | Bài / biến thể / nghệ sĩ có ghi công | PQ đích · α tại giao trung bình | Lượt có / thiếu giao | ΔMel-SSIM [CI95] | ΔMulti-Mel-SNR, dB [CI95] | Lượt thắng Mel / SNR trong 10.000 |
+|---|---:|---:|---:|---:|---:|---:|
+| FOCUS hoặc vocal · bài | 275 / 1.562 / 258 | 7,5512 · 0,2372 | 10.000 / 0 | 0,0907 [0,0843 đến 0,0975] | 0,2458 [0,1607 đến 0,3312] | 10.000 / 10.000 |
+| FOCUS hoặc vocal · nghệ sĩ | 271 / 1.534 / 258 | 7,5494 · 0,2374 | 10.000 / 0 | 0,0897 [0,0831 đến 0,0965] | 0,2353 [0,1504 đến 0,3237] | 10.000 / 10.000 |
+| EQ tối · bài | 50 / 55 / 48 | 7,8291 · 0,4621 | 10.000 / 0 | 0,0262 [0,0012 đến 0,0551] | −2,2658 [−3,1968 đến −1,3330] | 9.816 / 0 |
+| EQ tối · nghệ sĩ | 48 / 53 / 48 | 7,8158 · 0,4650 | 10.000 / 0 | 0,0246 [−0,0001 đến 0,0536] | −2,3423 [−3,2765 đến −1,3984] | 9.746 / 0 |
+| EQ đa dải · bài | 102 / 114 / 99 | 7,7565 · 0,0049, 0,3037 | 6.765 / 3.235 | 0,1055 [0,0592 đến 0,1275] | 0,1530 [−0,1233 đến 0,3753] | 6.765 / 5.324 |
+| EQ đa dải · nghệ sĩ | 101 / 113 / 99 | 7,7451 · 0,0111, 0,2970 | 6.633 / 3.367 | 0,1073 [0,0576 đến 0,1278] | 0,1569 [−0,1209 đến 0,3657] | 6.633 / 5.339 |
+| Nén · bài | 59 / 64 / 59 | 7,8448 · thiếu giao | 117 / 9.883 | Chưa có giao [−0,1092 đến 0,0106] | Chưa có giao [0,4540 đến 4,2163] | 7 / 117 |
+| Nén · nghệ sĩ | 59 / 64 / 59 | 7,8448 · thiếu giao | 101 / 9.899 | Chưa có giao [−0,1083 đến 0,0076] | Chưa có giao [0,4128 đến 4,0557] | 5 / 101 |
+| Âm lượng · bài | 37 / 40 / 37 | 7,6857 · 0,0141, 0,8767 | 9.944 / 56 | 0,0062 [−0,1232 đến 0,0232] | −0,3086 [−22,8917 đến 0,4537] | 5.684 / 3.050 |
+| Âm lượng · nghệ sĩ | 37 / 40 / 37 | 7,6857 · 0,0141, 0,8767 | 9.937 / 63 | 0,0062 [−0,1191 đến 0,0232] | −0,3086 [−22,1834 đến 0,4638] | 5.678 / 3.025 |
+
+Trên EQ tối, Multi-Mel-SNR của H-C1 thấp hơn blend 2,2658 dB khi cân bài và 2,3423 dB khi cân nghệ sĩ. Với nén, PQ trung bình thiếu giao ở cả hai cách cân. Chỉ 117 lượt theo bài và 101 lượt theo nghệ sĩ có giao, nên chỉ có thể báo khoảng có điều kiện cho các lượt đó. EQ đa dải và âm lượng đều có hai nghiệm ở trung bình. [Điểm của H-C1, nghiệm α và các hiệu theo lỗi](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv)
+
+R11 bao phủ 79.662 phép đo bản phối, gồm ba chỉ số trên H-C1 và 16 mức blend, với đủ 1.477 biến thể của 211 bài có giọng. Trong nhóm có giọng, 207 bài/1.449 biến thể thuộc 196 nghệ sĩ có ghi công. Bảng r10 trước đó có 269 bài/1.526 biến thể. Hai lượt E012 S và T bổ sung lần lượt 15 và 21 biến thể vào r11. [Độ phủ r11](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r11/coverage.csv) · [Độ phủ r10](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r10/coverage.csv)
 
 **Trên đúng 802 biến thể đã đo giọng từ bốn phiên bản, H-C1 và cả 16 mức blend đều đã có ba chỉ số bản phối.** C3 đối chiếu trực tiếp mã biến thể và mã bài của hai phép đo trên Kaggle. Cả 115 bài đều góp vào mẫu chung, gồm 113 bài/788 biến thể của 111 nghệ sĩ nếu cần ghi công. Đây là số hàng có thể đưa vào bước tìm giao PQ. [Mẫu chung của phép đo giọng và phép đo bản phối](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-mix-r1/coverage.csv)
 
 Ở E001, cả ba bộ tách có phép đo giọng của H-C1 và 16 mức blend trên cùng 126/133 biến thể của 19 bài trước ghép PQ. Có 19 trong tổng số 196 nghệ sĩ được ghi công ở nhóm đánh giá có giọng góp vào phép so này. Trong đó 17 bài đủ bảy biến thể, một bài có bốn và một bài có ba. C3 xác nhận cả chín biến thể E001 có giọng và đúng một lỗi FOCUS thuộc bảy bài của bảy nghệ sĩ. Trên đúng chín biến thể đó, nhóm đã đo giọng ở bốn phiên bản X/C/Cv/S, khoảng cách giọng của H-C1 và 16 mức blend, cùng ba chỉ số bản phối. Bốn lỗi đóng góp một biến thể dark EQ, hai EQ đa dải, ba nén dải động và ba âm lượng. Bảy biến thể còn thiếu phép đo giọng thuộc phần còn lại của nhóm vocal E001. Còn 304 thành phần đo trên bảy biến thể đó. C3 tìm giao trên đường PQ trung bình của từng panel và tính lại giao trong mỗi lượt lấy mẫu theo bài hoặc nghệ sĩ. [Mẫu ghép khoảng cách giọng](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
+
+**Trên 19 bài E001 đã ghép, cả ba bộ tách đều đo giọng của H-C1 gốc gần z(C) hơn blend ở cùng PQ bản phối.** Có 126 biến thể của 19 nghệ sĩ, PQ đích 7,3808 và nghiệm α=0,1834 trên đường trung bình của cả hai cách cân. Hiệu trong bảng là khoảng cách giọng của blend trừ khoảng cách của H-C1. CI95 dùng các lượt có giao, gồm 9.973/10.000 lượt theo bài (27 lượt thiếu giao) và 9.975/10.000 theo nghệ sĩ (25 lượt thiếu giao).
+
+| Bộ tách dùng để đo giọng | Cân theo bài [CI95 có giao] | Cân theo nghệ sĩ [CI95 có giao] |
+|---|---:|---:|
+| HTDemucs | 0,0456 [0,0177 đến 0,0763] | 0,0456 [0,0179 đến 0,0762] |
+| SCNet-small | 0,0378 [0,0103 đến 0,0697] | 0,0378 [0,0108 đến 0,0696] |
+| Mel-Band RoFormer KJ | 0,0489 [0,0196 đến 0,0813] | 0,0489 [0,0205 đến 0,0813] |
+
+Riêng chín biến thể đơn FOCUS của bảy bài/bảy nghệ sĩ có PQ đích 7,5202 và thiếu giao trên đường trung bình. Trong 10.000 lượt, 142 lượt theo bài và 130 theo nghệ sĩ có giao. Các khoảng dưới đây mô tả riêng những lượt đó. Hiệu tại PQ trung bình của panel này chưa ước lượng được.
+
+| CI95 trên lượt đơn FOCUS có giao | HTDemucs | SCNet-small | Mel-Band RoFormer KJ |
+|---|---:|---:|---:|
+| Cân theo bài | [0,124 đến 0,507] | [0,105 đến 0,476] | [0,136 đến 0,501] |
+| Cân theo nghệ sĩ | [0,094 đến 0,532] | [0,023 đến 0,494] | [0,118 đến 0,523] |
+
+Trong bốn lỗi riêng của E001, chỉ dark EQ có giao ở trung bình, trên một bài và một biến thể. Mẫu E001 hiện mới bao phủ 19/211 bài có giọng đủ điều kiện trên toàn VAL. [Đủ 54 hàng về điểm ghép, CI có điều kiện, số lượt có và thiếu giao](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/method_vocal_matched_e001.csv)
 
 Bốn lỗi đơn đều có đủ phép đo trên mọi biến thể đã đăng ký ở r11. Một bài có thể góp biến thể vào nhiều hàng. Khi cân theo nghệ sĩ, dark EQ còn 53/55 biến thể và EQ đa dải còn 113/114 biến thể có ghi công. [Mẫu theo lỗi và cách cân](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r11/coverage.csv)
 

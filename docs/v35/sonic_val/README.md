@@ -2,6 +2,29 @@
 
 **Mẫu đánh giá hiện hành theo C1-186 có 303 bài / 2.121 biến thể.** Trong đó 275 bài / 1.562 biến thể đủ điều kiện FOCUS/vocal và 211 bài / 1.477 biến thể có giọng. C1-233 đã chọn SCNet-small trên 24 bài riêng. H-C1 gốc với đầu vào HTDemucs là cấu hình dùng để so với blend trên mẫu đánh giá. [Manifest đánh giá có định vị từng hàng](evaluation_c1_186.jsonl) · [Quyết định về bốn bản thu](#c1-186--quần-thể-đánh-giá-sau-đối-chiếu-bản-thu)
 
+## Kết quả đánh giá sau C1-233
+
+C3-C1-233-QUARTET-E001-C1 đã xác minh bốn phiên bản X/C/Cv/S, sàn và phép so giọng E001 từ chín luồng gốc. Worker private v1 146959314 khớp 55.536 hàng thành viên và tái lập 1.458 trung bình hoặc cận CI từ 2.406 bản ghi quartet, cùng 10.193 thành phần được kiểm cho phép so phương pháp. Ba bộ tách đo cùng 115 bài/802 biến thể trên 211 bài/1.477 biến thể vocal. Mỗi bộ dùng z(C) của mình. Trong nhóm có ghi công, 113 bài/788 biến thể thuộc 111 trong 196 nghệ sĩ. [432 hàng khoanh vùng](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv) · [54 hàng sàn](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/floors.csv) · [Kiểm từ bản gốc](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-233-vocal-k4-r1/check.json)
+
+A = d(z(Cv), z(C)) và B = d(z(S), z(Cv)). Khi cân đều bài, A − B lần lượt là −0,1211 với HTDemucs, −0,1072 với SCNet-small và −0,1121 với Mel-Band RoFormer KJ. Cả ba CI95 đều âm theo bài và theo nghệ sĩ. Trên 98 biến thể đơn FOCUS của 72 bài, cả ba CI95 chuyển sang dương. Hiệu khoảng cách tới z(C) ở S trừ ở X có CI95 chứa 0 trên toàn bộ mẫu đã đo. Khi tách theo lỗi đơn, CI95 này dương với EQ tối, âm với nén và âm lượng, chứa 0 với EQ đa dải ở cả hai cách cân. [Mức, hiệu và CI95 theo panel](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv)
+
+### H-C1 gốc và 16 mức blend tại cùng PQ
+
+R11 dùng đủ 275 bài/1.562 biến thể thuộc FOCUS hoặc có giọng. Worker K4 private v1 146960315 đối chiếu 56 luồng gốc với manifest C1-186, khớp cả 30 hàng hiệu ghép và 15 hàng độ phủ. Trên đường trung bình cân đều bài, PQ của H-C1 là 7,5512, cùng PQ với blend ở α=0,2372. Hiệu H-C1 trừ blend là +0,0907 Mel-SSIM [CI95 +0,0843 đến +0,0975] và +0,2458 dB Multi-Mel-SNR [+0,1607 đến +0,3312]. Cân đều nghệ sĩ giữ 271 bài/1.534 biến thể/258 nghệ sĩ, cho PQ 7,5494, α=0,2374 và các hiệu +0,0897 [+0,0831 đến +0,0965] và +0,2353 dB [+0,1504 đến +0,3237]. Cả hai cách cân đều có 10.000/10.000 lượt giao. [R11 theo lỗi và trọng số](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv) · [Bản kiểm và nguồn](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-233-r11-k4-r1/check.json)
+
+EQ tối có hiệu Multi-Mel-SNR −2,2658 dB [−3,1968 đến −1,3330] trên 50 bài/55 biến thể và −2,3423 dB [−3,2765 đến −1,3984] trên 48 nghệ sĩ/48 bài/53 biến thể. Ở lỗi nén, 59 bài/64 biến thể của 59 nghệ sĩ thiếu giao tại trung bình. Chỉ 117/10.000 lượt theo bài và 101/10.000 theo nghệ sĩ có giao. Với EQ đa dải và âm lượng, mỗi đường trung bình có hai nghiệm. C3 chọn blend mạnh nhất theo endpoint sau khi tìm mọi nghiệm trong từng lượt. [Tất cả nghiệm, số lượt thiếu giao và CI có điều kiện](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv)
+
+H-C1 với đầu vào HTDemucs và 16 mức blend giữ cùng đoạn, gain và PQ bản phối. Mỗi phép đo giọng ở E001 dùng cùng bộ tách để lấy giọng từ bản phối đã xử lý và giọng tham chiếu từ C. Trên 19 bài/126 biến thể/19 nghệ sĩ, PQ trung bình của H-C1 là 7,3808. Khoảng cách blend trừ H-C1 lần lượt là +0,0456, +0,0378 và +0,0489. Các CI95 có điều kiện đều dương khi cân bài và khi cân nghệ sĩ. Bảng dưới đếm lại giao trong 10.000 lượt cho từng cách cân. Một giá trị trung bình chỉ xác định khi PQ đích nằm trên đường blend của panel. [Điểm, mọi nghiệm, các CI95 và tỷ lệ thắng trên toàn bộ lượt](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/method_vocal_matched_e001.csv)
+
+| Panel giọng E001 | Bài / biến thể / nghệ sĩ | PQ trung bình khớp ở α | Có giao / thiếu giao, theo bài | Có giao / thiếu giao, theo nghệ sĩ |
+|---|---:|---:|---:|---:|
+| Vocal E001 | 19 / 126 / 19 | 0,1834 | 9.973 / 27 | 9.975 / 25 |
+| Một lỗi FOCUS | 7 / 9 / 7 | Chưa có giao | 142 / 9.858 | 130 / 9.870 |
+| EQ tối | 1 / 1 / 1 | 0,5874 | 10.000 / 0 | 10.000 / 0 |
+| EQ đa dải | 2 / 2 / 2 | Chưa có giao | 2.472 / 7.528 | 2.472 / 7.528 |
+| Nén | 3 / 3 / 3 | Chưa có giao | 754 / 9.246 | 754 / 9.246 |
+| Âm lượng | 3 / 3 / 3 | Chưa có giao | 2.626 / 7.374 | 2.573 / 7.427 |
+
 ## Quyết định C1-233 trên 24 bài chọn bộ tách
 
 Cả ba bộ tách qua các bước PQ, ViSQOL và Mel-SSIM trên 504 bản phục hồi của lượt chất lượng. Để phân xử bằng thời gian, lượt đo riêng tạo mới 504 bản phục hồi trên cùng 24 bài và 168 biến thể cho mỗi bộ tách. C3 đối chiếu 504 bản ghi gốc, các định vị WAV và 72 hàng thời gian theo bài. C1 ghi quyết định ở `be6151a813` trước khi cho phép C3 giao các hiệu trên C1-186. Biến thể được chọn mang mã `IAD_PLABELS_VSTEM_SONIC_w0500__INPUT_SCNET_SMALL`. [Chín trung bình và CI95](../../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-scores-24-r2/paired.csv) · [Quyết định](selector_decision.json) · [Đối chiếu gốc của C3](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/verification.json)
@@ -12,7 +35,7 @@ Cả ba bộ tách qua các bước PQ, ViSQOL và Mel-SSIM trên 504 bản ph�
 | SCNet-small | 1.951,950554127 | 4.147,872025425 | 0,822990481 |
 | Mel-Band RoFormer KJ | 4.160,736631829 | 6.356,658103127 | 1,261241687 |
 
-Mỗi tổng cộng đúng một lần 2.195,921471298 giây từ nạp mô hình đến xuất cuối ở PR5 r8, rồi chia cho 5.040 giây âm thanh. Cùng hai T4 được cấp, mỗi phương án dùng một T4, batch 1, FP32/TF32, AMP tắt và 0 lượt làm nóng. Bước chuẩn bị môi trường 59,302697924 giây kết thúc trước khi kiểm thiết bị. R7 giữ kết quả chẩn đoán riêng với 0 hàng đủ chuẩn. Cột thời gian báo tổng của hai chặng đo riêng. [Ba thời gian](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv) · [72 hàng theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
+Tổng của mỗi phương án gồm 2.195,921471298 giây từ nạp mô hình đến xuất cuối ở PR5 r8, cộng đúng một lần với chặng phục hồi. Cột cuối lấy tổng này chia cho 5.040 giây âm thanh. Cùng hai T4 được cấp, mỗi phương án dùng một T4, batch 1, FP32/TF32, AMP tắt và 0 lượt làm nóng. Bước chuẩn bị môi trường 59,302697924 giây kết thúc trước khi kiểm thiết bị. R7 giữ kết quả chẩn đoán riêng với 0 hàng đủ chuẩn. Cột thời gian báo tổng của hai chặng đo riêng. [Ba thời gian](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv) · [72 hàng theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
 
 Chạy từ gốc checkout đã tích hợp. Lệnh đối chiếu toàn bộ JSON sinh lại với quyết định đã ghi trên origin.
 
