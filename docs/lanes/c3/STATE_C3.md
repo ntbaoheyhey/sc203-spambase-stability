@@ -1,15 +1,15 @@
 C1-214 xác nhận chất lượng selector đã hoàn tất trên 24 bài. Cả ba bộ tách qua ba ngưỡng. Quyết định là PENDING_TIMING, configuration_id=null.
-UTC 2026-11-23T08:44:09Z. SC203-20261123-FOUR-LANES-C3. C3-v35-097 ở 8eb4f7a72a đã giao C1. C3-v35-096 đã có trong nhánh tích hợp e91a6d032e. Điều phối qua tệp.
+UTC 2026-11-23T09:02:16Z. SC203-20261123-FOUR-LANES-C3. C3-v35-098 tại 838d15bc60 đã giao C1. C3-v35-097 đã tích hợp tại 22d214b298. Điều phối qua tệp.
 Selector r2 private v1 có 168 biến thể, 504 bản phối, 1.512/1.512 số hữu hạn, 0 lỗi. C1 nhận C3-SELECTOR24-QUALITY-R2-FINAL-C1, C4 nhận C3-SELECTOR24-QUALITY-SURVIVORS-R2-C4. Đã kiểm chín trung bình từ CSV. Thời gian toàn chuỗi hợp lệ 0/3. C3 đã kiểm PR5 r6 ở C2-259 theo bảy digest và 168 khóa, có 0 hàng timing hợp lệ.
 C2 giữ phương pháp và phép đo PR5, C4 giữ đối chứng và kiểm thời gian, C1 giữ lựa chọn và tích hợp. C3 giữ kết quả đánh giá C1-186 trên Kaggle. Chỉ thu status và coverage đến quyết định chính thức.
 C1-186 giữ 303 bài/2.121 biến thể, trong đó FOCUS hoặc vocal có 275/1.562 và riêng vocal có 211/1.477. Lọc bốn bản ghi trước khi ghép, gán trọng số hay lấy mẫu. Selector dùng 24 bài riêng.
 Đã ghép đủ X/C/Cv/S từ 12 shard cho 211 bài/1.477 biến thể vocal. Khi cần credit, có 207 bài/1.449 biến thể/196 tên đủ đầu vào. Từng bộ tách đo đủ quartet và sàn trên 115 bài/802 biến thể (113/788/111 tên khi cần credit). Còn thiếu phép đo trên 45+140+490 biến thể. Giọng H-C1 so với blend giữ 19/126/19 tên trước giao PQ.
 Giọng phương pháp E001 có cùng 126/133 biến thể đo đủ ở ba bộ tách. C3 đã chuẩn bị một lượt GPU dùng lại 5.681/5.985 thành phần của A/B. Còn 304 ô trên bảy hàng của hai bài. Đã khớp đủ locator ứng viên và C ở 1.995 waveform với hai gói gốc v1. Lệnh prepare ở NEXT_ACTIONS.
-Qua C4 v049/v075, 220 bài/1.238 biến thể đủ 17 đầu vào, 210/1.179 đã đo đủ ba metric ở cả 17 phương án. Khi cần credit giữ 207 bài/1.158 biến thể/199 tên. Riêng vocal có 167/1.169 đầu vào và 159/1.113 đủ số đo bản phối.
-Bảng mix r4 đã kiểm 15 hàng trên 192 bài/1.064 biến thể. R5 private v1 đã RUNNING trên cementtttt, mã nguồn 05700615419c67b649b1c47ff5b8be8ccd42719bc870ae71c1ad6af23b9b89ef. Gói dùng 36 luồng điểm, 49 nguồn private và bốn descriptor ở pin 8eb4f7a72a. Tại mốc v048/v073, 1.179/1.179 hàng có 17 đầu vào đã đo đủ.
-Gói alias E001–E012 r2 private v1 đã kiểm 67 manifest qua v048/v074 (60 cũ, bảy mới). SHA-256 index 0efa1c954b583c1e52ad5b30d0cacbab6984fd0fdd120a053b4cd3ee60580dd1. V049 và v075 được phát hành sau gói.
-E007 H/I/J và E011 I đã thu. Còn 17 hàng ở E007 K của vanthinhh, 21 hàng ở E011 J của cementtttt và 21 hàng ở E011 K của vanthinhh. Ba lô phủ rời 59 hàng có đầu vào còn thiếu số đo.
-Lúc 08:10–08:14 UTC vanthinhh còn −3,136 giờ GPU, cementtttt −2,303 giờ. Ba chủ dự phòng trả HTTP 404 khi kiểm kê phiên đầy đủ. Gói quartet E009–E012 giữ 71 bài/497 hàng thực thi, 70/490 hàng đủ điều kiện.
+Qua v050/v075 có 223 bài/1.259 biến thể đủ 17 đầu vào và 217/1.217 đủ ba metric ở 17 phương án. Khi cần credit giữ 214 bài/1.196 biến thể/206 tên. Riêng vocal có 170/1.190 đầu vào và 164/1.148 đủ số đo bản phối.
+R5 private v1 đã COMPLETE. C3 xác minh cả 15 hàng từ 36 luồng gốc. Tập FOCUS hoặc vocal của C1-186 có 275 bài/1.562 biến thể. Mốc v048/v073 giữ 210 bài/1.179 biến thể trước giao PQ. Có 39.260 thành phần thuộc C1-186 trong 39.584 thành phần thực thi.
+Gói alias E001–E012 r2 private v1 đã kiểm 67 manifest qua v048/v074. SHA-256 index 0efa1c954b583c1e52ad5b30d0cacbab6984fd0fdd120a053b4cd3ee60580dd1. V049, v050 và v075 phát hành sau gói.
+Sau mốc r5, E011 J và E007 K đã thu thêm 882 và 714 ô READY, tổng 38 hàng. Hai lô còn chạy trên vanthinhh là E007 L và E011 K. Mỗi lô xử lý 21 hàng, phủ rời cả 42 hàng có đầu vào còn thiếu số đo.
+Lúc 08:51–08:52 UTC vanthinhh còn −3,136 giờ GPU và cementtttt −2,303 giờ. Ba chủ dự phòng trả HTTP 404 khi kiểm kê đầy đủ. Quartet E009–E012 đã chuẩn bị cho 70 bài/490 hàng hợp lệ. Gói giọng E001 chung đã khớp các khóa hai checkpoint.
 MedleyDB giữ 40 bài/30 nghệ sĩ/160 biến thể đủ bản phối, ViSQOL và FAD, 38 bài/152 biến thể quartet so với stem V và 5 bài/20 biến thể giọng tại PQ khớp. EXT chỉ đánh giá.
 G1 đóng, DEV_GATE 0 lần mở/0 điểm. D3 giữ KILL riêng trên 15 bài/105 biến thể DEV_FIT. OFFICIAL cần F8. Dispatcher collect-only 4421/4422. Heartbeat sc203-c3-t-th-c mỗi 15 phút.
 END_REASON=ACTIVE_WORK

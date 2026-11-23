@@ -14,7 +14,7 @@
   pdfauthor={Anonymous Authors}]{hyperref}
 \renewcommand{\theHtable}{\thetable}
 \title{Input-Aware Decoding for Frozen Latent Music Restoration}
-\oneauthor{Anonymous Authors}{Internal research draft --- 22 November 2026}
+\oneauthor{Anonymous Authors}{Internal research draft --- 23 November 2026}
 \def\authorname{Anonymous Authors}
 \newcommand{\pending}{\textemdash}
 \newcommand{\splitname}[1]{\textsc{#1}}
@@ -30,14 +30,15 @@
 \maketitle
 \noindent\textbf{Internal draft. Exploratory development results.}\par
 \begin{abstract}
-Generative restoration can alter musical detail. Our input-aware
-decoder (IAD) augments frozen SonicMaster/Oobleck with residual
-adapters that read degraded audio at multiple scales. We compare IAD with
-waveform blending at matched Audiobox predicted quality (PQ). On four clean-latent tracks, IAD exceeded blend
-on both fidelities at one match. On 32 training-catalog tracks, swapping
-inputs at fixed predicted latents shifted mixture-only outputs toward
-the donor and increased clean-target error at every positive strength.
-On the prespecified FOCUS panel (28 tracks, 140 pairs), the decoder
+We apply three vocal separators to degraded, clean, codec-round-tripped
+and restored versions of the same excerpts. Each separator has paired
+measurements on 115 SonicMasterDataset tracks against its clean-mix
+vocal estimate. On 38 MedleyDB tracks, restoration increased vocal
+distance to recorded stems under EQ and compression and reduced it
+under volume changes. We compare an input-aware decoder (IAD) for
+frozen SonicMaster/Oobleck with waveform blending at matched Audiobox
+predicted quality (PQ). On the prespecified development
+FOCUS panel (28 tracks, 140 pairs), the decoder
 conditioned on degradation labels and an estimated vocal stem (H-C1,
 $w=0.50$) differed from matched blend by $+0.070$ Mel-SSIM
 (95\% CI $[0.037,0.090]$) and $+0.268$~dB Multi-Mel-SNR
@@ -54,11 +55,11 @@ target at all planned sizes.
 \end{abstract}
 
 \section{Introduction}
-SonicMaster~\cite{sonicmaster} uses text prompts to restore 19 degradation
-types in five groups. Its decoder receives a restored latent. We compare input-aware
-decoding with blending degraded $X$ and frozen output $S$ at matched
-quality~\cite{blau} (Table~\ref{tab:matchedmethod}). Three separators
-measure vocal changes relative to clean $C$.
+SonicMaster~\cite{sonicmaster} restores 19 degradation types. We track
+vocal changes across the degraded mix $X$, clean mix $C$, clean VAE
+round trip $C_v$ and SonicMaster restoration $S$. We then compare
+input-aware decoding with blending $X$ and $S$ at matched predicted
+quality~\cite{blau} (Table~\ref{tab:matchedmethod}).
 
 Of 500 primary SonicMasterDataset validation tracks, 169 had historical
 exclusions and four matched training-pool recordings. We reserved 24
@@ -342,12 +343,10 @@ $\alpha=0.11227$), gains over blend were 4.65 $[2.17,7.33]$,
 4.84 $[2.36,7.77]$ and 5.22 $[2.72,8.34]$ percentage points.
 Prompt-vocal ($w=0.50$) gained 11.67 $[8.79,16.25]$,
 9.80 $[6.62,13.58]$ and 12.19 $[9.82,15.44]$ points over
-blend at its own PQ (7.16587, $\alpha=0.24284$). The 95\%
-intervals against blend use 9,282 and 9,950 matched draws,
-respectively. E3 and prompt-vocal passed both mixture and vocal
-criteria on 8,812 and 8,880 of 10,000 track draws. This requires
-both mixture fidelities to beat blend and DFT0, and vocals closer
-to the clean-mix vocals than blend for all three separators.
+blend at its own PQ (7.16587, $\alpha=0.24284$). Intervals for E3 and H-C1 use 9,282 and 9,950
+matched draws. In 8,812 and 8,880 of 10,000 draws, respectively,
+both mixture fidelities exceeded blend and DFT0 and all three
+vocal estimates lay closer to their clean-mix references than blend.
 
 % C1-153, sc203-c3-v34-hc1-e3-stems17-k4-r1/frozen_e3_stems_k4.csv.
 On these 17 tracks, E3 matched prompt-vocal PQ at $w=0.48858$.
@@ -370,26 +369,26 @@ Removing a redundant last chunk changed tail quality on 64 training
 tracks. All arms share PR5 boundaries, duration, support, precision and gain.
 
 \subsection{Metrics and Evaluator Status}
-We measure fidelity with Mel-SSIM, Multi-Mel-SNR, ViSQOL,
-LSD and vocal distances, and quality with Audiobox PQ, FAD-CLAP
-and KL. Nineteen fault metrics check for corruption copied from $X$.
-Primary scores use raw alignment, with aligned sensitivity checks.
+Fidelity measures are Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD and
+vocal distance. Audiobox PQ, FAD-CLAP and KL assess quality.
+Nineteen fault metrics track artifacts copied from $X$. We score raw
+alignment and check sensitivity to realignment.
 
-We checked 28 items (4 tracks) and 8 fast/full prefixes. DEV\_FIT32
-covers $C,X,D(E(X)),S$, E3 and IAD-$S$ on 224 pairs. Primary VAL
-has 17 inputs on 220 tracks/1,238 variants. All 17 have PQ and both
-primary fidelities on 210 tracks/1,179 variants before PQ matching.
+Checks covered 28 items (4 tracks) and 8 fast/full prefixes.
+DEV\_FIT32 covers $C,X,D(E(X)),S$, E3 and IAD-$S$ on 224 pairs.
+At the VAL scoring snapshot, all 17 inputs cover 223 tracks/1,259
+variants. PQ and both fidelities cover 217/1,217 before matching
+(214/1,196 across 206 credited artists).
 
-On 24 separate selection tracks (168 variants), changing H-C1's input
-separator gave maximum mean differences of 0.0070 PQ, 0.0037 ViSQOL
-and 0.0014 Mel-SSIM. All three separators passed the sequential
-tolerances (0.05, 0.02, 0.015). End-to-end timing remains pending.
+On 24 selection tracks (168 variants), all three input separators
+passed the PQ, ViSQOL and Mel-SSIM tolerances (0.05, 0.02, 0.015).
+Maximum mean gaps were 0.0070, 0.0037 and 0.0014, respectively.
+Selection requires end-to-end timing.
 
-With $P(u)$ the mean square over samples and channels, we use
-$d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$.
-Vocal recovery is
-$\overline{d(S)-d(Y)}/\overline{d(S)-F}$ for positive denominators.
-Bars average tracks, $F$ is the separator floor, and E2 uses $C_v$ for $S$.
+Let $P$ denote mean square over samples and channels. We use
+$d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$. Vocal recovery
+is $\overline{d(S)-d(Y)}/\overline{d(S)-F}$ for a positive denominator.
+Bars denote track means and $F$ the separator floor. E2 uses $C_v$ for $S$.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
