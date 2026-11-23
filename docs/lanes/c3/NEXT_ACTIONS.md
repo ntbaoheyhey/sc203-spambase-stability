@@ -52,7 +52,9 @@ PYTHONDONTWRITEBYTECODE=1 "$c3python" ../lane-c4-baselines/scripts/lanes/c4/sele
   --output "$c3val/selector_timing_independent"
 ```
 
-Để tái hiện phép kiểm r7, dùng lệnh trên với đủ các lượt C2 từ 1 tới 7 và một thư mục xuất tạm trong C3. Bộ đọc từ chối ghép đồng hồ và ba tệp đã kiểm qua r6 giữ nguyên digest. Kết quả và các biên gốc của r7 ở tệp kiểm độc lập bên trên. Khi C1 phát hành lượt mới, kiểm cả bản ghi thiết bị, đồng hồ, manifest của PR5 và đúng ref/version/path/SHA mà cả ba lượt phục hồi đọc. Tỷ số toàn chuỗi cần đủ bằng chứng theo C1-190/C1-214.
+Để tái hiện phép kiểm r7, dùng lệnh trên với đủ các lượt C2 từ 1 tới 7 và một thư mục xuất tạm trong C3. Bộ đọc từ chối ghép đồng hồ và ba tệp đã kiểm qua r6 giữ nguyên digest. Kết quả và các biên gốc của r7 ở tệp kiểm độc lập bên trên.
+
+C1-229 đã đăng ký r8 private v1 trên hngnguynqucc. C3 đã kiểm mã Kaggle, 24 bài/168 đầu vào và manifest stage v1. Khi r8 kết thúc, dùng viewer C3 để đối chiếu các tệp gốc với bộ thu C2, gồm `runtime_preparation.json`, kiểm thiết bị thực cấp, đồng hồ và manifest của PR5. Kiểm ref/version/path/SHA của manifest này ở cả ba lượt phục hồi trước khi giao tỷ số toàn chuỗi theo C1-190/C1-214. [Bàn giao r8 và các checkpoint vocal](HANDOFF_C3.md)
 
 ### Việc hiện hành
 
