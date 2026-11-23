@@ -21,6 +21,14 @@ V061 là lô đầu đã giao có hàng ngoài mẫu phân tích. C3 nhận 336/
 
 Trong v068, hai biến thể `2137220_deg2` và `2137220_deg4` chiếm 32 khóa ngoài C1-186. C3 nhận 288 khóa thực thi trên bốn bài/18 biến thể, trong đó có 256 khóa hợp lệ trên ba bài/16 biến thể. [Kết quả v068](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v068-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
 
+### Độ phủ đầu vào theo tên nghệ sĩ
+
+Đến v054, lưới BLEND và H-C1 có đủ đầu vào cho 251 bài/1.416 biến thể C1-186. Khi phân tích cần tên nghệ sĩ, mẫu đầu vào giữ 247 bài/1.388 biến thể với 237 tên ghi công. Trong panel vocal, các con số tương ứng là 191 bài/1.337 biến thể đủ đầu vào và 187 bài/1.309 biến thể có tên nghệ sĩ, gồm 178 tên. Bốn bài chưa xác minh được tên có mặt trong mẫu cân đều theo bài. C4 dùng đúng chuỗi tên trong danh sách C1-178, lọc theo vai trò đánh giá và các `row_id` C1-186 đã có đủ 16 khóa. [Danh sách ghi công C1-178](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3071e92aef64bd68f770500e9b8f0cb7c04cd16e/docs/v35/sonic_val/artist_credits.csv)
+
+C3-v35-101 ghép số đo theo waveform và bản sạch ở cùng mốc v054/v079. Trong 251 bài/1.416 biến thể có đủ 17 đầu vào, 241 bài/1.358 biến thể đã đo đủ PQ, Mel-SSIM và Multi-Mel-SNR trước giao PQ. Khi cần credit, số đo còn 237 bài/1.330 biến thể với 228 tên. Riêng vocal có 183 bài/1.281 biến thể đủ số đo bản phối, hoặc 179 bài/1.253 biến thể với 171 tên khi cần credit. [Độ phủ kỹ thuật](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/45331a0fe4ff6c70611c3c9bdbe0941acbdcde01/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv) · [Mẫu có ghi công của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/45331a0fe4ff6c70611c3c9bdbe0941acbdcde01/docs/lanes/c3/STATE_C3.md)
+
+Cả 24 bài/146 biến thể còn thiếu nội điểm ở mốc này đều có tên nghệ sĩ. E008 còn chín bài/47 biến thể với chín tên, e012 còn 15 bài/99 biến thể với 14 tên. Trong 23 tên của các bài còn lại, hai tên đã xuất hiện ở những bài được bàn giao. Vì vậy tổng quần thể có thông tin nghệ sĩ là 271 bài/1.534 biến thể với 258 tên. C3 xác định mẫu thực sự có đủ số đo và giao PQ khi tính kết quả theo nghệ sĩ. [Kết quả lô v054](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v054-f09cc5c23dcb-r1/collected/c4-val-blend/result.json)
+
 ### Đầu vào trên bốn panel đơn lỗi
 
 Đến v075, C4 đã đối chiếu X/S và X của H-C1 theo từng `row_id`. Trường `analysis_eligibility.focus_faults` đếm các bài và biến thể có đủ mức BLEND trên mẫu C1-186. Cả 17 phương án đã có đầu vào trên các hàng này. Số bên phải dấu gạch là tổng đã đăng ký cho từng panel. C3 kiểm độ phủ điểm và giao PQ ở bước chấm. [Chỉ mục VAL](../../../outputs/lanes/c4/requests/v35_val_blend.json)
@@ -104,6 +112,8 @@ Trên SonicMaster VAL, tham chiếu cho khoảng cách tới bản sạch là z(
 
 Cả 802 hàng đều thuộc các shard e001–e007. H-C1 và lưới BLEND hiện có đủ đầu vào cho toàn bộ 889 hàng vocal C1-186 trong bảy shard này. Từ hai mẫu số đó, cả 802 hàng đã đo X/C/Cv/S đều có một bản H-C1 và đủ 16 mức BLEND trên cùng X/S, tổng cộng 802 bản H-C1 và 12.832 khóa BLEND. Trong phép so phương pháp, C3 xác định riêng số hàng đã đo đủ giọng và giao được PQ. [Độ phủ đầu vào theo shard](../../../outputs/lanes/c4/requests/v35_val_blend.json)
 
+Theo C1-219, C3 đã lấy giao trực tiếp trên Kaggle giữa các `row_id` có quartet và sàn với các hàng có đủ ba số đo bản phối ở cả 17 phương án. Kết quả giữ đủ 802/802 biến thể của 115 bài trước giao PQ, gồm 788 biến thể/113 bài/111 tên khi cần credit. Bảng 13 hàng có SHA-256 `6a5c57150006f59f965423ddc2a5944623a6d5665dc70a46476db32df7df597f`. [Giao đã xác minh của C3-v35-101](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/45331a0fe4ff6c70611c3c9bdbe0941acbdcde01/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-mix-r1/coverage.csv)
+
 ### Bàn giao e007
 
 C3 đã nhận đủ 16 mức BLEND của e007 lúc 09:18:01 UTC ngày 23/11. Lưới thực thi có 2.192 khóa trên 24 bài/137 biến thể. Trong mẫu C1-186, cả 23 bài/135 biến thể có đủ H-C1 và BLEND trên cùng X. Đối chứng có 2.160 khóa, gồm 1.890 WAV nội điểm, 135 alias X và 135 alias S. Panel vocal giữ 18 bài/126 biến thể. C4 đối chiếu X/S theo bốn trường ref, phiên bản, đường dẫn và SHA-256. H-C1 dùng đúng X và latent của bản PR5 gốc. [Đầu vào H-C1 của C2](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/26061b923c73785596782f9df8ff707a0f0d88e0/outputs/lanes/c2/jobs/c2-v35-val-hc1-e005-e008-r1/collected/hc1_val/manifest.json)
@@ -142,6 +152,8 @@ C3 đã nhận đủ BLEND trên 24 bài vocal/168 biến thể e011 lúc 10:26:
 C4 đối chiếu X/S của từng hàng với manifest PR5 e009–e012 của C3, SHA-256 `737d3deba03658d695e4fbffbfd71720709050dd76db22bc515130a461355889`. H-C1 dùng cùng X và latent trên đủ 168 hàng. SHA-256 của manifest H-C1 là `5ed6552571ff8d63050afb0f744bc79369d9f3b1fa72759e075fba422ea10a62`. C3 nhận ba bài/21 biến thể cuối qua `C4-VAL-v079-5b346ac4ab2c-r1`, private v1, kernel ID 146858531. SHA-256 của manifest là `d3b22ecf63b39f792763061e69dcf359ced41439c8f5c93cbf0b1c3bde1bb68f`. [Manifest v079](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v079-5b346ac4ab2c-r1/collected/c4-val-blend/manifest.json) · [Đầu vào H-C1 của C2](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/26061b923c73785596782f9df8ff707a0f0d88e0/outputs/lanes/c2/jobs/c2-v35-val-hc1-e009-e012-r1/collected/hc1_val/manifest.json)
 
 C3-VAL-REMAINING-V078-C4 ghi 204 hàng còn cần nội điểm ở mốc v052/v078. V053 giao 21 hàng e008 và v079 giao 21 hàng e011. Sau v079, mười trong 12 shard VAL có đủ toàn bộ đầu vào BLEND và H-C1. E008 còn 63 biến thể cần 882 nội điểm và e012 còn 99 biến thể cần 1.386 nội điểm. [Chỉ mục theo shard C3](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+V080 là lô đầu của e012. C3 nhận đủ 336 khóa trên ba bài vocal/21 biến thể lúc 10:55:36 UTC. Cả 12 shard đã có đầu vào H-C1 và BLEND, trong đó mười shard đã đủ toàn bộ. E008 còn 47 biến thể hợp lệ và e012 còn 78, tổng cộng cần 1.750 nội điểm. [Manifest v080](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v080-5b346ac4ab2c-r1/collected/c4-val-blend/manifest.json)
 
 ## Bản phát hành e002–e004
 
