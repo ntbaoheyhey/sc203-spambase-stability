@@ -1,5 +1,7 @@
 """Synthetic paired selector runs, frozen thresholds and metadata-only evaluation membership."""
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
 import sys
 import tempfile
@@ -13,6 +15,39 @@ from run_sonic_eval_v35 import SHARDS, stage_spec
 
 
 class SonicValScoring(unittest.TestCase):
+    def test_collector_checks_full_selection_identity_and_published_means(self):
+        from run_sonic_selector_scores_v35 import PIN, PIPELINE_SHA, ROSTER, ROSTER_SHA, git, verify_complete_selection
+        from sonic_selector_scores_v35 import write_csv
+
+        rule = json.loads(git('show', PIN + ':docs/v35/sonic_val/pipeline.json'))['selection']
+        arms = rule['input_separator_arm_ids']
+        roster = json.loads(ROSTER.read_bytes())['rows']
+        rows = [dict(row_id=r['row_id'], source_id=r['source_id'], model=m, arm=arm,
+                     pq=6.5, visqol=3.0, mel_ssim=0.75) for r in roster for m, arm in arms.items()]
+        summaries = [dict(model=m, endpoint=k, estimate=rows[0][k], n_tracks=24, n_rows=168)
+                     for m in arms for k in ('pq', 'visqol', 'mel_ssim')]
+        result = dict(status='COMPLETE', roster_sha256=ROSTER_SHA, pipeline_sha256=PIPELINE_SHA,
+                      complete_track_ids=sorted({r['source_id'] for r in roster}),
+                      paired_row_ids=[r['row_id'] for r in roster], expected_measurements=1512,
+                      completed_measurements=1512, quality_survivors=[list(arms)] * 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/'result.json').write_text(json.dumps(result))
+            write_csv(folder/'measurements.csv', rows[0].keys(), rows)
+            write_csv(folder/'paired.csv', summaries[0].keys(), summaries)
+            with redirect_stdout(io.StringIO()) as output:
+                verify_complete_selection(folder)
+            self.assertIn('1512 finite selector measurements and 9 means', output.getvalue())
+
+            summaries[0]['estimate'] += 0.01
+            write_csv(folder/'paired.csv', summaries[0].keys(), summaries)
+            with self.assertRaisesRegex(ValueError, 'Published selector mean'):
+                verify_complete_selection(folder)
+            rows[0]['arm'] = rows[1]['arm']
+            write_csv(folder/'measurements.csv', rows[0].keys(), rows)
+            with self.assertRaisesRegex(ValueError, 'swapped'):
+                verify_complete_selection(folder)
+
     def test_distinct_timing_chain_never_supplies_quality(self):
         from types import SimpleNamespace
         from run_sonic_selector_scores_v35 import restored_audio, specification
