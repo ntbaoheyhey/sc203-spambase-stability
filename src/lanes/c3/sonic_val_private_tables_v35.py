@@ -7,6 +7,10 @@ import sys
 from tempfile import TemporaryDirectory
 
 
+MIXTURE_STREAM = 'val_method_scores/mixture.jsonl'
+SCORE_FILES = ('mixture.jsonl', 'records.jsonl', 'result.json')
+
+
 def mounted(root, ref, relative):
     path = Path(relative)
     if path.is_absolute() or '..' in path.parts:
@@ -21,6 +25,67 @@ def mounted(root, ref, relative):
 def read_records(path):
     with path.open() as stream:
         return [json.loads(line) for line in stream if line.strip()]
+
+
+def score_folder(root, ref):
+    return root / 'sources' / hashlib.sha256(ref.encode()).hexdigest()
+
+
+def write_score_pack(root, out, spec):
+    """Preserve the original mixture export and component checkpoint together on Kaggle."""
+    parent = spec['source_table']
+    raw = mounted(root, parent['ref'], 'val_tables/status.json').read_bytes()
+    table = json.loads(raw)
+    if (hashlib.sha256(raw).hexdigest() != parent['status_sha256'] or table['ref'] != parent['ref']
+            or table['status'] != 'COMPLETE' or table['role'] != 'held_out_for_design'):
+        raise ValueError('The original private table differs from its published status')
+    streams = table['inputs']
+    sources = spec['score_sources']
+    if (len(streams) != len(sources) or {s['ref'] for s in streams} != sources.keys()
+            or any(s['kind'] != 'mixture' or s['path'] != MIXTURE_STREAM for s in streams)):
+        raise ValueError('The pack must use the original mixture streams of the named table')
+    packed = {}
+    for ref, expected in sources.items():
+        folder = mounted(root, ref, MIXTURE_STREAM).parent
+        status_raw = (folder / 'status.json').read_bytes()
+        status = json.loads(status_raw)
+        result = json.loads((folder / 'result.json').read_bytes())
+        if (expected['version'] != 1 or hashlib.sha256(status_raw).hexdigest() != expected['status_sha256']
+                or status['numeric_values_released'] is not False or status['kind'] != 'mix'
+                or status['population']['ref'] != ref or status['population']['role'] != 'held_out_for_design'
+                or result['population'] != status['population'] or result['recipe'] != status['recipe']):
+            raise ValueError(f'Original mixture checkpoint identity differs for {ref}')
+        destination = score_folder(out, ref)
+        destination.mkdir(parents=True, exist_ok=True)
+        hashes = {}
+        for name in SCORE_FILES:
+            raw = (folder / name).read_bytes()
+            (destination / name).write_bytes(raw)
+            hashes[name] = hashlib.sha256(raw).hexdigest()
+        packed[ref] = dict(expected, files=hashes)
+    index = dict(ref=spec['ref'], version=1, source_table=parent, sources=packed)
+    (out / 'index.json').write_text(json.dumps(index, indent=2, sort_keys=True) + '\n')
+
+
+def packed_score_paths(root, locator, streams):
+    if not locator:
+        return {}
+    path = mounted(root, locator['ref'], 'val_score_pack/index.json')
+    raw = path.read_bytes()
+    index = json.loads(raw)
+    if (hashlib.sha256(raw).hexdigest() != locator['sha256'] or index['ref'] != locator['ref']
+            or index['version'] != locator['version'] or index['version'] != 1):
+        raise ValueError('Private score index differs from its collected version')
+    requested = {s['ref'] for s in streams if s['kind'] == 'mixture' and s['path'] == MIXTURE_STREAM}
+    paths = {}
+    for ref in requested & index['sources'].keys():
+        descriptor = index['sources'][ref]
+        folder = score_folder(path.parent, ref)
+        hashes = {name: hashlib.sha256((folder / name).read_bytes()).hexdigest() for name in SCORE_FILES}
+        if descriptor['version'] != 1 or hashes != descriptor['files']:
+            raise ValueError(f'Packed mixture files differ from the original hashes for {ref}')
+        paths[ref] = folder / 'mixture.jsonl'
+    return paths
 
 
 def write_alias_pack(root, out, spec):
@@ -131,9 +196,13 @@ def analyse(spec, root, out):
     method_missing = {'mixture':{},'vocal':{}}
     verified_components=0
     execution_components=0
+    packed_scores = packed_score_paths(root, spec.get('score_pack'), spec['streams'])
     for source in spec['streams']:
         kind, ref, relative = source['kind'],source['ref'],source['path']
-        stream = mounted(root,ref,relative)
+        if kind == 'mixture' and relative == MIXTURE_STREAM and ref in packed_scores:
+            stream = packed_scores[ref]
+        else:
+            stream = mounted(root,ref,relative)
         rows=population.select(read_records(stream))
         measured[kind].extend(rows)
         if kind=='localisation':
@@ -194,6 +263,8 @@ def analyse(spec, root, out):
                   inputs=spec['streams'],native_x=spec['native_x'],original_method_components_verified=verified_components)
     if spec.get('alias_pack'):
         status['alias_pack'] = spec['alias_pack']
+    if spec.get('score_pack'):
+        status['score_pack'] = spec['score_pack']
     if native_text is not None:
         status['embedded_native_manifest_sha256'] = {
             ref: hashlib.sha256(raw.encode('utf-8')).hexdigest() for ref, raw in native_text.items()}
@@ -207,6 +278,9 @@ def main(spec, out):
         raise RuntimeError('Real VAL summary computation requires private Kaggle')
     if 'alias_sources' in spec:
         write_alias_pack(root, out, spec)
+        return
+    if 'score_sources' in spec:
+        write_score_pack(root, out, spec)
         return
     for name,source in spec.pop('files').items():
         if Path(name).name!=name:

@@ -17,9 +17,11 @@ CREDITS_PIN = '3071e92aef64bd68f770500e9b8f0cb7c04cd16e'
 CREDITS_SHA = '7612e04ebb65b3f2c30264a5acc4891fb2832a4044d29c3af510bbacce3df63e'
 WORKER = Path('src/lanes/c3/sonic_val_private_tables_v35.py')
 ALIAS_PACK_PREFIX = 'sc203-c3-v34-val-tables-aliases-'
+SCORE_PACK_PREFIX = 'sc203-c3-v34-val-tables-scores-'
 C1_186_PIN = '541cd94dc9a4ac648ef8da477e4a5c164ccd1180'
 sys.path.insert(0,str(WORKER.resolve().parent))
 from sonic_val_eligibility_v35 import ANALYSIS_SHA, AnalysisPopulation
+from sonic_val_private_tables_v35 import MIXTURE_STREAM, SCORE_FILES
 
 
 def analysis_registration():
@@ -99,6 +101,83 @@ def bind_alias_pack(path, expected, spec, refs):
     spec['alias_pack'] = dict(ref=ref, version=1, sha256=hashlib.sha256(raw).hexdigest())
 
 
+def mixture_table_status(table_ref, root):
+    owner, slug = table_ref.split('/')
+    guard(owner, table_ref)
+    if not slug.startswith('sc203-c3-v34-val-tables-mix-'):
+        raise ValueError('A private mixture table must name the original streams')
+    raw = (root / slug / 'status.json').read_bytes()
+    table = json.loads(raw)
+    if (table['ref'] != table_ref or table['status'] != 'COMPLETE' or table['role'] != 'held_out_for_design'
+            or table['execution_manifest_sha256'] != EVALUATION_SHA or table['analysis_manifest_sha256'] != ANALYSIS_SHA):
+        raise ValueError('Unexpected registered mixture table')
+    return table, hashlib.sha256(raw).hexdigest()
+
+
+def score_pack_spec(ref, table_ref, inspect, root=OUT):
+    table, status_sha = mixture_table_status(table_ref, root)
+
+    def private_v1(target):
+        info = inspect(target)
+        if not info['private'] or info['version'] != 1:
+            raise ValueError(f'Expected a private version-one source for {target}')
+        return info['source_sha256']
+    parent = dict(ref=table_ref, version=1, status_sha256=status_sha,
+                  source_sha256=private_v1(table_ref))
+    sources = {}
+    for stream in table['inputs']:
+        source = stream['ref']
+        owner, slug = source.split('/')
+        guard(owner, source)
+        if (stream['kind'] != 'mixture' or stream['path'] != MIXTURE_STREAM or source in sources
+                or not slug.startswith('sc203-c3-v34-val-assess-mix-')):
+            raise ValueError('Expected distinct original C3 mixture checkpoints')
+        status = (root / slug / 'status.json').read_bytes()
+        source_status = json.loads(status)
+        if source_status['population']['ref'] != source or source_status['numeric_values_released'] is not False:
+            raise ValueError('Technical status differs from the named checkpoint')
+        sources[source] = dict(version=1, status_sha256=hashlib.sha256(status).hexdigest(),
+                               source_sha256=private_v1(source))
+    if not sources:
+        raise ValueError('The registered table has no mixture streams')
+    return dict(ref=ref, source_table=parent, score_sources=sources)
+
+
+def bind_score_pack(path, spec, refs, root=OUT):
+    raw = path.read_bytes()
+    index = json.loads(raw)
+    ref = index['ref']
+    owner, slug = ref.split('/')
+    guard(owner, ref)
+    if not slug.startswith(SCORE_PACK_PREFIX) or ref == spec['ref'] or index['version'] != 1:
+        raise ValueError('Expected a separate private C3 score pack at version one')
+    parent = index['source_table']
+    table, status_sha = mixture_table_status(parent['ref'], root)
+    originals = {s['ref'] for s in table['inputs'] if s['kind'] == 'mixture' and s['path'] == MIXTURE_STREAM}
+    if (parent['version'] != 1 or parent['status_sha256'] != status_sha or len(originals) != len(table['inputs'])
+            or originals != index['sources'].keys()):
+        raise ValueError('Score pack does not reproduce the source table input list')
+    packed, direct = set(), set()
+    for stream in spec['streams']:
+        source = stream['ref']
+        entry = index['sources'].get(source)
+        if entry is None or stream['kind'] != 'mixture' or stream['path'] != MIXTURE_STREAM:
+            direct.add(source)
+            continue
+        status = (root / source.split('/')[1] / 'status.json').read_bytes()
+        if (entry['version'] != 1 or entry['status_sha256'] != hashlib.sha256(status).hexdigest()
+                or not re.fullmatch('[0-9a-f]{64}', entry['source_sha256'])
+                or set(entry['files']) != set(SCORE_FILES)
+                or any(not re.fullmatch('[0-9a-f]{64}', h) for h in entry['files'].values())):
+            raise ValueError(f'Score pack differs from the named original for {source}')
+        packed.add(source)
+    if not packed:
+        raise ValueError('No requested mixture streams are present in the score pack')
+    refs.difference_update(packed - direct)
+    refs.add(ref)
+    spec['score_pack'] = dict(ref=ref, version=1, sha256=hashlib.sha256(raw).hexdigest())
+
+
 def embed_native_manifests(spec, refs, root=OUT):
     """Include the published stage and PR5 metadata without mounting their audio outputs."""
     manifests = {}
@@ -155,6 +234,8 @@ def specification(args):
                 analyses=analyses,draws=10000,seed=20261120,files=files)
     if getattr(args, 'alias_pack', None):
         bind_alias_pack(args.alias_pack, alias_pack_sources(args.native_x), spec, refs)
+    if getattr(args, 'score_pack', None):
+        bind_score_pack(args.score_pack, spec, refs)
     if getattr(args, 'embed_native_manifests', False):
         embed_native_manifests(spec, refs)
     return spec, sorted(refs)
@@ -212,20 +293,24 @@ def collect_analysis(owner, name, *, tables=False):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action',choices=('submit','collect','pack-aliases','collect-aliases','quartet-support'))
+    cli.add_argument('action',choices=('submit','collect','pack-aliases','collect-aliases','quartet-support',
+                                       'pack-scores','collect-score-index'))
     cli.add_argument('owner');cli.add_argument('name')
     cli.add_argument('--localisation',action='append',default=[],help='C3 private localisation ref')
     for name in ('mixture','vocal'):
         cli.add_argument('--'+name,action='append',default=[],help='C3 ref::relative normalized scalar JSONL path')
     cli.add_argument('--native-x',type=Path,action='append',default=[],help='JSON object with cache, stage, shared and blends refs')
     cli.add_argument('--alias-pack',type=Path,help='Reuse manifests from this collected index.json in a table or a new pack')
+    cli.add_argument('--score-pack',type=Path,help='Reuse original private mixture checkpoints bound by this index.json')
     cli.add_argument('--embed-native-manifests',action='store_true',
                      help='Include exact published stage and PR5 manifest bytes in the private table package')
-    cli.add_argument('--source-table',help='Completed private v1 table containing the original quartet membership')
+    cli.add_argument('--source-table',help='Completed private v1 table supplying quartet membership or mixture source refs')
     cli.add_argument('--mixture-snapshot',nargs=2,metavar=('C3_PIN','C4_PIN'),
                      help='Intersect quartet membership with all 17 finite mixture arms in a published C3/C4 snapshot')
     cli.add_argument('--tables',action='store_true',help='Collect results after C1 has recorded the selector decision')
     args=cli.parse_args()
+    if args.score_pack and args.action != 'submit':
+        cli.error('A score pack is an input to a private table submission')
     if args.embed_native_manifests and args.action != 'submit':
         cli.error('Embedding native manifests applies to a private table submission')
     if args.mixture_snapshot and args.action != 'quartet-support':
@@ -233,7 +318,24 @@ if __name__=='__main__':
     guard(args.owner,args.owner+'/'+args.name)
     if not args.name.startswith('sc203-c3-v34-val-tables-'):
         cli.error('Expected a VAL evaluation tables job')
-    if args.action=='quartet-support':
+    if args.action in ('pack-scores', 'collect-score-index'):
+        if not args.name.startswith(SCORE_PACK_PREFIX):
+            cli.error('Expected a private mixture score pack name')
+        if args.action == 'collect-score-index':
+            collect(args.owner,args.name,{'index.json'},'val_score_pack',OUT/args.name)
+        else:
+            if not args.source_table:
+                cli.error('Supply the private table naming the original mixture sources')
+            from account_pool_c3 import metadata
+            from kaggle_access import authenticate
+            from live_capacity import read_only_retry
+            api = authenticate(args.owner)
+            spec = score_pack_spec(args.owner+'/'+args.name, args.source_table,
+                                   lambda ref: read_only_retry(lambda: metadata(api,'kernel',ref)))
+            refs = [args.source_table, *sorted(spec['score_sources'])]
+            print('Packing',len(spec['score_sources']),'original mixture streams',flush=True)
+            submit(args.owner,args.name,program(WORKER,spec,'val_score_pack'),kernels=refs,timeout=3600)
+    elif args.action=='quartet-support':
         if not args.source_table or not args.name.startswith('sc203-c3-v34-val-tables-quartet-support-'):
             cli.error('Supply a source table and a separate quartet-support job name')
         spec = quartet_support_spec(args.owner+'/'+args.name, args.source_table)
