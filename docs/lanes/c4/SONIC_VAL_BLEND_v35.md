@@ -46,6 +46,23 @@ C2-216 đã giao đủ 141/141 bản H-C1 trên đúng 24 bài và 141 biến th
 
 Có hai lô nhận hàng từ hai nhóm. Với v008, e001 đã giao bảy biến thể (112 khóa), còn e002–e004 có 14 biến thể (224 khóa). Với v030, e002–e004 có chín biến thể (144 khóa) và e005–e008 có 11 biến thể (176 khóa). Khi cả hai nhóm phát hành sát nhau, thu lượt v030 đầu tiên rồi đưa các locator đã giao vào lượt bổ sung. Các lô khác có thể xử lý ngay theo những hàng READY của mình.
 
+### Khép từng shard đầu vào cho C3
+
+C3 chia các bài FOCUS hoặc vocal trong C1-171 theo thứ tự `source_id`, mỗi shard tối đa 24 bài. C4 giữ trọn từng bài khi chia lô xuất tối đa 21 biến thể. Vì vậy một lô C4 tại ranh giới có thể hoàn tất shard trước và bắt đầu shard kế tiếp. Bảng dùng cùng `row_id` và đúng bốn manifest X/S trong C1-198. [Cách C3 chia shard](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/39bb992a809120a85702e1dd85fb6fca2ed43fcc/scripts/lanes/c3/run_sonic_eval_v35.py) · [Cách C4 chia lô](../../../scripts/lanes/c4/sonic_val_roster_v35.py)
+
+| Shard C3 | Lô C4 có đầu ra của shard | Bài / biến thể C1-171 | Bài / biến thể C1-186 | Khóa BLEND hợp lệ khi đủ |
+|---|---|---:|---:|---:|
+| e005 | v030–v037 | 24 / 135 | 24 / 135 | 2.160 |
+| e006 | v037–v044 | 24 / 115 | 24 / 115 | 1.840 |
+| e007 | v044–v051 | 24 / 137 | 23 / 135 | 2.160 |
+| e008 | v051–v057 | 24 / 117 | 23 / 110 | 1.760 |
+| e009 | v058–v065 | 24 / 140 | 23 / 133 | 2.128 |
+| e010 | v065–v071 | 24 / 110 | 23 / 108 | 1.728 |
+| e011 | v072–v079 | 24 / 168 | 24 / 168 | 2.688 |
+| e012 | v080–v084 | 15 / 99 | 15 / 99 | 1.584 |
+
+Khi v068 đến C3 lúc 05:34:36 UTC ngày 23/11, e005 và e009 đã đủ 2.160 và 2.128 khóa hợp lệ. Cả 268 biến thể của hai shard có H-C1 dùng đúng X. E006 có 1.424/1.840 khóa trên 17 bài/89 biến thể. V043 và v044 chứa bảy bài/26 biến thể còn lại của e006. E010 có 816/1.728 khóa trên 14 bài/51 biến thể, phần còn lại thuộc v069–v071. Riêng v068 có 288 khóa trên bốn bài/18 biến thể. Hai hàng `2137220_deg2` và `2137220_deg4` nằm ngoài C1-186, nên v068 đóng góp 256 khóa hợp lệ trên ba bài/16 biến thể. C3 ghi riêng số biến thể thực sự có điểm trên cả 17 phương án và số có giao PQ. [Chỉ mục giao cho C3](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Độ phủ điểm tại mốc C3-v35-092](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/39bb992a809120a85702e1dd85fb6fca2ed43fcc/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
+
 ## Bản phát hành e002–e004
 
 C4 đã hoàn tất e002–e004 sau khi nhận lại quyền vận hành. V028 và v029 được giao trực tiếp cho C3 dưới ID C4-VAL-v028-962c0e92b6db-r1 và C4-VAL-v029-962c0e92b6db-r1. Mỗi manifest private v1 có 336 khóa trên ba bài và 21 biến thể. Toàn nhóm đã có 6.688/6.688 khóa trên 72 bài/418 biến thể ở cả hai quần thể. Cả 418 biến thể đều có bản H-C1 cùng SHA của X để C3 chấm. [Chỉ mục nguồn và độ phủ](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Kết quả v029](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v029-962c0e92b6db-r1/collected/c4-val-blend/result.json)
