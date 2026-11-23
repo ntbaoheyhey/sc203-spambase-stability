@@ -19,7 +19,36 @@ C1_POINTER = re.compile(r"^## \S+ FROM C1 TO C3 ID (C4-[\w.-]+) TYPE \S+$", re.M
 
 def integration_checkout(directory):
     root = directory.parent / "sc203/.worktrees/research-v5-panel"
-    return root if (root / "docs/v35/TWO_LANE_HANDOFF_20261123.md").is_file() else None
+    docs = root / "docs/v35"
+    if (docs / "TWO_LANE_HANDOFF_20261123.md").is_file() or (docs / "FOUR_LANE_HANDOFF_20261123.md").is_file():
+        return root
+    return None
+
+
+def four_lane_handoff(root):
+    return root is not None and (root / "docs/v35/FOUR_LANE_HANDOFF_20261123.md").is_file()
+
+
+def repair_forwarded(directory, root, message_id=None, kind=None, bodies=()):
+    """Keep C1 as the original publisher of its two-lane C4 releases."""
+    path = directory / "OUTBOX_C1.md"
+    if not path.is_file():
+        return {}
+    c1 = runpy.run_path(str(root / "scripts/v34/c1_file_mail.py"))
+    repaired = {}
+    with path.open(encoding="utf-8") as outbox:
+        fcntl.flock(outbox, fcntl.LOCK_SH)
+        for stamp, targets, key, saved_kind, saved_body in c1["records"](outbox.read()):
+            if targets != ["C3"] or not key.startswith("C4-"):
+                continue
+            if message_id is not None:
+                if key != message_id:
+                    continue
+                old = saved_body.removeprefix("SC203-20261123-TWO-LANES-C1. ")
+                if saved_kind != kind or old not in bodies:
+                    raise ValueError(f"Conflicting forwarded release {key}")
+            repaired[key] = c1["repair_pointer"](directory, stamp, "C3", key, saved_kind)
+    return repaired
 
 
 @contextmanager
@@ -75,8 +104,13 @@ def entries(text):
 def recover():
     """Run on wake, including after a crash between the outbox and any inbox."""
     directory = Path.home() / "Documents/ChatGPT/sc203-lanes"
-    active = {"C3"} if integration_checkout(directory) else LANES
+    root = integration_checkout(directory)
+    active = LANES
     repaired = 0
+    if four_lane_handoff(root):
+        repaired = sum(repair_forwarded(directory, root).values())
+    elif root:
+        active = {"C3"}
     with locked(directory / "OUTBOX_C4.md") as outbox:
         for stamp, recipients, message_id, kind, _ in entries(outbox.read()):
             for lane in recipients.split(","):
@@ -85,23 +119,41 @@ def recover():
     return repaired
 
 
-def append(lane, message_id, kind, body, *, initial_supplement=""):
+def append(lane, message_id, kind, body, *, initial_supplement="", coverage_summary=""):
     """Include a supplement on first publication and preserve an exact earlier unsupplemented item on replay."""
     original = body.strip()
     message = original + "\n\n" + initial_supplement.strip() if initial_supplement.strip() else original
+    versions = {original, message}
+    if coverage_summary:
+        message += "\n\n" + coverage_summary.strip()
+        versions.add(message)
     recipients = sorted({lane} if isinstance(lane, str) else set(lane))
     if (not recipients or not set(recipients) <= LANES or not re.fullmatch(r"C4-[\w.-]+", message_id)
             or kind not in KINDS or not original or HEADER.search(message)):
         raise ValueError("Invalid C4 lane mail")
     directory = Path.home() / "Documents/ChatGPT/sc203-lanes"
     root = integration_checkout(directory)
-    if root:
+    delivered = False
+    if four_lane_handoff(root):
+        if "C3" in recipients:
+            bodies = {value.removeprefix("SC203-20261122-FILEONLY-R1-C4. ")
+                      for value in versions}
+            forwarded = repair_forwarded(directory, root, message_id, kind, bodies)
+            if message_id in forwarded:
+                delivered = forwarded[message_id]
+                recipients.remove("C3")
+                if not recipients:
+                    return delivered
+        if message.startswith("SC203-20261122-FILEONLY-R1-C4. "):
+            message = "SC203-20261123-FOUR-LANES-C4. " + message.split(". ", 1)[1]
+            versions.add(message)
+    elif root:
         if recipients != ["C3"]:
             raise ValueError("The two-lane handoff routes new producer releases from C1 to C3")
         with locked(directory / "OUTBOX_C4.md") as historical:
             for stamp, targets, mid, saved_kind, saved_body in entries(historical.read()):
                 if mid == message_id and "C3" in targets.split(","):
-                    if saved_kind != kind or saved_body not in (message, original):
+                    if saved_kind != kind or saved_body not in versions:
                         raise ValueError(f"Conflicting legacy release {message_id}")
                     return pointer(directory, stamp, "C3", message_id, kind)
         with locked(directory / "INBOX_C3.md") as inbox:
@@ -120,7 +172,7 @@ def append(lane, message_id, kind, body, *, initial_supplement=""):
         new = []
         for target in recipients:
             if target in existing:
-                if existing[target][1:] not in ((kind, message), (kind, original)):
+                if existing[target][1] != kind or existing[target][2] not in versions:
                     raise ValueError(f"Conflicting mail for {target}, ID {message_id}")
                 continue
             # Legacy full deliveries are already complete. Never replay them as new.
@@ -131,7 +183,6 @@ def append(lane, message_id, kind, body, *, initial_supplement=""):
             stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
             write_entry(outbox, stamp, ",".join(new), message_id, kind, message)
             existing.update({target: (stamp, kind, message) for target in new})
-        delivered = False
         for target in recipients:
             if target in existing:
                 delivered |= pointer(directory, existing[target][0], target, message_id, kind)

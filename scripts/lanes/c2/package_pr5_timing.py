@@ -16,6 +16,7 @@ ISSUED_PACKAGES = {
     REF: PACKAGE_SHA,
     'doanemily/sc203-c2-v35-selector-pr5-timing-r2': '47bef45c77b4e2dfd607eb5c96eccf6677103be20d801f9b3db72aeb50f033f8',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r3': '360b0c6c6f15d5941da0b112feef4370d294e767d189b9dcdd0958e8d4e1d27d',
+    'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4': '08041ba7d673ff68ea749bd95e6af9c6128cc596972a4f0842d0df5f5fdc4e0c',
 }
 PR5_PIN = '83ce298eac92c06251fcd123d2893c618c89d58a'
 
@@ -24,7 +25,7 @@ def issued_package(folder):
     raw = (folder / 'package.json').read_bytes()
     package = json.loads(raw)
     if hashlib.sha256(raw).hexdigest() != ISSUED_PACKAGES.get(package.get('ref')):
-        raise ValueError('Expected an original C3-issued C1-190 package for this producer')
+        raise ValueError('Expected a pinned C1-190 timing package for this producer')
     source = (folder / 'run.py').read_bytes()
     if hashlib.sha256(source).hexdigest() != package['source_sha256']:
         raise ValueError('The C2 producer ref or PR5 script differs from the issued package')
@@ -48,6 +49,8 @@ def job_fields(package):
     if 'device_report' in package:
         manifest['device_report'] = package['device_report']
         manifest['collect_paths'].append(package['device_report'])
+    if 'gate_child_report' in package:
+        manifest['collect_paths'].append(package['gate_child_report'])
     return meta, manifest
 
 
@@ -150,6 +153,20 @@ def collection(folder, manifest):
                   hardware_check_sha256=hashlib.sha256(check_path.read_bytes()).hexdigest(),
                   allocation_check_s=check['allocation_check_s'],
                   allocation_check_gpu_hours=check['allocation_check_gpu_hours'])
+    if 'gate_child_report' in package:
+        child_path = collected / package['gate_child_report']
+        report['gate_child_status'] = 'MISSING'
+        if child_path.is_file() and pair.get('attempt_id'):
+            raw = child_path.read_bytes()
+            child = json.loads(raw)
+            entry = read_json(collected / package['device_report']).get('pr5_entry') or {}
+            bound = ('hardware_check.json' in pair['bound_outputs']
+                     and (child['ref'], child['version'], child['attempt_id']) ==
+                         (ref, manifest['version'], pair['attempt_id'])
+                     and child['ppid'] == entry.get('pid') and child['pid'] != child['ppid']
+                     and child['gate_names'] == check['cuda_devices'])
+            report.update(gate_child_status='OBSERVED' if bound else 'UNBOUND',
+                          gate_child_sha256=hashlib.sha256(raw).hexdigest())
     if pair and 'hardware_check.json' not in pair['bound_outputs']:
         return dict(report, status='UNBOUND_HARDWARE_CHECK')
     if not render_path.is_file():

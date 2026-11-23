@@ -403,14 +403,17 @@ def deliver(folder, job):
     else:
         expected = registered_batches()[shard] if is_val else recipes(shard)
     if (result["status"] != "COMPLETE_C4_BLEND_GRID" or not result["all_pass"]
-            or result["kernel_ref"] != job["kernel_ref"] or result["shard_id"] != shard
+            or result["kernel_ref"] != job["kernel_ref"] or manifest.get("kernel_ref", job["kernel_ref"]) != job["kernel_ref"]
+            or result["shard_id"] != shard
             or result["design_commit"] != design or result["split"] != split or manifest["split"] != split
             or manifest["input_manifest"] != job["input_manifest"] or manifest["scoring_support"] != [0, 1320960]):
         raise ValueError("Collected render differs from its job or source manifest")
     grids = retained_rows([manifest], design, shard, expected)
+    ready_sources = len({expected[rid]["source_id"] for rid in grids})
     keys = {(r["row_id"], r["alpha"]) for r in manifest["rows"]}
     if (keys != {(rid, a/100) for rid in expected for a in LEVELS} or len(keys) != len(manifest["rows"])
             or result["n_ready_keys"] != len(grids)*16 or result["n_expected_keys"] != len(keys)
+            or result["n_sources"] != ready_sources or result.get("n_rows", len(grids)) != len(grids)
             or result["n_aliases"] != 2*len(grids) or result["new_waveforms"] != 14*result["n_new_rows"]):
         raise ValueError("Inconsistent row/alpha coverage")
     for row in manifest["rows"]:
@@ -426,8 +429,17 @@ def deliver(folder, job):
         detail += " Cả 16 hash PCM trên đoạn chấm khớp lưới cũ. Resume ghi thêm 0 byte."
     design_id = "C1-165" if is_val else "C1-163"
     supplement = ""
+    coverage_summary = ""
     if is_val:
         eligible = analysis_grid(analysis_primary_rows(), expected, grids)
+        track_count = len({row["source_id"] for row in expected.values()})
+        coverage_summary = (
+            f"Theo C1-171, đã giao {result['n_sources']}/{track_count} bài, {len(grids)}/{len(expected)} biến thể, "
+            f"{result['n_ready_keys']}/{len(keys)} khóa. "
+            f"Theo C1-186, đã giao {eligible['ready_sources']}/{eligible['expected_sources']} bài, "
+            f"{eligible['ready_rows']}/{eligible['expected_rows']} biến thể, "
+            f"{eligible['ready_keys']}/{eligible['expected_keys']} khóa."
+        )
         supplement = (f"Lưới chạy C1-171 của lô có {result['n_ready_keys']}/{len(keys)} khóa READY "
                       f"theo roster SHA-256 {VAL_ROSTER_SHA}. "
                       f"Trong quần thể phân tích C1-186 có {eligible['ready_keys']}/{eligible['expected_keys']} "
@@ -455,7 +467,7 @@ def deliver(folder, job):
                f"Độ phủ tích lũy ở outputs/lanes/c4/requests/v35_{family}_blend.json. "
                f"Xin chấm các khóa READY trên cùng prefix [0,1320960) theo {design_id}. "
                "Trường audio chứa ref/version/path của WAV hoặc locator gốc S/X ở hai đầu.",
-               initial_supplement=supplement)
+               initial_supplement=supplement, coverage_summary=coverage_summary)
         save_coverage(split)
     return True
 

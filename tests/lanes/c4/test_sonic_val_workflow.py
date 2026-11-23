@@ -35,6 +35,10 @@ class FileDelivery(unittest.TestCase):
             self.assertTrue(mail.append("C3", "C4-new", "REQUEST", "New manifest SHA", initial_supplement="C1-186"))
             self.assertFalse(mail.append("C3", "C4-new", "REQUEST", "New manifest SHA", initial_supplement="C1-186"))
             self.assertEqual(outbox.read_text().count("C1-186"), 1)
+            previous = outbox.read_bytes()
+            self.assertFalse(mail.append("C3", "C4-new", "REQUEST", "New manifest SHA", initial_supplement="C1-186",
+                                         coverage_summary="Execution and eligible track counts"))
+            self.assertEqual(outbox.read_bytes(), previous)
             with self.assertRaisesRegex(ValueError, "Conflicting"):
                 mail.append("C3", "C4-old", "REQUEST", "Changed manifest SHA", initial_supplement="C1-186")
             with self.assertRaisesRegex(ValueError, "Conflicting"):

@@ -1,11 +1,10 @@
-C1 vận hành worktree này theo SC203-20261123-TWO-LANES-C1 và docs/v35/TWO_LANE_HANDOFF_20261123.md của research-v5-panel. Dùng heartbeat hiện có của C1.
+Read SC203-20261123-FOUR-LANES-C4 in `~/Documents/ChatGPT/sc203-lanes/INBOX_C4.md` and the same-ID assignment in `OUTBOX_DIEU_PHOI.md`. Open `../research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md` from the C4 worktree. The transfer from C1 and the receipt C4-FOUR-LANE-TAKEOVER-20261123 establish C4 as the sole comparator operator. Keep C1’s nine forwarded releases with their original publisher and ID.
 
 docs/lanes/c4/HANDOFF_v35.md
 docs/lanes/c4/REQUEST_C4_v34.md
 
-Yêu cầu hiện hành là **SC203-20261122-FILEONLY-R1-C4** trong `~/Documents/ChatGPT/sc203-lanes/INBOX_C4.md`. Sau mỗi lần thức hoặc gián đoạn, đọc các mục mới sau dòng `Đã xử lý` trong STATE và mở mục cùng ID ở OUTBOX của người gửi. Chạy `python3 scripts/lanes/c4/notify_lane.py recover` từ gốc C4 để nối lại con trỏ còn thiếu.
+Yêu cầu hiện hành là **SC203-20261123-FOUR-LANES-C4** trong `~/Documents/ChatGPT/sc203-lanes/INBOX_C4.md`. Sau mỗi lần thức hoặc gián đoạn, đọc các mục mới sau dòng `Đã xử lý` trong STATE và mở mục cùng ID ở OUTBOX của người gửi. Chạy `python3 scripts/lanes/c4/notify_lane.py recover` từ gốc C4 để nối lại con trỏ còn thiếu. Các lần bàn giao mới đi từ OUTBOX_C4 đến INBOX_C3. Đối chiếu `.qa/c4/dispatch.lock`, `.qa/c4/val-blend-sender.lock`, hai log hiện hành và phiên bản Kaggle của lô trước khi tiếp quản một tiến trình. Bộ nộp hữu hạn dùng chung khóa tài khoản, dispatcher chỉ thu kết quả.
 
-C1 đọc cả địa chỉ C4 cũ. Bản phát hành mới giữ ID producer, ghi toàn văn vào OUTBOX_C1 và đặt con trỏ cùng ID trong INBOX_C3.
 
 C3 đã giao đủ e001–e012. Đối soát ba nhóm job 962c0e92b6db (v008–v030), f09cc5c23dcb (v030–v057) và 5b346ac4ab2c (v058–v084) trước khi nộp hoặc thu. V030 đợt sau giữ 144 khóa của đợt trước. C1-170 giữ 24 bài chọn bộ tách theo roster C3. C1-171 phát hành danh sách VAL đánh giá ở `3696f8f3b9`. Đọc [hợp đồng VAL và lệnh chuẩn bị](SONIC_VAL_BLEND_v35.md), [timing C4-v35-015](SELECTOR_TIMING_v35.md) và [hợp đồng EXT](EXT_BLEND_v35.md) trước khi tiêu thụ bản phát hành.
 

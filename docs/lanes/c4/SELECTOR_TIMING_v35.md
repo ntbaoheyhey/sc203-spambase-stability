@@ -2,6 +2,8 @@
 
 C2 đo ba lần phục hồi cùng các hàng đã đăng ký, mỗi lần dùng một bộ tách ở đầu vào H-C1. C3 chấm bản phối cuối. C1 dùng thứ tự PQ, ViSQOL, Mel-SSIM rồi mới xét tốc độ trong nhóm đạt dung sai. Mỗi bộ tách có tối đa 24 bài × 7 biến thể = 168 hàng và 5.040 giây âm thanh đầu vào. [Thiết kế C1-165](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e86c43c5171c26214ea84aa6e76497b2f732548b/docs/v35/SONIC_VAL_DESIGN.md)
 
+C4-FOUR-LANE-TIMING-20261123 đã giao C1 bảng đủ điều kiện sau lần tiếp quản ngày 23/11. C4 đối chiếu 504 khóa bộ tách × biến thể, locator X/latent, 5.040 giây âm thanh của từng arm, thời gian nạp và từng đồng hồ theo bài từ tệp gốc của C2 và PR5 của C3. Ba tệp xuất lại khớp SHA đã phát hành. C2 tiếp tục sở hữu lượt đo, còn C4 kiểm thời gian toàn chuỗi khi nhận bản PR5 đủ điều kiện và các lượt phục hồi đọc chính manifest đó. [Bảng dùng cho C1](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
+
 ## Điều kiện cho ba lượt
 
 - Dùng cùng ảnh Kaggle, loại và số GPU được cấp. Trên cấu hình hai T4 của H-C1, chạy nối tiếp trên `cuda:0`, một biến thể mỗi lần, cùng thứ tự và cách chia shard. Ghi tên GPU thực, số cấp/sử dụng, cấu hình batch/chunk nội bộ của mỗi implementation, phiên bản Torch/CUDA, dtype, TF32 và AMP. Dùng chung FP32, TF32 theo H-C1, gain gốc và checkpoint H-C1 với w=0,50. Ghi riêng mọi ngoại lệ.

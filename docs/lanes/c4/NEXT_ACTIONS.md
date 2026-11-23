@@ -1,8 +1,8 @@
-Theo SC203-20261123-TWO-LANES-C1, C1 vận hành các gói đối chứng trong checkout này. Đã giao 12.288/25.280 khóa chạy trên 134 bài/768 biến thể. C1-186 giữ 12.176/24.992 khóa trên 133 bài/761 biến thể. Có 112 khóa thuộc các hàng đã loại.
-
 # Công việc C4
 
-## SC203-20261122-FILEONLY-R1-C4
+## SC203-20261123-FOUR-LANES-C4
+
+C4 đã nhận bàn giao độc quyền từ C1 qua C1-FOUR-LANE-TRANSFER-20261123. Mốc gốc `fa6404c9ca` có đủ v037 và v063, 43 manifest và chín ID do C1 chuyển cho C3. Tiến trình nộp hiện có lấy các gói còn thiếu trong 84 lô đã khóa. V028 và v029 khép nhóm e002–e004, sau đó các nhóm e005–e008 và e009–e012 được nộp xen kẽ. Khi một lượt nộp bị gián đoạn, đối chiếu tiến trình, khóa, chỉ mục và ref/version trước khi gọi lại lệnh nộp cho gói gốc. [Lô hiện tại và hai mẫu số](../../../outputs/lanes/c4/requests/v35_val_blend.json)
 
 | Trạng thái | Công việc và điều kiện tiếp tục |
 |---|---|

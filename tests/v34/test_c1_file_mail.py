@@ -67,3 +67,31 @@ def test_blend_delivery_keeps_its_key_through_cutover(tmp_path, monkeypatch):
     (coord / "INBOX_C3.md").write_text("")
     assert producer.append("C3", key, "REQUEST", "Released manifest.")
     assert (coord / "OUTBOX_C1.md").read_text().count("## ") == 1
+
+    # Resume four chats in the same mailboxes, including an interrupted legacy delivery.
+    (root / "docs/v35/FOUR_LANE_HANDOFF_20261123.md").touch()
+    for name in ("INBOX_C1.md", "INBOX_C2.md", "INBOX_C4.md"):
+        (coord / name).touch()
+    (coord / "INBOX_C3.md").write_text("")
+    assert producer.append("C3", key, "REQUEST", "Released manifest.", initial_supplement="Coverage.")
+    assert not producer.append("C3", key, "REQUEST", "Released manifest.")
+    with pytest.raises(ValueError, match="Conflicting forwarded"):
+        producer.append("C3", key, "REQUEST", "Another manifest.")
+    assert not (coord / "OUTBOX_C4.md").read_text()
+    (coord / "INBOX_C3.md").write_text("")
+    assert producer.recover() == 1
+    assert producer.recover() == 0
+    assert "OUTBOX_C1.md" in (coord / "INBOX_C3.md").read_text()
+
+    direct = "C4-VAL-v042-fixture"
+    assert producer.append(["C1", "C2", "C3"], direct, "REQUEST", "New release.")
+    assert not producer.append(["C1", "C2", "C3"], direct, "REQUEST", "New release.")
+    (coord / "INBOX_C2.md").write_text("")
+    assert producer.recover() == 1
+    assert producer.inbox_ids("C3") == {key, direct}
+    assert (coord / "OUTBOX_C4.md").read_text().count("## ") == 1
+    item = ("C1-release", ["C2", "C3", "C4"], "INFO", "Transfer complete.")
+    mail.deliver(coord, item)
+    mail.deliver(coord, item)
+    for lane in item[1]:
+        assert (coord / f"INBOX_{lane}.md").read_text().count("ID C1-release TYPE") == 1
