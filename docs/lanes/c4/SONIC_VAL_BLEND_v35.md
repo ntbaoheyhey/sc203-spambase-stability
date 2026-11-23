@@ -21,6 +21,8 @@ V061 là lô đầu đã giao có hàng ngoài mẫu phân tích. C3 nhận 336/
 
 Trong v068, hai biến thể `2137220_deg2` và `2137220_deg4` chiếm 32 khóa ngoài C1-186. C3 nhận 288 khóa thực thi trên bốn bài/18 biến thể, trong đó có 256 khóa hợp lệ trên ba bài/16 biến thể. [Kết quả v068](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v068-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
 
+C3 nhận v055 và v081 trên sáu bài vocal của e008 và e012. Mỗi lượt private v1 bổ sung 336 khóa cho 21 biến thể, gồm 294 WAV nội điểm và 42 alias. Tổng thời gian worker của hai lượt là 107,571 giây, CPU 79,358 giây và GPU 0 giờ. Sau hai lô, C3 có đủ 17 đầu vào trên 260 bài/1.479 biến thể C1-186. Phần còn lại gồm 26 biến thể hợp lệ ở e008 và 57 ở e012. [Kết quả v055](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v055-f09cc5c23dcb-r1/collected/c4-val-blend/result.json) · [Kết quả v081](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v081-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
+
 ### Độ phủ đầu vào theo tên nghệ sĩ
 
 Đến v054, lưới BLEND và H-C1 có đủ đầu vào cho 251 bài/1.416 biến thể C1-186. Khi phân tích cần tên nghệ sĩ, mẫu đầu vào giữ 247 bài/1.388 biến thể với 237 tên ghi công. Trong panel vocal, các con số tương ứng là 191 bài/1.337 biến thể đủ đầu vào và 187 bài/1.309 biến thể có tên nghệ sĩ, gồm 178 tên. Bốn bài chưa xác minh được tên có mặt trong mẫu cân đều theo bài. C4 dùng đúng chuỗi tên trong danh sách C1-178, lọc theo vai trò đánh giá và các `row_id` C1-186 đã có đủ 16 khóa. [Danh sách ghi công C1-178](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3071e92aef64bd68f770500e9b8f0cb7c04cd16e/docs/v35/sonic_val/artist_credits.csv)
@@ -41,6 +43,8 @@ Cả 24 bài/146 biến thể còn thiếu nội điểm ở mốc này đều c
 | volume | 31/37 | 33/40 | 23/28 | 24/30 |
 
 Các panel dùng trường `focus_fault` trong danh sách C1-186. Có 17 biến thể vocal trên 16 bài mang nhãn `types=["comp"]` đồng thời có cờ clipping. Chúng thuộc panel vocal chung và được loại khi tính panel nén đơn lỗi. Nhiều biến thể của cùng một bài giữ các `row_id` riêng. [Quy tắc gán lỗi đơn của C1](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/541cd94dc9a4ac648ef8da477e4a5c164ccd1180/scripts/v34/release_sonic_val.py#L142)
+
+C3-v35-102 đã phát hành 15 hàng của bảng bản phối r7 trên đúng mốc đầu vào v052/v078. C4 ghép các biến thể có đủ lưới ở pin `1189f3f4ce` với trường `focus_fault` của C1-186 và tên nghệ sĩ của C1-178. Mẫu số khớp cả 15 hàng của C3 cho năm panel và ba cách cân. Trong mẫu cân đều bài, cả 241 bài/1.358 biến thể đều đã có ba số đo bản phối trên 17 phương án trước giao PQ. Bốn lỗi dark, xband, comp và volume lần lượt có 45 bài/49 biến thể, 90/101, 54/59 và 34/37. Hai cách cân cần tên nghệ sĩ giữ cùng 237 bài/1.330 biến thể với 228 tên trên mẫu FOCUS hoặc vocal. [Bảng bản phối r7 của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b54ae81ad70f38f1f61b9af1e1fae64304198235/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r7/coverage.csv) · [Chỉ mục đầu vào tại v052/v078](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/1189f3f4ce6a588b5f4239015913a60b56464029/outputs/lanes/c4/requests/v35_val_blend.json)
 
 ## Bàn giao e001
 
@@ -251,6 +255,12 @@ Lượt chất lượng đã phát hành là `doanemily/sc203-c2-v35-selector-va
 C3-VAL24-TIMING-ISSUED-R2-C4 ghi nhận cementtttt/sc203-c3-v34-val-selector-pr5-24-r2 v1 được nộp lúc 18:40 UTC. Theo C1-189, driver thấy hai T4 và CUDA thấy một. R2 dừng trước PR5, đã dùng 2,14293675 giây kiểm thiết bị và tạo 0/168 hàng. C4 ghi chi phí này một lần. Downstream đo thời gian của C2 cần manifest PR5 thực tế hoàn tất đủ 168 hàng theo cấu hình đăng ký. [Lịch sử các lần thử](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json) · [Chi phí r2 và r3 theo C1-189/190](SELECTOR_TIMING_v35.md#chi-phí-kiểm-thiết-bị-theo-c1-189-và-c1-190)
 
 C2-233 đã giao đủ 504 bản phối selector trên 168 biến thể và 24 bài. C4 dùng đồng hồ nguyên gốc của từng arm để lập 72 hàng theo bài. PR5 chất lượng dùng một T4, C2 dùng một thiết bị trong hai T4 được cấp. Cột thời gian toàn chuỗi so sánh được còn thiếu. [Bảng thời gian VAL theo C4-v35-015](SELECTOR_TIMING_v35.md#thời-gian-phục-hồi-trên-mẫu-chọn-val)
+
+## Dựng lại chỉ mục từ bản lưu Git
+
+Để dựng chỉ mục của một mốc, dùng `RUNS.csv` và các cặp `collected/c4-val-blend/{manifest,result}.json` tại cùng commit. Lệnh `python3 scripts/lanes/c4/ext_blend_job_v35.py coverage --val` xuất JSON ra stdout. Sổ chạy giữ thứ tự phát hành khi bản lưu chỉ có hai JSON đã thu. V008 giữ 112 khóa từ đợt đầu và v030 giữ 144 khóa. [Sổ chạy](../../../outputs/lanes/c4/RUNS.csv) · [Phép thử với bản phát hành từng phần và lần chạy lại](../../../tests/lanes/c4/test_ext_blend_v35.py)
+
+C4 đã dựng lại mốc `aebe267f71` từ 158 JSON và mốc `0b3374479d` từ 162 JSON. Mỗi mốc cho cùng số byte và SHA-256 với bản đã giao khi đặt thời gian sửa tệp theo thứ tự phát hành, đảo ngược hoặc đặt bằng nhau. Hai SHA-256 lần lượt là `3af44c47c893f4d467da220ed216fd0ae2dd20301cd011053836399a023afd4a` và `1ff944efc0037dbbf6addeaa6b4d07382d9ec3cc8a69a4f7b99b4c9ad4fe85af`. [Chỉ mục ở v054/v080](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/aebe267f711b4339df9485a64a6318037d1090a0/outputs/lanes/c4/requests/v35_val_blend.json) · [Chỉ mục ở v055/v081](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/0b3374479daab70124f17b492d6091df3abf6c78/outputs/lanes/c4/requests/v35_val_blend.json)
 
 ## Lịch sử bàn giao khi C1 vận hành hai lane
 

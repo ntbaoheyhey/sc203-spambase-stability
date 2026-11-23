@@ -224,6 +224,59 @@ class NativeAliasTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'differs from the published descriptor'):
             embed_native_manifests(spec, refs, root=collected)
 
+    def test_score_pack_preserves_original_files_and_only_replaces_requested_mixture_mounts(self):
+        from unittest.mock import patch
+        from run_sonic_val_analysis_v35 import ANALYSIS_SHA, EVALUATION_SHA, bind_score_pack, score_pack_spec
+        from sonic_val_private_tables_v35 import MIXTURE_STREAM, SCORE_FILES, packed_score_paths, write_score_pack
+        folder = self.paths['cache_dir']
+        original, mounted, local = folder / 'original', folder / 'mounted', folder / 'local'
+        source = 'owner/sc203-c3-v34-val-assess-mix-example'
+        table = 'owner/sc203-c3-v34-val-tables-mix-example'
+        pack = 'owner/sc203-c3-v34-val-tables-scores-example'
+        stream = dict(kind='mixture', ref=source, path=MIXTURE_STREAM)
+        statuses = {
+            table: dict(ref=table, status='COMPLETE', role='held_out_for_design', inputs=[stream],
+                        execution_manifest_sha256=EVALUATION_SHA, analysis_manifest_sha256=ANALYSIS_SHA),
+            source: dict(population=dict(ref=source, role='held_out_for_design'), recipe='fixture',
+                         kind='mix', numeric_values_released=False)}
+        for ref, relative in [(table, 'val_tables'), (source, 'val_method_scores')]:
+            dest = original / ref / relative
+            dest.mkdir(parents=True)
+            save(dest / 'status.json', statuses[ref])
+            mirror = local / ref.split('/')[1]
+            mirror.mkdir(parents=True)
+            (mirror / 'status.json').write_bytes((dest / 'status.json').read_bytes())
+        files = original / source / 'val_method_scores'
+        save(files / 'result.json', statuses[source])
+        (files / 'mixture.jsonl').write_bytes(b'{"row_id":"fixture","pq":1.25}\n')
+        (files / 'records.jsonl').write_bytes(b'{"component":"pq"}\n')
+        dest = mounted / pack / 'val_score_pack'
+        private = lambda ref: dict(private=True, version=1, source_sha256='a'*64)
+        with patch('run_sonic_val_analysis_v35.guard'):
+            producer = score_pack_spec(pack, table, private, root=local)
+            write_score_pack(original, dest, producer)
+            direct = 'owner/new'
+            inputs = [stream, dict(stream, ref=direct)]
+            spec, refs = dict(ref='owner/table', streams=inputs), {source, direct}
+            bind_score_pack(dest / 'index.json', spec, refs, root=local)
+        self.assertEqual(refs, {pack, direct})
+        self.assertEqual(spec['streams'], inputs)
+        paths = packed_score_paths(mounted, spec['score_pack'], inputs)
+        self.assertEqual(set(paths), {source})
+        for name in SCORE_FILES:
+            self.assertEqual(paths[source].with_name(name).read_bytes(), (files/name).read_bytes())
+        index = json.loads((dest / 'index.json').read_bytes())
+        self.assertEqual(set(index['sources'][source]['files']), set(SCORE_FILES))
+        paths[source].with_name('records.jsonl').write_bytes(b'{}\n')
+        with self.assertRaisesRegex(ValueError, 'original hashes'):
+            packed_score_paths(mounted, spec['score_pack'], inputs)
+        with patch('run_sonic_val_analysis_v35.guard'), self.assertRaisesRegex(ValueError, 'private version-one'):
+            score_pack_spec(pack, table, lambda ref: dict(private=False, version=1), root=local)
+        index['source_table']['status_sha256'] = '0' * 64
+        save(dest / 'index.json', index)
+        with patch('run_sonic_val_analysis_v35.guard'), self.assertRaisesRegex(ValueError, 'source table input list'):
+            bind_score_pack(dest / 'index.json', spec, refs, root=local)
+
     def test_private_mounts_match_descriptor_digests(self):
         from sonic_val_private_tables_v35 import native_paths, packed_alias_paths, write_alias_pack
         root=self.paths['cache_dir']/'input'
