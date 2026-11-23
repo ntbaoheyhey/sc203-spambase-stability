@@ -169,26 +169,34 @@ class CapacityTests(unittest.TestCase):
         # All active owner sessions count, regardless of lane or manifest ownership.
         module=types.ModuleType('kagglesdk.kernels.types.kernels_api_service')
         module.ApiGetKernelRequest=type('Request',(),{})
-        refs=['baseline/sc203-c1-old','baseline/sc203-c4-new','baseline/unrelated']
+        module.ApiGetKernelSessionStatusRequest=type('StatusRequest',(),{})
+        refs=['baseline/sc203-c1-old','baseline/sc203-c4-new','baseline/unrelated','baseline/sc203-c4-done']
+        connections, observed = [], []
         class Client:
-            def __enter__(self):return self
+            def __enter__(self):
+                connections.append(self)
+                return self
             def __exit__(self,*_):pass
             @property
             def kernels(self):return self
             @property
             def kernels_api_client(self):return self
+            def get_kernel_session_status(self, request):
+                observed.append(request.user_name + '/' + request.kernel_slug)
+                name = 'COMPLETE' if request.kernel_slug == 'sc203-c4-done' else 'QUEUED'
+                return types.SimpleNamespace(status=types.SimpleNamespace(name=name))
             def get_kernel(self,request):
                 return types.SimpleNamespace(metadata=types.SimpleNamespace(enable_gpu=True,enable_tpu=False))
         class API:
             def kernels_list(self,**kw):
                 return [types.SimpleNamespace(ref=r) for r in refs[:1] if kw['page']==1] + [
                     types.SimpleNamespace(ref=r) for r in refs[1:] if kw['page']==2]
-            def kernels_status(self,ref):
-                return types.SimpleNamespace(status=types.SimpleNamespace(name='QUEUED'))
             def build_kaggle_client(self):return Client()
         with patch.dict(sys.modules,{module.__name__:module}):
             from live_capacity_c4 import live_capacity
             result=live_capacity('baseline',API(),sleep=lambda _:None)
+        self.assertEqual(len(connections), 1)
+        self.assertCountEqual(observed, refs)
         self.assertEqual(result['gpu'],3)
         self.assertEqual(result['cpu'],1)
         self.assertTrue(result['fully_paginated'])

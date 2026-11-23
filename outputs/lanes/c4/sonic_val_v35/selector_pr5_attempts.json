@@ -69,7 +69,7 @@
       "pr5_manifest": null,
       "pr5_wall_from_load_s": null,
       "pr5_s_per_new_audio_s": null,
-      "initial_manifest": {
+      "pending_manifest": {
         "path": "selector_pr5/manifest.json",
         "sha256": "f1fb0e8369f9b6ea85a85e11baf4f7967a30d2bfb1d938c22776ccb88b95be10",
         "status": "PARTIAL",
@@ -79,7 +79,55 @@
         "new_audio_s": 0,
         "setup_s": null,
         "model_load_s": null,
-        "initialization_wall_s": 4.304e-06
+        "reported_pr5_worker_wall_s": 4.304e-06,
+        "clock_process_attribution": "UNVERIFIED"
+      }
+    },
+    {
+      "ref": "doanemily/sc203-c2-v35-selector-pr5-timing-r2",
+      "version": 1,
+      "quality_input": false,
+      "requested_rows": 168,
+      "ready_rows": 0,
+      "successful_native_audio_s": 0.0,
+      "allocation_check": {
+        "role": "separator_selection",
+        "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+        "protocol": "C4-v35-015",
+        "active_device": "cuda:0",
+        "batch_rows": 1,
+        "requested_rows": 168,
+        "driver_devices": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "cuda_devices": [
+          "Tesla T4"
+        ],
+        "status": "ALLOCATION_MISMATCH",
+        "reason": "TWO_T4_REQUIRED_BEFORE_PR5",
+        "allocation_check_s": 2.221024818,
+        "allocation_check_gpu_hours": 0.0012339026766666668,
+        "started_pr5": false,
+        "n_rendered": 0,
+        "path": "selector_pr5/hardware_check.json",
+        "sha256": "ccdd65fbdb2a3ba56bdd14c50f912659dc4e5c119f62f88bfd1214ac520e0064"
+      },
+      "pr5_manifest": null,
+      "pr5_wall_from_load_s": null,
+      "pr5_s_per_new_audio_s": null,
+      "pending_manifest": {
+        "path": "selector_pr5/manifest.json",
+        "sha256": "9575c7d6069c7f595ad99927ce1337640fb0e0a7f3de61987ea75ced70917863",
+        "status": "PARTIAL",
+        "pending_rows": 168,
+        "new_rows": 0,
+        "reused_rows": 0,
+        "new_audio_s": 0,
+        "setup_s": null,
+        "model_load_s": null,
+        "reported_pr5_worker_wall_s": 4.988e-06,
+        "clock_process_attribution": "UNVERIFIED"
       }
     },
     {

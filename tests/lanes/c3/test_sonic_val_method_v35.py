@@ -11,7 +11,9 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'scripts/lanes/c3'),str(ROOT/'src/lanes/c3')]
 from run_sonic_eval_v35 import EVALUATION_SHA,PIN
 from run_sonic_selector_v35 import DESIGN,PIPELINE_SHA,REV
-from run_sonic_val_method_v35 import GRID,H,ROLE,SUPPORT,add_blend,add_hc1,indexed_manifests,released_rows
+from run_sonic_val_method_v35 import (
+    GRID, H, ROLE, SUPPORT, add_blend, add_hc1, indexed_manifests, released_rows, unresolved_releases,
+)
 from sonic_val_method_scores_v35 import measure_vocal_arms,public_status,waveform_identity,write_normalized
 from sonic_val_population_v35 import git
 
@@ -69,6 +71,27 @@ class PrimaryMethodInputs(unittest.TestCase):
         add_blend(v,self.b,self.pipeline,{'control'},[])
         self.assertEqual(len(v[self.key]['arms']),14)
         self.assertNotIn('S',v[self.key]['arms'])
+
+    def test_overlapping_releases_preserve_only_unresolved_arm_reasons(self):
+        partial = deepcopy(self.b)
+        final = deepcopy(self.b)
+        for row in partial['rows']:
+            row.update(status='PENDING', reason='Awaiting waveform')
+        next(row for row in final['rows'] if row['alpha'] == .10).update(
+            status='ERROR', reason='Render failed')
+        hc1_pending = deepcopy(self.h)
+        hc1_pending['rows'][0].update(status='PENDING', reason='Awaiting H-C1')
+        for manifests in ((partial, final), (final, partial)):
+            rows, missing = self.rows('vocal')
+            ready = add_hc1(rows, hc1_pending, self.hc1, self.upstream, self.pipeline, {'render'}, missing)
+            for manifest in manifests:
+                ready.update(add_blend(rows, manifest, self.pipeline, {'control'}, missing))
+            ready.update(add_hc1(rows, self.h, self.hc1, self.upstream, self.pipeline, {'render'}, missing))
+            self.assertIn((self.key, 'S'), ready)
+            self.assertIn((self.key, 'X'), ready)
+            self.assertNotIn('X', rows[self.key]['arms'])
+            self.assertEqual(unresolved_releases(missing, ready),
+                             [[self.key, 'BLEND_010', 'Awaiting waveform | Render failed']])
 
     def test_publication_index_skips_a_completed_but_unreleased_checkpoint(self):
         import hashlib

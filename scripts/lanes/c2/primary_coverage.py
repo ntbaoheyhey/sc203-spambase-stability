@@ -1,6 +1,7 @@
 """Report frozen H-C1 execution and analysis coverage from local VAL job metadata."""
 import argparse
 from collections import defaultdict
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ from package_v34 import C2_ROUND2_FREEZE
 ANALYSIS_COMMIT = "541cd94dc9a4ac648ef8da477e4a5c164ccd1180"
 ANALYSIS_FILE = "docs/v35/sonic_val/evaluation_c1_186.jsonl"
 ANALYSIS_SHA = "34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d"
+RECORDING_LINKS = "outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-train-recording-id7-r1/pairs.csv"
 
 
 def primary_populations():
@@ -64,6 +66,24 @@ def job_keys(folder, execution):
     return requested, ready
 
 
+def excluded_recordings(execution, excluded):
+    groups = {}
+    for key in sorted(excluded):
+        sid = execution[key]["source_id"]
+        groups.setdefault(sid, {"row_ids": [], "verified_train_links": []})["row_ids"].append(key)
+    if not groups:
+        return groups
+    pairs = csv.DictReader(at(ANALYSIS_COMMIT, RECORDING_LINKS).decode().splitlines())
+    for pair in pairs:
+        if pair["verdict"] == "VERIFIED_MATCH" and pair["val_id"] in groups:
+            groups[pair["val_id"]]["verified_train_links"].append(
+                {"train_id": pair["train_id"], "reason": pair["reason"]}
+            )
+    if any(not group["verified_train_links"] for group in groups.values()):
+        raise ValueError("Excluded C1-186 inputs lack a verified link in the pinned recording table")
+    return groups
+
+
 def primary_coverage(folders, *, by_shard=False):
     execution, eligible = primary_populations()
     requested, ready = set(), set()
@@ -83,7 +103,9 @@ def primary_coverage(folders, *, by_shard=False):
 
     report = dict(
         execution_roster=dict(decision="C1-171", commit=EVAL_COMMIT, path=EVAL_FILE, sha256=EVAL_SHA),
-        analysis_roster=dict(decision="C1-186", commit=ANALYSIS_COMMIT, path=ANALYSIS_FILE, sha256=ANALYSIS_SHA),
+        analysis_roster=dict(decision="C1-186", commit=ANALYSIS_COMMIT, path=ANALYSIS_FILE,
+                             sha256=ANALYSIS_SHA, recording_links_path=RECORDING_LINKS),
+        excluded_input_recordings=excluded_recordings(execution, requested - eligible),
         focus_or_vocal=both_grids(set(execution)),
         vocal=both_grids({k for k, row in execution.items() if row["vocal_label"] == "vocal"}),
     )

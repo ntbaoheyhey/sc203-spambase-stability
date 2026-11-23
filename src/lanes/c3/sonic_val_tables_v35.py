@@ -139,8 +139,13 @@ class ValTables:
             if 'arm' in fields:
                 hashes = measurement_hashes(r) if finite(r,paired_metric) is not None else (None,None)
                 r = dict(r,paired_measurement_hashes=hashes)
-            if key in result and result[key]!=r:
-                old=result[key]
+            old = result.get(key)
+            if old is not None and old.get('release_missing', False) != r.get('release_missing', False):
+                # An observed waveform supersedes an earlier release notice, even if a metric failed.
+                if r.get('release_missing'):
+                    continue
+                old = None
+            if old is not None and old != r:
                 for field in ('recipe','input_sha256'):
                     if field in old and field in r and old[field]!=r[field]:
                         raise ValueError('Conflicting VAL waveform or recipe for the same key')

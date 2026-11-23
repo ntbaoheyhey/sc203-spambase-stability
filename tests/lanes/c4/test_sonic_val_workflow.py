@@ -346,6 +346,25 @@ class SelectorTimes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicts with its hardware"):
             timing.pr5_attempt_history(self.ids, [], [self.stage], [dict(check, started_pr5=False)])
 
+    def test_timing_reexport_preserves_the_published_quality_render(self):
+        job = dict(ref="c2/quality", version=1, sha256="a" * 64)
+        history = dict(attempts=[])
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            row = dict(quality_chain=json.dumps({"c2": [job]}), measured_chain="quality")
+            timing.write_timing(dest, [row], [{"track": "fixture"}], history)
+            for omitted_or_changed in ([], [dict(job, sha256="b" * 64)]):
+                before = (dest / "selector_timing.csv").read_bytes()
+                replacement = dict(row, quality_chain=json.dumps({"c2": omitted_or_changed}))
+                with self.assertRaisesRegex(ValueError, "previously published C2 quality render"):
+                    timing.write_timing(dest, [replacement], [{"track": "fixture"}], history)
+                self.assertEqual((dest / "selector_timing.csv").read_bytes(), before)
+            timing.write_timing(dest, [dict(row, measured_chain="replicate")], [{"track": "fixture"}], history)
+            with (dest / "selector_timing.csv").open() as stream:
+                saved, = csv.DictReader(stream)
+            self.assertEqual(saved["measured_chain"], "replicate")
+            self.assertEqual(json.loads(saved["quality_chain"])["c2"], [job])
+
     def test_stopped_preflight_keeps_its_pending_manifest_outside_render_clocks(self):
         check = dict(timing.load_pr5_check(), ref=self.stage["ref"], requested_rows=len(self.ids),
                      image=self.stage["hardware"]["image"])
@@ -357,16 +376,28 @@ class SelectorTimes(unittest.TestCase):
         history = timing.pr5_attempt_history(self.ids, [], [], [check, check], initial_manifests=[stage, stage])
         item, = history["attempts"]
         self.assertEqual((item["ready_rows"], item["successful_native_audio_s"]), (0, 0))
-        self.assertEqual(item["initial_manifest"]["sha256"], stage["file_sha256"])
-        self.assertEqual(item["initial_manifest"]["initialization_wall_s"], 0.000004304)
-        self.assertEqual(item["initial_manifest"]["pending_rows"], len(self.ids))
+        proof = item["pending_manifest"]
+        self.assertEqual(proof["sha256"], stage["file_sha256"])
+        self.assertEqual(proof["reported_pr5_worker_wall_s"], 0.000004304)
+        self.assertEqual(proof["clock_process_attribution"], "UNVERIFIED")
+        self.assertNotIn("initialization_wall_s", proof)
+        self.assertEqual(proof["pending_rows"], len(self.ids))
         self.assertTrue(all(item[k] is None for k in ("pr5_manifest", "pr5_wall_from_load_s", "pr5_s_per_new_audio_s")))
         for invalid in [dict(stage, model_load_s=1), dict(stage, n_new=1), dict(stage, rows=self.stage["rows"])]:
             with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "stopped hardware check"):
                 timing.pr5_attempt_history(self.ids, [], [], [check], initial_manifests=[invalid])
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
+            legacy_item = dict(item)
+            legacy_item.pop("pending_manifest")
+            legacy_item["initial_manifest"] = dict(path=proof["path"], sha256=proof["sha256"],
+                                                   initialization_wall_s=0.000004304)
+            legacy = dict(history, attempts=[legacy_item])
+            timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], legacy)
             timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], history)
+            saved, = json.loads((dest / timing.PR5_HISTORY).read_bytes())["attempts"]
+            self.assertNotIn("initial_manifest", saved)
+            self.assertEqual(saved["pending_manifest"], proof)
             check_only = timing.pr5_attempt_history(self.ids, [], [], [check])
             with self.assertRaisesRegex(ValueError, "Include previously published"):
                 timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], check_only)

@@ -145,6 +145,7 @@ def add_hc1(rows, manifest, render_ref, upstream, freeze, owners, missing, *, re
         if read_arm is None:
             raise ValueError('Compact H-C1 release requires its original HTDemucs row report')
         released = bind_hc1_format(released, read_arm())
+    ready = set()
     for r in released:
         key = r['row_id']
         item = rows[key]
@@ -162,6 +163,8 @@ def add_hc1(rows, manifest, render_ref, upstream, freeze, owners, missing, *, re
                 or r['measurement_version']!=loc['version']):
             raise ValueError('H-C1 waveform differs from its actual generating attempt')
         add_arm(item,H,loc)
+        ready.add((key, H))
+    return ready
 
 
 def add_blend(rows, manifest, freeze, owners, missing):
@@ -171,6 +174,7 @@ def add_blend(rows, manifest, freeze, owners, missing):
             or manifest['evaluation_roster_sha256']!=EVALUATION_SHA or manifest['scoring_support']!=SUPPORT
             or manifest['kernel_ref'].split('/')[0] not in owners):
         raise ValueError('Expected a frozen VAL blend delivery')
+    ready = set()
     for r in manifest['rows']:
         key = r['row_id']
         if key not in rows:
@@ -189,11 +193,24 @@ def add_blend(rows, manifest, freeze, owners, missing):
         if level in (0,100):
             if r['alias_of']!=arm or r['audio']!=item[arm.lower()]:
                 raise ValueError('Incorrect VAL blend endpoint alias for '+key)
-            continue
-        if r['alias_of'] is not None:
-            raise ValueError('Interior blend node marked as an alias')
-        loc = checked_audio(r['audio'],owners,'sc203-c4-v35-val-blend-',f'c4-val-blend/{key}/a{level:03d}.wav')
-        add_arm(item,arm,loc)
+        else:
+            if r['alias_of'] is not None:
+                raise ValueError('Interior blend node marked as an alias')
+            loc = checked_audio(r['audio'],owners,'sc203-c4-v35-val-blend-',f'c4-val-blend/{key}/a{level:03d}.wav')
+            add_arm(item,arm,loc)
+        ready.add((key, arm))
+    return ready
+
+
+def unresolved_releases(missing, ready):
+    """Keep the distinct reasons for each slot unavailable in every input manifest."""
+    reasons = {}
+    for key, arm, reason in missing:
+        slot = (key, arm)
+        if slot not in ready:
+            reasons.setdefault(slot, set()).add(reason or '')
+    return [[key, arm, ' | '.join(sorted(filter(None, messages)))]
+            for (key, arm), messages in sorted(reasons.items())]
 
 
 def indexed_manifests(index_path, shards):
@@ -237,6 +254,7 @@ def specification(args):
     freeze = json.loads(frozen('docs/v35/sonic_val/pipeline.json'))
     upstream = dict(ref=shared['ref'],version=1,path='val_eval_pr5/manifest.json',sha256=digest)
     inputs=[]
+    ready = set()
     for render_ref,path in args.hc1:
         raw=Path(path).read_bytes()
         descriptor = dict(ref=render_ref, version=1, path='hc1_val/manifest.json',
@@ -246,8 +264,8 @@ def specification(args):
             descriptor['arm_report'] = dict(ref=render_ref, version=1, path='hc1_val/arms/htdemucs.json',
                                             sha256=report_sha)
             return report
-        add_hc1(rows,json.loads(raw),render_ref,upstream,freeze,leases['C2'],missing,
-                read_arm=load_arm)
+        ready.update(add_hc1(rows,json.loads(raw),render_ref,upstream,freeze,leases['C2'],missing,
+                             read_arm=load_arm))
         inputs.append(descriptor)
     paths=list(args.blend)
     if args.blend_index:
@@ -257,7 +275,7 @@ def specification(args):
         manifest=json.loads(raw)
         if not any(r['row_id'] in rows for r in manifest['rows']):
             continue
-        add_blend(rows,manifest,freeze,leases['C4'],missing)
+        ready.update(add_blend(rows,manifest,freeze,leases['C4'],missing))
         inputs.append(dict(ref=manifest['kernel_ref'],version=1,path='c4-val-blend/manifest.json',sha256=hashlib.sha256(raw).hexdigest()))
     rows = {key:item for key,item in rows.items() if item['arms']}
     if not rows:
@@ -301,7 +319,7 @@ def specification(args):
     spec = dict(account=args.owner,design=PIN,recipe=recipe,kind=args.kind,population=role,stage=stage_ref,
                 rows=rows,catalog={item['source_id']:dict(credited_artist='') for item in rows.values()},
                 pin=pin,bundle=bundle,components=components,files=files,resume=args.resume,
-                missing_at_release=missing,worker_seconds=args.seconds-300)
+                missing_at_release=unresolved_releases(missing, ready),worker_seconds=args.seconds-300)
     return spec,sorted(refs),datasets,worker
 
 

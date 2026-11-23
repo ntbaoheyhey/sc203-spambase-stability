@@ -1,6 +1,7 @@
 """Maintain one experimental RUNS.csv row per Kaggle ref."""
 import csv
 import fcntl
+import hashlib
 import json
 import os
 import subprocess
@@ -21,6 +22,21 @@ def failed_device_count(folder):
         except (TypeError, ValueError, KeyError):
             pass
     return None
+
+
+def ext_allocation_failure(folder, result):
+    preflight = folder/'collected/iad-train/gpu_preflight.json'
+    outcome = preflight.with_name('result.json')
+    if result.get('stage') != 'runtime' or not preflight.is_file() or not outcome.is_file():
+        return None
+    probe = json.loads(preflight.read_bytes())
+    failure = json.loads(outcome.read_bytes())
+    if (failure.get('status') != 'ERROR_GPU_ALLOCATION' or failure.get('stage') != 'GPU_PREFLIGHT'
+            or probe.get('pass') is not False):
+        return None
+    return dict(status=failure['status'], cuda_devices=probe['device_count'],
+                allocation_check_s=failure['wall_s'], worker_wall_s=result['wall_s'],
+                n_ready=0, reused=0, render_gpu_hours=0)
 
 
 def record_run(root, folder, manifest):
@@ -78,6 +94,10 @@ def record_run(root, folder, manifest):
         progress_path = folder/'collected/iad-render-runtime/progress.json'
         groups = json.loads(progress_path.read_text())['segments'] if progress_path.is_file() else []
         count = len({s for group in groups for s in group['sources']}) if groups else ''
+    if manifest.get('ext_preflight'):
+        details = manifest['ext_preflight']
+        count, status = 0, details['status']
+        hours, basis = manifest['gpu_hours'], manifest['gpu_hours_basis']
     if manifest.get('pr5_timing_request') == 'C1-190':
         details = manifest.get('pr5_timing', {'n_ready': 0})
         count, status = details.get('n_sources', 0), details.get('status', manifest['status'])
@@ -91,6 +111,10 @@ def record_run(root, folder, manifest):
     package = str((folder/'run.py').relative_to(root))
     package_pin = subprocess.check_output(
         ['git','log','-1','--format=%H','--',package],cwd=root,text=True).strip()
+    if package_pin and manifest.get('original_prepared_ref'):
+        prior = subprocess.check_output(['git','show',package_pin + ':' + package],cwd=root)
+        if hashlib.sha256(prior).hexdigest() != manifest['script_sha256']:
+            package_pin = ''
     config = 'Numerical code ' + manifest['code_commit']
     if not package_pin and manifest.get('script_sha256'):
         config = f"Base {manifest['code_commit']}, packaged script SHA256 {manifest['script_sha256']}"

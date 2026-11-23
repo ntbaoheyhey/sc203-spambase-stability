@@ -50,6 +50,23 @@ C3 đã giao 418/418 cặp X/S trên 72 bài, trong đó có 399 biến thể vo
 
 Trong lượt v008, C4 đã tạo 196 WAV nội điểm cho 14 biến thể mới và tái dùng 112 khóa e001 của bảy biến thể. C3 nhận manifest v1 FINAL với 336 khóa trên 21 biến thể qua C4-VAL-v008-962c0e92b6db-r1. Mức tăng của chỉ mục là 224 khóa. [Kết quả worker v008](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v008-962c0e92b6db-r1/collected/c4-val-blend/result.json)
 
+V030 đã giao 144/320 khóa cho C3 trên ba bài/chín biến thể của e002–e004. Có 126 WAV nội điểm và 18 alias. 176 khóa còn lại thuộc 11 biến thể e005–e008. Khi các hàng đó được phát hành, worker dùng lại chín hàng đã hoàn tất từ manifest v1 có SHA-256 `9b5d9a6eac62cf06420c29704e00dc1015e6d07be7f2345d0c6c1631211b2cd2`. [Kết quả worker v030](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v030-962c0e92b6db-r1/collected/c4-val-blend/result.json)
+
+## Đầu vào e005–e012 và chỉ mục C1-198
+
+C3 đã phát hành X/S cho toàn bộ 279 bài và 1.580 biến thể của C1-171. Mẫu phân tích C1-186 có đủ 275 bài và 1.562 biến thể, trong đó có 211 bài và 1.477 biến thể vocal. Chỉ mục C1-198 ghi locator native, PR5 và codec của bốn nhóm, SHA-256 `2eb27b343d5e0a98bbbc152e4326483dedcf4b7eb4e94e4ec6e14304ecbf1df0`. [Chỉ mục đầu vào do C1 khóa](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e283c4a1e182827f13a827f401718ec752c1ad5e/docs/v35/sonic_val/pr5_releases.json)
+
+| Nhóm | Ref Kaggle v1 | SHA-256 của val_eval_pr5/manifest.json | Bài / hàng thực thi | Bài / hàng phân tích | Khóa BLEND dự kiến, thực thi / phân tích |
+|---|---|---|---:|---:|---:|
+| e005–e008 | `vanthinhh/sc203-c3-v34-val-eval-pr5-e005-e008-r1` | `11da8a5ce40c4720270def12b206e58184ca0fe88323600c9a2d86f892f92da9` | 96 / 504 | 94 / 495 | 8.064 / 7.920 |
+| e009–e012 | `cementtttt/sc203-c3-v34-val-eval-pr5-e009-e012-r1` | `737d3deba03658d695e4fbffbfd71720709050dd76db22bc515130a461355889` | 87 / 517 | 85 / 508 | 8.272 / 8.128 |
+
+E005–e008 có 65 bài/455 biến thể vocal hợp lệ. E009–e012 có 70 bài/490 biến thể vocal hợp lệ. C4 giữ từng row_id trong lô thực thi gốc, kể cả 18 hàng nằm ngoài mẫu phân tích. Hai nhóm cuối đã đóng gói theo v030–v057 và v058–v084. V030 bổ sung 11 hàng và tái dùng chín hàng đã giao. Chỉ mục đầu ra ghi riêng số khóa C3 thực sự nhận ở mỗi lô. [Chỉ mục bàn giao BLEND](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+Lượt bổ sung v030 đã giao đủ 320/320 khóa. C4 giữ nguyên 144 bản ghi row_id/alpha từ e002–e004 và thêm 176 khóa từ 11 hàng mới, gồm 154 WAV và 22 alias. Manifest FINAL có SHA-256 `cd1a7cdf151f7c7e02b4fb6d0c84175dc79b9174f240ee3c8474012ff9184a2b`. [Kết quả bổ sung v030](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v030-f09cc5c23dcb-r1/collected/c4-val-blend/result.json)
+
+C3 đã nhận lô đầu của e009–e012 qua C4-VAL-v058-5b346ac4ab2c-r1. V058 giao đủ 336/336 khóa trên ba bài/21 biến thể, gồm 294 WAV và 42 alias, dùng 0 GPU-giờ. [Kết quả v058](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v058-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
+
 ## Sử dụng runner với bản phát hành kế tiếp
 
 **Dữ liệu giao từ C3.** C4 cần locator private có ref, version và path của JSON chứa đúng X và S dùng cho H-C1. Runner đọc `design_commit=e86c43c5171c26214ea84aa6e76497b2f732548b`, `revision=04cc0dd51ff748b41373308d9ee152796c840233`, `role=held_out_for_design`, `status` và `rows`. Mỗi hàng mang row_id, source_id, prompt, mảng types theo đúng thứ tự, status, reason, x và s. Với hàng READY, hai locator phải có phiên bản. C4 cũng nhận pin phát hành C1-171 ở design_commit và digest roster C1-171 thay cho trường revision. Worker đối chiếu digest của chính JSON trên Kaggle. Chỉ mở FLAC X gốc và WAV S PCM16 đọc lại. Mọi nút dùng cùng gain và đoạn [0, 1.320.960) của 1.323.000 khung stereo 44,1 kHz. Hai đầu mút trỏ về tệp gốc. 14 nội điểm dùng cùng hàm float64 và WAV FLOAT32 của FREEZE. [Runner](../../../scripts/lanes/c4/ext_blend_v35.py) · [Bằng chứng 16 nút trên DEV_FIT](EXT_BLEND_v35.md)
@@ -74,7 +91,8 @@ Bộ nộp, lệnh kiểm trạng thái và bộ thu lần lượt giữ cùng m
 ~~~sh
 r3_check=../lane-c3-verify/outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-pr5-24-r3/hardware_check.json
 c2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/hardware_check.json
-python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --output outputs/lanes/c4/sonic_val_v35
+c2_r2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r2/collected/selector_pr5/hardware_check.json
+python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Truyền từng lượt bổ sung bằng cách lặp lại đối số tương ứng. Cột `post_pr5_wall_s` gồm nạp mô hình và I/O của C2. Cột `full_staged_s` cộng thời gian này với `pr5_worker_wall_s − setup_s` của lượt PR5 thực tế, gồm nạp PR5, dựng S và xuất latent trung gian. Hai chặng có biên đo rời nhau, kể cả khi cùng một phiên bản kernel chạy cả hai theo C1-190. Lần đo trọn pipeline bằng một đồng hồ có cột riêng. Mỗi bảng theo dõi số hàng so được và ref/version gốc. [Phép thử công thức, resume và dữ liệu thiếu](learn/sonic_val_timing_v35.md)
@@ -96,11 +114,11 @@ Theo C1-181, C3 dự kiến dùng `cementtttt/sc203-c3-v34-val-selector-pr5-24-r
 Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắn với bộ render chất lượng và cộng thời gian từ các worker đo thực. Lặp lại đối số tương ứng cho từng lần thử có đóng góp. Nếu cùng một lần chạy phục vụ hai mục đích, có thể dùng cùng bằng chứng cho cả hai.
 
 ~~~sh
-python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --output outputs/lanes/c4/sonic_val_v35
+python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Theo C2-207, chuỗi chất lượng dùng PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1 đã phát hành. C2 dự kiến render ba arm tại `doanemily/sc203-c2-v35-selector-val24-r1`. Chuỗi đo đăng ký dự kiến đi từ `cementtttt/sc203-c3-v34-val-selector-pr5-24-r2` tới `doanemily/sc203-c2-v35-selector-val24-timing-r1`. Đó là trạng thái kế hoạch tại thời điểm C2-207. Khi có kết quả, đầu vào của bảng là manifest PR5 của từng chuỗi cùng các thư mục `outputs/lanes/c2/jobs/c2-v35-selector-val24-r1` và `outputs/lanes/c2/jobs/c2-v35-selector-val24-timing-r1` trong checkout C2. Kiểm ref/version/SHA mà từng job thực sự đọc, rồi thêm các lượt thực tế nếu có retry. C3 chấm bản phối từ chuỗi chất lượng.
 
 C3-VAL24-TIMING-ISSUED-R2-C4 ghi nhận cementtttt/sc203-c3-v34-val-selector-pr5-24-r2 v1 được nộp lúc 18:40 UTC. Theo C1-189, driver thấy hai T4 và CUDA thấy một. R2 dừng trước PR5, đã dùng 2,14293675 giây kiểm thiết bị và tạo 0/168 hàng. C4 ghi chi phí này một lần. Downstream đo thời gian của C2 cần manifest PR5 thực tế hoàn tất đủ 168 hàng theo cấu hình đăng ký. [Lịch sử các lần thử](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json) · [Chi phí r2 và r3 theo C1-189/190](SELECTOR_TIMING_v35.md#chi-phí-kiểm-thiết-bị-theo-c1-189-và-c1-190)
 
-C2-212 xác nhận lượt chất lượng `doanemily/sc203-c2-v35-selector-val24-r1` v1 đã nộp với PR5 vanthinhh r1 v1 và đúng SHA-256 nêu trên. Lúc 20:03 UTC, lượt này ở QUEUED và đã giao 0/504 bản phối. Sau khi C2 giao `selector/manifest.json`, `selector/timing.csv` và `selector/result.json`, C4 sẽ dùng các hàng và đồng hồ của chính lượt này. Phép thử DEV_FIT của ba bộ tách đã có [bảng thời gian theo bộ tách và theo bài](SELECTOR_TIMING_v35.md#đo-sau-pr5-trên-mẫu-phát-triển-dev_fit).
+C2-233 đã giao đủ 504 bản phối selector trên 168 biến thể và 24 bài. C4 dùng đồng hồ nguyên gốc của từng arm để lập 72 hàng theo bài. PR5 chất lượng dùng một T4, C2 dùng một thiết bị trong hai T4 được cấp. Cột thời gian toàn chuỗi so sánh được còn thiếu. [Bảng thời gian VAL theo C4-v35-015](SELECTOR_TIMING_v35.md#thời-gian-phục-hồi-trên-mẫu-chọn-val)
