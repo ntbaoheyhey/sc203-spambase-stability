@@ -524,6 +524,43 @@ class SelectorTimes(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unbound manifest differs"):
                 timing.adjacent_pr5_evidence(root / "hardware_check.json", check)
 
+    def test_collected_preflight_requires_the_reports_listed_by_its_owner(self):
+        ref = "owner/selector-pr5"
+        hardware = json.dumps(dict(ref=ref, version=1, started_pr5=False)).encode()
+        pair = json.dumps(dict(ref=ref, version=1, diagnostic_wall_s=14.5)).encode()
+        child = b'{"observation":"child"}'
+        data = {"hardware_check.json": hardware, "device_pair.json": pair, "gate_child.json": child}
+        check = dict(json.loads(hardware), file_sha256=hashlib.sha256(hardware).hexdigest())
+        with tempfile.TemporaryDirectory() as tmp:
+            job = Path(tmp) / "timing-r4"
+            folder = job / "collected/selector_pr5"
+            folder.mkdir(parents=True)
+            path = folder / "hardware_check.json"
+            path.write_bytes(hardware)
+            ledger = job / "manifest.json"
+            outputs = [dict(path=f"collected/selector_pr5/{name}", sha256=hashlib.sha256(raw).hexdigest())
+                       for name, raw in data.items()]
+            outputs.append(dict(path="collected/other/gate_child.json", sha256="0"*64))
+            record = dict(kernel_ref=ref, version=1, outputs=outputs)
+            ledger.write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, r"device_pair.json.*gate_child.json"):
+                timing.adjacent_pr5_evidence(path, check)
+            (folder / "device_pair.json").write_bytes(pair)
+            (folder / "gate_child.json").write_bytes(child + b"\n")
+            with self.assertRaisesRegex(ValueError, hashlib.sha256(child).hexdigest()):
+                timing.adjacent_pr5_evidence(path, check)
+            (folder / "gate_child.json").write_bytes(child)
+            report, pending = timing.adjacent_pr5_evidence(path, check)
+            self.assertEqual(report["diagnostic_wall_s"], 14.5)
+            self.assertIsNone(pending)
+            ledger.write_text(json.dumps(dict(record, version=2)))
+            with self.assertRaisesRegex(ValueError, "different releases"):
+                timing.adjacent_pr5_evidence(path, check)
+            ledger.unlink()
+            (folder / "gate_child.json").unlink()
+            report, _ = timing.adjacent_pr5_evidence(path, check)
+            self.assertEqual(report["file_sha256"], hashlib.sha256(pair).hexdigest())
+
     def test_after_load_failed_retry_charges_wall_once_and_keeps_unique_audio(self):
         import copy
         self.stage.update(stage_ref="c3/native", stage_sha256="a"*64, pipeline_sha256="b"*64,

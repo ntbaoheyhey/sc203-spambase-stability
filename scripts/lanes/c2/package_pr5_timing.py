@@ -7,6 +7,7 @@ import re
 from tempfile import TemporaryDirectory
 
 from dispatch_io_c2 import read_json, write_json
+from pr5_boundary_clock import shared_clock_evidence
 
 ROOT = Path(__file__).resolve().parents[3]
 REF = 'doanemily/sc203-c2-v35-selector-pr5-timing-r1'
@@ -19,6 +20,7 @@ ISSUED_PACKAGES = {
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4': '08041ba7d673ff68ea749bd95e6af9c6128cc596972a4f0842d0df5f5fdc4e0c',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r5': '7860ac9281e7f90bc22313a785474fe4b292788cad828c9181393a3ad41bffb4',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6': 'fcf32a30517a97ea7c474b695a9c23f47fb500a0e378685133cf3219226c63b4',
+    'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7': 'ced6123beaac97782f9b562d12fdb19fcb6042ebb93f4cea2f15630fd6fa02a5',
 }
 PR5_PIN = '83ce298eac92c06251fcd123d2893c618c89d58a'
 
@@ -132,7 +134,7 @@ def device_pair_evidence(collected, package):
     return result
 
 
-def spawn_mask_evidence(path, child, pr5_entry):
+def spawn_mask_evidence(path, child, pr5_entry, shared_clock=False):
     if not path.is_file():
         return dict(gate_spawn_status='MISSING')
     raw = path.read_bytes()
@@ -140,9 +142,18 @@ def spawn_mask_evidence(path, child, pr5_entry):
     result = dict(gate_spawn_status='UNBOUND', gate_spawn_sha256=hashlib.sha256(raw).hexdigest())
     if (any(spawn[k] != child[k] for k in ('ref', 'version', 'attempt_id'))
             or spawn['pid'] != child['ppid'] or spawn['pid'] != pr5_entry['pid']
-            or spawn['env_argument'] != 'inherited'
-            or not spawn['before_call_unix_ns'] <= child['started_unix_ns']
-                   <= child['ended_unix_ns'] <= spawn['after_call_unix_ns']):
+            or spawn['env_argument'] != 'inherited'):
+        return result
+    if shared_clock:
+        try:
+            start, end = spawn['call_start'], spawn['call_end']
+            points = [start['perf_ns'], child['started_perf_ns'], child['ended_perf_ns'], end['perf_ns']]
+            if (not all(type(ns) is int for ns in points) or points != sorted(points)
+                    or (start['unix_ns'], end['unix_ns']) != (spawn['before_call_unix_ns'], spawn['after_call_unix_ns'])):
+                return result
+        except (KeyError, TypeError):
+            return result
+    elif not spawn['before_call_unix_ns'] <= child['started_unix_ns'] <= child['ended_unix_ns'] <= spawn['after_call_unix_ns']:
         return result
     parent = spawn['mask']
     initial = child['initial_exec_mask']
@@ -151,13 +162,20 @@ def spawn_mask_evidence(path, child, pr5_entry):
         parent_pid=spawn['pid'], child_pid=child['pid'], pr5_entry=pr5_entry['cuda_visible_devices_at_entry'],
         before_spawn=parent, child_exec=initial, child_python_entry=entry,
         before_call_unix_ns=spawn['before_call_unix_ns'], after_call_unix_ns=spawn['after_call_unix_ns']))
+    if shared_clock:
+        envelope = spawn.get('shared', {})
+        if not isinstance(envelope, dict):
+            envelope = {}
+        result['mask_boundary']['shared_spawn'] = dict(sample=envelope.get('sample'), sha256=envelope.get('sha256'),
+                                                      call_start=start, call_end=end)
+        result['mask_boundary']['child_perf_ns'] = [child['started_perf_ns'], child['ended_perf_ns']]
     if (initial.get('status') == 'OBSERVED' and len(initial['values']) <= 1
             and 'libc' in parent and 'libc' in entry and entry['python'] == child['cuda_visible_devices_at_entry']):
         result['gate_spawn_status'] = 'OBSERVED'
     return result
 
 
-def parent_mask_evidence(path, report, check):
+def parent_mask_evidence(path, report, check, shared_clock=False):
     if not path.is_file():
         return dict(gate_parent_status='MISSING')
     raw = path.read_bytes()
@@ -174,10 +192,13 @@ def parent_mask_evidence(path, report, check):
               'before_driver', 'after_driver', 'before_spawn']
     if [row['stage'] for row in samples] != stages:
         return result
-    start, stop = trace['trace_start_unix_ns'], trace['trace_stop_unix_ns']
-    times = [start, *[row['unix_ns'] for row in samples], stop, boundary['before_call_unix_ns']]
-    if times != sorted(times) or any(not start <= row['unix_ns'] <= stop for row in trace['mapping_calls']):
-        return result
+    if shared_clock:
+        result.update(shared_clock_evidence(trace, boundary, check))
+    else:
+        start, stop = trace['trace_start_unix_ns'], trace['trace_stop_unix_ns']
+        times = [start, *[row['unix_ns'] for row in samples], stop, boundary['before_call_unix_ns']]
+        if times != sorted(times) or any(not start <= row['unix_ns'] <= stop for row in trace['mapping_calls']):
+            return result
     pre_gate = (trace['allocation_start_perf_ns'] - trace['trace_start_perf_ns']) / 1e9
     if pre_gate < 0 or pre_gate != trace['before_allocation_check_s']:
         return result
@@ -189,6 +210,8 @@ def parent_mask_evidence(path, report, check):
                   parent_before_allocation_s=pre_gate,
                   parent_before_allocation_gpu_hours=(pre_gate * len(check['driver_devices']) / 3600
                                                       if check.get('driver_devices') else None))
+    if shared_clock and result['shared_sample_status'] != 'OBSERVED':
+        result['gate_parent_status'] = 'PARTIAL'
     return result
 
 
@@ -255,9 +278,11 @@ def collection(folder, manifest):
                     started_unix_ns=child['started_unix_ns'], ended_unix_ns=child['ended_unix_ns'],
                     errors=child.get('errors', {}))
             if bound and 'gate_spawn_report' in package:
-                report.update(spawn_mask_evidence(collected / package['gate_spawn_report'], child, entry))
+                report.update(spawn_mask_evidence(collected / package['gate_spawn_report'], child, entry,
+                                                  shared_clock=package.get('shared_parent_clock', False)))
     if 'gate_parent_report' in package:
-        report.update(parent_mask_evidence(collected / package['gate_parent_report'], report, check))
+        report.update(parent_mask_evidence(collected / package['gate_parent_report'], report, check,
+                                           shared_clock=package.get('shared_parent_clock', False)))
     if pair and 'hardware_check.json' not in pair['bound_outputs']:
         return dict(report, status='UNBOUND_HARDWARE_CHECK')
     if not render_path.is_file():

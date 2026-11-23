@@ -1,6 +1,5 @@
 """CPU replay of the r6 allocation gate with a proposed shared parent observation."""
 import ast
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -14,42 +13,10 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/lanes/c2"))
 from package_gate_trace import unpack
 from package_pr5_timing import issued_package
+from pr5_boundary_clock import compare_samples, observe_once
 
 JOB = ROOT / "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6"
 RELEASE = JOB / "collected/selector_pr5"
-
-
-def digest(sample):
-    data = json.dumps(sample, sort_keys=True, separators=(",", ":"), allow_nan=False)
-    return hashlib.sha256(data.encode()).hexdigest()
-
-
-def observe_once(identity, read_mask, clock_pair):
-    before = clock_pair()
-    mask = read_mask()
-    after = clock_pair()
-    sample_id = f"{identity['attempt_id']}/{identity['pid']}/before_spawn/{before['perf_ns']}"
-    sample = dict(identity, sample_id=sample_id, read_start=before, read_end=after, mask=mask)
-    return {"sample": sample, "sha256": digest(sample)}
-
-
-def compare(parent, spawn, gate_start, gate_end, identity):
-    for record in (parent, spawn):
-        if digest(record["sample"]) != record["sha256"]:
-            raise ValueError("sample digest mismatch")
-        if any(record["sample"][key] != value for key, value in identity.items()):
-            raise ValueError("wrong attempt or parent")
-    if parent["sha256"] != spawn["sha256"] or parent["sample"]["sample_id"] != spawn["sample"]["sample_id"]:
-        raise ValueError("different parent samples")
-    sample = parent["sample"]
-    points = [gate_start, sample["read_start"], sample["read_end"],
-              spawn["call_start"], spawn["call_end"], gate_end]
-    monotonic = [point["perf_ns"] for point in points]
-    if monotonic != sorted(monotonic):
-        raise ValueError("invalid monotonic nesting")
-    gate_ns = monotonic[-1] - monotonic[0]
-    wall_ns = gate_end["unix_ns"] - gate_start["unix_ns"]
-    return gate_ns, wall_ns - gate_ns
 
 
 @pytest.fixture(scope="module")
@@ -121,20 +88,20 @@ def test_same_sample_across_wall_clock_steps(tmp_path, issued_functions, wall_st
     assert result["started_pr5"] is False and result["n_rendered"] == 0
     parent = json.loads(parent_path.read_bytes())
     spawn = json.loads(spawn_path.read_bytes())
-    gate_ns, divergence_ns = compare(parent, spawn, gate_start, gate_end, identity)
+    gate_ns, divergence_ns = compare_samples(parent, spawn, gate_start, gate_end, identity)
     assert gate_ns == round(result["allocation_check_s"] * 10**9)
     assert divergence_ns == wall_step_ns
 
     # A second read can have its own valid digest and still be the wrong sample.
     second = observe_once(identity, read_mask, Mock(side_effect=[call_start, call_start]))
     with pytest.raises(ValueError, match="different parent samples"):
-        compare(parent, dict(spawn, **second), gate_start, gate_end, identity)
+        compare_samples(parent, dict(spawn, **second), gate_start, gate_end, identity)
     with pytest.raises(ValueError, match="sample digest mismatch"):
-        compare(parent, dict(spawn, sample=second["sample"]), gate_start, gate_end, identity)
+        compare_samples(parent, dict(spawn, sample=second["sample"]), gate_start, gate_end, identity)
     with pytest.raises(ValueError, match="wrong attempt or parent"):
-        compare(parent, spawn, gate_start, gate_end, dict(identity, attempt_id="another-attempt"))
+        compare_samples(parent, spawn, gate_start, gate_end, dict(identity, attempt_id="another-attempt"))
     with pytest.raises(ValueError, match="invalid monotonic nesting"):
-        compare(parent, dict(spawn, call_end=read_end), gate_start, gate_end, identity)
+        compare_samples(parent, dict(spawn, call_end=read_end), gate_start, gate_end, identity)
 
 
 def test_r6_preserves_both_independent_readings():

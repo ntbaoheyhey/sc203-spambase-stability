@@ -78,13 +78,35 @@ def test_parent_markers_leave_the_r5_gate_and_numerical_worker_in_place():
     assert ast.dump(RemoveStageSamples().visit(tree)) == ast.dump(ast.parse(inner5))
 
 
+def test_shared_observation_preserves_all_168_inputs_and_the_registered_gate():
+    source6, p6 = build(parent_trace=True)
+    source7, p7 = build(shared_clock=True)
+    inner6, spec6, entry6 = unpack(unpack(source6)[1]["frozen_source"])
+    inner7, spec7, entry7 = unpack(unpack(source7)[1]["frozen_source"])
+    assert entry6 == entry7 and spec7 == dict(spec6, ref=p7["ref"])
+    assert len(spec7["items"]) == 168 and p7["image"] == p6["image"]
+    functions = [[node for node in ast.parse(inner).body if isinstance(node, ast.FunctionDef)]
+                 for inner in (inner6, inner7)]
+    mains6, mains7 = [[ast.dump(node) for node in group if node.name == "main"] for group in functions]
+    assert mains6 == mains7
+    old_gate, new_gate = [next(n for n in group if n.name == "timed_render") for group in functions]
+    text7 = ast.unparse(new_gate).replace("    gate_start = clock_pair(start)\n", "")
+    timing = ("    end = time.perf_counter_ns()\n"
+              "    status['gate_clock'] = dict(start=gate_start, end=clock_pair(end))\n"
+              "    elapsed = (end - start) / 1000000000.0")
+    assert text7.count(timing) == 1
+    assert text7.replace(timing, "    elapsed = (time.perf_counter_ns() - start) / 1000000000.0") == ast.unparse(old_gate)
+
+
 @pytest.mark.parametrize("mode,condition", [
     ("gate", "same"), ("gate", "cwd_module"), ("gate", "child_mask"),
     ("spawn", "same"), ("spawn", "parent_native_mask"), ("spawn", "parent_python_mask"), ("spawn", "child_mask"),
-    ("parent", "same"), ("parent", "parent_native_mask"), ("parent", "parent_python_mask"), ("parent", "child_mask")])
+    ("parent", "same"), ("parent", "parent_native_mask"), ("parent", "parent_python_mask"), ("parent", "child_mask"),
+    ("shared", "same"), ("shared", "parent_native_mask"), ("shared", "parent_python_mask"), ("shared", "child_mask")])
 def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condition, monkeypatch):
-    spawn_trace = mode in ("spawn", "parent")
-    source, package = build(spawn_trace=spawn_trace, parent_trace=mode == "parent")
+    parent_trace = mode in ("parent", "shared")
+    spawn_trace = mode == "spawn" or parent_trace
+    source, package = build(spawn_trace=spawn_trace, parent_trace=parent_trace, shared_clock=mode == "shared")
     destination = R3.with_name(package["ref"].split("/sc203-")[1])
     assert (destination / "run.py").read_text() == source
     assert issued_package(destination) == package
@@ -95,7 +117,7 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condi
             "    assert sys.getprofile() is None\n"
             "    (out / 'manifest.json').write_text(json.dumps(dict(ref=spec['ref'],version=1)))\n"
             "_frozen_pr5_main = fixture_render\n")
-    if mode == "parent":
+    if parent_trace:
         stub += "import os\nos.environ['C2_FIXTURE_UNRELATED']='fixture'\n"
     if condition == "parent_native_mask":
         stub += "import os\nos.putenv('CUDA_VISIBLE_DEVICES', '0')\n"
@@ -164,7 +186,7 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condi
     assert child["cuda_visible_devices_at_entry"] == ("0" if parent_masked or condition == "child_mask" else None)
     assert child["path0"] == "" and child["started_unix_ns"] <= child["ended_unix_ns"]
     assert package["gate_child_report"] == "selector_pr5/gate_child.json"
-    if mode == "parent":
+    if parent_trace:
         record = json.loads((out / "gate_parent.json").read_bytes())
         assert record["pid"] == pair["pr5_entry"]["pid"] and record["attempt_id"] == pair["attempt_id"]
         assert record["profile_state"] == "released"
@@ -196,10 +218,40 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condi
                                                 "libc": "0" if parent_masked else None}
             assert boundary["child_exec"] == {"status": "OBSERVED", "values": ["0"] if parent_masked else []}
             assert boundary["child_python_entry"] == {"python": "0", "libc": "0"}
-            if mode == "parent":
+            if parent_trace:
                 assert result["gate_parent_status"] == "OBSERVED" and result["last_parent_sample_matches_spawn"]
                 assert result["parent_mapping_call_count"] == int(condition == "parent_python_mask")
                 assert result["parent_before_allocation_gpu_hours"] == pytest.approx(result["parent_before_allocation_s"] * 2/3600)
+                if mode == "shared":
+                    assert result["shared_sample_status"] == "OBSERVED"
+                    assert result["parent_vs_exec"] == "MATCH"
+                    assert result["gate_elapsed_ns"] == round(gate["allocation_check_s"] * 10**9)
+                    spawn_record = json.loads((out/"gate_spawn.json").read_bytes())
+                    assert record["samples"][-1]["shared"] == spawn_record["shared"]
+                    assert spawn_record["call_start"]["perf_ns"] <= child["started_perf_ns"] <= child["ended_perf_ns"] <= spawn_record["call_end"]["perf_ns"]
+                    if condition == "child_mask":
+                        alternate = dict(boundary, child_exec={"status": "OBSERVED", "values": ["0"]})
+                        assert package_pr5_timing.shared_clock_evidence(record, alternate, gate)["parent_vs_exec"] == "DIFFERENT"
+                        # Replay an epoch step using the serialized CPU records. Their monotonic fields stay intact.
+                        for shift in (-35_900_000_000, 35_900_000_000):
+                            changed = json.loads(json.dumps(spawn_record))
+                            changed["after_call_unix_ns"] += shift
+                            changed["call_end"]["unix_ns"] += shift
+                            replay = tmp_path / "clock_step.json"
+                            replay.write_text(json.dumps(changed))
+                            limits = package_pr5_timing.spawn_mask_evidence(replay, child, pair["pr5_entry"], shared_clock=True)
+                            assert limits["gate_spawn_status"] == "OBSERVED"
+                            changed_gate = json.loads(json.dumps(gate))
+                            changed_gate["gate_clock"]["end"]["unix_ns"] += shift
+                            clocks = package_pr5_timing.shared_clock_evidence(record, limits["mask_boundary"], changed_gate)
+                            assert clocks["gate_elapsed_ns"] == result["gate_elapsed_ns"]
+                            assert clocks["gate_wall_minus_elapsed_ns"] == result["gate_wall_minus_elapsed_ns"] + shift
+                    broken = json.loads(json.dumps(record))
+                    broken["samples"][-1]["shared"]["sha256"] = "0" * 64
+                    (out/"gate_parent.json").write_text(json.dumps(broken))
+                    rejected = package_pr5_timing.collection(tmp_path, {"version": 1})
+                    assert rejected["shared_sample_status"] == "UNVERIFIED" and rejected["gate_parent_status"] == "PARTIAL"
+                    assert rejected["status"] == "ALLOCATION_MISMATCH" and rejected["n_ready"] == 0
                 record["attempt_id"] = "other"
                 (out/"gate_parent.json").write_text(json.dumps(record))
                 assert package_pr5_timing.collection(tmp_path, {"version": 1})["gate_parent_status"] == "UNBOUND"
