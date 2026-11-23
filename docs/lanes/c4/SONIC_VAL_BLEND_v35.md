@@ -96,6 +96,14 @@ Tại mốc C3-v35-094, e001–e005 đã có PQ, Mel-SSIM và Multi-Mel-SNR trê
 
 Ở C3-v35-093, mỗi bộ tách có đủ X/C/Cv/S trên 115 bài/802 biến thể vocal. Phép so H-C1 với BLEND trên giọng có số đo trên 19 bài/126 biến thể trước khi xét giao PQ. [Độ phủ giọng tại mốc C3-v35-093](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2ebf1983d5c3f0d40fda50250d57001300b14b45/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
 
+### Mẫu vocal chung của ba bộ tách
+
+C3-VAL-QUARTET-JOINT-SUPPORT-C1 xác nhận HTDemucs, SCNet-small và Mel-Band RoFormer KJ có đủ X/C/Cv/S cùng sàn hữu hạn trên **cùng 115 bài/802 biến thể vocal**. Có 114 bài đủ bảy biến thể và một bài e004 có bốn. Khi cần thông tin nghệ sĩ, mẫu còn 113 bài/788 biến thể với 111 tên ghi công. Số biến thể chung ở e001–e007 lần lượt là 133, 133, 140, 81, 126, 105 và 84. C3 đã phát hành bảng độ phủ tổng hợp, SHA-256 `afec324ccd86734089f11076bafcc6762dd632a4f3990702743d5e3c5bd3f48f`. [Bảng của C3 trên Kaggle private](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-val-tables-quartet-support-r1/output)
+
+Trên SonicMaster VAL, tham chiếu cho khoảng cách tới bản sạch là z(C), phần giọng do chính bộ tách z lấy từ bản phối sạch C. Phép so trên MedleyDB dùng stem giọng thu gốc V. [Thiết kế phép đo VAL](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/8572c90507d91cb6ebd2757af1fb4cb87d7098b8/docs/v35/SONIC_VAL_DESIGN.md#L35)
+
+Cả 802 hàng đều thuộc các shard e001–e007. H-C1 và lưới BLEND hiện có đủ đầu vào cho toàn bộ 889 hàng vocal C1-186 trong bảy shard này. Từ hai mẫu số đó, cả 802 hàng đã đo X/C/Cv/S đều có một bản H-C1 và đủ 16 mức BLEND trên cùng X/S, tổng cộng 802 bản H-C1 và 12.832 khóa BLEND. Trong phép so phương pháp, C3 xác định riêng số hàng đã đo đủ giọng và giao được PQ. [Độ phủ đầu vào theo shard](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
 ### Bàn giao e007
 
 C3 đã nhận đủ 16 mức BLEND của e007 lúc 09:18:01 UTC ngày 23/11. Lưới thực thi có 2.192 khóa trên 24 bài/137 biến thể. Trong mẫu C1-186, cả 23 bài/135 biến thể có đủ H-C1 và BLEND trên cùng X. Đối chứng có 2.160 khóa, gồm 1.890 WAV nội điểm, 135 alias X và 135 alias S. Panel vocal giữ 18 bài/126 biến thể. C4 đối chiếu X/S theo bốn trường ref, phiên bản, đường dẫn và SHA-256. H-C1 dùng đúng X và latent của bản PR5 gốc. [Đầu vào H-C1 của C2](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/26061b923c73785596782f9df8ff707a0f0d88e0/outputs/lanes/c2/jobs/c2-v35-val-hc1-e005-e008-r1/collected/hc1_val/manifest.json)
