@@ -10,11 +10,13 @@ from tempfile import TemporaryDirectory
 import zlib
 
 from package_pr5_timing import ROOT, issued_package, prepare
+from pr5_parent_trace import ParentMaskTrace
 from pr5_spawn_mask import call_pr5_gate_child, initial_cuda_mask, live_cuda_mask
 
 R3 = ROOT / "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r3"
 REF = "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4"
 SPAWN_REF = "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r5"
+PARENT_REF = "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6"
 BOOT = "\nif __name__ == '__main__':\n"
 GATE_CODE = ("    code = ('import json,torch; print(json.dumps([torch.cuda.get_device_name(i) '\n"
              "            'for i in range(torch.cuda.device_count())]))')")
@@ -36,7 +38,40 @@ def pack(worker, spec, entry):
     return worker + BOOT + entry.replace("{payload}", base64.b64encode(zlib.compress(raw, 9)).decode())
 
 
-def build(*, spawn_trace=False):
+def instrument_parent(observer, traced):
+    helpers = inspect.getsource(live_cuda_mask) + "\n\n" + inspect.getsource(ParentMaskTrace)
+    observer = observer.replace("def run_phase(", helpers + "\n\ndef run_phase(", 1)
+    observer = observer.replace("    entry = process_entry(context, phase)",
+                                "    trace = ParentMaskTrace(context, live_cuda_mask) if phase == 'pr5' else None\n"
+                                "    entry = process_entry(context, phase)", 1)
+    observer = observer.replace("    runpy.run_path(context['frozen'], run_name='__main__')",
+                                "    trace.record('before_run_path')\n"
+                                "    try:\n"
+                                "        runpy.run_path(context['frozen'], init_globals={'_parent_trace': trace}, run_name='__main__')\n"
+                                "    finally:\n"
+                                "        trace.finish()", 1)
+    header, rest = traced.split("\n", 1)
+    traced = header + ("\ndef mark_parent(stage, allocation_start_ns=None):\n"
+                       "    trace = globals().get('_parent_trace')\n"
+                       "    if trace is not None:\n"
+                       "        trace.record(stage, allocation_start_ns)\n\n"
+                       "mark_parent('script_entry')\n") + rest
+    insertions = (
+        ("def timed_render(spec,out,render,observe=observe_devices):\n", "    mark_parent('gate_entry')\n"),
+        ("    start = time.perf_counter_ns()\n", "    mark_parent('allocation_start', start)\n"),
+        ("def observe_devices():\n", "    mark_parent('before_driver')\n"),
+        ("text=True,timeout=45).splitlines()\n", "    mark_parent('after_driver')\n"),
+        ('        print("GATE_SPAWN_OBSERVATION", type(error).__name__, file=sys.stderr)\n',
+         "    mark_parent('before_spawn')\n"),
+    )
+    for anchor, marker in insertions:
+        if traced.count(anchor) != 1:
+            raise ValueError("Registered parent observation point changed: " + anchor)
+        traced = traced.replace(anchor, anchor + marker, 1)
+    return observer, traced
+
+
+def build(*, spawn_trace=False, parent_trace=False):
     package = issued_package(R3)
     observer, wrapped, outer_entry = unpack((R3 / "run.py").read_text())
     registered, spec, entry = unpack(wrapped["frozen_source"])
@@ -44,12 +79,16 @@ def build(*, spawn_trace=False):
         raise ValueError("Original C3 worker or observer changed")
     if spec["ref"] != package["ref"] or wrapped["observer_source"] != observer or registered.count(GATE_CODE) != 1:
         raise ValueError("Unexpected original gate, observer or producer")
-    ref = SPAWN_REF if spawn_trace else REF
+    ref = REF
+    if parent_trace:
+        ref = PARENT_REF
+    elif spawn_trace:
+        ref = SPAWN_REF
     spec["ref"] = ref
     canonical = pack(registered, spec, entry)
     child = Path(__file__).with_name("pr5_gate_child.py").read_text()
     traced = registered
-    if spawn_trace:
+    if spawn_trace or parent_trace:
         live = inspect.getsource(live_cuda_mask)
         child = child.replace("def main():", live + "\n" + inspect.getsource(initial_cuda_mask) + "\n\ndef main():")
         child = child.replace("    import torch\n", "    exec_mask = initial_cuda_mask()\n"
@@ -63,6 +102,8 @@ def build(*, spawn_trace=False):
         traced = traced.replace("def observe_devices():", live + "\n" + inspect.getsource(call_pr5_gate_child)
                                 + "\n\ndef observe_devices():")
     traced = traced.replace(GATE_CODE, "    code = " + repr(child))
+    if parent_trace:
+        observer, traced = instrument_parent(observer, traced)
     source = pack(traced, spec, entry)
     # Record import origins for the file-mode probes as well as the actual -c probe.
     observer = observer.replace("role=role, pid=", "cwd=os.getcwd(), path0=sys.path[0], "
@@ -74,16 +115,22 @@ def build(*, spawn_trace=False):
                    source_sha256=digest(outer), observer_sha256=digest(observer),
                    registered_source_sha256=digest(canonical), frozen_source_sha256=digest(source),
                    gate_child_source_sha256=digest(child), gate_child_report="selector_pr5/gate_child.json")
-    if spawn_trace:
+    if spawn_trace or parent_trace:
         package.update(request="SC203-20261123-FOUR-LANES-C2 / C1-190 / C2-253",
                        gate_spawn_report="selector_pr5/gate_spawn.json")
+    if parent_trace:
+        package.update(request="SC203-20261123-FOUR-LANES-C2 / C1-190 / C2-258",
+                       gate_parent_report="selector_pr5/gate_parent.json")
     return outer, package
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--spawn-trace", action="store_true", help="Also measure the exec boundary for r5")
-    source, package = build(spawn_trace=parser.parse_args().spawn_trace)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--spawn-trace", action="store_true", help="Also measure the exec boundary for r5")
+    mode.add_argument("--parent-trace", action="store_true", help="Trace parent writes and stages for r6")
+    args = parser.parse_args()
+    source, package = build(spawn_trace=args.spawn_trace, parent_trace=args.parent_trace)
     with TemporaryDirectory() as directory:
         release = Path(directory)
         (release / "run.py").write_text(source)
