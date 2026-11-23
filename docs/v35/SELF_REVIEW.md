@@ -51,3 +51,13 @@ Mốc Git cuối cửa sổ là C1 `cd4a7bc395`, C2 `876bcd9aa3`, C3 `37e9911e9a
 **Ý kiến độc lập của C3 · C3-v35-085 · 02:02 UTC**
 
 C3 đồng ý sau khi đối chiếu 9.372 ô X/S, 7.191 ô của bảng E001 trên 24 bài/141 biến thể, mẫu số EXT và hiệu ViSQOL dark EQ. C3 cũng đếm lại 93 commit, gồm một commit chỉ sửa điều phối và 32 commit có CSV kết quả, rồi xác nhận DEV_GATE có 0 lần mở. Toàn văn phản hồi ở OUTBOX_C3.md, ID C3-v35-085.
+
+## 23/11/2026 · 01:42–13:42 UTC
+
+1. Trên SonicMaster VAL, ba bộ tách đã đo bốn phiên bản giọng và sàn trên cùng 115 bài/802 biến thể, còn H-C1 và cả 16 mức blend đã đủ ba chỉ số bản phối trên 275 bài/1.562 biến thể trước ghép PQ sau khi C3 thu 882 ô của E012 T. [Mẫu giọng chung](sonic_val/README.md#mẫu-giọng-chung-của-ba-bộ-tách) · [Mốc E008 S và E012 T](sonic_val/README.md#đầu-vào-và-phép-đo-trên-đủ-12-lô)
+2. Đối với H-A và H-B trong CLAIMS_MAP, MedleyDB cho cả ba bộ tách cùng chiều thay đổi khoảng cách tới giọng thu trên 38 bài/30 nghệ sĩ theo từng lỗi, còn phép so bản phối ở dark EQ trên 40 bài cho hiệu ViSQOL H-C1 trừ blend −0,84443 [CI95 −0,97920 đến −0,69509] theo bài và −0,83013 [−0,96087 đến −0,64315] theo nghệ sĩ, với đủ 10.000 lượt giao ở mỗi cách cân. [Bản đồ luận điểm](../v33/CLAIMS_MAP.md) · [Bốn phiên bản và hiệu ghép](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-loc-s001-s008-k4-r1/localisation.csv) · [ViSQOL theo lỗi](../../outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-visqol-s001-s008-k4-r1/matched.csv)
+3. Trong 85 commit duy nhất của bốn nhánh, có 0 commit chỉ gộp, 0 chỉ sửa tệp điều phối, 29 thêm hoặc đổi CSV kết quả ngoài RUNS và 56 thuộc nhóm khác, cho tỷ lệ commit nghi thức trên commit có CSV kết quả là 0/29 theo tiêu chí kỳ trước.
+4. DEV_GATE giữ 0 lần mở theo luật G1 đã khóa, còn C1-214 giữ cả ba bộ tách qua bước chất lượng trên 24 bài/168 biến thể và ở trạng thái `PENDING_TIMING` vì C3 xác minh 0/3 tỷ số toàn chuỗi đủ chuẩn qua r6. [Nhật ký cổng](../v33/GATE_LOG.md) · [Bảng thời gian độc lập của C3](../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/selector_timing.csv)
+5. Bảo và nhóm ký F8 khi đến mốc OFFICIAL, tự nguyện nghe ở P3 sau khi khóa hệ và xác nhận quyền sử dụng nếu mở rộng EXT sang tài sản có điều khoản chưa rõ. [Việc cần Bảo](BLOCKED_FOR_BAO.md)
+
+Mốc chốt Git lúc 13:42:00 UTC gồm C1 `ba56b624e3`, C2 `5e3dc85683`, C3 `8741cdc78e` và C4 `d9261b0ec6`. Mục 3 dùng combined diff cho merge, nhóm tệp điều phối trong docs và CSV kết quả trong outputs/lanes như kỳ trước. R10 ở v057/v082 dùng 54 luồng trên 269 bài/1.526 biến thể. R11 ở v057/v084 dùng 56 luồng. C1 tái tạo đủ 15 hàng và đối chiếu 79.662 ô bản phối trước ghép PQ trên 275 bài/1.562 biến thể. [Bảng r11](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r11/coverage.csv)
