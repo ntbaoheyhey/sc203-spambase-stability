@@ -21,6 +21,7 @@ ISSUED_PACKAGES = {
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r5': '7860ac9281e7f90bc22313a785474fe4b292788cad828c9181393a3ad41bffb4',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6': 'fcf32a30517a97ea7c474b695a9c23f47fb500a0e378685133cf3219226c63b4',
     'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7': 'ced6123beaac97782f9b562d12fdb19fcb6042ebb93f4cea2f15630fd6fa02a5',
+    'hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8': '283729050062720753bdc7980a1ccc2b88e4de87bed58a8d2d09c272ed581072',
 }
 PR5_PIN = '83ce298eac92c06251fcd123d2893c618c89d58a'
 
@@ -60,6 +61,8 @@ def job_fields(package):
     if 'gate_parent_report' in package:
         manifest['gate_parent_report'] = package['gate_parent_report']
         manifest['collect_paths'].append(package['gate_parent_report'])
+    if 'runtime_preparation_report' in package:
+        manifest['collect_paths'].append(package['runtime_preparation_report'])
     return meta, manifest
 
 
@@ -215,6 +218,23 @@ def parent_mask_evidence(path, report, check, shared_clock=False):
     return result
 
 
+def runtime_preparation_evidence(collected, package):
+    path = collected / package['runtime_preparation_report']
+    if not path.is_file():
+        return dict(runtime_preparation_status='UNAVAILABLE')
+    raw = path.read_bytes()
+    record = json.loads(raw)
+    begin, end = record['start_perf_ns'], record['end_perf_ns']
+    if (record['ref'] != package['ref'] or record['version'] != 1
+            or record['bootstrap'] != package['runtime_source_sha256']
+            or record['status'] not in ('FAILED', 'COMPLETE')
+            or not all(type(value) is int for value in (begin, end)) or end < begin
+            or record['elapsed_s'] != (end - begin) / 1e9):
+        raise ValueError('Runtime preparation does not match the pinned job or monotonic interval')
+    return dict(runtime_preparation_status=record['status'], runtime_preparation_wall_s=record['elapsed_s'],
+                runtime_preparation_sha256=hashlib.sha256(raw).hexdigest())
+
+
 def collection(folder, manifest):
     package = issued_package(folder)
     ref = package['ref']
@@ -224,9 +244,15 @@ def collection(folder, manifest):
     check_path = collected / package['hardware_check']
     render_path = collected / package['output_manifest']
     pair = device_pair_evidence(collected, package) if 'device_report' in package else {}
+    if 'runtime_preparation_report' in package:
+        pair.update(runtime_preparation_evidence(collected, package))
+        if check_path.is_file() and pair['runtime_preparation_status'] != 'COMPLETE':
+            raise ValueError('Hardware check requires completed offline preparation for this job')
     if not check_path.is_file():
         return dict(pair, status='HARDWARE_CHECK_UNAVAILABLE', n_ready=0, n_sources=0)
     check = read_json(check_path)
+    if 'runtime_preparation_wall_s' in pair and check.get('driver_devices'):
+        pair['runtime_preparation_gpu_hours'] = pair['runtime_preparation_wall_s'] * len(check['driver_devices']) / 3600
     if ((check['ref'], check['version']) != (ref, manifest['version'])
             or check['protocol'] != 'C4-v35-015' or check['requested_rows'] != package['n_rows']):
         raise ValueError('Hardware check belongs to a different PR5 attempt')

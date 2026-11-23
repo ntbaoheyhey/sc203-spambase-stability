@@ -1,0 +1,34 @@
+{
+  "account": "hngnguynqucc",
+  "kernel_ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "pr5_timing_request": "C1-190",
+  "data_scope": "VAL_SELECTOR",
+  "claim_id": "H-C1",
+  "purpose": "Measure upstream PR5 on the 168 registered selector inputs",
+  "code_commit": "83ce298eac92c06251fcd123d2893c618c89d58a",
+  "script_sha256": "5fbb1e3d2d4b9c8ff8a85b54280e7c0e425b5c45d490efbb76934181ff885636",
+  "timeout_s": 7200,
+  "planned_sources": 24,
+  "input_versions": {
+    "cementtttt/sc203-c3-v34-val-selector-stage24-r1": 1,
+    "lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1": 1,
+    "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110": 1
+  },
+  "result_path": "selector_pr5/manifest.json",
+  "collect_roots": [
+    "selector_pr5"
+  ],
+  "collect_paths": [
+    "selector_pr5/manifest.json",
+    "selector_pr5/hardware_check.json",
+    "selector_pr5/device_pair.json",
+    "selector_pr5/gate_child.json",
+    "selector_pr5/gate_spawn.json",
+    "selector_pr5/gate_parent.json",
+    "selector_pr5/runtime_preparation.json"
+  ],
+  "device_report": "selector_pr5/device_pair.json",
+  "gate_parent_report": "selector_pr5/gate_parent.json",
+  "status": "PREPARED"
+}
