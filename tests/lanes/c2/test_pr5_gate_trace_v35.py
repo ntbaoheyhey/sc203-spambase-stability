@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts/lanes/c2"))
 from package_gate_trace import GATE_CODE, R3, REF, build, pack, unpack
 from package_pr5_timing import issued_package
 import package_pr5_timing
+from package_prepared_pr5 import build as build_prepared, prepare_runtime
 from pr5_spawn_mask import initial_cuda_mask
 from pr5_parent_trace import ParentMaskTrace
 
@@ -98,15 +99,76 @@ def test_shared_observation_preserves_all_168_inputs_and_the_registered_gate():
     assert text7.replace(timing, "    elapsed = (time.perf_counter_ns() - start) / 1000000000.0") == ast.unparse(old_gate)
 
 
+def test_prepared_release_preserves_the_gate_and_all_numerical_inputs():
+    original, _ = build(shared_clock=True)
+    source, package = build_prepared()
+    _, prior, _ = unpack(original)
+    _, current, launcher = unpack(source)
+    gate7, spec7, entry7 = unpack(prior["frozen_source"])
+    gate8, spec8, entry8 = unpack(current["frozen_source"])
+    assert gate7 == gate8 and entry7 == entry8
+    assert spec8 == dict(spec7, ref=package["ref"]) and len(spec8["items"]) == 168
+    assert current["observer_source"] == prior["observer_source"]
+    assert launcher.index("prepare_runtime(") < launcher.index("main(spec,")
+    assert current["runtime_preparation"]["bootstrap"] == spec7["offline_bootstrap"]
+    assert hashlib.sha256(current["runtime_preparation"]["files"]["wheels-expected.json"].encode()).hexdigest() == spec7["offline_bootstrap"]["expected_sha256"]
+
+
+def use_fixture_bootstrap(setup, marker):
+    # Use a real interpreter restart without installing packages in the test environment.
+    source = (
+        "import json, os, sys\nfrom pathlib import Path\n"
+        "def main(spec):\n"
+        "    started = Path('.v20-install-attempted')\n"
+        "    if not started.exists():\n"
+        "        started.write_text('fixture')\n"
+        "        os.environ['CUDA_VISIBLE_DEVICES'] = '0'\n"
+        "        os.execv(sys.executable, [sys.executable, *sys.argv])\n"
+        "    assert os.environ['CUDA_VISIBLE_DEVICES'] == '0'\n"
+        "    Path(spec['fixture_marker']).touch()\n"
+        "    out = Path('offline-bootstrap')\n    out.mkdir()\n"
+        "    (out/'result.json').write_text(json.dumps(dict(status='PASS_OFFLINE_PINNED_BOOTSTRAP',"
+        " runtime={'setup_verified':True}, archive_sha256=spec['archive_sha256'], expected_sha256=spec['expected_sha256'],"
+        " model_calls=0, metric_calls=0, audio_downloads=0)))\n"
+    )
+    setup["files"]["offline_bootstrap_worker.py"] = source
+    setup["files_sha256"]["offline_bootstrap_worker.py"] = hashlib.sha256(source.encode()).hexdigest()
+    setup["bootstrap"]["fixture_marker"] = str(marker)
+
+
+def test_preparation_failure_is_recorded_before_the_gate(tmp_path):
+    source, package = build_prepared()
+    _, envelope, _ = unpack(source)
+    setup = envelope["runtime_preparation"]
+    setup["files"]["kaggle_runtime.py"] += "# changed"
+    out = tmp_path / "selector_pr5"
+    with pytest.raises(ValueError, match="digest"):
+        prepare_runtime(setup, out)
+    proof = package_pr5_timing.runtime_preparation_evidence(tmp_path, package)
+    assert proof["runtime_preparation_status"] == "FAILED"
+    assert proof["runtime_preparation_wall_s"] >= 0
+    assert not (out / "hardware_check.json").exists()
+    report = out / "runtime_preparation.json"
+    data = json.loads(report.read_bytes())
+    data["ref"] = "wrong"
+    report.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="pinned job"):
+        package_pr5_timing.runtime_preparation_evidence(tmp_path, package)
+
+
 @pytest.mark.parametrize("mode,condition", [
     ("gate", "same"), ("gate", "cwd_module"), ("gate", "child_mask"),
     ("spawn", "same"), ("spawn", "parent_native_mask"), ("spawn", "parent_python_mask"), ("spawn", "child_mask"),
     ("parent", "same"), ("parent", "parent_native_mask"), ("parent", "parent_python_mask"), ("parent", "child_mask"),
-    ("shared", "same"), ("shared", "parent_native_mask"), ("shared", "parent_python_mask"), ("shared", "child_mask")])
+    ("shared", "same"), ("shared", "parent_native_mask"), ("shared", "parent_python_mask"), ("shared", "child_mask"),
+    ("shared", "bootstrap_restart"), ("prepared", "same"), ("prepared", "child_mask")])
 def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condition, monkeypatch):
-    parent_trace = mode in ("parent", "shared")
+    parent_trace = mode in ("parent", "shared", "prepared")
     spawn_trace = mode == "spawn" or parent_trace
-    source, package = build(spawn_trace=spawn_trace, parent_trace=parent_trace, shared_clock=mode == "shared")
+    if mode == "prepared":
+        source, package = build_prepared()
+    else:
+        source, package = build(spawn_trace=spawn_trace, parent_trace=parent_trace, shared_clock=mode == "shared")
     destination = R3.with_name(package["ref"].split("/sc203-")[1])
     assert (destination / "run.py").read_text() == source
     assert issued_package(destination) == package
@@ -117,6 +179,17 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condi
             "    assert sys.getprofile() is None\n"
             "    (out / 'manifest.json').write_text(json.dumps(dict(ref=spec['ref'],version=1)))\n"
             "_frozen_pr5_main = fixture_render\n")
+    if condition == "bootstrap_restart":
+        # Model the pinned asset setup's cuda:0 policy and configure()'s one-time interpreter restart.
+        stub = (
+            "\ndef fixture_render(spec, out):\n"
+            "    import os\n"
+            "    (out / 'first_gate.json').write_bytes((out / 'hardware_check.json').read_bytes())\n"
+            "    (out / 'manifest.json').write_text(json.dumps(dict(ref=spec['ref'], version=1)))\n"
+            "    os.environ['CUDA_VISIBLE_DEVICES'] = '0'\n"
+            "    os.execv(sys.executable, [sys.executable, *sys.argv])\n"
+            "_frozen_pr5_main = fixture_render\n"
+        )
     if parent_trace:
         stub += "import os\nos.environ['C2_FIXTURE_UNRELATED']='fixture'\n"
     if condition == "parent_native_mask":
@@ -125,6 +198,8 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condi
         stub += "import os\nos.environ['CUDA_VISIBLE_DEVICES']='0'\n"
     inner = pack(traced + stub, spec, inner_entry)
     payload.update(frozen_source=inner, frozen_source_sha256=hashlib.sha256(inner.encode()).hexdigest())
+    if mode == "prepared":
+        use_fixture_bootstrap(payload["runtime_preparation"], tmp_path / "env-ready")
     worker = tmp_path / "launcher.py"
     worker.write_text(pack(observer, payload, outer_entry))
     shared = tmp_path / "runtime"
@@ -175,6 +250,29 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, mode, condi
         assert len(pair[role]["cuda_devices"]) == 2
         assert pair[role]["torch_file"] == str(shared / "torch.py")
         assert pair[role]["cuda_visible_devices_at_entry"] is None
+    if mode == "prepared":
+        proof = json.loads((out / "runtime_preparation.json").read_bytes())
+        assert (tmp_path / "env-ready").is_file()
+        assert proof["status"] == "COMPLETE" and proof["installed"]
+        assert proof["end_perf_ns"] < gate["gate_clock"]["start"]["perf_ns"]
+        assert gate["started_pr5"] == (condition == "same") == (out / "manifest.json").exists()
+        assert gate["status"] == ("ELIGIBLE" if condition == "same" else "ALLOCATION_MISMATCH")
+        return
+    if condition == "bootstrap_restart":
+        first = json.loads((out / "first_gate.json").read_bytes())
+        spawn = json.loads((out / "gate_spawn.json").read_bytes())
+        parent = json.loads((out / "gate_parent.json").read_bytes())
+        assert first["status"] == "ELIGIBLE" and first["started_pr5"]
+        assert gate["status"] == "ALLOCATION_MISMATCH" and not gate["started_pr5"]
+        assert spawn["shared"] == parent["samples"][-1]["shared"]
+        assert spawn["shared"]["sample"]["mask"] == {"python": None, "libc": None}
+        assert first["gate_clock"]["start"]["perf_ns"] == parent["allocation_start_perf_ns"]
+        assert spawn["call_end"]["perf_ns"] <= first["gate_clock"]["end"]["perf_ns"]
+        assert first["gate_clock"]["end"]["perf_ns"] < gate["gate_clock"]["start"]["perf_ns"]
+        assert gate["gate_clock"]["start"]["perf_ns"] <= child["started_perf_ns"] <= child["ended_perf_ns"] <= gate["gate_clock"]["end"]["perf_ns"]
+        assert child["cuda_visible_devices_at_entry"] == "0" and child["gate_names"] == ["Tesla T4"]
+        assert (out / "manifest.json").is_file()
+        return
     assert gate["started_pr5"] == (condition == "same") == (out / "manifest.json").exists()
     assert child["attempt_id"] == gate["attempt_id"] == pair["attempt_id"]
     assert child["ref"] == package["ref"] and child["version"] == 1

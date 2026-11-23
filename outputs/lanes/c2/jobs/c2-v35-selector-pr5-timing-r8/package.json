@@ -1,0 +1,58 @@
+{
+  "request": "SC203-20261123-TWO-PM-C1 / C1-190 / C1-228",
+  "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8",
+  "code_file": "run.py",
+  "source_sha256": "5fbb1e3d2d4b9c8ff8a85b54280e7c0e425b5c45d490efbb76934181ff885636",
+  "original_ref": "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r3",
+  "original_version": 1,
+  "original_source_sha256": "b7e0d665c1dc4c6e1927a7f5b1a157b74811a82ca55f45a6c11577e0c68d4f8d",
+  "worker_sha256": "428c63faaa0258401fcc3c85d6c278492e8be047850085971d90a73facfbc2f1",
+  "recipe": "2ac8779f5144a12dbfb5d77d190ac35b5b32fa02edfbc83f5019089a0f08971e",
+  "image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "docker_image_pinning_type": "original",
+  "machine_shape": "NvidiaTeslaT4",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "timeout_s": 7200,
+  "kernel_sources": [
+    "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+    "lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1"
+  ],
+  "dataset_sources": [
+    "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110"
+  ],
+  "competition_sources": [],
+  "role": "separator_selection",
+  "roster_sha256": "b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee",
+  "stage_ref": "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+  "stage_sha256": "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662",
+  "runtime_sha256": "3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb",
+  "pipeline_sha256": "a25ea338d54805197e2f9c19f12700b74ce0944c6d890853a79ef8e0ebb3cc2e",
+  "n_sources": 24,
+  "n_rows": 168,
+  "scoring_support": [
+    0,
+    1320960
+  ],
+  "output_manifest": "selector_pr5/manifest.json",
+  "hardware_check": "selector_pr5/hardware_check.json",
+  "timing_from_model_load": "pr5_worker_wall_s - setup_s",
+  "frozen_source_sha256": "21008da5022ddaedb3065033f7a74d8656996f8122c929809b3341a095d629de",
+  "observer_sha256": "a13332bb02c7bd4934d2ce7db5cd75e3f1599ea32bedaf6d946d20f3fe4db1e5",
+  "device_report": "selector_pr5/device_pair.json",
+  "attempt_field": "attempt_id",
+  "registered_source_sha256": "2fa4abafba8dc846a37b1995fc022b91ab02d7d94f8c8334a1ff9caaf0ce6ef7",
+  "gate_child_source_sha256": "b243a6c1913f307ec61a1cb132386dff0f957fc7e60c37bc4c20a862d1eab42c",
+  "gate_child_report": "selector_pr5/gate_child.json",
+  "gate_spawn_report": "selector_pr5/gate_spawn.json",
+  "gate_parent_report": "selector_pr5/gate_parent.json",
+  "shared_parent_clock": true,
+  "runtime_preparation_report": "selector_pr5/runtime_preparation.json",
+  "runtime_source_sha256": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441"
+  }
+}
