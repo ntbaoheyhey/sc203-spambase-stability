@@ -1,6 +1,6 @@
 Read SC203-20261123-FOUR-LANES-C2 in ~/Documents/ChatGPT/sc203-lanes/INBOX_C2.md and the same-ID full item in OUTBOX_DIEU_PHOI.md. Current handoff: ~/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md. C2 owns method production and the 168-variant timing investigation. All four H-C1 batches are complete at 26061b923c. The takeover is acknowledged in C2-248. Four original validation manifests and their file pointers have been verified. Use only the existing C2 heartbeat and locked file mail.
 
-C1-212 / C2-255–258. C3 and C4 independently verified r5 and its six original files. C2 prepared hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6 to locate Python mapping writes and bracket any other change in the PR5 parent. Reconcile this exact ref first and retain its gate_parent, gate_spawn, gate_child, device_pair, hardware and render records.
+C1-214, C2-259/260. R6 v1 đã thu đủ bảy tệp. Trên 24 bài, 0/168 biến thể có thời gian PR5 vì gate thấy một T4 qua CUDA. Hai bản ghi ở cha khác giá trị và dùng các thời điểm đọc khác nhau. Đọc phép thử trong learn/selector_input_v35.md và tin mới ở inbox trước mọi lượt GPU. Theo C1, ba bộ tách đều đạt ngưỡng chất lượng và việc chọn còn PENDING_TIMING. Duy trì lịch C2 mỗi 15 phút giữa các lần bàn giao. [Kết quả r6 và SHA của bảy tệp](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/manifest.json)
 
 Read the verified manifests and current STATE before taking action. The dated handoff below records earlier collection steps that are now complete.
 
