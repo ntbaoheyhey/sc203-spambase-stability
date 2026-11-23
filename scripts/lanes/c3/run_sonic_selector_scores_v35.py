@@ -19,9 +19,9 @@ WORKER = Path('src/lanes/c3/sonic_selector_scores_v35.py')
 
 
 def verify_complete_selection(folder):
-    """Cross-check the registered cohort and nine published means from the selector scalar export."""
+    """Check scalar coverage and, when complete, the nine published selector means."""
     result = json.loads((folder / 'result.json').read_bytes())
-    if result['status'] != 'COMPLETE':
+    if result['status'] not in ('PARTIAL', 'COMPLETE'):
         return
     roster_bytes = ROSTER.read_bytes()
     pipeline_bytes = git('show', PIN + ':docs/v35/sonic_val/pipeline.json')
@@ -44,14 +44,26 @@ def verify_complete_selection(folder):
                 raise ValueError('Unknown, swapped or repeated selector output')
             seen.add(key)
             for metric in metrics:
+                if result['status'] == 'PARTIAL' and row[metric] == '':
+                    continue
                 value = float(row[metric])
                 if not math.isfinite(value):
-                    raise ValueError('Nonfinite value in completed selector measurements')
+                    raise ValueError('Nonfinite value in selector measurements')
                 values[key[1], metric].append(value)
+    total = len(expected) * len(metrics)
     if (seen != expected or len(tracks) != rule['n_tracks'] or len(sources) != rule['n_rows']
-            or sorted(result['paired_row_ids']) != sorted(sources)
+            or result['expected_measurements'] != total):
+        raise ValueError('Selector measurements differ from the registered cohort')
+    if result['status'] == 'PARTIAL':
+        finite = sum(map(len, values.values()))
+        counts = ', '.join(f'{metric} {sum(len(values[m, metric]) for m in arms)}/{len(expected)}'
+                           for metric in metrics)
+        print(f'Selector worker PARTIAL. measurements.csv contains {finite}/{total} finite values '
+              f'({counts}). result.json reports {result["completed_measurements"]}/{total}.', flush=True)
+        return
+    if (sorted(result['paired_row_ids']) != sorted(sources)
             or sorted(result['complete_track_ids']) != sorted(tracks)
-            or not (result['completed_measurements'] == result['expected_measurements'] == len(expected) * len(metrics))):
+            or result['completed_measurements'] != total):
         raise ValueError('Incomplete registered cohort in completed selector export')
 
     # Every registered track contributes seven variants, so their pooled mean is the equal-track mean.

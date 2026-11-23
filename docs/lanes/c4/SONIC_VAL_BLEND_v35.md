@@ -19,6 +19,8 @@ Trong chỉ mục, các trường `expected_keys`, `ready_keys` và chi phí ở
 
 V061 là lô đầu đã giao có hàng ngoài mẫu phân tích. C3 nhận 336/336 khóa trên ba bài, 21 biến thể. Bảy biến thể của bài 1948933 chiếm 112 khóa, nên C1-186 giữ 224/224 khóa trên hai bài và 14 biến thể. Sổ thực thi tính đủ 65,519 giây worker, 51,750 giây CPU và 0 GPU-giờ cho cả lô. [Kết quả worker v061](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v061-5b346ac4ab2c-r1/collected/c4-val-blend/result.json) · [Chỉ mục theo hai quần thể](../../../outputs/lanes/c4/requests/v35_val_blend.json)
 
+Trong v068, hai biến thể `2137220_deg2` và `2137220_deg4` chiếm 32 khóa ngoài C1-186. C3 nhận 288 khóa thực thi trên bốn bài/18 biến thể, trong đó có 256 khóa hợp lệ trên ba bài/16 biến thể. [Kết quả v068](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v068-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
+
 ## Bàn giao e001
 
 C3 đã nhận đủ 2.256 khóa BLEND của 141 biến thể trên 24 bài trong lần phát hành e001. Đầu vào là `vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1` v1, tệp `val_eval_pr5/manifest.json`, SHA-256 `2682ef44c8e113bccf707c39eebc7be8334fc6f9c712053f75f9b695d07eb197`. Có 19 bài với 133 biến thể vocal. Cả 141 hàng đều thuộc mẫu phân tích C1-186. C1-170 dùng 24 bài khác để chọn bộ tách.
@@ -61,7 +63,19 @@ C3 chia các bài FOCUS hoặc vocal trong C1-171 theo thứ tự `source_id`, m
 | e011 | v072–v079 | 24 / 168 | 24 / 168 | 2.688 |
 | e012 | v080–v084 | 15 / 99 | 15 / 99 | 1.584 |
 
-Khi v068 đến C3 lúc 05:34:36 UTC ngày 23/11, e005 và e009 đã đủ 2.160 và 2.128 khóa hợp lệ. Cả 268 biến thể của hai shard có H-C1 dùng đúng X. E006 có 1.424/1.840 khóa trên 17 bài/89 biến thể. V043 và v044 chứa bảy bài/26 biến thể còn lại của e006. E010 có 816/1.728 khóa trên 14 bài/51 biến thể, phần còn lại thuộc v069–v071. Riêng v068 có 288 khóa trên bốn bài/18 biến thể. Hai hàng `2137220_deg2` và `2137220_deg4` nằm ngoài C1-186, nên v068 đóng góp 256 khóa hợp lệ trên ba bài/16 biến thể. C3 ghi riêng số biến thể thực sự có điểm trên cả 17 phương án và số có giao PQ. [Chỉ mục giao cho C3](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Độ phủ điểm tại mốc C3-v35-092](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/39bb992a809120a85702e1dd85fb6fca2ed43fcc/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
+### Bàn giao e006
+
+C3 đã nhận đủ 1.840 khóa BLEND của e006 trên 24 bài/115 biến thể lúc 06:12:54 UTC ngày 23/11. Cả 115 biến thể thuộc C1-186 và có H-C1 dùng đúng X, trong đó có 15 bài/105 biến thể vocal. E006 có 1.610 WAV nội điểm cùng 115 alias X và 115 alias S. Tám manifest v037–v044 chứa đủ lưới trên cùng đoạn chấm. [Chỉ mục và SHA-256 của từng manifest](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+V037 và v044 mỗi lô đóng góp 112 khóa cho e006. Sáu lô v038–v043 lần lượt đóng góp 240, 240, 336, 240, 256 và 304 khóa. Lần giao v037 giữ ID trong OUTBOX_C1. Trong v044, bảy biến thể của bài `1708338` khép e006. Mười bốn biến thể còn lại thuộc hai bài đầu của e007. C3 nhận v044 qua `C4-VAL-v044-f09cc5c23dcb-r1`, private v1, SHA-256 của manifest là `9aabd4de98356b7c56c3f212729473945b885f545b0c6c89817dbab47889272f`. [Đầu ra v044](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v044-f09cc5c23dcb-r1/collected/c4-val-blend/result.json)
+
+Sau v044, sáu shard e001–e006 có đủ đầu vào H-C1 và BLEND trên 144 bài/809 biến thể hợp lệ. E009 cũng đã đủ trên 23 bài/133 biến thể. Trên toàn mẫu C1-186, C3 có 16.352/24.992 khóa BLEND trên 186 bài/1.022 biến thể, trong đó 137 bài/959 biến thể vocal. Tại mốc này, e010 có 1.056/1.728 khóa trên 17 bài/66 biến thể. V070 và v071 chứa sáu bài/42 biến thể còn lại của e010. [Độ phủ theo lô và theo quần thể phân tích](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+V070 đến C3 lúc 06:26:15 UTC và bổ sung 336 khóa hợp lệ của ba bài/21 biến thể cho e010. E010 đã có 1.392/1.728 khóa trên 20 bài/87 biến thể. Ba bài/21 biến thể cuối thuộc v071. [Kết quả v070](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v070-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
+
+Tại mốc C3-v35-094, e001–e005 đã có PQ, Mel-SSIM và Multi-Mel-SNR trên cả 17 phương án cho 120 bài/694 biến thể. E006 có số đo trên một bài/bảy biến thể ở mốc đó. Trên toàn mẫu, bảng kỹ thuật C3 ghi 139 bài/803 biến thể đủ ba chỉ số trước khi xét giao PQ. Bản r2 C3 đóng gói trước đó có 136 bài/782 biến thể khi cân đều bài. [Độ phủ kỹ thuật C3-v35-094](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/f15e43035cf07e0105f13f310a202823035a5e1c/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv) · [Ảnh chụp bảng bản phối r2](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/f15e43035cf07e0105f13f310a202823035a5e1c/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r2/coverage.csv)
+
+Ở C3-v35-093, mỗi bộ tách có đủ X/C/Cv/S trên 115 bài/802 biến thể vocal. Phép so H-C1 với BLEND trên giọng có số đo trên 19 bài/126 biến thể trước khi xét giao PQ. [Độ phủ giọng tại mốc C3-v35-093](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2ebf1983d5c3f0d40fda50250d57001300b14b45/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
 
 ## Bản phát hành e002–e004
 
@@ -125,7 +139,8 @@ c2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1
 c2_r2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r2/collected/selector_pr5/hardware_check.json
 c2_r3_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r3/collected/selector_pr5/hardware_check.json
 c2_r4_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/hardware_check.json
-python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --output outputs/lanes/c4/sonic_val_v35
+c2_r5_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r5/collected/selector_pr5/hardware_check.json
+python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --pr5-hardware-check "$c2_r5_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Truyền từng lượt bổ sung bằng cách lặp lại đối số tương ứng. Cột `post_pr5_wall_s` gồm nạp mô hình và I/O của C2. Cột `full_staged_s` cộng thời gian này với `pr5_worker_wall_s − setup_s` của lượt PR5 thực tế, gồm nạp PR5, dựng S và xuất latent trung gian. Hai chặng có biên đo rời nhau, kể cả khi cùng một phiên bản kernel chạy cả hai theo C1-190. Lần đo trọn pipeline bằng một đồng hồ có cột riêng. Mỗi bảng theo dõi số hàng so được và ref/version gốc. [Phép thử công thức, resume và dữ liệu thiếu](learn/sonic_val_timing_v35.md)
@@ -147,7 +162,7 @@ C1-181 đăng ký chuỗi PR5 và phục hồi có định danh riêng. C1-189 g
 Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắn với bộ render chất lượng và cộng thời gian từ các worker đo thực. Lặp lại đối số tương ứng cho từng lần thử có đóng góp. Nếu cùng một lần chạy phục vụ hai mục đích, có thể dùng cùng bằng chứng cho cả hai.
 
 ~~~sh
-python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --output outputs/lanes/c4/sonic_val_v35
+python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --pr5-hardware-check "$c2_r5_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Lượt chất lượng đã phát hành là `doanemily/sc203-c2-v35-selector-val24-r1` v1, dùng đầu vào từ `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1. Tên `doanemily/sc203-c2-v35-selector-val24-timing-r1` được C2-207 dành trước cho chặng phục hồi đo riêng. C4 ghi ref/version/path/SHA thật khi chặng đó chạy và giữ các lần thử lại có đóng góp chi phí. C3 chấm bản phối của lượt chất lượng.
