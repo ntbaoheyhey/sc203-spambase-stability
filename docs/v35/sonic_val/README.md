@@ -95,7 +95,7 @@ C2-259/260 và C4-FOUR-LANE-TIMING-R6-20261123 bổ sung hồ sơ `hngnguynqucc/
 
 C2-262 đã chạy lại hàm tạo tiến trình con của r6 trong một phép thử CPU. Khi hàm đọc trả lần lượt 0 rồi giá trị chưa đặt, hai bản ghi của r6 giữ hai giá trị khác nhau. Trong phép thử dùng chung một lần đọc, hai bản ghi tham chiếu cùng mã mẫu và SHA-256. Bộ kiểm phát hiện khi một bản ghi dùng mẫu khác và vẫn giữ đúng khoảng thời gian đơn điệu khi đồng hồ lịch nhảy ±35,9 giây. Lần thử này không tạo số đo PR5. C2 dùng phép thử này khi tích hợp mẫu chung vào worker và bộ thu r7. [Phép thử và các trường hợp sai lệch](../../../tests/lanes/c2/test_pr5_boundary_snapshot_v35.py)
 
-**C2-264 · Lượt đo r7.** C1-215 đã giao khóa chia sẻ theo C2-263. Gói `bb703c550e` giữ cùng 24 bài/168 biến thể và điều kiện hai T4 trước khi nạp mô hình. C2 báo Kaggle đã nhận `hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7` private v1 lúc 08:08:05 UTC. Lần kiểm của chủ sở hữu lúc 08:11 UTC ghi QUEUED. Mã worker có SHA-256 `d184c0b0e724c7bcfc498c715095f9eeb7a8b54824ae359d8b567cfa7c774f0b`. Bộ thu r7 đối chiếu mã mẫu và hai dấu thời gian của cùng một lần đọc ở cha, rồi so với trường mà con thừa kế khi khởi chạy. C2 thu đúng phiên bản đã nhận. C4 kiểm các thời gian toàn chuỗi trên các lượt đủ điều kiện. [Gói r7](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r7/package.json) · [Phép thử đồng hồ và định danh mẫu](../../../tests/lanes/c2/test_pr5_boundary_snapshot_v35.py)
+**C2-266 · Lượt PR5 đo thời gian r7.** Khi đổi bộ tách đầu vào, C2 giữ nguyên 24 bài/168 biến thể và điều kiện hai T4 của phép đo. C2-264 giao gói `bb703c550e`. Manifest tại `5e3dc85683` ghi thời điểm Kaggle nhận `hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7` private v1, kernel 146833398, lúc 08:08:05 UTC. Chủ sở hữu ghi QUEUED và 0 tệp lúc 11:06:39 UTC. Hai phép thử CPU của C2 xác nhận bộ đọc C4 khớp mã mẫu, digest và thời gian đơn điệu, đồng thời phát hiện digest bị thay. Phép chọn vẫn cần thời gian thực từ lượt PR5 đạt điều kiện và các lượt phục hồi đọc đúng manifest đó. [Phiên r7 được chấp nhận](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r7/manifest.json) · [Phép thử bộ đọc](../../lanes/c2/learn/selector_input_v35.md)
 
 Khi tái tạo bảng từ Git, bộ xuất C4 tại `7bfa62fa62` kiểm SHA-256 của các báo cáo timing cần dùng trong danh mục đầu ra của C2. Nếu thiếu hai báo cáo gốc r4, lỗi nêu rõ ref, phiên bản, tên tệp và SHA cần thu lại. Điều này bảo toàn 14,498027333 giây chẩn đoán đã ghi của r4. Lịch sử chín phiên bản và bảng thời gian ba phương án giữ cùng số liệu C4 đã xác minh đến r6. [Lệnh tái tạo với các báo cáo riêng](../../lanes/c4/SELECTOR_TIMING_v35.md)
 
@@ -214,24 +214,24 @@ Các nhóm dưới đây dùng trường `focus_fault` đã đăng ký trong C1-
 | Nén dải động | 59 / 64 | 56 / 61 | 44 / 48 | 41 / 45 |
 | Âm lượng | 37 / 40 | 35 / 38 | 28 / 30 | 26 / 28 |
 
-C3-v35-101 xác nhận ở mốc v054/v079 có 251 bài/1.416 biến thể đủ H-C1 và 16 mức blend. C3 ghép mã biến thể, SHA waveform và SHA bản sạch để kiểm Audiobox PQ, Mel-SSIM và Multi-Mel-SNR ở từng phương án. Mẫu đủ cả ba số đo tăng từ 231 bài/1.299 biến thể ở C3-100 lên 241 bài/1.358 biến thể. Mỗi ô ghi số bài / biến thể trước khi tìm giao PQ. [Độ phủ hiện hành](../../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
+C3-v35-102 xác nhận ở mốc v054/v080 có 254 bài/1.437 biến thể đủ H-C1 và 16 mức blend. Trong đó 241 bài/1.358 biến thể có Audiobox PQ, Mel-SSIM và Multi-Mel-SNR ở cả 17 phương án trước khi ghép PQ. Từ X đến mỗi phương án, C3 ghép theo mã biến thể, SHA waveform và SHA bản sạch. Mỗi ô ghi số bài / biến thể. [Độ phủ hiện hành](../../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
 
 | Panel | Đủ điều kiện | Đủ 17 đầu vào | Đủ ba chỉ số ở 16 mức blend | Đủ ba chỉ số ở H-C1 và 16 mức blend | Tên nghệ sĩ khác nhau trong nhóm đủ đầu vào |
 |---|---:|---:|---:|---:|---:|
-| FOCUS hoặc vocal | 275 / 1.562 | 251 / 1.416 | 241 / 1.358 | 241 / 1.358 | 237 |
-| Vocal | 211 / 1.477 | 191 / 1.337 | 183 / 1.281 | 183 / 1.281 | 178 |
+| FOCUS hoặc vocal | 275 / 1.562 | 254 / 1.437 | 241 / 1.358 | 241 / 1.358 | 240 |
+| Vocal | 211 / 1.477 | 194 / 1.358 | 183 / 1.281 | 183 / 1.281 | 181 |
 
-Ở mốc v054/v079, 247 bài/1.388 biến thể có đủ 17 đầu vào và có tên ghi công cho 237 nghệ sĩ. Còn 24 bài/146 biến thể thiếu waveform, thuộc 23 nghệ sĩ có ghi công, trong đó hai nghệ sĩ cũng có bài trong nhóm đủ đầu vào. Trong mẫu đủ ba số đo bản phối, 237 bài/1.330 biến thể thuộc 228 nghệ sĩ có ghi công. Riêng nhóm có giọng giữ 179 bài/1.253 biến thể của 171 nghệ sĩ khi cần ghi công. Còn 58 biến thể đã có đầu vào cần chấm đủ trên cả 17 phương án.
+Ở mốc v054/v079, 247 bài/1.388 biến thể có đủ 17 đầu vào và có tên ghi công cho 237 nghệ sĩ. Còn 24 bài/146 biến thể thiếu waveform, thuộc 23 nghệ sĩ có ghi công, trong đó hai nghệ sĩ cũng có bài trong nhóm đủ đầu vào. Trong mẫu đủ ba số đo bản phối, 237 bài/1.330 biến thể thuộc 228 nghệ sĩ có ghi công. Riêng nhóm có giọng giữ 179 bài/1.253 biến thể của 171 nghệ sĩ khi cần ghi công. Ở mốc v054/v080, 79 biến thể đã có đầu vào cần chấm đủ, gồm 37 biến thể E008, 21 E011 và 21 E012.
 
-**Bảng xuất r6.** Tại mốc v050/v075, C3 kiểm 15 hàng từ 40 luồng điểm, gồm 41.500 thành phần đủ điều kiện trong 41.824 thành phần thực thi. R6 giữ 223 bài/1.259 biến thể trước ghép PQ, còn 303/1.562 biến thể chưa đủ phép đo ở lần xuất. Bảng dưới ghi mẫu đã ghép theo từng lỗi và khi yêu cầu ghi công. [Bảng r6](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r6/coverage.csv) · [Bảng r5 trên 210 bài/1.179 biến thể](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r5/coverage.csv)
+**Bảng xuất r7 của C3.** C3 kiểm 15 hàng độ phủ từ 45 luồng điểm trên đầu vào v052/v078, gồm 44.272 thành phần đủ điều kiện trong 44.652 thành phần thực thi. Toàn bộ 241 bài/1.358 biến thể có đầu vào ở mốc này đều có đủ ba chỉ số trên 17 phương án. Hai cách cân cần ghi công cùng giữ 237 bài/1.330 biến thể của 228 nghệ sĩ. Bảng r6 trước đó giữ 223 bài/1.259 biến thể. [Bảng r7 đã kiểm](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r7/coverage.csv) · [Bảng r6](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r6/coverage.csv)
 
-| Bản phối r6 trước ghép PQ | Đủ điều kiện, bài / biến thể | Có đủ điểm, bài / biến thể | Có đủ điểm và tên nghệ sĩ, bài / biến thể | Nghệ sĩ |
+| Bản phối r7 trước ghép PQ | Đủ điều kiện, bài / biến thể | Có đủ điểm, bài / biến thể | Có đủ điểm và tên nghệ sĩ, bài / biến thể | Nghệ sĩ |
 |---|---:|---:|---:|---:|
-| FOCUS hoặc vocal | 275 / 1.562 | 223 / 1.259 | 219 / 1.231 | 211 |
-| Dark EQ | 50 / 55 | 42 / 46 | 40 / 44 | 40 |
-| EQ đa dải | 102 / 114 | 80 / 91 | 79 / 90 | 78 |
-| Nén dải động | 59 / 64 | 48 / 51 | 48 / 51 | 48 |
-| Âm lượng | 37 / 40 | 32 / 34 | 32 / 34 | 32 |
+| FOCUS hoặc vocal | 275 / 1.562 | 241 / 1.358 | 237 / 1.330 | 228 |
+| Dark EQ | 50 / 55 | 45 / 49 | 43 / 47 | 43 |
+| EQ đa dải | 102 / 114 | 90 / 101 | 89 / 100 | 88 |
+| Nén dải động | 59 / 64 | 54 / 59 | 54 / 59 | 54 |
+| Âm lượng | 37 / 40 | 34 / 37 | 34 / 37 | 34 |
 
 Ở phép khoanh vùng, từng bộ tách dùng giọng tách từ bản phối sạch z(C) làm tham chiếu. C3-v35-093 đã ghép đủ bốn phiên bản và sàn bộ tách ở 115 bài/802 biến thể. Phần có ghi công giữ 113 bài/788 biến thể/111 nghệ sĩ. Khi so khoảng cách giọng giữa H-C1 và blend, bảng ghép được 19 bài/126 biến thể/19 nghệ sĩ ở từng bộ tách, trước khi tìm giao PQ. Bản phối E001 trong chính lượt xuất giọng này gồm 24 bài/141 biến thể. [177 hàng độ phủ của lần ghép giọng](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv) · [Mốc bản phối trên 51 bài trước đó](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r1/coverage.csv)
 
