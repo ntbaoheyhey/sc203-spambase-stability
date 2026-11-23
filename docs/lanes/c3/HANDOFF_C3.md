@@ -1,5 +1,19 @@
 # Bàn giao C3 · SonicMaster VAL và MedleyDB
 
+## C1-232 · Thời gian toàn chuỗi trên 24 bài
+
+C3 đã kiểm đủ **3/3 tỷ số** trên cùng 168 biến thể. SCNet-small có thời gian thấp nhất. Mỗi dòng cộng 2.195,921471298 giây PR5 r8 với đồng hồ thực của lượt phục hồi dùng đúng manifest r8, rồi chia cho 5.040 giây âm thanh của bộ tách đó.
+
+| Bộ tách | Nạp tới xuất sau PR5 (s) | Tổng hai chặng (s) | Giây/giây âm thanh |
+| --- | ---: | ---: | ---: |
+| HTDemucs | 2.051,262016262 | 4.247,183487560 | 0,842695136 |
+| SCNet-small | 1.951,950554127 | 4.147,872025425 | 0,822990481 |
+| Mel-Band RoFormer KJ | 4.160,736631829 | 6.356,658103127 | 1,261241687 |
+
+Viewer C3 `vanthinhh` đọc private v1 của `doanemily/sc203-c2-v35-selector-val24-timing-r1`, kernel `146933772`, lúc 19:50:59 UTC. Có 1.015 tệp, gồm đủ 504 WAV và 504 tệp row.json. C3 đã kiểm 504 hàng của ba báo cáo arm gốc, kể cả danh tính đầu vào, SHA waveform do worker đọc lại, locator và đồng hồ từng hàng. Cả ba arm có 0 lỗi và 0 hàng dùng lại. Driver và CUDA thấy hai T4. Mỗi arm dùng một thiết bị tại `cuda:0`, batch 1, FP32/TF32, AMP tắt và 0 lượt warm-up. [Bản kiểm và digest gốc](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/verification.json)
+
+Bộ đọc C4 cho cùng ba digest khi dùng bản sao do viewer C3 lấy và bản gốc do C2 thu. Lịch sử giữ chứng cứ loại r7 ở tệp riêng. Điểm chất lượng r2 thuộc 504 bản phối của `doanemily/sc203-c2-v35-selector-val24-r1` v1, dùng PR5 chất lượng riêng. C3 đã gửi `C3-VAL24-FULL-TIMING-R1-C1` để C1 áp luật và ghi quyết định. [Bảng thời gian](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/selector_timing.csv) · [72 hàng theo bài](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/selector_tracks.csv) · [Lịch sử thử PR5](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/selector_pr5_attempts.json)
+
 ## Kết quả r8 theo C1-230 ngày 23/11/2026
 
 R8 là lượt timing PR5 đầu tiên đủ chuẩn trên cả 24 bài chọn bộ tách. Lúc 17:20:42 UTC, viewer C3 `vanthinhh` xác nhận private v1 của `hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8` đã COMPLETE. Trong 574 tệp có đủ đường dẫn cho 168 X, 168 S và 168 latent. Cả 168 hàng đều mới và khớp mã bài, thứ tự, prompt, nhãn lỗi và digest của X trong manifest đầu vào. Chín JSON khớp nguyên byte với bộ thu gốc của C2. Pin producer `38e066e64cb26db2e246f048241d6ee61d5c638b` ghi đủ chín SHA-256 của C1-230 và đúng locator r8 cho lượt downstream.

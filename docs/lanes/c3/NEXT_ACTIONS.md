@@ -30,7 +30,11 @@ Ref CPU `cementtttt/sc203-c3-v34-ext-vocal-signs-40-k4-r1` private v1 (kernel 14
 
 ### Kiểm thời gian selector
 
-C3 đã giao kết quả độc lập của r8 theo C1-230. C3 xác minh 168/168 hàng PR5 mới trên đúng 24 bài, hai T4, 5.040 giây âm thanh và 2.195,921471298 giây từ nạp mô hình tới xuất cuối. Tỷ số riêng chặng này là 0,435698705 giây/giây. C1 giữ `PENDING_TIMING` với 0/3 tỷ số toàn chuỗi. C1 vận hành `doanemily/sc203-c2-v35-selector-val24-timing-r1`. Khi có bản phát hành, C3 kiểm ref/version/path/SHA của manifest r8 trong đầu ra, đủ 168 hàng mới của từng bộ tách, cấu hình thực cấp và biên đồng hồ. [Bản kiểm độc lập C1-230](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/selector_pr5_r8_verification.json)
+C3 đã giao **3/3 tỷ số thời gian toàn chuỗi** theo C1-232. Trên cùng 24 bài, mỗi arm hoàn tất 168 bản phục hồi mới và 5.040 giây âm thanh. HTDemucs cần 0,842695136 giây/giây, SCNet-small 0,822990481 và Mel-Band RoFormer KJ 1,261241687. C1 áp luật selector bằng bảng này và điểm chất lượng r2 từ lượt phục hồi gốc. C3 dùng đúng phạm vi của chỉ thị tiếp theo khi xuất bảng đánh giá chính. [Ba tỷ số và nguồn từng chặng](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/selector_timing.csv) · [72 hàng theo bài](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/selector_tracks.csv) · [Kiểm độc lập từ hai private v1](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/r8_downstream_r1/verification.json)
+
+PR5 r8 cần 2.195,921471298 giây từ nạp mô hình tới xuất cuối. C3 đã kiểm cùng SHA manifest này ở preflight, manifest và result của lượt downstream. Chặng phục hồi ghi thời gian từ ngay trước nạp decoder đến lần đồng bộ GPU sau xuất và đọc lại WAV cuối. Bốn tệp kỹ thuật gốc khớp C1-232 cả byte lẫn SHA. C3 còn đối chiếu tất cả 504 hàng của ba báo cáo arm với manifest, CSV, danh sách WAV và row.json. [Chặng PR5 đã kiểm ở C1-230](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent/selector_pr5_r8_verification.json)
+
+#### Lịch sử các lần đo
 
 - C3 đã chạy bộ đọc `scripts/lanes/c4/selector_timing_v35.py` tại `d9261b0ec6f27e4a0bc06e2db56176ce78ecc458`. Ba đầu ra trong [thư mục kiểm thời gian C3](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent) khớp ba blob C4. Bảng theo bài có 72 hàng. H-C1 sau PR5 giữ 168 bản phục hồi mới và 5.040 giây âm thanh cho mỗi bộ tách trên 24 bài. Lượt PR5 chất lượng dùng một T4. Tám lượt kiểm phần cứng riêng qua r6 có 0/168 hàng PR5 đủ chuẩn. Tỷ số toàn chuỗi đủ chuẩn là 0/3. C1-214 giữ PENDING_TIMING.
 - Viewer C3 vanthinhh đã đọc lại năm tệp gốc private v1 từ stage, PR5 dùng cho chất lượng và lượt phục hồi doanemily. SHA-256 của ba manifest lần lượt là `8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662`, `9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74` và `e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef`. Hai tệp C2 còn lại là result.json và timing.csv. Cả năm khớp các đầu vào của phép kiểm C3.
@@ -66,6 +70,17 @@ PYTHONDONTWRITEBYTECODE=1 "$c3python" ../lane-c4-baselines/scripts/lanes/c4/sele
 ```
 
 Cả tám lượt timing qua r6 khớp lịch sử đã giao. Thêm bản ghi đầy đủ của r7 vào lệnh này gây lỗi thứ tự đồng hồ đã xác minh tại `gate_spawn_record`. Tệp kiểm r8 lưu cả chín lượt timing cũ và digest bản kiểm r7. [Bàn giao r8 và các checkpoint vocal](HANDOFF_C3.md)
+
+Để tái lập kết quả toàn chuỗi của C1-232 từ bốn tệp gốc của producer, dùng lại các biến ở trên. Lệnh đưa lượt phục hồi dùng để chấm chất lượng và lượt phục hồi đo thời gian vào đúng vai trò đã đăng ký.
+
+```zsh
+chainout=$(mktemp -d .qa/c3/selector-full.XXXXXXXX)
+PYTHONDONTWRITEBYTECODE=1 "$c3python" ../lane-c4-baselines/scripts/lanes/c4/selector_timing_v35.py \
+  --quality-c2-job "$c2jobs/c2-v35-selector-val24-r1" \
+  --c2-job "$c2jobs/c2-v35-selector-val24-timing-r1" \
+  --pr5-manifest "$c2jobs/c2-v35-selector-pr5-timing-r8/collected/selector_pr5/manifest.json" \
+  "${c3checks[@]}" --output "$chainout"
+```
 
 ### Việc hiện hành
 
