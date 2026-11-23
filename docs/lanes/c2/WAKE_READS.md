@@ -1,6 +1,6 @@
-Read SC203-20261123-FOUR-LANES-C2 in ~/Documents/ChatGPT/sc203-lanes/INBOX_C2.md and the same-ID full item in OUTBOX_DIEU_PHOI.md. Current handoff: ~/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md. C2 owns method production and the 168-variant timing investigation. All four H-C1 batches are complete at 26061b923c. Check the r3 device evidence and the inherited saves before the next measurement. Use only the existing C2 heartbeat and locked file mail.
+Read SC203-20261123-FOUR-LANES-C2 in ~/Documents/ChatGPT/sc203-lanes/INBOX_C2.md and the same-ID full item in OUTBOX_DIEU_PHOI.md. Current handoff: ~/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md. C2 owns method production and the 168-variant timing investigation. All four H-C1 batches are complete at 26061b923c. The takeover is acknowledged in C2-248. Four original validation manifests and their file pointers have been verified. Use only the existing C2 heartbeat and locked file mail.
 
-C1-210/211. C2-248 records exclusive takeover. Reconcile hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4 v1 before any new save. It traces the original gate child after exec.
+C1-210/211, C2-249/250/251. The r4 v1 run on hngnguynqucc is complete. The original gate child entered with CUDA_VISIBLE_DEVICES=0 and saw one T4, yielding 0/168 timing rows. Follow the new file items, STATE and NEXT_ACTIONS for independent verification and the test of where the mask is set.
 
 Read the verified manifests and current STATE before taking action. The dated handoff below records earlier collection steps that are now complete.
 

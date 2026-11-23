@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/lanes/c2"))
 from package_gate_trace import GATE_CODE, R3, REF, build, pack, unpack
 from package_pr5_timing import issued_package
+import package_pr5_timing
 
 
 def test_gate_trace_keeps_the_registered_pr5_and_both_clocks():
@@ -30,7 +31,7 @@ def test_gate_trace_keeps_the_registered_pr5_and_both_clocks():
 
 
 @pytest.mark.parametrize("condition", ["same", "cwd_module", "child_mask"])
-def test_identify_which_process_observed_the_visible_cards(tmp_path, condition):
+def test_identify_which_process_observed_the_visible_cards(tmp_path, condition, monkeypatch):
     _, package = build()
     observer, payload, outer_entry = unpack((R3.with_name("c2-v35-selector-pr5-timing-r4") / "run.py").read_text())
     traced, spec, inner_entry = unpack(payload["frozen_source"])
@@ -43,7 +44,7 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, condition):
     worker = tmp_path / "launcher.py"
     worker.write_text(pack(observer, payload, outer_entry))
     shared = tmp_path / "runtime"
-    work = tmp_path / "working"
+    work = tmp_path / "collected"
     for directory in (shared, work, tmp_path / "input"):
         directory.mkdir()
     torch = (
@@ -86,3 +87,12 @@ def test_identify_which_process_observed_the_visible_cards(tmp_path, condition):
     assert child["cuda_visible_devices_at_entry"] == ("0" if condition == "child_mask" else None)
     assert child["path0"] == "" and child["started_unix_ns"] <= child["ended_unix_ns"]
     assert package["gate_child_report"] == "selector_pr5/gate_child.json"
+    if condition != "same":
+        fixture_package = dict(package, frozen_source_sha256=payload["frozen_source_sha256"])
+        monkeypatch.setattr(package_pr5_timing, "issued_package", lambda _: fixture_package)
+        result = package_pr5_timing.collection(tmp_path, {"version": 1})
+        assert result["gate_child_status"] == "OBSERVED"
+        comparison = result["gate_child_comparison"]
+        assert comparison["masks_at_entry"] == [None, None, None, child["cuda_visible_devices_at_entry"]]
+        assert comparison["same_torch_module"] == (condition == "child_mask")
+        assert comparison["gate_runtime_count"] == 1 and str(tmp_path) not in json.dumps(comparison)

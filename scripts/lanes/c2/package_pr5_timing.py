@@ -159,7 +159,8 @@ def collection(folder, manifest):
         if child_path.is_file() and pair.get('attempt_id'):
             raw = child_path.read_bytes()
             child = json.loads(raw)
-            entry = read_json(collected / package['device_report']).get('pr5_entry') or {}
+            observations = read_json(collected / package['device_report'])
+            entry = observations.get('pr5_entry') or {}
             bound = ('hardware_check.json' in pair['bound_outputs']
                      and (child['ref'], child['version'], child['attempt_id']) ==
                          (ref, manifest['version'], pair['attempt_id'])
@@ -167,6 +168,25 @@ def collection(folder, manifest):
                      and child['gate_names'] == check['cuda_devices'])
             report.update(gate_child_status='OBSERVED' if bound else 'UNBOUND',
                           gate_child_sha256=hashlib.sha256(raw).hexdigest())
+            if bound and pair.get('device_pair_status') == 'OBSERVED':
+                parent, peer = observations['parent'], observations['child']
+                processes = (parent, peer, entry, child)
+                report['gate_child_comparison'] = dict(
+                    pids=[proc['pid'] for proc in processes],
+                    roles=['observer_parent', 'observer_child', 'pr5_entry', 'gate_child'],
+                    masks_at_entry=[proc['cuda_visible_devices_at_entry'] for proc in processes],
+                    nvidia_masks_at_entry=[proc.get('nvidia_visible_devices_at_entry') for proc in processes],
+                    same_executable=len({proc['executable'] for proc in processes}) == 1,
+                    same_working_directory=len({proc['cwd'] for proc in processes}) == 1,
+                    same_torch_module=parent['torch_file'] == peer['torch_file'] == child['torch_file'],
+                    torch_version=child['torch_version'], cuda_version=child['cuda_version'],
+                    mask_after_torch_import=child['cuda_visible_devices_after_import'],
+                    parent_cuda_uuids=[gpu.get('uuid') for gpu in parent['cuda_devices']],
+                    observer_child_cuda_uuids=[gpu.get('uuid') for gpu in peer['cuda_devices']],
+                    gate_cuda_uuids=child.get('cuda_uuids'), gate_names=child['gate_names'],
+                    gate_runtime_count=child.get('cuda_runtime_count_after_gate'),
+                    started_unix_ns=child['started_unix_ns'], ended_unix_ns=child['ended_unix_ns'],
+                    errors=child.get('errors', {}))
     if pair and 'hardware_check.json' not in pair['bound_outputs']:
         return dict(report, status='UNBOUND_HARDWARE_CHECK')
     if not render_path.is_file():
