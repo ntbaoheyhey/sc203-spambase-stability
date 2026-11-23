@@ -1,4 +1,20 @@
 # C3 decisions
+
+## 23/11/2026, 19:35 UTC · Thứ tự tiếp tục chấm giọng
+
+Trong hai giờ qua, độ phủ quartet X/C/Cv/S và sàn vẫn là 802/1.477 biến thể vocal. Hai tài khoản chính còn âm quota GPU. Cả ba tài khoản dự phòng đều trả HTTP 404 khi kiểm kê phiên. Đối soát lúc 19:21 UTC cho thấy cả 86 ref chấm hoặc tổng hợp trong năm nhóm đã có mục kết quả. Lượt phục hồi selector dùng PR5 r8 vẫn chạy trên tài khoản producer. [Độ phủ theo lô](../../../outputs/lanes/c3/sonic_eval_v35/quartet_focus_coverage_by_shard.csv)
+
+Khi có một worker đủ điều kiện, ưu tiên nối checkpoint E002–E004 để hoàn tất 45 biến thể E004. Sau đó nối E005–E008 rồi chấm E009–E012. Một ô dưới đây là phép đo quartet và sàn cho một biến thể bằng một bộ tách. Danh sách thực thi có thêm 14 biến thể ngoài danh sách phân tích C1-186.
+
+| Lô | Biến thể C1-186 còn thiếu | Ô thực thi còn thiếu, ba bộ tách | Giờ chạy ước tính trên worker hai T4 |
+| --- | ---: | ---: | ---: |
+| E002–E004 | 45 | 135 | 0,50–0,56 |
+| E005–E008 | 140 | 441 | 1,63–1,83 |
+| E009–E012 | 490 | 1.491 | 5,51–6,19 |
+| Tổng | 675 | 2.067 | 7,64–8,58 |
+
+Trong 2.067 ô cần chạy, 2.025 ô thuộc 675 biến thể đủ điều kiện. Khoảng thời gian ước tính lấy số ô còn thiếu nhân với tốc độ quan sát, từ 13,30 tới 14,94 giây cho mỗi ô READY. Tốc độ lấy từ `wall_s / n_ready` của ba lượt gốc trên hai T4, gồm cả thời gian thiết lập. Nếu các lô tiếp theo đạt cùng tốc độ, tổng thời lượng trên hai thiết bị là 15,27–17,15 giờ GPU. Thời gian nạp lại checkpoint và phân bố bài có thể làm thời gian thực khác ước tính. [E001](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-loc-e001-r1/status.json) · [E002–E004](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-loc-e002-e004-r1/status.json) · [E005–E008](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-loc-e005-e008-r1/status.json) · [Lệnh tiếp tục và thời hạn checkpoint](NEXT_ACTIONS.md)
+
 ## 2026-11-20: scope and clean-room boundary
 The latest user request is authoritative; historical stop prose is inactive. Only current STOP files and newer user instructions stop this lane. Do not touch test60 score files without a C1 VERDICT, including via recursive evidence scanning.
 C1 infrastructure files are an explicit permitted copy exception. No C1 statistical analysis module has been opened. Reports and prereg are specifications/claims, not implementations. Generic C3 numerical routines and H2 census will be committed and pushed before examining C1 analysis code or adapting to it.

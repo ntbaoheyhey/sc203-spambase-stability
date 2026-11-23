@@ -287,7 +287,7 @@ Official & \pending & Signed F8 and pinned hashes\\
 Each VAL track has seven variants. All 24 selection and 279 original
 primary tracks had distinct full-clip and scored-prefix PCM hashes.
 Four exactly matched 5--29~s of active training audio in stereo.
-EXT uses 30-s mixes and recorded vocals from MUSDB18-HQ train~\cite{musdbhq}.
+EXT uses 30-s MedleyDB recordings from MUSDB18-HQ train~\cite{musdbhq}.
 HTDemucs and SCNet-small trained on MUSDB~\cite{demucsweights,scnetweights}.
 
 \subsection{Canonical Rendering}
@@ -325,12 +325,10 @@ Mel-Band RoFormer & $+0.022$ & $[-0.043,\ 0.086]$\\
 \end{table}
 
 % C1-119: sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv.
-On two vocal tracks (14 pairs), E2 and $C_v$ shared $E(C)$.
-In Table~\ref{tab:audit}'s separator order, E2 at $w=1$ removed
-0.0946, 0.0971 and 0.1342 of the excess $C_v$ distances
-(0.3504, 0.3586, 0.3777). Recovery was 27.0\% $[24.5,34.4]$,
-27.1\% $[22.7,44.0]$ and 35.5\% $[31.1,48.5]$ (pointwise
-95\% intervals in percent by resampling tracks).
+On two oracle tracks (14 pairs, shared $E(C)$), E2 at $w=1$
+recovered 27.0\% $[24.5,34.4]$, 27.1\% $[22.7,44.0]$ and
+35.5\% $[31.1,48.5]$ of excess $C_v$ distance in
+Table~\ref{tab:audit} order (pointwise track intervals).
 
 % C1-132: sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv.
 % C1-134: sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv.
@@ -370,23 +368,26 @@ Removing a redundant last chunk changed tail quality on 64 training
 tracks. All arms share PR5 boundaries, duration, support, precision and gain.
 
 \subsection{Metrics and Evaluator Status}
-Fidelity measures are Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD and
-vocal distance. Audiobox PQ, FAD-CLAP and KL assess quality.
-Nineteen fault metrics track artifacts copied from $X$. We score raw
-alignment and check sensitivity to realignment.
+We measure Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD, vocal distance,
+Audiobox PQ, FAD-CLAP and KL. Nineteen fault metrics and a realignment
+check supplement raw scoring. The fast/full audit covered 28 items on
+four tracks and eight prefixes. DEV\_FIT32 has 224 pairs.
 
-Checks covered 28 items (4 tracks) and 8 fast/full prefixes.
-DEV\_FIT32 covers $C,X,D(E(X)),S$, E3 and IAD-$S$ on 224 pairs.
 % C3-v35-108: r11 at 8741cdc78e, including the original E012 T v1 coverage.
 All 17 systems have pre-match mixture PQ, Mel-SSIM and Multi-Mel-SNR
 on 275 VAL FOCUS/vocal tracks (1,562 variants), including 271 tracks
 and 1,534 variants from 258 credited artists. The three separators share
 single-FOCUS vocal quartets and floors on 72/138 tracks and 98/188 variants.
 
-On 24 selection tracks (168 variants), all three met PQ, ViSQOL
-and Mel-SSIM tolerances (.05, .02, .015) with maximum mean gaps
-of .0070, .0037 and .0014. Shared PR5 took 0.436\,s per audio
-second on one of two T4s. End-to-end timing is pending.
+% C1-233 and C3-v35-114. The quality and timing runs used the same roster.
+On 24 selection tracks (168 variants), the largest mean gaps in PQ,
+ViSQOL and Mel-SSIM (.0070, .0037, .0014) met their respective
+tolerances (.05, .02, .015). In 504 fresh timing renders on one of
+two T4s, adding shared PR5 (0.436 s/s) once to each restoration
+stage gave 0.843, 0.823 and 1.261 seconds per audio second for
+HTDemucs, SCNet-small and Mel-Band RoFormer KJ, respectively.
+SCNet-small won the input comparison. Frozen H-C1 uses HTDemucs
+for the primary comparison with blend.
 
 With $P$ the mean square over samples and channels,
 $d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$.

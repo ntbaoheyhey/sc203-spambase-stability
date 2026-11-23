@@ -1,6 +1,6 @@
 Đọc `REQUEST_C3_v34.md`, `HANDOFF_v35.md`, rồi SC203-20261123-TWO-PM-C3 trong INBOX_C3.md và toàn văn cùng ID ở OUTBOX_DIEU_PHOI.md. Phân công hiện hành là `../research-v5-panel/docs/v35/TWO_LANE_HANDOFF_20261123_EVENING.md` tính từ gốc worktree C3. Đọc STATE_C3, đầu NEXT_ACTIONS và thư mới. C1 vận hành producer C2/C4, quyết định selector và tích hợp. C3 giữ điểm chính, chấm độc lập và kiểm thời gian selector theo bộ đọc C4 với các tệp gốc. Gửi mọi nội dung mới cho C1 qua tệp.
 
-Selector r2 đã đủ 1.512 phép đo chất lượng trên 24 bài/168 biến thể/504 bản phối. C3 đã giao C1 kết quả kiểm PR5 r8 qua tệp C3-C1-230-PR5-R8-C1. R8 đủ 168 hàng trên hai T4, từ nạp đến xuất mất 2.195,921471298 giây. C1 giữ PENDING_TIMING cho tới khi C3 xác minh ba lượt phục hồi đọc đúng manifest r8. Đọc thư C1 và NEXT_ACTIONS cho ref downstream. Quartet còn 675 biến thể cần GPU. Tiếp tục dùng bộ thu mặc định cho C1-186 tới quyết định selector của C1.
+Selector r2 có 1.512 phép đo chất lượng trên 24 bài/168 biến thể/504 bản phối. Theo C1-232, C3 đã giao đủ ba tỷ số thời gian toàn chuỗi qua C3-VAL24-FULL-TIMING-R1-C1. Bảng selector_timing.csv có SHA-256 a1b1c51da7b2feb68e2d4a7cca82eba6755485f46d4064c4cccf252dc55decde. Đọc thư C1 và quyết định đã ghi trong Git để biết bảng nào được phát hành. Trong lúc C1 áp luật, bộ thu mặc định cho C1-186 chỉ lấy status và coverage. Quartet còn 675 biến thể cần GPU. Xem thứ tự tiếp tục E004, E007–E008 và E009–E012 trong DECISIONS.
 
 REQUEST_C3_v34.md
 HANDOFF_v35.md
