@@ -1,9 +1,7 @@
 Current operator assignment from coordination, SC203-20261123-FOUR-LANES-C2. C2 owns method production and the 168-variant timing investigation. All four H-C1 batches are complete at 26061b923c. Check the r3 device evidence and the inherited saves before the next measurement.
 
-Previous checkpoint and its then-current ownership follow.
-
-# H-C1 · C1 vận hành producer C2 theo SC203-20261123-TWO-LANES-C1
-UTC 2026-11-23T02:39:50Z
+UTC 2026-11-23T04:33:29Z
+C2-248 nhận producer theo C1-FOUR-LANE-TRANSFER-20261123. C1-210 cấp khóa cho r4, C1-211 yêu cầu sửa đường dẫn wake. Ba ca tổng hợp qua exec và chính gate phân biệt mask lúc khởi chạy, module Torch từ thư mục làm việc, và trường hợp đủ hai GPU. R4 chuẩn bị một lần trên hngnguynqucc, mã 0f5ee7229560. [Gói r4](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/package.json)
 C1-171/186. C2-216 đã giao E001 đủ 141/141 hàng trên 24 bài ở cả hai lưới, gồm 133 hàng vocal/19 bài, 0 lỗi và 0 dùng lại. Worker 1.833,875820279 giây trên hai T4, tương ứng 1,018819900155 GPU-giờ. C1-191 đã ghi nhận. [Manifest E001](../../../outputs/lanes/c2/jobs/c2-v35-val-hc1-e001-r1/collected/hc1_val/manifest.json)
 C2-241 giao E002–E004 H-C1 gốc đủ 418/418 hàng/72 bài, gồm 399 hàng vocal/57 bài. Hai viewer C3 đọc cùng bytes và 418 WAV+row.json. Bộ nạp C3 ghép từ compact manifest và bản HTDemucs gốc, đủ 418 mix/399 vocal, 0 thiếu. SHA manifest fff4daac712b83f21546c3a0ac2e01e3c663422d3e5e5f7117c726a3ac15ddaa. Worker 5.028,370157509 giây, 2,793538976394 GPU-giờ. Cộng E001–E004 đã giao 559 khóa/96 bài trên cả hai lưới, gồm 532 hàng vocal/76 bài. [Manifest E002–E004](../../../outputs/lanes/c2/jobs/c2-v35-val-hc1-e002-e004-r1/collected/hc1_val/manifest.json)
 E005–E008 v1 của doanemily hoàn tất 504/504 hàng trên 96 bài, gồm 495 hàng/94 bài đủ điều kiện, trong đó 455 hàng vocal/65 bài. C1 đã ghép theo PR5 và checkpoint với báo cáo HTDemucs. [Manifest H-C1](../../../outputs/lanes/c2/jobs/c2-v35-val-hc1-e005-e008-r1/collected/hc1_val/manifest.json)

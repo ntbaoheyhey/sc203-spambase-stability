@@ -1,4 +1,6 @@
-Read SC203-20261123-FOUR-LANES-C2 in /Users/bao/Documents/ChatGPT/sc203-lanes/INBOX_C2.md and the same-ID full item in OUTBOX_DIEU_PHOI.md. Current handoff: /Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md. C2 owns method production and the 168-variant timing investigation. All four H-C1 batches are complete at 26061b923c. Check the r3 device evidence and the inherited saves before the next measurement. Use only the existing C2 heartbeat and locked file mail.
+Read SC203-20261123-FOUR-LANES-C2 in ~/Documents/ChatGPT/sc203-lanes/INBOX_C2.md and the same-ID full item in OUTBOX_DIEU_PHOI.md. Current handoff: ~/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v35/FOUR_LANE_HANDOFF_20261123.md. C2 owns method production and the 168-variant timing investigation. All four H-C1 batches are complete at 26061b923c. Check the r3 device evidence and the inherited saves before the next measurement. Use only the existing C2 heartbeat and locked file mail.
+
+C1-210/211. C2-248 records exclusive takeover. Reconcile hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4 v1 before any new save. It traces the original gate child after exec.
 
 Read the verified manifests and current STATE before taking action. The dated handoff below records earlier collection steps that are now complete.
 
