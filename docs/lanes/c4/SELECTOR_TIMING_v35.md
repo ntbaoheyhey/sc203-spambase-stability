@@ -37,6 +37,8 @@ C2-251 phát hành `hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4` v1, mã l�
 
 Phép quan sát cặp của r4 dùng 14,498027333 giây và 0,008054459629 GPU-giờ. Gate dùng 2,287641456 giây và 0,001270911920 GPU-giờ, đã bao gồm thời gian của tiến trình con. Tổng hai phép đo là 0,009325371549 GPU-giờ. R4 dừng trước nạp mô hình, 0/168 hàng và 0 giây âm thanh. Manifest PARTIAL có `bound=false`. Trị số 5,516 µs chưa xác định được tiến trình tạo. Lịch sử chung có sáu lần gate dừng với tổng 13,384880846 giây và 0,007436044914 GPU-giờ. Ba arm vẫn thiếu thời gian toàn chuỗi đủ điều kiện. [Lịch sử chi phí và SHA của dấu vết con](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json)
 
+Với gói C2 có thêm `selector_pr5/gate_spawn.json`, bộ tổng hợp ghép bản ghi ở cha ngay trước khi tạo con với `gate_child.json` theo ref/version, mã lượt, PID/PPID và khoảng thời gian của lệnh. Nó giữ riêng mặt nạ CUDA mà Python và libc đọc ở cha, giá trị khi con bắt đầu thực thi và giá trị khi con vào Python. Các mốc này nằm trong đồng hồ gate. Số giây âm thanh và thời gian toàn chuỗi tiếp tục lấy từ các hàng render thực.
+
 Lệnh sau tái tạo bảng từ bảy lượt PR5 và 504 bản phục hồi do C2-233 phát hành. Khi dùng checkout mới, C2 thu lại `selector_pr5/device_pair.json` và `selector_pr5/gate_child.json` từ chính r4 private v1 vào cạnh `hardware_check.json`. Hai tệp gốc có SHA-256 lần lượt là `eafafaccb576d2c5b18accca7ff55a6b419f1738a1f171a20cc8f4e801e5ac74` và `f22f5ef10e22490ffe4d9d74f8ac92c73049a602fba6eaa4e8788ecb3a8bcb45`. Bản ghi job của C2 giữ các SHA này. Khi bổ sung lượt đo riêng, tiếp tục truyền lượt chất lượng này để giữ nguồn của các bản phối C3 chấm.
 
 ~~~sh

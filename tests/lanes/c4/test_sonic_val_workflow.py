@@ -422,13 +422,28 @@ class SelectorTimes(unittest.TestCase):
                         "manifest.json": dict(bound=False, issued_sha256="f" * 64)})
         trace = dict(ref=ref, version=1, attempt_id=attempt, file_sha256="1"*64, pid=63, ppid=9,
                      gate_names=check["cuda_devices"], cuda_visible_devices_at_entry="0",
-                     cuda_visible_devices_after_import="0", started_unix_ns=100, ended_unix_ns=200)
+                     cuda_visible_devices_after_import="0", started_unix_ns=100, ended_unix_ns=200,
+                     initial_exec_mask={"status": "OBSERVED", "values": []},
+                     mask_at_python_entry={"python": "0", "libc": "0"})
+        spawn = dict(ref=ref, version=1, attempt_id=attempt, file_sha256="2"*64, pid=9, ppid=7,
+                     env_argument="inherited", mask={"python": None, "libc": None},
+                     before_call_unix_ns=90, after_call_unix_ns=210)
         history = timing.pr5_attempt_history(self.ids, [], [], [check, check], device_pairs=[pair, pair],
-                                             gate_children=[trace, trace])
+                                             gate_children=[trace, trace], gate_spawns=[spawn, spawn])
         item, = history["attempts"]
         self.assertEqual(item["gate_child"]["timing_scope"], "INCLUDED_IN_ALLOCATION_CHECK")
         self.assertEqual(item["gate_child"]["sha256"], trace["file_sha256"])
         self.assertEqual(item["gate_child"]["cuda_visible_devices_at_entry"], "0")
+        self.assertEqual(item["gate_spawn"]["timing_scope"], "INCLUDED_IN_ALLOCATION_CHECK")
+        self.assertEqual(item["gate_spawn"]["sha256"], spawn["file_sha256"])
+        self.assertEqual(item["gate_spawn"]["mask"], {"python": None, "libc": None})
+        self.assertEqual(item["gate_child"]["initial_exec_mask"]["values"], [])
+        self.assertEqual(item["gate_child"]["mask_at_python_entry"]["libc"], "0")
+        for bad_spawn in (dict(spawn, pid=7), dict(spawn, attempt_id="f"*32), dict(spawn, before_call_unix_ns=101),
+                          dict(spawn, after_call_unix_ns=199), dict(spawn, env_argument="replacement")):
+            with self.subTest(spawn=bad_spawn), self.assertRaisesRegex(ValueError, "Parent spawn trace"):
+                timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[pair],
+                                           gate_children=[trace], gate_spawns=[bad_spawn])
         for mismatch in (dict(trace, ref="other/run"), dict(trace, ppid=99), dict(trace, attempt_id="b"*32),
                          dict(trace, gate_names=["Tesla T4"]*2)):
             with self.subTest(mismatch=mismatch), self.assertRaises(ValueError):
@@ -444,6 +459,9 @@ class SelectorTimes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
             timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], history)
+            with self.assertRaisesRegex(ValueError, "gate_spawn.json"):
+                without_spawn = timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[pair], gate_children=[trace])
+                timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], without_spawn)
             with self.assertRaisesRegex(ValueError, "gate_child.json"):
                 without_trace = timing.pr5_attempt_history(self.ids, [], [], [check], device_pairs=[pair])
                 timing.write_timing(dest, [{"model": "fixture"}], [{"track": "fixture"}], without_trace)
