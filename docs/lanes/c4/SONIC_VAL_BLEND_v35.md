@@ -71,6 +71,8 @@ V037 và v044 mỗi lô đóng góp 112 khóa cho e006. Sáu lô v038–v043 l�
 
 Sau v044, sáu shard e001–e006 có đủ đầu vào H-C1 và BLEND trên 144 bài/809 biến thể hợp lệ. E009 cũng đã đủ trên 23 bài/133 biến thể. Trên toàn mẫu C1-186, C3 có 16.352/24.992 khóa BLEND trên 186 bài/1.022 biến thể, trong đó 137 bài/959 biến thể vocal. Tại mốc này, e010 có 1.056/1.728 khóa trên 17 bài/66 biến thể. V070 và v071 chứa sáu bài/42 biến thể còn lại của e010. [Độ phủ theo lô và theo quần thể phân tích](../../../outputs/lanes/c4/requests/v35_val_blend.json)
 
+V070 đến C3 lúc 06:26:15 UTC và bổ sung 336 khóa hợp lệ của ba bài/21 biến thể cho e010. E010 đã có 1.392/1.728 khóa trên 20 bài/87 biến thể. Ba bài/21 biến thể cuối thuộc v071. [Kết quả v070](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v070-5b346ac4ab2c-r1/collected/c4-val-blend/result.json)
+
 Tại mốc C3-v35-094, e001–e005 đã có PQ, Mel-SSIM và Multi-Mel-SNR trên cả 17 phương án cho 120 bài/694 biến thể. E006 có số đo trên một bài/bảy biến thể ở mốc đó. Trên toàn mẫu, bảng kỹ thuật C3 ghi 139 bài/803 biến thể đủ ba chỉ số trước khi xét giao PQ. Bản r2 C3 đóng gói trước đó có 136 bài/782 biến thể khi cân đều bài. [Độ phủ kỹ thuật C3-v35-094](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/f15e43035cf07e0105f13f310a202823035a5e1c/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv) · [Ảnh chụp bảng bản phối r2](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/f15e43035cf07e0105f13f310a202823035a5e1c/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r2/coverage.csv)
 
 Ở C3-v35-093, mỗi bộ tách có đủ X/C/Cv/S trên 115 bài/802 biến thể vocal. Phép so H-C1 với BLEND trên giọng có số đo trên 19 bài/126 biến thể trước khi xét giao PQ. [Độ phủ giọng tại mốc C3-v35-093](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/2ebf1983d5c3f0d40fda50250d57001300b14b45/outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
@@ -137,7 +139,8 @@ c2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1
 c2_r2_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r2/collected/selector_pr5/hardware_check.json
 c2_r3_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r3/collected/selector_pr5/hardware_check.json
 c2_r4_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/hardware_check.json
-python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --output outputs/lanes/c4/sonic_val_v35
+c2_r5_check=../lane-c2-method-b/outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r5/collected/selector_pr5/hardware_check.json
+python3 scripts/lanes/c4/selector_timing_v35.py --c2-job "$c2_job" --pr5-manifest "$pr5_json" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --pr5-hardware-check "$c2_r5_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Truyền từng lượt bổ sung bằng cách lặp lại đối số tương ứng. Cột `post_pr5_wall_s` gồm nạp mô hình và I/O của C2. Cột `full_staged_s` cộng thời gian này với `pr5_worker_wall_s − setup_s` của lượt PR5 thực tế, gồm nạp PR5, dựng S và xuất latent trung gian. Hai chặng có biên đo rời nhau, kể cả khi cùng một phiên bản kernel chạy cả hai theo C1-190. Lần đo trọn pipeline bằng một đồng hồ có cột riêng. Mỗi bảng theo dõi số hàng so được và ref/version gốc. [Phép thử công thức, resume và dữ liệu thiếu](learn/sonic_val_timing_v35.md)
@@ -159,7 +162,7 @@ C1-181 đăng ký chuỗi PR5 và phục hồi có định danh riêng. C1-189 g
 Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắn với bộ render chất lượng và cộng thời gian từ các worker đo thực. Lặp lại đối số tương ứng cho từng lần thử có đóng góp. Nếu cùng một lần chạy phục vụ hai mục đích, có thể dùng cùng bằng chứng cho cả hai.
 
 ~~~sh
-python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --output outputs/lanes/c4/sonic_val_v35
+python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --pr5-hardware-check "$c2_r5_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
 Lượt chất lượng đã phát hành là `doanemily/sc203-c2-v35-selector-val24-r1` v1, dùng đầu vào từ `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1. Tên `doanemily/sc203-c2-v35-selector-val24-timing-r1` được C2-207 dành trước cho chặng phục hồi đo riêng. C4 ghi ref/version/path/SHA thật khi chặng đó chạy và giữ các lần thử lại có đóng góp chi phí. C3 chấm bản phối của lượt chất lượng.

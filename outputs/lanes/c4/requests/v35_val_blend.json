@@ -2,11 +2,11 @@
   "design_commit": "e86c43c5171c26214ea84aa6e76497b2f732548b",
   "freeze_commit": "314f0566aab60d1fef38d19a3b8d8a14ba8e7362",
   "expected_keys": 25280,
-  "ready_keys": 16496,
-  "ready_rows": 1031,
-  "ready_sources": 188,
-  "ready_aliases": 2062,
-  "interior_waveforms": 14434,
+  "ready_keys": 17088,
+  "ready_rows": 1068,
+  "ready_sources": 194,
+  "ready_aliases": 2136,
+  "interior_waveforms": 14952,
   "scoring_support": [
     0,
     1320960
@@ -30,10 +30,10 @@
     1.0
   ],
   "summed_reported_cost": {
-    "new_waveforms": 14434,
-    "new_waveform_bytes": 152535163312,
-    "worker_s": 2650.378817922,
-    "cpu_s": 1994.6369907800001,
+    "new_waveforms": 14952,
+    "new_waveform_bytes": 158009267136,
+    "worker_s": 2746.296017124,
+    "cpu_s": 2064.917950904,
     "gpu_h": 0.0
   },
   "execution_roster": {
@@ -48,11 +48,11 @@
     "expected_sources": 275,
     "expected_rows": 1562,
     "expected_keys": 24992,
-    "ready_sources": 186,
-    "ready_rows": 1022,
-    "ready_keys": 16352,
-    "ready_aliases": 2044,
-    "interior_waveforms": 14308,
+    "ready_sources": 192,
+    "ready_rows": 1059,
+    "ready_keys": 16944,
+    "ready_aliases": 2118,
+    "interior_waveforms": 14826,
     "excluded_row_ids": [
       "1808180_deg2",
       "1808180_deg4",
@@ -89,11 +89,11 @@
       "expected_sources": 211,
       "expected_rows": 1477,
       "expected_keys": 23632,
-      "ready_sources": 137,
-      "ready_rows": 959,
-      "ready_keys": 15344,
-      "ready_aliases": 1918,
-      "interior_waveforms": 13426
+      "ready_sources": 142,
+      "ready_rows": 994,
+      "ready_keys": 15904,
+      "ready_aliases": 1988,
+      "interior_waveforms": 13916
     }
   },
   "input_releases": {
@@ -155,11 +155,11 @@
         },
         "input_ready_rows": 504,
         "analysis_input_ready_rows": 495,
-        "delivered_rows": 264,
-        "awaiting_output_rows": 240,
-        "delivered_sources": 50,
-        "delivered_keys": 4224,
-        "analysis_delivered_keys": 4224
+        "delivered_rows": 280,
+        "awaiting_output_rows": 224,
+        "delivered_sources": 53,
+        "delivered_keys": 4480,
+        "analysis_delivered_keys": 4480
       },
       {
         "shards": [
@@ -176,11 +176,11 @@
         },
         "input_ready_rows": 517,
         "analysis_input_ready_rows": 508,
-        "delivered_rows": 208,
-        "awaiting_output_rows": 309,
-        "delivered_sources": 42,
-        "delivered_keys": 3328,
-        "analysis_delivered_keys": 3184
+        "delivered_rows": 229,
+        "awaiting_output_rows": 288,
+        "delivered_sources": 45,
+        "delivered_keys": 3664,
+        "analysis_delivered_keys": 3520
       }
     ]
   },
@@ -1844,74 +1844,38 @@
     {
       "shard_id": "v045",
       "expected_keys": 256,
-      "ready_keys": 0,
-      "missing_row_ids": [
-        "1713115_deg1",
-        "1713115_deg2",
-        "1713115_deg3",
-        "1713115_deg4",
-        "1713115_deg5",
-        "1713115_deg6",
-        "1713115_deg7",
-        "1725571_deg1",
-        "1725571_deg2",
-        "1725571_deg3",
-        "1725571_deg4",
-        "1725571_deg5",
-        "1725571_deg6",
-        "1725571_deg7",
-        "1726363_deg2",
-        "1726363_deg4"
+      "ready_keys": 256,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v045-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "782ec1bd768ca89a563434451aefce12327e4f6e53a0dc5dc4b88ccba2076ea4",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 224,
+            "new_waveform_bytes": 2367180032,
+            "worker_s": 41.77549939900001,
+            "cpu_s": 30.391768892,
+            "gpu_h": 0
+          }
+        }
       ],
-      "missing_reasons": {
-        "1713115_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1713115_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1713115_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1713115_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1713115_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1713115_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1713115_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1725571_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1725571_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1725571_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1725571_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1725571_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1725571_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1725571_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1726363_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1726363_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND."
-      },
-      "manifests": [],
       "analysis_eligibility": {
         "expected_sources": 3,
         "expected_rows": 16,
         "expected_keys": 256,
-        "ready_sources": 0,
-        "ready_rows": 0,
-        "ready_keys": 0,
-        "ready_aliases": 0,
-        "interior_waveforms": 0,
+        "ready_sources": 3,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
         "excluded_row_ids": [],
         "excluded_expected_keys": 0,
         "excluded_ready_keys": 0,
-        "missing_row_ids": [
-          "1713115_deg1",
-          "1713115_deg2",
-          "1713115_deg3",
-          "1713115_deg4",
-          "1713115_deg5",
-          "1713115_deg6",
-          "1713115_deg7",
-          "1725571_deg1",
-          "1725571_deg2",
-          "1725571_deg3",
-          "1725571_deg4",
-          "1725571_deg5",
-          "1725571_deg6",
-          "1725571_deg7",
-          "1726363_deg2",
-          "1726363_deg4"
-        ]
+        "missing_row_ids": []
       }
     },
     {
@@ -3346,89 +3310,38 @@
     {
       "shard_id": "v070",
       "expected_keys": 336,
-      "ready_keys": 0,
-      "missing_row_ids": [
-        "2155132_deg1",
-        "2155132_deg2",
-        "2155132_deg3",
-        "2155132_deg4",
-        "2155132_deg5",
-        "2155132_deg6",
-        "2155132_deg7",
-        "2159259_deg1",
-        "2159259_deg2",
-        "2159259_deg3",
-        "2159259_deg4",
-        "2159259_deg5",
-        "2159259_deg6",
-        "2159259_deg7",
-        "2168082_deg1",
-        "2168082_deg2",
-        "2168082_deg3",
-        "2168082_deg4",
-        "2168082_deg5",
-        "2168082_deg6",
-        "2168082_deg7"
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v070-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "b87b91238d36a0bf57be0e525bd57db96a3f0c3e05dec50c1ad87602e9d44181",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 54.141699802999995,
+            "cpu_s": 39.889191231999995,
+            "gpu_h": 0
+          }
+        }
       ],
-      "missing_reasons": {
-        "2155132_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2155132_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2155132_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2155132_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2155132_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2155132_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2155132_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2159259_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2159259_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2159259_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2159259_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2159259_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2159259_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2159259_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2168082_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2168082_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2168082_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2168082_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2168082_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2168082_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "2168082_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND."
-      },
-      "manifests": [],
       "analysis_eligibility": {
         "expected_sources": 3,
         "expected_rows": 21,
         "expected_keys": 336,
-        "ready_sources": 0,
-        "ready_rows": 0,
-        "ready_keys": 0,
-        "ready_aliases": 0,
-        "interior_waveforms": 0,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
         "excluded_row_ids": [],
         "excluded_expected_keys": 0,
         "excluded_ready_keys": 0,
-        "missing_row_ids": [
-          "2155132_deg1",
-          "2155132_deg2",
-          "2155132_deg3",
-          "2155132_deg4",
-          "2155132_deg5",
-          "2155132_deg6",
-          "2155132_deg7",
-          "2159259_deg1",
-          "2159259_deg2",
-          "2159259_deg3",
-          "2159259_deg4",
-          "2159259_deg5",
-          "2159259_deg6",
-          "2159259_deg7",
-          "2168082_deg1",
-          "2168082_deg2",
-          "2168082_deg3",
-          "2168082_deg4",
-          "2168082_deg5",
-          "2168082_deg6",
-          "2168082_deg7"
-        ]
+        "missing_row_ids": []
       }
     },
     {
