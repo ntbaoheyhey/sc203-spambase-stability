@@ -2,11 +2,11 @@
   "design_commit": "e86c43c5171c26214ea84aa6e76497b2f732548b",
   "freeze_commit": "314f0566aab60d1fef38d19a3b8d8a14ba8e7362",
   "expected_keys": 25280,
-  "ready_keys": 8240,
-  "ready_rows": 515,
-  "ready_sources": 88,
-  "ready_aliases": 1030,
-  "interior_waveforms": 7210,
+  "ready_keys": 8528,
+  "ready_rows": 533,
+  "ready_sources": 93,
+  "ready_aliases": 1066,
+  "interior_waveforms": 7462,
   "scoring_support": [
     0,
     1320960
@@ -30,10 +30,10 @@
     1.0
   ],
   "summed_reported_cost": {
-    "new_waveforms": 7210,
-    "new_waveform_bytes": 76193607280,
-    "worker_s": 1342.7824709749998,
-    "cpu_s": 1030.1680405779998,
+    "new_waveforms": 7462,
+    "new_waveform_bytes": 78856684816,
+    "worker_s": 1393.304672973,
+    "cpu_s": 1071.0827032499997,
     "gpu_h": 0.0
   },
   "execution_roster": {
@@ -48,11 +48,11 @@
     "expected_sources": 275,
     "expected_rows": 1562,
     "expected_keys": 24992,
-    "ready_sources": 88,
-    "ready_rows": 515,
-    "ready_keys": 8240,
-    "ready_aliases": 1030,
-    "interior_waveforms": 7210,
+    "ready_sources": 93,
+    "ready_rows": 533,
+    "ready_keys": 8528,
+    "ready_aliases": 1066,
+    "interior_waveforms": 7462,
     "excluded_row_ids": [
       "1808180_deg2",
       "1808180_deg4",
@@ -89,11 +89,11 @@
       "expected_sources": 211,
       "expected_rows": 1477,
       "expected_keys": 23632,
-      "ready_sources": 70,
-      "ready_rows": 490,
-      "ready_keys": 7840,
-      "ready_aliases": 980,
-      "interior_waveforms": 6860
+      "ready_sources": 72,
+      "ready_rows": 504,
+      "ready_keys": 8064,
+      "ready_aliases": 1008,
+      "interior_waveforms": 7056
     }
   },
   "input_releases": {
@@ -134,11 +134,11 @@
         },
         "input_ready_rows": 418,
         "analysis_input_ready_rows": 418,
-        "delivered_rows": 285,
-        "awaiting_output_rows": 133,
-        "delivered_sources": 49,
-        "delivered_keys": 4560,
-        "analysis_delivered_keys": 4560
+        "delivered_rows": 303,
+        "awaiting_output_rows": 115,
+        "delivered_sources": 54,
+        "delivered_keys": 4848,
+        "analysis_delivered_keys": 4848
       },
       {
         "shards": [
@@ -1016,80 +1016,38 @@
     {
       "shard_id": "v023",
       "expected_keys": 288,
-      "ready_keys": 0,
-      "missing_row_ids": [
-        "1375791_deg1",
-        "1375791_deg2",
-        "1375791_deg3",
-        "1375791_deg4",
-        "1375791_deg5",
-        "1375791_deg6",
-        "1375791_deg7",
-        "1377356_deg3",
-        "1379466_deg1",
-        "1379466_deg3",
-        "1381985_deg2",
-        "1386722_deg1",
-        "1386722_deg2",
-        "1386722_deg3",
-        "1386722_deg4",
-        "1386722_deg5",
-        "1386722_deg6",
-        "1386722_deg7"
+      "ready_keys": 288,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v023-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "fee7b16b5139f2e0cb067f2cece46dcdd5a622369e741390f24faecc44f7b2b6",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 252,
+            "new_waveform_bytes": 2663077536,
+            "worker_s": 50.522201998000014,
+            "cpu_s": 40.914662672,
+            "gpu_h": 0
+          }
+        }
       ],
-      "missing_reasons": {
-        "1375791_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1375791_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1375791_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1375791_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1375791_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1375791_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1375791_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1377356_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1379466_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1379466_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1381985_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1386722_deg1": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1386722_deg2": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1386722_deg3": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1386722_deg4": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1386722_deg5": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1386722_deg6": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND.",
-        "1386722_deg7": "C3 \u0111\u00e3 ph\u00e1t h\u00e0nh X/S. C4 ch\u01b0a giao l\u01b0\u1edbi BLEND."
-      },
-      "manifests": [],
       "analysis_eligibility": {
         "expected_sources": 5,
         "expected_rows": 18,
         "expected_keys": 288,
-        "ready_sources": 0,
-        "ready_rows": 0,
-        "ready_keys": 0,
-        "ready_aliases": 0,
-        "interior_waveforms": 0,
+        "ready_sources": 5,
+        "ready_rows": 18,
+        "ready_keys": 288,
+        "ready_aliases": 36,
+        "interior_waveforms": 252,
         "excluded_row_ids": [],
         "excluded_expected_keys": 0,
         "excluded_ready_keys": 0,
-        "missing_row_ids": [
-          "1375791_deg1",
-          "1375791_deg2",
-          "1375791_deg3",
-          "1375791_deg4",
-          "1375791_deg5",
-          "1375791_deg6",
-          "1375791_deg7",
-          "1377356_deg3",
-          "1379466_deg1",
-          "1379466_deg3",
-          "1381985_deg2",
-          "1386722_deg1",
-          "1386722_deg2",
-          "1386722_deg3",
-          "1386722_deg4",
-          "1386722_deg5",
-          "1386722_deg6",
-          "1386722_deg7"
-        ]
+        "missing_row_ids": []
       }
     },
     {
