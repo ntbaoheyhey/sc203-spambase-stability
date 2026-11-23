@@ -264,17 +264,17 @@ Cả 211 bài có giọng và 1.477 biến thể đã có bản phối lỗi X, 
 
 **Cả ba bộ tách có phép đo của bốn phiên bản và sàn trên đúng cùng 802 biến thể của 115 bài.** C3 lấy giao sáu tập mã biến thể trong bảng thành viên gốc, gồm phép so bốn phiên bản và phép đo sàn cho mỗi bộ tách. Mỗi bộ dùng giọng do chính nó tách từ bản sạch, z(C), làm tham chiếu. Trong 115 bài, 114 bài góp đủ bảy biến thể và một bài E004 góp bốn. Khi cân đều bài, bốn biến thể đã đo xác định trung bình của bài E004. Còn 96 bài chưa góp biến thể. Hai cách cân cần ghi công cùng giữ 113 bài/788 biến thể của 111 nghệ sĩ. [Độ phủ theo panel, bộ tách và cách cân](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
 
-| Lô | Bài có bốn đầu vào | Biến thể có bốn đầu vào | Biến thể đo đủ ở cả ba bộ tách | Bài đủ bảy | Bài đủ một phần | Bài chưa có hàng ghép |
-|---|---:|---:|---:|---:|---:|
-| E001–E003 | 58 | 406 | 406 | 58 | 0 | 0 |
-| E004 | 18 | 126 | 81 | 11 | 1 | 6 |
-| E005–E006 | 33 | 231 | 231 | 33 | 0 | 0 |
-| E007 | 18 | 126 | 84 | 12 | 0 | 6 |
-| E008 | 14 | 98 | 0 | 0 | 0 | 14 |
-| E009–E012 | 70 | 490 | 0 | 0 | 0 | 70 |
-| Toàn bộ | 211 | 1.477 | 802 | 114 | 1 | 96 |
+| Lô | Bài có bốn đầu vào | Biến thể có bốn đầu vào | Biến thể đo đủ ở cả ba bộ tách | Bài đủ bảy | Bài đủ một phần | Bài chưa có hàng ghép | Biến thể vocal có một lỗi FOCUS còn thiếu |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E001–E003 | 58 | 406 | 406 | 58 | 0 | 0 | 0 |
+| E004 | 18 | 126 | 81 | 11 | 1 | 6 | 3 |
+| E005–E006 | 33 | 231 | 231 | 33 | 0 | 0 | 0 |
+| E007 | 18 | 126 | 84 | 12 | 0 | 6 | 7 |
+| E008 | 14 | 98 | 0 | 0 | 0 | 14 | 12 |
+| E009–E012 | 70 | 490 | 0 | 0 | 0 | 70 | 68 |
+| Toàn bộ | 211 | 1.477 | 802 | 114 | 1 | 96 | 90 |
 
-C3-VAL-QUARTET-JOINT-SUPPORT-C1 xác nhận 13 hàng của tệp kỹ thuật `val_tables/coverage.csv` trong `cementtttt/sc203-c3-v34-val-tables-quartet-support-r1` private v1, SHA-256 `afec324ccd86734089f11076bafcc6762dd632a4f3990702743d5e3c5bd3f48f`. Trong 675 biến thể còn cần đo, E004 có 45, E007 có 42, E008 có 98 và E009–E012 có 490. C3 giữ trị số khoảng cách và sàn trên Kaggle qua quyết định chọn bộ tách. [Bảng 13 hàng của C3](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-r1/coverage.csv)
+C3-VAL-QUARTET-JOINT-SUPPORT-C1 xác nhận 13 hàng của tệp kỹ thuật `val_tables/coverage.csv` trong `cementtttt/sc203-c3-v34-val-tables-quartet-support-r1` private v1, SHA-256 `afec324ccd86734089f11076bafcc6762dd632a4f3990702743d5e3c5bd3f48f`. Trong 675 biến thể còn cần đo, E004 có 45, E007 có 42, E008 có 98 và E009–E012 có 490. C3-v35-109 (`1c4dc18f81`) đối chiếu theo lỗi trên cùng mã biến thể. Trong 188 biến thể có giọng và một lỗi FOCUS, 98 đã đo đủ và 90 còn thiếu, gồm 12 dark EQ, 42 EQ đa dải, 22 nén dải động và 14 âm lượng. E004 đã đo 7/10 biến thể đơn FOCUS và E007 đã đo 16/23. C3 giữ trị số khoảng cách và sàn trên Kaggle qua quyết định chọn bộ tách. [Bảng 13 hàng của C3](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-r1/coverage.csv) · [Độ phủ quartet và sàn của bốn lỗi theo 12 lô](../../../outputs/lanes/c3/sonic_eval_v35/quartet_focus_coverage_by_shard.csv)
 
 **C1-219 · Cả 802 biến thể có quartet và sàn chung đều đã đo đủ ba chỉ số bản phối ở 17 phương án.** C3 ghép các mã thành viên quartet gốc với từng hàng bản phối tại C3 `18afa6dd02` và C4 `1189f3f4ce` (v052/v078). Trên 802 biến thể của 115 bài, H-C1 và từng mức blend đều có Audiobox PQ, Mel-SSIM và Multi-Mel-SNR. Mẫu cần ghi công giữ 113 bài/788 biến thể/111 nghệ sĩ. Tại hai pin này, bảy lô E001–E007 có 127 bài/889 biến thể vocal đủ các số đo bản phối. Trong số đó, 802 biến thể cũng đủ phép đo giọng từ bản lỗi, bản sạch, bản sạch qua VAE, bản SonicMaster phục hồi và sàn ở cả ba bộ tách. Các mẫu số đều ở bước trước khi tìm giao PQ. Phép so giọng giữa H-C1 và blend ở E001 có cùng 126/133 biến thể của 19 bài ở ba bộ tách. [Giao hai mẫu theo 12 lô](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-mix-r1/coverage.csv) · [Mốc đo bản phối và nguồn membership](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-mix-r1/status.json) · [Mẫu số riêng của phép so giọng phương pháp](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
 

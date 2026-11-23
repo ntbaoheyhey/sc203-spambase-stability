@@ -377,20 +377,20 @@ alignment and check sensitivity to realignment.
 Checks covered 28 items (4 tracks) and 8 fast/full prefixes.
 DEV\_FIT32 covers $C,X,D(E(X)),S$, E3 and IAD-$S$ on 224 pairs.
 % C3-v35-108: r11 at 8741cdc78e, including the original E012 T v1 coverage.
-All 1,562 eligible VAL variants with vocals or a FOCUS fault (275
-tracks) have mixture PQ, Mel-SSIM and Multi-Mel-SNR for H-C1 and all
-16 blends before PQ matching. Artist
-weighting retains 271 tracks (1,534 variants) from 258 credited artists.
+All 17 systems have mixture PQ, Mel-SSIM and Multi-Mel-SNR before
+matching on 275 VAL FOCUS/vocal tracks (1,562 variants). Credits
+retain 271 tracks/1,534 variants from 258 artists. For vocals with one
+FOCUS fault, all three quartets and floors cover 72/138 tracks and
+98/188 variants.
 
-On 24 selection tracks (168 variants), all three input separators
-passed the PQ, ViSQOL and Mel-SSIM tolerances (0.05, 0.02, 0.015).
-Maximum mean gaps were 0.0070, 0.0037 and 0.0014, respectively.
-Selection requires end-to-end timing.
+On 24 selection tracks (168 variants), maximum mean gaps of 0.0070
+PQ, 0.0037 ViSQOL and 0.0014 Mel-SSIM met tolerances of 0.05, 0.02
+and 0.015 for all three input separators. End-to-end timing is pending.
 
-Let $P$ denote mean square over samples and channels. We use
+For mean square $P$ over samples and channels,
 $d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$. Vocal recovery
-is $\overline{d(S)-d(Y)}/\overline{d(S)-F}$ for a positive denominator.
-Bars denote track means and $F$ the separator floor. E2 uses $C_v$ for $S$.
+$\overline{d(S)-d(Y)}/\overline{d(S)-F}$ uses track means and separator
+floor $F$ when the denominator is positive ($S=C_v$ for E2).
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
