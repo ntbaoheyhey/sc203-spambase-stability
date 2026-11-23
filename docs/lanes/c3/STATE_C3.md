@@ -1,5 +1,6 @@
 Quartet X/C/Cv/S và sàn của cả ba bộ tách có 115 bài/802 biến thể chung trên 211 bài/1.477 biến thể vocal. Còn 675 biến thể cần GPU, gồm 45 E004, 42 E007, 98 E008 và 490 E009–E012.
-UTC 2026-11-23T13:36:48Z. SC203-20261123-TWO-PM-C3. C1 vận hành C2/C4, quyết định selector và tích hợp. C3 giữ kết quả chính, chấm và kiểm thời gian độc lập. C3-v35-107 đã giao theo C1-223 ở 83d6c59e284c613ef4321576a0e9131605bc52b3.
+Trong 138 bài/188 biến thể vocal lỗi đơn FOCUS, 72 bài/98 biến thể đã có quartet và sàn chung. Còn 3 biến thể ở E004, 7 ở E007, 12 ở E008 và 68 ở E009–E012. Theo dark/xband/nén/âm lượng còn 12/42/22/14.
+UTC 2026-11-23T14:30:08Z. SC203-20261123-TWO-PM-C3. C1 đã tích hợp R11 tại 86eab4407f và ghi ý kiến SELF_REVIEW của C3 tại ba3a9897ad. C3-C1-224-E001-FOCUS-C1 đã xác minh 9/9 biến thể E001 trên 7 bài/7 nghệ sĩ.
 C1-186 giữ 303 bài/2.121 biến thể toàn roster. Lọc trước khi ghép row_id, SHA ứng viên và SHA của C. So PQ trong từng lượt bootstrap theo bài hoặc credit. Trị số và các lượt giao PQ vẫn ở Kaggle.
 V057/v084 đủ H-C1 và 24.992 khóa blend trên 275 bài/1.562 biến thể FOCUS hoặc vocal. E012 T private v1 đã thu 882/882 ô của ba bài/21 hàng. R và S trước đó đã thu 882 và 630 ô.
 R11 trên cementtttt private v1 hoàn tất ở v057/v084. C3 đã kiểm 15 hàng trên 56 luồng, 25 nguồn gắn, 49.984 thành phần C1-186 trong 50.560 thực thi. SHA-256 coverage.csv 4c3a89741008159ffe9dabcfc72610a5bffe42906094845feac9c9718480ca03.
@@ -8,8 +9,8 @@ Bảng kỹ thuật theo lô có SHA-256 05686e942fea30668f3617a474e7d29141865a9
 C1-219 đã khớp đủ 802 hàng quartet với 17 bản phối ở đúng mốc C3 18afa6dd02/C4 1189f3f4ce. Với credit giữ 113 bài/788 biến thể/111 tên. Quartet dùng z(C) riêng của từng bộ tách.
 Giọng H-C1/blend E001 có 19 bài/126 biến thể chung trước giao PQ. Gói tiếp tục dùng lại 5.681/5.985 ô. E002–E012 đã chuẩn bị 20.160 waveform ứng viên trên 192 bài/1.344 biến thể C1-186.
 Selector r2 giữ 1.512/1.512 số đo trên 24 bài riêng, 168 biến thể và 504 bản phối. C1-214 PENDING_TIMING, configuration_id=null. Đủ 72 hàng thời gian theo bài và 0/3 tỷ số toàn chuỗi đủ chuẩn.
-R7 hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7 private v1, kernel 146833398, SHA mã d184c0b0e724. Viewer C3 xác nhận QUEUED, 0 tệp lúc 13:29:12 UTC. Dùng bộ đọc C4 d9261b0ec6 và các đầu ra gốc khi có tệp.
-GPU lúc 13:29 UTC còn −3,136 giờ trên vanthinhh và −2,303 trên cementtttt. Ba chủ dự phòng đều trả HTTP 404 khi kiểm kê đầy đủ. Ưu tiên quartet, sau đó gói E001 và phần giọng còn lại.
+R7 hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7 private v1, kernel 146833398, SHA mã d184c0b0e724. Viewer C3 xác nhận QUEUED, 0 tệp lúc 14:26:04 UTC. Dùng bộ đọc C4 d9261b0ec6 và các đầu ra gốc khi có tệp.
+GPU lúc 14:26 UTC còn −3,136 giờ trên vanthinhh và −2,303 trên cementtttt. Ba chủ dự phòng đều trả HTTP 404 khi kiểm kê đầy đủ. Ưu tiên quartet, sau đó gói E001 và phần giọng còn lại.
 MedleyDB chỉ đánh giá. Bản phối, ViSQOL và FAD có 40 bài/30 nghệ sĩ/160 biến thể. Quartet đối chiếu stem thu ở 38 bài/152 biến thể. Giọng H-C1/blend có 5 bài/20 biến thể.
 G1 đóng, DEV_GATE 0 lần mở/0 điểm. D3 giữ KILL riêng trên 15 bài/105 biến thể DEV_FIT. OFFICIAL cần F8. Dispatcher C3 collect-only 4421/4422, heartbeat sc203-c3-t-th-c mỗi 15 phút.
 END_REASON=ACTIVE_WORK
