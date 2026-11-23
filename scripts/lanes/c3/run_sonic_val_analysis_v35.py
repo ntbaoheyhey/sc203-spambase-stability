@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import sys
 
 from guard_c3 import guard,lease_record
@@ -15,6 +16,7 @@ from sonic_val_population_v35 import git
 CREDITS_PIN = '3071e92aef64bd68f770500e9b8f0cb7c04cd16e'
 CREDITS_SHA = '7612e04ebb65b3f2c30264a5acc4891fb2832a4044d29c3af510bbacce3df63e'
 WORKER = Path('src/lanes/c3/sonic_val_private_tables_v35.py')
+ALIAS_PACK_PREFIX = 'sc203-c3-v34-val-tables-aliases-'
 C1_186_PIN = '541cd94dc9a4ac648ef8da477e4a5c164ccd1180'
 sys.path.insert(0,str(WORKER.resolve().parent))
 from sonic_val_eligibility_v35 import ANALYSIS_SHA, AnalysisPopulation
@@ -61,6 +63,25 @@ def streams_for(kind, arguments):
     return streams
 
 
+def alias_pack_sources(paths):
+    owners = set(lease_record()['leases']['C4'])
+    sources = {}
+    for path in paths:
+        batch = json.loads(path.read_bytes())
+        if batch['version'] != 1:
+            raise ValueError('Expected a version-one C3 alias descriptor')
+        for ref in batch['blends']:
+            owner, slug = ref.split('/')
+            digest = batch['metadata_sha256'][ref]
+            if (owner not in owners or not slug.startswith('sc203-c4-v35-val-blend-')
+                    or not re.fullmatch(r'[0-9a-f]{64}', digest) or sources.get(ref, digest) != digest):
+                raise ValueError('Conflicting or invalid original C4 manifest ' + ref)
+            sources[ref] = digest
+    if not sources:
+        raise ValueError('Expected released C4 alias manifests')
+    return sources
+
+
 def specification(args):
     streams = [s for k in ('localisation','mixture','vocal') for s in streams_for(k,getattr(args,k))]
     analyses = []
@@ -93,10 +114,26 @@ def specification(args):
     modules = ('sonic_val_tables_v35','ext_summary_v35','sonic_val_precision_v35','sonic_native_cache_v35',
                'sonic_val_eligibility_v35')
     files = {m+'.py':(WORKER.parent/(m+'.py')).read_text() for m in modules}
-    return dict(ref=args.owner+'/'+args.name,streams=streams,native_x=batches,roster=roster,
+    spec = dict(ref=args.owner+'/'+args.name,streams=streams,native_x=batches,roster=roster,
                 analysis_row_ids=eligible,analysis_manifest_sha256=ANALYSIS_SHA,
                 roster_sha256=EVALUATION_SHA,credits=registered_credits(),credit_sha256=CREDITS_SHA,
-                analyses=analyses,draws=10000,seed=20261120,files=files),sorted(refs)
+                analyses=analyses,draws=10000,seed=20261120,files=files)
+    if getattr(args, 'alias_pack', None):
+        raw = args.alias_pack.read_bytes()
+        index = json.loads(raw)
+        ref = index['ref']
+        owner, slug = ref.split('/')
+        guard(owner, ref)
+        if not slug.startswith(ALIAS_PACK_PREFIX) or index['version'] != 1:
+            raise ValueError('Expected a private C3 alias pack at version one')
+        expected = alias_pack_sources(args.native_x)
+        packed = expected.keys() & index['manifest_sha256'].keys()
+        if not packed or any(expected[k] != index['manifest_sha256'][k] for k in packed):
+            raise ValueError('Packed C4 releases differ from the table inputs')
+        refs.difference_update(packed)
+        refs.add(ref)
+        spec['alias_pack'] = dict(ref=ref, version=1, sha256=hashlib.sha256(raw).hexdigest())
+    return spec, sorted(refs)
 
 
 def collect_analysis(owner, name, *, tables=False):
@@ -115,18 +152,28 @@ def collect_analysis(owner, name, *, tables=False):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action',choices=('submit','collect'))
+    cli.add_argument('action',choices=('submit','collect','pack-aliases','collect-aliases'))
     cli.add_argument('owner');cli.add_argument('name')
     cli.add_argument('--localisation',action='append',default=[],help='C3 private localisation ref')
     for name in ('mixture','vocal'):
         cli.add_argument('--'+name,action='append',default=[],help='C3 ref::relative normalized scalar JSONL path')
     cli.add_argument('--native-x',type=Path,action='append',default=[],help='JSON object with cache, stage, shared and blends refs')
+    cli.add_argument('--alias-pack',type=Path,help='Collected index.json of an immutable private C4 manifest pack')
     cli.add_argument('--tables',action='store_true',help='Collect results after C1 has recorded the selector decision')
     args=cli.parse_args()
     guard(args.owner,args.owner+'/'+args.name)
     if not args.name.startswith('sc203-c3-v34-val-tables-'):
         cli.error('Expected a VAL evaluation tables job')
-    if args.action=='submit':
+    if args.action in ('pack-aliases', 'collect-aliases'):
+        if not args.name.startswith(ALIAS_PACK_PREFIX):
+            cli.error('Expected a private C3 VAL alias pack ref')
+        if args.action == 'pack-aliases':
+            sources = alias_pack_sources(args.native_x)
+            spec = dict(ref=args.owner+'/'+args.name, alias_sources=sources)
+            submit(args.owner,args.name,program(WORKER,spec,'val_aliases'),kernels=sorted(sources),timeout=1800)
+        else:
+            collect(args.owner,args.name,{'index.json'},'val_aliases',OUT/args.name)
+    elif args.action=='submit':
         spec,refs=specification(args)
         submit(args.owner,args.name,program(WORKER,spec,'val_tables'),kernels=refs,timeout=7200)
     else:

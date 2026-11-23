@@ -147,7 +147,7 @@ class NativeAliasTests(unittest.TestCase):
             evaluation_tables(self.roster,**options)
 
     def test_private_mounts_match_descriptor_digests(self):
-        from sonic_val_private_tables_v35 import native_paths
+        from sonic_val_private_tables_v35 import native_paths, packed_alias_paths, write_alias_pack
         root=self.paths['cache_dir']/'input'
         refs=dict(cache='owner/cache',stage='owner/stage',shared='owner/pr5',blends=['other/blend'],version=1)
         objects={'owner/cache':'val_native_scores/status.json','owner/stage':'val_eval_stage/manifest.json',
@@ -156,10 +156,25 @@ class NativeAliasTests(unittest.TestCase):
         for ref,path in objects.items():
             dest=root/ref/path
             dest.parent.mkdir(parents=True)
-            dest.write_text(json.dumps({'ref':ref}))
+            dest.write_text(json.dumps({'kernel_ref':ref}))
             hashes[ref]=hashlib.sha256(dest.read_bytes()).hexdigest()
         refs['metadata_sha256']=hashes
         self.assertEqual(native_paths(root,refs)['shared_path'],root/'owner/pr5/val_eval_pr5/manifest.json')
+        pack_ref = 'owner/pack'
+        pack = root / pack_ref / 'val_aliases'
+        digest = hashes['other/blend']
+        write_alias_pack(root, pack, dict(ref=pack_ref, alias_sources={'other/blend':digest}))
+        index = pack / 'index.json'
+        locator = dict(ref=pack_ref, version=1, sha256=hashlib.sha256(index.read_bytes()).hexdigest())
+        paths = packed_alias_paths(root, locator)
+        copy = pack / 'manifests' / (digest + '.json')
+        self.assertEqual(native_paths(root, refs, paths)['blend_paths'], [copy])
+        self.assertEqual(copy.read_bytes(), (root/'other/blend/c4-val-blend/manifest.json').read_bytes())
+        copy.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'original VAL releases differ'):
+            native_paths(root, refs, paths)
+        with self.assertRaisesRegex(ValueError, 'index differs'):
+            packed_alias_paths(root, dict(locator, sha256='0'*64))
         (root/'other/blend/c4-val-blend/manifest.json').write_text('{}')
         with self.assertRaisesRegex(ValueError,'differ from the published'):
             native_paths(root,refs)

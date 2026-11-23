@@ -46,9 +46,30 @@ C2-216 đã giao đủ 141/141 bản H-C1 trên đúng 24 bài và 141 biến th
 
 Có hai lô nhận hàng từ hai nhóm. Với v008, e001 đã giao bảy biến thể (112 khóa), còn e002–e004 có 14 biến thể (224 khóa). Với v030, e002–e004 có chín biến thể (144 khóa) và e005–e008 có 11 biến thể (176 khóa). Khi cả hai nhóm phát hành sát nhau, thu lượt v030 đầu tiên rồi đưa các locator đã giao vào lượt bổ sung. Các lô khác có thể xử lý ngay theo những hàng READY của mình.
 
+### Khép từng shard đầu vào cho C3
+
+C3 chia các bài FOCUS hoặc vocal trong C1-171 theo thứ tự `source_id`, mỗi shard tối đa 24 bài. C4 giữ trọn từng bài khi chia lô xuất tối đa 21 biến thể. Vì vậy một lô C4 tại ranh giới có thể hoàn tất shard trước và bắt đầu shard kế tiếp. Bảng dùng cùng `row_id` và đúng bốn manifest X/S trong C1-198. [Cách C3 chia shard](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/39bb992a809120a85702e1dd85fb6fca2ed43fcc/scripts/lanes/c3/run_sonic_eval_v35.py) · [Cách C4 chia lô](../../../scripts/lanes/c4/sonic_val_roster_v35.py)
+
+| Shard C3 | Lô C4 có đầu ra của shard | Bài / biến thể C1-171 | Bài / biến thể C1-186 | Khóa BLEND hợp lệ khi đủ |
+|---|---|---:|---:|---:|
+| e005 | v030–v037 | 24 / 135 | 24 / 135 | 2.160 |
+| e006 | v037–v044 | 24 / 115 | 24 / 115 | 1.840 |
+| e007 | v044–v051 | 24 / 137 | 23 / 135 | 2.160 |
+| e008 | v051–v057 | 24 / 117 | 23 / 110 | 1.760 |
+| e009 | v058–v065 | 24 / 140 | 23 / 133 | 2.128 |
+| e010 | v065–v071 | 24 / 110 | 23 / 108 | 1.728 |
+| e011 | v072–v079 | 24 / 168 | 24 / 168 | 2.688 |
+| e012 | v080–v084 | 15 / 99 | 15 / 99 | 1.584 |
+
+Khi v068 đến C3 lúc 05:34:36 UTC ngày 23/11, e005 và e009 đã đủ 2.160 và 2.128 khóa hợp lệ. Cả 268 biến thể của hai shard có H-C1 dùng đúng X. E006 có 1.424/1.840 khóa trên 17 bài/89 biến thể. V043 và v044 chứa bảy bài/26 biến thể còn lại của e006. E010 có 816/1.728 khóa trên 14 bài/51 biến thể, phần còn lại thuộc v069–v071. Riêng v068 có 288 khóa trên bốn bài/18 biến thể. Hai hàng `2137220_deg2` và `2137220_deg4` nằm ngoài C1-186, nên v068 đóng góp 256 khóa hợp lệ trên ba bài/16 biến thể. C3 ghi riêng số biến thể thực sự có điểm trên cả 17 phương án và số có giao PQ. [Chỉ mục giao cho C3](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Độ phủ điểm tại mốc C3-v35-092](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/39bb992a809120a85702e1dd85fb6fca2ed43fcc/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
+
 ## Bản phát hành e002–e004
 
 C4 đã hoàn tất e002–e004 sau khi nhận lại quyền vận hành. V028 và v029 được giao trực tiếp cho C3 dưới ID C4-VAL-v028-962c0e92b6db-r1 và C4-VAL-v029-962c0e92b6db-r1. Mỗi manifest private v1 có 336 khóa trên ba bài và 21 biến thể. Toàn nhóm đã có 6.688/6.688 khóa trên 72 bài/418 biến thể ở cả hai quần thể. Cả 418 biến thể đều có bản H-C1 cùng SHA của X để C3 chấm. [Chỉ mục nguồn và độ phủ](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Kết quả v029](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v029-962c0e92b6db-r1/collected/c4-val-blend/result.json)
+
+Trong 23 lượt Kaggle đọc manifest e002–e004, C4 tạo 5.852 WAV nội điểm (61.842.578.336 byte). Cùng 836 đầu mút X/S, các WAV này tạo đủ 6.688 khóa của nhóm. V008 còn giữ 112 khóa đã giao từ e001. Cộng đồng hồ của từng worker cho 1.074,584 giây chạy, 812,112 giây CPU và 0 GPU-giờ. Mỗi lượt đóng góp chi phí một lần theo ref và version. [Chi phí đo trên từng lượt](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+
+Tại C3-v35-092, cả 72 bài/418 biến thể của e002–e004 đã có H-C1 và 16 đầu vào BLEND. C3 đo đủ PQ, Mel-SSIM và Multi-Mel-SNR cho cả 16 mức trên 55 bài/316 biến thể trong nhóm này. Số biến thể của nhóm đã có đủ ba chỉ số trên cả 17 phương án tại mốc đó là 0. Trên cả bốn nhóm C1-186, C3 ghi nhận 148 bài/850 biến thể đủ đầu vào, 113/644 đủ điểm trên đường BLEND và 58/328 đủ điểm cả 17 phương án trước khi xét giao PQ. [Độ phủ kỹ thuật do C3 phát hành](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/39bb992a809120a85702e1dd85fb6fca2ed43fcc/outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv)
 
 C3 đã giao 418/418 cặp X/S trên 72 bài, trong đó có 399 biến thể vocal trên 57 bài. Tất cả 418 hàng thuộc mẫu C1-186. Manifest đầu vào là `val_eval_pr5/manifest.json` của `cementtttt/sc203-c3-v34-val-eval-pr5-e002-e004-r1` v1, SHA-256 `bad696280eb3c00ba83b7a4b500f8079ca35663d8a67dfc60060e4d1f6ef7bc4`. Lưới mới có 6.688 khóa dự kiến trên các lô v008–v030. C4 giao từng manifest qua outbox khi có đầu ra thực. [Chỉ mục các lô đã giao](../../../outputs/lanes/c4/requests/v35_val_blend.json)
 
@@ -121,7 +142,7 @@ Bảng theo arm giữ lần đo thật trong các cột `shared_pr5_*`, kể c�
 
 C1-180 giữ đầu vào v1 cho ba arm chất lượng. Cờ `shared_pr5_matches_registered_hardware` bằng false vì worker v1 được cấp một T4. Nếu C2 cũng được cấp một T4 và các điều kiện khác khớp, tổng nối tiếp có thể báo mô tả. Nếu C2 được cấp hai T4, bảng để trống tổng ghép giữa hai cấu hình. Đường đo theo đăng ký cần hai T4 thực cấp ở cả hai chặng, chạy trên cuda:0 và cùng 168 hàng. C4-v35-024 yêu cầu xác nhận số thiết bị trước lượt đo C3 và C2, rồi gắn ref/version của đúng hai lượt với mẫu số. Chỉ ref thật sau khi phát hành được dùng để tính thời gian. [Điều kiện đo](SELECTOR_TIMING_v35.md) · [Bảng thời gian](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
 
-Theo C1-181, C3 dự kiến dùng `cementtttt/sc203-c3-v34-val-selector-pr5-24-r2` cho lần đo mới, sau khi xác nhận driver và CUDA đều thấy hai T4. C3 đã chạy bước kiểm thiết bị của r2. C1-189 ghi nhận lượt này dừng ở 0/168 hàng. Hai cột `quality_chain` và `measured_chain` của CSV chỉ chứa ref/version/path/digest đã phát hành và liên kết thực của từng job C2 tới PR5. Hiện cả hai ghi quan sát upstream v1 và chưa có downstream C2. Dòng thời gian đã đo còn ghi chi phí từng lần thử, tách riêng khỏi chuỗi chất lượng khi C1 dùng hai lần chạy khác nhau.
+C1-181 đăng ký chuỗi PR5 và phục hồi có định danh riêng. C1-189 ghi nhận lượt PR5 timing r2 của cementtttt dừng trước nạp mô hình ở 0/168 hàng. Trong bảng hiện hành, các cột `quality_chain` và `measured_chain` chứa ref, version, path và SHA của PR5 một T4 cùng lượt chất lượng C2-233 dùng chính PR5 đó. C4 dùng đồng hồ riêng từng chặng. Tổng thời gian đủ điều kiện vẫn thiếu vì hai worker được cấp số T4 khác nhau. Các lượt kiểm timing và chẩn đoán có đồng hồ trong lịch sử chung. [Bảng hiện hành](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
 
 Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắn với bộ render chất lượng và cộng thời gian từ các worker đo thực. Lặp lại đối số tương ứng cho từng lần thử có đóng góp. Nếu cùng một lần chạy phục vụ hai mục đích, có thể dùng cùng bằng chứng cho cả hai.
 
@@ -129,12 +150,12 @@ Khi có các lần chạy riêng, lệnh dưới đây giữ bảng điểm gắ
 python scripts/lanes/c4/selector_timing_v35.py --quality-pr5-manifest "$quality_pr5_json" --quality-c2-job "$quality_job" --pr5-manifest "$measured_pr5_json" --c2-job "$measured_job" --pr5-hardware-check "$r3_check" --pr5-hardware-check "$c2_check" --pr5-hardware-check "$c2_r2_check" --pr5-hardware-check "$c2_r3_check" --pr5-hardware-check "$c2_r4_check" --output outputs/lanes/c4/sonic_val_v35
 ~~~
 
-Theo C2-207, chuỗi chất lượng dùng PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1 đã phát hành. C2 dự kiến render ba arm tại `doanemily/sc203-c2-v35-selector-val24-r1`. Chuỗi đo đăng ký dự kiến đi từ `cementtttt/sc203-c3-v34-val-selector-pr5-24-r2` tới `doanemily/sc203-c2-v35-selector-val24-timing-r1`. Đó là trạng thái kế hoạch tại thời điểm C2-207. Khi có kết quả, đầu vào của bảng là manifest PR5 của từng chuỗi cùng các thư mục `outputs/lanes/c2/jobs/c2-v35-selector-val24-r1` và `outputs/lanes/c2/jobs/c2-v35-selector-val24-timing-r1` trong checkout C2. Kiểm ref/version/SHA mà từng job thực sự đọc, rồi thêm các lượt thực tế nếu có retry. C3 chấm bản phối từ chuỗi chất lượng.
+Lượt chất lượng đã phát hành là `doanemily/sc203-c2-v35-selector-val24-r1` v1, dùng đầu vào từ `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1. Tên `doanemily/sc203-c2-v35-selector-val24-timing-r1` được C2-207 dành trước cho chặng phục hồi đo riêng. C4 ghi ref/version/path/SHA thật khi chặng đó chạy và giữ các lần thử lại có đóng góp chi phí. C3 chấm bản phối của lượt chất lượng.
 
 C3-VAL24-TIMING-ISSUED-R2-C4 ghi nhận cementtttt/sc203-c3-v34-val-selector-pr5-24-r2 v1 được nộp lúc 18:40 UTC. Theo C1-189, driver thấy hai T4 và CUDA thấy một. R2 dừng trước PR5, đã dùng 2,14293675 giây kiểm thiết bị và tạo 0/168 hàng. C4 ghi chi phí này một lần. Downstream đo thời gian của C2 cần manifest PR5 thực tế hoàn tất đủ 168 hàng theo cấu hình đăng ký. [Lịch sử các lần thử](../../../outputs/lanes/c4/sonic_val_v35/selector_pr5_attempts.json) · [Chi phí r2 và r3 theo C1-189/190](SELECTOR_TIMING_v35.md#chi-phí-kiểm-thiết-bị-theo-c1-189-và-c1-190)
 
 C2-233 đã giao đủ 504 bản phối selector trên 168 biến thể và 24 bài. C4 dùng đồng hồ nguyên gốc của từng arm để lập 72 hàng theo bài. PR5 chất lượng dùng một T4, C2 dùng một thiết bị trong hai T4 được cấp. Cột thời gian toàn chuỗi so sánh được còn thiếu. [Bảng thời gian VAL theo C4-v35-015](SELECTOR_TIMING_v35.md#thời-gian-phục-hồi-trên-mẫu-chọn-val)
 
-## Tiếp quản producer theo bàn giao hai lane
+## Lịch sử bàn giao khi C1 vận hành hai lane
 
-Đã giao 11.712/25.280 khóa chạy trên 128 bài/732 biến thể. C1-186 giữ 11.600/24.992 khóa trên 127 bài/725 biến thể. Có 112 khóa thuộc các hàng đã loại. Bản phát hành mới giữ ref, phiên bản và ID lô. C1 ghi toàn văn vào OUTBOX_C1 rồi ghi con trỏ duy nhất vào INBOX_C3. [Chỉ mục lưới](../../../outputs/lanes/c4/requests/v35_val_blend.json)
+Đã giao 11.712/25.280 khóa chạy trên 128 bài/732 biến thể. C1-186 giữ 11.600/24.992 khóa trên 127 bài/725 biến thể. Có 112 khóa thuộc các hàng đã loại. Bản phát hành mới giữ ref, phiên bản và ID lô. Trong giai đoạn hai lane, C1 đã ghi toàn văn vào OUTBOX_C1 và con trỏ cùng ID vào INBOX_C3. Chín ID được chuyển theo đường này vẫn thuộc bản phát hành gốc của C1. Từ bàn giao C1-FOUR-LANE-TRANSFER-20261123, C4 gửi lô mới trực tiếp từ OUTBOX_C4 tới INBOX_C3. [Chỉ mục lưới](../../../outputs/lanes/c4/requests/v35_val_blend.json)

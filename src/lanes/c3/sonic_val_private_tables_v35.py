@@ -22,10 +22,45 @@ def read_records(path):
         return [json.loads(line) for line in stream if line.strip()]
 
 
-def native_paths(root, batch):
+def write_alias_pack(root, out, spec):
+    """Copy released C4 metadata byte for byte on the private worker."""
+    directory = out / 'manifests'
+    directory.mkdir(parents=True, exist_ok=True)
+    for ref, expected in spec['alias_sources'].items():
+        raw = mounted(root, ref, 'c4-val-blend/manifest.json').read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != expected or json.loads(raw)['kernel_ref'] != ref:
+            raise ValueError(f'Original C4 manifest differs for {ref}')
+        (directory / (digest + '.json')).write_bytes(raw)
+    index = dict(ref=spec['ref'], version=1, manifest_sha256=spec['alias_sources'])
+    (out / 'index.json').write_text(json.dumps(index, sort_keys=True, indent=2) + '\n')
+
+
+def packed_alias_paths(root, locator):
+    if not locator:
+        return {}
+    index_path = mounted(root, locator['ref'], 'val_aliases/index.json')
+    raw = index_path.read_bytes()
+    index = json.loads(raw)
+    if (hashlib.sha256(raw).hexdigest() != locator['sha256'] or index['ref'] != locator['ref']
+            or index['version'] != locator['version'] or index['version'] != 1):
+        raise ValueError('Private C4 alias index differs from its collected version')
+    paths = {}
+    for ref, digest in index['manifest_sha256'].items():
+        if len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest):
+            raise ValueError('Invalid C4 manifest digest in private alias index')
+        paths[ref] = index_path.parent / 'manifests' / (digest + '.json')
+    return paths
+
+
+def native_paths(root, batch, packed=None):
+    packed = packed or {}
+    overrides = {ref: packed[ref] for ref in batch['blends'] if ref in packed}
+    if overrides and 'metadata_sha256' not in batch:
+        raise ValueError('Packed aliases require the original published descriptor hashes')
     roles={batch['cache']:'val_native_scores/status.json',batch['stage']:'val_eval_stage/manifest.json',
            batch['shared']:'val_eval_pr5/manifest.json',**{ref:'c4-val-blend/manifest.json' for ref in batch['blends']}}
-    paths={ref:mounted(root,ref,name) for ref,name in roles.items()}
+    paths = {ref: overrides[ref] if ref in overrides else mounted(root, ref, name) for ref, name in roles.items()}
     if (batch.get('version',1)!=1 or ('metadata_sha256' in batch and
             {ref:hashlib.sha256(path.read_bytes()).hexdigest() for ref,path in paths.items()}!=batch['metadata_sha256'])):
         raise ValueError('The mounted original VAL releases differ from the published alias descriptor')
@@ -130,7 +165,8 @@ def analyse(spec, root, out):
     for (key,model),reason in reasons.items():
         if (key,model) not in present:
             measured['localisation'].append(dict(row_id=key,source_id=sources[key],separator=model,reference='z(C)',reason=reason))
-    batches = [native_paths(root,batch) for batch in spec['native_x']]
+    packed = packed_alias_paths(root, spec.get('alias_pack'))
+    batches = [native_paths(root,batch,packed) for batch in spec['native_x']]
     tables = write_registered_tables(out,population,**measured,native_x_batches=batches,
                                     credits=spec['credits'],analyses=spec['analyses'],
                                     draws=spec['draws'],seed=spec['seed'])
@@ -142,6 +178,8 @@ def analyse(spec, root, out):
                   execution_checkpoint_components=execution_components,eligible_method_components_verified=verified_components,
                   credit_sha256=spec['credit_sha256'],summary_rows={k:len(v) for k,v in tables.items()},
                   inputs=spec['streams'],native_x=spec['native_x'],original_method_components_verified=verified_components)
+    if spec.get('alias_pack'):
+        status['alias_pack'] = spec['alias_pack']
     (out/'status.json').write_text(json.dumps(status,indent=2,allow_nan=False)+'\n')
 
 
@@ -150,6 +188,9 @@ def main(spec, out):
     root = cwd.parent/'input'
     if cwd.name!='working' or cwd.parent.name!='kaggle' or not root.is_dir():
         raise RuntimeError('Real VAL summary computation requires private Kaggle')
+    if 'alias_sources' in spec:
+        write_alias_pack(root, out, spec)
+        return
     for name,source in spec.pop('files').items():
         if Path(name).name!=name:
             raise ValueError('Unexpected table runtime path')

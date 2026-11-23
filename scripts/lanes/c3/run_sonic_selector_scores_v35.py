@@ -1,7 +1,9 @@
 """Measure C2's final selector mixtures on the original, registered C3 reference rows."""
 import argparse
+import csv
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -14,6 +16,67 @@ from run_sonic_selector_v35 import DESIGN, OUT, PIPELINE_SHA, ROSTER, ROSTER_SHA
 from sonic_val_population_v35 import git
 
 WORKER = Path('src/lanes/c3/sonic_selector_scores_v35.py')
+
+
+def verify_complete_selection(folder):
+    """Cross-check the registered cohort and nine published means from the selector scalar export."""
+    result = json.loads((folder / 'result.json').read_bytes())
+    if result['status'] != 'COMPLETE':
+        return
+    roster_bytes = ROSTER.read_bytes()
+    pipeline_bytes = git('show', PIN + ':docs/v35/sonic_val/pipeline.json')
+    if (result['roster_sha256'] != ROSTER_SHA or hashlib.sha256(roster_bytes).hexdigest() != ROSTER_SHA
+            or result['pipeline_sha256'] != PIPELINE_SHA or hashlib.sha256(pipeline_bytes).hexdigest() != PIPELINE_SHA):
+        raise ValueError('Selector export differs from its registered roster or pipeline')
+    rule = json.loads(pipeline_bytes)['selection']
+    arms = rule['input_separator_arm_ids']
+    sources = {r['row_id']: r['source_id'] for r in json.loads(roster_bytes)['rows']}
+    tracks = set(sources.values())
+    expected = {(row_id, model) for row_id in sources for model in arms}
+    metrics = ('pq', 'visqol', 'mel_ssim')
+    seen = set()
+    values = {(model, metric): [] for model in arms for metric in metrics}
+    with (folder / 'measurements.csv').open(newline='') as stream:
+        for row in csv.DictReader(stream):
+            key = (row['row_id'], row['model'])
+            if (key not in expected or key in seen or row['source_id'] != sources[key[0]]
+                    or row['arm'] != arms[key[1]]):
+                raise ValueError('Unknown, swapped or repeated selector output')
+            seen.add(key)
+            for metric in metrics:
+                value = float(row[metric])
+                if not math.isfinite(value):
+                    raise ValueError('Nonfinite value in completed selector measurements')
+                values[key[1], metric].append(value)
+    if (seen != expected or len(tracks) != rule['n_tracks'] or len(sources) != rule['n_rows']
+            or sorted(result['paired_row_ids']) != sorted(sources)
+            or sorted(result['complete_track_ids']) != sorted(tracks)
+            or not (result['completed_measurements'] == result['expected_measurements'] == len(expected) * len(metrics))):
+        raise ValueError('Incomplete registered cohort in completed selector export')
+
+    # Every registered track contributes seven variants, so their pooled mean is the equal-track mean.
+    means = {key: math.fsum(group) / len(group) for key, group in values.items()}
+    checked = set()
+    with (folder / 'paired.csv').open(newline='') as stream:
+        for row in csv.DictReader(stream):
+            key = (row['model'], row['endpoint'])
+            if (key not in means or key in checked or int(row['n_tracks']) != len(tracks)
+                    or int(row['n_rows']) != len(sources)
+                    or not math.isclose(float(row['estimate']), means[key], rel_tol=0, abs_tol=2e-12)):
+                raise ValueError('Published selector mean differs from the complete paired measurements')
+            checked.add(key)
+    if checked != means.keys():
+        raise ValueError('Missing published selector mean')
+    eligible = list(arms)
+    stages = []
+    for metric, step in zip(metrics, rule['rank_final_mix_in_sequence']):
+        best = max(means[model, metric] for model in eligible)
+        eligible = [model for model in eligible if best - means[model, metric] <= step['tolerance'] + 1e-12]
+        stages.append(eligible)
+    if result['quality_survivors'] != stages:
+        raise ValueError('Published selector eligibility differs from the registered metric order')
+    print(f'Verified {len(tracks)} tracks, {len(sources)} variants, {len(seen)} mixtures, '
+          f'{result["completed_measurements"]} finite selector measurements and {len(checked)} means.', flush=True)
 
 
 def restored_audio(row, render_ref, owners):
@@ -118,8 +181,11 @@ if __name__ == '__main__':
     p.add_argument('--seconds', type=int, default=21600)
     args=p.parse_args()
     if args.action == 'collect':
-        collect(args.owner,args.name,{'result.json','measurements.csv','paired.csv','timing.csv'},'selector_scores',
-                OUT/args.name,include_failed=True,optional_on_failure={'paired.csv','timing.csv'})
+        target = OUT / args.name
+        _, fetched = collect(args.owner,args.name,{'result.json','measurements.csv','paired.csv','timing.csv'},
+                             'selector_scores',target,include_failed=True,optional_on_failure={'paired.csv','timing.csv'})
+        if 'result.json' in fetched:
+            verify_complete_selection(target)
     else:
         if not all([args.stage,args.shared,args.render_manifest,args.render_ref]) or args.seconds <= 300:
             p.error('submit requires all three original manifests, the C2 ref and an adequate time budget')

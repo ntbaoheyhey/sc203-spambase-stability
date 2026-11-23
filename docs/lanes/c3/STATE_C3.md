@@ -1,14 +1,14 @@
-SonicMaster VAL có đủ ba chỉ số bản phối ở cả 17 phương án trên 58 bài/328 biến thể FOCUS hoặc vocal trước khi xét giao PQ.
-UTC 2026-11-23T04:52:36Z. SC203-20261123-FOUR-LANES-C3. C1 đã tích hợp C3-v35-091 (9ed2035a79) ở a6cbf47912.
+Quartet X/C/Cv/S và sàn theo z(C) đã đủ trên 115 bài/802 biến thể ở từng bộ tách. Phần giọng H-C1 so với blend có 19 bài/126 biến thể trước giao PQ.
+UTC 2026-11-23T05:24:55Z. SC203-20261123-FOUR-LANES-C3. C3-v35-092 tại 39bb992a80 đã push và giao C1 qua tệp.
 C3 giữ điểm đánh giá kín. C2 giữ phương pháp và runner timing, C4 giữ blend và kiểm timing độc lập. C1 giữ quyết định selector và tích hợp. Điều phối qua OUTBOX và con trỏ cùng ID.
 C1-186 tại 541cd94dc9 giữ 303 bài/2.121 biến thể. FOCUS hoặc vocal có 275/1.562 và riêng vocal có 211/1.477. Bốn ID bị loại trước khi ghép, gán trọng số và lấy mẫu. Selector 24 bài rời tập đánh giá.
-Đầu vào C4 đến 04:45:54 UTC có đủ 17 phương án ở 148 bài/850 hàng. Khi thêm checkpoint F E002–E004 và C E009–E012, có đủ ba số đo ở 16 nút trên 113/644 và ở 17 phương án trên 58/328. Riêng vocal lần lượt có 115/805 đầu vào, 87/609 và 44/308 đã đo. Hai bài 1460025 và 1630038 thiếu credit trên 14 hàng đầu vào.
-Bảng Kaggle từ 13 luồng trước F và C có 15 hàng độ phủ. Cả ba cách cân giữ 51 bài/297 hàng/50 tên ghi công trước giao PQ. Đã kiểm 12.892/13.160 thành phần đủ điều kiện/thực thi. Máy Mac chỉ thu status.json và coverage.csv.
-Quartet X/C/Cv/S dùng z(C) của từng bộ tách, đã xác minh 70 bài/487 hàng theo bài, 69/480/68 tên khi cần credit. Phép so giọng H-C1 ở mốc đã ghép có 9 bài/59 hàng trước giao PQ.
-Quartet E005–E008 có 945/1.386 ô READY, giọng E001 blend-B có 2.814/2.940. Cả hai có 0 lỗi và đều đã ghi RUNS một lần. Ghép với E001, E002–E004 và giọng E001 A trước khi công bố số bài mới.
-Selector cementtttt/sc203-c3-v34-val-selector-scores-24-r1 còn RUNNING lúc 04:51:51 UTC. Kiểm 24 bài/168 hàng/504 waveform/1.512 phép đo khi terminal. R4 đã khớp năm SHA qua viewer C3. Tiến trình gate chỉ thấy một T4, 0/168 hàng timing PR5 hợp lệ.
+C4 v028/v029, v038–v041 và v064–v067 đã vào chỉ mục. Có 17 đầu vào trên 167 bài/935 hàng. Sau H-C1 D E002–E004 và blend-G, đủ cả ba số đo ở 16 nút và 17 phương án trên 127/725. Riêng vocal có 126/882 đầu vào và 98/686 đủ số đo bản phối. Hai bài 1460025, 1630038 thiếu credit ở 14 hàng đầu vào.
+Bảng Kaggle mix r1 đã đối chiếu 51 bài/297 hàng/50 tên ở ba cách cân. Lần lưu mix r2 trực tiếp với 85 nguồn trả 400. Đã xác minh ref chưa xuất hiện, đang gom 43 manifest C4 gốc trên Kaggle để chạy đủ bốn nhóm. Trước quyết định selector chỉ thu status và coverage.
+Bản xuất vocal-e001-e008 từ chín luồng có 177 hàng độ phủ. Quartet và sàn giữ 115/802 theo bài, 113 bài/788 hàng/111 tên khi cần credit. Còn 675/1.477 hàng thiếu số đo cho mỗi bộ tách. Giọng H-C1 so với blend khớp 19 bài/126 hàng/19 tên ở cả ba cách cân. Bản phối E001 trong lượt này giữ 24/141.
+Ba ref quartet có 2.406 ô READY. Đã kiểm 10.193 thành phần phương pháp và đối chiếu độc lập giọng E001 từ A/B, SHA ứng viên và C trên cùng row_id. Bốn lô GPU còn lần lượt 135, 441, 178 và 126 ô. Đã dựng gói resume. Hai owner chính còn −3,136 và −2,303 giờ GPU, ba owner dự phòng trả 404 khi kiểm kê.
+Selector cementtttt/sc203-c3-v34-val-selector-scores-24-r1 v1 còn RUNNING lúc 05:17 UTC. Bộ thu kiểm 24 bài/168 hàng/504 bản phối/1.512 số hữu hạn, chín trung bình và các tập qua ngưỡng. R4 có 0/168 hàng timing PR5 hợp lệ. C1-212 đã giao khóa r5 cho C2.
 MedleyDB có 40 bài/30 nghệ sĩ/160 biến thể đủ bản phối, ViSQOL và FAD. PQ H-C1 cân bài 7,43115 vượt miền blend 7,20998–7,38771. Có giao trong 131/10.000 lượt cân bài và 362/10.000 lượt cân nghệ sĩ. Dark H-C1 trừ blend ViSQOL cân bài −0,84443, CI95 [−0,97920, −0,69509].
 MedleyDB FAD có 170 điểm khớp thin SVD. Theo bài, S trừ H-C1 +0,02535 [0,01852, 0,03881], X trừ H-C1 −0,04426 [−0,07616, −0,01936]. Quartet theo V có 38/152 và giọng tại PQ khớp có 5/20.
-Chưa xác nhận lưu lô H E002–E004. Lô G đã nhận v1. Đọc NEXT_ACTIONS cho ba lô bản phối còn chạy ở 04:52 UTC và các release C4 đến sau v039/v064.
+Cementtttt E002–E004 H đã nhận v1. Vanthinhh E005–E008 E và E009–E012 D đã nhận v1. Các bước tiếp và ref cụ thể ở đầu NEXT_ACTIONS.
 G1 đóng, DEV_GATE 0 lần mở/0 điểm. D3 giữ KILL trên 15 bài/105 biến thể DEV_FIT. OFFICIAL cần F8 có chữ ký. Dispatcher collect-only 4421/4422 và heartbeat sc203-c3-t-th-c ACTIVE mỗi 15 phút.
 END_REASON=ACTIVE_WORK

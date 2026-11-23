@@ -295,13 +295,26 @@ def gate_child_record(trace, pair, check):
         raise ValueError("Gate child does not match the PR5 entry and hardware check")
     fields = ("attempt_id", "pid", "ppid", "torch_imported_at_entry", "cuda_visible_devices_at_entry",
               "nvidia_visible_devices_at_entry", "cuda_visible_devices_after_import", "torch_version", "cuda_version",
-              "gate_names", "cuda_uuids", "cuda_runtime_count_after_gate", "started_unix_ns", "ended_unix_ns", "errors")
+              "gate_names", "cuda_uuids", "cuda_runtime_count_after_gate", "started_unix_ns", "ended_unix_ns", "errors",
+              "initial_exec_mask", "mask_at_python_entry")
     return dict(path="selector_pr5/gate_child.json", sha256=trace["file_sha256"],
                 timing_scope="INCLUDED_IN_ALLOCATION_CHECK", **{key: trace[key] for key in fields if key in trace})
 
 
+def gate_spawn_record(spawn, child):
+    """Keep the parent-side observation of this child call within the original gate clock."""
+    if (spawn["attempt_id"] != child["attempt_id"] or spawn["pid"] != child["ppid"]
+            or spawn["env_argument"] != "inherited"
+            or not spawn["before_call_unix_ns"] <= child["started_unix_ns"]
+                   <= child["ended_unix_ns"] <= spawn["after_call_unix_ns"]):
+        raise ValueError("Parent spawn trace does not enclose the registered gate child")
+    fields = ("attempt_id", "pid", "ppid", "env_argument", "mask", "before_call_unix_ns", "after_call_unix_ns")
+    return dict(path="selector_pr5/gate_spawn.json", sha256=spawn["file_sha256"],
+                timing_scope="INCLUDED_IN_ALLOCATION_CHECK", **{k: spawn[k] for k in fields})
+
+
 def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *, initial_manifests=(),
-                        device_pairs=(), gate_children=()):
+                        device_pairs=(), gate_children=(), gate_spawns=()):
     """One record per shared kernel version, including preflights that never entered model loading."""
     quality = by_version(quality_stages)
     renders = by_version([*quality_stages, *measured_stages])
@@ -309,6 +322,9 @@ def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *
     pending_manifests = by_version(initial_manifests)
     pairs = by_version(device_pairs)
     traces = by_version(gate_children)
+    spawns = by_version(gate_spawns)
+    if not spawns.keys() <= traces.keys():
+        raise ValueError("Supply the registered gate child for each parent spawn trace")
     if not traces.keys() <= pairs.keys():
         raise ValueError("Supply the device-pair report for each traced PR5 gate child")
     if not pairs.keys() <= checks.keys():
@@ -365,6 +381,8 @@ def pr5_attempt_history(ids, quality_stages, measured_stages, hardware_checks, *
             attempts[-1]["device_pair"] = device_pair_record(pairs[key], check, stage, pending_manifests.get(key))
         if key in traces:
             attempts[-1]["gate_child"] = gate_child_record(traces[key], pairs[key], check)
+        if key in spawns:
+            attempts[-1]["gate_spawn"] = gate_spawn_record(spawns[key], traces[key])
     return dict(protocol="C4-v35-015", selector_roster_sha256=SELECTOR_SHA, attempts=attempts)
 
 
@@ -705,7 +723,7 @@ def write_timing(output, summary, tracks, history):
                 for old in json.loads(prior.read_bytes())["attempts"]:
                     key = old["ref"], old["version"]
                     for field in ("allocation_check", "pr5_manifest", "pending_manifest", "initial_manifest",
-                                  "device_pair", "gate_child"):
+                                  "device_pair", "gate_child", "gate_spawn"):
                         proof = old.get(field)
                         # Earlier exports called the same pinned bytes an initial manifest.
                         published_field = "pending_manifest" if field == "initial_manifest" else field
@@ -757,6 +775,7 @@ if __name__ == "__main__":
     pending_manifests = []
     device_pairs = []
     gate_children = []
+    gate_spawns = []
     for path in sorted(check_paths):
         check = load_pr5_check(path)
         checks.append(check)
@@ -765,13 +784,14 @@ if __name__ == "__main__":
             device_pairs.append(pair)
         if pending is not None:
             pending_manifests.append(pending)
-        trace_path = path.with_name("gate_child.json")
-        if trace_path.is_file():
-            raw = trace_path.read_bytes()
-            trace = json.loads(raw)
-            if (trace["ref"], trace["version"]) != (check["ref"], check["version"]):
-                raise ValueError("Gate child and adjacent hardware check identify different releases")
-            gate_children.append(dict(trace, file_sha256=hashlib.sha256(raw).hexdigest()))
+        for name, records in (("gate_child.json", gate_children), ("gate_spawn.json", gate_spawns)):
+            trace_path = path.with_name(name)
+            if trace_path.is_file():
+                raw = trace_path.read_bytes()
+                trace = json.loads(raw)
+                if (trace["ref"], trace["version"]) != (check["ref"], check["version"]):
+                    raise ValueError(f"{name} and adjacent hardware check identify different releases")
+                records.append(dict(trace, file_sha256=hashlib.sha256(raw).hexdigest()))
     history = pr5_attempt_history(ids, quality_stages, stages, checks, initial_manifests=pending_manifests,
-                                  device_pairs=device_pairs, gate_children=gate_children)
+                                  device_pairs=device_pairs, gate_children=gate_children, gate_spawns=gate_spawns)
     write_timing(args.output, summary, tracks, history)
