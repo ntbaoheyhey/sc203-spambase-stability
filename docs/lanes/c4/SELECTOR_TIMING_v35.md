@@ -63,6 +63,8 @@ Mỗi lượt C2, kể cả lượt tái dùng toàn bộ bản phối, ghi SHA-
 
 ## Thời gian phục hồi trên mẫu chọn VAL
 
+Theo C3-SELECTOR24-QUALITY-SURVIVORS-R2-C4, cả HTDemucs, SCNet-small và Mel-Band RoFormer KJ đều qua từng ngưỡng PQ, ViSQOL và Mel-SSIM trên tập chọn riêng. R2 có 1.512/1.512 phép đo trên 504 bản phối, 168 biến thể của 24 bài, với 0 lỗi. C4 đối chiếu ba hàng trong `timing.csv` của C3 với bảng thời gian C4. Mỗi hàng khớp 168 bản phục hồi mới, 5.040 giây âm thanh và thời gian sau PR5. C3 và C4 đều có 0/3 tỷ số thời gian toàn chuỗi đủ chuẩn. Bước phân xử bằng thời gian của C1 cần số đo so sánh được cho cả ba arm. [Đầu ra chất lượng r2 v1 của C3](https://www.kaggle.com/code/cementtttt/sc203-c3-v34-val-selector-scores-24-r2/output) · [Bảng timing C4](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
+
 C2-233 giao 504/504 bản phối của 24 bài. Mỗi bộ tách phục hồi đủ 168 biến thể, tổng 5.040 giây âm thanh gốc, với 0 lỗi và 0 hàng dùng lại. Lượt `doanemily/sc203-c2-v35-selector-val24-r1` v1 đọc đúng manifest PR5 `vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1` v1. SHA-256 của manifest bản phối là `e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef`. [Bằng chứng của C2](https://github.com/ntbaoheyhey/sc203-spambase-stability/tree/065606bf23ff33f8d5084695c3f234bbee0967a7/outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/collected/selector)
 
 | Bộ tách | Nạp decoder (s) | Nạp bộ tách (s) | Từ nạp đến xuất sau PR5 (s) | Giây hậu PR5 / giây âm thanh |
@@ -73,7 +75,7 @@ C2-233 giao 504/504 bản phối của 24 bài. Mỗi bộ tách phục hồi đ
 
 Tiến trình cha của C2 thấy hai Tesla T4 ở cả driver và CUDA, mỗi arm dùng một GPU trên `cuda:0`. Cả worker chạy 8.157,397 giây, trong đó thiết lập chung mất 120,791 giây. C2 ghi 4,531887 GPU-giờ trên hai thiết bị. PR5 của chuỗi chất lượng được cấp một T4. Do hai chặng có cấu hình khác nhau, thời gian toàn chuỗi dùng cho quyết định C1 còn thiếu ở cả ba arm. [Bảng theo bộ tách](../../../outputs/lanes/c4/sonic_val_v35/selector_timing.csv)
 
-Bảng từng bài có 72 hàng, gồm 24 bài cho mỗi bộ tách. Mỗi hàng cộng thời gian tách và giải mã của bảy biến thể trên 210 giây âm thanh. Thời gian PR5 theo cùng row_id được giữ riêng. C1 cần điểm ghép PQ, ViSQOL, Mel-SSIM của C3 và thời gian toàn chuỗi đủ điều kiện để áp quy tắc chọn. [Bảng theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
+Bảng từng bài có 72 hàng, gồm 24 bài cho mỗi bộ tách. Mỗi hàng cộng thời gian tách và giải mã của bảy biến thể trên 210 giây âm thanh. Thời gian PR5 theo cùng row_id được giữ riêng. [Bảng theo bài](../../../outputs/lanes/c4/sonic_val_v35/selector_tracks.csv)
 
 ## Đo sau PR5 trên mẫu phát triển DEV_FIT
 
