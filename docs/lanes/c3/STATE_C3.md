@@ -1,15 +1,18 @@
 C1-219 đã được kiểm trên Kaggle. Cả 802/802 biến thể của 115 bài có quartet và sàn chung đều có đủ ba chỉ số bản phối trên H-C1 và 16 mức blend, trước giao PQ. Khi cần credit giữ 113 bài/788 biến thể/111 tên.
-UTC 2026-11-23T12:47:34Z. C3-v35-105 đã giao C1, C4 chốt toàn bộ lưới tại d9261b0ec6f27e4a0bc06e2db56176ce78ecc458. Phân công bốn lane tiếp tục có hiệu lực.
+UTC 2026-11-23T13:21:45Z. SC203-20261123-TWO-PM-C3. C1 tiếp quản C2/C4 và đã tích hợp C3-v35-106 ở ba56b624e381ed5307a9d192c921ad9fc46c61c8. C1-223 xác minh lại R10 và ba tệp thời gian C3.
 C1-186 giữ 303 bài/2.121 biến thể, trong đó FOCUS hoặc vocal có 275/1.562 và riêng vocal có 211/1.477. Ghép row_id, SHA ứng viên và SHA bản sạch sau lọc roster. Dữ liệu đánh giá và kết quả giao PQ ở Kaggle.
 Selector r2 private v1 trên 24 bài riêng có 168 biến thể/504 bản phối/1.512 số hữu hạn. Ba bộ tách qua ba ngưỡng. Theo C1-214 còn PENDING_TIMING, configuration_id=null. Bằng chứng C3 đã kiểm có 0/3 tỷ số toàn chuỗi.
+Kiểm thời gian ca tối tái lập 72 hàng theo bài, 504 bản phục hồi và tám lượt kiểm thiết bị qua r6. Bảng timing C3 có SHA-256 762bad9018421b5e803beb45151f23acead642d8a88a0eb1693765808043c1d2. R7 hngnguynqucc v1 có mã d184c0b0e724, QUEUED với 0 tệp lúc 13:14 UTC.
 Quartet có đủ X/C/Cv/S trên 211 bài/1.477 biến thể và dùng riêng z(C) của mỗi bộ tách. 114 bài đủ bảy biến thể, một bài E004 đủ bốn và 96 bài chưa có hàng chung. Còn 45 E004, 42 E007, 98 E008 và 490 E009–E012.
 C1-219 dùng đúng mốc C3 18afa6dd02/C4 1189f3f4ce. Bảng bản phối ở mốc này có 175 bài/1.225 biến thể vocal đủ 17 phương án. Private quartet-support-mix-r1 v1 giao trực tiếp các row_id gốc và được kiểm độc lập ở cả 13 hàng. SHA-256 coverage.csv 6a5c57150006f59f965423ddc2a5944623a6d5665dc70a46476db32df7df597f.
 Giọng H-C1/blend E001 giữ mẫu riêng 19 bài/126 biến thể trước giao PQ trên ba bộ tách. Gói tiếp tục khớp 1.995 locator với hai checkpoint và tái dùng được 5.681/5.985 thành phần.
 R9 private v1 đã COMPLETE ở v055/v081. C3 kiểm 15 hàng từ 51 luồng. Trước giao PQ giữ 260 bài/1.479 biến thể và 256/1.451/245 tên khi cần credit. Có 47.660/48.040 thành phần đủ điều kiện/thực thi. Coverage SHA-256 95c588a8605877fa0712eb1de93d7509336806c4d834be8d710a9aef60d8ce75.
-Qua v057/v084, cả 275 bài/1.562 biến thể C1-186 đủ 17 đầu vào, gồm 211/1.477 vocal. Đã đo đủ trên 269/1.530, gồm 207/1.449 vocal. Với credit giữ 265/1.502/253 tên đã đo trên FOCUS hoặc vocal.
-C3 khớp SHA cả 86 manifest với pin C4. Có 24.992 khóa blend trên C1-186 và 1.562 H-C1. E012 R/S đã thu 882 và 630 ô. E008 S/E012 T còn RUNNING cho 11 và 21 hàng.
+Qua v057/v084, cả 275 bài/1.562 biến thể có đủ 17 đầu vào. Sau E008 S, 272 bài/1.541 biến thể có đủ ba số đo trên các phương án, hoặc 268/1.513/255 tên khi cần credit. Vocal giữ 208/1.456 hoặc 204/1.428/193 tên, trước giao PQ.
+C4 d9261b0ec6 đã giao đủ 24.992 khóa C1-186 trong 86 manifest. E008 S private v1 đã thu 756/756 ô trên 18 hàng, gồm 11 hợp lệ. E012 T vanthinhh private v1 còn RUNNING lúc 13:21 UTC, cho 21 hàng cuối.
 R9 gắn 15 nguồn. 45 luồng r7 dùng lại 135 tệp nguyên byte trong gói private, sáu luồng nữa gắn trực tiếp. R9 giữ đầy đủ ref gốc và kiểm từng bản ghi chuẩn hóa với checkpoint.
-GPU lúc 12:37 UTC còn −3,136 giờ trên vanthinhh và −2,303 giờ trên cementtttt. Ba chủ dự phòng trả HTTP 404 khi kiểm kê đầy đủ. Ưu tiên quartet E009–E012, các checkpoint còn thiếu rồi gói giọng E001.
+GPU lúc 13:12 UTC còn −3,136 giờ trên vanthinhh, −2,303 giờ trên cementtttt. Tietietie, tnpham1710 và lquangnhtt đều trả HTTP 404 ở bước kiểm kê phiên. Ưu tiên quartet rồi giọng H-C1/blend.
 MedleyDB chỉ đánh giá. Bản phối, ViSQOL và FAD có 40 bài/30 nghệ sĩ/160 biến thể. Vocal so với stem có 38 bài/152 biến thể. Giọng tại PQ khớp có 5 bài/20 biến thể.
+R10 v057/v082 private v1 đã kiểm 15 hàng trên 54 luồng. Có 269 bài/1.526 biến thể trước giao PQ, hoặc 265/1.498/252 tên khi cần credit. Đối chiếu 48.976/49.552 thành phần. SHA-256 coverage 0677dfa2d0a29cb05acb3e35ecd506a58cdb8646a95a54f0042867de0431c8bc.
+R11 chuẩn bị tại v057/v084 trên 56 luồng/25 nguồn gắn. Ba gói giọng sau E001 đã ghép đủ 20.160 waveform H-C1/nội điểm cho 192 bài/1.344 biến thể C1-186.
 G1 đóng, DEV_GATE 0 lần mở/0 điểm. D3 giữ KILL riêng trên 15 bài/105 biến thể DEV_FIT. OFFICIAL cần F8. Dispatcher collect-only 4421/4422. Heartbeat sc203-c3-t-th-c mỗi 15 phút.
 END_REASON=ACTIVE_WORK

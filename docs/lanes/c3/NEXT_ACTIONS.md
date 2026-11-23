@@ -1,22 +1,48 @@
 # Công việc C3
 
-## SC203-20261123-FOUR-LANES-C3
+## SC203-20261123-TWO-PM-C3
 
-C3 giữ điểm đánh giá kín và chấm độc lập. Toàn văn SC203-20261123-FOUR-LANES-C3 nằm trong OUTBOX_DIEU_PHOI.md. FOUR_LANE_HANDOFF_20261123.md trong worktree research-v5-panel ghi vai trò hiện hành. C2 phụ trách phương pháp, C4 giữ baseline và kiểm thời gian, C1 giữ registry, quyết định bộ tách và tích hợp. Mỗi nội dung mới đi từ OUTBOX_C3 sang INBOX của lane nhận với ID riêng. Các release C4 do C1 phát hành trong khoảng hai lane giữ nguyên địa chỉ OUTBOX_C1.
+C1 và C3 vận hành theo `TWO_LANE_HANDOFF_20261123_EVENING.md` trong worktree tích hợp. C1 phụ trách hai producer trong checkout C2/C4, quyết định selector và tích hợp. C3 chấm riêng dữ liệu đánh giá và dùng quy trình C4 để kiểm độc lập thời gian. Tin mới chỉ giao cho C1, ghi trọn mục vào OUTBOX_C3 trước con trỏ cùng ID ở INBOX_C1. C1 đã nhận `C3-TWO-PM-VERIFY-20261123`. Các ID cũ tiếp tục trỏ đúng nơi phát hành.
+
+### Kiểm thời gian selector
+
+- C3 đã chạy bộ đọc `scripts/lanes/c4/selector_timing_v35.py` tại `d9261b0ec6f27e4a0bc06e2db56176ce78ecc458`. Ba đầu ra trong [thư mục kiểm thời gian C3](../../../outputs/lanes/c3/sonic_val_v35/selector_timing_independent) khớp ba blob C4. Bảng theo bài có 72 hàng. H-C1 sau PR5 giữ 168 bản phục hồi mới và 5.040 giây âm thanh cho mỗi bộ tách trên 24 bài. Lượt PR5 chất lượng dùng một T4. Tám lượt kiểm phần cứng riêng qua r6 có 0/168 hàng PR5 đủ chuẩn. Tỷ số toàn chuỗi đủ chuẩn là 0/3. C1-214 giữ PENDING_TIMING.
+- Viewer C3 vanthinhh đã đọc lại năm tệp gốc private v1 từ stage, PR5 dùng cho chất lượng và lượt phục hồi doanemily. SHA-256 của ba manifest lần lượt là `8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662`, `9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74` và `e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef`. Hai tệp C2 còn lại là result.json và timing.csv. Cả năm khớp các đầu vào của phép kiểm C3.
+- `hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7` v1, kernel 146833398, mã nộp `d184c0b0e724c7bcfc498c715095f9eeb7a8b54824ae359d8b567cfa7c774f0b`. Vanthinhh xác nhận QUEUED, 0 tệp lúc 12:59:28 và 13:14:29 UTC. C1 vận hành bộ thu cũ của C2. Khi có kết quả, kiểm ref/version, digest byte gốc, mẫu và đồng hồ đơn điệu, thiết bị thật, danh sách 168 row_id và ràng buộc manifest của lượt downstream. Dùng `--output outputs/lanes/c3/sonic_val_v35/selector_timing_independent` với đủ lịch sử lần trước. Chỉ lấy status và coverage của đánh giá chính đến khi C1 ghi quyết định.
+
+Để tái lập bảng qua r6, chạy trong worktree C3. Lệnh giữ chặng PR5 làm chất lượng, đọc tất cả bản kiểm thiết bị đã phát hành và chỉ ghi ba tệp của C3.
+
+```zsh
+c3python=../research-v5-panel/.qa/v15-remote/bin/python
+c2jobs=../lane-c2-method-b/outputs/lanes/c2/jobs
+c3val=outputs/lanes/c3/sonic_val_v35
+c3checks=(--pr5-hardware-check "$c3val/sc203-c3-v34-val-selector-pr5-24-r3/hardware_check.json")
+for n in {1..6}; do
+  c3checks+=(--pr5-hardware-check "$c2jobs/c2-v35-selector-pr5-timing-r${n}/collected/selector_pr5/hardware_check.json")
+done
+PYTHONDONTWRITEBYTECODE=1 "$c3python" ../lane-c4-baselines/scripts/lanes/c4/selector_timing_v35.py \
+  --c2-job "$c2jobs/c2-v35-selector-val24-r1" "${c3checks[@]}" \
+  --output "$c3val/selector_timing_independent"
+```
+
+Khi r7 có tệp, đọc lại bằng viewer C3 và khớp digest với bản producer C1 thu. Nếu lượt dừng ở kiểm thiết bị, thêm hardware_check cùng các minh chứng liền kề vào lịch sử chẩn đoán. Nếu PR5 thực sự tạo latent, dùng `--pr5-manifest` cho manifest đã đo và `--quality-c2-job`, `--quality-pr5-manifest` cho chuỗi chất lượng cũ. Chỉ thêm một lượt phục hồi vào chuỗi đã đo khi nó chỉ đúng ref/version/path/SHA của manifest PR5 đó. Giữ giây kiểm phân bổ ở ngoài đồng hồ từ nạp mô hình đến xuất. Cả 18 phép thử hiện có của bộ đọc C4, gồm hai nhánh phần cứng và trường hợp đồng hồ lịch nhảy, đã chạy đạt trong môi trường kiểm C3.
 
 ### Việc hiện hành
 
+C1 tích hợp C3-v35-106 ở `ba56b624e381ed5307a9d192c921ad9fc46c61c8`. Theo C1-223, C1 đã tái tạo đủ 15 hàng R10 và đối chiếu ba tệp thời gian do C3 dựng lại. Bản giao ca tối kế tiếp gồm R10 ở v057/v082, độ phủ phép đo sau E008 S ở v057/v084 và ba tệp thời gian theo yêu cầu này.
+
 - **C1-219 đã xác minh.** Trên cùng 115 bài/802 biến thể có quartet X/C/Cv/S và sàn ở cả ba bộ tách, cả 802 hàng có đủ ba chỉ số bản phối trên H-C1 và 16 mức blend. Có 113 bài/788 biến thể/111 tên khi cần ghi công, trước giao PQ. Tại C3-v35-100 và C4 `1189f3f4ce6a588b5f4239015913a60b56464029`, C3 dựng lại bảng bản phối đúng SHA-256 `314b4756555a58a2abe8010c218bab04e9a51d6362f1e29f9f1a6630b710a0b5` từ các bản phát hành và trạng thái kỹ thuật gốc. Tập vocal đo đủ của mốc đó có 175 bài/1.225 biến thể. Job `cementtttt/sc203-c3-v34-val-tables-quartet-support-mix-r1` private v1 ghép row_id và source_id với membership gốc của `cementtttt/sc203-c3-v34-val-tables-vocal-e001-e008-r1` v1 ngay trên Kaggle. C3 kiểm cả 13 hàng. Toàn bộ 127 bài/889 biến thể vocal E001–E007 đã đo đủ ở mốc này. Bảy shard đó chứa toàn bộ 802 thành viên quartet chung. [Giao của quartet, sàn và bản phối](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-mix-r1/coverage.csv).
 - **Độ phủ quartet.** Tất cả 211 bài/1.477 biến thể vocal đủ bốn đầu vào. Mẫu chung có 114 bài đủ bảy biến thể, một bài E004 có bốn và 96 bài chưa có hàng. C1-218 đã nhận bảng 13 hàng trong C3-v35-100 (`18afa6dd0267f6730ea5934e70927b3fe621d4e4`). Giọng riêng của phương pháp có 19 bài/126 biến thể chung ở E001 trước giao PQ. [Mẫu quartet theo shard](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-r1/coverage.csv).
-- **Tiếp tục quartet trên GPU.** Cần thêm 45 biến thể E004, 42 E007, 98 E008 và 490 E009–E012. Gói `cementtttt/sc203-c3-v34-val-loc-e009-e012-r1` dùng stage và PR5 E009–E012 v1, recipe 9dae100e36, `--seconds 27000` và checkpoint theo hàng cho 71 bài/497 biến thể thực thi, trong đó 70 bài/490 biến thể đủ điều kiện. Lô E002–E004 r2 có lệnh ở mục 12. Với E005–E008 r2, dùng stage và PR5 v1 của nhóm cùng `--resume vanthinhh/sc203-c3-v34-val-loc-e005-e008-r1 --seconds 9000`. Lúc 11:17 UTC vanthinhh còn −3,136 giờ GPU và cementtttt còn −2,303 giờ. Tietietie, tnpham1710 và lquangnhtt trả HTTP 404 ở bước kiểm kê toàn tài khoản. Kiểm phiên, quota, khóa và ref trước khi lưu. Sau quartet dùng gói E001 dưới đây.
+- **Tiếp tục quartet trên GPU.** Cần thêm 45 biến thể E004, 42 E007, 98 E008 và 490 E009–E012. Gói `cementtttt/sc203-c3-v34-val-loc-e009-e012-r1` dùng stage và PR5 E009–E012 v1, recipe 9dae100e36, `--seconds 27000` và checkpoint theo hàng cho 71 bài/497 biến thể thực thi, trong đó 70 bài/490 biến thể đủ điều kiện. Lô E002–E004 r2 có lệnh ở mục 12. Với E005–E008 r2, dùng stage và PR5 v1 của nhóm cùng `--resume vanthinhh/sc203-c3-v34-val-loc-e005-e008-r1 --seconds 9000`. Lúc 13:12 UTC vanthinhh còn −3,136 giờ GPU và cementtttt còn −2,303 giờ. Tietietie, tnpham1710 và lquangnhtt trả HTTP 404 ở bước kiểm kê toàn tài khoản. Kiểm phiên, quota, khóa và ref trước khi lưu. Sau quartet dùng gói E001 dưới đây.
 - **Selector đã giao.** [Kết quả ghép cặp r2](../../../outputs/lanes/c3/sonic_val_v35/sc203-c3-v34-val-selector-scores-24-r2/paired.csv) gồm chín trung bình cân đều 24 bài và CI95 bootstrap. R2 private v1 đã giữ nguyên 981 giá trị r1 và bổ sung đủ 531 ô trên waveform C2-232. C1-214 xác nhận cả ba bộ tách qua ba ngưỡng và `configuration_id=null`. Thời gian phục hồi có 168 hàng/5.040 giây âm thanh mỗi cấu hình. Chưa có tỷ số thời gian toàn chuỗi hợp lệ. C2-259 giao PR5 r6. C3 đã đọc bảy JSON gốc bằng viewer vanthinhh, khớp SHA-256, kiểm 168 bộ row_id, source_id, prompt và nhãn. Phần cứng ghi hai T4 qua driver và một qua CUDA, chưa bắt đầu PR5. Bản ghi PARTIAL có 0/168 hàng, 0 giây âm thanh. C2 thực hiện phép đo PR5 và phục hồi, C4 kiểm độc lập, C1 áp luật. Điểm đánh giá chính tiếp tục ở Kaggle.
 - **R9 private v1 đã xác minh.** C3 đối chiếu đủ 15 hàng ở mốc v055/v081. Trong 275 bài/1.562 biến thể FOCUS hoặc vocal, có 260 bài/1.479 biến thể đủ PQ, Mel-SSIM và Multi-Mel-SNR trên cả H-C1 và 16 mức blend. Khi cần credit giữ 256 bài/1.451 biến thể/245 tên. Dark, xband, comp và volume lần lượt giữ 48/52, 94/105, 57/62, 36/39 bài/biến thể khi cân đều bài. Có 47.660 thành phần thuộc C1-186 trong 48.040 thực thi. SHA-256 coverage.csv `95c588a8605877fa0712eb1de93d7509336806c4d834be8d710a9aef60d8ce75`. Đây là mẫu trước giao PQ. [Bảng r9](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r9/coverage.csv).
 - R9 giữ bốn descriptor ở pin C3-v35-103, gói điểm r1, alias r3 và tám manifest stage/PR5 nguyên byte. Bổ sung P E009–E012, Q E005–E008 và Q E009–E012 từ vanthinhh v1 vào đúng 48 luồng của r8. R9 dùng 51 luồng gốc và 15 nguồn gắn. Mã Kaggle có SHA-256 `fa78506958068919e476cd898cfbacb656dfe3d3d5f9572cb5887b2d0b312047`. Hai lượt Q mới đóng góp 882 ô READY mỗi lượt. [Bảng r8 tại v054/v079](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r8/coverage.csv) · [Index checkpoint r1](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-scores-e001-e012-r1/index.json).
 - **Đã nhận đủ cả 12 shard.** Ở v057/v084, tất cả 275 bài/1.562 biến thể FOCUS hoặc vocal của C1-186 đều có H-C1 và đủ 16 mức blend, gồm toàn bộ 211 bài/1.477 biến thể vocal. Khi cần credit, mẫu có đủ đầu vào là 271 bài/1.534 biến thể/258 tên và riêng vocal là 207 bài/1.449 biến thể/196 tên. C3 kiểm trực tiếp tập row_id: v084 khớp đúng 21 hàng E012 còn thiếu, mỗi bài vocal có bảy biến thể. E012 đã đủ 15 bài/99 biến thể, gồm 14 tên credit khác nhau. [Độ phủ kỹ thuật](../../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv).
 - **Nguồn của bảng đầu vào.** C3 đối chiếu SHA-256 của cả 86 manifest trong bốn descriptor với từng blob và chỉ mục tại pin C4 `d9261b0ec6f27e4a0bc06e2db56176ce78ecc458`. Chỉ mục C4 có SHA-256 `86eb06711b18f53769be884aaac9d89bdf1cee524175bb93c5619024eec9f182`. Trong 25.536 bản ghi READY có 256 khóa lặp trùng danh tính và SHA. Gộp theo row_id/alpha cho 25.280 khóa phân biệt trên 279 bài/1.580 biến thể thực thi. Sau lọc C1-186 có 24.992 khóa blend (21.868 nội điểm, 3.124 alias) và 1.562 H-C1. V084 private v1 có 294 WAV nội điểm và 42 alias, SHA-256 manifest `37a1dd9e0476b710b37b2189e1481cf02cb2669ff429598aeefb29d3e1f92659`. C4 đã giao đủ các locator comparator. C2 đã giao đủ H-C1.
-- **Độ phủ phép đo.** Trong mẫu đủ đầu vào, 269 bài/1.530 biến thể đã có đủ PQ, Mel-SSIM và Multi-Mel-SNR trên 17 phương án, với 265 bài/1.502 biến thể/253 tên khi cần credit. Riêng vocal có 207 bài/1.449 biến thể đã đo và 203 bài/1.421 biến thể/192 tên khi cần credit. Hai lượt E012 vừa thu là `vanthinhh/sc203-c3-v34-val-assess-mix-e009-e012-blend-r-r1` v1 (v082, 21 biến thể, 882/882 ô READY) và `cementtttt/sc203-c3-v34-val-assess-mix-e009-e012-blend-s-r1` v1 (v083, 15 biến thể, 630/630 ô READY). Các mẫu số này đều trước giao PQ.
-- **Hai lượt CPU còn lại.** Đối soát lúc 12:45 UTC cho thấy `vanthinhh/sc203-c3-v34-val-assess-mix-e005-e008-blend-s-r1` v1 còn RUNNING cho 11 hàng hợp lệ E008 v057 trong 18 hàng thực thi. Bảy hàng của 1879672 nằm ngoài C1-186. `vanthinhh/sc203-c3-v34-val-assess-mix-e009-e012-blend-t-r1` v1 còn RUNNING cho 21 hàng E012 v084. Hai lô phủ rời 32 hàng cần số đo. Thu từng ref terminal bằng `run_sonic_val_method_v35.py collect OWNER NAME --kind mix` nếu chưa có trong RUNS.csv, rồi chạy `sonic_mixture_coverage_v35.py`.
-- **Chuẩn bị r10.** Dùng bốn descriptor của C3-v35-104 (`5cca98a259ef89c9a8b3b5b9e6b29c2d6bee1e4c`, v057/v082), 51 luồng r9 rồi R E005–E008 trên cementtttt, S E005–E008 và R E009–E012 trên vanthinhh. R E008 và R E012 đã thu, còn cần S E008. Gói `cementtttt/sc203-c3-v34-val-tables-mix-e001-e012-r10` có 54 luồng và 21 nguồn gắn với score pack r1, alias r3 và tám manifest stage/PR5 nguyên byte. SHA-256 mã chuẩn bị `33745e26b4cc8980a73e3868b7f2e38fb087d739b72c78602bd8feca4d0145cb`. Sau khi đủ luồng, đối soát ref, phiên, quota và khóa trước khi lưu. Thu bảng mặc định và kiểm 15 hàng trên chính 54 luồng. Để xuất bảng toàn mẫu, bổ sung S/T E009–E012 theo descriptor v057/v084 sau khi thu xong.
+- **Độ phủ phép đo sau E008 S.** Tại v057/v084, 272 bài/1.541 biến thể có đủ PQ, Mel-SSIM và Multi-Mel-SNR trên 17 phương án. Trong đó 268 bài/1.513 biến thể có 255 tên credit. Riêng vocal có 208 bài/1.456 biến thể, hoặc 204 bài/1.428 biến thể/193 tên với credit. Các mẫu số đều trước giao PQ. E012 R/S private v1 đã đóng góp 882 và 630 ô. [Độ phủ theo lô](../../../outputs/lanes/c3/sonic_eval_v35/mixture_technical_coverage.csv).
+- E008 S private v1 trên vanthinhh đã thu đủ 756/756 ô trên bốn bài/18 biến thể thực thi thuộc v057. Loại bảy hàng của 1879672 theo C1-186, còn 11 biến thể. E012 T private v1 trên vanthinhh, `sc203-c3-v34-val-assess-mix-e009-e012-blend-t-r1`, vẫn RUNNING lúc 13:21 UTC cho 21 hàng cuối của v084. Thu một lần bằng `run_sonic_val_method_v35.py collect vanthinhh NAME --kind mix`, rồi dựng lại `sonic_mixture_coverage_v35.py`.
+- **R10 đã xác minh trên Kaggle.** `cementtttt/sc203-c3-v34-val-tables-mix-e001-e012-r10` private v1 dùng bốn descriptor C3-v35-104 tại v057/v082. Có 54 luồng và 21 nguồn gắn. Mã nộp `33745e26b4cc8980a73e3868b7f2e38fb087d739b72c78602bd8feca4d0145cb`. C3 đã kiểm đủ 15 hàng với các tệp kỹ thuật của chính 54 luồng, tám manifest stage/PR5 và các gói score r1, alias r3. Có 48.976 thành phần thuộc C1-186 trong 49.552 thực thi. Trước giao PQ giữ 269 bài/1.526 biến thể, hoặc 265 bài/1.498 biến thể/252 tên khi cần credit. SHA-256 của [coverage.csv R10](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r10/coverage.csv) là `0677dfa2d0a29cb05acb3e35ecd506a58cdb8646a95a54f0042867de0431c8bc`.
+- R11 dùng bốn descriptor C3-v35-106, 54 luồng R10 cộng S/T E009–E012 trên cementtttt và vanthinhh. Gói `cementtttt/sc203-c3-v34-val-tables-mix-e001-e012-r11` tại v057/v084 có 56 luồng và 25 nguồn gắn, SHA-256 mã `fafeaf987f71f0b559fc8bc7bac5249adb1b94bfe90735a4817b2632dda92e90`. Sau khi thu E012 T, kiểm ref, phiên kể cả QUEUED, quota và khóa trước save. Thu mặc định chỉ status.json và coverage.csv, sau đó đối chiếu đủ 15 hàng và các mẫu số với chính 56 luồng.
 
 ### Tiếp tục phép đo giọng E001 từ hai checkpoint
 
@@ -39,6 +65,32 @@ c3eval=outputs/lanes/c3/sonic_eval_v35
   --resume vanthinhh/sc203-c3-v34-val-assess-vocal-e001-blend-b-r1 \
   --worker-pin daef740487bdfa8755b39129f0ef588907bc7f5d --seconds 5400
 ```
+
+### Giọng H-C1 và blend sau quartet
+
+Ngoài gói E001 tiếp tục 304 ô, C3 đã chuẩn bị đủ locator cho ba lô còn lại ở pin C3-v35-106/C4 d9261b0ec6. Mỗi biến thể dùng H-C1 và 14 nội điểm. Hai đầu X/S dùng phép đo quartet gốc. Trên C1-186, ba gói có 20.160 waveform ứng viên của 192 bài/1.344 biến thể. Các số dưới đây là đầu vào sẵn sàng cho GPU.
+
+| Nhóm | Biến thể thực thi | Bài/biến thể C1-186 | Waveform ứng viên C1-186 | SHA-256 mã đã chuẩn bị |
+| --- | ---: | ---: | ---: | --- |
+| e002-e004 | 399 | 57/399 | 5.985 | `0263081611a28c165f11fbcf486216beb31bbe3ba1dc57b7c413970bdf355be2` |
+| e005-e008 | 462 | 65/455 | 6.825 | `0ef8fd089fd022f26d248794e34654b5e5d41b8aec5b54f4d2584339d9b09418` |
+| e009-e012 | 497 | 70/490 | 7.350 | `5329005408700fd07410960c2f2e7649d20112d7117eb04d8270027a47ab5ff6` |
+
+Trong zsh, đặt `g=e002-e004`, `g=e005-e008` hoặc `g=e009-e012`. Lệnh chuẩn bị dùng chỉ mục đủ 86 manifest. Chuẩn bị từ bốn descriptor đã đóng băng cho cùng SHA-256. Ưu tiên GPU cho quartet, sau đó tiếp tục E001 từ hai checkpoint trước các lượt mới. Worker lưu kết quả dần theo từng ô.
+
+```zsh
+c3eval=outputs/lanes/c3/sonic_eval_v35
+c3python=../research-v5-panel/.qa/v15-remote/bin/python
+c2job="c2-v35-val-hc1-${g}-r1"
+"$c3python" scripts/lanes/c3/run_sonic_val_method_v35.py prepare \
+  cementtttt "sc203-c3-v34-val-assess-vocal-${g}-hc1-blend-r1" --kind vocal \
+  --stage "$c3eval/sc203-c3-v34-val-eval-stage-${g}-r1/manifest.json" \
+  --shared "$c3eval/sc203-c3-v34-val-eval-pr5-${g}-r1/manifest.json" \
+  --hc1 "doanemily/sc203-${c2job}" "../lane-c2-method-b/outputs/lanes/c2/jobs/${c2job}/collected/hc1_val/manifest.json" \
+  --blend-index ../lane-c4-baselines/outputs/lanes/c4/requests/v35_val_blend.json \
+  --worker-pin daef740487bdfa8755b39129f0ef588907bc7f5d --seconds 27000
+```
+
 
 ### Các mốc và lệnh tái lập
 
