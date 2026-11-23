@@ -11,12 +11,15 @@ EVAL_PATH = "docs/v35/sonic_val/evaluation.jsonl"
 ANALYSIS_PIN = "541cd94dc9a4ac648ef8da477e4a5c164ccd1180"
 ANALYSIS_PATH = "docs/v35/sonic_val/evaluation_c1_186.jsonl"
 ANALYSIS_SHA = "34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d"
+INPUTS_PIN = "e283c4a1e182827f13a827f401718ec752c1ad5e"
+INPUTS_PATH = "docs/v35/sonic_val/pr5_releases.json"
+INPUTS_SHA = "2eb27b343d5e0a98bbbc152e4326483dedcf4b7eb4e94e4ec6e14304ecbf1df0"
 
 
 def roster_bytes(commit, path, sha256):
     raw = subprocess.check_output(["git", "show", f"{commit}:{path}"])
     if hashlib.sha256(raw).hexdigest() != sha256:
-        raise ValueError(f"SonicMaster VAL roster digest differs for {path}")
+        raise ValueError(f"SonicMaster VAL digest differs for {path}")
     return raw
 
 
@@ -47,6 +50,45 @@ def analysis_grid(population, expected, ready):
     return counts
 
 
+def annotate_input_releases(index, shards, source_by_id, population, delivered):
+    """Attribute each row to its canonical X/S release, including rows in split C4 batches."""
+    releases = json.loads(roster_bytes(INPUTS_PIN, INPUTS_PATH, INPUTS_SHA))
+    pending_reasons = {}
+    groups = []
+    for release in releases["batch_releases"]:
+        pr5 = release["pr5"]
+        slug = pr5["ref"].split("/")[1]
+        path = Path("outputs/lanes/c3/sonic_eval_v35") / slug / Path(pr5["path"]).name
+        manifest = json.loads(roster_bytes(INPUTS_PIN, path, pr5["sha256"]))
+        ready_inputs = set()
+        for row in manifest["rows"]:
+            rid = row["row_id"]
+            if rid not in source_by_id:
+                continue
+            if rid in pending_reasons or source_by_id[rid] != row["source_id"]:
+                raise ValueError(f"Conflicting C1-198 input for {rid}")
+            if row["status"] == "READY":
+                ready_inputs.add(rid)
+                pending_reasons[rid] = "C3 đã phát hành X/S. C4 chưa giao lưới BLEND."
+            else:
+                pending_reasons[rid] = row["reason"]
+        ready_outputs = ready_inputs & delivered
+        groups.append(dict(shards=release["shards"], pr5=pr5, input_ready_rows=len(ready_inputs),
+                           analysis_input_ready_rows=len(ready_inputs & population.keys()), delivered_rows=len(ready_outputs),
+                           awaiting_output_rows=len(ready_inputs - ready_outputs),
+                           delivered_sources=len({source_by_id[rid] for rid in ready_outputs}),
+                           delivered_keys=len(LEVELS) * len(ready_outputs),
+                           analysis_delivered_keys=len(LEVELS) * len(ready_outputs & population.keys())))
+
+    for shard in shards:
+        reasons = shard.get("missing_reasons", {})
+        for rid, reason in reasons.items():
+            if reason is None:
+                reasons[rid] = pending_reasons.get(rid, "Chưa có hàng X/S trong chỉ mục C1-198.")
+    index["input_releases"] = dict(decision=releases["release"], manifest_commit=INPUTS_PIN,
+                                   manifest_path=INPUTS_PATH, manifest_sha256=INPUTS_SHA, groups=groups)
+
+
 def annotate_val_coverage(index, batches, shards):
     """Project only delivered complete grids onto the amended population, within original batches."""
     population = analysis_primary_rows()
@@ -69,6 +111,7 @@ def annotate_val_coverage(index, batches, shards):
                  excluded_source_ids=sorted({source_by_id[rid] for rid in scope["excluded_row_ids"]}),
                  vocal=eligible_counts(population, vocal, vocal & all_ready))
     index["analysis_eligibility"] = scope
+    annotate_input_releases(index, shards, source_by_id, population, all_ready)
 
 
 def registered_batches():
