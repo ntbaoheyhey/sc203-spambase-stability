@@ -31,6 +31,8 @@ C3-v35-101 ghép số đo theo waveform và bản sạch ở cùng mốc v054/v0
 
 Cả 24 bài/146 biến thể còn thiếu nội điểm ở mốc này đều có tên nghệ sĩ. E008 còn chín bài/47 biến thể với chín tên, e012 còn 15 bài/99 biến thể với 14 tên. Trong 23 tên của các bài còn lại, hai tên đã xuất hiện ở những bài được bàn giao. Vì vậy tổng quần thể có thông tin nghệ sĩ là 271 bài/1.534 biến thể với 258 tên. C3 xác định mẫu thực sự có đủ số đo và giao PQ khi tính kết quả theo nghệ sĩ. [Kết quả lô v054](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v054-f09cc5c23dcb-r1/collected/c4-val-blend/result.json)
 
+Đến v082, cả 17 phương án có đầu vào trên 266 bài/1.515 biến thể C1-186. Khi cần tên nghệ sĩ, mẫu này còn 262 bài/1.487 biến thể với 250 tên. Riêng e012 đã nhận đủ lưới trên chín bài vocal/63 biến thể với tám tên. Sáu bài còn lại của e012 có 36 biến thể và cần 504 WAV nội điểm. Các số này tính trên những hàng đã đối chiếu X/S với bản gốc C3 và X/latent với H-C1. [Kết quả v082](../../../outputs/lanes/c4/jobs/c4-v35-val-blend-v082-5b346ac4ab2c-r1/collected/c4-val-blend/result.json) · [Danh sách ghi công C1-178](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/3071e92aef64bd68f770500e9b8f0cb7c04cd16e/docs/v35/sonic_val/artist_credits.csv)
+
 ### Đầu vào trên bốn panel đơn lỗi
 
 Đến v075, C4 đã đối chiếu X/S và X của H-C1 theo từng `row_id`. Trường `analysis_eligibility.focus_faults` đếm các bài và biến thể có đủ mức BLEND trên mẫu C1-186. Cả 17 phương án đã có đầu vào trên các hàng này. Số bên phải dấu gạch là tổng đã đăng ký cho từng panel. C3 kiểm độ phủ điểm và giao PQ ở bước chấm. [Chỉ mục VAL](../../../outputs/lanes/c4/requests/v35_val_blend.json)
@@ -261,6 +263,8 @@ C2-233 đã giao đủ 504 bản phối selector trên 168 biến thể và 24 b
 Để dựng chỉ mục của một mốc, dùng `RUNS.csv` và các cặp `collected/c4-val-blend/{manifest,result}.json` tại cùng commit. Lệnh `python3 scripts/lanes/c4/ext_blend_job_v35.py coverage --val` xuất JSON ra stdout. Sổ chạy giữ thứ tự phát hành khi bản lưu chỉ có hai JSON đã thu. V008 giữ 112 khóa từ đợt đầu và v030 giữ 144 khóa. [Sổ chạy](../../../outputs/lanes/c4/RUNS.csv) · [Phép thử với bản phát hành từng phần và lần chạy lại](../../../tests/lanes/c4/test_ext_blend_v35.py)
 
 C4 đã dựng lại mốc `aebe267f71` từ 158 JSON và mốc `0b3374479d` từ 162 JSON. Mỗi mốc cho cùng số byte và SHA-256 với bản đã giao khi đặt thời gian sửa tệp theo thứ tự phát hành, đảo ngược hoặc đặt bằng nhau. Hai SHA-256 lần lượt là `3af44c47c893f4d467da220ed216fd0ae2dd20301cd011053836399a023afd4a` và `1ff944efc0037dbbf6addeaa6b4d07382d9ec3cc8a69a4f7b99b4c9ad4fe85af`. [Chỉ mục ở v054/v080](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/aebe267f711b4339df9485a64a6318037d1090a0/outputs/lanes/c4/requests/v35_val_blend.json) · [Chỉ mục ở v055/v081](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/0b3374479daab70124f17b492d6091df3abf6c78/outputs/lanes/c4/requests/v35_val_blend.json)
+
+Khi một bản PARTIAL đã nằm trong Git và lần chạy từ đầu vào mới kết thúc lỗi, chỉ mục giữ lý do thiếu từ checkpoint mới ngay cả khi số hàng READY đứng yên. Với các lần thử trên cùng đầu vào, số lần thử trong tên gói giữ checkpoint lỗi trước lần chạy lại đã phát hành. [Hai trường hợp khôi phục](../../../tests/lanes/c4/test_ext_blend_v35.py)
 
 ## Lịch sử bàn giao khi C1 vận hành hai lane
 

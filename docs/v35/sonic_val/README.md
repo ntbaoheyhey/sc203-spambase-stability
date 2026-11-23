@@ -201,16 +201,18 @@ Trong từng mục của chỉ mục, `native` định vị C/X, `pr5` định v
 
 ### Đầu vào và phép đo trên đủ 12 lô
 
-C4 đã giao 24.080/25.280 khóa chạy trên 266 bài/1.505 biến thể tại pin `149c196a7d`. C1-186 giữ 23.904/24.992 khóa trên 263 bài/1.494 biến thể có H-C1 và đủ 16 mức trộn X/S, gồm 202 bài/1.414 biến thể có giọng. V055 và v081 mỗi lô bổ sung 21 biến thể có giọng. V056 giao thêm 15 biến thể E008. Cả 12 lô đều có đầu vào, mười lô đã đủ toàn bộ. Còn 11 biến thể E008 và 57 E012 cần tổng cộng 952 waveform ở 14 mức trộn nội suy. [Chỉ mục blend theo 12 lô](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Bản phát hành của C4](../../lanes/c4/SONIC_VAL_BLEND_v35.md)
+C4 đã giao 24.416/25.280 khóa chạy trên 269 bài/1.526 biến thể tại pin `ddfeef4138`. C1-186 giữ 24.240/24.992 khóa trên 266 bài/1.515 biến thể có H-C1 và đủ 16 mức trộn X/S. Trong đó có 205 bài/1.435 biến thể có giọng. Khi yêu cầu ghi công, mẫu đầu vào giữ 262 bài/1.487 biến thể của 250 nghệ sĩ. V082 bổ sung 21 biến thể E012 trên ba bài có giọng. Tại mốc này, 11 biến thể E008 và 36 E012 cần tổng cộng 658 waveform ở 14 mức trộn nội suy. [Chỉ mục blend theo 12 lô](../../../outputs/lanes/c4/requests/v35_val_blend.json) · [Phạm vi và bằng chứng C4](../../lanes/c4/SONIC_VAL_BLEND_v35.md)
 
 E011 có 24 bài vocal/168 biến thể đủ 17 đầu vào, trong đó 22 bài/154 biến thể có ghi công cho 22 nghệ sĩ. Tám lô v072–v079 cung cấp 2.352 waveform nội suy, 168 đầu mút X và 168 đầu mút S. Ở mốc đo quartet của C3, E011 có đủ bốn đầu vào và còn cần đo cả 168 biến thể. [Bàn giao E011](../../lanes/c4/SONIC_VAL_BLEND_v35.md) · [Độ phủ quartet theo lô](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-r1/coverage.csv)
+
+**Hoàn tất đầu vào E008 sau mốc v082.** C4-VAL-E008-BLOCK-R1 giao v057 lúc 12:06:17 UTC. Trong 18 biến thể của lần chạy, 11 thuộc C1-186 và bảy thuộc bản thu 1879672 đã loại. Cộng với sáu lô gốc trước đó, E008 có H-C1 và 16 mức blend trên cả 23 bài/110 biến thể đủ điều kiện, gồm 14 bài/98 biến thể có giọng. Cả 23 bài có ghi công cho 22 nghệ sĩ. C3 còn cần đo giọng bốn phiên bản và sàn trên 98 biến thể vocal này. Tệp `c4-val-blend/manifest.json` của v057 private v1 có SHA-256 `23aca5fb290c7315cdaff6b1cfb6b9bb6a81d7bd6f31689e59ab304468f7b5ef`. [Lượt giao v057](https://www.kaggle.com/code/hoangan269/sc203-c4-v35-val-blend-v057-f09cc5c23dcb-r1) · [Mẫu giọng theo lô](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-quartet-support-r1/coverage.csv)
 
 Các nhóm dưới đây dùng trường `focus_fault` đã đăng ký trong C1-186. Có 17 biến thể có giọng trên 16 bài mang một nhãn nén dải động cùng cờ clipping. Quy tắc đơn lỗi loại chúng khỏi hàng nén dải động và giữ chúng trong nhóm có giọng. Bảng là độ phủ đầu vào tại C4. [Quy tắc gán lỗi](../../../scripts/v34/release_sonic_val.py)
 
 | Lỗi đơn | Đủ điều kiện, bài / biến thể | Có đủ 17 đầu vào, bài / biến thể | Có giọng đủ điều kiện, bài / biến thể | Có giọng đủ 17 đầu vào, bài / biến thể |
 |---|---:|---:|---:|---:|
 | Dark EQ | 50 / 55 | 48 / 52 | 35 / 38 | 34 / 37 |
-| EQ đa dải | 102 / 114 | 96 / 107 | 63 / 72 | 60 / 68 |
+| EQ đa dải | 102 / 114 | 97 / 109 | 63 / 72 | 61 / 70 |
 | Nén dải động | 59 / 64 | 57 / 62 | 44 / 48 | 42 / 46 |
 | Âm lượng | 37 / 40 | 36 / 39 | 28 / 30 | 27 / 29 |
 

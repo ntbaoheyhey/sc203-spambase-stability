@@ -127,14 +127,16 @@ Bảng kết quả r8 dùng các đầu vào v054/v079. C3 kiểm 48 luồng đi
 
 Ở E001, cả ba bộ tách có phép đo trên cùng 126/133 biến thể của 19 bài trước ghép PQ. Trong đó 17 bài đủ bảy biến thể, một bài có bốn và một bài có ba. C3 giữ các trị số đánh giá và số lần đường blend cắt mức PQ của H-C1 đến khi C1 chốt bộ tách trên tập chọn riêng. [Mẫu ghép khoảng cách giọng](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-vocal-e001-e008-r1/coverage.csv)
 
-Bảng dưới ghi số bài và biến thể của bốn lỗi đơn FOCUS. Cột đầu vào lấy từ v056/v081 của C4. Tại mốc này, 263 bài/1.494 biến thể có đủ H-C1 và 16 mức blend, trong đó 202 bài/1.414 biến thể có giọng. V056 giao thêm 15 biến thể E008 sau mốc đo bản phối v055/v081 của C3. Hai cột phép đo dùng bảng r8 của C3 tại mốc đầu vào v054/v079, trước khi tìm giao PQ. Một bài có thể góp biến thể cho nhiều nhóm lỗi. [Đầu vào theo lỗi](../../outputs/lanes/c4/requests/v35_val_blend.json) · [Mẫu có phép đo theo lỗi và ghi công](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r8/coverage.csv)
+Bảng dưới ghi số bài và biến thể của bốn lỗi đơn FOCUS. Cột đầu vào lấy từ v056/v082 của C4. Tại mốc này, 266 bài/1.515 biến thể có đủ H-C1 và 16 mức blend, gồm 205 bài/1.435 biến thể có giọng. Khi yêu cầu ghi công, mẫu đầu vào giữ 262 bài/1.487 biến thể của 250 nghệ sĩ. Hai cột phép đo dùng bảng r8 của C3 tại mốc đầu vào v054/v079, trước khi tìm giao PQ. Một bài có thể góp biến thể cho nhiều nhóm lỗi. [Đầu vào theo lỗi](../../outputs/lanes/c4/requests/v35_val_blend.json) · [Mẫu có phép đo theo lỗi và ghi công](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-tables-mix-e001-e012-r8/coverage.csv)
 
 | Lỗi đơn | Đủ điều kiện, bài / biến thể | Có H-C1 và 16 mức blend, bài / biến thể | Đủ ba chỉ số ở r8, bài / biến thể | Mẫu r8 có ghi công, bài / biến thể / nghệ sĩ |
 |---|---:|---:|---:|---:|
 | Dark EQ | 50 / 55 | 48 / 52 | 47 / 51 | 45 / 49 / 45 |
-| EQ đa dải | 102 / 114 | 96 / 107 | 91 / 102 | 90 / 101 / 89 |
+| EQ đa dải | 102 / 114 | 97 / 109 | 91 / 102 | 90 / 101 / 89 |
 | Nén dải động | 59 / 64 | 57 / 62 | 56 / 61 | 56 / 61 / 56 |
 | Âm lượng | 37 / 40 | 36 / 39 | 35 / 38 | 35 / 38 / 35 |
+
+Sau mốc đầu vào của bảng trên, C4 đã giao các mức blend còn thiếu của E008. Cả 23 bài/110 biến thể đủ điều kiện của lô này đã có bản H-C1 do C2 dựng và 16 mức blend của C4. Trong lô này, cả 98 biến thể của 14 bài có giọng đã có đủ bốn phiên bản để khoanh vùng. C3 còn cần hoàn tất phép đo giọng và sàn của từng bộ tách trên 98 biến thể đó. [Đầu vào và phép đo của E008](../v35/sonic_val/README.md#đầu-vào-và-phép-đo-trên-đủ-12-lô)
 
 **Đổi bộ tách giọng ở đầu vào H-C1, cả ba phương án đều được giữ lại theo luật chất lượng đã đăng ký.** Nhóm dùng 24 bài có giọng dành riêng để chọn bộ tách. Trên cùng 168 biến thể, mỗi bộ tách lấy giọng đầu vào từ đúng bản phối lỗi X. H-C1 giữ nguyên checkpoint, latent và w=0,50. Bảng đo bản phối cuối của 504 lần phục hồi. ViSQOL và Mel-SSIM dùng bản phối sạch C làm tham chiếu. Mỗi bài có cùng trọng số, CI95 lấy lại bài 10.000 lượt.
 
