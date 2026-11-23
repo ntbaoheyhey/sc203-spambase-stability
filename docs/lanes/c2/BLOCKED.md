@@ -2,9 +2,9 @@
 
 ## Phụ thuộc của lượt chạy EXT và SonicMaster VAL
 
-C2-224 đã giao 120/160 hàng EXT. Lượt s007 v1 trên sirvesta128 thấy 0 GPU CUDA và 0/20 waveform. S008 dừng ở bước cục bộ, ref trên sirvesta128 đã được xác nhận trống. Hai gói cho doanemily, s007-r2 và s008-r1, đang chờ một trong hai lượt SonicMaster kết thúc. C1-193 đã cấp khóa và C2 đã kiểm quyền của hai viewer trên E002–E004. C2-228 xin khóa d1555032cd302c189c19.lock cho đầu ra s007-r2. [Phép kiểm thiết bị](../../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-s007-r1/collected/iad-train/gpu_preflight.json)
+C2-224 đã giao 120/160 hàng EXT. S007-r1 trên sirvesta128 dừng ở 0/20 do 0 CUDA. S007-r2 v1 đã được doanemily nhận và hai viewer C3 đã xác nhận quyền. S008-r1 và các gói held-out E005–E008, E009–E012 chờ chỗ trên doanemily. C1-194/196/197 đã cấp khóa output. [S007-r2](../../../outputs/lanes/c2/jobs/c2-v35-ext-hc1-s007-r2/manifest.json)
 
-Lượt thời gian C1-190 phụ thuộc vào worker có hai Tesla T4 ở cả driver lẫn CUDA trước khi nạp PR5. Ba phép kiểm đã dừng ở 0/168 hàng. C3 và C4 đã nhận cả manifest ban đầu và phép kiểm của C2. Khi có upstream thực sự đủ điều kiện, C2 ghép đúng digest PR5 vào tất cả các lượt phục hồi. [Bằng chứng C2](../../../outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/hardware_check.json)
+C1-190 yêu cầu PR5 trên worker có hai T4 trước khi nạp mô hình. Lượt chất lượng đã hoàn tất trên hai T4 nhưng đọc latent từ PR5 r1 một T4. C4 đã nhận thời gian hậu PR5 theo từng arm và theo hàng. Khi C3 cấp upstream hợp lệ, C2 gắn đúng digest cho mọi lượt phục hồi thời gian. C2-234 ghi ref upstream r2 dự kiến. [Phép kiểm phần cứng thật](../../../outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/collected/selector/preflight.json)
 
 C2-147 đã khóa prompt-vocal tại w=0,50 trên FOCUS. C3-v35-029 đã giao hai lưới ablation cho PQ, Mel-SSIM, Multi-Mel-SNR và LSD, cùng endpoint giọng của cấu hình đầy đủ. C1-143 giữ G1 đóng tại năm cỡ mẫu đã xét. [Đối chứng bản phối và endpoint giọng](METHOD_DRAFT_v33.md#đóng-góp-của-stem-đầu-vào-và-nhãn-lỗi-trên-focus)
 

@@ -29,8 +29,29 @@ def test_original_shards_and_prepared_e001(tmp_path):
     assert e001["execution"] == e001["analysis"]
     assert e001["analysis"]["in_packages"] == e001["analysis"]["registered"] == {"rows": 141, "tracks": 24}
     assert e001["analysis"]["ready"] == {"rows": 0, "tracks": 0}
+    assert report["excluded_input_recordings"] == {}
     with pytest.raises(ValueError, match="C1-171"):
         coverage.primary_coverage([ROOT / "outputs/lanes/c2/jobs/c2-v35-selector-val24-r1"])
+
+
+def test_e005_e008_keeps_excluded_inputs_and_verified_recording_reasons(tmp_path):
+    source = ROOT / "outputs/lanes/c2/jobs/c2-v35-val-hc1-e005-e008-r1/run.py"
+    shutil.copyfile(source, tmp_path / "run.py")
+    report = coverage.primary_coverage([tmp_path, tmp_path])
+    grids = report["focus_or_vocal"]
+    assert grids["execution"]["in_packages"] == {"rows": 504, "tracks": 96}
+    assert grids["analysis"]["in_packages"] == {"rows": 495, "tracks": 94}
+    assert grids["execution"]["ready"]["rows"] == grids["analysis"]["ready"]["rows"] == 0
+    excluded = report["excluded_input_recordings"]
+    assert set(excluded) == {"1808180", "1879672"}
+    assert excluded["1808180"] == {
+        "row_ids": ["1808180_deg2", "1808180_deg4"],
+        "verified_train_links": [{"train_id": "1534935", "reason": "EXACT_ACTIVE_STEREO_PCM"}],
+    }
+    assert excluded["1879672"]["row_ids"] == [f"1879672_deg{i}" for i in range(1, 8)]
+    assert {(r["train_id"], r["reason"]) for r in excluded["1879672"]["verified_train_links"]} == {
+        ("1907216", "EXACT_ACTIVE_STEREO_PCM"), ("2035796", "ALIGNED_ACTIVE_V14"),
+    }
 
 
 def test_collection_and_retries_count_original_keys_once(tmp_path, monkeypatch):
