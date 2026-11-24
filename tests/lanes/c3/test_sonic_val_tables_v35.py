@@ -1,6 +1,8 @@
 """Regression checks for repeated VAL variants, endpoint-specific missingness and PQ crossings."""
 from collections import Counter
 from pathlib import Path
+from tempfile import TemporaryDirectory
+import csv
 import hashlib
 import sys
 import unittest
@@ -12,7 +14,7 @@ sys.path[:0]=[str(ROOT/'src/lanes/c3'),str(ROOT/'scripts/lanes/c3')]
 from run_sonic_val_tables_v35 import IDS, MODEL, credit_fixture, fixture_inputs, run_fixture
 from run_sonic_val_analysis_v35 import registered_credits
 from run_sonic_eval_v35 import SHARDS, stage_spec
-from sonic_val_tables_v35 import ANY_FOCUS_SINGLE, ARMS, H, MODELS, SEED, WEIGHTINGS, ValTables, evaluation_tables, group_tracks
+from sonic_val_tables_v35 import ANY_FOCUS_SINGLE, ARMS, H, MODELS, SEED, WEIGHTINGS, ValTables, evaluation_tables, group_tracks, write_registered_tables
 from sonic_val_eligibility_v35 import AnalysisPopulation, EXCLUDED_ROWS
 from sonic_quartet_coverage_v35 import quartet_coverage
 
@@ -162,6 +164,57 @@ class ValTableTests(unittest.TestCase):
                 records[key, model] = dict(row, separator=model, input_sha256=hashes,
                                            d_Cv_C=row['d_Cv_C'] + i/10, floor=.25)
         return rows, records
+
+    def test_quartet_coverage_uses_the_shared_waveform_sample(self):
+        rows, records = self.shared_quartet_fixture()
+        records[IDS[2], MODELS[-1]]['input_sha256']['s'] = 'f' * 64
+        credits = {r['source_id']: dict(credited_artist=r['source_id'], reason='') for r in rows}
+        roster = {r['row_id']: dict(source_id=r['source_id'], credit=r['source_id'], focus_fault=r['focus_fault'],
+                                    shard='e004' if r['row_id'] == IDS[2] else 'e001') for r in rows}
+        mixture = {key: r['source_id'] for key, r in roster.items()}
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            tables = write_registered_tables(folder, rows, localisation=records.values(), credits=credits,
+                                             analyses=('localisation', 'floor'), faults=(None,),
+                                             common_quartet=True, draws=11)
+            with (folder / 'membership.csv').open(newline='') as stream:
+                members = list(csv.DictReader(stream))
+            with (folder / 'coverage.csv').open(newline='') as stream:
+                margins = list(csv.DictReader(stream))
+        first, fourth, pooled = quartet_coverage(members, margins, roster, MODELS, ['e001', 'e004'],
+                                                 mixture_rows=mixture)
+        for table in ('common_localisation', 'common_floors'):
+            for row in tables[table]:
+                self.assertEqual((row['n_tracks'], row['n_variants']),
+                                 (pooled['common_quartet_floor_tracks'], pooled['common_quartet_floor_variants']))
+        self.assertEqual([pooled[m + '_quartet_variants'] for m in MODELS], [3, 3, 3])
+        self.assertEqual((pooled['common_quartet_floor_tracks'], pooled['common_quartet_floor_variants']), (1, 2))
+        self.assertEqual((first['finite_outside_common_variants'], fourth['finite_outside_common_variants']), (0, 1))
+        self.assertEqual((fourth['common_focus_single_tracks'], fourth['missing_dark_variants']), (0, 1))
+        self.assertEqual((pooled['distinct_credits'], pooled['quartet_floor_mix_17_variants']), (1, 2))
+
+        # For an explicitly shared parent, missing all six shared cells is an incomplete export.
+        legacy_members = [r for r in members if not r['analysis'].startswith('common_')]
+        legacy_margins = [r for r in margins if not r['analysis'].startswith('common_')]
+        old = quartet_coverage(legacy_members, legacy_margins, roster, MODELS, ['e004'])[-1]
+        self.assertEqual(old['common_quartet_floor_variants'], 3)
+        self.assertNotIn('finite_outside_common_variants', old)
+        with self.assertRaisesRegex(ValueError, 'Missing original quartet or floor coverage'):
+            quartet_coverage(legacy_members, legacy_margins, roster, MODELS, ['e004'], require_common=True)
+
+        # The published count for this one cell agrees with its rows, but the six sets now differ.
+        def selected_floor(row):
+            return (row['analysis'] == 'common_separator_floor' and row['separator'] == MODELS[0]
+                    and row['weighting'] == 'equal_track_all')
+
+        for row in members:
+            if row['row_id'] == IDS[0] and selected_floor(row):
+                row.update(included='False', finite_paired='False')
+        for row in margins:
+            if selected_floor(row):
+                row['finite_paired_variants'] = '1'
+        with self.assertRaisesRegex(ValueError, 'memberships disagree'):
+            quartet_coverage(members, margins, roster, MODELS, ['e004'], require_common=True)
 
     def test_shared_quartet_intersects_all_floors_before_weighting(self):
         rows, records = self.shared_quartet_fixture()

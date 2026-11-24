@@ -35,7 +35,9 @@ c3python=../research-v5-panel/.qa/v15-remote/bin/python
 
 Lượt CPU này xuất thêm `common_localisation.csv` và `common_floors.csv` trên Kaggle. Hai bảng dùng những row_id có đủ bốn phiên bản, khoảng cách S tới Cv và sàn ở cả ba bộ tách. Trên mỗi row_id, SHA-256 của X, C, Cv và S phải khớp giữa ba bộ tách. Cân lại từng bài và nghệ sĩ sau khi lấy giao. Hai tên `common_localisation` và `common_separator_floor` trong membership và coverage đánh dấu cùng mẫu đó. Các bảng theo từng bộ tách của C1-177 vẫn cho biết số liệu riêng khi một lượt GPU dừng giữa các phép đo.
 
-Dùng `collect` mặc định để lấy trạng thái và độ phủ. Đối chiếu các bảng số chung với bản ghi gốc trên Kaggle trước khi phát hành các giá trị mới. Trong phép đối chiếu `quartet-support`, bộ đọc private đếm trực tiếp các mã biến thể có cả quartet và sàn ở đủ ba bộ tách. Theo từng lô và từng lỗi FOCUS, cột `eligible_…_tracks` đếm tất cả bài đăng ký có lỗi đó, `common_…_tracks` đếm bài có ít nhất một biến thể ghép đủ và `missing_…_variants` đếm biến thể còn thiếu. Một bài có thể góp vào nhiều loại lỗi.
+Dùng `collect` mặc định để lấy trạng thái và độ phủ. Đối chiếu các bảng số chung với bản ghi gốc trên Kaggle trước khi phát hành các giá trị mới. Khi chạy `quartet-support` với `--source-table` trỏ tới bảng sau E004, bộ đọc lấy những mã biến thể mà cả ba bộ tách thực sự dùng trong `common_localisation` và `common_separator_floor`. Cột `finite_outside_common_variants` đếm các biến thể đủ số đo riêng ở cả ba bộ nhưng nằm ngoài mẫu có chung waveform. Với bảng C1-233, bộ đọc dùng giao các tập hữu hạn đã kiểm độc lập.
+
+Dùng `common_quartet_floor_tracks` và `common_quartet_floor_variants` cho mẫu có cả quartet và sàn. Cột `common_quartet_variants` đếm các mã có quartet hữu hạn trong cả ba bảng theo bộ tách. Theo từng lô và từng lỗi FOCUS, cột `eligible_…_tracks` đếm tất cả bài đăng ký có lỗi đó, `common_…_tracks` đếm bài có ít nhất một biến thể ghép đủ và `missing_…_variants` đếm biến thể còn thiếu. Một bài có thể góp vào nhiều loại lỗi.
 
 ### C1-225 · Dấu thay đổi giọng theo bài trên MedleyDB
 

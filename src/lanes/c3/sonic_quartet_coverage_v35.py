@@ -7,15 +7,21 @@ from collections import Counter
 from pathlib import Path
 
 
-def quartet_coverage(members, published, roster, models, shards, *, mixture_rows=None):
-    cells = {(analysis, model) for analysis in ('localisation', 'separator_floor') for model in models}
-    seen = {cell: set() for cell in cells}
-    finite = {cell: set() for cell in cells}
+def quartet_coverage(members, published, roster, models, shards, *, mixture_rows=None, require_common=False):
+    """Count the sample used by the shared tables when present, or by the legacy finite intersection."""
+    separate = ('localisation', 'separator_floor')
+    shared = ('common_localisation', 'common_separator_floor')
+    analyses = separate + shared
 
     def selected(row):
-        return (row['analysis'] in ('localisation', 'separator_floor')
+        return (row['analysis'] in analyses
                 and row['panel'] == 'vocal' and row['weighting'] == 'equal_track_all')
 
+    margins = list(filter(selected, published))
+    has_common = require_common or any(row['analysis'] in shared for row in margins)
+    cells = {(analysis, model) for analysis in (analyses if has_common else separate) for model in models}
+    seen = {cell: set() for cell in cells}
+    finite = {cell: set() for cell in cells}
     for row in filter(selected, members):
         cell = row['analysis'], row['separator']
         key = row['row_id']
@@ -30,7 +36,7 @@ def quartet_coverage(members, published, roster, models, shards, *, mixture_rows
             finite[cell].add(key)
 
     checked = set()
-    for row in filter(selected, published):
+    for row in margins:
         cell = row['analysis'], row['separator']
         if cell not in cells or cell in checked or seen[cell] != roster.keys():
             raise ValueError('Incomplete quartet membership or duplicate coverage cell')
@@ -48,7 +54,16 @@ def quartet_coverage(members, published, roster, models, shards, *, mixture_rows
         raise ValueError('A separator floor requires a finite quartet on the same row')
     common = set.intersection(*quartet)
     any_quartet = set.union(*quartet)
-    common_floor = set.intersection(common, *floors)
+    finite_floor = set.intersection(common, *floors)
+    common_floor = finite_floor
+    if has_common:
+        # The common tables also require the same four waveform hashes across separators.
+        shared_sets = [finite[analysis, model] for analysis in shared for model in models]
+        common_floor = shared_sets[0]
+        if any(row_ids != common_floor for row_ids in shared_sets[1:]):
+            raise ValueError('Shared quartet and floor memberships disagree across separators')
+        if not common_floor <= finite_floor:
+            raise ValueError('A shared quartet row lacks a finite per-separator measurement')
     # Earlier submitted rosters predate the C1-186 fault field in this export.
     labels = {key: r['focus_fault'] for key, r in roster.items() if 'focus_fault' in r}
     if labels and labels.keys() != roster.keys():
@@ -77,6 +92,8 @@ def quartet_coverage(members, published, roster, models, shards, *, mixture_rows
                    tracks_no_variants=len(tracks) - len(retained),
                    credit_known_tracks=len({r['source_id'] for r in known}),
                    credit_known_variants=len(known), distinct_credits=len({r['credit'] for r in known}))
+        if has_common:
+            row['finite_outside_common_variants'] = len(keys & finite_floor) - len(joint)
         if labels:
             eligible_focus = keys & single_focus
             measured_focus = joint & single_focus
@@ -128,7 +145,8 @@ def main(spec, out):
     membership = (folder / 'membership.csv').read_bytes()
     rows = quartet_coverage(csv.DictReader(io.StringIO(membership.decode())),
                             csv.DictReader(io.StringIO(coverage.decode())),
-                            spec['roster'], spec['models'], spec['shards'], mixture_rows=spec.get('mixture_rows'))
+                            spec['roster'], spec['models'], spec['shards'], mixture_rows=spec.get('mixture_rows'),
+                            require_common=original.get('common_quartet', False))
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'coverage.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')

@@ -238,3 +238,9 @@ Giọng thay đổi bao nhiêu từ C đến Cv và từ Cv đến S so với s�
 Với từng biến thể và từng bộ tách, lấy A − F từ `d_Cv_C` và B − F từ khoảng cách trực tiếp `d_S_Cv`, ghép với F của chính hàng đó. Dùng mẫu C1-233 có cùng mã biến thể, cùng bốn SHA-256 X/C/Cv/S và đủ phép đo ở cả ba bộ. Mẫu vocal gồm 115 bài/802 biến thể, trong đó phần cân nghệ sĩ có 113 bài/788 biến thể/111 nghệ sĩ. Mẫu có đúng một lỗi FOCUS gồm 72 bài/98 biến thể, phần cân nghệ sĩ có 71 bài/97 biến thể/70 nghệ sĩ.
 
 Tính hiệu trên biến thể rồi lấy trung bình trong bài. Báo cả hai hiệu ở từng bộ tách khi cân đều bài và khi cân đều nghệ sĩ có ghi công. Dùng 10.000 lượt lấy mẫu lại theo đơn vị cân của C1-233, seed 20261120, giữ A, B và F đi cùng nhau trong mỗi lượt. Mỗi hàng ghi cỡ mẫu thực, ước lượng và CI95 phân vị trên thang khoảng cách v29. C3 dùng các số đo gốc đã có trên CPU Kaggle riêng và kiểm độc lập trước khi giao. E004 giữ ưu tiên GPU cho 45 biến thể còn thiếu. [Mẫu ghép và quy tắc cân](../v35/sonic_val/README.md)
+
+### Mẫu số cho lần nối E004 · 24/11/2026
+
+Trong hai giờ từ khi C3 giao C1-236 lúc 03:22 UTC đến 05:22 UTC, C1 chưa nhận thêm phép đo quartet trên E004. Đối soát của C3 lúc 05:11 UTC ghi hai tài khoản đã kiểm kê đều hết giờ GPU. Kaggle ghi mốc làm mới hạn mức của hai tài khoản là 00:00 UTC ngày 28/11. Ba tài khoản dự phòng trả HTTP 404 khi kiểm kê phiên. E004 còn 45 biến thể cần đo ở cả ba bộ tách.
+
+C3-v35-119 sửa cách đếm trước lần nối E004. Trong phép thử giả lập, ba bộ tách có số hữu hạn ở cả ba biến thể. Một bộ đọc waveform S khác trên một biến thể. Các bảng chung và bộ đếm đã sửa cùng giữ hai biến thể của một bài. C1 dùng số bài và biến thể thực góp vào hai bảng chung khi C3 giao kết quả, kèm độ phủ riêng từng bộ. Mốc đã đo của C1-233 là 115 bài/802 biến thể vocal và 72 bài/98 biến thể một lỗi FOCUS. [Cách đọc độ phủ sau E004](../v35/sonic_val/README.md#mẫu-giọng-chung-của-ba-bộ-tách)
