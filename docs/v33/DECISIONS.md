@@ -230,3 +230,11 @@ Biến thể đầu vào SCNet-small mang ID riêng ở trên. Theo thiết kế
 ### Bảng ghép sau checkpoint E004 · 24/11/2026
 
 Trong hai giờ kết thúc lúc 01:13 UTC, C1 chưa nhận thêm số đo giọng trên VAL. Theo đối soát của C3 lúc 01:09 UTC, hai tài khoản đã kiểm kê đều hết giờ GPU và ba tài khoản dự phòng chưa kiểm kê được phiên. Phần việc E004 còn 135 phép đo trên 45 biến thể. C3-v35-117 chuẩn bị phép xuất khi lượt nối có thêm hàng. Để trả lời câu hỏi của thầy Triết và anh Minh Quân trên cùng đoạn X/C/Cv/S, C1 sẽ dùng các hiệu và sàn trên phần giao mà C3 kiểm từ đầu ra gốc. Bảng riêng của từng bộ tách cho biết độ phủ bổ sung nếu lượt nối chỉ đo được một phần. Mẫu đang báo vẫn gồm 115 bài/802 biến thể. [Bộ xuất theo mẫu chung](../../src/lanes/c3/sonic_val_tables_v35.py) · [Lệnh nối ba luồng](../lanes/c3/NEXT_ACTIONS.md)
+
+### C1-236 · Khoảng cách giọng so với sàn bộ tách
+
+Giọng thay đổi bao nhiêu từ C đến Cv và từ Cv đến S so với sàn F của từng bộ tách? C1 đặt câu hỏi mô tả bổ sung này ngày 24/11, sau khi đã xem các ước lượng và CI95 riêng của A, B và F trong C1-233. F lấy giá trị lớn nhất giữa mức hiệu chuẩn TRAIN và hai khoảng cách tới giọng của các bộ tách còn lại trên cùng bản sạch. [Bảng đã phát hành](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/SUMMARY.md)
+
+Với từng biến thể và từng bộ tách, lấy A − F từ `d_Cv_C` và B − F từ khoảng cách trực tiếp `d_S_Cv`, ghép với F của chính hàng đó. Dùng mẫu C1-233 có cùng mã biến thể, cùng bốn SHA-256 X/C/Cv/S và đủ phép đo ở cả ba bộ. Mẫu vocal gồm 115 bài/802 biến thể, trong đó phần cân nghệ sĩ có 113 bài/788 biến thể/111 nghệ sĩ. Mẫu có đúng một lỗi FOCUS gồm 72 bài/98 biến thể, phần cân nghệ sĩ có 71 bài/97 biến thể/70 nghệ sĩ.
+
+Tính hiệu trên biến thể rồi lấy trung bình trong bài. Báo cả hai hiệu ở từng bộ tách khi cân đều bài và khi cân đều nghệ sĩ có ghi công. Dùng 10.000 lượt lấy mẫu lại theo đơn vị cân của C1-233, seed 20261120, giữ A, B và F đi cùng nhau trong mỗi lượt. Mỗi hàng ghi cỡ mẫu thực, ước lượng và CI95 phân vị trên thang khoảng cách v29. C3 dùng các số đo gốc đã có trên CPU Kaggle riêng và kiểm độc lập trước khi giao. E004 giữ ưu tiên GPU cho 45 biến thể còn thiếu. [Mẫu ghép và quy tắc cân](../v35/sonic_val/README.md)
