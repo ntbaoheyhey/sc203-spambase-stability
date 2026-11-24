@@ -1,5 +1,24 @@
 # Bàn giao C3 · SonicMaster VAL và MedleyDB
 
+## C1-236 · Khoảng cách giọng vượt sàn đo bao nhiêu?
+
+Trên 115 bài có giọng đã đo, cả hai khoảng cách trung bình đều vượt sàn của từng bộ tách. Đoạn từ Cv tới S vượt sàn nhiều hơn đoạn từ C tới Cv ở cả ba bộ. Trong 72 bài có biến thể mang đúng một lỗi FOCUS đã đo, thứ tự hai ước lượng đảo lại. Cả 24 khoảng tin cậy mô tả của các hiệu so với sàn đều có cận dưới dương.
+
+Cv là bản sạch C sau một lượt mã hóa và giải mã qua VAE. A đo khoảng cách giữa giọng tách từ Cv và từ C. B đo trực tiếp khoảng cách giữa giọng tách từ bản SonicMaster phục hồi S và từ Cv. Với mỗi biến thể, F là giá trị lớn nhất giữa mức hiệu chuẩn TRAIN của bộ tách và hai khoảng cách đến giọng mà hai bộ tách còn lại thu được từ cùng C. Bảng dùng thang khoảng cách v29. Mỗi ô ghi trung bình và CI95 phân vị.
+
+| Mẫu đã đo | Bộ tách | A−F, cân bài | B−F, cân bài | A−F, cân nghệ sĩ | B−F, cân nghệ sĩ |
+| --- | --- | --- | --- | --- | --- |
+| Vocal | HTDemucs | 0,3510 [0,3027–0,3922] | 0,4721 [0,4240–0,5151] | 0,3516 [0,3022–0,3955] | 0,4713 [0,4233–0,5170] |
+| Vocal | SCNet-small | 0,3573 [0,3100–0,3991] | 0,4645 [0,4117–0,5124] | 0,3567 [0,3098–0,4020] | 0,4628 [0,4105–0,5132] |
+| Vocal | Mel-Band RoFormer KJ | 0,3668 [0,3193–0,4094] | 0,4788 [0,4332–0,5203] | 0,3664 [0,3183–0,4114] | 0,4789 [0,4342–0,5215] |
+| Một lỗi FOCUS | HTDemucs | 0,3574 [0,2893–0,4161] | 0,2269 [0,1706–0,2813] | 0,3599 [0,2908–0,4192] | 0,2277 [0,1714–0,2837] |
+| Một lỗi FOCUS | SCNet-small | 0,3647 [0,3020–0,4215] | 0,2161 [0,1468–0,2806] | 0,3667 [0,3019–0,4264] | 0,2163 [0,1445–0,2836] |
+| Một lỗi FOCUS | Mel-Band RoFormer KJ | 0,3738 [0,3077–0,4326] | 0,2058 [0,1364–0,2685] | 0,3749 [0,3070–0,4349] | 0,2082 [0,1373–0,2739] |
+
+Khi cân đều bài, mẫu vocal có 115 bài/802 biến thể và mẫu một lỗi FOCUS có 72 bài/98 biến thể. Khi cân đều nghệ sĩ có ghi công, hai mẫu lần lượt có 113 bài/788 biến thể của 111 nghệ sĩ và 71 bài/97 biến thể của 70 nghệ sĩ. Cả bốn tập thành viên trùng C1-233. C1 đặt câu hỏi sau khi đã xem các ước lượng A, B và F. Kết quả mô tả trung bình trên các biến thể đã đo. [Bảng đủ độ chính xác](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-236-stage-floor-r1/stage_minus_floor.csv)
+
+C3 lọc theo C1-186 trước khi ghép mã biến thể và bốn SHA-256 X/C/Cv/S qua ba bộ tách. Phép tính chính trừ sàn trong mỗi biến thể, lấy trung bình trong bài rồi lấy mẫu lại theo bài hoặc theo nghệ sĩ. Phép kiểm độc lập đọc lại ba luồng đo gốc, giữ A, B, F đi cùng nhau và trừ F trong từng lượt. Với 10.000 lượt và seed 20261120, cả 240.000 giá trị khớp trong 1,39 × 10⁻¹⁵. Lượt CPU riêng `cementtttt/sc203-c3-v34-val-c1-236-stage-floor-r1` v1, kernel `147022762`, đã hoàn tất. Các mã thành viên ở riêng trên Kaggle. [Mẫu số, SHA-256 từng tập và kết quả kiểm](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-236-stage-floor-r1/status.json)
+
 ## C1-233 · Kết quả đánh giá đã kiểm lại từ đầu ra gốc
 
 Trên 115 bài/802 biến thể vocal, hiệu A−B ở HTDemucs, SCNet-small và Mel-Band RoFormer KJ lần lượt là −0,1211 [−0,1631 đến −0,0795], −0,1072 [−0,1447 đến −0,0689] và −0,1121 [−0,1478 đến −0,0764] khi cân bài. A đo khoảng cách Cv tới C, B đo S tới Cv, sau cùng một bộ tách. Trong 72 bài/98 biến thể chỉ mang một lỗi FOCUS, cả ba hiệu trung bình đều dương. Còn 675 biến thể vocal cần GPU. [Quartet, sàn, bốn lỗi riêng và độ nhạy theo nghệ sĩ](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/SUMMARY.md)
