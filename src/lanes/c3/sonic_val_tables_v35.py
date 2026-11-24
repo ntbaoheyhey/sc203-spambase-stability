@@ -13,6 +13,7 @@ from sonic_native_cache_v35 import EVALUATION_ROSTER
 
 
 LOCAL_FIELDS = ('d_X_C', 'd_C_C', 'd_Cv_C', 'd_S_C', 'd_S_Cv')
+QUARTET_INPUTS = ('x', 'c', 'cv', 's')
 LOCAL_ENDPOINTS = ('X', 'C', 'Cv', 'S', 'A', 'B', 'A_minus_B', 'S_minus_X')
 ANY_FOCUS_SINGLE = 'any_focus_single'
 WEIGHTINGS = ('equal_track_all', 'equal_track_credit_known', 'equal_credit')
@@ -32,10 +33,35 @@ def finite(record, field):
 HASH_FIELDS = ('audio_sha256','clean_sha256')
 
 
-def measurement_hashes(record):
-    """The candidate and clean bytes belonging to this particular scalar observation."""
-    values = (record.get(k) for k in HASH_FIELDS)
+def measurement_hashes(record, fields=HASH_FIELDS):
+    """Return normalized SHA-256 identities attached to this observation."""
+    values = (record.get(k) for k in fields)
     return tuple(v.lower() if isinstance(v,str) and re.fullmatch('[0-9a-fA-F]{64}',v) else None for v in values)
+
+
+def identified_quartet_record(record):
+    """Keep only identified scalar contributions when combining retries for a shared quartet."""
+    identities = record.get('input_sha256')
+    hashes = measurement_hashes(identities if isinstance(identities, dict) else {}, QUARTET_INPUTS)
+    if all(hashes):
+        return dict(record, input_sha256=dict(zip(QUARTET_INPUTS, hashes)))
+    fields = (*LOCAL_FIELDS, 'floor')
+    placeholder = {k: v for k, v in record.items() if k not in (*fields, 'input_sha256', 'recipe')}
+    if any(finite(record, f) is not None for f in fields):
+        placeholder['reason'] = 'MISSING_IDENTITY quartet inputs'
+    return placeholder
+
+
+def common_quartet_gap(records):
+    """Identify a missing measurement or waveform mismatch across the three instruments."""
+    for model, record in zip(MODELS, records):
+        missing = [f for f in (*LOCAL_FIELDS, 'floor') if finite(record, f) is None]
+        if missing:
+            reason = record.get('reason') or record.get('floor_reason') or 'MISSING_OR_NONFINITE ' + ','.join(missing)
+            return f'{reason} ({model})'
+    if any(r['input_sha256'] != records[0]['input_sha256'] for r in records[1:]):
+        return 'IDENTITY_MISMATCH quartet inputs across separators'
+    return ''
 
 
 @dataclass
@@ -109,7 +135,7 @@ def group_tracks(roster, values, reasons, credits=None, weighting=WEIGHTINGS[0])
 
 class ValTables:
     """Inputs contain one scalar record per row and arm or separator, all on the registered support."""
-    def __init__(self, roster, *, localisation=(), mixture=(), vocal=(), credits=None):
+    def __init__(self, roster, *, localisation=(), mixture=(), vocal=(), credits=None, common_quartet=False):
         self.credits = credits
         self.population = roster if isinstance(roster,AnalysisPopulation) else AnalysisPopulation(roster)
         self.roster = {r['row_id']:r for r in self.population.rows}
@@ -118,17 +144,26 @@ class ValTables:
                 credit = credits[r['source_id']]
                 if bool(credit['credited_artist']) == bool(credit['reason']):
                     raise ValueError('Expected a verified credit or its registered missing reason')
-        self.local = self._index(localisation, ('row_id','separator'))
+        self.local = self._index(localisation, ('row_id','separator'), identify_quartet=common_quartet)
+        self.quartet_gaps = {}
+        if common_quartet:
+            for row in self._rows(True, None):
+                key = row['row_id']
+                gap = common_quartet_gap([self.local.get((key, model), {}) for model in MODELS])
+                if gap:
+                    self.quartet_gaps[key] = gap
         self.mix = self._index(mixture, ('row_id','arm'))
         self.voice = self._index(vocal, ('row_id','arm','separator'))
 
-    def _index(self, records, fields):
+    def _index(self, records, fields, *, identify_quartet=False):
         result = {}
         metrics = LOCAL_FIELDS+('floor',) if 'arm' not in fields else (('d_to_C',) if 'separator' in fields else ('pq','mel_ssim','mmsnr'))
         paired_metric = 'd_to_C' if 'separator' in fields else 'pq'
         for r in records:
             if not self.population.includes(r['row_id'],r['source_id']):
                 continue
+            if identify_quartet:
+                r = identified_quartet_record(r)
             key = tuple(r[field] for field in fields)
             if r.get('role','held_out_for_design')!='held_out_for_design' or r.get('scoring_support',[0,1320960])!=[0,1320960]:
                 raise ValueError('Unexpected VAL role or scoring support')
@@ -196,6 +231,9 @@ class ValTables:
         endpoints = ('floor',) if floor else LOCAL_ENDPOINTS
         for row in rows:
             key = row['row_id']
+            if key in self.quartet_gaps:
+                reasons[key] = self.quartet_gaps[key]
+                continue
             record = self.local.get((key,separator), {})
             distances = [finite(record,f) for f in fields]
             missing = [f for f,v in zip(fields,distances) if v is None]
@@ -287,7 +325,7 @@ class ValTables:
 
 def evaluation_tables(roster, *, localisation=(), mixture=(), vocal=(), credits=None, native_x_batches=(),
                       faults=(None,*EFFECTS,ANY_FOCUS_SINGLE), separators=MODELS,
-                      analyses=('localisation','mixture','vocal'), draws=DRAWS, seed=SEED):
+                      analyses=('localisation','mixture','vocal'), draws=DRAWS, seed=SEED, common_quartet=False):
     """Run the registered VAL comparisons and preserve membership for every comparison."""
     if draws < 1 or not set(analyses) <= {'localisation','floor','mixture','vocal'}:
         raise ValueError('Invalid VAL resampling or analysis request')
@@ -338,6 +376,12 @@ def evaluation_tables(roster, *, localisation=(), mixture=(), vocal=(), credits=
                                    reason=(record.get('reason') or '') if record[field] is None else ''))
     producer = ValTables(population,localisation=locations,mixture=mixtures,vocal=voices,credits=credits)
     tables = {'localisation':[], 'floors':[], 'matched':[], 'membership':[], 'coverage':[]}
+    shared = None
+    if common_quartet:
+        if 'localisation' not in analyses:
+            raise ValueError('Shared quartet estimates require localisation')
+        shared = ValTables(population, localisation=locations, credits=credits, common_quartet=True)
+        tables.update(common_localisation=[], common_floors=[])
     def add(kind, label, output):
         summary, membership = output
         manifests = dict(execution_manifest_sha256=EVALUATION_ROSTER,analysis_manifest_sha256=ANALYSIS_SHA)
@@ -369,6 +413,9 @@ def evaluation_tables(roster, *, localisation=(), mixture=(), vocal=(), credits=
                     add('localisation','localisation',producer.localise(separator,fault,**options))
                 if 'floor' in analyses:
                     add('floors','separator_floor',producer.localise(separator,fault,floor=True,**options))
+                if shared is not None:
+                    add('common_localisation','common_localisation',shared.localise(separator,fault,**options))
+                    add('common_floors','common_separator_floor',shared.localise(separator,fault,floor=True,**options))
                 if 'vocal' in analyses:
                     add('matched','vocal_method',producer.matched_pq(fault,separator=separator,**options))
     return tables

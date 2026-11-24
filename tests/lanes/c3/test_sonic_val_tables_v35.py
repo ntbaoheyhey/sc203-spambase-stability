@@ -1,6 +1,7 @@
 """Regression checks for repeated VAL variants, endpoint-specific missingness and PQ crossings."""
 from collections import Counter
 from pathlib import Path
+import hashlib
 import sys
 import unittest
 
@@ -12,7 +13,7 @@ from run_sonic_val_tables_v35 import IDS, MODEL, credit_fixture, fixture_inputs,
 from run_sonic_val_analysis_v35 import registered_credits
 from run_sonic_eval_v35 import SHARDS, stage_spec
 from sonic_val_tables_v35 import ANY_FOCUS_SINGLE, ARMS, H, MODELS, SEED, WEIGHTINGS, ValTables, evaluation_tables, group_tracks
-from sonic_val_eligibility_v35 import AnalysisPopulation
+from sonic_val_eligibility_v35 import AnalysisPopulation, EXCLUDED_ROWS
 from sonic_quartet_coverage_v35 import quartet_coverage
 
 
@@ -150,6 +151,80 @@ class ValTableTests(unittest.TestCase):
             ValTables(roster,localisation=[*loc,dict(loc[0],d_X_C=10.)])
         with self.assertRaises(ValueError):
             ValTables(roster,localisation=[dict(loc[0],reference='recorded V')])
+
+    def shared_quartet_fixture(self):
+        rows, loc, _, _ = fixture_inputs(self.roster)
+        records = {}
+        for i, model in enumerate(MODELS):
+            for row in loc:
+                key = row['row_id']
+                hashes = {f: hashlib.sha256((key+f).encode()).hexdigest() for f in ('x','c','cv','s')}
+                records[key, model] = dict(row, separator=model, input_sha256=hashes,
+                                           d_Cv_C=row['d_Cv_C'] + i/10, floor=.25)
+        return rows, records
+
+    def test_shared_quartet_intersects_all_floors_before_weighting(self):
+        rows, records = self.shared_quartet_fixture()
+        first, second = rows[0]['source_id'], rows[2]['source_id']
+        credits = {first: dict(credited_artist='A', reason=''), second: dict(credited_artist='', reason='UNKNOWN')}
+        options = dict(faults=('dark',), analyses=('localisation','floor'), draws=37, credits=credits)
+        whole = evaluation_tables(rows, localisation=records.values(), common_quartet=True, **options)
+        self.assertEqual(whole['common_localisation'], whole['localisation'])
+        self.assertEqual(whole['common_floors'], whole['floors'])
+        records[IDS[0], MODELS[0]]['d_S_Cv'] = None
+        paired = evaluation_tables(rows, localisation=records.values(), common_quartet=True, **options)
+        indices = np.random.default_rng(SEED).integers(2, size=(37,2))
+        for r in paired['common_localisation']:
+            if r['endpoint']=='A' and r['weighting']==WEIGHTINGS[0]:
+                # Lexicographic track order, one retained variant of each track.
+                values = np.array([records[k,r['separator']]['d_Cv_C'] for k in (IDS[2],IDS[1])])
+                bounds = np.quantile(values[indices].mean(axis=1), [.025,.975])
+                self.assertEqual((r['n_tracks'],r['n_variants']), (2,2))
+                np.testing.assert_allclose([r['estimate'],r['ci95_low'],r['ci95_high']], [values.mean(),*bounds])
+        records[IDS[1], MODELS[1]]['floor'] = None
+        tables = evaluation_tables(rows, localisation=records.values(), common_quartet=True, **options)
+        separate = [r for r in tables['localisation'] if r['endpoint']=='A' and r['weighting']==WEIGHTINGS[0]]
+        self.assertEqual([r['n_variants'] for r in separate], [2,3,3])
+        for row in tables['common_localisation'] + tables['common_floors']:
+            self.assertEqual((row['n_registered_tracks'],row['n_registered_variants']), (2,3))
+            self.assertEqual((row['n_primary_tracks'],row['n_primary_variants']), (1,1))
+            if row['weighting'] != WEIGHTINGS[0]:
+                self.assertEqual((row['n_tracks'],row['draws'],row['estimate']), (0,0,None))
+            elif row['endpoint']=='A':
+                value = records[IDS[2],row['separator']]['d_Cv_C']
+                np.testing.assert_allclose([row['estimate'],row['ci95_low'],row['ci95_high']], value)
+        for r in tables['membership']:
+            if r['analysis'] in ('common_localisation','common_separator_floor'):
+                self.assertEqual(r['finite_paired'], r['row_id']==IDS[2])
+                self.assertEqual(r['weight'], float(r['row_id']==IDS[2] and r['weighting']==WEIGHTINGS[0]))
+
+    def test_shared_quartet_requires_four_bound_waveforms_across_retries(self):
+        rows, records = self.shared_quartet_fixture()
+        for asset in ('x','c','cv','s'):
+            with self.subTest(asset=asset):
+                hashes = records[IDS[0], MODELS[2]]['input_sha256']
+                original = hashes[asset]
+                hashes[asset] = 'f'*64
+                calc = ValTables(rows, localisation=records.values(), common_quartet=True)
+                self.assertIn('IDENTITY_MISMATCH', calc.quartet_gaps[IDS[0]])
+                hashes[asset] = original
+        del records[IDS[1], MODELS[1]]['input_sha256']['c']
+        partial = records[IDS[2], MODELS[0]]
+        retry = dict(partial)
+        partial['d_S_Cv'] = None
+        unbound = {k:v for k,v in retry.items() if k!='input_sha256'}
+        inputs = [*records.values(), unbound]
+        for sequence in (inputs, list(reversed(inputs))):
+            calc = ValTables(rows, localisation=sequence, common_quartet=True)
+            self.assertEqual(set(calc.quartet_gaps), {IDS[1],IDS[2]})
+            self.assertIn('MISSING_IDENTITY', calc.quartet_gaps[IDS[1]])
+            restored = ValTables(rows, localisation=[*sequence,retry], common_quartet=True)
+            self.assertEqual(set(restored.quartet_gaps), {IDS[1]})
+        excluded = next(r for r in self.roster if r['row_id'] in EXCLUDED_ROWS)
+        population = AnalysisPopulation([*rows,excluded], IDS)
+        malformed = dict(unbound,row_id=excluded['row_id'],source_id=excluded['source_id'],d_X_C='excluded')
+        calc = ValTables(population, localisation=[*inputs,retry,malformed], common_quartet=True)
+        self.assertEqual(set(calc.quartet_gaps), {IDS[1]})
 
     def test_empty_panel_has_no_draws_or_confidence_interval(self):
         empty=ValTables(self.roster)

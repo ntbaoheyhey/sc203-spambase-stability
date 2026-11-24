@@ -232,6 +232,10 @@ def specification(args):
                 analysis_row_ids=eligible,analysis_manifest_sha256=ANALYSIS_SHA,
                 roster_sha256=EVALUATION_SHA,credits=registered_credits(),credit_sha256=CREDITS_SHA,
                 analyses=analyses,draws=10000,seed=20261120,files=files)
+    if getattr(args, 'common_quartet', False):
+        if not args.localisation:
+            raise ValueError('Shared quartet estimates require a localisation stream')
+        spec['common_quartet'] = True
     if getattr(args, 'alias_pack', None):
         bind_alias_pack(args.alias_pack, alias_pack_sources(args.native_x), spec, refs)
     if getattr(args, 'score_pack', None):
@@ -287,7 +291,13 @@ def collect_analysis(owner, name, *, tables=False):
     if (status['ref']!=owner+'/'+name or status.get('execution_manifest_sha256')!=EVALUATION_SHA
             or status.get('analysis_manifest_sha256')!=ANALYSIS_SHA):
         raise ValueError('VAL table output belongs to a different analysis release')
-    names={key+'.csv' for key,n in status['summary_rows'].items() if n and (tables or key=='coverage')}
+    allowed = {'coverage'}
+    if tables:
+        if status.get('common_quartet'):
+            allowed.update(('common_localisation','common_floors'))
+        else:
+            allowed.update(('localisation','floors','matched'))
+    names={key+'.csv' for key,n in status['summary_rows'].items() if n and key in allowed}
     if names:
         collect(owner,name,names,'val_tables',target)
 
@@ -298,6 +308,8 @@ if __name__=='__main__':
                                        'pack-scores','collect-score-index'))
     cli.add_argument('owner');cli.add_argument('name')
     cli.add_argument('--localisation',action='append',default=[],help='C3 private localisation ref')
+    cli.add_argument('--common-quartet', action='store_true',
+                     help='Also export quartet and floor estimates on shared rows with identical X/C/Cv/S waveforms')
     for name in ('mixture','vocal'):
         cli.add_argument('--'+name,action='append',default=[],help='C3 ref::relative normalized scalar JSONL path')
     cli.add_argument('--native-x',type=Path,action='append',default=[],help='JSON object with cache, stage, shared and blends refs')
@@ -308,8 +320,10 @@ if __name__=='__main__':
     cli.add_argument('--source-table',help='Completed private v1 table supplying quartet membership or mixture source refs')
     cli.add_argument('--mixture-snapshot',nargs=2,metavar=('C3_PIN','C4_PIN'),
                      help='Intersect quartet membership with all 17 finite mixture arms in a published C3/C4 snapshot')
-    cli.add_argument('--tables',action='store_true',help='Collect results after C1 has recorded the selector decision')
+    cli.add_argument('--tables',action='store_true',help='Collect the approved aggregate tables after release')
     args=cli.parse_args()
+    if args.common_quartet and args.action != 'submit':
+        cli.error('--common-quartet applies to a private table submission')
     if args.score_pack and args.action != 'submit':
         cli.error('A score pack is an input to a private table submission')
     if args.embed_native_manifests and args.action != 'submit':

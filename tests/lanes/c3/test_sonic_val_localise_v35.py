@@ -164,6 +164,7 @@ class PrivateTables(unittest.TestCase):
                   analysis_manifest_sha256=ANALYSIS_SHA,analysis_row_ids=[r['row_id'] for r in rows],
                   native_x=[],analyses=['localisation','floor'],draws=31,seed=20261120)
         skipped=rows[0]['row_id']
+        identified = next(r['row_id'] for r in rows[1:] if r['vocal_label']=='vocal')
         with TemporaryDirectory() as tmp:
             root=Path(tmp)/'input'
             folder=root/ref/'val_localisation'
@@ -173,10 +174,11 @@ class PrivateTables(unittest.TestCase):
             (folder/'status.json').write_text(json.dumps(status))
             with (folder/'records.jsonl').open('w') as f:
                 for row in rows[1:]:
+                    hashes = dict(zip(('x','c','cv','s'), (c*64 for c in 'abcd'))) if row['row_id']==identified else {}
                     for m in MODELS:
                         f.write(json.dumps(dict(row_id=row['row_id'],source_id=row['source_id'],
                                                separator=m,reference='z(C)',floor=.25,d_X_C=.3,d_C_C=0.,
-                                               d_Cv_C=.2,d_S_C=.5,d_S_Cv=.4))+'\n')
+                                               d_Cv_C=.2,d_S_C=.5,d_S_Cv=.4,input_sha256=hashes))+'\n')
             out=Path(tmp)/'out'
             analyse(spec,root,out)
             with (out/'floors.csv').open() as f:
@@ -187,3 +189,16 @@ class PrivateTables(unittest.TestCase):
                 members=[r for r in csv.DictReader(f) if r['row_id']==skipped]
             self.assertTrue(members and all(r['reason']=='MISSING_CV' for r in members))
             self.assertEqual(json.loads((out/'status.json').read_bytes())['status'],'COMPLETE')
+            shared = Path(tmp)/'shared'
+            analyse(dict(spec,common_quartet=True),root,shared)
+            self.assertEqual((shared/'floors.csv').read_bytes(),(out/'floors.csv').read_bytes())
+            self.assertTrue(json.loads((shared/'status.json').read_bytes())['common_quartet'])
+            with (shared/'common_localisation.csv').open() as stream:
+                joint = [r for r in csv.DictReader(stream) if r['panel']=='vocal' and r['weighting']=='equal_track_all'
+                         and r['endpoint']=='A_minus_B']
+            self.assertEqual(len(joint),3)
+            self.assertTrue(all(r['n_variants']=='1' and abs(float(r['estimate'])+.2)<1e-12 for r in joint))
+            with (shared/'membership.csv').open() as stream:
+                kept = {r['row_id'] for r in csv.DictReader(stream) if r['analysis']=='common_separator_floor'
+                        and r['panel']=='vocal' and r['included']=='True'}
+            self.assertEqual(kept,{identified})
