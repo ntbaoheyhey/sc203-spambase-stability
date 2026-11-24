@@ -1,0 +1,1386 @@
+{
+  "job": "c3-v33-latent-fit-p001-r1",
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-c3-v33-latent-fit-p001-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T09:31:26.599311+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "e7a7f09af2218fbc1cccbf99d7dc470932a616d83b6bec45ccf3ac472c488d39",
+  "clean_room_commit": "44ef7f48ab82f8c0cf759892322450ce3e0f0f40",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/LATENT_CONTRACT_v33.md",
+      "sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl",
+      "sha256": "5923f20c0a69337bc608b01d34556616fe7dce23ce3a96201c022a0744b0f582"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/DEV_FIT_rows.jsonl",
+      "sha256": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_latent_shard_v33.py",
+      "sha256": "e8acc8b01d5df75f644d09a40a75f8c71ce1a13775a443e7cc862c4de63b9881"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/latent/reload_worker.py",
+      "sha256": "dc2ea390fcecab7ffde880bc8e41016cf3c973ce9d332a8ab39447fe10da157d"
+    },
+    {
+      "ref": "src/lanes/c3/latent/resume.py",
+      "sha256": "85fc372251920db030c616430729af2c6949fb7432f8b532bfba8e5145047562"
+    },
+    {
+      "ref": "src/lanes/c3/latent/sonicmaster_pins.json",
+      "sha256": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/README.md",
+      "sha256": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml",
+      "sha256": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py",
+      "sha256": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/infer_single.py",
+      "sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/model.py",
+      "sha256": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt",
+      "sha256": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/utils.py",
+      "sha256": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "596850014b74198c8063c80d2f665ae0582a8ebdbce3189f93b6ac973f3ebb1a"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_latent_shard_v33.py": "e8acc8b01d5df75f644d09a40a75f8c71ce1a13775a443e7cc862c4de63b9881",
+    "src/lanes/c3/latent/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/latent/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/latent/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/latent/reload_worker.py": "dc2ea390fcecab7ffde880bc8e41016cf3c973ce9d332a8ab39447fe10da157d",
+    "src/lanes/c3/latent/resume.py": "85fc372251920db030c616430729af2c6949fb7432f8b532bfba8e5145047562",
+    "src/lanes/c3/latent/sonicmaster_pins.json": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/vendor/SM5/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "src/lanes/c3/latent/vendor/SM5/README.md": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912",
+    "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200",
+    "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb",
+    "src/lanes/c3/latent/vendor/SM5/infer_single.py": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+    "src/lanes/c3/latent/vendor/SM5/model.py": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde",
+    "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99",
+    "src/lanes/c3/latent/vendor/SM5/utils.py": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb",
+    "src/lanes/c3/latent/worker.py": "596850014b74198c8063c80d2f665ae0582a8ebdbce3189f93b6ac973f3ebb1a"
+  },
+  "collect_roots": [
+    "c3-v33-latents",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-latents/result.json",
+  "collect_paths": [
+    "c3-v33-latents/result.json",
+    "c3-v33-latents/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-latents/items/1810489_deg1/record.json",
+    "c3-v33-latents/items/1810489_deg2/record.json",
+    "c3-v33-latents/items/1810489_deg3/record.json",
+    "c3-v33-latents/items/1810489_deg4/record.json",
+    "c3-v33-latents/items/1810489_deg5/record.json",
+    "c3-v33-latents/items/1810489_deg6/record.json",
+    "c3-v33-latents/items/1810489_deg7/record.json",
+    "c3-v33-latents/items/1857976_deg1/record.json",
+    "c3-v33-latents/items/1857976_deg2/record.json",
+    "c3-v33-latents/items/1857976_deg3/record.json",
+    "c3-v33-latents/items/1857976_deg4/record.json",
+    "c3-v33-latents/items/1857976_deg5/record.json",
+    "c3-v33-latents/items/1857976_deg6/record.json",
+    "c3-v33-latents/items/1857976_deg7/record.json",
+    "c3-v33-latents/items/1883104_deg1/record.json",
+    "c3-v33-latents/items/1883104_deg2/record.json",
+    "c3-v33-latents/items/1883104_deg3/record.json",
+    "c3-v33-latents/items/1883104_deg4/record.json",
+    "c3-v33-latents/items/1883104_deg5/record.json",
+    "c3-v33-latents/items/1883104_deg6/record.json",
+    "c3-v33-latents/items/1883104_deg7/record.json",
+    "c3-v33-latents/items/1909008_deg1/record.json",
+    "c3-v33-latents/items/1909008_deg2/record.json",
+    "c3-v33-latents/items/1909008_deg3/record.json",
+    "c3-v33-latents/items/1909008_deg4/record.json",
+    "c3-v33-latents/items/1909008_deg5/record.json",
+    "c3-v33-latents/items/1909008_deg6/record.json",
+    "c3-v33-latents/items/1909008_deg7/record.json",
+    "c3-v33-latents/items/1995123_deg1/record.json",
+    "c3-v33-latents/items/1995123_deg2/record.json",
+    "c3-v33-latents/items/1995123_deg3/record.json",
+    "c3-v33-latents/items/1995123_deg4/record.json",
+    "c3-v33-latents/items/1995123_deg5/record.json",
+    "c3-v33-latents/items/1995123_deg6/record.json",
+    "c3-v33-latents/items/1995123_deg7/record.json",
+    "c3-v33-latents/items/2060997_deg1/record.json",
+    "c3-v33-latents/items/2060997_deg2/record.json",
+    "c3-v33-latents/items/2060997_deg3/record.json",
+    "c3-v33-latents/items/2060997_deg4/record.json",
+    "c3-v33-latents/items/2060997_deg5/record.json",
+    "c3-v33-latents/items/2060997_deg6/record.json",
+    "c3-v33-latents/items/2060997_deg7/record.json",
+    "c3-v33-latents/items/2061686_deg1/record.json",
+    "c3-v33-latents/items/2061686_deg2/record.json",
+    "c3-v33-latents/items/2061686_deg3/record.json",
+    "c3-v33-latents/items/2061686_deg4/record.json",
+    "c3-v33-latents/items/2061686_deg5/record.json",
+    "c3-v33-latents/items/2061686_deg6/record.json",
+    "c3-v33-latents/items/2061686_deg7/record.json",
+    "c3-v33-latents/items/2139474_deg1/record.json",
+    "c3-v33-latents/items/2139474_deg2/record.json",
+    "c3-v33-latents/items/2139474_deg3/record.json",
+    "c3-v33-latents/items/2139474_deg4/record.json",
+    "c3-v33-latents/items/2139474_deg5/record.json",
+    "c3-v33-latents/items/2139474_deg6/record.json",
+    "c3-v33-latents/items/2139474_deg7/record.json",
+    "c3-v33-latents/items/2153555_deg1/record.json",
+    "c3-v33-latents/items/2153555_deg2/record.json",
+    "c3-v33-latents/items/2153555_deg3/record.json",
+    "c3-v33-latents/items/2153555_deg4/record.json",
+    "c3-v33-latents/items/2153555_deg5/record.json",
+    "c3-v33-latents/items/2153555_deg6/record.json",
+    "c3-v33-latents/items/2153555_deg7/record.json",
+    "c3-v33-latents/items/694009_deg1/record.json",
+    "c3-v33-latents/items/694009_deg2/record.json",
+    "c3-v33-latents/items/694009_deg3/record.json",
+    "c3-v33-latents/items/694009_deg4/record.json",
+    "c3-v33-latents/items/694009_deg5/record.json",
+    "c3-v33-latents/items/694009_deg6/record.json",
+    "c3-v33-latents/items/694009_deg7/record.json",
+    "c3-v33-latents/items/934870_deg1/record.json",
+    "c3-v33-latents/items/934870_deg2/record.json",
+    "c3-v33-latents/items/934870_deg3/record.json",
+    "c3-v33-latents/items/934870_deg4/record.json",
+    "c3-v33-latents/items/934870_deg5/record.json",
+    "c3-v33-latents/items/934870_deg6/record.json",
+    "c3-v33-latents/items/934870_deg7/record.json",
+    "c3-v33-latents/items/1235226_deg1/record.json",
+    "c3-v33-latents/items/1235226_deg2/record.json",
+    "c3-v33-latents/items/1235226_deg3/record.json",
+    "c3-v33-latents/items/1235226_deg4/record.json",
+    "c3-v33-latents/items/1235226_deg5/record.json",
+    "c3-v33-latents/items/1235226_deg6/record.json",
+    "c3-v33-latents/items/1235226_deg7/record.json",
+    "c3-v33-latents/items/1352918_deg1/record.json",
+    "c3-v33-latents/items/1352918_deg2/record.json",
+    "c3-v33-latents/items/1352918_deg3/record.json",
+    "c3-v33-latents/items/1352918_deg4/record.json",
+    "c3-v33-latents/items/1352918_deg5/record.json",
+    "c3-v33-latents/items/1352918_deg6/record.json",
+    "c3-v33-latents/items/1352918_deg7/record.json",
+    "c3-v33-latents/items/1433631_deg1/record.json",
+    "c3-v33-latents/items/1433631_deg2/record.json",
+    "c3-v33-latents/items/1433631_deg3/record.json",
+    "c3-v33-latents/items/1433631_deg4/record.json",
+    "c3-v33-latents/items/1433631_deg5/record.json",
+    "c3-v33-latents/items/1433631_deg6/record.json",
+    "c3-v33-latents/items/1433631_deg7/record.json",
+    "c3-v33-latents/items/1452823_deg1/record.json",
+    "c3-v33-latents/items/1452823_deg2/record.json",
+    "c3-v33-latents/items/1452823_deg3/record.json",
+    "c3-v33-latents/items/1452823_deg4/record.json",
+    "c3-v33-latents/items/1452823_deg5/record.json",
+    "c3-v33-latents/items/1452823_deg6/record.json",
+    "c3-v33-latents/items/1452823_deg7/record.json",
+    "c3-v33-latents/items/1487921_deg1/record.json",
+    "c3-v33-latents/items/1487921_deg2/record.json",
+    "c3-v33-latents/items/1487921_deg3/record.json",
+    "c3-v33-latents/items/1487921_deg4/record.json",
+    "c3-v33-latents/items/1487921_deg5/record.json",
+    "c3-v33-latents/items/1487921_deg6/record.json",
+    "c3-v33-latents/items/1487921_deg7/record.json",
+    "c3-v33-latents/items/1514378_deg1/record.json",
+    "c3-v33-latents/items/1514378_deg2/record.json",
+    "c3-v33-latents/items/1514378_deg3/record.json",
+    "c3-v33-latents/items/1514378_deg4/record.json",
+    "c3-v33-latents/items/1514378_deg5/record.json",
+    "c3-v33-latents/items/1514378_deg6/record.json",
+    "c3-v33-latents/items/1514378_deg7/record.json",
+    "c3-v33-latents/items/1559044_deg1/record.json",
+    "c3-v33-latents/items/1559044_deg2/record.json",
+    "c3-v33-latents/items/1559044_deg3/record.json",
+    "c3-v33-latents/items/1559044_deg4/record.json",
+    "c3-v33-latents/items/1559044_deg5/record.json",
+    "c3-v33-latents/items/1559044_deg6/record.json",
+    "c3-v33-latents/items/1559044_deg7/record.json",
+    "c3-v33-latents/items/1614269_deg1/record.json",
+    "c3-v33-latents/items/1614269_deg2/record.json",
+    "c3-v33-latents/items/1614269_deg3/record.json",
+    "c3-v33-latents/items/1614269_deg4/record.json",
+    "c3-v33-latents/items/1614269_deg5/record.json",
+    "c3-v33-latents/items/1614269_deg6/record.json",
+    "c3-v33-latents/items/1614269_deg7/record.json",
+    "c3-v33-latents/items/1649615_deg1/record.json",
+    "c3-v33-latents/items/1649615_deg2/record.json",
+    "c3-v33-latents/items/1649615_deg3/record.json",
+    "c3-v33-latents/items/1649615_deg4/record.json",
+    "c3-v33-latents/items/1649615_deg5/record.json",
+    "c3-v33-latents/items/1649615_deg6/record.json",
+    "c3-v33-latents/items/1649615_deg7/record.json",
+    "c3-v33-latents/items/1656490_deg1/record.json",
+    "c3-v33-latents/items/1656490_deg2/record.json",
+    "c3-v33-latents/items/1656490_deg3/record.json",
+    "c3-v33-latents/items/1656490_deg4/record.json",
+    "c3-v33-latents/items/1656490_deg5/record.json",
+    "c3-v33-latents/items/1656490_deg6/record.json",
+    "c3-v33-latents/items/1656490_deg7/record.json",
+    "c3-v33-latents/items/1662115_deg1/record.json",
+    "c3-v33-latents/items/1662115_deg2/record.json",
+    "c3-v33-latents/items/1662115_deg3/record.json",
+    "c3-v33-latents/items/1662115_deg4/record.json",
+    "c3-v33-latents/items/1662115_deg5/record.json",
+    "c3-v33-latents/items/1662115_deg6/record.json",
+    "c3-v33-latents/items/1662115_deg7/record.json",
+    "c3-v33-latents/items/170274_deg1/record.json",
+    "c3-v33-latents/items/170274_deg2/record.json",
+    "c3-v33-latents/items/170274_deg3/record.json",
+    "c3-v33-latents/items/170274_deg4/record.json",
+    "c3-v33-latents/items/170274_deg5/record.json",
+    "c3-v33-latents/items/170274_deg6/record.json",
+    "c3-v33-latents/items/170274_deg7/record.json",
+    "c3-v33-latents/items/1707899_deg1/record.json",
+    "c3-v33-latents/items/1707899_deg2/record.json",
+    "c3-v33-latents/items/1707899_deg3/record.json",
+    "c3-v33-latents/items/1707899_deg4/record.json",
+    "c3-v33-latents/items/1707899_deg5/record.json",
+    "c3-v33-latents/items/1707899_deg6/record.json",
+    "c3-v33-latents/items/1707899_deg7/record.json",
+    "c3-v33-latents/items/1766847_deg1/record.json",
+    "c3-v33-latents/items/1766847_deg2/record.json",
+    "c3-v33-latents/items/1766847_deg3/record.json",
+    "c3-v33-latents/items/1766847_deg4/record.json",
+    "c3-v33-latents/items/1766847_deg5/record.json",
+    "c3-v33-latents/items/1766847_deg6/record.json",
+    "c3-v33-latents/items/1766847_deg7/record.json",
+    "c3-v33-latents/items/2235925_deg1/record.json",
+    "c3-v33-latents/items/2235925_deg2/record.json",
+    "c3-v33-latents/items/2235925_deg3/record.json",
+    "c3-v33-latents/items/2235925_deg4/record.json",
+    "c3-v33-latents/items/2235925_deg5/record.json",
+    "c3-v33-latents/items/2235925_deg6/record.json",
+    "c3-v33-latents/items/2235925_deg7/record.json",
+    "c3-v33-latents/items/1085262_deg1/record.json",
+    "c3-v33-latents/items/1085262_deg2/record.json",
+    "c3-v33-latents/items/1085262_deg3/record.json",
+    "c3-v33-latents/items/1085262_deg4/record.json",
+    "c3-v33-latents/items/1085262_deg5/record.json",
+    "c3-v33-latents/items/1085262_deg6/record.json",
+    "c3-v33-latents/items/1085262_deg7/record.json",
+    "c3-v33-latents/items/1111265_deg1/record.json",
+    "c3-v33-latents/items/1111265_deg2/record.json",
+    "c3-v33-latents/items/1111265_deg3/record.json",
+    "c3-v33-latents/items/1111265_deg4/record.json",
+    "c3-v33-latents/items/1111265_deg5/record.json",
+    "c3-v33-latents/items/1111265_deg6/record.json",
+    "c3-v33-latents/items/1111265_deg7/record.json"
+  ],
+  "worker_checkpoint_deadline_s": 3600,
+  "checkpoint_flush_grace_s": 1800,
+  "submission_commit": "a5979fffeda2cf7b2325fcaada62939c477e7c0f",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T09:46:58.662554+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "C3 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T09:46:59.036095+00:00",
+    "used_hours": 25.66882215972222,
+    "reserved_hours": 0.0,
+    "available_hours": 4.331177840277777
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 15592,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T09:47:02.627834+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-latent-fit-p001-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 84,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T09:48:20.573518+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 110,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T09:48:20.593011+00:00",
+  "version": 1,
+  "kernel_id": 146170195,
+  "last_checked_utc": "2026-11-20T11:19:45.284678+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T11:19:45.285538+00:00",
+    "used_hours": 26.679354381944442,
+    "reserved_hours": 0.0,
+    "available_hours": 3.3206456180555555
+  },
+  "account_quota_used_delta_hours": 1.0105322222222206,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-v33-latent-fit-p001-r1",
+    "bytes": 4106144,
+    "sha256": "544fc542573caf8e7c252904547a3f14fe181e3b5ce3633b26a70dad04bc6048",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 4106144,
+    "sha256": "544fc542573caf8e7c252904547a3f14fe181e3b5ce3633b26a70dad04bc6048",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/author_cli.log",
+      "bytes": 5121,
+      "sha256": "881c367ae997d4453aa27b3743137cf84da40cce1086f2358f68f565f7b7ebde"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1085262_deg1/record.json",
+      "bytes": 4573,
+      "sha256": "c642423964ed40698f30f6bc990f62aaf51d81943fe5da2ec955e1f6dcb3517a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1085262_deg2/record.json",
+      "bytes": 4578,
+      "sha256": "226a7971677daaa74c83384a71da1084d75378c8b523614d3adcfca1cb638dff"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1085262_deg3/record.json",
+      "bytes": 4630,
+      "sha256": "27fb4b3138d51b948938a1fb520969ecb83865341f21727565c7647c6cb88e76"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1085262_deg4/record.json",
+      "bytes": 4646,
+      "sha256": "a121ae743fc468fb7751fc2137977c1b9736a2b15b1247dce1a445469ab6d85a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1085262_deg5/record.json",
+      "bytes": 8824,
+      "sha256": "898199dbfd39a1098ad269b406c035a573eaaee9a522dc3949039b8f40fff3a6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1085262_deg6/record.json",
+      "bytes": 5153,
+      "sha256": "bf3fbdf79963a6d59554bf48960ba8965ab5927da37030d87d9460551a09c8ee"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1085262_deg7/record.json",
+      "bytes": 8820,
+      "sha256": "9d5e563c3bfd672843c739b41ad0d2f371e1b9ae28bb74cb8d309ddef8140d6e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1111265_deg1/record.json",
+      "bytes": 4592,
+      "sha256": "07f537da3248fe2987ebaf1abe1f1a5bb3e4e055935b74c237782007466bd91e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1111265_deg2/record.json",
+      "bytes": 4654,
+      "sha256": "98d7b945a2866a5eb20401656613785679f94a5be15777cb8485f64603c5bd02"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1235226_deg1/record.json",
+      "bytes": 4577,
+      "sha256": "683ab6c3867ff2baf3f65a59d5540ed7672e0858c5b50f6cea08785f4a2f4e5a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1235226_deg2/record.json",
+      "bytes": 4601,
+      "sha256": "1bd8d01205bc03143a706c680b6a4a98caeb2e2f7984819b64ff68cd5e7ecb49"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1235226_deg3/record.json",
+      "bytes": 4731,
+      "sha256": "36716b7049fe2d886f22294242fa443bd24f4870ddc4f1ba59c6c928f5108533"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1235226_deg4/record.json",
+      "bytes": 4586,
+      "sha256": "37975329a4a9b1f75855002cbafd873b8d705fb636fbe03e395cdf1769077057"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1235226_deg5/record.json",
+      "bytes": 4709,
+      "sha256": "222460a9599e57ee566730d704fa4c457e354def676cea247555e809a152e6dd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1235226_deg6/record.json",
+      "bytes": 5085,
+      "sha256": "2c61c8226dfe50689ad0fa3dab890a069eac7a5878d59d4e6acdce93dd5cb993"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1235226_deg7/record.json",
+      "bytes": 5179,
+      "sha256": "0736e32293bf1250a474571cfe55ccd4d5ba5a3670edf5a8968f8a3ee3a3233d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1352918_deg1/record.json",
+      "bytes": 4595,
+      "sha256": "62e26d2d71c86565a74bec24cf3da77a2d807840a33a01ef306784bfd9e96eef"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1352918_deg2/record.json",
+      "bytes": 4616,
+      "sha256": "4e8713f28b8154c0e7d9d67209f887b968bd6dd0cbaa066b078040bfb7a152e1"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1352918_deg3/record.json",
+      "bytes": 4606,
+      "sha256": "bd9958f80b19012c89f61af79ee6c5cb9a96427ad04dc5f635c30be9722c4c72"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1352918_deg4/record.json",
+      "bytes": 4581,
+      "sha256": "6b5ce44cea8c5f59bbe4bcd7879cf52b800a543073aba7543af6788a168dcb3e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1352918_deg5/record.json",
+      "bytes": 4722,
+      "sha256": "bbadd3acbf17869ac3269276e8b3fdcec8df0f7a10173080dedf2ce5d1a62b19"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1352918_deg6/record.json",
+      "bytes": 4875,
+      "sha256": "01b944c73bc0e39ea00f7eb0f35ebc4b83103a548a76404fc40028df4eb64b09"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1352918_deg7/record.json",
+      "bytes": 4835,
+      "sha256": "e75a310945f0e122e80cf75b177fe50a30d50ed18c8dabb8b438f81b4e974301"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1433631_deg1/record.json",
+      "bytes": 4593,
+      "sha256": "a0f4e13d333be406ac53829e5b1787e2f28eb948ed854cd6876f9a460324d8a2"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1433631_deg2/record.json",
+      "bytes": 4615,
+      "sha256": "3d48bc68816b14ea03639d74ed4c12763c2ce9c9c9c2186dfba36dac7eb8e1e9"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1433631_deg3/record.json",
+      "bytes": 4623,
+      "sha256": "7f55f6819c00761b3f59a97fbf27754cfed2f14c65b125b0b3cf3454e8e964dd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1433631_deg4/record.json",
+      "bytes": 4588,
+      "sha256": "6c681515bf527a48ab150359d279c1d62fa7411ba3227ed0465ce268140d2bb5"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1433631_deg5/record.json",
+      "bytes": 8923,
+      "sha256": "a1aba56d1a4e268dcb5297e397c6923aae304fe5edf78af2abb57c6b1e2fba55"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1433631_deg6/record.json",
+      "bytes": 4787,
+      "sha256": "1dc9bf80678037e370b2408ef44845386f4c0a975b931128a65b98815e91b781"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1433631_deg7/record.json",
+      "bytes": 4858,
+      "sha256": "22fef256e696967b57de2859d55fd9fed80282660972cbcd02910504529a6aba"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1452823_deg1/record.json",
+      "bytes": 4570,
+      "sha256": "d459b7cf8b183652a62603954251a8b88d30d51a5da444c1c645c056d4b03ec5"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1452823_deg2/record.json",
+      "bytes": 4566,
+      "sha256": "8d63c9a2418ef032c49e0b7f64ffe80a2f3b32e7190e6aec551bd4e4a854e7b2"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1452823_deg3/record.json",
+      "bytes": 4569,
+      "sha256": "a78937ad564dbe62d55066725e9a6e0320acd656da0e4c3c3e50da4693de5ab1"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1452823_deg4/record.json",
+      "bytes": 4909,
+      "sha256": "6cc059acce4b5c67a567b731f225bb21b94da2fdcda9852b263b9ea974490547"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1452823_deg5/record.json",
+      "bytes": 8748,
+      "sha256": "e53cfb7d8c5aecd5e8f1f1754b573a87ca5d5217d3f6e58ed2e52c675500c5d4"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1452823_deg6/record.json",
+      "bytes": 4780,
+      "sha256": "d0ba557af20b05ad30659686ac995611a6e312211acbb148e07ad56defcbb309"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1452823_deg7/record.json",
+      "bytes": 4894,
+      "sha256": "6f39d439c29dc2ece6dbc62c60890db7ad5760da934bbbe2dbd74830917aae13"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1487921_deg1/record.json",
+      "bytes": 4628,
+      "sha256": "47cb1816f612577ef415ddfbb0e811a28622546912607806037bb223550d77d0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1487921_deg2/record.json",
+      "bytes": 4672,
+      "sha256": "83d1c904b0522e0aba0bc582256fa9ad1243ea87dc96ba09a2305351ca14ec9b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1487921_deg3/record.json",
+      "bytes": 4758,
+      "sha256": "00c17f9455ee9e4df0f131bdfbb1315425cdf9c1d1349850898c257607ed409b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1487921_deg4/record.json",
+      "bytes": 4594,
+      "sha256": "65970e3719dcad82f9ee6f2c7fe4eed0e019e09d6b29cec672366350979c2238"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1487921_deg5/record.json",
+      "bytes": 4767,
+      "sha256": "172a34eb550a1a2e9a45e7f2af09197744cda0cbdbb30e8e1473efd113cf4bb3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1487921_deg6/record.json",
+      "bytes": 4757,
+      "sha256": "88087ab4fb4a4926b2482b99e06768b8dd2f64d36743b2820cd580d35271bd24"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1487921_deg7/record.json",
+      "bytes": 8858,
+      "sha256": "6edd7fdf8e29fd0e3eeb6d8345eb7a217b66f20702bda82595f81482fbbc1aed"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1514378_deg1/record.json",
+      "bytes": 4933,
+      "sha256": "68c7bd7180472f055ff89e7073a99b960c4fba81742aa09d5f2154bc04bd2a06"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1514378_deg2/record.json",
+      "bytes": 4800,
+      "sha256": "e5f6c4680ea72417d90f3629d8e493e6e6eb3cb3560e5e5c2effc8e42ebff7d6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1514378_deg3/record.json",
+      "bytes": 4656,
+      "sha256": "692add9e7c8b7cd8326abc58f41ed7cd02c138aa77061371a4fd176614106cf4"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1514378_deg4/record.json",
+      "bytes": 4594,
+      "sha256": "be71f23e9325839fc7bd0ad1c1335bd5da97751a8eb8441f7a4a80585150ba11"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1514378_deg5/record.json",
+      "bytes": 4748,
+      "sha256": "68e1e78b433c6a206ca54e67dfce5961dc2b09304c479c91458f1886801b805a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1514378_deg6/record.json",
+      "bytes": 4761,
+      "sha256": "a69fccce06bc3ee0cc0c0e0685219a828cb5d095f4155c649230466bc33cb0a6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1514378_deg7/record.json",
+      "bytes": 5006,
+      "sha256": "67c24c71baccc3036ba9c92ff46c3c812de248d6378cf776b4a7ecfa4c711c8f"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1559044_deg1/record.json",
+      "bytes": 4585,
+      "sha256": "c9f0fd6135afb8605e042b683bae93ac32fa4c776a61b8020b405c97e8acf070"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1559044_deg2/record.json",
+      "bytes": 4577,
+      "sha256": "df0f42375dbb9b62c4e902922b99b4394898fc22c3c029dd764df64df1bf31c9"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1559044_deg3/record.json",
+      "bytes": 4592,
+      "sha256": "82e92fe3a5e9a75c8d8bccc48405f49ff4e0f27afb4b8ea2ca5dfc72f76771f5"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1559044_deg4/record.json",
+      "bytes": 4563,
+      "sha256": "f169ab96e22c42eac960f6b0812c30a9f0c334a78ac8bd08b57f1da0899ced93"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1559044_deg5/record.json",
+      "bytes": 4998,
+      "sha256": "e98de271b012fd3cae3a042c5a80ad9bd27d3ddbf5cd8165c0bc6c8455dff9f3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1559044_deg6/record.json",
+      "bytes": 4705,
+      "sha256": "a71ed1b301e6861b3865ee244b15ba98baa351acf365684a4b6f2dd20dde31bb"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1559044_deg7/record.json",
+      "bytes": 5214,
+      "sha256": "6c472242549592abbea43eed40b94588f8b4057a828b57201808df9f7c4091be"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1614269_deg1/record.json",
+      "bytes": 4568,
+      "sha256": "d7940fd9faaa39152773b511e6d63b3667e7936e3c390f1fce241ab12906f6ca"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1614269_deg2/record.json",
+      "bytes": 4589,
+      "sha256": "24320c6e6e703110b9a3eb94d830122572673f73d462871d0cf8d3ef40f21e40"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1614269_deg3/record.json",
+      "bytes": 4589,
+      "sha256": "831aa7f98e70281f0912181b97faa905d165e34275d2f9d9ef78b8c1f735c34b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1614269_deg4/record.json",
+      "bytes": 4577,
+      "sha256": "b61b8bedfe560cc81962f0fcce3057fa5e98cc0804f02dd95b601cb7b6ba82da"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1614269_deg5/record.json",
+      "bytes": 5050,
+      "sha256": "5130c532beb0cc29f8dd5e56903cc7945fb29a225932e62075c3bccdef936d76"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1614269_deg6/record.json",
+      "bytes": 8696,
+      "sha256": "73d177f90af8354d64e255e50a158b4ed49b686a950fc96161df88e03f0805aa"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1614269_deg7/record.json",
+      "bytes": 8867,
+      "sha256": "4f99cd62abfd591423d45f89387e18767680bd03876115c475c182f7170f5e17"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1649615_deg1/record.json",
+      "bytes": 4599,
+      "sha256": "cddbcd2655508071cf32619c2369f6b35c8a0aff2972143a348e21b155651975"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1649615_deg2/record.json",
+      "bytes": 4583,
+      "sha256": "3a7c65aa977c335e9701d322b40956224b801a5788c54999c773e00fb242c71e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1649615_deg3/record.json",
+      "bytes": 4597,
+      "sha256": "c7270e681cad1ed82648a751184e98c2a782b27bbbf35817c0deb5867c7b9d22"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1649615_deg4/record.json",
+      "bytes": 4602,
+      "sha256": "b1eaa03f8ba52694ee9a257987da5df43b4e9d6374c3f19f64fa90b84fa5f88b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1649615_deg5/record.json",
+      "bytes": 4728,
+      "sha256": "7857219a9051c7fd1232826da2d34f61f15ebeb42b198e7e395ac80af6355bcd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1649615_deg6/record.json",
+      "bytes": 4704,
+      "sha256": "469a712ef80a19d2bd7e149b69a8d46acb4c9aefad692b3c2f65a18cefc06ce2"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1649615_deg7/record.json",
+      "bytes": 8809,
+      "sha256": "7ff7970d3c4720376912390c6476feb40604b34f815ee8a1c03c46d9b8545b71"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1656490_deg1/record.json",
+      "bytes": 4590,
+      "sha256": "ff18303c963313e28283acb121fc1864b8f28c8b2584e543325fe5d9b57caf3e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1656490_deg2/record.json",
+      "bytes": 4930,
+      "sha256": "da7f58cf9d5c105955226590cc8bcfdf3244b4ef5bf997b4c94f8cc113d19e2e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1656490_deg3/record.json",
+      "bytes": 4592,
+      "sha256": "fb635fcc974250fb6423e5595bde06f60f8451c27d54b53320c4760e6bea7c34"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1656490_deg4/record.json",
+      "bytes": 4581,
+      "sha256": "d3717bb4445d4f2553e5cad48782d8c836e1d54ddd4d2f9386b6ff91200abded"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1656490_deg5/record.json",
+      "bytes": 4695,
+      "sha256": "0ca527701e6159d196cdca6a8706b24a990bcd1345861abe9755fea90da531ce"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1656490_deg6/record.json",
+      "bytes": 5089,
+      "sha256": "bc4bc8ec40d2c8f726fabe6b95153bf6a35bbba9ccd2ab87b0c8d922ec306964"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1656490_deg7/record.json",
+      "bytes": 8889,
+      "sha256": "4df9028351c2cc3df0cf2d1979777999d10eb9ed58d4ce559389855af63bb7bd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1662115_deg1/record.json",
+      "bytes": 4578,
+      "sha256": "390ddb83ef81b8d2e01c407816d88b3dd00858ed91bf2911b8322a40c6fae44d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1662115_deg2/record.json",
+      "bytes": 4599,
+      "sha256": "cc26d781d8743cdf5f4303b884ffff1ef6650a55b803510017585c730b2591b2"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1662115_deg3/record.json",
+      "bytes": 8612,
+      "sha256": "0740b01a379889e101bb4d5e7a5a6dedf53ded54ca707b7050099012b6044532"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1662115_deg4/record.json",
+      "bytes": 4553,
+      "sha256": "eaaebf2b448712fab09b5f67e434c3b0dffaa1f87d1b36425377b4302b526588"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1662115_deg5/record.json",
+      "bytes": 8719,
+      "sha256": "7401b751c1b2c4112ee1af8a9edf4e15525e06543c01c19b45d1bddd8c8b4b7a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1662115_deg6/record.json",
+      "bytes": 8768,
+      "sha256": "dcfa0a72c1d016eb3fbf90cfc837a1feb34e2b5ef824ddb1025c51a63b4b6f9a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1662115_deg7/record.json",
+      "bytes": 4820,
+      "sha256": "22a60e3425ac1c1c19852e507f81d2783166f92f061f7f2682689704701ddfa8"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/170274_deg1/record.json",
+      "bytes": 4715,
+      "sha256": "8b60409c06061add4e430ff5d0fa17f870938211726b9568dd6c5185b79c871e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/170274_deg2/record.json",
+      "bytes": 4612,
+      "sha256": "d1a2bd5da10f2d2b9733d36796cdc3fe3a4b1cafdc228948a8f7d06727fc525a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/170274_deg3/record.json",
+      "bytes": 4594,
+      "sha256": "b86505357eafc43358270642a0f863aebe092a1c353f6d19996c219038035de7"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/170274_deg4/record.json",
+      "bytes": 4588,
+      "sha256": "bef97deaeb9a6bf8a7f95b90c72c2e118b76514cc81cb6d0352cfbe226bf4a98"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/170274_deg5/record.json",
+      "bytes": 4777,
+      "sha256": "ba286bd0a6dbc654fe5c2c49fad17bd1bcb900133e24c84d8fb19d04d6103a0e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/170274_deg6/record.json",
+      "bytes": 4686,
+      "sha256": "0feed705b48bdff2ab37b5608683c9fa7c2cb113cb0b1a59f429a59a15528634"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/170274_deg7/record.json",
+      "bytes": 4926,
+      "sha256": "41dc81888a5aac0c7912e6b77089b67f6c76166cb528b07424d21ee5a1ca5606"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1707899_deg1/record.json",
+      "bytes": 4751,
+      "sha256": "da7ece872ebae6547c4ef7ffbf931acbfb421e9cd9e25e493548bb28b84ce884"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1707899_deg2/record.json",
+      "bytes": 4575,
+      "sha256": "2582b81a1253a330b19a0c158e709e64f21827967dc6d7c65ed7b0e608d8a6b0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1707899_deg3/record.json",
+      "bytes": 4597,
+      "sha256": "2eba4b1e7f0806370d283a7350e91669aa20612b9cec4d4cec04985abcbf5a92"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1707899_deg4/record.json",
+      "bytes": 4634,
+      "sha256": "4b41cc6b95d253d347898e705f3c05798ecc3fc53d340f1b3916db4f802abfa8"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1707899_deg5/record.json",
+      "bytes": 5073,
+      "sha256": "a05a0d2e1dfe00da4e944f61ffbb56b2a15766d1ebd07ad509b67465259635a0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1707899_deg6/record.json",
+      "bytes": 4706,
+      "sha256": "97d736ffa5df63a6bf32e2d4d6e646641a9da6c707d4fead5f3a0001d8cce2b8"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1707899_deg7/record.json",
+      "bytes": 4863,
+      "sha256": "02dc9b7c79c620b424a6fdb7b1a7576e496dd5db88363991157de80bcc839ed1"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1766847_deg1/record.json",
+      "bytes": 4598,
+      "sha256": "6090b2bb84e14ab6426f7883d3079f29cb914263940acf8d26df1d1c014bde14"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1766847_deg2/record.json",
+      "bytes": 4638,
+      "sha256": "ba576948f28e7355efe46bf16b667489311200d3b02916c41632ec02a1d8c54c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1766847_deg3/record.json",
+      "bytes": 4637,
+      "sha256": "aa040dd94b3047b6cde4f2ce961ab53cc30e5627bc0a217f4581658fff5e532a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1766847_deg4/record.json",
+      "bytes": 4593,
+      "sha256": "2a806a0174551b662b8a78cc8666bdb79f213efe12d9673a4e3e110221981067"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1766847_deg5/record.json",
+      "bytes": 4771,
+      "sha256": "bf9a6e48c895a2fa939d82f99b5a35d319063388994e5dcb95024751fbe6ccf6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1766847_deg6/record.json",
+      "bytes": 4799,
+      "sha256": "551b4851e0bc9a1fd0d4732831b459998034bc0bdb0f5ee3e51a149dbd0fa9c0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1766847_deg7/record.json",
+      "bytes": 5328,
+      "sha256": "ba141f5658fce1c8476b11d7d240612f15c2efddcdba9199ccbff7cb3ae0bc2f"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1810489_deg1/record.json",
+      "bytes": 4891,
+      "sha256": "4e3113c05b045f7ee1402787846a57a5c3c52736abc90fc7ef6dd2644c82d30b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1810489_deg2/record.json",
+      "bytes": 4593,
+      "sha256": "e9619297ddd0dc3cea16d70b95cedba4c6cbba3bec345fac40846587cb31172e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1810489_deg3/record.json",
+      "bytes": 4650,
+      "sha256": "f807141106d06712ae9ce69d01ecb0d12db294b05f9326c3f117c17fe2995a6c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1810489_deg4/record.json",
+      "bytes": 4574,
+      "sha256": "824ba878d6a49fc3a93550fd45fcd2c4a6aecd145fed9360a7e3db37902cedc2"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1810489_deg5/record.json",
+      "bytes": 4839,
+      "sha256": "109c4e5250277b9aa531dc928f7287da0cde78edc3277de869a4a64652d7a2e5"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1810489_deg6/record.json",
+      "bytes": 8755,
+      "sha256": "8b4c31fdcf27b19529b0c5d040a487ce8bf8136a480871a776a931b866472e78"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1810489_deg7/record.json",
+      "bytes": 4914,
+      "sha256": "5d7aaee441921961f93c8ecf42090989ee9b2d46f2c2b036da15566da0f36437"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1857976_deg1/record.json",
+      "bytes": 4627,
+      "sha256": "54ed59144a6c973ad5634aa18bbbc1fbcffdf416913adbf8255e009863b76af3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1857976_deg2/record.json",
+      "bytes": 4585,
+      "sha256": "b57a0ad299012cbb17cb91dd15e450fced5f10e3f0d89f676ea308186472e871"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1857976_deg3/record.json",
+      "bytes": 4587,
+      "sha256": "82fe25957501e5d3bfb284fc77bf75c3fc575ef11129a31fd3a34697ae23763e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1857976_deg4/record.json",
+      "bytes": 4600,
+      "sha256": "c782297dfa67fbda3e1dda0a301f513c518a48cca0bd62ae4aca9a6372890b91"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1857976_deg5/record.json",
+      "bytes": 4777,
+      "sha256": "be8faa4ba197306fe63a174b055e9d77db6590dab411a78a346efb251b91dce7"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1857976_deg6/record.json",
+      "bytes": 5058,
+      "sha256": "57b1a55965a3b3e54b5fe9f839393c96183bf45dcb748332a0cc3141df749570"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1857976_deg7/record.json",
+      "bytes": 4870,
+      "sha256": "afc20c7ced56027dd9b6bd13820a1b51f6184c83db30fd59a8037834a520441d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1883104_deg1/record.json",
+      "bytes": 4619,
+      "sha256": "1c42b3ece6bd4904ae4e84d37855f02326a877032de8279035bb00c72fa75ba3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1883104_deg2/record.json",
+      "bytes": 4605,
+      "sha256": "7a1327f5902f1cdf6d7ab901602654b7ce8451445afd38dab4327f5e791366d7"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1883104_deg3/record.json",
+      "bytes": 4593,
+      "sha256": "bbba6cfd91629a5415d5bf57a9f30050b90af85952241f2f044815102d4e7387"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1883104_deg4/record.json",
+      "bytes": 4580,
+      "sha256": "f7e8530f830034b2bcbd2d511ee58b211effbe7a7f5d330a0934f9d093cf38ca"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1883104_deg5/record.json",
+      "bytes": 4752,
+      "sha256": "c0dfaa217709188b79a0c868dac714b731e63c78d9877bfb79e00c1c19273045"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1883104_deg6/record.json",
+      "bytes": 4790,
+      "sha256": "7fefe9ed96f9295f4c8da8f724d8153af9ef907b0addd50c7893f77f09b7c142"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1883104_deg7/record.json",
+      "bytes": 5427,
+      "sha256": "0f9ae9a4df9b1c0a0175b60256a9b0dcb5c2dbd85e8bfe539614f72ef4b40db3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1909008_deg1/record.json",
+      "bytes": 4578,
+      "sha256": "1e316b4a78a1f3e7dd46689f74e22958d6379b858c9d4ed0183ff3987a7d7af6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1909008_deg2/record.json",
+      "bytes": 4621,
+      "sha256": "2f7ca0390b81c71403ed20200841ae39432872511773b1fd8775e05257586822"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1909008_deg3/record.json",
+      "bytes": 4627,
+      "sha256": "412eb57f6792284f0edee62ca9c8eef22186a9a9bbab5b4b3edb39b2a21da0b9"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1909008_deg4/record.json",
+      "bytes": 4579,
+      "sha256": "21c3ce98ee3f471c0925462b6140619c2010ccb7b0359a0d55105cbc589a6146"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1909008_deg5/record.json",
+      "bytes": 8761,
+      "sha256": "b1ba61424b4224d9a1722e502921e4b7541fe9a75b637acb26710945c5c10146"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1909008_deg6/record.json",
+      "bytes": 4752,
+      "sha256": "46419818a2a47101c83c18d82643d4709c2cc36b2815fa047bc64d8ec0a9440b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1909008_deg7/record.json",
+      "bytes": 4851,
+      "sha256": "188129a9097f378b00edb53b30be79d0a9718deb0e7c17457ac60ed740bdab70"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1995123_deg1/record.json",
+      "bytes": 4569,
+      "sha256": "d28bad3093b4f2c4d7d08990699307be5cab2f0916a583224f2aebfd878ca61a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1995123_deg2/record.json",
+      "bytes": 4620,
+      "sha256": "2bc9a235e2ba8e446020917ed2b6b4d67deffdc8eaee2abf6d72797632feab09"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1995123_deg3/record.json",
+      "bytes": 4586,
+      "sha256": "68d56f32b9e9ab1d244abd91dd1686b3de63540fd678c37be159b86c585b37df"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1995123_deg4/record.json",
+      "bytes": 4640,
+      "sha256": "4212798d32e89dbe0731e0560644cf07799a57c7d1a841b0996557659a8c08fe"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1995123_deg5/record.json",
+      "bytes": 4926,
+      "sha256": "1453c5ce8861fd3447526fd487ee4520e63821a75c430560c27150278339693d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1995123_deg6/record.json",
+      "bytes": 4744,
+      "sha256": "d1e9c56f3e2b51926e4dc44e2dfead5b46c1dbc3e774cf4486694bc3c5a7aa19"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/1995123_deg7/record.json",
+      "bytes": 4893,
+      "sha256": "9f3b28ad98eb61863f9230f95c3202e58220bb97e1f39c152709a8fb1d116937"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2060997_deg1/record.json",
+      "bytes": 4562,
+      "sha256": "1734e065c9d572a1b0d8a5fcf2ff810d4575de612b9645ba50540af367cd66a9"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2060997_deg2/record.json",
+      "bytes": 4632,
+      "sha256": "07c68e4ab1e92b15a41b6e69a8a75c21ee2a5734e82e846fe547aa95fac888dd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2060997_deg3/record.json",
+      "bytes": 4610,
+      "sha256": "e51b2625c626a43422ea6e0aebb00e9d9654cda57492e1cca69a29b734d4bc06"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2060997_deg4/record.json",
+      "bytes": 4924,
+      "sha256": "9dd7f3b802e6b4707aeddefec4b451f34a04e84d7b207a9a0082663d7eb6d3e0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2060997_deg5/record.json",
+      "bytes": 4732,
+      "sha256": "614875be8ce99d75d2531ae4acb19e0e20e32225d0dd7e84ee58920663ac81f6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2060997_deg6/record.json",
+      "bytes": 4818,
+      "sha256": "c6d592d4e9460b109bf000d29effc622a5bdc08e4d2fa9589eaa6ae1dcbc7ebf"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2060997_deg7/record.json",
+      "bytes": 5198,
+      "sha256": "4075644f988157dcb7532dd8ba5a9faa3e1a17c400d045ea956959f66562f3b0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2061686_deg1/record.json",
+      "bytes": 4613,
+      "sha256": "af2bd16a957840de03f80c3b745dbc728986a797678986a43fb7a9064b44ff0f"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2061686_deg2/record.json",
+      "bytes": 4716,
+      "sha256": "ce60586ebfd34e989e783b09175a716a333de083e58ee67e8e5efa1b4615a273"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2061686_deg3/record.json",
+      "bytes": 4587,
+      "sha256": "22cb56950d7897b1329c31772b7cd6e3a70622b7f2cd220b3601b4210bda9c10"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2061686_deg4/record.json",
+      "bytes": 4584,
+      "sha256": "5b86b707a84f04b04188f6620b5ab67b2ef9e86713a8a33ff622d09901c544fa"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2061686_deg5/record.json",
+      "bytes": 4688,
+      "sha256": "c2531eafbe877f837c1d29d83adfb7a6204029583f4a9d7c53708c3f1064d7e8"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2061686_deg6/record.json",
+      "bytes": 4696,
+      "sha256": "d2e49e88ab080d5ef93c0f5a5a173e2e5eab2da560d9d023b926cb04a74bbd0c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2061686_deg7/record.json",
+      "bytes": 5060,
+      "sha256": "1f676b2993c57e95397ac23d8f8e7ff8e6e34e1edc9045f91379ee12c63bc01e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2139474_deg1/record.json",
+      "bytes": 4616,
+      "sha256": "18b8a171a1b04373be9ba963c0efb945f8217845d8ae8a135f0b05de171a6942"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2139474_deg2/record.json",
+      "bytes": 4614,
+      "sha256": "abc2f73d9df8a8e22429131eb640df4be727b39528709a38b1509fd3bab15d0c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2139474_deg3/record.json",
+      "bytes": 4588,
+      "sha256": "5fa0543559b2cf2a4a65e78ce7abc0f2856d66c5b9922af741f9c5fa67e4128b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2139474_deg4/record.json",
+      "bytes": 4645,
+      "sha256": "c6f49b05f493d09e58e1c70062d1b2116e2a2d310b620e62bd143323a80de153"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2139474_deg5/record.json",
+      "bytes": 4687,
+      "sha256": "2f41e216cef33ee9462b0008b6b3c7df0b2d7f54dcc774f8666e9b134a1ec973"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2139474_deg6/record.json",
+      "bytes": 4729,
+      "sha256": "8a1f447947e32f4955d6faafdf131f379fc0193351f5ccbe3855c33f9bff5d46"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2139474_deg7/record.json",
+      "bytes": 8851,
+      "sha256": "35d564bd52f0454ce8f2d3a617a1199480d594151350db315f748169ba6e94a8"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2153555_deg1/record.json",
+      "bytes": 4623,
+      "sha256": "87fe6c5c184f990b755a8793dd597764f2056b829111c5f98391d8105c52a380"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2153555_deg2/record.json",
+      "bytes": 4581,
+      "sha256": "d9887b4fe101779437bed9b327e59c5acea45b0911b732b7cea3e30dd024d688"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2153555_deg3/record.json",
+      "bytes": 4617,
+      "sha256": "6938638bb453ed81e8c890b2b392afb39f378042517f988bfc467357cafb8869"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2153555_deg4/record.json",
+      "bytes": 4573,
+      "sha256": "d903957497e282bc3df42ebdfa8acfbca56e09a7d323eb8bd6dfd382e0d92972"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2153555_deg5/record.json",
+      "bytes": 4728,
+      "sha256": "5ff56dd494066ae1562583e874446cf80e63e0eef1f95c1fb7b31d72f223adc6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2153555_deg6/record.json",
+      "bytes": 4687,
+      "sha256": "3e78af67d9b65bdd8e02251061ac44a58e1c457f3b4dfd2f426a47b70a1df6c9"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2153555_deg7/record.json",
+      "bytes": 5210,
+      "sha256": "e00d3315f8f1527df6cf2b143d6fde6ae7190ddcbde71ec4017209c358981761"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2235925_deg1/record.json",
+      "bytes": 4648,
+      "sha256": "1e5ab0ab21c700d0e1ce9cfa831520e0a9dd69b71a2fd870ddd7f83a29f18621"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2235925_deg2/record.json",
+      "bytes": 4579,
+      "sha256": "71fb895121beadb514e6050a043c87da9924750e502b98066079d82aa4c51484"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2235925_deg3/record.json",
+      "bytes": 4584,
+      "sha256": "107542b8ec24734e4ccb526ff08e9c964b3fe9d8e16ec90134a88578604d46b5"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2235925_deg4/record.json",
+      "bytes": 4600,
+      "sha256": "4bd1072cd45bfd6c812dda88f31a4b2cbcdb72d315f8450e5ee05486e99bae18"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2235925_deg5/record.json",
+      "bytes": 4683,
+      "sha256": "9854072c153d6bddcf78cf376eb1ac27e0c0b7bbcc103dd166bfe6584c3e9dd8"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2235925_deg6/record.json",
+      "bytes": 4785,
+      "sha256": "b8fa45679d3340c586b9ce05da63edee8cf76b5f7521b0eccc7e7b7e7fb80050"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/2235925_deg7/record.json",
+      "bytes": 5229,
+      "sha256": "369464c697641e95bcca53603572efff5e247c6edd7ba18ec09f86fd88926b14"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/694009_deg1/record.json",
+      "bytes": 8604,
+      "sha256": "1951e3b3fe260b49cbd0c1ced9239e81377e5e807277dc8a880ef650dc7d1315"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/694009_deg2/record.json",
+      "bytes": 4617,
+      "sha256": "2b8987982a8de9785e6acc5bef742fe3b68eb29c5e111deb2b6f0be7d858cd25"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/694009_deg3/record.json",
+      "bytes": 4592,
+      "sha256": "446b2ca313f7bcb808efa9a3810fc0e1cd81378987a497caed932da7c4f0ccb0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/694009_deg4/record.json",
+      "bytes": 4636,
+      "sha256": "9c2d08beb08331a24fcf5522277dab2eb5c3ac376de798663c61df94c0dc4e6a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/694009_deg5/record.json",
+      "bytes": 4715,
+      "sha256": "c2c54b2e3131306c7d00616d381ceb780e7fc2dfbb8ceee6e0670b50891c2fc8"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/694009_deg6/record.json",
+      "bytes": 4763,
+      "sha256": "dc52597122d747c28d6d69190fd63e04aa30fb6493b5067c532218453a47f23b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/694009_deg7/record.json",
+      "bytes": 5080,
+      "sha256": "73c4c2a26aed2875eef9939252aa4d8415230000c0773de6f2bdb9e6a3aa0971"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/934870_deg1/record.json",
+      "bytes": 4577,
+      "sha256": "18832968542b8d99e301dda3e14e1e8ce8b6c69d821307444373c41faf537092"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/934870_deg2/record.json",
+      "bytes": 4582,
+      "sha256": "0fbd76107321e94c08d796afb122996483e32b7b2105bf84aa7e6e4a6f63c362"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/934870_deg3/record.json",
+      "bytes": 4573,
+      "sha256": "0459905063878c4c452231b47009cb13a99dac894c039acbb947808f4641912b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/934870_deg4/record.json",
+      "bytes": 4624,
+      "sha256": "dddc74e0ef26c6fdc2bdd751fd53e2ec5155eb9dbd856e45ee3e94b856fc20f3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/934870_deg5/record.json",
+      "bytes": 8681,
+      "sha256": "f1b71c9cb1035c45feffb54be59c7d4fb9bc4d59e9f9efa49b56544640b61a62"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/934870_deg6/record.json",
+      "bytes": 5070,
+      "sha256": "06d6857f2dfce5ce5b12d6111c2525ef25ee27b3d107f817611708f9620087f3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/items/934870_deg7/record.json",
+      "bytes": 4905,
+      "sha256": "f9a2c2b97d9939e509cc9082300c345c6ec6ea0668ac21de0b60e2760f192d9d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/c3-v33-latents/result.json",
+      "bytes": 37249,
+      "sha256": "82684c452e0334f1ddefdd1a5e1919672e4366d20af41e6b368e67cd39a2bdaa"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/offline-bootstrap/result.json",
+      "bytes": 1253,
+      "sha256": "5892769f02417799fe1741e4efefd5951aa31baaad65fde164c30ecaad5802e9"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-latent-fit-p001-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T11:21:00.053136+00:00",
+  "gpu_hours": 2.004190927032778,
+  "worker_status": "PARTIAL_CHECKPOINT",
+  "failure_cause": "See worker JSON and kernel.log"
+}

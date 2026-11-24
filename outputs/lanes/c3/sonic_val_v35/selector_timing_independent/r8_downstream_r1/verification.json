@@ -1,0 +1,210 @@
+{
+  "request": "C1-190/C1-214/C1-231",
+  "protocol": "C4-v35-015",
+  "independent_viewer": "vanthinhh",
+  "observation_utc": "2026-11-23T19:50:59.537000+00:00",
+  "status": "COMPLETE",
+  "private": true,
+  "listed_outputs": 1015,
+  "original_technical": {
+    "selector/arms/htdemucs.json": {
+      "bytes": 423968,
+      "sha256": "1bb33dc2005e71b1c4353ea66d9fef20a15f692c645602516dabd0c43fbb9b76"
+    },
+    "selector/arms/melband_kj.json": {
+      "bytes": 428755,
+      "sha256": "0b335c1d3c88d78452af9b63d258d9198b44ed89074bd8bcf6b1d6c11bdff6f1"
+    },
+    "selector/arms/scnet_small.json": {
+      "bytes": 429050,
+      "sha256": "b3c598eca77bfa5e67ed357c20d6ce7f1cdf18fbfbf2e5ea4ef20ed9833dcfbf"
+    },
+    "selector/manifest.json": {
+      "bytes": 997963,
+      "sha256": "322a9c91a37d571695d7e08c13daf9f8418bc4fb76e3f07808d22a48dfba7de9"
+    },
+    "selector/preflight.json": {
+      "bytes": 578,
+      "sha256": "9c2261587eef372e74c60da8b188dce381778d43599f0e7d16b185cfe88ebb29"
+    },
+    "selector/result.json": {
+      "bytes": 72259,
+      "sha256": "daf7f68b4ae3feb3355c9e4a31ab7ef773f47e5b1608b2d005de189403686165"
+    },
+    "selector/timing.csv": {
+      "bytes": 115711,
+      "sha256": "f6860a00f3e663c4ce759273216b31e72404b0a75821e02684cd63b2b7d46040"
+    }
+  },
+  "listed_wavs": 504,
+  "original_rows_in_arm_reports": 504,
+  "full_chain": {
+    "purpose": "timing_only",
+    "ref": "doanemily/sc203-c2-v35-selector-val24-timing-r1",
+    "version": 1,
+    "kernel_id": 146933772,
+    "uploaded_code_sha256": "7707c9d61609580225fe95bb15a4f6fa9359dfc3df6535f7b0abbba368ee5e5a",
+    "arm_worker_sha256": "834ce4320f0afbff47e66fc7e017c64a570fa128a928f88b1483a66c90d3b7a4",
+    "input_manifest": {
+      "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r8",
+      "version": 1,
+      "path": "selector_pr5/manifest.json",
+      "sha256": "c0a2980f3cdd811e1cb2946c0af465c1e265da57c55a1071041e0788568e2283"
+    },
+    "output_manifest_sha256": "322a9c91a37d571695d7e08c13daf9f8418bc4fb76e3f07808d22a48dfba7de9",
+    "native_manifest": {
+      "ref": "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+      "version": 1,
+      "path": "selector_stage/manifest.json",
+      "sha256": "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662"
+    },
+    "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+    "freeze": "358a4e64bb7094e3f13d962421bdbb89daa95906",
+    "w": 0.5,
+    "probe": {
+      "physical_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cuda_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "driver_error": null,
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "cuda_visible_devices_at_entry": null
+    },
+    "common_setup_s": 122.760937353,
+    "worker_wall_s": 8303.081481287,
+    "pr5_from_load_to_export_s": 2195.921471298,
+    "arms": {
+      "htdemucs": {
+        "original_arm_rows_checked": 168,
+        "new_rows": 168,
+        "tracks": 24,
+        "audio_s": 5040,
+        "post_pr5_wall_s": 2051.262016262,
+        "decoder_load_s": 14.919250684,
+        "separator_load_s": 1.144106047,
+        "row_component_sums_s": {
+          "read_s": 59.772715689,
+          "separator_s": 287.237372401,
+          "decoder_s": 1674.864582438,
+          "inference_s": 1962.101954839,
+          "write_readback_s": 12.870832094,
+          "row_wall_s": 2034.793567471
+        },
+        "post_pr5_s_per_audio_s": 0.40699643179801587,
+        "staged_wall_s": 4247.18348756,
+        "staged_s_per_audio_s": 0.8426951364206349,
+        "model_weight_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4"
+      },
+      "scnet_small": {
+        "original_arm_rows_checked": 168,
+        "new_rows": 168,
+        "tracks": 24,
+        "audio_s": 5040,
+        "post_pr5_wall_s": 1951.950554127,
+        "decoder_load_s": 13.053473278,
+        "separator_load_s": 0.254447541,
+        "row_component_sums_s": {
+          "read_s": 9.098018273,
+          "separator_s": 236.736301003,
+          "decoder_s": 1679.005202607,
+          "inference_s": 1915.74150361,
+          "write_readback_s": 13.024172567,
+          "row_wall_s": 1937.912997844
+        },
+        "post_pr5_s_per_audio_s": 0.3872917766125,
+        "staged_wall_s": 4147.872025425,
+        "staged_s_per_audio_s": 0.8229904812351191,
+        "model_weight_sha256": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa"
+      },
+      "melband_kj": {
+        "original_arm_rows_checked": 168,
+        "new_rows": 168,
+        "tracks": 24,
+        "audio_s": 5040,
+        "post_pr5_wall_s": 4160.736631829,
+        "decoder_load_s": 13.202402958,
+        "separator_load_s": 4.245239666,
+        "row_component_sums_s": {
+          "read_s": 9.142764926,
+          "separator_s": 2444.962336609,
+          "decoder_s": 1676.250042098,
+          "inference_s": 4121.212378707,
+          "write_readback_s": 12.822876512,
+          "row_wall_s": 4143.226863466
+        },
+        "post_pr5_s_per_audio_s": 0.825542982505754,
+        "staged_wall_s": 6356.658103127,
+        "staged_s_per_audio_s": 1.261241687128373,
+        "model_weight_sha256": "87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e"
+      }
+    }
+  },
+  "quality_replica": {
+    "ref": "doanemily/sc203-c2-v35-selector-val24-r1",
+    "version": 1,
+    "kernel_id": 146711707,
+    "source_sha256": "070f6b1019d2bc3f6dd33d6243cce40975d17139b161130d62c935b7b000956e",
+    "original_manifest_sha256": "e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef",
+    "input_manifest": {
+      "ref": "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1",
+      "version": 1,
+      "path": "selector_pr5/manifest.json",
+      "sha256": "9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74"
+    },
+    "original_technical": {
+      "selector/arms/htdemucs.json": {
+        "bytes": 420487,
+        "sha256": "ade93fe67e2a7876b9f2fd24e23ff5a136d9b9f0a06ece87a1a261c38409b577"
+      },
+      "selector/arms/melband_kj.json": {
+        "bytes": 425333,
+        "sha256": "bba8d7d779f53697f6bbb2585001fc939c1816a224b9a9987e4277d96ccc40a2"
+      },
+      "selector/arms/scnet_small.json": {
+        "bytes": 425601,
+        "sha256": "bc3a7590cfca31e17d5a9110dc02a6a32b83697da6e86c21bdc29c245014a2f4"
+      },
+      "selector/manifest.json": {
+        "bytes": 987876,
+        "sha256": "e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef"
+      },
+      "selector/preflight.json": {
+        "bytes": 571,
+        "sha256": "4e98dafaa7d361b3f2d058dc713a185ab8a71fec9db206301a61cb6353a7f001"
+      },
+      "selector/result.json": {
+        "bytes": 71846,
+        "sha256": "a46383042eecc9d6fa4443429cbd567721071f1d7609f5a6253618f0437e0db6"
+      },
+      "selector/timing.csv": {
+        "bytes": 111909,
+        "sha256": "7a6b6b5414f92d8946a66acaeee74d2ca015978ecdc23268d0e0bf497338a998"
+      }
+    },
+    "restorations": 504,
+    "quality_pr5_allocated": 1
+  },
+  "frozen_reader": {
+    "commit": "d9261b0ec6f27e4a0bc06e2db56176ce78ecc458",
+    "source_sha256": "339dc8d96a2cacf717af8c70a7a53aa7e5a5d833372c9864d6eb43d6c8b1b9c8",
+    "outputs_sha256": {
+      "selector_pr5_attempts.json": "1ab73eaef4ad13f656c3584d1b2450c8d6831e4ddee7271f3d4e7ff12afe78ff",
+      "selector_timing.csv": "a1b1c51da7b2feb68e2d4a7cca82eba6755485f46d4064c4cccf252dc55decde",
+      "selector_tracks.csv": "91e7ed878c00d4a647fd4a4bcf75ea4877fa21626d5c60eb726841e22bff2589"
+    },
+    "independent_and_producer_exports_identical": true,
+    "per_track_rows_verified": 72,
+    "earlier_ineligible_timing_runs": 9,
+    "prior_r7_verification_sha256": "f1616fe3b4c0781b3ee92f9d3537428265d42dd878e492875b8b8bcba934db20",
+    "r8_verification_sha256": "a7e65832dba764451b4266c6ff8fd2496d5fffbb49602ef25c64d56cd51e881a",
+    "r7_full_clock_join": "REJECTED_UNBOUND"
+  },
+  "timing_scope": "PR5 model loading through its export plus each fresh restoration arm from model loading through final synchronized export. Each denominator is 5,040 native audio seconds. The timings are staged.",
+  "verification_scope": "WAV paths checked against the original private output listing. WAV digests and timing checked against original arm records and the producer manifest. Media remained private.",
+  "comparable_whole_chain_ratios": 3
+}

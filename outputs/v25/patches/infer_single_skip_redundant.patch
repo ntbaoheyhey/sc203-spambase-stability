@@ -1,0 +1,22 @@
+--- a/infer_single.py
++++ b/infer_single.py
+@@ -121,6 +121,8 @@
+         if ch.shape[1] < chunk_size:
+             ch = torch.nn.functional.pad(ch, (0, chunk_size - ch.shape[1]))
+         chunks.append(ch)
++        if end == T:
++            break  # The final input sample is already covered.
+         start += stride
+ 
+     if not chunks:
+@@ -182,6 +184,10 @@
+             dim=2,
+         )
+ 
++    final = final[..., :T]
++    if final.shape[-1] < T:
++        final = torch.nn.functional.pad(final, (0, T - final.shape[-1]))
++
+     # --------- Save (honor extension) ----------
+     out_path = Path(args.output)
+     out_path.parent.mkdir(parents=True, exist_ok=True)

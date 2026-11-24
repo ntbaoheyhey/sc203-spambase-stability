@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-18T14:12:12.733295+00:00",
+  "old_pid": 68307,
+  "old_dispatcher_absent": true,
+  "lock_available": true,
+  "dispatcher_pid": 25825,
+  "helpers": [
+    [
+      25827,
+      25825,
+      "caffeinate -i /Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v15-remote/bin/python scripts/v25/dispatch_mentor_cpu.py --watch --max-hours 48"
+    ]
+  ],
+  "launch_pid": 25825,
+  "exactly_one_dispatcher": true,
+  "remote_cancelled": 0,
+  "automation_changed": false,
+  "reason": "Recover stopped dispatcher after HTTP400 submission was independently confirmed absent; preserve r1 without retry",
+  "submission_absence": {
+    "utc": "2026-11-18T14:12:12.626304+00:00",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "tietietie",
+      "pages": 3,
+      "scoped_refs": 170,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "automatic_retry": false
+  }
+}

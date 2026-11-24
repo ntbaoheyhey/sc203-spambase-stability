@@ -1,0 +1,71 @@
+{
+  "sample_id": "2237126_deg7",
+  "source_id": "2237126",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "xband",
+    "small",
+    "punch"
+  ],
+  "prompt": "Make this sound balanced, please. Make drums and hits sound more aggressive and tight. Please, dereverb this audio.",
+  "clean_sha256": "3c1a6334a45ae76354e999ea38d987339144bb05193e6d38fcabaa7c1d18d4f4",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5617439467008929,
+      "visqol": 3.3913486899999996
+    },
+    "clean_condition": {
+      "ssim": 0.5617455254734213,
+      "visqol": 3.39119051
+    },
+    "noise_condition": {
+      "ssim": 0.5617453179719343,
+      "visqol": 3.3935717366666664
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "2237126_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "9469a81408477d55dda1c59213a68361a7452a57c8668fe916bfcae1971a06d9",
+    "shared_perturbed_latent_sha256": "9223f9d637d5ca0bb2ac0935b3b73068f707489b9c0f9429e535fc29ebf68c88",
+    "latent_noise_sha256": "906d7e26803df82b39cbd2b2c94adf93305f8baa2d8bf41085b720f2d2825e50",
+    "input_sha256": "e8dd778d67e7a48ec4312aee18b97ad0428b1f05b14b2f2e515edaac36afe565",
+    "clean_condition_sha256": "90610844237f3493fe533a791d648acc4bf01b7e5dc78bf284fbc14ff7c7183c",
+    "noise_condition_sha256": "4044d8e49fe32122c0357663f630ec2db968102cd1de52db5dd2e56b73113477",
+    "input_rms": 0.5235260621598834,
+    "noise_condition_rms": 0.523526039376605,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "c369e6150092685fe65d9fa6f8d97898c88912fb5b3beff773d2faf8ae229e38",
+    "prompt": "Make this sound balanced, please. Make drums and hits sound more aggressive and tight. Please, dereverb this audio.",
+    "rendered_hashes": {
+      "oracle": "9e33c40e18e179b0e57f1bbf4944e4885a3ac5aea4246d2c319eab528ae14f54",
+      "clean_condition": "07836c1084ea5f35c6308f8711b6520dcb2fe235a8b7fd6093727a2546351245",
+      "noise_condition": "db8051db32952e97da75830f870d482c23827e0e317e3e987a60b78b6213e2b5"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

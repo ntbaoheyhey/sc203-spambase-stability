@@ -1,0 +1,97 @@
+{
+  "config": {
+    "mode": "EXACT",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": true,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1323008
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1323000,
+  "starts": [
+    0
+  ],
+  "n_chunks": 1,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 1.5287896639999872,
+    "inference_s": 1.6162750849999838,
+    "vae_decode_s": 1.9244416400000546,
+    "stitch_s": 0.044143766999980016
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        1,
+        64,
+        646
+      ],
+      "dtype": "torch.float32",
+      "samples": 646,
+      "rms": 1.0639139413833618,
+      "peak": 5.594537258148193,
+      "clamp_hits": 14141,
+      "over_range": 14141,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1323008
+      ],
+      "dtype": "torch.float32",
+      "samples": 1323008,
+      "rms": 0.26697838306427,
+      "peak": 1.1793497800827026,
+      "clamp_hits": 470,
+      "over_range": 470,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 5.124107891999984,
+  "run_id": "d28c4a411abb4b129d694253a050669c",
+  "pad_trace": [
+    {
+      "input_frames": 1323008,
+      "latent_shape": [
+        1,
+        64,
+        646
+      ],
+      "padding": "reflect"
+    }
+  ],
+  "padding": "reflect",
+  "audio_ids_length": 646,
+  "original_audio_ids_restored": true,
+  "export_s": 0.04671847500003423,
+  "arm": "R646",
+  "source_id": "1121592",
+  "selection_half": true,
+  "pipeline_s_including_export": 5.170826367000018
+}

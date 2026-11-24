@@ -1,0 +1,81 @@
+{
+  "utc": "2026-11-20T13:23:12.911306+00:00",
+  "scope": "Read-only validation of actual score-result metadata through draft C3 load_bound; no statistical main call",
+  "working_draft_files": {
+    "src/lanes/c3/aggregate_paired_e2_v33.py": "5e5a8db846deea7e4621e1dc6cd77c2228ffa382e65e9e4c3792f983e4a58eb5",
+    "scripts/lanes/c3/prepare_paired_e2_v33.py": "e178a53b6b6d9218c83fb6a43a5e0855d8eee04f21692dc2ae009a9bde7d9d66"
+  },
+  "canonical_request_sha256": "e307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d",
+  "score_results": [
+    {
+      "job": "c3-v33-iad-e2-fast-r1",
+      "kernel_ref": "vanthinhh/sc203-c3-v33-iad-e2-fast-r1",
+      "version": 1,
+      "path": "c3-v33-devfit-scores/result.json",
+      "sha256": "89d3512110dc2abb2f3932ffb0695a87d0b78a5c6575900faa32e9f4df4f8bb2",
+      "rows_sha256": "12b3935a87ba4ac4455c478b85c1a5fe4e5e25fcbcd01888fc898c072a0e4e88",
+      "request_sha256": "d13065e7cc3356013d125bb925efacff0d113afef56655276f7efff33277b050",
+      "candidate_arms": [
+        "C_ORACLE_ROUNDTRIP",
+        "IAD_ORACLE_w0250",
+        "IAD_ORACLE_w0500",
+        "IAD_ORACLE_w0750",
+        "IAD_ORACLE_w1000"
+      ],
+      "expected_rows": 140,
+      "scorer_bindings": [
+        "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690"
+      ]
+    },
+    {
+      "job": "c3-v33-dft0-e2-fast-r1",
+      "kernel_ref": "vanthinhh/sc203-c3-v33-dft0-e2-fast-r1",
+      "version": 1,
+      "path": "c3-v33-devfit-scores/result.json",
+      "sha256": "713a97170b03a44a44e6bb126b3b9ed6d6e5ee25d6ebd27d39db5e5d4e6e3a67",
+      "rows_sha256": "877b1cd4a1721ccc8900da2a1d215d32d16a1f35e111271eb18f16cafc11f3a3",
+      "request_sha256": "e67da5107de8ec8718a139f8cdf48c69de5f7660928b17ab3163017a23e17c0e",
+      "candidate_arms": [
+        "DFT0_ORACLE"
+      ],
+      "expected_rows": 28,
+      "scorer_bindings": [
+        "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690"
+      ]
+    },
+    {
+      "job": "c3-v33-blend-m1-fast-r1",
+      "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-fast-r1",
+      "version": 1,
+      "path": "c3-v33-devfit-scores/result.json",
+      "sha256": "17385e3efe62466c27a9ee781b84ee2a7d95fb0e005d2afd809e8b60dda0b7e5",
+      "rows_sha256": "851cdbe10cf93e03b379e5a6a5a17a2795a80edbb6a1b71d1640bf6cd3c58c7c",
+      "request_sha256": "4bc2cc56527272217504e7082d378bcaadc3bd945a95f2c37c526dd8ff89a309",
+      "candidate_arms": [
+        "S",
+        "X",
+        "BLEND_01",
+        "BLEND_02",
+        "BLEND_03",
+        "BLEND_04",
+        "BLEND_05",
+        "BLEND_06",
+        "BLEND_07",
+        "BLEND_08",
+        "BLEND_09",
+        "M1"
+      ],
+      "expected_rows": 336,
+      "scorer_bindings": [
+        "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690"
+      ]
+    }
+  ],
+  "actual_metadata_joins_pass": true,
+  "original_request_hashes_preserved": true,
+  "local_numerical_computation": false,
+  "statistical_outputs_generated": false,
+  "c3_source_pin": "4c0d09b5cc90cb0fca6251d55ad462f890f3f70e",
+  "immutable_source_pin_verified": true,
+  "summary_job_outcome_available": false
+}

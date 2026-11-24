@@ -1,0 +1,58 @@
+{
+  "no_x": false,
+  "latent_source": "sonic",
+  "steps": 2000,
+  "frames": 96,
+  "halo_frames": 16,
+  "width": 32,
+  "accumulation": 4,
+  "lr": 0.0001,
+  "seed": 20333,
+  "precision": "fp32",
+  "gradient_checkpointing": true,
+  "disable_cudnn": false,
+  "save_every": 50,
+  "run_gpu_hours": 20,
+  "require_sources": 147,
+  "probe_sources": 8,
+  "latent_contract_sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81",
+  "prompt_mode": "null",
+  "vocal_mode": "stem",
+  "manifest_sha256": "0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee",
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "code_commit": "99b7368dda911b40b8dfe3b4282d0554fe44b66b",
+  "vae_config_sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9",
+  "vae_weights_sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+  "architecture": {
+    "no_x": false,
+    "width": 32,
+    "hop": 2048,
+    "channels": [
+      1024,
+      512,
+      256,
+      128,
+      128
+    ],
+    "trainable_parameters": 459812,
+    "encoder_frozen": true,
+    "decoder_frozen": true,
+    "prompt_mode": "null",
+    "vocal_mode": "stem"
+  },
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "cudnn_version": 92700,
+  "gpu_model": "Tesla T4",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "loss": {
+    "wave_l1": 1.0,
+    "mrstft": 1.0,
+    "fft_sizes": [
+      512,
+      1024,
+      2048
+    ]
+  }
+}

@@ -1,0 +1,743 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k2-owner-aggregate-r1",
+  "code_commit": "2b2f61fe9331b6ff8b3def04c66c869f1e476069",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k2_train64.json",
+      "sha256": "2ae74b3596de32f120f0bf20a361415d0eadba5c2639786da0e5d5661c089817"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-aggregate-pilot-r1/collected/boundary-aggregate/result.json",
+      "sha256": "18431b2177734de1605ee54aa37d9f5ea5b0fd5c034739dfb77a7ba491917337"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-heldout-stat-tests-r1/collected/heldout-stat-tests/result.json",
+      "sha256": "11b6e9f629b8b989e7e2b9418b6089d0e600b787437b3a4a41794839cbb8fd24"
+    },
+    {
+      "ref": "outputs/v28/provenance/decision_parity_v28b_ruling.json",
+      "sha256": "b14945b6fb4d87a2c3713ec25aa053774d6f7f5a18c54d1c29fddd270c1e1c3a"
+    },
+    {
+      "ref": "outputs/v28/provenance/v28a_profile_source_bindings.json",
+      "sha256": "dce184f12cf0e9a1272dc78ba18f5e48db04350451e659793ef2be7151b1b819"
+    },
+    {
+      "ref": "docs/v26/prereg/K2.md",
+      "sha256": "dec6353ff2b004f27344191365fe9b8ab2da88d9b79a261c78310083d8de99c5"
+    },
+    {
+      "ref": "docs/v26/prereg/HELDOUT_SCALE_IMPLEMENTATION.md",
+      "sha256": "324316bb1f010fe2467e327f2b18e6f66844784a87d7f39841cbda015d32a179"
+    },
+    {
+      "ref": "docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "ref": "docs/v28/K2_OWNER_AGGREGATE.md",
+      "sha256": "27434415e8c6ebbfde01f4c985dae8c04953e3c443ef808644e16b2aab21c979"
+    },
+    {
+      "ref": "scripts/v26/boundary_score_worker.py",
+      "sha256": "2099092bd77fe7b0401a630f2c2eb29b5a509f8df3e62adf571beadff0118044"
+    },
+    {
+      "ref": "outputs/v29/provenance/heldout_owner_routing_source_audit.json",
+      "sha256": "8e51f05c94302a14858e95e7989b1aa993020cfed782ea59c55fd7f6551b3aea"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/result.json",
+      "sha256": "f53136b5109e11d05b44cf2153894631b575d94c7adaaab7793ade4f5e890357"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p0-r1/collected/boundary-score/result.json",
+      "sha256": "d12eb64b123fe44103ebe2f448239abbf7c2bd0c9c284553d87a6ad2836a9279"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p0-r1/collected/boundary-score/common/result.json",
+      "sha256": "2e3c1a9192aa33d8627eaf67dbac721c487a7dc5f8a71ea0a72e2a17e6b522e0"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p0-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "b93bb22562b17d64c3ebb4e694801e9eaea62805c9917e19f9b0df15f3711741"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p1-r1/collected/boundary-score/result.json",
+      "sha256": "841d5fafc8cda473502b41b7bda5b6d9357d2589957c3e0996144c2465733741"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p1-r1/collected/boundary-score/common/result.json",
+      "sha256": "9df94f0709b49a5d8743b1a0e8327e7723a44f8197f685b3579d0d80eb2cc106"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p1-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "b93bb22562b17d64c3ebb4e694801e9eaea62805c9917e19f9b0df15f3711741"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p2-r1/collected/boundary-score/result.json",
+      "sha256": "5cdb27ff288dac5aecb66aa1ee8a1bfa935efc356f0e7c82a1efda209c72c294"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p2-r1/collected/boundary-score/common/result.json",
+      "sha256": "fb5b8164de26d1b416d0b05a9e35c468377806b9ecbd8297fe96ff09c49bbe01"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p2-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f7216f2940c1550c5db2f0c52991196067d9f1b334ef507437b41c6118f103be"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p3-r1/collected/boundary-score/result.json",
+      "sha256": "2ef7b156724ed25fa1ae3af06920146742120f7c39f106c3ca145fca1797e96c"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p3-r1/collected/boundary-score/common/result.json",
+      "sha256": "632f7eb6e52f9aa65182d7e3686e30a1faa1783ae5b6d859d28bfdf11cffe070"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-pilot-p3-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f7216f2940c1550c5db2f0c52991196067d9f1b334ef507437b41c6118f103be"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-inference-scale-p0-r1/collected/heldout-inference/result.json",
+      "sha256": "91eb4bded47425c3dbb3a67c2022c55b52a2a0d2ea0738f7dccd7b7fe00a5ea2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p0-r1/collected/boundary-score/result.json",
+      "sha256": "741df04afa4679a0ff62bef2fdd3a3cf27d7c392d636a6af3c82c45ff0362087"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p0-r1/collected/boundary-score/common/result.json",
+      "sha256": "e315b5aa308bd1ad347fa2c579b54969e8f0d481093a768ee8be709dac72a1b7"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p0-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p1-r1/collected/boundary-score/result.json",
+      "sha256": "c2347dae419992f51065eb23d2ff77e7b95d7f88f61d6e4fcc53d09076888d07"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p1-r1/collected/boundary-score/common/result.json",
+      "sha256": "1d5716a9356fd4363437fbe3ed2159c9b77e34f2873a20e191714172ccafdc96"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p1-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p2-r1/collected/boundary-score/result.json",
+      "sha256": "9174facb7c9cb69239778d9b6df2be4caf05487bcacd2db77de40adcd53e6e0d"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p2-r1/collected/boundary-score/common/result.json",
+      "sha256": "ece3b610be4a6420d2ff3188a4e6e10b9e63ee6fcc087e225864dc26664fde26"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p2-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p3-r1/collected/boundary-score/result.json",
+      "sha256": "47b48d1dd4820d4861496e9683584c27821791e3b16e8fb8024f9137e7ef523b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p3-r1/collected/boundary-score/common/result.json",
+      "sha256": "672404313332eb6544392cc316bad948224919ed7b841907877e79e3b0ca9ebd"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p0-p3-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-inference-scale-p1-r1/collected/heldout-inference/result.json",
+      "sha256": "c20d097a5a7ba7debad05736e09c172dbeb616ad17a3e15c12d502c85e828a67"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p0-r1/collected/boundary-score/result.json",
+      "sha256": "7155671f9ebb40a45fc8546e86eb8ee5c2028e5e6b3f3290015e1d8bf8271a08"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p0-r1/collected/boundary-score/common/result.json",
+      "sha256": "427ab6c92af938499a294710d6ef4759499e320458088eab8c45a026240a9262"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p0-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p1-r1/collected/boundary-score/result.json",
+      "sha256": "ee45f1bda9c95dcf01ff8f1e026ffbbc792be16f86721ed7ef8ee0f3e4e7a61a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p1-r1/collected/boundary-score/common/result.json",
+      "sha256": "f57bbaf58f20eb992f8083f151cf815278c4f758bf1b8ba92ddee0d9b429137a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p1-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p2-r1/collected/boundary-score/result.json",
+      "sha256": "2bb9b81abbd765c502674565e13784eb0d8a631b5ae670fca6df0496cdd9198f"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p2-r1/collected/boundary-score/common/result.json",
+      "sha256": "9d4b8f6b08e7028969be3fac7cb3f971bef324f7c05057783534275c9d63f2bf"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p2-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p3-r1/collected/boundary-score/result.json",
+      "sha256": "07a14b2b4e3c9b02c1ab2c0e14594c11cd296a6d2e561011d772b30cb1d55c00"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p3-r1/collected/boundary-score/common/result.json",
+      "sha256": "ebae6f7df90bd9b862843e9329d98f519ec743a647862cb6c8eebec93199e775"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p1-p3-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-inference-scale-p2-r1/collected/heldout-inference/result.json",
+      "sha256": "d17329f2d91fb74d20881865c2e4205ee129eebe9baa31930ec044a423c6f24b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p0-r1/collected/boundary-score/result.json",
+      "sha256": "18f819e22175cf634f01cfe402ef6120cf80132319b8e76a3570076cd5bf99b7"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p0-r1/collected/boundary-score/common/result.json",
+      "sha256": "a5fbb45f77e9ea0945a798b03a0b89ff264ddc28983f7c846ce2d9703081d79e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p0-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p1-r1/collected/boundary-score/result.json",
+      "sha256": "a202adc25adc7348aed5eb54d2dbde68cb494b57abf4f2429be1fe120631c16c"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p1-r1/collected/boundary-score/common/result.json",
+      "sha256": "36c5a4570c0d413cfaefa980fecae92c72602442ddc0628f2dc6248dfbf51cf2"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p1-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p2-r1/collected/boundary-score/result.json",
+      "sha256": "b0b634db216fdac0a33c48dfc2755ea9469db84e3ab920f6b39519fbaefd46b8"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p2-r1/collected/boundary-score/common/result.json",
+      "sha256": "d1ee09ba2ac43f12d3973c3bfa74611bb83d7620b740749e2e1c619cfeff576e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p2-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p3-r1/collected/boundary-score/result.json",
+      "sha256": "a533f7dda01bf93936579673ee08053ff022f7337f2321af34894f7fffa8b672"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p3-r1/collected/boundary-score/common/result.json",
+      "sha256": "b8e3376d73a4695a213e0688d513a8a79af8f4a6a7eeade31a3116be348953bc"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-score-scale-p2-p3-r1/collected/boundary-score/common/runtime.json",
+      "sha256": "f1a29434e197e78987efd0ae27c887ed5a9828831787a785143b71f96bfe3206"
+    },
+    {
+      "ref": "scripts/v26/pilot_aggregate.py",
+      "sha256": "946090735aa9160f8e3f37b46c14a0a444973dcc3111c08d05e0065afde29fde"
+    },
+    {
+      "ref": "scripts/v26/pilot_contract.py",
+      "sha256": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab"
+    },
+    {
+      "ref": "scripts/v26/heldout_plan.py",
+      "sha256": "d99bf846575aeb3745be27e0a8d27bf604a66e6db2b7cbe3b08bec9fdfeed914"
+    },
+    {
+      "ref": "scripts/v26/heldout_scalar_worker.py",
+      "sha256": "d7e4a7295f42457a67eaaddf579e3460ac22a14f2878c7accc255980c42849d4"
+    },
+    {
+      "ref": "scripts/v26/heldout_scale_contract.py",
+      "sha256": "d718037b05a1aca28c21de0e3a7d810e215d915b753c35b63fe56457e19bdeb6"
+    },
+    {
+      "ref": "scripts/v26/heldout_finish_worker.py",
+      "sha256": "eb776d27b3060d460ce43b04fe1edfc7f8d38f3a75785babc20a8be782abdf11"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_aajayagh.json",
+      "sha256": "3d1e3715d96fa47adc894353da6a5d8defefca1c3ca828861c64d3b8742c9173"
+    }
+  ],
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "pinned_fad.py": "1254703c13b182adb00cce42bba755181cb0d40c93f146b050abbd9f2524e1be",
+    "pilot_aggregate.py": "946090735aa9160f8e3f37b46c14a0a444973dcc3111c08d05e0065afde29fde",
+    "pilot_contract.py": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab",
+    "heldout_plan.py": "d99bf846575aeb3745be27e0a8d27bf604a66e6db2b7cbe3b08bec9fdfeed914",
+    "heldout_scalar_worker.py": "d7e4a7295f42457a67eaaddf579e3460ac22a14f2878c7accc255980c42849d4",
+    "heldout_scale_contract.py": "d718037b05a1aca28c21de0e3a7d810e215d915b753c35b63fe56457e19bdeb6",
+    "heldout_finish_worker.py": "eb776d27b3060d460ce43b04fe1edfc7f8d38f3a75785babc20a8be782abdf11",
+    "test_pilot_decision.py": "def4738843a7b92ea767e915836f51ce5e6dbe4bddb85d4a2b83e250ea00a941",
+    "heldout_owner_aggregate.py": "8b8943dfe13a354d909a67ce9a013878d48a604834a514a6f476b0f4bafd09fd"
+  },
+  "script_sha256": "9def7611e9f588da70bf040fa363bbac7f10881ec12fd6a1ec86727afac626f7",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-finish/result.json",
+      "bytes": 69603,
+      "sha256": "e9077831284d6df3cacb3bad5c7d6bd8a103226ea7ecf77c28f688c9678ed2f1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-0-draws.jsonl",
+      "bytes": 231639,
+      "sha256": "dfa11c50b59ee2b242e70c2dc41ed0e4681d18da4df2d19988c188c8152a7383"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-0-result.json",
+      "bytes": 2315,
+      "sha256": "c72aa46cb0894a39e14ce43d8a717e8612604e60471f7d7af9b900e1348e699a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-1-draws.jsonl",
+      "bytes": 232801,
+      "sha256": "7eaf24e51e8044a54ccb0479ca8545178d7dfcd713990a29a0bca7e7e099427a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-1-result.json",
+      "bytes": 2313,
+      "sha256": "9e96acd959eaecf70851eb1d564a3a9303827467cb9e48046f147b9c07ae047a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-2-draws.jsonl",
+      "bytes": 232792,
+      "sha256": "db2683bd76869ef1c537a2d287da4d55f3ae2a741f75ee0e59304420097177a9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-2-result.json",
+      "bytes": 2317,
+      "sha256": "aa74c00550d4f24230a09a3366190a8e24992f32ad5ed12c7815f0cc832a6bed"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-3-draws.jsonl",
+      "bytes": 232790,
+      "sha256": "0e37758086570b51312e72bb0a41c7872412acb0ef5f8aa7a0d18d9125ede3fd"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-3-result.json",
+      "bytes": 2318,
+      "sha256": "6fb90f721a8d4dc0d11bbbf8dc1da69236276b90474c2260916304368a334182"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-4-draws.jsonl",
+      "bytes": 232793,
+      "sha256": "2bf9f5833317dd7ea9fee14b208ca3c414210bbed310b8c839ba753d591361e6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-4-result.json",
+      "bytes": 2318,
+      "sha256": "6a5ed9a16deff099f01eabc5ee1a6eb07e9543746e083e9714871d597ffa371b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-5-draws.jsonl",
+      "bytes": 232710,
+      "sha256": "35cc3fe74272265ae1428073fef8c455f3a2a0b78c9e6ddedb97e0acb8b59f04"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-5-result.json",
+      "bytes": 2317,
+      "sha256": "a31b0299f6e63a5028a41717ced6bd18a6c2be1b53d5775dd91558bae9976cb8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-6-draws.jsonl",
+      "bytes": 232807,
+      "sha256": "257b70fae1072b938295a26677baf5488a5d622e77f3e3bf55570d986a3f1984"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-6-result.json",
+      "bytes": 2317,
+      "sha256": "16443d511afa2b286219db401b4a3870a8bea26f95cd80c50a02f420bebc7e00"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-7-draws.jsonl",
+      "bytes": 232734,
+      "sha256": "320ad0499d6c5fab1cc35b479ecd6b1b84abc623a5fc884132f701bd83cf63f9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-7-result.json",
+      "bytes": 2318,
+      "sha256": "71e769bfcec531599d0395673bc5964dad1ee8ba874cfe57135f7e02b10296b8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-8-draws.jsonl",
+      "bytes": 232668,
+      "sha256": "0dc88324b9c4bb4a5ec3db849bb8c16d860a8470779719a84d6bfdf50f6ed07e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-8-result.json",
+      "bytes": 2318,
+      "sha256": "6b26287ea477c460c45f8232a05884300870063dba6f31d120ca6edde5700bc8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-9-draws.jsonl",
+      "bytes": 232840,
+      "sha256": "832a9cd6ad508c058dc6941c70fbd5c417f05b4ffd4167da6c39a7cbd34f1f7b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-9-result.json",
+      "bytes": 2318,
+      "sha256": "62e605dd57bc873d51a7e53a6c22bdc69d9f5c1c909aeea4773e1aca6ae58148"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-owner-aggregate/result.json",
+      "bytes": 79106,
+      "sha256": "beb55f13fdece219745ad3b792303a874dd5f3c04e71b32b3a7f1072ad99a5cf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common-confirmatory-scalars.json",
+      "bytes": 13183,
+      "sha256": "b78b8886e917ddebbfb740f1f7bbfe38c99b7d821ff99ef1836aae250456c7f0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-boundary_jump_abs.jsonl",
+      "bytes": 5843,
+      "sha256": "c1a6eb0e1d62a46d3e85156325506bf5a162616d5c5710ceea5f2b8b80547f3c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-kl.jsonl",
+      "bytes": 1981,
+      "sha256": "7a5e41f02aa79c95dd080fde5a07397fd62d7f70d435805b073319a448038e1a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-kl_x1000.jsonl",
+      "bytes": 2006,
+      "sha256": "2687a37d83d6cb1241b645906ed1b3acb81b2b87250016c1a039ced015ca8a7c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-lsd_local.jsonl",
+      "bytes": 1962,
+      "sha256": "f4c76f9ef5277079c1e757af22570254bf01aa24807f2db1511ac2f4c19ecb99"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-mel_ssim.jsonl",
+      "bytes": 1991,
+      "sha256": "63ca98fb64fc76f4058e88486804a5227c563a1059908164cdff98cf2d9d14c7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-mse.jsonl",
+      "bytes": 1966,
+      "sha256": "6ea6495db5d1d2f059f71ac4869b699d0e9131a8a94bdcf0fcbe48bb4ae7b724"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-pq.jsonl",
+      "bytes": 1939,
+      "sha256": "9573fb509a85af7366b34cb23014a5cdcbb1f4021ebdc1fcb59b0ccf51989fcd"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-rms.jsonl",
+      "bytes": 1954,
+      "sha256": "6a090d65f91f6f1c6ea7d88f502b652c310632716ce4ba497bdee2ae3db8c7c7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-stereo_abs_error.jsonl",
+      "bytes": 2059,
+      "sha256": "60e79637e7237a90e2c1d6568393fb71f5c590a92c146511fa922169ceeca064"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-visqol.jsonl",
+      "bytes": 1966,
+      "sha256": "1aa6839373cbdee18e06b284bcae4217b2311c0e5a7d4444c2db386529b9cd1e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/fad-points.json",
+      "bytes": 7113,
+      "sha256": "747c3886300a4222b8b3fd795c41e043ae2cee12586d58cd0ad5d8e16f8d4062"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/inference-runtime.json",
+      "bytes": 1109,
+      "sha256": "970e7752e882ed3e3c2183b98a93b7d4548abed4b72ec853de74a665e950fefb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-boundary_jump_abs.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-kl.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-kl_x1000.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-lsd_local.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-mel_ssim.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-mse.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-pq.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-rms.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-stereo_abs_error.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-visqol.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/phase-summary.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/pilot-decision.json",
+      "bytes": 79,
+      "sha256": "b1e42b985398c9c0488d6f8039cde3ca2fbcf6135b9e0ff5fc3bdd0df2351995"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/position-candidates.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/common/all64/result.json",
+      "bytes": 5813,
+      "sha256": "7cc7ca058264c57781fb46308df81ee8dff828cded686af3f20f93adba47f8d1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/inference-runtime.json",
+      "bytes": 2030,
+      "sha256": "2ac144d011bebe0a323eef22894d43b699dbc05135d0ccaf091b3bfd6913e6f6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/primary-scalars.json",
+      "bytes": 13183,
+      "sha256": "b78b8886e917ddebbfb740f1f7bbfe38c99b7d821ff99ef1836aae250456c7f0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/heldout-scalars/result.json",
+      "bytes": 12687,
+      "sha256": "547ee116703f97d7efc51a1155a81e38d7d2449240a272ccc4524108b8cd3fa1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-owner-aggregate-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-18T09:16:34.420161+00:00",
+  "end_utc": "2026-11-18T10:22:52.176302+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 1.0562313924725,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-18T08:32:16.307469+00:00",
+  "result_path": "heldout-owner-aggregate/result.json",
+  "collect_roots": [
+    "heldout-owner-aggregate",
+    "runtime-lock.json",
+    "heldout-scalars",
+    "heldout-finish"
+  ],
+  "collect_extra_paths": [],
+  "source_ids": [
+    "1407896",
+    "1107893",
+    "1812826",
+    "1946942",
+    "850704",
+    "1387619",
+    "2026766",
+    "1892980",
+    "1695300",
+    "1533187",
+    "1205550",
+    "1348733",
+    "1640101",
+    "1368508",
+    "1910755",
+    "1466391",
+    "1140614",
+    "1379399",
+    "1131596",
+    "1754519",
+    "1480088",
+    "1517872",
+    "950361",
+    "1320428",
+    "783494",
+    "1377630",
+    "1415149",
+    "1219399",
+    "1495498",
+    "176461",
+    "2166801",
+    "168950",
+    "1795606",
+    "1686284",
+    "1677420",
+    "2091531",
+    "2068673",
+    "1707737",
+    "679576",
+    "1917429",
+    "1756427",
+    "1347885",
+    "1556636",
+    "1985189",
+    "2038814",
+    "1492894",
+    "1329623",
+    "1699666",
+    "1680569",
+    "1832181",
+    "1911586",
+    "1430653",
+    "894465",
+    "1759033",
+    "1963099",
+    "1421520"
+  ],
+  "phase": "scale",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "320104fa7a73a3a6986318586661566c4c99caba1969cacf3aa7c6c2f863bfc8"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28b.md",
+      "sha256": "effe7f3e745f018cb9646ff66f2a3502fe1876071de8fb193d1bae16720ca545"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "ef5946ef3ce7d606db8ee8eafdfd484c85cafb41b7b92d9ac8c2a081a1d05e1a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v29/LEARNING_v29.md",
+      "sha256": "908f5b802088029c1494c821199270712cfe4505e30cb56b717148a1ea153fb2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "374b9a3d954163c77f514570b014d192994df7bf636152ecf26fd58f66bef883"
+    }
+  ],
+  "submission_commit": "72f696df246e62a98738759fd34a9ce1ba9c2652",
+  "capacity_before": {
+    "observed_utc": "2026-11-18T09:16:28.082194+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k3-score-scale-p0-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k3-score-scale-p0-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k3-score-scale-p0-p3-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k3-score-scale-p1-p0-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-18T09:16:34.420141+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k2-owner-aggregate-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 5,
+      "scoped_refs": 303,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145756331,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-18T10:22:23.983173+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k2-owner-aggregate-r1",
+    "bytes": 3801,
+    "sha256": "05f1a86b9bb2622d003ed67e11cb902c570faf6f1cb6266dcc4ebe0169e0ddbb",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

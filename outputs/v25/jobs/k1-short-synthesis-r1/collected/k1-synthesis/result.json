@@ -1,0 +1,189 @@
+{
+  "status": "COMPLETE_K1_SHORT_SYNTHESIS",
+  "n_items": 24,
+  "n_sources": 12,
+  "n_region_rows": 1200,
+  "n_tests": 3,
+  "tests_pass": true,
+  "hypotheses": {
+    "H-K1a": {
+      "verdict": "PASS",
+      "statistic": {
+        "candidate": "S_off",
+        "reference": "S_on",
+        "region": "0_19.9",
+        "aligned": false,
+        "metric": "si_sdr_local",
+        "mean": 8.70897957361283e-07,
+        "ci_low": 1.534188328222025e-07,
+        "ci_high": 1.7129375608201933e-06,
+        "n_sources": 12,
+        "n_items": 24,
+        "missing_items": 0,
+        "min": -1.516742234919377e-06,
+        "max": 7.300766771578537e-06
+      },
+      "violations": [],
+      "margin_db": 0.05,
+      "rule": "every_clip_raw"
+    },
+    "H-K1b": {
+      "verdict": "INCONCLUSIVE",
+      "reason": "E9 audio validation/threshold not available; peaks descriptive"
+    },
+    "H-K1c": {
+      "verdict": "PASS",
+      "rule": "raw source-paired mean",
+      "metrics": {
+        "si_sdr_local": {
+          "candidate": "S_fix",
+          "reference": "S_on",
+          "region": "20_30",
+          "aligned": false,
+          "metric": "si_sdr_local",
+          "mean": -0.292844219320154,
+          "ci_low": -1.0672476514503255,
+          "ci_high": 0.42116405356262426,
+          "n_sources": 12,
+          "n_items": 24,
+          "missing_items": 0,
+          "min": -5.923743262638823,
+          "max": 1.9498987414716749
+        },
+        "mel_ssim": {
+          "candidate": "S_fix",
+          "reference": "S_on",
+          "region": "20_30",
+          "aligned": false,
+          "metric": "mel_ssim",
+          "mean": -0.009898763949439221,
+          "ci_low": -0.019611446927234457,
+          "ci_high": -0.0016124016994195757,
+          "n_sources": 12,
+          "n_items": 24,
+          "missing_items": 0,
+          "min": -0.08467166163144269,
+          "max": 0.010865979202883236
+        }
+      },
+      "margins": {
+        "si_sdr_local": 1.0,
+        "mel_ssim": 0.01
+      },
+      "item_violations": {
+        "si_sdr_local": 12,
+        "mel_ssim": 8
+      }
+    },
+    "H-K1d": {
+      "verdict": "INCONCLUSIVE",
+      "reason": "E9 validated fire rates unavailable",
+      "metric_criteria": {
+        "pq": "PASS",
+        "visqol": "PASS"
+      },
+      "metrics": {
+        "pq": {
+          "candidate": "S_off",
+          "reference": "S_on",
+          "region": "20_30",
+          "aligned": false,
+          "metric": "pq",
+          "mean": -0.2931080460548401,
+          "ci_low": -0.4689140722155571,
+          "ci_high": -0.1402467931310336,
+          "n_sources": 12,
+          "n_items": 24,
+          "missing_items": 0,
+          "min": -1.1503238677978516,
+          "max": 0.062293052673339844
+        },
+        "visqol": {
+          "candidate": "S_off",
+          "reference": "S_on",
+          "region": "20_30",
+          "aligned": false,
+          "metric": "visqol",
+          "mean": -0.16598897208333338,
+          "ci_low": -0.22688501330208344,
+          "ci_high": -0.11271472743750008,
+          "n_sources": 12,
+          "n_items": 24,
+          "missing_items": 0,
+          "min": -0.5071497700000003,
+          "max": 0.018327229999999695
+        }
+      },
+      "E9_fire_rates": null
+    }
+  },
+  "inputs": [
+    {
+      "kernel_ref": "lquangnhtt/sc203-v25-k1-score-p0-r1",
+      "result_sha256": "018d732e610c1da7fcbb06d34a34da956e8afbde52429f099ed937433100ba1d",
+      "per_region.jsonl_sha256": "76ea89d5de31162353aa0c94a473e5de8caa288277a78232db47055e99a993e6",
+      "diagnostics.jsonl_sha256": "e5a5dac369ff7e336853ae7da176ac454e8996bb0b7d20a984b2c554ca3d565e",
+      "local_1s.jsonl_sha256": "d39f6b03f90c7335d2487c0379a14aad4451c5178af075a21dc8a3c7ea49c784"
+    },
+    {
+      "kernel_ref": "lquangnhtt/sc203-v25-k1-score-p1-r1",
+      "result_sha256": "ac43c37a429a5939d41c61684f7e872461e05bcea69960d2d85797d7d7fe1d93",
+      "per_region.jsonl_sha256": "dc0eba44e87ab7704485f6091ffad756739de16abfc6925e8f867d5aa099759b",
+      "diagnostics.jsonl_sha256": "f88453cf2aa1f3eba629816edaec71d4f21006b0b1971020705dfce6d5284278",
+      "local_1s.jsonl_sha256": "abb5e35cef0bc5a4423b2e93fa6bd096dccad7f68d5f38d789bd80a426ebc5dc"
+    }
+  ],
+  "cohort_sha256": "416abaa9fefbed4a0e06d9a5973e1b0fff10905a307c518963bb1b504aba99ea",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261115,
+    "method": "percentile",
+    "unit": "source",
+    "within_source": "mean of paired item differences",
+    "ci": "unadjusted descriptive 95%"
+  },
+  "long_proxy_status": "SEPARATE_JOB_PENDING",
+  "audio_calls": 0,
+  "model_calls": 0,
+  "training_steps": 0,
+  "detector_labels_produced": 0,
+  "wall_s": 2.76590261299998,
+  "gpu_h": 0,
+  "outputs": [
+    {
+      "path": "RUN_REGISTRY.csv",
+      "sha256": "9d29edd3bc3708d579af3a99cde8132263a4480838bf56a954f61ec7a1100baf",
+      "bytes": 1051
+    },
+    {
+      "path": "absolute.csv",
+      "sha256": "6d6b22af8d10de6e7ff5924b73183e0a04e1f4e42cf5498c98305f0d67eec56f",
+      "bytes": 36302
+    },
+    {
+      "path": "contrasts.csv",
+      "sha256": "d726aff0858736ff69a88e5f7a88752873c563d0aca8de64ada1100c63d488bf",
+      "bytes": 40007
+    },
+    {
+      "path": "hypotheses.json",
+      "sha256": "3010e71a11a95c48be9933bd99492bb7d823a33a9fe892f08a7d3769a7601653",
+      "bytes": 2885
+    },
+    {
+      "path": "item_deltas.csv",
+      "sha256": "46545ba8d2bbdb580d4b02adb35d2a7e42c3a53df0bfccdd1ec8e7d24bd96c4d",
+      "bytes": 623571
+    },
+    {
+      "path": "seam_peaks.csv",
+      "sha256": "ca7e7c043ef70673c0be35c1e363f501ed16d11e76e39e2e558dc4d73b98435c",
+      "bytes": 18441
+    },
+    {
+      "path": "tests.log",
+      "sha256": "6757928596efdca02c12d131cb1c1e40d61fac4acdb9f60e87cd7175033cad2e",
+      "bytes": 366
+    }
+  ]
+}

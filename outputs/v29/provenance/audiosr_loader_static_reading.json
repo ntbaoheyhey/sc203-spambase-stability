@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-18T08:25:13.529947+00:00",
+  "source_commit": "d312fbab9f0e94087d9f2802d03cf184353cc805",
+  "files": [
+    {
+      "path": "audiosr/pipeline.py",
+      "sha256": "3855f85aef12f66645d6c18bc6222495a4e3d05abad92653e1aac83584db8774"
+    },
+    {
+      "path": "audiosr/__main__.py",
+      "sha256": "e7f38cf28bd3f92c426945ef35e5308e3d3d19fb73da7a2bc0fc0dd7a89b9a70"
+    },
+    {
+      "path": "audiosr/clap/open_clip/model.py",
+      "sha256": "adc392937768af5e1eb0681187d5a97068b439fdabf54d163cdef5b6512baff6"
+    },
+    {
+      "path": "audiosr/latent_diffusion/modules/encoders/modules.py",
+      "sha256": "b3fe443efc349c5d2585410aaed513786cb65dcb733d81ccbc8a4daf7a89f1aa"
+    },
+    {
+      "path": "audiosr/latent_encoder/autoencoder.py",
+      "sha256": "1f8f7c9b5d60062ab6abf05b03bfd0956a4ece654c9591bf5f20d7407fc37fda"
+    }
+  ],
+  "findings": [
+    "seed_everything sets cudnn deterministic and benchmark true; CLI sets float32_matmul_precision high",
+    "RoBERTa branch constructs RobertaModel from config; no pretrained RoBERTa weights load in this branch",
+    "build_model overwrites ckpt_path and calls unrevisioned downloader; future loader must bind exact checkpoint before model construction",
+    "load_state_dict strict=False requires recording missing/unexpected keys in any future probe"
+  ],
+  "classification": "STATIC_SOURCE_READING_NOT_RUNTIME_EVIDENCE",
+  "model_calls": 0,
+  "audio_accessed": false,
+  "scientific_compute_local": false
+}

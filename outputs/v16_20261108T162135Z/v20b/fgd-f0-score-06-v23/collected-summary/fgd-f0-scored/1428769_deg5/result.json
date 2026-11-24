@@ -1,0 +1,70 @@
+{
+  "sample_id": "1428769_deg5",
+  "source_id": "1428769",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "xband",
+    "stereo"
+  ],
+  "prompt": "Even out the EQ. Widen the stereo image.",
+  "clean_sha256": "fbe9d757c22a9169df7946921e069bfe7c2ddb45576dd78082bc703cacd18373",
+  "scores": {
+    "oracle": {
+      "ssim": 0.470288352212179,
+      "visqol": 3.153358023333333
+    },
+    "clean_condition": {
+      "ssim": 0.4703034438302478,
+      "visqol": 3.153373796666667
+    },
+    "noise_condition": {
+      "ssim": 0.47028591523028657,
+      "visqol": 3.1533839433333335
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1428769_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "f365e4424defd0fa640d3a759428ec31c37db12b9fcd3acf5b10a71aa61c9f9a",
+    "shared_perturbed_latent_sha256": "4c77addeb4d5399e96b3ee134e7f7748af7b0ae13c6d78d7e93290368b60601d",
+    "latent_noise_sha256": "32622b40fa1a62716f8c0be1594c2c596a29be5a3a8d462efbdb4e0ba7037c18",
+    "input_sha256": "76cdb326c816c52625083922897378aa2578632cf1ac0b7b5168e8fdfc719de1",
+    "clean_condition_sha256": "519cbc7a56de2e12bcafbbed3afcb678bc6a769bb2fd791dee178b395c6bee79",
+    "noise_condition_sha256": "ece5843bae0a490b056590dfd6e8b801401378bb710aab702e06d14ebfd01545",
+    "input_rms": 0.14606394385150037,
+    "noise_condition_rms": 0.14606394115081456,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "cdbc15a7151a0b21c86ab705c974408da6e1188abfd864028042895feefb0db5",
+    "prompt": "Even out the EQ. Widen the stereo image.",
+    "rendered_hashes": {
+      "oracle": "0b04c1077157b162e641b6e6773913b4fe919e51a14e06349314090cb0f9664b",
+      "clean_condition": "69da21452161616432630e09db8a706920f302a69e8e19f42d903c9cfc04bb31",
+      "noise_condition": "f6d2d4e696f356755d308cf212628fee0bde28583687b691fea26efcdadd1764"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

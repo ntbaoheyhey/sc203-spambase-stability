@@ -1,0 +1,82 @@
+{
+  "sample_id": "1969881_deg7",
+  "source_id": "1969881",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "real",
+    "stereo",
+    "vocal"
+  ],
+  "prompt": "Can you make this audio stereo, please? Remove excess reverb and make it sound cleaner. Increase the vocal presence by enhancing the midrange.",
+  "pairing": {
+    "sample_id": "1969881_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "59aeeae278cb475e67b487f77bf44e3414a2a8a6f2bb6adb16e42ff5872527e5",
+    "shared_perturbed_latent_sha256": "117c97d58631452688338895a64d314e1a621f0724c551b787007fa507918f9a",
+    "latent_noise_sha256": "bca8f2e8dfd85c78cead12eed338795d7736f6afe5539607f2e8cd95fc9bfeb5",
+    "input_sha256": "9b359e9c2ceef201eed006d1435c5d89ecb13a0a21f05c6c23b9b0a7ec0009f3",
+    "clean_condition_sha256": "de4e15250eee9bc290c3513a8e711fc406ff51885780c8620a54c1105b62bd9f",
+    "noise_condition_sha256": "49325d6e6caee0e3f15dac636faa098ae897fc3cb67cfce4737c4ab8b71b5e74",
+    "input_rms": 0.643618542197222,
+    "noise_condition_rms": 0.6436185282270962,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "1b30501c89ae9ee881eff1f8178e0130d1a405e7b22a0780116729affc49ee68",
+    "prompt": "Can you make this audio stereo, please? Remove excess reverb and make it sound cleaner. Increase the vocal presence by enhancing the midrange.",
+    "rendered_hashes": {
+      "oracle": "c251d96f11d24183a1a1026fcc83c0ed0b0ce3732ae3f4803b486890ebb8bd8c",
+      "clean_condition": "75097099a74df99b404f00e3ce34b90f2b3d0396d2a57965e33b153bf3f9afc8",
+      "noise_condition": "345587f9555245c7be198a71d2322ff060333fdea929d22117b8481f3d4b3248"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "1969881_deg7/oracle.wav",
+      "sha256": "70efd9918870a332052a3a0dd30aa15bd9b726e29e0d86b4976bad7e23430ce9",
+      "pre_export_array_sha256": "c251d96f11d24183a1a1026fcc83c0ed0b0ce3732ae3f4803b486890ebb8bd8c",
+      "clipped_samples": 1250,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "1969881_deg7/clean_condition.wav",
+      "sha256": "dca158201d442f0f155e5447f689b09ac3ec8653702673634ac71ca3f8005cc3",
+      "pre_export_array_sha256": "75097099a74df99b404f00e3ce34b90f2b3d0396d2a57965e33b153bf3f9afc8",
+      "clipped_samples": 1248,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "1969881_deg7/noise_condition.wav",
+      "sha256": "cbffba7babdc53ec50fa64b56bbdb1ba85f563ca2b53ac17d057e002f344d4dc",
+      "pre_export_array_sha256": "345587f9555245c7be198a71d2322ff060333fdea929d22117b8481f3d4b3248",
+      "clipped_samples": 1246,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "88cab3e07916a7a31a932aba3f0f3704fcaa8f43f2f3686853c41f1555c2e253",
+  "clean_path": "1969881_deg7/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}

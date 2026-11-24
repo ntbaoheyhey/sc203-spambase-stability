@@ -1,0 +1,164 @@
+{
+  "ear": "cepstrum_2040",
+  "phase": "validation",
+  "accepted_codes": [
+    "E9"
+  ],
+  "calibration": {
+    "E9": {
+      "threshold": 2.0630723950559598e-06,
+      "hit_rate_threshold": 2.0070945600880656e-06,
+      "fit_split": "official_train_C_harmless_controls_only",
+      "n_valid": 200,
+      "expected": 200,
+      "complete_sources": 40,
+      "complete": true,
+      "provisional": false,
+      "severity_boundaries": [
+        0.26285466805129953,
+        0.4168622379434204
+      ]
+    }
+  },
+  "rows": [
+    {
+      "ear": "cepstrum_2040",
+      "code": "E9",
+      "substrate": "C",
+      "level": 0,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 360,
+      "n_swap_valid": 360,
+      "pass_medium": false
+    },
+    {
+      "ear": "cepstrum_2040",
+      "code": "E9",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 360,
+      "n_swap_valid": 360,
+      "pass_medium": true,
+      "gate_reasons": []
+    },
+    {
+      "ear": "cepstrum_2040",
+      "code": "E9",
+      "substrate": "C",
+      "level": 2,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 360,
+      "n_swap_valid": 360,
+      "pass_medium": false
+    },
+    {
+      "ear": "cepstrum_2040",
+      "code": "E9",
+      "substrate": "Cv",
+      "level": 0,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.295,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 400,
+      "n_swap_valid": 400,
+      "pass_medium": false
+    },
+    {
+      "ear": "cepstrum_2040",
+      "code": "E9",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.295,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 400,
+      "n_swap_valid": 400,
+      "pass_medium": true,
+      "gate_reasons": []
+    },
+    {
+      "ear": "cepstrum_2040",
+      "code": "E9",
+      "substrate": "Cv",
+      "level": 2,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.295,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 400,
+      "n_swap_valid": 400,
+      "pass_medium": false
+    }
+  ],
+  "order_rule": "first_randomized_presentation; independently reversed audit; missing swap counts inconsistent",
+  "bootstrap": {
+    "unit": "source",
+    "paired": true,
+    "n": 2000,
+    "seed": 20261115
+  },
+  "limitations": [
+    "TRAIN sensitivity is not agreement on TEST",
+    "no human listening"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-07T15:55:22.534713+00:00",
+  "results": [
+    {
+      "test": "bash_syntax",
+      "pass": true
+    },
+    {
+      "test": "dry_no_writes",
+      "pass": true
+    },
+    {
+      "test": "once_namespace",
+      "pass": true
+    },
+    {
+      "test": "singleton",
+      "pass": true
+    },
+    {
+      "test": "STOP_owner_cleanup",
+      "pass": true
+    },
+    {
+      "test": "write_scope",
+      "pass": true
+    },
+    {
+      "test": "forbidden_commands",
+      "pass": true
+    }
+  ],
+  "script": {
+    "path": "tools/overnight_reminder.sh",
+    "sha256": "0883b3cc3e9d5a7ad8e3baa7e038f95eadbc791c717f3550208376cd80258f5a"
+  },
+  "helper": {
+    "path": "tools/overnight_snapshot.py",
+    "sha256": "aa286e468e4d7eadede412369402aac1b60020fba98e1e2f14b319ca2b3de194"
+  },
+  "shellcheck": "not yet established",
+  "push_mode": "none",
+  "cadence": "real45/60minute cadence not yet observed"
+}

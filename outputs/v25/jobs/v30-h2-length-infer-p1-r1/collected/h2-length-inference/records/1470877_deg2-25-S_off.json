@@ -1,0 +1,100 @@
+{
+  "config": {
+    "mode": "OFFICIAL",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": false,
+    "stitch": "official",
+    "save_chunks": true,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 10
+  },
+  "input_frames": 1102500,
+  "decoded_frames": [
+    1320960,
+    1320960
+  ],
+  "stitched_frames": 2200920,
+  "output_frames": 1102500,
+  "common_frames": 1102500,
+  "starts": [
+    0,
+    882000
+  ],
+  "n_chunks": 2,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.10836731099993813,
+    "vae_encode_s": 3.1581513069999687,
+    "inference_s": 3.4316983089999553,
+    "vae_decode_s": 4.055728734000013,
+    "carry_encode_s": 0.5651537080000253,
+    "stitch_s": 0.008536121000020103
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        2,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 0.7600723505020142,
+      "peak": 4.876049518585205,
+      "clamp_hits": 13164,
+      "over_range": 13164,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.04861976206302643,
+      "peak": 0.4543183445930481,
+      "clamp_hits": 0,
+      "over_range": 0,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 1,
+      "input_start": 882000,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.019843589514493942,
+      "peak": 0.28956422209739685,
+      "clamp_hits": 0,
+      "over_range": 0,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 11.336470241000029,
+  "run_id": "c15605dbd1764833ab69b60e53ab75e4",
+  "export_s": 0.041075214999978016,
+  "pipeline_s_including_export": 11.377545456000007
+}

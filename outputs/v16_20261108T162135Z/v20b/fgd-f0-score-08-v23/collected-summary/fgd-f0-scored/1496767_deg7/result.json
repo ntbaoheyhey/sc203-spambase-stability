@@ -1,0 +1,71 @@
+{
+  "sample_id": "1496767_deg7",
+  "source_id": "1496767",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mix",
+    "stereo",
+    "bright"
+  ],
+  "prompt": "Please, reduce the strong echo in this song. Make the sound more vivid and lively. Disentangle the left and right channels to give this song a stereo feeling.",
+  "clean_sha256": "1f0e4a5f53d25f9543bdd263490a9ac75205faa45fb411a0d683bc35454795af",
+  "scores": {
+    "oracle": {
+      "ssim": 0.43721365795895367,
+      "visqol": 3.2706289933333337
+    },
+    "clean_condition": {
+      "ssim": 0.43722816841368867,
+      "visqol": 3.2706888633333335
+    },
+    "noise_condition": {
+      "ssim": 0.43720880834375525,
+      "visqol": 3.2706253600000004
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1496767_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "410eaee0875f2d187cdb45d9ccabb614023a23c34196b148c608c343246c9b52",
+    "shared_perturbed_latent_sha256": "16b0f69ee4a7962c03ac7736ee3cc849f0af6d8f22e6131ca83c8c4c0328880f",
+    "latent_noise_sha256": "495304e5dbf88742da1ff14f0080432f0a0f5034db33caafe44b53e7a867d8c4",
+    "input_sha256": "896b6f66be1727c74482f31e6b9a8e70948345030a9029dd1e80b62354d72943",
+    "clean_condition_sha256": "af135500650422e447fdd76a66dbddf48f8d42192280e0b29c5149519572ef58",
+    "noise_condition_sha256": "86197682cf4233704eb4f0a32332698d7a32c0ca41dc1c60e14c9fcf03aeb16d",
+    "input_rms": 0.13731899462891423,
+    "noise_condition_rms": 0.13731899435519535,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "fb599216ce72adce38375cf61f12657265dff5c20761ccc77d8f28161a0d0948",
+    "prompt": "Please, reduce the strong echo in this song. Make the sound more vivid and lively. Disentangle the left and right channels to give this song a stereo feeling.",
+    "rendered_hashes": {
+      "oracle": "6efcf66bc6106652ca7393fe32aadd7cf2dad982337737359385bc61e047a8f4",
+      "clean_condition": "117879e1cdbba1106cfe63505cfef9cbe5148fde0caae18f0de4a1b05662d6de",
+      "noise_condition": "a46a50ca29dd815426c7a91d36d6d20da3dc1ba7204052f19dcf540f08094423"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "source_id": "1907832",
+  "row_id": "1907832_deg7",
+  "inner_split": "train",
+  "vocal_label": "vocal",
+  "sample_rate": 44100,
+  "target_sample_rate": 44100,
+  "clip_start": 66,
+  "clip_end": 96,
+  "types": [
+    "comp",
+    "real",
+    "xband"
+  ],
+  "groups": [
+    "Dynamics",
+    "Reverb",
+    "EQ"
+  ],
+  "hidden_clipping": [
+    true,
+    5
+  ],
+  "prompt": "Remove the echo! Can you please correct the equalization? Can you fix the strong compression effect in this audio by expanding the dynamic range?",
+  "degradation_tracking": {
+    "EQ": [
+      "xband",
+      [
+        9,
+        [
+          2,
+          -1,
+          5,
+          1,
+          -6,
+          -1,
+          -1,
+          -3,
+          -2
+        ]
+      ]
+    ],
+    "Dynamics": [
+      "comp",
+      [
+        -39,
+        29.3,
+        134,
+        166,
+        22.2
+      ]
+    ],
+    "Reverb": [
+      "real",
+      [
+        0,
+        "elveden_1a_marble_hall"
+      ]
+    ],
+    "Amplitude": [],
+    "Stereo": []
+  },
+  "metadata_shard": "01320.json",
+  "row_ordinal_zero_based": 62,
+  "metadata_row_sha256": "a0a6f8d76664091d36c2c1afe84c81ef68854d97e999d38e317589d4289c98df",
+  "split": "DEV_FIT",
+  "global_index": 122583,
+  "X_flac_sha256": "ff215cd05d9fc4bc8c203e76939563a0a3a262939e965b221805ac2170e20daf",
+  "X_pcm_float32_sha256": "4bc93af8458b1fe58ecd96e787b8f1a9018552a476fb65b2134080327954fc6c",
+  "C_flac_sha256": "cbbb08452a0d8e8fa6b14837a7fd34de7b4413ace65f02a16ea4825858175549",
+  "C_pcm_float32_sha256": "e3c44f792d4c97b4149aa9b893f415452e300e169d567ff59ae44d2ce46a8027",
+  "channels": 2,
+  "frames": 1323000,
+  "score_support": [
+    0,
+    1320960
+  ],
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "files": [
+    {
+      "name": "C.flac",
+      "sha256": "cbbb08452a0d8e8fa6b14837a7fd34de7b4413ace65f02a16ea4825858175549",
+      "bytes": 2973973
+    },
+    {
+      "name": "X.flac",
+      "sha256": "ff215cd05d9fc4bc8c203e76939563a0a3a262939e965b221805ac2170e20daf",
+      "bytes": 3565381
+    }
+  ]
+}

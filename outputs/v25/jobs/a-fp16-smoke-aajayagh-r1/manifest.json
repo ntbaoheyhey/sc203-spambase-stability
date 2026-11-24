@@ -1,0 +1,128 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v25-a-fp16-smoke-aajayagh-r1",
+  "code_commit": "1ba7cb2fada79e1d424b9a5951bf63196bf498e7",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-sweep-p02-aajayagh-r1/run.py",
+      "sha256": "8601f3948d46a135f60712cf6d3fab37942d2c253f7fe69f600788a643755bce"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json",
+      "sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b"
+    },
+    {
+      "ref": "docs/v25/learn/A_FP16_REPAIR.md",
+      "sha256": "defb9f81c73276ef4cd96e34ddc12cb0672be87a9c34b4633614c0dbb83f71b5"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "a_inference_worker.py": "99b42bf120e8d6f0ca13822900e54caa7537a2c116975552d1b4f36758111559",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "legacy_core.py": "87070140736f717828e651e76db98ac6fee2e870e856b5b18201c7b0e62d3c1d",
+    "a_fp16_smoke_worker.py": "9958dc9c379a4d3bc1088f425dadac92de5c9a5808e1b07319d9b02acf418fd8",
+    "test_engine.py": "81820aa1f7090cfe2f4c8492ab3255d2a2a4faf266fded794678ea0d9a1ae496"
+  },
+  "script_sha256": "368c2db9c25aebbd597fce525c409bf65b28ca6857817b576ed19e33d994aed6",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/a-fp16-smoke/RUN_REGISTRY.csv",
+      "bytes": 15880,
+      "sha256": "2360118e3810320f63a2f265d0bf8f2e0733e6285181fca4a5bd8d42b7f7c4c0"
+    },
+    {
+      "path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/a-fp16-smoke/result.json",
+      "bytes": 3956,
+      "sha256": "1418c73ec0844e5e561ae84ce3f4860c2997903d3dd72025dfbddaaabe0b77ae"
+    },
+    {
+      "path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/a-fp16-smoke/worker0.json",
+      "bytes": 1750,
+      "sha256": "f97b71b833d94831ff87d3abe9368c0aecc6a9e2008b73c9259a8fbf35c6a205"
+    },
+    {
+      "path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/a-fp16-smoke/worker0.jsonl",
+      "bytes": 1240,
+      "sha256": "406b9f2d5a8738876d87c1cf54bc86a249f912c8bb4005b8f9bf17b53bb3dc0a"
+    },
+    {
+      "path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/a-fp16-smoke/worker1.json",
+      "bytes": 1750,
+      "sha256": "ea277a98e66bed2c8aa79c688b7249bf19f17312b35bc1dc391393588a803157"
+    },
+    {
+      "path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/a-fp16-smoke/worker1.jsonl",
+      "bytes": 1240,
+      "sha256": "12447b1eb7f4ebd9aa4291982d06a3b78449088cae08b13518340b6bddb1c184"
+    },
+    {
+      "path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/engine-tests.log",
+      "bytes": 308,
+      "sha256": "2b739f7b8b2b3e7cb791eabbec9dbc701d6d337d1e7584a5471c47fc29cb352c"
+    },
+    {
+      "path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-15T18:08:36.901288+00:00",
+  "end_utc": "2026-11-15T18:15:12.164994+00:00",
+  "gpu_hours": 0.08196341690777777,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 900,
+  "attempt": 1,
+  "created_utc": "2026-11-15T18:06:54.250853+00:00",
+  "result_path": "a-fp16-smoke/result.json",
+  "collect_roots": [
+    "a-fp16-smoke",
+    "engine-tests.log",
+    "runtime-lock.json"
+  ],
+  "phase_a_extra": {
+    "projection_sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b",
+    "purpose": "FP16 initialization regression",
+    "cap_quota_hours": 0.25
+  },
+  "submission_commit": "c67d2d10f7493543cbf8e4627192cc76973be565",
+  "capacity_before": {
+    "observed_utc": "2026-11-15T18:08:35.921351+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p01-aajayagh-r1",
+        "status": "QUEUED"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-15T18:08:36.900906+00:00",
+    "used_hours": 0.953495,
+    "reserved_hours": 0.0,
+    "available_hours": 29.046505
+  },
+  "quota_hours_cap": 0.25,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145241965,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T18:15:07.146083+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-15T18:15:07.147836+00:00",
+    "used_hours": 1.0091625,
+    "reserved_hours": 0.0,
+    "available_hours": 28.9908375
+  },
+  "account_quota_used_delta_hours": 0.05566749999999998,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_only_outputs": []
+}

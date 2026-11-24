@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-20T13:09:11.386908+00:00",
+  "c3_commit": "2660ea5c0103021e97723e6d0155a6d072f7b6c3",
+  "private_source": {
+    "ref": "vanthinhh/sc203-c3-v33-e0-reference-full-r1",
+    "id": 146200120,
+    "private": true,
+    "version": 1,
+    "source_sha256": "90c6225fadcf6c5abc6c4f2c6aeb7573d796c2b9aad39ccf92c82a96b0942c76"
+  },
+  "result_sha256": "31dfe57800ecc848472a4261efda0d692162e73e99cff534f94caf657ffda4d6",
+  "result_bytes": 539052,
+  "score_results": [
+    {
+      "job": "c3-v33-reference28-full-r3",
+      "path": "c3-v33-devfit-scores/result.json",
+      "sha256": "eb5a058571c903109227de027f3d902540fe09bb4478292dabfe4908881ca628"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/e0_power_v33.py": "984bb066a71b0b8ff9bf30159474d3d03c0c31e4211f705d87d4736cca553d09"
+  },
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "n_sources": 4,
+  "n_pairs": 28,
+  "tables": 81,
+  "covariance_tables": 27,
+  "source_deltas": 159,
+  "bootstrap_draws": 10000,
+  "seed": 20261120,
+  "unit": "Source; equal mean of eligible paired variants within source, then equal source means",
+  "variance_scope": "Between-source baseline proxy contrasts; not repeat/numerical noise or measured IAD variance",
+  "alpha_scope": "Planning sensitivity only; does not authorize gate reuse or claim FWER control",
+  "joint_go_power": "NOT_ESTIMATED; detect power alone cannot satisfy the joint threshold and NI rule",
+  "unestimated": [
+    "Whole-functional FAD",
+    "Matched-PQ frontier",
+    "Joint-GO with Holm and all quality/type NI",
+    "Perceptual justification of NI margins",
+    "Fresh gate panels and reserve allocation"
+  ],
+  "controls": {
+    "noncentral_t_minimum_n_search": {
+      "status": "ESTIMATED",
+      "n": 27,
+      "power": 0.8118315517081682,
+      "previous_n_power": 0.7980537143957398,
+      "normal_approximation_n": 25
+    },
+    "central_null_size_max_error": 1.0202411832027636e-12
+  },
+  "files": {
+    "overall.json": "d7a2518d50e2971a9ff7f2882dd1588c1833b303651103cf7fcd6100054fbac1",
+    "result.json": "31dfe57800ecc848472a4261efda0d692162e73e99cff534f94caf657ffda4d6",
+    "tables.csv": "cae5fa1fee75f0349f72fd4a064a98b008e129b439847ee741448fd04b2ad680",
+    "source_deltas.csv": "2dcd77859ae650a3ee092246d34380afea5c2fd3e478f28b0ace8f42cab74666"
+  },
+  "numerical_aggregation_performed": false,
+  "local_audio_reads": 0,
+  "gate_eligible": false,
+  "panel_selected": false,
+  "prior_e0_324_tables_preserved_separately": true,
+  "scope": "E0 supplement copied from C3; same reference cohort, not independent evidence"
+}

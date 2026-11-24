@@ -1,0 +1,178 @@
+{
+  "config": {
+    "mode": "OFFICIAL",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": false,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1320960,
+    1320960
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1323000,
+  "starts": [
+    0,
+    882000
+  ],
+  "n_chunks": 2,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 3.6355934339999294,
+    "inference_s": 4.233394457000031,
+    "vae_decode_s": 5.093763459000002,
+    "carry_encode_s": 0.633774915999993,
+    "stitch_s": 0.03233901800001604
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        2,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 0.9416323900222778,
+      "peak": 5.245387077331543,
+      "clamp_hits": 20987,
+      "over_range": 20987,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.23542344570159912,
+      "peak": 1.0,
+      "clamp_hits": 21,
+      "over_range": 0,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 1,
+      "input_start": 882000,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.1366754025220871,
+      "peak": 1.0,
+      "clamp_hits": 13,
+      "over_range": 0,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 13.635302970999987,
+  "run_id": "c290d894951742768fe26585b0aaa5ad",
+  "policy": "L5",
+  "policy_s": 0.5508432930000708,
+  "raw_decoder_ranges": [
+    {
+      "chunk": 0,
+      "raw": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 143,
+          "at_or_above_one": 143,
+          "peak": 1.11384117603302,
+          "excess_squared_sum": 0.16737811267375946
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 42,
+          "at_or_above_one": 42,
+          "peak": 1.0707675218582153,
+          "excess_squared_sum": 0.03106769174337387
+        }
+      },
+      "post_policy": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 0,
+          "at_or_above_one": 21,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 0,
+          "at_or_above_one": 9,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        }
+      }
+    },
+    {
+      "chunk": 1,
+      "raw": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 42,
+          "at_or_above_one": 42,
+          "peak": 1.0574268102645874,
+          "excess_squared_sum": 0.023271679878234863
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 0,
+          "at_or_above_one": 0,
+          "peak": 0.0017254232661798596,
+          "excess_squared_sum": 0.0
+        }
+      },
+      "post_policy": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 0,
+          "at_or_above_one": 13,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 0,
+          "at_or_above_one": 0,
+          "peak": 0.0017254232661798596,
+          "excess_squared_sum": 0.0
+        }
+      }
+    }
+  ],
+  "runtime_scope": "Engine wall includes decode hook, range diagnostics and limiter invocation",
+  "export_s": 0.05024405000006027,
+  "arm": "carry_L5",
+  "source_id": "1892980",
+  "selection_half": false,
+  "pipeline_s_including_export": 13.685547021000048
+}

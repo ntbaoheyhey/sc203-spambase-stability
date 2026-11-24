@@ -1,3 +1,5 @@
+> **Cập nhật 03/11/2026:** TA/nhóm đã đồng ý đề tài và chọn official SonicMasterDataset, GPU Kaggle T4 ×2. Nội dung MUSDB/chờ duyệt/ngân sách dưới đây là lịch sử, không dùng để chạy. Protocol và code hiện hành: [Kaggle runbook](../kaggle/README.md), [amendment](../kaggle/AMENDMENT.md).
+
 # Preregistration v4 — SonicMaster refinement, chưa chạy thật
 
 Bản hiện hành thay H2 preregistration trước clarification. **Anchor paper: SonicMaster, ICML 2026, A***. Rank áp dụng cho paper gốc. Commit proposal không cấp phép chạy baseline/model. Chưa có training/inference experiment cho hướng này.

@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-20T02:03:11.921086+00:00",
+  "status": "PASS",
+  "tests": 15,
+  "scope": "metadata-only behavioral guards; no audio/model/metric compute",
+  "command": "shared-read-only-python -B -m unittest discover -s tests/lanes/c2 -p test_guards.py -v",
+  "test_sha256": "75048fa1ff0f74c45ea23f887fde3b313fae63add4b9e66cc437eb1ad56645f5",
+  "source_hashes": {
+    "dispatch_io_c2.py": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad",
+    "account_pool_c2.py": "fef6248cba04da1e71dc747b251212dd4894a7b0675afa2a140fd9eaf3c7aa24",
+    "authority_c2.py": "f12be151edd367c8d4df6c78af143398c113ebfb89d792231ef21238bfb53f06",
+    "job_c2.py": "602e59a5648ed7c0b72ec205b5540ea2cea2d5c783945e5c7674cabb042371ca",
+    "dispatch_c2.py": "5a8bd89897bc319f6767eca71ddd2886c4b55e8fd3a586cb47fb53be44fb932d",
+    "live_capacity_c2.py": "229fe26bd78328ff8a99d7e8b8a11ef7d34e3d61a92fd0fa4db0f81da9190014",
+    "bootstrap_worker.py": "a2ea609ec13623715c49389702f37575c75474ab50e6ca6bcd9a1acbc905c3dd"
+  },
+  "new_guards": [
+    "missing canonical IAM lock fails without creating a lock",
+    "existing read-only canonical lock preserves inode and bytes"
+  ]
+}

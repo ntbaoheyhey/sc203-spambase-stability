@@ -1,0 +1,69 @@
+{
+  "sample_id": "1580452_deg4",
+  "source_id": "1580452",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "airy"
+  ],
+  "prompt": "Make this sound more fresh and airy by emphasizing the high end frequencies.",
+  "clean_sha256": "39ace411beaf8b56ed06874b43ac7e73d57ca878e54345f8d9b463d5657839a1",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5365628403374576,
+      "visqol": 3.558530473333333
+    },
+    "clean_condition": {
+      "ssim": 0.5365670996175791,
+      "visqol": 3.5585229033333334
+    },
+    "noise_condition": {
+      "ssim": 0.5365495729541603,
+      "visqol": 3.5587658533333335
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1580452_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6e562ce30a8d78f4deeb0789087d8dd8056ff819e91df26eeff0d1332672b892",
+    "shared_perturbed_latent_sha256": "e39e59da01d1deec426a3c11c5912037da1222c5280e0c6cf0344a9c868a7767",
+    "latent_noise_sha256": "a52da18530fbc09163d7759c72896f8a52985306f1de02c081f66106e2e50de0",
+    "input_sha256": "748b664c3a4f3b35283f36dd4717a56fe5d3121f6a15c024d85e2881ee00d31b",
+    "clean_condition_sha256": "fac4292af406473f02435ba8501ba9ee439cad3ab7b70b7dafa09f55d0875c8f",
+    "noise_condition_sha256": "6fee89cffea84b88d300ff14d436d7967abef20c4ffb8b1f73b68a344e353a6c",
+    "input_rms": 0.1997860211558174,
+    "noise_condition_rms": 0.19978601981462848,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "5767204f379a0a5e5c08df4ebf121cb6713caef76db7d184fdb1b79e076d8af4",
+    "prompt": "Make this sound more fresh and airy by emphasizing the high end frequencies.",
+    "rendered_hashes": {
+      "oracle": "fbfda8400b5733587a19c342b6540891714ba29c376e62f8cf70d3d1d572862a",
+      "clean_condition": "d77c1ec5a2650c0c76d035326f28b1bf875e957d4c2d4d5967b283c04ecb845e",
+      "noise_condition": "dcf983f8839b101c418604c9131f7a9982d77fda403b8849e7c529ca46389400"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

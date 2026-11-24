@@ -1,0 +1,178 @@
+{
+  "config": {
+    "mode": "OFFICIAL",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": false,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1320960,
+    1320960
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1323000,
+  "starts": [
+    0,
+    882000
+  ],
+  "n_chunks": 2,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 3.6044522959999767,
+    "inference_s": 4.209094649000008,
+    "vae_decode_s": 4.5408471109998345,
+    "carry_encode_s": 0.6344281460000047,
+    "stitch_s": 0.031245333000015307
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        2,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 0.9416323900222778,
+      "peak": 5.245387077331543,
+      "clamp_hits": 20987,
+      "over_range": 20987,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.23608314990997314,
+      "peak": 1.0,
+      "clamp_hits": 143,
+      "over_range": 0,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 1,
+      "input_start": 882000,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.1370670050382614,
+      "peak": 1.0,
+      "clamp_hits": 42,
+      "over_range": 0,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 13.027347796999948,
+  "run_id": "820696ebf86a448b91d5d5802ba6e282",
+  "policy": "hard",
+  "policy_s": 0.012877870000011171,
+  "raw_decoder_ranges": [
+    {
+      "chunk": 0,
+      "raw": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 143,
+          "at_or_above_one": 143,
+          "peak": 1.11384117603302,
+          "excess_squared_sum": 0.16737811267375946
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 42,
+          "at_or_above_one": 42,
+          "peak": 1.0707675218582153,
+          "excess_squared_sum": 0.03106769174337387
+        }
+      },
+      "post_policy": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 0,
+          "at_or_above_one": 143,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 0,
+          "at_or_above_one": 42,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        }
+      }
+    },
+    {
+      "chunk": 1,
+      "raw": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 42,
+          "at_or_above_one": 42,
+          "peak": 1.05772066116333,
+          "excess_squared_sum": 0.023705869913101196
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 0,
+          "at_or_above_one": 0,
+          "peak": 0.0017275008140131831,
+          "excess_squared_sum": 0.0
+        }
+      },
+      "post_policy": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 0,
+          "at_or_above_one": 42,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 0,
+          "at_or_above_one": 0,
+          "peak": 0.0017275008140131831,
+          "excess_squared_sum": 0.0
+        }
+      }
+    }
+  ],
+  "runtime_scope": "Engine wall includes decode hook, range diagnostics and limiter invocation",
+  "export_s": 0.04835904899994148,
+  "arm": "carry_hard",
+  "source_id": "1892980",
+  "selection_half": false,
+  "pipeline_s_including_export": 13.075706845999889
+}

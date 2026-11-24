@@ -1,0 +1,77 @@
+{
+  "utc": "2026-11-07T08:27:01.667089+00:00",
+  "corrects_receipt": "outputs/v8_20261107T051659Z/status-check-20261107T082626Z.json",
+  "corrects_receipt_sha256": "b9c2a3271f7faa5f61e97c1f2dc34d738f39471b6303130df7e3dc8637ff7cad",
+  "correction_scope": [
+    "processes",
+    "process_counts",
+    "duplicate_detected"
+  ],
+  "reason": "Initial ps comm column was truncated to /opt/homebrew/Ce; filtering that column incorrectly returned zero processes. These zero counts must not be used. Full args and per-PID cwd independently checked here. Prior receipt preserved unchanged. Input/archive/lock hash checks are unaffected.",
+  "processes": [
+    {
+      "pid": 4531,
+      "ppid": 99579,
+      "state": "S",
+      "elapsed": "01:04:38",
+      "command": "scripts/v8/private_inputs_shard.py --index 2",
+      "cwd_matches_worktree": true
+    },
+    {
+      "pid": 9210,
+      "ppid": 44002,
+      "state": "Ts",
+      "elapsed": "52:27",
+      "command": "scripts/v8/resume_after_upload.py",
+      "cwd_matches_worktree": true
+    },
+    {
+      "pid": 11544,
+      "ppid": 44002,
+      "state": "Ss",
+      "elapsed": "40:35",
+      "command": "scripts/v8/continue_analysis.py",
+      "cwd_matches_worktree": true
+    },
+    {
+      "pid": 99120,
+      "ppid": 44002,
+      "state": "Ss",
+      "elapsed": "01:26:22",
+      "command": "scripts/v8/recover_input_upload.py --index 1",
+      "cwd_matches_worktree": true
+    },
+    {
+      "pid": 99579,
+      "ppid": 44002,
+      "state": "Ss",
+      "elapsed": "01:24:54",
+      "command": "scripts/v8/prepare_shard_when_ready.py --index 2",
+      "cwd_matches_worktree": true
+    }
+  ],
+  "process_counts": {
+    "recover_input_upload.py": 1,
+    "private_inputs_shard.py": 1,
+    "resume_after_upload.py": 1,
+    "continue_analysis.py": 1,
+    "continue_r2.py": 0,
+    "fetch_inputs.py": 0,
+    "prepare_shard_when_ready.py": 1
+  },
+  "duplicate_detected": false,
+  "launcher_state": "Ts",
+  "gpu_submission_intents_local": [],
+  "remote_gpu_inventory_checked_this_turn": false,
+  "uploads": {
+    "1": {
+      "upload.json": false,
+      "verified.json": false
+    },
+    "2": {
+      "upload.json": false,
+      "verified.json": false
+    }
+  },
+  "actions": "Read-only process correction; no signals, uploads, GPU, or retry."
+}

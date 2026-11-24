@@ -1,0 +1,81 @@
+{
+  "sample_id": "1531469_deg5",
+  "source_id": "1531469",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "stereo",
+    "big"
+  ],
+  "prompt": "Bring a sense of space and dimension in the mix. Remove the church effect, please, lol.",
+  "pairing": {
+    "sample_id": "1531469_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6e5413ea2d250034e61fcd77694c5c97f6ba06526e0be5ecb6efccb93631de72",
+    "shared_perturbed_latent_sha256": "6c7d4c906a47222d8d2412157fefca09300deccc19464415b5933a496fc3fa99",
+    "latent_noise_sha256": "efd6142b171d953ade520bcad381e2c64f370fdc4cd6db3d042da9c066e09fe7",
+    "input_sha256": "c0f8ba69718f361c262ffda77289b8c149171367c7698677aa1905ba929d6726",
+    "clean_condition_sha256": "a80e572210ac74fdd16068ffc41066b6c6c4d0068c43974a4c075f56a2fb9235",
+    "noise_condition_sha256": "ac284ffacb7eb1894c4a04c9c30063814eb076508614cb6cbbeab9debc3b610b",
+    "input_rms": 0.0932485488782149,
+    "noise_condition_rms": 0.09324855135345941,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "9b6318d0162efa685cee8bc5b4a10536263a7469fcdc5d44b9bdda6a898dc565",
+    "prompt": "Bring a sense of space and dimension in the mix. Remove the church effect, please, lol.",
+    "rendered_hashes": {
+      "oracle": "a0737e9a58810fc0d5ab833f66ffc6a2f8bca45751b91faba5c9ca5d3123bf95",
+      "clean_condition": "c4207aec7192190a21c22b576f62f90c145bdbdd0bacbc27dede15c27a58ab92",
+      "noise_condition": "f6a7f109fb432863254ea42b6607856b6e004edb517b12dd77ded5ec9017ce21"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "1531469_deg5/oracle.wav",
+      "sha256": "494954e047820b56289e9b543ad7884c08aafb37830b1cde49eae025dc69fca4",
+      "pre_export_array_sha256": "a0737e9a58810fc0d5ab833f66ffc6a2f8bca45751b91faba5c9ca5d3123bf95",
+      "clipped_samples": 648,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "1531469_deg5/clean_condition.wav",
+      "sha256": "8a8d73ba726dd9e05bcb0e9c44bd7bc3b53b54d1c7fa82257cf99eef814a8425",
+      "pre_export_array_sha256": "c4207aec7192190a21c22b576f62f90c145bdbdd0bacbc27dede15c27a58ab92",
+      "clipped_samples": 649,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "1531469_deg5/noise_condition.wav",
+      "sha256": "96ac55851ef175c4a0a07e26f26c2d86935539747bdb40450aec84f1464d9187",
+      "pre_export_array_sha256": "f6a7f109fb432863254ea42b6607856b6e004edb517b12dd77ded5ec9017ce21",
+      "clipped_samples": 647,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "f85fb0690786100e7023ddf16a4aeb287dcdbcb39013b10014f3d6761a969ef7",
+  "clean_path": "1531469_deg5/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}

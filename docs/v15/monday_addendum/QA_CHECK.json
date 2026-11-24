@@ -1,0 +1,286 @@
+{
+  "utc": "2026-11-08T02:05:13.961144+00:00",
+  "status": "PASS",
+  "scope": "Separate v15 Monday addendum; not Final Z",
+  "numeric_claims_verified": 46,
+  "all_numeric_claims_present_in_pdf": true,
+  "pdf_pages": 2,
+  "pdf": {
+    "path": "output/pdf/sc203_monday_v15_addendum.pdf",
+    "sha256": "3f116b44036ec94c57f6b4486ca45c3530cf04348cf822601d7a1e415417b362"
+  },
+  "source": {
+    "path": "docs/v15/monday_addendum/ADDENDUM.md",
+    "sha256": "3896c30e648beebc4d9027291d8d9780392ae9c30bf259f6b5e1d59c9ce3e5be"
+  },
+  "visual_review": {
+    "status": "PASS",
+    "reviewer": "assistant visual inspection of both rendered pages",
+    "pages": [
+      {
+        "path": "outputs/v15_20261107T234821Z/local-only/addendum-visual-review/page-1.png",
+        "sha256": "13997a89eeec3b27e6ff0ec8118c010c760ec9595587510500dd4e7f74321bfc"
+      },
+      {
+        "path": "outputs/v15_20261107T234821Z/local-only/addendum-visual-review/page-2.png",
+        "sha256": "1164730e14796c622f08b0c0f56fbb52493995d7e6441d8cd11bb451779a8a99"
+      }
+    ],
+    "checks": [
+      "Vietnamese glyphs intact",
+      "tables and text within margins",
+      "no clipping or overlap",
+      "headers and page numbers readable"
+    ]
+  },
+  "second_model_report_checks": [
+    {
+      "kind": "second_model_metrics",
+      "method": "Copy",
+      "pass": true
+    },
+    {
+      "kind": "second_model_metrics",
+      "method": "SonicMaster",
+      "pass": true
+    },
+    {
+      "kind": "second_model_metrics",
+      "method": "Loudness_DSP",
+      "pass": true
+    },
+    {
+      "kind": "second_model_metrics",
+      "method": "Apollo_T4",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Loudness_DSP",
+      "metric": "mel_ssim",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Loudness_DSP",
+      "metric": "mr_stft",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Loudness_DSP",
+      "metric": "lsd",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Loudness_DSP",
+      "metric": "si_sdr",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Loudness_DSP",
+      "metric": "pq",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Apollo_T4",
+      "metric": "mel_ssim",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Apollo_T4",
+      "metric": "mr_stft",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Apollo_T4",
+      "metric": "lsd",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Apollo_T4",
+      "metric": "si_sdr",
+      "pass": true
+    },
+    {
+      "kind": "second_model_noop",
+      "method": "Apollo_T4",
+      "metric": "pq",
+      "pass": true
+    }
+  ],
+  "v14_preservation": [
+    {
+      "path": "docs/v14/monday/BAO_CAO_THU_HAI.md",
+      "expected_sha256": "0db748b78ad5a22e9a806aa7b4892f0c394851d08c474842198a03abd75646f5",
+      "sha256": "0db748b78ad5a22e9a806aa7b4892f0c394851d08c474842198a03abd75646f5",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/FIGURE_MANIFEST.json",
+      "expected_sha256": "d6504376d32ed107e4c31cfe808179a8b02f53eba3ac1b6caa51f92502876285",
+      "sha256": "d6504376d32ed107e4c31cfe808179a8b02f53eba3ac1b6caa51f92502876285",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/ONE_PAGE_SUMMARY.md",
+      "expected_sha256": "3e0e9c6bc9de8c185ad68b7cd8cf04037975fd822a4b23ef38b159d907725eef",
+      "sha256": "3e0e9c6bc9de8c185ad68b7cd8cf04037975fd822a4b23ef38b159d907725eef",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/QA_CHECK.json",
+      "expected_sha256": "ec0e68692e5516f12bd3ac587c0e155f7f0ffa6df86cb7c411e42ed67eb3775f",
+      "sha256": "ec0e68692e5516f12bd3ac587c0e155f7f0ffa6df86cb7c411e42ed67eb3775f",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/README.md",
+      "expected_sha256": "fc821ffce573950158d4d6718bd695f2d5e5b05489eb3266d3d1e7047ab6535f",
+      "sha256": "fc821ffce573950158d4d6718bd695f2d5e5b05489eb3266d3d1e7047ab6535f",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/SLIDES_OUTLINE.md",
+      "expected_sha256": "13967b787a620bd5d25596deb516e520dba6eceed99884dc555d1f1a19d57903",
+      "sha256": "13967b787a620bd5d25596deb516e520dba6eceed99884dc555d1f1a19d57903",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/01_pareto.csv",
+      "expected_sha256": "12e497f3b487f65e459e83ea2f2aafa267b1ebb264b3c0400b4420f31eb6266e",
+      "sha256": "12e497f3b487f65e459e83ea2f2aafa267b1ebb264b3c0400b4420f31eb6266e",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/01_pareto.png",
+      "expected_sha256": "0049132dbd6a5e74b6f95f8be4c4c9611115fe0d7076b45bb9ca4974630d655d",
+      "sha256": "0049132dbd6a5e74b6f95f8be4c4c9611115fe0d7076b45bb9ca4974630d655d",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/02_blend.csv",
+      "expected_sha256": "6b83cff4652e29ec727ebf5b20c2500d26fe392c1791f5bb8dcb19eda9455298",
+      "sha256": "6b83cff4652e29ec727ebf5b20c2500d26fe392c1791f5bb8dcb19eda9455298",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/02_blend.png",
+      "expected_sha256": "972c26db4cb0230edbec6f9ebdc04e7491d50e74e19e7d31ae42d5891961f0e3",
+      "sha256": "972c26db4cb0230edbec6f9ebdc04e7491d50e74e19e7d31ae42d5891961f0e3",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/03_noop.csv",
+      "expected_sha256": "59299c7781117b649d357c6d2fbdb21f335c67ca763efc08a9e750fa8666f8ec",
+      "sha256": "59299c7781117b649d357c6d2fbdb21f335c67ca763efc08a9e750fa8666f8ec",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/03_noop.png",
+      "expected_sha256": "784c4c47bf202d732df769f07ccba7b64a0ea36a032f2d0ad110d195b6547e05",
+      "sha256": "784c4c47bf202d732df769f07ccba7b64a0ea36a032f2d0ad110d195b6547e05",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/04_importance.csv",
+      "expected_sha256": "c70d8acc5e4b409ebda875f23d4c4babc0dfca5fe165c6dc4506e3f3b700ba42",
+      "sha256": "c70d8acc5e4b409ebda875f23d4c4babc0dfca5fe165c6dc4506e3f3b700ba42",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/04_importance.png",
+      "expected_sha256": "47976959ce90fb33f88e98f5016b38c8c06d5ae13e0f67e3f78368206f4ec0d9",
+      "sha256": "47976959ce90fb33f88e98f5016b38c8c06d5ae13e0f67e3f78368206f4ec0d9",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/05_fad_stability.csv",
+      "expected_sha256": "8afd63020159361fd878778cb73a16191f7edf73c9e11cddf9f07c46dd2427d8",
+      "sha256": "8afd63020159361fd878778cb73a16191f7edf73c9e11cddf9f07c46dd2427d8",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/05_fad_stability.png",
+      "expected_sha256": "8762a9e7507c89d51ea0d54123a26fa53c12f4401bff897d62fd9dadc025e775",
+      "sha256": "8762a9e7507c89d51ea0d54123a26fa53c12f4401bff897d62fd9dadc025e775",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/06_gpu_ledger.csv",
+      "expected_sha256": "9e842cf4f1499c579d985664df090353fa3147cb944604316ae434ef7ad015bd",
+      "sha256": "9e842cf4f1499c579d985664df090353fa3147cb944604316ae434ef7ad015bd",
+      "pass": true
+    },
+    {
+      "path": "docs/v14/monday/figures/06_gpu_ledger.png",
+      "expected_sha256": "3c8d81d3a03420960090c976f47dd5eb176f707d24f636d2afe8433d5af0d71c",
+      "sha256": "3c8d81d3a03420960090c976f47dd5eb176f707d24f636d2afe8433d5af0d71c",
+      "pass": true
+    },
+    {
+      "path": "output/pdf/sc203_monday_v14_final.pdf",
+      "expected_sha256": "a2436ecbba36e114dbbea8781337675ff0510916cddf1c038ae467f6ea050083",
+      "sha256": "a2436ecbba36e114dbbea8781337675ff0510916cddf1c038ae467f6ea050083",
+      "pass": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/v15/monday_addendum/ADDENDUM.md",
+      "sha256": "3896c30e648beebc4d9027291d8d9780392ae9c30bf259f6b5e1d59c9ce3e5be"
+    },
+    {
+      "path": "docs/v15/monday_addendum/QA_NUMBERS.json",
+      "sha256": "f678bf1d69d0c92028042ddca92241ce1851f43f4eeb493da1e2fa12ad040003"
+    },
+    {
+      "path": "docs/v15/monday_addendum/QA_NUMBERS_VERIFIED.json",
+      "sha256": "7f949fe786c183a8336373b151f2374437642f93a204babfff2e4bc85244ce78"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/reports-checkpoint2/budget.json",
+      "sha256": "88d377db1a4c3a4af91d9f3861c144e13bd9021181512d0757dcc3d04bfb6505"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/statistics-second-t4-complete/summary.csv",
+      "sha256": "0a4a285fbfaeb9058c85c845b954fa830a747e118f6ef41f6cba0071878ff490"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/statistics-second-t4-complete/noop.csv",
+      "sha256": "00e5eef38fbfca87ccdda9de7f0de8063bf952dd1127192eef1d2faa6ee1d98e"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/statistics-second-t4-complete/result.json",
+      "sha256": "9bd5945361fe1d900a59f5e08e2be4e7907650fd404ea6ea20226ddea649613f"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/clap-v2/statistics/summary.csv",
+      "sha256": "c3d5eb8e26e8d369424caddff8e97f928858ab3c63f338c04ed1796a8b83d49d"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/statistics-band/summary.csv",
+      "sha256": "ecd51fcc06f33a77ee44851c3cfb82646bb9d10bf7c955a51c3a81b99371e464"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/listening/delivery-qa.json",
+      "sha256": "835341230204aac1079b75a7ac5edef53a5e16edab090c623d10bb6530f41896"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/listening/operator-package/result.json",
+      "sha256": "8874f5498fd5e532954230ff909c3a0e8a313cfb8983bae1aca45fd4096cbec2"
+    },
+    {
+      "path": "docs/v15/SECOND_MODEL.md",
+      "sha256": "999dfc47ab367fa99218d36c791361053d17e720adc5f390593e127e35b7f4b9"
+    }
+  ],
+  "final_z": false,
+  "push_receipt_pending": true
+}

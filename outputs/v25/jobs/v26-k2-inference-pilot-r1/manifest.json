@@ -1,0 +1,914 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k2-inference-pilot-r1",
+  "code_commit": "3873ba6a1fab3e2547d975265b5af0f7de83d4f9",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k2_train64.json",
+      "sha256": "2ae74b3596de32f120f0bf20a361415d0eadba5c2639786da0e5d5661c089817"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-stage-pilot-r1/collected/fresh-stage/result.json",
+      "sha256": "921b2c58927ca2bf8750ce2e0a19696ba195191b6372cf29e4d935d47c958136"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-boundary-tests-r1/collected/boundary-tests/result.json",
+      "sha256": "1153a9d0d4e1c16859c1389fd0394d85fdf7b5044531abe82b55bc7aafb5d803"
+    },
+    {
+      "ref": "outputs/v25/jobs/k0-stage-aajayagh-r1/collected/k0-stage/result.json",
+      "sha256": "471b783b1eb2bea86cdf2bfcef70c3789632e8794c2013a26c7250c749925c99"
+    },
+    {
+      "ref": "docs/v26/prereg/K2.md",
+      "sha256": "dec6353ff2b004f27344191365fe9b8ab2da88d9b79a261c78310083d8de99c5"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "boundary_adapters.py": "6b21e688063aa29d31eca7491f31d0543c2d9943d2e7ef8f3b09a10782648f6b",
+    "boundary_inference_worker.py": "46c077230fb94debd0c1f452c44d4a6f9ee8cbac00c4ae7ebd2771a08dfba65a"
+  },
+  "script_sha256": "8523b6818824534a8f4e88f2bf060cc656b6b2c9982ea3a1b78b44edc5e4707e",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/RUN_REGISTRY.csv",
+      "bytes": 62512,
+      "sha256": "675e39c093ca6a9a8337e053670106cf3b402a18566a7e6283f6e7158c2b2118"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/ffmpeg-worker0.json",
+      "bytes": 2991,
+      "sha256": "0903210e8b0a086721a7ec4577adad240285b4f135910355c8565e7ee491ea48"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/ffmpeg-worker1.json",
+      "bytes": 2991,
+      "sha256": "0903210e8b0a086721a7ec4577adad240285b4f135910355c8565e7ee491ea48"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/identity-worker0.json",
+      "bytes": 616,
+      "sha256": "ce3abdc27081276390d8b687da45f88c3cc59b36086de1be24ace9ea66991e5d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/identity-worker1.json",
+      "bytes": 618,
+      "sha256": "4172fdf012c62d5249f1db1265a7217c68d037619c446dc3ee386d0a4e3aa599"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-L1.json",
+      "bytes": 2848,
+      "sha256": "d6986700d161a66aad15adf8aee46d01fae3e27e2b163d32b8f6c5a75654e1c2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-L5.json",
+      "bytes": 2847,
+      "sha256": "448bf54d7355ab0302ff6d47be2864615c3704e940289a7d94cb3908c417c294"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-carry_L1.json",
+      "bytes": 4140,
+      "sha256": "5613e81e2e17e5970cf122b061211888f0d8c6fb99d6ccee825c2bb2f226ce6e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-carry_L5.json",
+      "bytes": 4140,
+      "sha256": "e954b5e802afc259c6de75bedaddfdf444a3ff49aa7fb69d352021908441248e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-carry_hard.json",
+      "bytes": 4137,
+      "sha256": "df133c4ecf468e84399ff37ec94c8540dae965711a1f1cf8733614869918bb9d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-carry_peak.json",
+      "bytes": 4146,
+      "sha256": "dd34ade5af9a6af3b2bac3fb2ee66eef36d79c6d34cd1ef6c60b95130497e392"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-exports.json",
+      "bytes": 36658,
+      "sha256": "fa53687290c908d07ca5e14bd4746bf4d7c2e7e199e5052cea9678d3118e1c9a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-hard.json",
+      "bytes": 2851,
+      "sha256": "c56bcb1696ac01081de47369aeaac1b9bc96548ddcf0010c043d2d183a920e6b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1107893_deg7-peak.json",
+      "bytes": 2852,
+      "sha256": "67bb3363ba6506eee6337b5dffd2cb5a7fe3c8b60e774eeccc15d9b4cd507663"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-L1.json",
+      "bytes": 2833,
+      "sha256": "9135b0bf3b4373c1de846458ee057e19f202da1921f4799a886ff6f65b3dabb1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-L5.json",
+      "bytes": 2836,
+      "sha256": "1b501e43b7f1314fc24fa8a538ef1f0d4488bfd7c47609f603d848615aa15e4b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-carry_L1.json",
+      "bytes": 4135,
+      "sha256": "8702502405fc3d44f4d4edb331afa6582bdfa691db996c91c01a0894f121baee"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-carry_L5.json",
+      "bytes": 4135,
+      "sha256": "47b081a7c147ccbfe5d96996acb88adef80d91c25a6c74fb88c9448091fcad4a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-carry_hard.json",
+      "bytes": 4144,
+      "sha256": "652807e3e30e833b04863bbf898bf9022760b5792897f0d7353bae9a6abc8ae0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-carry_peak.json",
+      "bytes": 4153,
+      "sha256": "15cad766d4740e11541cf667a80e22c0d332fa4f4c7934848edf5204fc615050"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-exports.json",
+      "bytes": 36618,
+      "sha256": "5424e2e5f8772bb959c585cb391fb7e61bfd8c63c1220a496acd1df9f893e8d9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-hard.json",
+      "bytes": 2843,
+      "sha256": "74b9343195e282ca138953520c5f94a3308e034bd62846220dfc26945bbea17b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1207354_deg4-peak.json",
+      "bytes": 2855,
+      "sha256": "fd9c241d06e581e57f2b714e5ddcfc75a255f4d094600d42f9261c1fe814eff0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-L1.json",
+      "bytes": 2836,
+      "sha256": "6eddd1529952a3f2b3d4a176828192eda79a2906f570833cde8ffbf8f1ed5f63"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-L5.json",
+      "bytes": 2835,
+      "sha256": "e6ff8e0ce2e31e1586cc170b0f2afd471af0d03967276b75b16eaa82ca0631cb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-carry_L1.json",
+      "bytes": 4122,
+      "sha256": "b868f2fa43f8bf82e2df4a0998606ad9a2c6f6e55fe2e7c87c7fe0f53b87b6b6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-carry_L5.json",
+      "bytes": 4121,
+      "sha256": "8b0ff3f88ca58f9432ce2b6381c9f28ffe69af4d89698e3137f1b3637c2e1642"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-carry_hard.json",
+      "bytes": 4128,
+      "sha256": "6a8ee9dc44e3866c037457a8217dab4a3f96deaf6e12d5206d7754a4974393e3"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-carry_peak.json",
+      "bytes": 4136,
+      "sha256": "76286c791ef161d17ca1928daceba9ab5f7ac7ab3c5a033ca1d31e2b54029bb7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-exports.json",
+      "bytes": 36545,
+      "sha256": "35f5806f41b4f42c092b630b67a7114d432f9fb9b6eef9723e84591d9963d5d0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-hard.json",
+      "bytes": 2842,
+      "sha256": "386d451e32e1d5c89073a5e5fefbea2d957f4304305c1ee98c8860d0c32a0225"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1257057_deg3-peak.json",
+      "bytes": 2853,
+      "sha256": "ef6c1c0d3decc6eb63a304c334c4c4eae525883962b4a20edba0aecbe263eca3"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-L1.json",
+      "bytes": 2829,
+      "sha256": "81a4bb365a425cb33d34375c870313cbdf2cea4d853d0b261218250d9b3184a9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-L5.json",
+      "bytes": 2832,
+      "sha256": "0e3e7e1f73b4bc3f2669db5f723f72d64d41724ea0e4d82dd643666f992288a6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-carry_L1.json",
+      "bytes": 4129,
+      "sha256": "39da080023d620639ea8e0507dd797bb5122691f8f0a5469e097948b4b167bf5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-carry_L5.json",
+      "bytes": 4132,
+      "sha256": "75c2989fad9fded8091df7d58ff272d67cebcde57beb0fed428c348e9b9ec7fc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-carry_hard.json",
+      "bytes": 4137,
+      "sha256": "33dfd62b21f393a80c4353c8230e5b95c7f4b50b2f171a26b27c481bfc5a0ba9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-carry_peak.json",
+      "bytes": 4133,
+      "sha256": "419aecc0e6b4f5ff0326aec4257b7d774a290db24b54a28eb3146925ea1563a8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-exports.json",
+      "bytes": 36554,
+      "sha256": "521416e1ff2778782a5b42ec2a1ecabb0dd3f5dac140a87c895f25d491be690d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-hard.json",
+      "bytes": 2838,
+      "sha256": "13a8b2fdba94b9211f674909635fa4917c504b7c36d95c0dea8c6fc143479b9f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1289064_deg2-peak.json",
+      "bytes": 2838,
+      "sha256": "497b29707e4a9f10f8c6c5b8c5497c79ffa3d03294713c04969f61777eb8e37b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-L1.json",
+      "bytes": 2850,
+      "sha256": "7e955fbb08ae3b1422b7bd04ca959eba0f29b1ea5858f537e8110f29b3b568d2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-L5.json",
+      "bytes": 2848,
+      "sha256": "ff820528a182ae2e263d9f5f3e67587243cd51ca094004094f70013018a0fd38"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-carry_L1.json",
+      "bytes": 4131,
+      "sha256": "24fce399cc600d03136451e264fee3f04b39d0c1fc9fad11ce625570b7119a45"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-carry_L5.json",
+      "bytes": 4131,
+      "sha256": "37d2e685220c64596bc78e8e2ba08cc1858df9cc0803dbe8685d3faf300e7b15"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-carry_hard.json",
+      "bytes": 4136,
+      "sha256": "023b6caddfb139e3ab1353ef8a76b341fdbd19002c4ffe780d4aafb7538cc1bb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-carry_peak.json",
+      "bytes": 4136,
+      "sha256": "e5368f8b43665e7b81762ae87074210b5fda60467155df3ad49bf28bd5952296"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-exports.json",
+      "bytes": 36625,
+      "sha256": "57b02242d5dc7d56cb2a4b510a9327ae05b67e423c869633a4414224d09738f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-hard.json",
+      "bytes": 2855,
+      "sha256": "d900a6f9cc46b04f0eaa0c87c1aebdde7d6a86c394b4c77e8bedb01490622806"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1387619_deg4-peak.json",
+      "bytes": 2855,
+      "sha256": "130570cf1bc5bcfd687d145e07584bdf6be5d0d47a27b467211c709ee51c51b4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-L1.json",
+      "bytes": 2839,
+      "sha256": "549d5678acf12792e7d94acdd22963cbd821f839f6ea7b7822ad47c78f32c3ef"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-L5.json",
+      "bytes": 2840,
+      "sha256": "581a2eb1cadfe4536377127e530d73a93d5a93045ffcf83a2504c95cf78b27ca"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-carry_L1.json",
+      "bytes": 4140,
+      "sha256": "adfb09b3788aaa927aa3ba4a03196d423f23e1686c933c968ec5fe3781d66c50"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-carry_L5.json",
+      "bytes": 4140,
+      "sha256": "9224336116847427e4229dc81a25eaab016a560a76ef76424eebe88dc01feb99"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-carry_hard.json",
+      "bytes": 4147,
+      "sha256": "ce01170227335e3834cfce6f697d7c729571335ad793a01b0a3d8c0bce248fbb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-carry_peak.json",
+      "bytes": 4155,
+      "sha256": "3c2776d76cdd49ba4d3c3ac7cc66ebf30c8ea1a858bc2d4d45e7bca30196653d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-exports.json",
+      "bytes": 36651,
+      "sha256": "50298ae03944495a188626dda73b3f96e819e896f23ed6f8f4a474d9ee1dc525"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-hard.json",
+      "bytes": 2845,
+      "sha256": "3363575b5ee0fe4e1f319f36b45b9502f99dbb0db93c9b4ca60d8c38202c9f07"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1407896_deg1-peak.json",
+      "bytes": 2856,
+      "sha256": "f6f68a4cb649db9188526ef394ebf195cdd6129661c92a5e0b1ed69ad1c9b9ba"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-L1.json",
+      "bytes": 2838,
+      "sha256": "f3941d1cd6db2582af34329873427926c208bbdca943f8dee8da3abd8641f3c8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-L5.json",
+      "bytes": 2837,
+      "sha256": "c8719b99a844f145521b244733e44c82f294b6655cd65f627f09490ee3ffe7cf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-carry_L1.json",
+      "bytes": 4134,
+      "sha256": "a97f8e43694f80b85d5b9798e214c7037a58defe0c4fc8059011f83037d66eff"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-carry_L5.json",
+      "bytes": 4135,
+      "sha256": "1060e9abfcdea6bc2951f63cccdf86847076736308f57f4cb78d031b4d419937"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-carry_hard.json",
+      "bytes": 4142,
+      "sha256": "ac965c7ff7aa7c4dd0847e6818713c4d411d679e15a175ff6569eb008e1fca96"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-carry_peak.json",
+      "bytes": 4153,
+      "sha256": "01b578c9ba5a08011e2af4779ca7ae3411e38c93ec2ff94a490c69ccaf36aac8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-exports.json",
+      "bytes": 36618,
+      "sha256": "e2a473896dd3417dd192c99da1bba68be62e451ea886f8d015b54c4b6c65b1b2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-hard.json",
+      "bytes": 2846,
+      "sha256": "c2460f5d23106f37b567e8850564ceec934b167583c7fe615cd30fed829a3d2e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1533720_deg2-peak.json",
+      "bytes": 2853,
+      "sha256": "8a43dd52177f4cdf0d788f9f8fa51a7cc9614d421ccdf50822d0a75cd88b9e1c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-L1.json",
+      "bytes": 2838,
+      "sha256": "96abccd9aae80dc895d000702d4326a9c5cab532f29f9c7bc28f3eace34646ff"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-L5.json",
+      "bytes": 2841,
+      "sha256": "f76cb0652194dd7c08879024cf2fd87050c62cc6f7b840a0fcbcfb5dc423d6e7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-carry_L1.json",
+      "bytes": 4119,
+      "sha256": "05a370095874cbadce48fb250674a019370e53b924d1263aa69fda62aae7bfec"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-carry_L5.json",
+      "bytes": 4127,
+      "sha256": "50646413c4964e9f0cbafb6dd2ad58a15882b954075f50a2189b7d70e9b44f2c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-carry_hard.json",
+      "bytes": 4135,
+      "sha256": "b8156fec338ca7ba13d678e733f50a8c7b09f6b82f66fabb247f7c155e9a0d31"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-carry_peak.json",
+      "bytes": 4143,
+      "sha256": "5272111e03d1383e10c4097cc428648298bdcd4a11e427a5fb8d4802560ddb6d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-exports.json",
+      "bytes": 36591,
+      "sha256": "b6681ff22484539aa307715e03162b5d515ec1c29c0b09cb21294141452d7eb6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-hard.json",
+      "bytes": 2847,
+      "sha256": "e8d6f4a28a6ac69d645369216926912527416adace935191a049536f00adc9ae"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1812826_deg3-peak.json",
+      "bytes": 2858,
+      "sha256": "128361fd2062ed3980b1a3c4cc242f11b2349e1a315f12fde45802517aceaec2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-L1.json",
+      "bytes": 2839,
+      "sha256": "db8d6e9da7068fd016b6c1fb6fd780bd449100f7a185aa5b39d7f15d2fc63c6a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-L5.json",
+      "bytes": 2839,
+      "sha256": "44fbdac43b68d16bf7b88e9851c2e30d319038e5a55572e3868784c77511540b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-carry_L1.json",
+      "bytes": 4129,
+      "sha256": "8644e408770e2997126ad82e9e0c666ad8c7eb2e130c637ce92870287a780d13"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-carry_L5.json",
+      "bytes": 4128,
+      "sha256": "7194fbc92b5400d9299aad93a883256edb74d2d5f615b365c86e867bd9e39727"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-carry_hard.json",
+      "bytes": 4138,
+      "sha256": "3061d37d79b8ad1a7864291b9446b632c8dbf09e8dad349295fc9c0f2290d7c5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-carry_peak.json",
+      "bytes": 4144,
+      "sha256": "6880bd4c8a8ba889fc9f2fe9942daafa735f1155762c986147283c04b53dfab2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-exports.json",
+      "bytes": 36603,
+      "sha256": "fd5a1995ae4dce29de2442e1e84b54ec567354de6d03963035beca490544852d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-hard.json",
+      "bytes": 2847,
+      "sha256": "2159ddfa2efa1f9d115d183320d2b3504952943582160abeee5dc3f59f76f27a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1892980_deg3-peak.json",
+      "bytes": 2856,
+      "sha256": "7d3ecca66d785f7188a3539bdfaabb3bf6841b821ee744750160a9cf7087b5e8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-L1.json",
+      "bytes": 2844,
+      "sha256": "61c6b1869c6a5aba58cc3cb620973592daebb0a9d2df681545513b66f5ca65a3"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-L5.json",
+      "bytes": 2845,
+      "sha256": "4909cb4660807f2282bbb30dd0d19b6aa4f7a70b7fbeb697bb567a08ee3fb748"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-carry_L1.json",
+      "bytes": 4128,
+      "sha256": "0402852a1b3647172954f8d7967a64e71af0642df333d7898079e0dab2e82362"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-carry_L5.json",
+      "bytes": 4129,
+      "sha256": "cdf0712dd3f025c8a1aa475ee61da46b10e91d35cb45f0f7099207df2770e681"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-carry_hard.json",
+      "bytes": 4144,
+      "sha256": "f8d3ca23e2c66a9efd1ca3b4a9676449047aa8231a9f2976abc3cecb1d7d7832"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-carry_peak.json",
+      "bytes": 4148,
+      "sha256": "3337116bc52e733378d1f0b9307b145ab8c8215efd274a489ae1233945d3502e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-exports.json",
+      "bytes": 36638,
+      "sha256": "7d0f6e50510f787652e7cb8dede27fdf770024ac3c90e099169460e2045b30f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-hard.json",
+      "bytes": 2852,
+      "sha256": "ed8beb6005e4a03f5c3b787fb32458d9dcefa0ae4ab1e9f1e6a82a554c05e239"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1946942_deg4-peak.json",
+      "bytes": 2861,
+      "sha256": "b0c416e29c65f177f53fa5e1ab4cde15cbbb59cef903e09299e8b02c75987102"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-L1.json",
+      "bytes": 2835,
+      "sha256": "88e48c81366e81283fd1efadddbb7618eac26a2eabd58abbe1e7ea71f508e83a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-L5.json",
+      "bytes": 2837,
+      "sha256": "54bbadaddd54201da95fb2911afc26ceeb5b5a6746fa3832b6980c8e9d4ef27b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-carry_L1.json",
+      "bytes": 4131,
+      "sha256": "3ffc1d86cb97175249ce6d6f0a106ce00f26ff5752ce29c947a175700180a176"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-carry_L5.json",
+      "bytes": 4133,
+      "sha256": "4820034478b8432582833f1c3e983d436e1d31a6308bad3c23ab83c493ab7127"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-carry_hard.json",
+      "bytes": 4141,
+      "sha256": "7055086d7e880d06a8fcd1607e1eb7522dfe9aa9644e53d894c574191bb44810"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-carry_peak.json",
+      "bytes": 4139,
+      "sha256": "876efab0bbc4d27e056f5950464d88ca4fa6b5a82a91a2a9b3b7709e4699bb65"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-exports.json",
+      "bytes": 36588,
+      "sha256": "07555c4ec10a03f93e556fb6f97539ff831573f38e68fc11772da1608df96bc4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-hard.json",
+      "bytes": 2844,
+      "sha256": "f2ea898fa0eebf997a3e4148473a1c9e7395aa1499979a68b0dc333dd641c7ad"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1954581_deg6-peak.json",
+      "bytes": 2840,
+      "sha256": "b37e23ea986325b8c20b4621871479d35d226a640736706645ba871b94d4a555"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-L1.json",
+      "bytes": 2843,
+      "sha256": "1248cf193ccaace0822628ddf6484c8ef2c231787531a74e73762e777e6152e0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-L5.json",
+      "bytes": 2845,
+      "sha256": "06542f7601eb244e8f7ba34b3f9de14e319c12e81ef885d39d31fc871b11400b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-carry_L1.json",
+      "bytes": 4131,
+      "sha256": "006c8677dab0989947f2766e9a8f88c62939af6e415aa276cdbec9ed08ead600"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-carry_L5.json",
+      "bytes": 4138,
+      "sha256": "62582bd8325bb1cfbdce31ab3c5b7f25b8f9de2aa5d03357d9bcc7750ebc9ef7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-carry_hard.json",
+      "bytes": 4137,
+      "sha256": "39a46afc79f81e5e060091e5f23ccef930319f39969533a386abfe766b8f2db6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-carry_peak.json",
+      "bytes": 4132,
+      "sha256": "08363adcec915c9dee6534ee63968c9d3aec58505f9996cfe9761eb39e6af2f6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-exports.json",
+      "bytes": 36598,
+      "sha256": "b7275c5ef2ef3c1ede569c5e27f7c3576f199804b81462f719e9b88518713ada"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-hard.json",
+      "bytes": 2852,
+      "sha256": "9629ac5ef805348dbec96cd040298bb01fe2e18dce29c978274916bf437dd282"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/1994509_deg2-peak.json",
+      "bytes": 2836,
+      "sha256": "96f2d6d8c0e1ee96a4702bd54b861ba0958aa34740ceed837e7c54a972d574ad"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-L1.json",
+      "bytes": 2845,
+      "sha256": "af632240a278d0fcd7d94359a4cf2bc064420759286fd73753145a792a49b19c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-L5.json",
+      "bytes": 2847,
+      "sha256": "9e59113b928259cab43431b9592f6e130596400f6b891ff057cca18e9fc69e2d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-carry_L1.json",
+      "bytes": 4147,
+      "sha256": "774c6b95dea0f4ccfc8e1b6adfe2ebef8295ecc4692f6de84fb7b9b578011406"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-carry_L5.json",
+      "bytes": 4146,
+      "sha256": "422af12c14bc712c2cee3a2d4bc23b4f3f89851b694b7929585fba10a7d82649"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-carry_hard.json",
+      "bytes": 4151,
+      "sha256": "db39ae7bcf9d2061bfd5dad725a4f434fbac508d482ac6d903956fdd3fe17e3c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-carry_peak.json",
+      "bytes": 4153,
+      "sha256": "4152d3b2e1a87ad66ac01231ec43e6e469694e8a2622221a3cbebdaf0687a06b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-exports.json",
+      "bytes": 36684,
+      "sha256": "832ee6b1dde7e65a0f4563a3584edaf4b8948afbcd1c77a07a4f1e5aafbcb813"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-hard.json",
+      "bytes": 2855,
+      "sha256": "e8b129f6876b670acb42fd6b6ed0675b029683893570602253f5c930321c3aef"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2026766_deg1-peak.json",
+      "bytes": 2851,
+      "sha256": "a68e0951816282065655b4e21a6a938c7ec670ce26d4383711550093acd3748c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-L1.json",
+      "bytes": 2833,
+      "sha256": "590c1d15483026448b7639026edd28cfab1a32cb168e0943111080e9afa29fcb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-L5.json",
+      "bytes": 2836,
+      "sha256": "49d89968a3a575ad7d4739deabd3cfc85407b748ec46d0c22d9ed3d594879806"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-carry_L1.json",
+      "bytes": 4132,
+      "sha256": "09ae40f8b2b7431ea5ed6a6a7536c693bd69b53fc3d4bdb6831e6c9374d985dc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-carry_L5.json",
+      "bytes": 4132,
+      "sha256": "8f56542d1e9962e6f7fc39bae30ee0e67a52576034fc85520ecc588463793a66"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-carry_hard.json",
+      "bytes": 4138,
+      "sha256": "17d7857045ee368ee9c5963f0ee906ce79944debaa993df4b7dad6c130e14e39"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-carry_peak.json",
+      "bytes": 4139,
+      "sha256": "dcbaf6bbe9fb662f0988fc36866fae8b82e470cfec906d7c164a2553c7f2664c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-exports.json",
+      "bytes": 36571,
+      "sha256": "fe337d1bc46716c14396b94710af3726ef9685b1ae8a7eef7f803ae404663d35"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-hard.json",
+      "bytes": 2841,
+      "sha256": "462da376702c51e328b87b1295c6742c3453c8cbc4755a58125653cda3566504"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/2066581_deg1-peak.json",
+      "bytes": 2840,
+      "sha256": "00b4d632105425b7009ca325d219226b057d3554374c80a47472a7c0e614c4f7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-L1.json",
+      "bytes": 2843,
+      "sha256": "fcb9d76c9f83674cfcca7d04e47e179d76e91411491e656b77be6ae7d4c26bf0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-L5.json",
+      "bytes": 2843,
+      "sha256": "0db16849f69e9cbdac1e4d7a4217f6de2ca1808558c2947e267090b2e27621eb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-carry_L1.json",
+      "bytes": 4122,
+      "sha256": "4e7964b890bcff75abe768b5695682b3dfb774ec6360584d5bccbdb0bf67d710"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-carry_L5.json",
+      "bytes": 4122,
+      "sha256": "cb6e8f47550bdf1c60581015c4cc2c33ce064eecf75d7e568938896074c95cf1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-carry_hard.json",
+      "bytes": 4129,
+      "sha256": "85b03e4fb045ff460ec5efd3345f50d07700f6e2308bf3c6dd35f7b2a57e4d16"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-carry_peak.json",
+      "bytes": 4140,
+      "sha256": "b97a402c8aac1b363d32151734b0e411dcb6ff1b870f0abb8499b1c54fb34725"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-exports.json",
+      "bytes": 36554,
+      "sha256": "de5f50045e487d5624ccdb720b82f5a3fefd4de7ca34381cb4621c098b6fc6ab"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-hard.json",
+      "bytes": 2849,
+      "sha256": "dd8d23be9f35a347668f5a5838e2cb34767fe124f2df40e6327915c1ab7440a4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/43883_deg3-peak.json",
+      "bytes": 2854,
+      "sha256": "5f70e619537cd16c749bea21fd96913b3427ac177c2fda335fb4298901d89b77"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-L1.json",
+      "bytes": 2845,
+      "sha256": "a4a156e6b766cba8568131547e751e86d7fb1eabd051cb075deec5b5fd12c755"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-L5.json",
+      "bytes": 2842,
+      "sha256": "bfa063f071f7c0b948df306c9e764ae0438d6ada98b061d8e9655e61df8d6b61"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-carry_L1.json",
+      "bytes": 4140,
+      "sha256": "1315921b6fb0c08af605ff665c00693634a442eafa7636faf7d259d22c9948b9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-carry_L5.json",
+      "bytes": 4139,
+      "sha256": "e9d24a71f3b177d0a4fe891bdb24593059f9dd161fbdc0b37b92b692241182d2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-carry_hard.json",
+      "bytes": 4147,
+      "sha256": "5681d253b88944847cca146dc7a3c953c5c42213e11c4979edd0e263e5487af9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-carry_peak.json",
+      "bytes": 4144,
+      "sha256": "aa1ec840b5c322c7aef47fec9d50a9d09bae51865b723f596d823fb2d21f5adc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-exports.json",
+      "bytes": 36619,
+      "sha256": "afa0de06116d3ee10f688ec756be3f89f0d5c7cb213543ffe93b124f36035ea4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-hard.json",
+      "bytes": 2849,
+      "sha256": "f4f8d6da053662265750dd66cfcf0619ab1386b6484ac243ed9e9c5bfd0fe695"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/records/850704_deg3-peak.json",
+      "bytes": 2848,
+      "sha256": "40c0fa8d0622de4064ad3a55c9a779189158c89a6d2cd6816dba3eab6ab1e155"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/result.json",
+      "bytes": 667800,
+      "sha256": "f53136b5109e11d05b44cf2153894631b575d94c7adaaab7793ade4f5e890357"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/worker0.json",
+      "bytes": 332763,
+      "sha256": "c4f8253146372ff079b17d5559b59260e21873f943d61b0fa25e391a61a8a6d6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/worker1.json",
+      "bytes": 332760,
+      "sha256": "e3b17a956f397c983a16c864441a29d4f010efdf15c3240a306b0497ef0e50e7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-17T06:58:29.807273+00:00",
+  "end_utc": "2026-11-17T07:16:02.333549+00:00",
+  "gpu_hours": 0.42203897023333337,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 7200,
+  "attempt": 1,
+  "created_utc": "2026-11-17T06:56:55.412594+00:00",
+  "result_path": "boundary-inference/result.json",
+  "collect_roots": [
+    "boundary-inference",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "43883",
+    "2066581",
+    "1533720",
+    "1994509",
+    "1954581",
+    "1257057",
+    "1289064",
+    "1207354",
+    "1407896",
+    "1107893",
+    "1812826",
+    "1946942",
+    "850704",
+    "1387619",
+    "2026766",
+    "1892980"
+  ],
+  "phase": "pilot",
+  "runtime_assets_only": true,
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "1ae88facd9b50fc195accb1077958a34a33debde847b6eb7674c9cc74b763c3a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "b3140c231448831c0f893cac88944e3bac26c04f24145e6ddb1829ef4d74107e"
+    }
+  ],
+  "submission_commit": "a758563548aa288b45d9c2a416b8c05e2eeeef0e",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T06:58:23.546692+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-inference-long-proxy-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-17T06:58:24.040659+00:00",
+    "used_hours": 11.19851503638889,
+    "reserved_hours": 0.0,
+    "available_hours": 18.80148496361111
+  },
+  "forecast_quota_hours": 2.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T06:58:29.807255+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k2-inference-pilot-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 235,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145552324,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T07:14:59.650842+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-17T07:14:59.651412+00:00",
+    "used_hours": 11.527381000277778,
+    "reserved_hours": 0.0,
+    "available_hours": 18.472618999722222
+  },
+  "account_quota_used_delta_hours": 0.32886596388888734,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k2-inference-pilot-r1",
+    "bytes": 688305,
+    "sha256": "8085359c9c3a0bb1dd195fd57490a5499ecfea0d34528a92d5cab483ab0da6ac",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

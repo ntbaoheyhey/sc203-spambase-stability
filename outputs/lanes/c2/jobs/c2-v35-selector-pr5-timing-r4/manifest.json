@@ -1,0 +1,146 @@
+{
+  "account": "hngnguynqucc",
+  "kernel_ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "pr5_timing_request": "C1-190",
+  "data_scope": "VAL_SELECTOR",
+  "claim_id": "H-C1",
+  "purpose": "Measure upstream PR5 on the 168 registered selector inputs",
+  "code_commit": "83ce298eac92c06251fcd123d2893c618c89d58a",
+  "script_sha256": "0f5ee722956022eb0fe2f13740357d5b345b65bc9cb7797c26e3ad3da99e2ad7",
+  "timeout_s": 7200,
+  "planned_sources": 24,
+  "input_versions": {
+    "cementtttt/sc203-c3-v34-val-selector-stage24-r1": 1,
+    "lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1": 1,
+    "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110": 1
+  },
+  "result_path": "selector_pr5/manifest.json",
+  "collect_roots": [
+    "selector_pr5"
+  ],
+  "collect_paths": [
+    "selector_pr5/manifest.json",
+    "selector_pr5/hardware_check.json",
+    "selector_pr5/device_pair.json",
+    "selector_pr5/gate_child.json"
+  ],
+  "device_report": "selector_pr5/device_pair.json",
+  "status": "COMPLETE",
+  "start_utc": "2026-11-23T04:35:48.641886+00:00",
+  "version": 1,
+  "kernel_id": 146794186,
+  "last_checked_utc": "2026-11-23T04:37:11.592205+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-23T04:37:11.592776+00:00",
+    "used_hours": 5.115285833333333,
+    "reserved_hours": 0.0,
+    "available_hours": 24.88471416666667
+  },
+  "remote_log": {
+    "kernel_ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r4",
+    "bytes": 802,
+    "sha256": "fda5f86027978148b1d92e8eb0acb5d96ed83b77a5567c9afd93e4a52f7dd8eb",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/1a59346f1f2c4d23b8ccf75dd99d8a30_frozen_hardware_check.json",
+      "bytes": 644,
+      "sha256": "b7dc74d4d4f531b6262e19bc2055034335ec71430f8d18470c8141999873063e"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/device_pair.json",
+      "bytes": 4179,
+      "sha256": "eafafaccb576d2c5b18accca7ff55a6b419f1738a1f171a20cc8f4e801e5ac74"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/gate_child.json",
+      "bytes": 780,
+      "sha256": "f22f5ef10e22490ffe4d9d74f8ac92c73049a602fba6eaa4e8788ecb3a8bcb45"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/hardware_check.json",
+      "bytes": 696,
+      "sha256": "23cf519d289d0436aacc8ae490cdbb4bfdda9e9137e253c33549b659aa4056e9"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r4/collected/selector_pr5/manifest.json",
+      "bytes": 56324,
+      "sha256": "7b9a4ea9a260b2eea6e9ea4110a37e96e192caa67c81af9599c619b5d502e7bb"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-23T04:37:15.557985+00:00",
+  "pr5_timing": {
+    "device_pair_status": "OBSERVED",
+    "attempt_id": "1a59346f1f2c4d23b8ccf75dd99d8a30",
+    "device_pair_sha256": "eafafaccb576d2c5b18accca7ff55a6b419f1738a1f171a20cc8f4e801e5ac74",
+    "bound_outputs": [
+      "hardware_check.json"
+    ],
+    "diagnostic_gpu_hours": 0.00805445962944445,
+    "status": "ALLOCATION_MISMATCH",
+    "started_pr5": false,
+    "n_ready": 0,
+    "n_sources": 0,
+    "hardware_check_sha256": "23cf519d289d0436aacc8ae490cdbb4bfdda9e9137e253c33549b659aa4056e9",
+    "allocation_check_s": 2.287641456,
+    "allocation_check_gpu_hours": 0.0012709119199999998,
+    "gate_child_status": "OBSERVED",
+    "gate_child_sha256": "f22f5ef10e22490ffe4d9d74f8ac92c73049a602fba6eaa4e8788ecb3a8bcb45",
+    "gate_child_comparison": {
+      "pids": [
+        15,
+        16,
+        15,
+        63
+      ],
+      "roles": [
+        "observer_parent",
+        "observer_child",
+        "pr5_entry",
+        "gate_child"
+      ],
+      "masks_at_entry": [
+        null,
+        null,
+        null,
+        "0"
+      ],
+      "nvidia_masks_at_entry": [
+        "all",
+        "all",
+        "all",
+        "all"
+      ],
+      "same_executable": true,
+      "same_working_directory": true,
+      "same_torch_module": true,
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "mask_after_torch_import": "0",
+      "parent_cuda_uuids": [
+        "2c5ae00d-237d-9eda-2c54-dbc0557cb2b0",
+        "1fd19945-e301-638b-5e77-7637305583ec"
+      ],
+      "observer_child_cuda_uuids": [
+        "2c5ae00d-237d-9eda-2c54-dbc0557cb2b0",
+        "1fd19945-e301-638b-5e77-7637305583ec"
+      ],
+      "gate_cuda_uuids": [
+        "2c5ae00d-237d-9eda-2c54-dbc0557cb2b0"
+      ],
+      "gate_names": [
+        "Tesla T4"
+      ],
+      "gate_runtime_count": 1,
+      "started_unix_ns": 1795408612859532191,
+      "ended_unix_ns": 1795408614580445382,
+      "errors": {}
+    },
+    "unbound_manifest_sha256": "7b9a4ea9a260b2eea6e9ea4110a37e96e192caa67c81af9599c619b5d502e7bb"
+  },
+  "gpu_hours": 0.009325371549444449,
+  "failure_cause": "ALLOCATION_MISMATCH"
+}

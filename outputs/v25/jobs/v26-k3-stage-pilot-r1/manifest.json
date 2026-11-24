@@ -1,0 +1,133 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k3-stage-pilot-r1",
+  "code_commit": "76330f88e5973633d52c1e8abe7e4636539b0523",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k3_train64.json",
+      "sha256": "8d8986a339b7ca8c28190d99fd9fbf25ec4f2e2a4f1416dc677e81246986e059"
+    },
+    {
+      "ref": "docs/v26/prereg/K3.md",
+      "sha256": "42faa6a187178409538aa6fe77b898f43a67541adf33e89ab64e97e8f7333c76"
+    }
+  ],
+  "source_hashes": {
+    "fresh_stage_worker.py": "6c045c9bfa3925bd85c97478842ad31fdc09eb7fcaaa01ccc1f305abd45bea21",
+    "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3"
+  },
+  "script_sha256": "4acd196c42240cb87cc69a61fd41b0ee6000a866f80d011b2837cfca44acffa1",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k3-stage-pilot-r1/collected/fresh-stage/per_item.jsonl",
+      "bytes": 18032,
+      "sha256": "0e5d37d7c8604f5222e24e4fba7a03760b678d744ed7a8fc940cdf083d7f1409"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-stage-pilot-r1/collected/fresh-stage/result.json",
+      "bytes": 21325,
+      "sha256": "c29e2b4df66ccd8d509566031bebc07808263a23e1f8e09a7fe423c68bfb6a27"
+    }
+  ],
+  "start_utc": "2026-11-17T06:56:14.923661+00:00",
+  "end_utc": "2026-11-17T06:58:49.798854+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.01871045751555556,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-17T06:50:26.408543+00:00",
+  "result_path": "fresh-stage/result.json",
+  "collect_roots": [
+    "fresh-stage"
+  ],
+  "source_ids": [
+    "2204494",
+    "1177388",
+    "1289215",
+    "1121592",
+    "1473920",
+    "1849173",
+    "1371820",
+    "988643",
+    "1569413",
+    "344576",
+    "1482823",
+    "2130887",
+    "1371811",
+    "1700410",
+    "1611941",
+    "1681533"
+  ],
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "1e0eb13c36a8440216388f88bfa52a91c62db60b74cfa1c8cff40abcdae977af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "b3140c231448831c0f893cac88944e3bac26c04f24145e6ddb1829ef4d74107e"
+    }
+  ],
+  "submission_commit": "3873ba6a1fab3e2547d975265b5af0f7de83d4f9",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T06:56:08.792326+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T06:56:14.923625+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k3-stage-pilot-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 235,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145552009,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T06:58:48.159639+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k3-stage-pilot-r1",
+    "bytes": 2359,
+    "sha256": "c1668e564f5f3065362752a317bc2ea177214a614b88ca215c07a8a844628034",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

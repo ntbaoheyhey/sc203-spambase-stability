@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 114, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 75, in main
+    with RemoteFile(url, transport, budget) as remote:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 17, in __init__
+    self.size = int(response['Content-Range'].split('/')[-1])
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'Content-Range'

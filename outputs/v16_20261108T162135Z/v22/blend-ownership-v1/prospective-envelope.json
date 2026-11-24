@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-11T08:59:43.341762+00:00",
+  "status": "PROSPECTIVE_CPU_WORKLOAD_BOUND",
+  "planning_only": true,
+  "measured_blend_runtime": false,
+  "pilot": {
+    "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/collected/fgd-baseline-scored/result.json",
+    "sha256": "289a1668a689f71acfbc2a3999d4b5060f6b769d2a32d09008fd1846d3a84faa"
+  },
+  "pilot_seconds": 1345.149050559,
+  "metric_timing_inventory": {
+    "path": "outputs/v16_20261108T162135Z/v22/blend-execution-preparation-v2/verified-original-endpoints.json",
+    "sha256": "0ed4e0885d03bfb4c2365e6cd78ba3f8070c7d505cb7cfb3fae66f91fb760e0c"
+  },
+  "rule": "2 * 9 * entire one-source fixed-baseline worker; plus setup and finalization",
+  "samples": 7,
+  "interior_alphas": 9,
+  "sample_seconds_bound": 3459,
+  "setup_seconds_bound": 3600,
+  "finalization_seconds_bound": 900,
+  "session_limit_seconds": 43200,
+  "total_bound_seconds": 28713,
+  "gpu_hours": 0,
+  "limitations": [
+    "Original workload envelope is conservative, not a new blend timing measurement.",
+    "Verify real mounted-metadata setup and private input access before binding the pilot.",
+    "Retain this first whole source in final support; never rerun its sealed scores for profiling.",
+    "Use the original pilot runtime to refine later operational bounds, without selecting scores."
+  ]
+}

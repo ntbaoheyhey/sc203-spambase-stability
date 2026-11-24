@@ -1,0 +1,70 @@
+{
+  "sample_id": "1685293_deg5",
+  "source_id": "1685293",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "xband",
+    "real"
+  ],
+  "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please. Please, reduce the strong echo in this song.",
+  "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5527771941830003,
+      "visqol": 3.5628170333333333
+    },
+    "clean_condition": {
+      "ssim": 0.552786943891791,
+      "visqol": 3.562829166666667
+    },
+    "noise_condition": {
+      "ssim": 0.5527752548333021,
+      "visqol": 3.562845916666667
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1685293_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+    "shared_perturbed_latent_sha256": "5c5e0b469260074ba8c8076ce3730069a786590a4292a7eb1d484ef7574a468a",
+    "latent_noise_sha256": "19571192e26a0c2325f852fc7a5810426f4bb7aefe6df45605fdd2b27d1c2195",
+    "input_sha256": "25552b615648aaf30a1b57e1fe889ad85ebc6e3245d9dd44000a45fc664d5c91",
+    "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+    "noise_condition_sha256": "6f6f8cec3ca0d41fde19d77a3147bd2b62a72b68004b56a856f4fa6506e51241",
+    "input_rms": 0.14800700639408812,
+    "noise_condition_rms": 0.14800701293570806,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "22d66b5e1f8507a9065b6197ea64457e75fdbd0110429a5ef8a43b050841a2de",
+    "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please. Please, reduce the strong echo in this song.",
+    "rendered_hashes": {
+      "oracle": "f8f40c26aa115e8c90d390cd0913dc0c44ebbff350830a1a9964383cd92155e1",
+      "clean_condition": "533148b12ced2d7ca5f827fa5e34417424cf411113c48742cbc43ceef7c80d9d",
+      "noise_condition": "1c555ef4ebfe4eadbf5e44a0ba079362952a703efef6bd83e337d3bf871fa80e"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

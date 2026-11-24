@@ -1,0 +1,33 @@
+{
+  "processes": {
+    "validation": {
+      "pid": 33382,
+      "signature": "scripts/v18/resume_validation.py"
+    },
+    "validation_child": {
+      "pid": 34795,
+      "signature": "scripts/v16/b1_val_worker.py"
+    },
+    "retention_child": {
+      "pid": 58104,
+      "signature": "scripts/v18/retain_validation.py"
+    },
+    "retention_worker": {
+      "pid": 58318,
+      "signature": "scripts/v16/b1_val_worker.py"
+    },
+    "retention": {
+      "pid": 58087,
+      "signature": "scripts/v18/execute_once.py retention-recovery"
+    },
+    "s2_wrapper": {
+      "pid": 69401,
+      "signature": "scripts/v18/execute_once.py s2"
+    },
+    "s2": {
+      "pid": 69420,
+      "signature": "scripts/v16/b1_official_analysis.py"
+    }
+  },
+  "registration_note": "S2 wrapper was registered at launch; child identity added after its 1.4-second failure was observed. Both have exited."
+}

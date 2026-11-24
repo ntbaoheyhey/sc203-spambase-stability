@@ -1,0 +1,20 @@
+{
+  "primary_delta_min": 0.05,
+  "primary_ci_low_strictly_greater_than": 0.0,
+  "visqol_delta_min": 0.0,
+  "clean_condition_ssim_min": 0.9,
+  "noise_minus_cv_ssim_min": -0.01,
+  "w0_bit_exact_required": true,
+  "source_count": 64,
+  "variants_per_source": 7,
+  "bootstrap_seed": 20261111,
+  "bootstrap_resamples": 10000,
+  "bootstrap_unit": "source",
+  "bootstrap_interval": "two-sided percentile 95%",
+  "aggregation": "equal seven-variant means within each source, then equal sources",
+  "multiplicity": "conjunctive F0 feasibility and sanity gates; no selection or p-value search",
+  "evaluation_latent": "one fixed independent Gaussian perturbation of EC per sample, shared across all three arms",
+  "noise_condition": "independent stereo white noise matched to X RMS per sample; unchanged prompt",
+  "cv_reference": "D(EC), one immutable clean-codec score per source in the same metric runtime",
+  "w0_reference": "D(z) for the identical perturbed z; bitwise equality checked without another metric request"
+}

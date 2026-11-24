@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-10T21:28:54.844225+00:00",
+  "status": "SUBMITTED_KERNEL_RECONCILED_NO_RESUBMISSION",
+  "reentry_documents": {
+    "docs/v21/STATE.md": "623a41450554e4f6f1c48fab221162b446c267e49eda4e977f00bc8046e356fc",
+    "docs/v20/AUTHORIZATION.md": "dc18bb3d1a9684aa34c9fd82443b165472e5e96dbdbedde943336c24067d8e5c",
+    "docs/v21/HANDOFF_v21.md": "facbc147e148d8182d3f4944decc0f6faa8b0e4983915e5351f0163590ab7beb",
+    "docs/v20/PROGRESS.md": "98312d1d876885dcc002b0b05d2122b048b53b3e3b11530116b7c2594c655f9a"
+  },
+  "original_failure": {
+    "path": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev1-assets/submission-result.json",
+    "sha256": "e9611656cf0903a05b81038bbadb31222c0e44e9077b4f2857c79cb1152f618a"
+  },
+  "submitted_result": {
+    "path": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev1-assets/submission-result-after-local-lock.json",
+    "sha256": "acefa54f92bcac86d23514a4f20eb1629adae39b6b7c424da28b9f000bd4ea2d"
+  },
+  "submission": {
+    "path": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev1-assets/submission.json",
+    "sha256": "6a5f98a2651eb31f9450d4a2ec2ee58ef838660b96ab1901c58de223f3c1230a"
+  },
+  "successful_save_calls": 1,
+  "diagnosis": "The original local lock failure already occupied run_id. The sole real submit succeeded and was verified private before the local registry uniqueness assertion. Preserve both receipts, append a distinct operation entry, and fix helper module lookup and operation naming for the remaining owners.",
+  "registry_entry_id": "baseline-gen-dev1-assets-after-local-lock",
+  "repaired_helper": {
+    "path": "outputs/v16_20261108T162135Z/v21/baseline-local-registry-repair-v1/submit_gpu_after_local_lock.py",
+    "sha256": "5dfc1d4f903e428304412dc3477184e8d0915c66a3aa38356940d7691abafef9"
+  },
+  "new_remote_calls": 0,
+  "new_reservations": 0,
+  "metric_calls": 0
+}

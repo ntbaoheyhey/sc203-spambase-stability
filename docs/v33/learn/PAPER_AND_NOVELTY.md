@@ -1,0 +1,15 @@
+# Học trước khi viết luận điểm D1
+
+Đọc trực tiếp ngày 20/11/2026: [SonicMaster](https://arxiv.org/html/2508.03448v1), [LOUDAR](https://arxiv.org/html/2608.01972v1), [DisCoder](https://arxiv.org/html/2502.12759v1), [DiTSE](https://arxiv.org/html/2504.09381v2), [AudioGAR](https://arxiv.org/html/2610.05691v1), [VoiceBridge](https://arxiv.org/html/2509.25275v1), [StableSR](https://arxiv.org/html/2305.07015v2); bản cài đặt [StableSR](https://github.com/IceClear/StableSR), [SonicMaster](https://github.com/AMAAI-Lab/SonicMaster). Phạm vi này là đọc phương pháp và đánh giá; chưa chứng nhận tái lập code của bài khác.
+
+StableSR dùng đặc trưng encoder nhiều mức để điều chỉnh decoder và hệ số điều khiển fidelity. DisCoder có skip trong vocoder nhạc; AudioGAR có TangoMusic. Kiểm bổ sung [FlashSR §II-B](https://arxiv.org/html/2501.10807v1) phát hiện waveform input conditioning đa tầng ngay trong music SR vocoder. [BaME §III-D](https://arxiv.org/html/2611.22628v1) dùng degraded phase và xử lý độ tin cậy. Vì vậy D1 không nhận tính mới cho skip, decoder adaptation hay input-aware music vocoding nói chung; khác biệt phải được chứng minh trên nhiều lỗi với restorer/Oobleck đóng băng và frontier. [G0](../G0_NOVELTY.md) giữ so sánh chi tiết và mức đọc.
+
+SonicMaster báo cả metric theo loại lỗi và chất lượng tổng thể; LOUDAR có baseline latent và waveform; DisCoder có MUSHRA và ablation latent target; DiTSE đặt vấn đề chất lượng codec trong latent enhancement. Áp dụng: bảng tách fidelity/quality, baseline no-X và blend, tiêu chí không chép lại lỗi, ablation và nghe bởi người thật. Không sao chép số bài khác vào cột kết quả của SC203. SonicMaster là bài ICML 2026 theo [PMLR](https://proceedings.mlr.press/v306/melechovsky26a.html), không ghi nhầm là bài ISMIR.
+
+[ISMIR 2026](https://ismir2026.ismir.net/authors/author-guidelines) dùng sáu trang nội dung và trang tham khảo bổ sung. Kho [template chính thức](https://github.com/ismir/paper_templates) hiện có đến 2026; dùng bản đó, chưa tự đổi thành template 2027. Học về thống kê, Pareto và MUSHRA được ghi riêng trước khi khóa kế hoạch tương ứng.
+
+## Khung paper, kiểm tiếp 20/11
+
+Đã đối chiếu lại [author guidelines](https://ismir2026.ismir.net/authors/author-guidelines), template chính thức đã pin và [PMLR SonicMaster](https://proceedings.mlr.press/v306/melechovsky26a.html). Áp dụng đúng 6+N, Times 10pt, hai cột, line numbers và citation phía dưới figure/table; không thay margins/font để ép trang. Main text có hypothesis/plan, bảng D1 rỗng và không vẽ frontier giả. Số lịch sử duy nhất trong prose lấy từ Phase R đã phát hành, không tái tính. Bib metadata gần nhất được kiểm trực tiếp arXiv/PMLR; phân biệt preprint với proceedings.
+
+TeX Basic thiếu Courier và Helvetica của style. Đã cài hai gói nhỏ bằng tlmgr vào .qa/v33-texmf, cùng config/var riêng dưới .qa; không đổi Python chung hoặc TeX hệ thống. ISMIR style tự đặt IEEEtran bibliography style, main.tex không đặt lần hai. Build dùng pdfLaTeX/BibTeX, sau đó render mọi trang để kiểm.

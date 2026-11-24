@@ -1,0 +1,97 @@
+{
+  "job": "c3-fad-third-h1-aligned-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-fad-third-h1-aligned-r1",
+  "status": "COMPLETE",
+  "created_utc": "2026-11-20T02:42:57.030530+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "0ecbde5b245a770fd5557071704fa599f5111d7d17f00efcd107472b4aeb37c5",
+  "private_verified": true,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/payload.json.gz",
+      "sha256": "2ce023da3dfc6b3c7d249968d278be709cc4bb02912d108c7b8cfcce61f7cabf"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/payload-provenance.json",
+      "sha256": "3c98e07c6767ad1b8c5ab183e2623ae2335816760de2ca789494795a4fa74dce"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/collected/c3-fad/result.json",
+      "sha256": "0eff3ba9cc5842bb4e945c708aa554a8c7dd8d32482d331676942724e621787e"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/fad_third.py": "b578d48aec5c2bf14b324d7883f51dab811b3c4c764e2e58c9e4d05072bc60d4",
+    "scripts/lanes/c3/prepare_fad_third.py": "cfd341594e987668901200f1c969e2efdac9c10a0636fd120eb42c5a40397c36"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 0,
+  "collect_roots": [
+    "c3-fad-third"
+  ],
+  "result_path": "c3-fad-third/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "4915f20007060d639290dca419b8b28df0008580",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:44:20.720279+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:44:23.554895+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-fad-third-h1-aligned-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 25,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:45:02.006607+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 55,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T02:45:02.024347+00:00",
+  "version": 1,
+  "kernel_id": 146109255,
+  "last_checked_utc": "2026-11-20T02:49:43.374192+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-fad-third-h1-aligned-r1",
+    "bytes": 923,
+    "sha256": "669f88c063e21d44592f8e3124e48b9cbeaa2e9c464a4c6490b1512381cc9926",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-fad-third-h1-aligned-r1/collected/c3-fad-third/result.json",
+      "bytes": 2855,
+      "sha256": "f172131a7084f085da86f864f144c93881a22c6ba3bdb4622946f0ad7d88f002"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T02:49:44.459689+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": null,
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
+  "failure_cause": null
+}

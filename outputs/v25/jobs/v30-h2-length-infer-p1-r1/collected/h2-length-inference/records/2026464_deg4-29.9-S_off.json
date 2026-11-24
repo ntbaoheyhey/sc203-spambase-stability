@@ -1,0 +1,100 @@
+{
+  "config": {
+    "mode": "OFFICIAL",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": false,
+    "stitch": "official",
+    "save_chunks": true,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 10
+  },
+  "input_frames": 1318590,
+  "decoded_frames": [
+    1320960,
+    1320960
+  ],
+  "stitched_frames": 2200920,
+  "output_frames": 1318590,
+  "common_frames": 1318590,
+  "starts": [
+    0,
+    882000
+  ],
+  "n_chunks": 2,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.10103870899990852,
+    "vae_encode_s": 3.217807169000025,
+    "inference_s": 3.4238401359998534,
+    "vae_decode_s": 4.108463737000079,
+    "carry_encode_s": 0.5772082599999067,
+    "stitch_s": 0.01036708800006636
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        2,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 0.92061847448349,
+      "peak": 6.04586124420166,
+      "clamp_hits": 19112,
+      "over_range": 19112,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.18410615622997284,
+      "peak": 1.270661473274231,
+      "clamp_hits": 50,
+      "over_range": 50,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 1,
+      "input_start": 882000,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.10903684049844742,
+      "peak": 1.0823345184326172,
+      "clamp_hits": 9,
+      "over_range": 9,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 11.448635523999997,
+  "run_id": "d53f1864f9f14edf8e923c0408ee7bb1",
+  "export_s": 0.05102672500004246,
+  "pipeline_s_including_export": 11.499662249000039
+}

@@ -1,0 +1,214 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-bsrnn-smoke-r1",
+  "code_commit": "58b5f6df96390350fd2308ed61f78cfd7122425f",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/baselines/msr_bsrnn_pins.json",
+      "sha256": "f8a60c9ed3962f258f0df4564a4359eb2299bad81ef53e386dac7ffc3bf24074"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/msrkit/LICENSE",
+      "sha256": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/msrkit/config.yaml",
+      "sha256": "de3dc7f8ae3f70f3619e29ba7743d805a171f4edfe2e4e2b6b7f61baa628d2ce"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/msrkit/models/MelRNN.py",
+      "sha256": "42155dae8588fad1310a7c6ac06fa4e85a0e1e45cff3197bda29f0c8978edc86"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/msrkit/modules/generator/RNNBlock.py",
+      "sha256": "4602d7898379c8c544a80cd188b901ae1dc045decf9b66788af66173983b0fa8"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/msrkit/modules/spectral_ops.py",
+      "sha256": "43d4766e893de38fe2737447f1bd249dfc401720e30251f708d773253e08aec4"
+    },
+    {
+      "ref": "scripts/lanes/c4/bsrnn_smoke_worker.py",
+      "sha256": "78f193e94c911ce34731dc152bc6870750b04f9a4583392b9b247c4b8ac4d3bb"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_bsrnn_smoke.py",
+      "sha256": "213a7f4a0c63e0011f9cb6f01ab414248cfb95cf2c1f627d082f0f5c3a00f9ce"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/BASELINE_PLAN.md",
+      "sha256": "20e617e8838efb0d8df12970b7e1acd1b5ebb8aaaaf4cd5e3effa7191a0c8847"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/baselines/msr_bsrnn_pins.json": "f8a60c9ed3962f258f0df4564a4359eb2299bad81ef53e386dac7ffc3bf24074",
+    "src/lanes/c4/baselines/vendor/msrkit/LICENSE": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1",
+    "src/lanes/c4/baselines/vendor/msrkit/config.yaml": "de3dc7f8ae3f70f3619e29ba7743d805a171f4edfe2e4e2b6b7f61baa628d2ce",
+    "src/lanes/c4/baselines/vendor/msrkit/models/MelRNN.py": "42155dae8588fad1310a7c6ac06fa4e85a0e1e45cff3197bda29f0c8978edc86",
+    "src/lanes/c4/baselines/vendor/msrkit/modules/generator/RNNBlock.py": "4602d7898379c8c544a80cd188b901ae1dc045decf9b66788af66173983b0fa8",
+    "src/lanes/c4/baselines/vendor/msrkit/modules/spectral_ops.py": "43d4766e893de38fe2737447f1bd249dfc401720e30251f708d773253e08aec4",
+    "scripts/lanes/c4/bsrnn_smoke_worker.py": "78f193e94c911ce34731dc152bc6870750b04f9a4583392b9b247c4b8ac4d3bb"
+  },
+  "script_sha256": "41352d86e547051c857ff5c726b8769af0f5f2ecc8b7efbda45a3f377328d97c",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-bsrnn-smoke-r1/collected/c4-bsrnn-smoke/result.json",
+      "bytes": 3627,
+      "sha256": "dda79addc7c5b222fe2a7f184ffa4dc0c8a18f79ef32d008d20415cb2c497af1"
+    }
+  ],
+  "start_utc": "2026-11-20T03:07:14.213349+00:00",
+  "end_utc": "2026-11-20T03:09:26.184107+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T02:39:00.315985+00:00",
+  "result_path": "c4-bsrnn-smoke/result.json",
+  "collect_roots": [
+    "c4-bsrnn-smoke",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "smoke",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "collect_paths": [
+    "c4-bsrnn-smoke/result.json"
+  ],
+  "admission_hold": {
+    "utc": "2026-11-20T02:51:12.980780+00:00",
+    "reason": "Full account status HTTP429 before save; cooldown and fresh full admission required",
+    "diagnostic_path": "outputs/lanes/c4/jobs/c4-bsrnn-smoke-r1/admission-errors.jsonl",
+    "source_unchanged": true
+  },
+  "admission_reopen": {
+    "basis": "Exact ref authenticated absent after pre-save429 cooldown; all save guards required",
+    "reconciliation": "outputs/lanes/c4/provenance/wake_reconciliation_20261120T0300.json",
+    "readback_utc": "2026-11-20T03:00:10.353027+00:00"
+  },
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "9edb976806e445d3364ea273f9c994f970717c801b451c76c4fa644315be5d03"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "20e617e8838efb0d8df12970b7e1acd1b5ebb8aaaaf4cd5e3effa7191a0c8847"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "8c40c6305a7484bdec1a5831f9442e7dde0e741016d41a3d2ac661eb6f576dc2"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T03:06:11.941691+00:00",
+  "submission_commit": "08e307acd9adf81c8ac32feff1cae8892d3044c5",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:06:08.049553+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "hoangan269/sc203-c4-apollo-smoke-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T03:07:14.212601+00:00",
+    "used_hours": 26.50973972222222,
+    "reserved_hours": 0.0,
+    "available_hours": 3.490260277777778
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 12594,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:06:10.543161+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-bsrnn-smoke-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 19,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-pilot-r1",
+      "id": 145548065,
+      "private": true,
+      "version": 1,
+      "source_sha256": "249b253f1cc3327496126ea626b936a5f5a32fe1a902e4a345b9fe26def73cee"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:07:13.800520+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 63,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [
+      {
+        "kernel_ref": "hoangan269/sc203-c4-apollo-smoke-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146111993,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:09:23.552617+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T03:09:23.552741+00:00",
+    "used_hours": 26.522013055555558,
+    "reserved_hours": 0.0,
+    "available_hours": 3.4779869444444445
+  },
+  "account_quota_used_delta_hours": 0.012273333333336467,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-bsrnn-smoke-r1",
+    "bytes": 803,
+    "sha256": "9d9d281a3f7256d059da061dc1d39c0103d246d66d51c8d60b8a91c8dbea9bb2",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
+}

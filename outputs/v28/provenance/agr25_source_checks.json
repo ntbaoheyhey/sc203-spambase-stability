@@ -1,0 +1,108 @@
+{
+  "checked_via": "GitHub connector",
+  "apollo": {
+    "status": "fulfilled",
+    "value": {
+      "key": "apollo",
+      "url": "https://api.github.com/repos/lucidrains/apollo",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/repos/repos#get-a-repository",
+            "status": "404"
+          }
+        },
+        "isError": true
+      }
+    }
+  },
+  "files": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "Copyright (c) 2012-2023 Scott Chacon and others\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n",
+          "encoding": "utf-8",
+          "sha": "7f2b58612adb4f7ca2a0ec6a75ba0bc715260e29",
+          "display_url": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/LICENSE",
+          "display_title": "LICENSE"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\n# AudioSR: Versatile Audio Super-resolution at Scale\n\n[![arXiv](https://img.shields.io/badge/arXiv-2309.07314-brightgreen.svg?style=flat-square)](https://arxiv.org/abs/2309.07314)  [![githubio](https://img.shields.io/badge/GitHub.io-Audio_Samples-blue?logo=Github&style=flat-square)](https://audioldm.github.io/audiosr) [![Replicate](https://replicate.com/nateraw/audio-super-resolution/badge)](https://replicate.com/nateraw/audio-super-resolution)\n\nPass your audio in, AudioSR will make it high fidelity! \n\nWork on all types of audio (e.g., music, speech, dog, raining, ...) & all sampling rates.\n\nShare your thoughts/samples/issues in our discord channel: https://discord.gg/HWeBsJryaf\n\n![Image Description](https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/visualization.png?raw=true)\n\n## Change Log\n- 2025-06-28: Add [LSD calculation pitfall demonstration](example/lsd_calculation_pitfall/README.md) showing the importance of energy scaling for fair Log Spectral Distance evaluation.\n- 2024-12-31: The training code of AudioSR can be found [here](https://drive.google.com/file/d/1BaZuHbk1AfURX7SvkaD5_ZWLwun-wdpW/view?usp=drive_link) (For reference only. The code is not carefully organized.).\n- 2024-12-16: Add [Important things to know to make AudioSR work](example/how_to_make_audiosr_work.md).\n![demo-failure](example/figs/demo-failure.png)\n- 2023-09-24: Add replicate demo (@nateraw); Fix error on windows, librosa warning etc (@ORI-Muchim).  \n- 2023-09-16: Fix DC shift issue. Fix duration padding bug. Update default DDIM steps to 50.\n\n## Gradio Demo\n\nTo run the Gradio demo locally:\n\n1. Install dependencies: `pip install -r requirements.txt` \n2. Run the app: `python app.py`\n3. Open the URL displayed to view the demo\n\n## Commandline Usage\n\n## Installation\n```shell\n# Optional\nconda create -n audiosr python=3.9; conda activate audiosr\n# Install AudioLDM\npip3 install audiosr==0.0.7\n# or\n# pip3 install git+https://github.com/haoheliu/versatile_audio_super_resolution.git\n```\n\n## Usage\n\nProcess a list of files. The result will be saved at ./output by default.\n\n```shell\naudiosr -il batch.lst\n```\n\nProcess a single audio file.\n```shell\naudiosr -i example/music.wav\n```\n\nFull usage instruction\n\n```shell\n> audiosr -h\n\n> usage: audiosr [-h] -i INPUT_AUDIO_FILE [-il INPUT_FILE_LIST] [-s SAVE_PATH] [--model_name {basic,speech}] [-d DEVICE] [--ddim_steps DDIM_STEPS] [-gs GUIDANCE_SCALE] [--seed SEED]\n\noptional arguments:\n  -h, --help            show this help message and exit\n  -i INPUT_AUDIO_FILE, --input_audio_file INPUT_AUDIO_FILE\n                        Input audio file for audio super resolution\n  -il INPUT_FILE_LIST, --input_file_list INPUT_FILE_LIST\n                        A file that contains all audio files that need to perform audio super resolution\n  -s SAVE_PATH, --save_path SAVE_PATH\n                        The path to save model output\n  --model_name {basic,speech}\n                        The checkpoint you gonna use\n  -d DEVICE, --device DEVICE\n                        The device for computation. If not specified, the script will automatically choose the device based on your environment.\n  --ddim_steps DDIM_STEPS\n                        The sampling step for DDIM\n  -gs GUIDANCE_SCALE, --guidance_scale GUIDANCE_SCALE\n                        Guidance scale (Large => better quality and relavancy to text; Small => better diversity)\n  --seed SEED           Change this value (any integer number) will lead to a different generation result.\n  --suffix SUFFIX       Suffix for the output file\n```\n\n\n## TODO\n[![\"Buy Me A Coffee\"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/haoheliuP)\n\n- [ ] Add gradio demo.\n- [ ] Optimize the inference speed.\n\n## Cite our work\nIf you find this repo useful, please consider citing: \n```bibtex\n@inproceedings{liu2024audiosr,\n  title={{AudioSR}: Versatile audio super-resolution at scale},\n  author={Liu, Haohe and Chen, Ke and Tian, Qiao and Wang, Wenwu and Plumbley, Mark D},\n  booktitle={IEEE International Conference on Acoustics, Speech and Signal Processing},\n  pages={1076--1080},\n  year={2024},\n  organization={IEEE}\n}\n```\n\n# Understanding the Impact of Cutoff Patterns on AudioSR Performance\n\n**AudioSR** is a powerful tool for audio super-resolution. However, its performance can be significantly influenced by the characteristics of the input data, especially the cutoff pattern. \n\n## 🚩 When AudioSR May Fail\n1. **Input Audio with Unfamiliar Cutoff Patterns**  \n   If the input audio file contains a cutoff pattern that is **significantly different** from those used in training, AudioSR may fail to perform effectively.\n   \n2. **Input Audio with Severe Distortions**  \n   Strong distortions such as excessive noise or reverb can degrade the performance of AudioSR.\n\n## ❓ Why Do Cutoff Patterns Have Such a Huge Impact on AudioSR?\nDuring training, our data was simulated using **low-pass filtering**. The model was not trained to handle other causes of high-frequency loss, such as MP3 compression. As a result, AudioSR struggles when encountering unfamiliar cutoff patterns.\n\nFor example, MP3 compression can introduce a cutoff pattern that looks like this:\n\n![MP3 Cutoff Example](example/figs/mp3.png)\n\n### Why This Matters\nAs you can see, there are **spectrogram holes** near the cutoff range, which differ significantly from the patterns seen during training. When you apply AudioSR to such data, the output may look like this:\n\n![AudioSR Output on MP3](example/figs/mp3_after.png)\n\nThe higher frequencies are not adequately inpainted due to the unfamiliar cutoff pattern.\n\n### A Simple Solution: Low-Pass Filtering\nTo mitigate this issue, you can perform a **low-pass filtering** on the audio before feeding it into AudioSR. After low-pass filtering, the audio would resemble a standard low-pass cutoff pattern, like this:\n\n![Low-Pass Filtered Audio](example/figs/lowpass.jpg)\n\nWhen processed by AudioSR, the output will then be as expected, with improved high-frequency inpainting:\n\n![AudioSR Output on Low-Pass](example/figs/lowpass_after.png)\n",
+          "encoding": "utf-8",
+          "sha": "7fd6e788afb044f8bb0242228c1a3ec2aa41edef",
+          "display_url": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/README.md",
+          "display_title": "README.md"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "MIT License\n\nCopyright (c) 2025 Institute of Computational Perception\nContributors:\n- Emmanouil Karystinaios (Restoration and data curation/collection)\n- Tobias Morocutti (Source Separation)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+          "encoding": "utf-8",
+          "sha": "955ae3ff1d944ea3d62535468fae9baee7e6d995",
+          "display_url": "https://github.com/CPJKU/music-source-restoration/blob/main/LICENSE",
+          "display_title": "LICENSE"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+            "status": "404"
+          }
+        },
+        "isError": true
+      }
+    }
+  ]
+}

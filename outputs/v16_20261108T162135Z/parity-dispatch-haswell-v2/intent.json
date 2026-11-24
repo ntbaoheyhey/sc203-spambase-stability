@@ -1,0 +1,92 @@
+{
+  "parameters": {
+    "new_methods_scored": false,
+    "relative_tolerance": 1e-06,
+    "absolute_floor": 1e-12,
+    "threads": 1,
+    "numpy_disable_cpu_features": "",
+    "openblas_coretype": "Haswell"
+  },
+  "runtime": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.27",
+      "architecture": "Haswell",
+      "num_threads": 1
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.29.dev",
+      "architecture": "Haswell",
+      "num_threads": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/manifest1400.csv",
+      "sha256": "419b27ccfe37fc5093b40c4f02cfcdf64e4c34955f80ad42d44cac7478abfc08"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/raw_metrics/evaluation/per_sample.csv",
+      "sha256": "760be1d8e06057789839dc1388632825fc119b3051f80ba7d8f6a24afbe974e5"
+    }
+  ],
+  "samples": [
+    "1272896_deg2",
+    "1825567_deg2",
+    "2222342_deg5",
+    "1990977_deg3",
+    "1967116_deg7",
+    "1892342_deg2",
+    "1249708_deg1",
+    "2214302_deg1",
+    "1986042_deg4",
+    "2227150_deg7",
+    "1533574_deg1",
+    "1368681_deg2",
+    "1540493_deg4",
+    "2026555_deg7",
+    "1759142_deg7",
+    "1640646_deg1",
+    "1336708_deg2",
+    "1900415_deg5",
+    "1045452_deg6",
+    "1202963_deg1",
+    "1371603_deg5",
+    "1252118_deg7",
+    "1306637_deg7",
+    "1371603_deg7",
+    "1699847_deg3",
+    "1658372_deg6",
+    "1368681_deg5",
+    "1855974_deg5",
+    "1725586_deg5",
+    "1465370_deg1",
+    "75035_deg3",
+    "459401_deg4",
+    "1808321_deg3",
+    "1441804_deg2",
+    "1484478_deg3",
+    "262598_deg1",
+    "2025485_deg7",
+    "1371698_deg3",
+    "1811880_deg1",
+    "986498_deg6",
+    "1748208_deg1",
+    "1341754_deg5",
+    "1336708_deg1",
+    "986498_deg4",
+    "12858_deg6",
+    "1585651_deg2",
+    "1879185_deg6",
+    "1290091_deg6",
+    "1723623_deg3",
+    "1399724_deg2"
+  ],
+  "source": {
+    "path": "scripts/v16/parity_dispatch_probe.py",
+    "sha256": "489f04534c2bb8c327b3aca56f4b0f311a9c572e03dd14026e85cf20af4dd111"
+  }
+}

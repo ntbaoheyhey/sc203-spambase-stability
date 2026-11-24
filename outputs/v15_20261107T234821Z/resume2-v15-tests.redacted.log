@@ -1,0 +1,18 @@
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/v15/test_dataset_request.py ______________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/v15/test_dataset_request.py:7: in <module>
+    from dataset_request import private_dataset_request,create_once
+scripts/v15/dataset_request.py:2: in <module>
+    from kagglesdk.datasets.types.dataset_api_service import ApiCreateDatasetRequest, ApiDatasetNewFile
+E   ModuleNotFoundError: No module named 'kagglesdk'
+=========================== short test summary info ============================
+ERROR tests/v15/test_dataset_request.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.47s

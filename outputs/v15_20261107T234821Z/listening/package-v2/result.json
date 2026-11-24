@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-08T01:38:56.862318+00:00",
+  "status": "built_pending_browser_qa",
+  "root": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2",
+  "supersedes_delivery_package": "outputs/v15_20261107T234821Z/local-only/listening-kit",
+  "originals_preserved": true,
+  "audio_files": 156,
+  "audio_sha256_unchanged": true,
+  "config_semantics_unchanged": true,
+  "configs": [
+    {
+      "path": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2/public/configs/sc203_block1_en.yaml",
+      "sha256": "cd06b20d3f51f6e96024246dd4666e805bdd572591e17656c051132582c7c541"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2/public/configs/sc203_block1_vi.yaml",
+      "sha256": "16b18bcbcce486b754ee08e0b27cbf73c4061656180b821748ef6a07c89cbd81"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2/public/configs/sc203_block2_en.yaml",
+      "sha256": "31c1c3ab25227b647fcff05a5139b8f3a2ce640f47d2f5f16ed27079a3a8f181"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2/public/configs/sc203_block2_vi.yaml",
+      "sha256": "65129124841e165cbd3a3d87f4c739d23f25c3c0f3e2148bb4c7a18f146e8c4b"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2/public/configs/sc203_training_en.yaml",
+      "sha256": "e58fe0dc036b7567e407d2fd22f0df459c09a912d17b3d2937bb23c27640a5c2"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2/public/configs/sc203_training_vi.yaml",
+      "sha256": "a26b7feb4340091f7d1b485fd8462f660f2e5a9a60b60745bc846895c598bf76"
+    }
+  ],
+  "patches": [
+    {
+      "path": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2/public/lib/webmushra/business/DataSender.js",
+      "sha256": "ec9ca0c2c1e602082abfe2fb77a308e610c7a1cf33caabf6380cd7e65f176470"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/local-only/listening-kit-v2/public/lib/webmushra/pages/FinishPage.js",
+      "sha256": "1ed9c11a8c103c81ef40b0dfc15e6c2df3e434ec24f0d4fe6a99bf0bff5ba1c8"
+    }
+  ],
+  "bugs": [
+    "YAML.js compact nested sequence parsed as string",
+    "Upstream FinishPage showed thank-you popup even after backend HTTP409"
+  ],
+  "human_responses": 0
+}

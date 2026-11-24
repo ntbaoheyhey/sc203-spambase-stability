@@ -1,0 +1,9 @@
+# Result: branch N, no dominant stage
+
+The registered decision process ended in N. C1 delivered SEPARATOR_FLOOR_TOO_HIGH with subreason NO_DOMINANT_STAGE after the final Method B preregistration was committed, pushed and verified. The timing chain and the exact full-cohort evidence are preserved in [NEGATIVE_REPORT.md](../NEGATIVE_REPORT.md) and outputs/lanes/c2/negative_report_receipt.json. The numerical table there is rendered from C1's completed Kaggle aggregate; no new scientific statistic was computed on the Mac.
+
+For the primary48 vocal sources, both localisation discrepancies exceeded the empirical separator envelope in the reported raw and aligned summaries, but all three extractors' A−B intervals crossed zero. C1's original VAE and TRANSFORMER gates both recorded pass_all=false. The appropriate conclusion is that the registered joint rule did not establish a dominant stage. It is not an equivalence result and does not show that the separators were universally inadequate. Auxiliary favorable metric contrasts do not replace the joint decision.
+
+Accordingly, no Method B V/T candidate was fitted or evaluated, and confirm was not opened. There is no method-versus-baseline effect size to report and no final positive configuration for F8. C2's executed jobs were two private CPU input/hash bootstraps and a synthetic design-power calculation. Their manifests and the closed disposition are enumerated in negative_report_receipt.json; no scientific GPU run occurred in this lane.
+
+The preserved outputs are the blind design, metadata-locked development/confirmation cohorts, infrastructure receipts, source/provenance checks and a reasoned recommendation to close this mechanism-selected route. They do not establish a successful vocal restoration method or a submission-ready positive-method paper. Any future study must explicitly treat this localisation result as already known and obtain separate prospective authority.

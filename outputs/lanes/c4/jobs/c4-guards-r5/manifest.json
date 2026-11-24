@@ -1,0 +1,163 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-guards-r5",
+  "code_commit": "b6799dd33cad11727fbeda6654a580422fbed05c",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "337c957ea5d9add22494a556335d0c2d7377654321bedb5983f8594b4565ea84"
+    },
+    {
+      "ref": "scripts/lanes/c4/guard_worker.py",
+      "sha256": "a265539838a4938ca06d7c1735a250ba00456fba356757ebfe79bb314a780edb"
+    },
+    {
+      "ref": "scripts/lanes/c4/live_capacity_c4.py",
+      "sha256": "46205f919da6b133afaadb7ad37113c72c10d56d2e82997833a5733b80f10941"
+    },
+    {
+      "ref": "scripts/lanes/c4/kaggle_access.py",
+      "sha256": "7255aaf1bcb5651adf1e4d8923c91c271c6b9b842b39aa83ea0c60d9c2ce6830"
+    },
+    {
+      "ref": "scripts/lanes/c4/dispatch_io.py",
+      "sha256": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad"
+    },
+    {
+      "ref": "tests/lanes/c4/test_guards.py",
+      "sha256": "78302c48b29c05c54188b98fbabe50c93fb530677b26563a2ac0dc4f670038fe"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "b41da4eb285196b0703d2c0d708ab7a129087b4d6960bc702ed3ea91276e1f4c"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_guards.py",
+      "sha256": "9b790523d92b695b8efe2bbaa72632b95ad24ec88b91c3fab05588cb24b51f21"
+    },
+    {
+      "ref": "docs/lanes/c4/EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c4/guards.py": "337c957ea5d9add22494a556335d0c2d7377654321bedb5983f8594b4565ea84",
+    "scripts/lanes/c4/guard_worker.py": "a265539838a4938ca06d7c1735a250ba00456fba356757ebfe79bb314a780edb",
+    "scripts/lanes/c4/live_capacity_c4.py": "46205f919da6b133afaadb7ad37113c72c10d56d2e82997833a5733b80f10941",
+    "scripts/lanes/c4/kaggle_access.py": "7255aaf1bcb5651adf1e4d8923c91c271c6b9b842b39aa83ea0c60d9c2ce6830",
+    "scripts/lanes/c4/dispatch_io.py": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad",
+    "tests/lanes/c4/test_guards.py": "78302c48b29c05c54188b98fbabe50c93fb530677b26563a2ac0dc4f670038fe"
+  },
+  "script_sha256": "e83a6b0562ed97b9866769864116b9a482321f8af56d3bd99e2dc4c75b42109f",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-guards-r5/collected/c4-guards/result.json",
+      "bytes": 940,
+      "sha256": "1e8d0e4f0357298227faf41e9cc1ac2b70fc6bf58c4f9a44a9192de2198220d4"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-guards-r5/collected/c4-guards/tests.log",
+      "bytes": 1751,
+      "sha256": "f9da8e97a90296b3528c17842a9f75cf03c71f1a155a0c09ce5776ff41b9618b"
+    }
+  ],
+  "start_utc": "2026-11-20T04:10:28.818782+00:00",
+  "end_utc": "2026-11-20T04:11:35.430437+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T04:07:49.023344+00:00",
+  "result_path": "c4-guards/result.json",
+  "collect_roots": [
+    "c4-guards",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "4e197aa70164d9de9d55d6d5c68d08a1c94f251f29db890f9ce4692f9c393506"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "eaedc2ec1b44e7152e1084b843f56e206b3ac909a16546fcf08a3935b39e15e3"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "0d02cac32fd329e784d0e575236e33a08b69b2347538362f7ea02e7f8a502bce"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T04:09:33.900011+00:00",
+  "submission_commit": "9739afb3aa3832f3e73bc71d3b7bc4fc838e8c8c",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:09:32.318534+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:09:33.803165+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-guards-r5",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 24,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:10:28.818026+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 58,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146119871,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T04:11:33.872903+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-guards-r5",
+    "bytes": 798,
+    "sha256": "2830ea9965359f0bf3fa452a7f6179bbd2fe750124c6816f80eebd5732198e68",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.00021797155166672786
+}

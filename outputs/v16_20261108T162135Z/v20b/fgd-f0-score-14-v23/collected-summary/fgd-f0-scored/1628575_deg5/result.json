@@ -1,0 +1,70 @@
+{
+  "sample_id": "1628575_deg5",
+  "source_id": "1628575",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "clip",
+    "xband"
+  ],
+  "prompt": "Make the sound more natural and less clipped. Correct the unnatural frequency emphasis.",
+  "clean_sha256": "b35aa64024b3189300800646d3571c09f6b4110c86790a627a0a57b5904136a8",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5259590620617322,
+      "visqol": 3.6429807966666665
+    },
+    "clean_condition": {
+      "ssim": 0.5259568476138491,
+      "visqol": 3.6429670433333334
+    },
+    "noise_condition": {
+      "ssim": 0.5259473537607964,
+      "visqol": 3.644645726666667
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1628575_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "94702671f8103ca0b50bda118a245cd28048fb934f86b91319b3baef262bcacd",
+    "shared_perturbed_latent_sha256": "63c8f337711090d75706ea594499abbd99fcfa3ce47b319daeaf01239f5a23a1",
+    "latent_noise_sha256": "2010c4314f838d59677bc62a620e9ef74908da2c704d4576a5c7a5c2eef1751f",
+    "input_sha256": "1325b992b44e34291839abb6d00f5401c4307242ef1417f10c26cb6531bad802",
+    "clean_condition_sha256": "9da595a3ac44e1f1cfdd1fa8fd603a5ba8e83b0eec3b22415b707622dfbfc6c8",
+    "noise_condition_sha256": "19b724a6237ad0900b46c817cd8f0c1218390a158ead21de8570e1082b22ed5b",
+    "input_rms": 0.6688905443862213,
+    "noise_condition_rms": 0.6688905475311052,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "cdb51925a6fd906552338175a2456dc84439a9f6706ec58503b38166c72247cf",
+    "prompt": "Make the sound more natural and less clipped. Correct the unnatural frequency emphasis.",
+    "rendered_hashes": {
+      "oracle": "0e309d0674520fa9b0e085b673e7dff289a8bc09db5358b14b5dd6d5bb5ce4ea",
+      "clean_condition": "2b30645212920f9e961a1d6b42a70da6225a3a96020cc1aace7cd5e9cd27ae6b",
+      "noise_condition": "6bdedca4d201c4fc99d90ea9c1d407b45d6a2958c714001efbc5ef2d5488cd78"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

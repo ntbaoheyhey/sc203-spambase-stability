@@ -1,0 +1,213 @@
+{
+  "design_commit": "e86c43c5171c26214ea84aa6e76497b2f732548b",
+  "dataset": {
+    "repo": "amaai-lab/SonicMasterDataset",
+    "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+    "inner_split": "val",
+    "row_key": "row_id",
+    "columns": {
+      "X": "input_flac",
+      "C": "gt_flac"
+    },
+    "locator_fields": [
+      "parquet_path",
+      "row_ordinal_zero_based",
+      "row_id",
+      "metadata_row_sha256"
+    ],
+    "source_roles": {
+      "path": "outputs/lanes/c3/sonic_val_v35/source_history.csv",
+      "sha256": "97accf7c545ab864d2ce21e2a1c5c2fd6033a1970f235e9a96f13affdc37504b"
+    },
+    "base_checkpoint_exposure": "unknown; upstream validation loss can inform checkpoint selection"
+  },
+  "signal": {
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "native_frames": 1323000,
+    "scoring_frames_half_open": [
+      0,
+      1320960
+    ],
+    "gain": "original",
+    "S_export": "PCM16 reloaded",
+    "rendered_H_C1_and_blend_interior": "FLOAT"
+  },
+  "common_generator": {
+    "engine": "SM5_PR5_FP32",
+    "code_commits": {
+      "SM0": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+      "SM5": "cdf43061f2474e54ec91bd0b4903eb3e5d15a229"
+    },
+    "assets": {
+      "path": "src/lanes/c3/latent/sonicmaster_pins.json",
+      "sha256": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2"
+    },
+    "models": {
+      "sonicmaster": {
+        "repo": "amaai-lab/SonicMaster",
+        "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+        "weight_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4"
+      },
+      "text": {
+        "repo": "google/flan-t5-large",
+        "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+        "weight_sha256": "a9dd06ce490f139af36e9eb77dd3758b4fd07a08a73d5a1abe5ff2591e2d388e"
+      },
+      "vae": {
+        "repo": "stabilityai/stable-audio-open-1.0",
+        "revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+        "weight_sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b"
+      }
+    },
+    "euler_steps": 10,
+    "guidance": 1,
+    "seed": 0,
+    "vae_encoding": "posterior mode",
+    "tf32_matmul": true,
+    "tf32_cudnn": true,
+    "latent": "predicted z_hat from X and prompt"
+  },
+  "primary_method": {
+    "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+    "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+    "freeze": "358a4e64bb7094e3f13d962421bdbb89daa95906",
+    "w": 0.5,
+    "input_separator": "htdemucs",
+    "inputs": [
+      "X",
+      "z_hat",
+      "prompt",
+      "types in upstream order",
+      "estimated vocal from X"
+    ]
+  },
+  "separator_set": {
+    "model_order": [
+      "htdemucs",
+      "scnet_small",
+      "melband_kj"
+    ],
+    "weight_sha256": {
+      "melband_kj": "87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e",
+      "scnet_small": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa",
+      "htdemucs": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4"
+    },
+    "pinned_measurement_runtime": {
+      "path": "src/lanes/c3/eval/separator_pins.json",
+      "sha256": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c"
+    },
+    "source_bundle": {
+      "path": "src/lanes/c3/eval/separator_sources.json",
+      "payload_sha256": "d1c5bbdb3ee51bcaaaa4883a93c7ca8f31058ad90b8282436560a5b3020208b6"
+    }
+  },
+  "selection": {
+    "id": "C1-170",
+    "role": "separator_selection",
+    "roster": {
+      "path": "outputs/lanes/c3/sonic_val_v35/selector24.json",
+      "sha256": "b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee"
+    },
+    "n_tracks": 24,
+    "variants_per_track": 7,
+    "n_rows": 168,
+    "input_separator_arm_ids": {
+      "htdemucs": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "scnet_small": "IAD_PLABELS_VSTEM_SONIC_w0500__INPUT_SCNET_SMALL",
+      "melband_kj": "IAD_PLABELS_VSTEM_SONIC_w0500__INPUT_MELBAND_KJ"
+    },
+    "changed_factor": "input stem producer from full X before decoder chunking",
+    "eligible_comparison": "complete matched seven variants on all 24 tracks",
+    "rank_final_mix_in_sequence": [
+      {
+        "metric": "Audiobox PQ",
+        "tolerance": 0.05
+      },
+      {
+        "metric": "ViSQOL",
+        "tolerance": 0.02
+      },
+      {
+        "metric": "Mel-SSIM",
+        "tolerance": 0.015
+      },
+      {
+        "metric": "whole-pipeline worker seconds per successful native audio second",
+        "direction": "minimize"
+      }
+    ],
+    "tie_order": [
+      "htdemucs",
+      "scnet_small",
+      "melband_kj"
+    ],
+    "timing": {
+      "protocol_id": "C4-v35-015",
+      "path": "docs/lanes/c4/SELECTOR_TIMING_v35.md",
+      "sha256": "f2f4a62f8fc8fca09fb293bc3823a18075161e21b1d51be2a1a2902286a932fe",
+      "hardware": "two T4 allocated; all arms measured serially with the same device and batch policy",
+      "native_seconds_per_completed_row": 30
+    },
+    "winner": null
+  },
+  "evaluation": {
+    "role": "held_out_for_design",
+    "mentor_versions": [
+      "X",
+      "C",
+      "Cv = D(E(C))",
+      "S"
+    ],
+    "measurement_separators": [
+      "htdemucs",
+      "scnet_small",
+      "melband_kj"
+    ],
+    "sonic_vocal_reference": "z(C) using the same measurement separator",
+    "external_vocal_reference": "recorded V on supplementary MedleyDB only",
+    "method": "IAD_PLABELS_VSTEM_SONIC_w0500",
+    "mixture_endpoints": [
+      "Mel-SSIM",
+      "Multi-Mel-SNR"
+    ],
+    "matched_comparator": {
+      "freeze": "314f0566aab60d1fef38d19a3b8d8a14ba8e7362",
+      "alpha": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1
+      ],
+      "endpoints": [
+        "S",
+        "X"
+      ],
+      "target": "mixture Audiobox PQ of H-C1 on identical complete rows",
+      "multiple_roots": "best blend per endpoint",
+      "when_unmatched": "missing point; conditional intervals use crossed draws only, win fraction counts all draws"
+    },
+    "resampling_unit": "track",
+    "draws": 10000,
+    "seed": 20261120,
+    "independent_verification": "C3 from original scores before reported effects"
+  },
+  "ownership": {
+    "C1": "role and stage release, analysis rules, decision and manuscript",
+    "C2": "H-C1 renderer and input-separator substitutions",
+    "C3": "canonical X/C/S/Cv and latent releases, scorers, three measurement separators, independent recomputation",
+    "C4": "frozen comparator and comparable end-to-end timing"
+  }
+}

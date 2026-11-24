@@ -1,0 +1,69 @@
+{
+  "sample_id": "1603654_deg4",
+  "source_id": "1603654",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "comp"
+  ],
+  "prompt": "Make the sound less squashed and more open.",
+  "clean_sha256": "1a148f9dc649256077bd861eee840bdf36112209b13524e81967aa5819a5e547",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5929001390553496,
+      "visqol": 3.1912398900000003
+    },
+    "clean_condition": {
+      "ssim": 0.5928975437837539,
+      "visqol": 3.1912697933333334
+    },
+    "noise_condition": {
+      "ssim": 0.592885594561734,
+      "visqol": 3.190729183333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1603654_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "3185c25a92a6fa4082541a98e74d7ec39040c5a0eedf167b4774237d0950c9cd",
+    "shared_perturbed_latent_sha256": "0ceb4703ee80c9e3d8f5e0afcc1dd9c27d7b120be2bdc8618be985db626f16da",
+    "latent_noise_sha256": "4b9da69479210be1f3f436fd9fda4d47c7f7cda6a0cbae51d8eea3b60ce167a6",
+    "input_sha256": "c5b9ed86fe5cf41f80fdb00c437bb5abdf9905b772c21ca68b6fe9028513fb34",
+    "clean_condition_sha256": "6bb34a5b7b39d32929246ca71286b22aa46eebab9ba669fccd00734c9cc60f1d",
+    "noise_condition_sha256": "801a5f53ebf9271c2f656f531bbc2e319e4166d828e69f3e2e8a42a30902f62f",
+    "input_rms": 0.06693941505392559,
+    "noise_condition_rms": 0.06693941573685944,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "17e4b63eec8c7c0e0c4e2ab7e4138289ebb0234a0add7fcea5024d980c653714",
+    "prompt": "Make the sound less squashed and more open.",
+    "rendered_hashes": {
+      "oracle": "6f069fee3d348a85ca9d39316d245cf3aef6140a42ebffeec930a53d4b896c72",
+      "clean_condition": "d178217bc12c5996a57dfa851019b2e68613e81f30a041807dd315825d408462",
+      "noise_condition": "da4268ec21882dc97c08c614fa41411b05ecaf965174bde6c241eb720c14d0e5"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

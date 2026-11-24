@@ -1,0 +1,26 @@
+--- research-commit/decision.md
++++ supplement-commit/decision.md
+@@ -21,6 +21,7 @@
+ | D content-preserving sampling guidance | May prevent content drift; cannot recover information already discarded by decoder | Moderate: guidance may suppress valid edits | Substantial precedent in v12 guidance and 2026 RSB | Cost unmeasured; no launch under v16 | Full flow/model changes; guidance tuning; decoder floor remains | Only a new audio-specific constraint with strong measured gain could justify it |
+ | E analysis-only paper | No method improvement | None from new audio processing | Codec controls, FAD bias and trade-offs already known; dataset-specific synthesis | 0 GPU | Descriptive analysis insufficient for target venue | Strong reproducibility/measurement study; useful deliverable, not the requested method contribution |
+ | F latent restructuring (Re-Bottleneck) | May improve representation structure, not necessarily fidelity | High compatibility risk with frozen flow | Direct 2025 precedent | Published variant <48 L40S-h plus downstream retraining; T4 conversion unknown | Latent mismatch; still passes through original decoder | Requires a different compatibility mechanism; lower priority than B1 |
++| G global latent mean shift | Task-dependent in bandwidth-extension precedent; unmeasured on SonicMaster tasks | Unknown on these tasks | Direct ISMIR 2026 precedent, not a new method here | Unestimated; no pilot launched | Requires a fitted clean/degraded train statistic; decoder remains; task dependence | Comparator or representation analysis; not an independent B1 novelty claim |
+ 
+ ## Rubric audit
+ 
+@@ -49,3 +50,15 @@
+ Resolve alignment without using C or choosing a favorable test subset; reproduce the baseline evaluator at the locked tolerance; evaluate fixed B1-0/B1-C plus all registered controls; then select parameterized configurations only on official val, with five-fold source CV, importance and a committed freeze. Report every degradation type, source-clustered intervals, multiplicity and the edit guard. Training needs an official-train manifest, measured memory/runtime and a real-S validation mismatch check. Listening remains necessary evidence of artifacts and preference; recruiting belongs to the human.
+ 
+ If a fixed B1 result fails, preserve that negative result and the fidelity budget. The technical gates currently prevent a result; a blocked experiment is not scientific evidence that B1 loses. This distinction must remain in the TA addendum.
++
++## Additional precedent read after the original decision
++
++Koops, Tan and Quinton, *On the Geometry of Music Bandwidth Extension in Latent
++Spaces of Audio Codecs* (ISMIR 2026; arXiv:2608.03721v1), is archived and discussed
++in `LIT_REVIEW_v16_SUPPLEMENT.md`. Its global displacement is estimated from
++paired training latents, then applied before decoding. B1 estimates a sample's
++edit from S/V after decoding and applies it to X. Those are materially different
++constructions, but cheap codec arithmetic and probing representation geometry
++are established precedents. The additional source does not establish efficacy,
++justify increasing B1's 14/21 rubric, or authorize executing G. The fifteen-source
++reading gate and original recommendation are retained.

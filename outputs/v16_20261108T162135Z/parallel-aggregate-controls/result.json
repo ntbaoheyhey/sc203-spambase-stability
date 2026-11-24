@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-09T02:01:40.908085+00:00",
+  "status": "FAIL",
+  "total": 9,
+  "passed": 9,
+  "checks": [
+    {
+      "name": "unchanged_sequential_full_report",
+      "passed": true
+    },
+    {
+      "name": "parallel_bit_identical_to_original",
+      "passed": true
+    },
+    {
+      "name": "complete_23_groups",
+      "passed": true
+    },
+    {
+      "name": "complete_4600_holm_slots",
+      "passed": true
+    },
+    {
+      "name": "all_no_data_groups_preserved",
+      "passed": true
+    },
+    {
+      "name": "durable_parallel_report_identical",
+      "passed": true
+    },
+    {
+      "name": "overlapping_memberships_once",
+      "passed": true
+    },
+    {
+      "name": "all_completed_reused_without_workers",
+      "passed": true
+    },
+    {
+      "name": "resumed_full_report_identical",
+      "passed": true
+    }
+  ],
+  "error": "Aggregate completion seal differs",
+  "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 104, in main\n    resumed=complete_analysis(*args,**opts,aggregate_cache=cache,aggregate_precompute=parallel.precompute)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 68, in complete_analysis\n    cache = aggregate_precompute(manifest, table, arrays, frechet=frechet,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 89, in precompute\n    result[key] = cache.get_or_compute(key, missing)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 73, in get_or_compute\n    raise RuntimeError('Aggregate completion seal differs')\nRuntimeError: Aggregate completion seal differs\n",
+  "new_gpu_hours": 0
+}

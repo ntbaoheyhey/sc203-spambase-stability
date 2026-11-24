@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-11T11:06:33.099003+00:00",
+  "status": "DIAGNOSED_PRE_MODEL_PACKAGING_RECOVERY_PREPARED",
+  "original_collection": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-ec-p21-v22/metadata-collection.json",
+    "sha256": "5007d651f846951ad6f0efba775721d571458aac36e9d138b5bb7fa9e5e29308"
+  },
+  "original_failure": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-ec-p21-v22/collected/train-ec-owner/failure.json",
+    "sha256": "25bddd1e1a962aeb087917985e433dc3eef9c6554b71c23d6b72e2be96ab4ff9"
+  },
+  "original_tests": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-ec-p21-v22/collected/train-ec-owner/tests.log",
+    "sha256": "02b8b5ab2d5e39b7570e3e652dd2a659143a63edb91cfecbea2893de7b83a625"
+  },
+  "original_kernel_log": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-ec-p21-v22/collected/kernel.redacted.log",
+    "sha256": "47650e78f2f29e4e731c0824cf53e06197e5a414d8ebb8f1ae4fe32e6513eb1e"
+  },
+  "diagnosis": "Synthetic test import omitted test_fgd_train_audio and its two source dependencies; failure precedes staging/audio/model calls.",
+  "original_attempts": 1,
+  "recoveries_submitted": 0,
+  "same_scientific_worker": true,
+  "added_files": {
+    "tests/v21/test_fgd_train_audio.py": {
+      "path": "tests/v21/test_fgd_train_audio.py",
+      "sha256": "b8722824753f14acb1671f8c805fe81326705acf6190a6f49e42ef56fd0b5584"
+    },
+    "sonic_panel/fgd_train_audio.py": {
+      "path": "src/sonic_panel/fgd_train_audio.py",
+      "sha256": "b2324db3584e41db9aea8c6e9bcd733808ad4adc11c52714e5fab9189d721dbb"
+    },
+    "sonic_panel/fgd_train_shards.py": {
+      "path": "src/sonic_panel/fgd_train_shards.py",
+      "sha256": "9d3c8797da19b9ec36a89fbec32eeb750850b1b3f82ff4985506ee22a2c89d8d"
+    }
+  },
+  "preserved_hashes": {
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "stage_original_metadata_v22.py": "b0ec54094f97a6981db9885da12e235615451b69ab9051b50d6e04152ac80ee1",
+    "train_ec_owner_v22.py": "5d44455487193fa266d94e0039bf8053fc07945b9d41c3530156411b996efaf2",
+    "test_train_ec_owner_v22.py": "527a0f2567e37675bbf54dd3950d62d623db3deddbc3eb509ca11ca4d6952359",
+    "tests/v21/test_fgd_clean_cache.py": "c286322065ee562ed6288aee70e74dd1ce5bb5ea43d914d643c45f17d0df7acc",
+    "sonic_panel/__init__.py": "ccf415f2c6c893570e754fe3fddad7cc563eb0d7dc572d898b0408a0fd7e334a",
+    "sonic_panel/fgd_contracts.py": "bd88f22cf74a48d575e0fb3cb04495ca1774d98ef9f7c4e79328d4420a41a576",
+    "sonic_panel/fgd_clean_cache.py": "f482c92ba29a20232f3c14c3dd38af00cff0d25fdb6445bc17577ec9fcb497f8",
+    "outputs/v16_20261108T162135Z/v20b/train-audio-p21-v22/collected/train-audio/result.json": "9ce68cb376f683a7215cf78fb7075feb0ce314244a60e19846bee92fc8002e04"
+  },
+  "isolated_synthetic_tests": 11,
+  "new_jobs": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0,
+  "folder": "outputs/v16_20261108T162135Z/v20b/train-ec-p21-r1-v22"
+}

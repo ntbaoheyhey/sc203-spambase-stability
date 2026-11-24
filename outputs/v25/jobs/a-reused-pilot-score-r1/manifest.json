@@ -1,0 +1,55 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-a-reused-pilot-score-r1",
+  "code_commit": "e0edb93711ca9dcb327c158dd1d4509156abc914",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-pilot-lquangnhtt-r1/collected/a-inference/result.json",
+      "sha256": "e0e06976a244a47266139999833ba8f6cdfb26a7b7f2b41ec6252c016766e03f"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "docs/v25/learn/A.md",
+      "sha256": "2f2bc700711512f87f6795ab49cb5e47f6710fa18ce403aa9b7cd8125716fa10"
+    }
+  ],
+  "source_hashes": {
+    "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+    "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+    "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+    "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+    "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+    "ablation_metrics.py": "b3f33b8a29e0988cb20b24f23599a47ad0cae81ad7720a49986a4e7a33dcf371",
+    "codec_worker.py": "c9bf2fda217d4d7b34a859613517fac95dc98b7830929a83ac8f50bd25d81445",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "stage_metric_cache.py": "40c6682824bae457c9feabea1ba5022532497125262944bad9f4dbfe13a9bb80",
+    "metric-cache-manifest.json": "d3adbd7bcb97f4e399c93d1dcccafa6af3b5a7dd75fdcafa5e99783343f180fd",
+    "a_score_worker.py": "95583e781e229c946c3e35118ec4331cb38d1b70e26358ed7c9de5eff8c31463",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+  },
+  "script_sha256": "d6678a13863ec5650dbb30e99dddf7c6ee38c21d1a1c65b314baea4e3827c9e1",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "SUPERSEDED_PRE_SUBMIT",
+  "failure_cause": "Metadata label error before execution: scored pilot is O00, not O01; old run.py retained unchanged",
+  "timeout_s": 10800,
+  "attempt": 1,
+  "created_utc": "2026-11-16T01:54:38.387600+00:00",
+  "result_path": "a-score/result.json",
+  "collect_roots": [
+    "a-score",
+    "runtime-lock.json",
+    "offline-bootstrap"
+  ],
+  "hold_reason": "Verify pilot O00/O01 against locked projection and waveform SHA before submission",
+  "superseded_by": "a-reused-pilot-score-r2"
+}

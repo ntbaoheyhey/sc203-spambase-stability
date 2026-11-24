@@ -1,0 +1,46 @@
+{
+  "status": "COMPLETE_INTELLIGIBILITY_PILOT",
+  "n_sources": 4,
+  "n_pairs": 200,
+  "wall_s": 2319.436602228,
+  "gpu_h": 1.2885758901266666,
+  "device": "cuda:0",
+  "source_timing": [
+    {
+      "source_id": "1491226",
+      "wall_s": 1439.760262486,
+      "language": "<|en|>"
+    },
+    {
+      "source_id": "112198",
+      "wall_s": 1430.460608179,
+      "language": "<|es|>"
+    },
+    {
+      "source_id": "363853",
+      "wall_s": 921.3979636929998,
+      "language": "<|fr|>"
+    },
+    {
+      "source_id": "272577",
+      "wall_s": 1360.2909386530002,
+      "language": "<|en|>"
+    }
+  ],
+  "cohort_sha256": "387dac02be352008d1779ae29e9484f0027abfd259e14b5c6dade6ed56fe6468",
+  "model_revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+  "protocol_sha256": "54cc76ec243aee34091c0d1617aa1697bbed44539168ccde3ee01399cc8733cf",
+  "records_sha256": "8621ce2b2a3a021600e70405eec16173c840fbedc8dbc64e875ea6d02e4774bb",
+  "validation_sha256": "e112b96f1ad14f6fc15bd89dfbc44f615ef66d6b3f2fdc8aa4a42ece11eee432",
+  "adopted_ears": [],
+  "fresh_test_accessed": false,
+  "retained_pairs": 121,
+  "new_pairs": 79,
+  "resume_origin": "ear-pair-intelligibility-pilot-r1",
+  "limitations": [
+    "ASR transcript instability is not human intelligibility",
+    "C pseudo-reference can hallucinate",
+    "short C transcript and generation cap are NA",
+    "known vocal stems; generated-stem coverage unvalidated"
+  ]
+}

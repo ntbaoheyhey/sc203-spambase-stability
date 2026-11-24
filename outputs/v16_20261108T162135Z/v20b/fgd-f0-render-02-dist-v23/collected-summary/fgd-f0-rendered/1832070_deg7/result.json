@@ -1,0 +1,82 @@
+{
+  "sample_id": "1832070_deg7",
+  "source_id": "1832070",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "big",
+    "clip",
+    "comp"
+  ],
+  "prompt": "Make the sound more natural and less clipped. Bring back the contrast in volume. Remove excess reverb and make it sound cleaner.",
+  "pairing": {
+    "sample_id": "1832070_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "c0adef0d15156d6d9f16a310edf9c93dc3b3b1d8ca0b7db1c58ca12695f400ea",
+    "shared_perturbed_latent_sha256": "8dc90238315077f789344d3ddb455ef63deabf4dfe5d116809d39a057421efcf",
+    "latent_noise_sha256": "4bad327487f566cacd2b41a10147575aa17873e4fb4c4fc9508cba33aab8b4f0",
+    "input_sha256": "0d26727d7a5da1334f511c5b7b96a93750cfee5383ac2ea255d24cecae09a2bf",
+    "clean_condition_sha256": "333edf3d68cefce9d9e5cf3025a3e1a1eb3a9e5560cb6179e178066528017661",
+    "noise_condition_sha256": "6de7b47b65941107f2f09b99a28ada90567ac499bff7a54372c8c30157d91615",
+    "input_rms": 0.14414161912167886,
+    "noise_condition_rms": 0.1441416163175562,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "f849c50150503fa3de826bd55290fc6c962d6506bbc2bd02e247dc7e8d7e4f5f",
+    "prompt": "Make the sound more natural and less clipped. Bring back the contrast in volume. Remove excess reverb and make it sound cleaner.",
+    "rendered_hashes": {
+      "oracle": "1490b59e8a0db9470bf1b54e670a9992956fac884ab2a92900bc0d42169ca59e",
+      "clean_condition": "1bd12b6e4e495273163988232d2f45b32899dd6c10d265b9a88743e9ba74895b",
+      "noise_condition": "c7528b24f03a32a94494340a222592e622d7f454ae4b9773b80f935d15952f15"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "1832070_deg7/oracle.wav",
+      "sha256": "9f8a9fbf66ea240820691b25b9bfe518d8581ca6211a8208e1178a14c81f39cb",
+      "pre_export_array_sha256": "1490b59e8a0db9470bf1b54e670a9992956fac884ab2a92900bc0d42169ca59e",
+      "clipped_samples": 123,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "1832070_deg7/clean_condition.wav",
+      "sha256": "d633f8072d4de41047b31e435557507309e2168ab85e4d04fc1cd5c2682ec126",
+      "pre_export_array_sha256": "1bd12b6e4e495273163988232d2f45b32899dd6c10d265b9a88743e9ba74895b",
+      "clipped_samples": 123,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "1832070_deg7/noise_condition.wav",
+      "sha256": "490a95a3fbdb0abcb2fd2867cb9991b2b0bad6915ac32038ca19195d5faa927d",
+      "pre_export_array_sha256": "c7528b24f03a32a94494340a222592e622d7f454ae4b9773b80f935d15952f15",
+      "clipped_samples": 123,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "953620c00da391de1563b0d424748c3fd9af0925e0569aa8378461e40c44c708",
+  "clean_path": "1832070_deg7/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}

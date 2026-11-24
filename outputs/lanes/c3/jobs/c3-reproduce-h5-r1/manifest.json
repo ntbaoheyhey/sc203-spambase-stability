@@ -1,0 +1,134 @@
+{
+  "job": "c3-reproduce-h5-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-reproduce-h5-r1",
+  "status": "COMPLETE",
+  "created_utc": "2026-11-20T04:00:00.891859+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "1a2142a6f217f23029fb0f63893d59763f6ad5f15aa6c4b294fbd4ded9f0ef56",
+  "private_verified": true,
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/v30-h5-holm-r1/manifest.json",
+      "sha256": "94ee812a82feb58a0337cea36c83de79c1496f55d7b88e60b35b24ac980d3856"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h5-holm-r1/run.py",
+      "sha256": "0db5c07e58d67a7b88bf546a7b3d16a9abb2fabf6f764485df38c515a62647bc"
+    },
+    {
+      "ref": "outputs/v25/jobs/v30-h5-holm-r1/collected/h5-holm/result.json",
+      "sha256": "e1b54821b76b9a179136130f86aa000c3bb2867655e9cd48de32ab28c11bcf27"
+    },
+    {
+      "ref": "docs/lanes/c3/V7_RECEIPT.md",
+      "sha256": "02fea07a216d2b1e44a65b82a5a158bb8e8c63d43937d54e33c3b1a27faf75a7"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/primary_verified.json",
+      "sha256": "dabb35e2c3f0653aca0ea48a84d05a96b35c0d3b785be768b577e70feabb0fd6"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/reproduce_h5.py": "1cfaa3a22fb44954136de8bfc1a0345fae481359b5e52625c3310a081e321c0a",
+    "scripts/lanes/c3/prepare_reproduction.py": "73e1e0e8c05201bb468079e6ffaa7bff401c5a2973a78ff96b24eefa6286d031"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 4,
+  "collect_roots": [
+    "c3-reproduction"
+  ],
+  "result_path": "c3-reproduction/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "55ba3bf0fd6ce5548a575c630c6ebd332db2d218",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:05:23.298833+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-c4-pq-visqol-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r3",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:05:26.212259+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-reproduce-h5-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 42,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:06:30.254277+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 72,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-c4-pq-visqol-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r3",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 2,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T04:06:30.261285+00:00",
+  "version": 1,
+  "kernel_id": 146119387,
+  "last_checked_utc": "2026-11-20T04:08:39.824808+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-reproduce-h5-r1",
+    "bytes": 1525,
+    "sha256": "12a636191593e6e67bb817acc258b4f96fc64587d3960258c2e7cf5bb4a61893",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-reproduce-h5-r1/collected/c3-reproduction/result.json",
+      "bytes": 2275,
+      "sha256": "325b96368f872f2cd5e12bacc1eaa545781d4914a35767be469bfef59d96cc31"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-reproduce-h5-r1/collected/c3-reproduction/source-deltas.json",
+      "bytes": 76855,
+      "sha256": "64bf3e02fe680a0836c0df94d9c9d48cf29d854da9fa762e87d4af157bbf033a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-reproduce-h5-r1/collected/c3-reproduction/table.json",
+      "bytes": 39431,
+      "sha256": "844711fc2d85b2170d397dc1dab3f3b4949e3ca17b0327f7bad6e706075f0c55"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T04:08:42.491722+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.014137205466111122,
+  "failure_cause": null
+}

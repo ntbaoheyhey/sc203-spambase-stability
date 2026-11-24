@@ -1,0 +1,71 @@
+{
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-v25-a-importance-runtime-r1",
+  "code_commit": "974cc8aa62459017b06e139f1c6d102046e7d850",
+  "inputs": [
+    {
+      "ref": "docs/v25/learn/A_FINAL.md",
+      "sha256": "8ffddecffac53fd77c84239681ff41fdb2ffeff9cf275fe2a608b796fba78eaf"
+    }
+  ],
+  "source_hashes": {
+    "importance_runtime_worker.py": "500d78ce30bfe525c6a97339a5c6c175c4c673c2406e736e6faef8d04f99b256",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+  },
+  "script_sha256": "7881cef2d0b108129a0a34d51100d4d7147fc77cf01ae18380ae3df091404a1f",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-importance-runtime-r1/collected/importance-runtime/download.log",
+      "bytes": 1555,
+      "sha256": "3ee1e07a83e71264f9b65cd12da877a03f7f299f1129b5ddbfd79b424bf31a3a"
+    }
+  ],
+  "start_utc": "2026-11-16T02:17:37.514765+00:00",
+  "end_utc": "2026-11-16T02:22:18.701757+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "PLATFORM_DNS: pypi.org NameResolutionError before download; no evidence of version incompatibility",
+  "timeout_s": 1200,
+  "attempt": 1,
+  "created_utc": "2026-11-16T02:17:06.989732+00:00",
+  "result_path": "importance-runtime/result.json",
+  "collect_paths": [
+    "importance-runtime/result.json",
+    "importance-runtime/RUN_REGISTRY.csv",
+    "importance-runtime/download.log",
+    "importance-runtime/install.log"
+  ],
+  "collect_roots": [
+    "importance-runtime"
+  ],
+  "versions": {
+    "optuna": "4.5.0",
+    "sklearn": "1.7.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "submission_commit": "1f6157e3de6b7d4c8e919f578939207e876c33fe",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T02:17:37.514706+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145304777,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T10:09:37.991941+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-a-importance-runtime-r1",
+    "bytes": 2716,
+    "sha256": "b1a14f5f23dfff6871a4a36efe497cbe65fa4da4d69d8edc62acb668ad1da156",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "failure_class": "platform",
+  "code_failure_attempts": 0,
+  "retry_job": "a-importance-runtime-r2"
+}

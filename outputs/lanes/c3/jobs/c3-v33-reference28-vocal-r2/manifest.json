@@ -1,0 +1,236 @@
+{
+  "job": "c3-v33-reference28-vocal-r2",
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-c3-v33-reference28-vocal-r2",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.3",
+  "created_utc": "2026-11-20T11:22:22.665409+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "7a7eba5cb7753c42403e9ce220308e1319a4a12080701fc5d7e7f2dce68beb73",
+  "clean_room_commit": "79c68206980ae4fed95a22c8c5f707eda13dbed4",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/VOCAL_METRIC_v33.md",
+      "sha256": "f6df9cf03ddb949fa0b758eb4b80dab83885c857e8c9205fa96e4e330abd7b72"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/vocal_extractor_v33.json",
+      "sha256": "0953fdb366a1234b1a42a06d914ad08acce3e2f4e35a2e0925e2db0eb26c97ea"
+    },
+    {
+      "ref": "outputs/lanes/c3/requests/reference28-full-r2.json",
+      "sha256": "f509e85d069bebbb73aa35fc82ddee0a74cc004e7e342ea6a6310b4eef987dfe"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/DEV_FIT_rows.jsonl",
+      "sha256": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_vocal_v33.py",
+      "sha256": "37fb4b7b2f68f254129efe8af8a3e25e3fef4a845bf45d3359ae0c55efa2f56b"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/eval/devfit_score_worker.py",
+      "sha256": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55"
+    },
+    {
+      "ref": "src/lanes/c3/eval/extractors.py",
+      "sha256": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991"
+    },
+    {
+      "ref": "src/lanes/c3/eval/manifest_v33.py",
+      "sha256": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c3/eval/separator_pins.json",
+      "sha256": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c"
+    },
+    {
+      "ref": "src/lanes/c3/eval/separator_sources.json",
+      "sha256": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c"
+    },
+    {
+      "ref": "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py",
+      "sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+    },
+    {
+      "ref": "src/lanes/c3/eval/vocal_worker_v33.py",
+      "sha256": "c94b69f21826dd1452b49a31450e454e83d7f95c0a8e621c16a4ce4228e4ce42"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_vocal_v33.py": "37fb4b7b2f68f254129efe8af8a3e25e3fef4a845bf45d3359ae0c55efa2f56b",
+    "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+    "src/lanes/c3/eval/extractors.py": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991",
+    "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+    "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c3/eval/separator_pins.json": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c",
+    "src/lanes/c3/eval/separator_sources.json": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c",
+    "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c3/eval/vocal_worker_v33.py": "c94b69f21826dd1452b49a31450e454e83d7f95c0a8e621c16a4ce4228e4ce42",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+  },
+  "collect_roots": [
+    "c3-v33-vocal",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-vocal/result.json",
+  "collect_paths": [
+    "c3-v33-vocal/result.json",
+    "c3-v33-vocal/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-vocal/items/1184762_deg1/record.json",
+    "c3-v33-vocal/items/1184762_deg2/record.json",
+    "c3-v33-vocal/items/1184762_deg3/record.json",
+    "c3-v33-vocal/items/1184762_deg4/record.json",
+    "c3-v33-vocal/items/1184762_deg5/record.json",
+    "c3-v33-vocal/items/1184762_deg6/record.json",
+    "c3-v33-vocal/items/1184762_deg7/record.json",
+    "c3-v33-vocal/items/1290444_deg1/record.json",
+    "c3-v33-vocal/items/1290444_deg2/record.json",
+    "c3-v33-vocal/items/1290444_deg3/record.json",
+    "c3-v33-vocal/items/1290444_deg4/record.json",
+    "c3-v33-vocal/items/1290444_deg5/record.json",
+    "c3-v33-vocal/items/1290444_deg6/record.json",
+    "c3-v33-vocal/items/1290444_deg7/record.json",
+    "c3-v33-vocal/items/1492585_deg1/record.json",
+    "c3-v33-vocal/items/1492585_deg2/record.json",
+    "c3-v33-vocal/items/1492585_deg3/record.json",
+    "c3-v33-vocal/items/1492585_deg4/record.json",
+    "c3-v33-vocal/items/1492585_deg5/record.json",
+    "c3-v33-vocal/items/1492585_deg6/record.json",
+    "c3-v33-vocal/items/1492585_deg7/record.json",
+    "c3-v33-vocal/items/1683638_deg1/record.json",
+    "c3-v33-vocal/items/1683638_deg2/record.json",
+    "c3-v33-vocal/items/1683638_deg3/record.json",
+    "c3-v33-vocal/items/1683638_deg4/record.json",
+    "c3-v33-vocal/items/1683638_deg5/record.json",
+    "c3-v33-vocal/items/1683638_deg6/record.json",
+    "c3-v33-vocal/items/1683638_deg7/record.json"
+  ],
+  "submission_commit": "33a8a96c09a7607014d1138eebaaceef2d40e0ab",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:51:45.277634+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-latent-fit-p001-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "C3 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T11:51:46.352625+00:00",
+    "used_hours": 26.946862423333332,
+    "reserved_hours": 0.0,
+    "available_hours": 3.053137576666667
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 10991,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:51:49.408850+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-reference28-vocal-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 86,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:53:14.110178+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 112,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-latent-fit-p001-r2",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T11:53:14.117599+00:00",
+  "version": 1,
+  "kernel_id": 146191913,
+  "last_checked_utc": "2026-11-20T11:58:51.683440+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T11:58:51.684093+00:00",
+    "used_hours": 27.08914854861111,
+    "reserved_hours": 0.0,
+    "available_hours": 2.910851451388889
+  },
+  "account_quota_used_delta_hours": 0.14228612527777784,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-v33-reference28-vocal-r2",
+    "bytes": 5839,
+    "sha256": "e3ac44a929cd28260d93a47d6959d705a29fa99ff25a7d177a3b8b7959644c49",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 5839,
+    "sha256": "e3ac44a929cd28260d93a47d6959d705a29fa99ff25a7d177a3b8b7959644c49",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-reference28-vocal-r2/collected/c3-v33-vocal/result.json",
+      "bytes": 699236,
+      "sha256": "53f7e8833c965bed5c1b1f1c5cf25eecc9835701baed409267cbf1d7252bc072"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-reference28-vocal-r2/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T11:58:54.720344+00:00",
+  "gpu_hours": 0.15601338727555553,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
+}

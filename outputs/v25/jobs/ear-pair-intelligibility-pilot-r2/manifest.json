@@ -1,0 +1,121 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-intelligibility-pilot-r2",
+  "code_commit": "46185177d95340b42016e4bf721de3881b25c2df",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/records.jsonl",
+      "sha256": "fab50c778c2e1eed3e620c7a63e1a2ea5f55b23fba0563c0e6013aa63f296a4e"
+    },
+    {
+      "ref": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/checkpoint.json",
+      "sha256": "a64875ffd49482436a711142cbfc45b6fa3e86daced9f69b91115e9472374ef5"
+    },
+    {
+      "ref": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/RUN_REGISTRY.csv",
+      "sha256": "319b2a07247899efc5980c0c1bcca3c9dd21059a8a810049b427c85abe14f9f9"
+    },
+    {
+      "ref": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/run.py",
+      "sha256": "2bb80604ad8a5fc68d70c4cf8bc3c544258155ace21c986dbef9199889b51cf2"
+    }
+  ],
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "intelligibility.py": "a70b18b6db7b6a4e787dd0cddbc51c4fa29a069ddafdbeeac4d2ef2fa5ade7b7",
+    "intelligibility_worker.py": "9d0b2a1f608488ea48c714f2280174733e8503bbc8d78a22e023b38e79fde7ef",
+    "test_intelligibility.py": "6079f0fad664b70e0b76c7995f354e1ab10e24463be914684bd4131208e2643e",
+    "ear_transport.py": "1588263a9896bfb372d89eed45ac4dcd8c73c2ae76624d4e0dbaef7d648ae472",
+    "ear_validation.py": "e31d1709b8dcaeab55c77487d86722ab6f515cbfa86edd831a59cabd1e079292",
+    "injections.py": "4bc14e0fe84fc72e0f39d6ea713bc10a381a1dd01c6cca3e7620c7e0455924f5",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "asr_resume.py": "81e6ce78614f2158ba25a3d6ee14cb1fc1f8c689236f7599f1f0452fc7fe9938",
+    "test_asr_resume.py": "3385a18dc285d9f5cd8f39ff1510ea9c50f66949b8f95f795bc0b6b350ff0399",
+    "asr-resume-fixture.json": "2d95266c164b0d3e92e12858ed3180f1c1ae71b7b9063429ea6e390180ec7d1e"
+  },
+  "script_sha256": "c3569bd5f231f73e17a3ab2186c2f43ae99c58f827621f6761429a4e93610213",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r2/collected/asr-tests.log",
+      "bytes": 1496,
+      "sha256": "3d62563d96b3cc8b51055e29aaf0d90771c5311b49cbd9e3f7c6b491378dbc31"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r2/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-16T02:50:32.118562+00:00",
+  "end_utc": "2026-11-16T02:55:53.184280+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "CHECKPOINT_ENCODING: read_text normalized CSV CRLF before hashing; six preflight tests ran, five passed; no ASR model calls",
+  "timeout_s": 7200,
+  "attempt": 2,
+  "created_utc": "2026-11-16T02:45:44.021304+00:00",
+  "result_path": "intelligibility/result.json",
+  "collect_roots": [
+    "intelligibility",
+    "asr-tests.log",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "272577",
+    "112198",
+    "1491226",
+    "363853"
+  ],
+  "phase": "pilot",
+  "code": "EINT",
+  "budget_scope": "mentor diagnosis; separate from Phase A",
+  "resume_origin": "ear-pair-intelligibility-pilot-r1",
+  "retained_pairs": 121,
+  "expected_new_pairs": 79,
+  "measurement_contract_sha256": "cbcf15fd5fe35ebe9179c0a2c35eb5f0b1f22967a80b7b8bf777275ccce7c031",
+  "scientific_claim": "feasibility only; preserve pseudo-reference caveat",
+  "submission_commit": "5f99eb506f888ec9a4d9cf14e7d7af4be78a4676",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T02:50:31.743920+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e2m-pilot-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T02:50:32.118512+00:00",
+    "used_hours": 24.100689170833334,
+    "reserved_hours": 0.0,
+    "available_hours": 5.899310829166667
+  },
+  "quota_hours_cap": 2.0,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145308884,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T02:55:50.832981+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T02:55:50.833424+00:00",
+    "used_hours": 24.211143268055555,
+    "reserved_hours": 0.0,
+    "available_hours": 5.788856731944445
+  },
+  "account_quota_used_delta_hours": 0.11045409722222033,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-intelligibility-pilot-r2",
+    "bytes": 2106,
+    "sha256": "49440d834362f57972d13740c5c023d98b2b68e2367681b96bf2bd5812405afa",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "failure_class": "code",
+  "code_failure_attempts": 2
+}

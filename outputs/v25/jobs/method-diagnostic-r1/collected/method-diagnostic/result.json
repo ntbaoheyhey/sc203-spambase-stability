@@ -1,0 +1,45 @@
+{
+  "status": "COMPLETE_POSTHOC_METHOD_DIAGNOSTIC",
+  "n_sources": 24,
+  "prediction": "M02 intervention RMS lower than M03",
+  "prediction_supported": true,
+  "relative_intervention_rms": {
+    "M02": {
+      "mean": 0.010257714579124505,
+      "ci95": [
+        0.006198193835676358,
+        0.014927638590706668
+      ]
+    },
+    "M03": {
+      "mean": 0.05212966663477458,
+      "ci95": [
+        0.039085055388600645,
+        0.06502810736867351
+      ]
+    }
+  },
+  "paired_M02_minus_M03": {
+    "mean": -0.04187195205565008,
+    "ci95": [
+      -0.05156596502713242,
+      -0.03201859675905389
+    ]
+  },
+  "wall_s": 341.21516389300007,
+  "gpu_h": 0,
+  "new_audio": 0,
+  "quality_scoring_calls": 0,
+  "exploratory": true,
+  "fresh_test_accessed": false,
+  "reserve_accessed": false,
+  "split_sha256": "c126db91de96332726a1cec70f0b82960666af15602dfc3732de85bcfc863723",
+  "bootstrap_draws": 10000,
+  "seed": 20261117,
+  "limitation": "Post-hoc association, no causal attribution or rescue of primary verdicts; PCM16 quantization and clamp included in saved-output delta.",
+  "evidence": {
+    "per_source.jsonl": "365361b1e76b9970b2b21a05e15a4dceb0d8a78d141fca7204563bada5d4f8fa",
+    "RUN_REGISTRY.csv": "6923b44e79e3631d5e224679a6280e9ad72d69e8d5af11bccee9e345c0851b9e",
+    "fixtures.json": "0bcbaf35e4004d8be46c7be92999742fc42d38bddb6a2889a4536405fba32301"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "utc": "2026-11-19T17:05:45.961855+00:00",
+  "status": "CLOSED_ONE_CORRECTION_WITH_EXCLUSIONS",
+  "imports": [
+    {
+      "source": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/D11_GENERALITY_CANDIDATES_FACTS_CORRECTED.md",
+      "import_path": "docs/v30/imports/D11_GENERALITY_CANDIDATES_FACTS_CORRECTED.md",
+      "sha256": "b7565a6d1af8f819836bfb287530019de725eba490d0fc4ffdaafd07c552a874",
+      "bytes": 13903
+    },
+    {
+      "source": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR48_TAIL_PADDING_CARRY_MECHANISMS_CORRECTED.md",
+      "import_path": "docs/v30/imports/AGR48_TAIL_PADDING_CARRY_MECHANISMS_CORRECTED.md",
+      "sha256": "d6511749bd9b20a292900667041f9c04ff5bf9d5894687d9f11af8db3d1a7b94",
+      "bytes": 12602
+    }
+  ],
+  "samples": {
+    "D11-C1": [
+      4,
+      9,
+      3
+    ],
+    "AGR48-C1": [
+      1,
+      6,
+      4
+    ]
+  },
+  "external_source_readbacks": [
+    {
+      "name": "d11_4_readme",
+      "url": "https://raw.githubusercontent.com/nomadkaraoke/python-audio-separator/4dd3477c0a8f5bfb0fb053c6ed444bb935cb150e/README.md",
+      "status": 200,
+      "sha256": "130940c409235e5f4c3f7749133289de2d19202c93d63b800c94c3fefbdae922",
+      "bytes": 52022,
+      "local_snapshot": ".qa/v31/a_correction_sources/d11_4_readme.txt",
+      "utc": "2026-11-19T17:04:32.476246+00:00"
+    },
+    {
+      "name": "d11_9_readme",
+      "url": "https://raw.githubusercontent.com/yxlu-0102/MP-SENet/89932cfe90d1dacb8e170e4a331d762462c21792/README.md",
+      "status": 200,
+      "sha256": "c7895ebaa111efb82cfc742ae56a351228b8989083029abc0fa77ef807294b3d",
+      "bytes": 3098,
+      "local_snapshot": ".qa/v31/a_correction_sources/d11_9_readme.txt",
+      "utc": "2026-11-19T17:04:32.475349+00:00"
+    },
+    {
+      "name": "d11_3_source",
+      "url": "https://raw.githubusercontent.com/kuielab/mdx-net/bbd46dbf2ceb26c3fbfbe412b5159bce2366c9c0/src/evaluation/separate.py",
+      "status": 200,
+      "sha256": "e92989b02c532f49726625847a3c4c2f997dd5e67222bbdd331b420af609e27a",
+      "bytes": 2531,
+      "local_snapshot": ".qa/v31/a_correction_sources/d11_3_source.txt",
+      "utc": "2026-11-19T17:04:32.405419+00:00"
+    },
+    {
+      "name": "d11_3_readme",
+      "url": "https://raw.githubusercontent.com/kuielab/mdx-net/bbd46dbf2ceb26c3fbfbe412b5159bce2366c9c0/README.md",
+      "status": 200,
+      "sha256": "90b515706b58a1f92c11d96eb889cecae3f42d327eb67aa51798ae844970edd8",
+      "bytes": 2008,
+      "local_snapshot": ".qa/v31/a_correction_sources/d11_3_readme.txt",
+      "utc": "2026-11-19T17:04:32.504153+00:00"
+    },
+    {
+      "name": "d11_9_tree",
+      "url": "https://api.github.com/repos/yxlu-0102/MP-SENet/git/trees/89932cfe90d1dacb8e170e4a331d762462c21792?recursive=1",
+      "status": 200,
+      "sha256": "babe1b4ad0d4ee8037bb29eb0035286e16b44980a55d04a178f8c5d7b949f161",
+      "bytes": 73715,
+      "local_snapshot": ".qa/v31/a_correction_sources/d11_9_tree.txt",
+      "utc": "2026-11-19T17:04:33.037587+00:00"
+    },
+    {
+      "name": "d11_9_license",
+      "url": "https://raw.githubusercontent.com/yxlu-0102/MP-SENet/89932cfe90d1dacb8e170e4a331d762462c21792/LICENSE",
+      "status": 200,
+      "sha256": "858f31052a5df6bcec94b015607bfade5a7cc6e950f7a9822aa4da3cc6f62fca",
+      "bytes": 1065,
+      "local_snapshot": ".qa/v31/a_correction_sources/d11_9_license.txt",
+      "utc": "2026-11-19T17:04:54.359182+00:00"
+    }
+  ],
+  "local_source_hashes": [
+    {
+      "path": "outputs/v25/provenance/upstream/source_index.json",
+      "sha256": "419962e377dc624efe0df7be72ff30c3f3f2d2f8ecb38254f086ce3a65de2211"
+    },
+    {
+      "path": "outputs/v25/provenance/upstream/infer_single.py",
+      "sha256": "3640281917e2dfe5f0aa29a03881a34600b0fc6506964eff5c57e30904abc55d"
+    },
+    {
+      "path": "src/v25/engine/core.py",
+      "sha256": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb"
+    },
+    {
+      "path": "docs/v25/REQUEST.md",
+      "sha256": "3a750f2cfc23263d35e2495c882a047a2a098fd28a5251c6c55fe49a500a3588"
+    }
+  ],
+  "D11_findings": {
+    "4": "README confirms model_filename/autodownload and MIT code; hardware/weights restricted to sourced scope",
+    "9": "inference command and 16kHz supported; claim repository has no licence contradicted by MIT LICENSE at pinned commit",
+    "3": "explicit output tail trim supported; four-GPU README prerequisite is not inference VRAM evidence"
+  },
+  "AGR48_findings": {
+    "1": "pinned ab32b2d source hash and zero-padding loop confirmed; no measured latent shift",
+    "6": "historical teammate report 64 clips/10 TRAIN sources confirmed in request; not a new verified K1+ result",
+    "4": "upstream no trim vs SC203 fit_length confirmed; nominal50s conditional, actual native clock retained"
+  },
+  "excluded": [
+    "unsampled A claims are not independently verified",
+    "D11-C1 assertion MP-SENet has no LICENSE",
+    "checkpoint licence and minimum inference VRAM not inferred from repo licence or training requirements",
+    "AGR48 claim5 literature pins not accepted from unsampled table",
+    "causal/perceptual and universal generality claims"
+  ],
+  "correction_rounds_used": 1,
+  "request_c2": false,
+  "h3_model_selection_unchanged": true,
+  "h4_scientific_spec_unchanged": true,
+  "model_calls_local": 0,
+  "metric_calls_local": 0,
+  "bootstrap_calls_local": 0
+}

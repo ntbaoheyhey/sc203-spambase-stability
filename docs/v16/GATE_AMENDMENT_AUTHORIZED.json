@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "USER_AUTHORIZED",
+  "utc_recorded": "2026-11-08T23:38:30.146982+00:00",
+  "user_replies": [
+    "Đồng ý áp dụng bản sửa KL/PQ/lag đã ghi",
+    "Đồng ý bản sửa cả 3 chốt"
+  ],
+  "proposal_documents": [
+    {
+      "path": "docs/v16/PROPOSED_GATE_AMENDMENT.md",
+      "sha256": "be76e801da459b2a12b4bd081ede82ea3433785aa32af0e296186ed22359da35"
+    },
+    {
+      "path": "docs/v16/PROPOSED_GATE_AMENDMENT_PQ_ADDENDUM.md",
+      "sha256": "93f42dfcbc06d64b237276da18fdf8420b85fdd482aaaff417532c4496a61830"
+    }
+  ],
+  "authorized_exceptions": [
+    "external_scalar_parity",
+    "external_PQ_parity",
+    "raw_lag_veto"
+  ],
+  "unchanged": [
+    "original evidence and original reproduction tables",
+    "all 1400 original test samples and timing",
+    "common prefix 1320960 frames",
+    "fixed B1 formulas and all comparators",
+    "all seven success criteria",
+    "validation-only selection and committed freeze before selected test"
+  ],
+  "requirements": [
+    "canonical-runtime repeatability and identity controls before new branch scoring",
+    "publish external 50-sample discrepancies",
+    "report lag-flagged and unflagged strata without selecting on them"
+  ],
+  "original_evidence": [
+    {
+      "path": "outputs/v16_20261108T162135Z/step0-summary/result.json",
+      "sha256": "f059e414ac8f2097624c01a633e8721ac1831648abe710cc38b8109fb35e2def"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/pq-baseline-audit-v2/result.json",
+      "sha256": "5ad6b6fa93b4f0a8534fab0f5c94745fe9338da9c8300c4f3bb62ca614d05aa4"
+    }
+  ],
+  "scope": "canonical-runtime amended B1 experiment; not exact reproduction; no extra GPU budget"
+}

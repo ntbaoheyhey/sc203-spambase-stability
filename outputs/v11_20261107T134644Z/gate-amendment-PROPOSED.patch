@@ -1,0 +1,109 @@
+--- a/scripts/v8/audit_registry.py
++++ b/scripts/v8/audit_registry.py
+@@ -110,8 +110,8 @@
+     ledger = read_json(out / 'budget-ledger.json')
+     charged = ledger['opening_charged_t4_hours'] + sum(x['charged_t4_hours'] for x in ledger['attempts'].values())
+     assert math.isclose(ledger['charged_t4_hours'], charged, abs_tol=1e-12, rel_tol=0)
+-    assert ledger['phase_cap_t4_hours'] == 60 and ledger['gpu_submission_limit_t4_hours'] == 58
+-    assert ledger['verification_reserve_t4_hours'] == 2 and charged <= 60
++    assert ledger['phase_cap_t4_hours'] == 36 and ledger['gpu_submission_limit_t4_hours'] == 34
++    assert ledger['verification_reserve_t4_hours'] == 2 and charged <= 36
+     assert all(f'r2-s{i}' in ledger['attempts'] for i in (1, 2))
+     assert sum(v['charged_t4_hours'] for k, v in ledger['attempts'].items() if k.startswith('r2-')) <= 7
+     return {'status': 'clean', 'scope': 'Complete R2 registry, original artifacts, CPU replay and sealed sources',
+--- a/scripts/v8/collect_r2.py
++++ b/scripts/v8/collect_r2.py
+@@ -39,7 +39,7 @@
+     else:
+         ledger['attempts'][key]=entry
+         ledger['charged_t4_hours']=ledger['opening_charged_t4_hours']+sum(x['charged_t4_hours'] for x in ledger['attempts'].values())
+-        ledger['remaining_to_submission_limit']=58-ledger['charged_t4_hours'];ledger['utc']=now()
++        ledger['remaining_to_submission_limit']=34-ledger['charged_t4_hours'];ledger['utc']=now()
+         write_json(OUT/'budget-ledger.json',ledger)
+         write_json(folder/'ledger-after.json',ledger)
+     if not (folder/'collection.json').exists():write_json(folder/'collection.json',{'utc':now(),'status':'hash_verified_pending_cpu_replay','evidence':str(evidence),'session_sha256':sha(evidence/'session.json'),'artifact_manifest_sha256':sha(evidence/'artifact-manifest.json'),'charged_t4_hours':charged})
+--- a/scripts/v8/continue_r2.py
++++ b/scripts/v8/continue_r2.py
+@@ -29,7 +29,7 @@
+     ledger = read_json(OUT / 'budget-ledger.json')
+     write_json(OUT / 'status.json', {'utc': now(), 'stage': 'R2', 'status': label,
+                                    'gpu_charged_t4_hours': ledger['charged_t4_hours'],
+-                                   'phase_cap_t4_hours': 60, 'submission_limit': 58,
++                                   'phase_cap_t4_hours': 36, 'submission_limit': 34,
+                                    'next': next_step, 'driver_pid': os.getpid()})
+     print({'utc': now(), 'status': label, 'next': next_step}, flush=True)
+ 
+--- a/scripts/v8/report_r2.py
++++ b/scripts/v8/report_r2.py
+@@ -32,8 +32,8 @@
+              '| --- | --- | --- | --- |']
+     for table, d in decisions.items():
+         lines.append(f"| {table} | **{d['level']}** | {d['cells_within_tolerance']}/{d['cells_total']} | {d['directions_match']}/{d['directions_total']} |")
+-    lines += ['', f'R2 tiêu thụ {r2_charge:.6f} T4-giờ; toàn phase {ledger["charged_t4_hours"]:.6f}/60. '
+-              'Gate gửi GPU 58, giữ 2 giờ dự phòng. Quota Kaggle tách khỏi ngân sách khoa học.', '',
++    lines += ['', f'R2 tiêu thụ {r2_charge:.6f} T4-giờ; toàn phase {ledger["charged_t4_hours"]:.6f}/36. '
++              'Gate gửi GPU 34, giữ 2 giờ dự phòng. Quota Kaggle tách khỏi ngân sách khoa học.', '',
+               '## Phạm vi và cách phán', '',
+               'Dùng đúng cohort và seed khóa ở R1; một biến thể mỗi nguồn. Mỗi bảng được phán riêng. '
+               'Dung sai mỗi ô là 20% trị tuyệt đối số bài cộng nửa đơn vị chữ số cuối. '
+--- a/scripts/v8/resume_after_upload.py
++++ b/scripts/v8/resume_after_upload.py
+@@ -25,10 +25,10 @@
+         for path, expected in read_json(OUT / name)['files'].items():
+             assert sha(path) == expected, 'Sealed source changed: ' + path
+     ledger = read_json(OUT / 'budget-ledger.json')
+-    assert ledger['phase_cap_t4_hours'] == 60
+-    assert ledger['gpu_submission_limit_t4_hours'] == 58
++    assert ledger['phase_cap_t4_hours'] == 36
++    assert ledger['gpu_submission_limit_t4_hours'] == 34
+     assert ledger['verification_reserve_t4_hours'] == 2
+-    assert ledger['charged_t4_hours'] < 58
++    assert ledger['charged_t4_hours'] < 34
+ 
+ 
+ def upload_writer_active(folder):
+--- a/scripts/v8/submit_r2.py
++++ b/scripts/v8/submit_r2.py
+@@ -41,11 +41,11 @@
+           'dataset_sources':['aajayagh/sc203-frozen-assets-20261104',dataset['dataset']],'kernel_sources':['aajayagh/sc203-v5-offline-assets-20261106-a1'],'competition_sources':[]}
+     write_json(folder/'kernel-metadata.json',meta)
+     ledger=read_json(OUT/'budget-ledger.json');spent=ledger['charged_t4_hours'];r2=sum(v['charged_t4_hours'] for k,v in ledger['attempts'].items() if k.startswith('r2-'))
+-    assert spent+3.5<=58 and r2+3.5<=7
++    assert spent+3.5<=34 and r2+3.5<=7
+     if index==2:
+         verify=read_json(OUT/'r2-s1/verification.json');assert verify['status']=='verified'
+         projection=read_json(OUT/'r2-after-s1-projection.json');assert projection['decision']=='within_r2_budget'
+-    write_json(folder/'budget-gate.json',{'utc':now(),'ledger_sha256':sha(OUT/'budget-ledger.json'),'charged_t4_hours':spent,'r2_charged_t4_hours':r2,'estimate_before_margin':2.8,'margin':1.25,'estimate_with_margin':3.5,'hard_seconds':6300,'maximum_charge_without_session':3.5,'gate':58,'phase_cap':60,'r2_cap':7,'decision':'within_cap'})
++    write_json(folder/'budget-gate.json',{'utc':now(),'ledger_sha256':sha(OUT/'budget-ledger.json'),'charged_t4_hours':spent,'r2_charged_t4_hours':r2,'estimate_before_margin':2.8,'margin':1.25,'estimate_with_margin':3.5,'hard_seconds':6300,'maximum_charge_without_session':3.5,'gate':34,'phase_cap':36,'r2_cap':7,'decision':'within_cap'})
+     write_json(folder/'build.json',{'utc':now(),'spec_sha256':sha(folder/'spec.json'),'script_sha256':sha(folder/'run.py'),'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()})
+     if not push:return
+     api=authenticate('aajayagh');q=api.quota_view();g=q.gpu_quota
+--- a/scripts/v8/verify_r2.py
++++ b/scripts/v8/verify_r2.py
+@@ -74,8 +74,8 @@
+         charged=ledger['attempts']['r2-s1']['charged_t4_hours'];estimate=charged*1.25
+         r2=sum(v['charged_t4_hours'] for k,v in ledger['attempts'].items() if k.startswith('r2-'))
+         projected=r2+estimate
+-        write_json(OUT/'r2-after-s1-projection.json',{'utc':now(),'decision':'within_r2_budget' if projected<=7 and ledger['charged_t4_hours']+estimate<=58 else 'stop_budget','ledger_sha256':sha(OUT/'budget-ledger.json'),'r2_spent':r2,'remaining_sources':237,'estimate_with_margin':estimate,'projected_r2_total':projected,'margin':1.25,'method':'same-sized shard, measured charge including setup and both allocated GPUs'})
+-    write_json(OUT/'status.json',{'utc':now(),'stage':'R2','status':f'shard_{index}_verified','gpu_charged_t4_hours':ledger['charged_t4_hours'],'phase_cap_t4_hours':60,'submission_limit':58,'next':'submit bounded shard 2 after budget gate' if index==1 else 'aggregate and judge R2 tables'})
++        write_json(OUT/'r2-after-s1-projection.json',{'utc':now(),'decision':'within_r2_budget' if projected<=7 and ledger['charged_t4_hours']+estimate<=34 else 'stop_budget','ledger_sha256':sha(OUT/'budget-ledger.json'),'r2_spent':r2,'remaining_sources':237,'estimate_with_margin':estimate,'projected_r2_total':projected,'margin':1.25,'method':'same-sized shard, measured charge including setup and both allocated GPUs'})
++    write_json(OUT/'status.json',{'utc':now(),'stage':'R2','status':f'shard_{index}_verified','gpu_charged_t4_hours':ledger['charged_t4_hours'],'phase_cap_t4_hours':36,'submission_limit':34,'next':'submit bounded shard 2 after budget gate' if index==1 else 'aggregate and judge R2 tables'})
+     print({'shard':index,'status':'verified','cpu_sources':len(expected_ids)})
+ if __name__=='__main__':
+     p=argparse.ArgumentParser();p.add_argument('--index',type=int,required=True);a=p.parse_args();main(a.index)
+--- a/outputs/v8_20261107T051659Z/budget-ledger.json
++++ b/outputs/v8_20261107T051659Z/budget-ledger.json
+@@ -1 +1,12 @@
+-{"attempts":{},"charged_t4_hours":23.693539570463336,"gpu_submission_limit_t4_hours":58,"opening_charged_t4_hours":23.693539570463336,"phase_cap_t4_hours":60,"remaining_to_submission_limit":34.30646042953666,"source_ledger":"outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json","source_ledger_sha256":"413b8953d373967821a9b47c0fdea524bfb75917531b18792e930a88d6310c25","utc":"2026-11-07T05:18:23.565465+00:00","verification_reserve_t4_hours":2}
++{
++  "attempts": {},
++  "charged_t4_hours": 23.693539570463336,
++  "gpu_submission_limit_t4_hours": 34,
++  "opening_charged_t4_hours": 23.693539570463336,
++  "phase_cap_t4_hours": 36,
++  "remaining_to_submission_limit": 10.306460429536664,
++  "source_ledger": "outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json",
++  "source_ledger_sha256": "413b8953d373967821a9b47c0fdea524bfb75917531b18792e930a88d6310c25",
++  "utc": "2026-11-07T05:18:23.565465+00:00",
++  "verification_reserve_t4_hours": 2
++}

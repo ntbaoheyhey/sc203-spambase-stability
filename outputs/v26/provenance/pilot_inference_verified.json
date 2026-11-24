@@ -1,0 +1,52 @@
+{
+  "observed_utc": "2026-11-17T06:49:28.454946+00:00",
+  "verified": [
+    {
+      "item": "k1plus",
+      "job": "v26-k1plus-inference-pilot-r1",
+      "result_path": "outputs/v25/jobs/v26-k1plus-inference-pilot-r1/collected/k1plus-inference/result.json",
+      "result_sha256": "2487338dac5119b6aa22fc4f2116ad9a353b6b41238a145949852cc240a071ae",
+      "metadata_hashes": 53,
+      "sources": 16,
+      "arms_per_source": 4,
+      "identity_checks": null,
+      "worker_wall_s": 242.29400194299996,
+      "verdict": "NOT_SCORED"
+    },
+    {
+      "item": "k6",
+      "job": "v26-k6-inference-oracle-pilot-r1",
+      "result_path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/result.json",
+      "result_sha256": "d902f0ba0c4eae798d6e2c19b52250bdf44c9b492a0660875036e835ea4cddbd",
+      "metadata_hashes": 87,
+      "sources": 16,
+      "arms_per_source": 4,
+      "identity_checks": [
+        {
+          "source_id": "1374850",
+          "worker": 0,
+          "all_pass": true,
+          "max_abs_difference": 0.0,
+          "baseline_run_id": "f700189733f943f18791d64096e9275b",
+          "neutral_run_id": "dda83839e5f7449591218f74f7bf572e",
+          "wall_s": 14.563231558000098,
+          "scope": "None reference hook vs unchanged EXACT FP32; no metric selection"
+        },
+        {
+          "source_id": "2156807",
+          "worker": 1,
+          "all_pass": true,
+          "max_abs_difference": 0.0,
+          "baseline_run_id": "d7c1d43926e34122b6d33e56c1fc8d73",
+          "neutral_run_id": "acf99f8897ad441a911ae952abaaec48",
+          "wall_s": 14.57946244499999,
+          "scope": "None reference hook vs unchanged EXACT FP32; no metric selection"
+        }
+      ],
+      "worker_wall_s": 311.60538338499987,
+      "verdict": "NOT_SCORED"
+    }
+  ],
+  "all_pass": true,
+  "row_order": "worker-major; coverage keyed by source/item; declared cohort and scorer selection retain locked order"
+}

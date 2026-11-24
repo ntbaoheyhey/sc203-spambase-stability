@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-10T21:06:25.068978+00:00",
+  "status": "PREPARED_GUARDED_BASELINE_OPERATIONS",
+  "plan": {
+    "path": "outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v2/distribution.json",
+    "sha256": "799dc2512b9c9b01a3a78a28517308a766363685b1f1ee2d61c1eac641748fb9"
+  },
+  "checks": [
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev-pilot",
+      "spec_sha256": "30b08e3453ffd1797939ee5ad04171c206e6510c0ab1048329d477e8babff99e",
+      "samples": 7,
+      "timeout_s": 2100
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev1-assets",
+      "spec_sha256": "7c349af64f10a5f66a0c3a2b3e40111b49b7963da77b9abd3af55cb03af1953b",
+      "samples": 105,
+      "timeout_s": 7800
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev2-assets",
+      "spec_sha256": "d76bcb1278fd834e518bf6ca99142203e9ca125a78e84b6ef6c146d76d670617",
+      "samples": 105,
+      "timeout_s": 7800
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev3-assets",
+      "spec_sha256": "84b4c018450112c029b61bfca99f44a1952c0880a0aa8b50d250183fab361aa5",
+      "samples": 119,
+      "timeout_s": 8700
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev4-assets",
+      "spec_sha256": "21ba56479165bd8fb5a10802b256abfbdbfd63c594f78cd10289aa780af0e520",
+      "samples": 112,
+      "timeout_s": 8400
+    }
+  ],
+  "samples": 448,
+  "sources": 64,
+  "files": {
+    "baseline_input_access.py": "798cbfa4f3136cde574d1c8fab2cec621174c5bacaa917a74ed1ebaca1c0dfba",
+    "baseline_shared_assets.py": "a0d9caefd710b40646b712eb519374e84160fb193f091c608a78c121670191aa",
+    "baseline_gpu_operation.py": "1553ca617f33a27dd4a81dd31c17995f1d514aec3ba01dee8c90b49ca60a7621"
+  },
+  "gate": "Remaining owners require original pilot COMPLETE, verified original receipt hashes, twice measured max clip time within frozen session headroom, private exact model mapping, original input access and current quota. No training or selection.",
+  "new_jobs": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0
+}

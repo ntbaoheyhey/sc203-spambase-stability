@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "checks": [],
+  "total": 0,
+  "passed": 0,
+  "error_type": "RuntimeError",
+  "message": "Model worker failed: Immutable record already exists with different bytes",
+  "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 62, in main\n    provider = RemoteMemoryProvider(budget=budget, directory=local/'provider',\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 26, in __init__\n    ready = self.request('initialize', scope='synthetic', fixture=str(fixture), execution=str(execution),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 66, in request\n    raise RuntimeError('Model worker failed: '+response.get('error', 'unknown'))\nRuntimeError: Model worker failed: Immutable record already exists with different bytes\n",
+  "official_audio_read": false,
+  "real_trials": 0,
+  "new_gpu_hours": 0,
+  "utc": "2026-11-08T22:31:58.133411+00:00",
+  "wall_s": 2.7805810409990954
+}

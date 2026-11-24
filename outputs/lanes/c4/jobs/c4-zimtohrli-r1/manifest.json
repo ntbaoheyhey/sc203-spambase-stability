@@ -1,0 +1,172 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-zimtohrli-r1",
+  "code_commit": "17587ba28881f94af0cecc250cd9377b18772472",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c4/eval/zimtohrli.py",
+      "sha256": "76d9752c22bc7d72184c1b5c1c71330c651ec1f283b8aacb06ce14618b93bcce"
+    },
+    {
+      "ref": "src/lanes/c4/eval/zimtohrli_source_pin.json",
+      "sha256": "6a84975ca7a0c934476eabb74b17c23a93814748acce6472d2342075618dea48"
+    },
+    {
+      "ref": "scripts/lanes/c4/zimtohrli_worker.py",
+      "sha256": "bcb961f3daa5c2bcd62710c5779dbbc30cf4890ee69f4020eb7d112f708650dc"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_zimtohrli.py",
+      "sha256": "8d09aefc796271b9b5e669f6b65992f6bfa9de6ec6b973cde963a88247f017e2"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/ZIMTOHRLI_CONTRACT.md",
+      "sha256": "3a2b53b2ffe3fbfdbd486f9761bf7198d7d5110ccb11cf1e786b754881db1469"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c4/eval/zimtohrli.py": "76d9752c22bc7d72184c1b5c1c71330c651ec1f283b8aacb06ce14618b93bcce",
+    "src/lanes/c4/eval/zimtohrli_source_pin.json": "6a84975ca7a0c934476eabb74b17c23a93814748acce6472d2342075618dea48",
+    "scripts/lanes/c4/zimtohrli_worker.py": "bcb961f3daa5c2bcd62710c5779dbbc30cf4890ee69f4020eb7d112f708650dc"
+  },
+  "script_sha256": "da109377231f4960852befbfba3dca310d1c9dc58195ba819d1cc91faadce8b7",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-zimtohrli-r1/collected/c4-zimtohrli/build.log",
+      "bytes": 1846,
+      "sha256": "792a80bab3ba672f755a4fcf6bdd3b60b1b8b9e407cad0ff2c0fd9da794ab56f",
+      "transport_original": {
+        "bytes": 1828,
+        "sha256": "95c7f371f6ec3db145b96c8a7c4716bd68a23fb55958243c57569d7464de1ebc",
+        "normalization": "Ephemeral absolute runtime prefixes replaced with portable root labels",
+        "original_preserved": "Exact private Kaggle output version and ignored local raw-log backup"
+      }
+    }
+  ],
+  "start_utc": "2026-11-20T02:47:47.641361+00:00",
+  "end_utc": "2026-11-20T02:51:27.999106+00:00",
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T02:43:48.879097+00:00",
+  "result_path": "c4-zimtohrli/result.json",
+  "collect_roots": [
+    "c4-zimtohrli",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "9d0b3bd3a1b3e8aca0366fcc79e14bb34cfc6a907ad76cefe41b60dafe4d2332"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "20e617e8838efb0d8df12970b7e1acd1b5ebb8aaaaf4cd5e3effa7191a0c8847"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "790746d92a068f6f2c66fea142311eca41ee3c889124300f0d7c0a010d25ae71"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T02:47:11.385685+00:00",
+  "submission_commit": "e956bab6d2e618fdc51b6fd3654b0dda6724db16",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:46:39.399008+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-parity-p0-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:46:41.542994+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-zimtohrli-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 11,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:47:47.640980+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 45,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "gianghuongtruong/sc203-c4-parity-p0-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "input_access": [],
+  "version": 1,
+  "kernel_id": 146109565,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T02:51:25.573968+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-zimtohrli-r1",
+    "bytes": 2281,
+    "sha256": "c2586e138f710f0879ec4b9841e86dd3c1122ad0a72ff55f659a98fa543fdcd1",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "local_log": {
+    "path": "outputs/lanes/c4/jobs/c4-zimtohrli-r1/kernel.log",
+    "bytes": 2299,
+    "sha256": "3a392585f09b533ad7e89c3cb1d56b2ce7bcc38543071754ddc2a4490f966937",
+    "transport_original": {
+      "bytes": 2281,
+      "sha256": "c2586e138f710f0879ec4b9841e86dd3c1122ad0a72ff55f659a98fa543fdcd1",
+      "normalization": "Ephemeral absolute runtime prefixes replaced with portable root labels",
+      "original_preserved": "Exact private Kaggle output version and ignored local raw-log backup"
+    }
+  }
+}

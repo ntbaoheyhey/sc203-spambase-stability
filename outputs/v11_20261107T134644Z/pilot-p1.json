@@ -1,0 +1,102 @@
+{
+  "gate_pilot": "FAIL",
+  "full_gate": "NA: R2 not run",
+  "direction": "P-B",
+  "wins": [],
+  "oracle_pq_delta": 0.048741452395915985,
+  "n_sources": 64,
+  "bootstrap": 10000,
+  "seed": 11203,
+  "independent_mean_checks": [
+    {
+      "method": "alpha_0.0",
+      "metric": "mel_ssim",
+      "error": 0.0
+    },
+    {
+      "method": "alpha_0.25",
+      "metric": "pq",
+      "error": 0.0
+    },
+    {
+      "method": "alpha_0.5",
+      "metric": "si_sdr",
+      "error": 0.0
+    },
+    {
+      "method": "alpha_0.75",
+      "metric": "lsd",
+      "error": 0.0
+    },
+    {
+      "method": "alpha_1.0",
+      "metric": "mr_stft",
+      "error": 0.0
+    },
+    {
+      "method": "alpha_1.25",
+      "metric": "mel_ssim",
+      "error": 0.0
+    },
+    {
+      "method": "joint_oracle",
+      "metric": "pq",
+      "error": 0.0
+    }
+  ],
+  "paired_count": 35,
+  "scope": "exploratory validation pilot, six cached alpha levels; no band oracle",
+  "fad_per_source": "NA by definition",
+  "headroom": [
+    {
+      "metric": "mel_ssim",
+      "headroom": -0.09559967205285036,
+      "ci_low": -0.12817217336936482,
+      "ci_high": -0.06385446800391288,
+      "own_metric_oracle_headroom": 0.002577881714262764,
+      "gap_to_target": 1.0,
+      "threshold": 0.02,
+      "pass_practical": false
+    },
+    {
+      "metric": "mr_stft",
+      "headroom": 0.04355628822967428,
+      "ci_low": -0.013865255323273012,
+      "ci_high": 0.10132536363841582,
+      "own_metric_oracle_headroom": 0.11584678261173509,
+      "gap_to_target": 0.9491081646194816,
+      "threshold": 0.05,
+      "pass_practical": false
+    },
+    {
+      "metric": "lsd",
+      "headroom": -0.34327404271401285,
+      "ci_low": -1.185527627245334,
+      "ci_high": 0.5049713381359775,
+      "own_metric_oracle_headroom": 0.8055919746963882,
+      "gap_to_target": 0.9971052650392914,
+      "threshold": 0.5,
+      "pass_practical": false
+    },
+    {
+      "metric": "si_sdr",
+      "headroom": -1.5315674659172007,
+      "ci_low": -4.166267111308134,
+      "ci_high": 0.3492065852703491,
+      "own_metric_oracle_headroom": 1.8367285293029596,
+      "gap_to_target": 0.9876443495848916,
+      "threshold": 1.0,
+      "pass_practical": false
+    },
+    {
+      "metric": "pq",
+      "headroom": 0.048741452395915985,
+      "ci_low": 0.020021996460855007,
+      "ci_high": 0.0781977456063032,
+      "own_metric_oracle_headroom": 0.09570716321468353,
+      "gap_to_target": 0.5258320198241483,
+      "threshold": 0.1,
+      "pass_practical": false
+    }
+  ]
+}

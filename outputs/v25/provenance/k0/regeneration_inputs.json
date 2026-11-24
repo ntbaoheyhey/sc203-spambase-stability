@@ -1,0 +1,2743 @@
+{
+  "status": "COMPLETE_LOCKED_INPUT_DISCOVERY",
+  "observed_utc": "2026-11-15T10:26:29.256573+00:00",
+  "cohort_sha256": "4dce942484c6b332fd972fb550163640101c8d9bbedfc1b26504bf91c0416024",
+  "audio_downloaded": false,
+  "kernels": [
+    {
+      "ref": "aajayagh/sonicmaster-7000-auto-s05",
+      "source_sha256": "cd7d1569c865db10e39c1ae7c6cb2d1d952cb60a9d904c61a8a43316ccdf9c23",
+      "private": true,
+      "shard": 5,
+      "dataset_sources": [
+        "aajayagh/sonicmaster-7000-auto-s05-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "b043db619b4bdb3c1426baef2c8354bf516ca51ff92c6291b5a38596e0ac2689",
+      "cases_sha256": "37358eb6fd7c492dee505eef6f0be98ab20a34c8634cb46c82b96720e196190c",
+      "selected_cases": [
+        {
+          "id": "1445595_deg4",
+          "name": "Playground",
+          "duration": 122,
+          "genres": [
+            "ambient",
+            "bluegrass",
+            "filmscore"
+          ],
+          "vocalinstrumental": "instrumental",
+          "gender": "",
+          "vartags": [
+            "happy",
+            "children",
+            "advertising",
+            "cartoons"
+          ],
+          "scores": {
+            "Content Enjoyment": 8.033560752868652,
+            "Content Usefulness": 8.265311241149902,
+            "Production Complexity": 5.235323905944824,
+            "Production Quality": 8.305289268493652
+          },
+          "genre_group": "chill",
+          "clip_start": 39,
+          "clip_end": 69,
+          "source_id": "1445595",
+          "degradations": [
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "airy"
+          ],
+          "prompt": "Make the audio feel more spacious and extended.",
+          "alt_prompt": "Enhance the sense of space in the highs.",
+          "degradation_tracking": {
+            "EQ": [
+              "airy",
+              [
+                18
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1445595_deg4",
+          "phase": "pending_inference",
+          "execution_shard": 5,
+          "optimization_benchmark": false
+        },
+        {
+          "id": "1942380_deg4",
+          "name": "As Minimalism",
+          "duration": 143,
+          "genres": [
+            "electronic"
+          ],
+          "vocalinstrumental": "instrumental",
+          "gender": "",
+          "vartags": [
+            "technology",
+            "relaxing"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.3226494789123535,
+            "Content Usefulness": 7.983137130737305,
+            "Production Complexity": 5.360992908477783,
+            "Production Quality": 8.098907470703125
+          },
+          "genre_group": "electronic",
+          "clip_start": 80,
+          "clip_end": 110,
+          "source_id": "1942380",
+          "degradations": [
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "xband"
+          ],
+          "prompt": "Correct the unnatural frequency emphasis.",
+          "alt_prompt": "Make this sound balanced, please.",
+          "degradation_tracking": {
+            "EQ": [
+              "xband",
+              [
+                8,
+                [
+                  0,
+                  -6,
+                  5,
+                  -5,
+                  0,
+                  1,
+                  6,
+                  6
+                ]
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1942380_deg4",
+          "phase": "pending_inference",
+          "execution_shard": 5,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1445595_deg4",
+          "branch": "input",
+          "file": "audio/1445595_deg4_input.wav",
+          "sha256": "7b6e326b908baf0df2ef30cee808ffc08be2a85b193ff344560bd2d981d5d1bf",
+          "bytes": 5292044,
+          "flac_sha256": "0b2f911d81ce5002cda96c47c5125a16b908edc728c13c4a3377cbee47478560",
+          "parquet": "data/00596.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        },
+        {
+          "sample_id": "1942380_deg4",
+          "branch": "input",
+          "file": "audio/1942380_deg4_input.wav",
+          "sha256": "ee1e261b6755656c47d23105e019003b6bed1050432215790683d59318c5aeaa",
+          "bytes": 5292044,
+          "flac_sha256": "597390044d27ceaaf08edaf75b153613a9a48accdbe390c6ee73a5fad6e873f2",
+          "parquet": "data/01377.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "aajayagh/sonicmaster-7000-auto-s15",
+      "source_sha256": "c227cb6249a4ba6e8b95d26c1244a43be0f4108b15f792b879049ce930020ca2",
+      "private": true,
+      "shard": 15,
+      "dataset_sources": [
+        "aajayagh/sonicmaster-7000-auto-s15-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "c5fb65742dfc087fbe01e42cb0b635d79887d587962d6a9ce226062487c55030",
+      "cases_sha256": "98a53b9d73234a16607a8b92c284bad7cf5813baa3f9f28161dadc7e48632521",
+      "selected_cases": [
+        {
+          "id": "1236394_deg4",
+          "name": "05 Far Beyond Your Range",
+          "duration": 191,
+          "genres": [
+            "rap",
+            "hiphop",
+            "chillout"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "male",
+          "vartags": [
+            "vocal",
+            "space",
+            "scifi",
+            "voice",
+            "tranquil"
+          ],
+          "scores": {
+            "Content Enjoyment": 6.940528869628906,
+            "Content Usefulness": 7.544416904449463,
+            "Production Complexity": 5.742838382720947,
+            "Production Quality": 7.6495208740234375
+          },
+          "genre_group": "hiphop",
+          "clip_start": 68,
+          "clip_end": 98,
+          "source_id": "1236394",
+          "degradations": [
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "warm"
+          ],
+          "prompt": "Make the sound warmer and more inviting.",
+          "alt_prompt": "Add some low-mid warmth to the mix.",
+          "degradation_tracking": {
+            "EQ": [
+              "warm",
+              [
+                6
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1236394_deg4",
+          "phase": "pending_inference",
+          "execution_shard": 15,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1236394_deg4",
+          "branch": "input",
+          "file": "audio/1236394_deg4_input.wav",
+          "sha256": "3d36282f45818011b81da1bbad684da70b8eb850476fd8d98be60c6534566803",
+          "bytes": 5292044,
+          "flac_sha256": "25ae60015d30551a1609e1aa140c9da44216c4be2c1e642fba808d935886ae1a",
+          "parquet": "data/00266.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "aajayagh/sonicmaster-7000-recovery-s02",
+      "source_sha256": "fc4139ccb55c057a366ce4b5ea625c9355bd996b53ae674c67f2ee226e4d7615",
+      "private": true,
+      "shard": 2,
+      "dataset_sources": [
+        "aajayagh/sonicmaster-7000-recover-s02-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "1c23a5bad1e9d13a5e49a7094b46260a8acef0b9598827be2c1c55915469e424",
+      "cases_sha256": "4ec42bb0a60963169ad6043e0efd98d9dfe153995511e818275a32b49d5e3da5",
+      "selected_cases": [
+        {
+          "id": "1842342_deg7",
+          "name": "Dramatic Epical Cinematic (Version 1)",
+          "duration": 125,
+          "genres": [
+            "filmscore",
+            "trailer"
+          ],
+          "vocalinstrumental": "instrumental",
+          "gender": "",
+          "vartags": [
+            "political",
+            "dramatic",
+            "sad"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.439289569854736,
+            "Content Usefulness": 8.02877426147461,
+            "Production Complexity": 5.939538478851318,
+            "Production Quality": 8.005851745605469
+          },
+          "genre_group": "classical",
+          "clip_start": 71,
+          "clip_end": 101,
+          "source_id": "1842342",
+          "degradations": [
+            "Dynamics",
+            "EQ",
+            "Reverb"
+          ],
+          "degradations_specifics": [
+            "mix",
+            "punch",
+            "mud"
+          ],
+          "prompt": "Make the audio sound more dry and direct. Can you make this song sound less muddy, please? Make the transients sharper, please.",
+          "alt_prompt": "Remove the echo! Clear up the low-mid buildup. Increase the punchiness of the song by emphasizing the transients.",
+          "degradation_tracking": {
+            "EQ": [
+              "mud",
+              [
+                14
+              ]
+            ],
+            "Dynamics": [
+              "punch",
+              [
+                -5.432315580577155,
+                8,
+                3,
+                150,
+                10
+              ]
+            ],
+            "Reverb": [
+              "mix",
+              [
+                [
+                  6.677944612392999,
+                  4.719897425520302,
+                  3.1150705681926585
+                ],
+                [
+                  4.720401374825396,
+                  1.2885560669322833,
+                  1.2031274185249685
+                ],
+                [
+                  5.2066033178550635,
+                  3.1355065111704907,
+                  1.7307282837834748
+                ],
+                [
+                  {
+                    "wall": "east",
+                    "center_freqs": [
+                      125,
+                      250,
+                      500,
+                      1000,
+                      2000,
+                      4000,
+                      8000,
+                      12000,
+                      16000,
+                      20000
+                    ],
+                    "absorption": [
+                      0.1111614602718338,
+                      0.11360599547051108,
+                      0.08000404789266108,
+                      0.1023748939590691,
+                      0.19027155067997703,
+                      0.15422774616349136,
+                      0.21838058966778268,
+                      0.20697185428759501
+                    ]
+                  },
+                  {
+                    "wall": "west",
+                    "center_freqs": [
+                      125,
+                      250,
+                      500,
+                      1000,
+                      2000,
+                      4000,
+                      8000,
+                      12000,
+                      16000,
+                      20000
+                    ],
+                    "absorption": [
+                      0.42193786207058737,
+                      0.28388715135419473,
+                      0.4329045131909134,
+                      0.40536681065642155,
+                      0.29931887774568644,
+                      0.4649206593820431,
+                      0.5342538637671479,
+                      0.614517784581087
+                    ]
+                  },
+                  {
+                    "wall": "north",
+                    "center_freqs": [
+                      125,
+                      250,
+                      500,
+                      1000,
+                      2000,
+                      4000,
+                      8000,
+                      12000,
+                      16000,
+                      20000
+                    ],
+                    "absorption": [
+                      0.1461897392531551,
+                      0.057841686340944956,
+                      0.10072473483209779,
+                      0.15836572120625336,
+                      0.17383787066491352,
+                      0.20228567669111147,
+                      0.17738505309005487,
+                      0.15950793019939896
+                    ]
+                  },
+                  {
+                    "wall": "south",
+                    "center_freqs": [
+                      125,
+                      250,
+                      500,
+                      1000,
+                      2000,
+                      4000,
+                      8000,
+                      12000,
+                      16000,
+                      20000
+                    ],
+                    "absorption": [
+                      0.06270819994121342,
+                      0.12237627362876784,
+                      0.08820528995944112,
+                      0.14732879762250534,
+                      0.15229556694569746,
+                      0.15570903679215126,
+                      0.15809729173621967,
+                      0.18786816166277026
+                    ]
+                  },
+                  {
+                    "wall": "ceiling",
+                    "center_freqs": [
+                      125,
+                      250,
+                      500,
+                      1000,
+                      2000,
+                      4000,
+                      8000,
+                      12000,
+                      16000,
+                      20000
+                    ],
+                    "absorption": [
+                      0.056223473590262,
+                      0.0934586433116788,
+                      0.06593267297379501,
+                      0.10870326172967097,
+                      0.19801437269702798,
+                      0.20461046929451543,
+                      0.1556865017273576,
+                      0.20383454897226333
+                    ]
+                  },
+                  {
+                    "wall": "floor",
+                    "center_freqs": [
+                      125,
+                      250,
+                      500,
+                      1000,
+                      2000,
+                      4000,
+                      8000,
+                      12000,
+                      16000,
+                      20000
+                    ],
+                    "absorption": [
+                      0.0882237358493568,
+                      0.08975456255468009,
+                      0.06720103406919346,
+                      0.0818846855509865,
+                      0.1154937436645552,
+                      0.12477564994266215,
+                      0.15564105294571082,
+                      0.20745367803684495
+                    ]
+                  }
+                ]
+              ]
+            ],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1842342_deg7",
+          "phase": "pending_inference",
+          "execution_shard": 2,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1842342_deg7",
+          "branch": "input",
+          "file": "audio/1842342_deg7_input.wav",
+          "sha256": "9c222f2a1df3da0e5bf4f98a2d45985b64fbec0120534b8f47dc22d2fac792f1",
+          "bytes": 5292044,
+          "flac_sha256": "7d0f0896d307dcdcee01e0d79de6f7490ee2fd341de137fb99f8f984536f18c2",
+          "parquet": "data/01208.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "lquangnhtt/sonicmaster-7000-auto-s09",
+      "source_sha256": "f0d9cc5bf93be9bf023f2e6c1dfb18cf25dd940596c4130de46ba17ce02cc4a8",
+      "private": true,
+      "shard": 9,
+      "dataset_sources": [
+        "lquangnhtt/sonicmaster-7000-auto-s09-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "f99231c12a4dd0f9b15816ffcfd070822f9b9c1dd321e9726410360a4bac5488",
+      "cases_sha256": "7606146b90ffe90a167541383523cd178a0628261c541248cc9cee98fb4004d2",
+      "selected_cases": [
+        {
+          "id": "1513714_deg5",
+          "name": "Dando tumbos",
+          "duration": 138,
+          "genres": [
+            "singersongwriter"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "male",
+          "vartags": [
+            "vocal",
+            "voice",
+            "acustico"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.349250316619873,
+            "Content Usefulness": 7.4403204917907715,
+            "Production Complexity": 6.286491394042969,
+            "Production Quality": 8.226336479187012
+          },
+          "genre_group": "folk",
+          "clip_start": 86,
+          "clip_end": 116,
+          "source_id": "1513714",
+          "degradations": [
+            "Amplitude",
+            "Dynamics"
+          ],
+          "degradations_specifics": [
+            "clip",
+            "punch"
+          ],
+          "prompt": "Increase the punchiness of the song by emphasizing the transients. Reduce the clipping and reconstruct the lost audio, please.",
+          "alt_prompt": "Bring back the snap and attack of transients. Reduce the gritty or crushed character.",
+          "degradation_tracking": {
+            "EQ": [],
+            "Dynamics": [
+              "punch",
+              [
+                -8.318375470027824,
+                8,
+                3,
+                150,
+                10
+              ]
+            ],
+            "Reverb": [],
+            "Amplitude": [
+              "clip",
+              [
+                3
+              ]
+            ],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1513714_deg5",
+          "phase": "pending_inference",
+          "execution_shard": 9,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1513714_deg5",
+          "branch": "input",
+          "file": "audio/1513714_deg5_input.wav",
+          "sha256": "4900aad199df512749ee3aeed49cdc7234591be31596149d49f40916f2c2b139",
+          "bytes": 5292044,
+          "flac_sha256": "245a7111a5555d7dae73c7cc33f65403e9d56492aafcf3205e99b5d63e7eb219",
+          "parquet": "data/00708.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "lquangnhtt/sonicmaster-7000-auto-s14",
+      "source_sha256": "1409f335640783febd3596e1e3d46092594fd5fe30434b4f5ff581093b087a9b",
+      "private": true,
+      "shard": 14,
+      "dataset_sources": [
+        "lquangnhtt/sonicmaster-7000-auto-s14-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "33c45bebf705165dbf241fd892470003ac52e86190ba9770036e2e8951e77d3b",
+      "cases_sha256": "bfa733abfe240bcfc41460710dc90a0dd89b5aa63d093b80f5dee25bf0f6632e",
+      "selected_cases": [
+        {
+          "id": "1910909_deg3",
+          "name": "Jount - Lost",
+          "duration": 207,
+          "genres": [
+            "metal",
+            "hardrock"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "male",
+          "vartags": [
+            "energetic",
+            "action",
+            "acoustic",
+            "voice"
+          ],
+          "scores": {
+            "Content Enjoyment": 6.96542501449585,
+            "Content Usefulness": 7.5370049476623535,
+            "Production Complexity": 6.718508243560791,
+            "Production Quality": 7.6426520347595215
+          },
+          "genre_group": "metal",
+          "clip_start": 120,
+          "clip_end": 150,
+          "source_id": "1910909",
+          "degradations": [
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "boom"
+          ],
+          "prompt": "Make it boom!",
+          "alt_prompt": "Reinforce the low frequencies for more energy.",
+          "degradation_tracking": {
+            "EQ": [
+              "boom",
+              [
+                14
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1910909_deg3",
+          "phase": "pending_inference",
+          "execution_shard": 14,
+          "optimization_benchmark": false
+        },
+        {
+          "id": "2042691_deg3",
+          "name": "FREE J Balvin Type Beat | Pop Instrumental",
+          "duration": 205,
+          "genres": [
+            "reggaeton",
+            "latin"
+          ],
+          "vocalinstrumental": "instrumental",
+          "gender": "",
+          "vartags": [
+            "happy"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.489588260650635,
+            "Content Usefulness": 8.11384105682373,
+            "Production Complexity": 6.036591053009033,
+            "Production Quality": 8.205697059631348
+          },
+          "genre_group": "world",
+          "clip_start": 69,
+          "clip_end": 99,
+          "source_id": "2042691",
+          "degradations": [
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "xband"
+          ],
+          "prompt": "Balance the EQ, please.",
+          "alt_prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please.",
+          "degradation_tracking": {
+            "EQ": [
+              "xband",
+              [
+                10,
+                [
+                  -4,
+                  -2,
+                  1,
+                  -2,
+                  -5,
+                  4,
+                  -3,
+                  5,
+                  -4,
+                  3
+                ]
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "2042691_deg3",
+          "phase": "pending_inference",
+          "execution_shard": 14,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1910909_deg3",
+          "branch": "input",
+          "file": "audio/1910909_deg3_input.wav",
+          "sha256": "553a6964bf40e7526a1165e4774d232791aaa792416955d6046b4ce24172eb0e",
+          "bytes": 5292044,
+          "flac_sha256": "4dc3a24fd5766bdc79ad1a4d8ba90ff4f752fbfc5823121df926b775a8036868",
+          "parquet": "data/01328.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        },
+        {
+          "sample_id": "2042691_deg3",
+          "branch": "input",
+          "file": "audio/2042691_deg3_input.wav",
+          "sha256": "e19df2d2882ab69b48cac45d9bf8f2deac30d0edd7749875ecc1017a1e37f944",
+          "bytes": 5292044,
+          "flac_sha256": "d51a5df112fb1d919a0b1d75558e0d83a3c68e5ecf80b303ced5578791f22c80",
+          "parquet": "data/01523.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "lquangnhtt/sonicmaster-7000-recover-s07",
+      "source_sha256": "514b3d302d2c2f8755b7d96582478fb338a14cfed9a5f4d0e8eb6bd14794a376",
+      "private": true,
+      "shard": 7,
+      "dataset_sources": [
+        "lquangnhtt/sonicmaster-7000-recover-s07-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "d818ee5f376696d633ecadb90ec4dd5ab893e26a47f7312fbe2ad6b3ee23a1a0",
+      "cases_sha256": "9de09bb655ec903184dc62289cd31619bb5bc82bba5118d864a53c49fe1e5989",
+      "selected_cases": [
+        {
+          "id": "1029127_deg5",
+          "name": "Rarely Smiles",
+          "duration": 180,
+          "genres": [
+            "metal",
+            "deathmetal",
+            "metalcore"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "male",
+          "vartags": [
+            "vocal",
+            "voice",
+            "breakdown"
+          ],
+          "scores": {
+            "Content Enjoyment": 6.2172393798828125,
+            "Content Usefulness": 7.000278472900391,
+            "Production Complexity": 6.7172675132751465,
+            "Production Quality": 7.080130100250244
+          },
+          "genre_group": "metal",
+          "clip_start": 91,
+          "clip_end": 121,
+          "source_id": "1029127",
+          "degradations": [
+            "Amplitude",
+            "Reverb"
+          ],
+          "degradations_specifics": [
+            "big",
+            "clip"
+          ],
+          "prompt": "This audio is clipping, can you please remove it? Reduce the roominess or echo.",
+          "alt_prompt": "Reduce the clipping and reconstruct the lost audio, please. Make the audio sound more dry and direct.",
+          "degradation_tracking": {
+            "EQ": [],
+            "Dynamics": [],
+            "Reverb": [
+              "big",
+              [
+                [
+                  9.025308571396366,
+                  14.472993399756604,
+                  9.549818086352936
+                ],
+                [
+                  4.23135676810155,
+                  5.755104718298267,
+                  1.1902465602487908
+                ],
+                [
+                  5.419981333363717,
+                  12.143498732194614,
+                  0.35472932075702
+                ],
+                0.25410844983405223
+              ]
+            ],
+            "Amplitude": [
+              "clip",
+              [
+                2
+              ]
+            ],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1029127_deg5",
+          "phase": "pending_inference",
+          "execution_shard": 7,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1029127_deg5",
+          "branch": "input",
+          "file": "audio/1029127_deg5_input.wav",
+          "sha256": "04a30732fb56f2c5736b537272568bcdc250333a07a958f362c8f3eba7d70716",
+          "bytes": 5292044,
+          "flac_sha256": "1212026ac18aac108933878d8ff1b28c4f429cc341bf40b5553e3c17b6df3262",
+          "parquet": "data/00010.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "mnhcutephoomaique/sonicmaster-7000-auto-s03",
+      "source_sha256": "eb86ffa05cfa1c0dfbfaff10f55a1f529f332260827e1ebe8f0f068f7c350854",
+      "private": true,
+      "shard": 3,
+      "dataset_sources": [
+        "mnhcutephoomaique/sonicmaster-7000-auto-s03-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "d5d2f68257ca0aca2e805c8acd50e5e9a66c782787d66e09deb129b5518d720f",
+      "cases_sha256": "8e1e189c9b4dd8365d4c9baf05db3f2947cc04a1a6f148c5d7cade73610c562b",
+      "selected_cases": [
+        {
+          "id": "2233140_deg1",
+          "name": "Deep Church - No longer me",
+          "duration": 110,
+          "genres": [
+            "folk"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "female",
+          "vartags": [
+            "vocal",
+            "voice"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.636109828948975,
+            "Content Usefulness": 7.691188335418701,
+            "Production Complexity": 6.576557159423828,
+            "Production Quality": 8.24385929107666
+          },
+          "genre_group": "folk",
+          "clip_start": 26,
+          "clip_end": 56,
+          "source_id": "2233140",
+          "degradations": [
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "xband"
+          ],
+          "prompt": "Can you please correct the equalization?",
+          "alt_prompt": "Even out the EQ.",
+          "degradation_tracking": {
+            "EQ": [
+              "xband",
+              [
+                9,
+                [
+                  -6,
+                  -3,
+                  6,
+                  2,
+                  2,
+                  -4,
+                  5,
+                  3,
+                  -4
+                ]
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "2233140_deg1",
+          "phase": "pending_inference",
+          "execution_shard": 3,
+          "optimization_benchmark": false
+        },
+        {
+          "id": "1976244_deg1",
+          "name": "With Me (Down For Me)",
+          "duration": 207,
+          "genres": [
+            "singersongwriter"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "male",
+          "vartags": [
+            "vocal",
+            "romantic",
+            "voice"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.237246990203857,
+            "Content Usefulness": 7.4498772621154785,
+            "Production Complexity": 6.293252468109131,
+            "Production Quality": 7.820398330688477
+          },
+          "genre_group": "folk",
+          "clip_start": 33,
+          "clip_end": 63,
+          "source_id": "1976244",
+          "degradations": [
+            "Amplitude"
+          ],
+          "degradations_specifics": [
+            "volume"
+          ],
+          "prompt": "Boost the volume so it stands out more.",
+          "alt_prompt": "Increase the amplitude.",
+          "degradation_tracking": {
+            "EQ": [],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [
+              "volume",
+              [
+                0.05
+              ]
+            ],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1976244_deg1",
+          "phase": "pending_inference",
+          "execution_shard": 3,
+          "optimization_benchmark": false
+        },
+        {
+          "id": "1932582_deg4",
+          "name": "Green Storm",
+          "duration": 348,
+          "genres": [
+            "electronic"
+          ],
+          "vocalinstrumental": "instrumental",
+          "gender": "",
+          "vartags": [
+            "strange",
+            "abstract"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.464009761810303,
+            "Content Usefulness": 7.933417797088623,
+            "Production Complexity": 6.097265720367432,
+            "Production Quality": 8.108827590942383
+          },
+          "genre_group": "electronic",
+          "clip_start": 194,
+          "clip_end": 224,
+          "source_id": "1932582",
+          "degradations": [
+            "Reverb"
+          ],
+          "degradations_specifics": [
+            "big"
+          ],
+          "prompt": "Reduce the roominess or echo.",
+          "alt_prompt": "Clean this off any echoes!",
+          "degradation_tracking": {
+            "EQ": [],
+            "Dynamics": [],
+            "Reverb": [
+              "big",
+              [
+                [
+                  11.461851623040388,
+                  15.76539668591554,
+                  6.711369312987938
+                ],
+                [
+                  6.818842612595959,
+                  9.769987161449947,
+                  1.8950075987055743
+                ],
+                [
+                  4.586586433245408,
+                  12.70149830804912,
+                  2.57115682695805
+                ],
+                0.1713432868950131
+              ]
+            ],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1932582_deg4",
+          "phase": "pending_inference",
+          "execution_shard": 3,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1932582_deg4",
+          "branch": "input",
+          "file": "audio/1932582_deg4_input.wav",
+          "sha256": "a188af26d95af8b317cbadc2c9cc39d1551f1bbbc0e3a500806571df444aa355",
+          "bytes": 5292044,
+          "flac_sha256": "ed34fce5c8250855dc24682db04edb4b49e6f6d42185dc7d4682f0dee20a0f6c",
+          "parquet": "data/01360.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        },
+        {
+          "sample_id": "1976244_deg1",
+          "branch": "input",
+          "file": "audio/1976244_deg1_input.wav",
+          "sha256": "ba86241be04eb1a7cb39e2d1dc7332a734a47454d7ade159b6e1794d82fb7bc0",
+          "bytes": 5292044,
+          "flac_sha256": "1419ecd195680e8445ec74aba9f6932479a126719c91894c834e2fc861c2fd8a",
+          "parquet": "data/01422.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        },
+        {
+          "sample_id": "2233140_deg1",
+          "branch": "input",
+          "file": "audio/2233140_deg1_input.wav",
+          "sha256": "b2e98ffbc1e00a69e686d4106479bd1692a61a86bd2c638350babf0f3eb22e84",
+          "bytes": 5292044,
+          "flac_sha256": "d2a97197bc41454ce9509369dce28ffd023bd479616f100af196e1cf1c133803",
+          "parquet": "data/01691.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "mnhcutephoomaique/sonicmaster-7000-auto-s08",
+      "source_sha256": "c153bcebada2895a3f940778448588ea684efdfdcb3643958d4f194358b5a9cd",
+      "private": true,
+      "shard": 8,
+      "dataset_sources": [
+        "mnhcutephoomaique/sonicmaster-7000-auto-s08-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "297651a6990f400b5463832dfb2d804c5185b969d97fc7c96a925838c77fe620",
+      "cases_sha256": "80582ab0a2ed2d5d696f630f79d57aa3595399095933245e400703adc8089fd6",
+      "selected_cases": [
+        {
+          "id": "72831_deg3",
+          "name": "Pas compliqu\u00e9",
+          "duration": 207,
+          "genres": [
+            "blues",
+            "pop",
+            "chansonfrancaise"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "male",
+          "vartags": [
+            "acoustic",
+            "vocal",
+            "upbeat",
+            "voice"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.700144290924072,
+            "Content Usefulness": 7.6714324951171875,
+            "Production Complexity": 5.733619689941406,
+            "Production Quality": 7.957894802093506
+          },
+          "genre_group": "jazzblues",
+          "clip_start": 70,
+          "clip_end": 100,
+          "source_id": "72831",
+          "degradations": [
+            "Reverb"
+          ],
+          "degradations_specifics": [
+            "big"
+          ],
+          "prompt": "Please, reduce the strong echo in this song.",
+          "alt_prompt": "This song has too much of reverb present, can you please reduce it?",
+          "degradation_tracking": {
+            "EQ": [],
+            "Dynamics": [],
+            "Reverb": [
+              "big",
+              [
+                [
+                  12.119754895154127,
+                  9.920205709753713,
+                  10.536418239849784
+                ],
+                [
+                  5.102158723261692,
+                  3.72591411334136,
+                  7.493887238456542
+                ],
+                [
+                  3.6643569967917644,
+                  6.192565384281706,
+                  5.541519246064963
+                ],
+                0.24221180621577265
+              ]
+            ],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            true,
+            2
+          ],
+          "split": "test",
+          "sample_id": "72831_deg3",
+          "phase": "pending_inference",
+          "execution_shard": 8,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "72831_deg3",
+          "branch": "input",
+          "file": "audio/72831_deg3_input.wav",
+          "sha256": "32c8c5e7e30899941ae6cac7080df4b9c29ca1184c8129d99c540e3dd5f63502",
+          "bytes": 5292044,
+          "flac_sha256": "13925e58b28480e3c0d0b7af69be3e4fc4cf7fc1a6b66088ca5d2bebca9ca169",
+          "parquet": "data/01819.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "mnhcutephoomaique/sonicmaster-7000-recover-s12",
+      "source_sha256": "4b38627ecdd53e070dd741dfb9b0d6c060da839d61a91002da6e0481cd92f8c1",
+      "private": true,
+      "shard": 12,
+      "dataset_sources": [
+        "mnhcutephoomaique/sonicmaster-7000-recover-s12-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "cab7a410ae52b34bc344b1f44f1b39a89680b2a1c94b8b32b17ea23859a1f273",
+      "cases_sha256": "ca4843234c254fb1fe92bad4543ce20734af9016663f45825aed4923561269a0",
+      "selected_cases": [
+        {
+          "id": "1684245_deg4",
+          "name": "blue sky",
+          "duration": 318,
+          "genres": [
+            "electronic",
+            "ambient"
+          ],
+          "vocalinstrumental": "instrumental",
+          "gender": "",
+          "vartags": [
+            "film",
+            "emotional",
+            "mystery"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.581667423248291,
+            "Content Usefulness": 7.982786655426025,
+            "Production Complexity": 5.676229953765869,
+            "Production Quality": 8.141926765441895
+          },
+          "genre_group": "electronic",
+          "clip_start": 179,
+          "clip_end": 209,
+          "source_id": "1684245",
+          "degradations": [
+            "Reverb"
+          ],
+          "degradations_specifics": [
+            "real"
+          ],
+          "prompt": "Remove excess reverb and make it sound cleaner.",
+          "alt_prompt": "Reduce the roominess or echo.",
+          "degradation_tracking": {
+            "EQ": [],
+            "Dynamics": [],
+            "Reverb": [
+              "real",
+              [
+                4,
+                "falkland_tennis_court_b_format"
+              ]
+            ],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1684245_deg4",
+          "phase": "pending_inference",
+          "execution_shard": 12,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1684245_deg4",
+          "branch": "input",
+          "file": "audio/1684245_deg4_input.wav",
+          "sha256": "a4b022245d86415a58829c276893066732516f3533cb470f109867d059359b4b",
+          "bytes": 5292044,
+          "flac_sha256": "cb5a2959cbee46783235b11a9c9b25e1b6136ac25ed28ea3780e07b2540d3d6a",
+          "parquet": "data/00963.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "tietietie/sonicmaster-7000-auto-s01",
+      "source_sha256": "bae4ea8a6452fb6632b0d31c58cd0b1167527d1d54ac20661cf9dc498cb89396",
+      "private": true,
+      "shard": 1,
+      "dataset_sources": [
+        "tietietie/sonicmaster-7000-auto-s01-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "d31de6aa80d3423a599d936c365daeedf6e32f015c3f76e852580ae3d94e1a8b",
+      "cases_sha256": "ee4aaf7c2267fed93d430a04dd8d5821afc0dffae558778efe8aeb5c5c3ddf12",
+      "selected_cases": [
+        {
+          "id": "1633002_deg6",
+          "name": "Guardo",
+          "duration": 242,
+          "genres": [
+            "singersongwriter",
+            "indiepop"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "male",
+          "vartags": [
+            "vocal",
+            "love",
+            "voice"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.664709568023682,
+            "Content Usefulness": 7.723091125488281,
+            "Production Complexity": 6.743363857269287,
+            "Production Quality": 8.132286071777344
+          },
+          "genre_group": "folk",
+          "clip_start": 150,
+          "clip_end": 180,
+          "source_id": "1633002",
+          "degradations": [
+            "Reverb",
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "big",
+            "warm"
+          ],
+          "prompt": "Can you remove the excess reverb in this audio, please? Add some low-mid warmth to the mix.",
+          "alt_prompt": "Make the sound warmer and more inviting. Remove the church effect, please, lol.",
+          "degradation_tracking": {
+            "EQ": [
+              "warm",
+              [
+                9
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [
+              "big",
+              [
+                [
+                  7.977848696161263,
+                  13.640035491543404,
+                  11.171081329906471
+                ],
+                [
+                  6.13654008011428,
+                  7.067023932083167,
+                  0.5468315692977879
+                ],
+                [
+                  5.668753730771421,
+                  3.9977196391896164,
+                  4.094789045682061
+                ],
+                0.27267685987754775
+              ]
+            ],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1633002_deg6",
+          "phase": "pending_inference",
+          "execution_shard": 1,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1633002_deg6",
+          "branch": "input",
+          "file": "audio/1633002_deg6_input.wav",
+          "sha256": "6f3a27d971e6325ef60c8af70696affce22902a987fad00d676b88916af93ba2",
+          "bytes": 5292044,
+          "flac_sha256": "385347c48f8184020fb65e543e9be540b247debc8e3ca9d14b02c7da7ca4faba",
+          "parquet": "data/00886.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "tietietie/sonicmaster-7000-auto-s06",
+      "source_sha256": "92f03469faa9412524bd115b9a3aaf949d8846b98153597b1e282f2f72431970",
+      "private": true,
+      "shard": 6,
+      "dataset_sources": [
+        "tietietie/sonicmaster-7000-auto-s06-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "b91b0a8129b13c2eb57eaa31978f06108fa5ab1aa8a7553db35eb48ee5727c34",
+      "cases_sha256": "a92574804948a839f4a69146b105c396f011b98ec83bd97d8e017132ffe985f3",
+      "selected_cases": [
+        {
+          "id": "1150811_deg1",
+          "name": "Happy little things",
+          "duration": 167,
+          "genres": [
+            "metal",
+            "blackmetal",
+            "folk"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "",
+          "vartags": [
+            "vocal",
+            "fast",
+            "energetic",
+            "voice"
+          ],
+          "scores": {
+            "Content Enjoyment": 5.409660339355469,
+            "Content Usefulness": 6.562082767486572,
+            "Production Complexity": 6.710626602172852,
+            "Production Quality": 6.590002536773682
+          },
+          "genre_group": "metal",
+          "clip_start": 60,
+          "clip_end": 90,
+          "source_id": "1150811",
+          "degradations": [
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "xband"
+          ],
+          "prompt": "Correct the unnatural frequency emphasis.",
+          "alt_prompt": "Can you please correct the equalization?",
+          "degradation_tracking": {
+            "EQ": [
+              "xband",
+              [
+                12,
+                [
+                  -1,
+                  3,
+                  6,
+                  -3,
+                  -2,
+                  1,
+                  4,
+                  -3,
+                  3,
+                  -1,
+                  4,
+                  6
+                ]
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1150811_deg1",
+          "phase": "pending_inference",
+          "execution_shard": 6,
+          "optimization_benchmark": false
+        },
+        {
+          "id": "1184176_deg3",
+          "name": "Another French",
+          "duration": 266,
+          "genres": [
+            "metal",
+            "trance",
+            "industrial"
+          ],
+          "vocalinstrumental": "instrumental",
+          "gender": "",
+          "vartags": [
+            "synthesiseur"
+          ],
+          "scores": {
+            "Content Enjoyment": 5.71908712387085,
+            "Content Usefulness": 7.581005096435547,
+            "Production Complexity": 4.954019069671631,
+            "Production Quality": 7.808640956878662
+          },
+          "genre_group": "metal",
+          "clip_start": 177,
+          "clip_end": 207,
+          "source_id": "1184176",
+          "degradations": [
+            "Stereo"
+          ],
+          "degradations_specifics": [
+            "stereo"
+          ],
+          "prompt": "Can you make this audio stereo, please?",
+          "alt_prompt": "Bring a sense of space and dimension in the mix.",
+          "degradation_tracking": {
+            "EQ": [],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": [
+              "stereo",
+              [
+                "combined channels"
+              ]
+            ]
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1184176_deg3",
+          "phase": "pending_inference",
+          "execution_shard": 6,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1150811_deg1",
+          "branch": "input",
+          "file": "audio/1150811_deg1_input.wav",
+          "sha256": "e14ca37c65b9aaa2e95d2445ea7d5dea6d8204f5f8dff5ba960a58d1575a6c85",
+          "bytes": 5292044,
+          "flac_sha256": "4ae4c8d92ff20132de78810569a7e7a3c7e86f98aac86316ec67aca89941f017",
+          "parquet": "data/00150.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        },
+        {
+          "sample_id": "1184176_deg3",
+          "branch": "input",
+          "file": "audio/1184176_deg3_input.wav",
+          "sha256": "c6424a58272f77b71a54ed5d68716417b9054bbadb26f17d82e32f08ff4929e3",
+          "bytes": 5292044,
+          "flac_sha256": "e02616be294ef9957da618f5b27986ea8099f3c08957004bc59fba76bde18f45",
+          "parquet": "data/00188.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "tietietie/sonicmaster-7000-auto-s11",
+      "source_sha256": "27031be66c351ba5c67786dd11961b2f32a30a8dafb5630174c2c30f77866dfb",
+      "private": true,
+      "shard": 11,
+      "dataset_sources": [
+        "tietietie/sonicmaster-7000-auto-s11-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "563090e2657ad96ea9a618721bc906ecd2b424fdb0589105412caec7b4004efa",
+      "cases_sha256": "ab56fafab5d70c49f39d0138dd58845f2cf29fad4e7077ca566e46db0e9cec67",
+      "selected_cases": [
+        {
+          "id": "1550598_deg5",
+          "name": "T\u00edteres",
+          "duration": 122,
+          "genres": [
+            "hardcore",
+            "metalcore",
+            "hardcorepunk"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "",
+          "vartags": [
+            "vocal",
+            "voice",
+            "t\u00edteres"
+          ],
+          "scores": {
+            "Content Enjoyment": 6.210707187652588,
+            "Content Usefulness": 6.50287389755249,
+            "Production Complexity": 6.991981029510498,
+            "Production Quality": 7.158471584320068
+          },
+          "genre_group": "metal",
+          "clip_start": 58,
+          "clip_end": 88,
+          "source_id": "1550598",
+          "degradations": [
+            "Amplitude",
+            "Dynamics"
+          ],
+          "degradations_specifics": [
+            "comp",
+            "volume"
+          ],
+          "prompt": "Can you fix the strong compression effect in this audio by expanding the dynamic range? Normalize the audio volume.",
+          "alt_prompt": "Make the audio louder and more powerful. Remove the compression, please.",
+          "degradation_tracking": {
+            "EQ": [],
+            "Dynamics": [
+              "comp",
+              [
+                -45,
+                22.0,
+                106,
+                141,
+                16.6
+              ]
+            ],
+            "Reverb": [],
+            "Amplitude": [
+              "volume",
+              [
+                0.01
+              ]
+            ],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1550598_deg5",
+          "phase": "pending_inference",
+          "execution_shard": 11,
+          "optimization_benchmark": false
+        },
+        {
+          "id": "1869994_deg7",
+          "name": "Rosa fresca",
+          "duration": 239,
+          "genres": [
+            "singersongwriter",
+            "pop"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "male",
+          "vartags": [
+            "vocal",
+            "peaceful",
+            "voice"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.606350421905518,
+            "Content Usefulness": 7.701608180999756,
+            "Production Complexity": 6.233432769775391,
+            "Production Quality": 8.177952766418457
+          },
+          "genre_group": "folk",
+          "clip_start": 53,
+          "clip_end": 83,
+          "source_id": "1869994",
+          "degradations": [
+            "Reverb",
+            "Dynamics",
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "clarity",
+            "real",
+            "punch"
+          ],
+          "prompt": "Tighten the articulation in the sound. Reduce the roominess or echo. Make the transients sharper, please.",
+          "alt_prompt": "Remove the church effect, please, lol. Make drums and hits sound more aggressive and tight. Make the mix sound less cloudy.",
+          "degradation_tracking": {
+            "EQ": [
+              "clarity",
+              [
+                5
+              ]
+            ],
+            "Dynamics": [
+              "punch",
+              [
+                -7.406044929343573,
+                8,
+                3,
+                150,
+                10
+              ]
+            ],
+            "Reverb": [
+              "real",
+              [
+                9,
+                "roncooke_tsfr"
+              ]
+            ],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1869994_deg7",
+          "phase": "pending_inference",
+          "execution_shard": 11,
+          "optimization_benchmark": false
+        },
+        {
+          "id": "1687355_deg6",
+          "name": "La f\u00eate trisomique",
+          "duration": 147,
+          "genres": [
+            "electronic"
+          ],
+          "vocalinstrumental": "vocal",
+          "gender": "",
+          "vartags": [
+            "retro",
+            "melancholic",
+            "vocal",
+            "voice"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.20437479019165,
+            "Content Usefulness": 8.16342544555664,
+            "Production Complexity": 5.736612796783447,
+            "Production Quality": 8.334917068481445
+          },
+          "genre_group": "electronic",
+          "clip_start": 48,
+          "clip_end": 78,
+          "source_id": "1687355",
+          "degradations": [
+            "Reverb",
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "real",
+            "xband"
+          ],
+          "prompt": "Even out the EQ. Tighten the spatial feel of the audio.",
+          "alt_prompt": "Reduce the roominess or echo. Correct the unnatural frequency emphasis.",
+          "degradation_tracking": {
+            "EQ": [
+              "xband",
+              [
+                9,
+                [
+                  4,
+                  5,
+                  4,
+                  1,
+                  -6,
+                  3,
+                  -4,
+                  2,
+                  -5
+                ]
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [
+              "real",
+              [
+                3,
+                "heslington_impulseresponseheslingtonchurch-007"
+              ]
+            ],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1687355_deg6",
+          "phase": "pending_inference",
+          "execution_shard": 11,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1550598_deg5",
+          "branch": "input",
+          "file": "audio/1550598_deg5_input.wav",
+          "sha256": "5a423e3f66f4554c0867196f0e02e9f6f99e0a88c39215ad8a4f32c95e15c40a",
+          "bytes": 5292044,
+          "flac_sha256": "3593ae436771aa32bc75d485850602d658da26341a50a1797e0a717bc6eade29",
+          "parquet": "data/00767.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        },
+        {
+          "sample_id": "1687355_deg6",
+          "branch": "input",
+          "file": "audio/1687355_deg6_input.wav",
+          "sha256": "75040e20f41ecea1c72190bdc7fd24c474d54b4eb8b669a74155dbfc7c379eb0",
+          "bytes": 5292044,
+          "flac_sha256": "8020f7a13c8f5869c0d4b66b329cf9b9a4c727025f96b5ef874261fb162df7dd",
+          "parquet": "data/00970.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        },
+        {
+          "sample_id": "1869994_deg7",
+          "branch": "input",
+          "file": "audio/1869994_deg7_input.wav",
+          "sha256": "c3cf278e482d0bcf53fed042620d1a78ebfc716bf581d0056e1b9798e6b33408",
+          "bytes": 5292044,
+          "flac_sha256": "f9f20d27dd94ceeff0d1da60041bb390fded95c678c028bd4a43f1756015345e",
+          "parquet": "data/01254.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    },
+    {
+      "ref": "tietietie/sonicmaster-7000-auto-s16",
+      "source_sha256": "35a18bfe349236fc4a3a665379d1a09df2757ffb790062bd2f4f119c5b6340fa",
+      "private": true,
+      "shard": 16,
+      "dataset_sources": [
+        "tietietie/sonicmaster-7000-auto-s16-inputs",
+        "aajayagh/sonicmaster-private-vae-f21265c1"
+      ],
+      "kernel_sources": [],
+      "stage_manifest_sha256": "72e3bd76a7b497b7d5031c90ec05098fa9a0b8f541343106e829f0032973f472",
+      "cases_sha256": "8e44e53835ab7118119255cfcf3a29437f02f754e9ddcca9aaf1481353d33fb7",
+      "selected_cases": [
+        {
+          "id": "1940402_deg3",
+          "name": "Chamber Sad Dramatic Medium",
+          "duration": 92,
+          "genres": [
+            "filmscore"
+          ],
+          "vocalinstrumental": "instrumental",
+          "gender": "",
+          "vartags": [
+            "crime",
+            "sad",
+            "instrumental"
+          ],
+          "scores": {
+            "Content Enjoyment": 7.444520950317383,
+            "Content Usefulness": 7.9297919273376465,
+            "Production Complexity": 5.606199741363525,
+            "Production Quality": 8.02391529083252
+          },
+          "genre_group": "classical",
+          "clip_start": 27,
+          "clip_end": 57,
+          "source_id": "1940402",
+          "degradations": [
+            "EQ"
+          ],
+          "degradations_specifics": [
+            "mic"
+          ],
+          "prompt": "This audio was recorded with a phone, can you fix that, please?",
+          "alt_prompt": "Balance the EQ, please.",
+          "degradation_tracking": {
+            "EQ": [
+              "mic",
+              [
+                4,
+                "IR_rog_phone_3"
+              ]
+            ],
+            "Dynamics": [],
+            "Reverb": [],
+            "Amplitude": [],
+            "Stereo": []
+          },
+          "hidden_clipping": [
+            false,
+            0
+          ],
+          "split": "test",
+          "sample_id": "1940402_deg3",
+          "phase": "pending_inference",
+          "execution_shard": 16,
+          "optimization_benchmark": false
+        }
+      ],
+      "selected_assets": [
+        {
+          "sample_id": "1940402_deg3",
+          "branch": "input",
+          "file": "audio/1940402_deg3_input.wav",
+          "sha256": "e7bbc9b6a2b34f35194a888db026156626fb486e7964e3769786719c4305f5b6",
+          "bytes": 5292044,
+          "flac_sha256": "d4359b5e98d0e919aff91cd06714030d84dc8b0c0862916e3be21e7b8d594dcc",
+          "parquet": "data/01374.parquet",
+          "original_channels": 2,
+          "frames": 1323000,
+          "sample_rate": 44100,
+          "channels": 2,
+          "subtype": "PCM_16"
+        }
+      ],
+      "config": {
+        "scope": "Inference/evaluation using published checkpoint; no retraining; 1400 samples from 200 test sources",
+        "run_lock": {
+          "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+          "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+          "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+          "seed": 0,
+          "solver": "Euler",
+          "steps": 10,
+          "guidance": 1,
+          "precision": "float32",
+          "vae_mode": "mode",
+          "output_subtype": "PCM_16",
+          "torch": "2.11.0+cu130",
+          "packages": {
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "librosa": "0.11.0",
+            "soundfile": "0.14.0",
+            "scikit-image": "0.25.2"
+          },
+          "gpu": "Tesla T4"
+        },
+        "dataset": {
+          "repo": "amaai-lab/SonicMasterDataset",
+          "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+          "input_column": "input_flac",
+          "clean_column": "gt_flac"
+        },
+        "model": {
+          "repo": "amaai-lab/SonicMaster",
+          "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+          "weights_file": "model.safetensors",
+          "config_path": "configs/tangoflux_config.yaml"
+        },
+        "inference_call": {
+          "duration": 30,
+          "seed": 0,
+          "num_inference_steps": 10,
+          "guidance_scale": 1.0,
+          "solver": "Euler",
+          "audiocond_latents": null,
+          "timesteps": null,
+          "num_samples_per_prompt": 1,
+          "prompt_field": "prompt"
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "channels": 2,
+          "input_conversion": "Official FLAC decoded and written to PCM_16 WAV, no additional gain normalization in staging",
+          "output_processing": "VAE decoded waveform clamped to [-1,1] then saved as PCM_16 WAV",
+          "allow_tf32_matmul": true,
+          "allow_tf32_cudnn": true
+        },
+        "fad_protocol": "Upstream paired clean CLAP embedding lookup and one global Frechet distance per group; no shard averaging",
+        "pq_protocol": "Upstream initialize_predictor/forward API, all variants, grouped by manifest; clean scored once per source"
+      },
+      "expected_output_frames": 1320960
+    }
+  ]
+}

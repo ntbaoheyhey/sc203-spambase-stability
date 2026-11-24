@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-10T20:11:20.101440+00:00",
+  "status": "PARKED_BOOTSTRAP_DNS",
+  "account": "sirvesta128",
+  "kernel": {
+    "ref": "/code/sirvesta128/sc203-v20-bootstrap-sir-later-20261110",
+    "version": 1,
+    "kernel_id": 144262165,
+    "error": "",
+    "invalid_kernels": [],
+    "invalid_datasets": []
+  },
+  "log": {
+    "path": "outputs/v16_20261108T162135Z/v20b/bootstrap-sir-later/collected/kernel.redacted.log",
+    "sha256": "0cdef31e14dd7e9fe2dce28675ac64be23abc4361b6ead87fed26a2f002d8d55"
+  },
+  "collection": {
+    "path": "outputs/v16_20261108T162135Z/v20b/bootstrap-sir-later/metadata-collection.json",
+    "sha256": "899161e5fef5e2cbe8f6c4fb63bd4d9f690e5fde711a651ea56e9c3cc73d6558"
+  },
+  "diagnosis": "Pinned pip bootstrap fails DNS for pypi.org before synthetic tests or any metric/model call.",
+  "attempts": "Original dev1 part2, same-bundle recovery, and later bootstrap-only probe; all evidence retained.",
+  "next_alternative": "Use four already-working profiles for Phase R now; prepare exact pinned Linux offline wheels before another sirvesta128 bootstrap. No immediate repeated network probe.",
+  "user_decision": "None for authorized alternatives; no runtime-pin or gate waiver requested.",
+  "new_gpu_hours": 0
+}

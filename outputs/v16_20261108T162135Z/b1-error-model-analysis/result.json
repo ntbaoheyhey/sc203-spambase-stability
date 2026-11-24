@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-08T22:11:53.561483+00:00",
+  "status": "PASS",
+  "checks": {
+    "quotient_identity": true,
+    "additive_identity": true,
+    "perfect_multiplicative_quotient": true,
+    "additive_edit_bias": true,
+    "additive_gain_toward_identity": true,
+    "magnitude_phase_error_identity": true
+  },
+  "identities": {
+    "quotient_error": "(-c*ev + es*x)/(a*x + ev)",
+    "quotient_noise_expansion": "0",
+    "additive_error": "a*c - a*x - c + es - ev + x",
+    "additive_noise_expansion": "0",
+    "shared_multiplicative_quotient_error": "0",
+    "shared_multiplicative_additive_error": "-(a - 1)*(-c + x)"
+  },
+  "additive_gain": "a*g - a + 1",
+  "phase_error_squared": "2 - 2*cos(phi)",
+  "sympy_version": "1.14.0",
+  "visual_review": "PENDING",
+  "scope": "symbolic_identity_and_illustrative_curves",
+  "dataset_reads": 0,
+  "new_gpu_hours": 0,
+  "no_novelty_or_efficacy_claim": true,
+  "limitations": [
+    "Conditional coefficient model, not an identified VAE law",
+    "Near-zero floor and ratio clamp are excluded from the exact quotient identities",
+    "STFT synthesis consistency, clipping and PCM quantization require separate treatment"
+  ]
+}

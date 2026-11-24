@@ -1,0 +1,78 @@
+{
+  "utc": "2026-11-09T07:26:40.647267+00:00",
+  "status": "PASS_DOCUMENTED_REVISIONS",
+  "scope": "Historical document lineage; not a new reading, changed gate or B1 result",
+  "original": {
+    "path": "outputs/v16_20261108T162135Z/research-final/result.json",
+    "sha256": "5456582d0c7b13308f07591b53d049dd7ebe99043b27bf254ae8c83a22d5e247"
+  },
+  "original_failed_audit": {
+    "path": "outputs/v16_20261108T162135Z/delivery-evidence-final-z-preparation/result.json",
+    "sha256": "913b7a5b3038f1d062ac01caae2c1f58c9d520497b499c45822dfeb44a064e57"
+  },
+  "unchanged_pins_checked": 34,
+  "new_source_count_unchanged": 15,
+  "recent_count_unchanged": 11,
+  "revisions": [
+    {
+      "original": {
+        "path": "docs/v16/LIT_REVIEW_v16.md",
+        "sha256": "da17044f5d815314fed9cd6625a610ed5466daacae88b8425b0a10b367a1307f"
+      },
+      "current": {
+        "path": "docs/v16/LIT_REVIEW_v16.md",
+        "sha256": "f667cedcc8a48a35d33562dc083bf8f415b8e4986476924c49483640c86af568"
+      },
+      "reason": "Recorded bibliography correction before the reading-gate commit",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/research-final/bibliography-correction.json",
+          "sha256": "34b0950a302aa2291e77e8a39db64a465bbebe3581cbd64d1d633f8b86a0ce96"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/checkpoint-listening-ui/document-snapshots/LIT_REVIEW_v16.md",
+          "sha256": "f667cedcc8a48a35d33562dc083bf8f415b8e4986476924c49483640c86af568"
+        }
+      ],
+      "historical_bytes_recovered": false,
+      "limitation": "Original pre-correction review bytes are not recovered by this audit; the recorded correction and later snapshot are verified."
+    },
+    {
+      "original": {
+        "path": "docs/v16/NOVELTY_AND_DIRECTION_DECISION.md",
+        "sha256": "9edd58a4c8a62b0e6f19047377b6ad7ee3b9a84a9d98fc83446d0952ddcbd33d"
+      },
+      "current": {
+        "path": "docs/v16/NOVELTY_AND_DIRECTION_DECISION.md",
+        "sha256": "1e3780a3b035009e555e6ad2b570cb4de66f1537cc463afcf88770f386063e10"
+      },
+      "reason": "Two additive latent-arithmetic literature passages at the supplement commit",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/research-document-lineage/original-decision.md",
+          "sha256": "9edd58a4c8a62b0e6f19047377b6ad7ee3b9a84a9d98fc83446d0952ddcbd33d"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/research-document-lineage/decision-additions.diff",
+          "sha256": "4ffceda9e3beb34c31942c31b42ab364d56e775255d2466cd86b354dffade5e2"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/geometry-literature-supplement/result.json",
+          "sha256": "3d4b2be214c3522032d3afa64a4c807202f33901e0db21f6fa8f446b557b26ad"
+        },
+        {
+          "path": "docs/v16/LIT_REVIEW_v16_SUPPLEMENT.md",
+          "sha256": "83e6849b3a471cdf21d6dd8e1ee6f016233ebdcf307cd26b28b83fd6a7946b6e"
+        }
+      ],
+      "historical_bytes_recovered": true
+    }
+  ],
+  "research_commit": "f71e0f59830a7c3943c7840930b1b007da55836c",
+  "supplement_commit": "44501bf585f6988e2174e451eed1add9a239e377",
+  "scientific_direction_score": "14/21 FAIL, unchanged",
+  "current_documents_unchanged": true,
+  "historical_receipts_unchanged": true,
+  "new_metric_calls": 0,
+  "new_gpu_hours": 0
+}

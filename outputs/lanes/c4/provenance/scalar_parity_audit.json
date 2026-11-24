@@ -1,0 +1,95 @@
+{
+  "utc": "2026-11-20T03:08:15.719527+00:00",
+  "status": "VERIFIED_SCALAR_TRAIN_PARITY_ONLY",
+  "fixtures": [
+    {
+      "source_id": "1430325",
+      "kernel_ref": "gianghuongtruong/sc203-c4-parity-p0-r1",
+      "version": 1,
+      "proof": "outputs/lanes/c4/provenance/c4-parity-p0-r1_verified.json",
+      "result": "outputs/lanes/c4/jobs/c4-parity-p0-r1/collected/c4-parity/result.json",
+      "result_sha256": "61fe3f45f50ba66a569a65e1a2d725b52f497f68a408675dc7b303067a3fd1d6",
+      "source_hashes": {
+        "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c4/eval/parity.py": "40456e47310a7df94490dc09b1d5f5a12ce2138b788471f44c30a7ce83f87d00",
+        "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c4/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "scripts/lanes/c4/parity_worker.py": "be4feefceb0153db1271ebcf831cbba26ece7b53fac2b94ec0cba47eee66c3e6"
+      },
+      "reference_kernel": "aajayagh/sc203-v30-h1-score-p00-r1",
+      "reference_result_sha256": "011f7b3cb2b72d2b6f6b4c153de9a5b9942c8b96c1bb611802f0aeab159db8ad",
+      "arms": [
+        "C",
+        "X",
+        "S_off",
+        "S_on",
+        "P5"
+      ],
+      "rows_per_arm": 6,
+      "maximum_absolute_difference": {
+        "pq": 0.0,
+        "visqol": 0.0,
+        "mel_ssim": 0.0,
+        "kl": 0.0
+      },
+      "c2_additional_kl_absolute_1e8": "PASS_FOR_FIXED_TRAIN_FIXTURES",
+      "pq_visqol_error_below_scientific_margin_divided_by_1000": true
+    },
+    {
+      "source_id": "1622914",
+      "kernel_ref": "hoangan269/sc203-c4-parity-p1-r1",
+      "version": 1,
+      "proof": "outputs/lanes/c4/provenance/c4-parity-p1-r1_verified.json",
+      "result": "outputs/lanes/c4/jobs/c4-parity-p1-r1/collected/c4-parity/result.json",
+      "result_sha256": "37619546365776fc89b60ab23521162fc1046ebf9985775b6b9321b376c6e5c4",
+      "source_hashes": {
+        "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c4/eval/parity.py": "40456e47310a7df94490dc09b1d5f5a12ce2138b788471f44c30a7ce83f87d00",
+        "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c4/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "scripts/lanes/c4/parity_worker.py": "be4feefceb0153db1271ebcf831cbba26ece7b53fac2b94ec0cba47eee66c3e6"
+      },
+      "reference_kernel": "aajayagh/sc203-v30-h1-score-p00-r1",
+      "reference_result_sha256": "011f7b3cb2b72d2b6f6b4c153de9a5b9942c8b96c1bb611802f0aeab159db8ad",
+      "arms": [
+        "C",
+        "X",
+        "S_off",
+        "S_on",
+        "P5"
+      ],
+      "rows_per_arm": 6,
+      "maximum_absolute_difference": {
+        "pq": 0.0,
+        "visqol": 0.0,
+        "mel_ssim": 0.0,
+        "kl": 0.0
+      },
+      "c2_additional_kl_absolute_1e8": "PASS_FOR_FIXED_TRAIN_FIXTURES",
+      "pq_visqol_error_below_scientific_margin_divided_by_1000": true
+    }
+  ],
+  "source_bundle_path": "src/lanes/c4/eval/c1_sources.json",
+  "source_bundle_sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+  "pinned_c1_source_count": 19,
+  "scope": [
+    "PQ",
+    "ViSQOL",
+    "Mel-SSIM",
+    "directional KL",
+    "exact support/lag/evaluator binding"
+  ],
+  "exclusions": [
+    "FAD distribution parity",
+    "MSR extension numerical admission beyond separate controls",
+    "vocal scorer parity",
+    "C3 independent audit",
+    "full production harness admission",
+    "dev selection and FREEZE",
+    "confirm"
+  ],
+  "local_scientific_compute": false,
+  "local_action": "Read/hash/validate recorded Kaggle receipts only",
+  "c2_prereg": "3e9226296718fe2bfca42ed3be90e636d5daee23",
+  "c2_disposition": "N; dev/confirm prohibited"
+}

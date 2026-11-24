@@ -1,0 +1,115 @@
+{
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-v26-k5-tests-r1",
+  "code_commit": "3d406d73e38de16c1f23a6a2c743b5b51f1e3c09",
+  "inputs": [
+    {
+      "ref": "docs/v26/prereg/K5.md",
+      "sha256": "af80910a464be233ec04c1ef5b2cdee337df34687b770f04c84f7c4a791ef709"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_sirvesta128.json",
+      "sha256": "84d75ab8d6bed524cd93c1449dbe4cac94be16e4007441cb967d47aa244efd66"
+    }
+  ],
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "schedule_adapter.py": "5bb9e59a9e9a15278467a9727fa4b30ffc78d26f6ff4c5baba483284035b2834",
+    "test_schedule_adapter.py": "29e092e8a770ad3ba3816a54ba3301d19c3a627527fb9345ece29bed2d679a72",
+    "pinned_model_source.txt": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "scheduled_flow_source.txt": "89b27b72fabadad57a695824d733393ea1b4de478e060831d860f7dd1045d792",
+    "scheduled_flow.diff": "39fdd2cd9e0f481f022e4d87560f46646a3c1c83daf94c8e82175b671c592af3"
+  },
+  "script_sha256": "959feba31abc3b4a20d28d657e84576d7268c0248bf84cf9fbbe1f14701e80fb",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k5-tests-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-tests-r1/collected/schedule-tests/result.json",
+      "bytes": 2296,
+      "sha256": "c008cf1f16f98aa9d3183bc434ba539b5e155af206ca41b2e84edda4add4c1e8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-tests-r1/collected/schedule-tests/unit-tests.log",
+      "bytes": 1066,
+      "sha256": "7ab8f1dee1bede8e38baab0e9c2f817e8ede1366c28ede58914e5632ecdd47cb"
+    }
+  ],
+  "start_utc": "2026-11-17T07:35:29.923454+00:00",
+  "end_utc": "2026-11-17T07:37:58.903076+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 7.727073722222144e-05,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 1800,
+  "attempt": 1,
+  "created_utc": "2026-11-17T07:27:46.922613+00:00",
+  "result_path": "schedule-tests/result.json",
+  "collect_roots": [
+    "schedule-tests",
+    "runtime-lock.json"
+  ],
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "0efee0ed2f7b2639d7c8dbc8673e43eecdc9ee378c15b5a9c9aaf181b6af176a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "da519f2be790fe5c02ac3509292caa59accbe09d42cf8181155eb8bc2f211b5f"
+    }
+  ],
+  "submission_commit": "4ff861ed59222841e7994c71e4a2f1e2deb6beab",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T07:35:26.979690+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "sirvesta128/sc203-v25-a-analysis-remaining5-v26-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T07:35:29.923438+00:00",
+    "kernel_ref": "sirvesta128/sc203-v26-k5-tests-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 85,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145557741,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T07:37:56.000047+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v26-k5-tests-r1",
+    "bytes": 949,
+    "sha256": "1cec64d8e47d81c56b4875b28a18ce820ea1d8424b9d79d8cf574f67c4756f2c",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

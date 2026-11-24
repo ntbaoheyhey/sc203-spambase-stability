@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-08T06:17:12.313486+00:00",
+  "kaggle_commands": [
+    {
+      "command": "KAGGLE_CONFIG_DIR=<HOME>/.config/sc203 .qa/v15-remote/bin/python scripts/v15/verify_s1_attempt2.py",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/s1-create-attempt2/verification/result.json",
+        "sha256": "d0528598a654cef69c54b7603e9c3e9ee0e3789e59dbf43b94f9c9dde4933977"
+      }
+    }
+  ],
+  "failed_local_launch": "Nonexistent .qa/v15-kaggle interpreter; no process or network started; corrected to existing v15-remote environment",
+  "web_opened": [
+    "https://docs.pytorch.org/docs/2.8/notes/numerical_accuracy.html",
+    "https://arxiv.org/html/2508.03448v1"
+  ],
+  "local_mps_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false caffeinate -dimsu .qa/v14-device/bin/python scripts/v15/run_logged.py mps-shard-s2-wrapper .qa/v14-device/bin/python -u scripts/v15/mps_shard.py --shard 2",
+  "test83_scored": false,
+  "pending_question": "Scope conflict between 474-source fixed-baseline R2 and D.8 test83 prohibition; no permission inferred"
+}

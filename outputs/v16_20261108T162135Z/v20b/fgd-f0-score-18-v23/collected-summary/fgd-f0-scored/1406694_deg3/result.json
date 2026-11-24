@@ -1,0 +1,69 @@
+{
+  "sample_id": "1406694_deg3",
+  "source_id": "1406694",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "punch"
+  ],
+  "prompt": "Give this song a punch!",
+  "clean_sha256": "74fcc6a557d65a120d1f3662e9a833ea6e6e97fa4f76ac857e06cdb1bf23197b",
+  "scores": {
+    "oracle": {
+      "ssim": 0.4928195144225152,
+      "visqol": 3.19046668
+    },
+    "clean_condition": {
+      "ssim": 0.49282388622783213,
+      "visqol": 3.1904702766666664
+    },
+    "noise_condition": {
+      "ssim": 0.49280927699664084,
+      "visqol": 3.1904519400000004
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1406694_deg3",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "8b949530eb013b79c5182449b238d04b3a77c8e6d340aeb07308e8ad85c4e756",
+    "shared_perturbed_latent_sha256": "43d1bb702b47326941275295fd0e249767f4f17b54e60d43df973811ec743181",
+    "latent_noise_sha256": "7d1033a70ddbae795f1907859776e4901c859b41069434ee39f00a748943646b",
+    "input_sha256": "b06d82e35235c844f5384be0eb999c1a655aca4ab282d29469440f45a8620714",
+    "clean_condition_sha256": "04a13853804f9defaca5f60479a0effa73eef8aa7b7fe1820cb9258d2baeabf6",
+    "noise_condition_sha256": "972a9ef909e660f0c3d86b316c5783896ce0e2f1a8a873488908fd7ea165479d",
+    "input_rms": 0.17910129381039372,
+    "noise_condition_rms": 0.17910128913607057,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "c9834f31dcddd507c680a0f45c40b35d5d4686a82ba5819c1ea3db52a16b666c",
+    "prompt": "Give this song a punch!",
+    "rendered_hashes": {
+      "oracle": "2504ad1ef196f8b574497d1d8e5d4961f7b067cbb4552b5d198a74f42f4c475c",
+      "clean_condition": "5625e3b149d5538dbdee9249e6248ae84f28ccdcdaa21618dc7f7de7bd3ac817",
+      "noise_condition": "e7b23b14a8d707f5aa175d182220820f0974d6ad678a615ca42868b42a175500"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

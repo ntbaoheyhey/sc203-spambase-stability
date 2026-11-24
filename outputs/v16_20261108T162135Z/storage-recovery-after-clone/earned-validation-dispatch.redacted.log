@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 74, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 40, in main
+    savings=RealizedSavings();storage=savings.capacity()
+                                      ^^^^^^^^^^^^^^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 115, in capacity
+    if free<required:raise RuntimeError('Remaining incompressible outputs and headroom do not fit')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Remaining incompressible outputs and headroom do not fit

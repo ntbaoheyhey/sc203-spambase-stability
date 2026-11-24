@@ -1,0 +1,113 @@
+From https://github.com/ntbaoheyhey/sc203-spambase-stability
+ * branch                  research-v5-panel -> FETCH_HEAD
+Already up to date.
+{"job": "dft-f0-render-17-v23", "status": "REJECTED_NO_JOB", "returncode": 0}
+{"job": "fgd-f0-score-03-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-19-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-04-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-06-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-08-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-07-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-14-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-16-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-02-v23", "status": "RUNNING", "returncode": 0}
+{"job": "dft-f0-score-19-v23", "status": "RUNNING", "returncode": 0}
+{"job": "dft-f0-score-14-v23", "status": "RUNNING", "returncode": 0}
+{"job": "dft-f0-score-18-v23", "status": "RUNNING", "returncode": 0}
+{"job": "fgd-f0-score-18-v23", "status": "RUNNING", "returncode": 0}
+{"job": "blend-dev-source-06-v22", "status": "RUNNING", "returncode": 0}
+[research-v5-panel cac0a34013] v23 observe active final F0 and Pareto owners
+ 105 files changed, 11705 insertions(+), 54 deletions(-)
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/blend-dev-source-06-v22/latest-status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/blend-dev-source-06-v22/polls/2026-11-12T045506.824321+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/blend-dev-source-06-v22/polls/2026-11-12T045506.824321+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/blend-dev-source-06-v22/polls/2026-11-12T045506.824321+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/blend-dev-source-06-v22/polls/2026-11-12T045506.824321+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/blend-dev-source-06-v22/polls/2026-11-12T045506.824321+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-14-v23/polls/2026-11-12T045500.669832+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-14-v23/polls/2026-11-12T045500.669832+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-14-v23/polls/2026-11-12T045500.669832+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-14-v23/polls/2026-11-12T045500.669832+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-14-v23/polls/2026-11-12T045500.669832+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-18-v23/polls/2026-11-12T045502.747762+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-18-v23/polls/2026-11-12T045502.747762+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-18-v23/polls/2026-11-12T045502.747762+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-18-v23/polls/2026-11-12T045502.747762+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-18-v23/polls/2026-11-12T045502.747762+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-19-v23/polls/2026-11-12T045458.560771+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-19-v23/polls/2026-11-12T045458.560771+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-19-v23/polls/2026-11-12T045458.560771+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-19-v23/polls/2026-11-12T045458.560771+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/dft-f0-score-19-v23/polls/2026-11-12T045458.560771+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-02-v23/polls/2026-11-12T045456.494317+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-02-v23/polls/2026-11-12T045456.494317+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-02-v23/polls/2026-11-12T045456.494317+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-02-v23/polls/2026-11-12T045456.494317+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-02-v23/polls/2026-11-12T045456.494317+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-03-v23/polls/2026-11-12T045436.988701+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-03-v23/polls/2026-11-12T045436.988701+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-03-v23/polls/2026-11-12T045436.988701+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-03-v23/polls/2026-11-12T045436.988701+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-03-v23/polls/2026-11-12T045436.988701+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-04-v23/polls/2026-11-12T045441.919208+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-04-v23/polls/2026-11-12T045441.919208+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-04-v23/polls/2026-11-12T045441.919208+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-04-v23/polls/2026-11-12T045441.919208+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-04-v23/polls/2026-11-12T045441.919208+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-06-v23/polls/2026-11-12T045444.926767+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-06-v23/polls/2026-11-12T045444.926767+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-06-v23/polls/2026-11-12T045444.926767+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-06-v23/polls/2026-11-12T045444.926767+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-06-v23/polls/2026-11-12T045444.926767+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-07-v23/polls/2026-11-12T045447.866046+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-07-v23/polls/2026-11-12T045447.866046+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-07-v23/polls/2026-11-12T045447.866046+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-07-v23/polls/2026-11-12T045447.866046+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-07-v23/polls/2026-11-12T045447.866046+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-08-v23/polls/2026-11-12T045446.413284+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-08-v23/polls/2026-11-12T045446.413284+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-08-v23/polls/2026-11-12T045446.413284+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-08-v23/polls/2026-11-12T045446.413284+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-08-v23/polls/2026-11-12T045446.413284+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-14-v23/polls/2026-11-12T045450.787977+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-14-v23/polls/2026-11-12T045450.787977+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-14-v23/polls/2026-11-12T045450.787977+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-14-v23/polls/2026-11-12T045450.787977+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-14-v23/polls/2026-11-12T045450.787977+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-16-v23/polls/2026-11-12T045453.461406+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-16-v23/polls/2026-11-12T045453.461406+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-16-v23/polls/2026-11-12T045453.461406+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-16-v23/polls/2026-11-12T045453.461406+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-16-v23/polls/2026-11-12T045453.461406+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-18-v23/latest-status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-18-v23/polls/2026-11-12T045504.179069+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-18-v23/polls/2026-11-12T045504.179069+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-18-v23/polls/2026-11-12T045504.179069+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-18-v23/polls/2026-11-12T045504.179069+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-18-v23/polls/2026-11-12T045504.179069+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-19-v23/polls/2026-11-12T045438.494371+0000/http-1.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-19-v23/polls/2026-11-12T045438.494371+0000/http-2.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-19-v23/polls/2026-11-12T045438.494371+0000/http-3.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-19-v23/polls/2026-11-12T045438.494371+0000/identity.json
+ create mode 100644 outputs/v16_20261108T162135Z/v20b/fgd-f0-score-19-v23/polls/2026-11-12T045438.494371+0000/status.json
+ create mode 100644 outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T045509.583650+0000/evidence.json
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/blend-dev-source-06-v22.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/dft-f0-render-17-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/dft-f0-score-14-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/dft-f0-score-18-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/dft-f0-score-19-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-02-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-03-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-04-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-06-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-07-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-08-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-14-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-16-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-18-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/fgd-f0-score-19-v23.redacted.log
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/poll_final_f0_wave_v23.py
+ create mode 100644 outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/receipt.json
+To https://github.com/ntbaoheyhey/sc203-spambase-stability.git
+   6ea64bb5d4..cac0a34013  HEAD -> research-v5-panel
+{"status": "ORIGINAL_WAVE_OBSERVED", "receipt": "outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/receipt.json"}

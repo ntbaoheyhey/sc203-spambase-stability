@@ -1,0 +1,509 @@
+{
+  "E9": {
+    "code": "E9",
+    "definition": "candidate_minus_reference_real_cepstrum",
+    "valid_windows": 3,
+    "windows": [
+      {
+        "start_s": 0.0,
+        "end_s": 1.0,
+        "available": true,
+        "peak_delay_samples": 2040,
+        "peak_delay_ms": 46.25850340136054,
+        "peak_excess": 0.24482112442562792,
+        "target_excess": 0.24482112442562792,
+        "candidate_peak": 0.238743839771222,
+        "reference_at_peak": -0.006077284654405929
+      },
+      {
+        "start_s": 1.0,
+        "end_s": 2.0,
+        "available": true,
+        "peak_delay_samples": 2040,
+        "peak_delay_ms": 46.25850340136054,
+        "peak_excess": 0.2445685652093852,
+        "target_excess": 0.2445685652093852,
+        "candidate_peak": 0.23981269319518367,
+        "reference_at_peak": -0.004755872014201517
+      },
+      {
+        "start_s": 2.0,
+        "end_s": 3.0,
+        "available": true,
+        "peak_delay_samples": 2040,
+        "peak_delay_ms": 46.25850340136054,
+        "peak_excess": 0.24375551096946185,
+        "target_excess": 0.24375551096946185,
+        "candidate_peak": 0.24557392848134596,
+        "reference_at_peak": 0.0018184175118841199
+      }
+    ],
+    "summary": {
+      "peak_excess": 0.2445685652093852,
+      "target_excess": 0.2445685652093852
+    },
+    "support": {
+      "common_frames": 132300,
+      "candidate_trim": 0,
+      "reference_trim": 0
+    },
+    "settings": {
+      "sr": 44100,
+      "window_s": 1.0,
+      "hop_s": 1.0,
+      "quefrency_ms": [
+        5,
+        60
+      ],
+      "target_delay_s": 0.04625850340136054,
+      "target_tolerance_ms": 1
+    },
+    "validation_status": "UNVALIDATED_ON_MUSIC_AND_HUMANS"
+  },
+  "E10": {
+    "code": "E10",
+    "convention": "positive=candidate_delayed",
+    "windows": [
+      {
+        "start_s": 0.0,
+        "end_s": 1.0,
+        "xcorr": {
+          "lag_samples": 0,
+          "method": "xcorr",
+          "convention": "positive=candidate_delayed",
+          "peaks": [
+            {
+              "lag_samples": 0,
+              "relative_height": 1.0,
+              "signed_height": 81.99681476946101
+            },
+            {
+              "lag_samples": 2040,
+              "relative_height": 0.4853093795836106,
+              "signed_height": 39.79382330359936
+            },
+            {
+              "lag_samples": 3312,
+              "relative_height": 0.0202339128400009,
+              "signed_height": 1.6591164032029726
+            },
+            {
+              "lag_samples": -1272,
+              "relative_height": 0.019972068906408926,
+              "signed_height": 1.6376460346817243
+            },
+            {
+              "lag_samples": 3225,
+              "relative_height": 0.01870450695361798,
+              "signed_height": -1.5337099920299089
+            }
+          ]
+        },
+        "gcc_phat": {
+          "lag_samples": 0,
+          "method": "gcc_phat",
+          "convention": "positive=candidate_delayed",
+          "peaks": [
+            {
+              "lag_samples": 0,
+              "relative_height": 1.0,
+              "signed_height": 0.9342063728776377
+            },
+            {
+              "lag_samples": 2040,
+              "relative_height": 0.27282958770793825,
+              "signed_height": 0.25487913954633434
+            },
+            {
+              "lag_samples": -2040,
+              "relative_height": 0.23671359702481612,
+              "signed_height": -0.22113935088737224
+            },
+            {
+              "lag_samples": -4080,
+              "relative_height": 0.08561954216338201,
+              "signed_height": 0.07998632193189709
+            },
+            {
+              "lag_samples": 4080,
+              "relative_height": 0.03453914257817535,
+              "signed_height": -0.032266687110260775
+            }
+          ]
+        },
+        "untapered": {
+          "xcorr": {
+            "lag_samples": 0,
+            "method": "xcorr",
+            "convention": "positive=candidate_delayed",
+            "peaks": [
+              {
+                "lag_samples": 0,
+                "relative_height": 1.0,
+                "signed_height": 220.24365598665133
+              },
+              {
+                "lag_samples": 2040,
+                "relative_height": 0.4751996616784869,
+                "signed_height": 104.65971081168976
+              },
+              {
+                "lag_samples": -3975,
+                "relative_height": 0.013246550182442857,
+                "signed_height": 2.9174686413918582
+              },
+              {
+                "lag_samples": 1111,
+                "relative_height": 0.013010442207674864,
+                "signed_height": 2.8654673578213514
+              },
+              {
+                "lag_samples": 493,
+                "relative_height": 0.012752277060851334,
+                "signed_height": 2.808608122036606
+              }
+            ]
+          },
+          "gcc_phat": {
+            "lag_samples": 0,
+            "method": "gcc_phat",
+            "convention": "positive=candidate_delayed",
+            "peaks": [
+              {
+                "lag_samples": 0,
+                "relative_height": 1.0,
+                "signed_height": 0.9369415590844651
+              },
+              {
+                "lag_samples": 2040,
+                "relative_height": 0.2634564716162753,
+                "signed_height": 0.24684331726704506
+              },
+              {
+                "lag_samples": -2040,
+                "relative_height": 0.22903741678294148,
+                "signed_height": -0.2145946743692876
+              },
+              {
+                "lag_samples": -4080,
+                "relative_height": 0.08073907392052324,
+                "signed_height": 0.07564779379813091
+              },
+              {
+                "lag_samples": 4080,
+                "relative_height": 0.03304260875371047,
+                "signed_height": -0.030958993361919485
+              }
+            ]
+          }
+        }
+      },
+      {
+        "start_s": 1.0,
+        "end_s": 2.0,
+        "xcorr": {
+          "lag_samples": 0,
+          "method": "xcorr",
+          "convention": "positive=candidate_delayed",
+          "peaks": [
+            {
+              "lag_samples": 0,
+              "relative_height": 1.0,
+              "signed_height": 82.72096496699362
+            },
+            {
+              "lag_samples": 2040,
+              "relative_height": 0.48583662634987695,
+              "signed_height": 40.18887454797054
+            },
+            {
+              "lag_samples": -2163,
+              "relative_height": 0.02150951897589609,
+              "signed_height": 1.779288165661985
+            },
+            {
+              "lag_samples": -3420,
+              "relative_height": 0.02129416021623836,
+              "signed_height": -1.7614734812490027
+            },
+            {
+              "lag_samples": 3307,
+              "relative_height": 0.018628428932232623,
+              "signed_height": 1.5409616170933453
+            }
+          ]
+        },
+        "gcc_phat": {
+          "lag_samples": 0,
+          "method": "gcc_phat",
+          "convention": "positive=candidate_delayed",
+          "peaks": [
+            {
+              "lag_samples": 0,
+              "relative_height": 1.0,
+              "signed_height": 0.9338723432140551
+            },
+            {
+              "lag_samples": 2040,
+              "relative_height": 0.2735879110289428,
+              "signed_height": 0.25549618354763726
+            },
+            {
+              "lag_samples": -2040,
+              "relative_height": 0.2370580807251426,
+              "signed_height": -0.22138198532461553
+            },
+            {
+              "lag_samples": -4080,
+              "relative_height": 0.08615103054753692,
+              "signed_height": 0.08045406476773395
+            },
+            {
+              "lag_samples": 4080,
+              "relative_height": 0.03474896038984907,
+              "signed_height": -0.03245109306352074
+            }
+          ]
+        },
+        "untapered": {
+          "xcorr": {
+            "lag_samples": 0,
+            "method": "xcorr",
+            "convention": "positive=candidate_delayed",
+            "peaks": [
+              {
+                "lag_samples": 0,
+                "relative_height": 1.0,
+                "signed_height": 220.7275710291445
+              },
+              {
+                "lag_samples": 2040,
+                "relative_height": 0.47576125892822874,
+                "signed_height": 105.01362707299582
+              },
+              {
+                "lag_samples": 488,
+                "relative_height": 0.015196231464384839,
+                "signed_height": 3.354227259930325
+              },
+              {
+                "lag_samples": -2163,
+                "relative_height": 0.014339253385648848,
+                "signed_height": 3.165068570185707
+              },
+              {
+                "lag_samples": -3420,
+                "relative_height": 0.014220473256418755,
+                "signed_height": -3.1388505207742208
+              }
+            ]
+          },
+          "gcc_phat": {
+            "lag_samples": 0,
+            "method": "gcc_phat",
+            "convention": "positive=candidate_delayed",
+            "peaks": [
+              {
+                "lag_samples": 0,
+                "relative_height": 1.0,
+                "signed_height": 0.9328267936339802
+              },
+              {
+                "lag_samples": 2040,
+                "relative_height": 0.26640662999076886,
+                "signed_height": 0.24851124245712305
+              },
+              {
+                "lag_samples": -2040,
+                "relative_height": 0.2276173169760111,
+                "signed_height": -0.21232753197030177
+              },
+              {
+                "lag_samples": -4080,
+                "relative_height": 0.07880199993839494,
+                "signed_height": 0.07350861693447806
+              },
+              {
+                "lag_samples": 4080,
+                "relative_height": 0.03337057244914302,
+                "signed_height": -0.031128964099464522
+              }
+            ]
+          }
+        }
+      },
+      {
+        "start_s": 2.0,
+        "end_s": 3.0,
+        "xcorr": {
+          "lag_samples": 0,
+          "method": "xcorr",
+          "convention": "positive=candidate_delayed",
+          "peaks": [
+            {
+              "lag_samples": 0,
+              "relative_height": 1.0,
+              "signed_height": 82.75702587354846
+            },
+            {
+              "lag_samples": 2040,
+              "relative_height": 0.49336911051456905,
+              "signed_height": 40.82976024406378
+            },
+            {
+              "lag_samples": -1981,
+              "relative_height": 0.02239924940457732,
+              "signed_height": 1.8536952625226701
+            },
+            {
+              "lag_samples": 3370,
+              "relative_height": 0.02048185999688176,
+              "signed_height": 1.6950178177003408
+            },
+            {
+              "lag_samples": 1981,
+              "relative_height": 0.01913624513060846,
+              "signed_height": 1.5836587333963301
+            }
+          ]
+        },
+        "gcc_phat": {
+          "lag_samples": 0,
+          "method": "gcc_phat",
+          "convention": "positive=candidate_delayed",
+          "peaks": [
+            {
+              "lag_samples": 0,
+              "relative_height": 1.0,
+              "signed_height": 0.9340136089505613
+            },
+            {
+              "lag_samples": 2040,
+              "relative_height": 0.2733058825079272,
+              "signed_height": 0.25527141366864714
+            },
+            {
+              "lag_samples": -2040,
+              "relative_height": 0.23678375220559755,
+              "signed_height": -0.2211592469384056
+            },
+            {
+              "lag_samples": -4080,
+              "relative_height": 0.08615714308868289,
+              "signed_height": 0.08047194415313061
+            },
+            {
+              "lag_samples": 4080,
+              "relative_height": 0.03493085352748186,
+              "signed_height": -0.03262589256692678
+            }
+          ]
+        },
+        "untapered": {
+          "xcorr": {
+            "lag_samples": 0,
+            "method": "xcorr",
+            "convention": "positive=candidate_delayed",
+            "peaks": [
+              {
+                "lag_samples": 0,
+                "relative_height": 1.0,
+                "signed_height": 220.40761802492253
+              },
+              {
+                "lag_samples": 2040,
+                "relative_height": 0.4761796050221439,
+                "signed_height": 104.95361249497917
+              },
+              {
+                "lag_samples": -1981,
+                "relative_height": 0.013339100563363149,
+                "signed_height": 2.9400393817657737
+              },
+              {
+                "lag_samples": -730,
+                "relative_height": 0.013325933464450202,
+                "signed_height": -2.9371372528580726
+              },
+              {
+                "lag_samples": 1368,
+                "relative_height": 0.013115099704844976,
+                "signed_height": 2.8906678861042456
+              }
+            ]
+          },
+          "gcc_phat": {
+            "lag_samples": 0,
+            "method": "gcc_phat",
+            "convention": "positive=candidate_delayed",
+            "peaks": [
+              {
+                "lag_samples": 0,
+                "relative_height": 1.0,
+                "signed_height": 0.9331205333711873
+              },
+              {
+                "lag_samples": 2040,
+                "relative_height": 0.26615404351496796,
+                "signed_height": 0.2483538030435851
+              },
+              {
+                "lag_samples": -2040,
+                "relative_height": 0.22750175094603556,
+                "signed_height": -0.2122865551856437
+              },
+              {
+                "lag_samples": -4080,
+                "relative_height": 0.07899653211143565,
+                "signed_height": 0.07371328617829695
+              },
+              {
+                "lag_samples": 4080,
+                "relative_height": 0.03348952184418571,
+                "signed_height": -0.031249760485592595
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "xcorr": {
+        "available": true,
+        "valid_windows": 3,
+        "bound_hits": 0,
+        "slope_samples_per_s": 0.0,
+        "slope_ms_per_s": 0.0,
+        "absolute_slope_ms_per_s": 0.0,
+        "offset_samples": 0.0,
+        "lag_span_samples": 0.0,
+        "residual_rms_samples": 0.0
+      },
+      "gcc_phat": {
+        "available": true,
+        "valid_windows": 3,
+        "bound_hits": 0,
+        "slope_samples_per_s": 0.0,
+        "slope_ms_per_s": 0.0,
+        "absolute_slope_ms_per_s": 0.0,
+        "offset_samples": 0.0,
+        "lag_span_samples": 0.0,
+        "residual_rms_samples": 0.0
+      }
+    },
+    "support": {
+      "common_frames": 132300,
+      "candidate_trim": 0,
+      "reference_trim": 0
+    },
+    "settings": {
+      "sr": 44100,
+      "window_s": 1.0,
+      "hop_s": 1.0,
+      "max_lag_s": 0.1,
+      "lag_taper": "hann",
+      "untapered_retained": true
+    },
+    "validation_status": "UNVALIDATED_ON_MUSIC_AND_HUMANS"
+  }
+}

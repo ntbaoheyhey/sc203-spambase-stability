@@ -1,0 +1,157 @@
+{
+  "lane": "C2",
+  "purpose": "iad-mechanics",
+  "data_scope": "NONE",
+  "synthetic_only": true,
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-c2-iad-mechanics-r2",
+  "status": "COMPLETE",
+  "timeout_s": 1800,
+  "created_utc": "2026-11-20T08:40:37.573183+00:00",
+  "offline_wheels_ref": "sirvesta128/sc203-v25-offline-wheels-20261115",
+  "collect_roots": [
+    "iad-mechanics"
+  ],
+  "result_path": "iad-mechanics/result.json",
+  "script_sha256": "f6aea377ea17f27eda5e944af4cad21c4fbf2081eae9cabfaf6c7eb8f4728ebf",
+  "source_hashes": {
+    "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+    "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+    "src/lanes/c2/iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+    "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+    "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+    "src/lanes/c2/iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50",
+    "tests/lanes/c2/test_iad.py": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b",
+    "scripts/lanes/c2/iad_worker.py": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500",
+    "outputs/lanes/c2/v33_runtime.json": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc",
+    "docs/lanes/c2/IAD_DESIGN.md": "853bbec2c6e9004a69f94c0645ede786b0528df0847be914a2b0079bca6282d2",
+    "docs/lanes/c2/REQUEST_C2_v33.md": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
+  },
+  "inputs": [
+    {
+      "ref": "src/lanes/c2/iad/__init__.py",
+      "sha256": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb"
+    },
+    {
+      "ref": "src/lanes/c2/iad/checkpoint.py",
+      "sha256": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00"
+    },
+    {
+      "ref": "src/lanes/c2/iad/data.py",
+      "sha256": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b"
+    },
+    {
+      "ref": "src/lanes/c2/iad/losses.py",
+      "sha256": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3"
+    },
+    {
+      "ref": "src/lanes/c2/iad/model.py",
+      "sha256": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083"
+    },
+    {
+      "ref": "src/lanes/c2/iad/train.py",
+      "sha256": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50"
+    },
+    {
+      "ref": "tests/lanes/c2/test_iad.py",
+      "sha256": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b"
+    },
+    {
+      "ref": "scripts/lanes/c2/iad_worker.py",
+      "sha256": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500"
+    },
+    {
+      "ref": "outputs/lanes/c2/v33_runtime.json",
+      "sha256": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc"
+    },
+    {
+      "ref": "docs/lanes/c2/IAD_DESIGN.md",
+      "sha256": "853bbec2c6e9004a69f94c0645ede786b0528df0847be914a2b0079bca6282d2"
+    },
+    {
+      "ref": "docs/lanes/c2/REQUEST_C2_v33.md",
+      "sha256": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
+    }
+  ],
+  "submission_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T08:41:47.699682+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 1800,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T08:41:52.177486+00:00",
+    "kernel_ref": "sirvesta128/sc203-c2-iad-mechanics-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 3,
+      "scoped_refs": 103,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T08:43:54.038567+00:00",
+    "started_utc": "2026-11-20T08:41:52.178511+00:00",
+    "read_retries": 0,
+    "account": "sirvesta128",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 107,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T08:43:54.039007+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T08:43:55.923289+00:00",
+    "returned_ref": "sirvesta128/sc203-c2-iad-mechanics-r2",
+    "version": 1,
+    "kernel_id": 146160595,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146160595,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T08:46:31.531070+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-c2-iad-mechanics-r2",
+    "bytes": 4191,
+    "sha256": "a53533d6d8dfaa04959fac558bc2e4a87248433e0cb713d3a09c2ee92d97cf62",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-mechanics-r2/collected/iad-mechanics/mechanics.json",
+      "bytes": 2076,
+      "sha256": "2ece83caa647cbabfa38dcf85ba7fa37d7dd80f9588b6fef394b608e31707d04"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-mechanics-r2/collected/iad-mechanics/result.json",
+      "bytes": 2660,
+      "sha256": "7d6da3effb22746cdaa7a9d2a3291c79c5ba89f661a28e964a6f30694fa266ec"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-mechanics-r2/collected/iad-mechanics/runtime.json",
+      "bytes": 334,
+      "sha256": "50a126acb6b35ac51d70ab0bb57cea5a926207e40ec685cfc8086467837231da"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T08:46:33.424122+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.02431384041944445,
+  "failure_cause": null
+}

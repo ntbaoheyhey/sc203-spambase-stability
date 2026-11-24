@@ -1,0 +1,57 @@
+{
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-v25-a-stage-cementtttt-r1",
+  "code_commit": "43f30adeaff967f5662a8be14be9f659d6636e57",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    }
+  ],
+  "source_hashes": {
+    "k0_regeneration_worker.py": "c4a50a15554d65e89702c2d339f16fa8b6085474681e81d4da8a20527a28082e",
+    "a_stage_worker.py": "4709a5291abfafb73bdcc7c9c0a61409d56d907a03868bfd39dcf985ec3f2272",
+    "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
+  },
+  "script_sha256": "814ca256a057458383897ed7826b9933147c6b880506d1107dc1352709bc5713",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r1/collected/a-stage/network-events.jsonl",
+      "bytes": 118,
+      "sha256": "bb73320135e91c917221835cc62fc4a867ce5750df13035b8eaad975a891685c"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r1/collected/k0-stage/result.json",
+      "bytes": 1745,
+      "sha256": "091d46e4742e208d0b478c792aca2e4a4b6dfaa00549e016682ba4150a2c3793"
+    }
+  ],
+  "start_utc": "2026-11-15T12:18:31.543745+00:00",
+  "end_utc": "2026-11-15T12:29:35.339438+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "FLOAT WAV file hash includes PEAK timestamp; r2 uses verified canonical PCM",
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-15T12:17:09.838351+00:00",
+  "result_path": "a-stage/result.json",
+  "collect_roots": [
+    "a-stage",
+    "k0-stage"
+  ],
+  "version": 1,
+  "kernel_id": 145190750,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T12:29:33.828780+00:00",
+  "collect_paths": [
+    "a-stage/result.json",
+    "a-stage/network-events.jsonl",
+    "k0-stage/result.json"
+  ],
+  "failure_class": "code"
+}

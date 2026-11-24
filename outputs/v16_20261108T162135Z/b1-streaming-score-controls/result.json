@@ -1,0 +1,61 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "original_official_gate_still_closed",
+      "passed": true
+    },
+    {
+      "name": "official_rejection_creates_no_directory",
+      "passed": true
+    },
+    {
+      "name": "competing_score_writer_refused",
+      "passed": true
+    },
+    {
+      "name": "one_full_length_source_all_metrics",
+      "passed": true
+    },
+    {
+      "name": "all_nine_branches_and_clean_CLAP",
+      "passed": true
+    },
+    {
+      "name": "unique_model_and_metric_counts",
+      "passed": true
+    },
+    {
+      "name": "exactly_six_new_branch_renders",
+      "passed": true
+    },
+    {
+      "name": "synthetic_not_method_evidence",
+      "passed": true
+    },
+    {
+      "name": "identical_audio_reuses_all_scores",
+      "passed": true
+    },
+    {
+      "name": "identical_audio_reuses_all_transforms",
+      "passed": true
+    },
+    {
+      "name": "samples_keep_distinct_identities",
+      "passed": true
+    },
+    {
+      "name": "identical_audio_same_scalar_values",
+      "passed": false
+    }
+  ],
+  "total": 12,
+  "passed": 11,
+  "message": "Immutable record already exists with different bytes",
+  "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 96, in main\n    resume_start=time.monotonic();recovered=[engine.sample(r['sample_id']) for r in rows]\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 96, in <listcomp>\n    resume_start=time.monotonic();recovered=[engine.sample(r['sample_id']) for r in rows]\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 159, in sample\n    atomic_json(directory/(hash_value(sample_id)+'.json'),saved)\n  File \"<WORKTREE><RUNTIME_PATH>\", line 46, in atomic_json\n    raise RuntimeError('Immutable record already exists with different bytes')\nRuntimeError: Immutable record already exists with different bytes\n",
+  "official_audio_read": false,
+  "new_gpu_hours": 0,
+  "utc": "2026-11-08T22:01:57.554876+00:00",
+  "wall_s": 39.3422729169979
+}

@@ -1,0 +1,127 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-machine-listener-pilot-r1",
+  "code_commit": "7b762cc5350bd6d1d61c1d2d7963076e76deb14a",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/t5-assets-r2/collected/t5-assets/result.json",
+      "sha256": "498b28c64142a725a39660bc4c93ca8ffe836e782a9572e72bda0a9cefb15e7d"
+    },
+    {
+      "ref": "outputs/v25/jobs/machine-assets-r1/collected/machine-assets/result.json",
+      "sha256": "2477ed3137e4808bfb0bef7d002f707f4cee631ad3a213f6204f92148f26c40f"
+    },
+    {
+      "ref": "docs/v25/MACHINE_LISTENING_PROTOCOL.md",
+      "sha256": "315248a87ccb26e4918af49fbbbe6485656c46dc6b4ff2632fa1fc5a8d6a095a"
+    },
+    {
+      "ref": "outputs/v25/cohorts/t5_train40.json",
+      "sha256": "387dac02be352008d1779ae29e9484f0027abfd259e14b5c6dade6ed56fe6468"
+    },
+    {
+      "ref": "outputs/v25/provenance/machine_wheels_lquangnhtt.json",
+      "sha256": "11b264eed36aa8963781945ffb972989ab12f512b4cf21a0d27900074f57f9e0"
+    }
+  ],
+  "source_hashes": {
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "injections.py": "4bc14e0fe84fc72e0f39d6ea713bc10a381a1dd01c6cca3e7620c7e0455924f5",
+    "machine_ears.py": "102467282a60c750601cb02fa378e67e51a73f1ec30bc7f12bbc41f626a2ea68",
+    "machine_listener_worker.py": "ddc08a2c5e0f84cd75a981171327e7e452025448ba1778803b5da90614a00b46",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "ear_validation.py": "e31d1709b8dcaeab55c77487d86722ab6f515cbfa86edd831a59cabd1e079292",
+    "test_ear_validation.py": "9669987b6a41d2c991dcc4cd368f89496d5ddb597a18c264d38596d0a0f5602b",
+    "test_machine_ears.py": "ae81afbd8b1e6b8fd39360870a7b6dbc28f0f7f8be4d74b8c5d9083c68970718",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1"
+  },
+  "script_sha256": "421446deafc37161ab79ac56fdce017edb933b9e24b3083368c980e81aab94c6",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/machine-listener-pilot-r1/collected/machine-ear-tests.log",
+      "bytes": 204,
+      "sha256": "44cd656f1fbb578a89a9ff9b002de461a58ab06c707e7f106b765b55dfb5d33d"
+    },
+    {
+      "path": "outputs/v25/jobs/machine-listener-pilot-r1/collected/machine-listener/RUN_REGISTRY.csv",
+      "bytes": 62447,
+      "sha256": "c1e1ebdb9914604af94ba68ad4a1c975bec7277f3b428ff6b65dcdaf2b468d45"
+    },
+    {
+      "path": "outputs/v25/jobs/machine-listener-pilot-r1/collected/machine-listener/result.json",
+      "bytes": 1041,
+      "sha256": "1b8f9b6fd87a4eabbcef74895133c9d3ecdf832034a431f703e211a8c51ad3fc"
+    },
+    {
+      "path": "outputs/v25/jobs/machine-listener-pilot-r1/collected/machine-listener/validation.json",
+      "bytes": 38471,
+      "sha256": "0c387938f49e1ae290b97d8dcd7803d07c9ee8d0134bc33a0b5115c62624a3d5"
+    },
+    {
+      "path": "outputs/v25/jobs/machine-listener-pilot-r1/collected/machine-listener/verdicts.jsonl",
+      "bytes": 137415,
+      "sha256": "21a289f757c2779b6e49a873a6f1fd90426712eb8b2c4f7454e822829bc894c5"
+    },
+    {
+      "path": "outputs/v25/jobs/machine-listener-pilot-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-16T01:05:19.988274+00:00",
+  "end_utc": "2026-11-16T01:28:44.506366+00:00",
+  "gpu_hours": 0.547991510061111,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-16T01:02:44.206189+00:00",
+  "result_path": "machine-listener/result.json",
+  "collect_roots": [
+    "machine-listener",
+    "machine-ear-tests.log",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "272577",
+    "112198",
+    "1491226",
+    "363853"
+  ],
+  "pilot_scope": "4C sources; E1/E9 three strengths, sham, self, gain, 5s E9; feasibility only",
+  "submission_commit": "4bcb471d2d5e3abe01e1d0524433fec76d0b61c1",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T01:05:19.574338+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T01:05:19.988051+00:00",
+    "used_hours": 20.94368633472222,
+    "reserved_hours": 0.0,
+    "available_hours": 9.056313665277777
+  },
+  "quota_hours_cap": 1.0,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145295249,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T01:28:39.380272+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T01:28:39.380793+00:00",
+    "used_hours": 21.625289598055556,
+    "reserved_hours": 0.0,
+    "available_hours": 8.374710401944444
+  },
+  "account_quota_used_delta_hours": 0.6816032633333364,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v25-machine-listener-pilot-r1",
+    "bytes": 12717,
+    "sha256": "a3c2232198b56f58dbed9f4aa21d979d37b274606d24fc499fe0fd7eabb8e6e5",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

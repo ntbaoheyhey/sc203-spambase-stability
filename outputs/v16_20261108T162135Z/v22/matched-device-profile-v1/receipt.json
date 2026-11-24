@@ -1,0 +1,45 @@
+{
+  "utc": "2026-11-11T11:08:02.124636+00:00",
+  "status": "PREPARED_SYNTHETIC_MATCHED_DEVICE_PROFILE",
+  "folder": "outputs/v16_20261108T162135Z/v20b/f0-profile-v22",
+  "template": {
+    "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/fgd-template.json",
+    "sha256": "5540ad8764d11d2384295b2990b9d50171b832627e00355e1d2a0b6ce5b9bc05"
+  },
+  "runtime": {
+    "path": "outputs/v16_20261108T162135Z/v20b/bootstrap-paired-f0-v22/collected/paired-f0-bootstrap/result.json",
+    "sha256": "185d6ccfca605763ac68fd6a461c5fb296352d4c978bccd06e32ee11299bee84"
+  },
+  "sigma": {
+    "path": "outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json",
+    "sha256": "310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0"
+  },
+  "model_evidence": {
+    "path": "outputs/v16_20261108T162135Z/v21/baseline-shared-assets-v2/mnhcutephoomaique/asset-mapping.json",
+    "sha256": "64fc016a22a2723bbde99bd2349170fb7eb6718b82a1934aaf85352258bf6650"
+  },
+  "source_hashes": {
+    "f0_profile_worker_v22.py": "4d2ef3585474ec575c41095c94dec258cf3c548ec8ae45f20db400f2398f221c",
+    "train_ec_owner_v22.py": "5d44455487193fa266d94e0039bf8053fc07945b9d41c3530156411b996efaf2",
+    "stage_original_metadata_v22.py": "b0ec54094f97a6981db9885da12e235615451b69ab9051b50d6e04152ac80ee1",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "sonic_panel/__init__.py": "ccf415f2c6c893570e754fe3fddad7cc563eb0d7dc572d898b0408a0fd7e334a",
+    "configs/v21/fgd-gate-v1.json": "36df3ce96716b4bf78b7924255049427acae793f13d9169782b39712be597731",
+    "sonic_panel/fgd.py": "fc38294e7a5c00fd2fe8a6b86ffce7dfd5babec157355309f4b2ee25d834f9fe",
+    "sonic_panel/dft.py": "bde5f86f61b4c2e10e32eab29e8b1ab24e88e48e4fc33ff43d9a716ef0b8e02f",
+    "sonic_panel/fgd_contracts.py": "bd88f22cf74a48d575e0fb3cb04495ca1774d98ef9f7c4e79328d4420a41a576",
+    "sonic_panel/fgd_training.py": "7118ac65f06526ba1bdcc68816f4464965880d909b9991f59aa7895c5920a2c5",
+    "sonic_panel/fgd_budget.py": "ee5b3d419c56a2b1116c08911b1fb3a35bd198ee4d31c783c100331c5735c124",
+    "sonic_panel/paired_decoder_training.py": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531"
+  },
+  "session_timeout_seconds": 900,
+  "conservative_reservation_t4_hours": 0.8333333333333334,
+  "real_audio": false,
+  "metric_calls": 0,
+  "training_jobs": 0,
+  "profile_jobs": 0,
+  "accounting": "Charge actual complete profile allocation to both arm caps; synthetic checkpoints are diagnostics only",
+  "next": "Verify original owner-private dataset receipts and obtain fresh quota in submit_gpu; never launch real training from this receipt"
+}

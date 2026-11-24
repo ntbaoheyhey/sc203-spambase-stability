@@ -1,0 +1,69 @@
+{
+  "sample_id": "1685293_deg2",
+  "source_id": "1685293",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "warm"
+  ],
+  "prompt": "Give the audio a warm analog feel.",
+  "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5450908554789311,
+      "visqol": 3.4674985133333336
+    },
+    "clean_condition": {
+      "ssim": 0.5450954846479715,
+      "visqol": 3.467512493333333
+    },
+    "noise_condition": {
+      "ssim": 0.5450850831842927,
+      "visqol": 3.4675458933333334
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1685293_deg2",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+    "shared_perturbed_latent_sha256": "0bde5096796b3c589033854765e52bc799cfeadd23e48ed981024f86f757f6cb",
+    "latent_noise_sha256": "a6f82417d78ac3aa07de59e4c57ac299776758c61bca8479fc788b175b7a853a",
+    "input_sha256": "29a9ce16cedd4413e821fa6a3d81f80fec9892782c6873eb05f4e976baa4c6c0",
+    "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+    "noise_condition_sha256": "0bc01f8beabbb9f9e664a23f48a776a5d73cd45e2f06d70033bf039debe74836",
+    "input_rms": 0.11602769478598053,
+    "noise_condition_rms": 0.1160276938280896,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "0730555f2d2cafb8a1a8a673ef4619f7134da6fbec4a530fab4c22a77a47e82d",
+    "prompt": "Give the audio a warm analog feel.",
+    "rendered_hashes": {
+      "oracle": "150027e3ead1598a8dfc5f519827514448578cb62404426a6d780b26f1d2bd79",
+      "clean_condition": "8660dd9599a6e820a5963657a410218782909c5d8c34eef38e2a3c91ad13d4e6",
+      "noise_condition": "fbd0af4576db94019e3ccb6d9cb2e8e7e19860df8cc417ab662a3e3799795abc"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

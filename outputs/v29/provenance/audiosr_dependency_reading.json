@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-18T07:50:22.352930+00:00",
+  "upstream_commit": "d312fbab9f0e94087d9f2802d03cf184353cc805",
+  "source_hashes": {
+    "setup.py": "23293dcb73651c1e41e77bd3287e08b31eef4bcbcfc5f02bbc5b6dea40218394",
+    "audiosr/pipeline.py": "3855f85aef12f66645d6c18bc6222495a4e3d05abad92653e1aac83584db8774",
+    "audiosr/utils.py": "c16e7e781d0506fd7726b340d2bd5cd60668b5daecfdb4d7383db66b197e1942",
+    "audiosr/__main__.py": "e7f38cf28bd3f92c426945ef35e5308e3d3d19fb73da7a2bc0fc0dd7a89b9a70"
+  },
+  "facts": [
+    "setup.py requires numpy<=1.23.5, librosa==0.9.2, transformers==4.30.2",
+    "build_model overwrites ckpt_path with download_checkpoint(model_name)",
+    "download_checkpoint basic uses hf_hub_download without revision",
+    "make_batch_for_super_resolution pads waveform input to a multiple of 5.12 seconds"
+  ],
+  "weights_downloaded": false,
+  "local_audio_model_compute": false,
+  "dependency_install_attempted": false,
+  "kaggle_feasibility": "NOT_TESTED"
+}

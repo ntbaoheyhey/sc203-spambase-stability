@@ -1,0 +1,8 @@
+--- a/outputs/v25/provenance/upstream/infer_single.py
++++ b/outputs/v25/provenance/upstream/infer_single.py
+@@ -123,2 +123,5 @@
+         chunks.append(ch)
++        # Do not decode another chunk once the real input is fully covered.
++        if end == T:
++            break
+         start += stride

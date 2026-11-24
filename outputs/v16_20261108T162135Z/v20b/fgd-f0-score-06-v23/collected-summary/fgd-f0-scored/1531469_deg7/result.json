@@ -1,0 +1,71 @@
+{
+  "sample_id": "1531469_deg7",
+  "source_id": "1531469",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "real",
+    "clip",
+    "warm"
+  ],
+  "prompt": "Remove the clipping. Make the sound warmer and more inviting. Remove excess reverb and make it sound cleaner.",
+  "clean_sha256": "f85fb0690786100e7023ddf16a4aeb287dcdbcb39013b10014f3d6761a969ef7",
+  "scores": {
+    "oracle": {
+      "ssim": 0.6424385964126472,
+      "visqol": 3.755754553333333
+    },
+    "clean_condition": {
+      "ssim": 0.6424456474872179,
+      "visqol": 3.7557048100000006
+    },
+    "noise_condition": {
+      "ssim": 0.6424365475857351,
+      "visqol": 3.7572312833333332
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1531469_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6e5413ea2d250034e61fcd77694c5c97f6ba06526e0be5ecb6efccb93631de72",
+    "shared_perturbed_latent_sha256": "5fa2913e5022347466fe8583c2c9e59b49271b3834da281e2dc2fbb008e62e10",
+    "latent_noise_sha256": "ea167520845628c69ae2b0d39d75968e31ce2efadac2efafe5416887741555de",
+    "input_sha256": "32bcf180ce5ddc60261a4f89259302fe0fb19755f5d7b63522a130513cfc05a1",
+    "clean_condition_sha256": "a80e572210ac74fdd16068ffc41066b6c6c4d0068c43974a4c075f56a2fb9235",
+    "noise_condition_sha256": "7ccc9a61ccc93b2ba9c843affdba90b29b7890692fca59bdd401d12e852303e8",
+    "input_rms": 0.34380892896708687,
+    "noise_condition_rms": 0.34380893988458755,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "88ce39d22ccc70fcf393be300693e137f6b096ea8921e1782b951428d369834b",
+    "prompt": "Remove the clipping. Make the sound warmer and more inviting. Remove excess reverb and make it sound cleaner.",
+    "rendered_hashes": {
+      "oracle": "74f889120fcf6e2557236b58747ae2bb37859e94e4713d72b9fcb3d00e45dcf9",
+      "clean_condition": "852ffb67d4ba2f7a48c4afe745bab4905b8a73e30d4addfb6d7a890b52646d1e",
+      "noise_condition": "2db4b230c4ac2a7ab9fb0873a1727f5f7e17d25f0fd7fb85f09fe3586ebe48d6"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

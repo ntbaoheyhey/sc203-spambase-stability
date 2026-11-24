@@ -1,0 +1,32 @@
+{
+  "observed_utc": "2026-11-20T15:01:45.673821+00:00",
+  "collector_pid": 65266,
+  "caffeinate_pid": 65267,
+  "finite_admission_chains": [
+    {
+      "exec_session": 75763,
+      "status": "COMPLETE",
+      "owns": "p007/p008/EXT-r3 accepted private v1"
+    },
+    {
+      "exec_session": 66928,
+      "owner_pid": 41547,
+      "status": "ADMISSION_ACTIVE",
+      "owns": "FAD functional"
+    },
+    {
+      "exec_session": 25750,
+      "owner_pid": 30397,
+      "status": "WAITING_LOCAL_CHAIN",
+      "owns": "D3 CPU audit after FAD acceptance"
+    },
+    {
+      "exec_session": 2656,
+      "owner_pid": 44922,
+      "status": "ADMISSION_ACTIVE",
+      "owns": "TRAIN next 200 CPU stage"
+    }
+  ],
+  "repeated_save_permitted": false,
+  "tracking_ref_repair": "Explicitly fetched lane and C1 refs; c8a8 ancestor guard passed before TRAIN retry"
+}

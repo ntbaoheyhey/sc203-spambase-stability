@@ -1,0 +1,134 @@
+{
+  "schema": "sc203-v22-paired-f0-template-v1",
+  "status": "PREPARED_GATED_NOT_SUBMITTED",
+  "created_utc": "2026-11-11T07:03:31.971064+00:00",
+  "phase_r_audit": null,
+  "phase_r_analysis": null,
+  "sigma_receipt": null,
+  "train_cache": null,
+  "runtime_bootstrap": null,
+  "vae_weights": null,
+  "vae_config": null,
+  "execution_feasibility": null,
+  "implementation_sha256": "fc38294e7a5c00fd2fe8a6b86ffce7dfd5babec157355309f4b2ee25d834f9fe",
+  "gate_table": {
+    "path": "configs/v21/fgd-gate-v1.json",
+    "sha256": "36df3ce96716b4bf78b7924255049427acae793f13d9169782b39712be597731"
+  },
+  "train_manifest": {
+    "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-train.json",
+    "sha256": "3f9bc24d3fd64298013de6f7bdcdab4a9d96affedfff1391732bf6d1b7e73e6e"
+  },
+  "dev_manifest": {
+    "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-dev.json",
+    "sha256": "ac4b7cfc214bab1418bad011d4a5a958f9fecc09f9120dc8a8c1c8843227daf4"
+  },
+  "select_manifest": {
+    "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-select.json",
+    "sha256": "6bb0fded3def202e4f87bbfd8691aaccbfe288ffb597ceccd73b46e53319552b"
+  },
+  "metadata_audit": {
+    "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json",
+    "sha256": "5dc854286fdbd1f40655e6ca4382aece28d9912dce7bd9e3e3145b335b7ade6b"
+  },
+  "lfs_manifest": {
+    "path": "outputs/v16_20261108T162135Z/v21/fgd-lfs-v2/expected.json",
+    "sha256": "84f0a132fb2e7d3face967384a4b315254f2807f192d02ac7a773c17dc5c70da"
+  },
+  "training": {
+    "seed": 20261111,
+    "adapter_width": 32,
+    "learning_rate": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.0001,
+    "batch_size": 4,
+    "latent_window": 64,
+    "condition_probabilities": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "loss_epsilon": 1e-07,
+    "gradient_clip": 1.0,
+    "max_training_seconds": null,
+    "max_steps": null,
+    "checkpoint_seconds": 1200,
+    "target": "C",
+    "dtype": "float32",
+    "adversarial_term": false,
+    "losses": {
+      "mr_stft": 1.0,
+      "log_mel_l1": 1.0,
+      "waveform_l1": 1.0
+    },
+    "stft_fft_sizes": [
+      512,
+      1024,
+      2048
+    ],
+    "stft_hop_fraction": 0.25,
+    "mel_bins": 80,
+    "paired_rng": "sha256(seed,step,domain); source/window, latent, condition and condition-mode domains independent"
+  },
+  "execution": {
+    "t4_count": null,
+    "total_t4_hour_cap": 8,
+    "submitted": false,
+    "remaining_budget_includes_setup_load_checkpoint_and_finalization": true,
+    "remote_timeout_seconds": null,
+    "session_clock": "entry captures time.monotonic before any dependency bootstrap; passes it explicitly to worker",
+    "budget_accounting": "All allocated devices, whole hard timeout, prior failed/successful arm attempts and outstanding arm reservations",
+    "arm": "FGD"
+  },
+  "sigma_contract": {
+    "estimator": "sqrt(mean squared coordinate error over R7 Z minus EC))",
+    "support": "all 40 audited train sources and seven R7 variants, equal source weights",
+    "no_metric_or_generation_call": true,
+    "require_stored_latent_shapes_and_hashes": true,
+    "fallback": "50 newly verified train clips only if original latents unavailable; separate committed preparation"
+  },
+  "evaluation": {
+    "sources": 64,
+    "paired_source_bootstrap": true,
+    "seed": 20261111,
+    "resamples": 10000,
+    "primary_delta_mel_ssim": 0.05,
+    "ci_low_strictly_positive": true,
+    "delta_visqol_min": 0.0,
+    "clean_condition_mel_ssim_min": 0.9,
+    "noise_condition_mel_ssim_vs_cv_min": -0.01,
+    "w0_bit_exact": true,
+    "selection_or_test_scoring": false
+  },
+  "required_before_new_immutable_launch_bundle": [
+    "Committed complete 100-source Phase R audit and CODEC_G2_ALLOWED analysis",
+    "Hash-verified original stored train-latent calibration and same sigma for both arms",
+    "Complete train-only audio/EC cache, first-seen decoded identities and original shard LFS verification",
+    "Pinned paired-worker synthetic remote runtime PASS and exact source/model hashes",
+    "Both immutable matched plans: same provenance, loss, examples, optimizer updates and allocated T4 session budgets",
+    "Measured complete-session envelope including checkpoint I/O, actual allocation and fresh quota",
+    "Each arm cumulative allocation <=8 T4-hours; fixed final steps must fit without wall-time early selection",
+    "Pinned full-dev evaluator and independent F0.1 gates; FGD additionally requires F0.2"
+  ],
+  "original_preparation": {
+    "path": "outputs/v16_20261108T162135Z/v21/fgd-f0-preparation-v2/spec.json",
+    "sha256": "679be485e78c4eeb5675a6f17bbfa1311895fcf0f5eafd4149e12c64ca0f50cd"
+  },
+  "arm": "FGD",
+  "matched_plans": null,
+  "metric_binding": null,
+  "source_hashes": {
+    "paired_oracle_worker_v22.py": "645f3191b1ef407b31ff8af0d38e05fd4ff3f25fa80a8bbfdc8ad717fff62a0a",
+    "sonic_panel/paired_decoder_training.py": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531",
+    "sonic_panel/dft.py": "bde5f86f61b4c2e10e32eab29e8b1ab24e88e48e4fc33ff43d9a716ef0b8e02f",
+    "sonic_panel/fgd.py": "fc38294e7a5c00fd2fe8a6b86ffce7dfd5babec157355309f4b2ee25d834f9fe",
+    "sonic_panel/fgd_training.py": "7118ac65f06526ba1bdcc68816f4464965880d909b9991f59aa7895c5920a2c5",
+    "sonic_panel/fgd_contracts.py": "bd88f22cf74a48d575e0fb3cb04495ca1774d98ef9f7c4e79328d4420a41a576",
+    "sonic_panel/fgd_budget.py": "ee5b3d419c56a2b1116c08911b1fb3a35bd198ee4d31c783c100331c5735c124",
+    "tests/v22/test_paired_decoder_training.py": "b28519e69360919c7fa36603aa4b27af686361ae5218a84fdbfdd86622251c32",
+    "tests/v22/test_dft.py": "89c971cc05b4c7c7efbb91f42935230e79e2e317fcd96c34847010ab2432ce0b"
+  }
+}

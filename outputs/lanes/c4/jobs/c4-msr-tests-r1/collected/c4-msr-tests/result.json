@@ -1,0 +1,60 @@
+{
+  "status": "COMPLETE_C4_MSR_TESTS",
+  "all_pass": true,
+  "tests": 5,
+  "errors": 0,
+  "failures": 0,
+  "observations": {
+    "self_reference": {
+      "metric": "msrkit_mmsnr_48k",
+      "status": "VALID",
+      "value": 166.9742685953776,
+      "channels": [
+        166.9742685953776,
+        166.9742685953776
+      ],
+      "input_sample_rate": 48000,
+      "metric_sample_rate": 48000,
+      "frames": 48000,
+      "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+      "resample": null,
+      "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+    },
+    "deterministic_noise": {
+      "metric": "msrkit_mmsnr_48k",
+      "status": "VALID",
+      "value": 14.994124730428059,
+      "channels": [
+        14.944602648417154,
+        15.043646812438965
+      ],
+      "input_sample_rate": 48000,
+      "metric_sample_rate": 48000,
+      "frames": 48000,
+      "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+      "resample": null,
+      "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+    }
+  },
+  "source_hashes": {
+    "src/lanes/c4/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c4/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c4/eval/vendor/msrkit/LICENSE": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1",
+    "tests/lanes/c4/test_msr.py": "78556b9631d8f9f2f602657ec5e6f9e7b1ac8b06bb49f279c074bb1d74c3b4ad",
+    "scripts/lanes/c4/msr_test_worker.py": "106e4764e3548955fa746eb982fd79f463a2b95090240cd642dd0c8d7b8db838"
+  },
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3"
+  },
+  "wall_s": 30.108331694000015,
+  "gpu_h": 0,
+  "scope": "Synthetic metric/input-policy tests only; no cohort or model inference",
+  "fad_embedding_validation": "NOT_VALIDATED",
+  "zimtohrli_validation": "NOT_VALIDATED"
+}

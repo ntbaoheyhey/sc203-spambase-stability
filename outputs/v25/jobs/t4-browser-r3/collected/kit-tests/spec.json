@@ -1,0 +1,60 @@
+{
+  "kit_id": "v25-synthetic-dryrun-r1",
+  "listener": "DRY_RUN",
+  "dry_run": true,
+  "seed": 20261115,
+  "items": [
+    {
+      "id": "synthetic-AB",
+      "mode": "AB",
+      "versions": {
+        "C": "kit-tests/inputs/C.wav",
+        "X": "kit-tests/inputs/X.wav",
+        "S": "kit-tests/inputs/S.wav"
+      },
+      "pair": [
+        "C",
+        "S"
+      ],
+      "region": [
+        0,
+        3
+      ],
+      "degradation": "T\u00edn hi\u1ec7u t\u1ed5ng h\u1ee3p"
+    },
+    {
+      "id": "synthetic-ABX",
+      "mode": "ABX",
+      "versions": {
+        "C": "kit-tests/inputs/C.wav",
+        "X": "kit-tests/inputs/X.wav",
+        "S": "kit-tests/inputs/S.wav"
+      },
+      "pair": [
+        "C",
+        "S"
+      ],
+      "region": [
+        0,
+        3
+      ],
+      "degradation": "T\u00edn hi\u1ec7u t\u1ed5ng h\u1ee3p"
+    },
+    {
+      "id": "synthetic-MUSHRA",
+      "mode": "MUSHRA-lite",
+      "versions": {
+        "C": "kit-tests/inputs/C.wav",
+        "X": "kit-tests/inputs/X.wav",
+        "S": "kit-tests/inputs/S.wav"
+      },
+      "reference": "C",
+      "anchor": "X",
+      "region": [
+        0,
+        3
+      ],
+      "degradation": "T\u00edn hi\u1ec7u t\u1ed5ng h\u1ee3p"
+    }
+  ]
+}

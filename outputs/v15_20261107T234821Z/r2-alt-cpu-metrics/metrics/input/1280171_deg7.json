@@ -1,0 +1,73 @@
+{
+  "utc": "2026-11-08T07:40:03.172340+00:00",
+  "id": "1280171_deg7",
+  "source_id": "1280171",
+  "role": "input",
+  "v11_split": "test",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.5790337803120048,
+    "mr_stft": 1.1362190423460028,
+    "lsd": 14.286796932036545,
+    "si_sdr": -13.01182601320378,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.004582834895700216,
+    "attributes": {
+      "mix": 0.89128640811091,
+      "comp": 0.09721472134496385,
+      "xband": 0.07967974282555956
+    },
+    "pq": 5.229463577270508
+  },
+  "intermediate": {
+    "mix": {
+      "estimate_norm": 0.9999999999954823,
+      "target_norm": 0.9999999999990311,
+      "length": 10260
+    },
+    "comp": {
+      "estimate": 0.02943677775012617,
+      "target": 0.12665149909509002
+    },
+    "xband": {
+      "estimate": [
+        0.009720226602201815,
+        0.7853544036984239,
+        0.05266245769361418,
+        0.07847969995406066,
+        0.03498920165943416,
+        0.018208617269532244,
+        0.015595949637587179,
+        0.00498890806708052,
+        5.354180652167612e-07
+      ],
+      "target": [
+        0.23752495621369038,
+        0.5660204189597492,
+        0.12068735256246958,
+        0.04815601471234,
+        0.010831914075591418,
+        0.0077090415763867055,
+        0.006309888287576502,
+        0.0027602342405103303,
+        1.7937168573193218e-07
+      ]
+    }
+  },
+  "embedding_sha256": "6ce5bd3663b20c039c9bea39a9b46d985bddab0557db255c2906ed74aee3db13",
+  "waveform_pcm_sha256": "87465b04a3aff8259e867edf95eec5cabf4c03fe3165c7c5be47dd4f31839fde",
+  "inference_receipt": null,
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "2cff24bb747f7b29aff878760e707db57163044f88b8c77cee06b2d0ae48b8cb",
+    "canonical_pcm_sha256": "2cff24bb747f7b29aff878760e707db57163044f88b8c77cee06b2d0ae48b8cb",
+    "channel_adapter": "identity"
+  },
+  "independent": null
+}

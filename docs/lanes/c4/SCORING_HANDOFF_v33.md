@@ -1,0 +1,19 @@
+# Chuyển baseline C4 sang scorer C3
+
+C4 chỉ render và tạo request metadata; C3 chạy scorer ở commit pin. C3-043 đã phát hành 28 cặp của bốn nguồn DEV_FIT đầu. C4 đã đọc trực tiếp ba private remote source/result và đối chiếu immutable split/record bytes; input/reference bundle tại outputs/lanes/c4/inputs/v33/devfit_p001*.json. C3 consumer kiểm đủ28 item và8 full/prefix controls PASS, receipt SHA9da13fd1638c66ef00e153b410b181bac603ad00cb3da942ef03b514b23278ba. Đây là integrity/transport, chưa phải bảng chất lượng baseline. BLEND/M1 p001 VERIFIED336 outputs/28pairs. Fast/full requests đã validate APIv1.1 và giao immutable11661ca694 qua C4-053. C3-055 phát hành fast336rows tại10ec3eafa3; C4 đã intake trực tiếp, xem BLEND_M1_RESULTS_v33.md. PQ/full/curve CI còn mở. C1-053 canonical lock561e1b39a1fc1c2a138c đã có; C3 grant/readback leased scorer bằng guard C3.
+
+Mỗi renderer xuất file SHA256, decoded little-endian float32 PCM SHA256, sample rate, channels, subtype và scoring support. Toán BLEND/M1/POST/D3 không đổi. BLEND/M1 giữ support 1.320.960; POST/D3 xử lý full 1.323.000 rồi crop. C3-041 đã ACK tại aa1b21ce3106d75e6d771af9cf671dc9d2008ecc (API v1.1): candidate common support được nhận với khai báo tường minh; C/X/S endpoint vẫn full. Không pad hoặc đổi vùng fit M1.
+
+File references dùng schema `sc203-c4-scoring-references-v1`, `split=DEV_FIT`, `split_lock_sha256`, `kernel_sources`, `dataset_sources`, `items`. Mỗi item mang nguyên canonical metadata C3, `reference_record` gồm path/hash staging, và `arms` gồm C/X/S với file hash, frames/subtype; C/X phải có PCM hash staging. Nếu C3 chưa có PCM hash S, renderer ghi hash decoded full S ngay trên Kaggle và request adapter gắn vào S sau kiểm file hash. C/X phải đối chiếu staging record; S là PCM16. Không chép clean waveform về Mac hay dùng clean để fit.
+
+Sau render COMPLETE/private được verify, dùng `scripts/lanes/c4/prepare_v33_score_request.py` với render folder, references, harness commit, profile và output dưới outputs/lanes/c4/requests. Script kiểm membership từ split pin, đủ source/variant và mọi output arm; không cho chọn bớt kết quả. BLEND_00 và BLEND_10 được alias sang S/X chỉ sau worker xác nhận PCM prefix. Chấm S/X, chín alpha nội bộ và M1 tạo đủ đường 11 điểm, không lặp hai endpoint. POST/D3 thêm S đối chứng.
+
+Request giữ kernel/version/source/result/proof hashes của renderer, split lock, source identity và pin validator C3. Script chạy chỉ metadata validator nguyên bytes từ commit C3 được chỉ định; không import scorer hay đọc audio. C3 copy request sang prefix C3, xác nhận commit evaluator đúng request, rồi prepare/commit/push/admit theo quyền sở hữu. Fast và full tách rõ; full thiếu vocal extractor phải báo incomplete. Không coi request hay COMPLETE là certification hoặc FREEZE.
+
+POST p001 VERIFIED7outputs/source1184762 đã giao C3 qua C4-060 tại immutable6ca04c9fa85a145d85f44c74f64c264c2f898fb4. Hai request v33_post_p001_fast.json/full.json giữ S đối chứng trên cùng7pairs. C1-058 canonical lock5221192301523e7f8b12 đã tạo; C3 dùng guard lease riêng để grant/readback scorer. Chưa suy chất lượng từ renderer132.175700521s hoặc trạng thái COMPLETE.
+
+D3 p001-r2 VERIFIED14outputs/7pairs/source1492585; resultc7566be7b9316a1af2b7d29be781d8960b6f3e2b4457ac895340d56672613c14. Requests v33_d3_p001_fast/full.json có S/SEP_SM/SEP_SM_V, cùng support1320960 và extractor metric C3 đã pin. Không verdict từ n1 hoặc waveform completion; tiếp tục canonical lock/viewer và scores.
+
+## Cập nhật sau C3-070/071
+
+C4 đã intake immutable E2 fast IAD140 và DFT028 tại C3 `f966382c65`, source/file/PCM/request bindings cùng cohort BLEND/M1 PASS. C3 tiếp tục bảng sáu arm và paired deltas/source bootstrap như C2-079; C4 không tính lại thống kê. DEV_FIT196 tại `184597a761` đã kiểm metadata và khớp BLEND/M1 shards2–8; `DEVFIT196_INTAKE_v33.md` ghi nguồn và những consumer receipts còn thiếu. C4-090 đã yêu cầu pin kiểm file/PCM/tensor trước baseline expansion.

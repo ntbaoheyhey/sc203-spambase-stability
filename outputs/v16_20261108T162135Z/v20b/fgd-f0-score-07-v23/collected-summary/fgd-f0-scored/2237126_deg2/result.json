@@ -1,0 +1,69 @@
+{
+  "sample_id": "2237126_deg2",
+  "source_id": "2237126",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "big"
+  ],
+  "prompt": "Make the audio sound more dry and direct.",
+  "clean_sha256": "3c1a6334a45ae76354e999ea38d987339144bb05193e6d38fcabaa7c1d18d4f4",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5755070628631634,
+      "visqol": 3.41982535
+    },
+    "clean_condition": {
+      "ssim": 0.5755228994335998,
+      "visqol": 3.41990056
+    },
+    "noise_condition": {
+      "ssim": 0.5755062990753727,
+      "visqol": 3.419897693333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "2237126_deg2",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "9469a81408477d55dda1c59213a68361a7452a57c8668fe916bfcae1971a06d9",
+    "shared_perturbed_latent_sha256": "bd7f0220f4fa279de1abaa9df9d16bb9ced0e38f96f624cb4c9069a3c632dad0",
+    "latent_noise_sha256": "b6f3bffe6ba7d9c609978ece000bf9f00c86ad8a434b16907abd22b118474344",
+    "input_sha256": "b510b0e796f35465b4ba27d1b5255197058f5b05c6a4ece80796c010dea97855",
+    "clean_condition_sha256": "90610844237f3493fe533a791d648acc4bf01b7e5dc78bf284fbc14ff7c7183c",
+    "noise_condition_sha256": "27d4a03d968c4e39463233a922015155b40a6dd7600380b2c228ce5cc245b5bd",
+    "input_rms": 0.08313749503081688,
+    "noise_condition_rms": 0.08313749284816183,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "30968d7035ad281492f25a0dae5065960cf175ceb5a8d0b18ae10b17ae8e9661",
+    "prompt": "Make the audio sound more dry and direct.",
+    "rendered_hashes": {
+      "oracle": "d069c7a0cc522b8c46809089eddbc2547bd3a9231625a64df289ab58f153acfb",
+      "clean_condition": "08ec6515b97f5fa7c37de478f53d368a8d9fc2dadc447a698c5012d3a930e0c6",
+      "noise_condition": "76648ff0b8ece11ee9ecbf45a749d4681b48062be3b47149119f3ab136a5468a"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

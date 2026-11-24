@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-08T22:40:17.709110+00:00",
+  "inputs": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/manifest1400.csv",
+      "sha256": "419b27ccfe37fc5093b40c4f02cfcdf64e4c34955f80ad42d44cac7478abfc08"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/raw_metrics/evaluation/per_sample.csv",
+      "sha256": "760be1d8e06057789839dc1388632825fc119b3051f80ba7d8f6a24afbe974e5"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/raw_metrics/fad_pq/pq_records.jsonl",
+      "sha256": "4e1320460cc24a73272d3312af8219ee10acd745c44276b0f713967122902095"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/step0-summary/lag_diagnostics.csv",
+      "sha256": "b71996288e843bbf4c495520b07b7268af86db0ed55999e7562649433cd3ce36"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/step0-summary/result.json",
+      "sha256": "f059e414ac8f2097624c01a633e8721ac1831648abe710cc38b8109fb35e2def"
+    }
+  ],
+  "parameters": {
+    "seed": 20261108,
+    "bootstrap_reps": 1000,
+    "unit": "source",
+    "selection": false,
+    "post_hoc": true,
+    "audio_reads": 0,
+    "metric_calls": 0,
+    "gates_changed": false
+  },
+  "rule": "Reuse original any-pair, any-channel absolute lag >1 or silent/edge",
+  "strata": [
+    "flagged",
+    "unflagged"
+  ],
+  "contrasts": [
+    "ssim_V_minus_X",
+    "ssim_S_minus_V",
+    "ssim_S_minus_X",
+    "pq_S_minus_X",
+    "kl_x1000_S_minus_X"
+  ],
+  "inference": "Descriptive intervals only; no group comparisons, causal inference or method selection"
+}

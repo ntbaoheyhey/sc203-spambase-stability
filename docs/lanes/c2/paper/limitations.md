@@ -1,0 +1,15 @@
+# Method B: prespecified limitations
+
+Final scope: Method B entered branch N after NO_DOMINANT_STAGE. No V/T fit, method-versus-baseline comparison or confirm run exists. The limitations below also describe the planned V/T study; they must not be mistaken for limitations of an experiment that was actually completed. See NEGATIVE_REPORT.md for the completed localisation evidence and decision boundary.
+
+The locked confirmation set is held out from SC203 method development but is drawn from the dataset's inner TRAIN split. Available metadata and training code do not prove that the released SonicMaster checkpoint was unexposed to these sources. Artist, album and recording-session independence are also unproved. A positive result would therefore be restricted to the stated development-held-out domain, not unseen-music generalization. C1 acknowledged this scope in C2-012; DECISIONS.md C2-D008 records the unresolved provenance request.
+
+The upstream vocal label is automatic. The clean mixture is not a true isolated vocal reference. Each separator's output on the clean mixture is a pseudo-reference, with correlated bias and possible errors. Agreement across three extractors is a sensitivity check, not ground-truth validation; residual accompaniment reconstruction is an identity and provides no independent quality evidence.
+
+PQ, ViSQOL and the secondary audio metrics measure different proxies. Engineering margins were fixed before outcomes and are not perceptual just-noticeable differences. No listening is authorized, so claims about audible robotic artifacts, listener preference or singing naturalness require separate evidence. FAD is a distribution statistic; it cannot be converted into independent clip observations.
+
+The resource-limited sensitivity analysis preserves weak-power cases. Small effects, high paired variance, heterogeneous strata, missing sources and a conjunction of several comparator/safety gates can prevent a definitive positive claim. Failed superiority or non-inferiority is not equivalence or proof of harm. Bootstrap intervals have approximate coverage; source-level resampling does not remove unmeasured artist/album dependence.
+
+Development fits and selections are small and reuse the pilot within dev-select. They cannot serve as independent confirmation. Four C2 candidates and up to three author configurations per eligible C4 comparator have unequal tuning budgets; all attempts and actual compute must be disclosed. A reduced vocal/residual adaptation of a challenge system has a narrower claim than a faithful published-system reproduction.
+
+Common-prefix evaluation covers1320960 samples of each30-second44100-Hz input; it does not establish fidelity for the omitted2040-frame tail. Raw/aligned diagnostics, clamp policy and preprocessing must remain explicit. Historical official-test table exposure is disclosed in C2-DEV001 and excluded from design; the prereg timing establishes blindness to the new test60 verdict and C2 outcomes, not universal historical blindness.

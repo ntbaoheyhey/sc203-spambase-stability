@@ -1,0 +1,71 @@
+{
+  "sample_id": "1413107_deg7",
+  "source_id": "1413107",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "bright",
+    "real",
+    "clip"
+  ],
+  "prompt": "Can you please make this sound brighter? This audio is clipping, can you please remove it? Remove the church effect, please, lol.",
+  "clean_sha256": "83509e2440530b2a04478002baa3d31581c338ac2a086ab5affac280b855e457",
+  "scores": {
+    "oracle": {
+      "ssim": 0.6071780080358462,
+      "visqol": 3.2558046600000004
+    },
+    "clean_condition": {
+      "ssim": 0.6071936599085497,
+      "visqol": 3.256020206666667
+    },
+    "noise_condition": {
+      "ssim": 0.6068576296301585,
+      "visqol": 3.24575177
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1413107_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "4dfff08efeb37ff98d6acebf151712dd05bececf91be23bbe516ba16e061fb65",
+    "shared_perturbed_latent_sha256": "fb4485916e25e2b45118393284d28402760027af99105a961bb0c4f8152552a0",
+    "latent_noise_sha256": "7253cd9542159992b894f220c23222c6f5507a59ab369e2e79427a3203de0151",
+    "input_sha256": "7c2449b1fab452a7d62a28b7943f8741dd06206bb02228c251efebb32b7f72f6",
+    "clean_condition_sha256": "ae1636d195f094feb23dfaecfd413d89a3f1d5b27e4a5d69004eacc487ae3e72",
+    "noise_condition_sha256": "5ddd2aa86791aadcfb0cd66eb15ea245543bf32dde562f84c96c0b9067135a88",
+    "input_rms": 0.5823319260443972,
+    "noise_condition_rms": 0.5823319306915791,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "e0b2cd7cfc8d726e9c8b577a28d494e8cd7bdd75261fa19735a1c1b7e8537095",
+    "prompt": "Can you please make this sound brighter? This audio is clipping, can you please remove it? Remove the church effect, please, lol.",
+    "rendered_hashes": {
+      "oracle": "7ccb519c7d5aef3ed3a753703e07daf8d791056828bbc4d0f99d4536103aa45e",
+      "clean_condition": "9091a001914a5a7ce57fea3550e7ca28582841dde43ee2e49950336c11dac9c7",
+      "noise_condition": "b91b5ab05c2d16d2947c1c1f510951d9885bd2c2a1a452507fcc8510208bde98"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

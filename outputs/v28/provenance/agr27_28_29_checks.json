@@ -1,0 +1,126 @@
+{
+  "utc": "2026-11-17T18:46:20.984973+00:00",
+  "import_receipt_sha256": "c585ccd3008f8dd0db2f5e2e08956e0e875cba4461ba52807a144b90899a3388",
+  "sampling": "All3 claims in every file",
+  "checks": {
+    "AGR27": [
+      {
+        "claim": 1,
+        "status": "PASS_INDEPENDENTLY",
+        "reason": "decision.json KILL due to degraded vocal PQ point margin; CI is not the gate"
+      },
+      {
+        "claim": 2,
+        "status": "PARTIAL",
+        "reason": "A cites a table header rather than numeric evidence; Codex independently matched all24 control rows to source-contrasts"
+      },
+      {
+        "claim": 3,
+        "status": "PASS_INDEPENDENTLY_INCOMPLETE_A_EVIDENCE",
+        "reason": "Prereg bytes in inference and scoring submission commits match current file; cited line41 alone does not establish chronology"
+      }
+    ],
+    "AGR28": [
+      {
+        "claim": 1,
+        "status": "DROP",
+        "reason": "No specific source for performance ceiling or matched audio-reference comparison"
+      },
+      {
+        "claim": 2,
+        "status": "PARTIAL_RETAIN_NARROW_FACT",
+        "reason": "Analog Bits v2 Self-Conditioning section describes training changes and sampling with past predictions; not an audio oracle comparison"
+      },
+      {
+        "claim": 3,
+        "status": "PASS_LOCAL_DESIGN_ONLY",
+        "reason": "k6_reference.py changes inference conditioning under inference_mode; not a novelty claim"
+      }
+    ],
+    "AGR29": [
+      {
+        "claim": 1,
+        "status": "PASS_INDEPENDENTLY",
+        "reason": "K6 pilot-decision.json returns KILL for frozen oracle gate"
+      },
+      {
+        "claim": 2,
+        "status": "PASS_INDEPENDENTLY",
+        "reason": "K5 pilot-decision.json returns INCONCLUSIVE_PILOT/SCALE_TO_64, R10 selected on first8"
+      },
+      {
+        "claim": 3,
+        "status": "PARTIAL",
+        "reason": "A cites report sentence as hash proof; Codex separately reverified31 manifest output hashes, not evidence that A did so"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "docs/v28/V_TRACK.md",
+      "sha256": "13cfee1124099b66eb5af69510015f41c6189108f43e899de9c1293fee272d28"
+    },
+    {
+      "path": "docs/v28/prereg/V0_DIAGNOSTIC.md",
+      "sha256": "62419d1cc98117966e4519b2cc6d1b40c8b3781954334343f10ffa1f16b21c2f"
+    },
+    {
+      "path": "docs/v28/K6_PILOT_VERDICT.md",
+      "sha256": "37a1e8a18d81cafe6c2312fff2d2ff31bfa94b9f90ccef7c8bbcc9c0c6038877"
+    },
+    {
+      "path": "docs/v28/K5_PILOT_VERDICT.md",
+      "sha256": "55be55d9b65d595190607e14c8abe293eef8085d3716fffacd03ad9f9bb11213"
+    },
+    {
+      "path": "docs/v26/BAO_CAO_MENTOR_R2.md",
+      "sha256": "fd6fe8e7b4af1ee968e1e375d88acfb7936a89a22d52bbbe23e589d53019d117"
+    },
+    {
+      "path": "scripts/v26/k6_reference.py",
+      "sha256": "23849c6656dbd03fb2475f1d41e5a680caa9a654f953f9354f64175ec95c8459"
+    },
+    {
+      "path": "outputs/v25/jobs/v28-v0-aggregate-diagnostic-r1/collected/v0-aggregate/decision.json",
+      "sha256": "86e189cab81d7c834acb9b534ac0831dfb432cfa71e29c471990aedd4fa87f9a"
+    },
+    {
+      "path": "outputs/v25/jobs/v28-v0-aggregate-diagnostic-r1/collected/v0-aggregate/source-contrasts.jsonl",
+      "sha256": "0f6c39295d896e1827232b2426b2962bb85578aaf25a7b06a0728047728477ec"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-aggregate-oracle-pilot-r1/collected/pilot-aggregate/pilot-decision.json",
+      "sha256": "d95a478170dcd6b225802cd0cdb6b4c0753475abe5befb46bd720e5e48ce593e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-aggregate-pilot-r1/collected/pilot-aggregate/pilot-decision.json",
+      "sha256": "49b3fb80ed805572d6c0b1286f37fed31a73320d594161dc21ba4a45841300e3"
+    }
+  ],
+  "v0_prereg_launch_bindings": [
+    {
+      "job": "v28-v0-inference-diagnostic-r1",
+      "start_utc": "2026-11-17T15:18:23.883511+00:00",
+      "submission_commit": "ecf9d82872d33aa724e589109dba95fa06250bdf",
+      "prereg_sha256": "62419d1cc98117966e4519b2cc6d1b40c8b3781954334343f10ffa1f16b21c2f"
+    },
+    {
+      "job": "v28-v0-score-diagnostic-p0-r1",
+      "start_utc": "2026-11-17T15:28:57.803517+00:00",
+      "submission_commit": "6a9b1ff79190135b1afcfd25ae9fedfeef3a8d92",
+      "prereg_sha256": "62419d1cc98117966e4519b2cc6d1b40c8b3781954334343f10ffa1f16b21c2f"
+    }
+  ],
+  "external_source": {
+    "url": "https://arxiv.org/html/2208.04202v2",
+    "parts_read": "Self-Conditioning section and Algorithms1/2 context; training and sampling",
+    "verified_scope": "Image/captioning method, no adopted audio ceiling claim"
+  },
+  "corrections": {
+    "AGR26": "closed after correction1/1 via AGR28",
+    "AGR27": "AGR30 only correction1/1",
+    "AGR29": "AGR31 only correction1/1"
+  },
+  "a_readback_provenance": "A did not provide SHA/read timestamps; footer01:50 VN is later than this import; not trusted as an observed time",
+  "numerical_execution": false
+}

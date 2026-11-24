@@ -1,0 +1,100 @@
+{
+  "sample_id": "1581306_deg3",
+  "source_id": "1581306",
+  "specifics": [
+    "boom"
+  ],
+  "hashes": {
+    "input": {
+      "path": "outputs/v16_20261108T162135Z/local-only/kaggle-val64-collected-v2/val64/audio/1581306_deg3_input.wav",
+      "sha256": "e5e7da6f51775f3ebe4904c63aefa82431c99fd20632b8e54dcc5480c546c5a2"
+    },
+    "vae": {
+      "path": "outputs/v16_20261108T162135Z/local-only/kaggle-val64-collected-v2/val64/audio/1581306_deg3_vae.wav",
+      "sha256": "5060ac2e78252ceb0b0426085f6d0872c6987579b260faf659fc38f5d3ce94f5"
+    },
+    "sonicmaster": {
+      "path": "outputs/v16_20261108T162135Z/local-only/kaggle-val64-collected-v2/val64/audio/1581306_deg3_sonicmaster.wav",
+      "sha256": "da651901a6b8b74a2878c424a696e0aec5fc4b5d00cb2ab1273c1d5c27e10ed0"
+    }
+  },
+  "checks": {
+    "input_vae": {
+      "mono": {
+        "lag_samples": 0,
+        "normalized_correlation": 0.9149066768786533,
+        "silent": false,
+        "search_edge": false
+      },
+      "left": {
+        "lag_samples": 0,
+        "normalized_correlation": 0.9108736084468028,
+        "silent": false,
+        "search_edge": false
+      },
+      "right": {
+        "lag_samples": 0,
+        "normalized_correlation": 0.9092100578308884,
+        "silent": false,
+        "search_edge": false
+      }
+    },
+    "vae_sonicmaster": {
+      "mono": {
+        "lag_samples": 3,
+        "normalized_correlation": 0.8060672422679828,
+        "silent": false,
+        "search_edge": false
+      },
+      "left": {
+        "lag_samples": 3,
+        "normalized_correlation": 0.8074141081020871,
+        "silent": false,
+        "search_edge": false
+      },
+      "right": {
+        "lag_samples": 3,
+        "normalized_correlation": 0.8046517065515937,
+        "silent": false,
+        "search_edge": false
+      }
+    }
+  },
+  "controls": [
+    {
+      "expected_delay": 0,
+      "lag_samples": 0,
+      "normalized_correlation": 0.9999999999999993,
+      "silent": false,
+      "search_edge": false,
+      "passed": true
+    },
+    {
+      "expected_delay": 8,
+      "lag_samples": 8,
+      "normalized_correlation": 0.9998319706275034,
+      "silent": false,
+      "search_edge": false,
+      "passed": true
+    },
+    {
+      "expected_delay": -8,
+      "lag_samples": -8,
+      "normalized_correlation": 0.9999788391399282,
+      "silent": false,
+      "search_edge": false,
+      "passed": true
+    }
+  ],
+  "flagged": true,
+  "shared_shift_intervals": {
+    "input_vae": {
+      "lower": -1,
+      "upper": 1
+    },
+    "vae_sonicmaster": {
+      "lower": 2,
+      "upper": 4
+    }
+  }
+}

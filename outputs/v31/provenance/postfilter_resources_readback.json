@@ -1,0 +1,108 @@
+{
+  "utc": "2026-11-19T17:56:00.880238+00:00",
+  "scope": "Primary paper and repository source reading only; no execution or model choice",
+  "sources": [
+    {
+      "repo": "ETH-DISCO/discoder",
+      "commit": "8aee1ee82008d4ac48cce6df7a85c65f7d157581",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/ETH-DISCO/discoder/8aee1ee82008d4ac48cce6df7a85c65f7d157581/README.md",
+          "sha256": "11561be0e933866011290c1431250862498dfe52e98419449f502655a63a3393"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/ETH-DISCO/discoder/8aee1ee82008d4ac48cce6df7a85c65f7d157581/LICENSE",
+          "sha256": "2fe6c259e71c46fab0eb240a863a892c623c4adf47d79c1d1af3e390d2577257"
+        },
+        {
+          "path": "configs/config_z.json",
+          "url": "https://raw.githubusercontent.com/ETH-DISCO/discoder/8aee1ee82008d4ac48cce6df7a85c65f7d157581/configs/config_z.json",
+          "sha256": "41a07078439c3f66b4941c1a95b481337cdb5acfd9d6d3787f6b0b343cfcb4ab"
+        },
+        {
+          "path": "train.py",
+          "url": "https://raw.githubusercontent.com/ETH-DISCO/discoder/8aee1ee82008d4ac48cce6df7a85c65f7d157581/train.py",
+          "sha256": "ba406b3106bdb476543a10906f64070678ed7cf1f75887d09706376ca35b3ac0"
+        },
+        {
+          "path": "discoder/trainer.py",
+          "url": "https://raw.githubusercontent.com/ETH-DISCO/discoder/8aee1ee82008d4ac48cce6df7a85c65f7d157581/discoder/trainer.py",
+          "sha256": "627d3fa12c000f20e5525d729226469eb5ed7aab9b0999a74e971861dc217f2c"
+        }
+      ]
+    },
+    {
+      "repo": "facebookresearch/FlowDec",
+      "commit": "26ec106281f061a720e0399b0edfd3c3c020d7ab",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/facebookresearch/FlowDec/26ec106281f061a720e0399b0edfd3c3c020d7ab/README.md",
+          "sha256": "910bf0689eb030507f2b72d89c06b2020ee0b97ce0d14e68fe6d121934e4c16f"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/facebookresearch/FlowDec/26ec106281f061a720e0399b0edfd3c3c020d7ab/LICENSE",
+          "sha256": "002f0a68d433bdd2d5c348f6cb47e8dba35fe8b898c52de59129322fcae34154"
+        },
+        {
+          "path": "config/global_defaults.yaml",
+          "url": "https://raw.githubusercontent.com/facebookresearch/FlowDec/26ec106281f061a720e0399b0edfd3c3c020d7ab/config/global_defaults.yaml",
+          "sha256": "57f8f4e85afa12d423cbe3cbd4a81222088a1750a687cf6e94dde4de8399f9d4"
+        },
+        {
+          "path": "config/flowdec_75m.yaml",
+          "url": "https://raw.githubusercontent.com/facebookresearch/FlowDec/26ec106281f061a720e0399b0edfd3c3c020d7ab/config/flowdec_75m.yaml",
+          "sha256": "a32d02ee384653fae869ed5fd882b164e5fc60a4673526a781d8aab79be709ff"
+        },
+        {
+          "path": "config/datamodule/example.yaml",
+          "url": "https://raw.githubusercontent.com/facebookresearch/FlowDec/26ec106281f061a720e0399b0edfd3c3c020d7ab/config/datamodule/example.yaml",
+          "sha256": "053cdef101319da955355cdd33a84367ef2569c67e3f5be4ee26ffe0c401fe3c"
+        },
+        {
+          "path": "train.py",
+          "url": "https://raw.githubusercontent.com/facebookresearch/FlowDec/26ec106281f061a720e0399b0edfd3c3c020d7ab/train.py",
+          "sha256": "40c148254eb323914c1b7d60d9c169a826eab2352a61ed6c74cff9dde274288c"
+        }
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "url": "https://arxiv.org/html/2502.12759v1",
+      "sections": [
+        "III-A",
+        "IV-A",
+        "IV-C",
+        "IV-D"
+      ],
+      "finding": "Mel-to-DAC vocoder with decoder unfreeze after100k steps; ablations500k/main2M steps; not Oobleck decoder-only adaptation"
+    },
+    {
+      "url": "https://arxiv.org/html/2503.01485v1",
+      "sections": [
+        "3.3",
+        "3.4",
+        "4.1",
+        "4.2"
+      ],
+      "finding": "NDAC training plus separate26M postfilter;800k iterations/batch64/snippets2s for postfilter; does not supply Oobleck/T4 training cost"
+    }
+  ],
+  "findings": {
+    "discoder_code_licence": "MIT at exact LICENSE; checkpoint terms not inferred",
+    "discoder_config": "batch32/segment16384/unfreeze100000; n_epochs500000 is epochs, not a500k-step reproduction budget",
+    "flowdec_code_licence": "CC-BY-NC4.0 at exact root LICENSE, with separate third-party terms listed by README",
+    "flowdec_config": "global_defaults has batch8/max_steps1000000/devices1; example datamodule uses dummy paired paths; not identical to paper settings",
+    "transfer_to_sc203": "No small Oobleck/vocal-only adaptation budget established; reading does not open MethodB or compute"
+  },
+  "weights_downloaded": false,
+  "audio_downloaded": false,
+  "model_calls": 0,
+  "metric_calls": 0,
+  "bootstrap_calls": 0,
+  "training_steps": 0
+}

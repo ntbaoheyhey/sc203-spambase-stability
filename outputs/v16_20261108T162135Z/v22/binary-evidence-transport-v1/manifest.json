@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-11T09:35:57.146378+00:00",
+  "status": "VERIFIED_NONEXPANDING_ORIGINAL_EVIDENCE_TRANSPORT",
+  "owner": "lquangnhtt",
+  "dataset": "lquangnhtt/sc203-v22-evidence-binary-20261111",
+  "files": [
+    {
+      "name": "baseline-original-metadata.bin",
+      "source": ".qa/v21/blend-original-metadata-v22.tar.gz",
+      "bytes": 41980561,
+      "sha256": "018238ea3b1ecb2d75a23edaf3c9bb0aceb091f4aeb8def3c4af90b4565368e4"
+    },
+    {
+      "name": "baseline-members.json",
+      "source": "outputs/v16_20261108T162135Z/v22/blend-original-metadata-cache-v1/members.json",
+      "bytes": 9630056,
+      "sha256": "08e641e87580b6bde06821ae7513e0e39a4cb297e1a0bf869cf859a5948dc25c"
+    },
+    {
+      "name": "f0-gate-evidence.bin",
+      "source": ".qa/v21/f0-gate-evidence-v22.bin",
+      "bytes": 29107569,
+      "sha256": "73939725e15ebc8481f52530b4880e8f9f238b89f51c41c61d5f6e22219a4a48"
+    },
+    {
+      "name": "f0-members.json",
+      "source": "outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/f0-members.json",
+      "bytes": 6415,
+      "sha256": "18b490ad2c857d68cc97bcd87f4004b3d9572db40ac44713f60700989cd07eb6"
+    }
+  ],
+  "total_bytes": 80724601,
+  "f0_stage": {
+    "status": "RESTORED_PINNED_ORIGINAL_METADATA",
+    "files": 28,
+    "created": 28,
+    "reused": 0,
+    "archive_sha256": "73939725e15ebc8481f52530b4880e8f9f238b89f51c41c61d5f6e22219a4a48",
+    "members_sha256": "18b490ad2c857d68cc97bcd87f4004b3d9572db40ac44713f60700989cd07eb6",
+    "metric_calls": 0,
+    "model_calls": 0,
+    "audio_files": 0,
+    "wall_seconds": 0.39297775
+  },
+  "original_baseline_transport": {
+    "path": "outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/manifest.json",
+    "sha256": "041522658c9607963e0c5d5701693c4b921bb376045f54ca997752a778e59663"
+  },
+  "cancelled_verifier": {
+    "path": "outputs/v16_20261108T162135Z/v22/metadata-verifier-cancel-diagnosis-v1/receipt.json",
+    "sha256": "d128587bc28df8bbe5d45fcce1807e55b0526dc862b356b576e67dbd5af0e5c2"
+  },
+  "metric_calls": 0,
+  "model_calls": 0,
+  "audio_files": 0,
+  "gpu_hours": 0,
+  "previous_resources_preserved": true,
+  "remedy": "Use .bin names to prevent automatic tar expansion; verify exact bytes and members inside each consuming job"
+}

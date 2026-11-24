@@ -1,0 +1,55 @@
+{
+  "authority": "docs/lanes/c2/REQUEST_C2_v33.md",
+  "limit_gpu_hours": 100,
+  "maximum_design_rounds": 2,
+  "external_reserved_gpu_hours": 30,
+  "external_reservation": {
+    "C4_E2a_DFT0": 10,
+    "C4_E3_DFT0_round1": 20
+  },
+  "c2_bucket_limits": {
+    "E2b": 10,
+    "E3_round1": 20,
+    "render_eval": 10,
+    "round2": 30
+  },
+  "delegated_gpu_reservations": [
+    {
+      "reservation_id": "C2-v33-E2-full-vocal-r1",
+      "owner": "C3",
+      "stage": "E2",
+      "campaign": "C2-v33-E2-E3-render-eval",
+      "budget_bucket": "render_eval",
+      "allocated_gpu_count": 2,
+      "server_timeout_seconds": 7200,
+      "reserved_gpu_hours": 4,
+      "failure_refund_allowed": false,
+      "minimum_session_seconds": 7200,
+      "kernel_ref": "vanthinhh/sc203-c3-v33-e2-full-vocal-r1",
+      "status": "SUBMITTED_PRIVATE_V1",
+      "submission_authorized": true,
+      "authorized_by": "C2",
+      "authorization_message_id": "C2-086",
+      "created_utc": "2026-11-20T13:30:26.060564+00:00",
+      "audit_pin": "f94b6271da3b7ab42a4f30ca6531d584a09841d3",
+      "audit_result_sha256": "dc3be3fa33a3b34af95a780c011809c4847909b7c0e9796e1575add33c09cbf8",
+      "draft_script_sha256": "1303eeb8fd91542e1d61079673720e0b067d943e6c103a59c4d843d705fbff2a",
+      "request_sha256": "e307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d",
+      "final_package_pin": "bdcb0b4f07a2685a271ec6e655672b72bb222414",
+      "final_script_sha256": "9e0349cd50629d508e3acf3aaece07dd9664bce7cb211dda393193b06bc224b9",
+      "approved_utc": "2026-11-20T13:45:41.992760+00:00",
+      "effective_when": "C2-086 is delivered after this approval commit is pushed",
+      "fresh_admission_required": true,
+      "authorization_delivered_utc": "2026-11-20T13:47:40.010681+00:00",
+      "authorization_commit": "70db88189750e2a37fd36254fb9500af7bdda757",
+      "single_save_consumed": true,
+      "c3_admission_pin": "e96b0b6a0f72cfdd6514adb8ec53fe8809c29d57",
+      "c3_submission_commit": "fd5ea51b5b829bc2afe20a2533a4473eecd7b2b0",
+      "submitted_utc": "2026-11-20T13:50:59.978153+00:00",
+      "kernel_id": 146209438,
+      "submission_intake_path": "outputs/lanes/c2/full_scoring_submission_intake_v33.json",
+      "additional_gpu_charge": 0
+    }
+  ],
+  "policy": "All failed and ambiguous sessions count. Reserve C4 paired arms prospectively; do not spend their balance. Full requested runtime is charged until exact session accounting supports a smaller charge. Round2 allocation needs a symmetric C4 recipe before use. No local increase above 100."
+}

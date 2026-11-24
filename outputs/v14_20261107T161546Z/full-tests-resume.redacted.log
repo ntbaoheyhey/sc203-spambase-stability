@@ -1,0 +1,77 @@
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 72%]
+F....................................................................... [ 96%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+__________________ test_wpe_and_synthetic_observation_graphs ___________________
+
+tmp_path = PosixPath('<RUNTIME_PATH>')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13f871110>
+
+    def test_wpe_and_synthetic_observation_graphs(tmp_path, monkeypatch):
+        import soundfile as sf
+        x = np.random.default_rng(3).normal(0, .1, size=(2, 16384)).astype(np.float32)
+        y = audio.wpe(x)
+        assert y.shape == x.shape and np.isfinite(y).all()
+        np.testing.assert_array_equal(y, audio.wpe(x))
+        sf.write(tmp_path / 'mixture.wav', x.T, 44100, subtype='FLOAT')
+        sf.write(tmp_path / 'target.wav', (x * .5).T, 44100, subtype='FLOAT')
+        row = dict(song_id='fixture', clip_id='fixture:0', stem='vocals', split='validation',
+                   start_sample=0, samples=x.shape[-1], mixture='mixture.wav', target='target.wav',
+                   mixture_sha256=digest(tmp_path / 'mixture.wav'), target_sha256=digest(tmp_path / 'target.wav'))
+        cfg = CONFIG | {'snr_db': [], 'seeds': [203], 'separators': ['xlance']}
+        calls = []
+        def backend(op, value, model, stem):
+            calls.append(op)
+            return value * {'S': .5, 'D': .9, 'W': .8}[op]
+        dev = list(audio.observations(tmp_path, [row, row | {'split': 'test'}], cfg, backend))
+        assert len(dev) == 1 and len(dev[0]['scores']) == 10 and dev[0]['split'] == 'validation'
+        gates = {'xlance/vocals': {'winner': {'kind': 'base', 'value': None}}}
+        test = list(audio.observations(tmp_path, [row | {'split': 'test'}], cfg, backend, test=True, gates=gates))
+        assert set(test[0]['scores']) == {'base', 'always', 'gate', 'oracle'}
+        assert test[0]['scores']['gate'] == test[0]['scores']['base']
+        assert test[0]['degradation']['seed'] == 203 and test[0]['missingness'] is None
+        study_outputs.observation_tables(tmp_path, test)
+        assert 'oracle' in (tmp_path / 'scores.csv').read_text()
+        with pytest.raises(locks.Blocked, match='hash'):
+            audio.read_clip(tmp_path, row | {'target_sha256': '0' * 64}, 'target', {})
+        sf.write(tmp_path / 'target.wav', np.zeros_like(x).T, 44100, subtype='FLOAT')
+        silent = row | {'target_sha256': digest(tmp_path / 'target.wav')}
+        assert list(audio.observations(tmp_path, [silent], cfg, backend))[0]['missingness'] == 'inactive_target'
+        # Model name routing is tested without constructing/loading a model.
+        adapter = object.__new__(audio.Backend)
+        adapter.store = type('FakeStore', (), {'run': lambda self, name, value: name})()
+        for op, model, stem, name in [('D', 'xlance', 'bass', 'denoise'), ('S', 'uformer', 'bass', 'uformer_bass'),
+                                     ('S', 'xlance', 'vocals', 'vox_mss')]:
+            assert adapter(op, x, model, stem) == name
+        monkeypatch.setattr(audio, 'wpe', lambda value: 'fixture-wpe')
+>       assert adapter('W', x, 'xlance', 'vocals') == 'fixture-wpe'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_study.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <msr_lab.study_audio.Backend object at 0x13faee750>, operation = 'W'
+x = array([[ 0.2040919 , -0.2555665 ,  0.04180988, ...,  0.04780792,
+        -0.01188223,  0.16691233],
+       [ 0.04597592,  0.0381198 , -0.16242   , ...,  0.045949  ,
+         0.13016509, -0.022734  ]], dtype=float32)
+model = 'xlance', stem = 'vocals'
+
+    def __call__(self, operation, x, model, stem):
+        if operation == 'W':
+>           return wpe(x, self.audio_config)
+                          ^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Backend' object has no attribute 'audio_config'
+
+src/msr_lab/study_audio.py:38: AttributeError
+=============================== warnings summary ===============================
+tests/kaggle/test_analysis.py::test_rank_effect_clusters_and_zero_handling
+  <WORKTREE><RUNTIME_PATH>:199: UserWarning: Sample size too small for normal approximation.
+    temp = _wilcoxon_iv(x, y, zero_method, correction, alternative, method, axis)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_study.py::test_wpe_and_synthetic_observation_graphs - Attri...
+1 failed, 298 passed, 1 warning in 55.40s

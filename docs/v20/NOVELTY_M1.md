@@ -1,0 +1,11 @@
+# M1 novelty boundary, before G3
+
+Read the complete main text, methods, experiments, limitations and references of [ITO-Master v1](https://arxiv.org/html/2506.16889v1) and [LOUDAR v1](https://arxiv.org/html/2608.01972v1) on 2026-11-10. No dev/test outcome was needed for this literature comparison.
+
+ITO-Master optimizes a reference embedding through a trained mastering converter, with both black-box and differentiable-chain variants. Its six-band EQ, dynamics, gain and width processing and inference-time optimization already cover much of M1's machinery. It also evaluates direct effect-parameter optimization and text/CLAP steering. Its mastering task compares different musical content; M1 instead fits aligned V/S content. The paper reports tradeoffs between style objectives and distributional quality, so a lower fitting loss alone cannot establish restoration efficacy.
+
+LOUDAR alternates clean-latent inference under a diffusion prior with optimization of a compact latent degradation operator and residual. M1 instead estimates an explicit waveform DSP edit from a fixed SonicMaster proposal, then applies that edit to X. LOUDAR discusses autoencoder reconstruction loss, prior mismatch, and differences between perceptual and objective evaluations. These motivate descriptive checks; they do not prove a universal numerical ceiling for all decoder outputs.
+
+[ST-ITO](https://arxiv.org/abs/2410.21233), [DeepAFx-ST](https://arxiv.org/abs/2207.08759) and [LLM2Fx-Tools](https://arxiv.org/abs/2512.01559) are additional close boundaries: inference-time effect fitting, differentiable audio-effects style transfer, and language-directed effect tools are prior ideas. M1 cannot claim any of those ingredients as new. Their abstracts and official project descriptions were consulted; full-text reading is recorded only for the two papers above.
+
+The candidate contribution is limited to the combination **fit f(V) to S, apply f to X**, a fixed prompt-family routing table and explicit non-invertible fallback, with an evaluation that separates codec reconstruction from restoration and preserves source-disjoint development. Novelty is a hypothesis about this composition, not an established priority claim. No superiority, freeze, or fresh-test efficacy is claimed before the registered gates pass.

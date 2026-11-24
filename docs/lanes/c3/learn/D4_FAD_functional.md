@@ -1,0 +1,7 @@
+# E0: FAD trên toàn phân phối
+
+[FAD gốc](https://arxiv.org/abs/1812.08466) so sánh Gaussian trong không gian embedding; không có FAD tuyến tính theo từng source. [Gui và cộng sự](https://arxiv.org/abs/2311.01616) chỉ ra bias theo cỡ mẫu, embedding và reference, nên cùng n không chứng minh bias triệt tiêu. [Microsoft fadtk](https://github.com/microsoft/fadtk) cung cấp implementation; [fad.py](https://raw.githubusercontent.com/microsoft/fadtk/main/fadtk/fad.py) dùng sample covariance và phép tính khoảng cách Gaussian, đồng thời có phương án ngoại suy FAD-inf. Không thay recipe CLAP đang pin bằng recipe/toolkit khác.
+
+Áp dụng bootstrap source cluster 10.000 draw/seed20261120: mỗi draw lấy lại cả clean và bảy variant của source, rồi tính lại mean/covariance/cutoff/FAD. Chính giữ convention clean lặp theo variant, tương ứng C1 baseline reference coupling; cohort cân bằng bảy variant nên trọng số nguồn bằng nhau. Báo thêm clean deduplicated và source-mean embeddings như hai sensitivity có covariance/estimand khác; không chọn biến thể cho kết quả đẹp.
+
+N=4 chỉ đủ kiểm pipeline và mô tả. Không fit FAD-inf, không gọi percentile CI là null-calibrated, không áp Holm hoặc kết luận NI. Hai/số ba/số bốn nguồn dùng toàn bộ subset để mô tả finite-pool sensitivity; không xem đó là CI quần thể. Sai lệch S repeats phải truyền qua FAD nguyên functional, không so trực tiếp embedding delta với biên FAD. Chỉ dùng embeddings đã có, không model/GPU/audio mới. Numerical controls và thống kê chạy trên Kaggle.

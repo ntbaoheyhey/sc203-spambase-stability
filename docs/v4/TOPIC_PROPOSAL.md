@@ -1,3 +1,5 @@
+> **Cập nhật 03/11/2026:** TA/nhóm đã đồng ý đề tài và chọn official SonicMasterDataset, GPU Kaggle T4 ×2. Nội dung MUSDB/chờ duyệt/ngân sách dưới đây là lịch sử, không dùng để chạy. Protocol và code hiện hành: [Kaggle runbook](../kaggle/README.md), [amendment](../kaggle/AMENDMENT.md).
+
 # Đề tài từ SonicMaster (ICML 2026, A*)
 
 **Tên đề xuất:** Selective Residual Refinement for Content-Preserving Music Restoration with Frozen SonicMaster.

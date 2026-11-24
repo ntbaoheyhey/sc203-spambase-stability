@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SC203 normalized listening observations",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "anonymous_id",
+      "source_id",
+      "condition",
+      "score",
+      "synthetic"
+    ],
+    "properties": {
+      "anonymous_id": {
+        "type": "string",
+        "pattern": "^P[0-9]{3}$"
+      },
+      "source_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "condition": {
+        "enum": [
+          "HiddenReference",
+          "LowAnchor",
+          "Copy",
+          "SonicMaster",
+          "FixedBlend",
+          "Loudness_DSP"
+        ]
+      },
+      "score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "synthetic": {
+        "type": "boolean"
+      },
+      "block": {
+        "enum": [
+          "block1",
+          "block2"
+        ]
+      },
+      "elapsed_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "playback_error": {
+        "enum": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+}

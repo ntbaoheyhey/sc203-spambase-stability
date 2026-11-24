@@ -1,0 +1,117 @@
+{
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-v26-k7-score-tests-r1",
+  "code_commit": "f9d90bf0c0ae53354f9beca7a82b418f0684e256",
+  "inputs": [
+    {
+      "ref": "docs/v26/prereg/K7.md",
+      "sha256": "a1b9bc1ceed3d68f6ffb88bcb028df079b17c2dbbfb326bfe19ac507b3ec6ddc"
+    },
+    {
+      "ref": "docs/v26/learn/K7.md",
+      "sha256": "0d189f33cf85ddf7a8950e2680885ed0a07f6e2310d4600bd54c89543251bc34"
+    },
+    {
+      "ref": "docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md",
+      "sha256": "8aefceb21d89174b452450b5ae1ab1f668744fd514be3bff118bfe3d79716d6b"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_sirvesta128.json",
+      "sha256": "84d75ab8d6bed524cd93c1449dbe4cac94be16e4007441cb967d47aa244efd66"
+    }
+  ],
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "stitch_contract.py": "5bed647d8cdd8bd969460fbf7603f6d29f05a9206d1a9ec29d4310f63bd54c18",
+    "pilot_contract.py": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab",
+    "k4_contract.py": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9",
+    "test_stitch_score.py": "e09bcfae4118e0dfbcc2f40a87b2f097b6daad230f64ac3c0aa6613bab5aafa7"
+  },
+  "script_sha256": "91a16bfadafef2b7f2a76264d5a006876a0a7b5f0f00ae60a93a0e0cbe760310",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-tests-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-tests-r1/collected/stitch-score-tests/result.json",
+      "bytes": 158,
+      "sha256": "dbdd7ba58841c68183a3a3b7be41ba8caefc16224d20e54679c94a8acd01904d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-tests-r1/collected/stitch-score-tests/tests.log",
+      "bytes": 1170,
+      "sha256": "939218cf261f4069c077c034ac92634e75fea3d4e69c84899cabead090445753"
+    }
+  ],
+  "start_utc": "2026-11-17T08:37:26.869238+00:00",
+  "end_utc": "2026-11-17T08:42:29.673024+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 6.111021333334558e-05,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 1800,
+  "attempt": 1,
+  "created_utc": "2026-11-17T08:34:05.252270+00:00",
+  "result_path": "stitch-score-tests/result.json",
+  "collect_roots": [
+    "stitch-score-tests",
+    "runtime-lock.json"
+  ],
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "14566437ad9f6a0679f7f599daf684b7def8399951c577ee92374ec59738cffe"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "b6206657486c6662b1483411a56b8b98c3d4111cf6520d88fe129a07cc31fe07"
+    }
+  ],
+  "submission_commit": "ab040f381bd27a37f295c079b779041fccd6284f",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T08:37:24.725722+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T08:37:26.869185+00:00",
+    "kernel_ref": "sirvesta128/sc203-v26-k7-score-tests-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 89,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145566440,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T08:42:27.558520+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v26-k7-score-tests-r1",
+    "bytes": 948,
+    "sha256": "5b4956d002d09ef405507d218cbf7d843aac5a8d2bd46656b475e688f07c4981",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

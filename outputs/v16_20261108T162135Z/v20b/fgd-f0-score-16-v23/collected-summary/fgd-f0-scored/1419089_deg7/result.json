@@ -1,0 +1,71 @@
+{
+  "sample_id": "1419089_deg7",
+  "source_id": "1419089",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "real",
+    "volume",
+    "airy"
+  ],
+  "prompt": "Normalize the audio volume. Please, dereverb this audio. Make this feel more airy, please.",
+  "clean_sha256": "fc003754a75d6319cf316406ba4987375fc8215e08999f298b57f3a03eb3d211",
+  "scores": {
+    "oracle": {
+      "ssim": 0.44830140064395885,
+      "visqol": 3.170532096666667
+    },
+    "clean_condition": {
+      "ssim": 0.4483200064032733,
+      "visqol": 3.1705837533333336
+    },
+    "noise_condition": {
+      "ssim": 0.4483009598829768,
+      "visqol": 3.170544513333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1419089_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "54a3a301983711d5cb14b928911e520c4525fa2ff48bad4d687a457b07347a90",
+    "shared_perturbed_latent_sha256": "7abd7d922ef93eed83ee1e26b1c4fb8b48eb023728e233e28a77a86366d471e4",
+    "latent_noise_sha256": "048be2696e80dd8ac7c513b4fa712fba06ddc4899ef4505fa3e727d445d0f5c7",
+    "input_sha256": "8e28c26aff48ae14c9e60edb3e62a678a92d097b0968ade20b5cb76d5754a48f",
+    "clean_condition_sha256": "7271c7a0d477ce66307f0019cce9c5681cc904479375282409adf5d039058ab1",
+    "noise_condition_sha256": "79da6ab560832e81a70a87c8804d0aa5037d524ab986f54e03bda96fb5ed5819",
+    "input_rms": 0.010777649053477459,
+    "noise_condition_rms": 0.010777648627504553,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "db3cb05cfcb70df08ef358c7f7108eb5b29b6f844cfea90bb21d581516c0f897",
+    "prompt": "Normalize the audio volume. Please, dereverb this audio. Make this feel more airy, please.",
+    "rendered_hashes": {
+      "oracle": "9cab267dec2488c19464cac612ff52423ade7dba20e1eba3e405b98b2a887c77",
+      "clean_condition": "a6eb7684f7d76f54a3015e0cc29a9f7c56ccb1fb20f2e012e155dcc102659252",
+      "noise_condition": "6c187bb5898a92f2fcd6385b316293ffdb3ae570a63bc5a6c8e1b7eb5796a0d6"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

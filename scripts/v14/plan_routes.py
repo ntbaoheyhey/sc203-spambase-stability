@@ -1,0 +1,21 @@
+from common import *
+ctx=launch('route-plan','scripts/v14/plan_routes.py');stop()
+commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+put(OUT/'prereg-commit.json',{'utc':now(),'commit':commit,'file':artifact(DOCS/'PREREG_v14.md'),'prior_r2_v14_outputs':False,'prior_r2alt_v14_outputs':False,'prior_neardup_v14_outputs':False})
+rows=[json.loads(l) for l in (V8/'budget-ledger-accounts.jsonl').read_text().splitlines()]
+by={a:sum(r['t4_hours'] for r in rows if r['account']==a) for a in ('aajayagh','lquangnhtt')};total=sum(r['t4_hours'] for r in rows)
+quotas={a:read(OUT/('quota-'+a+'.json')) for a in by};gates=[]
+for i,a in enumerate(by,1):
+ q=quotas[a];cap=q['total_hours']-1 if q['status']=='verified' else 28-by[a]
+ gates.append({'shard':i,'account':a,'account_used':by[a],'account_cap':cap,'estimate':2.8,'margin':1.25,'estimated_charge':3.5,'account_after_reserved':by[a]+3.5,'total_after_both_reserved':total+7,'account_gate_pass':by[a]+3.5<=cap,'total_gate_pass':total+7<=58,'quota_receipt':artifact(OUT/('quota-'+a+'.json'))})
+put(OUT/'ledger-plan.json',{'utc':now(),'total_t4_hours':total,'by_account':by,'gate':58,'cap':60,'reserve':2,'mapping':gates,'new_gpu_submissions':0,'no_fresh_quota_fallback':'cap=28-account_used; conservative literal reading, no submission without gate'})
+old=read(V12/'remote-reconcile.json');assert old['operations'][0]['verified_username']=='aajayagh';assert old['result']['http_status']==403
+older=read(V8/'readiness-inspection-1794038422480574000.json');assert older['owner']=='aajayagh' and older['private_control_status']=='ready'
+put(OUT/'old-owner-403-provenance.json',{'utc':now(),'shard1_verified_identity_then_403':artifact(V12/'remote-reconcile.json'),'both_shards_owner_control_and_403':artifact(V8/'readiness-inspection-1794038422480574000.json'),'token_helper':artifact('src/sonic_panel/kaggle_accounts.py'),'credential_changed_evidence':False,'old_ref_retries_authorized_C1':False,'new_private_ref_exception':'User v14 A/D4/WS3b permits one byte-identical private dataset per shard on the owner account after owner-token403. The s1 v12 receipt already establishes this condition; do not repeat the old-ref query.','new_ref_s1_owner':'aajayagh','s2_planned_compute_account':'lquangnhtt','s2_old_dataset_owner':'aajayagh','s2_constraint':'No cross-owner private input transfer/share presumed. s2 new-ref exception on old owner alone does not establish lquangnhtt access; prepare R2-alt while preserving Kaggle route as blocked.'})
+lines=['# Kế hoạch ledger v14','','## Verified — Đã xác minh',f'Tổng từ ledger theo account: {total:.12f} T4-giờ. Không có submission mới. Mỗi shard dự toán2,8×1,25=3,5 T4-giờ. Tổng dự toán sau cả hai={total+7:.12f}≤58.','', '| Shard | Account | Đã dùng | Cap mới | Dùng + margin | Gate số học |','|---|---|---:|---:|---:|---|']
+for g in gates:lines.append(f"| s{g['shard']} | {g['account']} | {g['account_used']:.12f} | {g['account_cap']:.1f} | {g['account_after_reserved']:.12f} | {'PASS' if g['account_gate_pass'] else 'FAIL'} |")
+lines+=['','Hai quota reset2026-11-14 00:00Z (07:00 Việt Nam). Ledger tích lũy nghiên cứu khác quota tuần; không xóa lịch sử khi reset.','', '## Assumed — Điều kiện chưa đạt','- s1 chỉ submit sau private ref hợp lệ, hash archive remote khớp và intent mới. Không sửa/refill intent cũ.','- s2 dự kiến lquangnhtt; model assets riêng đã có receipt lịch sử nhưng archive R2 cũ thuộc aajayagh. Không mặc định private cross-account access. Nhánh Kaggle s2 còn chặn; R2-alt có thể chạy riêng dưới DEVICE DEVIATION.','- Không chuyển s2 sang aajayagh chỉ để né mapping hoặc gate. Mọi chi phí thực cần receipt session trước ledger mới.']
+(DOCS/'LEDGER_PLAN.md').write_text('\n'.join(lines)+'\n')
+(DOCS/'NEEDS_HUMAN.md').write_text('# Việc cần con người — không chặn backlog CPU\n\n- Không thiếu token SC203 tại thời điểm kiểm. Cần quyết định đường input riêng cho lquangnhtt nếu muốn Kaggle R2 đủ hai account; chưa cấp/chuyển quyền truy cập dataset của aajayagh.\n- Listening test chỉ thiết kế; cần người dùng tổ chức người nghe và đồng ý quy trình sau khi xem protocol, không tuyển ai trong phiên này.\n')
+record(ctx,'v14_route_plan',[OUT/'ledger-plan.json',OUT/'old-owner-403-provenance.json',OUT/'prereg-commit.json'])
+print(json.dumps({'mapping':gates,'owner_403_verified_s1':True}))

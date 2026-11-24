@@ -1,0 +1,373 @@
+{
+  "status": "COMPLETE_SELECTOR_RENDER",
+  "split": "DEV_FIT",
+  "n_requested": 12,
+  "n_registered": 12,
+  "n_ready": 12,
+  "n_sources": 3,
+  "n_paired_rows": 4,
+  "paired_row_ids": [
+    "1184762_deg3",
+    "1492585_deg2",
+    "1492585_deg3",
+    "1683638_deg4"
+  ],
+  "n_tracks_with_seven_paired": 0,
+  "failures": [],
+  "reused": 0,
+  "n_pending": 0,
+  "arms": {
+    "htdemucs": {
+      "model": "htdemucs",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "settings": {
+        "model": "htdemucs",
+        "overlap": 0.25,
+        "split": true,
+        "shifts": 0,
+        "tta": false,
+        "normalization": "frozen H-C1 mono mean/std",
+        "sources": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
+        "segment_seconds": [
+          7.8
+        ],
+        "tf32": true,
+        "tf32_cudnn": true,
+        "dtype": "float32",
+        "amp": false,
+        "device": "cuda:0",
+        "batch_size": 1
+      },
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "allocated_gpus": 2,
+      "used_gpus": 1,
+      "warmup_calls": 0,
+      "weight_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+      "decoder_load_s": 15.227284009,
+      "separator_load_s": 1.120036314,
+      "post_pr5_wall_s": 64.468274787,
+      "unique_ready": 4,
+      "n_attempted": 4,
+      "n_reused": 0,
+      "n_failed": 0,
+      "native_audio_s": 120.0,
+      "new_native_audio_s": 120.0,
+      "post_pr5_s_per_new_audio_s": 0.537235623225,
+      "directly_measured_full_pipeline_s": null,
+      "reconstructed_full_pipeline_s": null,
+      "pr5_time_reason": "PR5 is precomputed by C3. Its matching timed stage must be joined separately.",
+      "tracks_with_seven_variants": 0,
+      "per_track": {
+        "1184762": {
+          "ready": 1,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 30.0,
+          "inference_s": 15.558183691,
+          "row_wall_s": 15.961481745
+        },
+        "1492585": {
+          "ready": 2,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 60.0,
+          "inference_s": 20.605091295,
+          "row_wall_s": 21.330251742
+        },
+        "1683638": {
+          "ready": 1,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 30.0,
+          "inference_s": 10.50013321,
+          "row_wall_s": 10.820286072
+        }
+      },
+      "attempt_error": null
+    },
+    "scnet_small": {
+      "model": "scnet_small",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500__INPUT_SCNET_SMALL",
+      "settings": {
+        "model": "scnet_small",
+        "seed": 20261118,
+        "precision": "float32",
+        "batch_size": 1,
+        "shifts": 0,
+        "tta": false,
+        "tf32": true,
+        "cudnn_benchmark": false,
+        "sample_rate": 44100,
+        "output_clamp": false,
+        "device": "cuda:0",
+        "checkpoint_container": [],
+        "tensors": 372,
+        "strict": true,
+        "normalization": "mono_mean_std",
+        "overlap": 0.5,
+        "segment": 20,
+        "split": true,
+        "accompaniment": "sum_native_nonvocal",
+        "sources": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
+        "config": {
+          "sources": [
+            "drums",
+            "bass",
+            "other",
+            "vocals"
+          ],
+          "audio_channels": 2,
+          "dims": [
+            4,
+            32,
+            64,
+            128
+          ],
+          "nfft": 4096,
+          "hop_size": 1024,
+          "win_size": 4096,
+          "normalized": true,
+          "band_SR": [
+            0.175,
+            0.392,
+            0.433
+          ],
+          "band_stride": [
+            1,
+            4,
+            16
+          ],
+          "band_kernel": [
+            3,
+            4,
+            16
+          ],
+          "conv_depths": [
+            3,
+            2,
+            1
+          ],
+          "compress": 4,
+          "conv_kernel": 3,
+          "num_dplayer": 6,
+          "expand": 1
+        },
+        "tf32_cudnn": true,
+        "dtype": "float32",
+        "amp": false
+      },
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "allocated_gpus": 2,
+      "used_gpus": 1,
+      "warmup_calls": 0,
+      "weight_sha256": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa",
+      "decoder_load_s": 12.959777129,
+      "separator_load_s": 0.265605291,
+      "post_pr5_wall_s": 57.026729404,
+      "unique_ready": 4,
+      "n_attempted": 4,
+      "n_reused": 0,
+      "n_failed": 0,
+      "native_audio_s": 120.0,
+      "new_native_audio_s": 120.0,
+      "post_pr5_s_per_new_audio_s": 0.47522274503333334,
+      "directly_measured_full_pipeline_s": null,
+      "reconstructed_full_pipeline_s": null,
+      "pr5_time_reason": "PR5 is precomputed by C3. Its matching timed stage must be joined separately.",
+      "tracks_with_seven_variants": 0,
+      "per_track": {
+        "1184762": {
+          "ready": 1,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 30.0,
+          "inference_s": 11.228554263,
+          "row_wall_s": 11.394305607
+        },
+        "1492585": {
+          "ready": 2,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 60.0,
+          "inference_s": 21.121645127,
+          "row_wall_s": 21.456331011000003
+        },
+        "1683638": {
+          "ready": 1,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 30.0,
+          "inference_s": 10.78029786,
+          "row_wall_s": 10.931035546
+        }
+      },
+      "attempt_error": null
+    },
+    "melband_kj": {
+      "model": "melband_kj",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500__INPUT_MELBAND_KJ",
+      "settings": {
+        "model": "melband_kj",
+        "seed": 20261118,
+        "precision": "float32",
+        "batch_size": 1,
+        "shifts": 0,
+        "tta": false,
+        "tf32": true,
+        "cudnn_benchmark": false,
+        "sample_rate": 44100,
+        "output_clamp": false,
+        "device": "cuda:0",
+        "checkpoint_container": [],
+        "tensors": 684,
+        "strict": true,
+        "normalization": "none_per_pinned_config",
+        "chunk_size": 352800,
+        "num_overlap": 2,
+        "fade_size": 35280,
+        "reflect_border": 176400,
+        "accompaniment": "mixture_minus_vocal",
+        "sources": [
+          "vocals",
+          "residual_accompaniment"
+        ],
+        "config": {
+          "dim": 384,
+          "depth": 6,
+          "stereo": true,
+          "num_stems": 1,
+          "time_transformer_depth": 1,
+          "freq_transformer_depth": 1,
+          "num_bands": 60,
+          "dim_head": 64,
+          "heads": 8,
+          "attn_dropout": 0,
+          "ff_dropout": 0,
+          "flash_attn": true,
+          "dim_freqs_in": 1025,
+          "sample_rate": 44100,
+          "stft_n_fft": 2048,
+          "stft_hop_length": 441,
+          "stft_win_length": 2048,
+          "stft_normalized": false,
+          "mask_estimator_depth": 2,
+          "multi_stft_resolution_loss_weight": 1.0,
+          "multi_stft_resolutions_window_sizes": [
+            4096,
+            2048,
+            1024,
+            512,
+            256
+          ],
+          "multi_stft_hop_size": 147,
+          "multi_stft_normalized": false
+        },
+        "tf32_cudnn": true,
+        "dtype": "float32",
+        "amp": false
+      },
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "allocated_gpus": 2,
+      "used_gpus": 1,
+      "warmup_calls": 0,
+      "weight_sha256": "87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e",
+      "decoder_load_s": 12.91366471,
+      "separator_load_s": 4.400039129,
+      "post_pr5_wall_s": 113.421604437,
+      "unique_ready": 4,
+      "n_attempted": 4,
+      "n_reused": 0,
+      "n_failed": 0,
+      "native_audio_s": 120.0,
+      "new_native_audio_s": 120.0,
+      "post_pr5_s_per_new_audio_s": 0.945180036975,
+      "directly_measured_full_pipeline_s": null,
+      "reconstructed_full_pipeline_s": null,
+      "pr5_time_reason": "PR5 is precomputed by C3. Its matching timed stage must be joined separately.",
+      "tracks_with_seven_variants": 0,
+      "per_track": {
+        "1184762": {
+          "ready": 1,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 30.0,
+          "inference_s": 23.684236540999997,
+          "row_wall_s": 23.849696403
+        },
+        "1492585": {
+          "ready": 2,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 60.0,
+          "inference_s": 48.398537929,
+          "row_wall_s": 48.731869745
+        },
+        "1683638": {
+          "ready": 1,
+          "errors": 0,
+          "reused": 0,
+          "missing": 0,
+          "native_audio_s": 30.0,
+          "inference_s": 23.373162709,
+          "row_wall_s": 23.524733746
+        }
+      },
+      "attempt_error": null
+    }
+  },
+  "dev_htdemucs_parity": [
+    {
+      "max_abs": 1.430511474609375e-06,
+      "rms": 1.0797189741979962e-07,
+      "above_one_lsb": 0
+    },
+    {
+      "max_abs": 2.3543834686279297e-06,
+      "rms": 2.1703605790716448e-07,
+      "above_one_lsb": 0
+    },
+    {
+      "max_abs": 2.86102294921875e-06,
+      "rms": 2.6263214032737325e-07,
+      "above_one_lsb": 0
+    },
+    {
+      "max_abs": 4.0531158447265625e-06,
+      "rms": 3.0619149790911977e-07,
+      "above_one_lsb": 0
+    }
+  ],
+  "checks_passed": true,
+  "input_stage": "released X and precomputed PR5 z_hat",
+  "common_setup_s": 139.283973307,
+  "wall_s": 391.543273498,
+  "allocated_gpus": 2,
+  "active_gpus_per_arm": 1,
+  "gpu_h": 0.21752404083222224,
+  "gpu_hours_basis": "Measured worker wall times allocated devices; provider allocation lifetime unmeasured",
+  "quality_metrics_computed": 0
+}

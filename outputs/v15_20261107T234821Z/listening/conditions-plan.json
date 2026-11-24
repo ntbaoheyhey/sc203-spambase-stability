@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-08T00:44:30.581547+00:00",
+  "prereg": {
+    "path": "docs/v15/PREREG_v15.md",
+    "sha256": "c84ee82e25fa483a3888b85cd21312fc2bde38ac872eeb291792ccb654925bc6"
+  },
+  "cache": {
+    "path": "outputs/v12_20261107T142957Z/pilot-cache.npz",
+    "sha256": "14f75a3c616460f57808952637a23442d0c323f0582072cdf8a31070bd4ec3ca"
+  },
+  "rule": "mean within-source rank over mel/MR/LSD; mean validation PQ >= SonicMaster mean minus0.10; tie smaller alpha",
+  "validation_sources": 64,
+  "alpha_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25
+  ],
+  "mean_reference_rank": [
+    0.18229166666666669,
+    0.24374999999999974,
+    0.37083333333333307,
+    0.5447916666666672,
+    0.8041666666666665,
+    0.8541666666666661
+  ],
+  "mean_pq": [
+    7.688460893929005,
+    7.758540838956833,
+    7.780280865728855,
+    7.791277885437012,
+    7.780757084488869,
+    7.7425075098872185
+  ],
+  "pq_feasible": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "fixed_alpha": 0.0,
+  "conditions_required": [
+    "HiddenReference",
+    "LowAnchor",
+    "Copy",
+    "SonicMaster",
+    "FixedBlend",
+    "Loudness_DSP"
+  ],
+  "M3_status": "omitted: R2/P1-full and deployable FROZEN_SELECTION unavailable; no target oracle or unapproved refit",
+  "Apollo_status": "optional separate add-on only if full validation and fresh-clip outputs become available before package lock",
+  "DSP_note": "linear gain only; after per-condition loudness matching DSP is expected to coincide with Copy up to quantization, retained as blinded consistency control",
+  "fixed_blend_note": "If locked rule selects alpha0 or1, retain exact endpoint as blinded duplicate; never change alpha for a more interesting result",
+  "clip_seconds": [
+    10,
+    20
+  ],
+  "fade_ms": 10,
+  "loudness_lufs": -23,
+  "common_peak_limit_dbfs": -1,
+  "no_new_model_selection": true,
+  "human_scores_seen": false,
+  "test_scored": false
+}

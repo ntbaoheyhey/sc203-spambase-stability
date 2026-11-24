@@ -1,0 +1,113 @@
+{
+  "config": {
+    "mode": "EXACT",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": true,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1320960
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1320960,
+  "starts": [
+    0
+  ],
+  "n_chunks": 1,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 1.4736638290000315,
+    "inference_s": 1.4818179439999994,
+    "vae_decode_s": 1.8121124360000067,
+    "stitch_s": 0.060341861999972934
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        1,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 0.9989441633224487,
+      "peak": 4.790131568908691,
+      "clamp_hits": 12908,
+      "over_range": 12908,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.1752844601869583,
+      "peak": 0.8918836116790771,
+      "clamp_hits": 0,
+      "over_range": 0,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 4.838059297999962,
+  "run_id": "749f3171f2934259879fae72b4d4a0a3",
+  "mesh": "U10",
+  "nfe": 10,
+  "timesteps": [
+    1.0,
+    0.8999999761581421,
+    0.800000011920929,
+    0.699999988079071,
+    0.6000000238418579,
+    0.5,
+    0.4000000059604645,
+    0.30000001192092896,
+    0.20000000298023224,
+    0.10000000149011612
+  ],
+  "step_widths": [
+    0.10000002384185791,
+    0.10000002384185791,
+    0.10000002384185791,
+    0.10000002384185791,
+    0.10000002384185791,
+    0.10000002384185791,
+    0.10000002384185791,
+    0.10000002384185791,
+    0.10000002384185791,
+    0.10000002384185791
+  ],
+  "sum_dt": 1.000000238418579,
+  "method_patch_sha256": "89b27b72fabadad57a695824d733393ea1b4de478e060831d860f7dd1045d792",
+  "method_restored": true,
+  "export_s": 0.09820053900000403,
+  "arm": "U10",
+  "source_id": "1300045",
+  "selection_half": true,
+  "runtime_scope": "Engine wall includes schedule grid and NFE instrumentation; export added separately",
+  "pipeline_s_including_export": 4.936259836999966
+}

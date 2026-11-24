@@ -1,0 +1,107 @@
+{
+  "utc": "2026-11-08T00:28:49.877120+00:00",
+  "prereg": {
+    "path": "docs/v15/PREREG_v15.md",
+    "sha256": "c84ee82e25fa483a3888b85cd21312fc2bde38ac872eeb291792ccb654925bc6"
+  },
+  "assets": {
+    "path": "outputs/v15_20261107T234821Z/second-model/assets.json",
+    "sha256": "3e39f67dfebf3e8ee7756e6d4869e76e177a734d26df26920b68fcdc69fabf88"
+  },
+  "selected": [
+    "Apollo",
+    "Loudness_DSP"
+  ],
+  "score_columns": [
+    "licence",
+    "checkpoint",
+    "feasibility",
+    "task_match"
+  ],
+  "candidates": [
+    {
+      "name": "Apollo",
+      "scores": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "note": "Official CC-BY-SA-4.0 checkpoint verified; published CPU path; codec restoration, transfer to EQ/dynamics uncertain"
+    },
+    {
+      "name": "AudioSR",
+      "scores": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "note": "MIT; public basic checkpoint; diffusion GPU/CPU cost not benchmarked here; bandwidth task"
+    },
+    {
+      "name": "BABE-2",
+      "scores": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "note": "MIT code; published historical-piano/singing checkpoints not downloaded; iterative blind-filter diffusion cost not verified in budget"
+    },
+    {
+      "name": "VoiceFixer",
+      "scores": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "note": "MIT and published checkpoint, CPU path; speech domain mismatch"
+    },
+    {
+      "name": "Loudness_DSP",
+      "scores": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "note": "No learned checkpoint applicable; implemented deterministic mastering loudness baseline; not universal restoration"
+    }
+  ],
+  "sources_opened": [
+    "https://github.com/JusperLee/Apollo",
+    "https://huggingface.co/JusperLee/Apollo",
+    "https://github.com/haoheliu/versatile_audio_super_resolution",
+    "https://github.com/eloimoliner/BABE2-music-restoration",
+    "https://github.com/haoheliu/voicefixer",
+    "https://www.itu.int/rec/R-REC-BS.1770",
+    "https://github.com/csteinmetz1/pyloudnorm"
+  ],
+  "configuration": {
+    "Apollo": {
+      "sr": 44100,
+      "win": 20,
+      "feature_dim": 256,
+      "layer": 6,
+      "full_file": true,
+      "float32": true,
+      "device": "cpu"
+    },
+    "Loudness_DSP": {
+      "target_lufs": -14,
+      "peak_dbfs": -1,
+      "pyloudnorm": "0.1.1",
+      "filter_class": "K-weighting",
+      "block_size": 0.4,
+      "true_peak_approximation": "scipy resample_poly factor4, plus original sample peak"
+    }
+  },
+  "inference_started": false,
+  "selection_uses_validation_metrics": false,
+  "assumed": [
+    "CPU runtime feasibility from architecture and documented backend; actual timing to follow",
+    "Task transfer may fail; no claim before results"
+  ]
+}

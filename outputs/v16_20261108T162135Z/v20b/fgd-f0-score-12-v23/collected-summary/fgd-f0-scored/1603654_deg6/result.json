@@ -1,0 +1,70 @@
+{
+  "sample_id": "1603654_deg6",
+  "source_id": "1603654",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "comp",
+    "dark"
+  ],
+  "prompt": "Make the audio darker by suppressing the higher frequencies. Reduce the over-compression for a more natural feel.",
+  "clean_sha256": "1a148f9dc649256077bd861eee840bdf36112209b13524e81967aa5819a5e547",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5965587954235937,
+      "visqol": 3.156756966666667
+    },
+    "clean_condition": {
+      "ssim": 0.5965599963298268,
+      "visqol": 3.1566379133333338
+    },
+    "noise_condition": {
+      "ssim": 0.596546955083043,
+      "visqol": 3.15650787
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1603654_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "3185c25a92a6fa4082541a98e74d7ec39040c5a0eedf167b4774237d0950c9cd",
+    "shared_perturbed_latent_sha256": "104dc789b78ccca2bf9022c317cb83f583814f42baaf28ee638c61261fe50f53",
+    "latent_noise_sha256": "05cbf89b67f55d4f719c62337d14dd0576ba7e1c057da869cf3050d4fcd0eb7f",
+    "input_sha256": "a8c5bc19024264caf87153556e3be5314862928eb9dd1c3917ce8b0274049bc6",
+    "clean_condition_sha256": "6bb34a5b7b39d32929246ca71286b22aa46eebab9ba669fccd00734c9cc60f1d",
+    "noise_condition_sha256": "b99cdf0026ac5dbb58cb284f6d9f408d80b3a9dcf5fd5a5a18e66bf487b9660a",
+    "input_rms": 0.08048635080030093,
+    "noise_condition_rms": 0.08048634955738895,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "f73e057e958dcea56dbf7a72f41d3f973a8c8a8fa6c24509fcc3fa37ce88a8f0",
+    "prompt": "Make the audio darker by suppressing the higher frequencies. Reduce the over-compression for a more natural feel.",
+    "rendered_hashes": {
+      "oracle": "1351ee4d83d2c7ec1135c006f28b11403f48a36637125fc16b2abbf7743fd0fd",
+      "clean_condition": "351e4c80dfc5ab565b211567881be28fb3f4d3c7ed1f2fdf466695ec6194f9df",
+      "noise_condition": "bd25519a3bdc41019a60afd9179ee82da1e87d1857b382873178fa83286e83ef"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

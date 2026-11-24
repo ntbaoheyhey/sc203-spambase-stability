@@ -1,0 +1,91 @@
+{
+  "status": "VERIFIED_C3_PAIRED_E2_SUMMARY_INTAKE",
+  "utc": "2026-11-20T13:35:52.306689+00:00",
+  "c3_pin": "48f1445cd322bae7a1184728ad45b72eafeb5be6",
+  "job": "outputs/lanes/c3/jobs/c3-v33-paired-e2-summary-fast-r1",
+  "private_source": {
+    "ref": "vanthinhh/sc203-c3-v33-paired-e2-summary-fast-r1",
+    "id": 146205710,
+    "private": true,
+    "version": 1,
+    "source_sha256": "d464981356d42f2a28c4555b523cf8c9bf4140d35a3e7aca03e727c013f6ee14"
+  },
+  "result_sha256": "453e7f5d2cb1106443322e6d2de500c3a1e953767090099f439640db26a374ad",
+  "result_bytes": 3264358,
+  "canonical_request_sha256": "e307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d",
+  "bootstrap_draws": 10000,
+  "seed": 20261120,
+  "source_hashes": {
+    "src/lanes/c3/aggregate_paired_e2_v33.py": "5e5a8db846deea7e4621e1dc6cd77c2228ffa382e65e9e4c3792f983e4a58eb5"
+  },
+  "tables": 1600,
+  "source_rows": 3020,
+  "n_sources": 4,
+  "n_pairs": 28,
+  "original_score_rows": 168,
+  "arms": [
+    "C_ORACLE_ROUNDTRIP",
+    "IAD_ORACLE_w0250",
+    "IAD_ORACLE_w0500",
+    "IAD_ORACLE_w0750",
+    "IAD_ORACLE_w1000",
+    "DFT0_ORACLE"
+  ],
+  "contrasts": [
+    {
+      "candidate": "C_ORACLE_ROUNDTRIP",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0250",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0500",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0750",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w1000",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "DFT0_ORACLE",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0250",
+      "reference": "DFT0_ORACLE"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0500",
+      "reference": "DFT0_ORACLE"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0750",
+      "reference": "DFT0_ORACLE"
+    },
+    {
+      "candidate": "IAD_ORACLE_w1000",
+      "reference": "DFT0_ORACLE"
+    }
+  ],
+  "original_bindings_retained": true,
+  "source_membership_verified": true,
+  "local_statistical_computation": false,
+  "missing_full_endpoints": [
+    "PQ",
+    "CE",
+    "CU",
+    "PC",
+    "ViSQOL",
+    "vocal supplement",
+    "whole-functional FAD"
+  ],
+  "uncertainty": "n4 source bootstrap exploratory; pointwise intervals, not simultaneous Pareto bands",
+  "selection_performed": false,
+  "pareto_claim": false
+}

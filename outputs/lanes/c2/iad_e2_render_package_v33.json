@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-20T12:19:09.535825+00:00",
+  "static_admission": "PASS",
+  "source_entries": 15,
+  "code_commit": "fc00886143612c8bbe60612423e33ff43e4449ed",
+  "checkpoint_sha256": "eb6b71ecd60803a4ac2e58a0300d751d5d0dd1794a8674050f23d468d02de120",
+  "budget": {
+    "limit_gpu_hours": 100,
+    "external_reserved_gpu_hours": 30.0,
+    "previous_c2_reserved_gpu_hours": 18.0,
+    "candidate_gpu_hours": 1.0,
+    "total_reserved_gpu_hours": 49.0,
+    "bucket": "render_eval",
+    "bucket_total_gpu_hours": 1.0,
+    "previous_runs": [
+      {
+        "id": "c2-iad-e2b-r1",
+        "bucket": "E2b",
+        "gpu_hours": 2.0
+      },
+      {
+        "id": "c2-iad-e3-r1",
+        "bucket": "E3_round1",
+        "gpu_hours": 8.0
+      },
+      {
+        "id": "c2-iad-smoke-r1",
+        "bucket": "E2b",
+        "gpu_hours": 4.0
+      },
+      {
+        "id": "c2-iad-smoke-r2",
+        "bucket": "E2b",
+        "gpu_hours": 4.0
+      }
+    ],
+    "accounting": "Full requested dual-T4 allocation, including failures; no inferred refunds"
+  },
+  "scope": "Metadata and AST only; live admission still required"
+}

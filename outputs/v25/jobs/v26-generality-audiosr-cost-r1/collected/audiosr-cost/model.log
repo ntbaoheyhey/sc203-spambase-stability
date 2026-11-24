@@ -1,0 +1,13 @@
+/kaggle/working/audiosr-runtime/venv/lib/python3.10/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/kaggle/working/audiosr-runtime/venv/lib/python3.10/site-packages/torchaudio/transforms/_transforms.py:580: UserWarning: Argument 'onesided' has been deprecated and has no influence on the behavior of this module.
+  warnings.warn(
+Loading AudioSR: basic
+Loading model on cuda:0
+DiffusionWrapper has 258.20 M params.
+Traceback (most recent call last):
+  File "/kaggle/working/audiosr_cost_model.py", line 152, in <module>
+    main(json.loads(Path(sys.argv[1]).read_text()))
+  File "/kaggle/working/audiosr_cost_model.py", line 148, in main
+    raise RuntimeError('AudioSR cost probe failed; retained model-result.json')
+RuntimeError: AudioSR cost probe failed; retained model-result.json

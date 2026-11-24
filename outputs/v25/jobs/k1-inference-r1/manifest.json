@@ -1,0 +1,437 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-k1-inference-r1",
+  "code_commit": "4628f3d57a7e90f33f6f253c43a58f515c310798",
+  "inputs": [
+    {
+      "ref": "outputs/v25/cohorts/k1_train12.json",
+      "sha256": "416abaa9fefbed4a0e06d9a5973e1b0fff10905a307c518963bb1b504aba99ea"
+    },
+    {
+      "ref": "lquangnhtt/sc203-v25-k1-stage-r1",
+      "sha256": "dbfe4154816726bad5c763438651c5f6896aecc7640eeb738b81394c9b87c37d"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "87070140736f717828e651e76db98ac6fee2e870e856b5b18201c7b0e62d3c1d",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "k0_regeneration_worker.py": "c4a50a15554d65e89702c2d339f16fa8b6085474681e81d4da8a20527a28082e",
+    "k1_inference_worker.py": "df3965b1d2acafc13d3c9c96c369f60f19d00a9a86ea32dfe5cb93ecec717f8c"
+  },
+  "script_sha256": "893fad7a2ef9a36a6168a5d58a357ef73c3a5d034b2e3b36e0d9980c51ea614f",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/RUN_REGISTRY.csv",
+      "bytes": 48130,
+      "sha256": "14dadb773ddc5d0b8f325c610144f4ae97e1d003f80badbec9bca876f92f1de9"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1113625_deg2-S_off.json",
+      "bytes": 2095,
+      "sha256": "7980665a3590160f8e7acd203e2527999d511ff64687492b54216e55110a5a31"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1113625_deg2-S_on.json",
+      "bytes": 1674,
+      "sha256": "dcd7d3dca3c90722b15755705cef1a74b7223e4160d180b25354fabf05571079"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1113625_deg2-exports.json",
+      "bytes": 6831,
+      "sha256": "f0762ffce564377b568ec11d1b3770b157e200e19116a29d3d197b1914d6d16c"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1113625_deg7-S_off.json",
+      "bytes": 2094,
+      "sha256": "ba35c4c06163c8833befeab04ed63fd2f59a7e3a9dda969702bbbc26aa668c07"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1113625_deg7-S_on.json",
+      "bytes": 1672,
+      "sha256": "a314cf45964c59aff562f9fcae9280bf9bc2745289492744919d198cf06f7a69"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1113625_deg7-exports.json",
+      "bytes": 6828,
+      "sha256": "cc24534ee0b1fc9473b70a1709a97255da0cacb53f1f363b736091955979b898"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1194084_deg2-S_off.json",
+      "bytes": 2093,
+      "sha256": "e15c0f383aea07685dcb6f8aa5b42f2fddbe9ce656ba567b414e92af29721da2"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1194084_deg2-S_on.json",
+      "bytes": 1671,
+      "sha256": "e918466e1e3e83a29aed7125733e4ca8de11f98b94ddb1a34c6da39eec5f59d9"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1194084_deg2-exports.json",
+      "bytes": 6826,
+      "sha256": "71c3fe0df23b3792d344b7ba5682e7596f26703cd5755ae970cd1768297277fa"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1194084_deg7-S_off.json",
+      "bytes": 2095,
+      "sha256": "7ee19b76e423f8293fe97ad9819d30c3c319e438071a29392d2e6fe49ea62178"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1194084_deg7-S_on.json",
+      "bytes": 1670,
+      "sha256": "61b4795bbf3fd6a92b75d60102888a237aba80df43934fafc0fc5186c69b6cc5"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1194084_deg7-exports.json",
+      "bytes": 6827,
+      "sha256": "a689e7a3d65edba7f7ff9de8138994450e570a3e6a16e756953f0516acf045ef"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1220664_deg2-S_off.json",
+      "bytes": 2089,
+      "sha256": "1406d47156249f87337dffb8f4e5a520e4ebc717a9a6960cf5fe5b4b8b8b1c61"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1220664_deg2-S_on.json",
+      "bytes": 1672,
+      "sha256": "9e5e3e57fa15faf3ca32cadd888ff8510721b7a4285f2e42209455947fd875f4"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1220664_deg2-exports.json",
+      "bytes": 6826,
+      "sha256": "9015a5811afa65175651cb6beb35c7be8a797fb5acf475fab988057f0dbd5eb0"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1220664_deg6-S_off.json",
+      "bytes": 2094,
+      "sha256": "c9b80a60ae22b2bf2276b41d229e9ba09eac57bb802e9244a43eba5dada03780"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1220664_deg6-S_on.json",
+      "bytes": 1670,
+      "sha256": "94f117b8c016b23d91b2f91d4c278b24aaffd68230e8e485a290b19f90d90607"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1220664_deg6-exports.json",
+      "bytes": 6829,
+      "sha256": "b75217288d0e4f449a803d46196e30afb1b7db13738a3473552ed640a67e9d43"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1362751_deg2-S_off.json",
+      "bytes": 2100,
+      "sha256": "62015847ea4b5c6a977a75fb82b1d3e6333f1e0dbf44b87f0779d4717dd6bb24"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1362751_deg2-S_on.json",
+      "bytes": 1677,
+      "sha256": "0fed65bf09e75304c16be9124a44a64606c430a4260036140345fa73b8b1dbe7"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1362751_deg2-exports.json",
+      "bytes": 6839,
+      "sha256": "e5871503a684da52007e6ae268bb9e50e19bcecd143ecf8a9ac3cf94c7d9ec0f"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1362751_deg5-S_off.json",
+      "bytes": 2097,
+      "sha256": "7b62fce4cfa81b4260296c617f2ac8c7eecfe90421921a9b908eeae1a4f7901d"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1362751_deg5-S_on.json",
+      "bytes": 1674,
+      "sha256": "9b619c4bacbe1bf05055eecac9bf916cf9c45a25f6925fec9c7e6767b48e4de3"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1362751_deg5-exports.json",
+      "bytes": 6833,
+      "sha256": "ac2bf3fa990445584dccc19b99b419222cbedf95d316be039209c005d5f6a547"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1441408_deg3-S_off.json",
+      "bytes": 2098,
+      "sha256": "17557d333ff689bc0d2cbf626dfefe929a2c69b1a2491ac3fcca5a6dacbd3091"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1441408_deg3-S_on.json",
+      "bytes": 1675,
+      "sha256": "072097dc0e25813b085dd0dea47fe8523447a4b1baddbf45cb1a9382eae27e96"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1441408_deg3-exports.json",
+      "bytes": 6838,
+      "sha256": "79cf3ca0e6ffa90e9c0986e0e36dc8c9e00dcd298bb8726228078bc9c4f8bb88"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1441408_deg6-S_off.json",
+      "bytes": 2095,
+      "sha256": "72de787b5679d1ac91797b3039f9eb650d151d485a2de9590b1ff824d2ddfa1f"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1441408_deg6-S_on.json",
+      "bytes": 1670,
+      "sha256": "593ff11497cff8beda9d00f6acd8863c9edfc066e75ab940abd5895b93bfccaa"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1441408_deg6-exports.json",
+      "bytes": 6830,
+      "sha256": "c95b39d8da2596369841def01264dddd1e783b0cac003517b3ef38d3162b37bd"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1455561_deg3-S_off.json",
+      "bytes": 2095,
+      "sha256": "670654142272e0e75b49fd19b2e4028c691e8417c17366207e6ce552359df98c"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1455561_deg3-S_on.json",
+      "bytes": 1671,
+      "sha256": "9197dfa878e721a9d9d2d70945d42a6f0f3027884e5c138ddad46a412a9b7f03"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1455561_deg3-exports.json",
+      "bytes": 6828,
+      "sha256": "e40e822082c88794970d97edb3fd8863d83f7d10d4fe37173f6cdc28c71e62dc"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1455561_deg5-S_off.json",
+      "bytes": 2093,
+      "sha256": "f754c2a1440dabecb424a17ac4b409fd397145400b7d25db943518df1d39f924"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1455561_deg5-S_on.json",
+      "bytes": 1674,
+      "sha256": "9382810ab119292a4794a0250953c9a58e9a272522c4e499c3b6f430876cba47"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1455561_deg5-exports.json",
+      "bytes": 6829,
+      "sha256": "7632895e027d2b72217f111a4ad9d3b832b68c7a0242ad7e6d8853752bb87088"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1467741_deg2-S_off.json",
+      "bytes": 2095,
+      "sha256": "0c6b3fb7fdd3d062bcf96ca069d5053f4fe14785516325b38e45a72c604eb6f8"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1467741_deg2-S_on.json",
+      "bytes": 1675,
+      "sha256": "0649452daf5bfcfcc088a99d2ed492e0a64a9905ccbc6cdad688d2a4ebc18b05"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1467741_deg2-exports.json",
+      "bytes": 6835,
+      "sha256": "b37aeaafb59be840937de7954d4ab2f5de1130b2d781dad7affa891d873b1744"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1467741_deg6-S_off.json",
+      "bytes": 2090,
+      "sha256": "1142de969c98cec6364e5a00ab0bdf54115caf51efd4dfd6c93ad89561f160d4"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1467741_deg6-S_on.json",
+      "bytes": 1670,
+      "sha256": "3f847ebfa297f8fbe9f6b0264f167bcca96dcf220966de5cace17bd144e658a5"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1467741_deg6-exports.json",
+      "bytes": 6825,
+      "sha256": "61d61d95ace656822cbf53209fd7f358b7cf4a70eefe949208fd9e7f016902ec"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1898323_deg4-S_off.json",
+      "bytes": 2091,
+      "sha256": "74ac4e0e15cced8c3cac279ec12977ad438e6d0c8d1ff2849920bb35fa81b98c"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1898323_deg4-S_on.json",
+      "bytes": 1671,
+      "sha256": "7da3177899dd581d960ccd5dcb6b2d6ae95e414183e7ecc36b99e45c7856a356"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1898323_deg4-exports.json",
+      "bytes": 6827,
+      "sha256": "ed02afe30d6e0b21d66e20ea77a2b5695004774ab6d7e3fa9b9a91271970b852"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1898323_deg7-S_off.json",
+      "bytes": 2099,
+      "sha256": "91981cea4ec234b06c7445076e25bb89965bb30a1c9032cc14d3b5029766e645"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1898323_deg7-S_on.json",
+      "bytes": 1673,
+      "sha256": "3c711b055b66d9189c7ef73b73862deb78220a3043902819cf9a8fe74093b081"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1898323_deg7-exports.json",
+      "bytes": 6837,
+      "sha256": "58dc51843c9a02149def1a051aee62d4a22cc75379a75565feed9c6cd7f29602"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1912412_deg1-S_off.json",
+      "bytes": 2095,
+      "sha256": "de23100d5429bc03bae62ec84cac7c88644514617e84425b8a8c3f9c1206b2c6"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1912412_deg1-S_on.json",
+      "bytes": 1673,
+      "sha256": "640f679d5290117e7f73595956ee05835392b0b03bd3975ff566cdcfaad5e34c"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1912412_deg1-exports.json",
+      "bytes": 6833,
+      "sha256": "d0434a9940dc1256d5e7b5154843c137dfd9dbd8b1a650a512774396f0cb2509"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1912412_deg6-S_off.json",
+      "bytes": 2097,
+      "sha256": "d65b66df39617bf928e0c384300739384640eddbe3cc72b3819e2a511d83a1e2"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1912412_deg6-S_on.json",
+      "bytes": 1674,
+      "sha256": "31f28178881e2bbaabf640673a92fc8c0ba08a93c1c5ab1cb6967d05ba769c24"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1912412_deg6-exports.json",
+      "bytes": 6836,
+      "sha256": "7ba1a5a288b3a20ad56103e1306627cab9621735fd7d6777c8e29f42914aaa5d"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1970804_deg4-S_off.json",
+      "bytes": 2100,
+      "sha256": "d41bd579617af4014d4ab0422476e74353278f618aed348e5fd2c8b20e6bf59a"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1970804_deg4-S_on.json",
+      "bytes": 1675,
+      "sha256": "6e704976b1a70acb35e42ff02e8a863d86c48ee9823780af13aa4418672dfbde"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1970804_deg4-exports.json",
+      "bytes": 6840,
+      "sha256": "59b5efa304fdcc66fb2df6c03afed81203db03dd3dc958ce9adf84c4be5d3961"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1970804_deg7-S_off.json",
+      "bytes": 2099,
+      "sha256": "af3e6f4fef6561bd9757d5d8706f95cb70e006bcd83ae590cb5b91217405f1a3"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1970804_deg7-S_on.json",
+      "bytes": 1677,
+      "sha256": "57022738f3eebbcc15de065a051ebd491380357f8d78eb80738b7d6683e4f2c5"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/1970804_deg7-exports.json",
+      "bytes": 6841,
+      "sha256": "8aec719d3bf987b41ac4270433e2b12236098960fd6525bbb74325f2cab1e03c"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2154021_deg3-S_off.json",
+      "bytes": 2095,
+      "sha256": "77c8b96bd95a5293cf8bc31cf650a6cdc3e10c201359116db2a055d60afdb89b"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2154021_deg3-S_on.json",
+      "bytes": 1672,
+      "sha256": "99b7c6dd7dd82c7da053943390cb70d556afaa557ea095d8ce2ad0ca34999d75"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2154021_deg3-exports.json",
+      "bytes": 6829,
+      "sha256": "4fd45ef52a6d108c9069a2857ba9730b26056e755174800a7cb368e56da1af5c"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2154021_deg5-S_off.json",
+      "bytes": 2093,
+      "sha256": "c50684b821073e2df1a79ca96dbe2f4881dadf8142661bd358522fe5117add7f"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2154021_deg5-S_on.json",
+      "bytes": 1672,
+      "sha256": "4fe1bf654c32892ce41fc61ab151070a68064ba286d4d290bcd4e8e622524c03"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2154021_deg5-exports.json",
+      "bytes": 6827,
+      "sha256": "ff04dbe51c54051a49f5f967369eb0d5fc7d9fca900d786187276462dcc63174"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2228284_deg2-S_off.json",
+      "bytes": 2096,
+      "sha256": "1d137a0dc8e807ba84f56e4400edd54e1ea927838e369e86c4885efb311d89c7"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2228284_deg2-S_on.json",
+      "bytes": 1668,
+      "sha256": "cff9ac744b17ecf8c6c837d95038472e35dba882e1c0bd828a102113b3e50e23"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2228284_deg2-exports.json",
+      "bytes": 6826,
+      "sha256": "65a6db0853bf21fbbf67ed2cff5211b06924943ff083e683a42ff0d58768b110"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2228284_deg5-S_off.json",
+      "bytes": 2094,
+      "sha256": "f7815d999ebc2d250706f985cc2b900d609648e860361286bf5f269608bbc1ea"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2228284_deg5-S_on.json",
+      "bytes": 1671,
+      "sha256": "bca0e232a4eed16bec8bad324688734d51478cb343c9d3f9fa9ee6636725fbee"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/records/2228284_deg5-exports.json",
+      "bytes": 6827,
+      "sha256": "fbb0f3a9abf3ccedbeece8b2b439be63f7b630e62bf79a143a61657ac4d7c2bd"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/result.json",
+      "bytes": 187310,
+      "sha256": "f9a12c411f0e2a491a18daf776b74aad9c839553b079ed0a152bf7fa70a1cb1f"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/worker0.json",
+      "bytes": 93433,
+      "sha256": "03493144a2daeb0a82c5b260a66796df6ff70d55d1c6774e73727144f21e3d02"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/k1-inference/worker1.json",
+      "bytes": 93424,
+      "sha256": "1c7d086d5de658094c0d3d737bcab53d0856cd865a388dc2511d8700a83c766e"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-inference-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-15T11:32:12.181594+00:00",
+  "end_utc": "2026-11-15T13:35:11.020660+00:00",
+  "gpu_hours": 0.1739806919288889,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 600,
+  "attempt": 1,
+  "created_utc": "2026-11-15T11:25:23.719105+00:00",
+  "result_path": "k1-inference/result.json",
+  "collect_roots": [
+    "k1-inference",
+    "runtime-lock.json"
+  ],
+  "quota_before": {
+    "observed_utc": "2026-11-15T11:32:12.181529+00:00",
+    "used_hours": 9.05237990638889,
+    "reserved_hours": 0.0,
+    "available_hours": 20.947620093611114
+  },
+  "version": 1,
+  "kernel_id": 145184014,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T13:34:38.004327+00:00"
+}

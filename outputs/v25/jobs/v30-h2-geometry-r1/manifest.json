@@ -1,0 +1,107 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-v30-h2-geometry-r1",
+  "code_commit": "956ffd4f8da4c58163224b24b7e21e753d57f9af",
+  "inputs": [
+    {
+      "ref": "docs/v30/prereg/H2.md",
+      "sha256": "a922df68918d41fd2e7840437b19cff221c6c148666c233617c85642b81104fa"
+    },
+    {
+      "ref": "scripts/v30/h2_geometry_worker.py",
+      "sha256": "dd1a0c3967255ba51a11e81688bd40424feed0f3cbfb5f03534b582bcf4fba83"
+    },
+    {
+      "ref": "scripts/v30/prepare_h2_geometry.py",
+      "sha256": "593fcfa5bbd7068b1533c4e2774522f4aebaf21355bf08ec39a73ae7c52cf5dd"
+    },
+    {
+      "ref": "docs/v30/REQUEST_v30.md",
+      "sha256": "47c095ed4a4599d38bc77f332dba9b2c6c717e711d0772d1a1b5a8d31a0586c5"
+    },
+    {
+      "ref": "src/v25/engine/core.py",
+      "sha256": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb"
+    },
+    {
+      "ref": "outputs/v30/provenance/upstream_pr5/readback.json",
+      "sha256": "b0d35f81d87ad56df18285a9f7804053bcab6b8ceffd50f8e5ad410f5ba88ce9"
+    }
+  ],
+  "source_hashes": {
+    "h2_geometry_worker.py": "dd1a0c3967255ba51a11e81688bd40424feed0f3cbfb5f03534b582bcf4fba83"
+  },
+  "script_sha256": "c7aeb9314f8018ff6c3752b0749046ff36760595ddcec46d4b69ad1518cd3c1a",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v30-h2-geometry-r1/collected/h2-geometry/result.json",
+      "bytes": 13591,
+      "sha256": "b476deb94f68bcabaca4495abf6cc1b9daaa8bd41d0380a39a283c2b55663c80"
+    }
+  ],
+  "start_utc": "2026-11-19T07:06:50.546577+00:00",
+  "end_utc": "2026-11-19T07:09:08.501449+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.009578834921388888,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 7200,
+  "attempt": 1,
+  "created_utc": "2026-11-19T07:05:14.756435+00:00",
+  "source_ids": [],
+  "result_path": "h2-geometry/result.json",
+  "collect_roots": [
+    "h2-geometry"
+  ],
+  "study": "H2",
+  "phase": "geometry",
+  "v30_authority": "docs/v30/prereg/H2.md",
+  "prereg_sha256": "a922df68918d41fd2e7840437b19cff221c6c148666c233617c85642b81104fa",
+  "new_test_compute": false,
+  "data_scope": "external_duration_metadata",
+  "model_calls": 0,
+  "metric_calls": 0,
+  "submission_commit": "41715ddf2777b201d60dcc4c8bbd374858c2e6f6",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T07:06:47.413281+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T07:06:50.546563+00:00",
+    "kernel_ref": "hoangan269/sc203-v30-h2-geometry-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 1,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145934869,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T07:09:04.119702+00:00",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-v30-h2-geometry-r1",
+    "bytes": 889,
+    "sha256": "ba1f8a2ac34f2fb4cc926d748eecafa4fab771cbacc8e02593a75d4ba20f30cc",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [
+    {
+      "path": "h2-geometry/duration-census.csv",
+      "kernel_ref": "hoangan269/sc203-v30-h2-geometry-r1",
+      "bytes": 8509495,
+      "sha256": "09d8e8bfce2a3c8eb96fff44af3572de525f695cbe42bf4013f707432727080f",
+      "reason": "metadata_at_or_above_5MB_kept_on_Kaggle"
+    }
+  ]
+}

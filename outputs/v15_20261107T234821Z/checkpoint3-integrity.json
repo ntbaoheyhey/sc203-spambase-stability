@@ -1,0 +1,103 @@
+{
+  "utc": "2026-11-08T02:06:40.450438+00:00",
+  "status": "PASS",
+  "head": "ca2f3cdeaec896299f4b1f04d16f88d049a3f1e9",
+  "locks": [
+    {
+      "path": "docs/v11/PREREG_v11.md",
+      "sha256": "5771de80a3870902e44db1c7fd21214ae5510e6652b2266bbf8fce81ce709232",
+      "expected": "5771de80a3870902e44db1c7fd21214ae5510e6652b2266bbf8fce81ce709232"
+    },
+    {
+      "path": "docs/v12/PREREG_v12.md",
+      "sha256": "fc2502d78cfba18952fc8c4a9fee93f12da9a2d5d57e93d3ed30973d9f680359",
+      "expected": "fc2502d78cfba18952fc8c4a9fee93f12da9a2d5d57e93d3ed30973d9f680359"
+    },
+    {
+      "path": "outputs/v11_20261107T134644Z/split-final.json",
+      "sha256": "7ea91bab684e62cedd53aaba3063a2f6aeb0ab69b3bdc9395e72e3a783f7b022",
+      "expected": "7ea91bab684e62cedd53aaba3063a2f6aeb0ab69b3bdc9395e72e3a783f7b022"
+    }
+  ],
+  "monday_files_preserved": 19,
+  "registry_pins_checked": 695,
+  "registry_errors": [],
+  "registry_append_only": [
+    {
+      "path": "registry/runs.jsonl",
+      "append_only_vs_head": true
+    },
+    {
+      "path": "registry/v14-runs.jsonl",
+      "append_only_vs_head": true
+    },
+    {
+      "path": "registry/v15-runs.jsonl",
+      "append_only_vs_head": true
+    }
+  ],
+  "launch_script_hash_differences": [],
+  "stop": false,
+  "new_s1_or_mps_permission": false,
+  "new_gpu_submission_this_resume": false,
+  "final_z": false,
+  "scoring_receipt": {
+    "path": "outputs/v15_20261107T234821Z/second-model/apollo-t4-results/Apollo_T4-complete.json",
+    "sha256": "e073ff9c0a432f299231e801629673be1200d8ce1dbd175b641017d35b9949ab"
+  },
+  "statistics_receipt": {
+    "path": "outputs/v15_20261107T234821Z/statistics-second-t4-complete/result.json",
+    "sha256": "9bd5945361fe1d900a59f5e08e2be4e7907650fd404ea6ea20226ddea649613f"
+  },
+  "addendum_qa": {
+    "path": "docs/v15/monday_addendum/QA_CHECK.json",
+    "sha256": "5c74442931509213d8dcd72b4f8812b6bda00d1c445bf413a4b57b2dd7624f29"
+  },
+  "prior_test_resolution": "Full suite: 305 passed, 2 failed from missing child PYTHONPATH; both passed under PYTHONPATH=src. Remote SDK tests separately passed. No scientific thresholds changed.",
+  "test_evidence": [
+    {
+      "path": "outputs/v15_20261107T234821Z/resume2-full-tests-result.json",
+      "sha256": "5687aa183bdd7c059db15e30a3fb8cef6cc62df380ac921663f2db7b9b181b0c"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/resume2-pareto-env-check-result.json",
+      "sha256": "9347db51b52d29095193a6b3c0ec757ebdcb71f25de60b1bb94b69ba3565ac87"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/resume2-dataset-tests-result.json",
+      "sha256": "5fb2f38334f9404738aa6e9e03cb72a320471b338e63e4f4537a8275bb5f8ca6"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/resume2-kaggle-offline-tests-result.json",
+      "sha256": "5fc776f903426080b5a8ffb6b148505262a3b87a392a8fb4068972a9e2dd66ec"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/resume-listening-integrity-tests-result.json",
+      "sha256": "0ed900b198e8195aaa03077184040bca7639e055bc47057b1e119a2b1be5ffb1"
+    }
+  ],
+  "network_this_resume": [
+    {
+      "operation": "Kaggle read/status/output download/quota",
+      "command": "KAGGLE_CONFIG_DIR=<HOME>/.config/sc203 .qa/v15-remote/bin/python scripts/v15/reconcile_apollo_allocator.py",
+      "receipt": "outputs/v15_20261107T234821Z/second-model/gpu-attempt-a2/reconcile-20261108T015805Z/result.json"
+    },
+    {
+      "operation": "GitHub get_pr_info",
+      "repository": "ntbaoheyhey/sc203-spambase-stability",
+      "pr": 4,
+      "receipt": "outputs/v15_20261107T234821Z/resume3-pr-read-correction.json"
+    },
+    {
+      "operation": "Codex attach existing PR artifact",
+      "url": "https://github.com/ntbaoheyhey/sc203-spambase-stability/pull/4"
+    },
+    {
+      "operation": "Artifact operation marker",
+      "kind": "create",
+      "format": "pdf",
+      "expected_count": 1,
+      "successful_calls": 1
+    }
+  ]
+}

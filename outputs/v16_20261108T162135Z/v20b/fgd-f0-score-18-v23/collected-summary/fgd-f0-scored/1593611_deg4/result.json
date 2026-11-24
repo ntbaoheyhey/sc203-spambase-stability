@@ -1,0 +1,69 @@
+{
+  "sample_id": "1593611_deg4",
+  "source_id": "1593611",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "boom"
+  ],
+  "prompt": "Reinforce the low frequencies for more energy.",
+  "clean_sha256": "a50cf2c8e1bda651fbbf867f5b3a2115e914843fffe2482f1136d4f6983c3bb7",
+  "scores": {
+    "oracle": {
+      "ssim": 0.49187094616038074,
+      "visqol": 3.326988763333333
+    },
+    "clean_condition": {
+      "ssim": 0.4918708549245625,
+      "visqol": 3.327006486666667
+    },
+    "noise_condition": {
+      "ssim": 0.4918649982057283,
+      "visqol": 3.3270362466666668
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1593611_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "c3ed78af6e6afe678516c5bf70bfb3ccee46597bf315bc44815ecaf3c435eee0",
+    "shared_perturbed_latent_sha256": "1070bedc37bb46b5381217baba9a72926bb1e26384e51ca02e9945008709336a",
+    "latent_noise_sha256": "0506a2399a6c5fc5015b4636ecefc8138387f4c04b0cc46860554e46ab60ce48",
+    "input_sha256": "3f2ed6e184c0868ff3c8aa492f5b729c1585fa6fc2a05aeee68a76bf2bf433ea",
+    "clean_condition_sha256": "7e74e5ff0d00bbd03953aa0e55da74d9f19a7fc3454b42f0d987fa299280cd3b",
+    "noise_condition_sha256": "c8061f7349be64dfa57a28caf436ba7ebd6c158ef29aff4bd5a6e13f29a3b3ba",
+    "input_rms": 0.09915629846394088,
+    "noise_condition_rms": 0.09915629766436164,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "77a4a242b707a474e58465b127d66c99bec5382879dd4879fd8d1cffd7feda9b",
+    "prompt": "Reinforce the low frequencies for more energy.",
+    "rendered_hashes": {
+      "oracle": "eb06afcb24c280e042139d40086460e642f46a263d5adc1ac4f192d9a1edd090",
+      "clean_condition": "d8f8eab7cac471f6de4e7abe7dac124250018424ed56a7b982f2306bf97d0ea0",
+      "noise_condition": "70f1c12b2bfc22928e5069da29fd51458c7af0934456f710f1c9dad6c97a27d6"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

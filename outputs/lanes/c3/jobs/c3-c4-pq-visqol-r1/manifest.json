@@ -1,0 +1,125 @@
+{
+  "job": "c3-c4-pq-visqol-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-c4-pq-visqol-r1",
+  "status": "ERROR",
+  "created_utc": "2026-11-20T04:02:18.523341+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "cd232a0608588ca73fbceedbf7673e753fcf87daa0ccde37ed0a09c21757b2bf",
+  "private_verified": true,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-c4-mel-kl-r2/payload.json.gz",
+      "sha256": "2b61b571c31360b18992b7271eba2db205093facb7601d05c2e0939d44e99435"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-waveforms-raw-r3/payload.json.gz",
+      "sha256": "99595852125b01f13381886b09cc6f4eb02fec39c60541e8f243234bf637a808"
+    },
+    {
+      "ref": "docs/lanes/c3/C4_PQ_VISQOL_CONTRACT.md",
+      "sha256": "42ed99d61020067183728c8a9b77944f760bff43ad39b38164f511850ff49d23"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c4_remote_rows.json",
+      "sha256": "692cdd97e1c1c8ee4d81d243dde2d96556024f9be8f960b8c1c9454244a9c640"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c4_scalar_verified.json",
+      "sha256": "835dfa5a3306e83f418016e5d83c763e7210e9259e46485b9b4f90351144ae0f"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/v3_input_access.json",
+      "sha256": "01e21260844e6414ef786c32a8e5d98f60540caf89bf42ee39d565f0f6237874"
+    },
+    {
+      "ref": "docs/lanes/c3/V3_BUILD_REPAIR.md",
+      "sha256": "a07da6e71ec1e9247246654179055e139da547d28e848f2773405cca38f9d9da"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/verify_waveforms.py": "6782256cc0f225c45644cbb0fd0379c1bd55fcd3f07e4c231eda272d81f71640",
+    "src/lanes/c3/verify_c4_scalar.py": "9d01f93ba33e437e56dfc0a8a8d8164b4eb88f82a5af8a27f2e084363b0445bb",
+    "src/lanes/c3/verify_c4_pq_visqol.py": "1b864b7a1ee10fd05d425aca66185590585113dbc804ece7d30924bc43908569",
+    "scripts/lanes/c3/prepare_c4_pq_visqol.py": "1742552002a07843ace0913862ca961529cb34621e080c233f0920a7527697e8"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 3,
+  "collect_roots": [
+    "c3-c4-pq-visqol"
+  ],
+  "result_path": "c3-c4-pq-visqol/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "55ba3bf0fd6ce5548a575c630c6ebd332db2d218",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:04:21.914139+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r3",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:04:23.552714+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-c4-pq-visqol-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 41,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:05:18.011806+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 71,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-waveforms-raw-r3",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T04:05:18.032899+00:00",
+  "version": 1,
+  "kernel_id": 146119227,
+  "last_checked_utc": "2026-11-20T04:26:52.813487+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-c4-pq-visqol-r1",
+    "bytes": 1345091,
+    "sha256": "cbd2ecebc0b3a838570d3defd3bf8c06478c7fefb6f277063dec2675bd5b3fe3",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T04:26:53.767113+00:00",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
+  "local_log_preservation": {
+    "original_path": "outputs/lanes/c3/jobs/c3-c4-pq-visqol-r1/kernel-original.log.gz",
+    "original_sha256": "cbd2ecebc0b3a838570d3defd3bf8c06478c7fefb6f277063dec2675bd5b3fe3",
+    "gzip_sha256": "1d4347c5917e3c58e43b0b221801db0fbd9caff1441b9f41332cca9bb2181fe9",
+    "display_path": "outputs/lanes/c3/jobs/c3-c4-pq-visqol-r1/kernel.log",
+    "display_sha256": "3b04ab6fbcdc9cd6f644eb0ffffc19609e037af7f8227faf8ababf6cf3b8ff01",
+    "path_labels_only": true
+  }
+}

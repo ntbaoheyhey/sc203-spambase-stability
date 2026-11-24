@@ -1,0 +1,11 @@
+# W5 — ghép các arms về owner thực thi, 16/11/2026
+
+Vấn đề đã kiểm bằng bindings: nhiều nguồn có C/X/Cv ở owner khác V/S. Listing riêng từng owner không chứng minh một scorer có thể đọc cả năm arms. Không thử sửa sharing hoặc mặc định private cross-owner access.
+
+Nguồn đã mở: [Kaggle dataset commands](https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets.md), [Kaggle API implementation](https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/src/kaggle/api/kaggle_api_extended.py), [Google Cloud signed URLs](https://docs.cloud.google.com/storage/docs/access-control/signed-urls), [hashlib](https://docs.python.org/3/library/hashlib.html). Implementation nội bộ đã đọc: prepare_w5_transport.py, prepare_mentor_transport.py và mentor_transport_worker.py. Dataset private là trạng thái phải readback; signed URLs là quyền truy cập tạm thời, chỉ lưu ở descriptor private/.qa, không log/commit.
+
+Thiết kế trước chuyển: mỗi source giữ nguyên bảy variants; owner thực thi là owner đang giữ S của cả bảy. Nếu S phân tán thì dừng routing của nguồn đó để giải quyết tường minh, không chọn theo quality. C/Cv aliases cùng SHA được chọn canonical ưu tiên pin cùng owner, sau đó thứ tự ref/path; X/V/S giữ exact pin từng variant. Chỉ chuyển pins ở owner khác, dedupe theo ref/path/SHA; path đích dùng SHA256(ref + path) để tránh đè basename. Không thay audio, không đọc outcome hoặc mở10 reserve. Đây là mentor transport, không phải Phase A staging.
+
+Mapping phải bao phủ đúng154 TRAIN sources/1.078 variants/5.390 arm bindings; cohort, source, source SHA và header giữ nguyên. Mapping chỉ là metadata, chưa PASS cho transport. Job chuyển dùng nguyên worker đã COMPLETE cho164 no-vocal files: GET→size/SHA→PUT trên Kaggle. Finalize chỉ sau đủ receipts và private readback; CREATE_INTENT chặn tạo trùng. Mac chỉ metadata/HTTP headers, không audio/model body. Kiểm finite/common support và adopted pair vẫn nằm ở scorer, không suy từ transport.
+
+Loại bỏ: tải waveform về Mac, tạo lại V/S/Cv, stage lại Phase A, gộp source variants như independent observations, hoặc gọi W5 replication COMPLETE khi mới chuyển xong file. Falsifier: thiếu/duplicate binding, source ngoài eligible, SHA/header mismatch, target không private hoặc receipt chưa đủ → chặn branch tương ứng, giữ evidence.

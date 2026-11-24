@@ -1,0 +1,149 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v25-a-sweep-p11-aajayagh-r1",
+  "code_commit": "511d72f27a226d5e3fe8a8f6e0149af2e2e61b33",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json",
+      "sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_train64.json",
+      "sha256": "951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-stage-aajayagh-r4/collected/a-stage/result.json",
+      "sha256": "0cbe95c0850492adf6620349e3ec2070c5cc8f8b94199b31165155d66429aaaa"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "a_inference_worker.py": "99b42bf120e8d6f0ca13822900e54caa7537a2c116975552d1b4f36758111559",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1"
+  },
+  "script_sha256": "f212d09b6b34731f06c609f4dba9899c565473195f9c8850949298d06937cd7b",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-sweep-p11-aajayagh-r1/collected/a-inference/RUN_REGISTRY.csv",
+      "bytes": 318069,
+      "sha256": "804b1d9cf4d87c27a085a72bee9dba8ae438c00e6b9393ba54343e6486c2e33c"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p11-aajayagh-r1/collected/a-inference/result.json",
+      "bytes": 1597165,
+      "sha256": "4c008daff66894709cc74a32e6efb86c7071ec49d7134d28c950a09ac394f206"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p11-aajayagh-r1/collected/a-inference/worker0.json",
+      "bytes": 798481,
+      "sha256": "3ec6c66acdeb072bb86eabc57f9341c57a15689a6623a810ac931501641b40e4"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p11-aajayagh-r1/collected/a-inference/worker0.jsonl",
+      "bytes": 516474,
+      "sha256": "d1b3c857cfb6b363617f7dd411827c2ccffafa3e81ab7badc7c03173d8115d2c"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p11-aajayagh-r1/collected/a-inference/worker1.json",
+      "bytes": 798377,
+      "sha256": "a48de392ea9c7bc446c23a9fa1022d2bd7882cd99ec069eb66ccb5d02970d70d"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p11-aajayagh-r1/collected/a-inference/worker1.jsonl",
+      "bytes": 516369,
+      "sha256": "fa179dbe5cbc2debc6081a659ae86a79b0b17ee37546d2e7cc970e076d5c7960"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p11-aajayagh-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-16T05:40:03.909762+00:00",
+  "end_utc": "2026-11-16T06:06:33.923087+00:00",
+  "gpu_hours": 0.7828413630122221,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 3060,
+  "attempt": 1,
+  "created_utc": "2026-11-15T17:19:10.804996+00:00",
+  "result_path": "a-inference/result.json",
+  "collect_roots": [
+    "a-inference",
+    "runtime-lock.json"
+  ],
+  "phase_a_contract": {
+    "path": "outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json",
+    "sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b",
+    "job_index": 11,
+    "budget_quota_hours": 32
+  },
+  "phase": "sweep",
+  "config_ids": [
+    "J12",
+    "O13",
+    "O14",
+    "O15",
+    "O16",
+    "O17",
+    "O18",
+    "O20",
+    "O21"
+  ],
+  "phase_a_repair": {
+    "result_path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/a-fp16-smoke/result.json",
+    "sha256": "1418c73ec0844e5e561ae84ce3f4860c2997903d3dd72025dfbddaaabe0b77ae",
+    "budget_tests_path": "outputs/v25/jobs/a-budget-tests-r1/collected/a-budget-tests/result.json",
+    "budget_tests_sha256": "2155a532b5fbb3d05302f10293f54a63bd3c0a28132708cdc5a8de646f2ed112"
+  },
+  "phase_a_total_reservation_quota_hours": 31.186251956944446,
+  "submission_commit": "495dc71b368bcb56b76caea66447fba8bfab086e",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T05:40:03.280234+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p10-aajayagh-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T05:40:03.909625+00:00",
+    "used_hours": 8.913175482777778,
+    "reserved_hours": 0.0,
+    "available_hours": 21.086824517222222
+  },
+  "quota_hours_cap": 0.85,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145332894,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T06:06:04.967992+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T06:06:04.968109+00:00",
+    "used_hours": 9.754079070277777,
+    "reserved_hours": 0.0,
+    "available_hours": 20.24592092972222
+  },
+  "account_quota_used_delta_hours": 0.8409035874999997,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v25-a-sweep-p11-aajayagh-r1",
+    "bytes": 3896813,
+    "sha256": "0366b71d94335368b2cbdadd3793e5bfd10eb145c3dbd5915d6eb7c2eea733fb",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

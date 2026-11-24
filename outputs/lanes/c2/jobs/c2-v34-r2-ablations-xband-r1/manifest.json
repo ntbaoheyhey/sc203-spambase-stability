@@ -1,0 +1,75 @@
+{
+  "lane": "C2",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "account": "vientaifjs",
+  "kernel_ref": "vientaifjs/sc203-c2-v34-r2-ablations-xband-r1",
+  "purpose": "Compare xband fidelity and cosine error at matched PQ against E3 and frozen blend",
+  "planned_sources": 8,
+  "data_scope": "DEV_FIT",
+  "claim_id": "H-C1",
+  "code_commit": "5b9f4691aa1088f0284ed3f3f56be0d6085fd21a",
+  "script_sha256": "25ac733f50764287c180c28b4d43bf8983319bd24f5cd0d33eb13cb0981f25a6",
+  "timeout_s": 1200,
+  "status": "COMPLETE",
+  "created_utc": "2026-11-21T22:35:45.196577+00:00",
+  "result_path": "round2-xband/result.json",
+  "collect_roots": [
+    "round2-xband"
+  ],
+  "collect_paths": [
+    "round2-xband/result.json",
+    "round2-xband/full_vs_e3.csv",
+    "round2-xband/full_vs_no_prompt.csv",
+    "round2-xband/full_vs_no_vocal.csv",
+    "round2-xband/full_vs_blend16.csv",
+    "round2-xband/e3_vs_blend16.csv"
+  ],
+  "start_utc": "2026-11-21T22:49:17.067427+00:00",
+  "version": 1,
+  "kernel_id": 146510707,
+  "last_checked_utc": "2026-11-21T22:50:39.806969+00:00",
+  "remote_log": {
+    "kernel_ref": "vientaifjs/sc203-c2-v34-r2-ablations-xband-r1",
+    "bytes": 800,
+    "sha256": "84acecada1119471dd19676e35bd21cebe203005b7f5f86630ce47d00239f8e5",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/e3_vs_blend16.csv",
+      "bytes": 4428,
+      "sha256": "ae099fb693edd3e4f67e1e3fc87601434ba648f5a18c291d66951fc0784fec0d"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_blend16.csv",
+      "bytes": 4329,
+      "sha256": "b114a1eff859a8b3bb19e7e8444bdb80fc620c4f24c031f469cf0fbb9512e244"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_e3.csv",
+      "bytes": 4371,
+      "sha256": "bbd1406b1dbaadb1d76c33eefc77c4ba7a331856b1d07c03967a759dfefc7894"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_no_prompt.csv",
+      "bytes": 4894,
+      "sha256": "6e2224299c23f26b6b55301eedc0c2550d927b2b79534fb0e608879ea88e47d5"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/full_vs_no_vocal.csv",
+      "bytes": 4761,
+      "sha256": "4118923322f6dc8fe7c1cce72af42fc8fd1ec8e67cdf29954d2b29c199b349d8"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v34-r2-ablations-xband-r1/collected/round2-xband/result.json",
+      "bytes": 1215,
+      "sha256": "1641d69c50eb28af7e67ba17ee8282078f7d5575bf1f699934ab3867bb310b9a"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-21T22:50:42.601872+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": null,
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
+  "failure_cause": null
+}

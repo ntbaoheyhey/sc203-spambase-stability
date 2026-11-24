@@ -1,0 +1,12 @@
+import base64,hashlib,json,sys,zlib
+from pathlib import Path
+BLOB='eNqVVluPqzYQ/itWXiBtluWakK14ak+lqj3qeThvyQoZ22zcGBths5eu9r93xpBNcm5SiZJgM5dvZr4Z87popRJ2cUdeF3Zgt4pqYW9Zdiu17QVzdSfcIFndmVE7Wz9mWdS/gPRi7z9/TFLEHQShzI1UkUnhhh0EO/ZGake8LlH0xYyOGE3+pA8PSpAn6Q640xkulI0mg3stu94MjhyoPSjZvK//sUa/L4zd63YwHempQyky73+C5V7jh4uW2AMNUWB5t9cELi4fhHWkOtmOQCAt1uFyeox4vMHI9EKHwdAES0ItsW4QtJtt4NWagTTKsCORmkgnhlDRruH0bhaN4IeHJfmJJHGaz3/LFWmCYHlh5gwpGntOnQi90RnNINw46JPAQTxPdwj2FF9HpQ4x/yerUvejsxAg5iEMbgH/LQmOPt23/mEwCVJrBaRrko+krbkcQkAYfPSl4pI+aGOdZJaIZ8FGJ6Bu6uVcvNkOlA8svDtk2Q0Q5MbX+4aOXLpg+cssFHVHdCKepXW1OVa/U2XFHKumnUDYr73UuwBXwb3Pco8J1gRj3AUI2tng/m1SasELRyWUvyO7SQMXqOJNzpKP0kKVUBYMnKqNwoMxbgXRDkBhM0hhV8R3AxowNnqi6hhOOYIHRinzpKQ+2urzMIrLSg7CGvU4eXBD6JOBtpfR/CRcLs/Ssj0rgKMZ3VfEeAe1u7sHw7v7awFmtJN6FOfd2VBEOQ9PDpbXrL3KTgS9KQYLbqTRoQ/8S3piN5yq6wMCPqHutZSvxA737yPaQ+/wqe1mIpsne4H/u2W9cK3N0MEkqYgCsswViIYHZZrwgiGXOWVUc4k9hK4sjALBQyz2bOnnGeOF9pU6YjxB55I5dFPBd0W815ohoysFU2EyCK2C5KgvSHEh8w1fq+uMXV1n7NVucg7Jq5BIPfBHUScfRe3MnIcl+D5V913oRLIfufnqal7QZR9ZR6Er4K+28l+xItNUrPz0BGcwHexLhzGC7HlxRekfXr7iWO9zoO/JB+ijwgHiA0cko62CX//++OmvD58/BCvQ6XoqH3QVwGSBtaP2WAW/RXiPVavw55thO9PXSjwKNWcVSwER4J8PCjpsCmiefd+P8xzBaWBC33it+296tmYcmKjxlIEETyy/2gvuV9OpVzOqlK3i1Xxqntc4PU2NBwks52SF87iFmT7lLcJDMVhGTwMgqp14diHuRHzsehtOMhAYHBbAzHQJbRDs96AwmesHGABfK0AqWjXawzTl9nrxtiILDMK/I0zdCre71wWmEl8FPNbGPN/QfJsldEPjhGVRI/UCND3LQCpPiiKNyyxHa55hXvVCQ6w3WZYVqdjyssg2SZkVbZw17TaBm7LJEpEUZcbSrMjKMkl4TrMUwZ2BMEX7m5aKTGxZXG7a9EsQoJvmmySOsysUlyrbeMvSksZbzrKElbxlnLKG5WlD85xtYrHdpE1RsqThCaPtmgvOF29Q0AVlfgSgwUeq3UHqwwGdnyjsH2QZbiGLcQk89hLABZgfXSe9drIp4rbYNjSBOLfNOqGJaNbrfJ0WMc/WtKQFL3hJUfWKV///LW6T0ELkAtJdiHVWbmPKi6Qs8mbNynSbJ2nWNAXL2zgX2zSNWZIKCrc8bynfFDldvL29/Qd0BDjZ'
+if __name__=="__main__":
+    data=json.loads(zlib.decompress(base64.b64decode(BLOB)))
+    for name,source in data["files"].items():
+        path=Path(name);assert not path.is_absolute() and ".." not in path.parts
+        assert hashlib.sha256(source.encode()).hexdigest()==data["spec"]["source_hashes"][name]
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_text(source)
+    sys.path.insert(0,str(Path.cwd()))
+    from src.lanes.c3.inspect_metric_mounts_v33 import main
+    main(data["spec"])

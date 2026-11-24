@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-17T13:01:40.244687+00:00",
+  "kind": "document_build_only",
+  "source": "docs/v26/BAO_CAO_MENTOR_R2.md",
+  "source_sha256": "13a8cb694ef6fcd6ec5a62a20daeda7b2aae1137326451286c9282056f5df040",
+  "pdf": "docs/v26/BAO_CAO_MENTOR_R2.pdf",
+  "pdf_sha256": "153b6bfc1848b6a57a5e6e230ce708db4ec00f71169a975058d458755a743f08",
+  "pages": 4,
+  "main_pages": 3,
+  "appendix_pages": 1,
+  "draft": true,
+  "scientific_computation": false,
+  "command": [
+    "pandoc",
+    "docs/v26/BAO_CAO_MENTOR_R2.md",
+    "--standalone",
+    "--pdf-engine=xelatex",
+    "--resource-path=docs/v26",
+    "--lua-filter=scripts/v26/render_docs.lua",
+    "--output=docs/v26/BAO_CAO_MENTOR_R2.pdf"
+  ]
+}

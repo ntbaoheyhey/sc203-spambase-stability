@@ -1,0 +1,83 @@
+{
+  "observed_utc": "2026-11-18T02:22:13.459844+00:00",
+  "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p1-r1",
+  "manifest_path": "outputs/v25/jobs/v26-k2-score-pilot-p1-r1/manifest.json",
+  "manifest_sha256": "78ee56911d80426ec3a48a15f7a0669b578716fcc192177c67a5284d1df2a4ad",
+  "result_path": "outputs/v25/jobs/v26-k2-score-pilot-p1-r1/collected/boundary-score/result.json",
+  "result_sha256": "841d5fafc8cda473502b41b7bda5b6d9357d2589957c3e0996144c2465733741",
+  "verified_output_hashes": 132,
+  "verified_result_file_hashes": 130,
+  "verified_common_file_hashes": 127,
+  "verified_input_hashes": 8,
+  "source_ids": [
+    "2066581",
+    "1257057",
+    "1107893",
+    "1387619"
+  ],
+  "n_sources": 4,
+  "cohort_path": "outputs/v26/cohorts/k2_train64.json",
+  "cohort_sha256": "2ae74b3596de32f120f0bf20a361415d0eadba5c2639786da0e5d5661c089817",
+  "selection_source_ids": [
+    "2066581",
+    "1257057"
+  ],
+  "confirmation_source_ids": [
+    "1107893",
+    "1387619"
+  ],
+  "source_coverage_matches_locked_shard": true,
+  "launch_script_matches_submission_commit": true,
+  "source_binding": "exact manifest, launch bundle and Kaggle runtime source maps",
+  "verified_source_hashes": 24,
+  "evaluator_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+  "arms": [
+    "C",
+    "X",
+    "hard",
+    "peak",
+    "L1",
+    "L5",
+    "carry_hard",
+    "carry_peak",
+    "carry_L1",
+    "carry_L5"
+  ],
+  "support_id": "common",
+  "support_frames": 1320960,
+  "fixtures": {
+    "tests": 7,
+    "all_pass": true
+  },
+  "decision_region_cells": 240,
+  "decision_region_missing": [],
+  "whole_embedding_cells": 80,
+  "whole_embedding_dimensions": [
+    512
+  ],
+  "position_na_fields": {
+    "visqol": 54160,
+    "pq": 51600,
+    "mel_ssim": 51600,
+    "kl": 60
+  },
+  "registry_rows": 40,
+  "registry_import": {
+    "imported_by": "single CPU dispatcher",
+    "verified_rows": 40,
+    "index_path": "outputs/v25/RUN_REGISTRY.index.json",
+    "index_sha256": "1e6a2af5ae92ec09c01b0d1127f22986d3d2da501238c84628de58ce3267089e",
+    "paths": [
+      "outputs/v25/RUN_REGISTRY.parts/part-00010.csv"
+    ]
+  },
+  "worker_wall_s": 33140.412343259,
+  "worker_gpu_h": 0,
+  "manifest_cpu_hours": 9.205670095349722,
+  "execution_route": "CPU session; CPU FP32 metric worker",
+  "scientific_execution_on_mac": false,
+  "metadata_only": true,
+  "quality_verdict": "PARTIAL_PILOT_EVIDENCE_ONLY",
+  "arm_selected": false,
+  "profile_gate_released": false
+}

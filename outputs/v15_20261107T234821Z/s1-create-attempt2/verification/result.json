@@ -1,0 +1,67 @@
+{
+  "dataset": "aajayagh/sc203-v14-inputs-s1-20261107",
+  "account": "aajayagh",
+  "gpu_submissions": 0,
+  "automatic_retries": 0,
+  "expected_sha256": "fb4c688cf4bb6529e24a812081083abfaaa8bf72c89fe6ff1097c1053b6e1840",
+  "create_receipt": {
+    "path": "outputs/v15_20261107T234821Z/s1-create-attempt2/result.json",
+    "sha256": "c29fdb9baf46cddd0a81f2deecb0c8a192acc911260616396a392cd7cb50a133"
+  },
+  "metadata_route": "Complete private owner inventory; no GetDataset needed",
+  "status": "blocked",
+  "error_type": "JSONDecodeError",
+  "http_status": null,
+  "operation": "full_archive_readback",
+  "action": "STOP_S1_BRANCH_NO_RETRY",
+  "reason": "Remote read failed; do not retry",
+  "transport": [
+    {
+      "utc": "2026-11-08T06:13:00.431520+00:00",
+      "account": "aajayagh",
+      "operation": "authenticate",
+      "endpoint": "/v1/security.OAuthService/IntrospectToken",
+      "method": "POST",
+      "http_status": 200,
+      "automatic_retries": 0
+    },
+    {
+      "utc": "2026-11-08T06:13:00.958531+00:00",
+      "account": "aajayagh",
+      "operation": "verify_private_owner_inventory",
+      "endpoint": "/v1/datasets.DatasetApiService/ListDatasets",
+      "method": "POST",
+      "http_status": 200,
+      "automatic_retries": 0
+    },
+    {
+      "utc": "2026-11-08T06:13:01.481722+00:00",
+      "account": "aajayagh",
+      "operation": "verify_private_owner_inventory",
+      "endpoint": "/v1/datasets.DatasetApiService/ListDatasets",
+      "method": "POST",
+      "http_status": 200,
+      "automatic_retries": 0
+    },
+    {
+      "utc": "2026-11-08T06:13:02.648009+00:00",
+      "account": "aajayagh",
+      "operation": "verify_remote_file_list",
+      "endpoint": "/v1/datasets.DatasetApiService/ListDatasetFiles",
+      "method": "POST",
+      "http_status": 200,
+      "automatic_retries": 0
+    },
+    {
+      "utc": "2026-11-08T06:13:03.357067+00:00",
+      "account": "aajayagh",
+      "operation": "full_archive_readback",
+      "endpoint": "/v1/datasets.DatasetApiService/DownloadDataset",
+      "method": "POST",
+      "http_status": 302,
+      "automatic_retries": 0
+    }
+  ],
+  "utc": "2026-11-08T06:13:03.359990+00:00",
+  "wall_s": 4.308575499999961
+}

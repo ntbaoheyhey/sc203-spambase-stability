@@ -1,0 +1,123 @@
+{
+  "config": {
+    "mode": "EXACT",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": true,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1320960
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1320960,
+  "starts": [
+    0
+  ],
+  "n_chunks": 1,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 1.8828255690000333,
+    "inference_s": 2.153195258999972,
+    "vae_decode_s": 2.5763080509999554,
+    "stitch_s": 0.04288699899996118
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        1,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 1.0498257875442505,
+      "peak": 4.917023181915283,
+      "clamp_hits": 13478,
+      "over_range": 13478,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.22180239856243134,
+      "peak": 1.0,
+      "clamp_hits": 13,
+      "over_range": 0,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 6.665397459000019,
+  "run_id": "dc6ca5295af94659ac56cd123df4e0f3",
+  "policy": "L5",
+  "policy_s": 0.2814004250000153,
+  "raw_decoder_ranges": [
+    {
+      "chunk": 0,
+      "raw": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 66,
+          "at_or_above_one": 66,
+          "peak": 1.07790207862854,
+          "excess_squared_sum": 0.0838177502155304
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 18,
+          "at_or_above_one": 18,
+          "peak": 1.067428469657898,
+          "excess_squared_sum": 0.025475677102804184
+        }
+      },
+      "post_policy": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 0,
+          "at_or_above_one": 13,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 0,
+          "at_or_above_one": 4,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        }
+      }
+    }
+  ],
+  "runtime_scope": "Engine wall includes decode hook, range diagnostics and limiter invocation",
+  "export_s": 0.059482915999979014,
+  "arm": "L5",
+  "source_id": "1207354",
+  "selection_half": true,
+  "pipeline_s_including_export": 6.724880374999998
+}

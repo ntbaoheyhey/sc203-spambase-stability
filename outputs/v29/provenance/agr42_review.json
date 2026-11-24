@@ -1,0 +1,45 @@
+{
+  "utc": "2026-11-18T09:12:37.196106+00:00",
+  "source": "/Users/bao/.gemini/antigravity/brain/a9ae4435-d676-4e7f-8e9e-3248c4385f59/AGR42_AUDIOSR_EVALUATION_SCOPE.md",
+  "destination": "docs/v26/ag_import/AGR42_AUDIOSR_EVALUATION_SCOPE.md",
+  "sha256": "8482f30e789997c962c6c9bbc36cf8994e4967b8775591b042a2ffeafff866ff",
+  "bytes": 2221,
+  "sampling": "random.Random(full SHA256 hex).sample(1..6,3)",
+  "sampled_claims": [
+    1,
+    3,
+    5
+  ],
+  "delivery_evidence": "STATE_AG says AGR42 delivered; companion metadata updatedAt 2026-11-18T09:04:17.553118Z",
+  "outbox_entry_present": true,
+  "correction_rounds_used": 1,
+  "reviewed_utc": "2026-11-18T09:15:29.805734+00:00",
+  "independent_checks": [
+    {
+      "claim": 1,
+      "status": "PARTIAL_SENSITIVITY_ONLY",
+      "source": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/d312fbab9f0e94087d9f2802d03cf184353cc805/example/lsd_calculation_pitfall/README.md",
+      "github_blob_sha": "e6680fafd4765d189e4fc50eb0fd21e2f05875c1",
+      "read": "Key Concepts / Scaling Approach / Results",
+      "finding": "LSD gain sensitivity supported. Mandatory normalization for every task is not established; demo assumes unchanged low-frequency content."
+    },
+    {
+      "claim": 3,
+      "status": "UNSUPPORTED",
+      "source": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/d312fbab9f0e94087d9f2802d03cf184353cc805/example/lsd_calculation_pitfall/README.md",
+      "read": "Full example README and pinned repository README",
+      "finding": "General Evaluation Notes is not an identifiable source; demo compares two files and supplies no chunk-boundary experiment."
+    },
+    {
+      "claim": 5,
+      "status": "REJECT_UNQUALIFIED_SDR",
+      "source": "https://arxiv.org/pdf/1811.02508v1",
+      "read": "Page 2 section 2.3, equations 2-5",
+      "primary_pdf_sha256": "4fbb43e20c0ac0f52e06c27e2bdc9ed8f6d7b179182d9799c7e3d7ec97513b26",
+      "finding": "SDR family must be specified. SI-SDR removes global scale; generic LSD/SDR gain-sensitivity conflates distinct metrics. Perception claim has no supplied evidence."
+    }
+  ],
+  "accepted_scope": "LSD can vary with gain; source example is conditional and not SC203 evidence.",
+  "scientific_settings_changed": false,
+  "scientific_compute_local": false
+}

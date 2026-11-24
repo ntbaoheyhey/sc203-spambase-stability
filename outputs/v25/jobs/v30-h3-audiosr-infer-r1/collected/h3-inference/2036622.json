@@ -1,0 +1,152 @@
+{
+  "source_id": "2036622",
+  "item_id": "2036622_deg3",
+  "group": "Reverb",
+  "vocal_class": "vocal",
+  "cohort_index": 8,
+  "input_hashes": {
+    "C": "2c68476d9534660bd0e89b272ac426ff22f501a767c6f696380121a8e08466ab",
+    "X": "f6df5483e687fe5aa92568e72be0e4f841c277d8ae7858a669e63fa325820d1d"
+  },
+  "reference_pins": {
+    "C": {
+      "file": "audio/2036622/C.wav",
+      "sha256": "f5640c460d242dfb814813d087be33bf29a0804935630116b34311de7a6cd364",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true
+    },
+    "X": {
+      "file": "audio/2036622/X.wav",
+      "sha256": "07d62b3e5c96ff95a8cf6b46901e44475e0b5803e3932a3912a86db0aa6a55da",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true
+    }
+  },
+  "arms": {
+    "S_off": {
+      "file": "audio/2036622/S_off.wav",
+      "sha256": "cf1075dc8ac17b8200269c76a913f3bbe8312f86a546b47f307ddff8a5b02b29",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true,
+      "record": {
+        "starts": [
+          0,
+          624000,
+          1248000
+        ],
+        "calls": [
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          },
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          },
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          }
+        ],
+        "model_calls": 3,
+        "inference_s": 61.820927454000184,
+        "export_s": 0.07220676299994011,
+        "pipeline_s_including_export": 61.893134217000124,
+        "peak_allocated_bytes": 9068727296,
+        "peak_reserved_bytes": 13876854784,
+        "policy": {
+          "original_source_sha256": "1fa2eba0e544473383534d7a64b29f1d2d0c50a9e7e9d1b7760b6b5c1da4201f",
+          "execution_source_sha256": "1fa2eba0e544473383534d7a64b29f1d2d0c50a9e7e9d1b7760b6b5c1da4201f",
+          "strict_coverage": false
+        },
+        "seed": 42,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": true,
+        "output_frames": 1234800,
+        "actual_device_fit": true
+      }
+    },
+    "S_on": {
+      "file": "audio/2036622/S_on.wav",
+      "sha256": "08b0019cdbb123c3237885e2fa3f7a423c7720b4c52bcd05007b002449ce198c",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true,
+      "record": {
+        "starts": [
+          0,
+          624000
+        ],
+        "calls": [
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          },
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          }
+        ],
+        "model_calls": 2,
+        "inference_s": 41.50881268299986,
+        "export_s": 0.07798493999985112,
+        "pipeline_s_including_export": 41.58679762299971,
+        "peak_allocated_bytes": 9068727296,
+        "peak_reserved_bytes": 13876854784,
+        "policy": {
+          "original_source_sha256": "1fa2eba0e544473383534d7a64b29f1d2d0c50a9e7e9d1b7760b6b5c1da4201f",
+          "execution_source_sha256": "3cbc1f66cca350eab7a72ef451e9333729bea104861e48e5093b0f50bf370576",
+          "strict_coverage": true
+        },
+        "seed": 42,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": true,
+        "output_frames": 1234800,
+        "actual_device_fit": true
+      }
+    }
+  },
+  "execution_order": [
+    "S_off",
+    "S_on"
+  ],
+  "plans": {
+    "S_off": [
+      0,
+      624000,
+      1248000
+    ],
+    "S_on": [
+      0,
+      624000
+    ]
+  },
+  "input_seconds": 28
+}

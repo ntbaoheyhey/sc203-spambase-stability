@@ -1,0 +1,161 @@
+"""Collect selected original reports, never inherited metric trees or audio."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from urllib.parse import urlsplit
+
+sys.path[:0] = ['scripts/v21', 'scripts/v20', 'scripts/v16']
+from phase_r_step import checkpoint, progress, read, reenter, sha, utc
+
+parser = argparse.ArgumentParser()
+parser.add_argument('folder', type=Path)
+parser.add_argument('--kind', choices=['io', 'dataset'], required=True)
+args = parser.parse_args()
+folder = args.folder
+base = Path('outputs/v16_20261108T162135Z')
+assert folder.parent == base / 'v20b'
+docs = reenter()
+assert not (folder / 'summary-collection.json').exists()
+for name in ('spec.json', 'inputs.json', 'submission.json'):
+    assert subprocess.check_output(['git', 'show', 'HEAD:' + str(folder / name)]) == (folder / name).read_bytes()
+spec, inputs, identity = (read(folder / n) for n in ('spec.json', 'inputs.json', 'submission.json'))
+assert spec['account'] in {'lquangnhtt', 'mnhcutephoomaique'} and not spec['gpu'] and identity['version'] == 1
+assert identity['ref'].removeprefix('/code/') == spec['ref']
+for line in subprocess.check_output(['ps', '-axo', 'pid,command'], text=True).splitlines()[1:]:
+    pid, command = line.strip().split(None, 1)
+    if int(pid) not in (os.getpid(), os.getppid()) and ' -lc ' not in command:
+        assert not ('collect' in command and str(folder) in command), 'Preserve original active collector'
+if args.kind == 'io':
+    wanted = {'native-dev-tests.log', 'offline-bootstrap/result.json', 'f0-dev-io-profile/result.json',
+              'f0-dev-io-profile/intent.json'}
+else:
+    wanted = {'prepared-dataset-contracts.log'} | {'prepared-dataset-v23/' + n for n in (
+        'result.json', 'failure.json', 'source-receipt.json', 'package-manifest.json', 'creation-intent.json', 'created.json')}
+free = shutil.disk_usage('.').free
+cap = 25_000_000
+assert free >= 60_000_000_000 and free - cap * len(wanted) >= 50_000_000_000
+dest = base / 'v23/selected-collections' / utc().replace(':', '')
+dest.mkdir(parents=True, exist_ok=False)
+progress('PRE-STEP v23/selected original reports ' + folder.name + ': authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=' + spec['account'] + '/quota=0 GPU. Only selected JSON/logs, maximum bytes=' + str(cap * len(wanted)) + ', projected free=' + str(free - cap * len(wanted)) + '. No imported metric tree, audio, latent, model or archive download.')
+os.environ['KAGGLE_CONFIG_DIR'] = str(Path.home() / '.config/sc203')
+from common import redact
+from remote_v20c import Session
+from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest, ApiListKernelSessionOutputRequest
+import requests
+send = requests.adapters.HTTPAdapter.send
+def bounded(adapter, request, **kwargs):
+    kwargs['timeout'] = (20, 45)
+    return send(adapter, request, **kwargs)
+requests.adapters.HTTPAdapter.send = bounded
+session = None
+record = dict(utc=utc(), documents=docs, kind=args.kind, original=identity,
+              requested=sorted(wanted), local_mac_audio_bytes=0, model_calls=0, metric_calls=0, new_jobs=0,
+              disk_free_before=free, maximum_transfer_bytes=cap * len(wanted), files=[])
+paths = [dest]
+try:
+    session = Session(spec['account'], dest / 'transport',
+                      {'GetKernelSessionStatus', 'GetKernel', 'ListKernelSessionOutput'}, read_only_account_lock=True)
+    status = session.api.kernels_status(spec['ref']).status.name
+    saved = dict(utc=utc(), ref=spec['ref'], status=status)
+    (folder / 'latest-status.json').write_text(json.dumps(saved) + '\n')
+    paths.append(folder / 'latest-status.json')
+    record['remote_status'] = status
+    if status not in ('COMPLETE', 'ERROR', 'CANCELLED'):
+        record['status'] = 'PRESERVE_ORIGINAL_ACTIVE_OWNER'
+    else:
+        req = ApiGetKernelRequest()
+        req.user_name, req.kernel_slug = spec['ref'].split('/')
+        with session.api.build_kaggle_client() as client:
+            kernel = client.kernels.kernels_api_client.get_kernel(req)
+        assert kernel.metadata.is_private and not kernel.metadata.enable_gpu
+        assert kernel.metadata.current_version_number == identity['version']
+        assert hashlib.sha256(kernel.blob.source.encode()).hexdigest() == spec['script_sha256']
+        req = ApiListKernelSessionOutputRequest()
+        req.user_name, req.kernel_slug = spec['ref'].split('/')
+        urls, tokens, logs = {}, set(), []
+        for _ in range(1000):
+            with session.api.build_kaggle_client() as client:
+                result = client.kernels.kernels_api_client.list_kernel_session_output(req)
+            logs.append(result.log or '')
+            for entry in result.files:
+                if entry.file_name in wanted:
+                    assert entry.file_name not in urls
+                    urls[entry.file_name] = entry.url
+            if set(urls) == wanted or not result.next_page_token:
+                break
+            assert result.next_page_token not in tokens
+            tokens.add(result.next_page_token)
+            req.page_token = result.next_page_token
+        else:
+            raise ValueError('Original output listing incomplete')
+        (dest / 'kernel.redacted.log').write_text(redact('\n'.join(logs)).replace(str(Path.home()), '<HOME>'))
+        output = folder / 'collected-summary'
+        ledger = folder / 'selected-downloads.jsonl'
+        previous = {p['path']: p for p in map(json.loads, ledger.read_text().splitlines())} if ledger.exists() else {}
+        for name in sorted(urls):
+            target = output / name
+            if target.exists():
+                pin = previous[str(target)]
+                assert sha(target) == pin['sha256'] and target.stat().st_size == pin['bytes']
+            else:
+                url = urlsplit(urls[name])
+                assert url.scheme == 'https' and (url.hostname == 'www.kaggleusercontent.com' or url.hostname.endswith(('.googleapis.com', '.googleusercontent.com')))
+                session.storage_hosts.add(url.hostname)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                partial = target.with_name(target.name + '.partial-' + utc().replace(':', ''))
+                with session.requests.Session() as http, http.get(urls[name], stream=True) as response:
+                    assert response.status_code == 200
+                    with partial.open('xb') as stream:
+                        size = 0
+                        for block in response.iter_content(1024 * 1024):
+                            size += len(block)
+                            assert size <= cap and not Path('STOP').exists()
+                            stream.write(block)
+                assert not target.exists()
+                partial.rename(target)
+                pin = dict(path=str(target), sha256=sha(target), bytes=target.stat().st_size)
+                with ledger.open('a') as stream:
+                    stream.write(json.dumps(pin) + '\n')
+            record['files'].append(pin)
+        if args.kind == 'io' and status == 'COMPLETE':
+            value = read(output / 'f0-dev-io-profile/result.json')
+            assert value['status'] == 'PASS_ORIGINAL_DEV_NATIVE_IO_PROFILE'
+            assert value['sources'] == 64 and value['samples'] == 448 and value['tests'] == 112
+            assert value['source_hashes'] == inputs['source_hashes']
+            record['verified_result_status'] = value['status']
+        elif args.kind == 'dataset':
+            file = output / 'prepared-dataset-v23' / ('result.json' if status == 'COMPLETE' else 'failure.json')
+            if file.exists():
+                value = read(file)
+                record['verified_result_status'] = value['status']
+                record['stage'] = value.get('stage')
+                record['guard'] = value.get('guard')
+        record['missing_optional'] = sorted(wanted - set(urls))
+        receipt = dict(utc=utc(), status=status, metadata_only='Selected original reports',
+                       files=record['files'], original_ref=spec['ref'], original_version=1,
+                       original_kernel_id=identity['kernel_id'], full_output_inventory_collected=False)
+        with (folder / 'summary-collection.json').open('x') as stream:
+            json.dump(receipt, stream, indent=2)
+            stream.write('\n')
+        paths.extend([output, ledger, folder / 'summary-collection.json'])
+        record['status'] = 'COLLECTED_SELECTED_ORIGINAL_REPORTS'
+except BaseException as exc:
+    record.update(status='PARKED_SELECTED_OBSERVER', error_type=type(exc).__name__,
+                  message=redact(str(exc)).replace(str(Path.home()), '<HOME>'), http_status=getattr(exc, 'status', None))
+finally:
+    if session:
+        session.close()
+    requests.adapters.HTTPAdapter.send = send
+(dest / 'receipt.json').write_text(json.dumps(record, indent=2) + '\n')
+shutil.copyfile(__file__, dest / Path(__file__).name)
+progress('RESULT v23/selected reports ' + folder.name + ': ' + record['status'] + '; evidence=' + str(dest / 'receipt.json'))
+checkpoint('v23 collect selected ' + folder.name + ' reports',
+           'Use only verified original summaries; preserve running CPU pair and resume Pareto missing seals. W2 requires private dataset and mounted-byte verification; F1/F2 remain gated.', paths)
+print(json.dumps(dict(status=record['status'], remote_status=record.get('remote_status'),
+                     result=record.get('verified_result_status'), stage=record.get('stage'), guard=record.get('guard'),
+                     receipt=str(dest / 'receipt.json'))), flush=True)

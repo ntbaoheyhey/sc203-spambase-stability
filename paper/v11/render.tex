@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage{graphicx,booktabs,longtable,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Khi bộ trộn quay về đầu vào:\\Khung nghiên cứu tính hợp lệ của đánh giá phục hồi nhạc}
+\author{Bản thảo nội bộ SC203}
+\date{07-11-2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Đây là khung bản thảo từ pilot thăm dò trên validation cũ, không phải kết luận paper. TODO-SỐ: kết quả tái lập R2 và held-out vẫn chưa có. Chúng tôi kiểm tra một bộ trộn thích ứng trên đầu ra SonicMaster đóng băng, đồng thời đặt copy-input làm đối chứng. Cổng headroom không đạt; phương án chọn trên validation quay về đầu vào. Các con số dưới đây được sinh tự động từ registry, không dùng để khẳng định chất lượng nghe.
+\end{abstract}
+\section{Động lực và đóng góp dự kiến}
+Phục hồi sinh có thể đổi độ trung thực và chất lượng cảm nhận theo các hướng khác nhau. Hiện tượng trong ảnh không tự động giải thích âm nhạc. Ba đóng góp dự kiến là quy trình đối soát có hash; phân tích no-op và headroom; kiểm độ ổn định của importance. Đóng góp phương pháp mới chưa được chứng minh.
+\section{Công trình liên quan}
+SonicMaster là hệ thống phục hồi/mastering có điều khiển. Audiobox Aesthetics là predictor chất lượng; FAD có phụ thuộc embedding và cỡ mẫu. Adaptive remixing trong speech đã có prior art. Chúng tôi chỉ dùng các nguồn đã mở được, phần lớn ở mức abstract; chi tiết mức truy cập ở LIT REVIEW. Không tuyên bố đã đọc toàn bộ PDF.
+\section{Phương pháp và thiết lập}
+$y=x+\alpha(s-x)$ với đầu vào $x$ và đầu ra mô hình đóng băng $s$. ARM-G chọn một mức từ training fold; ARM-C dự đoán mức theo clip từ input/output. Target chỉ dùng tạo nhãn training và chấm validation. Không train lại SonicMaster. Hyperparameter selection dùng pooled OOF nên không là đánh giá test độc lập.
+Pilot gồm 64 nguồn validation cũ, 40 trial và 5 fold theo nguồn. Ngưỡng, search và seed đã commit trước pilot tại 85e4d584150b.
+Cohort R2 giữ nguyên 474 nguồn. Split P chỉ ở mức metadata: 247 train, 82 val, 83 test; 62 nguồn trùng test đã tiêu thụ bị cách ly. Đây là tái lập một phần trên cohort khóa, không phải full official test. Dùng phần official test để train ARM là DEVIATION. Không đọc/chấm test v11.
+\section{Kết quả pilot và trạng thái tái lập}
+G-P1 pilot: FAIL; số metric tham chiếu vượt ngưỡng và CI là 0. Chuyển hướng P-B. R2/R3/R4 chưa chạy trong v11 do quyền chưa mở; không có phán quyết tái lập mới.
+Trial chọn trên validation là 7. Đây là ARM-G với alpha bằng 0 trên toàn validation, tương đương copy-input. Chênh PQ so với SonicMaster là -0.092296. Không có cải thiện vượt copy-input.
+\begin{center}\small\begin{tabular}{lrrrr}\toprule Metric & Copy & SonicMaster & Oracle & ARM OOF\\\midrule
+mel\_ssim & 0.92421 & 0.63143 & 0.82861 & 0.92421\\
+mr\_stft & 0.67590 & 0.88607 & 0.63235 & 0.67590\\
+lsd & 8.71547 & 14.55445 & 9.05874 & 8.71547\\
+si\_sdr & 7.43540 & 2.33460 & 5.90383 & 7.43540\\
+pq & 7.68846 & 7.78076 & 7.82950 & 7.68846\\
+fad\_clap & 0.09703 & 0.36230 & 0.14644 & 0.09703\\
+\bottomrule\end{tabular}\end{center}
+Oracle có dùng target, không triển khai được ở inference. Bảng này là validation pilot; bảng held-out T2 vẫn NA.
+\begin{center}
+\includegraphics[width=\linewidth]{outputs/v11_20261107T134644Z/figures/F2_comparison.png}
+\end{center}
+\section{Ablation và thống kê}
+Ablation và đánh giá nhiều seed trên held-out chưa chạy trong nhánh pilot. Không trình bày p-value Holm/Wilcoxon hoặc hiệu ứng held-out giả. CI trong hình là pointwise bootstrap theo nguồn, chỉ thăm dò. Không dùng seed như nguồn độc lập.
+\section{Hyperparameter importance}
+fANOVA và PED-ANOVA được tính cho trial ARM và sweep inference lịch sử. Báo biên độ so với ngưỡng, bootstrap trial, CV của surrogate và tương quan thứ hạng. Các tham số family/features không hoạt động trong ARM-G: importance gộp có confounding, không suy nhân quả hoặc giá trị tối ưu phổ quát.
+\includegraphics[width=\linewidth]{outputs/v11_20261107T134644Z/figures/F4_importance.png}
+\section{Tính hợp lệ của đánh giá}
+Copy-input là baseline bắt buộc để tránh gọi việc ít thay đổi là tiến bộ của mô hình. Không có FAD từng nguồn; ô NA ở ma trận không được thay bằng proxy. PQ không là đánh giá người nghe. COHORT DIAGNOSTIC mô tả thành phần dữ liệu, không giải thích nhân quả chênh lệch kết quả.
+\includegraphics[width=\linewidth]{outputs/v11_20261107T134644Z/figures/F1_blend.png}
+\section{Giới hạn và tái lập}
+Chưa có đánh giá người nghe, chưa có dữ liệu độc lập hoặc kết quả R2 mới. Pilot dùng sáu mức alpha cache, không oracle theo dải hoặc lưới dày. Chưa chứng minh novelty. Gói nghe A/B chỉ lưu local, không gửi ai. Repo chứa lệnh, script SHA lúc launch, tham số, registry append-only và claims ledger. Khung này chưa sẵn sàng gửi venue A/A*.
+\section*{Nguồn đã mở}
+\begin{enumerate}
+\item SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering (2025). Jan Melechovsky; Ambuj Mehrish; Dorien Herremans. \url{https://arxiv.org/html/2508.03448v1}. full HTML, sections Experimental Setup, Results; lines 224–254.
+\item Meta Audiobox Aesthetics: Unified Automatic Quality Assessment for Speech, Music, and Sound (2025). Andros Tjandra et al.. \url{https://arxiv.org/abs/2502.05139}. abstract.
+\item Adapting Frechet Audio Distance for Generative Music Evaluation (2024). Azalea Gui; Hannes Gamper; Sebastian Braun; Dimitra Emmanouilidou. \url{https://arxiv.org/abs/2311.01616}. abstract.
+\item KAD: No More FAD! An Effective and Efficient Evaluation Metric for Audio Generation (2025). Yoonjin Chung; Pilsun Eu; Junwon Lee; Keunwoo Choi; Juhan Nam; Ben Sangbae Chon. \url{https://arxiv.org/abs/2502.15602}. abstract.
+\item PED-ANOVA: Efficiently Quantifying Hyperparameter Importance in Arbitrary Subspaces (2023). Shuhei Watanabe; Archit Bansal; Frank Hutter. \url{https://ijcai.org/proceedings/2023/488}. abstract; DOI 10.24963/ijcai.2023/488.
+\item Fréchet Audio Distance: A Reference-Free Metric for Evaluating Music Enhancement Algorithms (2019). Kevin Kilgour; Mauricio Zuluaga; Dominik Roblek; Matthew Sharifi. \url{https://www.isca-archive.org/interspeech_2019/kilgour19_interspeech.html}. abstract; DOI 10.21437/Interspeech.2019-2219.
+\item The AudioMOS Challenge 2025 (2025). Wen-Chin Huang et al.. \url{https://arxiv.org/abs/2509.01336}. abstract.
+\item Correlation of Fréchet Audio Distance With Human Perception of Environmental Audio Is Embedding Dependant (2024). Modan Tailleur; Junwon Lee; Mathieu Lagrange; Keunwoo Choi; Laurie M. Heller; Keisuke Imoto; Yuki Okamoto. \url{https://arxiv.org/abs/2403.17508}. abstract.
+\item An Efficient Approach for Assessing Hyperparameter Importance (2014). Frank Hutter; Holger Hoos; Kevin Leyton-Brown. \url{https://proceedings.mlr.press/v32/hutter14.html}. abstract.
+\item An Analysis of the Variance of Diffusion-based Speech Enhancement (2024). Bunlong Lay; Timo Gerkmann. \url{https://www.isca-archive.org/interspeech_2024/lay24_interspeech.html}. abstract.
+\item The Perception-Distortion Tradeoff (2018). Yochai Blau; Tomer Michaeli. \url{https://arxiv.org/abs/1711.06077}. abstract.
+\item Optuna: A Next-generation Hyperparameter Optimization Framework (2019). Takuya Akiba; Shotaro Sano; Toshihiko Yanase; Takeru Ohta; Masanori Koyama. \url{https://arxiv.org/abs/1907.10902}. abstract.
+\item Accounting for Variance in Machine Learning Benchmarks (2021). Xavier Bouthillier et al.. \url{https://arxiv.org/abs/2103.03098}. abstract.
+\item Diffusion-based Generative Modeling with Discriminative Guidance for Streamable Speech Enhancement (2024). Chenda Li; Samuele Cornell; Shinji Watanabe; Yanmin Qian. \url{https://arxiv.org/abs/2406.13471}. abstract.
+\item Mitigating Over-Suppression in Speech Enhancement via Inference-Time Rethink-and-Refine Correction Module (2026). Mike Qu; Yu-Wen Chen; Julia Hirschberg. \url{https://arxiv.org/abs/2608.07781}. abstract.
+\item Diffiner: A Versatile Diffusion-based Generative Refiner for Speech Enhancement (2023). Ryosuke Sawata; Naoki Murata; Yuhta Takida; Toshimitsu Uesaka; Takashi Shibuya; Shusuke Takahashi; Yuki Mitsufuji. \url{https://www.isca-archive.org/interspeech_2023/sawata23_interspeech.html}. abstract; DOI 10.21437/Interspeech.2023-1547.
+\item SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering (2026). Jan Melechovsky; Ambuj Mehrish; Abhinaba Roy; Dorien Herremans. \url{https://proceedings.mlr.press/v306/melechovsky26a.html}. abstract and bibliographic record.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,221 @@
+{
+  "job": "c3-v33-blend-m1-full-s0-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-full-s0-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.7",
+  "created_utc": "2026-11-20T12:47:33.300682+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "b698fb8f1c387043e983371e887fd1094ed7eca38c085a30fd5cbbdb0f26c697",
+  "clean_room_commit": "c57d71549a452fcfa06937697e6ba8701490bf63",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/SCORING_API_v33.md",
+      "sha256": "bdf723db9b25f832a8583428b513fa03707e05b15188044f68042595990f1ab3"
+    },
+    {
+      "ref": "outputs/lanes/c3/requests/v33_blend_m1_full_s0_r1.json",
+      "sha256": "3eebd412e9c824ae847c3c2e38eaa917ef594ea1a1a608409a8d0ff683348385"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/DEV_FIT_rows.jsonl",
+      "sha256": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_scores_v33.py",
+      "sha256": "25404ec16a17536ae5f52bf467460cd21fe2e0d5acdceb516216a897924d42ea"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/eval/devfit_score_worker.py",
+      "sha256": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55"
+    },
+    {
+      "ref": "src/lanes/c3/eval/lsd.py",
+      "sha256": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/manifest_v33.py",
+      "sha256": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c3/eval/scorer_v33.py",
+      "sha256": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc"
+    },
+    {
+      "ref": "src/lanes/c3/eval/sonicmaster_types.py",
+      "sha256": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce"
+    },
+    {
+      "ref": "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py",
+      "sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+      "sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_scores_v33.py": "25404ec16a17536ae5f52bf467460cd21fe2e0d5acdceb516216a897924d42ea",
+    "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+    "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+    "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+    "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+    "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+    "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+  },
+  "collect_roots": [
+    "c3-v33-devfit-scores",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-devfit-scores/result.json",
+  "collect_paths": [
+    "c3-v33-devfit-scores/result.json",
+    "c3-v33-devfit-scores/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-devfit-scores/items/1184762_deg1/record.json",
+    "c3-v33-devfit-scores/items/1184762_deg2/record.json",
+    "c3-v33-devfit-scores/items/1184762_deg3/record.json",
+    "c3-v33-devfit-scores/items/1184762_deg4/record.json",
+    "c3-v33-devfit-scores/items/1184762_deg5/record.json",
+    "c3-v33-devfit-scores/items/1184762_deg6/record.json",
+    "c3-v33-devfit-scores/items/1184762_deg7/record.json"
+  ],
+  "submission_commit": "30288186a962ac9ea54d21b0b223d9ac43b3795d",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T12:50:29.488772+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "C3 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T12:50:29.896600+00:00",
+    "used_hours": 26.805345555555558,
+    "reserved_hours": 0.0,
+    "available_hours": 3.1946544444444442
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 11500,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T12:50:33.165216+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-full-s0-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 79,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T12:52:57.326340+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 109,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T12:52:57.333173+00:00",
+  "version": 1,
+  "kernel_id": 146200550,
+  "last_checked_utc": "2026-11-20T13:44:19.288160+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T13:44:19.288251+00:00",
+    "used_hours": 27.639350555555556,
+    "reserved_hours": 0.0,
+    "available_hours": 2.3606494444444444
+  },
+  "account_quota_used_delta_hours": 0.8340049999999977,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-full-s0-r1",
+    "bytes": 7851,
+    "sha256": "7d1f0c778edfd07fe661924332ece15c55d74b11d7e085772c367018cbe4eb5f",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 7851,
+    "sha256": "7d1f0c778edfd07fe661924332ece15c55d74b11d7e085772c367018cbe4eb5f",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-blend-m1-full-s0-r1/collected/c3-v33-devfit-scores/result.json",
+      "bytes": 2392829,
+      "sha256": "39cae80993ddbcb499f4433e81b678762077c3fa787ea8e1f9214830ed3bab02"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-blend-m1-full-s0-r1/collected/offline-bootstrap/result.json",
+      "bytes": 1252,
+      "sha256": "6115bf809cb26beb5f2ba39b573893f30cb8e0617970fe12388e8a456e0fd045"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-blend-m1-full-s0-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T13:44:25.412514+00:00",
+  "gpu_hours": 1.5968622728466668,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
+}

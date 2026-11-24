@@ -1,0 +1,27 @@
+# PREREG v12 — addendum prospective, không thay v11
+
+Nguồn quyết định: LIT_REVIEW_v12.md và prompt v12. Khóa trước mọi đọc/tạo kết quả R2. Giữ PREREG_v11 SHA2565771de80a3870902e44db1c7fd21214ae5510e6652b2266bbf8fce81ce709232; split-final SHA2567ea91bab684e62cedd53aaba3063a2f6aeb0ab69b3bdc9395e72e3a783f7b022:247/82/83,62 consumed cách ly. R2 nguyên474; không reweight, không chọn bằng test128 cũ hoặc test83 mới. Pilot chỉ64 validation v5, cùng5fold ID có sẵn, mọi kết luận pilot thăm dò.
+
+## Phương pháp/cổng/chi phí
+M4 phân tích là hướng chính theo rubric14/18; M3 runner-up12/18 được thử; M1/M2 không đủ căn cứ/quota, không chạy. Đây không thay worker/metric/cohort R2. R2 dự toán5.6T4×1.25=7; trước bất cứ submission kiểm cả phần R2 còn lại, tổnggate58, account quota trừ1 (fallback28), H9 và singleton. Chỉaajayagh; 403/429 đầu tiên dừng mọi remote của account; không đổi ref/account. Cần đủ2 shard verified, không chạy nửa cohort.
+
+G-P1-full trên329train+val: headroom sáu metric, Pareto, bandK4/8/16; cần oracle tốt hơn cả copy/model vượt practical threshold≥1reference và PQ giảm≤.10. Thiếu PQ band hoặc R2 => gate chưa đạt, không suy PASS từ reference-only. M4 vẫn làm; M3 pilot vẫn chạy để có kết quả âm.
+
+M3: input+alpha*(model−input), alpha∈{0,.25,.5,.75,1,1.25}; float32 cùng prefix1320960,44100Hz stereo. Nhãn train là alpha có mean rank chuẩn hóa trên mel/MR/LSD thấp nhất trong những alpha có PQ≥PQmodel−.10; tie alpha nhỏ. Predictor chỉ dùng feature input/output/prompt, không target lúc inference. Lúc inference chọn alpha gần prediction nhất trong tập PQ-feasible, PQ từ predictor Audiobox đã pin **trên candidate output**, không target. Constant ARM-G học alpha từ training-fold mean loss; ARM-C dùngGBM/MLP. Candidate PQ có thể cache chính xác cho pilot; chi phí predictor phải khai, không gọi miễn phí ở deployment.
+
+Không gian150Optuna TPE seed11203 startup10, 1worker, tối đa1CPU giờ cho pilot (ghi số thực): variant{G,C}; family{GBM,MLP}; feature{spec-stats,+CLAP,+prompt}; alpha_max{1,1.25}; GBM leaves{7,15,31},lr{.01,.05,.1},L2{0,.1,1},max_iter100; MLP hidden{16,32,32x16},lr{.001,.01},reg{.0001,.01,1},max_iter200,early_stoppingFalse,params≤100k. StandardScaler fit trainingfold. Defaults và mọi trial/fold/seed/prediction/hash vào registry append-only. Objective pooled OOF mean ref rank, feasibility PQ mean≥model−.10; tie trial index. λ không search: hard constraint cố định. Không dùng target ngoài trainingfold để tạo predictor; validation targets chỉ scoring/HPO. Không gọi pooled OOF là held-out.
+
+G-pilot: chạy vừa memory và trênval có≥1metric cải thiện cùng chiều với model, PQ≥model−.10; với GBM/MLP ghi train loss trước/sau. Pilot âm vẫn báo, không tuning lại. Full chỉ nếu cóR2 và gate; HPO150, giữ miền trên; ARM-B chỉ khi đủ metric: Hann2048/hop512/reflect, ERBtriangular normalizedK4/8/16, smoothing5frame theo v11; không thay bằng mask band khác để gọi full. Offline pilot không đủ PQ band thì ghiNA, không suy Pareto.
+
+## Ablation, seed, importance
+Chốt cấu hình pilot sau150trial bằng rule trên vào PILOT_SELECTION.json (không phải FROZEN_SELECTION/test). Seed11203…11212 cho cấu hìnhpilot,11203…11207 cho9ablation v11. Khi factor không active, đánh dấuNA chứ không dựng hiệu ứng: bỏCLAP, bỏprompt, bỏinput-outputdiff, K1vsK, bỏPQmask, bỏsmoothing, mel-onlylabel, input-only, randomalpha cùng phân phối training-label. Chỉ chạy applicable trên cache; val scoring5fold; không tạo trialGPU. 10seed là thăm dò độ ổn định, không tăng n nguồn. fANOVA RF128 depth16 +PED-ANOVAq.25,200bootstrap trial seed11203; min/max/ngưỡng, rho, CVR², top3interaction, marginaltop2; SonicMaster reuse48config/importance v11 cóhash, không inference lại.
+
+## M4, thống kê, gate test
+Pareto quan sát trên mọi hệ thống cache64/copy/model/target-dependentoracle/M3; bốn trục ref×PQ riêng (mel↑,MR↓,LSD↓,SI↑), FAD×PQ ở cấp tập. Frontier là nondominated raw mean, không nhầm với significance. Jointoracle chỉ bound target-dependent, không phương pháp. Báo fraction nguồn copy hơn model và ma trậnSpearman5pairedmetric; không FADnguồn. Bootstrap10000 nguồn,pairedCI; Wilcoxon+Holm cho M3 so copy/model trên5pairedmetric (10tests); rank-biserial; tất cả pilot chỉ mô tả vì chọnHPO trênOOF. PQ practical=.10; mel=.02,MR=.05,LSD=.5,SI=1,FAD=max(.01,.1baseline). Không đổi metric sau số.
+
+Test83 chỉ một lần khi có FROZEN_SELECTION.json commit trước scoring; 10seed final,9ablation≥5seed. Thành công: không tệ hơn mỗi trục quá practicalthreshold, tốt hơn vượtthreshold vớiCI>0 vàHolmp<.05 trên≥1reference độc lập **vàPQ**, so với cảcopy/model. FAD chỉCI phụ. Không đủR2/gate hoặc chưafreeze thì không chấmtest, không viếtfreeze giả. M4 không tự biến thành claim phương pháp cải thiện.
+
+## Kiểm chứng và fallback
+≥5%giá trị mỗi phase tính lại bằng đường độc lập; scalaraggregate1e-10,FADGram/cov1e-7,waveformSHAexact; learnedPQ/CLAP model-level chưa rescore phải nêu. F6 từv11 đã independentWelch exact ởB-offline. MismatchH9 không sửa số. Script launchPID/hash trước chạy; CPU lỗi≤2repair/blocker; không replayintent/trial.
+
+NếuB1/B2 bị403/429/không xác định: chuyểnCPU cache pilot150→ablation/importance→M4→figure/paper/claims/venue/listeningdesign→Z. Không GPU/upload. Fullbandoracle/R2/R3/R4/test phụ thuộc ghiNA/blocker. Không mở thêm thí nghiệm ngoài backlog. Dự toán pilot≤1CPUh,importance≤2h,M4/figure/paper≤2h; cắt theo thứ tựv11 nếu hết12h. Nghe thử chỉ thiết kế và localpack, NEEDS_HUMAN, không tuyển/mời.

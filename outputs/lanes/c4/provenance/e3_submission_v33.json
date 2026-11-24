@@ -1,0 +1,85 @@
+{
+  "kernel_ref": "vyonle/sc203-c4-v33-dft0-e3-r1",
+  "submission_commit": "80025a7883e7544b8ab1a605deb4e19c899137ef",
+  "script_sha256": "39fd28a258f1e4c8426e427763108ce3d25909b9d053ad083827a80bd2887197",
+  "start_utc": "2026-11-20T13:34:12.959498+00:00",
+  "version": 1,
+  "account_lease_version": 4,
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "vyonle",
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "id": 145180069,
+      "private": true,
+      "version": 1,
+      "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "vyonle",
+      "ref": "vanthinhh/sc203-c3-v33-latent-train-p000-r1",
+      "id": 146168262,
+      "private": true,
+      "version": 1,
+      "source_sha256": "8e1f5fcfde6d12f85f785cf1f60a0eb64a1d6872a96a378e5ead4e023214645d"
+    }
+  ],
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T13:33:26.221886+00:00",
+    "kernel_ref": "vyonle/sc203-c4-v33-dft0-e3-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vyonle",
+      "pages": 2,
+      "scoped_refs": 17,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T13:34:11.836150+00:00",
+    "account": "vyonle",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 40,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T13:34:12.921695+00:00",
+    "used_hours": 23.80097027777778,
+    "reserved_hours": 0.0,
+    "available_hours": 6.199029722222223
+  },
+  "training_reservation": {
+    "utc": "2026-11-20T13:34:12.959498+00:00",
+    "kernel_ref": "vyonle/sc203-c4-v33-dft0-e3-r1",
+    "bucket": "E3_DFT0_R1",
+    "server_timeout_s": 14400,
+    "allocated_gpus": 2,
+    "gpu_hours": 8.0,
+    "basis": "full_requested_session_times_allocated_gpus",
+    "prior_reserved_gpu_hours": {
+      "E2a": 6.0,
+      "E3_DFT0_R1": 0.0
+    },
+    "failures_and_unknown_acceptance_charged": true
+  },
+  "requested_session_timeout_s": 14400,
+  "private_verified": true,
+  "utc": "2026-11-20T13:36:55.625057+00:00",
+  "status_at_read": "RUNNING",
+  "matched_recipe_sha256": "a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc",
+  "single_save": true,
+  "actual_cuda_observed": false,
+  "quality_evaluated": false
+}

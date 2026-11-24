@@ -1,0 +1,820 @@
+{
+  "status": "COMPLETE_HC1_RENDER",
+  "split": "EXT",
+  "n_registered": 20,
+  "n_requested": 20,
+  "n_ready": 20,
+  "n_sources": 5,
+  "reused": 0,
+  "failures": [],
+  "upstream_unavailable": [],
+  "checks_passed": null,
+  "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+  "w": 0.5,
+  "wall_s": 327.10064629699997,
+  "allocated_gpus": 2,
+  "gpu": "Tesla T4",
+  "quality_metrics_computed": 0,
+  "details": [
+    {
+      "row_id": "EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg1",
+      "source_id": "EXT_MUSDBHQ_7d8620d2bc98de770f2e",
+      "split": "EXT",
+      "effect": "dark",
+      "prompt": "Make the tone fuller and less sharp.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "339383386e258c966cca252a3eaeb3aaec59348c5b2faa8b7004d3dc2ee1cbed",
+      "x_sha256": "5fde8c68d5d57e527a283edea0acc5bdb3738ca9170305d837d63620e0727f3e",
+      "latent_sha256": "9f27dc15f428c8deb283a22e2b260a6de183bb1ba147d6d86b56dd0f5d09f69b",
+      "path": "items/EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg1/H-C1.wav",
+      "sha256": "fbc82fcffe7b5209dcbbeea0b56234a89897c5aec359ce9055cb80b46f0b341c",
+      "pcm_float32_sha256": "3abb0ec18d1ddd092143507ad7c6d82760e5eb7147a80581ba16b8dc187bc27e",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 15.832929672999995,
+      "raw_chunk_peak": 0.8599225878715515,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 15.833444923000002
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg2",
+      "source_id": "EXT_MUSDBHQ_7d8620d2bc98de770f2e",
+      "split": "EXT",
+      "effect": "xband",
+      "prompt": "Balance the tonal spectrum of the audio.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "54876d1a15521d19d3277befe84725c2d24d88ea40dd2b25ae1b2e7f51600834",
+      "x_sha256": "5a2a0d5dce138b867182d7a1b10ba08fc5963a28733d92bba5948ebc653b7417",
+      "latent_sha256": "b26d2f2dfe6ac5db84f9d52e1b091ce6d3a75073efe605ef6aec5829aa4a87f2",
+      "path": "items/EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg2/H-C1.wav",
+      "sha256": "6f46fcfbe3df26614128040839d1c93f999775f562e33d100fa24b1390fa8ced",
+      "pcm_float32_sha256": "5de2ab1205b5eb8a4e0f440f2ef5d87076caac3c3809bc66786b63446bfeceab",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 10.709764831000001,
+      "raw_chunk_peak": 0.6209862232208252,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 10.710257788999996
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg3",
+      "source_id": "EXT_MUSDBHQ_7d8620d2bc98de770f2e",
+      "split": "EXT",
+      "effect": "comp",
+      "prompt": "Increase the dynamic range.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "b45a9ed16fdf7c39d5de34896503349696070883a24349493cec1536ce421e8a",
+      "x_sha256": "649364d2f9f8ae5bef9b623f3b312bf7d885fc1b296480c507852d328b11d56d",
+      "latent_sha256": "71d741cfce11451745d8d54bba2edb875bc5c99c4f0d18e081481c3b09027fc4",
+      "path": "items/EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg3/H-C1.wav",
+      "sha256": "6be2bdf104a9a4bd01640ce7bec9c5e20b73908cec2b29c9fd6066e067980013",
+      "pcm_float32_sha256": "2d921a08f0325f1f21b864558188a3e9f22ce53e7db8159b30e50258358914a4",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 10.828509058000009,
+      "raw_chunk_peak": 0.3230637311935425,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 10.828930798999977
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg4",
+      "source_id": "EXT_MUSDBHQ_7d8620d2bc98de770f2e",
+      "split": "EXT",
+      "effect": "volume",
+      "prompt": "Normalize the audio volume.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "a173616d647c0beba351b460eb93f53c36f123888571b8d9a9d74793df2168da",
+      "x_sha256": "c8e21ac07d0c412120e2b8c8bf937d56cd15066a230f5480dfd9528ca3921330",
+      "latent_sha256": "745c887a9ff26163147a037ed3c195f59f8be1e0c86c817017ba333059eab529",
+      "path": "items/EXT_MUSDBHQ_7d8620d2bc98de770f2e_deg4/H-C1.wav",
+      "sha256": "9d079981ada40a45fb85e6cacba4b5fea52060617adefdf82e1d19e50dc973e1",
+      "pcm_float32_sha256": "bf310d1a6cac5a09faff1f31bf893b7b4e8772ada2aa4e408c8a98d79b4183a2",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 10.904160991000026,
+      "raw_chunk_peak": 1.4562665224075317,
+      "raw_chunk_clipped_fraction": 0.0016272256540697675,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 10.904585892
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_83401816b62fb6964c57_deg1",
+      "source_id": "EXT_MUSDBHQ_83401816b62fb6964c57",
+      "split": "EXT",
+      "effect": "dark",
+      "prompt": "Round out the sound with more body.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "9a7c091b5e0e84e13da9d38937a9e905b13a609fce407bac54fe2e2a029b052f",
+      "x_sha256": "ad5a4e4f97a335d70a717c113c99727b05f9ce3a7b628bb4405a3cf7630056f2",
+      "latent_sha256": "7d560ff54cf39ff9b943a7054261b95ef1c6943e5a131b530b47d09679ce3eea",
+      "path": "items/EXT_MUSDBHQ_83401816b62fb6964c57_deg1/H-C1.wav",
+      "sha256": "751883b7603f549bd0782792c65cdf867de9ac54dedd00b3e0675f37c3bb1c7f",
+      "pcm_float32_sha256": "4bfddb7615dd0bd822a48b8a27c699977771964248d0cda314cc7185f943a935",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.113265915,
+      "raw_chunk_peak": 0.8386068940162659,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.11371618000004
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_83401816b62fb6964c57_deg2",
+      "source_id": "EXT_MUSDBHQ_83401816b62fb6964c57",
+      "split": "EXT",
+      "effect": "xband",
+      "prompt": "Can you please correct the equalization?",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "2d48e512747236470cea18ace4b9f9f8bfe55ccd4029be4b2ea6cc4b4e49ef11",
+      "x_sha256": "cbd325f38d76c74b738e72918a5804b04c4eeb3c5b7c72d22fed8bc0487c51a8",
+      "latent_sha256": "742aa947a7c7dc135ede8c6d5f696f0c98fffd4fd02bb6dc08b6b6b522355881",
+      "path": "items/EXT_MUSDBHQ_83401816b62fb6964c57_deg2/H-C1.wav",
+      "sha256": "1aac8eb767d17af572aca741fbc93ec6f935f8879272e4ee2a459d2c27d39511",
+      "pcm_float32_sha256": "8d71ff6d3ef5dcbc21ac5585f65a14f8c7d7725efce23266cf9fc5affaa26aca",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.145200649000003,
+      "raw_chunk_peak": 1.2897940874099731,
+      "raw_chunk_clipped_fraction": 5.299176356589147e-06,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.145662920000007
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_83401816b62fb6964c57_deg3",
+      "source_id": "EXT_MUSDBHQ_83401816b62fb6964c57",
+      "split": "EXT",
+      "effect": "comp",
+      "prompt": "Restore the dynamics of the audio.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "24235d396c3adf6a8aacf7b1988d257a5f4c9eef88904a42537bb248b35769df",
+      "x_sha256": "63719c0954310c58816b3fc627fbafa1324647a263a518588255b0b1d2694c61",
+      "latent_sha256": "3e46e981dd11a701447e80882428c6285365f08363ad15ab538ff22c4ab4f1c7",
+      "path": "items/EXT_MUSDBHQ_83401816b62fb6964c57_deg3/H-C1.wav",
+      "sha256": "676387e56f085b42bfe6a7f54971481babec301c5809b983eeba4ee8af6d50af",
+      "pcm_float32_sha256": "93fecd8b601be8ac1f5cdef383209933181d84bbbbd3f6f6f07545a6130515a0",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.210424993999993,
+      "raw_chunk_peak": 1.1142686605453491,
+      "raw_chunk_clipped_fraction": 9.46281492248062e-07,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.210853968000038
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_83401816b62fb6964c57_deg4",
+      "source_id": "EXT_MUSDBHQ_83401816b62fb6964c57",
+      "split": "EXT",
+      "effect": "volume",
+      "prompt": "Boost the volume so it stands out more.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "b86486cf376a6a28976aec5dbfc756a3063a200a305a588141acb14e45b21c08",
+      "x_sha256": "04ae244f0cc3dd952b451084eb0c7c3c9cdb7700a7f467b0a525bd0c8e4605de",
+      "latent_sha256": "bbcd82a83139727c569d34365264e061df975293b49c02e39e57806c18013819",
+      "path": "items/EXT_MUSDBHQ_83401816b62fb6964c57_deg4/H-C1.wav",
+      "sha256": "1ad169ed6a83f298683e231168e29b1bb59f941be95e92b3c906ac44995390aa",
+      "pcm_float32_sha256": "53aa0d7ada2457dd5b59ba6462c571154bc07314a90ccc0e7b6caf1227ab3114",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.185266006000006,
+      "raw_chunk_peak": 1.932881474494934,
+      "raw_chunk_clipped_fraction": 0.0009476062863372093,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.18569686699999
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg1",
+      "source_id": "EXT_MUSDBHQ_846ef1ab0869f55a00f9",
+      "split": "EXT",
+      "effect": "dark",
+      "prompt": "Bring in more low-mid richness to make the sound darker.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "f0edcd2ac4707dd357c957892efc1636a4b13fd68b260d6b0b4bde7c586e344e",
+      "x_sha256": "80c66438df2ebd665827ddd583e35e3f5a1bbd25849d63dbf7ed629043634c7c",
+      "latent_sha256": "81115bbebfb42cbf221b3771007a13f11ed9eed2016a494e5e8d069b372d6913",
+      "path": "items/EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg1/H-C1.wav",
+      "sha256": "2410b5cf154470b4884f1614952b2a8af67443fd50263f884918958c277ff1cb",
+      "pcm_float32_sha256": "c094bff12dfcd7f5f523a288c2c4d0c483ef2a26ba18ebc59af0799d8dbedfa8",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.348845511000036,
+      "raw_chunk_peak": 1.2588716745376587,
+      "raw_chunk_clipped_fraction": 4.163638565891473e-05,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.349332872000048
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg2",
+      "source_id": "EXT_MUSDBHQ_846ef1ab0869f55a00f9",
+      "split": "EXT",
+      "effect": "xband",
+      "prompt": "Make this sound balanced, please.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "7f1ed774f5b54c49d974034a992b86ec15b58a8c2f7d53ad83826c0d57ea1a64",
+      "x_sha256": "e876dab0aa2df151065c497697d591c0f43a1172aa6079c371a2f38dfe905f02",
+      "latent_sha256": "e2abf7b6f038d06e29366df871f00b73a33cb61e7485d8bb14e375a28a9c2526",
+      "path": "items/EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg2/H-C1.wav",
+      "sha256": "17103565c6273fa6cac9be8961fe945f1e40db267eab37d953057304292a1a72",
+      "pcm_float32_sha256": "cd4c83cb6dbabe93460f9f74155d0b715cce2e2757b45a403207bf90e4a3ba9d",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.451919481000004,
+      "raw_chunk_peak": 1.437449336051941,
+      "raw_chunk_clipped_fraction": 0.0016014867974806202,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.452422837000029
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg3",
+      "source_id": "EXT_MUSDBHQ_846ef1ab0869f55a00f9",
+      "split": "EXT",
+      "effect": "comp",
+      "prompt": "Make the sound less squashed and more open.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "3000324b41ef4b4e5cd913cd1c73a3bfc20658c5ffc0e751c3d47a2670494c6b",
+      "x_sha256": "befdde8f486aef1a5942e6eb9c9bfb6ae1972285464d0f25e2e312bbe8ff35e9",
+      "latent_sha256": "c5ac6079719b04b82d53c6d677db740039d02b9439bc3792f26d500f7bc6a361",
+      "path": "items/EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg3/H-C1.wav",
+      "sha256": "650d9e631d0f659661bcc56ff4435c38ced257155651e8655e3cf8b732942e2f",
+      "pcm_float32_sha256": "bda24ac4bb6e94343c9c4fe5cabbc4f6b2d33be71180897ac465dd1075402c17",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.50976122100002,
+      "raw_chunk_peak": 0.9456935524940491,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.51018775800003
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg4",
+      "source_id": "EXT_MUSDBHQ_846ef1ab0869f55a00f9",
+      "split": "EXT",
+      "effect": "volume",
+      "prompt": "Boost the volume so it stands out more.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "d1597868502ff8ac0718c766a12f18c2e1eea75dc7d27274eb458638c3712517",
+      "x_sha256": "b0555135bc2a7f5013df786379c4b071f882d0d5c9cf301ca5342746d1263a70",
+      "latent_sha256": "3db091c57c47501d85a9002f4b94ccc852b32b18fc2fb100d28fa88f1b226c73",
+      "path": "items/EXT_MUSDBHQ_846ef1ab0869f55a00f9_deg4/H-C1.wav",
+      "sha256": "c373e18bd1f5f64d7196397ca6713324cf4bf4168686dc968ace27843c109375",
+      "pcm_float32_sha256": "dfaa455b2a2024ded0d0c2a5ba8425c04d8fc9b4eaf8a72cfa6b80166d277f06",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.573527936000005,
+      "raw_chunk_peak": 1.743485927581787,
+      "raw_chunk_clipped_fraction": 0.00037851259689922483,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.574009709999984
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_89f27e632e6eb11b689c_deg1",
+      "source_id": "EXT_MUSDBHQ_89f27e632e6eb11b689c",
+      "split": "EXT",
+      "effect": "dark",
+      "prompt": "Smooth out the highs with deeper low-end support.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "bc4bc2c98e431903f752165a34e81262d3a1705b0cd5182fd1182b3e263e7ee7",
+      "x_sha256": "e1225da100e1377bb0aef2d51691e420dc67c5df8f6eaf39e8f07c947dc1eab4",
+      "latent_sha256": "af312ace33c01f05b711fc3db3ed78a6bd330c86985f390baa4084871af94bcb",
+      "path": "items/EXT_MUSDBHQ_89f27e632e6eb11b689c_deg1/H-C1.wav",
+      "sha256": "b144400f4594b78ebc949a94ddd1c4b3b81609346013e7228b298a20ec9ac517",
+      "pcm_float32_sha256": "e421813d23cfad80a7fa01cca95fd8ef2a1bc1757c31fdd9749fffa2712d2fc8",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.701970322999955,
+      "raw_chunk_peak": 0.5152173042297363,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.702414519000001
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_89f27e632e6eb11b689c_deg2",
+      "source_id": "EXT_MUSDBHQ_89f27e632e6eb11b689c",
+      "split": "EXT",
+      "effect": "xband",
+      "prompt": "Make this sound balanced, please.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "f2db3857a715ed298cb9de51e10ca0531abd33b4cbdc6a4a2797f1e384831d77",
+      "x_sha256": "0ec962252550497a0f7ed7fc2153af79470fb3ba8f1b532c2eb902db595f3acb",
+      "latent_sha256": "02d310148d6ac9f77faa5df9f34a6ffa595e58a1449d5cec0222ba79a4171d63",
+      "path": "items/EXT_MUSDBHQ_89f27e632e6eb11b689c_deg2/H-C1.wav",
+      "sha256": "3198d3167a4a22af7e2f030e03dec4329078a94b6c5104970c33b0c13e9245e2",
+      "pcm_float32_sha256": "43f5979d2b2ce71b2bc9f40c5f2419bd1accb23bd9a0b5d11aab56424bc3e671",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.81699650600001,
+      "raw_chunk_peak": 0.8949640989303589,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.817440857000008
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_89f27e632e6eb11b689c_deg3",
+      "source_id": "EXT_MUSDBHQ_89f27e632e6eb11b689c",
+      "split": "EXT",
+      "effect": "comp",
+      "prompt": "Decompress the audio, please.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "aefc353107cfc6fd2da0809e100b251af0856c859c9b6f067d3470323ef00d4d",
+      "x_sha256": "aa6ac1c3a0eaa109d4233c29c0023bac865b9c03c95d668ce3a54b11fd981ce3",
+      "latent_sha256": "bffd8e31a0e1a0133a360b8c5425163d010cf563d6b798f4c341ad1f9bd24dc0",
+      "path": "items/EXT_MUSDBHQ_89f27e632e6eb11b689c_deg3/H-C1.wav",
+      "sha256": "3101805baae1074cc1d3220d79c2ea18e22e7b26685e7c0fd90b109972ebb819",
+      "pcm_float32_sha256": "d6aede5ca63ebb7fe762a5d0e427476c36fe0e08e28356dbba0f38010d0a938a",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.918051020999997,
+      "raw_chunk_peak": 0.3508230149745941,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.918503904000033
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_89f27e632e6eb11b689c_deg4",
+      "source_id": "EXT_MUSDBHQ_89f27e632e6eb11b689c",
+      "split": "EXT",
+      "effect": "volume",
+      "prompt": "Can you make this sound louder, please?",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "27f38d69597ac48e6e6994c81b6894dd5fab5510218b388e11c50a5ac06a23be",
+      "x_sha256": "8567dbebbc1517d27df4b197970395d70925aaab56678e2989112240f91afa39",
+      "latent_sha256": "be5ca4ded147e4c515d3e4a49deecf73e9942637186038926adfe7649e038dd2",
+      "path": "items/EXT_MUSDBHQ_89f27e632e6eb11b689c_deg4/H-C1.wav",
+      "sha256": "e5687c95eba76061b6f60b1ad00c5fd61b1bef0c6ac00b3f88ca95a05275b2b8",
+      "pcm_float32_sha256": "c8b92a61da7a69b2dbc64bf9819859c5ee1d8fc2ff946bb74b1a98d1bd571bf1",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.615644421000013,
+      "raw_chunk_peak": 1.4697705507278442,
+      "raw_chunk_clipped_fraction": 0.0003154902495155039,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.616118246999974
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_93b72a7abebd08e8407b_deg1",
+      "source_id": "EXT_MUSDBHQ_93b72a7abebd08e8407b",
+      "split": "EXT",
+      "effect": "dark",
+      "prompt": "Make the tone fuller and less sharp.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "385fa51a73b253deb0ce69c5967648af760c239a732db96f5ae105edd5f9c063",
+      "x_sha256": "3ae669cb6924262ad433ffbd76693d0c8702e168d8da1e5ad195b5c8e811182b",
+      "latent_sha256": "b83898ee677f2d61102789dc29bd3abde044a4ce2078c3f1332e7ecc1a0adbed",
+      "path": "items/EXT_MUSDBHQ_93b72a7abebd08e8407b_deg1/H-C1.wav",
+      "sha256": "7cb8c9a33faf2fc4f2a438f0ef7806b2f18be526af7d9ce7f5e6a59c1933a98e",
+      "pcm_float32_sha256": "8fc061b8b6af52f8772c70d644fa41097126df8a4960ee7f36eb3d3db09e074f",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.65009889800001,
+      "raw_chunk_peak": 0.7857530117034912,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.650517202000003
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_93b72a7abebd08e8407b_deg2",
+      "source_id": "EXT_MUSDBHQ_93b72a7abebd08e8407b",
+      "split": "EXT",
+      "effect": "xband",
+      "prompt": "Balance the tonal spectrum of the audio.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "30c584c46931b03afbe6309bc0ee69ecf77594a129cee55d566b5dc2e29669ac",
+      "x_sha256": "886d5efc3ce5ed21386bc1883403e96cacba4a295bd79d991176fbe4fd72c6e0",
+      "latent_sha256": "0a9ed327c52b5e97d8b7486d102555e776a8db52189d06f02a2bdcf2ef537ab3",
+      "path": "items/EXT_MUSDBHQ_93b72a7abebd08e8407b_deg2/H-C1.wav",
+      "sha256": "c9852fd6b405eb86943c75c5908b4e768cf9120545b5a9866ace05aa021f0a6b",
+      "pcm_float32_sha256": "005c8e3c6807f7f1e0484acea39c25bedb8960b37e5deaf6357dcb811b67b376",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.585771465999983,
+      "raw_chunk_peak": 0.9859073758125305,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.586232230000007
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_93b72a7abebd08e8407b_deg3",
+      "source_id": "EXT_MUSDBHQ_93b72a7abebd08e8407b",
+      "split": "EXT",
+      "effect": "comp",
+      "prompt": "Can you fix the strong compression effect in this audio by expanding the dynamic range?",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "6da654ed48cb5beaeeca854af2dfca773a9d768136fbf69099ff18b579d00938",
+      "x_sha256": "e2e33388dd4860b8e30ba3ba68b1709a5a7f0fdcdff495fe22d263b07a70ac90",
+      "latent_sha256": "d156f27290a7bf9681f1f19fd0260472eb29f1e1fca8d8cac908dd025d74fce0",
+      "path": "items/EXT_MUSDBHQ_93b72a7abebd08e8407b_deg3/H-C1.wav",
+      "sha256": "2f35f59e066930c11fc868bacb459edb4e3229ba24095ff497d05375af13493a",
+      "pcm_float32_sha256": "bac42adc1f96e3de5f6f2828a7fcbf883f008b607dab65dd9ab8d5b323613f58",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.62694413500003,
+      "raw_chunk_peak": 0.802716076374054,
+      "raw_chunk_clipped_fraction": 0.0,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.627433199000052
+    },
+    {
+      "row_id": "EXT_MUSDBHQ_93b72a7abebd08e8407b_deg4",
+      "source_id": "EXT_MUSDBHQ_93b72a7abebd08e8407b",
+      "split": "EXT",
+      "effect": "volume",
+      "prompt": "Increase the amplitude.",
+      "arm": "IAD_PLABELS_VSTEM_SONIC_w0500",
+      "w": 0.5,
+      "checkpoint_sha256": "5868c197dcaa03fd22cc468c1d989237ba7086f64ec90c07e157123270b701db",
+      "input_identity": "84bd166ea4498658371607a0b0c3983bad4e77b35c6a92518563419d3fd7e9c4",
+      "x_sha256": "b087cb270fdf2e2b8b9338f3e324a836096e8d1289d8c2594964060540518436",
+      "latent_sha256": "f7f216c4ad4ebf89e1f7d527a20ca11787be1daf77618634f2029256014fd5af",
+      "path": "items/EXT_MUSDBHQ_93b72a7abebd08e8407b_deg4/H-C1.wav",
+      "sha256": "4ce8d5a84309fec649e78d373853a5c84c5e7a1b0df1dc401bfac9b4af4b4e71",
+      "pcm_float32_sha256": "52721fd2f16ea26f246e1d8a41bc323ee872dd4282d357e860439eb8b75a74f0",
+      "frames": 1323000,
+      "sample_rate": 44100,
+      "channels": 2,
+      "export": "FLOAT",
+      "score_support": [
+        0,
+        1320960
+      ],
+      "render_s": 11.586119962999987,
+      "raw_chunk_peak": 1.7939231395721436,
+      "raw_chunk_clipped_fraction": 0.004240476623062015,
+      "starts": [
+        0,
+        880640
+      ],
+      "valid_samples": [
+        1320960,
+        442360
+      ],
+      "clamp": "per decoded chunk before PR5 crossfade",
+      "fitted_gain": false,
+      "fitted_lag": false,
+      "reused": false,
+      "elapsed_s": 11.586539382000012
+    }
+  ]
+}

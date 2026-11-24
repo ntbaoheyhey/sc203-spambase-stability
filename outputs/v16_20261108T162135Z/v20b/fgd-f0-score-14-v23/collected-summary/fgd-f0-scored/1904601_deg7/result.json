@@ -1,0 +1,71 @@
+{
+  "sample_id": "1904601_deg7",
+  "source_id": "1904601",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "small",
+    "punch",
+    "xband"
+  ],
+  "prompt": "Make drums and hits sound more aggressive and tight. Please, dereverb this audio. Make the EQ curve smoother and more natural.",
+  "clean_sha256": "310a7f65d3a105373267b3e14541d8d9fa30de90141202e9d4124a2568aaf6b6",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5490768488493459,
+      "visqol": 3.5457367000000004
+    },
+    "clean_condition": {
+      "ssim": 0.5490860249504792,
+      "visqol": 3.545739176666667
+    },
+    "noise_condition": {
+      "ssim": 0.5490733475130489,
+      "visqol": 3.5460459766666665
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1904601_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "115574c714cf132d2d61cebad8d9f4ea5c1694bf7c3268848bac4dc3e678b959",
+    "shared_perturbed_latent_sha256": "92b649ba45f6cabd14d99b9c18d6cc151bdff75fa41cf40b0c196d09cb8bded4",
+    "latent_noise_sha256": "13315a8baca5ca58ae1f36418bc241eb91d47405978ba633d7eaa35e7db75fb6",
+    "input_sha256": "5967f826ad0c2c6323516a04e17fa45a299c4ac33909b3b947f557ab81ceeab6",
+    "clean_condition_sha256": "5a4c2278ca03d1e5a40a9a2b769698a48059315383c33742e761597bdbfbc1e1",
+    "noise_condition_sha256": "a5adabf9b7307ad74ec77464482ed8fd7b4407e85eafa1a4b8f89316898f1047",
+    "input_rms": 0.13432305775991793,
+    "noise_condition_rms": 0.13432306183156978,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "c2c78042ad3c13d633d64b2e8295f821505e5631daf2889121a9a2e2c168b2ff",
+    "prompt": "Make drums and hits sound more aggressive and tight. Please, dereverb this audio. Make the EQ curve smoother and more natural.",
+    "rendered_hashes": {
+      "oracle": "e0c976243b6383828d41675dd200de06cf023bf714bc455e9348ee50d0c2253d",
+      "clean_condition": "aab352874d875d255def83886023cc0a004d5cf4dadaeba8505218802e04c352",
+      "noise_condition": "86ba8eae280b43257cc70141d041b7e864670d0ab50bcaf371c87a86a4f5e42e"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

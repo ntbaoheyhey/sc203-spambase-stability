@@ -1,0 +1,12 @@
+{
+  "status": "AUDIT_FAILED",
+  "completed_pairs": 0,
+  "error_type": "ModuleNotFoundError",
+  "message": "No module named 'rich'",
+  "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 81, in main\n    predictor, coverage = prepare_model(); put(dest/'model-coverage.json', coverage)\n                          ^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 29, in prepare_model\n    from audiobox_aesthetics.infer import AesPredictor, AXES_NAME\n  File \"outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/audiobox_aesthetics-0.0.4-py3-none-any.whl/audiobox_aesthetics/infer.py\", line 17, in <module>\n    from .utils import load_model\n  File \"outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/audiobox_aesthetics-0.0.4-py3-none-any.whl/audiobox_aesthetics/utils.py\", line 13, in <module>\n    from tqdm.rich import tqdm\n  File \"<WORKTREE><RUNTIME_PATH>\", line 11, in <module>\n    from rich.progress import (\nModuleNotFoundError: No module named 'rich'\n",
+  "utc": "2026-11-08T20:18:06.429555+00:00",
+  "new_method_scored": false,
+  "baseline_table_replaced": false,
+  "original_gates_unchanged": true,
+  "wall_s": 0.3573787080022157
+}

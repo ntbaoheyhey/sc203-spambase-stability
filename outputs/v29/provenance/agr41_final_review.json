@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-18T08:17:18.174868+00:00",
+  "import_path": "docs/v26/ag_import/AGR41_AUDIOSR_RESOURCE_EVIDENCE_CORRECTED.md",
+  "sha256": "0bc37d37849813182931a2e1d17e41c60c5091a863df0d87d66f2a37269cee90",
+  "sampled_claims": [
+    2,
+    5,
+    6
+  ],
+  "random_sample_method": "random.Random(int(import_sha256,16)).sample(range(1,7),3)",
+  "checks": [
+    {
+      "claim": 2,
+      "result": "UNKNOWN_RETAINED",
+      "evidence": "GitHub connector recheck: issues112/98 404; issue45 Contribute: Gradio app. No cost/OOM measurement from these links."
+    },
+    {
+      "claim": 5,
+      "result": "UNKNOWN_RETAINED",
+      "evidence": "Correction contains no measured runtime/VRAM, and CPU environment manifest has no collected result. No claim that no report exists globally."
+    },
+    {
+      "claim": 6,
+      "result": "UNKNOWN_RETAINED",
+      "evidence": "Correction provides no optimization source. Frozen environment uses FP32 later probe; no precision/attention recommendation adopted."
+    }
+  ],
+  "extra_check": {
+    "claim": 1,
+    "result": "REJECTED_FALSE_DEPENDENCY",
+    "requirements_git_blob": "1811fd36cd898726878f6c8f74a0fc897a168f4f",
+    "setup_git_blob": "c0cc31d185fb9b7daca00da9bec88ba78ccbe4ad",
+    "actual": "Pinned requirements.txt uses torch2.0.1; setup.py uses torch>=1.13.0. Neither supports claimed torch>=2.6."
+  },
+  "adopted_resource_claims": [],
+  "correction_round": 1,
+  "max_corrections": 1,
+  "status": "CLOSED_AFTER_ONE_CORRECTION"
+}

@@ -1,0 +1,7 @@
+# Hệ số dịch về phía nguồn cho
+
+Hệ số chiếu có dấu đo phần thay đổi của output cùng hướng với việc thay X đích bằng X nguồn cho. C2 đã ấn định hướng chiếu, mức w và hoán vị seed 20333. Công trình của Le Roux và cộng sự minh họa vai trò của phép chiếu và lựa chọn hệ số biên độ khi so tín hiệu âm thanh. Ở đây tín hiệu tham chiếu cho phép chiếu là hiệu của hai đầu vào. [Gói đối chứng của C2 ở 1771d7feed](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/1771d7feed0ab2ad58e5e8a62b70f4474c32ee4a/outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json) · [Le Roux và cộng sự](https://arxiv.org/abs/1811.02508)
+
+C3 tính tích vô hướng trên toàn bộ khung và cả hai kênh ở float64. Với hai ma trận thực cùng kích thước, `numpy.vdot` ghép các tích cùng chỉ số thành một số. Hai kênh ngược pha vẫn đóng góp năng lượng. Tỷ số chỉ xác định khi năng lượng của X cho trừ X đích dương. MSE tới X cho và MSE tới C đích giữ lại hai cách diễn giải riêng của thay đổi waveform. [NumPy vdot](https://numpy.org/doc/stable/reference/generated/numpy.vdot.html)
+
+Đơn vị lấy mẫu là nguồn đích. Trong mỗi tập con, C3 tính trung bình các biến thể đủ cặp trong nguồn rồi bootstrap nguồn, giữ cùng hoán vị cho các arm. Số nguồn hữu hiệu có thể khác nhau giữa hệ số chiếu và MSE khi mẫu số bằng 0. CI95 mô tả độ biến thiên giữa nguồn dưới hoán vị đã chọn. [Paired bootstrap trong SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) · [Cài đặt phép đo](../../../../src/lanes/c3/shuffle_donor_v34.py)

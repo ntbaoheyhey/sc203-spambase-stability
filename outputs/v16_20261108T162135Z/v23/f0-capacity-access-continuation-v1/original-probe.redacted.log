@@ -1,0 +1,17 @@
+From https://github.com/ntbaoheyhey/sc203-spambase-stability
+ * branch                  research-v5-panel -> FETCH_HEAD
+Already up to date.
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/verify_final_score_inputs_v23.py", line 54, in <module>
+    value = client.kernels.kernels_api_client.get_kernel(req)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v15-remote/lib/python3.11/site-packages/kagglesdk/kernels/services/kernels_api_service.py", line 46, in get_kernel
+    return self._client.call("kernels.KernelsApiService", "GetKernel", request, ApiGetKernelResponse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v15-remote/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v16/remote.py", line 44, in send
+    self.blocked=True;raise RemoteStop(response.status_code)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+remote.RemoteStop: 403

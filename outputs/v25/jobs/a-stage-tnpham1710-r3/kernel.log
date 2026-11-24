@@ -1,0 +1,54 @@
+[{"stream_name":"stdout","time":41.846150578,"data":"STAGED_MODEL sonicmaster model.safetensors\n"}
+,{"stream_name":"stdout","time":41.957945501,"data":"STAGED_MODEL text config.json\n"}
+,{"stream_name":"stdout","time":78.240439503,"data":"STAGED_MODEL text model.safetensors\n"}
+,{"stream_name":"stdout","time":78.289002583,"data":"STAGED_MODEL text special_tokens_map.json\n"}
+,{"stream_name":"stdout","time":78.361021978,"data":"STAGED_MODEL text spiece.model\n"}
+,{"stream_name":"stdout","time":78.498090606,"data":"STAGED_MODEL text tokenizer.json\n"}
+,{"stream_name":"stdout","time":78.563134328,"data":"STAGED_MODEL text tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":78.620161373,"data":"STAGED_MODEL vae vae/config.json\n"}
+,{"stream_name":"stdout","time":86.245293365,"data":"STAGED_MODEL vae vae/diffusion_pytorch_model.safetensors\n"}
+,{"stream_name":"stdout","time":88.773284405,"data":"{\"status\": \"COMPLETE_K0_STAGING\", \"n_items\": 0, \"cohort_sha256\": \"951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0\", \"wall_s\": 87.54599546900002, \"gpu_h\": 0}\n"}
+,{"stream_name":"stdout","time":94.219136146,"data":"A_OWNER_STAGE 1568151_deg2 1\n"}
+,{"stream_name":"stdout","time":95.600581987,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"521025_deg1\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":102.626153325,"data":"A_OWNER_STAGE 521025_deg1 2\n"}
+,{"stream_name":"stdout","time":106.355049479,"data":"A_OWNER_STAGE 1386376_deg4 3\n"}
+,{"stream_name":"stdout","time":116.150574957,"data":"A_OWNER_STAGE 1337219_deg1 4\n"}
+,{"stream_name":"stdout","time":118.321364677,"data":"A_OWNER_STAGE 1348575_deg4 5\n"}
+,{"stream_name":"stdout","time":124.561422816,"data":"A_OWNER_STAGE 1310295_deg3 6\n"}
+,{"stream_name":"stdout","time":136.546696151,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"2198235_deg2\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":145.912563927,"data":"A_OWNER_STAGE 2198235_deg2 7\n"}
+,{"stream_name":"stdout","time":148.62475242,"data":"A_OWNER_STAGE 1514414_deg3 8\n"}
+,{"stream_name":"stdout","time":151.559222754,"data":"A_OWNER_STAGE 1757948_deg3 9\n"}
+,{"stream_name":"stdout","time":155.53158796,"data":"A_OWNER_STAGE 1446588_deg1 10\n"}
+,{"stream_name":"stdout","time":157.575534476,"data":"A_OWNER_STAGE 2065195_deg3 11\n"}
+,{"stream_name":"stdout","time":160.956718843,"data":"A_OWNER_STAGE 1666599_deg2 12\n"}
+,{"stream_name":"stdout","time":164.391821978,"data":"A_OWNER_STAGE 82900_deg1 13\n"}
+,{"stream_name":"stdout","time":167.058439788,"data":"A_OWNER_STAGE 2038596_deg3 14\n"}
+,{"stream_name":"stdout","time":170.544330886,"data":"A_OWNER_STAGE 1480422_deg2 15\n"}
+,{"stream_name":"stdout","time":174.602406815,"data":"A_OWNER_STAGE 1518906_deg2 16\n"}
+,{"stream_name":"stdout","time":178.506879642,"data":"A_OWNER_STAGE 1941604_deg4 17\n"}
+,{"stream_name":"stdout","time":183.820748701,"data":"A_OWNER_STAGE 85511_deg1 18\n"}
+,{"stream_name":"stdout","time":196.987029047,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1203748_deg3\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":202.591017467,"data":"A_OWNER_STAGE 1203748_deg3 19\n"}
+,{"stream_name":"stdout","time":205.848996748,"data":"A_OWNER_STAGE 1495434_deg4 20\n"}
+,{"stream_name":"stdout","time":265.141016544,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"148760_deg4\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":269.196021702,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"148760_deg4\", \"phase\": \"metadata\", \"request_attempt\": 2, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":280.893374785,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"148760_deg4\", \"phase\": \"metadata\", \"request_attempt\": 3, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stderr","time":280.894184425,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":280.895042245,"data":"  File \"/kaggle/src/script.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":280.89505607,"data":"    from a_stage_worker import main; main(b['spec'])\n"}
+,{"stream_name":"stderr","time":280.895061451,"data":"                                     ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":280.895066237,"data":"  File \"/kaggle/working/a_stage_worker.py\", line 35, in main\n"}
+,{"stream_name":"stderr","time":280.895071673,"data":"    wrapped=retrieve(metadata,out,item['id'],'metadata')['rows'][0]\n"}
+,{"stream_name":"stderr","time":280.895076508,"data":"            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":280.89508177,"data":"  File \"/kaggle/working/train_stage_worker.py\", line 32, in retrieve\n"}
+,{"stream_name":"stderr","time":280.895085173,"data":"    if attempt==3:raise RetrievalFailed(record) from None\n"}
+,{"stream_name":"stderr","time":280.895088285,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":280.895091397,"data":"train_stage_worker.RetrievalFailed: Bounded retrieval failed; see network-events.jsonl\n"}
+,{"stream_name":"stderr","time":283.815840644,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":283.815879521,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":284.20559743,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":284.205635441,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":286.043480006,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":287.258736847,"data":"[NbConvertApp] Writing 316683 bytes to __results__.html\n"}
+]

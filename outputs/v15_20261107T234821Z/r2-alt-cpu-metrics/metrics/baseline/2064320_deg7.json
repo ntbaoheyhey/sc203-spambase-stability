@@ -1,0 +1,92 @@
+{
+  "utc": "2026-11-08T08:08:08.085383+00:00",
+  "id": "2064320_deg7",
+  "source_id": "2064320",
+  "role": "baseline",
+  "v11_split": "val",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.3795051276272206,
+    "mr_stft": 1.3373878094814247,
+    "lsd": 21.20864134485238,
+    "si_sdr": -24.88690076683237,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.001507922075688839,
+    "attributes": {
+      "real": 0.48798097514175076,
+      "xband": 0.010772605123706924,
+      "clip": 2.7821041820578764e-07
+    },
+    "pq": 6.303206443786621
+  },
+  "intermediate": {
+    "real": {
+      "estimate_norm": 0.9999999999991981,
+      "target_norm": 0.9999999999988451,
+      "length": 10260
+    },
+    "xband": {
+      "estimate": [
+        0.07468416685956536,
+        0.41505225117880445,
+        0.06375676357892542,
+        0.28339113894001594,
+        0.11799093301332177,
+        0.030192052734367966,
+        0.012353607758428316,
+        0.0025767476913906725,
+        2.3382451799419002e-06
+      ],
+      "target": [
+        0.08129812953562164,
+        0.48680482652477947,
+        0.05053225844407539,
+        0.23829048282266294,
+        0.10602364594642308,
+        0.026275676265096134,
+        0.009485772457864684,
+        0.0012887678159577397,
+        4.4018751889418406e-07
+      ]
+    },
+    "clip": {
+      "estimate": 3.108655567062216e-07,
+      "target": 3.265513850043397e-08
+    }
+  },
+  "embedding_sha256": "fb8512f73d5fdd01c56c9e064113528af73542cffaa8df1dcbdf40bb2dab7d46",
+  "waveform_pcm_sha256": "c9ad2626b1889371f575554d829948d59755caa5d93d444d1ad3cf6b2f149119",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s1/2064320_deg7/audio.npy",
+    "sha256": "688a001bb60ee53f865c7c2c0ec251481a47debdae735c5eede41dd90bdea30d"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "836fd457f34993a12e38bf7d52a1968e511ddc017400b26db10a3319d97d4af4",
+    "canonical_pcm_sha256": "836fd457f34993a12e38bf7d52a1968e511ddc017400b26db10a3319d97d4af4",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 6.750155989720952e-14,
+      "mr_stft": 3.752553823233029e-14,
+      "si_sdr": 2.913225216616411e-13,
+      "attr_real": 7.771561172376096e-16,
+      "attr_xband": 0.0,
+      "attr_clip": 0.0
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 9.407484861945203e-08,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

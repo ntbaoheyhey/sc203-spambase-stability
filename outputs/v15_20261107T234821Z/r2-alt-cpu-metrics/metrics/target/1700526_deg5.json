@@ -1,0 +1,82 @@
+{
+  "utc": "2026-11-08T07:54:10.092608+00:00",
+  "id": "1700526_deg5",
+  "source_id": "1700526",
+  "role": "target",
+  "v11_split": "train",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 1.0,
+    "mr_stft": 0.0,
+    "lsd": 0.0,
+    "si_sdr": 100.0,
+    "si_sdr_status": "positive_infinity_capped",
+    "kl": 0.0,
+    "attributes": {
+      "comp": 0.0,
+      "mic": 1.1102230246251565e-16
+    },
+    "pq": 7.625023365020752
+  },
+  "intermediate": {
+    "comp": {
+      "estimate": 0.06563780924851302,
+      "target": 0.06563780924851302
+    },
+    "mic": {
+      "estimate": [
+        0.01848656379017424,
+        0.3943239129781568,
+        0.4651593103587269,
+        0.1058081503936025,
+        0.013470094460679585,
+        0.0022559200538983856,
+        0.0004209349625749999,
+        7.510390645896399e-05,
+        9.095727630956475e-09
+      ],
+      "target": [
+        0.01848656379017424,
+        0.3943239129781568,
+        0.4651593103587269,
+        0.1058081503936025,
+        0.013470094460679585,
+        0.0022559200538983856,
+        0.0004209349625749999,
+        7.510390645896399e-05,
+        9.095727630956475e-09
+      ]
+    }
+  },
+  "embedding_sha256": "2e3504e2959dfc0526a0ae60704f7d5ab56c539997d5f1d1dd4088262cb2f575",
+  "waveform_pcm_sha256": "f87dcc8139366363684100652231eba7d27cf081119eee0acdb78fa5a9af7612",
+  "inference_receipt": null,
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "4c6c68563878b348cab9275a3b3462b0c16ff95cade98aed03aaeddb16533007",
+    "canonical_pcm_sha256": "4c6c68563878b348cab9275a3b3462b0c16ff95cade98aed03aaeddb16533007",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 0.0,
+      "mr_stft": 0.0,
+      "si_sdr": 0.0,
+      "attr_comp": 0.0,
+      "attr_mic": 1.1102230246251565e-16
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 1.5628827723518368e-06,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

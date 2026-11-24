@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-10T20:54:13.295435+00:00",
+  "status": "PREPARED_SYNTHETIC_TESTS_PASS_NO_REAL_SCORES_READ",
+  "files": {
+    "analyze_train_dev_baselines.py": "4905f991c56702b3e3667ed567c315993274c99f12e8502a8b5537df0ba96974",
+    "test_baseline_analysis.py": "2f2e8828002789f6cdbde1da0a2341af3007465ec84bc4822609fa03df9e131d"
+  },
+  "tests": 12,
+  "test_returncode": 0,
+  "observed_test_tool_chunk": "6bf944",
+  "test_command": ".qa/v14-device/bin/python .qa/v21/scripts/test_baseline_analysis.py",
+  "test_coverage": [
+    "full cohort and unique source owners",
+    "official train only",
+    "clean never used for fit",
+    "unchanged degradation labels",
+    "planted constant paired effect",
+    "no variant pseudoreplication",
+    "equal source subgroup weight",
+    "single-source interval unavailable",
+    "missing secondary values explicit",
+    "nonfinite rejected"
+  ],
+  "analysis": {
+    "seed": 20261111,
+    "resamples": 10000,
+    "source_weighting": "equal source means; average selected variants within source",
+    "intervals": "marginal descriptive percentile 95%; no p-values, winner selection or gate",
+    "full_support": "all 64 sources / 448 variants and all 19 registered types",
+    "fad": "existing exact full-covariance point statistic on sealed CLAP vectors; no new metric requests",
+    "comp": "fixed attribute error plus separate RMS column",
+    "secondary": "loudness-normalized dynamics spread and absolute error versus C"
+  },
+  "fad_implementation": {
+    "path": "scripts/v20/s2_lite.py",
+    "sha256": "1a59c23ab5bf7c2a48d1924fb95595b1f557bc6e7116b75256ef18b9823e2ded"
+  },
+  "scientific_gate_opened": false,
+  "metric_calls": 0,
+  "gpu_hours": 0,
+  "jobs": 0,
+  "real_scores_read": false
+}

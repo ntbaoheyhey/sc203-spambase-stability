@@ -1,0 +1,297 @@
+{
+  "lane": "C2",
+  "purpose": "iad-train",
+  "data_scope": "POOL_TRAIN",
+  "synthetic_only": false,
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
+  "account": "hngnguynqucc",
+  "kernel_ref": "hngnguynqucc/sc203-c2-iad-smoke-r2",
+  "status": "COMPLETE",
+  "timeout_s": 7200,
+  "created_utc": "2026-11-20T09:12:18.286870+00:00",
+  "offline_wheels_ref": "sirvesta128/sc203-v25-offline-wheels-20261115",
+  "collect_roots": [
+    "iad-train"
+  ],
+  "result_path": "iad-train/result.json",
+  "c3_data": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+    "split": "POOL_TRAIN",
+    "result_path": "outputs/lanes/c2/c3_stage8_v33.json",
+    "result_sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+    "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+  },
+  "recipe": {
+    "no_x": false,
+    "latent_source": "oracle",
+    "steps": 200,
+    "frames": 96,
+    "halo_frames": 16,
+    "width": 32,
+    "accumulation": 4,
+    "lr": 0.0001,
+    "seed": 20333,
+    "precision": "fp32",
+    "gradient_checkpointing": true,
+    "disable_cudnn": false,
+    "save_every": 50,
+    "session_seconds": 7020,
+    "run_gpu_hours": 10,
+    "resume": null,
+    "resume_sha256": null,
+    "require_sources": 8,
+    "probe_sources": 8
+  },
+  "code_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+  "design_round": 1,
+  "budget_bucket": "E2b",
+  "budget_policy_path": "outputs/lanes/c2/v33_budget.json",
+  "mechanics_proof_path": "outputs/lanes/c2/iad_mechanics_verified_v33.json",
+  "script_sha256": "a2ca87def49e323bb63bb4e7c3f8ce997b676e4c20ba13d247fd2b915806476f",
+  "source_hashes": {
+    "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+    "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+    "src/lanes/c2/iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+    "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+    "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+    "src/lanes/c2/iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50",
+    "tests/lanes/c2/test_iad.py": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b",
+    "outputs/lanes/c2/v33_runtime.json": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc",
+    "docs/lanes/c2/IAD_DESIGN.md": "853bbec2c6e9004a69f94c0645ede786b0528df0847be914a2b0079bca6282d2",
+    "docs/lanes/c2/REQUEST_C2_v33.md": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b",
+    "outputs/lanes/c2/c3_stage8_v33.json": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+    "outputs/lanes/c2/v33_budget.json": "1da39a85235c678e5f41cb29716ae1233bf2a1f42ec0393a7dd95d336e8a5615",
+    "outputs/lanes/c2/iad_mechanics_verified_v33.json": "f054858cf522cee7f130777a1179ae6c02a1dab8626fcda7f6976822c24dd266",
+    "scripts/lanes/c2/gpu_preflight.py": "4e8565af9556a53d3f79c99bf15514963641e52194d5c928cfd474513ed3bb34",
+    "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500",
+    "scripts/lanes/c2/k0_wheel_runtime.py": "f5fc0139aebd1b2c2e6fc6c29182d561cd92e821a4bc21baede257893f7cf5d5"
+  },
+  "inputs": [
+    {
+      "ref": "src/lanes/c2/iad/__init__.py",
+      "sha256": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb"
+    },
+    {
+      "ref": "src/lanes/c2/iad/checkpoint.py",
+      "sha256": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00"
+    },
+    {
+      "ref": "src/lanes/c2/iad/data.py",
+      "sha256": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b"
+    },
+    {
+      "ref": "src/lanes/c2/iad/losses.py",
+      "sha256": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3"
+    },
+    {
+      "ref": "src/lanes/c2/iad/model.py",
+      "sha256": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083"
+    },
+    {
+      "ref": "src/lanes/c2/iad/train.py",
+      "sha256": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50"
+    },
+    {
+      "ref": "tests/lanes/c2/test_iad.py",
+      "sha256": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b"
+    },
+    {
+      "ref": "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py",
+      "sha256": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500"
+    },
+    {
+      "ref": "outputs/lanes/c2/v33_runtime.json",
+      "sha256": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc"
+    },
+    {
+      "ref": "docs/lanes/c2/IAD_DESIGN.md",
+      "sha256": "853bbec2c6e9004a69f94c0645ede786b0528df0847be914a2b0079bca6282d2"
+    },
+    {
+      "ref": "docs/lanes/c2/REQUEST_C2_v33.md",
+      "sha256": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
+    },
+    {
+      "ref": "outputs/lanes/c2/c3_stage8_v33.json",
+      "sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909"
+    },
+    {
+      "ref": "outputs/lanes/c2/v33_budget.json",
+      "sha256": "1da39a85235c678e5f41cb29716ae1233bf2a1f42ec0393a7dd95d336e8a5615"
+    },
+    {
+      "ref": "outputs/lanes/c2/iad_mechanics_verified_v33.json",
+      "sha256": "f054858cf522cee7f130777a1179ae6c02a1dab8626fcda7f6976822c24dd266"
+    },
+    {
+      "ref": "scripts/lanes/c2/gpu_preflight.py",
+      "sha256": "4e8565af9556a53d3f79c99bf15514963641e52194d5c928cfd474513ed3bb34"
+    },
+    {
+      "ref": "scripts/lanes/c2/k0_wheel_runtime.py",
+      "sha256": "f5fc0139aebd1b2c2e6fc6c29182d561cd92e821a4bc21baede257893f7cf5d5"
+    }
+  ],
+  "infrastructure_repair": {
+    "previous_ref": "sirvesta128/sc203-c2-iad-smoke-r1",
+    "failure": "No NVIDIA driver before training",
+    "change": "GPU-bootstrapped C2 account; internet enabled like successful C3 runtime; early accelerator receipt",
+    "scientific_recipe_changed": false,
+    "runtime_transport": "Same five individual wheel bytes from existing K0 mount; no dataset grant needed",
+    "wheel_versions_or_hashes_changed": false
+  },
+  "frozen_worker": {
+    "original_path": "scripts/lanes/c2/iad_worker.py",
+    "commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+    "snapshot": "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py",
+    "sha256": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500"
+  },
+  "runtime_transport": "k0-individual-wheels",
+  "runtime_bootstrap_path": "scripts/lanes/c2/k0_wheel_runtime.py",
+  "submission_commit": "6808029ec1fc9523d50b600e5c9cb171f0a475f6",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T09:18:09.914859+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T09:18:10.347441+00:00",
+    "used_hours": 21.972648333333332,
+    "reserved_hours": 0.0,
+    "available_hours": 8.027351666666666
+  },
+  "forecast_quota_hours": 2.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 7200,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T09:18:11.785154+00:00",
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-smoke-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hngnguynqucc",
+      "pages": 2,
+      "scoped_refs": 18,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T09:19:02.613225+00:00",
+    "started_utc": "2026-11-20T09:18:11.786579+00:00",
+    "read_retries": 0,
+    "account": "hngnguynqucc",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 44,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "budget_before": {
+    "limit_gpu_hours": 100,
+    "external_reserved_gpu_hours": 30.0,
+    "previous_c2_reserved_gpu_hours": 4.0,
+    "candidate_gpu_hours": 4.0,
+    "total_reserved_gpu_hours": 38.0,
+    "bucket": "E2b",
+    "bucket_total_gpu_hours": 8.0,
+    "previous_runs": [
+      {
+        "id": "c2-iad-smoke-r1",
+        "bucket": "E2b",
+        "gpu_hours": 4.0
+      }
+    ],
+    "accounting": "Full requested dual-T4 allocation, including failures; no inferred refunds"
+  },
+  "quota_immediately_before_save": {
+    "observed_utc": "2026-11-20T09:19:03.826019+00:00",
+    "used_hours": 21.972648333333332,
+    "reserved_hours": 0.0,
+    "available_hours": 8.027351666666666
+  },
+  "start_utc": "2026-11-20T09:19:03.826036+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T09:19:05.593304+00:00",
+    "returned_ref": "hngnguynqucc/sc203-c2-iad-smoke-r2",
+    "version": 1,
+    "kernel_id": 146165937,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146165937,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T09:41:11.931908+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T09:41:11.932064+00:00",
+    "used_hours": 22.33327138888889,
+    "reserved_hours": 0.0,
+    "available_hours": 7.666728611111112
+  },
+  "account_quota_used_delta_hours": 0.36062305555555696,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-smoke-r2",
+    "bytes": 12104,
+    "sha256": "5c32fb4d7d057c95d3d7ce53c5a6fd595bd7b1e2a9f0f6841d4de5e8dc95e118",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-smoke-r2/collected/iad-train/gpu_preflight.json",
+      "bytes": 312,
+      "sha256": "1e0ad9380fb5193df7dfad8d9fe9c247231475b8c729bc6d3a5cb4af68d79aee"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-smoke-r2/collected/iad-train/mechanics.json",
+      "bytes": 2076,
+      "sha256": "2d66c4b23338cceaa784de583be3db0c0031063793de140fb2a29e45ec053573"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-smoke-r2/collected/iad-train/probe_after.json",
+      "bytes": 2029,
+      "sha256": "f22f1abfee19c4a4d0d2cc03c63f82e72b61311e1c4a39f2fd6206eaf2f5aac3"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-smoke-r2/collected/iad-train/probe_before.json",
+      "bytes": 2028,
+      "sha256": "c1f433f11e382aa73965bc66a26914dd21bccccc838dd259e60a5ef6a064d75d"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-smoke-r2/collected/iad-train/recipe.json",
+      "bytes": 1290,
+      "sha256": "d138278816d6229d5a9179e5c852c88722b467270dff049bf214725d37bf7ede"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-smoke-r2/collected/iad-train/result.json",
+      "bytes": 6486,
+      "sha256": "cffe7a137ab792117d5b5ce8f8b45f01faa139d8181f4318ff91688fab2d634d"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-smoke-r2/collected/iad-train/runtime.json",
+      "bytes": 1217,
+      "sha256": "24bce12d5ea61d7c5619be1fe73b15d33939e8b9c1619b9b5aad462b0e38633c"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-smoke-r2/collected/iad-train/train.jsonl",
+      "bytes": 113435,
+      "sha256": "72a5589f217376647b899a8a228c607caf7d6135c5d558f8d2599d659f5badb1"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T09:41:17.002456+00:00",
+  "gpu_hours": 4.0,
+  "gpu_hours_basis": "Conservative full server timeout times two allocated T4s",
+  "worker_gpu_hours_lower_bound": 0.709732219395,
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
+  "failure_cause": null
+}

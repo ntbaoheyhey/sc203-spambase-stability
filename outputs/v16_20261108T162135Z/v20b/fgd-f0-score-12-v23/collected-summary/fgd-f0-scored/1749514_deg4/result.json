@@ -1,0 +1,69 @@
+{
+  "sample_id": "1749514_deg4",
+  "source_id": "1749514",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mic"
+  ],
+  "prompt": "Make the audio sound like it was recorded with a higher-quality microphone.",
+  "clean_sha256": "55b0ff547e162f95ee7961d481ab8b7e15e5eed2810cd611606b52319177183e",
+  "scores": {
+    "oracle": {
+      "ssim": 0.47774606137366715,
+      "visqol": 3.2168220233333336
+    },
+    "clean_condition": {
+      "ssim": 0.4777630370692084,
+      "visqol": 3.2168268166666665
+    },
+    "noise_condition": {
+      "ssim": 0.47775412270160467,
+      "visqol": 3.2169174933333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1749514_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "0c80b8760dafc336d4ef04caacdbe0698ef6bb67d54bda1ba32d27f507f86e5b",
+    "shared_perturbed_latent_sha256": "83ee1810516cdff42816ae1548b25b332cd92204f17ce7b39749dc4a53cd3d26",
+    "latent_noise_sha256": "e8b9f173e8a833b53bfdbc85dc32b1a630bcc6862ee3926fc9d69330bec551ec",
+    "input_sha256": "da65141e8d4e2ccbe322155c577bd33f72da4423cccf1bd4383fccb34ca0f33c",
+    "clean_condition_sha256": "23729ebba89525fae5064d9a845f239be7824416bd0f8ba2fe073c9ae642b94b",
+    "noise_condition_sha256": "6c023b4351b42a2d74ede76d86b722232bcc587196550e02ebf01631d8de5b5a",
+    "input_rms": 0.11500828089935758,
+    "noise_condition_rms": 0.11500828387548065,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "13eb0ccec6f07ad7e9be067881f7b4621bf2097315238484c48d6d208edb7377",
+    "prompt": "Make the audio sound like it was recorded with a higher-quality microphone.",
+    "rendered_hashes": {
+      "oracle": "d736a4e61defd46ab396a63ce9b3ef031a2d0c4a8dfda4384c22633673cc9c6c",
+      "clean_condition": "2b308cd28caad4eda8ac0069cbf5a2c0d7a190c02ce09ab7d5514399a147035f",
+      "noise_condition": "b0c9c5b174f4081e2aa94f66317a8cb4d195faf327e831fa4e7500cc47d936b7"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

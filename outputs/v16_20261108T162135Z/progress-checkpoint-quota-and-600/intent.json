@@ -1,0 +1,42 @@
+{
+  "utc": "2026-11-09T05:44:10.873344+00:00",
+  "fixed_completed": 601,
+  "validation_allocated": 57,
+  "validation_states": {
+    "FAIL": 2,
+    "COMPLETE": 54,
+    "INTENT": 1
+  },
+  "validation_per_fold": [
+    30,
+    27,
+    0,
+    0,
+    0
+  ],
+  "processes": [
+    "92227     1    25:26 119.3  7.5 <RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u scripts/v16/resume_campaign_rolling.py fixed",
+    "92388     1    25:13   0.0  0.5 <RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u scripts/v16/resume_campaign_rolling.py validation",
+    "92592 92388    25:03 174.1  6.7 <RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u scripts/v16/b1_val_worker.py"
+  ],
+  "encumbered_t4_hours": "35.495520381984445087",
+  "ledgers": [
+    {
+      "path": "outputs/v8_20261107T051659Z/budget-ledger-accounts.jsonl",
+      "sha256": "0195bf24cb2a4271d15d4981f71c269cef1684cc72e3ca2ce360203dfa9324b2"
+    },
+    {
+      "path": "registry/v15-gpu-ledger.jsonl",
+      "sha256": "7838d13e4eb77fe8f45a19c319001f8bc70eb6163297149b156a85d171dde4d4"
+    },
+    {
+      "path": "registry/v16-gpu-ledger.jsonl",
+      "sha256": "46ccb785d2c8e50898fbd3e3ad53d74a1ae67e3652bb58c30172f51cc4823abc"
+    }
+  ],
+  "selection_exists": false,
+  "freeze_exists": false,
+  "new_metric_calls": 0,
+  "new_gpu_hours": 0,
+  "scientific_verdict": null
+}

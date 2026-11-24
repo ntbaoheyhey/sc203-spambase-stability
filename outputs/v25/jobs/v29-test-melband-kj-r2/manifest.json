@@ -1,0 +1,599 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v29-test-melband-kj-r2",
+  "code_commit": "d15a8757a778048a1bcb08530ef8f5f168b16eb1",
+  "inputs": [
+    {
+      "ref": "scripts/v29/test_separator_worker.py",
+      "sha256": "25172bd48ee623ad5152fbd95e3879cfd8beca41e20030f026ed848cfd8d50a7"
+    },
+    {
+      "ref": "scripts/v29/prepare_test_separation.py",
+      "sha256": "ea707334f40d0561b9594397940370c32a9da4331d1a04dae2ad4f09fca9bf89"
+    },
+    {
+      "ref": "outputs/v25/jobs/v29-test-stage-r1/collected/v29-test-stage/result.json",
+      "sha256": "734834567b6f7a329c37210254040ba522e4ef28161e64df1aae2eaa3ede4716"
+    },
+    {
+      "ref": "outputs/v25/jobs/k0-stage-aajayagh-r1/collected/k0-stage/result.json",
+      "sha256": "471b783b1eb2bea86cdf2bfcef70c3789632e8794c2013a26c7250c749925c99"
+    },
+    {
+      "ref": "outputs/v25/jobs/v29-train-melband-kj-r1/run.py",
+      "sha256": "36ca986e139a4bd6e88e7d7c4e075f3a9f8a3bc78c3ecb87238c2d5500a844bb"
+    },
+    {
+      "ref": "outputs/v25/provenance/analysis_wheels_aajayagh.json",
+      "sha256": "924e90f2127b4485fbf84b24aa93981789f0290f3ef832a96cecfab19f0a1bd4"
+    },
+    {
+      "ref": "outputs/v25/jobs/v29-test-melband-kj-r1/manifest.json",
+      "sha256": "aab55dd35d2b3068a2c3d3e1891d761c40ba7851fab0494cd36bde33726d01f1"
+    },
+    {
+      "ref": "outputs/v25/jobs/v29-test-melband-kj-r1/kernel.log",
+      "sha256": "f777c6f9fe145441588fe23606cedf557a7b9e150d84ae74f419ceab5b5e7378"
+    },
+    {
+      "ref": "docs/v29/MEL_TEST_METADATA_REMEDY.md",
+      "sha256": "0011f8a31a97c160e0bf4c1c219873ea66b520dd840233e762989f91e1b106db"
+    },
+    {
+      "ref": "outputs/v29/cohorts/test60.json",
+      "sha256": "3b81e33b3b50da96c8635e70d02bfdae260d9e9f7d6d82c66e1d9e8beb6a36ba"
+    },
+    {
+      "ref": "outputs/v29/provenance/train_selection_residual_v29b.json",
+      "sha256": "580f257ea0c869cd28346ebb352024fab502abffe57f5ba08bbb2375a098f1d6"
+    },
+    {
+      "ref": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "ref": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "ref": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "ref": "scripts/v29/package_localisation.py",
+      "sha256": "6650a95e7d734c4c5ddba757b2b4e30b32a0428bdca7f6f6427c2718b7fe05f3"
+    },
+    {
+      "ref": "scripts/v25/account_pool.py",
+      "sha256": "d326b7095376a203fb304a5c70cf38bfec2547241758eabcb8771e34c4ada64b"
+    }
+  ],
+  "source_hashes": {
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "scnet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/bs_roformer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "separator_adapters.py": "98ea9bb791e87a2a00ae658bf5e22b2dff152850d882b1ef97284b7cb1e4a59e",
+    "train_screen_worker.py": "796f58c378b55002211656c93c6aeac389fed3bc784f69aec4f3774458141b2e",
+    "scnet/SCNet.py": "85a15ea5d28285a0cf0a24d6266a28d043c5a655d47aa41684ef256d84e7bc4a",
+    "scnet/separation.py": "43402dc6579436d3b5abb921990572684beed8fa10b377a112892b438f40713b",
+    "scnet/utils.py": "03a6311760dad60d7ccbd1a5416a3c10f613c8b9eb9f08691019589a2f692fdf",
+    "scnet/apply.py": "68b60535ad50b9b6cb0da4e4a0e7a269ff1349d345de30e666bdbda3d8fc8a31",
+    "scnet/config.yaml": "bc16895f69551cd8becbba384ae33e6e615a4792649b866036884f4a9a4bb4b0",
+    "scnet/LICENSE.txt": "0bdf1b69335198118ab16cfc50d337b496b8c6d90e83beeaba4643781ab62513",
+    "models/bs_roformer/mel_band_roformer.py": "a28fce62020faad6461176660e012cf5799ae8a26c76fe4b2bc636f5b44b9fc5",
+    "models/bs_roformer/attend.py": "c7abbc40a3fd20ff7f6001fa9f8ee9ad5df6452272712a5e719b8f8468bf2223",
+    "roformer/config.yaml": "f63f38eb1e6e40a7db0dade714a5ae257555dd8748f4e774eae8679275a81926",
+    "roformer/LICENSE.txt": "3282dc057695ef5b9a64909a7092ca40b2c292c232580fc6ace6e5d665cc0207",
+    "test_separator_worker.py": "25172bd48ee623ad5152fbd95e3879cfd8beca41e20030f026ed848cfd8d50a7"
+  },
+  "script_sha256": "9f092f21afd82177ddb4e8ca0235164b611bd480a3467fcd3423979111131678",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1031293_deg3-record.json",
+      "bytes": 3545,
+      "sha256": "09b6ee9b9c994c23f8431087be453761b8f6ce2ca491440bb740ea530bb5f7e4"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1077396_deg5-record.json",
+      "bytes": 3538,
+      "sha256": "38423ab77d9594a68ab37193e86b58dfcb7288435eba6e55b06d7155c5346188"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1077454_deg2-record.json",
+      "bytes": 3545,
+      "sha256": "32600d39b8e7e42628a1dc7c37fe853365b80b219dc7ae638dd2db79df24cb37"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1077462_deg4-record.json",
+      "bytes": 3548,
+      "sha256": "5cbdc1ed4161ecc5b308c6cc7ae7f0f59d29c5ed7f833d65ac0a96a4f978061d"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1082921_deg1-record.json",
+      "bytes": 3545,
+      "sha256": "77a3e50c8ebc73318732be059d53183887c35de98dcf4763e85d602481179e1f"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1101839_deg3-record.json",
+      "bytes": 3544,
+      "sha256": "0a857010ce0e3c55455cb5a129f7e6a4a47d0b2f9615c9f2cc7f4e8bb9a53d5f"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/110188_deg2-record.json",
+      "bytes": 3526,
+      "sha256": "fbb04a1a86b15124287ffa9cd7ffa75ee9f32d06f5ef732ceae1ab5cb5b9911d"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1195291_deg4-record.json",
+      "bytes": 3545,
+      "sha256": "648d210932c8de2c59a574e6d176fbac68c86c62b9cb614d712481135eeb4443"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1195692_deg1-record.json",
+      "bytes": 3541,
+      "sha256": "ee5966bb01a113bb67ea9f624ab420ed06e9115d2372e979a1d840dfcf13b7ac"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1229362_deg3-record.json",
+      "bytes": 3551,
+      "sha256": "dbd210e2803386821e3f738a91f59e753c85aae4c44644c391d87abe459f3888"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1234854_deg5-record.json",
+      "bytes": 3533,
+      "sha256": "8de8c56d89d6ca71d194a22340ad45bf01be99ad1e8f096aa0e97305b3f1530b"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1242378_deg1-record.json",
+      "bytes": 3545,
+      "sha256": "ded76575cda61f40763a05056f37cd99de7aefe711fd0d28ebdc634ed145a06b"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1268365_deg5-record.json",
+      "bytes": 3535,
+      "sha256": "7a6f6244d867917374b27baf78b04a921b298cf29958ab009bcc9912b53c8120"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1272896_deg4-record.json",
+      "bytes": 3540,
+      "sha256": "2cdbbc372af23b7f9fe74d10ba323d0b316a01b25382dac6bd35c4054889e885"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1275839_deg1-record.json",
+      "bytes": 3545,
+      "sha256": "b2a46dac0d8d958c5133d28b2024c76fd35286d7b918cdccef8c1b83eb7219d3"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1285289_deg1-record.json",
+      "bytes": 3543,
+      "sha256": "0d8c955a530b0af26e1f8142ae5e405fb4f7215eff68482e494c9eb6707badb8"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1313907_deg3-record.json",
+      "bytes": 3543,
+      "sha256": "0797b936c61bd146f8c68d07c97543a1d5eda88f62952428dd90c8eab4e60da3"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1334159_deg2-record.json",
+      "bytes": 3545,
+      "sha256": "1a09eccb543545ef2d129aae0e9bb8f68a9f45222e546d919f88c63a2c82ad61"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1334747_deg1-record.json",
+      "bytes": 3548,
+      "sha256": "dfd6902daa7c742b62e49d4b29c78a455983cd2834ce208e5191f669ec6ec6af"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1337345_deg4-record.json",
+      "bytes": 3542,
+      "sha256": "6972c378faf54597cbef8cc242c5afa0bf36f7ac4c4bc22471b2ac6aa86e533f"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1355028_deg4-record.json",
+      "bytes": 3550,
+      "sha256": "a2d4df445b1104bec047b99eb0457da3a982c7e59a3d53654bb7f4b421a5ce55"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1366001_deg3-record.json",
+      "bytes": 3542,
+      "sha256": "7c7149c8609fc04400a6a8a23e5fbced76729371eb07cf28bff26b08c31a7564"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1385478_deg4-record.json",
+      "bytes": 3543,
+      "sha256": "868e44aceaa8618768246f86f5a210c4440457db0074e784e0ee73c631475e6e"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1431575_deg1-record.json",
+      "bytes": 3545,
+      "sha256": "0dba3c8084aaf9b8d53bb3010436a3cfad891470f12c30c51fa1ff543ba346d7"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1449375_deg5-record.json",
+      "bytes": 3536,
+      "sha256": "a18b77acb454d471ff61fd194176bb3c784618cb3e24f5988c10df8137227fae"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1484478_deg3-record.json",
+      "bytes": 3543,
+      "sha256": "1bbfed8c4f0b6784363130fcf3ea628293c0770dfa37e026bee807498a9e51d9"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1504713_deg2-record.json",
+      "bytes": 3544,
+      "sha256": "9ec2db8750443b10cb0a2334fa8ca2993222ef3f75d04d426cf2b07625e39a57"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1514260_deg4-record.json",
+      "bytes": 3544,
+      "sha256": "afbd02cbb0e00f8390ec7b751841b640d02b9b34ffdc9f86382677a169f706fb"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/161718_deg2-record.json",
+      "bytes": 3536,
+      "sha256": "7ba9bd96984bdac53edef11a72af9736595757c6ae707cecc8f326cbcc7db34f"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1634202_deg1-record.json",
+      "bytes": 3548,
+      "sha256": "c8a42ad931a7a5461167cbd5bba7c17d6f7f6941f4094b5d5197306ac17bc926"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1640631_deg2-record.json",
+      "bytes": 3548,
+      "sha256": "a132390064139ecc49c324df9f460f57d70322d1ae52a74977f557da58b36129"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/166312_deg5-record.json",
+      "bytes": 3525,
+      "sha256": "2019a84b2033fbb168f1b871939bfbe57df79f9889943afbc10bfe07ada7940d"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1700138_deg6-record.json",
+      "bytes": 3535,
+      "sha256": "45de74d34ad4b41c990bfe381f8e8a8906ef0ce023f42397310f2acdce36569a"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1719431_deg7-record.json",
+      "bytes": 3531,
+      "sha256": "f0d5b54b1b1571c22c6466f8aaab3e58a56b5e2548aa60d3b4d7d214b534f457"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1770128_deg6-record.json",
+      "bytes": 3535,
+      "sha256": "67e5ccc60a36f4f5a0df04a022f7c856c7ffed2764791478c3269fb633c3afd6"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1806639_deg2-record.json",
+      "bytes": 3547,
+      "sha256": "b16a8d941e7b0ee4139117e15238683338bb955c1cfa620f227c6ce1108681aa"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1874206_deg2-record.json",
+      "bytes": 3539,
+      "sha256": "9a1d845b49d0d1c9b0703c6e51c0efe2f2decade012887e10d59bdacb52286ce"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1914483_deg2-record.json",
+      "bytes": 3548,
+      "sha256": "d56ae9bb24e3c6a686ada146b99535664eeb43059b26a1d9757b3cc23707391f"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1945898_deg2-record.json",
+      "bytes": 3546,
+      "sha256": "13a77ae572ac91fcc8cd687ea9b61577b0b2ac31802fb3ac2a67914a4091b0af"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/1995219_deg1-record.json",
+      "bytes": 3550,
+      "sha256": "043ea96463627c2c0e75011feb243492a7331a2108234eccbc8423326f57f31b"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2011212_deg6-record.json",
+      "bytes": 3538,
+      "sha256": "861d6140150aba641c16b22bb1d81b1549505382d66c8f78db91afbe5cd3286d"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/203790_deg3-record.json",
+      "bytes": 3527,
+      "sha256": "3101a67a79ab3b3e1ff1f29cb118b458db843347452199591c94b4285e832e73"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2060428_deg4-record.json",
+      "bytes": 3540,
+      "sha256": "d3ce8769ddf225989c1ea48dd5f90b8d002b68e448942c7498780a5706a23d7f"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2132719_deg2-record.json",
+      "bytes": 3548,
+      "sha256": "0a2c2a6075901ae458412525f6bbc5fe45196deb8f0c1aafa3b6f3da689cb470"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2186506_deg1-record.json",
+      "bytes": 3545,
+      "sha256": "729c5779f7ac4da55c2e461f0c37c8e99c5076887a603674bc6cedc36107c731"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2218188_deg6-record.json",
+      "bytes": 3536,
+      "sha256": "07966ef60e9acd69afc8c12faf46da48d9e905df0dc18944f8e028c3f2996f48"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2219803_deg1-record.json",
+      "bytes": 3539,
+      "sha256": "a53e5fb983ae54bb5daafdd8eaa2c22de40d27fc46e41837d7d70c1b86764e33"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2219939_deg1-record.json",
+      "bytes": 3542,
+      "sha256": "999a7a45f84cca3730977d37f11d0f4ad11276dc5f1abfa594a851b28e796a81"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2233140_deg1-record.json",
+      "bytes": 3540,
+      "sha256": "7fbe0c930241260931631c25ee3b970ab79f188cfbf2adde2261dabafb8dbdd9"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/2237498_deg1-record.json",
+      "bytes": 3544,
+      "sha256": "861e345af23537efce8dc675f34eb552c8236ff73ad64f8b64c0e3d59f25b2ec"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/250776_deg2-record.json",
+      "bytes": 3527,
+      "sha256": "cc1086be3dc68a6683329d7a4b2521c0d7d19320727dfebd5fe88cfb73890f56"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/311386_deg3-record.json",
+      "bytes": 3534,
+      "sha256": "0beecb7cede509dfbd171c595bbae37584693b6653634efbdf95a849c041c60c"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/4648_deg1-record.json",
+      "bytes": 3508,
+      "sha256": "80540d346c281581b961adccdbc903671e59e415d842804617ffad96216f50ee"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/483328_deg2-record.json",
+      "bytes": 3535,
+      "sha256": "b0372551160c2bf15515987118e7e5b561feb0f1a5566021053ce28d0268961b"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/490503_deg3-record.json",
+      "bytes": 3532,
+      "sha256": "720cb2cdccb9d56c3442fb03b78869008af4560fe4c9e7859f2c7560ab519ff5"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/537127_deg2-record.json",
+      "bytes": 3528,
+      "sha256": "bf9ec028b411a333dac3dda7d6ce68d343dbc00cae7e6e1f0d4a8847769bc502"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/620026_deg3-record.json",
+      "bytes": 3534,
+      "sha256": "6b2cf60036facc4a868159356e505ea50e4071020a488cd8ab3552f4f8d66e90"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/635484_deg3-record.json",
+      "bytes": 3536,
+      "sha256": "702c090f1b6b74d60fc827be908aec6482eff9a50a1731d286c4813b3a0a21dc"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/809887_deg4-record.json",
+      "bytes": 3531,
+      "sha256": "cfac469a4ebdc350c82b07971cb1c5870f492e85ce14735dca2e5f4e99a2bf66"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/846453_deg4-record.json",
+      "bytes": 3536,
+      "sha256": "7b1803f9097ae90c0e342f829dc01e838259e08f2062d594efac01f95e8924ae"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/environment-0.json",
+      "bytes": 3321,
+      "sha256": "a90e8d5c4b18a218f284c7ff5f45b9e673d15ec620973e16e1e65619e764f6d2"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/environment-1.json",
+      "bytes": 3321,
+      "sha256": "a90e8d5c4b18a218f284c7ff5f45b9e673d15ec620973e16e1e65619e764f6d2"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/result.json",
+      "bytes": 241963,
+      "sha256": "6a394fbaaf6ebca40b0227881f5ee2a42758cc7d04bc9446164d78b29088d617"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/settings-0.json",
+      "bytes": 2753,
+      "sha256": "da0160f1f9940956dbac2c89254fa8b08cc3b243e4f4a2408c45b2e876345e14"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/settings-1.json",
+      "bytes": 2753,
+      "sha256": "da0160f1f9940956dbac2c89254fa8b08cc3b243e4f4a2408c45b2e876345e14"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/wheels/wheel-lock.json",
+      "bytes": 1692,
+      "sha256": "63f915768e56dca1914c6bace30cf2bf89b4064afdce3f0cec6138840c4919d5"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/worker-0.json",
+      "bytes": 123036,
+      "sha256": "0ee762aaca240367c8ccefb79e7015418d41e1f221c8dc7fc9b7eb5693213d2b"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r2/collected/v29-test-separation/worker-1.json",
+      "bytes": 122870,
+      "sha256": "49ee0ab4014219113d8212dbd13a26a02bb7ddb79c81b214e9331745ab1e8d54"
+    }
+  ],
+  "start_utc": "2026-11-19T06:27:31.484922+00:00",
+  "end_utc": "2026-11-19T07:06:17.163775+00:00",
+  "gpu_hours": 1.1761814612466666,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 7200,
+  "attempt": 2,
+  "created_utc": "2026-11-19T06:26:34.568281+00:00",
+  "result_path": "v29-test-separation/result.json",
+  "collect_roots": [
+    "v29-test-separation",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "1285289",
+    "809887",
+    "1229362",
+    "490503",
+    "1077462",
+    "1995219",
+    "2132719",
+    "1874206",
+    "1514260",
+    "1077454",
+    "1914483",
+    "1385478",
+    "1101839",
+    "1268365",
+    "1275839",
+    "846453",
+    "2218188",
+    "1366001",
+    "1719431",
+    "2219939",
+    "1640631",
+    "1355028",
+    "1334159",
+    "1077396",
+    "1504713",
+    "620026",
+    "1195692",
+    "2237498",
+    "1242378",
+    "635484",
+    "2219803",
+    "1195291",
+    "2011212",
+    "1484478",
+    "1431575",
+    "166312",
+    "1449375",
+    "1945898",
+    "2233140",
+    "483328",
+    "1337345",
+    "2186506",
+    "1334747",
+    "1031293",
+    "1082921",
+    "4648",
+    "1313907",
+    "1770128",
+    "1700138",
+    "203790",
+    "1634202",
+    "1234854",
+    "1272896",
+    "537127",
+    "1806639",
+    "311386",
+    "250776",
+    "161718",
+    "2060428",
+    "110188"
+  ],
+  "phase": "test_separation",
+  "new_test_compute": true,
+  "v29_authority": "docs/v29/PREREG_LOCALISATION.md",
+  "cohort_sha256": "3b81e33b3b50da96c8635e70d02bfdae260d9e9f7d6d82c66e1d9e8beb6a36ba",
+  "selection_sha256": "580f257ea0c869cd28346ebb352024fab502abffe57f5ba08bbb2375a098f1d6",
+  "residual_mode": true,
+  "account_pool_input_access": [],
+  "previous_failed_ref": "aajayagh/sc203-v29-test-melband-kj-r1",
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "afa814cd83eb93514b3b95da4533dca6d50289cef91189a998a7ea9fa8c25784"
+    }
+  ],
+  "submission_commit": "f9dd3be6711e4571ad2fd050bcf70ffa07c7f970",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T06:27:24.679643+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-19T06:27:25.880536+00:00",
+    "used_hours": 16.104141388888888,
+    "reserved_hours": 0.0,
+    "available_hours": 13.89585861111111
+  },
+  "forecast_quota_hours": 2.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T06:27:31.484911+00:00",
+    "kernel_ref": "aajayagh/sc203-v29-test-melband-kj-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 5,
+      "scoped_refs": 319,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145928064,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T07:05:47.526470+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-19T07:05:47.526801+00:00",
+    "used_hours": 16.99391582638889,
+    "reserved_hours": 0.0,
+    "available_hours": 13.00608417361111
+  },
+  "account_quota_used_delta_hours": 0.8897744375000016,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v29-test-melband-kj-r2",
+    "bytes": 14363,
+    "sha256": "2bbde0674a1fab24172527ae52b6101113c09bbfcae873d3fe45c8ea078e95eb",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

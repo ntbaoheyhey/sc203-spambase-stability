@@ -1,0 +1,692 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-post-p001-r1",
+  "code_commit": "01045bb4723fb49c9fcb2fd4366230b2ec0505e0",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/baselines/v33_contract.py",
+      "sha256": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_precision.py",
+      "sha256": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_transforms.py",
+      "sha256": "2bf47746217ee7b5ca567702ea7515a078d9d0b6bc11f93178f011b40bdc75c7"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/m1_v33_pin.json",
+      "sha256": "25116d4b14f0b51ffba68c926b7a947417dedaddf40170d4c4856ca2844bbde0"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/sc203/m1.py",
+      "sha256": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_post_worker.py",
+      "sha256": "532d9f05930eb872a5a42a34d3447898f5ea69a4308cc15953362827b0832ec4"
+    },
+    {
+      "ref": "scripts/lanes/c4/sonicmaster_cli_worker.py",
+      "sha256": "775aeee4ca9522ca97693ee71a69c7d5519e912fbdc3d4bf4dc791e992ef6e5d"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/apollo_pins.json",
+      "sha256": "b38e3e585709f65547da05543152baaf884a9280ab3ae1a97094e55b14c2001f"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/LICENSE",
+      "sha256": "eb8364a4474d5b6e207f3800c75b04070dde1f4ea9c210c38cd836f7a3f24203"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/README.md",
+      "sha256": "2d84169543dbfccbee5c563f18097635256ede59620c3e1b061a0128676bdc99"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/inference.py",
+      "sha256": "6410cae56d31fe0e802f0995c14ce390b4256bf5207311cf67db4fbac3bab8c7"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py",
+      "sha256": "e34d96c2f0320f34f1297023652b741b7e5e1028fe12a946cbf9faf95f442e89"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/__init__.py",
+      "sha256": "c78eaabe6c0bba559596118d61fbe96289fd8f279f056533a53f9bfc568d157e"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/base_model.py",
+      "sha256": "8fc90f5af762ae1d0d26cc51ec03ef4a2f956483d63d72e0d39b040f90e7c598"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml",
+      "sha256": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/devfit_post_p001.json",
+      "sha256": "04f97db69d689946cde7d0e4e5ecefc8b6065587acbfd62e2d467b73d1e14c99"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/devfit_post_p001_delivery.json",
+      "sha256": "533e9fb8dc22bc0b770717dd63233cf40e062fdf25899b2ff70eaa010377b3fa"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/dev_fit_shards_v33.json",
+      "sha256": "87bfecfaf8375737e62350708218fe9a15abcd63879b0ad82c974f6b4f5560e0"
+    },
+    {
+      "ref": "scripts/lanes/c4/plan_v33_shards.py",
+      "sha256": "0a15c0f06b367f86ae8e5be1d1ff3fa084e7c3f738d921def0be696602316d48"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_c3_delivery.py",
+      "sha256": "e73afef9a47a7b36105ddbc420f04596004c906b37a48753e4cc8ae88e887b95"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_baseline.py",
+      "sha256": "e5f19e3da470c7e29dc6f28330c2415e80ff8475b825d825f071938f22efab40"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "86467ff58613f4d568caf3659d4abc6a89e79a24d486421cdd1a1993f61cc80a"
+    },
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "3c4d574d2e277c68e3627fec73daf1fdc6f170a901e66b027300a9babc784c64"
+    },
+    {
+      "ref": "docs/lanes/c4/BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_contract.py": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9",
+    "src/lanes/c4/baselines/v33_precision.py": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa",
+    "src/lanes/c4/baselines/v33_transforms.py": "2bf47746217ee7b5ca567702ea7515a078d9d0b6bc11f93178f011b40bdc75c7",
+    "src/lanes/c4/baselines/m1_v33_pin.json": "25116d4b14f0b51ffba68c926b7a947417dedaddf40170d4c4856ca2844bbde0",
+    "src/lanes/c4/baselines/vendor/sc203/m1.py": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5",
+    "scripts/lanes/c4/v33_post_worker.py": "532d9f05930eb872a5a42a34d3447898f5ea69a4308cc15953362827b0832ec4",
+    "scripts/lanes/c4/sonicmaster_cli_worker.py": "775aeee4ca9522ca97693ee71a69c7d5519e912fbdc3d4bf4dc791e992ef6e5d",
+    "src/lanes/c4/baselines/apollo_pins.json": "b38e3e585709f65547da05543152baaf884a9280ab3ae1a97094e55b14c2001f",
+    "src/lanes/c4/baselines/vendor/apollo/LICENSE": "eb8364a4474d5b6e207f3800c75b04070dde1f4ea9c210c38cd836f7a3f24203",
+    "src/lanes/c4/baselines/vendor/apollo/README.md": "2d84169543dbfccbee5c563f18097635256ede59620c3e1b061a0128676bdc99",
+    "src/lanes/c4/baselines/vendor/apollo/inference.py": "6410cae56d31fe0e802f0995c14ce390b4256bf5207311cf67db4fbac3bab8c7",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py": "e34d96c2f0320f34f1297023652b741b7e5e1028fe12a946cbf9faf95f442e89",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/__init__.py": "c78eaabe6c0bba559596118d61fbe96289fd8f279f056533a53f9bfc568d157e",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/base_model.py": "8fc90f5af762ae1d0d26cc51ec03ef4a2f956483d63d72e0d39b040f90e7c598",
+    "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91"
+  },
+  "script_sha256": "3cba0262e4678b646e18ee2bf15853ce57a54bc793f6c06563f2684f04cffee1",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-post-p001-r1/collected/c4-v33-post/result.json",
+      "bytes": 10215,
+      "sha256": "738fe49c196c76b31c8547a1f488f10542cf7f996bf03f9405a2c8f4da119fd5"
+    }
+  ],
+  "start_utc": "2026-11-20T11:18:45.958136+00:00",
+  "end_utc": "2026-11-20T11:21:33.283765+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T09:43:38.914789+00:00",
+  "result_path": "c4-v33-post/result.json",
+  "collect_roots": [
+    "c4-v33-post",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "v33-dev-fit",
+    "study": "v33",
+    "split": "DEV_FIT",
+    "official_split": "train",
+    "arm": "POST",
+    "input_manifest_sha256": "e0b80e8a5f87345ea3903230bfdf09f74d7999a14ec6621d50aa4564f49bc25c"
+  },
+  "new_test_compute": false,
+  "v33_input_manifest": {
+    "schema": "sc203-c4-fit-input-v1",
+    "study": "v33",
+    "data_owner": "C3",
+    "split": "DEV_FIT",
+    "official_split": "train",
+    "c3_contract_sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81",
+    "cohort_sha256": "0ecb7c724e050f32d61b739dbef2d1fcf7f843b743cb2d2691a9751f536411fd",
+    "c3_commit": "67fdfef62d7f4e5a3962e794bcfedcdb2e0527d7",
+    "harness_commit": "aa1b21ce3106d75e6d771af9cf671dc9d2008ecc",
+    "sm5_commit": "cdf43061f2474e54ec91bd0b4903eb3e5d15a229",
+    "sm5_precision": {
+      "dtype": "float32",
+      "autocast": false,
+      "matmul_allow_tf32": true,
+      "cudnn_allow_tf32": true,
+      "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+      "c3_ack_message": "C3-027/032"
+    },
+    "waveform": {
+      "sample_rate": 44100,
+      "channels": 2,
+      "frames": 1320960,
+      "input_frames": 1323000,
+      "export": "FLOAT",
+      "confirmed_by": "C3"
+    },
+    "rows": [
+      {
+        "pair_id": "1184762_deg1",
+        "source_id": "1184762",
+        "degradations": [
+          "clip"
+        ],
+        "prompt": "Clean up the noisiness in the audio.",
+        "seed": 0,
+        "vocal_panel": false,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1184762_deg1/X.flac",
+            "sha256": "af3ec38a54e5e444d206532c69adf010863d5a0bb1e86edf81fa8f4bb110b6c2",
+            "pcm_float32_sha256": "454596ed9b0e8518fa8640c4783662732c4fee06bdde919d5e15f50e03155151",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1184762_deg1/S.wav",
+            "sha256": "108732fc6d625ac5dfd267574302d9fe83031bbe6846ecc8f32ad6ee0b793f97",
+            "pcm_float32_sha256": "12a1d253b0ccdcbfaf21da78c392f43d671fac5d7260ca16090bd5552ff37e3e",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1184762_deg1/Cv_FLOAT.wav",
+            "sha256": "9d74e3285f0344b651707f21b650e65b63d4bf234acf5018829a8a718895698d",
+            "pcm_float32_sha256": "83e592380d28fef8c755440a050c5ff1c278e5f76bfe5999c092349e6fe5101c",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1184762_deg2",
+        "source_id": "1184762",
+        "degradations": [
+          "volume"
+        ],
+        "prompt": "The volume is low, make this louder please!",
+        "seed": 0,
+        "vocal_panel": false,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1184762_deg2/X.flac",
+            "sha256": "65de970a7b697554583121e4bef1153912d98cbb0f24c1e4c05b09bb18c39137",
+            "pcm_float32_sha256": "a2bab221776472fa4b3be89d118212ed6e869f77e337c728217572d4b19272a0",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1184762_deg2/S.wav",
+            "sha256": "0b617b0039f24e1cb9bc352adc589e1cdc2772a1a1cb185aa5772215af587dae",
+            "pcm_float32_sha256": "46017b567f57e571035c6c3e3e1b73bfec60dc19ce1d2a76eb9f8326b9dc1f42",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1184762_deg2/Cv_FLOAT.wav",
+            "sha256": "ca3ffbe8afd993319f5b52944a28597024ec3f75e65f282820b635d9e5efa0ad",
+            "pcm_float32_sha256": "83543e881e1985a7d4dba343e5a80ba8d1d6cc41fb8079047e3d62cf916fcefa",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1184762_deg3",
+        "source_id": "1184762",
+        "degradations": [
+          "xband"
+        ],
+        "prompt": "Even out the EQ.",
+        "seed": 0,
+        "vocal_panel": false,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1184762_deg3/X.flac",
+            "sha256": "bd057696f5175a79a5db3ed249f6e3d354b8a095475987a5f7971d0d1c3b01e0",
+            "pcm_float32_sha256": "e916800d3c91de2c6cc84171807102ee5bc42a63382a8f9be691f643f50cb728",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1184762_deg3/S.wav",
+            "sha256": "ee91337a26470aa50304a9d2c6ecbc3c4c2627c1fae4c58d662267c948ec63c5",
+            "pcm_float32_sha256": "41d1b05c866991563f2752edb560ca4213e70a94854619915f764e123ccd6e7f",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1184762_deg3/Cv_FLOAT.wav",
+            "sha256": "d686137ec535e463f0123a7fffae138502698c0fac1a3a2abaab2aed2497723f",
+            "pcm_float32_sha256": "e6f421a8b8006420e4c57bb528fd221a4b7bf3699184ac432f600cac7977157c",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1184762_deg4",
+        "source_id": "1184762",
+        "degradations": [
+          "xband"
+        ],
+        "prompt": "Balance the tonal spectrum of the audio.",
+        "seed": 0,
+        "vocal_panel": false,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1184762_deg4/X.flac",
+            "sha256": "653c3ab72c1357c361d81d26c43d23a25d595801b8b4b6b0edfa0f7ead5b12b0",
+            "pcm_float32_sha256": "e3174d42bfb8298e5670e452528a39e4870cdb6a8b0a8e37e519195f38ce0dd7",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1184762_deg4/S.wav",
+            "sha256": "2550ba7507055f2d0d153d8558d7487c66bc81c10ff62e4070eb4f3561629357",
+            "pcm_float32_sha256": "47d05b9e202cba605b479765ff9438f37a30afb7b94cbf28dace34422379655f",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1184762_deg4/Cv_FLOAT.wav",
+            "sha256": "04402b01781fee7e957ba80c17d3a8b6616964d1d74a3a9e44bb2156abe10ea0",
+            "pcm_float32_sha256": "458760f0db190601957a98cea49d95b21d1c929fa1cbe0b728688c8610447ae7",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1184762_deg5",
+        "source_id": "1184762",
+        "degradations": [
+          "clip",
+          "clarity"
+        ],
+        "prompt": "This audio is clipping, can you please remove it? Bring more focus and definition to the details.",
+        "seed": 0,
+        "vocal_panel": false,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1184762_deg5/X.flac",
+            "sha256": "d8459fbdc9470e3afed645d5f3066060355bfcff2b8720f2daea965a4b650549",
+            "pcm_float32_sha256": "ffff625f911ade3595595c5009a193c0dd84bbecf6a8a846fc30215ca0babb06",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1184762_deg5/S.wav",
+            "sha256": "e3788e2a51164ab8858bfd68aa24da96f926e6f13db0c5ce9d4c99905ce0b0b4",
+            "pcm_float32_sha256": "bc4b48ef3aebe152298b7a86c9dcef4fd96953bc6a33caaef891b56eada483f1",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1184762_deg5/Cv_FLOAT.wav",
+            "sha256": "0ef84a21c69f85d0265dd64bce36e56e9b2e80d763e0cde5535d7fd706f5055d",
+            "pcm_float32_sha256": "ec3f0ed7913497011d64926df7808db0068ee45b16067ff201f31567eeb7bae4",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1184762_deg6",
+        "source_id": "1184762",
+        "degradations": [
+          "comp",
+          "clarity"
+        ],
+        "prompt": "Increase the clarity! Reduce the over-compression for a more natural feel.",
+        "seed": 0,
+        "vocal_panel": false,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1184762_deg6/X.flac",
+            "sha256": "c46a6577655102b159c4a54e8edbcaaab2a4c6597146ee947b7615057d55a65d",
+            "pcm_float32_sha256": "abc11f0376a9afee27238acc9c6b0663eb140572492a122a5163f28063f9dd25",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1184762_deg6/S.wav",
+            "sha256": "ba83861b8122b9827873ad85a31db0933a7801bc13da1493c504a49fec7fc77c",
+            "pcm_float32_sha256": "9dca4c5f118806ba21748b415dc8f7eb393103a4321e328aee07fc266b42f221",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1184762_deg6/Cv_FLOAT.wav",
+            "sha256": "20edd057f558b415dea93bb5086dd818dd065e113c074e141fd96c21dd66f736",
+            "pcm_float32_sha256": "3d2871959165a004bdd6b451e4e6feb5f099198436bfd68408b278c71e500db9",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      },
+      {
+        "pair_id": "1184762_deg7",
+        "source_id": "1184762",
+        "degradations": [
+          "comp",
+          "clip",
+          "clarity"
+        ],
+        "prompt": "Remove the compression, please. Fix the digital distortion. Increase the clarity of this song by emphasizing treble frequencies.",
+        "seed": 0,
+        "vocal_panel": false,
+        "inputs": {
+          "X": {
+            "path": "c3-v33-latents/items/1184762_deg7/X.flac",
+            "sha256": "a46a4d233dced9970c7880327fce0288e136cd52640418293e7a4edf6dbd7e1f",
+            "pcm_float32_sha256": "428c05abc94365fb24eddd9cf718867c3f77ae4882167a3d2e93046755979b23",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "S": {
+            "path": "c3-v33-latents/items/1184762_deg7/S.wav",
+            "sha256": "450312c1e0704e7064d816ee4a4ca299cac52fae08553c227e501881b9f20d11",
+            "pcm_float32_sha256": "2b2eaf0877b53575332c876c2f03ddd93640c6cd9a1c3250f5f277453309a792",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "PCM_16",
+            "sample_rate": 44100,
+            "channels": 2
+          },
+          "V": {
+            "path": "c3-v33-latents/items/1184762_deg7/Cv_FLOAT.wav",
+            "sha256": "61821d46cd542f2c46dca79a402c21853a8557db9c2cec4ff304accdcf96a6bc",
+            "pcm_float32_sha256": "9807ddb263f9de427b29bcc95cd936b9e0d49256ca02ffad6337b95f05f7095f",
+            "frames": 1323000,
+            "scoring_support": [
+              0,
+              1320960
+            ],
+            "subtype": "FLOAT",
+            "sample_rate": 44100,
+            "channels": 2
+          }
+        }
+      }
+    ]
+  },
+  "kernel_source_pins": [
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+      "id": 146161495,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "id": 146163737,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+    },
+    {
+      "ref": "hoangan269/sc203-c4-apollo-smoke-r2",
+      "id": 146113260,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f458b8ac7ec28b5de36c2bd530db1e6ea50f552eddc09c67f65686bece5b868d"
+    }
+  ],
+  "collect_paths": [
+    "c4-v33-post/result.json"
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "c162cdcd242c93777603cfe1cae9fdb4bc58331e2e19fc3ee9d0e1a9afebc578"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "1c9249f6673cfb1464682c11c77c40f629c624a6a678a77f756d34a7e11b1b38"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "c309c50e16d44a56acd48909fb851f6d49eceec498815373f12fe5be4c676c88"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T11:17:24.581395+00:00",
+  "submission_commit": "11661ca69481b9a512c2068d55b8578f25a905c0",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:17:18.039929+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T11:18:45.957751+00:00",
+    "used_hours": 27.04235305555556,
+    "reserved_hours": 0.0,
+    "available_hours": 2.9576469444444444
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 10647,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:17:21.312456+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-post-p001-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 35,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+      "id": 146161495,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "id": 146163737,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "hoangan269/sc203-c4-apollo-smoke-r2",
+      "id": 146113260,
+      "private": true,
+      "version": 1,
+      "source_sha256": "f458b8ac7ec28b5de36c2bd530db1e6ea50f552eddc09c67f65686bece5b868d"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:18:45.460491+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 79,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146186831,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T11:21:30.886766+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T11:21:30.887654+00:00",
+    "used_hours": 27.084208055555557,
+    "reserved_hours": 0.0,
+    "available_hours": 2.9157919444444445
+  },
+  "account_quota_used_delta_hours": 0.0418549999999982,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-post-p001-r1",
+    "bytes": 1122,
+    "sha256": "25adb520a1edb48a3264d1cb326929c5c2feace1f8686b25494a9d9c63909f7b",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
+}

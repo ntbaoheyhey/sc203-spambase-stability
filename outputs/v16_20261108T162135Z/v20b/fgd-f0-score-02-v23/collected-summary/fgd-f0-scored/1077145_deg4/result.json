@@ -1,0 +1,69 @@
+{
+  "sample_id": "1077145_deg4",
+  "source_id": "1077145",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "clip"
+  ],
+  "prompt": "Fix the digital distortion.",
+  "clean_sha256": "92a3c0f0ca1ef6801594ebaa48a1969b84de41135d8b043a716079fe07cc9735",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5461174459010604,
+      "visqol": 3.66212936
+    },
+    "clean_condition": {
+      "ssim": 0.5460798797192637,
+      "visqol": 3.6619899266666667
+    },
+    "noise_condition": {
+      "ssim": 0.5460862917037514,
+      "visqol": 3.66235217
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1077145_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "ed2d3c8c25a80d3322a6d47bbfbecf793e7a3d736b92635cb388bae170c25d7b",
+    "shared_perturbed_latent_sha256": "a58d7f0bda3757e7080645d5cb50e75fce23a6194c6d7c0074968987f48091c1",
+    "latent_noise_sha256": "b0c9edd18065d0e7338aeb528a0957525510cf089d78f42a8308d60a4edf8822",
+    "input_sha256": "bf1cddef5812cd609147f3b397f5b96397991e7711a8f8cd5571b75b8d0f42f9",
+    "clean_condition_sha256": "8af70298710a848cb59780a57c5c809966885fcbbf762a25af27f3577ec19edd",
+    "noise_condition_sha256": "495a9f3a62fd310dcf43f482e8013096b2270a58bba3c19140ec46e8b5e25f4f",
+    "input_rms": 0.5725253058218096,
+    "noise_condition_rms": 0.5725252977650696,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "e0b77ff4610d31f21f71d900654802a7d0a3fb3e5d82e88e5967cc8800496ba5",
+    "prompt": "Fix the digital distortion.",
+    "rendered_hashes": {
+      "oracle": "4a571384495309da8a137f60acfbfa8e90b49c9ebdce47fe5d8b9d1c707b0189",
+      "clean_condition": "4624a65f7043019e0aa46936fafeb6ac8b90e3e24bca469b8a035fb81e02046d",
+      "noise_condition": "b7fa35fff9152c943f74968e761653cdcba6f2f9d7881ec9cca1251e0d4a34a5"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

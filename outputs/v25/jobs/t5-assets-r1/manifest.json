@@ -1,0 +1,62 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-t5-assets-r1",
+  "code_commit": "3da6f4a3bae1f1e20e02feb534c50340e2f98c65",
+  "inputs": [
+    {
+      "ref": "outputs/v25/cohorts/t5_train40.json",
+      "sha256": "387dac02be352008d1779ae29e9484f0027abfd259e14b5c6dade6ed56fe6468"
+    }
+  ],
+  "source_hashes": {
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "87070140736f717828e651e76db98ac6fee2e870e856b5b18201c7b0e62d3c1d",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "stems.py": "e24eab721667a2ffea5daad750811c6441175199aa1fb5d40935758d9a4ab23b",
+    "k0_regeneration_worker.py": "c4a50a15554d65e89702c2d339f16fa8b6085474681e81d4da8a20527a28082e",
+    "t5_assets_worker.py": "0a8a2cffc9991bdaaca067a1f2c0c662b99da61e87ae3f8312f31184b7142f0c"
+  },
+  "script_sha256": "f0b1e2522c2778faf549065dd0c647b935030471c1691c2f8916c24f9ce1650d",
+  "outputs": [],
+  "start_utc": "2026-11-15T11:26:59.920744+00:00",
+  "end_utc": "2026-11-15T11:32:12.435598+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "Runtime configure execv re-entered main after output mkdir: FileExistsError before model loading",
+  "timeout_s": 1200,
+  "attempt": 1,
+  "created_utc": "2026-11-15T11:22:27.716384+00:00",
+  "result_path": "t5-assets/result.json",
+  "collect_roots": [
+    "t5-assets",
+    "runtime-lock.json"
+  ],
+  "quota_before": {
+    "observed_utc": "2026-11-15T11:26:59.920684+00:00",
+    "used_hours": 9.031647684166666,
+    "reserved_hours": 0.0,
+    "available_hours": 20.968352315833336
+  },
+  "version": 1,
+  "kernel_id": 145182813,
+  "submission_history": [
+    {
+      "start_utc": "2026-11-15T11:23:49.379830+00:00",
+      "end_utc": null,
+      "status": "SUBMISSION_REJECTED",
+      "failure_cause": {
+        "error": "Maximum batch GPU session count of 2 reached.",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "kernel_ref": "lquangnhtt/sc203-v25-t5-assets-r1",
+      "version": 0,
+      "kernel_id": 0
+    }
+  ],
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T11:32:11.820289+00:00",
+  "compute_attempt": 1,
+  "gpu_hours_status": "No worker timing result; allocated duration unavailable, not proven zero"
+}

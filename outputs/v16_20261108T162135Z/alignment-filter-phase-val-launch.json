@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-08T21:01:13.286532+00:00",
+  "pid": 82133,
+  "phase": "alignment-filter-phase-val",
+  "script": "scripts/v16/alignment_filter_phase_val.py",
+  "script_sha256_at_launch": "0cda4251ebd859f328f0c34e101fc09e3ffe850bf67730e11411d692ebb3c9ee",
+  "common_sha256": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465",
+  "commit_sha": "00c6c3ccd40d340a1fc2f01ed149e9c9f00bb2ed",
+  "device": "cpu",
+  "parameters": {
+    "scope": "official_val_diagnostic",
+    "eligibility": [
+      "clarity",
+      "mud",
+      "vocal"
+    ],
+    "segment_seconds": [
+      1,
+      9
+    ],
+    "nperseg": 4096,
+    "noverlap": 2048,
+    "frequency_range_hz": [
+      50,
+      16000
+    ],
+    "coherence_min": 0.8,
+    "power_floor_db": -60,
+    "transfer_magnitude_floor_relative": 1e-08,
+    "clean_used": false,
+    "alignment_applied": false,
+    "new_methods_scored": false,
+    "gate_changed": false
+  }
+}

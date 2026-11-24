@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph fit["TRAIN fit: 16 sources"]
+    Cfit["Clean C"] --> Estimate["Fit conservative complex response"]
+    Cvfit["Codec reconstruction Cv"] --> Estimate
+    Estimate --> Frozen["Freeze H + SHA256 before dev"]
+  end
+  subgraph dev["TRAIN dev: 24 sources"]
+    X["Degraded X"] --> Residual["R = X - V"]
+    V["Codec-only V"] --> Residual
+    S["SonicMaster EXACT S"] --> Edit["E = S - V"]
+    V --> Edit
+    Residual --> Gate["M02: coherence gate + edit veto + RMS cap"]
+    Edit --> Gate
+    S --> Gate
+    Residual --> Projection["M03: remove projection onto E + RMS cap"]
+    Edit --> Projection
+    S --> Projection
+    Frozen --> Calibrate["M05: frozen spectral correction"]
+    S --> Calibrate
+    X --> Simple["Fixed X/S blends; M1; S; X"]
+    S --> Simple
+    Cdev["Clean C: evaluation only"] --> Metrics["Pinned singleton CPU FP32 metrics"]
+    Gate --> Metrics
+    Projection --> Metrics
+    Calibrate --> Metrics
+    Simple --> Metrics
+  end
+  Metrics --> Decision["Paired source bootstrap; locked gain + noninferiority gates"]
+  Decision --> Verdict["WIN / KILL only with required evidence"]

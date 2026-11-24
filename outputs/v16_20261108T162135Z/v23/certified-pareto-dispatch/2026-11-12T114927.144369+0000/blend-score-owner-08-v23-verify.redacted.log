@@ -1,0 +1,20 @@
+From https://github.com/ntbaoheyhey/sc203-spambase-stability
+ * branch                  research-v5-panel -> FETCH_HEAD
+fatal: Cannot fast-forward to multiple branches.
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/run_sc203_all_locks_v23.py", line 37, in <module>
+    runpy.run_path(str(target), run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File ".qa/v21/scripts/verify_parallel_inputs_v23.py", line 15, in <module>
+    documents = reenter()
+                ^^^^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v21/phase_r_step.py", line 61, in reenter
+    return _reenter_locked()
+           ^^^^^^^^^^^^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v21/phase_r_step.py", line 74, in _reenter_locked
+    subprocess.run(['git', 'pull', '--ff-only', 'origin', 'research-v5-panel'], check=True)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'pull', '--ff-only', 'origin', 'research-v5-panel']' returned non-zero exit status 128.

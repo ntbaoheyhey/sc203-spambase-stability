@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-08T07:56:58.084929+00:00",
+  "observation_source": "github.get_pr_info tool response in current continuation",
+  "request": {
+    "repository_full_name": "ntbaoheyhey/sc203-spambase-stability",
+    "pr_number": 4
+  },
+  "observed": {
+    "state": "open",
+    "merged": false,
+    "draft": true,
+    "head": "research-v5-panel",
+    "head_sha": "b981ac45da608f6f688c224995e10667b41766c9",
+    "base": "research-v4-rescope"
+  },
+  "network_calls_this_continuation_so_far": [
+    {
+      "tool": "github.get_pr_info",
+      "purpose": "read existing PR metadata",
+      "calls": 1
+    }
+  ],
+  "kaggle_calls_this_continuation": [],
+  "gpu_submissions_this_continuation": [],
+  "new_independent_checks": [
+    "All baseline paired delta CIs",
+    "All three reproduction table verdicts"
+  ],
+  "new_checks_tests": {
+    "path": "outputs/v15_20261107T234821Z/baseline-delta-audit-tests-pathfix1-result.json",
+    "sha256": "da0ba69b7a4eadfe4feafe2fcc2d59c9f39f63744ae18d15b660b7cf8bce7344"
+  },
+  "test_path_typo_failure_preserved": {
+    "path": "outputs/v15_20261107T234821Z/baseline-delta-audit-tests-result.json",
+    "sha256": "5a41147a258ab65e006d7f65bb31400daffe1cc2ac7f4e7ef778356f844f86d9"
+  },
+  "new_checks_on_real_outputs": "not_run_yet; wait for completed baseline and analysis",
+  "final_z": false
+}

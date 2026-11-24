@@ -1,0 +1,580 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k6-inference-oracle-pilot-r1",
+  "code_commit": "19a9b7b04b8c7a77a47218f73f3c09fdedd8c632",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k6_train64.json",
+      "sha256": "ac49ee4ae800a778b8d859f8b2d13e06f12915eba35c8fb1981afaca5fbc4033"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k6-stage-pilot-r1/collected/fresh-stage/result.json",
+      "sha256": "3bf3dce83b0884613e08751792dbaa1660f6893a62b8fcf4cea2013b7d2ebeaa"
+    },
+    {
+      "ref": "outputs/v25/jobs/k0-stage-aajayagh-r1/collected/k0-stage/result.json",
+      "sha256": "471b783b1eb2bea86cdf2bfcef70c3789632e8794c2013a26c7250c749925c99"
+    },
+    {
+      "ref": "docs/v26/prereg/K6.md",
+      "sha256": "34513feff8e7341cff153761ec2629d2f7e5a5cce3eca65b9f37fe64e7ec1f40"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "k6_oracle_worker.py": "ee6d36a2d83eaac05522594a3df3e1268c1fef9a3d4137081f120fafcc003f53",
+    "k6_reference.py": "23849c6656dbd03fb2475f1d41e5a680caa9a654f953f9354f64175ec95c8459"
+  },
+  "script_sha256": "c03fc3b70bf8760df0f0ae5b8fc3561f46f32e51721da28f16df02f3fcac8f33",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/RUN_REGISTRY.csv",
+      "bytes": 47666,
+      "sha256": "6d137317c992fedf145f307be8339dcaa96236e2b8f05500affb2051b247a6c6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/identity-worker0.json",
+      "bytes": 317,
+      "sha256": "267b551811a378d33eb86cbc7747bb8555620dbfa40e7de6c6f20f9fa4865562"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/identity-worker1.json",
+      "bytes": 316,
+      "sha256": "bd2f1f339990a07bf32964dd16b3a04016b0502544c9cc11e7f00c2411212302"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1325244_deg7-exports.json",
+      "bytes": 11611,
+      "sha256": "09a581a5adb98ce9e193d10b2bb0f57ebc02151f88c0bd5749a57430e2505280"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1325244_deg7-oracle_g1.json",
+      "bytes": 2173,
+      "sha256": "a47078ae193ce688e13290c91985512bd4212a6e925189f5660f4eaf1a7b6e5a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1325244_deg7-oracle_g2.json",
+      "bytes": 2174,
+      "sha256": "e7ae880612e72428e27364b8e084b90b395f0d350456466fee63ab999791e7eb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1325244_deg7-zero_g1.json",
+      "bytes": 2075,
+      "sha256": "813685825e9f379318974cbe0b2a83529938db099dc87ca7398c2db73008fc65"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1325244_deg7-zero_g2.json",
+      "bytes": 2079,
+      "sha256": "e667c2ccaf0660e61c3b610b57e52ff2fd892cd0f7d07a8f28f48492c6dcd8ff"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1374850_deg4-exports.json",
+      "bytes": 11600,
+      "sha256": "4a637ca8b18943b4b7c4928f04b151c7d6451630c186f37641b2d81acd995317"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1374850_deg4-oracle_g1.json",
+      "bytes": 2175,
+      "sha256": "7085f3eb54a57aab3ba8335a47fbfd335f83b9cf00bc9d1bc4fea35e43449797"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1374850_deg4-oracle_g2.json",
+      "bytes": 2174,
+      "sha256": "e976850327df9160cf2497965645613ec34d370a537d7d36111a285019da65fc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1374850_deg4-zero_g1.json",
+      "bytes": 2077,
+      "sha256": "0a610d4e8eb4bd3c7861b1a18bcaa5c263ceae8a33ccc45b10dee32c7c1dd10d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1374850_deg4-zero_g2.json",
+      "bytes": 2078,
+      "sha256": "06d07772b2524724b8b660c36dd2f8cb0c0b0e240adec7cb8745b86072bdbb7d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1384682_deg4-exports.json",
+      "bytes": 11590,
+      "sha256": "dc66b647db54a317128aac1175ffb0dfba1304453f4561313e478e8d77778958"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1384682_deg4-oracle_g1.json",
+      "bytes": 2170,
+      "sha256": "43346124ad51aa6aade88eadc6b81fe7f47096314cbc61a3335c467703190f3e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1384682_deg4-oracle_g2.json",
+      "bytes": 2169,
+      "sha256": "f78e7a12fce4ec034cbfe5344f8c75f7230e1ada01dd7b072c5170be1eb83878"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1384682_deg4-zero_g1.json",
+      "bytes": 2075,
+      "sha256": "013761f943e3f52dad06099d887c96ae93a9b3337f4a5d87472dac906c290997"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1384682_deg4-zero_g2.json",
+      "bytes": 2073,
+      "sha256": "448b4178109686326d677d80263ee135a779f1be0cac153668420a86920575cb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1439960_deg5-exports.json",
+      "bytes": 11615,
+      "sha256": "35fd3b646b3ca54b67a892416cc85ab1a2739bd41e55b19ecce4e28c797fd32f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1439960_deg5-oracle_g1.json",
+      "bytes": 2174,
+      "sha256": "7e572a4f2d78bdd27d68e64aedde06b04cbba66f738b211132f7e5f2e7724053"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1439960_deg5-oracle_g2.json",
+      "bytes": 2174,
+      "sha256": "3127bee41802740316464751b1bf59c6bcd91e4630deb9c16fcce161d608ff63"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1439960_deg5-zero_g1.json",
+      "bytes": 2076,
+      "sha256": "6a4306dd2b7a796f792b79edadcf1a4841d2eccabf263e5c67af44abd03d8765"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1439960_deg5-zero_g2.json",
+      "bytes": 2079,
+      "sha256": "9d69d8dd2cc4c35911cee6ff7670b00a032e8a64418083cbd20a95335628d787"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1467900_deg1-exports.json",
+      "bytes": 11623,
+      "sha256": "cd97f30decb3116368aa4a6a6997e2b144b15c9e0c7abab155d34626c3e299ea"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1467900_deg1-oracle_g1.json",
+      "bytes": 2179,
+      "sha256": "a2fc00eedfd16d9e179007a1d5cf5d09020707fd4259d6586bce7a786e7f2a8a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1467900_deg1-oracle_g2.json",
+      "bytes": 2179,
+      "sha256": "c7858c378c98df4f935c599702d680dc1f45ff2d719dfdbf17cc2e5d9b5ebdec"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1467900_deg1-zero_g1.json",
+      "bytes": 2077,
+      "sha256": "39e4fe0f61f097424ee82b268f2330df7721c530109395679bba4423c59cc05c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1467900_deg1-zero_g2.json",
+      "bytes": 2082,
+      "sha256": "e129d413f7533d6ee01ce604e7e8ff50174ea50da1f968501eb8cb6d95738712"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1487814_deg3-exports.json",
+      "bytes": 11607,
+      "sha256": "f1a3f462bc8fa8b281d76638b47708e241744bd16a4a641fc1e2d3eba63cd58f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1487814_deg3-oracle_g1.json",
+      "bytes": 2176,
+      "sha256": "362427bf9aec8fe906ec98d688af4db4c7f5dd834ad1b85442c481f1e04331af"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1487814_deg3-oracle_g2.json",
+      "bytes": 2176,
+      "sha256": "9628893667b9aa901ef0a7a71dd1d2753a66f08858f7a91a03776d055c4b607a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1487814_deg3-zero_g1.json",
+      "bytes": 2077,
+      "sha256": "1e19832ce5bc8038a1016a7619cd4c0fe1ff8fa368b980c5705f5508314cf9a6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1487814_deg3-zero_g2.json",
+      "bytes": 2079,
+      "sha256": "03ac35cabd7a241a15a8698233e9675365a24bf0a5684b94c18f2f4f280c9886"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1518056_deg2-exports.json",
+      "bytes": 11604,
+      "sha256": "97494f8e3951a17d0fcfd91bce177d89a3ad31511ebd7fcf041c0dcd572d4336"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1518056_deg2-oracle_g1.json",
+      "bytes": 2175,
+      "sha256": "939b664b387a6494c369993c0d52e677dabada9d931cb227f4a30747a48eb1fd"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1518056_deg2-oracle_g2.json",
+      "bytes": 2172,
+      "sha256": "4e7fcbfbea6465d137ec44a63cfa366e94282fb84de8518ad16a1096ef8b1093"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1518056_deg2-zero_g1.json",
+      "bytes": 2078,
+      "sha256": "c79a64484ae669ca964433c5cc7a242edde0cec70f5eb29e7c0f2ca9ebe59930"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1518056_deg2-zero_g2.json",
+      "bytes": 2076,
+      "sha256": "829f5228b7ac1b9490eba09a17071ecbf5c303a97f59240596a8c89e5793c187"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1588575_deg3-exports.json",
+      "bytes": 11609,
+      "sha256": "c947fb81479f324767b244096d75d0ec4845820807aa85f22f0595cf39663737"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1588575_deg3-oracle_g1.json",
+      "bytes": 2180,
+      "sha256": "3b5018e27721a526dd7b7ff845daa4ac4f945398ec7ee52770f625512c089ca9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1588575_deg3-oracle_g2.json",
+      "bytes": 2171,
+      "sha256": "57c0476bf0d69cb06ff59c4486a02080d8a32eeffd18f5f2b7578b518248541e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1588575_deg3-zero_g1.json",
+      "bytes": 2078,
+      "sha256": "26e83300a86243d91640260600d448685b90a9c5712f32735ba622c081e121e3"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1588575_deg3-zero_g2.json",
+      "bytes": 2077,
+      "sha256": "e55c2728c45811677953bc561d24044eb4bdc8c7f9bf289a88f66c0e490fd8f1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1719440_deg3-exports.json",
+      "bytes": 11612,
+      "sha256": "26c706a4f94306cf1911887b29170cd6a562cf4171cce10b5b15dd60cb4736e6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1719440_deg3-oracle_g1.json",
+      "bytes": 2178,
+      "sha256": "7a4fbe75867cfb2606b22c8840a03ceec8201788de6e77ea07a1d806181b1f0b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1719440_deg3-oracle_g2.json",
+      "bytes": 2175,
+      "sha256": "dc2fe14aa144f1ffe788eee46c52082c8f24a371a2991ecd3c1a73ce2f414906"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1719440_deg3-zero_g1.json",
+      "bytes": 2078,
+      "sha256": "b73f8823f3216675941ae62f1573f386ea58c72dd47db4712d87d8b000241799"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1719440_deg3-zero_g2.json",
+      "bytes": 2081,
+      "sha256": "75cded5afabcf60526a78d6382eeb73d9ca434ae4ea2e45362fc4f0fc875504c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1729990_deg2-exports.json",
+      "bytes": 11605,
+      "sha256": "cbcbfb71c9730eecde5b96b5f77bb7fcefe1997b77c22fedfb44f37656d2db32"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1729990_deg2-oracle_g1.json",
+      "bytes": 2175,
+      "sha256": "3783bdd5dfd100ac9714ca1d4ff0362cd07b05af373dab47267f268c12f6448c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1729990_deg2-oracle_g2.json",
+      "bytes": 2175,
+      "sha256": "54f89fd044505714919f3f5eaef6f987f465d85b1461dd665cd31d3021cac633"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1729990_deg2-zero_g1.json",
+      "bytes": 2077,
+      "sha256": "018a3569fac966b243e043de4a2888470b2f6e06c4a53e40f1df1a8833802d95"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1729990_deg2-zero_g2.json",
+      "bytes": 2078,
+      "sha256": "07dc283e1b3a25b5205f70646d4fc42e7bc97f6dae392f4aa91b070d927bb925"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1752085_deg4-exports.json",
+      "bytes": 11621,
+      "sha256": "87f58adc022349dc38e2afd48587870a11b3490e168ea9fe6ad83c6591301646"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1752085_deg4-oracle_g1.json",
+      "bytes": 2178,
+      "sha256": "0e1f562fde61489c6223cf6bfcc1e01674a989c6e719e22180b751863349e8da"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1752085_deg4-oracle_g2.json",
+      "bytes": 2182,
+      "sha256": "16bd589c8faa281b32819f36c062e4979a77efd12c587c870614e7aa3be39f7d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1752085_deg4-zero_g1.json",
+      "bytes": 2077,
+      "sha256": "780bda2dbc7ee97e900c94c28bc67f3c364aceabe9b7a5dc3345b5a8d7850ce0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1752085_deg4-zero_g2.json",
+      "bytes": 2079,
+      "sha256": "4a92e7574fae86dca1568245e21a1554deac179a2650f9831a253742f8c22d04"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1925347_deg1-exports.json",
+      "bytes": 11613,
+      "sha256": "2e95f6618ec81ec7641958064c289de14cacf94cae2dbe19b9ad77e3054f5faf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1925347_deg1-oracle_g1.json",
+      "bytes": 2179,
+      "sha256": "0bcefcb033e6ed8a7c2e779db893ff7187b9ca6a423fa5b299d2373f7eac4251"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1925347_deg1-oracle_g2.json",
+      "bytes": 2174,
+      "sha256": "eac95fdfa034e0e78e0d490f7d0fc1d43453a72d92480a2b0e1ec6d077e1c177"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1925347_deg1-zero_g1.json",
+      "bytes": 2080,
+      "sha256": "ae3167aa54c0c6be8ff9b65129ad360655b573a5ddae028d53e274651421547a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/1925347_deg1-zero_g2.json",
+      "bytes": 2077,
+      "sha256": "40446a51193a99a03e96a495c65c47fb9622cb536627a578fb358595910819f4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2023997_deg2-exports.json",
+      "bytes": 11595,
+      "sha256": "3a8a40b2dd15202c4c125c4563c719ddcc07f41d389f85ea5d7040bd5acf8d6b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2023997_deg2-oracle_g1.json",
+      "bytes": 2172,
+      "sha256": "c1eadfc68af4eeb3ca1e78cb0035893cadc3dcd7ab4064980113f239210db394"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2023997_deg2-oracle_g2.json",
+      "bytes": 2176,
+      "sha256": "41c7214badc462ac30e0e3a20e91e79c5985fcd0c5dc2a95acd426581b1b088d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2023997_deg2-zero_g1.json",
+      "bytes": 2075,
+      "sha256": "67a7c2d50e51003022f5375df0be12c801cfb2f6ec247f54c1415fe57491368d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2023997_deg2-zero_g2.json",
+      "bytes": 2076,
+      "sha256": "594bd318505f85743888d1969129210ffc59c75f40cf665660470d3d5c0dda9a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2156807_deg4-exports.json",
+      "bytes": 11603,
+      "sha256": "a1c3784141b67a2d095b092da29fe1f509565847770ddc248a5320facf5a590c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2156807_deg4-oracle_g1.json",
+      "bytes": 2174,
+      "sha256": "5a3b81f36cdf3d73ae67298ee0dc6412ca41f39e79b1769b55e8b6016829b7a7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2156807_deg4-oracle_g2.json",
+      "bytes": 2173,
+      "sha256": "1fda3631162b5c0b68d5c86093f3fb14aba14b77202a0339f6ec47b94f2bcdd0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2156807_deg4-zero_g1.json",
+      "bytes": 2075,
+      "sha256": "2d28499f4c80e5dcb209f0561975f5e93370dd09cb5f9edb54650031db0ddfe1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/2156807_deg4-zero_g2.json",
+      "bytes": 2079,
+      "sha256": "a45e3afe798b3b22eb5d8416c68580470f2b99893588c64f3bc6ef46e13a9d80"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/926245_deg1-exports.json",
+      "bytes": 11606,
+      "sha256": "11ee0021dba256196aaea8dcfa52a6cf87cabeec427ca41af52fa769787c02e9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/926245_deg1-oracle_g1.json",
+      "bytes": 2176,
+      "sha256": "721cd059d2ae5ca5824ea4d5cb29ff1613f0190282ae56646c871aec2a6fba11"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/926245_deg1-oracle_g2.json",
+      "bytes": 2175,
+      "sha256": "86854f57e139049a43fa8bd2ce7f75997b31453266666d5a12b0ac1a1cf82003"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/926245_deg1-zero_g1.json",
+      "bytes": 2077,
+      "sha256": "dd3feacdd2c5196c7d6467e71c44c91a55fc133bcb6f4ff84b09775f59bfe6c8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/926245_deg1-zero_g2.json",
+      "bytes": 2079,
+      "sha256": "05b4234a03cdc576a281bce4a6d2f736ac63812dfc584d81ad4949d6a91b87d5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/973243_deg1-exports.json",
+      "bytes": 11592,
+      "sha256": "55285315198ac204c518103ef2a707d2310fec36a22a820bb286a169c14b5ca4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/973243_deg1-oracle_g1.json",
+      "bytes": 2172,
+      "sha256": "b123beaab025894dd88241e245f84c7929dc5ac7b9f44ac1f45bbeb6519da346"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/973243_deg1-oracle_g2.json",
+      "bytes": 2173,
+      "sha256": "eda374e6a33ad4bd477eab842e58685d987ac6042bc180190e75f1fab2284298"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/973243_deg1-zero_g1.json",
+      "bytes": 2075,
+      "sha256": "8b8113662bc7577238685495ace5a033ca415c6a4faf634894a891c5daa96f97"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/records/973243_deg1-zero_g2.json",
+      "bytes": 2075,
+      "sha256": "6bb2ade09366bf1077100ac1773f7d32eba85a60aa3e118b965ee5307b38ca38"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/result.json",
+      "bytes": 213126,
+      "sha256": "d902f0ba0c4eae798d6e2c19b52250bdf44c9b492a0660875036e835ea4cddbd"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/worker0.json",
+      "bytes": 105780,
+      "sha256": "c8a531a0c9af8183f024507470eba8f911c091452ec1f1b329bfcca895bd6261"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/worker1.json",
+      "bytes": 105782,
+      "sha256": "dbdd78f5c2d0a5289b02ff39f20100759350d24609b68eba0fd5097a8dd58a2f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-17T06:34:23.183239+00:00",
+  "end_utc": "2026-11-17T06:43:47.554362+00:00",
+  "gpu_hours": 0.17311410188055548,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 7200,
+  "attempt": 1,
+  "created_utc": "2026-11-17T06:32:38.696528+00:00",
+  "result_path": "k6-oracle/result.json",
+  "collect_roots": [
+    "k6-oracle",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "1374850",
+    "2156807",
+    "1729990",
+    "1325244",
+    "1588575",
+    "2023997",
+    "1384682",
+    "1719440",
+    "1518056",
+    "1752085",
+    "1439960",
+    "1925347",
+    "1467900",
+    "1487814",
+    "926245",
+    "973243"
+  ],
+  "phase": "oracle-pilot",
+  "runtime_assets_only": true,
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "201dd795d34b231613f86016360263172fb8a01d2bab9859b5319d35a3073114"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "b3140c231448831c0f893cac88944e3bac26c04f24145e6ddb1829ef4d74107e"
+    }
+  ],
+  "submission_commit": "c8e86e2a81e11ece26a29c40e4accae9ffa543ba",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T06:34:17.170008+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-inference-pilot-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-17T06:34:18.953460+00:00",
+    "used_hours": 10.888214982777779,
+    "reserved_hours": 0.0,
+    "available_hours": 19.11178501722222
+  },
+  "forecast_quota_hours": 2.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T06:34:23.183221+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k6-inference-oracle-pilot-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 227,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145548882,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T06:43:11.814036+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-17T06:43:11.814354+00:00",
+    "used_hours": 11.066924722222222,
+    "reserved_hours": 0.0,
+    "available_hours": 18.933075277777778
+  },
+  "account_quota_used_delta_hours": 0.17870973944444302,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k6-inference-oracle-pilot-r1",
+    "bytes": 231824,
+    "sha256": "f9c9f576418ec1d8b00a82f917c527e9ee5ae8247069b3ebb86512b1cec3635a",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

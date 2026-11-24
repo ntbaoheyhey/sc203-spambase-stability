@@ -1,0 +1,45 @@
+{
+  "utc": "2026-11-08T23:30:08.228409+00:00",
+  "sources": [
+    {
+      "path": "scripts/v16/b1_collected_evidence.py",
+      "sha256": "6b960b8a202b30a9001b8f8f010cbe07106440ef88ca26783f17b46de5bfbab6"
+    },
+    {
+      "path": "scripts/v16/b1_official_analysis.py",
+      "sha256": "11b916f7864e126b31284ee8509ad6df9bd0f9c493b69fcbfb02329750a7eeb3"
+    },
+    {
+      "path": "scripts/v16/b1_report_export.py",
+      "sha256": "c3b92a244ee47ba97b16bf9769d0338af6148b0206b16ed9de05d5488ef312a2"
+    },
+    {
+      "path": "scripts/v16/b1_decision_rules.py",
+      "sha256": "d969197f68c19c96c1a3e03af4645ef5cda1dcb21df4a9b9eeaac58095a6d57f"
+    },
+    {
+      "path": "scripts/v16/audit_collected_evidence.py",
+      "sha256": "6a77d88864cfb626b368a7fa3dc9336aa8302cff28ef541d4cd67631fd5aeb5a"
+    }
+  ],
+  "parameters": {
+    "scope": "generated_fixture_only",
+    "new_model_calls": 0,
+    "new_metric_calls": 0,
+    "official_audio_reads": 0,
+    "new_gpu_hours": 0
+  },
+  "fixture": {
+    "path": "outputs/v16_20261108T162135Z/local-only/campaign-batching-audit/campaign/tables.json",
+    "sha256": "5e844ca269deb47d163488eb711bba7e658a08547e0d504d2c6b660d1a029c26"
+  },
+  "prior_rules": {
+    "path": "outputs/v16_20261108T162135Z/collected-evidence-audit-repair1/rules_before.py",
+    "sha256": "46a6ea0d867442bf407d78e8d256c10ea65a592e144c4ce2c36b63df300c0ede"
+  },
+  "retained_failure": {
+    "path": "outputs/v16_20261108T162135Z/collected-evidence-audit/result.json",
+    "sha256": "1c77793996f5f672f6b723f198a7c8d8464b939852c768b20338f8605419e2b2"
+  },
+  "correction": "Use existing repair1 analysis artifact path"
+}

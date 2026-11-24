@@ -1,0 +1,55 @@
+{
+  "utc": "2026-11-17T12:27:37.992297+00:00",
+  "jobs": [
+    {
+      "kernel_ref": "sirvesta128/sc203-v26-heldout-stat-tests-r1",
+      "hashes_pass": 3,
+      "result_sha256": "11b6e9f629b8b989e7e2b9418b6089d0e600b787437b3a4a41794839cbb8fd24",
+      "result": {
+        "status": "COMPLETE_HELDOUT_STAT_FIXTURES",
+        "all_pass": true,
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "wall_s": 1.613393340000016
+      }
+    },
+    {
+      "kernel_ref": "lquangnhtt/sc203-v26-k5-inference-pilot-r1",
+      "hashes_pass": 72,
+      "result_sha256": "d992817cdb7004ec4ac780679b204e52ecdaafbccdd1df55bee14aadad78dd90",
+      "result": {
+        "status": "COMPLETE_SCHEDULE_PILOT_INFERENCE",
+        "n_sources": 16,
+        "identity_checks": [
+          {
+            "worker": 0,
+            "source_id": "1890544",
+            "all_pass": true,
+            "max_abs_difference": 0.0,
+            "baseline_run_id": "50f046d4535047289594b12ac7597603",
+            "neutral_run_id": "1951e034808848249aa596e020fbf0c6",
+            "baseline_wall_s": 13.337328463000006,
+            "neutral_wall_s": 4.887987557999963,
+            "wall_s": 18.232202967999967,
+            "scope": "Uniform adapter tensor equality to pinned original on each GPU before either nonuniform arm"
+          },
+          {
+            "worker": 1,
+            "source_id": "1300045",
+            "all_pass": true,
+            "max_abs_difference": 0.0,
+            "baseline_run_id": "e0a914eae7db4e4cbe6f73fcf90f7fb6",
+            "neutral_run_id": "749f3171f2934259879fae72b4d4a0a3",
+            "baseline_wall_s": 13.337395157999993,
+            "neutral_wall_s": 4.838059297999962,
+            "wall_s": 18.187941345000013,
+            "scope": "Uniform adapter tensor equality to pinned original on each GPU before either nonuniform arm"
+          }
+        ],
+        "wall_s": 238.60412343900003,
+        "cohort_sha256": "3ab53eb5acc7db2cec15fc58981c0a1376e9b8a9626bf95293c0a9bb05128de4"
+      }
+    }
+  ]
+}

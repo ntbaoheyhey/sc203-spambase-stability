@@ -1,0 +1,197 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-apollo-smoke-r1",
+  "code_commit": "09778da1712827d35003e191b7ee878a45a71a03",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/baselines/apollo_pins.json",
+      "sha256": "74d936efc10b2b8544d64556d13753e2a1f1e9b4bacc71702847c1921786d511"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/LICENSE",
+      "sha256": "eb8364a4474d5b6e207f3800c75b04070dde1f4ea9c210c38cd836f7a3f24203"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml",
+      "sha256": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/inference.py",
+      "sha256": "6410cae56d31fe0e802f0995c14ce390b4256bf5207311cf67db4fbac3bab8c7"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/__init__.py",
+      "sha256": "c78eaabe6c0bba559596118d61fbe96289fd8f279f056533a53f9bfc568d157e"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py",
+      "sha256": "e34d96c2f0320f34f1297023652b741b7e5e1028fe12a946cbf9faf95f442e89"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/apollo/look2hear/models/base_model.py",
+      "sha256": "8fc90f5af762ae1d0d26cc51ec03ef4a2f956483d63d72e0d39b040f90e7c598"
+    },
+    {
+      "ref": "scripts/lanes/c4/apollo_smoke_worker.py",
+      "sha256": "d1b488fd75ddfccb851dad468ce93dfb2ec0ce1e6f841a742ab6fe2f49d6d42e"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/parity_source_0.json",
+      "sha256": "da1eef56b56bad9537088cda8e9a82e3a4d1381668b7435bf11da9a815e5f37a"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/parity_source_1.json",
+      "sha256": "19db92ab10eb74f2ca51b914735bbc4189f3ca89f4f56e519160863f1c7e9844"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_apollo_smoke.py",
+      "sha256": "a7461aa2b933b6a5b1b5d8b6e916d483de5edf44ec1be458843b2c665f6054c1"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/APOLLO_SMOKE_CONTRACT.md",
+      "sha256": "133db38ca70bb68c43a9ea43c31d7e67f5b6dede000f94d0580af5a020707ced"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/baselines/apollo_pins.json": "74d936efc10b2b8544d64556d13753e2a1f1e9b4bacc71702847c1921786d511",
+    "src/lanes/c4/baselines/vendor/apollo/LICENSE": "eb8364a4474d5b6e207f3800c75b04070dde1f4ea9c210c38cd836f7a3f24203",
+    "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91",
+    "src/lanes/c4/baselines/vendor/apollo/inference.py": "6410cae56d31fe0e802f0995c14ce390b4256bf5207311cf67db4fbac3bab8c7",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/__init__.py": "c78eaabe6c0bba559596118d61fbe96289fd8f279f056533a53f9bfc568d157e",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py": "e34d96c2f0320f34f1297023652b741b7e5e1028fe12a946cbf9faf95f442e89",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/base_model.py": "8fc90f5af762ae1d0d26cc51ec03ef4a2f956483d63d72e0d39b040f90e7c598",
+    "scripts/lanes/c4/apollo_smoke_worker.py": "d1b488fd75ddfccb851dad468ce93dfb2ec0ce1e6f841a742ab6fe2f49d6d42e"
+  },
+  "script_sha256": "7cbd2986dbf2fca821b6ab8af2a1d626779c0ab37fa0d20633f7262db975091a",
+  "outputs": [],
+  "start_utc": "2026-11-20T03:06:03.250651+00:00",
+  "end_utc": "2026-11-20T03:09:20.642556+00:00",
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T03:02:22.619889+00:00",
+  "result_path": "c4-apollo-smoke/result.json",
+  "collect_roots": [
+    "c4-apollo-smoke",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "smoke",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "collect_paths": [
+    "c4-apollo-smoke/result.json"
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "9edb976806e445d3364ea273f9c994f970717c801b451c76c4fa644315be5d03"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "20e617e8838efb0d8df12970b7e1acd1b5ebb8aaaaf4cd5e3effa7191a0c8847"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "8c40c6305a7484bdec1a5831f9442e7dde0e741016d41a3d2ac661eb6f576dc2"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T03:04:58.039100+00:00",
+  "submission_commit": "08e307acd9adf81c8ac32feff1cae8892d3044c5",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:04:53.925336+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T03:06:03.248614+00:00",
+    "used_hours": 26.500847222222223,
+    "reserved_hours": 0.0,
+    "available_hours": 3.499152777777778
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 12596,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:04:56.444127+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-apollo-smoke-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 18,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-pilot-r1",
+      "id": 145548065,
+      "private": true,
+      "version": 1,
+      "source_sha256": "249b253f1cc3327496126ea626b936a5f5a32fe1a902e4a345b9fe26def73cee"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:06:02.826371+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 62,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146111841,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:09:19.009499+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T03:09:19.009625+00:00",
+    "used_hours": 26.522013055555558,
+    "reserved_hours": 0.0,
+    "available_hours": 3.4779869444444445
+  },
+  "account_quota_used_delta_hours": 0.02116583333333466,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-apollo-smoke-r1",
+    "bytes": 8695,
+    "sha256": "818b4c46720ead4073fc3c57cc537290367f2d4205f757c165c1b58805688f53",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

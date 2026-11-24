@@ -1,0 +1,1688 @@
+{
+  "results": [
+    {
+      "metric": "mel_ssim",
+      "scope": "M3",
+      "n": 150,
+      "range": 0.08803264974358016,
+      "min": 0.7790637425234423,
+      "max": 0.8670963922670225,
+      "threshold": 0.02,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "alpha_max": 0.0011031121029622106,
+        "family": 0.005708623356572537,
+        "features": 0.0067617460753408905,
+        "hidden": 0.0012561338400447672,
+        "l2": 0.0006589713953311063,
+        "leaves": 0.005726751690742443,
+        "lr_gbm": 0.0015851010419875528,
+        "lr_mlp": 0.0004865757621192037,
+        "reg_mlp": 0.004984252574298016,
+        "variant": 0.9717287321606012
+      },
+      "ped_anova": {
+        "alpha_max": 0.0010217378784695412,
+        "family": 0.1410331809453032,
+        "features": 0.06661801104710197,
+        "hidden": 0.02522915481085168,
+        "l2": 0.02904424413687562,
+        "leaves": 0.07444231478531177,
+        "lr_gbm": 0.25526676983880087,
+        "lr_mlp": 0.0012334977014267078,
+        "reg_mlp": 0.11308328905926801,
+        "variant": 0.2930277997965905
+      },
+      "rank_spearman": 0.709090909090909,
+      "fanova_ci95": {
+        "alpha_max": [
+          7.887857911587648e-06,
+          0.005727982653063178
+        ],
+        "family": [
+          0.00024883725038666655,
+          0.020606590246520205
+        ],
+        "features": [
+          0.00047155180591388946,
+          0.01951241155228983
+        ],
+        "hidden": [
+          0.00014234845231002975,
+          0.006331065465515504
+        ],
+        "l2": [
+          0.00010375598215060773,
+          0.004671233283950357
+        ],
+        "leaves": [
+          0.00030368403254344464,
+          0.0230027128735355
+        ],
+        "lr_gbm": [
+          0.0003156754855305351,
+          0.01686902254936429
+        ],
+        "lr_mlp": [
+          1.7496717815871992e-05,
+          0.009005469784352824
+        ],
+        "reg_mlp": [
+          0.00012550177202011044,
+          0.020633455306568457
+        ],
+        "variant": [
+          0.958114903912627,
+          0.9798572894634555
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.957503255658139,
+        0.9360164345493026,
+        0.9867687162764819,
+        0.95857724167667,
+        0.934408435655666
+      ],
+      "surrogate_cv_r2_mean": 0.9546548167632519,
+      "top3_interactions": [
+        {
+          "pair": [
+            "features",
+            "variant"
+          ],
+          "mean_fraction": 0.006445892023947355
+        },
+        {
+          "pair": [
+            "leaves",
+            "variant"
+          ],
+          "mean_fraction": 0.005459244200415013
+        },
+        {
+          "pair": [
+            "family",
+            "variant"
+          ],
+          "mean_fraction": 0.0054419626752983934
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "variant",
+          "level": "C",
+          "mean": 0.8021860902062954
+        },
+        {
+          "parameter": "variant",
+          "level": "G",
+          "mean": 0.8670963922670226
+        },
+        {
+          "parameter": "features",
+          "level": "+CLAP",
+          "mean": 0.8598997970050429
+        },
+        {
+          "parameter": "features",
+          "level": "+prompt",
+          "mean": 0.8591586997808759
+        },
+        {
+          "parameter": "features",
+          "level": "spec-stats",
+          "mean": 0.8598852039036124
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 46.28723400000308
+    },
+    {
+      "metric": "mr_stft",
+      "scope": "M3",
+      "n": 150,
+      "range": 0.03576158102240412,
+      "min": 0.6982429884667052,
+      "max": 0.7340045694891093,
+      "threshold": 0.05,
+      "range_exceeds_practical": false,
+      "fanova": {
+        "alpha_max": 0.011763226690437232,
+        "family": 0.007298654109012433,
+        "features": 0.3317681448796015,
+        "hidden": 0.04824742730709414,
+        "l2": 0.06529742513666473,
+        "leaves": 0.031040497065133916,
+        "lr_gbm": 0.09681918424178503,
+        "lr_mlp": 0.012750761056435697,
+        "reg_mlp": 0.01763158948687871,
+        "variant": 0.3773830900269566
+      },
+      "ped_anova": {
+        "alpha_max": 0.00711498211143061,
+        "family": 0.0012744785748815231,
+        "features": 0.02089141478676087,
+        "hidden": 0.012015080152331421,
+        "l2": 0.03231404848180182,
+        "leaves": 0.010295955607640357,
+        "lr_gbm": 0.10166488338315104,
+        "lr_mlp": 0.01164671597916492,
+        "reg_mlp": 0.0066350969097324995,
+        "variant": 0.7961473440131047
+      },
+      "rank_spearman": 0.9030303030303028,
+      "fanova_ci95": {
+        "alpha_max": [
+          0.0011550014335819665,
+          0.11753958649194039
+        ],
+        "family": [
+          0.0002800021852419274,
+          0.08188578914836633
+        ],
+        "features": [
+          0.017432195990727022,
+          0.49072037466250695
+        ],
+        "hidden": [
+          0.0027806505323316136,
+          0.2191468990509913
+        ],
+        "l2": [
+          0.010904762975749023,
+          0.2822405096128928
+        ],
+        "leaves": [
+          0.0026061854735085067,
+          0.13742958976317904
+        ],
+        "lr_gbm": [
+          0.013847944202722413,
+          0.45201821075993587
+        ],
+        "lr_mlp": [
+          0.0010189861479254132,
+          0.12089716958667583
+        ],
+        "reg_mlp": [
+          0.0010587235999536806,
+          0.16398318214066768
+        ],
+        "variant": [
+          0.1659824195318794,
+          0.6480131253255591
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        -6.0470905362633065,
+        0.03342922457741715,
+        0.5986164011854758,
+        0.36810411800915144,
+        0.7626081039225707
+      ],
+      "surrogate_cv_r2_mean": -0.8568665377137382,
+      "top3_interactions": [
+        {
+          "pair": [
+            "features",
+            "variant"
+          ],
+          "mean_fraction": 0.16246213115730437
+        },
+        {
+          "pair": [
+            "lr_gbm",
+            "variant"
+          ],
+          "mean_fraction": 0.045047968202411685
+        },
+        {
+          "pair": [
+            "l2",
+            "variant"
+          ],
+          "mean_fraction": 0.03197521826767563
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "variant",
+          "level": "C",
+          "mean": 0.7098155039129097
+        },
+        {
+          "parameter": "variant",
+          "level": "G",
+          "mean": 0.7047010100101941
+        },
+        {
+          "parameter": "features",
+          "level": "+CLAP",
+          "mean": 0.7048054084715841
+        },
+        {
+          "parameter": "features",
+          "level": "+prompt",
+          "mean": 0.7057937014067283
+        },
+        {
+          "parameter": "features",
+          "level": "spec-stats",
+          "mean": 0.7056271164042631
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 45.35735708299762
+    },
+    {
+      "metric": "lsd",
+      "scope": "M3",
+      "n": 150,
+      "range": 1.4801980629476894,
+      "min": 9.664882455710913,
+      "max": 11.145080518658602,
+      "threshold": 0.5,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "alpha_max": 0.0007993982889030361,
+        "family": 0.00259488991184703,
+        "features": 0.029415385763342287,
+        "hidden": 0.007377538156340484,
+        "l2": 0.0015953166460564586,
+        "leaves": 0.00444619845211355,
+        "lr_gbm": 0.004325463291193058,
+        "lr_mlp": 0.0017169318083587262,
+        "reg_mlp": 0.0032266321176349284,
+        "variant": 0.9445022455642104
+      },
+      "ped_anova": {
+        "alpha_max": 0.0010217378784695412,
+        "family": 0.1410331809453032,
+        "features": 0.06661801104710197,
+        "hidden": 0.02522915481085168,
+        "l2": 0.02904424413687562,
+        "leaves": 0.07444231478531177,
+        "lr_gbm": 0.25526676983880087,
+        "lr_mlp": 0.0012334977014267078,
+        "reg_mlp": 0.11308328905926801,
+        "variant": 0.2930277997965905
+      },
+      "rank_spearman": 0.5393939393939393,
+      "fanova_ci95": {
+        "alpha_max": [
+          0.00011081403145884594,
+          0.005596853356988146
+        ],
+        "family": [
+          0.0001433056857830868,
+          0.012752735704537518
+        ],
+        "features": [
+          0.0016151467057627514,
+          0.062443919444028974
+        ],
+        "hidden": [
+          5.6623986251280097e-05,
+          0.07104518956528921
+        ],
+        "l2": [
+          0.0002754988992784695,
+          0.018429633565042562
+        ],
+        "leaves": [
+          0.00030901081584805326,
+          0.020028352959746237
+        ],
+        "lr_gbm": [
+          0.0014265111981273393,
+          0.020802878370817103
+        ],
+        "lr_mlp": [
+          4.847044131593816e-05,
+          0.004352939774770016
+        ],
+        "reg_mlp": [
+          0.0003192093183834873,
+          0.02384471000375757
+        ],
+        "variant": [
+          0.8896512434006786,
+          0.9761187502198057
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.6926341564072924,
+        0.9596054149897011,
+        0.9939796254271518,
+        0.9637949810268167,
+        0.9500406859075979
+      ],
+      "surrogate_cv_r2_mean": 0.912010972751712,
+      "top3_interactions": [
+        {
+          "pair": [
+            "features",
+            "variant"
+          ],
+          "mean_fraction": 0.027069719135819365
+        },
+        {
+          "pair": [
+            "hidden",
+            "variant"
+          ],
+          "mean_fraction": 0.006789232254598041
+        },
+        {
+          "pair": [
+            "leaves",
+            "variant"
+          ],
+          "mean_fraction": 0.004091645926018044
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "variant",
+          "level": "C",
+          "mean": 10.736931625704209
+        },
+        {
+          "parameter": "variant",
+          "level": "G",
+          "mean": 9.66488245571091
+        },
+        {
+          "parameter": "features",
+          "level": "+CLAP",
+          "mean": 9.767062220005064
+        },
+        {
+          "parameter": "features",
+          "level": "+prompt",
+          "mean": 9.801658236823911
+        },
+        {
+          "parameter": "features",
+          "level": "spec-stats",
+          "mean": 9.799259092779842
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 45.19911274999322
+    },
+    {
+      "metric": "si_sdr",
+      "scope": "M3",
+      "n": 150,
+      "range": 1.8333007429822032,
+      "min": 5.220036981373333,
+      "max": 7.053337724355536,
+      "threshold": 1,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "alpha_max": 0.0010330513165818626,
+        "family": 0.0029530063226670665,
+        "features": 0.004581037222417188,
+        "hidden": 0.05725097527915879,
+        "l2": 0.005075388102167701,
+        "leaves": 0.008859703059904652,
+        "lr_gbm": 0.02715719087761428,
+        "lr_mlp": 0.0026599744724442697,
+        "reg_mlp": 0.030947127321686287,
+        "variant": 0.859482546025358
+      },
+      "ped_anova": {
+        "alpha_max": 0.0010217378784695412,
+        "family": 0.1410331809453032,
+        "features": 0.06661801104710197,
+        "hidden": 0.02522915481085168,
+        "l2": 0.02904424413687562,
+        "leaves": 0.07444231478531177,
+        "lr_gbm": 0.25526676983880087,
+        "lr_mlp": 0.0012334977014267078,
+        "reg_mlp": 0.11308328905926801,
+        "variant": 0.2930277997965905
+      },
+      "rank_spearman": 0.5878787878787878,
+      "fanova_ci95": {
+        "alpha_max": [
+          9.066619763945407e-05,
+          0.005870427668548208
+        ],
+        "family": [
+          0.00023312431033200388,
+          0.014076813801264259
+        ],
+        "features": [
+          0.0007003929255874695,
+          0.06594934785198425
+        ],
+        "hidden": [
+          0.0009248525319532465,
+          0.13923426944447723
+        ],
+        "l2": [
+          0.000746721209927186,
+          0.029782623641117428
+        ],
+        "leaves": [
+          0.0008743084790693461,
+          0.049598376818983776
+        ],
+        "lr_gbm": [
+          0.00296958235469072,
+          0.08044843812868871
+        ],
+        "lr_mlp": [
+          0.00012708122864931866,
+          0.04011874586760124
+        ],
+        "reg_mlp": [
+          0.0018087012593071498,
+          0.11748996576983217
+        ],
+        "variant": [
+          0.7737195050271177,
+          0.9537505175008666
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.6924465255820281,
+        0.8410481399940162,
+        0.9844167385379891,
+        0.9709927675082913,
+        0.486338618316407
+      ],
+      "surrogate_cv_r2_mean": 0.7950485579877463,
+      "top3_interactions": [
+        {
+          "pair": [
+            "hidden",
+            "variant"
+          ],
+          "mean_fraction": 0.046836957800510316
+        },
+        {
+          "pair": [
+            "reg_mlp",
+            "variant"
+          ],
+          "mean_fraction": 0.025317809685252542
+        },
+        {
+          "pair": [
+            "lr_gbm",
+            "variant"
+          ],
+          "mean_fraction": 0.0222172669882579
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "variant",
+          "level": "C",
+          "mean": 5.989572139302074
+        },
+        {
+          "parameter": "variant",
+          "level": "G",
+          "mean": 7.053337724355536
+        },
+        {
+          "parameter": "hidden",
+          "level": "16",
+          "mean": 6.946329554135327
+        },
+        {
+          "parameter": "hidden",
+          "level": "32",
+          "mean": 6.959050179048333
+        },
+        {
+          "parameter": "hidden",
+          "level": "32,16",
+          "mean": 6.920294385246507
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 48.61163858300279
+    },
+    {
+      "metric": "pq",
+      "scope": "M3",
+      "n": 150,
+      "range": 0.02573118358850479,
+      "min": 7.810272701084614,
+      "max": 7.836003884673119,
+      "threshold": 0.1,
+      "range_exceeds_practical": false,
+      "fanova": {
+        "alpha_max": 0.005734272066400448,
+        "family": 0.01674108078799838,
+        "features": 0.05545359200295839,
+        "hidden": 0.052197272710634866,
+        "l2": 0.019654802150625088,
+        "leaves": 0.0167629594347623,
+        "lr_gbm": 0.30389278430851274,
+        "lr_mlp": 0.0006990007626790183,
+        "reg_mlp": 0.01273076359833892,
+        "variant": 0.51613347217709
+      },
+      "ped_anova": {
+        "alpha_max": 0.0014678419819565357,
+        "family": 0.006928771872123555,
+        "features": 0.0304062498036281,
+        "hidden": 0.01707087610437377,
+        "l2": 0.015594690706720524,
+        "leaves": 0.018379442896428944,
+        "lr_gbm": 0.054735261736797325,
+        "lr_mlp": 5.0348238178375134e-05,
+        "reg_mlp": 0.05636418391807633,
+        "variant": 0.7990023327417167
+      },
+      "rank_spearman": 0.709090909090909,
+      "fanova_ci95": {
+        "alpha_max": [
+          0.0002391378247044868,
+          0.04733930151299097
+        ],
+        "family": [
+          6.399109886315504e-05,
+          0.10415809851524202
+        ],
+        "features": [
+          0.004373219880605113,
+          0.187382733273526
+        ],
+        "hidden": [
+          0.0031534847000881613,
+          0.13892649498993126
+        ],
+        "l2": [
+          0.0018377812064424846,
+          0.15573608373470876
+        ],
+        "leaves": [
+          0.0009023377368375283,
+          0.14982567823287093
+        ],
+        "lr_gbm": [
+          0.017502488269548876,
+          0.44725471808420453
+        ],
+        "lr_mlp": [
+          0.00012037480780933537,
+          0.05281817138778553
+        ],
+        "reg_mlp": [
+          0.0011721531644889212,
+          0.06616463361956008
+        ],
+        "variant": [
+          0.33494632416994174,
+          0.7402755479271983
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        -0.12422836586393649,
+        -0.942577822730641,
+        0.7560286191778428,
+        0.5988036433261448,
+        0.6508502901293298
+      ],
+      "surrogate_cv_r2_mean": 0.187775272807748,
+      "top3_interactions": [
+        {
+          "pair": [
+            "lr_gbm",
+            "variant"
+          ],
+          "mean_fraction": 0.16941766680777584
+        },
+        {
+          "pair": [
+            "features",
+            "variant"
+          ],
+          "mean_fraction": 0.03091491031821903
+        },
+        {
+          "pair": [
+            "hidden",
+            "variant"
+          ],
+          "mean_fraction": 0.029099539748819337
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "variant",
+          "level": "C",
+          "mean": 7.825683223179464
+        },
+        {
+          "parameter": "variant",
+          "level": "G",
+          "mean": 7.833152420818806
+        },
+        {
+          "parameter": "lr_gbm",
+          "level": 0.01,
+          "mean": 7.832981912656299
+        },
+        {
+          "parameter": "lr_gbm",
+          "level": 0.05,
+          "mean": 7.831856571933798
+        },
+        {
+          "parameter": "lr_gbm",
+          "level": 0.1,
+          "mean": 7.83205562921823
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 48.39161341599538
+    },
+    {
+      "metric": "fad_clap",
+      "scope": "M3",
+      "n": 150,
+      "range": 0.08603719785598807,
+      "min": 0.13242326923194436,
+      "max": 0.21846046708793243,
+      "threshold": 0.036225856590039816,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "alpha_max": 0.000663425036369443,
+        "family": 0.0006882322988833888,
+        "features": 0.0061956908670131525,
+        "hidden": 0.01810867219365045,
+        "l2": 0.0007469962021482748,
+        "leaves": 0.004289325003572157,
+        "lr_gbm": 0.02285759755848576,
+        "lr_mlp": 0.00042263354365352693,
+        "reg_mlp": 0.004677376927179533,
+        "variant": 0.9413500503690442
+      },
+      "ped_anova": {
+        "alpha_max": 0.0010217378784695412,
+        "family": 0.1410331809453032,
+        "features": 0.06661801104710197,
+        "hidden": 0.02522915481085168,
+        "l2": 0.02904424413687562,
+        "leaves": 0.07444231478531177,
+        "lr_gbm": 0.25526676983880087,
+        "lr_mlp": 0.0012334977014267078,
+        "reg_mlp": 0.11308328905926801,
+        "variant": 0.2930277997965905
+      },
+      "rank_spearman": 0.6484848484848483,
+      "fanova_ci95": {
+        "alpha_max": [
+          6.453951644872693e-06,
+          0.0034263528514137903
+        ],
+        "family": [
+          1.3105373943649753e-05,
+          0.00866278567211713
+        ],
+        "features": [
+          7.73889474196198e-05,
+          0.027276418476153176
+        ],
+        "hidden": [
+          5.52877851112165e-05,
+          0.09632756675027032
+        ],
+        "l2": [
+          3.749695284172104e-05,
+          0.016420545085778133
+        ],
+        "leaves": [
+          6.703187675378869e-05,
+          0.03185802829712029
+        ],
+        "lr_gbm": [
+          0.0010508229662808532,
+          0.04946210443606585
+        ],
+        "lr_mlp": [
+          8.865778695620753e-06,
+          0.004288156877444828
+        ],
+        "reg_mlp": [
+          5.7996801692333746e-05,
+          0.027247863607511295
+        ],
+        "variant": [
+          0.887674530191108,
+          0.9925295530330319
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.8385066000141336,
+        0.9931381344668792,
+        0.9958713709671162,
+        0.9540496436797637,
+        0.9198990081644864
+      ],
+      "surrogate_cv_r2_mean": 0.9402929514584759,
+      "top3_interactions": [
+        {
+          "pair": [
+            "lr_gbm",
+            "variant"
+          ],
+          "mean_fraction": 0.021060280424997586
+        },
+        {
+          "pair": [
+            "hidden",
+            "variant"
+          ],
+          "mean_fraction": 0.016684768097207668
+        },
+        {
+          "pair": [
+            "features",
+            "variant"
+          ],
+          "mean_fraction": 0.005708517124427711
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "variant",
+          "level": "C",
+          "mean": 0.2033650043063802
+        },
+        {
+          "parameter": "variant",
+          "level": "G",
+          "mean": 0.1324232692319444
+        },
+        {
+          "parameter": "lr_gbm",
+          "level": 0.01,
+          "mean": 0.14143299906096474
+        },
+        {
+          "parameter": "lr_gbm",
+          "level": 0.05,
+          "mean": 0.140090264082091
+        },
+        {
+          "parameter": "lr_gbm",
+          "level": 0.1,
+          "mean": 0.13950635853836868
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 47.31908229200053
+    },
+    {
+      "metric": "objective",
+      "scope": "M3",
+      "n": 150,
+      "range": 0.13333333333333328,
+      "min": 0.24895833333333336,
+      "max": 0.38229166666666664,
+      "threshold": null,
+      "range_exceeds_practical": null,
+      "fanova": {
+        "alpha_max": 0.0019435858256929546,
+        "family": 0.03795168186936552,
+        "features": 0.06383862748662165,
+        "hidden": 0.0032524970884574155,
+        "l2": 0.009322187861920427,
+        "leaves": 0.016176384971800788,
+        "lr_gbm": 0.013714891820666106,
+        "lr_mlp": 0.006962832360532219,
+        "reg_mlp": 0.023133598503203325,
+        "variant": 0.8237037122117393
+      },
+      "ped_anova": {
+        "alpha_max": 0.0010217378784695412,
+        "family": 0.1410331809453032,
+        "features": 0.06661801104710197,
+        "hidden": 0.02522915481085168,
+        "l2": 0.02904424413687562,
+        "leaves": 0.07444231478531177,
+        "lr_gbm": 0.25526676983880087,
+        "lr_mlp": 0.0012334977014267078,
+        "reg_mlp": 0.11308328905926801,
+        "variant": 0.2930277997965905
+      },
+      "rank_spearman": 0.7939393939393938,
+      "fanova_ci95": {
+        "alpha_max": [
+          0.00019746538246274574,
+          0.015067741972655872
+        ],
+        "family": [
+          0.0012267008716461082,
+          0.14080910514324163
+        ],
+        "features": [
+          0.003869490131533547,
+          0.14099361949663047
+        ],
+        "hidden": [
+          0.00022351097073273273,
+          0.027123686246889683
+        ],
+        "l2": [
+          0.00033338618802116897,
+          0.034362516366001156
+        ],
+        "leaves": [
+          0.0007388077128169361,
+          0.10928056089744287
+        ],
+        "lr_gbm": [
+          0.0014883381693432765,
+          0.07459672932434604
+        ],
+        "lr_mlp": [
+          3.1632586906147445e-05,
+          0.049857713437260615
+        ],
+        "reg_mlp": [
+          0.0008566527803719732,
+          0.08245482916818735
+        ],
+        "variant": [
+          0.7589235791259298,
+          0.8872555084810673
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        -0.8696338521495199,
+        0.44583870675021386,
+        0.9522461720332928,
+        0.7998212813477762,
+        0.8678268761532041
+      ],
+      "surrogate_cv_r2_mean": 0.4392198368269934,
+      "top3_interactions": [
+        {
+          "pair": [
+            "features",
+            "variant"
+          ],
+          "mean_fraction": 0.04931305375404722
+        },
+        {
+          "pair": [
+            "family",
+            "variant"
+          ],
+          "mean_fraction": 0.029316315243035664
+        },
+        {
+          "pair": [
+            "reg_mlp",
+            "variant"
+          ],
+          "mean_fraction": 0.01786987645923438
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "variant",
+          "level": "C",
+          "mean": 0.3108989800347222
+        },
+        {
+          "parameter": "variant",
+          "level": "G",
+          "mean": 0.2489583333333334
+        },
+        {
+          "parameter": "features",
+          "level": "+CLAP",
+          "mean": 0.2549976671006945
+        },
+        {
+          "parameter": "features",
+          "level": "+prompt",
+          "mean": 0.25851779513888895
+        },
+        {
+          "parameter": "features",
+          "level": "spec-stats",
+          "mean": 0.2556358506944445
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 47.97414362500422
+    }
+  ],
+  "reused_sonicmaster": [
+    {
+      "metric": "mel_ssim",
+      "scope": "SonicMaster",
+      "n": 48,
+      "range": 0.25702940412456976,
+      "min": 0.37440328675234924,
+      "max": 0.631432690876919,
+      "threshold": 0.02,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "guidance": 0.38457291392477516,
+        "prompt": 0.47949459487746565,
+        "segment_seconds": 0.08543389523427079,
+        "solver": 0.0296276512660222,
+        "steps": 0.02087094469746617
+      },
+      "ped_anova": {
+        "guidance": 0.3931406298516787,
+        "prompt": 0.16187535108245013,
+        "segment_seconds": 0.39928252656316954,
+        "solver": 0.022738102959671894,
+        "steps": 0.022963389543029816
+      },
+      "rank_spearman": 0.49999999999999994,
+      "fanova_ci95": {
+        "guidance": [
+          0.20483729692495095,
+          0.6314767929705017
+        ],
+        "prompt": [
+          0.16118828395264354,
+          0.6187546552407093
+        ],
+        "segment_seconds": [
+          0.02604445905556463,
+          0.4311062384916481
+        ],
+        "solver": [
+          0.0030799757756788675,
+          0.1443110756674731
+        ],
+        "steps": [
+          0.0073630342783391105,
+          0.14841624560685743
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.9319133090001024,
+        0.761844837562387,
+        0.8129806705524844,
+        0.587990267435677,
+        0.9486084599757624
+      ],
+      "surrogate_cv_r2_mean": 0.8086675089052827,
+      "top3_interactions": [
+        {
+          "pair": [
+            "guidance",
+            "prompt"
+          ],
+          "mean_fraction": 0.21075106203900434
+        },
+        {
+          "pair": [
+            "guidance",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.038254796256988216
+        },
+        {
+          "pair": [
+            "prompt",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.024658007583496323
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "prompt",
+          "level": "empty",
+          "mean": 0.6105680850039358
+        },
+        {
+          "parameter": "prompt",
+          "level": "original",
+          "mean": 0.5367734388578067
+        },
+        {
+          "parameter": "prompt",
+          "level": "short",
+          "mean": 0.5355503240463221
+        },
+        {
+          "parameter": "guidance",
+          "level": 1,
+          "mean": 0.6165190510103594
+        },
+        {
+          "parameter": "guidance",
+          "level": 2,
+          "mean": 0.5859910371230268
+        },
+        {
+          "parameter": "guidance",
+          "level": 3,
+          "mean": 0.5439043902022181
+        },
+        {
+          "parameter": "guidance",
+          "level": 5,
+          "mean": 0.488736825393218
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 61.69706733400017
+    },
+    {
+      "metric": "mr_stft",
+      "scope": "SonicMaster",
+      "n": 48,
+      "range": 1.1079687251228454,
+      "min": 0.8860657763085453,
+      "max": 1.9940345014313907,
+      "threshold": 0.05,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "guidance": 0.45967947466222275,
+        "prompt": 0.44804516220439633,
+        "segment_seconds": 0.04629227533034018,
+        "solver": 0.023612231913253266,
+        "steps": 0.022370855889787523
+      },
+      "ped_anova": {
+        "guidance": 0.6713756296048383,
+        "prompt": 0.05347968934789515,
+        "segment_seconds": 0.16979189472319453,
+        "solver": 0.03433949369421262,
+        "steps": 0.07101329262985935
+      },
+      "rank_spearman": 0.49999999999999994,
+      "fanova_ci95": {
+        "guidance": [
+          0.28125202397236126,
+          0.6479559045877262
+        ],
+        "prompt": [
+          0.15149999029499872,
+          0.6214443213425793
+        ],
+        "segment_seconds": [
+          0.009160265239265308,
+          0.32017557608409597
+        ],
+        "solver": [
+          0.0015135735224471596,
+          0.15148774531996237
+        ],
+        "steps": [
+          0.007538621525825717,
+          0.1107466950876465
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.8782463640242576,
+        0.8614829643832286,
+        0.8029928856471976,
+        0.7792290573871931,
+        0.9635566683597108
+      ],
+      "surrogate_cv_r2_mean": 0.8571015879603175,
+      "top3_interactions": [
+        {
+          "pair": [
+            "guidance",
+            "prompt"
+          ],
+          "mean_fraction": 0.24705242322676718
+        },
+        {
+          "pair": [
+            "guidance",
+            "solver"
+          ],
+          "mean_fraction": 0.01765850467253961
+        },
+        {
+          "pair": [
+            "guidance",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.017464575677217882
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "guidance",
+          "level": 1,
+          "mean": 0.9366421792022722
+        },
+        {
+          "parameter": "guidance",
+          "level": 2,
+          "mean": 1.0797150135100069
+        },
+        {
+          "parameter": "guidance",
+          "level": 3,
+          "mean": 1.278793608167872
+        },
+        {
+          "parameter": "guidance",
+          "level": 5,
+          "mean": 1.546166866199037
+        },
+        {
+          "parameter": "prompt",
+          "level": "empty",
+          "mean": 0.997826937559136
+        },
+        {
+          "parameter": "prompt",
+          "level": "original",
+          "mean": 1.2917553769328116
+        },
+        {
+          "parameter": "prompt",
+          "level": "short",
+          "mean": 1.2942308826008881
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 62.12437775000217
+    },
+    {
+      "metric": "lsd",
+      "scope": "SonicMaster",
+      "n": 48,
+      "range": 15.272107302195494,
+      "min": 14.45843836808369,
+      "max": 29.730545670279184,
+      "threshold": 0.5,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "guidance": 0.38021948024149754,
+        "prompt": 0.545195056864849,
+        "segment_seconds": 0.030915989832382623,
+        "solver": 0.02650512549436193,
+        "steps": 0.017164347566908864
+      },
+      "ped_anova": {
+        "guidance": 0.4323036251720024,
+        "prompt": 0.12224162058401979,
+        "segment_seconds": 0.3935476394727461,
+        "solver": 0.006260429735611907,
+        "steps": 0.04564668503561968
+      },
+      "rank_spearman": 0.6,
+      "fanova_ci95": {
+        "guidance": [
+          0.2390274306733795,
+          0.6123114800379835
+        ],
+        "prompt": [
+          0.1761678242739252,
+          0.6606303396185176
+        ],
+        "segment_seconds": [
+          0.008141330379788807,
+          0.24317438458341453
+        ],
+        "solver": [
+          0.001439363526543985,
+          0.21161039023299524
+        ],
+        "steps": [
+          0.006825261300356236,
+          0.13840161428696032
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.912308386710651,
+        0.8033586498004182,
+        0.8095255785353463,
+        0.7729244615314628,
+        0.9656997902690362
+      ],
+      "surrogate_cv_r2_mean": 0.8527633733693827,
+      "top3_interactions": [
+        {
+          "pair": [
+            "guidance",
+            "prompt"
+          ],
+          "mean_fraction": 0.21980306433738533
+        },
+        {
+          "pair": [
+            "guidance",
+            "solver"
+          ],
+          "mean_fraction": 0.019675732412958145
+        },
+        {
+          "pair": [
+            "guidance",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.014608670851411664
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "prompt",
+          "level": "empty",
+          "mean": 15.282039061253343
+        },
+        {
+          "parameter": "prompt",
+          "level": "original",
+          "mean": 19.559888479012553
+        },
+        {
+          "parameter": "prompt",
+          "level": "short",
+          "mean": 19.5964427538096
+        },
+        {
+          "parameter": "guidance",
+          "level": 1,
+          "mean": 14.908154817117968
+        },
+        {
+          "parameter": "guidance",
+          "level": 2,
+          "mean": 16.375667371522965
+        },
+        {
+          "parameter": "guidance",
+          "level": 3,
+          "mean": 18.986159755777962
+        },
+        {
+          "parameter": "guidance",
+          "level": 5,
+          "mean": 23.310015153828147
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 64.10836008299884
+    },
+    {
+      "metric": "si_sdr",
+      "scope": "SonicMaster",
+      "n": 48,
+      "range": 11.665076612204938,
+      "min": -9.330480101156912,
+      "max": 2.3345965110480273,
+      "threshold": 1,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "guidance": 0.38782821072314577,
+        "prompt": 0.4587890521818546,
+        "segment_seconds": 0.1077309753829984,
+        "solver": 0.02188079993074137,
+        "steps": 0.02377096178125961
+      },
+      "ped_anova": {
+        "guidance": 0.3931406298516787,
+        "prompt": 0.16187535108245013,
+        "segment_seconds": 0.39928252656316954,
+        "solver": 0.022738102959671894,
+        "steps": 0.022963389543029816
+      },
+      "rank_spearman": 0.6,
+      "fanova_ci95": {
+        "guidance": [
+          0.18194313285612232,
+          0.5966855952466302
+        ],
+        "prompt": [
+          0.10655897596003587,
+          0.6482253593591073
+        ],
+        "segment_seconds": [
+          0.021464211816802,
+          0.4261837729410038
+        ],
+        "solver": [
+          0.0021901733141305325,
+          0.19605969530032596
+        ],
+        "steps": [
+          0.006325527668265531,
+          0.13491634057881832
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.9399724920221396,
+        0.7267861703679477,
+        0.7380010991708188,
+        0.7043439521829955,
+        0.9426462618058904
+      ],
+      "surrogate_cv_r2_mean": 0.8103499951099584,
+      "top3_interactions": [
+        {
+          "pair": [
+            "guidance",
+            "prompt"
+          ],
+          "mean_fraction": 0.1972853262394233
+        },
+        {
+          "pair": [
+            "guidance",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.039647868144077995
+        },
+        {
+          "pair": [
+            "prompt",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.035977020461084336
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "prompt",
+          "level": "empty",
+          "mean": 1.064624422314391
+        },
+        {
+          "parameter": "prompt",
+          "level": "original",
+          "mean": -1.83795727410116
+        },
+        {
+          "parameter": "prompt",
+          "level": "short",
+          "mean": -1.9366949111403915
+        },
+        {
+          "parameter": "guidance",
+          "level": 1,
+          "mean": 1.4310295721437691
+        },
+        {
+          "parameter": "guidance",
+          "level": 2,
+          "mean": 0.2635624909639504
+        },
+        {
+          "parameter": "guidance",
+          "level": 3,
+          "mean": -1.5047589152726963
+        },
+        {
+          "parameter": "guidance",
+          "level": 5,
+          "mean": -4.3592879468668135
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 60.39136104099816
+    },
+    {
+      "metric": "pq",
+      "scope": "SonicMaster",
+      "n": 48,
+      "range": 1.3859099112451077,
+      "min": 6.418266627937555,
+      "max": 7.804176539182663,
+      "threshold": 0.1,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "guidance": 0.34964105453239924,
+        "prompt": 0.5746629557660493,
+        "segment_seconds": 0.03428168598658376,
+        "solver": 0.021355813917951733,
+        "steps": 0.020058489797016018
+      },
+      "ped_anova": {
+        "guidance": 0.3219621854384807,
+        "prompt": 0.24175638843790248,
+        "segment_seconds": 0.374595162350417,
+        "solver": 0.04310843015564403,
+        "steps": 0.018577833617555696
+      },
+      "rank_spearman": 0.6,
+      "fanova_ci95": {
+        "guidance": [
+          0.24818130759283677,
+          0.5617540694451104
+        ],
+        "prompt": [
+          0.23645127406674252,
+          0.6882684983361591
+        ],
+        "segment_seconds": [
+          0.007681401920479699,
+          0.21737029891467227
+        ],
+        "solver": [
+          0.00039345508176880475,
+          0.1364545436346889
+        ],
+        "steps": [
+          0.004210700309954912,
+          0.14382354999959035
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.937862576248285,
+        0.8135036560004054,
+        0.789908873641503,
+        0.7262814111920866,
+        0.9665776061183402
+      ],
+      "surrogate_cv_r2_mean": 0.846826824640124,
+      "top3_interactions": [
+        {
+          "pair": [
+            "guidance",
+            "prompt"
+          ],
+          "mean_fraction": 0.2167843317823759
+        },
+        {
+          "pair": [
+            "prompt",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.015208840705221743
+        },
+        {
+          "pair": [
+            "guidance",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.013301914090742932
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "prompt",
+          "level": "empty",
+          "mean": 7.728811801310563
+        },
+        {
+          "parameter": "prompt",
+          "level": "original",
+          "mean": 7.30117713731003
+        },
+        {
+          "parameter": "prompt",
+          "level": "short",
+          "mean": 7.292214137158226
+        },
+        {
+          "parameter": "guidance",
+          "level": 1,
+          "mean": 7.748664691878125
+        },
+        {
+          "parameter": "guidance",
+          "level": 2,
+          "mean": 7.62725486407362
+        },
+        {
+          "parameter": "guidance",
+          "level": 3,
+          "mean": 7.317156905861945
+        },
+        {
+          "parameter": "guidance",
+          "level": 5,
+          "mean": 6.970991522205925
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 60.90088787499917
+    },
+    {
+      "metric": "fad_clap",
+      "scope": "SonicMaster",
+      "n": 48,
+      "range": 0.3786409947076738,
+      "min": 0.34342528019553803,
+      "max": 0.7220662749032118,
+      "threshold": 0.036225856590039816,
+      "range_exceeds_practical": true,
+      "fanova": {
+        "guidance": 0.3135305380784513,
+        "prompt": 0.6241539445773923,
+        "segment_seconds": 0.020274111217740694,
+        "solver": 0.026940873613137847,
+        "steps": 0.015100532513277832
+      },
+      "ped_anova": {
+        "guidance": 0.03632809309170443,
+        "prompt": 0.8003221957854174,
+        "segment_seconds": 0.05559573042609896,
+        "solver": 0.04535764199958316,
+        "steps": 0.06239633869719596
+      },
+      "rank_spearman": 0.0,
+      "fanova_ci95": {
+        "guidance": [
+          0.2513950455685992,
+          0.6289607996183441
+        ],
+        "prompt": [
+          0.1600898685329675,
+          0.6969098348453762
+        ],
+        "segment_seconds": [
+          0.0036630778292257317,
+          0.20511804676667902
+        ],
+        "solver": [
+          0.0011649201972667284,
+          0.21444596738536956
+        ],
+        "steps": [
+          0.004152478537215573,
+          0.12273980513530133
+        ]
+      },
+      "bootstrap": 200,
+      "surrogate_cv_r2": [
+        0.914999316330048,
+        0.7972737798925897,
+        0.8023164883294717,
+        0.8056183388738388,
+        0.9707141469237008
+      ],
+      "surrogate_cv_r2_mean": 0.8581844140699297,
+      "top3_interactions": [
+        {
+          "pair": [
+            "guidance",
+            "prompt"
+          ],
+          "mean_fraction": 0.19605456614148278
+        },
+        {
+          "pair": [
+            "guidance",
+            "solver"
+          ],
+          "mean_fraction": 0.017404787580963393
+        },
+        {
+          "pair": [
+            "guidance",
+            "segment_seconds"
+          ],
+          "mean_fraction": 0.013351522560684094
+        }
+      ],
+      "marginal_top2": [
+        {
+          "parameter": "prompt",
+          "level": "empty",
+          "mean": 0.36126888837316207
+        },
+        {
+          "parameter": "prompt",
+          "level": "original",
+          "mean": 0.47757308787564456
+        },
+        {
+          "parameter": "prompt",
+          "level": "short",
+          "mean": 0.47814054340530987
+        },
+        {
+          "parameter": "guidance",
+          "level": 1,
+          "mean": 0.35976218185364955
+        },
+        {
+          "parameter": "guidance",
+          "level": 2,
+          "mean": 0.3869254188295339
+        },
+        {
+          "parameter": "guidance",
+          "level": 3,
+          "mean": 0.46232364082201555
+        },
+        {
+          "parameter": "guidance",
+          "level": 5,
+          "mean": 0.5736652049221121
+        }
+      ],
+      "conditional_caveat": "ARM G has inactive family/features params; mixed conditional trial design, not causal importance",
+      "wall_s": 62.84518062499774
+    }
+  ],
+  "reused_source": {
+    "path": "outputs/v11_20261107T134644Z/importance-summary.json",
+    "sha256": "f245d562837ec5d87f1406d021b60d52d69b3568b2ec446efc7324d70e744bfa"
+  },
+  "new_sonicmaster_inference": false,
+  "wall_s": 329.27922899999976,
+  "cpu_s": 318.909068,
+  "t4_hours": 0
+}

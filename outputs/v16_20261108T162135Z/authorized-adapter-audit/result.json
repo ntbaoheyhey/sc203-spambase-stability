@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "original_gates": {
+    "status": "BLOCKED",
+    "failures": [
+      {
+        "gate": "Step0",
+        "status": "FAIL",
+        "flags": 387,
+        "limit": 14
+      },
+      {
+        "gate": "external_scalar_parity",
+        "status": "FAIL",
+        "failures": {
+          "kl_x1000": 139
+        }
+      },
+      {
+        "gate": "external_PQ_parity",
+        "status": "FAIL",
+        "failures": 4
+      }
+    ],
+    "evidence": [
+      {
+        "path": "outputs/v16_20261108T162135Z/step0-summary/result.json",
+        "sha256": "f059e414ac8f2097624c01a633e8721ac1831648abe710cc38b8109fb35e2def"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/pq-baseline-audit-v2/result.json",
+        "sha256": "5ad6b6fa93b4f0a8534fab0f5c94745fe9338da9c8300c4f3bb62ca614d05aa4"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/vae-mode-check/result.json",
+        "sha256": "c87bd8e8303b2f3970fda37ee231605dabcf2787bdd4ac6fe5f689b1c3e3408f"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/kaggle-cpu-parity-collected-v2/parity50/result.json",
+        "sha256": "ae50ededf91ac609d276ca53865212e64281031789d848bb1ff5972b91aecb01"
+      }
+    ],
+    "amendment_accepted": false,
+    "caller_override_allowed": false
+  },
+  "authorization": {
+    "path": "docs/v16/GATE_AMENDMENT_AUTHORIZED.json",
+    "sha256": "dd723e66f65813b2f1ec73a895fb477a782db868d037319bbcc2720f0c37197f"
+  },
+  "metadata_payload_reads": 0,
+  "model_calls": 0,
+  "new_B1_scores": 0,
+  "new_gpu_hours": 0,
+  "limitation": "Official numerical path is verified separately by a fixed-order first batch",
+  "utc": "2026-11-08T23:43:59.398464+00:00",
+  "checks": [
+    {
+      "name": "original_failures_remain_blocked",
+      "passed": true
+    },
+    {
+      "name": "authorization_pins_original_failures",
+      "passed": true
+    },
+    {
+      "name": "unchanged_numerical_source_b1_transfer",
+      "passed": true
+    },
+    {
+      "name": "unchanged_numerical_source_upstream_runtime",
+      "passed": true
+    },
+    {
+      "name": "unchanged_numerical_source_b1_streaming_scores",
+      "passed": true
+    },
+    {
+      "name": "unchanged_numerical_source_pq_baseline_audit",
+      "passed": true
+    },
+    {
+      "name": "unchanged_numerical_source_b1_clap_runtime",
+      "passed": true
+    },
+    {
+      "name": "same_metadata_reused",
+      "passed": true
+    },
+    {
+      "name": "changed_metadata_refused",
+      "passed": true
+    },
+    {
+      "name": "restored_bytes_reverified",
+      "passed": true
+    },
+    {
+      "name": "conflicting_hash_refused",
+      "passed": true
+    },
+    {
+      "name": "no_official_campaign_created",
+      "passed": true
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}

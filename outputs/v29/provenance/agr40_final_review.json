@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-18T07:29:13.009154+00:00",
+  "request": "AGR40",
+  "source": "/Users/bao/.gemini/antigravity/brain/a9ae4435-d676-4e7f-8e9e-3248c4385f59/AGR39_SAME_DEFECT_GENERALITY_CORRECTED.md",
+  "import_path": "docs/v26/ag_import/20261118_v29_corrected/AGR39_SAME_DEFECT_GENERALITY_CORRECTED.md",
+  "sha256": "c277902f407c99f6c4bc29505c6e52d4670d80570865cf11ae4989fa2c6b05b1",
+  "sampling_seed": 202611180740,
+  "sampled_claims": [
+    2,
+    3,
+    1
+  ],
+  "correction_round": 1,
+  "maximum_corrections": 1,
+  "claims": [
+    {
+      "id": 1,
+      "outcome": "PARTIAL",
+      "accepted": "AudioSR overlap2/chunk15/step13, zero-pad tail, Hann/contribution normalization; redundant at fixed28s only",
+      "dropped": "Missing canonical URL and unspecified input duration; not measured quality or cost",
+      "source": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/d312fbab9f0e94087d9f2802d03cf184353cc805/audiosr/pipeline.py#L205",
+      "blob_sha": "17056835136d42a67c040923841c5cfdd0ff240e"
+    },
+    {
+      "id": 2,
+      "outcome": "PARTIAL",
+      "accepted": "merge_chunks first branch fades out even for single chunk; inference loop lacks coverage break",
+      "dropped": "Claim about requiring zero-padded30s context is unsupported; code pads only in merge, separate inference_chunk policy",
+      "source": "https://github.com/resemble-ai/resemble-enhance/blob/8e978149bfe8abab3eb77d965d579a111afdb0ff/resemble_enhance/inference.py#L77",
+      "blob_sha": "6e78a11fdf134bcc182e5c9ef0cf81e02c64850b"
+    },
+    {
+      "id": 3,
+      "outcome": "PASS_WITH_CODEX_PROVENANCE",
+      "accepted": "CLI chunking opt-in; CLI50 versus function200 steps",
+      "dropped": "A provided no canonical URL",
+      "source": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/d312fbab9f0e94087d9f2802d03cf184353cc805/audiosr/__main__.py",
+      "blob_sha": "746959821cf542f2ae53dec96cf55a2483b92eb5"
+    }
+  ],
+  "status": "CLOSED_AFTER_ONE_CORRECTION",
+  "scientific_compute": false
+}

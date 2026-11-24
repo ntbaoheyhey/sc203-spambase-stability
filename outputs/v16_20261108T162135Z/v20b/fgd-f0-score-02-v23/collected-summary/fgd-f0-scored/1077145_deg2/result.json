@@ -1,0 +1,69 @@
+{
+  "sample_id": "1077145_deg2",
+  "source_id": "1077145",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "big"
+  ],
+  "prompt": "Clean this off any echoes!",
+  "clean_sha256": "92a3c0f0ca1ef6801594ebaa48a1969b84de41135d8b043a716079fe07cc9735",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5584949416513348,
+      "visqol": 3.7153613733333337
+    },
+    "clean_condition": {
+      "ssim": 0.5585024359139961,
+      "visqol": 3.7153643533333334
+    },
+    "noise_condition": {
+      "ssim": 0.558492083336787,
+      "visqol": 3.7153560233333334
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1077145_deg2",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "ed2d3c8c25a80d3322a6d47bbfbecf793e7a3d736b92635cb388bae170c25d7b",
+    "shared_perturbed_latent_sha256": "d84c3664c198008bc477c1c6056b25274f4d92548b2b17756f9104f9f53c8d97",
+    "latent_noise_sha256": "8fdc75621270f8a617c77584f0ded3780de67964dfbbe269dc5de4b5c7d11717",
+    "input_sha256": "7b6cad81edbca2a8864db9d75455944774b47461db93c8bcf8502c9468684d9a",
+    "clean_condition_sha256": "8af70298710a848cb59780a57c5c809966885fcbbf762a25af27f3577ec19edd",
+    "noise_condition_sha256": "22c4308942ec87d39faef86229c796a54dca97356fd71549db9cb06bbd8b3131",
+    "input_rms": 0.04936031242869817,
+    "noise_condition_rms": 0.04936031153813119,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "493d64312652601b05bfac2ca374b82afe6b1c17758d79b4c8ec235ba7387ee3",
+    "prompt": "Clean this off any echoes!",
+    "rendered_hashes": {
+      "oracle": "1482ad1245173b45ceaaf679449d16b0fb05fa0a2d16f6314b4487b83dd0db16",
+      "clean_condition": "09286401ea82a23cdbdcb8a71b7f43f79a98b82ebbefd3cc5343eabf37e749c4",
+      "noise_condition": "256b61a9113baa119da6d4dca292557f97fb14ae3862e2b5e00675a0e9ed6fcf"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

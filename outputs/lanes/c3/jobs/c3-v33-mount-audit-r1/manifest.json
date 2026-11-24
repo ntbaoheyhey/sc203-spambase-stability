@@ -1,0 +1,141 @@
+{
+  "job": "c3-v33-mount-audit-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-mount-audit-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.3",
+  "created_utc": "2026-11-20T11:39:52.935923+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "b85e2956c69f539a422c020d11212294f053e62d312e46f015586fb7da70e2f9",
+  "clean_room_commit": "1750f59ba18819b61a1eb6646250d36a8a5d5d8a",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-reference28-full-r2/kernel-metadata.json",
+      "sha256": "3c72636fabf958b5f1e82ce4ba1671f61adb20b2d492fb38f86127db39c59510"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/metric_assets_v33_verified.json",
+      "sha256": "671d7d0fa0e7a79bc6004789335646194adbd5ebc495293ffe68dec157d82968"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_mount_audit_v33.py",
+      "sha256": "4e3665c0750d90f68bedcf6a9278c464480041b6bfb88568e01be04ea82c9397"
+    },
+    {
+      "ref": "src/lanes/c3/inspect_metric_mounts_v33.py",
+      "sha256": "71a5e4e5375e63890ad51854b6c8294123bb5c4f04e9220c12ea4e9d4fad754a"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_mount_audit_v33.py": "4e3665c0750d90f68bedcf6a9278c464480041b6bfb88568e01be04ea82c9397",
+    "src/lanes/c3/inspect_metric_mounts_v33.py": "71a5e4e5375e63890ad51854b6c8294123bb5c4f04e9220c12ea4e9d4fad754a"
+  },
+  "collect_roots": [
+    "c3-v33-mount-audit",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-mount-audit/result.json",
+  "collect_paths": [
+    "c3-v33-mount-audit/result.json",
+    "c3-v33-mount-audit/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json"
+  ],
+  "submission_commit": "d422f88a9579fd35979746f6a5b66a80a6d3d5ca",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:41:20.958400+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:41:23.998763+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-mount-audit-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 71,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:42:37.266950+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 101,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-latent-train-p000-r2",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T11:42:37.276764+00:00",
+  "version": 1,
+  "kernel_id": 146190393,
+  "last_checked_utc": "2026-11-20T11:45:13.886504+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-mount-audit-r1",
+    "bytes": 3168,
+    "sha256": "1236ed1d9d2b52f0b9313a4e3e541d5df8677616389c08a4bc62b0a877077201",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 3196,
+    "sha256": "6e478db10b2a0e02be11bc0982ec3d2ffc3d6da7d08381993ffb52a758a6e643",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-mount-audit-r1/collected/c3-v33-mount-audit/result.json.gz",
+      "bytes": 645,
+      "sha256": "44205f638786b0cdce228d2bad470a0459983ad27448645a4a55ebfdaa5499ac"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T11:45:15.091466+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": null,
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
+  "worker_status": "COMPLETE",
+  "failure_cause": null,
+  "result_archive": {
+    "compression": "gzip",
+    "archive": {
+      "path": "outputs/lanes/c3/jobs/c3-v33-mount-audit-r1/collected/c3-v33-mount-audit/result.json.gz",
+      "bytes": 645,
+      "sha256": "44205f638786b0cdce228d2bad470a0459983ad27448645a4a55ebfdaa5499ac"
+    },
+    "original": {
+      "path": "outputs/lanes/c3/jobs/c3-v33-mount-audit-r1/collected/c3-v33-mount-audit/result.json",
+      "bytes": 2677,
+      "sha256": "f0fc5af9b5f810b46359e875000bb94975bf435369b2e8d06ebd140cbdac02cb"
+    },
+    "reason": "Verbatim runtime mount paths trigger repository absolute_path hook; original bytes preserved in deterministic archive"
+  }
+}

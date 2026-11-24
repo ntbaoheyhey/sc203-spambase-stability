@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-19T06:50:40.806104+00:00",
+  "source_sha256": "e915d284e90a663ea37c5b0331b21c3b236bda88a51adb2531b7436c903b4f1d",
+  "sample_claims": [
+    3,
+    4,
+    5
+  ],
+  "sampling_rule": "random.Random(int(source_sha256[:16],16)).sample(range(1,7),3)",
+  "claims": {
+    "3": "PARTIAL_ADOPT_PAPER_DESCRIPTION_ONLY",
+    "4": "UNSUPPORTED_REVIEW_ATTRIBUTION",
+    "5": "UNSUPPORTED_CORRECTNESS_GUARANTEE"
+  },
+  "correction_round": 1,
+  "max_corrections": 1,
+  "status": "CORRECTION_REQUESTED"
+}

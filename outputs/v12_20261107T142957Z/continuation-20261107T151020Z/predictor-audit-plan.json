@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-07T15:11:47.721645+00:00",
+  "pilot_trial_numbers": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    8,
+    12,
+    17,
+    18,
+    24,
+    63,
+    82,
+    126,
+    143
+  ],
+  "trial_fraction": 0.09333333333333334,
+  "ablation_runs": 25,
+  "sampling": "seed11203 random8 plus first2 per G/C-GBM/C-MLP; independent of metric values",
+  "tolerance_prediction_index": "exact",
+  "tolerance_mean": 1e-10,
+  "same_estimator_fit_library": true,
+  "independent_parts": [
+    "rank and label creation",
+    "fold orchestration",
+    "explicit MLP matrix/activation forward",
+    "explicit GBM leaf traversal",
+    "scalar PQ mask projection"
+  ],
+  "heldout": false
+}

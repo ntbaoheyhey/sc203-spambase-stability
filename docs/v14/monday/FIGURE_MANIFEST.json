@@ -1,0 +1,120 @@
+{
+  "utc": "2026-11-07T17:19:22.814963+00:00",
+  "figures": [
+    {
+      "name": "01_pareto",
+      "csv": {
+        "path": "docs/v14/monday/figures/01_pareto.csv",
+        "sha256": "12e497f3b487f65e459e83ea2f2aafa267b1ebb264b3c0400b4420f31eb6266e"
+      },
+      "png": {
+        "path": "docs/v14/monday/figures/01_pareto.png",
+        "sha256": "0049132dbd6a5e74b6f95f8be4c4c9611115fe0d7076b45bb9ca4974630d655d"
+      },
+      "sources": [
+        {
+          "path": "outputs/v14_20261107T161546Z/m4/pareto.csv",
+          "sha256": "12e497f3b487f65e459e83ea2f2aafa267b1ebb264b3c0400b4420f31eb6266e"
+        }
+      ],
+      "caption": "Raw mean frontier; pointwise source CI on highlighted methods, no confirmatory superiority. FAD-CLAP P13 FAIL; shared cohort, no pooling."
+    },
+    {
+      "name": "02_blend",
+      "csv": {
+        "path": "docs/v14/monday/figures/02_blend.csv",
+        "sha256": "6b83cff4652e29ec727ebf5b20c2500d26fe392c1791f5bb8dcb19eda9455298"
+      },
+      "png": {
+        "path": "docs/v14/monday/figures/02_blend.png",
+        "sha256": "972c26db4cb0230edbec6f9ebdc04e7491d50e74e19e7d31ae42d5891961f0e3"
+      },
+      "sources": [
+        {
+          "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+          "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+        }
+      ],
+      "caption": "Fixed alpha grid, not new inference or a selected deployable improvement. FAD-CLAP P13 FAIL."
+    },
+    {
+      "name": "03_noop",
+      "csv": {
+        "path": "docs/v14/monday/figures/03_noop.csv",
+        "sha256": "59299c7781117b649d357c6d2fbdb21f335c67ca763efc08a9e750fa8666f8ec"
+      },
+      "png": {
+        "path": "docs/v14/monday/figures/03_noop.png",
+        "sha256": "784c4c47bf202d732df769f07ccba7b64a0ea36a032f2d0ad110d195b6547e05"
+      },
+      "sources": [
+        {
+          "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+          "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+        }
+      ],
+      "caption": "Bootstrap CI [1,1] at 64/64 is empirical degeneracy, not population certainty; PQ is not a listening score."
+    },
+    {
+      "name": "04_importance",
+      "csv": {
+        "path": "docs/v14/monday/figures/04_importance.csv",
+        "sha256": "c70d8acc5e4b409ebda875f23d4c4babc0dfca5fe165c6dc4506e3f3b700ba42"
+      },
+      "png": {
+        "path": "docs/v14/monday/figures/04_importance.png",
+        "sha256": "47976959ce90fb33f88e98f5016b38c8c06d5ae13e0f67e3f78368206f4ec0d9"
+      },
+      "sources": [
+        {
+          "path": "outputs/v11_20261107T134644Z/figures/F4_importance.csv",
+          "sha256": "09175a14c484f0b1dc939692c4217c94ee93bd654a036d6eb43bd2c2193f574b"
+        }
+      ],
+      "caption": "Inherited v11 surrogate analysis, not a refit. Conditional/inactive parameters and surrogate quality limit interpretation. FAD-CLAP P13 FAIL."
+    },
+    {
+      "name": "05_fad_stability",
+      "csv": {
+        "path": "docs/v14/monday/figures/05_fad_stability.csv",
+        "sha256": "8afd63020159361fd878778cb73a16191f7edf73c9e11cddf9f07c46dd2427d8"
+      },
+      "png": {
+        "path": "docs/v14/monday/figures/05_fad_stability.png",
+        "sha256": "8762a9e7507c89d51ea0d54123a26fa53c12f4401bff897d62fd9dadc025e775"
+      },
+      "sources": [
+        {
+          "path": "outputs/v14_20261107T161546Z/fad-stability/summary.csv",
+          "sha256": "8afd63020159361fd878778cb73a16191f7edf73c9e11cddf9f07c46dd2427d8"
+        }
+      ],
+      "caption": "Empirical sample-size sensitivity, not population-bias correction. MFCC is unvalidated diagnostic. CLAP P13 FAIL."
+    },
+    {
+      "name": "06_gpu_ledger",
+      "csv": {
+        "path": "docs/v14/monday/figures/06_gpu_ledger.csv",
+        "sha256": "9e842cf4f1499c579d985664df090353fa3147cb944604316ae434ef7ad015bd"
+      },
+      "png": {
+        "path": "docs/v14/monday/figures/06_gpu_ledger.png",
+        "sha256": "3c8d81d3a03420960090c976f47dd5eb176f707d24f636d2afe8433d5af0d71c"
+      },
+      "sources": [
+        {
+          "path": "outputs/v8_20261107T051659Z/budget-ledger-accounts.jsonl",
+          "sha256": "0195bf24cb2a4271d15d4981f71c269cef1684cc72e3ca2ce360203dfa9324b2"
+        },
+        {
+          "path": "outputs/v14_20261107T161546Z/ledger-plan.json",
+          "sha256": "c3892127229e528c36d14cf62bfa7718ad9dc36e60dfc6d00263c3210ee73fd1"
+        }
+      ],
+      "caption": "Historical attribution order only; true execution timestamps not reconstructed. Total matches account ledger, no new GPU."
+    }
+  ],
+  "scope": "registry-linked source tables; regenerated plots; no fitting or test scoring",
+  "presentation_revision_utc": "2026-11-07T17:23:33.687250+00:00",
+  "historical_commit": "8f313aa41b0880a2becedfc8a31c08cf06a46b02"
+}

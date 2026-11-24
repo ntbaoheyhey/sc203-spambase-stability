@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-10T05:53:06.400695+00:00",
+  "status": "DIAGNOSED_PRE_METRIC_RESTART_ONCE",
+  "failure": {
+    "path": "outputs/v16_20261108T162135Z/v20a/pre-metric-failure-result.json",
+    "sha256": "492025dfcd919ddf052fe4d591648a0e1efbc77f5d2b83be2f2b0c601a364c54"
+  },
+  "diagnosis": "Missing existing v19 install() registration before apply_frozen type check; refused before _arithmetic, render output or any metric request.",
+  "correction": "Call unchanged scripts/v19/v18_freeze.py install() before V18Freeze construction, exactly as the original v19 launcher.",
+  "completed_samples": 972,
+  "metric_intents": 2916,
+  "metric_results": 2916,
+  "metric_seals": 2916,
+  "new_metric_outputs": 0,
+  "original_render_intent_only": true,
+  "render_arithmetic_calls_in_failed_resume": 0,
+  "verified_hashes": 11733,
+  "released_controller_renderer_scorer_watcher_locks": true,
+  "previous_processes_absent": true,
+  "allowed_operational_restarts": 1,
+  "remaining_restarts_after_launch": 0,
+  "synthetic_controls_passed": 8,
+  "scientific_sources_changed": false,
+  "original_attempt": "0000",
+  "same_pass": true
+}

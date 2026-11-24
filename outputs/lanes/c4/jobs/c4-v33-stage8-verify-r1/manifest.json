@@ -1,0 +1,55 @@
+{
+  "account": "khanhvyk",
+  "kernel_ref": "khanhvyk/sc203-c4-v33-stage8-verify-r1",
+  "code_commit": "e28606c3e78d1f3a6928002e2d9a2cb9724af074",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c4/v33_stage8_verify_worker.py",
+      "sha256": "819c7bb60819b9ca7ea924bfd60c088220b4c4d505b6c92f354abd3b50523a80"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/stage8_result.json",
+      "sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_stage8_verify.py",
+      "sha256": "5719807ef8f4307d52b2b064ca67ba0e71bd2c7e97f1d69fb8efe0f29b3cc9d5"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c4/v33_stage8_verify_worker.py": "819c7bb60819b9ca7ea924bfd60c088220b4c4d505b6c92f354abd3b50523a80"
+  },
+  "script_sha256": "75811dfc6be4b7be969b1ee8da2029a891965c39e08e47d1e42a4aa409d32850",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "status": "ADMISSION_BLOCKED",
+  "failure_cause": "Full live account inventory HTTP404 before save; no kernel submitted. Preserve exact evidence.",
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T08:38:40.067796+00:00",
+  "result_path": "c4-v33-stage8-verify/result.json",
+  "collect_roots": [
+    "c4-v33-stage8-verify",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "smoke",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "kernel_source_pins": [
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "version": 1,
+      "private": true,
+      "source_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d"
+    }
+  ],
+  "collect_paths": [
+    "c4-v33-stage8-verify/result.json"
+  ],
+  "last_checked_utc": "2026-11-20T08:41:31.879541+00:00"
+}

@@ -1,0 +1,70 @@
+{
+  "sample_id": "2131739_deg6",
+  "source_id": "2131739",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mic",
+    "real"
+  ],
+  "prompt": "Please, reduce the strong echo in this song. This audio was recorded with a phone, can you fix that, please?",
+  "clean_sha256": "35578e3c915897abafaff83f0e9185ecab0b3ffac43e356e9e5b87f4e3ee3f55",
+  "scores": {
+    "oracle": {
+      "ssim": 0.45119417529499944,
+      "visqol": 3.5131865733333334
+    },
+    "clean_condition": {
+      "ssim": 0.4512028036784228,
+      "visqol": 3.513221226666667
+    },
+    "noise_condition": {
+      "ssim": 0.4511948370479651,
+      "visqol": 3.5132582199999995
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "2131739_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "1a1df0a11a95025e3663642a1889b9069282b4e6d903c47cf43f823f181d64ab",
+    "shared_perturbed_latent_sha256": "af99ebb2c98093aea01d6c00f79dca384d2c277628d56c63bb937abaeea01991",
+    "latent_noise_sha256": "63aabf457dc8555e00778609664e46d27adc57aa4aecb76295e4e2d15d7db99e",
+    "input_sha256": "84e48573107a9024df065134cd02d317d9af49800ef11b71b33373eff873ae08",
+    "clean_condition_sha256": "ca7ca601f82bbd03a72cbd60873d925529b30a45676d2d646d32d8e3f281a90f",
+    "noise_condition_sha256": "3a57f355537d12b9e16ea102ff84641b90297e0eb33993801e49f424711a094f",
+    "input_rms": 0.16405948110024304,
+    "noise_condition_rms": 0.16405947592939327,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "b9ff6f385f9f395eadfbb7e9f2d4c9774dce8bc294ec11eb3428e5a8a65f76eb",
+    "prompt": "Please, reduce the strong echo in this song. This audio was recorded with a phone, can you fix that, please?",
+    "rendered_hashes": {
+      "oracle": "7a311f64a775d87eaffbc5a82d4f28c50d8d7ad8c4a1e197158abbacbc21a5b2",
+      "clean_condition": "9abcc9249e261f816cfc8ebc23e1953d3c5f4eb74778fd2fa79d784ff8b7ebe7",
+      "noise_condition": "33bcca8b416fa319c27974cd6cc07bc6dc73b765a5c5b8a795c0605d08c7c672"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

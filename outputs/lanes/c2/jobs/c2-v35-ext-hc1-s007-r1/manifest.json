@@ -1,0 +1,77 @@
+{
+  "lane": "C2",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-c2-v35-ext-hc1-s007-r1",
+  "purpose": "Render frozen H-C1, C1-163 shard s007",
+  "planned_sources": 5,
+  "data_scope": "EXT",
+  "claim_id": "C3",
+  "code_commit": "a55e0aea45e799dc8994395c700b334e85f7f1d6",
+  "script_sha256": "84b1e4134f45336c84cae77ff403ab228054c18b590b830bf122b0ac49b4ee9c",
+  "timeout_s": 2400,
+  "status": "ERROR",
+  "created_utc": "2026-11-22T16:50:46.472383+00:00",
+  "result_path": "hc1/result.json",
+  "collect_roots": [
+    "hc1"
+  ],
+  "collect_paths": [
+    "hc1/result.json",
+    "hc1/manifest.json"
+  ],
+  "ext_request": "SC203-20261122-C2",
+  "input_versions": {
+    "vanthinhh/sc203-c3-v34-ext-shared-s005-s008-r1": 1
+  },
+  "original_prepared_ref": "doanemily/sc203-c2-v35-ext-hc1-s007-r1",
+  "original_prepared_commit": "014808bf589bbb765536303034c6d1056a60f6ad",
+  "original_prepared_script_sha256": "24ca9c490fcc5b135036377a6daf5acadc2e45984a78ad3f98dd8b9a72870a04",
+  "start_utc": "2026-11-22T23:18:34.600920+00:00",
+  "version": 1,
+  "kernel_id": 146745106,
+  "last_checked_utc": "2026-11-22T23:22:55.861785+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-22T23:22:55.862029+00:00",
+    "used_hours": 0.0,
+    "reserved_hours": 0.0,
+    "available_hours": 30.0
+  },
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-c2-v35-ext-hc1-s007-r1",
+    "bytes": 2053,
+    "sha256": "d533e57fc1487533cc3474960eacd9b2dd4511d1b1a6df25aa6a4065a8ce8ec1",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-ext-hc1-s007-r1/collected/hc1/result.json",
+      "bytes": 154,
+      "sha256": "9e280bece90d5dbfd0d4893cc8ff18315e8b40bce2b001d16c2fb00fd1beea54"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-ext-hc1-s007-r1/collected/iad-train/gpu_preflight.json",
+      "bytes": 165,
+      "sha256": "9ef6cd504cf982bdaacb2ba6ffe8a88caa2a3ab3ff4e394b01d6aa768f0670c0"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-ext-hc1-s007-r1/collected/iad-train/result.json",
+      "bytes": 224,
+      "sha256": "678bfae3cbb97d9054f38c9b009f45cf2c7208b364cd64a1e38b918b9051636f"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-22T23:22:58.620361+00:00",
+  "gpu_hours": 0,
+  "failure_cause": "ERROR_GPU_ALLOCATION",
+  "ext_preflight": {
+    "status": "ERROR_GPU_ALLOCATION",
+    "cuda_devices": 0,
+    "allocation_check_s": 0.008802084999956605,
+    "worker_wall_s": 9.832184860000098,
+    "n_ready": 0,
+    "reused": 0,
+    "render_gpu_hours": 0
+  },
+  "gpu_hours_basis": "H-C1 did not start; provider allocation and billing unmeasured"
+}

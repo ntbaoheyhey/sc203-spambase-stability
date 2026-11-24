@@ -1,0 +1,2911 @@
+{
+  "api": "c3-v33-devfit-v1.1",
+  "scorer_commit": "aa1b21ce3106d75e6d771af9cf671dc9d2008ecc",
+  "split": "DEV_FIT",
+  "profile": "full",
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "candidate_arms": [
+    "IAD_S_SONIC_w0000",
+    "IAD_S_SONIC_w0250",
+    "IAD_S_SONIC_w0500",
+    "IAD_S_SONIC_w0750",
+    "IAD_S_SONIC_w1000"
+  ],
+  "kernel_sources": [
+    "vanthinhh/sc203-c3-v33-stage-fit-r3",
+    "hngnguynqucc/sc203-c2-v34-iads-fit32-r1",
+    "cementtttt/sc203-c3-v33-latent-fit-p001-r2"
+  ],
+  "dataset_sources": [],
+  "items": [
+    {
+      "source_id": "1810489",
+      "row_id": "1810489_deg1",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 104,
+      "clip_end": 134,
+      "types": [
+        "vocal"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Can you amplify the vocals, please?",
+      "degradation_tracking": {
+        "EQ": [
+          "vocal",
+          [
+            14
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01160.json",
+      "row_ordinal_zero_based": 61,
+      "metadata_row_sha256": "e88037ef9adb546d3f1093cf69d662988d51349891ec06e24c956e9bc59e4fdf",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1810489_deg1/record.json",
+        "sha256": "57f10811719818b850b4b48fe57b1b73e5abda446d12c27f5dfd2f3577f504f1"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1810489_deg1/C.flac",
+          "sha256": "96fb513214d3b20faa6dea672e56161ddd1df3b589e7ae60ec0cab5345d24286",
+          "pcm_float32_sha256": "e9b424aafa9e7aaface92cd1370201b94427dd9d0aa3ef2e529f518df9846ea9"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1810489_deg1/X.flac",
+          "sha256": "cdd4a1c9f7b742c33fc0d94f3c1d03011be35160fd06163e0e40c7c4074873b6",
+          "pcm_float32_sha256": "bcd4218b5f24b35cff52b116d3c13dc2d4ef612cd601fc3052b18f12c04cbbd5"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg1/IAD_S_SONIC_w0000.wav",
+          "sha256": "7c71f37a22aed5f01f38e00760f72b002449f45451c3f90824c4e053538b13f0",
+          "pcm_float32_sha256": "31f6014a3990f41c77c233ca087277f8dd096c7d3099b8192039b5915d8c2176"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1810489_deg1/IAD_S_SONIC_w0250.wav",
+          "sha256": "64a64da34826facf7210c4527d22871a15d3013af0fa801e32a689f83181650d",
+          "pcm_float32_sha256": "4254c4670957202a84186ab67a5ab45092794eecec08f7156980185dd300c221"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1810489_deg1/IAD_S_SONIC_w0500.wav",
+          "sha256": "b0117dcd2044ab3ec28c8fb25fee8e29358a56960bcd071b270b4a41e6d42492",
+          "pcm_float32_sha256": "b93b128256874f19da1fd4d34027d2a5b55257c922ca118a9c4398cd8f279d06"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1810489_deg1/IAD_S_SONIC_w0750.wav",
+          "sha256": "dac3d102fc0f4a835979291679e667873510144f40efe6a4104aa6ad8e55bc69",
+          "pcm_float32_sha256": "1d3f10dee3ac226255f1e89f82c97881b5a72a0c6a810c5cd930502acee94025"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg1/IAD_S_SONIC_w1000.wav",
+          "sha256": "837858aba1cc97c39947d5ca46d327467c7f1d9fbbca8d6c3f63392b670a54f6",
+          "pcm_float32_sha256": "1e41233c697cc97f5e79c3cfff94ce82664f633e5dcf7f637ad3e6288f7e9e68"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1810489",
+        "row_id": "1810489_deg1",
+        "sha256": "e4e4c08cb83266469309caafa101f892e572c06d4479164bd1853c2b96f44d28"
+      }
+    },
+    {
+      "source_id": "1810489",
+      "row_id": "1810489_deg2",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 104,
+      "clip_end": 134,
+      "types": [
+        "clip"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "This audio is clipping, can you please remove it?",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            5
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "01160.json",
+      "row_ordinal_zero_based": 62,
+      "metadata_row_sha256": "fd2391f92eda6fcc61d0852f9fa5d46d76c60dca36347bc69d7cdf57ea761db9",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1810489_deg2/record.json",
+        "sha256": "f68da4346b584c4df5d8c21d66665b3c3f2cda2be7bc3138c61438edb058df04"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1810489_deg2/C.flac",
+          "sha256": "96fb513214d3b20faa6dea672e56161ddd1df3b589e7ae60ec0cab5345d24286",
+          "pcm_float32_sha256": "e9b424aafa9e7aaface92cd1370201b94427dd9d0aa3ef2e529f518df9846ea9"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1810489_deg2/X.flac",
+          "sha256": "13438caeff7e9f94eb11152adccecb007db5d4d1c97076f81a6cac0f8a0dc021",
+          "pcm_float32_sha256": "5a0adedd9141546248e3ff99d9fb98c01c825d68c85a3a41d643e84696dd0f58"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg2/IAD_S_SONIC_w0000.wav",
+          "sha256": "b593c96c2ffeee08aa9486bb7c0d18bea64a62f1525ecd0602ca6957f4a6c1d0",
+          "pcm_float32_sha256": "c733aa9a79f5a55a0c9891885189424553f1d3f0ee60e8c9aee340faa54094fe"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1810489_deg2/IAD_S_SONIC_w0250.wav",
+          "sha256": "46e7b70c9758aaf8863bca6c1d0e7f778f79f8598d41b1c407a00b46d77f2622",
+          "pcm_float32_sha256": "f957b938e6976f5754e1697b561dc685a22b0a2531319fc833d0eb1ef947376e"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1810489_deg2/IAD_S_SONIC_w0500.wav",
+          "sha256": "b84aa33a2d50c49cf51fed01a98bb8d5a79082077781d01421dfe04501c2c4a0",
+          "pcm_float32_sha256": "a9f55163753ce4331fdf61ae01c9e97cbb36b58109829f05fe6446cecefee2ac"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1810489_deg2/IAD_S_SONIC_w0750.wav",
+          "sha256": "244eb2ee035b48561ccc2d4949847455214b6e51390da25e17aa9ed9b52a5fa5",
+          "pcm_float32_sha256": "4267535927b0c265df240f04998749b7a023277bdd468f6a9fe1526e051658df"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg2/IAD_S_SONIC_w1000.wav",
+          "sha256": "57e84c266c6f25393c010277b68c138faffba476f1814b357d4d67a0e0b5c763",
+          "pcm_float32_sha256": "d72514b79132455f037c818573dda171c156eb9c0ad38e45ab7660bc5122f3f3"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1810489",
+        "row_id": "1810489_deg2",
+        "sha256": "9e4afb873a084fe4b04fcff2161ab235100a6ac92b061e5a52e3682eb687f4dd"
+      }
+    },
+    {
+      "source_id": "1810489",
+      "row_id": "1810489_deg3",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 104,
+      "clip_end": 134,
+      "types": [
+        "comp"
+      ],
+      "groups": [
+        "Dynamics"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Reduce the over-compression for a more natural feel.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [
+          "comp",
+          [
+            -44,
+            17.5,
+            77,
+            152,
+            17.7
+          ]
+        ],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01160.json",
+      "row_ordinal_zero_based": 63,
+      "metadata_row_sha256": "f37116df31eeced9dbd5ab5ab3cb15a65a3d3431b99669fd7f53745cb11f32e2",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1810489_deg3/record.json",
+        "sha256": "4676cc061cea5322d95fdd23ddb1fb8577f0252cb15a93b3af31a7bd93537174"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1810489_deg3/C.flac",
+          "sha256": "96fb513214d3b20faa6dea672e56161ddd1df3b589e7ae60ec0cab5345d24286",
+          "pcm_float32_sha256": "e9b424aafa9e7aaface92cd1370201b94427dd9d0aa3ef2e529f518df9846ea9"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1810489_deg3/X.flac",
+          "sha256": "d8c05d447ae9e864ae8762faa54acc4974e52d597bb26d621bcd830cd06c27a8",
+          "pcm_float32_sha256": "173ea747b25f64eb7efea82da1b66da1ec83d7bbbddb8a6c0051d8678e67516a"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg3/IAD_S_SONIC_w0000.wav",
+          "sha256": "b770055df45c0522b89c620fcc944d1c14e91e4fa48158132d4a4bdf28043d4f",
+          "pcm_float32_sha256": "8183c6a28ce589de40d9aa95a3b7b8339abe1c51ea17b9ab83ba224ac0206b7e"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1810489_deg3/IAD_S_SONIC_w0250.wav",
+          "sha256": "d05a95c405a0b904b428408d58fcc3803ac91ce136bf3acee06d2b589498d6e6",
+          "pcm_float32_sha256": "7ddd28b034bd8646fc46302e93fddf6ecf5da11ba53d728a7b8e2e7829a42e12"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1810489_deg3/IAD_S_SONIC_w0500.wav",
+          "sha256": "d807df962435050a04ebc00cf44d4ab4f6f905b07cbbae77a170baf698f32d88",
+          "pcm_float32_sha256": "aee4ab4286d3ae4ca901bb8fac04f6b0b88bd6f42ff6d27500c11a5fe1f65730"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1810489_deg3/IAD_S_SONIC_w0750.wav",
+          "sha256": "0d3919114912b48aca149d5f2dcf81c2ef216da5050a7495687b7651b05cdec7",
+          "pcm_float32_sha256": "9acb8da1f162daaf3aac90261c8c38bf154ad8c1e909e01cd824e9fb3e08c5e3"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg3/IAD_S_SONIC_w1000.wav",
+          "sha256": "e60a38c9da5a306fa619d3aee1e9f1925d4cac88a5e248251977e9793f42fff4",
+          "pcm_float32_sha256": "c75a0198b1e5b25f2b9a9b4bd039b347b18a9aac39d3dfa2ce03e677d6fb33e1"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1810489",
+        "row_id": "1810489_deg3",
+        "sha256": "58409a1c523cbe56e52e9a3ec4f81a2727da7360bc3b1894981e48ce19e845da"
+      }
+    },
+    {
+      "source_id": "1810489",
+      "row_id": "1810489_deg4",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 104,
+      "clip_end": 134,
+      "types": [
+        "dark"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Can you reduce the brightness, please?",
+      "degradation_tracking": {
+        "EQ": [
+          "dark",
+          [
+            7
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01160.json",
+      "row_ordinal_zero_based": 64,
+      "metadata_row_sha256": "a2f1e7196718c6a4524e2275314d0d2643ec2336862515294f44a0f60cba625a",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1810489_deg4/record.json",
+        "sha256": "99eb1839f8c63120bfaa44384bc758b549f24f98be290daf90381d74380c6133"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1810489_deg4/C.flac",
+          "sha256": "96fb513214d3b20faa6dea672e56161ddd1df3b589e7ae60ec0cab5345d24286",
+          "pcm_float32_sha256": "e9b424aafa9e7aaface92cd1370201b94427dd9d0aa3ef2e529f518df9846ea9"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1810489_deg4/X.flac",
+          "sha256": "f1d16ebf9ea7500fdc1a17f4076ac850c339fd90008e9919751e2b72d760ba75",
+          "pcm_float32_sha256": "a52f89b0ebc79d17ff39bf55ca196e9cc46fa1ee48f7ea7d318afb7238c23d1e"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg4/IAD_S_SONIC_w0000.wav",
+          "sha256": "11f32cea65d8fd726e9ee154319b947c1634363b058be8513d94a4a9802cd005",
+          "pcm_float32_sha256": "aaad48ca9789080189f5879b26cd4c6cb21e991d41ca735960992c2d04fea856"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1810489_deg4/IAD_S_SONIC_w0250.wav",
+          "sha256": "662c6b37d044ae5421430d32820fba5232fb261face23e5662d3f475fd2d87fa",
+          "pcm_float32_sha256": "a8d4c64f75cdba38462c19f81f48be2d76b2bf4e3d248cfb4b1989fa42676a13"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1810489_deg4/IAD_S_SONIC_w0500.wav",
+          "sha256": "a709f209291c35208b04c94691ed5ceea4fe98b522d4f1c08f9b778e4eb1a6f9",
+          "pcm_float32_sha256": "1ec6e8e37aecdc5aff6442c8cec98b2b20cb30b2360060e2a32df029e6c0db15"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1810489_deg4/IAD_S_SONIC_w0750.wav",
+          "sha256": "9ba806dac248ced4de056fa47ff015d542e27d039fbd22e69dbf8e6584744c1f",
+          "pcm_float32_sha256": "73dac67f01ae7fb10bacce6fea7874ea621ec0cb96cd307ed109d3de59282d10"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg4/IAD_S_SONIC_w1000.wav",
+          "sha256": "a8bce44255c37b7b221a438b4a97c889a0770fa6d98b9ed43529e90261eed129",
+          "pcm_float32_sha256": "7eee36ab99bb0b52494228d125d70a1e1b8c0d97c1ee4466dec65e777cc7204e"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1810489",
+        "row_id": "1810489_deg4",
+        "sha256": "20a81738c211c73e87f6c2e9460eacf0d085a682b13097e0880cb1cb5da15163"
+      }
+    },
+    {
+      "source_id": "1810489",
+      "row_id": "1810489_deg5",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 104,
+      "clip_end": 134,
+      "types": [
+        "vocal",
+        "comp"
+      ],
+      "groups": [
+        "EQ",
+        "Dynamics"
+      ],
+      "hidden_clipping": [
+        true,
+        3
+      ],
+      "prompt": "Emphasize the vocals by raising the level of the mid frequencies specific for vocals. Can you fix the strong compression effect in this audio by expanding the dynamic range?",
+      "degradation_tracking": {
+        "EQ": [
+          "vocal",
+          [
+            16
+          ]
+        ],
+        "Dynamics": [
+          "comp",
+          [
+            -39,
+            8.8,
+            82,
+            141,
+            18.8
+          ]
+        ],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01160.json",
+      "row_ordinal_zero_based": 65,
+      "metadata_row_sha256": "7e4e455b3f8f7d8f1a4fc3efafe1f633a01d12277beea28e0be6a98a90790ff2",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1810489_deg5/record.json",
+        "sha256": "4239cb08e5b9d47418ae62014c3e16fad27e884b891dad3cb4b3d1eaff1e9dd7"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1810489_deg5/C.flac",
+          "sha256": "96fb513214d3b20faa6dea672e56161ddd1df3b589e7ae60ec0cab5345d24286",
+          "pcm_float32_sha256": "e9b424aafa9e7aaface92cd1370201b94427dd9d0aa3ef2e529f518df9846ea9"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1810489_deg5/X.flac",
+          "sha256": "e4f4cadaa80566e2702d82aa8107f19dadaeb307847d40dd2f00ec5c61138bfa",
+          "pcm_float32_sha256": "5f2b8b9f4b88a4436c34ed1f83f5f9685fadfda778f885bb6c11c0e5b21a9bc6"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg5/IAD_S_SONIC_w0000.wav",
+          "sha256": "7950e4ea8f905e4dc762b6fee55b7182723958806dd27410ee4db484347cc0b9",
+          "pcm_float32_sha256": "19a7f92c0c3aba997a66e0d43baca7450349fa7dbe6eb34237ca2142891191b8"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1810489_deg5/IAD_S_SONIC_w0250.wav",
+          "sha256": "50f4dd538ae5794f21be9b5b8f957c636eafe818c7bc3b7435ef1d4d73a123cd",
+          "pcm_float32_sha256": "f94cf45c5c221547a5174598072e64e8040fc754afb1f300353f2f5efa44bab1"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1810489_deg5/IAD_S_SONIC_w0500.wav",
+          "sha256": "e10bc8a4a00344c6d9ef55abe25c1c76a3ea4c71dc3a9d9b0275edebe976ba8e",
+          "pcm_float32_sha256": "6e7a234ef3aa451fac5973d2848f7bb5b75a66bf06861c55533d0aa169889bf4"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1810489_deg5/IAD_S_SONIC_w0750.wav",
+          "sha256": "d2a0989305c39b3818149f6bc983829db306996a88c264d1f84cdd607392d297",
+          "pcm_float32_sha256": "81a3cce202def2b8f70a624dd089147ca923e0b0735e7e74d34daa281154cca9"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg5/IAD_S_SONIC_w1000.wav",
+          "sha256": "22407b28ca3f1fba7b7b00675c6e807caa065a19f142e3b3fe5d6d4cd6e2d4c6",
+          "pcm_float32_sha256": "370d22fb4b7908d5bd11a5b3d55a95639e30dc70c2be03e77c3d3ea59e4b6196"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1810489",
+        "row_id": "1810489_deg5",
+        "sha256": "229a3da337e65a60e3d34c9724116e17610942c4466b3ee8fba5d3a13f5e32f5"
+      }
+    },
+    {
+      "source_id": "1810489",
+      "row_id": "1810489_deg6",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 104,
+      "clip_end": 134,
+      "types": [
+        "mix",
+        "clarity"
+      ],
+      "groups": [
+        "Reverb",
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Increase the clarity of this song by emphasizing treble frequencies. Please, reduce the strong echo in this song.",
+      "degradation_tracking": {
+        "EQ": [
+          "clarity",
+          [
+            5
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [
+          "mix",
+          [
+            [
+              6.80232284709003,
+              4.264892702956526,
+              2.7934855417612905
+            ],
+            [
+              0.9428764067660459,
+              3.7023494925800486,
+              1.6669507412851432
+            ],
+            [
+              3.213695373934602,
+              0.9253034987908633,
+              1.227550248657633
+            ],
+            [
+              {
+                "wall": "east",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.06638823256381784,
+                  0.1280606055777918,
+                  0.09169841190540975,
+                  0.14575971785313696,
+                  0.17356133266380513,
+                  0.19819151027141746,
+                  0.21089866093342485,
+                  0.20393691724673016
+                ]
+              },
+              {
+                "wall": "west",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.12237422223279448,
+                  0.12049584898695469,
+                  0.09924656896092517,
+                  0.09579484521307827,
+                  0.19004566539466416,
+                  0.21698135337682783,
+                  0.2159619651478544,
+                  0.19553473551720632
+                ]
+              },
+              {
+                "wall": "north",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.4002303320662821,
+                  0.401904881582676,
+                  0.376851639414015,
+                  0.35114809175527584,
+                  0.3994740445039979,
+                  0.33655684188763574,
+                  0.6022090688664941,
+                  0.5897103622567248
+                ]
+              },
+              {
+                "wall": "south",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.09605338856550903,
+                  0.08161614353808869,
+                  0.06030715921110763,
+                  0.18334322843763048,
+                  0.12988209999114525,
+                  0.19042998225052632,
+                  0.1374331462564477,
+                  0.23935807188070213
+                ]
+              },
+              {
+                "wall": "ceiling",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.3776453826376631,
+                  0.15346174533479753,
+                  0.36773376482325115,
+                  0.17767262001405743,
+                  0.3269088727392638,
+                  0.7850435112870785,
+                  0.33092373233648087,
+                  0.4463811387850244
+                ]
+              },
+              {
+                "wall": "floor",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.14944763558704593,
+                  0.13792460980956378,
+                  0.0938774636815772,
+                  0.1768926648759295,
+                  0.15966596880939368,
+                  0.13133201283837487,
+                  0.14825696238416897,
+                  0.22787569071314145
+                ]
+              }
+            ]
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01160.json",
+      "row_ordinal_zero_based": 66,
+      "metadata_row_sha256": "6e61efce0bc5912494527c870bd3ff338afcd98fbfa0deafad8fe1c740ed312d",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1810489_deg6/record.json",
+        "sha256": "18d145dcaf40d5a70391b97225aa119ebe5cdb6ee3c0a03bcbcf48c1b08643e4"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1810489_deg6/C.flac",
+          "sha256": "96fb513214d3b20faa6dea672e56161ddd1df3b589e7ae60ec0cab5345d24286",
+          "pcm_float32_sha256": "e9b424aafa9e7aaface92cd1370201b94427dd9d0aa3ef2e529f518df9846ea9"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1810489_deg6/X.flac",
+          "sha256": "0db94af9506202d6a1517e2eb647191b220611b45b357e28e5945f9fbe37a46a",
+          "pcm_float32_sha256": "f179819b903de6702b88fbb96d62d2b54b712e00aa2fdcc942aaba1c3d260d94"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg6/IAD_S_SONIC_w0000.wav",
+          "sha256": "b42d4c054a94aca9577984dab84b5aee01cdd3e6eac729a0ea6a7832a1d560e0",
+          "pcm_float32_sha256": "c81511af278614a38a444b2117143d687c2297228fc9815e70e9e954d00a5140"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1810489_deg6/IAD_S_SONIC_w0250.wav",
+          "sha256": "745ff1e5f3f7e7c91f324a664a72b361469a57bdaf79c3d10a7311b143137cd9",
+          "pcm_float32_sha256": "e74385905591d5a958d4ac86ecf86a5226d7c3d21a8320f1bb39241a49282399"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1810489_deg6/IAD_S_SONIC_w0500.wav",
+          "sha256": "e11139b7360c7d64d34e516aa74b2710db95f79e093711c0afb0dfcfac53cb24",
+          "pcm_float32_sha256": "e982bff79b817ea1f9da5efebd4d2238bab8953ff2d4a445eeb1406307d495b2"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1810489_deg6/IAD_S_SONIC_w0750.wav",
+          "sha256": "f1573122334a377529bd36a70a431c07c40127e09f73e3ca1abe9f11c9224bbb",
+          "pcm_float32_sha256": "26d5673d3b8940549c315a915efe470869918ab0b97e98240e91ba43e4a9704b"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg6/IAD_S_SONIC_w1000.wav",
+          "sha256": "e8755766c0397ff1b1353cc34759e0609ba10e8f7b92f8921c04fec41254aa5d",
+          "pcm_float32_sha256": "881570bb45aea39b1cf370f969773acde0fab4936c11a7ab91b7bd2069b8af3a"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1810489",
+        "row_id": "1810489_deg6",
+        "sha256": "11a5deab3c1d527756952ddbe363db55cdfc6271fefccb1d747f93b948b0d968"
+      }
+    },
+    {
+      "source_id": "1810489",
+      "row_id": "1810489_deg7",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 104,
+      "clip_end": 134,
+      "types": [
+        "bright",
+        "real",
+        "comp"
+      ],
+      "groups": [
+        "EQ",
+        "Reverb",
+        "Dynamics"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Reduce the over-compression for a more natural feel. Remove excess reverb and make it sound cleaner. Give the mix more shine and sparkle.",
+      "degradation_tracking": {
+        "EQ": [
+          "bright",
+          [
+            13
+          ]
+        ],
+        "Dynamics": [
+          "comp",
+          [
+            -43,
+            33.8,
+            140,
+            183,
+            20.0
+          ]
+        ],
+        "Reverb": [
+          "real",
+          [
+            5,
+            "patrick_soundfield_s1r1"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01160.json",
+      "row_ordinal_zero_based": 67,
+      "metadata_row_sha256": "e0cb31d371cf9fe5c1916df91cd3aa35ad745f6813ba5285c0ba2be51b4733ba",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1810489_deg7/record.json",
+        "sha256": "b32e0c0db191625a2569c172392f760aaa71d21deb715a356d23914981e7f52f"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1810489_deg7/C.flac",
+          "sha256": "96fb513214d3b20faa6dea672e56161ddd1df3b589e7ae60ec0cab5345d24286",
+          "pcm_float32_sha256": "e9b424aafa9e7aaface92cd1370201b94427dd9d0aa3ef2e529f518df9846ea9"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1810489_deg7/X.flac",
+          "sha256": "8a7d9b00b6f9a07e7862f9226d9305e9cd2db956d137923ede55ffe7ae82da87",
+          "pcm_float32_sha256": "062fbef0a569c547f41b4a013e31dc5a61e5f477598edc15a1aa7800bfda48c0"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg7/IAD_S_SONIC_w0000.wav",
+          "sha256": "d49108a592b42908cd4dcb9d3ad8d1849e6a14925ab65dbd9b6811777652c828",
+          "pcm_float32_sha256": "5e9a6770872ee6652f50405c66c4ea5b70e78f959b8dcca5a1a4718deff4fb9f"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1810489_deg7/IAD_S_SONIC_w0250.wav",
+          "sha256": "710bd0c40cbb45f82e77071e7128b297a77c1f985f06ea6b8db44238cc144ac3",
+          "pcm_float32_sha256": "47ea8ea86234e57718175a6c10a2f4de6a1d2c1bf103fb81bf4b4faa00ba433d"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1810489_deg7/IAD_S_SONIC_w0500.wav",
+          "sha256": "906af502f9b1bf831bd1d3e26c2b1317dfbf9679e8b4119d58d7d11b54b11ef3",
+          "pcm_float32_sha256": "5f91db319b726213ea817717232f356a22ff2c7324502ef3324b2e02e74b6810"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1810489_deg7/IAD_S_SONIC_w0750.wav",
+          "sha256": "b69e410e589979a282d6a53470ed741a1b89f2077d35d50d71bf9848afd07e74",
+          "pcm_float32_sha256": "d2f4029967544327385fd8ac6d42c7f9db2192ccfbdbcf53d0dab7b60bfdd310"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1810489_deg7/IAD_S_SONIC_w1000.wav",
+          "sha256": "064afea815e47c18b613ecfbae9adc9c3e2b9846ca94b61e2a4e5d719e214cd3",
+          "pcm_float32_sha256": "0fd9be8e05aad6ef8b6df4c8354624d66c12f63f66a33de526ee18b6e674a1c4"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1810489",
+        "row_id": "1810489_deg7",
+        "sha256": "e50574606ebf1db2d82ee6901b9ec3050275226fd13263ac2de8f0da408368a9"
+      }
+    },
+    {
+      "source_id": "1857976",
+      "row_id": "1857976_deg1",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 111,
+      "clip_end": 141,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        true,
+        5
+      ],
+      "prompt": "Can you remove the excess reverb in this audio, please?",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            9,
+            "roncooke_tsfr"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01231.json",
+      "row_ordinal_zero_based": 82,
+      "metadata_row_sha256": "36eb670c0f2f87d0be5dd77aac3e142585525f20cca273b77e2d63a141c7d21d",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1857976_deg1/record.json",
+        "sha256": "b89c806d9e6479d08c22e2ad988f6f7b78a825e42fc99891b972b0b87722d88c"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1857976_deg1/C.flac",
+          "sha256": "f67f1bce5bda5c3bf6546891c090554758dd33948f19ea320bb8289308c5d984",
+          "pcm_float32_sha256": "e32f057bdab7be4d5bd0cb854623cd2aeaae14e5e28c6582f0b1d379b9d27fb7"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1857976_deg1/X.flac",
+          "sha256": "4633c297ee698bda88dce308000304fc09afb6c0bc04ccaaef99d19f984c0a52",
+          "pcm_float32_sha256": "9fd84de53a3da4561ea139355218140c28a741954a4082ac4d66794bdfc23b3d"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg1/IAD_S_SONIC_w0000.wav",
+          "sha256": "50ad62b35eadea6628081a7ebb54bcd1c0b2ae442a98b52e63a215499fb16c2c",
+          "pcm_float32_sha256": "7c45d39991ba9bdbd977ddd0ca78519fcf6cb7d83d31c8725de2b64a95a6be7f"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1857976_deg1/IAD_S_SONIC_w0250.wav",
+          "sha256": "6ba43fabebb9f17bf327fb7d8b33580f83f1afa1b510999f5be9760a6a63cd01",
+          "pcm_float32_sha256": "749a773abf9327a8436525a98ca9f282ef9534ad2dbee50e0080fdd2879361bb"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1857976_deg1/IAD_S_SONIC_w0500.wav",
+          "sha256": "7fadba2cafec34ddce85ce991a0b74a546bae213cb98e3af29cab19cb3951f5b",
+          "pcm_float32_sha256": "9a2014f20fb028ca3f60a4614b7698375123de23ed4b6826446a11e2222db437"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1857976_deg1/IAD_S_SONIC_w0750.wav",
+          "sha256": "b9507e040204fb38b20a323d0d342f233219a37f0e767c038f9b4b74da850997",
+          "pcm_float32_sha256": "92f65c0b7f4df4dc7d4aa5eaac8f8c55c5254bf69c2214eddd05bb38ce4d0a0d"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg1/IAD_S_SONIC_w1000.wav",
+          "sha256": "d7e995e7e920b327cc3d493b34cbf21df979417ddbda8efe8194fcbf787f5b30",
+          "pcm_float32_sha256": "64d73c8321dd2a61f770613a5e0ef57b5bdeb048b4a7cdde2064d8dfe83e8680"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1857976",
+        "row_id": "1857976_deg1",
+        "sha256": "f6feb70248daa61d35470539187c8bc1bf080f129dbd43944025c196329da28c"
+      }
+    },
+    {
+      "source_id": "1857976",
+      "row_id": "1857976_deg2",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 111,
+      "clip_end": 141,
+      "types": [
+        "bright"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Make the sound more vivid and lively.",
+      "degradation_tracking": {
+        "EQ": [
+          "bright",
+          [
+            6
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01231.json",
+      "row_ordinal_zero_based": 83,
+      "metadata_row_sha256": "750f7e166a1134b8368e3795b3b50fa78ae84f2fdece424c200a0720f7add75b",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1857976_deg2/record.json",
+        "sha256": "b3af015937d7930d64c78d01185af3818b281a79bc5e0c844ca0826dc6315c05"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1857976_deg2/C.flac",
+          "sha256": "f67f1bce5bda5c3bf6546891c090554758dd33948f19ea320bb8289308c5d984",
+          "pcm_float32_sha256": "e32f057bdab7be4d5bd0cb854623cd2aeaae14e5e28c6582f0b1d379b9d27fb7"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1857976_deg2/X.flac",
+          "sha256": "870b5965e8b88e481d95a1bdbc68a15d77096bf7d4f7f42bcbc964d47a56e60d",
+          "pcm_float32_sha256": "a572ebf7e4ad8a30b7d6421bb15a68e031c60b4efff1d33a323e49be83f9547a"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg2/IAD_S_SONIC_w0000.wav",
+          "sha256": "532d9f2e7f935c3554a6d36538391597228f96154c754d7c08466bb364569d92",
+          "pcm_float32_sha256": "b6d27dd2f0847abcdd2bb94c0d8c6c1f8399b7f9f8654a9f03c00c719559e5b2"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1857976_deg2/IAD_S_SONIC_w0250.wav",
+          "sha256": "1ff755430fcbc26701bac7ac25eb0b72b9c2059cf213596a09ceb8428b543f2d",
+          "pcm_float32_sha256": "97ddf592aa6c360dd91f350266c8712c18c7bf5521c401850d2e887e7ed750b4"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1857976_deg2/IAD_S_SONIC_w0500.wav",
+          "sha256": "9c6b2d3d52d9688e1687a7250c547fccbbeb311e9664d837dde9e6b8724d8828",
+          "pcm_float32_sha256": "05006be77c785f0b5b079d4acad0d819891b34551af279b1ddb99b0684f6655a"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1857976_deg2/IAD_S_SONIC_w0750.wav",
+          "sha256": "fb932133c312de0011dfe4be891e0fbce6f9f7b4f0a1c6906949c2ee586440f4",
+          "pcm_float32_sha256": "de17212c2b9173db1968a7d514234f72ef213a8b5aa66d361178ed6f25b59d36"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg2/IAD_S_SONIC_w1000.wav",
+          "sha256": "00ee57977de4ebf223b19d1a2a0fbd2ef1bff9445090935bbffa437b9b05e63d",
+          "pcm_float32_sha256": "486b8fde25e71817b17eb327aeec8a1cb4361f86eb577c59257691153ce1ea58"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1857976",
+        "row_id": "1857976_deg2",
+        "sha256": "eade288831d8e2410b5cf990060e69f44502a243e1caaf790f02b3645e3ebab0"
+      }
+    },
+    {
+      "source_id": "1857976",
+      "row_id": "1857976_deg3",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 111,
+      "clip_end": 141,
+      "types": [
+        "clip"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Clean up the harshness in the signal.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            3
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "01231.json",
+      "row_ordinal_zero_based": 84,
+      "metadata_row_sha256": "8fa542fdb27f5a81407ce01805d40d5ef9289c1c9b5f979c41d3a36e4688f3c9",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1857976_deg3/record.json",
+        "sha256": "ad0854c0151a6059d020eb622f6f4a389a3fddef27188db13c3d222102e51c34"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1857976_deg3/C.flac",
+          "sha256": "f67f1bce5bda5c3bf6546891c090554758dd33948f19ea320bb8289308c5d984",
+          "pcm_float32_sha256": "e32f057bdab7be4d5bd0cb854623cd2aeaae14e5e28c6582f0b1d379b9d27fb7"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1857976_deg3/X.flac",
+          "sha256": "6e72ed782f649b7e28cf379e85c569ea22d5450533ff44d8ad4882f138c86a93",
+          "pcm_float32_sha256": "02f59e01f478406011e381c66cef9d08985870eb58a2231d9a009884ed3073b8"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg3/IAD_S_SONIC_w0000.wav",
+          "sha256": "ca4150471782ac7e7e7ba4cc60722b1bf46036d1a4fa494d12d3d67e7ddc4a0b",
+          "pcm_float32_sha256": "9574e31b8583be473190d114dcbecfcb7da4abe1dce9b435be855cb262e7c601"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1857976_deg3/IAD_S_SONIC_w0250.wav",
+          "sha256": "cc435ab80744a93a6387186957ccf4cca5cfc44634e5960fd6194d156b34b292",
+          "pcm_float32_sha256": "109aff7a87dee27d9b829121b3bf9621d2633fc2ee26532d05ca71dd5e7775f6"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1857976_deg3/IAD_S_SONIC_w0500.wav",
+          "sha256": "e725c0f1139e3ad7ff68e49a75d949e8c825af814b8dfa6095b82ed3a1d5eba4",
+          "pcm_float32_sha256": "1503bc3fa7e11731657bed477a453a7c6aac9fecc88e988d140cfa8adad5a6ed"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1857976_deg3/IAD_S_SONIC_w0750.wav",
+          "sha256": "bc749deb688268d334df93c24a5a6bf5afd0bc31009fe2c588c9bc5bf33199ff",
+          "pcm_float32_sha256": "4118f711cc8e74ae752725ab6e2f2a85f09f440493ac2a34d9f1f176b502a29f"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg3/IAD_S_SONIC_w1000.wav",
+          "sha256": "607540012df27df7a27d0452709e3d6ba5495c75060a744c4f61b54a315edb99",
+          "pcm_float32_sha256": "af1b23b45ceb984c5a0cbbde479e788c60e797d9d2cc6c01c31bf1f619f71db5"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1857976",
+        "row_id": "1857976_deg3",
+        "sha256": "9a3f2aac80c9edea90a6efe867a24e73a6a38105580d4a1c895b7450d83ad6dc"
+      }
+    },
+    {
+      "source_id": "1857976",
+      "row_id": "1857976_deg4",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 111,
+      "clip_end": 141,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        true,
+        2
+      ],
+      "prompt": "Clean this off any echoes!",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            10,
+            "stalbans_b_wxyz"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01231.json",
+      "row_ordinal_zero_based": 85,
+      "metadata_row_sha256": "b997a3b10df818d9e5621a1f3ce8a9afd82e2f7efc3646f5641ba79e246bd57b",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1857976_deg4/record.json",
+        "sha256": "80da5adeba50831da8f352657ce2db53bc5f2f62fd95eb289e5650a2e67ebaea"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1857976_deg4/C.flac",
+          "sha256": "f67f1bce5bda5c3bf6546891c090554758dd33948f19ea320bb8289308c5d984",
+          "pcm_float32_sha256": "e32f057bdab7be4d5bd0cb854623cd2aeaae14e5e28c6582f0b1d379b9d27fb7"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1857976_deg4/X.flac",
+          "sha256": "6445ceaa82a321280909f46bed8767b02bc436d332a58a5212db902d35641860",
+          "pcm_float32_sha256": "512b30c6aabdb847ebfdb2b677aff6d475f2290794506c9287404bdf33496f6a"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg4/IAD_S_SONIC_w0000.wav",
+          "sha256": "9882810881c6ee503d9d98848ae651f85c3545515425789a695a79890ec998f7",
+          "pcm_float32_sha256": "184df9d4b67d257bc9a0c6c4e80257698b4301234c4fb7287eb38920ad1a13a9"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1857976_deg4/IAD_S_SONIC_w0250.wav",
+          "sha256": "59a93cab2d0b6cf84618ff82dacb9e6446076b8bb0008ecdb2ccf22b697c5c07",
+          "pcm_float32_sha256": "32652dedff2f68c491f916dc766ff2559053024517c063a5f40ba560e4b30ed2"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1857976_deg4/IAD_S_SONIC_w0500.wav",
+          "sha256": "0a91d9ff92f8e2d59f4fbd358d96f51d0c2b35b316eb05207fec9b16c580143b",
+          "pcm_float32_sha256": "5bc0ad9dd120d00cb48b316bcefd86a17648908d1c49e8a09ba76bc51de96634"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1857976_deg4/IAD_S_SONIC_w0750.wav",
+          "sha256": "c8453b34618c89a72e51a906796985628c67ba7b5e8e7a89a78b2cf1e8e741a4",
+          "pcm_float32_sha256": "93e67aec2aae9bb3e8f679de9f97d1a7673d2e641ceecdd73c324da2c842ffa8"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg4/IAD_S_SONIC_w1000.wav",
+          "sha256": "94c1e3d288caa418904ff001e94aa4b3521280476f0405ef5bd85e2cddd847c1",
+          "pcm_float32_sha256": "f292990e466bfb087d29cb166f7c70f827d4acfe05e4ccaed4d4f505984418d4"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1857976",
+        "row_id": "1857976_deg4",
+        "sha256": "a44fc9b2976bf2c3804823516e5616832df503682650ee5ba00ff4a5e8dbdab0"
+      }
+    },
+    {
+      "source_id": "1857976",
+      "row_id": "1857976_deg5",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 111,
+      "clip_end": 141,
+      "types": [
+        "bright",
+        "punch"
+      ],
+      "groups": [
+        "EQ",
+        "Dynamics"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Make drums and hits sound more aggressive and tight. Give the mix more shine and sparkle.",
+      "degradation_tracking": {
+        "EQ": [
+          "bright",
+          [
+            14
+          ]
+        ],
+        "Dynamics": [
+          "punch",
+          [
+            -8.398972075425986,
+            8,
+            3,
+            150,
+            10
+          ]
+        ],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01231.json",
+      "row_ordinal_zero_based": 86,
+      "metadata_row_sha256": "d84b4c85c35517d30e5b574198cf3ca0d54f90002dec9ee5a708f8eee7ff7b29",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1857976_deg5/record.json",
+        "sha256": "bac7f4f8d2c034d2217be3066dd7b22c794e58b3415a1fcc6d18c2be33634a98"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1857976_deg5/C.flac",
+          "sha256": "f67f1bce5bda5c3bf6546891c090554758dd33948f19ea320bb8289308c5d984",
+          "pcm_float32_sha256": "e32f057bdab7be4d5bd0cb854623cd2aeaae14e5e28c6582f0b1d379b9d27fb7"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1857976_deg5/X.flac",
+          "sha256": "337eb3d3ffeaa6f278cb4fcabb1a819276d868e46ede4f4c4c8f15c95933a0dc",
+          "pcm_float32_sha256": "57b4c17d706e55e435c5d933a06b4a634cbb8585cb3ba4ecdf57a4d8ea6ccc46"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg5/IAD_S_SONIC_w0000.wav",
+          "sha256": "d16cfd126f07e57abd2ed1d48951d3b38a98d034db3c2d809984462d2166d174",
+          "pcm_float32_sha256": "1a5f0e9ae2c63f0dd1b97a7e7fabf097ebb6d5f9a0cdfda53ef3921e0fe447ae"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1857976_deg5/IAD_S_SONIC_w0250.wav",
+          "sha256": "52063b1d4812a7ba16377259a2170a66e684689afc8f4004cde0f2ad803be8bd",
+          "pcm_float32_sha256": "95dae2182686b647063d3e4f8acadad7ea873702a6fef34616e2d1c0f4c3d3e5"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1857976_deg5/IAD_S_SONIC_w0500.wav",
+          "sha256": "7b033ce853d9dd07285e91fa375a82a3a90361b1277af8dbb44d26375861ced1",
+          "pcm_float32_sha256": "e7e1100db4b8df8ed7771c7c4276d0f2794dae431dfbd6ca0fa6da326a18743c"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1857976_deg5/IAD_S_SONIC_w0750.wav",
+          "sha256": "c8a2fcfe32da9150bdde0386605646f5ef51420ff1608b6d3f18f65d1210ed04",
+          "pcm_float32_sha256": "711d30797533f2f69171360116d8dc7b27268f2f56eb252c14b0875e0d05eb11"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg5/IAD_S_SONIC_w1000.wav",
+          "sha256": "0084c7646cfe58e462971adb06953be914cac8fcad3bafa01e3d9f1943a3892c",
+          "pcm_float32_sha256": "d1a427f42fe067e1af6e04da8b359567a4efc3eec6e56ca467a94175874b73c6"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1857976",
+        "row_id": "1857976_deg5",
+        "sha256": "46c4ecc5602adb364f364b7b5055673bb21d73d3179de2d6c405c3f1a5899d00"
+      }
+    },
+    {
+      "source_id": "1857976",
+      "row_id": "1857976_deg6",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 111,
+      "clip_end": 141,
+      "types": [
+        "big",
+        "stereo"
+      ],
+      "groups": [
+        "Reverb",
+        "Stereo"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Reduce the roominess or echo. Add depth and separation between left and right.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "big",
+          [
+            [
+              7.852259283232562,
+              9.834832832612038,
+              10.840025359786859
+            ],
+            [
+              5.642585735463068,
+              4.252042524598394,
+              2.3049340119098938
+            ],
+            [
+              6.756148617867934,
+              5.450827593464728,
+              1.5058610672852235
+            ],
+            0.13622028166830197
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": [
+          "stereo",
+          [
+            "combined channels"
+          ]
+        ]
+      },
+      "metadata_shard": "01231.json",
+      "row_ordinal_zero_based": 87,
+      "metadata_row_sha256": "2208bca54eed3a0513ec1ccfc7fbd67c032c03a971866b96e27bfc2411fe3b56",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1857976_deg6/record.json",
+        "sha256": "2fb5ff61b6e871006909af9d39a96f63dad9f3c7c05f1933bbe1513c53ec5d13"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1857976_deg6/C.flac",
+          "sha256": "f67f1bce5bda5c3bf6546891c090554758dd33948f19ea320bb8289308c5d984",
+          "pcm_float32_sha256": "e32f057bdab7be4d5bd0cb854623cd2aeaae14e5e28c6582f0b1d379b9d27fb7"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1857976_deg6/X.flac",
+          "sha256": "f650842c72ae3c2861f9cb88a394d1e4b496a9d3eaa03579681573d6d7ef324a",
+          "pcm_float32_sha256": "9534a5ee76de92cfe1fddc0e76e59ecae6e3d62755eb5747f36d423fd98b42f4"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg6/IAD_S_SONIC_w0000.wav",
+          "sha256": "ad12a9a5fbca593918a1206a134b7f7b1c32b07aa5eb240837904e82dac9e0f0",
+          "pcm_float32_sha256": "b1750568a2153ae1599f63a297bcf21e4e0522cb081953875c80ce00e7416620"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1857976_deg6/IAD_S_SONIC_w0250.wav",
+          "sha256": "bdcd33cfdc3cef94b15bbc208ead2e7e9ea8b05c64cc6005310ef643ec7462f3",
+          "pcm_float32_sha256": "e47a6e4659f1aa72c4d69e8de9a5d1bcd27ebc48b8ebf583ddb7101a491f92ad"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1857976_deg6/IAD_S_SONIC_w0500.wav",
+          "sha256": "73ca5868ce3f2c0e785748957b6361c7c970ebf9baadacf17653fd4c2978e79c",
+          "pcm_float32_sha256": "427ecc35ee4efdbad27a9a92cc07c48de34ab127eb4aba9453b039b2f2e1440d"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1857976_deg6/IAD_S_SONIC_w0750.wav",
+          "sha256": "b82c5b48f84273ee2194e63da1551f0c6ac379680d9d4fd51f136e130e16fe6c",
+          "pcm_float32_sha256": "5ecba09d4ace9e1f751b062ed0c0c28e873c20341ccd902584cd1cb5ae289fb5"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg6/IAD_S_SONIC_w1000.wav",
+          "sha256": "a60d7753642ef7a4ae03c00036ee47c13294fdc0f69523bdb09b60d884fbcaae",
+          "pcm_float32_sha256": "1e1032088b46c5803264bdf052a778419b65d2803d9be14082a1c884c03eb2b8"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1857976",
+        "row_id": "1857976_deg6",
+        "sha256": "6899c7893f4713773ee0b58ea3d10ff760e0f633b2ad6e83c17fe8149824115c"
+      }
+    },
+    {
+      "source_id": "1857976",
+      "row_id": "1857976_deg7",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 111,
+      "clip_end": 141,
+      "types": [
+        "clip",
+        "comp",
+        "airy"
+      ],
+      "groups": [
+        "Amplitude",
+        "Dynamics",
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Lift the top end for a more open character. Make the sound more natural and less clipped. Bring back the contrast in volume.",
+      "degradation_tracking": {
+        "EQ": [
+          "airy",
+          [
+            11
+          ]
+        ],
+        "Dynamics": [
+          "comp",
+          [
+            -41,
+            24.5,
+            33,
+            205,
+            19.4
+          ]
+        ],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            3
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "01231.json",
+      "row_ordinal_zero_based": 88,
+      "metadata_row_sha256": "0bf988975c77aec079bf9fea5e6d78561466abe7c4d045055f472518ef875799",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1857976_deg7/record.json",
+        "sha256": "c9b3596543268441cbdc6ba5b9e4dfbcd9dc66b947f81ee255e5c0fd99896990"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1857976_deg7/C.flac",
+          "sha256": "f67f1bce5bda5c3bf6546891c090554758dd33948f19ea320bb8289308c5d984",
+          "pcm_float32_sha256": "e32f057bdab7be4d5bd0cb854623cd2aeaae14e5e28c6582f0b1d379b9d27fb7"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1857976_deg7/X.flac",
+          "sha256": "3372e58c968b7d004af7d93dc2c86d1250add40935b587e2dd52245d0f58cdc7",
+          "pcm_float32_sha256": "3776d406b8e2873f97710d40b416d1b1cd5986874ce6bd4401710d3dd5534ec6"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg7/IAD_S_SONIC_w0000.wav",
+          "sha256": "bcb7b5d01422bcbbe69ab223e143bdc635641dfcd827d7650ba1bbf3977b82c5",
+          "pcm_float32_sha256": "19f9736ac8ee5108b37e64ac5774dd7a84c81eaabb49bf18053dd3b25c698682"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1857976_deg7/IAD_S_SONIC_w0250.wav",
+          "sha256": "dc4efcfff6942d7a33963127cc2860336b8d46c8dc1470b7417a4f52030e150c",
+          "pcm_float32_sha256": "810b98cdde5b7972309ad02f40997515d0c7b36b863aa9ede34bb5b117027861"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1857976_deg7/IAD_S_SONIC_w0500.wav",
+          "sha256": "cdf82d4623d7f26c44fb97ed6caa2395bcb3ec29e94e2a00943df27afb884949",
+          "pcm_float32_sha256": "7e3ab6b729bbd802cdebeab330db5abf5d6dc5faf1f906c42c61bf36b4e0b061"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1857976_deg7/IAD_S_SONIC_w0750.wav",
+          "sha256": "87b91f8e634a427e22fad79b5da1d92217600e17b4869ff4dede8ddf11cc0181",
+          "pcm_float32_sha256": "dfc6edc5938fc63e05bb71191dd917de4ed71b4f068e3e53a682dcaf17022e9b"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1857976_deg7/IAD_S_SONIC_w1000.wav",
+          "sha256": "e0c40b67f80a0c594fe3d9e100afa83c869557f47c2f07f9799666b851b2a212",
+          "pcm_float32_sha256": "7da31942be416724ec37678d2c2aa13c556f467fa7aae37e232edc52dba6194d"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1857976",
+        "row_id": "1857976_deg7",
+        "sha256": "7db6ca0846e4a61af027f8b517546c90d6563f3d6309ce559d06998e9a6bfe74"
+      }
+    },
+    {
+      "source_id": "1883104",
+      "row_id": "1883104_deg1",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 135,
+      "clip_end": 165,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Please, dereverb this audio.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            2,
+            "1st_baptist_nashville_far_close"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01275.json",
+      "row_ordinal_zero_based": 26,
+      "metadata_row_sha256": "4a48e49f1b314bb6bfc68289044cbb62b7f0676a8c797df0f07477dace511659",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1883104_deg1/record.json",
+        "sha256": "960b3096d73ca0266d327369f0b366950ad27624ea7bfa985bade3bc8b357f77"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1883104_deg1/C.flac",
+          "sha256": "0b9124866d5513adf85d1492606b79014e1cc7808fc22c543943e4377a8cafd0",
+          "pcm_float32_sha256": "dce605dab4c534b5c99c4cb369e3c21d4bf9513ab7fe82703b176544979e300f"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1883104_deg1/X.flac",
+          "sha256": "67579aa4d0b692dd3eee0e7422b323c712964ced0e2b0e608a791885f61d0622",
+          "pcm_float32_sha256": "6bbcef124b9c9bc72d72bb1b246bf7a1f13958c1163d0781ffbb38d3f10b6cd0"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg1/IAD_S_SONIC_w0000.wav",
+          "sha256": "072d7c6d1c764d0aa3ed6bac87f04e2050356d0e8d4a26e8e2402dd4a456afcb",
+          "pcm_float32_sha256": "951464c98f3d33fbac8973c2dd557e0c0f36e0dc950703678c8b393645cb527c"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1883104_deg1/IAD_S_SONIC_w0250.wav",
+          "sha256": "f385cc953232c2932fd5fa74c7d45388e659c89fd41f950d79ca1843295d8acd",
+          "pcm_float32_sha256": "b736bf0c84e78559a3c6de98a128beb42487da81df29f862601af5bc32ab2435"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1883104_deg1/IAD_S_SONIC_w0500.wav",
+          "sha256": "8609a58e84b47289dfa824112c666b7073170b9ff2c4113d3cab0b589a7bfcf6",
+          "pcm_float32_sha256": "b7cb526e079b7f5f587cee63ff060c44af4d4661e73341aefd1c94fa66915556"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1883104_deg1/IAD_S_SONIC_w0750.wav",
+          "sha256": "a7ad306ced2e5f14e47f7fa822f0b956b93e603a4a50d4acaad85f46f18a276a",
+          "pcm_float32_sha256": "8dcfc9329a56afc92464b4e91baf1365bae5a7d721ac63fce5073dd6fd7cc552"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg1/IAD_S_SONIC_w1000.wav",
+          "sha256": "a0b1b32f52c46357fac378c6c21cc651f18e50128c385542300b3040d2a23022",
+          "pcm_float32_sha256": "3222e0e7a851934ded8be29df6f3c193079bf8dff3a96732ffc1c39643a631c3"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1883104",
+        "row_id": "1883104_deg1",
+        "sha256": "f3f4fbb5b7c0cd0d60382d25a09698346e318ff12d1f7e5e65e6d385199ddd8d"
+      }
+    },
+    {
+      "source_id": "1883104",
+      "row_id": "1883104_deg2",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 135,
+      "clip_end": 165,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Reduce the roominess or echo.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            10,
+            "stalbans_b_wxyz"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01275.json",
+      "row_ordinal_zero_based": 27,
+      "metadata_row_sha256": "9e60d89180003ca774d09be0e409d10c3baf32160c4a65f5b1dc9e3c95061eac",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1883104_deg2/record.json",
+        "sha256": "e8c2f38815e2e3cea24b366a648b05b35dadeec5275ec0660f1304069730f8b3"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1883104_deg2/C.flac",
+          "sha256": "0b9124866d5513adf85d1492606b79014e1cc7808fc22c543943e4377a8cafd0",
+          "pcm_float32_sha256": "dce605dab4c534b5c99c4cb369e3c21d4bf9513ab7fe82703b176544979e300f"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1883104_deg2/X.flac",
+          "sha256": "2ad783a033c98be1a42111a98a61e5c54798f23160a29c8a8ec72f774a01e808",
+          "pcm_float32_sha256": "8e717a4e0629b2e87de8d2ba03d949b7fda6dbb0168b6ee153f2d24d2039c354"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg2/IAD_S_SONIC_w0000.wav",
+          "sha256": "8b3daa7634dad9385dfc17ef4e080fc87ab7847519e9c48d6f488fc2e5975fcf",
+          "pcm_float32_sha256": "c8e5be85093958cc269b7b27811945c38e4cab2c21fe1954cc7f5c127216c3d4"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1883104_deg2/IAD_S_SONIC_w0250.wav",
+          "sha256": "36361b7aecedb5aa4cb2e7e4b98c88605fddfa3f8aea982f193c07012c2a25d0",
+          "pcm_float32_sha256": "b0f4328421bb1655173bed3f7d9f5c673577441a050ac61878674f89b4c0246a"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1883104_deg2/IAD_S_SONIC_w0500.wav",
+          "sha256": "736ac6a5089e3fc3d0dbfe8dc025e8552b4bd476841c5a0573646e82b64dd704",
+          "pcm_float32_sha256": "7786cf2b5abe6a62ad23ed24c152c87e5bfff33936fb4f9151e05b173288bed2"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1883104_deg2/IAD_S_SONIC_w0750.wav",
+          "sha256": "abb48c5cbe58bf0578b7a3f630646f67b89fe4ccc74d4eb2475859cdb93e136d",
+          "pcm_float32_sha256": "33006ecdc9c16b724fee5ac1badd6a0775b204c9d6a87e561c5f23fe0568faee"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg2/IAD_S_SONIC_w1000.wav",
+          "sha256": "26296cc8043859ac3f0221984e57cd7a35e20d704baacf5bba818aa0fe49d4af",
+          "pcm_float32_sha256": "29decf00a56e0359be3d81f4f71df0b6cb6445eb67f89448cf6a706028acd04c"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1883104",
+        "row_id": "1883104_deg2",
+        "sha256": "60b153533207459f371672de6d487609bd962b24a75a6484d1c35821f12d6e98"
+      }
+    },
+    {
+      "source_id": "1883104",
+      "row_id": "1883104_deg3",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 135,
+      "clip_end": 165,
+      "types": [
+        "clip"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Make the audio smoother and less distorted.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            5
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "01275.json",
+      "row_ordinal_zero_based": 28,
+      "metadata_row_sha256": "babb78a2985169f8feda9be11bfd27fe7cc5fcb81ccb1b8fd85fb93323f03241",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1883104_deg3/record.json",
+        "sha256": "7a85fa65022846b414b8a2d5dbb99e18275b35d96ebb98bf469905845d193529"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1883104_deg3/C.flac",
+          "sha256": "0b9124866d5513adf85d1492606b79014e1cc7808fc22c543943e4377a8cafd0",
+          "pcm_float32_sha256": "dce605dab4c534b5c99c4cb369e3c21d4bf9513ab7fe82703b176544979e300f"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1883104_deg3/X.flac",
+          "sha256": "e9d845f7fdf11640a6d558247ad7175c2cea0297363fb52766e80eedaa465178",
+          "pcm_float32_sha256": "0db7fb977dd190ea44a65870d69e0f09c08a0c3b45c97a4657d580b12931e35d"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg3/IAD_S_SONIC_w0000.wav",
+          "sha256": "3b098809f681c0ed3db6d6c80bc774a6e2ec5dbfbe1c4b5a50468d58c129cea6",
+          "pcm_float32_sha256": "218d53dda8eba0f051d86878ab39f15296ca96722bd7661947140e6ad4c4258c"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1883104_deg3/IAD_S_SONIC_w0250.wav",
+          "sha256": "8e920b62fbdb53d99cc3bcff5000ebfa4df76206ddad33fc4f669c13a8c25d17",
+          "pcm_float32_sha256": "34b0b3ba882dff5bb4047f796a413c437595693be633ba264e007625ff8827fd"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1883104_deg3/IAD_S_SONIC_w0500.wav",
+          "sha256": "1b1248e2c744290c56d47efb165ac7d50ff1816f5f347003d88a6eec3cde6f97",
+          "pcm_float32_sha256": "e6f250b9a06bf2211a8c67f1026dd5a44872031f610af3107e54526dc025f176"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1883104_deg3/IAD_S_SONIC_w0750.wav",
+          "sha256": "9d755466b2258b27e93d2bc38605ae3ac4e7e15b3c61220f171bc1aaee0c1bee",
+          "pcm_float32_sha256": "305b7a446f56899eff93c2e70e2909b50eb99ee8979122151a64fc82ce9c5fc5"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg3/IAD_S_SONIC_w1000.wav",
+          "sha256": "6937071dd941c041b0b7e10b0fa64d94bd360c9117ecaa1667dda92cfff2ecfe",
+          "pcm_float32_sha256": "f40602516f490d04e09681af709fa11eb60ecd85fe584600ba084472079b613d"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1883104",
+        "row_id": "1883104_deg3",
+        "sha256": "ddbe70c71b502c5c008b731a5033a6ecc0fd60b0bea7cd07a7698ca86193c4ce"
+      }
+    },
+    {
+      "source_id": "1883104",
+      "row_id": "1883104_deg4",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 135,
+      "clip_end": 165,
+      "types": [
+        "dark"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Round out the sound with more body.",
+      "degradation_tracking": {
+        "EQ": [
+          "dark",
+          [
+            13
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01275.json",
+      "row_ordinal_zero_based": 29,
+      "metadata_row_sha256": "792038cc54f800bee3b8e10c835d5cdd1254d2ade1761befb098d2cd743337ca",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1883104_deg4/record.json",
+        "sha256": "e2988b172d4a845a627f416dd79b8f6fda1b72d68823de092dc520c73d6e3092"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1883104_deg4/C.flac",
+          "sha256": "0b9124866d5513adf85d1492606b79014e1cc7808fc22c543943e4377a8cafd0",
+          "pcm_float32_sha256": "dce605dab4c534b5c99c4cb369e3c21d4bf9513ab7fe82703b176544979e300f"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1883104_deg4/X.flac",
+          "sha256": "447c11e0d952c5c3c7b81bd031b44485394400483fe2b47461d6ac94632750a0",
+          "pcm_float32_sha256": "8660cbb5bad4328eacd4386a22069f582901426ad432f0b2800a9c452bc50947"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg4/IAD_S_SONIC_w0000.wav",
+          "sha256": "e81e6ce940eac6abc600280b33b97e7bf48cc46c98bbee2fcd2df3d7ae99ef4a",
+          "pcm_float32_sha256": "8d5c987a34ab49f17485c959aa511fd039b007fe2eb7b5658af7de1b9ef2b1eb"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1883104_deg4/IAD_S_SONIC_w0250.wav",
+          "sha256": "9c65ceff85ac5433d83a936333a11b56af8dfc09410e09870ab45afc738a246f",
+          "pcm_float32_sha256": "bb69542057fea1dedb63b6f5a2b8841f9b2a7d9479c9534f7e98435281e74792"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1883104_deg4/IAD_S_SONIC_w0500.wav",
+          "sha256": "cc944d0de71caec9024c71646650ce0bdd3a46ef30fc85d3adb4e72c878ed212",
+          "pcm_float32_sha256": "da7c8eef39f1642068c973b600a46b8fcf1d284b480071ca1f32d90971f2966f"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1883104_deg4/IAD_S_SONIC_w0750.wav",
+          "sha256": "457e0e4b6a51cfa14b8bb7a39b20e78cf16e8d1539be5d1d7f81fd731f03896c",
+          "pcm_float32_sha256": "d2aeb10080cdb59f280949a678712517057de21c664f577217bbb50c7de7da95"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg4/IAD_S_SONIC_w1000.wav",
+          "sha256": "0b1e2cf7f6860fec6e88bf9bec5916b459e317a3a613ce0f6d679a55952fd5db",
+          "pcm_float32_sha256": "e7627785cc17bb35cb61f578bdff850696127b2a8c33a8bc26f5fced4ad104b1"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1883104",
+        "row_id": "1883104_deg4",
+        "sha256": "ae732e0759a419c1cfe1b967a10302538cbcb56bec5da2d799b05ee415138583"
+      }
+    },
+    {
+      "source_id": "1883104",
+      "row_id": "1883104_deg5",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 135,
+      "clip_end": 165,
+      "types": [
+        "stereo",
+        "clip"
+      ],
+      "groups": [
+        "Stereo",
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Alter the left and right channels to give this recording a spatial feel. Clean up the noisiness in the audio.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            5
+          ]
+        ],
+        "Stereo": [
+          "stereo",
+          [
+            "combined channels"
+          ]
+        ]
+      },
+      "metadata_shard": "01275.json",
+      "row_ordinal_zero_based": 30,
+      "metadata_row_sha256": "81a6acfd3139c8daf965a4ae8f5d1b7cc55f72e199df3b9be7a2c5c5824d9698",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1883104_deg5/record.json",
+        "sha256": "c1c33e358bcd2f9a5d06e76576d983856ab3539b1093450fbc0ee85085315097"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1883104_deg5/C.flac",
+          "sha256": "0b9124866d5513adf85d1492606b79014e1cc7808fc22c543943e4377a8cafd0",
+          "pcm_float32_sha256": "dce605dab4c534b5c99c4cb369e3c21d4bf9513ab7fe82703b176544979e300f"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1883104_deg5/X.flac",
+          "sha256": "60d06f5a715da491812452c0387c9ece5818aad545140fd109b3c6d239a175d3",
+          "pcm_float32_sha256": "165ea6af2cea7e581c60896f2d09b09c79228cd6f408e457606e357a00e80ba2"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg5/IAD_S_SONIC_w0000.wav",
+          "sha256": "367a9345c3faaa332df6535c689eda732efef613c874248a647342704fe1878d",
+          "pcm_float32_sha256": "4dddc789ab4bcde90005661a8f9771cb2a1226d1ada14b2494a318140b14feef"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1883104_deg5/IAD_S_SONIC_w0250.wav",
+          "sha256": "a62821d9780406ab98effc3a72aaa3f80d5b421d37b560f6aa3dea7eef679c3d",
+          "pcm_float32_sha256": "00cf0ac1bd67f2d9dad95691ff9cf71269ba7969ebe51878006a0e3661f58222"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1883104_deg5/IAD_S_SONIC_w0500.wav",
+          "sha256": "20940ea20b53c6de4085529fa03f5586115d7e40ed0030648c9f33325f8fb3bd",
+          "pcm_float32_sha256": "36f64ebba716cd8911fb2b33b6d2d706f2e54ded24d40dab2c3f1b4bebc01cba"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1883104_deg5/IAD_S_SONIC_w0750.wav",
+          "sha256": "16522c1ab9931dda6961a761f8250f39963f4b8668daea6ff7880a2b63a709af",
+          "pcm_float32_sha256": "9e195f79ab17a7de95b2c397ac25236348a1fa0914191d4db6c7445768a379d6"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg5/IAD_S_SONIC_w1000.wav",
+          "sha256": "22232044d8dcc5447ea3194039dbbe655abda31c937d9235500acbc1ce3b7137",
+          "pcm_float32_sha256": "3c5892653530c743b2cd258483b5bf95736c9ac8f4261587f2f403bfb674e464"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1883104",
+        "row_id": "1883104_deg5",
+        "sha256": "a27fc40986789f329edfe6b268c69befbfb5891f3c64dbbcccc2dd8fb50c448d"
+      }
+    },
+    {
+      "source_id": "1883104",
+      "row_id": "1883104_deg6",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 135,
+      "clip_end": 165,
+      "types": [
+        "punch",
+        "clip"
+      ],
+      "groups": [
+        "Dynamics",
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please. Make the audio more punchy and energetic.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [
+          "punch",
+          [
+            -6.253082899348335,
+            8,
+            3,
+            150,
+            10
+          ]
+        ],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            3
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "01275.json",
+      "row_ordinal_zero_based": 31,
+      "metadata_row_sha256": "e1e44db229c803842450616b30635170a3b191fb5671a44b24033920a63b697d",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1883104_deg6/record.json",
+        "sha256": "27eb0a9e47e4c247618c1a008dbece33cfcd3fff07625b65de48ba88e2f4210c"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1883104_deg6/C.flac",
+          "sha256": "0b9124866d5513adf85d1492606b79014e1cc7808fc22c543943e4377a8cafd0",
+          "pcm_float32_sha256": "dce605dab4c534b5c99c4cb369e3c21d4bf9513ab7fe82703b176544979e300f"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1883104_deg6/X.flac",
+          "sha256": "b0118bad7a256a8ac84940aa12e06a01ee902c7ae0738f378077d3b22b49ea81",
+          "pcm_float32_sha256": "e4d87c7574235810d183007ae66d0a0a01ac9d277f7362a0e1f5ee07429e2812"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg6/IAD_S_SONIC_w0000.wav",
+          "sha256": "ea9fa34841a69cae6e4300b535fa26d5df6f6f66c35cbe2390e4abc82877ee72",
+          "pcm_float32_sha256": "3c1cdb44f01098881b22f34c3b0829baa7e651f85d7f2b2d8b26de6fafa48b91"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1883104_deg6/IAD_S_SONIC_w0250.wav",
+          "sha256": "62974db7018e410016b40a641e8fb04a698667256d1a1c102620743c3975e14a",
+          "pcm_float32_sha256": "8e78977d0c7dcdb7e0f35588890b9628e811269a76925e9b5d9285485fd06e8f"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1883104_deg6/IAD_S_SONIC_w0500.wav",
+          "sha256": "a3eca2dea54f06746d0e53f9f014ad0e6ac9456e80ed9fd7d557221f1267f7a3",
+          "pcm_float32_sha256": "2f94372db45100081eb8accf02fcf5c41db46b7f3ab74c7b18c32c613e948293"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1883104_deg6/IAD_S_SONIC_w0750.wav",
+          "sha256": "fac48efcf1bf657fc4e6c225eebb3c859259fc3799a8c91042e261197d926f82",
+          "pcm_float32_sha256": "f64e85fc66e8967c1a9ad207896e185d55e9663de749e6c410e2d020640bd368"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg6/IAD_S_SONIC_w1000.wav",
+          "sha256": "dbae9fe11b235bb0e2415c8afe45449bd6cad6f8dfa6b7db467a474f0515103f",
+          "pcm_float32_sha256": "0bf8c77e37d745e669423eba56f9a2e30510a3de439d993e081007ba3e29ad0f"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1883104",
+        "row_id": "1883104_deg6",
+        "sha256": "288f3fcc2dde2343288ec919e76139b4a11178bc877cf821bb5be6b9a7b607ed"
+      }
+    },
+    {
+      "source_id": "1883104",
+      "row_id": "1883104_deg7",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 135,
+      "clip_end": 165,
+      "types": [
+        "punch",
+        "small",
+        "xband"
+      ],
+      "groups": [
+        "Dynamics",
+        "Reverb",
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Make drums and hits sound more aggressive and tight. Can you please correct the equalization? This song has too much of reverb present, can you please reduce it?",
+      "degradation_tracking": {
+        "EQ": [
+          "xband",
+          [
+            11,
+            [
+              -4,
+              2,
+              1,
+              3,
+              -4,
+              -1,
+              1,
+              -4,
+              0,
+              1,
+              5
+            ]
+          ]
+        ],
+        "Dynamics": [
+          "punch",
+          [
+            -6.253082899348335,
+            8,
+            3,
+            150,
+            10
+          ]
+        ],
+        "Reverb": [
+          "small",
+          [
+            [
+              4.948819776238286,
+              7.6640215364747,
+              3.7960298970930486
+            ],
+            [
+              1.144711248389956,
+              3.597717369100011,
+              0.7655856553664673
+            ],
+            [
+              3.5413321312295336,
+              5.952292230318027,
+              0.5325042904412828
+            ],
+            0.1552257773266016
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01275.json",
+      "row_ordinal_zero_based": 32,
+      "metadata_row_sha256": "7aa3b44e1af61107fcaafa011687e96938dc652bb952b3cb332a46122a6eed65",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1883104_deg7/record.json",
+        "sha256": "62831c7b6b6cfc3a6d41894dc7cfb0e94667817be364e16ef6973e250e05e99b"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1883104_deg7/C.flac",
+          "sha256": "0b9124866d5513adf85d1492606b79014e1cc7808fc22c543943e4377a8cafd0",
+          "pcm_float32_sha256": "dce605dab4c534b5c99c4cb369e3c21d4bf9513ab7fe82703b176544979e300f"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1883104_deg7/X.flac",
+          "sha256": "c404ffbb0f32a096ebadca8c24726b11c1df6b987dfdbf9bd467d7617da25b1a",
+          "pcm_float32_sha256": "41b4cb5e8d248dcd9a0214c6b765fea604a0a65db0459d56aade27599ef1619b"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg7/IAD_S_SONIC_w0000.wav",
+          "sha256": "cf7d6f340188617f93ba926686554f82e69e8826f6f48ffb1261784479b0a0f5",
+          "pcm_float32_sha256": "c31614db0dc3c5bad2b6f4ab5c05970cd69669a7dc96a2ca24e1dd85d84d0977"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1883104_deg7/IAD_S_SONIC_w0250.wav",
+          "sha256": "a5fac7f66a6b164f029bf702b70c79aa62a7e7c73afeab5492581430890d2783",
+          "pcm_float32_sha256": "c45e0610c84f85780b13eb77ca086d9e6c587d04c2415c636a50565089707ee5"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1883104_deg7/IAD_S_SONIC_w0500.wav",
+          "sha256": "4ef5e53d14b61c8a565c8c4f5e14738d6d232c760c24ca295fac76f876a91862",
+          "pcm_float32_sha256": "6502026c59442f887872dc2412207a0df4a177931e8dfeb9345d4ceb67942b5d"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1883104_deg7/IAD_S_SONIC_w0750.wav",
+          "sha256": "77acea8c636d876eb95137c22f24aa964dcc5c3a5c4c5da8498952b85d9ae1e1",
+          "pcm_float32_sha256": "108bfc7da4ae9892b01793363e1af917e1f16a4ed384b3831df02aba9feba060"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1883104_deg7/IAD_S_SONIC_w1000.wav",
+          "sha256": "50a82a0e2d99cbe4c943aafab16716adac0c50efd9160acb29ecb4a711625b29",
+          "pcm_float32_sha256": "662b69ffe232ba46be96ab628ed148bb3bbaeab18c091d1955c3b32763add4ac"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1883104",
+        "row_id": "1883104_deg7",
+        "sha256": "b3c1d2066ca33fc54427c5036b0d976373b38cd4fd4b43f77c5d1c06ef89ac98"
+      }
+    },
+    {
+      "source_id": "1909008",
+      "row_id": "1909008_deg1",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 107,
+      "clip_end": 137,
+      "types": [
+        "dark"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Soften the harshness with a warmer tone.",
+      "degradation_tracking": {
+        "EQ": [
+          "dark",
+          [
+            13
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01322.json",
+      "row_ordinal_zero_based": 85,
+      "metadata_row_sha256": "beece901e589255ab351fbae633fb1ff074b191e70eba80f27fb9e485b54ac73",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1909008_deg1/record.json",
+        "sha256": "e9d8376f98c148ba4f21846b4603fd9aa0fceda7a53c458579b1ef3d8ccee7bb"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1909008_deg1/C.flac",
+          "sha256": "e53dc517d6c6ab4de9a21d4b8e22a01e32a851e06b5327ae070448d1c464a2a1",
+          "pcm_float32_sha256": "80868bf48f8b870eeba26f6680996822c4125767bdc543b961a47dc8f7d507cb"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1909008_deg1/X.flac",
+          "sha256": "4003918e7994e3ee436b6c1dd49271a93c4a9768959c19abdc632235338f7d43",
+          "pcm_float32_sha256": "56fdd694d136bc675e30bd174b2b6f84b1b262b30e4c892f2de0d73f5e1bda55"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg1/IAD_S_SONIC_w0000.wav",
+          "sha256": "500eed1fb8b3a7fdde253a92f3f8b0906219f2db56a57184cf0d062ff2562c29",
+          "pcm_float32_sha256": "3a24c305c588e6a61e7bf93162e6406d60b600e3c55d732a6f416182146ee3b4"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1909008_deg1/IAD_S_SONIC_w0250.wav",
+          "sha256": "e57360d361bb73429015275049817ba2b929bc3223ef773dbda6627d76b86ea9",
+          "pcm_float32_sha256": "ace837f2fe2f24080e6552fcb0966cd5a0bb2c2a8c9d3c52d845862004a39450"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1909008_deg1/IAD_S_SONIC_w0500.wav",
+          "sha256": "eace91c0891cf3d50f61cbdd8a8042a7b5190ce23f64436e807bce93afc169ab",
+          "pcm_float32_sha256": "1947f20a6b1b3aab0999a30906d0e376b3905675efd451a32747a063d9ab6edc"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1909008_deg1/IAD_S_SONIC_w0750.wav",
+          "sha256": "043e4d7c1777cd818e48ba6cf613a6d213ae731067404b221be7ce55740b1588",
+          "pcm_float32_sha256": "e465a4018a0840fdf38bbe9de03e8b3578eb14f58bc870bf7e2cbbcba007086f"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg1/IAD_S_SONIC_w1000.wav",
+          "sha256": "3c4128a3bfc9208d3939cbb22402f15fd550aa238e8921334d43ac29c7537aed",
+          "pcm_float32_sha256": "22c8be5e74274335ce86f0eeb180a27791364ce01a40e7cc99c055463b84fe1f"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1909008",
+        "row_id": "1909008_deg1",
+        "sha256": "dceff2adb3a5c2c53e457b7944f92119df90cd91bed08b5636499726cdd93f59"
+      }
+    },
+    {
+      "source_id": "1909008",
+      "row_id": "1909008_deg2",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 107,
+      "clip_end": 137,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Tighten the spatial feel of the audio.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            1,
+            "elveden_4a_hats_cloaks_visitors"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01322.json",
+      "row_ordinal_zero_based": 86,
+      "metadata_row_sha256": "84f20f33777110755f7d54fdd6c5fd6d2150ddc84c5b47104e337361c5c3eeef",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1909008_deg2/record.json",
+        "sha256": "791d081c309fff16615fe82d5f93ab90bc9c49ca8836d2c16ec572c21b34a8cc"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1909008_deg2/C.flac",
+          "sha256": "e53dc517d6c6ab4de9a21d4b8e22a01e32a851e06b5327ae070448d1c464a2a1",
+          "pcm_float32_sha256": "80868bf48f8b870eeba26f6680996822c4125767bdc543b961a47dc8f7d507cb"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1909008_deg2/X.flac",
+          "sha256": "d1962649d416b4382c61f574cfed92f465231659ca87ef00fea2e1c9b3fe4bc5",
+          "pcm_float32_sha256": "a0ae10dbd512d44ae8868e40636ff50430b18975ea693b7d04596ee0644b73d3"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg2/IAD_S_SONIC_w0000.wav",
+          "sha256": "326e40e05b148323cd040c3da939a27bd137d8d598a9192782a6078d3bc640b4",
+          "pcm_float32_sha256": "196240dbd53127ac3af4a0d140a96df09ecfd551cacd2d52a589166b2be30470"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1909008_deg2/IAD_S_SONIC_w0250.wav",
+          "sha256": "a1cac1fc90e335f6a4447c6241f32eaaa73878e9b105613a42dab6b3fe48f524",
+          "pcm_float32_sha256": "bc13c89d94c7f6163e3edcdf7b807666ce4d1df14ac7a4d70419077d3659aa0e"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1909008_deg2/IAD_S_SONIC_w0500.wav",
+          "sha256": "09d1165850add533757fd22d715d0f2e3989750a5de240927929677686037375",
+          "pcm_float32_sha256": "24cbd14eb5f646afbfe31c74e5bd6a3f0e3b8e2cbdbe371681729967b8fc7c6b"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1909008_deg2/IAD_S_SONIC_w0750.wav",
+          "sha256": "7b311f57a0594402833cdd070977a123a4cb0f3a0add7b96319675826b705fb5",
+          "pcm_float32_sha256": "0656a5f7c1b509eee3b4597826d6eafcdfdcf4a0f61b362186f5ef4c2856f73b"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg2/IAD_S_SONIC_w1000.wav",
+          "sha256": "1afbe5d9dfb0ce96194147c4692b6195492f3c8d73f285fdd091454098ee6152",
+          "pcm_float32_sha256": "a4436c928877b1253f0c5697ea6a1ed9f42d18b9d71722862e1d82b6a0f99ce3"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1909008",
+        "row_id": "1909008_deg2",
+        "sha256": "7bfcd4b568340fd7cc258842fa102abf42fa85687590877d0e01265e4893a04a"
+      }
+    },
+    {
+      "source_id": "1909008",
+      "row_id": "1909008_deg3",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 107,
+      "clip_end": 137,
+      "types": [
+        "real"
+      ],
+      "groups": [
+        "Reverb"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Please, reduce the strong echo in this song.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            4,
+            "falkland_tennis_court_b_format"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01322.json",
+      "row_ordinal_zero_based": 87,
+      "metadata_row_sha256": "19ef6af8c9b66824e716129421fd6efa21573a8fb5d909a22784b91195a101b8",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1909008_deg3/record.json",
+        "sha256": "7a9a214ae3aa1bf3e45a2661e44b5eabdf9766c3366d88594eae109ae12d9701"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1909008_deg3/C.flac",
+          "sha256": "e53dc517d6c6ab4de9a21d4b8e22a01e32a851e06b5327ae070448d1c464a2a1",
+          "pcm_float32_sha256": "80868bf48f8b870eeba26f6680996822c4125767bdc543b961a47dc8f7d507cb"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1909008_deg3/X.flac",
+          "sha256": "ef756ba809d14ffad24874cf97fbf180fe5e1feed8d103132bd5139bc2eaa297",
+          "pcm_float32_sha256": "e1e75a3a21ca3c76e029494586b3055a88e6db37c640c559659707eb476eecfb"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg3/IAD_S_SONIC_w0000.wav",
+          "sha256": "e72d7a55b9843b89f362267c00257650b9fee102e9537470f13304059e06199c",
+          "pcm_float32_sha256": "0a8987fcab07714b7cd194f865b04a24325ae6b9fb602735cfdf869a92c77d76"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1909008_deg3/IAD_S_SONIC_w0250.wav",
+          "sha256": "5c079e5ae8572078c4c256a18252cffae211605d60e709bb1f895e05111b8340",
+          "pcm_float32_sha256": "f560ed4f0cd0319cf22cf7fb55c9aa01664f68fed05e2c50f79f9dcc35e7243d"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1909008_deg3/IAD_S_SONIC_w0500.wav",
+          "sha256": "6de0b45a62cc81744b4d7f3c8485061ba497d1c7647b9faa78adc1cb4abbd6ff",
+          "pcm_float32_sha256": "b37261adf9b341c6f2d949f52441155d6aad75e39356d0c4b1f4b959593be258"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1909008_deg3/IAD_S_SONIC_w0750.wav",
+          "sha256": "c4adeccdc660657402d280bad26da55435454a4dc3183c13dec6c139be7b5fba",
+          "pcm_float32_sha256": "231fa666c7c98b0001c3f1eec8b7bce7c7b4feb4a5dd7ef4a3cce25c4fb3437b"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg3/IAD_S_SONIC_w1000.wav",
+          "sha256": "502bc48c21209150df01c9a421c94e5be7130e8fea400c6e1cc976a66c29081f",
+          "pcm_float32_sha256": "875c00260ee69c8b974f16ce75a582674180f5a2051240729559b63741a06186"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1909008",
+        "row_id": "1909008_deg3",
+        "sha256": "e831876d80a7423d5a5621715e311ea6c62c8f6154044ef082877489749f7ea2"
+      }
+    },
+    {
+      "source_id": "1909008",
+      "row_id": "1909008_deg4",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 107,
+      "clip_end": 137,
+      "types": [
+        "clip"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Clean up the harshness in the signal.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            2
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "01322.json",
+      "row_ordinal_zero_based": 88,
+      "metadata_row_sha256": "ab4bd4d062481ad8d698a7851c26ad628a5a75d2b0943cf06f4697a730d6fee3",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1909008_deg4/record.json",
+        "sha256": "22cc78b3448350aca640b6f5b6f8761ba2ee7b0dec45c1f64ce4bcab4d8e5c87"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1909008_deg4/C.flac",
+          "sha256": "e53dc517d6c6ab4de9a21d4b8e22a01e32a851e06b5327ae070448d1c464a2a1",
+          "pcm_float32_sha256": "80868bf48f8b870eeba26f6680996822c4125767bdc543b961a47dc8f7d507cb"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1909008_deg4/X.flac",
+          "sha256": "b6771a558f3ce6613440e0362aba2441e491dcc3f5cbec2e3bad331a443ef60a",
+          "pcm_float32_sha256": "cc924248a0e828784d973792735cfad5b289a098478b81e48aba3499c9ba9b75"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg4/IAD_S_SONIC_w0000.wav",
+          "sha256": "5b81f6c272003a1c6e590906adf0a77418098acabb8b25edd793c38d653452c3",
+          "pcm_float32_sha256": "769380f34e24545e3b944a9c3df553e7da8ae1c0c485a87f823e44edc238b16a"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1909008_deg4/IAD_S_SONIC_w0250.wav",
+          "sha256": "ca29fe4abc0433270a78e833328aea675d405c98cb95a81bb6edce6d64d83f48",
+          "pcm_float32_sha256": "91ab4909fdd30d683272f8a17d0995a5d0c9d395f4526fdf7135e3e680fb2e50"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1909008_deg4/IAD_S_SONIC_w0500.wav",
+          "sha256": "0fce39de102c05baa19825cbe1a9433d326ef131459b81248a2fb3292131cbbd",
+          "pcm_float32_sha256": "0ec9c181e510516c50de2a03b9fbf949dfe75c1a6b3feded75b43ec98728ac0c"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1909008_deg4/IAD_S_SONIC_w0750.wav",
+          "sha256": "9f9ae77db988513b28a53067a20b239ae160532a11d5766a67ab33f7147df960",
+          "pcm_float32_sha256": "1296668b762389d0475fa70ac4b15e5a88da129a8cbd8cce9e97aea5235a13c6"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg4/IAD_S_SONIC_w1000.wav",
+          "sha256": "64d0c40dc1dd2b30bf98ffe2aaf3b6c594fdb71e3b9e366efa88674477d4c4d6",
+          "pcm_float32_sha256": "4c1e0fa94fee1ec1d1d7fb91815a4f73c6dc39c4298f950aaabdc171110e6c3b"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1909008",
+        "row_id": "1909008_deg4",
+        "sha256": "8eb217f7ef668d2d8aedb7e3a1a25e222d1c5587483bb13e9ebb35adf052f9a9"
+      }
+    },
+    {
+      "source_id": "1909008",
+      "row_id": "1909008_deg5",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 107,
+      "clip_end": 137,
+      "types": [
+        "mix",
+        "mic"
+      ],
+      "groups": [
+        "Reverb",
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Remove the church effect, please, lol. This audio was recorded with a phone, can you fix that, please?",
+      "degradation_tracking": {
+        "EQ": [
+          "mic",
+          [
+            19,
+            "IR_oneplus_nord"
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [
+          "mix",
+          [
+            [
+              4.600709965150429,
+              5.097775188154838,
+              3.270563372799278
+            ],
+            [
+              3.990127108028202,
+              0.5405628998495231,
+              1.8391340564516958
+            ],
+            [
+              0.5935273222788584,
+              3.124435911131627,
+              1.4331129828923104
+            ],
+            [
+              {
+                "wall": "east",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.1370314671398003,
+                  0.12482713844796962,
+                  0.08283236543695205,
+                  0.13800040977215267,
+                  0.1908761248326649,
+                  0.15441959811671738,
+                  0.17768595474411392,
+                  0.1844734014043753
+                ]
+              },
+              {
+                "wall": "west",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.435331353155488,
+                  0.25440986625760287,
+                  0.30897111051161585,
+                  0.25341032157788695,
+                  0.5677237279094721,
+                  0.7258356780875891,
+                  0.28006165457210036,
+                  0.8483035553189702
+                ]
+              },
+              {
+                "wall": "north",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.13878407098706225,
+                  0.11779022759535662,
+                  0.1417210281261843,
+                  0.13917456377340867,
+                  0.1658770788150816,
+                  0.2101973412458512,
+                  0.1643828099711394,
+                  0.19887572862473332
+                ]
+              },
+              {
+                "wall": "south",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.08648252655417568,
+                  0.11112748878929644,
+                  0.13205091221949733,
+                  0.1105572527569457,
+                  0.17570256817310417,
+                  0.1595414324810012,
+                  0.2235306892072136,
+                  0.22137770789017547
+                ]
+              },
+              {
+                "wall": "ceiling",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.4944429476226706,
+                  0.4945145894674119,
+                  0.17212072993771882,
+                  0.45950760951748637,
+                  0.6850318480583161,
+                  0.6415839983927073,
+                  0.6416924077067285,
+                  0.8050713409482428
+                ]
+              },
+              {
+                "wall": "floor",
+                "center_freqs": [
+                  125,
+                  250,
+                  500,
+                  1000,
+                  2000,
+                  4000,
+                  8000,
+                  12000,
+                  16000,
+                  20000
+                ],
+                "absorption": [
+                  0.08176584645501427,
+                  0.09842129795070953,
+                  0.11622816113998544,
+                  0.16413000463620875,
+                  0.11168847222433831,
+                  0.17055778937360497,
+                  0.17804750789556656,
+                  0.21279056387284134
+                ]
+              }
+            ]
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01322.json",
+      "row_ordinal_zero_based": 89,
+      "metadata_row_sha256": "599cb8ff92fbe2e58b9cf1cee4b41ad42c0bacb34d7f9c7dd041160589842a46",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1909008_deg5/record.json",
+        "sha256": "3995f8a3a7b50b6d3c0bbef8dbdcb43a360dc8eaf85a000e804f3fa945a6c7b6"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1909008_deg5/C.flac",
+          "sha256": "e53dc517d6c6ab4de9a21d4b8e22a01e32a851e06b5327ae070448d1c464a2a1",
+          "pcm_float32_sha256": "80868bf48f8b870eeba26f6680996822c4125767bdc543b961a47dc8f7d507cb"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1909008_deg5/X.flac",
+          "sha256": "e4accf7d4104ea0937ebaa3ea695edaab0e272b0549c97b7f3cb6867b7aea9a6",
+          "pcm_float32_sha256": "f12ef10a9190fb35eff183664834da03b44819b2f8f90ec71e97afbf51ff85e8"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg5/IAD_S_SONIC_w0000.wav",
+          "sha256": "55c70f6ae22441c48fe1c3b750ac83a71c129906c8d9891db56c87fd359be49d",
+          "pcm_float32_sha256": "c591db2d339bcdd59ac2ea0724b38d547550771e88c056c0760bade1aa648f08"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1909008_deg5/IAD_S_SONIC_w0250.wav",
+          "sha256": "a747783abbf2b917ece046746f38af8946f8bc99de79a5ace5405e8cd7216982",
+          "pcm_float32_sha256": "18b4b8611da4113bef556b32c3beb829332ad57750e6a7ec0f414e1048ba2a70"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1909008_deg5/IAD_S_SONIC_w0500.wav",
+          "sha256": "a34c47981ca22073551ab0cc10c6bd2b78c60b0f5072c08f39e0f769c1eea724",
+          "pcm_float32_sha256": "655bac3bf8319bef1bc619c2d724b013f037d7cd4d43037793ee8b5c98700a66"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1909008_deg5/IAD_S_SONIC_w0750.wav",
+          "sha256": "d2d5ba8f40cd5b17642dac8d31b74d961dcaf499bc7c91df753d872636a754ab",
+          "pcm_float32_sha256": "9ac19c9da6884b1821a30c8936643eb022e1fc79ec4d803becc673bb17891c6b"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg5/IAD_S_SONIC_w1000.wav",
+          "sha256": "b5d2ecec83b6f71ad62b9868319b6c5ce3abad1d75a5219fc1f766c39d205595",
+          "pcm_float32_sha256": "32b733c0edfc8dd4ccdac24b8aef1632a13f0c2fe40193e50a066ea94b57b8b8"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1909008",
+        "row_id": "1909008_deg5",
+        "sha256": "e10758d3eff23447fbd115599ddcc07f322d47bec09faa0fdc773230b1f8fec0"
+      }
+    },
+    {
+      "source_id": "1909008",
+      "row_id": "1909008_deg6",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 107,
+      "clip_end": 137,
+      "types": [
+        "real",
+        "vocal"
+      ],
+      "groups": [
+        "Reverb",
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Please, dereverb this audio. Increase the vocal presence by enhancing the midrange.",
+      "degradation_tracking": {
+        "EQ": [
+          "vocal",
+          [
+            12
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            6,
+            "heslington_impulseresponseheslingtonchurch-003"
+          ]
+        ],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "01322.json",
+      "row_ordinal_zero_based": 90,
+      "metadata_row_sha256": "015a6eb9a46fb30ec3a8d6e0f8460e5895c1e94325844c266741091ff1772fe3",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1909008_deg6/record.json",
+        "sha256": "4b26c9bb22baf9d967a02ae30bf0afc6ac5288b1459eb1f433173646d732ee54"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1909008_deg6/C.flac",
+          "sha256": "e53dc517d6c6ab4de9a21d4b8e22a01e32a851e06b5327ae070448d1c464a2a1",
+          "pcm_float32_sha256": "80868bf48f8b870eeba26f6680996822c4125767bdc543b961a47dc8f7d507cb"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1909008_deg6/X.flac",
+          "sha256": "a4a0ec5c6f9eeec4e8974b7ba7e15f096b3062c98250a53422947cd32af09dcc",
+          "pcm_float32_sha256": "94d7a8a49874982df7c904473e1373cae09bea1f8f0947f197f46cf3ca5121a8"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg6/IAD_S_SONIC_w0000.wav",
+          "sha256": "dc6dc0288403506b786ae566da72bb4b15f84c5aa8a26d716dd762dc59d5d12f",
+          "pcm_float32_sha256": "45a04d05a5216bbd73c08a0b6c0bd19c328acd8e3de4f2a2826bcdc7c1149461"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1909008_deg6/IAD_S_SONIC_w0250.wav",
+          "sha256": "28160540963640c39529c686816cd51f79abd92e79dfe41d5649a6df634858d1",
+          "pcm_float32_sha256": "5633c98bbc8a02d720829bd7d0f531664ef20dcbfffa645585f8149ee2b7ded8"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1909008_deg6/IAD_S_SONIC_w0500.wav",
+          "sha256": "4faefb3ef480d07c6f7be719ccab9bdce9a53612edf22be73767fcbd73dfd115",
+          "pcm_float32_sha256": "0ce80f45d534c439b8134565f50c50021151669bf57a7e4d7abf0eaddf364d88"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1909008_deg6/IAD_S_SONIC_w0750.wav",
+          "sha256": "47548d5601ad974cb710ef65ffe3d088d714c9c530d4e1cf3fb341e77d0ecbf6",
+          "pcm_float32_sha256": "d41f87e314d677ae8ca53db9e82d4e83f7b9e7672f7e937e76f020e5b8064cb7"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg6/IAD_S_SONIC_w1000.wav",
+          "sha256": "f0e698d242607ff217423b67506e5f93797520a7e8732b905f706e9ac508544f",
+          "pcm_float32_sha256": "aba9f1745527045cc7483c48dafe46bbd3c8e2e6a0941845f06319251e1637b7"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1909008",
+        "row_id": "1909008_deg6",
+        "sha256": "269fdb15317c33ef605fec4e7bfec63b882f8d8b1087d7ee536e83bc3ec86c64"
+      }
+    },
+    {
+      "source_id": "1909008",
+      "row_id": "1909008_deg7",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 107,
+      "clip_end": 137,
+      "types": [
+        "dark",
+        "real",
+        "clip"
+      ],
+      "groups": [
+        "EQ",
+        "Reverb",
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Can you reduce the brightness, please? Reduce the roominess or echo. Make the audio smoother and less distorted.",
+      "degradation_tracking": {
+        "EQ": [
+          "dark",
+          [
+            9
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [
+          "real",
+          [
+            3,
+            "heslington_impulseresponseheslingtonchurch-007"
+          ]
+        ],
+        "Amplitude": [
+          "clip",
+          [
+            2
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "01322.json",
+      "row_ordinal_zero_based": 91,
+      "metadata_row_sha256": "08da10f56f5659f7e0c2b777cf4b69a39631c0951691258415b62b15febf7067",
+      "split": "DEV_FIT",
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1909008_deg7/record.json",
+        "sha256": "507789182522adaa6d1def1d779aab8da117cfa6380cbc3c60a000f9d594c875"
+      },
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1909008_deg7/C.flac",
+          "sha256": "e53dc517d6c6ab4de9a21d4b8e22a01e32a851e06b5327ae070448d1c464a2a1",
+          "pcm_float32_sha256": "80868bf48f8b870eeba26f6680996822c4125767bdc543b961a47dc8f7d507cb"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1909008_deg7/X.flac",
+          "sha256": "457f203ab11d86618eaacb832bd404d5cfef05ca16dedf043da80897ff9d5412",
+          "pcm_float32_sha256": "ed894b6a55bcf04fce3eaec8a769ba27cf74e039b0ad5ae91713b74124751a87"
+        },
+        "IAD_S_SONIC_w0000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg7/IAD_S_SONIC_w0000.wav",
+          "sha256": "c01ebd12b9294f2ed0fbd2de860689833887fa6abcfb394c1cbd0eaa8e361359",
+          "pcm_float32_sha256": "7c79f5bd17909ee6156cddfcd611cc4a633bfec5d4052591451536d83ab61e57"
+        },
+        "IAD_S_SONIC_w0250": {
+          "path": "iad-s_reencode-p002/items/1909008_deg7/IAD_S_SONIC_w0250.wav",
+          "sha256": "186fd5dc88d04642feef989045ae9964306168a0b86473c555263946aabcaad9",
+          "pcm_float32_sha256": "5bfac3de92c0fb832845490f520c3353f4964261eaa2387f07c405854dcc64af"
+        },
+        "IAD_S_SONIC_w0500": {
+          "path": "iad-s_reencode-p002/items/1909008_deg7/IAD_S_SONIC_w0500.wav",
+          "sha256": "64e8f468fee1215f87685465d30c21c1bf80bbede5ee97bb11a1b957b33b3e0b",
+          "pcm_float32_sha256": "03375325fbcf516ee263f238eacbcbd119f6d6daf6e135222cc9a3ec07b5c3d8"
+        },
+        "IAD_S_SONIC_w0750": {
+          "path": "iad-s_reencode-p002/items/1909008_deg7/IAD_S_SONIC_w0750.wav",
+          "sha256": "b9b22455f56845afe68aeb7edc64fa952a9a7b758ea9c2854b96763b31f254e7",
+          "pcm_float32_sha256": "9d2dd5e934b543b48c01c2e1a4f6a1185b259a3653b185389c61059424337ae5"
+        },
+        "IAD_S_SONIC_w1000": {
+          "path": "iad-s_reencode-p002/items/1909008_deg7/IAD_S_SONIC_w1000.wav",
+          "sha256": "db603aa52c0da3c21bb434205a2df356b01c03c69f6b548e1187b1c712dccc5e",
+          "pcm_float32_sha256": "ef3b1c52ac372254cc81602809e6a662d8e90f469010a987fecce92a42320ff9"
+        }
+      },
+      "conditioning": {
+        "x_source": "s_reencode",
+        "source_id": "1909008",
+        "row_id": "1909008_deg7",
+        "sha256": "243f850ba9b23c815b33984c8f08b1f75f7c13d161880bc2babaa8b2bf9ff04c"
+      }
+    }
+  ],
+  "renderer_provenance": {
+    "manifest_path": "iad-s_reencode-p002/manifest.json",
+    "manifest_sha256": "6a0a1f99462f36ffe98380099bfd80d4282251a31186acde1c6ea7ec4a1b5326",
+    "render_code_commit": "bb58487dea25b035a71d0f6c042d25a2fd8c8921",
+    "checkpoint_sha256": "3620ef3b47140978942af96c4a9176fb72b5c4d0949a12d24e1d0f34ef72c31c",
+    "training_code_commit": "bb58487dea25b035a71d0f6c042d25a2fd8c8921",
+    "training_manifest_sha256": "0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee",
+    "membership_sha256": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc",
+    "pr5_helper_sha256": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb"
+  },
+  "gate_eligible": false,
+  "scope": "DEV_FIT exploration; metrics and certification remain owned by C3"
+}

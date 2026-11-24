@@ -1,0 +1,69 @@
+{
+  "sample_id": "1832070_deg2",
+  "source_id": "1832070",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "real"
+  ],
+  "prompt": "Can you remove the excess reverb in this audio, please?",
+  "clean_sha256": "953620c00da391de1563b0d424748c3fd9af0925e0569aa8378461e40c44c708",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5792489886171518,
+      "visqol": 3.6022525400000003
+    },
+    "clean_condition": {
+      "ssim": 0.5792666676421323,
+      "visqol": 3.602223843333333
+    },
+    "noise_condition": {
+      "ssim": 0.5792500251035577,
+      "visqol": 3.6023008766666664
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1832070_deg2",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "c0adef0d15156d6d9f16a310edf9c93dc3b3b1d8ca0b7db1c58ca12695f400ea",
+    "shared_perturbed_latent_sha256": "4442865514c65c3fb8ba9607ad94c488717f301dd2ee709c13e376b75f062ce4",
+    "latent_noise_sha256": "d4b5b99e516b6af1083dd9f0b6e8d9b958c01a39a517b8f33f8a2ef9366520ae",
+    "input_sha256": "da3e8b02129faa894fbe78e42816871d2cd92e1ab9e12c82c4c6d2274f6bb8d8",
+    "clean_condition_sha256": "333edf3d68cefce9d9e5cf3025a3e1a1eb3a9e5560cb6179e178066528017661",
+    "noise_condition_sha256": "503bb0650f9df1d9283176c13eb6598cae55777619144a583b75e16c298d26f4",
+    "input_rms": 0.15760204068218947,
+    "noise_condition_rms": 0.1576020393755904,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "81f3cb0262f3e486ad3af337273abce7104461c49800f0187572b27bbc7f7b34",
+    "prompt": "Can you remove the excess reverb in this audio, please?",
+    "rendered_hashes": {
+      "oracle": "ef9a27f8ab2ae8d25f588122e89ed720e1fd634af0e4225bd91b4f81ba14007b",
+      "clean_condition": "7570844f20c1e430dbe68f815763d70923910b48d27beb22383f6fa756ee26ae",
+      "noise_condition": "48455fe883e093662e638d179ef1472cccfbc19600443fd454d24ec9217b6504"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

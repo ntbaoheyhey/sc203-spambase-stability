@@ -1,0 +1,26 @@
+[{"stream_name":"stdout","time":1.187066304,"data":"test_retry_conflict_and_hash (test_registry.RegistryTests.test_retry_conflict_and_hash) ... ok\n"}
+,{"stream_name":"stdout","time":1.18711975,"data":"test_spill_preserves_rows_and_conflict_is_atomic (test_registry.RegistryTests.test_spill_preserves_rows_and_conflict_is_atomic) ... ERROR\n"}
+,{"stream_name":"stdout","time":1.187133726,"data":"\n"}
+,{"stream_name":"stdout","time":1.187138601,"data":"======================================================================\n"}
+,{"stream_name":"stdout","time":1.187143556,"data":"ERROR: test_spill_preserves_rows_and_conflict_is_atomic (test_registry.RegistryTests.test_spill_preserves_rows_and_conflict_is_atomic)\n"}
+,{"stream_name":"stdout","time":1.187148511,"data":"----------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":1.1871532710000001,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1.187158014,"data":"  File \"/kaggle/working/test_registry.py\", line 26, in test_spill_preserves_rows_and_conflict_is_atomic\n"}
+,{"stream_name":"stdout","time":1.187163042,"data":"    self.assertEqual(import_manifest(manifest,target,max_bytes=900)['total'],12)\n"}
+,{"stream_name":"stdout","time":1.187167839,"data":"                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1.187204032,"data":"  File \"/kaggle/working/registry.py\", line 66, in import_manifest\n"}
+,{"stream_name":"stdout","time":1.187208387,"data":"    raise ValueError('No verified per-run CSV in manifest')\n"}
+,{"stream_name":"stdout","time":1.187212865,"data":"ValueError: No verified per-run CSV in manifest\n"}
+,{"stream_name":"stdout","time":1.18721771,"data":"\n"}
+,{"stream_name":"stdout","time":1.187221939,"data":"----------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":1.187226526,"data":"Ran 2 tests in 0.049s\n"}
+,{"stream_name":"stdout","time":1.187231501,"data":"\n"}
+,{"stream_name":"stdout","time":1.187235757,"data":"FAILED (errors=1)\n"}
+,{"stream_name":"stdout","time":1.1872407329999999,"data":"\n"}
+,{"stream_name":"stderr","time":4.471269645,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4.471304882,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4.95345167,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4.953486926,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7.120047403,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8.54338982,"data":"[NbConvertApp] Writing 282499 bytes to __results__.html\n"}
+]

@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-20T14:37:54.454780+00:00",
+  "c4_request_commit": "4768cd92f886fbaf24a1b97344024225bb08dc54",
+  "c3_review_commit": "ec81bc94de6b3373e9a8eb4d385bc10258ec64a1",
+  "records": [
+    {
+      "c4_request_path": "outputs/lanes/c4/requests/v33_d3_p001_full.json",
+      "c4_request_sha256": "4fc56b7309667be7db5c04db8e8f89bf63293b980f2e882a5b084ab287288444",
+      "c3_request_path": "outputs/lanes/c3/requests/v33_d3_p001_full_runtime_r2.json",
+      "c3_request_sha256": "b8da7317949dab4296fda40821321988c5727fd30e7e5784818bd1bd57698f6e",
+      "c3_manifest_path": "outputs/lanes/c3/jobs/c3-v33-d3-p001-full-r2/manifest.json",
+      "c3_manifest_sha256": "294ed9a3b792d5f593942ce5bd03ae1260a4cb808f662577be02f640aff58e23",
+      "kernel_ref": "vanthinhh/sc203-c3-v33-d3-p001-full-r2",
+      "script_sha256": "cc87cd8145fa960b5f372e64a4612aabe20dbf6ec1315556ebde8682949198e9",
+      "status_at_pin": "PREPARED",
+      "configured_timeout_seconds": 43200,
+      "enable_gpu": true,
+      "vocal_component_in_payload": false,
+      "items_identical": true,
+      "renderer_identical": true,
+      "source_ids": [
+        "1492585"
+      ],
+      "n_pairs": 7,
+      "expected_main_rows": 21
+    },
+    {
+      "c4_request_path": "outputs/lanes/c4/requests/v33_d3_p002_full.json",
+      "c4_request_sha256": "c34e1b9cbbe8b20a69d799c79adc26fe0e7452416b62f5b1411ff9139a31e12a",
+      "c3_request_path": "outputs/lanes/c3/requests/v33_d3_p002_full_runtime_r2.json",
+      "c3_request_sha256": "ce4da4865583185636dfd4ffbc2c3ea79301a08eb69f26b36a847ca1a5322da1",
+      "c3_manifest_path": "outputs/lanes/c3/jobs/c3-v33-d3-p002-full-r2/manifest.json",
+      "c3_manifest_sha256": "7f34fd332fdede09db4cb6e338a2e7bd62e7eb054b4f660b5ad8a441c174223d",
+      "kernel_ref": "vanthinhh/sc203-c3-v33-d3-p002-full-r2",
+      "script_sha256": "c3107e1793647563132038d69f38067320df00028717ec9b8accbeec479906ea",
+      "status_at_pin": "PREPARED",
+      "configured_timeout_seconds": 43200,
+      "enable_gpu": true,
+      "vocal_component_in_payload": false,
+      "items_identical": true,
+      "renderer_identical": true,
+      "source_ids": [
+        "1683638"
+      ],
+      "n_pairs": 7,
+      "expected_main_rows": 21
+    }
+  ],
+  "expected_total_pairs": 14,
+  "expected_total_sources": 2,
+  "expected_main_rows": 42,
+  "expected_vocal_rows": 42,
+  "main_harness_commit": "aa1b21ce3106d75e6d771af9cf671dc9d2008ecc",
+  "vocal_pin_commit": "a5979fffeda2cf7b2325fcaada62939c477e7c0f",
+  "main_and_vocal_separate_processes_required": true,
+  "stage": "PROSPECTIVE_METADATA_REVIEW",
+  "submission_authorized": false,
+  "live_absence_asserted": false,
+  "gpu_budget_reserved": false,
+  "borrow_c2_iad_reservation": false,
+  "numerical_execution": false,
+  "local_audio_reads": 0,
+  "needs": [
+    "C3 explicit bounded main/vocal execution plan with private mount audit",
+    "Dedicated budget and fresh admission before any save",
+    "Source-paired vocal MMSNR and mix PQ contrasts for both variants"
+  ]
+}

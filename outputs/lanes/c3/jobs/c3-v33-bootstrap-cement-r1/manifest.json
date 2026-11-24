@@ -1,0 +1,142 @@
+{
+  "job": "c3-v33-bootstrap-cement-r1",
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-c3-v33-bootstrap-cement-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T09:30:35.258490+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "6f36982f18ebcf6ab6528915a4cb1b3c496f7d64df60b9640d14f784b09d229b",
+  "clean_room_commit": "44ef7f48ab82f8c0cf759892322450ce3e0f0f40",
+  "bootstrap": true,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_bootstrap_v33.py",
+      "sha256": "a90cddfed8dd0e8a75d03fffeb1345010dc725a38e44b686286d68dfd8796619"
+    },
+    {
+      "ref": "src/lanes/c3/bootstrap_v33.py",
+      "sha256": "a29039af53c5fc873b80b5d0a81e9e21daca573ff25dd8506fc2887fd0448171"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/verify_bootstrap_archive.py",
+      "sha256": "38707b970cf105ae0bc9c24b970374795d01594ec38f644bd3234c6acd9f3160"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_bootstrap_v33.py": "a90cddfed8dd0e8a75d03fffeb1345010dc725a38e44b686286d68dfd8796619",
+    "src/lanes/c3/bootstrap_v33.py": "a29039af53c5fc873b80b5d0a81e9e21daca573ff25dd8506fc2887fd0448171",
+    "src/lanes/c3/latent/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/latent/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/verify_bootstrap_archive.py": "38707b970cf105ae0bc9c24b970374795d01594ec38f644bd3234c6acd9f3160"
+  },
+  "collect_roots": [
+    "c3-v33-bootstrap",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-bootstrap/result.json",
+  "collect_paths": [
+    "c3-v33-bootstrap/result.json",
+    "c3-v33-bootstrap/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json"
+  ],
+  "submission_commit": "bbc15babf56f619404861242963926c1b665d8fd",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T09:35:01.993756+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "C3 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T09:35:02.389536+00:00",
+    "used_hours": 25.663280493055556,
+    "reserved_hours": 0.0,
+    "available_hours": 4.336719506944444
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 15612,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T09:35:04.671355+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-bootstrap-cement-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 83,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T09:36:25.068092+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 109,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T09:36:25.078106+00:00",
+  "version": 1,
+  "kernel_id": 146168485,
+  "last_checked_utc": "2026-11-20T09:41:24.504206+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T09:39:55.210743+00:00",
+    "used_hours": 25.66882215972222,
+    "reserved_hours": 0.0,
+    "available_hours": 4.331177840277777
+  },
+  "account_quota_used_delta_hours": 0.00554166666666589,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-v33-bootstrap-cement-r1",
+    "bytes": 804,
+    "sha256": "f698b269bf56edd98facedc0cb2b2e97fe3367c732ddb900288b594ad4302d53",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 804,
+    "sha256": "f698b269bf56edd98facedc0cb2b2e97fe3367c732ddb900288b594ad4302d53",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-bootstrap-cement-r1/collected/c3-v33-bootstrap/result.json",
+      "bytes": 2791,
+      "sha256": "1f2fbfb47831677373f8822dc48e9ea04f34a19276eec8a0b872dd21220048b3"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T09:39:57.507592+00:00",
+  "gpu_hours": 0.005381088597222225,
+  "worker_status": "PASS",
+  "failure_cause": null
+}

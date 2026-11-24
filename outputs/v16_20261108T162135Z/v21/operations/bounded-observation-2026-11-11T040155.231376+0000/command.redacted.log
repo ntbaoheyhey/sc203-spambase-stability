@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation.py", line 117, in <module>
+    main()
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation.py", line 65, in main
+    remote_once(args.action, folder)
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation.py", line 50, in remote_once
+    kaggle_job.poll(folder, spec, action == 'collect-json', metadata_only=True)
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v20/kaggle_job.py", line 92, in poll
+    session=Session(spec['account'],dest,{'GetKernelSessionStatus','ListKernelSessionOutput'},read_only_account_lock=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v20/remote_v20c.py", line 22, in __init__
+    super().__init__(account,*args,**kwargs)
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v16/remote.py", line 20, in __init__
+    self.guard=mutex('remote-cpu-parity' if cpu_parity_lock else
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation.py", line 39, in wait_for_local_account
+    fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+BlockingIOError: [Errno 35] Resource temporarily unavailable

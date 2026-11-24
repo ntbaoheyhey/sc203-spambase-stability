@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETE",
+  "stage": "FINISHED",
+  "split": "EXT",
+  "design": "bda31c0cd429c9472eaefe50183097d3ef648785",
+  "recipe": "cfdaa2b34bce5628515b38b2c678c7040a742cea238abbba364b84fe7c766ea9",
+  "n_requested": 40,
+  "n_measured_pairs": 120,
+  "n_eligible": 114,
+  "models": [
+    "htdemucs",
+    "scnet_small",
+    "melband_kj"
+  ],
+  "frames": 1320960,
+  "sample_rate": 44100,
+  "native_frames": 1323000,
+  "runtime": {
+    "n_gpu": 2,
+    "devices": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "codec_precision": "FP32",
+    "codec_tf32": true,
+    "separator_tf32": false,
+    "autocast": false,
+    "renderer": "C_ORACLE_ROUNDTRIP",
+    "posterior": "mode"
+  },
+  "worker_wall_seconds": 1627.1727959710001,
+  "gpu_hours": 0.9039848866505557,
+  "resumed_from": null
+}

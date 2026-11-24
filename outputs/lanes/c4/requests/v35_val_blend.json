@@ -1,0 +1,3527 @@
+{
+  "design_commit": "e86c43c5171c26214ea84aa6e76497b2f732548b",
+  "freeze_commit": "314f0566aab60d1fef38d19a3b8d8a14ba8e7362",
+  "expected_keys": 25280,
+  "ready_keys": 25280,
+  "ready_rows": 1580,
+  "ready_sources": 279,
+  "ready_aliases": 3160,
+  "interior_waveforms": 22120,
+  "scoring_support": [
+    0,
+    1320960
+  ],
+  "grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "summed_reported_cost": {
+    "new_waveforms": 22120,
+    "new_waveform_bytes": 233759028160,
+    "worker_s": 4028.8367890990003,
+    "cpu_s": 3009.1756103120006,
+    "gpu_h": 0.0
+  },
+  "execution_roster": {
+    "decision": "C1-171",
+    "manifest_commit": "3696f8f3b91fa6f845835fa2fc24acfa289d9786",
+    "manifest_path": "docs/v35/sonic_val/evaluation.jsonl",
+    "manifest_sha256": "62b453c08515a07e2335814fbb8b957de8bcc230275d43e95a6ddaafe4413c37",
+    "expected_rows": 1580,
+    "expected_sources": 279
+  },
+  "analysis_eligibility": {
+    "expected_sources": 275,
+    "expected_rows": 1562,
+    "expected_keys": 24992,
+    "ready_sources": 275,
+    "ready_rows": 1562,
+    "ready_keys": 24992,
+    "ready_aliases": 3124,
+    "interior_waveforms": 21868,
+    "excluded_row_ids": [
+      "1808180_deg2",
+      "1808180_deg4",
+      "1879672_deg1",
+      "1879672_deg2",
+      "1879672_deg3",
+      "1879672_deg4",
+      "1879672_deg5",
+      "1879672_deg6",
+      "1879672_deg7",
+      "1948933_deg1",
+      "1948933_deg2",
+      "1948933_deg3",
+      "1948933_deg4",
+      "1948933_deg5",
+      "1948933_deg6",
+      "1948933_deg7",
+      "2137220_deg2",
+      "2137220_deg4"
+    ],
+    "excluded_expected_keys": 288,
+    "excluded_ready_keys": 288,
+    "decision": "C1-186",
+    "manifest_commit": "541cd94dc9a4ac648ef8da477e4a5c164ccd1180",
+    "manifest_path": "docs/v35/sonic_val/evaluation_c1_186.jsonl",
+    "manifest_sha256": "34339c5182903b701170f47dd0e2216e2a56cdaad34bab813b2a2552638f1b5d",
+    "excluded_source_ids": [
+      "1808180",
+      "1879672",
+      "1948933",
+      "2137220"
+    ],
+    "vocal": {
+      "expected_sources": 211,
+      "expected_rows": 1477,
+      "expected_keys": 23632,
+      "ready_sources": 211,
+      "ready_rows": 1477,
+      "ready_keys": 23632,
+      "ready_aliases": 2954,
+      "interior_waveforms": 20678
+    },
+    "focus_faults": {
+      "dark": {
+        "expected_sources": 50,
+        "expected_rows": 55,
+        "expected_keys": 880,
+        "ready_sources": 50,
+        "ready_rows": 55,
+        "ready_keys": 880,
+        "ready_aliases": 110,
+        "interior_waveforms": 770,
+        "vocal": {
+          "expected_sources": 35,
+          "expected_rows": 38,
+          "expected_keys": 608,
+          "ready_sources": 35,
+          "ready_rows": 38,
+          "ready_keys": 608,
+          "ready_aliases": 76,
+          "interior_waveforms": 532
+        }
+      },
+      "xband": {
+        "expected_sources": 102,
+        "expected_rows": 114,
+        "expected_keys": 1824,
+        "ready_sources": 102,
+        "ready_rows": 114,
+        "ready_keys": 1824,
+        "ready_aliases": 228,
+        "interior_waveforms": 1596,
+        "vocal": {
+          "expected_sources": 63,
+          "expected_rows": 72,
+          "expected_keys": 1152,
+          "ready_sources": 63,
+          "ready_rows": 72,
+          "ready_keys": 1152,
+          "ready_aliases": 144,
+          "interior_waveforms": 1008
+        }
+      },
+      "comp": {
+        "expected_sources": 59,
+        "expected_rows": 64,
+        "expected_keys": 1024,
+        "ready_sources": 59,
+        "ready_rows": 64,
+        "ready_keys": 1024,
+        "ready_aliases": 128,
+        "interior_waveforms": 896,
+        "vocal": {
+          "expected_sources": 44,
+          "expected_rows": 48,
+          "expected_keys": 768,
+          "ready_sources": 44,
+          "ready_rows": 48,
+          "ready_keys": 768,
+          "ready_aliases": 96,
+          "interior_waveforms": 672
+        }
+      },
+      "volume": {
+        "expected_sources": 37,
+        "expected_rows": 40,
+        "expected_keys": 640,
+        "ready_sources": 37,
+        "ready_rows": 40,
+        "ready_keys": 640,
+        "ready_aliases": 80,
+        "interior_waveforms": 560,
+        "vocal": {
+          "expected_sources": 28,
+          "expected_rows": 30,
+          "expected_keys": 480,
+          "ready_sources": 28,
+          "ready_rows": 30,
+          "ready_keys": 480,
+          "ready_aliases": 60,
+          "interior_waveforms": 420
+        }
+      }
+    }
+  },
+  "input_releases": {
+    "decision": "C1-198",
+    "manifest_commit": "e283c4a1e182827f13a827f401718ec752c1ad5e",
+    "manifest_path": "docs/v35/sonic_val/pr5_releases.json",
+    "manifest_sha256": "2eb27b343d5e0a98bbbc152e4326483dedcf4b7eb4e94e4ec6e14304ecbf1df0",
+    "groups": [
+      {
+        "shards": [
+          "e001"
+        ],
+        "pr5": {
+          "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1",
+          "version": 1,
+          "path": "val_eval_pr5/manifest.json",
+          "sha256": "2682ef44c8e113bccf707c39eebc7be8334fc6f9c712053f75f9b695d07eb197"
+        },
+        "input_ready_rows": 141,
+        "analysis_input_ready_rows": 141,
+        "delivered_rows": 141,
+        "awaiting_output_rows": 0,
+        "delivered_sources": 24,
+        "delivered_keys": 2256,
+        "analysis_delivered_keys": 2256
+      },
+      {
+        "shards": [
+          "e002",
+          "e003",
+          "e004"
+        ],
+        "pr5": {
+          "ref": "cementtttt/sc203-c3-v34-val-eval-pr5-e002-e004-r1",
+          "version": 1,
+          "path": "val_eval_pr5/manifest.json",
+          "sha256": "bad696280eb3c00ba83b7a4b500f8079ca35663d8a67dfc60060e4d1f6ef7bc4"
+        },
+        "input_ready_rows": 418,
+        "analysis_input_ready_rows": 418,
+        "delivered_rows": 418,
+        "awaiting_output_rows": 0,
+        "delivered_sources": 72,
+        "delivered_keys": 6688,
+        "analysis_delivered_keys": 6688
+      },
+      {
+        "shards": [
+          "e005",
+          "e006",
+          "e007",
+          "e008"
+        ],
+        "pr5": {
+          "ref": "vanthinhh/sc203-c3-v34-val-eval-pr5-e005-e008-r1",
+          "version": 1,
+          "path": "val_eval_pr5/manifest.json",
+          "sha256": "11da8a5ce40c4720270def12b206e58184ca0fe88323600c9a2d86f892f92da9"
+        },
+        "input_ready_rows": 504,
+        "analysis_input_ready_rows": 495,
+        "delivered_rows": 504,
+        "awaiting_output_rows": 0,
+        "delivered_sources": 96,
+        "delivered_keys": 8064,
+        "analysis_delivered_keys": 7920
+      },
+      {
+        "shards": [
+          "e009",
+          "e010",
+          "e011",
+          "e012"
+        ],
+        "pr5": {
+          "ref": "cementtttt/sc203-c3-v34-val-eval-pr5-e009-e012-r1",
+          "version": 1,
+          "path": "val_eval_pr5/manifest.json",
+          "sha256": "737d3deba03658d695e4fbffbfd71720709050dd76db22bc515130a461355889"
+        },
+        "input_ready_rows": 517,
+        "analysis_input_ready_rows": 508,
+        "delivered_rows": 517,
+        "awaiting_output_rows": 0,
+        "delivered_sources": 87,
+        "delivered_keys": 8272,
+        "analysis_delivered_keys": 8128
+      }
+    ],
+    "by_shard": {
+      "e001": {
+        "execution_rows": 141,
+        "delivered_execution_rows": 141,
+        "analysis_rows": 141,
+        "delivered_analysis_rows": 141,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e002": {
+        "execution_rows": 139,
+        "delivered_execution_rows": 139,
+        "analysis_rows": 139,
+        "delivered_analysis_rows": 139,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e003": {
+        "execution_rows": 145,
+        "delivered_execution_rows": 145,
+        "analysis_rows": 145,
+        "delivered_analysis_rows": 145,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e004": {
+        "execution_rows": 134,
+        "delivered_execution_rows": 134,
+        "analysis_rows": 134,
+        "delivered_analysis_rows": 134,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e005": {
+        "execution_rows": 135,
+        "delivered_execution_rows": 135,
+        "analysis_rows": 135,
+        "delivered_analysis_rows": 135,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e006": {
+        "execution_rows": 115,
+        "delivered_execution_rows": 115,
+        "analysis_rows": 115,
+        "delivered_analysis_rows": 115,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e007": {
+        "execution_rows": 137,
+        "delivered_execution_rows": 137,
+        "analysis_rows": 135,
+        "delivered_analysis_rows": 135,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e008": {
+        "execution_rows": 117,
+        "delivered_execution_rows": 117,
+        "analysis_rows": 110,
+        "delivered_analysis_rows": 110,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e009": {
+        "execution_rows": 140,
+        "delivered_execution_rows": 140,
+        "analysis_rows": 133,
+        "delivered_analysis_rows": 133,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e010": {
+        "execution_rows": 110,
+        "delivered_execution_rows": 110,
+        "analysis_rows": 108,
+        "delivered_analysis_rows": 108,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e011": {
+        "execution_rows": 168,
+        "delivered_execution_rows": 168,
+        "analysis_rows": 168,
+        "delivered_analysis_rows": 168,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      },
+      "e012": {
+        "execution_rows": 99,
+        "delivered_execution_rows": 99,
+        "analysis_rows": 99,
+        "delivered_analysis_rows": 99,
+        "missing_analysis_rows": 0,
+        "missing_interior_waveforms": 0
+      }
+    }
+  },
+  "shards": [
+    {
+      "shard_id": "v001",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v001-00bdca14cff9-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "de9f166294d84e76f7a91fc21a8241218a8a3febcda1ec923d1e572bc0e06e12",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 54.18987412600001,
+            "cpu_s": 41.550385049999996,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v002",
+      "expected_keys": 288,
+      "ready_keys": 288,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v002-00bdca14cff9-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "62e0c73b5067a7e1b36a078b96343d2054e91b15a2777f4ba08ef352ea9dd54a",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 252,
+            "new_waveform_bytes": 2663077536,
+            "worker_s": 43.30176255900005,
+            "cpu_s": 33.85661192,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 18,
+        "expected_keys": 288,
+        "ready_sources": 4,
+        "ready_rows": 18,
+        "ready_keys": 288,
+        "ready_aliases": 36,
+        "interior_waveforms": 252,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v003",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v003-00bdca14cff9-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "7b0528a738f7016f6db58f1c79fd2284aadd3ba6c74e05ad6423764778ef73d2",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 55.28283794999999,
+            "cpu_s": 39.580262768,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v004",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v004-00bdca14cff9-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "b884d3037cf2397326651459708f33b520846b8c3a7157380bb469aecce46042",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 60.01201290199998,
+            "cpu_s": 48.255776613,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v005",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v005-00bdca14cff9-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "7449c3dd1800d429690f792e40bc3586c6eca270b3095ebf7a14fc8a0203f0dc",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 59.11062908300005,
+            "cpu_s": 48.20995584400001,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v006",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v006-00bdca14cff9-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "a3984f94b54bbc5ea86409b51ee35b84b75d2c4ed89c5c2521731914b8d6132b",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 42.479231457,
+            "cpu_s": 34.583552588,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v007",
+      "expected_keys": 272,
+      "ready_keys": 272,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v007-00bdca14cff9-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "fc9ad5a674ca0b76ee64f9ff306bbab82ff8981bc577b3c0b2cc01fce99bb1e7",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 238,
+            "new_waveform_bytes": 2515128784,
+            "worker_s": 40.38668305400006,
+            "cpu_s": 30.718310796,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 17,
+        "expected_keys": 272,
+        "ready_sources": 4,
+        "ready_rows": 17,
+        "ready_keys": 272,
+        "ready_aliases": 34,
+        "interior_waveforms": 238,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v008",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v008-00bdca14cff9-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "4315c769f75f334a930b52e084ec1f2094400e5aa3219485802fc25d9024c51f",
+          "status": "PARTIAL",
+          "measured_cost": {
+            "new_waveforms": 98,
+            "new_waveform_bytes": 1035641264,
+            "worker_s": 20.873845138999997,
+            "cpu_s": 16.380632289,
+            "gpu_h": 0
+          }
+        },
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v008-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "92c998e4618c146b2e81cd443c009da0926c93183e68a4981ffb70b85b008346",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 196,
+            "new_waveform_bytes": 2071282528,
+            "worker_s": 30.47250133899999,
+            "cpu_s": 22.903856466,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v009",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v009-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "cf151a6ecabfb7e0f7888664881bd13901a60fccdeabbed14e5651eca381d828",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 39.48458546700002,
+            "cpu_s": 28.696487854,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v010",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v010-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "cfc32142bea90f905aa546e40fd1a2db0c2d930b6eaf4b185d3d69cf533e1467",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 37.39398380399999,
+            "cpu_s": 28.445822106,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v011",
+      "expected_keys": 256,
+      "ready_keys": 256,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v011-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "e3808826dc53c29f81f9dc1dbd4c4080f4e659fe0c819622e4e774353d798653",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 224,
+            "new_waveform_bytes": 2367180032,
+            "worker_s": 41.559522913999984,
+            "cpu_s": 30.60802683,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 16,
+        "expected_keys": 256,
+        "ready_sources": 4,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v012",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v012-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "cf108e38936f39f1cd9247960f3d7b54f0e98df5dfd71ffd2b50d5e8869d561d",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 52.473890566999955,
+            "cpu_s": 40.114786439999996,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v013",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v013-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "c84a014de769af287b1472c1d39a257409f7b20fe82f6973ce46a72925f1d796",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 59.95883258599997,
+            "cpu_s": 48.288474501,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v014",
+      "expected_keys": 256,
+      "ready_keys": 256,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v014-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "2e939349ebb973cfa0bd0516e581cd0f1b2892738b2784f8ca23be686bcec120",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 224,
+            "new_waveform_bytes": 2367180032,
+            "worker_s": 45.58380543699991,
+            "cpu_s": 36.640188786,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 16,
+        "expected_keys": 256,
+        "ready_sources": 3,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v015",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v015-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "708caa2fe0b879de4820a0b9bec2820164421ab5a441f05caa748fc3c85fe180",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 53.340493025,
+            "cpu_s": 40.542433019,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v016",
+      "expected_keys": 272,
+      "ready_keys": 272,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v016-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "dfd420e4cdd1927ec6bf32b0a547eabb14cba2840f1f5313992985aa1d6c3bd0",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 238,
+            "new_waveform_bytes": 2515128784,
+            "worker_s": 43.50101011600003,
+            "cpu_s": 32.655137671,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 17,
+        "expected_keys": 272,
+        "ready_sources": 4,
+        "ready_rows": 17,
+        "ready_keys": 272,
+        "ready_aliases": 34,
+        "interior_waveforms": 238,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v017",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v017-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "21f30bbc63a25dbd96b83998b1c49531ca48dca7d9e3298f837d294532dcf993",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 51.75469996200002,
+            "cpu_s": 38.467083749,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v018",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v018-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "1022d37c139af8e4d2ffd15f2af2fb0282cd8a8fcae6581cc0a99a27f2af103d",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 53.576289691,
+            "cpu_s": 40.693714216,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v019",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v019-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "f69fb59071968bc9e7cd56a6a762147581680e5fdb9d1ec997d4643926055387",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 37.22404986699985,
+            "cpu_s": 27.59600956,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v020",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v020-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "6a81524d76a088d2119d009249bbf9fb116058a18372f1081ce4af7e7e59b121",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 61.50194852300001,
+            "cpu_s": 48.084389362,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v021",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v021-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "112ca5d81c191f20947ddd1f239a1711ab99ca7bde91e0e28bb90c25f2b5224f",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 61.83496933800001,
+            "cpu_s": 48.767606349,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v022",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v022-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "991db36b6264d6902875e5a2b3779e060bb12d7350cb8d7dc73d81d47033fea0",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 58.99825495100001,
+            "cpu_s": 47.746950352,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v023",
+      "expected_keys": 288,
+      "ready_keys": 288,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v023-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "fee7b16b5139f2e0cb067f2cece46dcdd5a622369e741390f24faecc44f7b2b6",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 252,
+            "new_waveform_bytes": 2663077536,
+            "worker_s": 50.522201998000014,
+            "cpu_s": 40.914662672,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 5,
+        "expected_rows": 18,
+        "expected_keys": 288,
+        "ready_sources": 5,
+        "ready_rows": 18,
+        "ready_keys": 288,
+        "ready_aliases": 36,
+        "interior_waveforms": 252,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v024",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v024-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "a4ed6551f981f63ed492f03a7f12b9760c525dffab25da8f1215d73a0efc2725",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 27.970646985000002,
+            "cpu_s": 14.38359502,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v025",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v025-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "8552de78a68432b618d1f03a62d2850bfc45cd84261e3b53f0655ccbc31db1e5",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 39.75232965999999,
+            "cpu_s": 29.072862549,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v026",
+      "expected_keys": 256,
+      "ready_keys": 256,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v026-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "2734c443a65c2ac364fc75fd80d43cda0790ec39d6ab3e1f2fe1fc282551a752",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 224,
+            "new_waveform_bytes": 2367180032,
+            "worker_s": 39.57109316100002,
+            "cpu_s": 29.921660199,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 16,
+        "expected_keys": 256,
+        "ready_sources": 3,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v027",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v027-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "75bc5ee47043da00812f891be8bef7c38e9982f81ef0da15d3611357cfae0fd7",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 52.396193659999994,
+            "cpu_s": 37.826877769,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v028",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v028-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "9b1b48b7139772f930fec33fbb98bc96edf4d23ae3981a1e5e56584d8c8e655a",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 54.91108672400003,
+            "cpu_s": 40.332461521,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v029",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v029-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "a64567e8708ac1d7c628ac835c2b87055d6f8767b421821232840966601ac533",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 56.43309197799999,
+            "cpu_s": 41.50752141,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v030",
+      "expected_keys": 320,
+      "ready_keys": 320,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v030-962c0e92b6db-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "9b5d9a6eac62cf06420c29704e00dc1015e6d07be7f2345d0c6c1631211b2cd2",
+          "status": "PARTIAL",
+          "measured_cost": {
+            "new_waveforms": 126,
+            "new_waveform_bytes": 1331538768,
+            "worker_s": 24.368470020000018,
+            "cpu_s": 17.901286015,
+            "gpu_h": 0
+          }
+        },
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v030-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "cd1a7cdf151f7c7e02b4fb6d0c84175dc79b9174f240ee3c8474012ff9184a2b",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 154,
+            "new_waveform_bytes": 1627436272,
+            "worker_s": 31.65239219,
+            "cpu_s": 22.53806333,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 6,
+        "expected_rows": 20,
+        "expected_keys": 320,
+        "ready_sources": 6,
+        "ready_rows": 20,
+        "ready_keys": 320,
+        "ready_aliases": 40,
+        "interior_waveforms": 280,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v031",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v031-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "a07bb4f195e7eebdbd8cfd82960a109de73fd8a9aa9d7970a278a9d48112de4e",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 18.856040586999995,
+            "cpu_s": 10.600598703000001,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v032",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v032-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "3e02a8aa2f2de0c2dd0f25668e319ec42826d9f8fa50b261dadc676a2197fe35",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 60.361159128,
+            "cpu_s": 47.487393264999994,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v033",
+      "expected_keys": 272,
+      "ready_keys": 272,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v033-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "012a497303c2ca5a1a8d64bf89d65ada1407beea58a0404c3ac80e4e0dc3b673",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 238,
+            "new_waveform_bytes": 2515128784,
+            "worker_s": 46.328294073999984,
+            "cpu_s": 34.478769590999995,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 17,
+        "expected_keys": 272,
+        "ready_sources": 4,
+        "ready_rows": 17,
+        "ready_keys": 272,
+        "ready_aliases": 34,
+        "interior_waveforms": 238,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v034",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v034-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "94fd7306e18e5330bb22b519b379e51c1bf07c0f6c0367b35e152ce2d303968e",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 52.99285389399998,
+            "cpu_s": 39.763689455,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v035",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v035-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "75a19f50b7522e0066c5b86abefbad5081736d17fecc6c9592c80b9437668218",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 39.859072130000015,
+            "cpu_s": 29.297997717999998,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v036",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v036-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "960831665568e3521a4521f4c10ece5774ea346c7717fcfe0229ed5edbb10890",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 52.82206891999999,
+            "cpu_s": 38.599664653,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v037",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v037-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "de4e18254f3a5c96455a5b766fb222eb29cb208fe1cb52315845af607aa46616",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 55.44176807500003,
+            "cpu_s": 40.067525325,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v038",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v038-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "b6290afc11a2147340346c8f572f6ca9f9f1724f911c11a665523391fa2ecf70",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 39.755814636999986,
+            "cpu_s": 28.333905464,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v039",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v039-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "23eebfecf561672a3e0ffb9b55c8c7ae7b290b5f447400fb2956460294f15108",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 38.60345500099993,
+            "cpu_s": 29.495662502,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v040",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v040-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "2dba03e7a8576cfc73593986926bc7309acde6fb1de114c5e36617c8baa73b3f",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 53.601888083999995,
+            "cpu_s": 39.239045747,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v041",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v041-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "0931f3da4b744549068acb408e04068e12c74b59a963727a5780350d8794cfa2",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 41.542291354999975,
+            "cpu_s": 32.290496188000006,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v042",
+      "expected_keys": 256,
+      "ready_keys": 256,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v042-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "3a08e6897db297f6ed4fab98feaa00fea8e23d472dfb2f587afbe392e6365ad9",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 224,
+            "new_waveform_bytes": 2367180032,
+            "worker_s": 41.99875754499999,
+            "cpu_s": 31.225353796,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 16,
+        "expected_keys": 256,
+        "ready_sources": 4,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v043",
+      "expected_keys": 304,
+      "ready_keys": 304,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v043-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "4283c0e41013c9ddb25aa233e20054e35c806cf68d77f2ad12a75f6ce140bcd8",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 266,
+            "new_waveform_bytes": 2811026288,
+            "worker_s": 25.241185668000014,
+            "cpu_s": 13.062089166,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 6,
+        "expected_rows": 19,
+        "expected_keys": 304,
+        "ready_sources": 6,
+        "ready_rows": 19,
+        "ready_keys": 304,
+        "ready_aliases": 38,
+        "interior_waveforms": 266,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v044",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v044-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "9aabd4de98356b7c56c3f212729473945b885f545b0c6c89817dbab47889272f",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 54.985865314999984,
+            "cpu_s": 41.020247054,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v045",
+      "expected_keys": 256,
+      "ready_keys": 256,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v045-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "782ec1bd768ca89a563434451aefce12327e4f6e53a0dc5dc4b88ccba2076ea4",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 224,
+            "new_waveform_bytes": 2367180032,
+            "worker_s": 41.77549939900001,
+            "cpu_s": 30.391768892,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 16,
+        "expected_keys": 256,
+        "ready_sources": 3,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v046",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v046-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "f50b3a819c1259e74416865a53880148d8eceb4b2fa5f4c8f01a8fae7ad13f01",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 54.772025134000046,
+            "cpu_s": 40.046294692,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v047",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v047-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "00dcbc0af35076f930753442df4f63939f898eb6919f6d630221f8fbdd06ac57",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 56.419036898,
+            "cpu_s": 39.148046791,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v048",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v048-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "f4ac45e11b2102bcf56d86ba0ae95418e4af36130866ce0abe047281fd80e5aa",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 43.80832732299996,
+            "cpu_s": 33.991992415,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v049",
+      "expected_keys": 272,
+      "ready_keys": 272,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v049-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "2f8f49ce05a8dfb57a6cb28a9db5358073ad87398cb5f1ca7e65ce996156455d",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 238,
+            "new_waveform_bytes": 2515128784,
+            "worker_s": 44.858192927999994,
+            "cpu_s": 32.657523657,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 17,
+        "expected_keys": 272,
+        "ready_sources": 4,
+        "ready_rows": 17,
+        "ready_keys": 272,
+        "ready_aliases": 34,
+        "interior_waveforms": 238,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v050",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v050-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "41042668eea86f58d6daef7f2a4217cd3cc399d12e399b1a088beff9e491459e",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 64.337303636,
+            "cpu_s": 50.709780326,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v051",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v051-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "a25b56e2f1d028adb577b8214e9948fa78ee6018620f6d65f35a71da5bd257ed",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 60.14675745300002,
+            "cpu_s": 46.945088063,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 5,
+        "expected_rows": 19,
+        "expected_keys": 304,
+        "ready_sources": 5,
+        "ready_rows": 19,
+        "ready_keys": 304,
+        "ready_aliases": 38,
+        "interior_waveforms": 266,
+        "excluded_row_ids": [
+          "1808180_deg2",
+          "1808180_deg4"
+        ],
+        "excluded_expected_keys": 32,
+        "excluded_ready_keys": 32,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v052",
+      "expected_keys": 272,
+      "ready_keys": 272,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v052-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "4306b2d58bb548066a7c7a51b24f143e9b96fbce09d2c7fac566ae3a41f921ee",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 238,
+            "new_waveform_bytes": 2515128784,
+            "worker_s": 42.66505200200001,
+            "cpu_s": 31.121044291,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 17,
+        "expected_keys": 272,
+        "ready_sources": 4,
+        "ready_rows": 17,
+        "ready_keys": 272,
+        "ready_aliases": 34,
+        "interior_waveforms": 238,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v053",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v053-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "71582430611ca5f3e2876e522e9eb570e5389a6208399fd58e57840b9b3d5985",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 28.179143701000015,
+            "cpu_s": 15.171206677,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v054",
+      "expected_keys": 256,
+      "ready_keys": 256,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v054-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "9337212ff6f2fa40a1873dea6d93e8eade3abec6340639218a1a70c3ae5b16e3",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 224,
+            "new_waveform_bytes": 2367180032,
+            "worker_s": 39.509555019000004,
+            "cpu_s": 30.597315716,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 16,
+        "expected_keys": 256,
+        "ready_sources": 4,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v055",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v055-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "fb24b1d6dae532d0ea93e97059936936aef80272beb4c3ee1de8f7fc93c4a204",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 53.993496058999995,
+            "cpu_s": 39.470604445000006,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v056",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v056-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "0a447cfdf8bb49a4f9860e9c8b51fabb8aa7a295c40735189e02bb7a92accdc9",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 45.20888332100003,
+            "cpu_s": 35.520892573000005,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v057",
+      "expected_keys": 288,
+      "ready_keys": 288,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v057-f09cc5c23dcb-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "23aca5fb290c7315cdaff6b1cfb6b9bb6a81d7bd6f31689e59ab304468f7b5ef",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 252,
+            "new_waveform_bytes": 2663077536,
+            "worker_s": 47.83450926400002,
+            "cpu_s": 34.511786545,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 11,
+        "expected_keys": 176,
+        "ready_sources": 3,
+        "ready_rows": 11,
+        "ready_keys": 176,
+        "ready_aliases": 22,
+        "interior_waveforms": 154,
+        "excluded_row_ids": [
+          "1879672_deg1",
+          "1879672_deg2",
+          "1879672_deg3",
+          "1879672_deg4",
+          "1879672_deg5",
+          "1879672_deg6",
+          "1879672_deg7"
+        ],
+        "excluded_expected_keys": 112,
+        "excluded_ready_keys": 112,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v058",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v058-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "9bf5ba7e24d10c808ab95a46f1127ae5b2d0c9afda096285f76a33fadd3dd708",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 50.54617368299998,
+            "cpu_s": 39.209992844,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v059",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v059-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "5e055294055ef3f942f823170c1fec96c999951b9d82e15153aa3a8b08830369",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 52.70252151,
+            "cpu_s": 39.044251292000006,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v060",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v060-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "0d5b890dcab358ab478643f14a098cd547623c5276bba29b1fe943728810cebe",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 43.06454239499999,
+            "cpu_s": 34.038021162999996,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v061",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v061-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "7eb55044c982a5e2eea0dbbd2dafc54c99a6412463d414fee23390aebad495d5",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 65.51870167800001,
+            "cpu_s": 51.749708392,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 2,
+        "expected_rows": 14,
+        "expected_keys": 224,
+        "ready_sources": 2,
+        "ready_rows": 14,
+        "ready_keys": 224,
+        "ready_aliases": 28,
+        "interior_waveforms": 196,
+        "excluded_row_ids": [
+          "1948933_deg1",
+          "1948933_deg2",
+          "1948933_deg3",
+          "1948933_deg4",
+          "1948933_deg5",
+          "1948933_deg6",
+          "1948933_deg7"
+        ],
+        "excluded_expected_keys": 112,
+        "excluded_ready_keys": 112,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v062",
+      "expected_keys": 256,
+      "ready_keys": 256,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v062-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "98586ec497468f889ae75501e19a00dfb5d822f1136c256fe478f246dae2e044",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 224,
+            "new_waveform_bytes": 2367180032,
+            "worker_s": 40.590083246999995,
+            "cpu_s": 30.213775350000002,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 4,
+        "expected_rows": 16,
+        "expected_keys": 256,
+        "ready_sources": 4,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v063",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v063-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "6d45e744e3ec333294c58f10755ba49e787d4c28ef0b53e6bbd2967cba90dfff",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 37.67918532599998,
+            "cpu_s": 27.475941286,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v064",
+      "expected_keys": 272,
+      "ready_keys": 272,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v064-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "c2597e203f2e795ce57028741bff807fccc4cc9d90ad2e8f65f7024817f8270d",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 238,
+            "new_waveform_bytes": 2515128784,
+            "worker_s": 43.88786855400002,
+            "cpu_s": 32.824948247,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 17,
+        "expected_keys": 272,
+        "ready_sources": 3,
+        "ready_rows": 17,
+        "ready_keys": 272,
+        "ready_aliases": 34,
+        "interior_waveforms": 238,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v065",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v065-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "3ec7eb22e41eb561c067019fb872df7a626e5c46d7581c8468419ed62935bbf6",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 40.028613433000004,
+            "cpu_s": 29.802520034,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v066",
+      "expected_keys": 272,
+      "ready_keys": 272,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v066-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "b7c8c64077bfa45f3ac6abf45f69179739bd230fc0eeb50517ced69f904542fd",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 238,
+            "new_waveform_bytes": 2515128784,
+            "worker_s": 43.11597213999994,
+            "cpu_s": 32.472176161,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 5,
+        "expected_rows": 17,
+        "expected_keys": 272,
+        "ready_sources": 5,
+        "ready_rows": 17,
+        "ready_keys": 272,
+        "ready_aliases": 34,
+        "interior_waveforms": 238,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v067",
+      "expected_keys": 272,
+      "ready_keys": 272,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v067-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "43e7144c9d721f2b8b9224d835188818433d4983b12c45133e659bc961c44edc",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 238,
+            "new_waveform_bytes": 2515128784,
+            "worker_s": 43.14536237300001,
+            "cpu_s": 32.182429754,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 5,
+        "expected_rows": 17,
+        "expected_keys": 272,
+        "ready_sources": 5,
+        "ready_rows": 17,
+        "ready_keys": 272,
+        "ready_aliases": 34,
+        "interior_waveforms": 238,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v068",
+      "expected_keys": 288,
+      "ready_keys": 288,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v068-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "13e2651036d97f74c97e7098b5abd3897d5ea802ffb9b228758ccb02badb233a",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 252,
+            "new_waveform_bytes": 2663077536,
+            "worker_s": 46.352607249000016,
+            "cpu_s": 33.896751075,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 16,
+        "expected_keys": 256,
+        "ready_sources": 3,
+        "ready_rows": 16,
+        "ready_keys": 256,
+        "ready_aliases": 32,
+        "interior_waveforms": 224,
+        "excluded_row_ids": [
+          "2137220_deg2",
+          "2137220_deg4"
+        ],
+        "excluded_expected_keys": 32,
+        "excluded_ready_keys": 32,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v069",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v069-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "6d737fe1398dc82a47228f43aa596fbf609aaf5a8f0236c84585f28989165ee9",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 39.483451688,
+            "cpu_s": 28.978590941,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v070",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v070-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "b87b91238d36a0bf57be0e525bd57db96a3f0c3e05dec50c1ad87602e9d44181",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 54.141699802999995,
+            "cpu_s": 39.889191231999995,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v071",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v071-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "de9a7507d28cacb2fa6c2c10d6a48ac5bae6bdff9efeb1df8dbec4e635e8897d",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 52.007653262000076,
+            "cpu_s": 40.145647571,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v072",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v072-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "6612dd0b9e9cd3d7a4cb93e448e3fe147dcd97e25ba1ad7ea903433904d5b9a8",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 52.73379133200001,
+            "cpu_s": 38.799104309,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v073",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v073-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "50b84d8d71b7ffe7710edf243cb1e2a1a82b18639fb96c075dd14695482fa02e",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 54.98224832999995,
+            "cpu_s": 40.2000558,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v074",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v074-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "7ee7969b7aa4e09a5fed4819a3905726f5393b778918fb1b6767b7452ac16b63",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 24.87334774200002,
+            "cpu_s": 14.239256763,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v075",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v075-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "f14534c17d2375c8c5d9072b8f3058dda81a805d8932715d366f13d2036bdbf3",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 26.07785159399998,
+            "cpu_s": 14.754875218,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v076",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v076-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "64c2577c598c21baa84eb65e78800ef20d28ab2ac1f223c0e5bd56d3d084cd12",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 61.79885190899995,
+            "cpu_s": 47.840449591,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v077",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v077-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "651e2aad25e411c0a453ca72c6b978f7c6182181a959eb8e65c05e1ffb4d4f04",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 61.35353481499999,
+            "cpu_s": 47.550619229000006,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v078",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v078-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "89d78a7439930b7c5b118fb342c9ff16360c439247cd52effd744094b5ee0a4c",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 64.82827162000001,
+            "cpu_s": 50.688491658000004,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v079",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v079-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "d3b22ecf63b39f792763061e69dcf359ced41439c8f5c93cbf0b1c3bde1bb68f",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 53.45030790499999,
+            "cpu_s": 39.108090696,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v080",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v080-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "fd22ae72aa5b3327b3c07ebc95bd70340733a432597837e5cac23e9008891c56",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 63.65349981100002,
+            "cpu_s": 49.196192069,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v081",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v081-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "7e617f41ddd4067865716c364cd72288dba3847b4dbca8227dc5383627c0e19b",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 53.57757468300002,
+            "cpu_s": 39.887401402,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v082",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v082-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "f763f248750a6f164fd524eb703bf409deb2e21dd918ee7b09286bba1b7dfe23",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 55.04071721400001,
+            "cpu_s": 40.482466421000005,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v083",
+      "expected_keys": 240,
+      "ready_keys": 240,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v083-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "e3c2106a141710b3d724c8bc419c796ba758a40ec0e18267a5b548df68c3680c",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 210,
+            "new_waveform_bytes": 2219231280,
+            "worker_s": 21.056208757999997,
+            "cpu_s": 11.078223524,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 15,
+        "expected_keys": 240,
+        "ready_sources": 3,
+        "ready_rows": 15,
+        "ready_keys": 240,
+        "ready_aliases": 30,
+        "interior_waveforms": 210,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    },
+    {
+      "shard_id": "v084",
+      "expected_keys": 336,
+      "ready_keys": 336,
+      "missing_row_ids": [],
+      "missing_reasons": {},
+      "manifests": [
+        {
+          "ref": "hoangan269/sc203-c4-v35-val-blend-v084-5b346ac4ab2c-r1",
+          "version": 1,
+          "path": "c4-val-blend/manifest.json",
+          "sha256": "37a1dd9e0476b710b37b2189e1481cf02cb2669ff429598aeefb29d3e1f92659",
+          "status": "FINAL",
+          "measured_cost": {
+            "new_waveforms": 294,
+            "new_waveform_bytes": 3106923792,
+            "worker_s": 55.37463026199998,
+            "cpu_s": 40.395208966,
+            "gpu_h": 0
+          }
+        }
+      ],
+      "analysis_eligibility": {
+        "expected_sources": 3,
+        "expected_rows": 21,
+        "expected_keys": 336,
+        "ready_sources": 3,
+        "ready_rows": 21,
+        "ready_keys": 336,
+        "ready_aliases": 42,
+        "interior_waveforms": 294,
+        "excluded_row_ids": [],
+        "excluded_expected_keys": 0,
+        "excluded_ready_keys": 0,
+        "missing_row_ids": []
+      }
+    }
+  ]
+}

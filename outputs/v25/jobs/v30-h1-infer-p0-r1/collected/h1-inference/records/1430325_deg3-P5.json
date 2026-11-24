@@ -1,0 +1,93 @@
+{
+  "config": {
+    "mode": "CUSTOM",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": false,
+    "stitch": "official",
+    "save_chunks": true,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 10
+  },
+  "geometry": {
+    "hop_length": 2048,
+    "chunk_size": 1320960,
+    "overlap": 440320,
+    "stride": 880640
+  },
+  "input_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1320960,
+  "starts": [
+    0,
+    880640
+  ],
+  "strict_coverage_starts": [
+    0,
+    880640
+  ],
+  "n_chunks": 2,
+  "decoded_frames": [
+    1320960,
+    1320960
+  ],
+  "timings": {
+    "vae_encode_s": 5.935124647999999,
+    "inference_s": 3.455055138999967,
+    "vae_decode_s": 3.6743484349999562,
+    "io_s": 0.1827102459999992,
+    "carry_encode_s": 0.9580719450000288,
+    "stitch_s": 0.011523857999975462
+  },
+  "trace": [
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.3056774437427521,
+      "peak": 1.3915972709655762,
+      "clamp_hits": 978,
+      "over_range": 978,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 1,
+      "input_start": 880640,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.15194880962371826,
+      "peak": 1.1586753129959106,
+      "clamp_hits": 14,
+      "over_range": 14,
+      "nonfinite": 0
+    }
+  ],
+  "wall_s": 14.219403895000028,
+  "export_s": 0.0867510890000176,
+  "pipeline_s_including_export": 14.306154984000045,
+  "final_unused_carry_preserved": true,
+  "output_length_rule": "PR5 native crossfade and exact full-input trim; no hidden underflow",
+  "run_id": "bbd3663308124239baefa87fd1d68780"
+}

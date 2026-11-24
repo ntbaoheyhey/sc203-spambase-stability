@@ -1,0 +1,53 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-k1-long-stage-r2",
+  "code_commit": "62741cbaf01a9d9dee66c63edd99a116b86acc39",
+  "inputs": [
+    {
+      "ref": "outputs/v25/cohorts/k1_long_proxy4.json",
+      "sha256": "5309469149cbe05866d8ad69780fe93887d68c5889ac38eb27d49d99eb7e9598"
+    }
+  ],
+  "source_hashes": {
+    "k1_stage_worker.py": "a86b81d9958d0e99e98bef704cb3e8993f4e624970fcb5c00e8c41a6ddfa5e93",
+    "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
+  },
+  "script_sha256": "cc3db8a99d5fde1ff71275f58c3d8bce279090f88086d965066f5c74f4fd8016",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/k1-long-stage-r2/collected/k1-long-stage/network-events.jsonl",
+      "bytes": 118,
+      "sha256": "53e3792432e2776ea92667dc5e6f7319b7c513acffeb88fd83a3d4c68312de2d"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-long-stage-r2/collected/k1-long-stage/per_item.jsonl",
+      "bytes": 9762,
+      "sha256": "428d9af9911167eee3f87803bbd9498a34666fb61cde3da666061888bd52905c"
+    },
+    {
+      "path": "outputs/v25/jobs/k1-long-stage-r2/collected/k1-long-stage/result.json",
+      "bytes": 11884,
+      "sha256": "4a0bfd76e97a70f03f4c8afeacb1fc6a98df0796488e4905b6288a6993c378b7"
+    }
+  ],
+  "start_utc": "2026-11-15T12:32:34.857348+00:00",
+  "end_utc": "2026-11-15T12:36:08.449508+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.021598365449166674,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 1800,
+  "attempt": 2,
+  "created_utc": "2026-11-15T12:31:56.851579+00:00",
+  "result_path": "k1-long-stage/result.json",
+  "collect_roots": [
+    "k1-long-stage",
+    "runtime-lock.json"
+  ],
+  "retry_of": "lquangnhtt/sc203-v25-k1-long-stage-r1",
+  "retry_reason": "PLATFORM: HF metadata HTTP 503 on all three requests",
+  "version": 1,
+  "kernel_id": 145193208,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T12:36:01.973301+00:00"
+}

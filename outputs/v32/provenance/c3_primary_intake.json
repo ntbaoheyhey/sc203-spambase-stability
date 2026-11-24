@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-20T02:38:55.927881+00:00",
+  "status": "ACCEPTED_PARTIAL_VERIFICATION",
+  "lane_commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+  "result_sha256": "9cabbd76607c1cd7aeaada756fa0b205709304baad131ec38e2dafcf0374b37f",
+  "sources": [
+    {
+      "lane": "C3",
+      "commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+      "path": "docs/lanes/c3/PRIMARY_VERIFICATION.md",
+      "sha256": "a5b2ac47bcea2afbb6deafb7cd836ba98aa4ed1fc4fe3eecc95abddb768b4e12",
+      "bytes": 3047
+    },
+    {
+      "lane": "C3",
+      "commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+      "path": "outputs/lanes/c3/provenance/primary_verified.json",
+      "sha256": "dabb35e2c3f0653aca0ea48a84d05a96b35c0d3b785be768b577e70feabb0fd6",
+      "bytes": 700
+    },
+    {
+      "lane": "C3",
+      "commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+      "path": "outputs/lanes/c3/jobs/c3-primary-r1/collected/c3-primary/result.json",
+      "sha256": "9cabbd76607c1cd7aeaada756fa0b205709304baad131ec38e2dafcf0374b37f",
+      "bytes": 345623
+    }
+  ],
+  "verified_summary": {
+    "scalar_counts": {
+      "k1": 12,
+      "h1": 72
+    },
+    "k1_runtime_mc_matches": 7,
+    "h1_runtime_exact_matches": 6,
+    "h1_structural_sources": 64,
+    "h2_checks": 42,
+    "h2_table_entries": 36,
+    "h2_metadata_checks": 6,
+    "h5_endpoints": 12,
+    "h5_target_family": 6
+  },
+  "not_verified": [
+    "independent FAD / complete five-gate WIN",
+    "V3 waveform rescoring",
+    "V4 test60 independent recomputation",
+    "H3/H4/H7/H2-Q and manuscript verification"
+  ],
+  "review_scope": "C1 checked committed byte hashes, result flags/counts and documented limits; C3 arithmetic ran on Kaggle, not recomputed by C1",
+  "science_executed_locally": false,
+  "original_verdicts_changed": false,
+  "lane_merge": false
+}

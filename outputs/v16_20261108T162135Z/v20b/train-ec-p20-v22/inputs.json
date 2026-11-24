@@ -1,0 +1,128 @@
+{
+  "account": "aajayagh",
+  "partition": 20,
+  "cache": {
+    "phase_r_analysis": {
+      "path": "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json",
+      "sha256": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac"
+    },
+    "phase_r_audit": {
+      "path": "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/audit.json",
+      "sha256": "882f597f645c27ec9da39e43d9553d7e561139152da2aa2812e9c8006bd2a583"
+    },
+    "manifest": {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-train.json",
+      "sha256": "3f9bc24d3fd64298013de6f7bdcdab4a9d96affedfff1391732bf6d1b7e73e6e"
+    },
+    "expected_lfs": {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-lfs-v2/expected.json",
+      "sha256": "84f0a132fb2e7d3face967384a4b315254f2807f192d02ac7a773c17dc5c70da"
+    },
+    "audio_result": {
+      "path": "outputs/v16_20261108T162135Z/v20b/train-audio-p20-v22/collected/train-audio/result.json",
+      "sha256": "d2616d6b80eb70b3dcdf54aee795c360127d03bd3c1a3602d9d4b06843998b28"
+    },
+    "audio_logical_root": ".",
+    "source_ids": [
+      "1168787",
+      "1186203",
+      "1273947",
+      "1396148",
+      "1441416",
+      "1441457",
+      "1441461",
+      "1447877",
+      "1549504",
+      "1549905",
+      "1558770",
+      "1586625",
+      "1666847",
+      "1666940",
+      "1721307",
+      "1722565",
+      "1833842",
+      "1891765",
+      "1891977",
+      "1892015",
+      "1968408",
+      "1977017",
+      "1988023",
+      "2002172",
+      "2023561",
+      "2154337",
+      "2154568",
+      "236310",
+      "472221"
+    ]
+  },
+  "model_files": {
+    "vae_config": {
+      "bytes": 350,
+      "sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9",
+      "name": "vae__vae__config.json"
+    },
+    "vae_weights": {
+      "bytes": 624490240,
+      "sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+      "name": "vae__vae__diffusion_pytorch_model.safetensors"
+    }
+  },
+  "model_evidence": {
+    "path": "outputs/v16_20261108T162135Z/v21/baseline-shared-assets-v2/aajayagh/asset-mapping.json",
+    "sha256": "91256c7aa67e2c9cec657ed586a823a8c0926945257f69c3c5cbbdb0f0a9561a"
+  },
+  "original_collection": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-audio-p20-v22/metadata-collection.json",
+    "sha256": "0b6ff36ed05dfcbed50bca951e4e36633328bb4e9ab27b5aae8e0f8145805854"
+  },
+  "gate_archive": {
+    "name": "f0-gate-evidence.bin",
+    "source": ".qa/v21/f0-gate-evidence-v22.bin",
+    "bytes": 29107569,
+    "sha256": "73939725e15ebc8481f52530b4880e8f9f238b89f51c41c61d5f6e22219a4a48"
+  },
+  "gate_members": {
+    "name": "f0-members.json",
+    "source": "outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/f0-members.json",
+    "bytes": 6415,
+    "sha256": "18b490ad2c857d68cc97bcd87f4004b3d9572db40ac44713f60700989cd07eb6"
+  },
+  "source_hashes": {
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "stage_original_metadata_v22.py": "b0ec54094f97a6981db9885da12e235615451b69ab9051b50d6e04152ac80ee1",
+    "train_ec_owner_v22.py": "5d44455487193fa266d94e0039bf8053fc07945b9d41c3530156411b996efaf2",
+    "test_train_ec_owner_v22.py": "527a0f2567e37675bbf54dd3950d62d623db3deddbc3eb509ca11ca4d6952359",
+    "tests/v21/test_fgd_clean_cache.py": "c286322065ee562ed6288aee70e74dd1ce5bb5ea43d914d643c45f17d0df7acc",
+    "sonic_panel/__init__.py": "ccf415f2c6c893570e754fe3fddad7cc563eb0d7dc572d898b0408a0fd7e334a",
+    "sonic_panel/fgd_contracts.py": "bd88f22cf74a48d575e0fb3cb04495ca1774d98ef9f7c4e79328d4420a41a576",
+    "sonic_panel/fgd_clean_cache.py": "f482c92ba29a20232f3c14c3dd38af00cff0d25fdb6445bc17577ec9fcb497f8",
+    "tests/v21/test_fgd_train_audio.py": "b8722824753f14acb1671f8c805fe81326705acf6190a6f49e42ef56fd0b5584",
+    "sonic_panel/fgd_train_audio.py": "b2324db3584e41db9aea8c6e9bcd733808ad4adc11c52714e5fab9189d721dbb",
+    "sonic_panel/fgd_train_shards.py": "9d3c8797da19b9ec36a89fbec32eeb750850b1b3f82ff4985506ee22a2c89d8d",
+    "outputs/v16_20261108T162135Z/v20b/train-audio-p20-v22/collected/train-audio/result.json": "d2616d6b80eb70b3dcdf54aee795c360127d03bd3c1a3602d9d4b06843998b28"
+  },
+  "test_modules": [
+    "test_fgd_clean_cache",
+    "test_train_ec_owner_v22"
+  ],
+  "expected_tests": 11,
+  "per_source_bound_seconds": 129,
+  "max_worker_seconds": 4641,
+  "original_timing": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-ec-p21-r1-v22/collected/train-ec-owner/result.json",
+    "sha256": "543ddce125d6ca48c62ef685af1216337b441db041dfbbeceba135ad0cca90ad"
+  },
+  "original_cache_runtime": {
+    "path": "outputs/v16_20261108T162135Z/v20b/bootstrap-fgd-train-cache/collected/fgd-train-cache-bootstrap/result.json",
+    "sha256": "a1435e02de8c23115226e9ba21ffa9df361d301a1757a4e62205be37483a4ce2"
+  },
+  "offline_bootstrap": {
+    "account": "aajayagh",
+    "archive_sha256": "9d2fd976c0eb7c40f5117d591c295579a80a03c248237f1f917d6afd137ce352",
+    "archive_size": 25876480,
+    "expected_sha256": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "purpose": "Pinned bootstrap/import check only; no audio/models/metrics"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "status": "COMPLETE_C4_MSR_CLAP",
+  "all_pass": true,
+  "tests": {
+    "deterministic_embedding": true,
+    "official_function_parity": true,
+    "self_fad_noise_floor": true,
+    "paired_cohort_finite": true,
+    "single_stereo_clip_excluded": true,
+    "missing_channel_rejected": true,
+    "duplicate_channel_rejected": true
+  },
+  "observations": {
+    "max_official_embedding_absolute_error": 0.0
+  },
+  "self_fad": {
+    "metric": "msrkit_fad_clap",
+    "status": "VALID",
+    "value": -2.5523769031738233e-07,
+    "source_count": 2,
+    "embedding_rows": [
+      4,
+      4
+    ],
+    "dimension": 512,
+    "embedding_id": "msrkit_transformers_clap_htsat_unfused_stereo_channels",
+    "small_sample_warning": true,
+    "cohort_parity": "NOT_VALIDATED",
+    "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "source_ids": [
+      "1430325",
+      "1622914"
+    ],
+    "preprocessing_id": "c4_paired_seed_rand_trunc_padding_true_v1",
+    "model_revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a",
+    "channel_count": 2,
+    "published_challenge_parity": "NOT_VALIDATED"
+  },
+  "train_diagnostic_fad": {
+    "metric": "msrkit_fad_clap",
+    "status": "VALID",
+    "value": 0.02430858803120494,
+    "source_count": 2,
+    "embedding_rows": [
+      4,
+      4
+    ],
+    "dimension": 512,
+    "embedding_id": "msrkit_transformers_clap_htsat_unfused_stereo_channels",
+    "small_sample_warning": true,
+    "cohort_parity": "NOT_VALIDATED",
+    "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "source_ids": [
+      "1430325",
+      "1622914"
+    ],
+    "preprocessing_id": "c4_paired_seed_rand_trunc_padding_true_v1",
+    "model_revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a",
+    "channel_count": 2,
+    "published_challenge_parity": "NOT_VALIDATED"
+  },
+  "source_hashes": {
+    "src/lanes/c4/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c4/eval/msr_clap.py": "83575c74b656c222efe4e69cda0ce80b7c1f89e00fcb7734a5eb218246a9626f",
+    "src/lanes/c4/eval/msr_clap_pin.json": "097138582981836e9b455912208d7896d6f17518c13893a800cc8cf96474bca3",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c4/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c4/eval/vendor/msrkit/LICENSE": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1",
+    "scripts/lanes/c4/msr_clap_worker.py": "4f8f2995ba0ce1b6a8f26ccd1e9be28737202e4dff4951c3ece06df4db22ea65"
+  },
+  "source_ids": [
+    "1430325",
+    "1622914"
+  ],
+  "model_pin": {
+    "utc": "2026-11-20T02:47:53.218282+00:00",
+    "repo": "laion/clap-htsat-unfused",
+    "revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "filename": "README.md",
+        "bytes": 4454,
+        "sha256": "3542c5c4ce25e7868f2c9c97c16229d876bd8d02049e1e0f4d7675da0e5b5db6",
+        "hash_source": "public small source/config bytes"
+      },
+      {
+        "filename": "config.json",
+        "bytes": 5390,
+        "sha256": "9efb9557bc804f2ca6e394486af2e45dfed0b18554909735a99c6220b84e4288",
+        "hash_source": "public small source/config bytes"
+      },
+      {
+        "filename": "merges.txt",
+        "bytes": 456356,
+        "sha256": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862",
+        "hash_source": "public small source/config bytes"
+      },
+      {
+        "filename": "preprocessor_config.json",
+        "bytes": 541,
+        "sha256": "9739f58296aa6f9ac18008fd0150fb2649bc554985fbde86d0a4041c882ac753",
+        "hash_source": "public small source/config bytes"
+      },
+      {
+        "filename": "pytorch_model.bin",
+        "bytes": 614525833,
+        "sha256": "1cd3c601bc4afe0fa87be3de4c13dd2cfadd249fac1e29acf74a9b296c3219bb",
+        "hash_source": "Hugging Face LFS metadata; not downloaded locally"
+      },
+      {
+        "filename": "special_tokens_map.json",
+        "bytes": 280,
+        "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+        "hash_source": "public small source/config bytes"
+      },
+      {
+        "filename": "tokenizer.json",
+        "bytes": 2108746,
+        "sha256": "77ef92283d67f0d97e1454909a964afcbfa2019f0fb9f18f8e88d5c25c3ba729",
+        "hash_source": "public small source/config bytes"
+      },
+      {
+        "filename": "tokenizer_config.json",
+        "bytes": 384,
+        "sha256": "377f91458f7729a4574a84c77bdce67dbc3c58c1a345a29bbf8c4eb1307948a3",
+        "hash_source": "public small source/config bytes"
+      },
+      {
+        "filename": "vocab.json",
+        "bytes": 798293,
+        "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e",
+        "hash_source": "public small source/config bytes"
+      }
+    ],
+    "transformers_version": "4.57.1",
+    "transformers_sources": [
+      {
+        "filename": "feature_extraction_clap.py",
+        "sha256": "c90bb43ccccc3027c868fe5938fdd5a0d1821d8edabaa6d92ce2e7675916d43f",
+        "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/clap/feature_extraction_clap.py"
+      },
+      {
+        "filename": "modeling_clap.py",
+        "sha256": "66970fc0050277e848c00bfb62509faeb66404599fc52ca1cc9bf90ef22e9755",
+        "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/clap/modeling_clap.py"
+      },
+      {
+        "filename": "processing_clap.py",
+        "sha256": "9054743683bebb29fa172d5fac91ebe96cd05a970e2abec85c0e2ba5528f1a1f",
+        "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/clap/processing_clap.py"
+      }
+    ],
+    "embedding_id": "msrkit_transformers_clap_htsat_unfused_stereo_channels",
+    "preprocessing_id": "c4_paired_seed_rand_trunc_padding_true_v1",
+    "msrkit_commit": "70b715d9f543993d458a6f5fa1600c8b9b2b1c35",
+    "challenge_published_parity": "NOT_VALIDATED"
+  },
+  "embedding_sha256": "3ff4758b5534d3f7b2d07e741441fb44947063365e3112b7ed1239f0c4ab5cc1",
+  "setup_s": 82.218713804,
+  "wall_s": 88.55110429600006,
+  "gpu_h": 0,
+  "device": "cpu",
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "transformers": "4.57.1"
+  },
+  "scientific_gate": false,
+  "training_steps": 0,
+  "official_split": "train",
+  "limitations": [
+    "Two-source FAD is only a runtime control, not a reliable quality estimate",
+    "Paired deterministic crop seed is a declared C4 policy; published MSR parity unknown",
+    "This CLAP representation differs from C1 lukewys/laion_clap"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "utc": "2026-11-20T02:49:23.680742+00:00",
+  "checks": [
+    {
+      "file": "A3_D1_STATISTICS_METHOD_SOURCES.md",
+      "row": "1",
+      "status": "PARTIAL",
+      "conclusion": "Small-sample percentile undercoverage is supported; a universal instruction to use BCa is not established by this passage. Preserve locked analysis and label alternative intervals post hoc.",
+      "source": "https://arxiv.org/pdf/1411.5279v1",
+      "locator": "Sections5.2–5.3, printed pp49–50; 83-page preprint, not journal page381",
+      "opened_date": "2026-11-20",
+      "import_sha256": "2168cea623c8eb43e444c1500d6c95d392c742b14a4bb602c84d679b4f699f08"
+    },
+    {
+      "file": "A3_D1_STATISTICS_METHOD_SOURCES.md",
+      "row": "3",
+      "status": "SUPPORTED",
+      "conclusion": "14982 replicates pertains to the stated probability-scale precision target for a 2.5% quantile; it is not a universal bootstrap minimum.",
+      "source": "https://arxiv.org/pdf/1411.5279v1",
+      "locator": "Section3.6, printed p30",
+      "opened_date": "2026-11-20",
+      "import_sha256": "2168cea623c8eb43e444c1500d6c95d392c742b14a4bb602c84d679b4f699f08"
+    },
+    {
+      "file": "A3_D1_STATISTICS_METHOD_SOURCES.md",
+      "row": "8",
+      "status": "SUPPORTED_WITH_QUALIFICATION",
+      "conclusion": "Holm strongly controls familywise error with valid input p-values under arbitrary dependence and weakly dominates Bonferroni; strict improvement is not guaranteed for every dataset.",
+      "source": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html",
+      "locator": "Details and Holm1979 reference",
+      "opened_date": "2026-11-20",
+      "import_sha256": "2168cea623c8eb43e444c1500d6c95d392c742b14a4bb602c84d679b4f699f08"
+    },
+    {
+      "file": "A3_D2_METRIC_VALIDITY_FACTS.md",
+      "row": "1",
+      "status": "SUPPORTED",
+      "conclusion": "FAD sample-size bias and differing rates across models/embeddings are reported; do not infer universal finite-sample thresholds.",
+      "source": "https://arxiv.org/html/2311.01616v2",
+      "locator": "Section3.3",
+      "opened_date": "2026-11-20",
+      "import_sha256": "971ead92e0c403006581040c183125437ad61f11c0d833dab99828ef9c6f4d0e"
+    },
+    {
+      "file": "A3_D2_METRIC_VALIDITY_FACTS.md",
+      "row": "6",
+      "status": "UNVERIFIED_MINIMUM",
+      "conclusion": "The cited sources do not establish the claimed universal N>=1000 requirement. Covariance rank is an algebraic concern distinct from a validated reliability cutoff. Require an exact primary passage or remove the numerical minimum.",
+      "source": "https://arxiv.org/html/2311.01616v2 ; https://www.isca-archive.org/interspeech_2019/kilgour19_interspeech.pdf",
+      "locator": "Gui3.3; Kilgour FAD formulation",
+      "opened_date": "2026-11-20",
+      "import_sha256": "971ead92e0c403006581040c183125437ad61f11c0d833dab99828ef9c6f4d0e"
+    },
+    {
+      "file": "A3_D2_METRIC_VALIDITY_FACTS.md",
+      "row": "7",
+      "status": "CORRECTION_REQUIRED",
+      "conclusion": "The v3 paper describes gammatone/ERB analysis; this does not support the claimed21 Bark bands. The cited ACM venue/DOI must be reconciled with the actual v3 QoMEX paper.",
+      "source": "https://arxiv.org/pdf/2004.09584",
+      "locator": "SectionIII-A, printed p4",
+      "opened_date": "2026-11-20",
+      "import_sha256": "971ead92e0c403006581040c183125437ad61f11c0d833dab99828ef9c6f4d0e"
+    },
+    {
+      "file": "A3_D3_REFERENCE_AUDIT.md",
+      "row": "4",
+      "status": "BIB_FIELDS_MATCH",
+      "conclusion": "Audiobox title, thirteen-author list, year and v1 identity match the local BibTeX entry and primary paper. This check does not certify its claimed absence of all restoration benchmarks.",
+      "source": "https://arxiv.org/html/2502.05139v1",
+      "locator": "Title/author block; docs/v29/paper_core_references.bib entry tjandra2025audiobox",
+      "opened_date": "2026-11-20",
+      "import_sha256": "d83949b9d4da925c2da031cdac56a2e85db29ed131c4f12996ec7505d4ef7138"
+    },
+    {
+      "file": "A3_D3_REFERENCE_AUDIT.md",
+      "row": "15",
+      "status": "BIB_FIELDS_MATCH",
+      "conclusion": "Implementation Matters title, seven-author list,2020 and ICLR-version note match arXiv and the local BibTeX.",
+      "source": "https://arxiv.org/abs/2005.12729",
+      "locator": "Metadata and comments; engstrom2020implementation",
+      "opened_date": "2026-11-20",
+      "import_sha256": "d83949b9d4da925c2da031cdac56a2e85db29ed131c4f12996ec7505d4ef7138"
+    },
+    {
+      "file": "A3_D3_REFERENCE_AUDIT.md",
+      "row": "17",
+      "status": "BIB_FIELDS_MATCH",
+      "conclusion": "mir_ref author spelling Christos Plachouras, Pablo Alonso-Jimenez, Dmitry Bogdanov agrees with primary metadata and the local BibTeX; workshop identity agrees. Earlier handoff spelling concern is withdrawn.",
+      "source": "https://arxiv.org/abs/2312.05994",
+      "locator": "Metadata/comments/history; plachouras2023mirref",
+      "opened_date": "2026-11-20",
+      "import_sha256": "d83949b9d4da925c2da031cdac56a2e85db29ed131c4f12996ec7505d4ef7138"
+    },
+    {
+      "file": "A3_D4_ISMIR_REVIEW_AND_REPRO_GUIDELINES.md",
+      "row": "2",
+      "status": "SUPPORTED",
+      "conclusion": "ISMIR2026 uses six pages of scientific content including figures/tables. This is not a confirmed2027 rule.",
+      "source": "https://ismir2026.ismir.net/authors/author-guidelines",
+      "locator": "Submission Requirements: Paper Length",
+      "opened_date": "2026-11-20",
+      "import_sha256": "69234ca508f60666561e03b0d8a13d4a462c0b5448bcfe940f54f7c2287586c7"
+    },
+    {
+      "file": "A3_D4_ISMIR_REVIEW_AND_REPRO_GUIDELINES.md",
+      "row": "3",
+      "status": "SUPPORTED",
+      "conclusion": "Additional pages are limited to references and optional ethics/AI statements; acknowledgements only after acceptance. PDF appendices are disallowed.",
+      "source": "https://ismir2026.ismir.net/authors/author-guidelines",
+      "locator": "Submission Requirements: Paper Length and Anonymity",
+      "opened_date": "2026-11-20",
+      "import_sha256": "69234ca508f60666561e03b0d8a13d4a462c0b5448bcfe940f54f7c2287586c7"
+    },
+    {
+      "file": "A3_D4_ISMIR_REVIEW_AND_REPRO_GUIDELINES.md",
+      "row": "9",
+      "status": "CORRECTION_REQUIRED",
+      "conclusion": "Disclosure is not mandatory for every AI use: programming aids and editing-only use are exempt. Literature synthesis/result analysis and substantive methodological use require disclosure. SC203 author-side analysis falls in the latter scope.",
+      "source": "https://ismir2026.ismir.net/ai-usage-policy",
+      "locator": "Authors paragraphs1–2 and FAQ1/3",
+      "opened_date": "2026-11-20",
+      "import_sha256": "69234ca508f60666561e03b0d8a13d4a462c0b5448bcfe940f54f7c2287586c7"
+    },
+    {
+      "file": "metric_validity_primary.md",
+      "row": "MVP-01",
+      "status": "PARTIAL",
+      "conclusion": "Table4 supports PQ correlations0.587 with GT-PQ and0.464 with OVL; Section4.2.2 supports500 samples/100 natural/400 generated and10 raters. It does not prove a global never-tested-on-restoration claim.",
+      "source": "https://arxiv.org/html/2502.05139v1",
+      "locator": "Table4 and Section4.2.2",
+      "opened_date": "2026-11-20",
+      "import_sha256": "75012ffc5046944a65e9aa5ad293abedfdcdbf70ab1a6e4ee188eca4a1c9fbea"
+    },
+    {
+      "file": "metric_validity_primary.md",
+      "row": "MVP-04",
+      "status": "PARTIAL",
+      "conclusion": "The3–10s active-segment advice is in the original paper. It concerns the described silence/averaging issues; the paper also discusses thresholding improvements, so do not claim every v3 tail is unassessable.",
+      "source": "https://arxiv.org/pdf/2004.09584",
+      "locator": "SectionII-B, printed p4 preceding SectionIII",
+      "opened_date": "2026-11-20",
+      "import_sha256": "75012ffc5046944a65e9aa5ad293abedfdcdbf70ab1a6e4ee188eca4a1c9fbea"
+    },
+    {
+      "file": "metric_validity_primary.md",
+      "row": "MVP-10",
+      "status": "SUPPORTED_WITH_QUALIFICATION",
+      "conclusion": "Five-team ranking agreement is reported. Objective evaluation used non-blind data and subjective evaluation used different blind data; this is not a paired clip-level validation or a universal metric correlation.",
+      "source": "https://arxiv.org/html/2601.04343",
+      "locator": "Sections2.1–2.2 and3; Tables1–2",
+      "opened_date": "2026-11-20",
+      "import_sha256": "75012ffc5046944a65e9aa5ad293abedfdcdbf70ab1a6e4ee188eca4a1c9fbea"
+    }
+  ],
+  "claims_per_file": 3,
+  "correction_round": 1
+}

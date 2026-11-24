@@ -1,0 +1,107 @@
+[
+  {
+    "sample_id": "1825567_deg2",
+    "source_id": "1825567",
+    "branch": "input",
+    "checks": [
+      {
+        "metric": "ssim",
+        "actual": 0.9357385655285034,
+        "expected": 0.9357385646649237,
+        "abs_error": 8.63579763255018e-10,
+        "passed": true
+      },
+      {
+        "metric": "kl_x1000",
+        "actual": 0.24602620396763086,
+        "expected": 0.24601933360099792,
+        "abs_error": 6.870366632938385e-06,
+        "passed": false
+      },
+      {
+        "metric": "punch",
+        "actual": 0.13588927813202756,
+        "expected": 0.13588927813202734,
+        "abs_error": 2.220446049250313e-16,
+        "passed": true
+      },
+      {
+        "metric": "pq",
+        "actual": 6.520543575286865,
+        "expected": 6.520547389984131,
+        "abs_error": 3.814697265625e-06,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "sample_id": "1825567_deg2",
+    "source_id": "1825567",
+    "branch": "vae",
+    "checks": [
+      {
+        "metric": "ssim",
+        "actual": 0.5576602437015846,
+        "expected": 0.5576602332778533,
+        "abs_error": 1.0423731322539709e-08,
+        "passed": true
+      },
+      {
+        "metric": "kl_x1000",
+        "actual": 0.7024178048595786,
+        "expected": 0.7024154663085938,
+        "abs_error": 2.3385509848594666e-06,
+        "passed": false
+      },
+      {
+        "metric": "punch",
+        "actual": 0.07252958582254299,
+        "expected": 0.07252958582254321,
+        "abs_error": 2.220446049250313e-16,
+        "passed": true
+      },
+      {
+        "metric": "pq",
+        "actual": 6.452052593231201,
+        "expected": 6.452055931091309,
+        "abs_error": 3.337860107421875e-06,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "sample_id": "1825567_deg2",
+    "source_id": "1825567",
+    "branch": "sonicmaster",
+    "checks": [
+      {
+        "metric": "ssim",
+        "actual": 0.570858830632084,
+        "expected": 0.5708588067304061,
+        "abs_error": 2.390167785915054e-08,
+        "passed": true
+      },
+      {
+        "metric": "kl_x1000",
+        "actual": 0.43945491779595613,
+        "expected": 0.4395488202571869,
+        "abs_error": 9.390246123075485e-05,
+        "passed": false
+      },
+      {
+        "metric": "punch",
+        "actual": 0.022925662332801577,
+        "expected": 0.022925662332801577,
+        "abs_error": 0.0,
+        "passed": true
+      },
+      {
+        "metric": "pq",
+        "actual": 6.9981465339660645,
+        "expected": 6.998149871826172,
+        "abs_error": 3.337860107421875e-06,
+        "passed": true
+      }
+    ]
+  }
+]

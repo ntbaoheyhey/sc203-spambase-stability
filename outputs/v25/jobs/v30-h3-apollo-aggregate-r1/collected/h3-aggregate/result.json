@@ -1,0 +1,658 @@
+{
+  "status": "COMPLETE_H3_MODEL_AGGREGATE",
+  "study": "H3",
+  "model": "apollo",
+  "source_pin_sha256": "fce10a2fc53a5c0429a6601adefe810a4eee35be665e0d138263dd2e4d70a877",
+  "source_ids": [
+    "1430325",
+    "1622914",
+    "890569",
+    "1718641",
+    "2063159",
+    "1342380",
+    "1341421",
+    "1238649",
+    "2036622",
+    "1470877",
+    "1919656",
+    "1885277",
+    "2026464",
+    "1355330",
+    "1808120",
+    "1307788"
+  ],
+  "n_sources": 16,
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "pinned_fad.py": "1254703c13b182adb00cce42bba755181cb0d40c93f146b050abbd9f2524e1be",
+    "h3_aggregate_worker.py": "7e8742c6bdcb167ffc62373569f04d40920da0df0b6f53c805c25b2756c61114",
+    "package_h3.py": "2c55e2b184e50e22cf26f3509bbcaee29f5359d6047e77798b97227f3cad2392"
+  },
+  "cohort_sha256": "37abaaafa22f98f9f4d1355170be894c7211640296c9a358c20dcecd4e9e33b0",
+  "prereg_sha256": "f41dabf60b6a2b9c6691e298a710e89a27013e8422d5770532abad6796afccb2",
+  "evaluator_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+  "bootstrap_draws": 10000,
+  "seed": 20261119,
+  "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+  "official_split": "train",
+  "fresh_test_accessed": false,
+  "embedding_transport": false,
+  "verdict": "NULL_STRUCTURAL_IDENTICAL_PLAN",
+  "decisions": {
+    "apollo": {
+      "raw": {
+        "verdict": "NULL",
+        "winning_endpoints": [],
+        "whole_noninferiority": {
+          "pq": true,
+          "visqol": true,
+          "mel_ssim": true,
+          "kl": true,
+          "fad": true
+        },
+        "margins": {
+          "pq": -0.05,
+          "visqol": -0.02,
+          "mel_ssim": -0.005,
+          "kl": 0.05,
+          "fad": 0.02
+        }
+      },
+      "aligned": {
+        "verdict": "NULL",
+        "winning_endpoints": [],
+        "whole_noninferiority": {
+          "pq": true,
+          "visqol": true,
+          "mel_ssim": true,
+          "kl": true,
+          "fad": true
+        },
+        "margins": {
+          "pq": -0.05,
+          "visqol": -0.02,
+          "mel_ssim": -0.005,
+          "kl": 0.05,
+          "fad": 0.02
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "apollo": {
+      "raw": {
+        "head": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          }
+        },
+        "tail": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          }
+        },
+        "whole": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          }
+        }
+      },
+      "aligned": {
+        "head": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          }
+        },
+        "tail": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          }
+        },
+        "whole": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          }
+        }
+      }
+    }
+  },
+  "fad": {
+    "apollo": {
+      "raw": {
+        "n": 16,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "arm_points": {
+          "S_off": 0.545959608977735,
+          "S_on": 0.545959608977735
+        },
+        "status": "COMPLETE",
+        "draws": 10000,
+        "seed": 20261119,
+        "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+        "estimate_kind": "cohort_FAD_difference",
+        "engine": "pinned_reference",
+        "finite_sample_bias_removed": false
+      },
+      "aligned": {
+        "n": 16,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "arm_points": {
+          "S_off": 0.5455646635549101,
+          "S_on": 0.5455646635549101
+        },
+        "status": "COMPLETE",
+        "draws": 10000,
+        "seed": 20261119,
+        "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+        "estimate_kind": "cohort_FAD_difference",
+        "engine": "pinned_reference",
+        "finite_sample_bias_removed": false
+      }
+    }
+  },
+  "runtime": {
+    "apollo": {
+      "per_arm": {
+        "S_off": {
+          "n": 16,
+          "expected_n": 16,
+          "missing_ids": [],
+          "seed": 20261119,
+          "bootstrap_draws": 10000,
+          "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+          "unit": "source",
+          "mean": 4.192669470562521,
+          "ci95": [
+            3.9553972541328375,
+            4.53723751113436
+          ],
+          "status": "COMPLETE"
+        },
+        "S_on": {
+          "n": 16,
+          "expected_n": 16,
+          "missing_ids": [],
+          "seed": 20261119,
+          "bootstrap_draws": 10000,
+          "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+          "unit": "source",
+          "mean": 4.192669470562521,
+          "ci95": [
+            3.9553972541328375,
+            4.53723751113436
+          ],
+          "status": "COMPLETE"
+        }
+      },
+      "difference": {
+        "n": 16,
+        "expected_n": 16,
+        "missing_ids": [],
+        "seed": 20261119,
+        "bootstrap_draws": 10000,
+        "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+        "unit": "source",
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "status": "COMPLETE"
+      },
+      "relative_change": {
+        "n": 16,
+        "expected_n": 16,
+        "missing_ids": [],
+        "seed": 20261119,
+        "bootstrap_draws": 10000,
+        "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+        "unit": "source",
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "status": "COMPLETE"
+      },
+      "interpretation": "Same worker/GPU source pairs, balanced order; setup reported separately",
+      "speedup_confirmed": false,
+      "hardware_valid": true
+    }
+  },
+  "control_alias_verified_source_ids": [
+    "1430325",
+    "1622914",
+    "890569",
+    "1718641",
+    "2063159",
+    "1342380",
+    "1341421",
+    "1238649",
+    "2036622",
+    "1470877",
+    "1919656",
+    "1885277",
+    "2026464",
+    "1355330",
+    "1808120",
+    "1307788"
+  ],
+  "runtime_hardware": [
+    {
+      "gpu": "Tesla T4",
+      "total_memory_bytes": 15636037632,
+      "torch": "2.1.2+cu118",
+      "cuda": "11.8",
+      "cudnn": 8700,
+      "python": "3.10.19 (main, Nov 19 2025, 22:43:44) [Clang 21.1.4 ]",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "visible_gpu": "0",
+      "cpu_threads": 2,
+      "tf32": false,
+      "dtype": "float32",
+      "free_memory_bytes_before_load": 15526068224,
+      "load_peak_allocated_bytes": 66382336,
+      "load_peak_reserved_bytes": 75497472
+    },
+    {
+      "gpu": "Tesla T4",
+      "total_memory_bytes": 15636037632,
+      "torch": "2.1.2+cu118",
+      "cuda": "11.8",
+      "cudnn": 8700,
+      "python": "3.10.19 (main, Nov 19 2025, 22:43:44) [Clang 21.1.4 ]",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "visible_gpu": "1",
+      "cpu_threads": 2,
+      "tf32": false,
+      "dtype": "float32",
+      "free_memory_bytes_before_load": 15526068224,
+      "load_peak_allocated_bytes": 66382336,
+      "load_peak_reserved_bytes": 75497472
+    }
+  ],
+  "model_load_s": [
+    0.6739560199999914,
+    0.6604379450000124
+  ],
+  "files": [
+    {
+      "path": "fad-draws-apollo.jsonl",
+      "sha256": "befc45e8f4d65abdb39189dfdd2861f257e4b1cc739e1919c6d9f1f024437303"
+    },
+    {
+      "path": "missing.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "scalar-tables.json",
+      "sha256": "cf4fe4ae9b1dd3f4077a72cf4eed77834bd71ac2516ec7c7175dc1a0ab1c16db"
+    }
+  ],
+  "model_calls": 0,
+  "metric_calls": 0,
+  "bootstrap_calls": 1,
+  "wall_s": 3765.986284111,
+  "limitations": [
+    "Reused TRAIN16, not fresh confirmation",
+    "Pointwise CIs; FAD16 retains finite-sample bias",
+    "Configured28s/15s/2s; no full-song or ecosystem prevalence claim",
+    "Predicted metrics, no human listening",
+    "Native preprocessing differs by model",
+    "Resemble speech-to-music domain shift; low-level settings differ from wrapper defaults"
+  ]
+}

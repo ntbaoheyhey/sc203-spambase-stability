@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "original_two_runtimes_preserved",
+      "passed": true
+    },
+    {
+      "name": "rpc_reuses_existing_exact_scores_without_model_calls",
+      "passed": true
+    },
+    {
+      "name": "inner_score_request_has_only_fitting_aliases",
+      "passed": true
+    },
+    {
+      "name": "partial_study_resume_preserves_scores_and_slots",
+      "passed": true
+    },
+    {
+      "name": "150_allocations_five_seeds_no_pending",
+      "passed": true
+    },
+    {
+      "name": "every_allocation_keeps_complete_or_fail_state",
+      "passed": true
+    },
+    {
+      "name": "heldout_partition_covers_each_alias_once",
+      "passed": true
+    },
+    {
+      "name": "outer_choices_are_not_heldout_selections",
+      "passed": true
+    },
+    {
+      "name": "outer_final_reuses_generated_audio_scores",
+      "passed": true
+    },
+    {
+      "name": "final_comparison_does_not_consume_more_trials",
+      "passed": true
+    },
+    {
+      "name": "both_importance_methods_report_all_five_seeds",
+      "passed": true
+    },
+    {
+      "name": "retained_audio_matches_trial_without_rescoring",
+      "passed": true
+    },
+    {
+      "name": "completed_resume_returns_identical_summary",
+      "passed": true
+    },
+    {
+      "name": "completed_resume_calls_no_provider_or_model",
+      "passed": true
+    },
+    {
+      "name": "whole_study_capacity_and_15GiB_headroom_fit",
+      "passed": true
+    },
+    {
+      "name": "trial_audio_files_not_written",
+      "passed": true
+    },
+    {
+      "name": "no_official_freeze_or_method_evidence",
+      "passed": true
+    }
+  ],
+  "total": 17,
+  "passed": 17,
+  "new_generated_scalar_PQ_calls": 600,
+  "fixture_allocations": {
+    "allocated": 150,
+    "per_fold": [
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "complete": 150,
+    "failed": 0,
+    "pending": 0,
+    "real_trials": 0,
+    "scope": "synthetic"
+  },
+  "distinct_generated_signals": 2,
+  "source_aliases": 10,
+  "independent_sources": false,
+  "official_audio_read": false,
+  "real_trials": 0,
+  "new_gpu_hours": 0,
+  "environments_modified": false,
+  "parent_peak_rss_bytes": 222134272,
+  "worker_peak_rss_bytes": 1501872128,
+  "peak_is_not_music_estimate": true,
+  "original_gates_unchanged": true,
+  "original_failure_preserved": true,
+  "warning_categories": [
+    "ExperimentalWarning"
+  ],
+  "utc": "2026-11-08T22:39:38.591072+00:00",
+  "wall_s": 359.4287178749946
+}

@@ -1,0 +1,89 @@
+test_changed_binding_refused (__main__.PreflightTests.test_changed_binding_refused) ... ok
+test_changed_old_intent_refused (__main__.PreflightTests.test_changed_old_intent_refused) ... ERROR
+test_new_ambiguous_call_refused (__main__.PreflightTests.test_new_ambiguous_call_refused) ... ERROR
+test_nonpartial_controller_refused (__main__.PreflightTests.test_nonpartial_controller_refused) ... ok
+test_pending_slot_refused (__main__.PreflightTests.test_pending_slot_refused) ... ERROR
+test_resolved_original_state_allowed (__main__.PreflightTests.test_resolved_original_state_allowed) ... ERROR
+test_unknown_previous_failure_refused (__main__.PreflightTests.test_unknown_previous_failure_refused) ... ok
+
+======================================================================
+ERROR: test_changed_old_intent_refused (__main__.PreflightTests.test_changed_old_intent_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 89, in test_changed_old_intent_refused
+    target.inspect_resolved_pending()
+  File "<WORKTREE><RUNTIME_PATH>", line 32, in inspect_resolved_pending
+    last = json.loads(path.read_text().splitlines()[-1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_new_ambiguous_call_refused (__main__.PreflightTests.test_new_ambiguous_call_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 83, in test_new_ambiguous_call_refused
+    target.inspect_resolved_pending()
+  File "<WORKTREE><RUNTIME_PATH>", line 32, in inspect_resolved_pending
+    last = json.loads(path.read_text().splitlines()[-1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_pending_slot_refused (__main__.PreflightTests.test_pending_slot_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 72, in test_pending_slot_refused
+    target.inspect_resolved_pending()
+  File "<WORKTREE><RUNTIME_PATH>", line 32, in inspect_resolved_pending
+    last = json.loads(path.read_text().splitlines()[-1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_resolved_original_state_allowed (__main__.PreflightTests.test_resolved_original_state_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 57, in test_resolved_original_state_allowed
+    result = target.inspect_resolved_pending()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 32, in inspect_resolved_pending
+    last = json.loads(path.read_text().splitlines()[-1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+FAILED (errors=4)

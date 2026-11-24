@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-08T19:19:51.747841+00:00",
+  "status": "PASS",
+  "local_package": "diffusers==0.30.0",
+  "reference_package": "diffusers==0.35.1",
+  "local": {
+    "path": ".qa/v14-device/lib/python3.11/site-packages/diffusers/models/autoencoders/autoencoder_oobleck.py",
+    "sha256": "80312cf8c51a0afb89a8fb3dba989183c72cdaf58563bc0e4ef5077c50b64c45"
+  },
+  "reference": {
+    "path": "outputs/v16_20261108T162135Z/local-only/degradation-source-exact/autoencoder_oobleck_0351.py",
+    "sha256": "1d5df4ff4d1edb5fa6b6cf89753f4af50facf147ab93f70c0fdfce5fdb9a36d5"
+  },
+  "classes": [
+    {
+      "class_name": "Snake1d",
+      "methods": 2,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "OobleckResidualUnit",
+      "methods": 2,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "OobleckEncoderBlock",
+      "methods": 2,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "OobleckDecoderBlock",
+      "methods": 2,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "OobleckDiagonalGaussianDistribution",
+      "methods": 4,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "AutoencoderOobleckOutput",
+      "methods": 0,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "OobleckDecoderOutput",
+      "methods": 0,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "OobleckEncoder",
+      "methods": 2,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "OobleckDecoder",
+      "methods": 2,
+      "all_method_asts_equal": true
+    },
+    {
+      "class_name": "AutoencoderOobleck",
+      "methods": 7,
+      "all_method_asts_equal": true
+    }
+  ],
+  "reference_url": "https://github.com/huggingface/diffusers/blob/v0.35.1/src/diffusers/models/autoencoders/autoencoder_oobleck.py",
+  "boundary": "Method AST equivalence supports static parameter/shape accounting; not whole-package or compiled-kernel equivalence."
+}

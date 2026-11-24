@@ -1,0 +1,227 @@
+{
+  "job": "c3-v33-clean-clap-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-clean-clap-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.3",
+  "created_utc": "2026-11-20T13:47:00.160386+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "2720c3ad9051a3e1d6ab19b2e11a329863e8c5cde6435e5cac829de51fdb8f58",
+  "clean_room_commit": "3a5a62891b1b5b962001977e9decd0d6a405a9aa",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/learn/D3_harness.md",
+      "sha256": "6e8f3f5288c35a7e8646b3cc98311bb765a48d9fc17bbb6f8c1466a52ee3d7e0"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-reference28-full-r3/collected/c3-v33-devfit-scores/result.json",
+      "sha256": "eb5a058571c903109227de027f3d902540fe09bb4478292dabfe4908881ca628"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-reference28-full-r3/run.py",
+      "sha256": "733d951d26088b64160a69d486470a81718bda583c2c1f5b84e0ab29fec5bcbb"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c3-v33-reference28-full-r3_verified.json",
+      "sha256": "cd08a6b7b1da327a6c44447f3d3d7fde11b984e964c7ba1b97ea62e2b6e051ff"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_clean_clap_v33.py",
+      "sha256": "fcb5d26c854e270278a16849ed6508c106fb5aef352021613fe53a130dadddd9"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/eval/clean_clap_v33.py",
+      "sha256": "e4ab03cdbc3f71b659317e277d4d8dc94563b43349cba894de53238a0fe90b0b"
+    },
+    {
+      "ref": "src/lanes/c3/eval/devfit_score_worker.py",
+      "sha256": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55"
+    },
+    {
+      "ref": "src/lanes/c3/eval/lsd.py",
+      "sha256": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/manifest_v33.py",
+      "sha256": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c3/eval/scorer_v33.py",
+      "sha256": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc"
+    },
+    {
+      "ref": "src/lanes/c3/eval/sonicmaster_types.py",
+      "sha256": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce"
+    },
+    {
+      "ref": "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py",
+      "sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+      "sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_clean_clap_v33.py": "fcb5d26c854e270278a16849ed6508c106fb5aef352021613fe53a130dadddd9",
+    "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/eval/clean_clap_v33.py": "e4ab03cdbc3f71b659317e277d4d8dc94563b43349cba894de53238a0fe90b0b",
+    "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+    "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+    "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+    "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+    "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+    "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+  },
+  "collect_roots": [
+    "c3-v33-clean-clap",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-clean-clap/result.json",
+  "collect_paths": [
+    "c3-v33-clean-clap/result.json",
+    "c3-v33-clean-clap/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-clean-clap/items/1184762_deg1/record.json",
+    "c3-v33-clean-clap/items/1290444_deg1/record.json",
+    "c3-v33-clean-clap/items/1492585_deg1/record.json",
+    "c3-v33-clean-clap/items/1683638_deg1/record.json",
+    "c3-v33-clean-clap/rows.jsonl"
+  ],
+  "submission_commit": "fd5ea51b5b829bc2afe20a2533a4473eecd7b2b0",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T13:51:07.375616+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T13:51:09.986665+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-clean-clap-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 92,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T13:53:52.931326+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 122,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-e2-full-vocal-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 4,
+  "start_utc": "2026-11-20T13:53:52.938776+00:00",
+  "version": 1,
+  "kernel_id": 146209871,
+  "last_checked_utc": "2026-11-20T14:00:37.245243+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-clean-clap-r1",
+    "bytes": 1994,
+    "sha256": "72cd0aa892619796567d55efce975c2275760084f8ffcddf44e7dceaa31c3553",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 1994,
+    "sha256": "72cd0aa892619796567d55efce975c2275760084f8ffcddf44e7dceaa31c3553",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-clean-clap-r1/collected/c3-v33-clean-clap/result.json",
+      "bytes": 137638,
+      "sha256": "9c3e024fccb3f44c5c8195c7b343de4e768a8ad5c05700518c84e48e2f1a2712"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-clean-clap-r1/collected/offline-bootstrap/result.json",
+      "bytes": 1252,
+      "sha256": "6115bf809cb26beb5f2ba39b573893f30cb8e0617970fe12388e8a456e0fd045"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-clean-clap-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T14:00:40.233648+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.040981619034444444,
+  "worker_status": "COMPLETE",
+  "failure_cause": null,
+  "collection_amendment": {
+    "observed_utc": "2026-11-20T14:02:12.911138+00:00",
+    "added_paths": [
+      "c3-v33-clean-clap/rows.jsonl"
+    ],
+    "reason": "Collect already-produced clean CLAP row metadata for hash verification; no new worker/save",
+    "scientific_source_changed": false
+  }
+}

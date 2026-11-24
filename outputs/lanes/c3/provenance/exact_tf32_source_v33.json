@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-11-20T08:21:23.853743+00:00",
+  "source_path": "src/v25/engine/core.py",
+  "source_commit": "c67d2d10f7493543cbf8e4627192cc76973be565",
+  "source_sha256": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+  "historical_exact_tf32_matmul": true,
+  "historical_exact_tf32_cudnn": true,
+  "evidence_lines": [
+    156,
+    157
+  ],
+  "author_pr5_tf32_matmul": true,
+  "author_pr5_tf32_cudnn": true,
+  "decision": "Retain current C3 author FP32 contract for first POOL_TRAIN runtime/parity smoke; coordinate canonical bulk release with C1",
+  "hardware_inference": "TF32 hardware applies to Ampere or later; T4 is Turing. Not new numerical parity evidence."
+}

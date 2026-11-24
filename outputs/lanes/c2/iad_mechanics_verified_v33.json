@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED_IAD_MECHANICS",
+  "kernel_ref": "sirvesta128/sc203-c2-iad-mechanics-r2",
+  "version": 1,
+  "source_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+  "result_path": "outputs/lanes/c2/jobs/c2-iad-mechanics-r2/collected/iad-mechanics/result.json",
+  "result_sha256": "7d6da3effb22746cdaa7a9d2a3291c79c5ba89f661a28e964a6f30694fa266ec",
+  "verified_utc": "2026-11-20T08:49:24.423806+00:00",
+  "source_hashes": {
+    "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+    "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+    "src/lanes/c2/iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+    "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+    "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+    "src/lanes/c2/iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50",
+    "tests/lanes/c2/test_iad.py": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b",
+    "scripts/lanes/c2/iad_worker.py": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500",
+    "outputs/lanes/c2/v33_runtime.json": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc",
+    "docs/lanes/c2/IAD_DESIGN.md": "853bbec2c6e9004a69f94c0645ede786b0528df0847be914a2b0079bca6282d2",
+    "docs/lanes/c2/REQUEST_C2_v33.md": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
+  },
+  "numerical_tests": 7,
+  "full_vae": {
+    "pass_": true,
+    "architecture": {
+      "no_x": false,
+      "width": 32,
+      "hop": 2048,
+      "channels": [
+        1024,
+        512,
+        256,
+        128,
+        128
+      ],
+      "trainable_parameters": 229856,
+      "encoder_frozen": true,
+      "decoder_frozen": true
+    },
+    "zero_max_abs": 0.0,
+    "w0_after_update_max_abs": 0.0,
+    "output_shape": [
+      1,
+      2,
+      8192
+    ],
+    "synthetic_inputs": true,
+    "config_sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9"
+  },
+  "real_train_smoke": false,
+  "dev_fit_quality": false
+}

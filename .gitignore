@@ -22,6 +22,8 @@ kaggle.json
 .coverage
 .coverage.*
 .ruff_cache/
+/outputs/v5_panel_*/
+/outputs/v7b_*/
 # New experiments must use their own local output folders
 results/*/audio/
 results/*/cache/
@@ -41,3 +43,83 @@ results/v3/*/cache/
 # Disposable LaTeX state; source, PDF, compiler logs and receipts are retained
 results/v3/*/main.aux
 results/v3/*/main.out
+/outputs/v8_*/
+# v11 listening audio remains local; index and SHA256 manifest are committed
+/outputs/v11_*/listening/audio/
+/outputs/v11_*/paper-build*/*.aux
+/outputs/v11_*/paper-build*/*.out
+/outputs/v11_*/paper-build*/*.toc
+/docs/v11/handoff/.reminder.lock
+# v12 transient singleton handles and local listening media
+/outputs/v12_*/.cpu-worker.lock
+/outputs/v12_*/.remote-controller.lock
+/outputs/v12_*/listening/audio/
+/outputs/v12_*/paper-build/*.aux
+/outputs/v12_*/paper-build/*.out
+# Preserve failed raw diagnostic locally; publish only explicitly redacted derivative
+/outputs/v12_20261107T142957Z/tests-complete.log
+
+# v12 final build intermediates and reminder singleton (kept locally)
+/outputs/v12_*/paper-build-final/*.aux
+/outputs/v12_*/paper-build-final/*.out
+/docs/v12/handoff/.reminder.lock
+# Continuation keeps downloaded pinned checkpoints local; hashes/receipts are tracked.
+/outputs/v12_*/.audit-downloader.lock
+/outputs/v12_*/continuation-*/local-models/
+# v13 raw logs, credentials and singleton handles remain local.
+/outputs/v13_*/*.raw.log
+/outputs/v13_*/local-models/
+/outputs/v13_*/.cpu-worker.lock
+/outputs/v13_*/.remote-controller.lock
+/outputs/v13_*/.uploader.lock
+/docs/v13/handoff/.reminder.lock
+/docs/v13/handoff/.reminder.guard/
+
+# v14 originals and transient process handles remain local.
+/outputs/v14_*/*.raw.log
+/outputs/v14_*/local-only/
+/outputs/v14_*/local-models/
+/outputs/v14_*/.*.lock
+/docs/v14/handoff/.reminder.lock
+/docs/v14/handoff/.reminder.guard/
+
+# v15 local audio/models, raw logs, and process handles remain local.
+/outputs/v15_*/local-only/
+/outputs/v15_*/*.raw.log
+/outputs/v15_*/.*.lock
+/docs/v15/handoff/.reminder.lock
+/docs/v15/handoff/.reminder.guard/
+
+# Signed output URL diagnostic is preserved locally only.
+/outputs/v15_20261107T234821Z/second-model/gpu-attempt-a1/output-url-diagnosis/result.json
+
+# MPS gate retains an original local process executable path; publish redacted derivative.
+/outputs/v15_*/mps-shard-s*/launch-gate-*.json
+!/outputs/v15_*/mps-shard-s*/launch-gate-*.redacted.json
+
+# v16 raw data, downloaded models and local execution handles.
+/outputs/v16_*/local-only/
+/outputs/v16_*/*.raw.log
+/outputs/v16_*/.*.lock
+/docs/v16/handoff/.reminder.lock
+/docs/v16/handoff/.reminder.guard/
+
+/outputs/v16_20261108T162135Z/baseline-analysis.log
+
+/outputs/v16_20261108T162135Z/clip-audit.log
+
+/outputs/v16_20261108T162135Z/download-run1400-parallel-v2.log
+
+/outputs/v16_20261108T162135Z/download-run1400-parallel.log
+
+/outputs/v16_20261108T162135Z/gpu-budget-syntaxfix.log
+
+/outputs/v16_20261108T162135Z/gpu-budget.log
+
+/outputs/v16_20261108T162135Z/metrics-env-numpy2-install.log
+
+/outputs/v16_20261108T162135Z/metrics-env-numpy2-py311-install.log
+
+/outputs/v16_20261108T162135Z/parity-numpy2.log
+
+/outputs/v16_20261108T162135Z/vae-mode-check.log

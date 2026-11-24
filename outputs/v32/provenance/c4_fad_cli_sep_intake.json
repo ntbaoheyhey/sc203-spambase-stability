@@ -1,0 +1,151 @@
+{
+  "utc": "2026-11-20T04:27:42.338718+00:00",
+  "status": "PASS_C4_012_SCOPED_INTAKE",
+  "C4_commit": "b6799dd33cad11727fbeda6654a580422fbed05c",
+  "intakes": [
+    {
+      "job": "c4-fad-parity-r1",
+      "proof_path": "outputs/lanes/c4/provenance/c4-fad-parity-r1_verified.json",
+      "proof_sha256": "0d3799c044b66ccac02efeb15565fd40b44fb3cd16c601ba8ae248d8deadc187",
+      "submission_commit": "ddb7bb17b7c81b34aea915f7ec743102482e8bc2",
+      "run_sha256": "57a0dadc436608ff53dd171239a5c913b21a9263175deb5c7b4fee5b9263bcf6",
+      "input_hashes_verified": 9,
+      "source_bytes_verified": 4,
+      "outputs_verified": 2,
+      "result_path": "outputs/lanes/c4/jobs/c4-fad-parity-r1/collected/c4-fad-parity/result.json",
+      "result_sha256": "895da31bcbd2417618609f69f1382c3dae1b7ab02a690cedd9048def4bfa7836",
+      "remote": {
+        "ref": "gianghuongtruong/sc203-c4-fad-parity-r1",
+        "id": 146118234,
+        "private": true,
+        "version": 1,
+        "source_sha256": "57a0dadc436608ff53dd171239a5c913b21a9263175deb5c7b4fee5b9263bcf6"
+      },
+      "exact_ref_proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "scope": {
+        "point_comparisons": 12,
+        "controls": 7,
+        "source_count": 64,
+        "embedding_dimension": 512,
+        "original_function_AST_checks": [
+          {
+            "function": "psd_sqrt",
+            "ast_sha256": "ec143c8dc7e0760e6adba650460bdeed68a6ff7ac6aff78b192204ddd3cca1d2",
+            "source_files": [
+              "pinned_fad.py"
+            ]
+          },
+          {
+            "function": "frechet_distance",
+            "ast_sha256": "e44460aec102350fcdbff4f8c7b6d4fa4f14de8d6c3242017beb38bdfcdaf28d",
+            "source_files": [
+              "pinned_fad.py"
+            ]
+          }
+        ],
+        "bundled_payload_sha256": "9e54f63a485eee0b0b1f460489bb8e4949b5b6332b7c72c9ef490e5e06e896a2",
+        "bundled_source_hashes_verified": 19,
+        "materialized_function_source": "paired_metrics.py",
+        "score_part_hashes_checked": 16,
+        "embedding_file_pins_checked": 320,
+        "point_thread_policy": "C1 original default; outside bootstrap thread limit",
+        "absolute_tolerance": 1e-07,
+        "relative_tolerance": 1e-06,
+        "audio_reads": 0,
+        "model_calls": 0,
+        "bootstrap_draws": 0,
+        "independent_estimator": false,
+        "CLAP_generation_verified": false,
+        "CI_verified": false,
+        "scope": "Saved C1 embedding distribution points only; no MSR CLAP or bootstrap/quality admission"
+      }
+    },
+    {
+      "job": "c4-sm5-cli-r1",
+      "proof_path": "outputs/lanes/c4/provenance/c4-sm5-cli-r1_verified.json",
+      "proof_sha256": "b125f335fc0558c6b70ec327cc3d3c184a9ae166450640ae6c8345ab70aef64a",
+      "submission_commit": "6d9efddc6eacbbb8af7eef392a86e4842853fefc",
+      "run_sha256": "27bb258a6f3562d1181efdee9aaab4f5ce59495039f7e17b7c56943a0847b52c",
+      "input_hashes_verified": 19,
+      "source_bytes_verified": 14,
+      "outputs_verified": 6,
+      "result_path": "outputs/lanes/c4/jobs/c4-sm5-cli-r1/collected/c4-sonicmaster-cli/result.json",
+      "result_sha256": "402394a87b3c557226b1fde48a87a25118314d5f37c750a1420d2357f4d2709a",
+      "remote": {
+        "ref": "hoangan269/sc203-c4-sm5-cli-r1",
+        "id": 146117838,
+        "private": true,
+        "version": 1,
+        "source_sha256": "27bb258a6f3562d1181efdee9aaab4f5ce59495039f7e17b7c56943a0847b52c"
+      },
+      "exact_ref_proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "scope": {
+        "arm": "SM5",
+        "upstream_commit": "cdf43061f2474e54ec91bd0b4903eb3e5d15a229",
+        "source_ids": [
+          "1430325",
+          "1622914"
+        ],
+        "reported_output_frames": 1323000,
+        "reported_output_subtype": "PCM_16",
+        "metric_calls": 0,
+        "training_steps": 0,
+        "quality_selection": false,
+        "author_benchmark_reproduction": false,
+        "adapter_waveform_parity": false,
+        "author_environment_reproduced": false
+      }
+    },
+    {
+      "job": "c4-sep-bsr-smoke-r3",
+      "proof_path": "outputs/lanes/c4/provenance/c4-sep-bsr-smoke-r3_verified.json",
+      "proof_sha256": "b80d7c4f9286a4176d6190c14cd08b20834aa8a2647d46caa1a80a693ace2469",
+      "submission_commit": "ddb7bb17b7c81b34aea915f7ec743102482e8bc2",
+      "run_sha256": "fdbc52b9a94abaa485eacbaa7904496e1ce561ad984e2defed3bcad4e1ddf96b",
+      "input_hashes_verified": 19,
+      "source_bytes_verified": 11,
+      "outputs_verified": 2,
+      "result_path": "outputs/lanes/c4/jobs/c4-sep-bsr-smoke-r3/collected/c4-sep-bsr-smoke/result.json",
+      "result_sha256": "100d10b85e3537603f38817e2fa73473d4351920fc50d25aaf233a76062a5e28",
+      "remote": {
+        "ref": "gianghuongtruong/sc203-c4-sep-bsr-smoke-r3",
+        "id": 146118383,
+        "private": true,
+        "version": 1,
+        "source_sha256": "fdbc52b9a94abaa485eacbaa7904496e1ce561ad984e2defed3bcad4e1ddf96b"
+      },
+      "exact_ref_proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "scope": {
+        "source_ids": [
+          "1430325",
+          "1622914"
+        ],
+        "reported_support": 1320960,
+        "metric_calls": 0,
+        "training_steps": 0,
+        "author_benchmark_reproduction": false,
+        "scope": "C4 native-tensor vocal-only residual adaptation; not full CUP ensemble/eight-stem or Demucs export CLI",
+        "retained_failed_refs": [
+          "c4-sep-bsr-smoke-r1",
+          "c4-sep-bsr-smoke-r2"
+        ]
+      }
+    }
+  ],
+  "local_scientific_compute": false,
+  "local_audio_reads": 0,
+  "submissions": 0,
+  "lane_merged": false,
+  "full_harness_admission": false,
+  "baseline_FREEZE": false,
+  "review_script_sha256": "bfa88094357d1e45e30b531ee8abaf4fae181225daf9319f3cd78731ef77949b"
+}

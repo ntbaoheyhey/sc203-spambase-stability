@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-17T06:07:17.319619+00:00",
+  "source": "docs/v26/LEARNING_NOTES.md",
+  "source_sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af",
+  "pdf": "docs/v26/LEARNING_NOTES.pdf",
+  "pdf_sha256": "49708a34cf8f21502480bafc5fb1044fdf6e84f4f1c251c0126ab5343d04b0c8",
+  "pages": 3,
+  "limit": 4,
+  "page_size": "A4",
+  "visual_review": "All 3 pages inspected; table and source paths wrap within margins",
+  "command": "pandoc docs/v26/LEARNING_NOTES.md --from=gfm --lua-filter=scripts/v26/render_docs.lua --pdf-engine=xelatex -V mainfont=Arial -V monofont=Menlo -V fontsize=10pt -V geometry:margin=14mm -V papersize=a4"
+}

@@ -1,0 +1,176 @@
+{
+  "observed_utc": "2026-11-17T07:25:26.336439+00:00",
+  "status": "VERIFIED_K3_PILOT_INFERENCE",
+  "result_path": "outputs/v25/jobs/v26-k3-inference-pilot-r1/collected/boundary-inference/result.json",
+  "result_sha256": "85e2bb406b547174717561f8b3a752facf937d23c0d671485448938cd4306517",
+  "metadata_hashes": 73,
+  "n_sources": 16,
+  "arms_per_source": 3,
+  "identity_checks": [
+    {
+      "worker": 0,
+      "source_id": "2204494",
+      "checks": [
+        {
+          "arm": "B645",
+          "all_pass": true,
+          "max_abs_difference": 0.0,
+          "baseline_run_id": "28ee1950f5c94b94a8c954d26f927914",
+          "neutral_run_id": "d81a7f8678a44c0889c68c794ee39755"
+        }
+      ],
+      "all_pass": true,
+      "wall_s": 20.806922141999962,
+      "scope": "Exact tensor equality before scientific variants on either GPU"
+    },
+    {
+      "worker": 1,
+      "source_id": "1177388",
+      "checks": [
+        {
+          "arm": "B645",
+          "all_pass": true,
+          "max_abs_difference": 0.0,
+          "baseline_run_id": "8a309843b6f84e6787cd056c9ed96574",
+          "neutral_run_id": "8b2ab8d942be480e8f9588521d5dc6e0"
+        }
+      ],
+      "all_pass": true,
+      "wall_s": 20.885344884000006,
+      "scope": "Exact tensor equality before scientific variants on either GPU"
+    }
+  ],
+  "shape_checks": [
+    {
+      "worker": 0,
+      "source_id": "2204494",
+      "all_pass": true,
+      "arms": {
+        "B645": {
+          "decoded_frames": [
+            1320960
+          ],
+          "pad_trace": [
+            {
+              "input_frames": 1323000,
+              "latent_shape": [
+                1,
+                64,
+                645
+              ],
+              "padding": "none"
+            }
+          ],
+          "output_frames": 1323000,
+          "audio_ids_length": 645,
+          "original_audio_ids_restored": true
+        },
+        "Z646": {
+          "decoded_frames": [
+            1323008
+          ],
+          "pad_trace": [
+            {
+              "input_frames": 1323008,
+              "latent_shape": [
+                1,
+                64,
+                646
+              ],
+              "padding": "zero"
+            }
+          ],
+          "output_frames": 1323000,
+          "audio_ids_length": 646,
+          "original_audio_ids_restored": true
+        },
+        "R646": {
+          "decoded_frames": [
+            1323008
+          ],
+          "pad_trace": [
+            {
+              "input_frames": 1323008,
+              "latent_shape": [
+                1,
+                64,
+                646
+              ],
+              "padding": "reflect"
+            }
+          ],
+          "output_frames": 1323000,
+          "audio_ids_length": 646,
+          "original_audio_ids_restored": true
+        }
+      }
+    },
+    {
+      "worker": 1,
+      "source_id": "1177388",
+      "all_pass": true,
+      "arms": {
+        "B645": {
+          "decoded_frames": [
+            1320960
+          ],
+          "pad_trace": [
+            {
+              "input_frames": 1323000,
+              "latent_shape": [
+                1,
+                64,
+                645
+              ],
+              "padding": "none"
+            }
+          ],
+          "output_frames": 1323000,
+          "audio_ids_length": 645,
+          "original_audio_ids_restored": true
+        },
+        "Z646": {
+          "decoded_frames": [
+            1323008
+          ],
+          "pad_trace": [
+            {
+              "input_frames": 1323008,
+              "latent_shape": [
+                1,
+                64,
+                646
+              ],
+              "padding": "zero"
+            }
+          ],
+          "output_frames": 1323000,
+          "audio_ids_length": 646,
+          "original_audio_ids_restored": true
+        },
+        "R646": {
+          "decoded_frames": [
+            1323008
+          ],
+          "pad_trace": [
+            {
+              "input_frames": 1323008,
+              "latent_shape": [
+                1,
+                64,
+                646
+              ],
+              "padding": "reflect"
+            }
+          ],
+          "output_frames": 1323000,
+          "audio_ids_length": 646,
+          "original_audio_ids_restored": true
+        }
+      }
+    }
+  ],
+  "wall_s": 260.37339859699995,
+  "verdict": "NOT_SCORED",
+  "local_scientific_computation": false
+}

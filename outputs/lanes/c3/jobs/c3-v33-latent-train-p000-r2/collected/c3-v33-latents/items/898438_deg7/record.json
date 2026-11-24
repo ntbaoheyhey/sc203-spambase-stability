@@ -1,0 +1,155 @@
+{
+  "source_id": "898438",
+  "row_id": "898438_deg7",
+  "inner_split": "train",
+  "vocal_label": "instrumental",
+  "sample_rate": 44100,
+  "target_sample_rate": 44100,
+  "clip_start": 117,
+  "clip_end": 147,
+  "types": [
+    "big",
+    "mud",
+    "comp"
+  ],
+  "groups": [
+    "Reverb",
+    "EQ",
+    "Dynamics"
+  ],
+  "hidden_clipping": [
+    false,
+    0
+  ],
+  "prompt": "Remove the echo! Can you make this song sound less muddy, please? Bring back the contrast in volume.",
+  "degradation_tracking": {
+    "EQ": [
+      "mud",
+      [
+        10
+      ]
+    ],
+    "Dynamics": [
+      "comp",
+      [
+        -38,
+        29.3,
+        128,
+        170,
+        17.9
+      ]
+    ],
+    "Reverb": [
+      "big",
+      [
+        [
+          12.55676747413952,
+          15.17532203592475,
+          12.41016196813402
+        ],
+        [
+          5.0989832452399035,
+          5.255371750794669,
+          4.209462268756171
+        ],
+        [
+          5.269626216142693,
+          10.301008714200925,
+          4.715531541919889
+        ],
+        0.2822938224702382
+      ]
+    ],
+    "Amplitude": [],
+    "Stereo": []
+  },
+  "metadata_shard": "01867.json",
+  "row_ordinal_zero_based": 36,
+  "metadata_row_sha256": "0d740cd930cf42b534244da75ae41f39c70310edee11a462a45a90a0ecfce00b",
+  "split": "POOL_TRAIN",
+  "global_index": 172479,
+  "X_flac_sha256": "55f40144fe34634ae0bb52d8a28d544691a8f8c8263b1779499dd28cfa529e05",
+  "X_pcm_float32_sha256": "4ef59b8bf7ede16efeb829fa1219cb7fb95151c8b5d9ed82f8c954f11e1c8781",
+  "C_flac_sha256": "744b0b7039ec36fae2688df806a2ac173330245ac5451d1863bf41b4731afcb4",
+  "C_pcm_float32_sha256": "853bc761628d0cfb5f63f73713f99fe8a40ab30c072cfcaca7b7badbf48fa876",
+  "files": [
+    {
+      "name": "C.flac",
+      "bytes": 3134958,
+      "sha256": "744b0b7039ec36fae2688df806a2ac173330245ac5451d1863bf41b4731afcb4"
+    },
+    {
+      "name": "Cv_FLOAT.wav",
+      "bytes": 10584088,
+      "sha256": "b97545aeb446de411250ab77fe681e2c63775f6c37b6052f47169de73b481e4f"
+    },
+    {
+      "name": "S.wav",
+      "bytes": 5292044,
+      "sha256": "6de67fbce78731f63b3c8de3ca9c3a6eee0293c61a62697b4535e8188dfcaaea"
+    },
+    {
+      "name": "S_FLOAT.wav",
+      "bytes": 10584088,
+      "sha256": "c836e337135fe18c60dcd15dbe58d610b81861b3da9f0c782a98b732308832d3"
+    },
+    {
+      "name": "X.flac",
+      "bytes": 2781113,
+      "sha256": "55f40144fe34634ae0bb52d8a28d544691a8f8c8263b1779499dd28cfa529e05"
+    },
+    {
+      "name": "latents.npz",
+      "bytes": 660982,
+      "sha256": "726ce7ddc280bb1158afa191b8c158a7b31927bce70ed326ab912077d7e349b7"
+    }
+  ],
+  "engine": "SM5_PR5_FP32",
+  "seed": 0,
+  "contract_sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81",
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "dataset_revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+  "source_hashes": {
+    "src/lanes/c3/latent/worker.py": "596850014b74198c8063c80d2f665ae0582a8ebdbce3189f93b6ac973f3ebb1a",
+    "src/lanes/c3/latent/resume.py": "85fc372251920db030c616430729af2c6949fb7432f8b532bfba8e5145047562",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/reload_worker.py": "dc2ea390fcecab7ffde880bc8e41016cf3c973ce9d332a8ab39447fe10da157d",
+    "src/lanes/c3/latent/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/latent/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/latent/sonicmaster_pins.json": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2",
+    "src/lanes/c3/latent/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/latent/vendor/SM5/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "src/lanes/c3/latent/vendor/SM5/model.py": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde",
+    "src/lanes/c3/latent/vendor/SM5/README.md": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912",
+    "src/lanes/c3/latent/vendor/SM5/utils.py": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb",
+    "src/lanes/c3/latent/vendor/SM5/infer_single.py": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+    "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb",
+    "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99",
+    "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200"
+  },
+  "latent_shape": [
+    2,
+    64,
+    645
+  ],
+  "latent_dtype": "float32",
+  "author_export": "PCM_16",
+  "internal_export": "FLOAT",
+  "starts": [
+    0,
+    880640
+  ],
+  "valid_samples": [
+    1320960,
+    442360
+  ],
+  "input_frames": 1323000,
+  "score_support": [
+    0,
+    1320960
+  ],
+  "chunk_samples": 1320960,
+  "overlap_samples": 440320,
+  "author_cli_parity": null,
+  "wall_s": 23.01514082599988
+}

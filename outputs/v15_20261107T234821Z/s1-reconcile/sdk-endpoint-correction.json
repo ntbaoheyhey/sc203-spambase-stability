@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-07T23:53:42.073023+00:00",
+  "status": "local_guard_repair_before_dataset_list_HTTP",
+  "kaggle": "1.8.3",
+  "kagglesdk": "0.1.38",
+  "endpoint": "ListDatasets",
+  "create_endpoint": "CreateDataset",
+  "prior_clientfix_transport": [
+    "IntrospectToken HTTP200 only"
+  ],
+  "correction": "The secondary_bug asserted in offline-diagnosis applies to old1.7.4.5 bundledSDK only, NOT verified for v14. v14 CreateDataset allowlist is correct for SDK0.1.38. Only UploadFile type mismatch reproduced on both versions.",
+  "old_full_traceback": "not recorded; cannot recover historical runtime version",
+  "no_403_429": true,
+  "no_create_attempt": true
+}

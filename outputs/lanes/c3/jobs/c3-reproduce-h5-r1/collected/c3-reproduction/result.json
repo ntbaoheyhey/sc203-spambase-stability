@@ -1,0 +1,58 @@
+{
+  "status": "COMPLETE_C3_RECEIPT_REPLAY",
+  "compute_location": "Kaggle",
+  "original_source_commit": "0312f24e0a1d0192b0995553d70daed64072c0e3",
+  "original_script_sha256": "0db5c07e58d67a7b88bf546a7b3d16a9abb2fabf6f764485df38c515a62647bc",
+  "snapshot_commit": "b5166586780eeb9e0e9f81f8954282bb803fe015",
+  "clone_clean_before_run": true,
+  "clone_from_transported_source_snapshot": true,
+  "full_private_github_repository_cloned": false,
+  "root_readme_reproduction_certified": false,
+  "unchanged_original_source": true,
+  "scientific_field_checks": {
+    "status": true,
+    "study": true,
+    "family_size": true,
+    "endpoints_per_claim": true,
+    "alpha": true,
+    "bootstrap_draws": true,
+    "seed": true,
+    "all_endpoints_complete": true,
+    "rows": true,
+    "prereg_sha256": true,
+    "payload_sha256": true,
+    "source_hashes": true,
+    "numpy_version": true,
+    "retrospective": true,
+    "original_verdicts_changed": true,
+    "composite_win_fwer": true,
+    "official_split": true,
+    "test_accessed": true,
+    "model_calls": true,
+    "metric_calls": true
+  },
+  "artifact_checks": [
+    {
+      "path": "source-deltas.json",
+      "sha256": "64bf3e02fe680a0836c0df94d9c9d48cf29d854da9fa762e87d4af157bbf033a",
+      "expected_sha256": "64bf3e02fe680a0836c0df94d9c9d48cf29d854da9fa762e87d4af157bbf033a",
+      "exact_match": true
+    },
+    {
+      "path": "table.json",
+      "sha256": "844711fc2d85b2170d397dc1dab3f3b4949e3ca17b0327f7bad6e706075f0c55",
+      "expected_sha256": "844711fc2d85b2170d397dc1dab3f3b4949e3ca17b0327f7bad6e706075f0c55",
+      "exact_match": true
+    }
+  ],
+  "outcome": "Exact H5 table and source-delta artifact replay",
+  "independent_statistical_implementation": false,
+  "independent_h5_receipt": "outputs/lanes/c3/provenance/primary_verified.json",
+  "wall_s": 50.89393967800004,
+  "limitations": [
+    "The private GitHub repository was not cloned; no credentials were transported",
+    "This clean snapshot clone checks one self-contained original H5 receipt, not all repository dependencies",
+    "Original C1 implementation is intentionally replayed; independent H5 verification is a separate C3 result",
+    "Root README still describes the legacy pilot and does not provide the current Paper A route"
+  ]
+}

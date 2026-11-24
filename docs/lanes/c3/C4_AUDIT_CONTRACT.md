@@ -1,0 +1,13 @@
+# Independent C4 audit contract
+
+Authority: C1 merge07ee6d87fb44b01ccc1d66aaf038aa7866607ef1 of C4 pin8c0027edf41313208c5c379edeabaf7f7b20fd73. Fixed TRAIN IDs1430325/1622914, five arms C/X/S_off/S_on/P5. No new restoration inference or C2 cohort execution.
+
+First job independently recomputes raw whole/head/tail Mel-SSIM and directional KL on30 rows. Exact original waveform hashes and support windows are pinned. C4 scorer-result row hashes match the retained C1 original rows; separate remote readback of C4 raw rows is still pending. Aligned lag estimation, PQ/ViSQOL, FAD, vocal and extensions remain separate checks.
+
+The original author's public SonicMaster-eval source was opened at7d0c654ef916649facc92c375a873b76503566bf, with byte hashes in outputs/lanes/c3/provenance/c4_original_metric_sources/receipt.json. It specifies128-bin power mel at44.1kHz,2048FFT/512hop, dB relative to each maximum; normalize each image separately for SSIM, and time-average/normalize the dB mel profiles for native directional KL. This unconventional KL recipe is preserved, not replaced by a different spectral divergence. First independent transport uses float32 mono following the author's loader and exact cropped support, without the author's outer30s padding. Transport differences must be diagnosed after this source is committed and pushed. No C1/C4 metric implementation is imported or was read for this implementation.
+
+Install independently hash-pinned librosa0.11.0 and scikit-image0.25.2 in the Kaggle kernel. All waveform arithmetic executes there. C3 relative point tolerance1e-9 remains unchanged; also report C4's existing absolute/relative criteria and C2's separate KL1e-8 test without replacing the C3 status. A discrepancy needs a third minimal Kaggle calculation before FINDING. Package/version or support discrepancies are not evidence of a changed scientific verdict.
+
+Original references opened: [author metric recipe](https://github.com/AdrLfv/SonicMaster-eval/blob/7d0c654ef916649facc92c375a873b76503566bf/evaluation/extract_kl_ssim_mass.py), [librosa mel API](https://librosa.org/doc/0.11.0/generated/librosa.feature.melspectrogram.html), [scikit-image SSIM API](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity). A4 metric claims are not used as source authority.
+
+Baseline fairness is currently not testable as a completed experiment: C2's pinned N disposition prohibits method/dev/confirm and C4 has no full baseline FREEZE. A future audit must bind the FREEZE commit, BASELINE_PLAN configuration, read-access chronology and one confirm pass; logs can support recorded ordering but cannot prove no unlogged reads. No absence-of-run or pristine-blinding certification follows from this contract.

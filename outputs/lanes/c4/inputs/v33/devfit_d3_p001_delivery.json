@@ -1,0 +1,80 @@
+{
+  "input_manifest_file_sha256": "c6858c898a5764f8241ca412034022620b7fc2e11b1629a1f5a993f062d3d4c9",
+  "c3_contract_sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81",
+  "c3_geometry_ack_message": "C3-025/027/041; release C3-043",
+  "c1_split_ack_message": "C1 ACK C3-024 2026-11-20T07:57:18Z",
+  "waveform_ready": true,
+  "kernel_sources": [
+    "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+    "vanthinhh/sc203-c3-v33-latent-fit4-r1"
+  ],
+  "dataset_sources": [],
+  "kernel_source_pins": [
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+      "id": 146161495,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "id": 146163737,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4"
+    }
+  ],
+  "releases": {
+    "stage": {
+      "commit": "67fdfef62d7f4e5a3962e794bcfedcdb2e0527d7",
+      "ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+      "id": 146161495,
+      "private": true,
+      "version": 1,
+      "source_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366",
+      "result_sha256": "e012491b3d9cc6fc2576689b3d9f3b312ddab2bff052763f5cd7577765680706"
+    },
+    "latent": {
+      "commit": "67fdfef62d7f4e5a3962e794bcfedcdb2e0527d7",
+      "ref": "vanthinhh/sc203-c3-v33-latent-fit4-r1",
+      "id": 146163737,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fce0518f26a8f4396cbc8671b8836b236ece5e4ea5522ed3aba228e395d62ca4",
+      "result_sha256": "4d46fc059129354c99dc217e85f93b367ace3e4ad6d315dff6043d456f4e4d9c"
+    },
+    "consumer": {
+      "commit": "8f7dc4d3d2f27f342b84b7f6e570364c24ba7927",
+      "ref": "vanthinhh/sc203-c3-v33-reference-check-r1",
+      "id": 146166791,
+      "private": true,
+      "version": 1,
+      "source_sha256": "d5dbda5040104d066d8d86214e88a246456de4841bbf0521ff5a6c252a6eb885",
+      "result_sha256": "9da13fd1638c66ef00e153b410b181bac603ad00cb3da942ef03b514b23278ba"
+    }
+  },
+  "consumer_status": "PASS",
+  "n_prefix_controls": 8,
+  "local_audio_reads": 0,
+  "local_model_calls": 0,
+  "parent_input": {
+    "path": "outputs/lanes/c4/inputs/v33/devfit_p001.json",
+    "sha256": "31c37583e7760e009e8dcc40c8da8b37c65cd91c74cdbf20769714a03f239df8"
+  },
+  "subset_rule": {
+    "arm": "D3",
+    "shard_index": 1,
+    "rule": "Previously committed complete-source shard, unchanged variants/order"
+  },
+  "c3_vocal_metric_ack_message": "C3-045/C3-047; immutable a5979fffeda2cf7b2325fcaada62939c477e7c0f",
+  "submission_ready": true,
+  "remaining_dependency": "Full PQ/vocal scoring supplement remains C3-owned; generator may render with fixed metric pin, no verdict before scoring",
+  "c3_vocal_metric_pin": {
+    "path": "outputs/lanes/c4/inputs/v33/d3_c3_vocal_metric_pin.json",
+    "sha256": "d08ba5c615f0e9dee188c84f32c1f87751163887a001a9dd903f9b57015326df",
+    "c3_commit": "a5979fffeda2cf7b2325fcaada62939c477e7c0f",
+    "c3_path": "outputs/lanes/c3/provenance/vocal_extractor_v33.json",
+    "c3_file_sha256": "0953fdb366a1234b1a42a06d914ad08acce3e2f4e35a2e0925e2db0eb26c97ea"
+  }
+}

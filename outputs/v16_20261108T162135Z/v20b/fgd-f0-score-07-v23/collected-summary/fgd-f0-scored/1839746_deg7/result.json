@@ -1,0 +1,71 @@
+{
+  "sample_id": "1839746_deg7",
+  "source_id": "1839746",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mix",
+    "xband",
+    "punch"
+  ],
+  "prompt": "Give this song a punch! Make this sound balanced, please. Can you remove the excess reverb in this audio, please?",
+  "clean_sha256": "accf87aab2b8e34e1b2245c3cb3e3391ac32f4349ffc545876d5642898050b4d",
+  "scores": {
+    "oracle": {
+      "ssim": 0.4637930063614425,
+      "visqol": 3.2732761200000002
+    },
+    "clean_condition": {
+      "ssim": 0.4638072933497248,
+      "visqol": 3.27329924
+    },
+    "noise_condition": {
+      "ssim": 0.46379208021986706,
+      "visqol": 3.2732978566666664
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1839746_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "7fb32544113ed87f361760e6b1a5e2307a53dfd4fd742b2fbad53d14cb295ed7",
+    "shared_perturbed_latent_sha256": "faf5966766f59b6032f757b7d18930b520bebc5d48596927362534d255340d53",
+    "latent_noise_sha256": "2a67f6646bfc82a4e5b313866e5ad8ace0015c3d936d85252e3a3f53b93d178b",
+    "input_sha256": "fb07fe4fb77ca273277e47fbe5e87cbfd23e0bfdf13ab3b8e18a59b2c1721f7b",
+    "clean_condition_sha256": "2ac9575305b575028a83e77e1e3c06160b3e99ad669df0c1a1b5acef17c5a737",
+    "noise_condition_sha256": "22611c6dbbdb09e86060cc2ddc947abb9a0aca3e85d9880c0a88374b96a93608",
+    "input_rms": 0.1285971201156286,
+    "noise_condition_rms": 0.1285971246470087,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "13033838ad748a676b87f839ed8839d21ab31ed108113dcc02ea33963084de42",
+    "prompt": "Give this song a punch! Make this sound balanced, please. Can you remove the excess reverb in this audio, please?",
+    "rendered_hashes": {
+      "oracle": "7ef1243247731c5392323fec88b1b2f8f4a95983f6ba535cf9dbf68b82ee8b5e",
+      "clean_condition": "f6f461d830f6d64d9d7ad25786a4c2e73b2da7008985e843dc3cfc2131016709",
+      "noise_condition": "8121465d6fad92bd3d213847fa0caaeb3168310f902f2650864662d737ccb8b0"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

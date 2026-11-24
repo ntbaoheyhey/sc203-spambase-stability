@@ -1,0 +1,1498 @@
+{
+  "metric_pins": [
+    {
+      "repo": "lukewys/laion_clap",
+      "revision": "b3708341862f581175dba5c356a4ebf74a9b6651",
+      "filename": "music_audioset_epoch_15_esc_90.14.pt",
+      "sha256": "fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd",
+      "path": "huggingface/hub/models--lukewys--laion_clap/snapshots/b3708341862f581175dba5c356a4ebf74a9b6651/music_audioset_epoch_15_esc_90.14.pt"
+    },
+    {
+      "repo": "facebook/audiobox-aesthetics",
+      "revision": "9b1dd8e5df9af7216e836a98974fe3b82c56ded6",
+      "filename": "checkpoint.pt",
+      "sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+      "path": "huggingface/hub/models--facebook--audiobox-aesthetics/snapshots/9b1dd8e5df9af7216e836a98974fe3b82c56ded6/checkpoint.pt"
+    }
+  ],
+  "metric_sources": [
+    "evaluate_control_multiple_degs_mass.py",
+    "extract_kl_ssim_mass.py",
+    "kaggle_runtime.py",
+    "metric_runtime.py",
+    "paired_metrics.py",
+    "refine_metrics.py",
+    "upstream_runtime.py"
+  ],
+  "m1_config": {
+    "steps": 40,
+    "loudness_weight": 0.1,
+    "envelope_weight": 0.1
+  },
+  "cstar_config": {
+    "alpha": 0.7985620064527081,
+    "clamp_factor": 30,
+    "frequency_width": 5,
+    "time_width": 3,
+    "transfer": "B1-0"
+  },
+  "implementation_hashes": {
+    "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+    "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+    "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+    "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+    "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+    "dev_worker.py": "7d3ebb695469eca4471a841edbe4104a66de42f167b6e09b5ca5e3b509f696e5",
+    "m1.py": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5",
+    "s2_lite.py": "1a59c23ab5bf7c2a48d1924fb95595b1f557bc6e7116b75256ef18b9823e2ded",
+    "b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+    "b1_selection_transform.py": "aa47510f229762147455c5437382c7bfdf4d9c5ebfbf20615206563ffcde1df4",
+    "b1_selected_transfer.py": "252b6edc9ea72e18e31e90e11d9e7c8cb8884b5a582b22c68208afc70de4016f"
+  },
+  "mode": "score",
+  "cohort": "dev",
+  "rows": [
+    {
+      "sample_id": "959824_deg1",
+      "source_id": "959824",
+      "attributes": [
+        "mix"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "959824_deg2",
+      "source_id": "959824",
+      "attributes": [
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "959824_deg3",
+      "source_id": "959824",
+      "attributes": [
+        "stereo"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "959824_deg4",
+      "source_id": "959824",
+      "attributes": [
+        "clarity"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "959824_deg5",
+      "source_id": "959824",
+      "attributes": [
+        "small",
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "959824_deg6",
+      "source_id": "959824",
+      "attributes": [
+        "bright",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "959824_deg7",
+      "source_id": "959824",
+      "attributes": [
+        "real",
+        "stereo",
+        "warm"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1224645_deg1",
+      "source_id": "1224645",
+      "attributes": [
+        "airy"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1224645_deg2",
+      "source_id": "1224645",
+      "attributes": [
+        "big"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1224645_deg3",
+      "source_id": "1224645",
+      "attributes": [
+        "airy"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1224645_deg4",
+      "source_id": "1224645",
+      "attributes": [
+        "mud"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1224645_deg5",
+      "source_id": "1224645",
+      "attributes": [
+        "volume",
+        "bright"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1224645_deg6",
+      "source_id": "1224645",
+      "attributes": [
+        "stereo",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1224645_deg7",
+      "source_id": "1224645",
+      "attributes": [
+        "vocal",
+        "mix",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1926680_deg1",
+      "source_id": "1926680",
+      "attributes": [
+        "volume"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1926680_deg2",
+      "source_id": "1926680",
+      "attributes": [
+        "mud"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1926680_deg3",
+      "source_id": "1926680",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1926680_deg4",
+      "source_id": "1926680",
+      "attributes": [
+        "warm"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1926680_deg5",
+      "source_id": "1926680",
+      "attributes": [
+        "warm",
+        "stereo"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1926680_deg6",
+      "source_id": "1926680",
+      "attributes": [
+        "bright",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1926680_deg7",
+      "source_id": "1926680",
+      "attributes": [
+        "stereo",
+        "mic",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1795937_deg1",
+      "source_id": "1795937",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1795937_deg2",
+      "source_id": "1795937",
+      "attributes": [
+        "warm"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1795937_deg3",
+      "source_id": "1795937",
+      "attributes": [
+        "mud"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1795937_deg4",
+      "source_id": "1795937",
+      "attributes": [
+        "vocal"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1795937_deg5",
+      "source_id": "1795937",
+      "attributes": [
+        "comp",
+        "big"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1795937_deg6",
+      "source_id": "1795937",
+      "attributes": [
+        "real",
+        "boom"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1795937_deg7",
+      "source_id": "1795937",
+      "attributes": [
+        "warm",
+        "real",
+        "volume"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1319560_deg1",
+      "source_id": "1319560",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1319560_deg2",
+      "source_id": "1319560",
+      "attributes": [
+        "clarity"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1319560_deg3",
+      "source_id": "1319560",
+      "attributes": [
+        "volume"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1319560_deg4",
+      "source_id": "1319560",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1319560_deg5",
+      "source_id": "1319560",
+      "attributes": [
+        "mix",
+        "clarity"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1319560_deg6",
+      "source_id": "1319560",
+      "attributes": [
+        "mix",
+        "mud"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1319560_deg7",
+      "source_id": "1319560",
+      "attributes": [
+        "big",
+        "xband",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1402865_deg1",
+      "source_id": "1402865",
+      "attributes": [
+        "mud"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1402865_deg2",
+      "source_id": "1402865",
+      "attributes": [
+        "stereo"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1402865_deg3",
+      "source_id": "1402865",
+      "attributes": [
+        "small"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1402865_deg4",
+      "source_id": "1402865",
+      "attributes": [
+        "dark"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1402865_deg5",
+      "source_id": "1402865",
+      "attributes": [
+        "mic",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1402865_deg6",
+      "source_id": "1402865",
+      "attributes": [
+        "real",
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1402865_deg7",
+      "source_id": "1402865",
+      "attributes": [
+        "stereo",
+        "clip",
+        "mix"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1592230_deg1",
+      "source_id": "1592230",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1592230_deg2",
+      "source_id": "1592230",
+      "attributes": [
+        "big"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1592230_deg3",
+      "source_id": "1592230",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1592230_deg4",
+      "source_id": "1592230",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1592230_deg5",
+      "source_id": "1592230",
+      "attributes": [
+        "small",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1592230_deg6",
+      "source_id": "1592230",
+      "attributes": [
+        "stereo",
+        "warm"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1592230_deg7",
+      "source_id": "1592230",
+      "attributes": [
+        "dark",
+        "real",
+        "punch"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2218275_deg1",
+      "source_id": "2218275",
+      "attributes": [
+        "volume"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2218275_deg2",
+      "source_id": "2218275",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2218275_deg3",
+      "source_id": "2218275",
+      "attributes": [
+        "mud"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2218275_deg4",
+      "source_id": "2218275",
+      "attributes": [
+        "dark"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2218275_deg5",
+      "source_id": "2218275",
+      "attributes": [
+        "stereo",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2218275_deg6",
+      "source_id": "2218275",
+      "attributes": [
+        "punch",
+        "airy"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2218275_deg7",
+      "source_id": "2218275",
+      "attributes": [
+        "big",
+        "stereo",
+        "airy"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1470342_deg1",
+      "source_id": "1470342",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1470342_deg2",
+      "source_id": "1470342",
+      "attributes": [
+        "vocal"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1470342_deg3",
+      "source_id": "1470342",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1470342_deg4",
+      "source_id": "1470342",
+      "attributes": [
+        "airy"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1470342_deg5",
+      "source_id": "1470342",
+      "attributes": [
+        "dark",
+        "mix"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1470342_deg6",
+      "source_id": "1470342",
+      "attributes": [
+        "mix",
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1470342_deg7",
+      "source_id": "1470342",
+      "attributes": [
+        "volume",
+        "stereo",
+        "warm"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1078794_deg1",
+      "source_id": "1078794",
+      "attributes": [
+        "bright"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1078794_deg2",
+      "source_id": "1078794",
+      "attributes": [
+        "volume"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1078794_deg3",
+      "source_id": "1078794",
+      "attributes": [
+        "mic"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1078794_deg4",
+      "source_id": "1078794",
+      "attributes": [
+        "vocal"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1078794_deg5",
+      "source_id": "1078794",
+      "attributes": [
+        "mud",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1078794_deg6",
+      "source_id": "1078794",
+      "attributes": [
+        "punch",
+        "bright"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1078794_deg7",
+      "source_id": "1078794",
+      "attributes": [
+        "stereo",
+        "punch",
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1226129_deg1",
+      "source_id": "1226129",
+      "attributes": [
+        "mix"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1226129_deg2",
+      "source_id": "1226129",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1226129_deg3",
+      "source_id": "1226129",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1226129_deg4",
+      "source_id": "1226129",
+      "attributes": [
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1226129_deg5",
+      "source_id": "1226129",
+      "attributes": [
+        "mix",
+        "warm"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1226129_deg6",
+      "source_id": "1226129",
+      "attributes": [
+        "airy",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1226129_deg7",
+      "source_id": "1226129",
+      "attributes": [
+        "stereo",
+        "clip",
+        "airy"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2063917_deg1",
+      "source_id": "2063917",
+      "attributes": [
+        "mic"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2063917_deg2",
+      "source_id": "2063917",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2063917_deg3",
+      "source_id": "2063917",
+      "attributes": [
+        "punch"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2063917_deg4",
+      "source_id": "2063917",
+      "attributes": [
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2063917_deg5",
+      "source_id": "2063917",
+      "attributes": [
+        "clarity",
+        "mix"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2063917_deg6",
+      "source_id": "2063917",
+      "attributes": [
+        "stereo",
+        "big"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2063917_deg7",
+      "source_id": "2063917",
+      "attributes": [
+        "warm",
+        "real",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1415488_deg1",
+      "source_id": "1415488",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1415488_deg2",
+      "source_id": "1415488",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1415488_deg3",
+      "source_id": "1415488",
+      "attributes": [
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1415488_deg4",
+      "source_id": "1415488",
+      "attributes": [
+        "bright"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1415488_deg5",
+      "source_id": "1415488",
+      "attributes": [
+        "real",
+        "bright"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1415488_deg6",
+      "source_id": "1415488",
+      "attributes": [
+        "mix",
+        "punch"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1415488_deg7",
+      "source_id": "1415488",
+      "attributes": [
+        "mic",
+        "real",
+        "punch"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1731781_deg1",
+      "source_id": "1731781",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1731781_deg2",
+      "source_id": "1731781",
+      "attributes": [
+        "big"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1731781_deg3",
+      "source_id": "1731781",
+      "attributes": [
+        "volume"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1731781_deg4",
+      "source_id": "1731781",
+      "attributes": [
+        "big"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1731781_deg5",
+      "source_id": "1731781",
+      "attributes": [
+        "clip",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1731781_deg6",
+      "source_id": "1731781",
+      "attributes": [
+        "clip",
+        "warm"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1731781_deg7",
+      "source_id": "1731781",
+      "attributes": [
+        "mix",
+        "comp",
+        "airy"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1984967_deg1",
+      "source_id": "1984967",
+      "attributes": [
+        "stereo"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1984967_deg2",
+      "source_id": "1984967",
+      "attributes": [
+        "mix"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1984967_deg3",
+      "source_id": "1984967",
+      "attributes": [
+        "boom"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1984967_deg4",
+      "source_id": "1984967",
+      "attributes": [
+        "mud"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1984967_deg5",
+      "source_id": "1984967",
+      "attributes": [
+        "dark",
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1984967_deg6",
+      "source_id": "1984967",
+      "attributes": [
+        "stereo",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1984967_deg7",
+      "source_id": "1984967",
+      "attributes": [
+        "big",
+        "clip",
+        "mic"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1377211_deg1",
+      "source_id": "1377211",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1377211_deg2",
+      "source_id": "1377211",
+      "attributes": [
+        "dark"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1377211_deg3",
+      "source_id": "1377211",
+      "attributes": [
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1377211_deg4",
+      "source_id": "1377211",
+      "attributes": [
+        "dark"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1377211_deg5",
+      "source_id": "1377211",
+      "attributes": [
+        "clip",
+        "boom"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1377211_deg6",
+      "source_id": "1377211",
+      "attributes": [
+        "mud",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1377211_deg7",
+      "source_id": "1377211",
+      "attributes": [
+        "dark",
+        "comp",
+        "small"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2076213_deg1",
+      "source_id": "2076213",
+      "attributes": [
+        "dark"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2076213_deg2",
+      "source_id": "2076213",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2076213_deg3",
+      "source_id": "2076213",
+      "attributes": [
+        "boom"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2076213_deg4",
+      "source_id": "2076213",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2076213_deg5",
+      "source_id": "2076213",
+      "attributes": [
+        "comp",
+        "dark"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2076213_deg6",
+      "source_id": "2076213",
+      "attributes": [
+        "stereo",
+        "mic"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "2076213_deg7",
+      "source_id": "2076213",
+      "attributes": [
+        "real",
+        "stereo",
+        "bright"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1941419_deg1",
+      "source_id": "1941419",
+      "attributes": [
+        "stereo"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1941419_deg2",
+      "source_id": "1941419",
+      "attributes": [
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1941419_deg3",
+      "source_id": "1941419",
+      "attributes": [
+        "mic"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1941419_deg4",
+      "source_id": "1941419",
+      "attributes": [
+        "boom"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1941419_deg5",
+      "source_id": "1941419",
+      "attributes": [
+        "mix",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1941419_deg6",
+      "source_id": "1941419",
+      "attributes": [
+        "mud",
+        "punch"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1941419_deg7",
+      "source_id": "1941419",
+      "attributes": [
+        "mix",
+        "comp",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1822905_deg1",
+      "source_id": "1822905",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1822905_deg2",
+      "source_id": "1822905",
+      "attributes": [
+        "big"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1822905_deg3",
+      "source_id": "1822905",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1822905_deg4",
+      "source_id": "1822905",
+      "attributes": [
+        "clarity"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1822905_deg5",
+      "source_id": "1822905",
+      "attributes": [
+        "mud",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1822905_deg6",
+      "source_id": "1822905",
+      "attributes": [
+        "vocal",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1822905_deg7",
+      "source_id": "1822905",
+      "attributes": [
+        "stereo",
+        "mix",
+        "mic"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1934990_deg1",
+      "source_id": "1934990",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1934990_deg2",
+      "source_id": "1934990",
+      "attributes": [
+        "stereo"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1934990_deg3",
+      "source_id": "1934990",
+      "attributes": [
+        "punch"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1934990_deg4",
+      "source_id": "1934990",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1934990_deg5",
+      "source_id": "1934990",
+      "attributes": [
+        "clip",
+        "vocal"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1934990_deg6",
+      "source_id": "1934990",
+      "attributes": [
+        "mud",
+        "mix"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1934990_deg7",
+      "source_id": "1934990",
+      "attributes": [
+        "mud",
+        "real",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1174943_deg1",
+      "source_id": "1174943",
+      "attributes": [
+        "punch"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1174943_deg2",
+      "source_id": "1174943",
+      "attributes": [
+        "clarity"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1174943_deg3",
+      "source_id": "1174943",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1174943_deg4",
+      "source_id": "1174943",
+      "attributes": [
+        "warm"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1174943_deg5",
+      "source_id": "1174943",
+      "attributes": [
+        "mud",
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1174943_deg6",
+      "source_id": "1174943",
+      "attributes": [
+        "mud",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1174943_deg7",
+      "source_id": "1174943",
+      "attributes": [
+        "real",
+        "vocal",
+        "punch"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1790011_deg1",
+      "source_id": "1790011",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1790011_deg2",
+      "source_id": "1790011",
+      "attributes": [
+        "bright"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1790011_deg3",
+      "source_id": "1790011",
+      "attributes": [
+        "mix"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1790011_deg4",
+      "source_id": "1790011",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1790011_deg5",
+      "source_id": "1790011",
+      "attributes": [
+        "xband",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1790011_deg6",
+      "source_id": "1790011",
+      "attributes": [
+        "small",
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1790011_deg7",
+      "source_id": "1790011",
+      "attributes": [
+        "real",
+        "clip",
+        "mic"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1483280_deg1",
+      "source_id": "1483280",
+      "attributes": [
+        "real"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1483280_deg2",
+      "source_id": "1483280",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1483280_deg3",
+      "source_id": "1483280",
+      "attributes": [
+        "mic"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1483280_deg4",
+      "source_id": "1483280",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1483280_deg5",
+      "source_id": "1483280",
+      "attributes": [
+        "mix",
+        "volume"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1483280_deg6",
+      "source_id": "1483280",
+      "attributes": [
+        "stereo",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1483280_deg7",
+      "source_id": "1483280",
+      "attributes": [
+        "real",
+        "punch",
+        "volume"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1233707_deg1",
+      "source_id": "1233707",
+      "attributes": [
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1233707_deg2",
+      "source_id": "1233707",
+      "attributes": [
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1233707_deg3",
+      "source_id": "1233707",
+      "attributes": [
+        "xband"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1233707_deg4",
+      "source_id": "1233707",
+      "attributes": [
+        "comp"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1233707_deg5",
+      "source_id": "1233707",
+      "attributes": [
+        "xband",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1233707_deg6",
+      "source_id": "1233707",
+      "attributes": [
+        "stereo",
+        "clip"
+      ],
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1233707_deg7",
+      "source_id": "1233707",
+      "attributes": [
+        "stereo",
+        "real",
+        "xband"
+      ],
+      "official_split": "train"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":11.340878725,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"2154021_deg1\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 503}\n"}
+,{"stream_name":"stdout","time":13.428145953,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"2154021_deg1\", \"phase\": \"metadata\", \"request_attempt\": 2, \"error_type\": \"HTTPError\", \"http_status\": 503}\n"}
+,{"stream_name":"stdout","time":17.537871156,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"2154021_deg1\", \"phase\": \"metadata\", \"request_attempt\": 3, \"error_type\": \"HTTPError\", \"http_status\": 503}\n"}
+,{"stream_name":"stderr","time":17.538689137,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":17.53946607,"data":"  File \"/kaggle/src/script.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":17.539484881,"data":"    from k1_stage_worker import main; main(b['spec'])\n"}
+,{"stream_name":"stderr","time":17.53948991,"data":"                                      ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17.539496133,"data":"  File \"/kaggle/working/k1_stage_worker.py\", line 32, in main\n"}
+,{"stream_name":"stderr","time":17.539505253,"data":"    data = retrieve(metadata, out, item['id'], 'metadata')\n"}
+,{"stream_name":"stderr","time":17.539508443,"data":"  File \"/kaggle/working/train_stage_worker.py\", line 32, in retrieve\n"}
+,{"stream_name":"stderr","time":17.539511255,"data":"    if attempt==3:raise RetrievalFailed(record) from None\n"}
+,{"stream_name":"stderr","time":17.539514043,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17.539560841,"data":"train_stage_worker.RetrievalFailed: Bounded retrieval failed; see network-events.jsonl\n"}
+,{"stream_name":"stderr","time":20.369971904,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20.370013315,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":20.835494542,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":20.835524429,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22.879510554,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":24.140461337,"data":"[NbConvertApp] Writing 283112 bytes to __results__.html\n"}
+]

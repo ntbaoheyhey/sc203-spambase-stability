@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-11T12:02:10.833009+00:00",
+  "status": "PASS_NATIVE_MONO_COMPATIBILITY_LOCAL",
+  "tests": 21,
+  "diagnosis": {
+    "path": "outputs/v16_20261108T162135Z/v22/original-audio-shape-local-v1/diagnosis.json",
+    "sha256": "ae6a4ccee762f6780ea3d5e60db373909334f922341e519f74fd7a7b34c2db6c"
+  },
+  "locked_adapter": {
+    "path": "src/sonic_v8/audio_io.py",
+    "sha256": "05dd36c11e95f3dbc259ae8802c0b2dca359e7ed4444eb528f57b4db7d818393"
+  },
+  "source_hashes": {
+    "src/sonic_panel/fgd_audio_channels.py": "83259e82051f73dd1bc8e7aecf68413dc1b42b7defc3bd10db524236868ac571",
+    "src/sonic_panel/fgd_train_audio.py": "c6eaae031ebeda2150e6a2e2130bb5d385ace2841b9deaea486b081d226b0c96",
+    "src/sonic_panel/fgd_clean_cache.py": "7481b13dc4bba1043544d9c8fe1bd9172502199dea4759481bd04cda58347727",
+    "tests/v22/test_fgd_audio_channels.py": "e06783a15cc2533ad781fb76761e664692abfd6d31f53db6a0ae5e4764a3e1f0"
+  },
+  "paired_template": {
+    "path": "outputs/v16_20261108T162135Z/v22/native-mono-compatibility-v1/package/paired_oracle_worker_v22.py",
+    "sha256": "09f0c3f4904670bd4197b666f85ad6adab687bc32931c1a1a66fd660e9f5aa44"
+  },
+  "recovery": "p04 pending separately named CPU extraction, no completed original sample duplicated",
+  "native_receipts": "Native PCM hash, channel count and duplicate_mono_without_gain plus canonical decoded identity; stereo schema unchanged",
+  "original_audio_mutations": 0,
+  "model_calls": 0,
+  "metric_calls": 0,
+  "new_jobs": 0,
+  "gpu_hours": 0
+}

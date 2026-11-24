@@ -1,0 +1,71 @@
+{
+  "sample_id": "1444361_deg7",
+  "source_id": "1444361",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "comp",
+    "xband",
+    "clip"
+  ],
+  "prompt": "Remove the compression, please. Make the EQ curve smoother and more natural. Can you remove the loud hissing in this song?",
+  "clean_sha256": "e820357a17dc9ccb08e59a0e5f4c7052fbcccacc31eac5ca4fee7c5fe1abe6eb",
+  "scores": {
+    "oracle": {
+      "ssim": 0.47208225956668814,
+      "visqol": 3.4276481000000003
+    },
+    "clean_condition": {
+      "ssim": 0.4720938774966693,
+      "visqol": 3.4276360533333334
+    },
+    "noise_condition": {
+      "ssim": 0.47207751148268434,
+      "visqol": 3.4276377466666665
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1444361_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "a4c183c19be75bdfa70af17fcbb262342707b95c43fc6ba9ab021a6c190213fa",
+    "shared_perturbed_latent_sha256": "0ee07b71c9c146ba81bc97684e83e9492fc5f906e2ef116f94108102bc7e9cc7",
+    "latent_noise_sha256": "72043e0cb06aa046ddd132c83dbd99460d09ac0e1858d3b18e04c88692bbbc83",
+    "input_sha256": "817a2bed39e0ba2e6075c65788087d84c8c4aa72e5718f38c467c5fab1ae0426",
+    "clean_condition_sha256": "a05d08faa2806cbe78670160b95151bb30719db9d92828d726842f3fc9b3e375",
+    "noise_condition_sha256": "5abed555ec8d7e16749b8597f0108a42b8e72cfc15bc2fd74754e189b9182ab6",
+    "input_rms": 0.07598825553419188,
+    "noise_condition_rms": 0.0759882577955958,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "aff31dcb2b9fe37e78195ac9f473133eea0cde2b36c2246a74705bc2ac4ec819",
+    "prompt": "Remove the compression, please. Make the EQ curve smoother and more natural. Can you remove the loud hissing in this song?",
+    "rendered_hashes": {
+      "oracle": "87e4f8a1d9ef9588809c137b78ff8c9ccd06fba8f61e41a1ea1b19b30ebcdb30",
+      "clean_condition": "750944f723d6b0367e4c2efc1d79dc951beb7d49ccf818f70a1b47356fc2376f",
+      "noise_condition": "056c3f9150303b06db1cb96d879a71fc1f00b662a0f0778fcac135e2a4596f40"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

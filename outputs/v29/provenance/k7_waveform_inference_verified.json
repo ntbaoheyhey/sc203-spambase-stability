@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-18T07:49:41.023404+00:00",
+  "ref": "tietietie/sc203-v26-k7-inference-pilot-r1",
+  "manifest_sha256": "a6978b838666cb0675710d570288341f677b7fd2989820bc9d8224e94fac7d88",
+  "result_sha256": "342aac189e36361fc272e91390d086afbcbc40b7d9c8337e0c4c820a327091e2",
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "stitch_adapter.py": "275f2a4a81423ea587565458b2d0d04bee61b0a26d61c20e946d820645090bdc",
+    "stitch_inference_worker.py": "b7b6ef027386dfd36750e67c986d586b79948de0b71559992eb1455939c937cd"
+  },
+  "cohort_sha256": "104c6916e6c0e06103987ac4d8ac9a07217cd11513eb03a7aef6072711c099ef",
+  "submission_commit": "20c89d7ecfd5b48bcb5585635fbd383f80017987",
+  "output_hashes": 23,
+  "remote_audio_metadata_pins": 192,
+  "audio_downloaded": false,
+  "n_sources": 16,
+  "arms": [
+    "O",
+    "L10",
+    "L5",
+    "L15",
+    "N10",
+    "E10"
+  ],
+  "identity_checks": [
+    {
+      "worker": 0,
+      "source_id": "1292338",
+      "all_pass": true,
+      "max_abs_difference": 0.0,
+      "run_ids": [
+        "c9d8148c017b4f88bc28e3b39d7084df",
+        "4021e09b6d8148018b0a8e460d98643a"
+      ],
+      "wall_s": 55.89153886500003,
+      "scope": "Pristine corrected engine versus L10 adapter, same assembled 90 s input"
+    },
+    {
+      "worker": 1,
+      "source_id": "1087021",
+      "all_pass": true,
+      "max_abs_difference": 0.0,
+      "run_ids": [
+        "7c2bfc2436e04a0c830abc791a7ea04d",
+        "ebe2fb80b8dc4cbf9660558d37fcdead"
+      ],
+      "wall_s": 57.78788565999997,
+      "scope": "Pristine corrected engine versus L10 adapter, same assembled 90 s input"
+    }
+  ],
+  "registry_rows": 100,
+  "registry_sha256": "34dc54158e994e0c31af712717769e2100b3dacb3533c16688ab3634c94c65e0",
+  "registry_import_verified": true,
+  "wall_s": 1421.90822225,
+  "scientific_compute_local": false,
+  "quality_verdict": "NOT_SCORED",
+  "row_order_note": "Records are grouped by worker; keyed source bijection and declared frozen cohort order verified. Initial local audit incorrectly required record-list order; no source or package changed."
+}

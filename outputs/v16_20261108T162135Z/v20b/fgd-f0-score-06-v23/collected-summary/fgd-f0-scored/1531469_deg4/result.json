@@ -1,0 +1,69 @@
+{
+  "sample_id": "1531469_deg4",
+  "source_id": "1531469",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "xband"
+  ],
+  "prompt": "Make the EQ curve smoother and more natural.",
+  "clean_sha256": "f85fb0690786100e7023ddf16a4aeb287dcdbcb39013b10014f3d6761a969ef7",
+  "scores": {
+    "oracle": {
+      "ssim": 0.6466074110907362,
+      "visqol": 3.7838544466666666
+    },
+    "clean_condition": {
+      "ssim": 0.6466103440063662,
+      "visqol": 3.78382892
+    },
+    "noise_condition": {
+      "ssim": 0.646601244086049,
+      "visqol": 3.7840103099999998
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1531469_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6e5413ea2d250034e61fcd77694c5c97f6ba06526e0be5ecb6efccb93631de72",
+    "shared_perturbed_latent_sha256": "b3990ebcc9f055e4ef2701622957d1e0b614116497decd36258c049d9c4c334b",
+    "latent_noise_sha256": "f7491194b3d49fd354552048d81809b76c8a3ba9912a45e5d20ef78caef5393d",
+    "input_sha256": "8d80422a1840730ac8c422a78c84037a261de17dd77eca9b9febd9b393a222b7",
+    "clean_condition_sha256": "a80e572210ac74fdd16068ffc41066b6c6c4d0068c43974a4c075f56a2fb9235",
+    "noise_condition_sha256": "b4ad813dc26ca864885d50938dfc7b696bad2e63350d16b09a385f67a8ece9f5",
+    "input_rms": 0.12288463321103008,
+    "noise_condition_rms": 0.12288463142285559,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "c18e1aa252b66b23fe93abb531fc9b87723d80df873553974598f7a3f9ec84dc",
+    "prompt": "Make the EQ curve smoother and more natural.",
+    "rendered_hashes": {
+      "oracle": "fa5ac58218566fa571942b71a7a622be833c5c24aacebf2483e663e3c4950905",
+      "clean_condition": "dfb27bf7e3a3e8d97f7efcaa2f96541f7eb90067c36ab1b8a76edc7d7f375c49",
+      "noise_condition": "8dc5802bc908338a1ee954a7edff57c954eabca33125fbf42a9bd6451633b62d"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

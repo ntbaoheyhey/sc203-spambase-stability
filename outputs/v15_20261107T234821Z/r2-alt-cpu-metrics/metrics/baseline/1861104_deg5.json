@@ -1,0 +1,70 @@
+{
+  "utc": "2026-11-08T08:00:53.941859+00:00",
+  "id": "1861104_deg5",
+  "source_id": "1861104",
+  "role": "baseline",
+  "v11_split": "train",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.6868558424661731,
+    "mr_stft": 0.7498418726546969,
+    "lsd": 11.776057272024985,
+    "si_sdr": 5.040255324854095,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.00035451291478239,
+    "attributes": {
+      "mic": 0.0031260186653688793,
+      "comp": 0.029249445714286684
+    },
+    "pq": 8.119402885437012
+  },
+  "intermediate": {
+    "mic": {
+      "estimate": [
+        0.4405804102291657,
+        0.4974287376434239,
+        0.029657329373704588,
+        0.01711810923065021,
+        0.005606557061066995,
+        0.0054808806928579226,
+        0.0036175743104355684,
+        0.0005103905302858624,
+        1.0928409152666141e-08
+      ],
+      "target": [
+        0.47097079556673255,
+        0.4542059852686579,
+        0.03277589338685377,
+        0.019337983145753315,
+        0.007095278226913592,
+        0.007282945872058572,
+        0.007201791686678736,
+        0.0011291979067965306,
+        1.2893955486525465e-07
+      ]
+    },
+    "comp": {
+      "estimate": 0.1173257608554916,
+      "target": 0.08807631514120491
+    }
+  },
+  "embedding_sha256": "2a161e3d73306fb94b3cb9c98b191dcfb41fa2a2abcf1356f63058d8deb5371b",
+  "waveform_pcm_sha256": "660fca6d012afebf16581dce1f1a48cdf8a8da8aa38916174ab8fd2f529c5bd9",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s2/1861104_deg5/audio.npy",
+    "sha256": "e5f061ebd4707124e4376739699bed0431dd8e880378b9ec992dbcf36aadaadf"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "5930eea6a09d7a8b265dbc142e6cc2854d8147ceebbaaac25dcf013e232b7973",
+    "canonical_pcm_sha256": "5930eea6a09d7a8b265dbc142e6cc2854d8147ceebbaaac25dcf013e232b7973",
+    "channel_adapter": "identity"
+  },
+  "independent": null
+}

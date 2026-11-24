@@ -1,0 +1,71 @@
+{
+  "sample_id": "1802954_deg7",
+  "source_id": "1802954",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "airy",
+    "punch",
+    "small"
+  ],
+  "prompt": "Please, dereverb this audio. Lift the top end for a more open character. Make drums and hits sound more aggressive and tight.",
+  "clean_sha256": "0b78fb96f47e3faa95be183577bf8d1762b0d4917928211c93037fc1d74bafbd",
+  "scores": {
+    "oracle": {
+      "ssim": 0.533731698724097,
+      "visqol": 3.5569293033333333
+    },
+    "clean_condition": {
+      "ssim": 0.5337484354856713,
+      "visqol": 3.556907986666667
+    },
+    "noise_condition": {
+      "ssim": 0.5337314016259054,
+      "visqol": 3.55695781
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1802954_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "667247dbac6ea5245f70b400e5280920b66da2a3e8ed900ead0ec2b7c5bd5aab",
+    "shared_perturbed_latent_sha256": "644f16a37eb7293cd3ff113f472bb68c749e43fba2a2759384ab3f0e4f1fbd84",
+    "latent_noise_sha256": "c3d4ff4c3cdb8345c05b723bee445d9a8e3b75142fd2cfd2c76bc7d0ac544de3",
+    "input_sha256": "5e6123221dc2b9bda914dddba9ca733cad4685c20139092eb933e2dc22f43c26",
+    "clean_condition_sha256": "d51e1739ccfed1d6f5a39444354e858934acf8c7fa13ed5b5f99868291d631c2",
+    "noise_condition_sha256": "7b4fb827d02fa8908fb872acdfb7d63e7420b73bb24192d6db6f709a44a80242",
+    "input_rms": 0.14220121886381148,
+    "noise_condition_rms": 0.14220122053795023,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "82c4649160e262142b590861a052e3676b1b7dc4052f31a13b9e349e6082b926",
+    "prompt": "Please, dereverb this audio. Lift the top end for a more open character. Make drums and hits sound more aggressive and tight.",
+    "rendered_hashes": {
+      "oracle": "525f937f8a76f90f6ca86e3eaa4acc12d398fc4a5241eeab13b0cc283486b8dc",
+      "clean_condition": "baf31a64985e7a55d51348e2370377053d6bd4224cf16704e4ec6939e812e00a",
+      "noise_condition": "293c91cbf690480730a75908467f92f5d3f83294eb8064570d1f7f34ac36b75a"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

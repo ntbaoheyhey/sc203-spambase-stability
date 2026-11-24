@@ -1,0 +1,173 @@
+{
+  "status": "COMPLETE_DESCRIPTIVE",
+  "cohorts": {
+    "run1400": {
+      "cohort": "run1400",
+      "samples": 1400,
+      "sources": 200,
+      "means": {
+        "clean": {
+          "ssim": 1.0,
+          "pq": 7.892645969390869,
+          "kl_x1000": 0.0,
+          "lsd": 0.0,
+          "mr_stft": 0.0
+        },
+        "input": {
+          "ssim": 0.7793031282189681,
+          "pq": 7.016188382761819,
+          "kl_x1000": 5.1917890879007,
+          "lsd": 14.742049224399878,
+          "mr_stft": 1.135744655498968
+        },
+        "vae": {
+          "ssim": 0.5474989900367346,
+          "pq": 6.873514511414936,
+          "kl_x1000": 5.316543844674847,
+          "lsd": 18.319757914710625,
+          "mr_stft": 1.3256038972932953
+        },
+        "sonicmaster": {
+          "ssim": 0.6113452633405688,
+          "pq": 7.693821688720158,
+          "kl_x1000": 0.8864805262322937,
+          "lsd": 13.980355373992952,
+          "mr_stft": 0.9030312963841931
+        },
+        "Cv": {
+          "ssim": 0.6579210850811474,
+          "pq": 7.808642063140869,
+          "kl_x1000": 0.3142399525083601,
+          "lsd": 13.19591913260489,
+          "mr_stft": 0.7332131939783452
+        }
+      },
+      "alignment": {
+        "vae_input": {
+          "original_ssim": 0.6547588929003002,
+          "aligned_ssim": 0.6547635821567929,
+          "lag_samples": 0.020714285714285713,
+          "frames": 1320959.9292857142,
+          "gain": 4.689256492662608e-06
+        },
+        "Cv_clean": {
+          "original_ssim": 0.6579210850811474,
+          "aligned_ssim": 0.6579215984771798,
+          "lag_samples": 0.0,
+          "frames": 1320959.98,
+          "gain": 5.133960323533415e-07
+        }
+      },
+      "pq_clean_minus_roundtrip": 0.08400390624999954,
+      "registered_reconstruction_loss_flag": true,
+      "registered_codec_not_main_bottleneck_flag": false,
+      "universal_decoder_ceiling_proven": false,
+      "selection": false,
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/collected/codec/result.json",
+          "sha256": "133c49f7299211e5e602edf5da650e1160edce608743cebd032bed09ffbdfc01"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-2/collected/codec/result.json",
+          "sha256": "412870292857ea0938e33809508aa1dcd32bfcdd7d418da0a00d717fc1fdd642"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-3/collected/codec/result.json",
+          "sha256": "6656cddacefeba2a03be9c2ee106fd4242dee6410846991fd620af5e9e9be088"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/collected/codec/result.json",
+          "sha256": "97c4084c8bb790db0ab2255082175f37cd1ece37390b27313804fddec9270ea2"
+        }
+      ]
+    },
+    "dev": {
+      "cohort": "dev",
+      "samples": 336,
+      "sources": 48,
+      "means": {
+        "clean": {
+          "ssim": 1.0,
+          "pq": 7.870015074809392,
+          "kl_x1000": 0.0,
+          "lsd": 0.0,
+          "mr_stft": 0.0
+        },
+        "input": {
+          "ssim": 0.7649559278678463,
+          "pq": 6.9944161751440594,
+          "kl_x1000": 5.500182483788841,
+          "lsd": 16.1591171049625,
+          "mr_stft": 1.2027534327885967
+        },
+        "vae": {
+          "ssim": 0.5326828743142378,
+          "pq": 6.838327515692938,
+          "kl_x1000": 5.5492741026294725,
+          "lsd": 19.49792744275723,
+          "mr_stft": 1.37951836604194
+        },
+        "sonicmaster": {
+          "ssim": 0.6097460256590316,
+          "pq": 7.707499333790371,
+          "kl_x1000": 0.6765364247063795,
+          "lsd": 14.290901344463006,
+          "mr_stft": 0.8758162694373259
+        },
+        "Cv": {
+          "ssim": 0.6518715644259758,
+          "pq": 7.806679447491963,
+          "kl_x1000": 0.33498296327888966,
+          "lsd": 13.805098797083478,
+          "mr_stft": 0.7667168379561534
+        }
+      },
+      "alignment": {
+        "vae_input": {
+          "original_ssim": 0.6432919082653532,
+          "aligned_ssim": 0.6431682633760549,
+          "lag_samples": -2.0386904761904763,
+          "frames": 1320957.8720238095,
+          "gain": -0.00012364488929828
+        },
+        "Cv_clean": {
+          "original_ssim": 0.6518715644259758,
+          "aligned_ssim": 0.651873540921585,
+          "lag_samples": -0.020833333333333332,
+          "frames": 1320959.9791666667,
+          "gain": 1.9764956091794517e-06
+        }
+      },
+      "pq_clean_minus_roundtrip": 0.06333562731742859,
+      "registered_reconstruction_loss_flag": true,
+      "registered_codec_not_main_bottleneck_flag": false,
+      "universal_decoder_ceiling_proven": false,
+      "selection": false,
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-1/collected/codec/result.json",
+          "sha256": "11b8e69d15b4b03879906ae8f1d94f9f3d62da5a311746ba281a5e63a5aae43a"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj/collected/codec/result.json",
+          "sha256": "57a3e50937f3da1c7f0d681ddd7e6e1206f903e7c2ff91a15374b00391762548"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-3/collected/codec/result.json",
+          "sha256": "0f6b8b7c2f8ee97ad172dcf0f3de7628f44274dd28e9b64a9a0db619c84c0ec4"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-4/collected/codec/result.json",
+          "sha256": "4a386942b56242ded37e74a60782d437af7bd92d72c0b39f2cfec4e00d46b746"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v20b/codec-score-dev-2/collected/codec/result.json",
+          "sha256": "6020c23d48f2e1966b995fab0880ffee64541c152fd5d4d32b96110b925b4301"
+        }
+      ]
+    }
+  },
+  "metric_calls": 0,
+  "selection": false
+}

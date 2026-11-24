@@ -1,0 +1,81 @@
+{
+  "account": "mnhcutephoomaique",
+  "kernel_ref": "mnhcutephoomaique/sc203-v25-a-stage-mnhcutephoomaique-r4",
+  "code_commit": "f4c4732540c3c7e2c30ad0d4eb26d677bf267828",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-pcm-identity-r2/collected/a-identity/result.json",
+      "sha256": "54f6da86d85fe8cbdf89fb65eca0bf0ecd14b77dee4eb07a258254fb3659bc92"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_mnhcutephoomaique.json",
+      "sha256": "3733e5052ac4584240400822477d8c3ecc27eec13a835edbd1ab7b9c926a17e8"
+    }
+  ],
+  "source_hashes": {
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "a_stage_worker.py": "bf7feaf551b6a735788fd0de9aa7f148444bbf83cb1302fce1ee0f6ddda340f3",
+    "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3",
+    "test_transport_resume.py": "607287163ddf446d9537f21ebf9bd6f4280d2f6293ec9a7b2b2eecb56ca46c77"
+  },
+  "script_sha256": "ecefcfbb2d05f78c24892e11143a5fae810067227d78b4b1d5a078835bca9568",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-mnhcutephoomaique-r4/collected/a-stage/network-events.jsonl",
+      "bytes": 590,
+      "sha256": "885003f0e73a1d5feb07f2b2eb098f18945c2b5a569aa8149ef7854e4bcfdfbe"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-mnhcutephoomaique-r4/collected/k0-stage/result.json",
+      "bytes": 4572,
+      "sha256": "a0eebf6fbad1188a99dce61a3e7bde1df9b403c4b0695caa2cf797136b15a9ef"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-mnhcutephoomaique-r4/collected/transport-tests.log",
+      "bytes": 633,
+      "sha256": "2c1ba438b21f9a2b00c52f57a4c6abb552d904334290595c04c6c7679e561cd5"
+    }
+  ],
+  "start_utc": "2026-11-15T14:40:41.513287+00:00",
+  "end_utc": "2026-11-15T14:49:35.217470+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP 502 exhausted five transport attempts; item 1568151_deg2",
+  "timeout_s": 3600,
+  "attempt": 4,
+  "created_utc": "2026-11-15T14:39:31.501515+00:00",
+  "result_path": "a-stage/result.json",
+  "collect_roots": [
+    "a-stage",
+    "k0-stage",
+    "transport-tests.log"
+  ],
+  "collect_paths": [
+    "a-stage/result.json",
+    "a-stage/per_item.jsonl",
+    "a-stage/network-events.jsonl",
+    "k0-stage/result.json",
+    "transport-tests.log"
+  ],
+  "retry_of": "mnhcutephoomaique/sc203-v25-a-stage-mnhcutephoomaique-r3",
+  "retry_class": "one_fixed_platform_retry_v25g",
+  "on_failure": "drop_owner_from_Phase_A",
+  "identity_gates_unchanged": true,
+  "submission_commit": "90e13d5a9d15df1b890102aad88cb81a44d04a97",
+  "version": 1,
+  "kernel_id": 145212604,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T14:49:31.784591+00:00",
+  "failure_class": "PLATFORM_HTTP_502",
+  "phase_a_disposition": "DROP_OWNER_AFTER_FIXED_RETRY",
+  "code_failure_attempts": 0
+}

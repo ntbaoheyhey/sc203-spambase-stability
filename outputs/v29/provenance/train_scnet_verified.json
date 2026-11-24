@@ -1,0 +1,65 @@
+{
+  "utc": "2026-11-18T05:41:35.865516+00:00",
+  "job": "lquangnhtt/sc203-v29-train-scnet-small-r1",
+  "output_hashes": 31,
+  "result_sha256": "1013d79df60b4963065798776d63291d673bcf2e1e863506d21979568e1e884b",
+  "status": "VERIFIED_TRAIN_SCREEN_METADATA",
+  "scientific_compute_local": false,
+  "source_ids": [
+    "2154021",
+    "272577",
+    "1592523",
+    "1441408",
+    "1666599",
+    "82900",
+    "1550201",
+    "2148183",
+    "1987999",
+    "1484412",
+    "1206248",
+    "1514414",
+    "1655399",
+    "1869384",
+    "2228284",
+    "1076037",
+    "80583",
+    "480805",
+    "2227932",
+    "2059160",
+    "1970804",
+    "880706",
+    "1886269",
+    "2063174"
+  ],
+  "screen": {
+    "passed": false,
+    "gates": {
+      "coverage": true,
+      "native_resum": false,
+      "consistency": true,
+      "no_vocal_leakage": true,
+      "monotonicity": true,
+      "cost": true,
+      "hardware": true
+    },
+    "failed_gates": [
+      "native_resum"
+    ],
+    "statistics": {
+      "native_resum_median": 0.01860976751359471,
+      "native_resum_max": 0.6371290909240256,
+      "consistency_median": 0.06288031704735847,
+      "consistency_p95": 0.11753061919130292,
+      "leakage_c_median_db": -43.6697331184683,
+      "leakage_c_p90_db": -21.199477611066737,
+      "monotonic_vocal_count": 12,
+      "inference_median_s": 1.3699359865000105,
+      "peak_allocated_bytes": 885760512,
+      "gpu_names": [
+        "Tesla T4"
+      ]
+    },
+    "calibration_f_s": null,
+    "calibration_definition": "linear percentile95 of max inverse-gain/shift d on locked vocal TRAIN12"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v29-test-stage-r1",
+  "code_commit": "afe4fa9a81e0df9b8ed5f0450080559782077997",
+  "inputs": [
+    {
+      "ref": "scripts/v29/test_stage_worker.py",
+      "sha256": "3e7c0c37bfb7241e84fff93f9a68ff690d63e260eb807aa0aa20361e95f8f923"
+    },
+    {
+      "ref": "scripts/v29/prepare_test_stage.py",
+      "sha256": "7872a28b8df1be9093f8058f2644af2f1d9853e6e8e4029112cdbccb7e0b588e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v29-train-stage-r1/collected/v29-train-stage/result.json",
+      "sha256": "b47768eae13a9a34bc2b7cbaf70d8a6226515b98866872e930ad952bf1b56275"
+    },
+    {
+      "ref": "outputs/v25/jobs/t5-assets-r2/run.py",
+      "sha256": "e62ef4a9facb3d49b94b6c2325e60287492609ed0d1f6dd1499a6aeb6fc500ba"
+    },
+    {
+      "ref": "outputs/v29/cohorts/test60.json",
+      "sha256": "3b81e33b3b50da96c8635e70d02bfdae260d9e9f7d6d82c66e1d9e8beb6a36ba"
+    },
+    {
+      "ref": "outputs/v29/provenance/train_selection_residual_v29b.json",
+      "sha256": "580f257ea0c869cd28346ebb352024fab502abffe57f5ba08bbb2375a098f1d6"
+    },
+    {
+      "ref": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "ref": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "ref": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "ref": "scripts/v29/package_localisation.py",
+      "sha256": "07ae45750433512212754683a22c0a232c2ccede1804b35e28cbc2b3e3af5c98"
+    }
+  ],
+  "source_hashes": {
+    "test_stage_worker.py": "3e7c0c37bfb7241e84fff93f9a68ff690d63e260eb807aa0aa20361e95f8f923"
+  },
+  "script_sha256": "6dc1e764958c229a07f6e64e3929192da6be5c138bc359de10ab40e29941b8d3",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v29-test-stage-r1/collected/v29-test-stage/result.json",
+      "bytes": 137951,
+      "sha256": "734834567b6f7a329c37210254040ba522e4ef28161e64df1aae2eaa3ede4716"
+    }
+  ],
+  "start_utc": "2026-11-19T05:58:33.006346+00:00",
+  "end_utc": "2026-11-19T06:03:09.242264+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.023639951083611097,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-19T05:57:25.606156+00:00",
+  "result_path": "v29-test-stage/result.json",
+  "collect_roots": [
+    "v29-test-stage",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "1285289",
+    "809887",
+    "1229362",
+    "490503",
+    "1077462",
+    "1995219",
+    "2132719",
+    "1874206",
+    "1514260",
+    "1077454",
+    "1914483",
+    "1385478",
+    "1101839",
+    "1268365",
+    "1275839",
+    "846453",
+    "2218188",
+    "1366001",
+    "1719431",
+    "2219939",
+    "1640631",
+    "1355028",
+    "1334159",
+    "1077396",
+    "1504713",
+    "620026",
+    "1195692",
+    "2237498",
+    "1242378",
+    "635484",
+    "2219803",
+    "1195291",
+    "2011212",
+    "1484478",
+    "1431575",
+    "166312",
+    "1449375",
+    "1945898",
+    "2233140",
+    "483328",
+    "1337345",
+    "2186506",
+    "1334747",
+    "1031293",
+    "1082921",
+    "4648",
+    "1313907",
+    "1770128",
+    "1700138",
+    "203790",
+    "1634202",
+    "1234854",
+    "1272896",
+    "537127",
+    "1806639",
+    "311386",
+    "250776",
+    "161718",
+    "2060428",
+    "110188"
+  ],
+  "phase": "test_staging",
+  "new_test_compute": true,
+  "v29_authority": "docs/v29/PREREG_LOCALISATION.md",
+  "cohort_sha256": "3b81e33b3b50da96c8635e70d02bfdae260d9e9f7d6d82c66e1d9e8beb6a36ba",
+  "selection_sha256": "580f257ea0c869cd28346ebb352024fab502abffe57f5ba08bbb2375a098f1d6",
+  "residual_mode": true,
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "21dbd990f5945a5442974304fa444bb843ed33cdf5a9a3b4985575e68631a12f"
+    }
+  ],
+  "submission_commit": "f37713132cf14ab6d92f1515d9c29e5bf11da59f",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T05:58:27.845956+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T05:58:33.006323+00:00",
+    "kernel_ref": "aajayagh/sc203-v29-test-stage-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 5,
+      "scoped_refs": 317,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145923593,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T06:03:06.182962+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v29-test-stage-r1",
+    "bytes": 6322,
+    "sha256": "b8690c87902a0167348ebd77c2429ef3e01b52449185511ec3f2a70b0c9607fb",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

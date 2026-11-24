@@ -1,0 +1,102 @@
+testname: SC203 Listening training
+testId: sc203_v15_training_vi
+bufferSize: 2048
+stopOnErrors: true
+showButtonPreviousPage: true
+remoteService: /collect
+pages:
+- type: generic
+  id: instructions
+  name: Hướng dẫn / Instructions
+  content: Chỉ bắt đầu sau khi đã đọc phiếu đồng ý và được người phụ trách cấp mã
+    Pxxx. Dùng tai nghe, chỉnh âm lượng thoải mái và giữ nguyên. Chấm 0–100 so với
+    Reference; điều kiện giống nhau được cùng điểm. Không cần đoán hệ thống. Nghỉ
+    giữa hai block; dừng bất cứ lúc nào nếu khó chịu.
+-
+  - random
+  - type: mushra
+    id: t3a60eb232d565ca4
+    name: Đánh giá chất lượng / Audio quality
+    content: So sánh chất lượng tổng thể với Reference. / Rate overall quality relative
+      to Reference.
+    reference: audio/41ba1c6174bec80554648caf2b88556e.wav
+    stimuli:
+      C1: audio/baa8d44f59cd7b2d0da47a088ebf3203.wav
+      C2: audio/bb6fba31aaff7d9d55de04e1bfb96496.wav
+      C3: audio/0b031eb416b0cfa2c86bd65e4d284c10.wav
+      C4: audio/f3c81facbbed352f1292eb43376a8f1b.wav
+      C5: audio/adfe0f753b9d6d2073f2a6a979ee1d4e.wav
+    createAnchor35: false
+    createAnchor70: false
+    randomize: true
+    showWaveform: true
+    enableLooping: true
+    showConditionNames: false
+  - type: mushra
+    id: t602850fa1259dfe9
+    name: Đánh giá chất lượng / Audio quality
+    content: So sánh chất lượng tổng thể với Reference. / Rate overall quality relative
+      to Reference.
+    reference: audio/2efb8085c036c6417a32caea81035cd0.wav
+    stimuli:
+      C1: audio/0813c7f63d9a56fea3000fa483c8f0ab.wav
+      C2: audio/a1f58fb368f3dda31a0de266fee6e1f5.wav
+      C3: audio/d349f963155847b36dadcec68ed4254d.wav
+      C4: audio/1dafeabfb8723f36e91602b37d7d4d91.wav
+      C5: audio/3c8169962889abd8deee8e64b2eb9d1f.wav
+    createAnchor35: false
+    createAnchor70: false
+    randomize: true
+    showWaveform: true
+    enableLooping: true
+    showConditionNames: false
+- type: finish
+  name: Hoàn tất / Finish
+  content: Chỉ gửi mã được cấp; không nhập tên/email. / Only submit your assigned
+    code; no names/emails.
+  showResults: false
+  writeResults: true
+  questionnaire:
+  - type: text
+    name: anonymous_id
+    label: Mã người nghe P001 (không tên/email)
+  - type: likert
+    name: consent
+    label: Đã đồng ý tham gia
+    response:
+    - value: 'yes'
+      label: Có / Yes
+  - type: likert
+    name: headphones
+    label: Đang dùng tai nghe
+    response:
+    - value: 'yes'
+      label: Có / Yes
+  - type: likert
+    name: hearing
+    label: Khó khăn nghe tự báo cáo
+    response:
+    - value: none
+      label: Không / None
+    - value: some
+      label: Có / Some
+    - value: prefer_not
+      label: Không trả lời / Prefer not
+  - type: likert
+    name: experience
+    label: Kinh nghiệm âm nhạc
+    response:
+    - value: none
+      label: Chưa có / None
+    - value: some
+      label: Có / Some
+    - value: prefer_not
+      label: Không trả lời / Prefer not
+  - type: likert
+    name: playback_error
+    label: Có lỗi phát âm thanh
+    response:
+    - value: 'no'
+      label: Không / No
+    - value: 'yes'
+      label: Có / Yes

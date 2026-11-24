@@ -1,0 +1,866 @@
+[
+  {
+    "sample_id": "synthetic-audio-0",
+    "source_id": "synthetic-source-0",
+    "scope": "synthetic",
+    "branches": {
+      "input": {
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-0-X.wav",
+          "sha256": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819"
+        },
+        "baseline_reused": true,
+        "common_frames": 131072,
+        "float_recoverable_from_source_PCM": true
+      },
+      "vae": {
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-0-V.wav",
+          "sha256": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6"
+        },
+        "baseline_reused": true,
+        "common_frames": 131072,
+        "float_recoverable_from_source_PCM": true
+      },
+      "sonicmaster": {
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-0-S.wav",
+          "sha256": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a"
+        },
+        "baseline_reused": true,
+        "common_frames": 131072,
+        "float_recoverable_from_source_PCM": true
+      },
+      "blend_0p5": {
+        "utc": "2026-11-08T21:48:53.125045+00:00",
+        "specification": {
+          "branch": "blend_0p5",
+          "inputs": {
+            "input": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+            "vae": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6",
+            "sonicmaster": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/8cec45acde1851b36e3135608bc95105636e5edd8d8903beb8767a15d2b52d2f/audio.wav",
+          "sha256": "22502a8ab1c853b680bc78ffc07bd01d1b00a0185e058534f1740faa90d951fa"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/8cec45acde1851b36e3135608bc95105636e5edd8d8903beb8767a15d2b52d2f/floats/result.json",
+          "sha256": "e1fa7e283d14eb6dc5811f08627c67a9aa347c09ae5447b288e7958003aa9f2b"
+        },
+        "preclamp_peak": 0.17938232421875,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "fixed_comparator": "blend_0p5"
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "blend_alpha_0p1": {
+        "utc": "2026-11-08T21:48:53.223834+00:00",
+        "specification": {
+          "branch": "blend_alpha_0p1",
+          "inputs": {
+            "input": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+            "vae": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6",
+            "sonicmaster": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/d8d3e865241babce8dc6fd571403e1729e04475a4d6413daf11cce71b82796d9/audio.wav",
+          "sha256": "716afb2619c1159429c785f5b7808fe228174c6229265ef93f82fe62e8fe5cc0"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/d8d3e865241babce8dc6fd571403e1729e04475a4d6413daf11cce71b82796d9/floats/result.json",
+          "sha256": "d73b4041dc81daea1dc0030c7d6d8015b9eb9fd34147a1a37b8b92d649cfa720"
+        },
+        "preclamp_peak": 0.1280517578125,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "fixed_comparator": "blend_alpha_0p1"
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "vrg_residual_0p25": {
+        "utc": "2026-11-08T21:48:53.325851+00:00",
+        "specification": {
+          "branch": "vrg_residual_0p25",
+          "inputs": {
+            "input": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+            "vae": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6",
+            "sonicmaster": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/4a8b1c5276cc303df1b866e03b905fc4f91500bf2e0bfa9b191f31553582048b/audio.wav",
+          "sha256": "5d9ead8ffdc89b259c86556866fef7d39ef7b436244551c512aa35c53f755f51"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/4a8b1c5276cc303df1b866e03b905fc4f91500bf2e0bfa9b191f31553582048b/floats/result.json",
+          "sha256": "18a8bd9f86f1dc85f7340f4c10a91966c1fad99128bf7ef969e5c68de16cf1ee"
+        },
+        "preclamp_peak": 0.1423187255859375,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "fixed_comparator": "vrg_residual_0p25"
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "vrg_residual_1": {
+        "utc": "2026-11-08T21:48:53.428222+00:00",
+        "specification": {
+          "branch": "vrg_residual_1",
+          "inputs": {
+            "input": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+            "vae": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6",
+            "sonicmaster": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/2ef14b4f42659a5adb195d0e90873a50bb372389f3b1d2795e5dd36327e9bdb2/audio.wav",
+          "sha256": "c67f302771268f34a93b0f999f8018b893789281d487a1a0eef31dd9af64fde7"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/2ef14b4f42659a5adb195d0e90873a50bb372389f3b1d2795e5dd36327e9bdb2/floats/result.json",
+          "sha256": "f4cad53ed395307255bbc7cdeb7109daaae00f35b5891ccde6e5f70188a61b9e"
+        },
+        "preclamp_peak": 0.221099853515625,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "fixed_comparator": "vrg_residual_1"
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "B1-0": {
+        "utc": "2026-11-08T21:48:53.859130+00:00",
+        "specification": {
+          "branch": "B1-0",
+          "inputs": {
+            "input": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+            "vae": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6",
+            "sonicmaster": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/f21ba46095fff29dbafcb52a0e23adeac929eec3a7c7c7d0954f5b04ec270328/audio.wav",
+          "sha256": "a964bef2326f23a0a324d7d261922cc6a7b408c4c8a1b7c709b45cd9581932c9"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/f21ba46095fff29dbafcb52a0e23adeac929eec3a7c7c7d0954f5b04ec270328/floats/result.json",
+          "sha256": "ee1e04d19efcbe905a30291523e5cfcaa5def42b9ffeb6a7fdc6370e8c3f6c53"
+        },
+        "preclamp_peak": 0.22124766940275695,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "variant": "B1-0",
+          "config": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "channels": [
+            {
+              "channel": "left",
+              "eps": 5.000720690073115e-07,
+              "maximum_vae_stft_magnitude": 50.00720690073115,
+              "zero_vae_channel": false,
+              "fraction_denominator_floored": 0.0,
+              "fraction_ratio_low_clamped": 1.1388440732656354e-05,
+              "fraction_ratio_high_clamped": 2.6573028376198158e-05
+            },
+            {
+              "channel": "right",
+              "eps": 4.999082964073061e-07,
+              "maximum_vae_stft_magnitude": 49.99082964073061,
+              "zero_vae_channel": false,
+              "fraction_denominator_floored": 0.0,
+              "fraction_ratio_low_clamped": 1.1388440732656354e-05,
+              "fraction_ratio_high_clamped": 3.036917528708361e-05
+            }
+          ],
+          "frames": 131072,
+          "out_of_range_fraction": 0.0,
+          "peak_float": 0.22124766940275695,
+          "clipped": false,
+          "aligned": false
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "B1-C": {
+        "utc": "2026-11-08T21:48:53.962844+00:00",
+        "specification": {
+          "branch": "B1-C",
+          "inputs": {
+            "input": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+            "vae": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6",
+            "sonicmaster": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/7b493e4f19de95673c348097043e2309f73c843196c2a17a8b634278bd94c4ef/audio.wav",
+          "sha256": "ee6ee3c54ca52d64dc1e18ef2133a9ef161c98d703194f3ad473b07e1f32a85c"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/7b493e4f19de95673c348097043e2309f73c843196c2a17a8b634278bd94c4ef/floats/result.json",
+          "sha256": "994991d6769d0083771124575e6165d7783fa10cfe63bd87b2a00f0a2319a958"
+        },
+        "preclamp_peak": 0.2203643651721804,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "variant": "B1-C",
+          "config": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "channels": [
+            {
+              "channel": "left",
+              "eps": 5.000720690073115e-07,
+              "maximum_vae_stft_magnitude": 50.00720690073115,
+              "zero_vae_channel": false,
+              "fraction_denominator_floored": 0.0,
+              "fraction_ratio_low_clamped": 1.1388440732656354e-05,
+              "fraction_ratio_high_clamped": 2.6573028376198158e-05
+            },
+            {
+              "channel": "right",
+              "eps": 4.999082964073061e-07,
+              "maximum_vae_stft_magnitude": 49.99082964073061,
+              "zero_vae_channel": false,
+              "fraction_denominator_floored": 0.0,
+              "fraction_ratio_low_clamped": 1.1388440732656354e-05,
+              "fraction_ratio_high_clamped": 3.036917528708361e-05
+            }
+          ],
+          "frames": 131072,
+          "out_of_range_fraction": 0.0,
+          "peak_float": 0.2203643651721804,
+          "clipped": false,
+          "aligned": false
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "clean": {
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-0-C.wav",
+          "sha256": "545f04b4814725ad65e4c6ad515ad8ef15fdeab1d717e997815ffa53e02b762c"
+        },
+        "baseline_reused": true,
+        "common_frames": 131072,
+        "float_recoverable_from_source_PCM": true
+      }
+    },
+    "common_frames": 131072,
+    "metrics_computed": false,
+    "binding_sha256": "a6376b7cf7d4ceac7a921f993f9977f69eaf201f5363c4d8e5a7240a44dfb5bf"
+  },
+  {
+    "sample_id": "synthetic-audio-1",
+    "source_id": "synthetic-source-1",
+    "scope": "synthetic",
+    "branches": {
+      "input": {
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-1-X.wav",
+          "sha256": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88"
+        },
+        "baseline_reused": true,
+        "common_frames": 131072,
+        "float_recoverable_from_source_PCM": true
+      },
+      "vae": {
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-1-V.wav",
+          "sha256": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36"
+        },
+        "baseline_reused": true,
+        "common_frames": 131072,
+        "float_recoverable_from_source_PCM": true
+      },
+      "sonicmaster": {
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-1-S.wav",
+          "sha256": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713"
+        },
+        "baseline_reused": true,
+        "common_frames": 131072,
+        "float_recoverable_from_source_PCM": true
+      },
+      "blend_0p5": {
+        "utc": "2026-11-08T21:48:54.069941+00:00",
+        "specification": {
+          "branch": "blend_0p5",
+          "inputs": {
+            "input": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+            "vae": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36",
+            "sonicmaster": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/83fceb3c841ab5cf9493232ae7cca8ea57ef0dde1916cc2d20dedfc9bf6a804c/audio.wav",
+          "sha256": "fab09e824384299714c49ce1870f6948e76da01071e935455ff47dfa0dffdc93"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/83fceb3c841ab5cf9493232ae7cca8ea57ef0dde1916cc2d20dedfc9bf6a804c/floats/result.json",
+          "sha256": "11e203259b8e595d75706aeb0c03a5afda134a20f15d054bb8c6a38a39c5b3b3"
+        },
+        "preclamp_peak": 0.1769256591796875,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "fixed_comparator": "blend_0p5"
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "blend_alpha_0p1": {
+        "utc": "2026-11-08T21:48:54.167568+00:00",
+        "specification": {
+          "branch": "blend_alpha_0p1",
+          "inputs": {
+            "input": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+            "vae": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36",
+            "sonicmaster": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/45c27060f1cfc9d712b4f0d5399a68ef13d1c18fa08566e10724e36b30c7724c/audio.wav",
+          "sha256": "e82feb79dbe7d473764c578f64410e0d3b3d69b84b5aa5d9b28a8e37721d369b"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/45c27060f1cfc9d712b4f0d5399a68ef13d1c18fa08566e10724e36b30c7724c/floats/result.json",
+          "sha256": "003aec0361daa42b2f610a30a0262b3d9b06eecbdc26dd4276602a89b4d3e003"
+        },
+        "preclamp_peak": 0.127130126953125,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "fixed_comparator": "blend_alpha_0p1"
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "vrg_residual_0p25": {
+        "utc": "2026-11-08T21:48:54.271418+00:00",
+        "specification": {
+          "branch": "vrg_residual_0p25",
+          "inputs": {
+            "input": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+            "vae": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36",
+            "sonicmaster": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/f25e970b96e4c8e4a2ead229651dc7aeb276b08ed049ba0439fc406e702a5441/audio.wav",
+          "sha256": "7853fffc9efbd87f53d7bf441d95073cc8c00141e1f2877b5964b17d8b8732e5"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/f25e970b96e4c8e4a2ead229651dc7aeb276b08ed049ba0439fc406e702a5441/floats/result.json",
+          "sha256": "28eb6473d99577d3e946cce31939e6d4311668fe0661920dd823aa8d97ba2d9a"
+        },
+        "preclamp_peak": 0.14148712158203125,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "fixed_comparator": "vrg_residual_0p25"
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "vrg_residual_1": {
+        "utc": "2026-11-08T21:48:54.372077+00:00",
+        "specification": {
+          "branch": "vrg_residual_1",
+          "inputs": {
+            "input": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+            "vae": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36",
+            "sonicmaster": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/85006b85ac1e1fd896ea006af98c377c0bf4d5648ed314f6c5a5290c20650c92/audio.wav",
+          "sha256": "e5acb57ead7cd77a02a89f6a71c8239ab28e6c7d96eda8de18571138dffcdf5a"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/85006b85ac1e1fd896ea006af98c377c0bf4d5648ed314f6c5a5290c20650c92/floats/result.json",
+          "sha256": "2f92f9bc155413423bea530f0b1632655812fd2926596001ff98dec9b9511409"
+        },
+        "preclamp_peak": 0.21807861328125,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "fixed_comparator": "vrg_residual_1"
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "B1-0": {
+        "utc": "2026-11-08T21:48:54.452087+00:00",
+        "specification": {
+          "branch": "B1-0",
+          "inputs": {
+            "input": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+            "vae": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36",
+            "sonicmaster": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/c4fdf089c1142f813bed6ae397f721b9a8a027ccc7b488179f35f5f77b20f527/audio.wav",
+          "sha256": "2367d0d0c58546ae6eb550fa802a2149d6a2a8fae063a1f0fad9aa919c85cde3"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/c4fdf089c1142f813bed6ae397f721b9a8a027ccc7b488179f35f5f77b20f527/floats/result.json",
+          "sha256": "93c1af294a1cef4640d33821ca9409d09c3c38c668cc98eb2940105300cdf185"
+        },
+        "preclamp_peak": 0.2193652191371647,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "variant": "B1-0",
+          "config": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "channels": [
+            {
+              "channel": "left",
+              "eps": 4.3877250347940776e-07,
+              "maximum_vae_stft_magnitude": 43.87725034794077,
+              "zero_vae_channel": false,
+              "fraction_denominator_floored": 0.0,
+              "fraction_ratio_low_clamped": 1.5184587643541804e-05,
+              "fraction_ratio_high_clamped": 7.592293821770902e-06
+            },
+            {
+              "channel": "right",
+              "eps": 4.3809074972278453e-07,
+              "maximum_vae_stft_magnitude": 43.80907497227845,
+              "zero_vae_channel": false,
+              "fraction_denominator_floored": 0.0,
+              "fraction_ratio_low_clamped": 0.0,
+              "fraction_ratio_high_clamped": 1.8980734554427258e-05
+            }
+          ],
+          "frames": 131072,
+          "out_of_range_fraction": 0.0,
+          "peak_float": 0.2193652191371647,
+          "clipped": false,
+          "aligned": false
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "B1-C": {
+        "utc": "2026-11-08T21:48:54.555402+00:00",
+        "specification": {
+          "branch": "B1-C",
+          "inputs": {
+            "input": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+            "vae": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36",
+            "sonicmaster": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713"
+          },
+          "support_frames": 131072,
+          "stft": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "sources": {
+            "scripts/v16/b1_streaming_render.py": "1f7272cf93885c2b42cf0bb6a9831a29741512d4fc14bb96a9131df22bdc05f7",
+            "scripts/v16/lossless_float_archive.py": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d",
+            "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+            "scripts/v16/lossless_dyadic_archive.py": "437ba4abd56d343f74985269f52f78eb5c80765f13788e87fcc0c36b2342b14e",
+            "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+            "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+            "scripts/v16/b1_analysis_contract.py": "e6677e20b8ed561def9cb6f50eccb79d33d38000fd876e8e64dced0771f93e2b",
+            "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+            "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+            "scripts/v16/common.py": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465"
+          }
+        },
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/399c0c10c284e2bad66249e9f3bd97dba79d4868b7c6d6cabc41afdf436a18ee/audio.wav",
+          "sha256": "c4e08a31291e7d368210e327534c1afb44f9592b0b6f87fb8b999a3101ffc956"
+        },
+        "float_receipt": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-streaming-render-controls-v3/execution/renders/399c0c10c284e2bad66249e9f3bd97dba79d4868b7c6d6cabc41afdf436a18ee/floats/result.json",
+          "sha256": "e9e7330150ec81bdcd79b42d416394d71c629fae84fa1ed3209e031fb8a2d4c0"
+        },
+        "preclamp_peak": 0.21920305653538796,
+        "out_of_range_fraction": 0.0,
+        "diagnostic": {
+          "variant": "B1-C",
+          "config": {
+            "n_fft": 2048,
+            "hop_length": 512,
+            "win_length": 2048,
+            "window": "hann",
+            "center": true,
+            "pad_mode": "constant",
+            "eps_relative": 1e-08,
+            "ratio_min": 0.03333333333333333,
+            "ratio_max": 30.0,
+            "sample_rate": 44100
+          },
+          "channels": [
+            {
+              "channel": "left",
+              "eps": 4.3877250347940776e-07,
+              "maximum_vae_stft_magnitude": 43.87725034794077,
+              "zero_vae_channel": false,
+              "fraction_denominator_floored": 0.0,
+              "fraction_ratio_low_clamped": 1.5184587643541804e-05,
+              "fraction_ratio_high_clamped": 7.592293821770902e-06
+            },
+            {
+              "channel": "right",
+              "eps": 4.3809074972278453e-07,
+              "maximum_vae_stft_magnitude": 43.80907497227845,
+              "zero_vae_channel": false,
+              "fraction_denominator_floored": 0.0,
+              "fraction_ratio_low_clamped": 0.0,
+              "fraction_ratio_high_clamped": 1.8980734554427258e-05
+            }
+          ],
+          "frames": 131072,
+          "out_of_range_fraction": 0.0,
+          "peak_float": 0.21920305653538796,
+          "clipped": false,
+          "aligned": false
+        },
+        "clean_used_in_transform": false,
+        "alignment_applied": false,
+        "export": "clamp [-1,1], PCM16 stereo44100; no gain normalization"
+      },
+      "clean": {
+        "audio": {
+          "path": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-1-C.wav",
+          "sha256": "2c7738712b96e6045c7f9848e02feec5fc4fb98e367c5c1d187ad27c52c8c472"
+        },
+        "baseline_reused": true,
+        "common_frames": 131072,
+        "float_recoverable_from_source_PCM": true
+      }
+    },
+    "common_frames": 131072,
+    "metrics_computed": false,
+    "binding_sha256": "a6376b7cf7d4ceac7a921f993f9977f69eaf201f5363c4d8e5a7240a44dfb5bf"
+  }
+]

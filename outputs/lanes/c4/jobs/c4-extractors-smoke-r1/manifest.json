@@ -1,0 +1,231 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-extractors-smoke-r1",
+  "code_commit": "ba5d1cae46f1ca1ead0b6346de2c1d6392c708ac",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/eval/extractors.py",
+      "sha256": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991"
+    },
+    {
+      "ref": "src/lanes/c4/eval/separator_pins.json",
+      "sha256": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c"
+    },
+    {
+      "ref": "src/lanes/c4/eval/separator_sources.json",
+      "sha256": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "scripts/lanes/c4/extractors_smoke_worker.py",
+      "sha256": "44fd4ec603f44fd2a58f2425284b5f75b309bd23da5a983e9ff31804d2f4e742"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/parity_source_0.json",
+      "sha256": "da1eef56b56bad9537088cda8e9a82e3a4d1381668b7435bf11da9a815e5f37a"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/parity_source_1.json",
+      "sha256": "19db92ab10eb74f2ca51b914735bbc4189f3ca89f4f56e519160863f1c7e9844"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_extractors_smoke.py",
+      "sha256": "ee75785e005679101379670c98fa8a696fc8df33b89d77cb5ceb59ad9365164f"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/EXTRACTORS_CONTRACT.md",
+      "sha256": "98f2475ab4d5500212bc3326c32e3231b15b1b3f16697b5082612bac09826d08"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/eval/extractors.py": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991",
+    "src/lanes/c4/eval/separator_pins.json": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c",
+    "src/lanes/c4/eval/separator_sources.json": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "scripts/lanes/c4/extractors_smoke_worker.py": "44fd4ec603f44fd2a58f2425284b5f75b309bd23da5a983e9ff31804d2f4e742"
+  },
+  "script_sha256": "23a20e69e9f3de65cd72cbd7c1a194abb4292776f951ea4296e059a08414e3f4",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-extractors-smoke-r1/collected/c4-extractors-smoke/result.json",
+      "bytes": 22217,
+      "sha256": "e8db10ec20f384130edc19cc48d2bd0304949cffcc7a6ab8a8d0f77a1100d5df"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-extractors-smoke-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-20T03:14:40.978402+00:00",
+  "end_utc": "2026-11-20T03:19:09.334714+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T03:07:31.484344+00:00",
+  "result_path": "c4-extractors-smoke/result.json",
+  "collect_roots": [
+    "c4-extractors-smoke",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "smoke",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "collect_paths": [
+    "c4-extractors-smoke/result.json",
+    "runtime-lock.json"
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "899431f6f727c5051e07c9dbfe89a75591aad78297568fcb4c0b0cee29febac8"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "9cdbd9e756b7c97774d4a7c1a4d1377a63d65a033c6965c4b9429ea8099f47a9"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "25f8055167d3faa822b631356d81f52a392cf068366265d4de81f02ecec40e7b"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T03:13:52.639914+00:00",
+  "submission_commit": "a9c57fc6f1470e2c65a5e5a7e93e59f0474cc335",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:13:38.717902+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T03:14:40.978244+00:00",
+    "used_hours": 27.579370451666666,
+    "reserved_hours": 0.0,
+    "available_hours": 2.4206295483333333
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 8714,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:13:41.922412+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-extractors-smoke-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 15,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "dataset",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v25-analysis-wheels",
+      "id": 13369220,
+      "private": true,
+      "version": 1
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v29-train-stage-r1",
+      "id": 145721316,
+      "private": true,
+      "version": 1,
+      "source_sha256": "5515c2afb04d598884829eb8806f792dbfba035a56957aeea4696f4676c3ef42"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1",
+      "id": 145180081,
+      "private": true,
+      "version": 1,
+      "source_sha256": "41114901d60bdc0c84f708b1e0d01af39bc2d31876c7f61befc7a86c8e0f908a"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v25-t6-vocals-train198-r1",
+      "id": 145179591,
+      "private": true,
+      "version": 1,
+      "source_sha256": "b0ee6149d44b883bcf7499946696c60bfa2f1da86f5f23fb22d33e5c8202633f"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-pilot-r1",
+      "id": 145548065,
+      "private": true,
+      "version": 1,
+      "source_sha256": "249b253f1cc3327496126ea626b936a5f5a32fe1a902e4a345b9fe26def73cee"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:14:39.905989+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 49,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146112995,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:19:06.659454+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T03:19:06.659557+00:00",
+    "used_hours": 27.62061489611111,
+    "reserved_hours": 0.0,
+    "available_hours": 2.3793851038888887
+  },
+  "account_quota_used_delta_hours": 0.04124444444444464,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-extractors-smoke-r1",
+    "bytes": 3337,
+    "sha256": "ab6bee317fc4c0879c0fced69dcdd1a83e622c815a54f126ff034f1ab11a40f1",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
+}

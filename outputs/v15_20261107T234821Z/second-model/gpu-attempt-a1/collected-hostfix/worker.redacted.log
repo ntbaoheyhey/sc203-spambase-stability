@@ -1,0 +1,57 @@
+[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, np.int64(47)] 80
+Traceback (most recent call last):
+  File "<RUNTIME_PATH>", line 153, in <module>
+    try:worker()
+        ~~~~~~^^
+  File "<RUNTIME_PATH>", line 115, in worker
+    output=model(torch.from_numpy(wave).unsqueeze(0).to('cuda:0'))[0].cpu().numpy()
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "<RUNTIME><RUNTIME_PATH>", line 289, in forward
+    feature = self.net(subband_feature)
+  File "<RUNTIME_PATH>", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "<RUNTIME_PATH>", line 253, in forward
+    input = module(input)
+  File "<RUNTIME_PATH>", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "<RUNTIME><RUNTIME_PATH>", line 199, in forward
+    band_output, _ = self.band_net(band_input)
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "<RUNTIME><RUNTIME_PATH>", line 136, in forward
+    gate, z = self.MLP(output).chunk(2, dim=1)
+              ~~~~~~~~^^^^^^^^
+  File "<RUNTIME_PATH>", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "<RUNTIME_PATH>", line 253, in forward
+    input = module(input)
+  File "<RUNTIME_PATH>", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "<RUNTIME_PATH>", line 475, in forward
+    return F.silu(input, inplace=self.inplace)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 2397, in silu
+    return torch._C._nn.silu(input)
+           ~~~~~~~~~~~~~~~~~^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.66 GiB. GPU 0 has a total capacity of 14.56 GiB of which 2.91 GiB is free. Including non-PyTorch memory, this process has 11.65 GiB memory in use. Of the allocated memory 8.30 GiB is allocated by PyTorch, and 3.22 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

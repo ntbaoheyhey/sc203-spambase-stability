@@ -1,0 +1,15 @@
+Lô s001 gồm 5/40 bài và 20/160 biến thể đăng ký.
+
+Phép so đặt H-C1 ở w=0,50 trước blend tại Audiobox PQ của chính H-C1 trên các hàng ghép đủ.
+
+| Endpoint | Bài / biến thể | Nghệ sĩ | PQ đích | Hiệu thuận H-C1 [CI95] | Có giao / thiếu giao |
+|---|---:|---:|---:|---:|---:|
+| Mel-SSIM | 5 / 20 | 5 | +6,90722 | chưa có giao trên đường trung bình, CI có điều kiện [−0,21658 đến −0,01044] | 865 / 9135 |
+| Multi-Mel-SNR (dB) | 5 / 20 | 5 | +6,90722 | chưa có giao trên đường trung bình, CI có điều kiện [−14,28242 đến −0,08208] | 865 / 9135 |
+| HTDemucs | 0 / 0 | 0 | chưa ước lượng | chưa ước lượng | chưa có lượt |
+| SCNet-small | 0 / 0 | 0 | chưa ước lượng | chưa ước lượng | chưa có lượt |
+| Mel-Band RoFormer | 0 / 0 | 0 | chưa ước lượng | chưa ước lượng | chưa có lượt |
+
+Dấu dương nghĩa là H-C1 có fidelity bản phối cao hơn hoặc có giọng gần V hơn. Mỗi endpoint dùng nghiệm thuận lợi nhất cho blend. CI95 lấy các lượt có giao. Lượt thiếu giao vẫn nằm trong mẫu số tỷ lệ hiệu dương. [Mọi nghiệm, từng loại lỗi và độ nhạy theo nghệ sĩ](matched.csv) · [Tọa độ các arm](arm_coordinates.csv)
+
+Phân tích chính cân đều bài. Phép nhạy cân đều nghệ sĩ và giữ các bài của mỗi nghệ sĩ cùng nhau. Dùng 10.000 lượt, seed 20261120. Tập MedleyDB này nằm trong phần train của MUSDB18-HQ. Các bản HTDemucs và SCNet-small đã khóa có MUSDB trong dữ liệu huấn luyện được công bố. [Các hàng thiếu hoặc có V dưới ngưỡng](missing.csv) · [Các ref điểm gốc](result.json)

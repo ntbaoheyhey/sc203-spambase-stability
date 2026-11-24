@@ -1,0 +1,92 @@
+{
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-v25-a-stage-cementtttt-r4",
+  "code_commit": "a6fea4a2be8e13778032ca1dcc9459bf406242ef",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-pcm-identity-r2/collected/a-identity/result.json",
+      "sha256": "54f6da86d85fe8cbdf89fb65eca0bf0ecd14b77dee4eb07a258254fb3659bc92"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_cementtttt.json",
+      "sha256": "3177f4663768ddc85d312c732e532e84476715076fbb708a26f2494d5429d3e5"
+    },
+    {
+      "ref": "outputs/v25/provenance/a_checkpoint_cementtttt.json",
+      "sha256": "bf75ae23aed83561d3c537d57990222dc21c534e728fb97dcdf898b0515cc38f"
+    }
+  ],
+  "source_hashes": {
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "a_stage_worker.py": "bf7feaf551b6a735788fd0de9aa7f148444bbf83cb1302fce1ee0f6ddda340f3",
+    "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3",
+    "test_transport_resume.py": "607287163ddf446d9537f21ebf9bd6f4280d2f6293ec9a7b2b2eecb56ca46c77"
+  },
+  "script_sha256": "a5377c2d0b154074d6f735607b4fa17d5f8a6cbe57b12f584ea4bc8771fc4d97",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r4/collected/a-stage/network-events.jsonl",
+      "bytes": 1534,
+      "sha256": "a65be62a429791e26575f9dbdc5eb46a729f7d0cb96ce8c8ff79bfe386f60c76"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r4/collected/a-stage/per_item.jsonl",
+      "bytes": 64361,
+      "sha256": "6ffb6b2ce88de24e48d8e13c86f1561a3f870bc1ec66eabecae5db958d2839d6"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r4/collected/k0-stage/result.json",
+      "bytes": 1745,
+      "sha256": "77bee9869ea9e5173cdff0b9ae4e103c409d0d516b7efe7ecafe3d6d847e91bb"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r4/collected/transport-tests.log",
+      "bytes": 633,
+      "sha256": "c96b3e6c11202464e523eeee73e8dedae5fc9cbae6f26700528e443f142799da"
+    }
+  ],
+  "start_utc": "2026-11-15T14:53:45.333516+00:00",
+  "end_utc": "2026-11-15T15:08:24.350156+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP502/503 after five bounded attempts for 1978443_deg3",
+  "timeout_s": 3600,
+  "attempt": 4,
+  "created_utc": "2026-11-15T14:52:37.520096+00:00",
+  "result_path": "a-stage/result.json",
+  "collect_roots": [
+    "a-stage",
+    "k0-stage",
+    "transport-tests.log"
+  ],
+  "collect_paths": [
+    "a-stage/result.json",
+    "a-stage/per_item.jsonl",
+    "a-stage/network-events.jsonl",
+    "k0-stage/result.json",
+    "transport-tests.log"
+  ],
+  "retry_of": "cementtttt/sc203-v25-a-stage-cementtttt-r3",
+  "retry_class": "one_fixed_platform_retry_v25g",
+  "on_failure": "drop_owner_from_Phase_A",
+  "identity_gates_unchanged": true,
+  "submission_commit": "3f438592deb122eb19fe034ac61ea333fc0a9a6d",
+  "version": 1,
+  "kernel_id": 145214405,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T15:08:21.225812+00:00",
+  "failure_class": "PLATFORM_HF_TRANSIENT_EXHAUSTED",
+  "code_failure_attempts": 0,
+  "phase_a_disposition": "DROP_OWNER_AFTER_FIXED_RETRY",
+  "verified_partial_items": 50,
+  "reviewed_utc": "2026-11-15T15:09:44.616160+00:00"
+}

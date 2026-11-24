@@ -1,0 +1,1073 @@
+{
+  "sources": [
+    {
+      "id": "2509.19831",
+      "url": "https://arxiv.org/abs/2509.19831",
+      "utc": "2026-11-07T17:09:57.876958+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "SCORE: Scaling audio generation using Standardized COmposite REwards"
+        ],
+        "citation_author": [
+          "Jung, Jaemin",
+          "Kim, Jaehun",
+          "Shin, Inkyu",
+          "Chung, Joon Son"
+        ],
+        "citation_date": [
+          "2025/09/24"
+        ],
+        "citation_online_date": [
+          "2025/09/24"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2509.19831"
+        ],
+        "citation_arxiv_id": [
+          "2509.19831"
+        ],
+        "citation_abstract": [
+          "The goal of this paper is to enhance Text-to-Audio generation at inference, focusing on generating realistic audio that precisely aligns with text prompts. Despite the rapid advancements, existing models often fail to achieve a reliable balance between perceptual quality and textual alignment. To address this, we adopt Inference-Time Scaling, a training-free method that improves performance by increasing inference computation. We establish its unexplored application to audio generation and propose a novel multi-reward guidance that equally signifies each component essential in perception. By normalizing each reward value into a common scale and combining them with a weighted summation, the method not only enforces stable guidance but also enables explicit control to reach desired aspects. Moreover, we introduce a new audio-text alignment metric using an audio language model for more robust evaluation. Empirically, our method improves both semantic alignment and perceptual quality, significantly outperforming naive generation and existing reward guidance techniques. Synthesized samples are available on our demo page: https://mm.kaist.ac.kr/projects/score"
+        ]
+      },
+      "response_sha256": "2af0ee7f003608adddf9316cad43f863af545df2cf75554c05220becdaceb3d3",
+      "retry": false
+    },
+    {
+      "id": "2503.16669",
+      "url": "https://arxiv.org/abs/2503.16669",
+      "utc": "2026-11-07T17:09:57.862411+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Aligning Text-to-Music Evaluation with Human Preferences"
+        ],
+        "citation_author": [
+          "Huang, Yichen",
+          "Novack, Zachary",
+          "Saito, Koichi",
+          "Shi, Jiatong",
+          "Watanabe, Shinji",
+          "Mitsufuji, Yuki",
+          "Thickstun, John",
+          "Donahue, Chris"
+        ],
+        "citation_date": [
+          "2025/03/20"
+        ],
+        "citation_online_date": [
+          "2025/03/20"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2503.16669"
+        ],
+        "citation_arxiv_id": [
+          "2503.16669"
+        ],
+        "citation_abstract": [
+          "Despite significant recent advances in generative acoustic text-to-music (TTM) modeling, robust evaluation of these models lags behind, relying in particular on the popular Fr\\'echet Audio Distance (FAD). In this work, we rigorously study the design space of reference-based divergence metrics for evaluating TTM models through (1) designing four synthetic meta-evaluations to measure sensitivity to particular musical desiderata, and (2) collecting and evaluating on MusicPrefs, the first open-source dataset of human preferences for TTM systems. We find that not only is the standard FAD setup inconsistent on both synthetic and human preference data, but that nearly all existing metrics fail to effectively capture desiderata, and are only weakly correlated with human perception. We propose a new metric, the MAUVE Audio Divergence (MAD), computed on representations from a self-supervised audio embedding model. We find that this metric effectively captures diverse musical desiderata (average rank correlation 0.84 for MAD vs. 0.49 for FAD and also correlates more strongly with MusicPrefs (0.62 vs. 0.14)."
+        ]
+      },
+      "response_sha256": "11811b1a4b6f5ad04a750353fb043fa39cc4912e7508719e4f4048119a0b99d0",
+      "retry": false
+    },
+    {
+      "id": "2511.13300",
+      "url": "https://arxiv.org/abs/2511.13300",
+      "utc": "2026-11-07T17:09:58.029758+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "PASE: Leveraging the Phonological Prior of WavLM for Low-Hallucination Generative Speech Enhancement"
+        ],
+        "citation_author": [
+          "Rong, Xiaobin",
+          "Hu, Qinwen",
+          "Yesilbursa, Mansur",
+          "Wojcicki, Kamil",
+          "Lu, Jing"
+        ],
+        "citation_date": [
+          "2025/11/17"
+        ],
+        "citation_online_date": [
+          "2025/11/17"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2511.13300"
+        ],
+        "citation_arxiv_id": [
+          "2511.13300"
+        ],
+        "citation_abstract": [
+          "Generative models have shown remarkable performance in speech enhancement (SE), achieving superior perceptual quality over traditional discriminative approaches. However, existing generative SE approaches often overlook the risk of hallucination under severe noise, leading to incorrect spoken content or inconsistent speaker characteristics, which we term linguistic and acoustic hallucinations, respectively. We argue that linguistic hallucination stems from models' failure to constrain valid phonological structures and it is a more fundamental challenge. While language models (LMs) are well-suited for capturing the underlying speech structure through modeling the distribution of discrete tokens, existing approaches are limited in learning from noise-corrupted representations, which can lead to contaminated priors and hallucinations. To overcome these limitations, we propose the Phonologically Anchored Speech Enhancer (PASE), a generative SE framework that leverages the robust phonological prior embedded in the pre-trained WavLM model to mitigate hallucinations. First, we adapt WavLM into a denoising expert via representation distillation to clean its final-layer features. Guided by the model's intrinsic phonological prior, this process enables robust denoising while minimizing linguistic hallucinations. To further reduce acoustic hallucinations, we train the vocoder with a dual-stream representation: the high-level phonetic representation provides clean linguistic content, while a low-level acoustic representation retains speaker identity and prosody. Experimental results demonstrate that PASE not only surpasses state-of-the-art discriminative models in perceptual quality, but also significantly outperforms prior generative models with substantially lower linguistic and acoustic hallucinations."
+        ]
+      },
+      "response_sha256": "553e7e3573518a346a153f2552b7567984c09447a4d13411156e9615358ba72f",
+      "retry": false
+    },
+    {
+      "id": "2506.16889",
+      "url": "https://arxiv.org/abs/2506.16889",
+      "utc": "2026-11-07T17:09:58.064503+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "ITO-Master: Inference-Time Optimization for Audio Effects Modeling of Music Mastering Processors"
+        ],
+        "citation_author": [
+          "Koo, Junghyun",
+          "Martínez-Ramírez, Marco A.",
+          "Liao, Wei-Hsiang",
+          "Fabbro, Giorgio",
+          "Mancusi, Michele",
+          "Mitsufuji, Yuki"
+        ],
+        "citation_date": [
+          "2025/06/20"
+        ],
+        "citation_online_date": [
+          "2025/07/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2506.16889"
+        ],
+        "citation_arxiv_id": [
+          "2506.16889"
+        ],
+        "citation_abstract": [
+          "Music mastering style transfer aims to model and apply the mastering characteristics of a reference track to a target track, simulating the professional mastering process. However, existing methods apply fixed processing based on a reference track, limiting users' ability to fine-tune the results to match their artistic intent. In this paper, we introduce the ITO-Master framework, a reference-based mastering style transfer system that integrates Inference-Time Optimization (ITO) to enable finer user control over the mastering process. By optimizing the reference embedding during inference, our approach allows users to refine the output dynamically, making micro-level adjustments to achieve more precise mastering results. We explore both black-box and white-box methods for modeling mastering processors and demonstrate that ITO improves mastering performance across different styles. Through objective evaluation, subjective listening tests, and qualitative analysis using text-based conditioning with CLAP embeddings, we validate that ITO enhances mastering style similarity while offering increased adaptability. Our framework provides an effective and user-controllable solution for mastering style transfer, allowing users to refine their results beyond the initial style transfer."
+        ]
+      },
+      "response_sha256": "7b8ef91fa41d960592b94a0e74d222fb2cd1dd49f468284e22754f64aedd1778",
+      "retry": false
+    },
+    {
+      "id": "2609.02835",
+      "url": "https://arxiv.org/abs/2609.02835",
+      "utc": "2026-11-07T17:09:58.203678+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Understanding Automatic Mixing: A Subtask-Oriented Analysis of Two-Stage Mixing System"
+        ],
+        "citation_author": [
+          "Shi, Jinjie",
+          "Hua, Wei",
+          "Xie, Kunzhu",
+          "Li, Make",
+          "Liu, Yuchen",
+          "Reiss, Joshua"
+        ],
+        "citation_date": [
+          "2026/09/02"
+        ],
+        "citation_online_date": [
+          "2026/09/02"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2609.02835"
+        ],
+        "citation_arxiv_id": [
+          "2609.02835"
+        ],
+        "citation_abstract": [
+          "Automatic mixing transforms multitrack recordings into perceptually coherent, balanced, and aesthetically consistent mixes. In real-world production, this task is challenging due to large track counts, diverse instrumentation, and strong inter-track dependencies. Two-stage systems address this complexity by separating intra-group processing from inter-group mixing, yet it remains unclear whether their gains arise from stronger component models or from explicit task decomposition. We present a subtask-oriented analysis of automatic mixing through three controlled listening experiments. We investigate whether full-mix models transfer to intra-group mixing, whether downstream models compensate for grouping and loudness errors, and whether two-stage decomposition improves full-mix quality. Across three dense pop and rock excerpts, transfer differs between the evaluated models; inappropriate grouping causes clear downstream degradation, while altered loudness relationships have weaker and model-dependent effects. Both two-stage variants significantly outperform their corresponding single-stage baselines. These findings support explicit separation of local balance and global mix coordination as a useful design principle for automatic mixing. Code and audio examples are available online."
+        ]
+      },
+      "response_sha256": "10ed7736c4319ed135df41644a50be01be8d3283779d2be71270612039c0258f",
+      "retry": false
+    },
+    {
+      "id": "2608.05506",
+      "url": "https://arxiv.org/abs/2608.05506",
+      "utc": "2026-11-07T17:09:58.244461+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Rethinking Automatic Music Mixing as Sequential Stem Blending"
+        ],
+        "citation_author": [
+          "Yeh, Yen-Tung",
+          "Chan, Chung-Jui",
+          "Yun-Ning",
+          "Hung",
+          "Yang, Yi-Hsuan"
+        ],
+        "citation_date": [
+          "2026/08/06"
+        ],
+        "citation_online_date": [
+          "2026/08/06"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2608.05506"
+        ],
+        "citation_arxiv_id": [
+          "2608.05506"
+        ],
+        "citation_abstract": [
+          "Automatic music mixing, the task of automatically combining individual audio tracks into a cohesive mixture, is typically addressed by parallelized architectures that process all input tracks in a single pass. In this work, inspired by how human mix engineers process stems one at a time, we propose a paradigm shift and ask whether automatic music mixing can be reformulated as a sequential stem blending task, where each stem is blended into a growing submix. Specifically, we train a latent flow matching model conditioned on the submix context, enabling sequential processing of an arbitrary number of input tracks. To train the model, we introduce a degradation-based data synthesis strategy that simulates realistic stem blending scenarios from existing multitrack and source separation datasets. Experimental results on both stem blending and automatic music mixing benchmarks demonstrate the effectiveness of the proposed approach. We provide audio examples on the accompanying demo page\\footnote{https://sequential-mixing-demo.vercel.app/}."
+        ]
+      },
+      "response_sha256": "c9e1a1e4e5fdd7d3c237b99d32edbc6b0a2c83865ab72e038c8bf7a36c0e1a24",
+      "retry": false
+    },
+    {
+      "id": "2608.05442",
+      "url": "https://arxiv.org/abs/2608.05442",
+      "utc": "2026-11-07T17:09:58.363232+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Diff2Mix: Controllable Music Mixing via Diffusion Models and Differentiable Audio Effects"
+        ],
+        "citation_author": [
+          "Zong, Yisu",
+          "Shi, Jinjie",
+          "Reiss, Joshua"
+        ],
+        "citation_date": [
+          "2026/08/05"
+        ],
+        "citation_online_date": [
+          "2026/08/05"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2608.05442"
+        ],
+        "citation_arxiv_id": [
+          "2608.05442"
+        ],
+        "citation_abstract": [
+          "Automatic music mixing aims to combine multitrack recordings into a balanced and coherent musical piece. Because the content of different songs and the subjective preferences of mixing engineers jointly shape the final outcome, a practical system should deliver well-balanced mixes while allowing for controllable stylistic variation. However, most existing methods treat automatic mixing and mixing style control as separate tasks, making it difficult for a single system to produce high-quality mixes while remaining editable and style-aware. To address this limitation, this paper presents Diff2Mix, a generative automatic mixing system based on diffusion models and a differentiable mixing console. This system offers two levels of optional user control: a reference audio enables overall production style control, and the differentiable mixing console provides explicit audio effects parameters for interpretability and fine-grained optimization. We demonstrate our system's competitive performance through both objective and subjective evaluations in terms of mixing quality and control ability. We provide code and audio samples at our project page https://zys711.github.io/Diff2Mix ."
+        ]
+      },
+      "response_sha256": "a5c1b5eaa5e5c48c94181f7005cee2fffa18d53b6b650d499b2f209483f736ac",
+      "retry": false
+    },
+    {
+      "id": "2505.04457",
+      "url": "https://arxiv.org/abs/2505.04457",
+      "utc": "2026-11-07T17:09:58.653007+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Miipher-2: A Universal Speech Restoration Model for Million-Hour Scale Data Restoration"
+        ],
+        "citation_author": [
+          "Karita, Shigeki",
+          "Koizumi, Yuma",
+          "Zen, Heiga",
+          "Ishikawa, Haruko",
+          "Scheibler, Robin",
+          "Bacchiani, Michiel"
+        ],
+        "citation_date": [
+          "2025/05/07"
+        ],
+        "citation_online_date": [
+          "2025/07/23"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2505.04457"
+        ],
+        "citation_arxiv_id": [
+          "2505.04457"
+        ],
+        "citation_abstract": [
+          "Training data cleaning is a new application for generative model-based speech restoration (SR). This paper introduces Miipher-2, an SR model designed for million-hour scale data, for training data cleaning for large-scale generative models like large language models. Key challenges addressed include generalization to unseen languages, operation without explicit conditioning (e.g., text, speaker ID), and computational efficiency. Miipher-2 utilizes a frozen, pre-trained Universal Speech Model (USM), supporting over 300 languages, as a robust, conditioning-free feature extractor. To optimize efficiency and minimize memory, Miipher-2 incorporates parallel adapters for predicting clean USM features from noisy inputs and employs the WaveFit neural vocoder for waveform synthesis. These components were trained on 3,000 hours of multi-lingual, studio-quality recordings with augmented degradations, while USM parameters remained fixed. Experimental results demonstrate Miipher-2's superior or comparable performance to conventional SR models in word-error-rate, speaker similarity, and both objective and subjective sound quality scores across all tested languages. Miipher-2 operates efficiently on consumer-grade accelerators, achieving a real-time factor of 0.0078, enabling the processing of a million-hour speech dataset in approximately three days using only 100 such accelerators."
+        ]
+      },
+      "response_sha256": "ae0ee76ad40e8253a3aa6ca46f5c9911dd971fe66ca6a58b8010710c048ab370",
+      "retry": false
+    },
+    {
+      "id": "2609.28683",
+      "url": "https://arxiv.org/abs/2609.28683",
+      "utc": "2026-11-07T17:09:58.519596+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "RESTORE: REal-time Steerable Music resTORation and bandwidth Extension via stem disentanglement"
+        ],
+        "citation_author": [
+          "Chen, Meiying",
+          "Thompson, Benjamin R.",
+          "Heilemann, Michael C."
+        ],
+        "citation_date": [
+          "2026/09/23"
+        ],
+        "citation_online_date": [
+          "2026/09/23"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2609.28683"
+        ],
+        "citation_arxiv_id": [
+          "2609.28683"
+        ],
+        "citation_abstract": [
+          "Neural methods for audio restoration are typically framed as rigid mappings from degraded inputs to single clean outputs, enforcing decisions about what audio content is removed, and potentially adding unwanted content to the restored signal. Because what constitutes a restored audio signal is subjective, we introduce RESTORE, a framework that formulates audio restoration as a six-source semantic decomposition to allow for real-time interactive user control over the process. By expanding a pretrained HTDemucs backbone, a single forward pass disentangles a degraded mixture into vocals, music, broadband hiss, impulsive transients, and an unmodeled residual, while jointly synthesizing a high-frequency extension. Users may steer the restoration by adjusting stem gains, ensuring generative content remains isolated and auditable. RESTORE improves audio quality on diverse historical recordings compared to baselines,lowering Frechet Audio Distance (FAD) (12.13 VGGish; 0.92 CLAP) and delivering aesthetic steerability (Spearman rho greather than 0.91) at 50x real-time on a single GPU. Code and audio samples are available at https://melissachen15.github.io/restore-audio-demo."
+        ]
+      },
+      "response_sha256": "422499c8c60726337ab7f5c9a0f8db42dea037eb0be6c31225b757a7c87a3847",
+      "retry": false
+    },
+    {
+      "id": "2407.08889",
+      "url": "https://arxiv.org/abs/2407.08889",
+      "utc": "2026-11-07T17:09:58.689935+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Diff-MST: Differentiable Mixing Style Transfer"
+        ],
+        "citation_author": [
+          "Vanka, Soumya Sai",
+          "Steinmetz, Christian",
+          "Rolland, Jean-Baptiste",
+          "Reiss, Joshua",
+          "Fazekas, George"
+        ],
+        "citation_date": [
+          "2024/07/11"
+        ],
+        "citation_online_date": [
+          "2024/07/11"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2407.08889"
+        ],
+        "citation_arxiv_id": [
+          "2407.08889"
+        ],
+        "citation_abstract": [
+          "Mixing style transfer automates the generation of a multitrack mix for a given set of tracks by inferring production attributes from a reference song. However, existing systems for mixing style transfer are limited in that they often operate only on a fixed number of tracks, introduce artifacts, and produce mixes in an end-to-end fashion, without grounding in traditional audio effects, prohibiting interpretability and controllability. To overcome these challenges, we introduce Diff-MST, a framework comprising a differentiable mixing console, a transformer controller, and an audio production style loss function. By inputting raw tracks and a reference song, our model estimates control parameters for audio effects within a differentiable mixing console, producing high-quality mixes and enabling post-hoc adjustments. Moreover, our architecture supports an arbitrary number of input tracks without source labelling, enabling real-world applications. We evaluate our model's performance against robust baselines and showcase the effectiveness of our approach, architectural design, tailored audio production style loss, and innovative training methodology for the given task."
+        ]
+      },
+      "response_sha256": "4dc5dafd6cbb43cd30c6b2fd1dba19a8ef87e86c2d2ed03807eb5be8b96a4471",
+      "retry": false
+    },
+    {
+      "id": "2506.19085",
+      "url": "https://arxiv.org/abs/2506.19085",
+      "utc": "2026-11-07T17:09:58.819383+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Benchmarking Music Generation Models and Metrics via Human Preference Studies"
+        ],
+        "citation_author": [
+          "Grötschla, Florian",
+          "Solak, Ahmet",
+          "Lanzendörfer, Luca A.",
+          "Wattenhofer, Roger"
+        ],
+        "citation_doi": [
+          "10.1109/ICASSP49660.2025.10887745"
+        ],
+        "citation_date": [
+          "2025/06/23"
+        ],
+        "citation_online_date": [
+          "2025/06/23"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2506.19085"
+        ],
+        "citation_arxiv_id": [
+          "2506.19085"
+        ],
+        "citation_abstract": [
+          "Recent advancements have brought generated music closer to human-created compositions, yet evaluating these models remains challenging. While human preference is the gold standard for assessing quality, translating these subjective judgments into objective metrics, particularly for text-audio alignment and music quality, has proven difficult. In this work, we generate 6k songs using 12 state-of-the-art models and conduct a survey of 15k pairwise audio comparisons with 2.5k human participants to evaluate the correlation between human preferences and widely used metrics. To the best of our knowledge, this work is the first to rank current state-of-the-art music generation models and metrics based on human preference. To further the field of subjective metric evaluation, we provide open access to our dataset of generated music and human evaluations."
+        ]
+      },
+      "response_sha256": "e4aa2f7a2a1dde76641bcfe5e58f47f173444c3186d79afe8b24544384169382",
+      "retry": false
+    },
+    {
+      "id": "2411.12719",
+      "url": "https://arxiv.org/abs/2411.12719",
+      "utc": "2026-11-07T17:09:58.868259+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Rethinking MUSHRA: Addressing Modern Challenges in Text-to-Speech Evaluation"
+        ],
+        "citation_author": [
+          "Varadhan, Praveen Srinivasa",
+          "Gulati, Amogh",
+          "Sankar, Ashwin",
+          "Anand, Srija",
+          "Gupta, Anirudh",
+          "Mukherjee, Anirudh",
+          "Marepally, Shiva Kumar",
+          "Bhatia, Ankur",
+          "Jaju, Saloni",
+          "Bhooshan, Suvrat",
+          "Khapra, Mitesh M."
+        ],
+        "citation_date": [
+          "2024/11/19"
+        ],
+        "citation_online_date": [
+          "2025/05/27"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2411.12719"
+        ],
+        "citation_arxiv_id": [
+          "2411.12719"
+        ],
+        "citation_abstract": [
+          "Despite rapid advancements in TTS models, a consistent and robust human evaluation framework is still lacking. For example, MOS tests fail to differentiate between similar models, and CMOS's pairwise comparisons are time-intensive. The MUSHRA test is a promising alternative for evaluating multiple TTS systems simultaneously, but in this work we show that its reliance on matching human reference speech unduly penalises the scores of modern TTS systems that can exceed human speech quality. More specifically, we conduct a comprehensive assessment of the MUSHRA test, focusing on its sensitivity to factors such as rater variability, listener fatigue, and reference bias. Based on our extensive evaluation involving 492 human listeners across Hindi and Tamil we identify two primary shortcomings: (i) reference-matching bias, where raters are unduly influenced by the human reference, and (ii) judgement ambiguity, arising from a lack of clear fine-grained guidelines. To address these issues, we propose two refined variants of the MUSHRA test. The first variant enables fairer ratings for synthesized samples that surpass human reference quality. The second variant reduces ambiguity, as indicated by the relatively lower variance across raters. By combining these approaches, we achieve both more reliable and more fine-grained assessments. We also release MANGO, a massive dataset of 246,000 human ratings, the first-of-its-kind collection for Indian languages, aiding in analyzing human preferences and developing automatic metrics for evaluating TTS systems."
+        ]
+      },
+      "response_sha256": "987f9416580f915b9aab5896968e8bed00ce53d7452a5cd6b1806eb7c8c69ab3",
+      "retry": false
+    },
+    {
+      "id": "2506.00950",
+      "url": "https://arxiv.org/abs/2506.00950",
+      "utc": "2026-11-07T17:09:59.029687+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Crowdsourcing MUSHRA Tests in the Age of Generative Speech Technologies: A Comparative Analysis of Subjective and Objective Testing Methods"
+        ],
+        "citation_author": [
+          "Lechler, Laura",
+          "Moradi, Chamran",
+          "Balic, Ivana"
+        ],
+        "citation_date": [
+          "2025/06/01"
+        ],
+        "citation_online_date": [
+          "2025/06/01"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2506.00950"
+        ],
+        "citation_arxiv_id": [
+          "2506.00950"
+        ],
+        "citation_abstract": [
+          "The MUSHRA framework is widely used for detecting subtle audio quality differences but traditionally relies on expert listeners in controlled environments, making it costly and impractical for model development. As a result, objective metrics are often used during development, with expert evaluations conducted later. While effective for traditional DSP codecs, these metrics often fail to reliably evaluate generative models. This paper proposes adaptations for conducting MUSHRA tests with non-expert, crowdsourced listeners, focusing on generative speech codecs. We validate our approach by comparing results from MTurk and Prolific crowdsourcing platforms with expert listener data, assessing test-retest reliability and alignment. Additionally, we evaluate six objective metrics, showing that traditional metrics undervalue generative models. Our findings reveal platform-specific biases and emphasize codec-aware metrics, offering guidance for scalable perceptual testing of speech codecs."
+        ]
+      },
+      "response_sha256": "644512ad38e857c422aa045efda7f5f70dd58ffe83648d007ebfe2d4d682bf27",
+      "retry": false
+    },
+    {
+      "id": "2405.16475",
+      "url": "https://arxiv.org/abs/2405.16475",
+      "utc": "2026-11-07T17:09:59.290792+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Looks Too Good To Be True: An Information-Theoretic Analysis of Hallucinations in Generative Restoration Models"
+        ],
+        "citation_author": [
+          "Cohen, Regev",
+          "Kligvasser, Idan",
+          "Rivlin, Ehud",
+          "Freedman, Daniel"
+        ],
+        "citation_date": [
+          "2024/05/26"
+        ],
+        "citation_online_date": [
+          "2024/10/25"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2405.16475"
+        ],
+        "citation_arxiv_id": [
+          "2405.16475"
+        ],
+        "citation_abstract": [
+          "The pursuit of high perceptual quality in image restoration has driven the development of revolutionary generative models, capable of producing results often visually indistinguishable from real data. However, as their perceptual quality continues to improve, these models also exhibit a growing tendency to generate hallucinations - realistic-looking details that do not exist in the ground truth images. Hallucinations in these models create uncertainty about their reliability, raising major concerns about their practical application. This paper investigates this phenomenon through the lens of information theory, revealing a fundamental tradeoff between uncertainty and perception. We rigorously analyze the relationship between these two factors, proving that the global minimal uncertainty in generative models grows in tandem with perception. In particular, we define the inherent uncertainty of the restoration problem and show that attaining perfect perceptual quality entails at least twice this uncertainty. Additionally, we establish a relation between distortion, uncertainty and perception, through which we prove the aforementioned uncertainly-perception tradeoff induces the well-known perception-distortion tradeoff. We demonstrate our theoretical findings through experiments with super-resolution and inpainting algorithms. This work uncovers fundamental limitations of generative models in achieving both high perceptual quality and reliable predictions for image restoration. Thus, we aim to raise awareness among practitioners about this inherent tradeoff, empowering them to make informed decisions and potentially prioritize safety over perceptual performance."
+        ]
+      },
+      "response_sha256": "c4a9f9e5e4cf5784fef0b84553f35e843623ce303d0cb1c4681d0f3932d7a535",
+      "retry": false
+    },
+    {
+      "id": "2409.03179",
+      "url": "https://arxiv.org/abs/2409.03179",
+      "utc": "2026-11-07T17:09:59.541659+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Perceptual-Distortion Balanced Image Super-Resolution is a Multi-Objective Optimization Problem"
+        ],
+        "citation_author": [
+          "Zhu, Qiwen",
+          "Wang, Yanjie",
+          "Cai, Shilv",
+          "Chen, Liqun",
+          "Zhou, Jiahuan",
+          "Yan, Luxin",
+          "Zhong, Sheng",
+          "Zou, Xu"
+        ],
+        "citation_doi": [
+          "10.1145/3664647.3681512"
+        ],
+        "citation_date": [
+          "2024/09/05"
+        ],
+        "citation_online_date": [
+          "2024/09/05"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2409.03179"
+        ],
+        "citation_arxiv_id": [
+          "2409.03179"
+        ],
+        "citation_abstract": [
+          "Training Single-Image Super-Resolution (SISR) models using pixel-based regression losses can achieve high distortion metrics scores (e.g., PSNR and SSIM), but often results in blurry images due to insufficient recovery of high-frequency details. Conversely, using GAN or perceptual losses can produce sharp images with high perceptual metric scores (e.g., LPIPS), but may introduce artifacts and incorrect textures. Balancing these two types of losses can help achieve a trade-off between distortion and perception, but the challenge lies in tuning the loss function weights. To address this issue, we propose a novel method that incorporates Multi-Objective Optimization (MOO) into the training process of SISR models to balance perceptual quality and distortion. We conceptualize the relationship between loss weights and image quality assessment (IQA) metrics as black-box objective functions to be optimized within our Multi-Objective Bayesian Optimization Super-Resolution (MOBOSR) framework. This approach automates the hyperparameter tuning process, reduces overall computational cost, and enables the use of numerous loss functions simultaneously. Extensive experiments demonstrate that MOBOSR outperforms state-of-the-art methods in terms of both perceptual quality and distortion, significantly advancing the perception-distortion Pareto frontier. Our work points towards a new direction for future research on balancing perceptual quality and fidelity in nearly all image restoration tasks. The source code and pretrained models are available at: https://github.com/ZhuKeven/MOBOSR."
+        ]
+      },
+      "response_sha256": "ffec9eea7f64f8fd27734fd04c50bae99351aaa520d22bfa33c7a551a851a2d0",
+      "retry": false
+    },
+    {
+      "id": "2403.11732",
+      "url": "https://arxiv.org/abs/2403.11732",
+      "utc": "2026-11-07T17:09:59.709481+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Hallucination in Perceptual Metric-Driven Speech Enhancement Networks"
+        ],
+        "citation_author": [
+          "Close, George",
+          "Hain, Thomas",
+          "Goetze, Stefan"
+        ],
+        "citation_date": [
+          "2024/03/18"
+        ],
+        "citation_online_date": [
+          "2024/05/24"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2403.11732"
+        ],
+        "citation_arxiv_id": [
+          "2403.11732"
+        ],
+        "citation_abstract": [
+          "Within the area of speech enhancement, there is an ongoing interest in the creation of neural systems which explicitly aim to improve the perceptual quality of the processed audio. In concert with this is the topic of non-intrusive (i.e. without clean reference) speech quality prediction, for which neural networks are trained to predict human-assigned quality labels directly from distorted audio. When combined, these areas allow for the creation of powerful new speech enhancement systems which can leverage large real-world datasets of distorted audio, by taking inference of a pre-trained speech quality predictor as the sole loss function of the speech enhancement system. This paper aims to identify a potential pitfall with this approach, namely hallucinations which are introduced by the enhancement system `tricking' the speech quality predictor."
+        ]
+      },
+      "response_sha256": "113f18f827f0ac8fdb0d852d946c6833a9c8b0a77897e39d7e5aef07a14c37d7",
+      "retry": false
+    },
+    {
+      "id": "2601.20800",
+      "url": "https://arxiv.org/abs/2601.20800",
+      "utc": "2026-11-07T17:09:59.784928+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Conditional PED-ANOVA: Hyperparameter Importance in Hierarchical & Dynamic Search Spaces"
+        ],
+        "citation_author": [
+          "Baba, Kaito",
+          "Ozaki, Yoshihiko",
+          "Watanabe, Shuhei"
+        ],
+        "citation_doi": [
+          "10.1145/3770855.3817758"
+        ],
+        "citation_date": [
+          "2026/01/28"
+        ],
+        "citation_online_date": [
+          "2026/06/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2601.20800"
+        ],
+        "citation_arxiv_id": [
+          "2601.20800"
+        ],
+        "citation_abstract": [
+          "We propose conditional PED-ANOVA (condPED-ANOVA), a principled framework for estimating hyperparameter importance (HPI) in conditional search spaces, where the presence or domain of a hyperparameter can depend on other hyperparameters. Although the original PED-ANOVA provides a fast and efficient way to estimate HPI within the top-performing regions of the search space, it assumes a fixed, unconditional search space and therefore cannot properly handle conditional hyperparameters. To address this, we introduce a conditional HPI for top-performing regions and derive a closed-form estimator that accurately reflects conditional activation and domain changes. Experiments show that naive adaptations of existing HPI estimators yield misleading or uninterpretable importances in conditional settings, whereas condPED-ANOVA consistently provides meaningful importances that reflect the underlying conditional structure. Our code is publicly available at https://github.com/kAIto47802/condPED-ANOVA."
+        ]
+      },
+      "response_sha256": "39db0c4b5bf543a9d121e2db2d3f0abb72519d18e4d7b86aaa720316d0d2ab73",
+      "retry": false
+    },
+    {
+      "id": "2506.03164",
+      "url": "https://arxiv.org/abs/2506.03164",
+      "utc": "2026-11-07T17:09:59.932029+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Test-Time Scaling of Diffusion Models via Noise Trajectory Search"
+        ],
+        "citation_author": [
+          "Ramesh, Vignav",
+          "Mardani, Morteza"
+        ],
+        "citation_date": [
+          "2025/05/24"
+        ],
+        "citation_online_date": [
+          "2025/09/06"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2506.03164"
+        ],
+        "citation_arxiv_id": [
+          "2506.03164"
+        ],
+        "citation_abstract": [
+          "The iterative and stochastic nature of diffusion models enables test-time scaling, whereby spending additional compute during denoising generates higher-fidelity samples. Increasing the number of denoising steps is the primary scaling axis, but this yields quickly diminishing returns. Instead optimizing the noise trajectory--the sequence of injected noise vectors--is promising, as the specific noise realizations critically affect sample quality; but this is challenging due to a high-dimensional search space, complex noise-outcome interactions, and costly trajectory evaluations. We address this by first casting diffusion as a Markov Decision Process (MDP) with a terminal reward, showing tree-search methods such as Monte Carlo tree search (MCTS) to be meaningful but impractical. To balance performance and efficiency, we then resort to a relaxation of MDP, where we view denoising as a sequence of independent contextual bandits. This allows us to introduce an $\\epsilon$-greedy search algorithm that globally explores at extreme timesteps and locally exploits during the intermediate steps where de-mixing occurs. Experiments on EDM and Stable Diffusion reveal state-of-the-art scores for class-conditioned/text-to-image generation, exceeding baselines by up to $164\\%$ and matching/exceeding MCTS performance. To our knowledge, this is the first practical method for test-time noise trajectory optimization of arbitrary (non-differentiable) rewards."
+        ]
+      },
+      "response_sha256": "26333790ee105d370d515d0ccb821e6a92324769ab0e7da4da882a2cd381ce93",
+      "retry": false
+    },
+    {
+      "id": "2509.19219",
+      "url": "https://arxiv.org/abs/2509.19219",
+      "utc": "2026-11-07T17:10:00.290605+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "MUSHRA-1S: A scalable and sensitive test approach for evaluating top-tier speech processing systems"
+        ],
+        "citation_author": [
+          "Lechler, Laura",
+          "Balic, Ivana"
+        ],
+        "citation_date": [
+          "2025/09/23"
+        ],
+        "citation_online_date": [
+          "2025/09/23"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2509.19219"
+        ],
+        "citation_arxiv_id": [
+          "2509.19219"
+        ],
+        "citation_abstract": [
+          "Evaluating state-of-the-art speech systems necessitates scalable and sensitive evaluation methods to detect subtle but unacceptable artifacts. Standard MUSHRA is sensitive but lacks scalability, while ACR scales well but loses sensitivity and saturates at a high quality. To address this, we introduce MUSHRA 1S, a single-stimulus variant that rates one system at a time against a fixed anchor and reference. Across our experiments, MUSHRA 1S matches standard MUSHRA more closely than ACR, including in the high-quality regime, where ACR saturates. MUSHRA 1S also effectively identifies specific deviations and reduces range-equalizing biases by fixing context. Overall, MUSHRA 1S combines MUSHRA level sensitivity with ACR like scalability, making it a robust and scalable solution for benchmarking top-tier speech processing systems."
+        ]
+      },
+      "response_sha256": "0c77a56f2d57c401981d28f79a56ffae67273f5a5d9e0a9784cf2b4093b60f1e",
+      "retry": false
+    },
+    {
+      "id": "2509.07521",
+      "url": "https://arxiv.org/abs/2509.07521",
+      "utc": "2026-11-07T17:10:00.163838+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Target matching based generative model for speech enhancement"
+        ],
+        "citation_author": [
+          "Wang, Taihui",
+          "Chen, Rilin",
+          "Lei, Tong",
+          "Li, Andong",
+          "Zhao, Jinzheng",
+          "Yu, Meng",
+          "Yu, Dong"
+        ],
+        "citation_date": [
+          "2025/09/09"
+        ],
+        "citation_online_date": [
+          "2025/09/09"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2509.07521"
+        ],
+        "citation_arxiv_id": [
+          "2509.07521"
+        ],
+        "citation_abstract": [
+          "The design of mean and variance schedules for the perturbed signal is a fundamental challenge in generative models. While score-based and Schr\\\"odinger bridge-based models require careful selection of the stochastic differential equation to derive the corresponding schedules, flow-based models address this issue via vector field matching. However, this strategy often leads to hallucination artifacts and inefficient training and inference processes due to the potential inclusion of stochastic components in the vector field. Additionally, the widely adopted diffusion backbone, NCSN++, suffers from high computational complexity. To overcome these limitations, we propose a novel target-based generative framework that enhances both the flexibility of mean/variance schedule design and the efficiency of training and inference processes. Specifically, we eliminate the stochastic components in the training loss by reformulating the generative speech enhancement task as a target signal estimation problem, which therefore leads to more stable and efficient training and inference processes. In addition, we employ a logistic mean schedule and a bridge variance schedule, which yield a more favorable signal-to-noise ratio trajectory compared to several widely used schedules and thus leads to a more efficient perturbation strategy. Furthermore, we propose a new diffusion backbone for audio, which significantly improves the efficiency over NCSN++ by explicitly modeling long-term frame correlations and cross-band dependencies."
+        ]
+      },
+      "response_sha256": "7d8aa9af350a95cf7e7a3c079eacb716589a2a50b2f51f4bea6813e7646ec91e",
+      "retry": false
+    },
+    {
+      "id": "2511.22688",
+      "url": "https://arxiv.org/abs/2511.22688",
+      "utc": "2026-11-07T17:10:00.384383+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Test-time scaling of diffusions with flow maps"
+        ],
+        "citation_author": [
+          "Sabour, Amirmojtaba",
+          "Albergo, Michael S.",
+          "Domingo-Enrich, Carles",
+          "Boffi, Nicholas M.",
+          "Fidler, Sanja",
+          "Kreis, Karsten",
+          "Vanden-Eijnden, Eric"
+        ],
+        "citation_date": [
+          "2025/11/27"
+        ],
+        "citation_online_date": [
+          "2025/11/27"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2511.22688"
+        ],
+        "citation_arxiv_id": [
+          "2511.22688"
+        ],
+        "citation_abstract": [
+          "A common recipe to improve diffusion models at test-time so that samples score highly against a user-specified reward is to introduce the gradient of the reward into the dynamics of the diffusion itself. This procedure is often ill posed, as user-specified rewards are usually only well defined on the data distribution at the end of generation. While common workarounds to this problem are to use a denoiser to estimate what a sample would have been at the end of generation, we propose a simple solution to this problem by working directly with a flow map. By exploiting a relationship between the flow map and velocity field governing the instantaneous transport, we construct an algorithm, Flow Map Trajectory Tilting (FMTT), which provably performs better ascent on the reward than standard test-time methods involving the gradient of the reward. The approach can be used to either perform exact sampling via importance weighting or principled search that identifies local maximizers of the reward-tilted distribution. We demonstrate the efficacy of our approach against other look-ahead techniques, and show how the flow map enables engagement with complicated reward functions that make possible new forms of image editing, e.g. by interfacing with vision language models."
+        ]
+      },
+      "response_sha256": "063581db63e1e74214cf1c7a599f1f84155f072f4bc695ae4687738d8f6bf57e",
+      "retry": false
+    },
+    {
+      "id": "2610.29093",
+      "url": "https://arxiv.org/abs/2610.29093",
+      "utc": "2026-11-07T17:10:00.533287+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Agentic Music Post-Production"
+        ],
+        "citation_author": [
+          "Koo, Jaywon",
+          "Koo, Junghyun",
+          "Martinez-Ramirez, Marco A.",
+          "Liao, Wei-Hsiang",
+          "Doh, Seungheon",
+          "Wu, Qiyu",
+          "Ordonez, Vicente",
+          "Mitsufuji, Yuki"
+        ],
+        "citation_date": [
+          "2026/10/21"
+        ],
+        "citation_online_date": [
+          "2026/10/21"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2610.29093"
+        ],
+        "citation_arxiv_id": [
+          "2610.29093"
+        ],
+        "citation_abstract": [
+          "We introduce MixAgent, an agentic pipeline for music post-production that follows the workflow of audio engineers to build interpretable and editable mixing plans guided by a reference song. A grouping agent first routes related input tracks, such as drum recordings, into subgroups. A planning agent then uses retrieved examples to choose and order audio effects, such as volume control and reverb, for tracks, subgroups, and the full mix. To refine the mix, a detector identifies what needs correction, and a critic proposes numerical parameter adjustments from tracks to the full mix. In our experiments, prompting recent multimodal models to listen and revise often worsens the mix, making reliable correction a central challenge. We therefore build MixCritic, a dataset of 45,657 repair critiques derived from parameters fitted to professional mixes, and train the critic with supervised fine-tuning followed by preference optimization on rendered audio outcomes. On MedleyDB, learned refinement reduces error by 19% relative to the initial mix, with preference optimization reducing it by 8.4% over supervised training alone. Retrieved examples further improve effects selection, and a human listening test shows that MixAgent gets higher quality ratings than mixes produced by Qwen3-Omni, Gemini 3.8 Flash and GPT-4o-audio."
+        ]
+      },
+      "response_sha256": "2a85c715212a5b7d36d92c8b91ef6678cbf803fe4bb371f41ba8abed3f24208d",
+      "retry": false
+    },
+    {
+      "id": "2304.10255",
+      "url": "https://arxiv.org/abs/2304.10255",
+      "utc": "2026-11-07T17:10:00.826063+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "PED-ANOVA: Efficiently Quantifying Hyperparameter Importance in Arbitrary Subspaces"
+        ],
+        "citation_author": [
+          "Watanabe, Shuhei",
+          "Bansal, Archit",
+          "Hutter, Frank"
+        ],
+        "citation_doi": [
+          "10.24963/ijcai.2023/488"
+        ],
+        "citation_date": [
+          "2023/04/20"
+        ],
+        "citation_online_date": [
+          "2023/05/26"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2304.10255"
+        ],
+        "citation_arxiv_id": [
+          "2304.10255"
+        ],
+        "citation_abstract": [
+          "The recent rise in popularity of Hyperparameter Optimization (HPO) for deep learning has highlighted the role that good hyperparameter (HP) space design can play in training strong models. In turn, designing a good HP space is critically dependent on understanding the role of different HPs. This motivates research on HP Importance (HPI), e.g., with the popular method of functional ANOVA (f-ANOVA). However, the original f-ANOVA formulation is inapplicable to the subspaces most relevant to algorithm designers, such as those defined by top performance. To overcome this issue, we derive a novel formulation of f-ANOVA for arbitrary subspaces and propose an algorithm that uses Pearson divergence (PED) to enable a closed-form calculation of HPI. We demonstrate that this new algorithm, dubbed PED-ANOVA, is able to successfully identify important HPs in different subspaces while also being extremely computationally efficient."
+        ]
+      },
+      "response_sha256": "080247e95a3fc1e318575473f3d9c5d38cab19315e2cfda6b5690971d6a2ef77",
+      "retry": false
+    },
+    {
+      "id": "2309.07314",
+      "url": "https://arxiv.org/abs/2309.07314",
+      "utc": "2026-11-07T17:10:00.786824+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "AudioSR: Versatile Audio Super-resolution at Scale"
+        ],
+        "citation_author": [
+          "Liu, Haohe",
+          "Chen, Ke",
+          "Tian, Qiao",
+          "Wang, Wenwu",
+          "Plumbley, Mark D."
+        ],
+        "citation_date": [
+          "2023/09/13"
+        ],
+        "citation_online_date": [
+          "2023/09/13"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2309.07314"
+        ],
+        "citation_arxiv_id": [
+          "2309.07314"
+        ],
+        "citation_abstract": [
+          "Audio super-resolution is a fundamental task that predicts high-frequency components for low-resolution audio, enhancing audio quality in digital applications. Previous methods have limitations such as the limited scope of audio types (e.g., music, speech) and specific bandwidth settings they can handle (e.g., 4kHz to 8kHz). In this paper, we introduce a diffusion-based generative model, AudioSR, that is capable of performing robust audio super-resolution on versatile audio types, including sound effects, music, and speech. Specifically, AudioSR can upsample any input audio signal within the bandwidth range of 2kHz to 16kHz to a high-resolution audio signal at 24kHz bandwidth with a sampling rate of 48kHz. Extensive objective evaluation on various audio super-resolution benchmarks demonstrates the strong result achieved by the proposed model. In addition, our subjective evaluation shows that AudioSR can acts as a plug-and-play module to enhance the generation quality of a wide range of audio generative models, including AudioLDM, Fastspeech2, and MusicGen. Our code and demo are available at https://audioldm.github.io/audiosr."
+        ]
+      },
+      "response_sha256": "780828a68455e4d0ee8abd3d688f39e83a2de5073a053a8ad3cfed8a2ca1598c",
+      "retry": false
+    },
+    {
+      "id": "2109.13731",
+      "url": "https://arxiv.org/abs/2109.13731",
+      "utc": "2026-11-07T17:10:01.061054+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "VoiceFixer: Toward General Speech Restoration with Neural Vocoder"
+        ],
+        "citation_author": [
+          "Liu, Haohe",
+          "Kong, Qiuqiang",
+          "Tian, Qiao",
+          "Zhao, Yan",
+          "Wang, DeLiang",
+          "Huang, Chuanzeng",
+          "Wang, Yuxuan"
+        ],
+        "citation_date": [
+          "2021/09/28"
+        ],
+        "citation_online_date": [
+          "2021/10/05"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2109.13731"
+        ],
+        "citation_arxiv_id": [
+          "2109.13731"
+        ],
+        "citation_abstract": [
+          "Speech restoration aims to remove distortions in speech signals. Prior methods mainly focus on single-task speech restoration (SSR), such as speech denoising or speech declipping. However, SSR systems only focus on one task and do not address the general speech restoration problem. In addition, previous SSR systems show limited performance in some speech restoration tasks such as speech super-resolution. To overcome those limitations, we propose a general speech restoration (GSR) task that attempts to remove multiple distortions simultaneously. Furthermore, we propose VoiceFixer, a generative framework to address the GSR task. VoiceFixer consists of an analysis stage and a synthesis stage to mimic the speech analysis and comprehension of the human auditory system. We employ a ResUNet to model the analysis stage and a neural vocoder to model the synthesis stage. We evaluate VoiceFixer with additive noise, room reverberation, low-resolution, and clipping distortions. Our baseline GSR model achieves a 0.499 higher mean opinion score (MOS) than the speech enhancement SSR model. VoiceFixer further surpasses the GSR baseline model on the MOS score by 0.256. Moreover, we observe that VoiceFixer generalizes well to severely degraded real speech recordings, indicating its potential in restoring old movies and historical speeches. The source code is available at https://github.com/haoheliu/voicefixer_main."
+        ]
+      },
+      "response_sha256": "e63da4f6a272519aefce77d9b2054f702a74190735180b527a76fff8fcdc92d0",
+      "retry": false
+    },
+    {
+      "id": "1709.06560",
+      "url": "https://arxiv.org/abs/1709.06560",
+      "utc": "2026-11-07T17:10:01.112349+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Deep Reinforcement Learning that Matters"
+        ],
+        "citation_author": [
+          "Henderson, Peter",
+          "Islam, Riashat",
+          "Bachman, Philip",
+          "Pineau, Joelle",
+          "Precup, Doina",
+          "Meger, David"
+        ],
+        "citation_date": [
+          "2017/09/19"
+        ],
+        "citation_online_date": [
+          "2019/01/30"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/1709.06560"
+        ],
+        "citation_arxiv_id": [
+          "1709.06560"
+        ],
+        "citation_abstract": [
+          "In recent years, significant progress has been made in solving challenging problems across various domains using deep reinforcement learning (RL). Reproducing existing work and accurately judging the improvements offered by novel methods is vital to sustaining this progress. Unfortunately, reproducing results for state-of-the-art deep RL methods is seldom straightforward. In particular, non-determinism in standard benchmark environments, combined with variance intrinsic to the methods, can make reported results tough to interpret. Without significance metrics and tighter standardization of experimental reporting, it is difficult to determine whether improvements over the prior state-of-the-art are meaningful. In this paper, we investigate challenges posed by reproducibility, proper experimental techniques, and reporting procedures. We illustrate the variability in reported metrics and results when comparing against common baselines and suggest guidelines to make future results in deep RL more reproducible. We aim to spur discussion about how to ensure continued progress in the field by minimizing wasted effort stemming from results that are non-reproducible and easily misinterpreted."
+        ]
+      },
+      "response_sha256": "707a6fc0b5e29881f678c6f7a92916457aeaf57a01497bb4a8308eb95a51c11f",
+      "retry": false
+    },
+    {
+      "id": "2108.13264",
+      "url": "https://arxiv.org/abs/2108.13264",
+      "utc": "2026-11-07T17:10:01.272709+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Deep Reinforcement Learning at the Edge of the Statistical Precipice"
+        ],
+        "citation_author": [
+          "Agarwal, Rishabh",
+          "Schwarzer, Max",
+          "Castro, Pablo Samuel",
+          "Courville, Aaron",
+          "Bellemare, Marc G."
+        ],
+        "citation_date": [
+          "2021/08/30"
+        ],
+        "citation_online_date": [
+          "2022/01/05"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2108.13264"
+        ],
+        "citation_arxiv_id": [
+          "2108.13264"
+        ],
+        "citation_abstract": [
+          "Deep reinforcement learning (RL) algorithms are predominantly evaluated by comparing their relative performance on a large suite of tasks. Most published results on deep RL benchmarks compare point estimates of aggregate performance such as mean and median scores across tasks, ignoring the statistical uncertainty implied by the use of a finite number of training runs. Beginning with the Arcade Learning Environment (ALE), the shift towards computationally-demanding benchmarks has led to the practice of evaluating only a small number of runs per task, exacerbating the statistical uncertainty in point estimates. In this paper, we argue that reliable evaluation in the few run deep RL regime cannot ignore the uncertainty in results without running the risk of slowing down progress in the field. We illustrate this point using a case study on the Atari 100k benchmark, where we find substantial discrepancies between conclusions drawn from point estimates alone versus a more thorough statistical analysis. With the aim of increasing the field's confidence in reported results with a handful of runs, we advocate for reporting interval estimates of aggregate performance and propose performance profiles to account for the variability in results, as well as present more robust and efficient aggregate metrics, such as interquartile mean scores, to achieve small uncertainty in results. Using such statistical tools, we scrutinize performance evaluations of existing algorithms on other widely used RL benchmarks including the ALE, Procgen, and the DeepMind Control Suite, again revealing discrepancies in prior comparisons. Our findings call for a change in how we evaluate performance in deep RL, for which we present a more rigorous evaluation methodology, accompanied with an open-source library rliable, to prevent unreliable results from stagnating the field."
+        ]
+      },
+      "response_sha256": "3079b33a2bd955029cd64b34f44a493bbc81700e6604a303ac2e070183cc5230",
+      "retry": false
+    },
+    {
+      "id": "2201.11793",
+      "url": "https://arxiv.org/abs/2201.11793",
+      "utc": "2026-11-07T17:10:01.266432+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Denoising Diffusion Restoration Models"
+        ],
+        "citation_author": [
+          "Kawar, Bahjat",
+          "Elad, Michael",
+          "Ermon, Stefano",
+          "Song, Jiaming"
+        ],
+        "citation_date": [
+          "2022/01/27"
+        ],
+        "citation_online_date": [
+          "2022/10/12"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2201.11793"
+        ],
+        "citation_arxiv_id": [
+          "2201.11793"
+        ],
+        "citation_abstract": [
+          "Many interesting tasks in image restoration can be cast as linear inverse problems. A recent family of approaches for solving these problems uses stochastic algorithms that sample from the posterior distribution of natural images given the measurements. However, efficient solutions often require problem-specific supervised training to model the posterior, whereas unsupervised methods that are not problem-specific typically rely on inefficient iterative methods. This work addresses these issues by introducing Denoising Diffusion Restoration Models (DDRM), an efficient, unsupervised posterior sampling method. Motivated by variational inference, DDRM takes advantage of a pre-trained denoising diffusion generative model for solving any linear inverse problem. We demonstrate DDRM's versatility on several image datasets for super-resolution, deblurring, inpainting, and colorization under various amounts of measurement noise. DDRM outperforms the current leading unsupervised methods on the diverse ImageNet dataset in reconstruction quality, perceptual quality, and runtime, being 5x faster than the nearest competitor. DDRM also generalizes well for natural images out of the distribution of the observed ImageNet training set."
+        ]
+      },
+      "response_sha256": "2f44a794c3f5f3f4ac2fe10c9ed6e1a6fbbbe86407f2c54be477bd54327622f8",
+      "retry": false
+    },
+    {
+      "id": "2303.01469",
+      "url": "https://arxiv.org/abs/2303.01469",
+      "utc": "2026-11-07T17:10:01.426056+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "Consistency Models"
+        ],
+        "citation_author": [
+          "Song, Yang",
+          "Dhariwal, Prafulla",
+          "Chen, Mark",
+          "Sutskever, Ilya"
+        ],
+        "citation_date": [
+          "2023/03/02"
+        ],
+        "citation_online_date": [
+          "2023/05/31"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2303.01469"
+        ],
+        "citation_arxiv_id": [
+          "2303.01469"
+        ],
+        "citation_abstract": [
+          "Diffusion models have significantly advanced the fields of image, audio, and video generation, but they depend on an iterative sampling process that causes slow generation. To overcome this limitation, we propose consistency models, a new family of models that generate high quality samples by directly mapping noise to data. They support fast one-step generation by design, while still allowing multistep sampling to trade compute for sample quality. They also support zero-shot data editing, such as image inpainting, colorization, and super-resolution, without requiring explicit training on these tasks. Consistency models can be trained either by distilling pre-trained diffusion models, or as standalone generative models altogether. Through extensive experiments, we demonstrate that they outperform existing distillation techniques for diffusion models in one- and few-step sampling, achieving the new state-of-the-art FID of 3.55 on CIFAR-10 and 6.20 on ImageNet 64x64 for one-step generation. When trained in isolation, consistency models become a new family of generative models that can outperform existing one-step, non-adversarial generative models on standard benchmarks such as CIFAR-10, ImageNet 64x64 and LSUN 256x256."
+        ]
+      },
+      "response_sha256": "20ef9921fd0891140cf697eced10a875d42f4b7aee89735fa4ae5fbbc737a747",
+      "retry": false
+    },
+    {
+      "id": "2308.05734",
+      "url": "https://arxiv.org/abs/2308.05734",
+      "utc": "2026-11-07T17:10:01.494353+00:00",
+      "http_status": 200,
+      "meta": {
+        "citation_title": [
+          "AudioLDM 2: Learning Holistic Audio Generation with Self-supervised Pretraining"
+        ],
+        "citation_author": [
+          "Liu, Haohe",
+          "Yuan, Yi",
+          "Liu, Xubo",
+          "Mei, Xinhao",
+          "Kong, Qiuqiang",
+          "Tian, Qiao",
+          "Wang, Yuping",
+          "Wang, Wenwu",
+          "Wang, Yuxuan",
+          "Plumbley, Mark D."
+        ],
+        "citation_date": [
+          "2023/08/10"
+        ],
+        "citation_online_date": [
+          "2024/05/11"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2308.05734"
+        ],
+        "citation_arxiv_id": [
+          "2308.05734"
+        ],
+        "citation_abstract": [
+          "Although audio generation shares commonalities across different types of audio, such as speech, music, and sound effects, designing models for each type requires careful consideration of specific objectives and biases that can significantly differ from those of other types. To bring us closer to a unified perspective of audio generation, this paper proposes a framework that utilizes the same learning method for speech, music, and sound effect generation. Our framework introduces a general representation of audio, called \"language of audio\" (LOA). Any audio can be translated into LOA based on AudioMAE, a self-supervised pre-trained representation learning model. In the generation process, we translate any modalities into LOA by using a GPT-2 model, and we perform self-supervised audio generation learning with a latent diffusion model conditioned on LOA. The proposed framework naturally brings advantages such as in-context learning abilities and reusable self-supervised pretrained AudioMAE and latent diffusion models. Experiments on the major benchmarks of text-to-audio, text-to-music, and text-to-speech demonstrate state-of-the-art or competitive performance against previous approaches. Our code, pretrained model, and demo are available at https://audioldm.github.io/audioldm2."
+        ]
+      },
+      "response_sha256": "827211c6e94ace1cdd938ca1736539a9018ce9195ce4c3ecbc652569e35c5a4d",
+      "retry": false
+    }
+  ]
+}

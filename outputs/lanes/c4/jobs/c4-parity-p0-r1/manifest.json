@@ -1,0 +1,242 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-parity-p0-r1",
+  "code_commit": "b843c222cbf905b1683520b674d143ff31f33914",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c4/eval/parity.py",
+      "sha256": "40456e47310a7df94490dc09b1d5f5a12ce2138b788471f44c30a7ce83f87d00"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "scripts/lanes/c4/parity_worker.py",
+      "sha256": "be4feefceb0153db1271ebcf831cbba26ece7b53fac2b94ec0cba47eee66c3e6"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/parity_source_0.json",
+      "sha256": "da1eef56b56bad9537088cda8e9a82e3a4d1381668b7435bf11da9a815e5f37a"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_parity.py",
+      "sha256": "7e1cfc92a8ffc5896835888b7ed8ac050ec6b4795a112054cb1b28d444e29f58"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/parity.py": "40456e47310a7df94490dc09b1d5f5a12ce2138b788471f44c30a7ce83f87d00",
+    "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c4/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "scripts/lanes/c4/parity_worker.py": "be4feefceb0153db1271ebcf831cbba26ece7b53fac2b94ec0cba47eee66c3e6"
+  },
+  "script_sha256": "ab4b975df16a572d579dbf36ea49bcfa9eeef71121c09d0daf9df1968126abad",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-parity-p0-r1/collected/c4-parity/alignment.jsonl",
+      "bytes": 7352,
+      "sha256": "4c35e163af29b5f5079e60629232986885215ef9000d85f44962fd9041658b68"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-parity-p0-r1/collected/c4-parity/result.json",
+      "bytes": 3548,
+      "sha256": "61fe3f45f50ba66a569a65e1a2d725b52f497f68a408675dc7b303067a3fd1d6"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-parity-p0-r1/collected/c4-parity/runtime.json",
+      "bytes": 2059,
+      "sha256": "d8e135aab9121dabafbd6664c8884def4555fcf51f9db9fc2231d01bf297a454"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-parity-p0-r1/collected/c4-parity/scorer-result.json",
+      "bytes": 5413,
+      "sha256": "02a1a1d58433b78db365038545c092cd00662eee1b74137dedde6bcaa99e4267"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-parity-p0-r1/collected/c4-parity/windows.json",
+      "bytes": 274,
+      "sha256": "1dec08e460ed68feb1d9b5ca2624a139f50cc054330c71ed3cd78732c0dd134d"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-parity-p0-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-20T02:38:37.044497+00:00",
+  "end_utc": "2026-11-20T02:51:19.597909+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T02:26:51.016692+00:00",
+  "result_path": "c4-parity/result.json",
+  "collect_roots": [
+    "c4-parity",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "parity",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "collect_paths": [
+    "c4-parity/result.json",
+    "c4-parity/scorer-result.json",
+    "c4-parity/runtime.json",
+    "c4-parity/windows.json",
+    "c4-parity/alignment.jsonl",
+    "runtime-lock.json"
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "cf4d2ec301303fe6eaf1c1cf95059f5566165fe96207795d38bbe8aa2e13c48c"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "20e617e8838efb0d8df12970b7e1acd1b5ebb8aaaaf4cd5e3effa7191a0c8847"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "fcc380f541726247ca6213f1e34ee80e0d5686368364a9c19d5cbf556f4df01c"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T02:38:06.009599+00:00",
+  "submission_commit": "54e7576850ead882a516abd3fbec051c7d147b90",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:37:25.589192+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:37:27.584617+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-parity-p0-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 10,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:38:37.043674+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 44,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "input_access": [
+    {
+      "kind": "dataset",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110",
+      "id": 13243957,
+      "private": true,
+      "version": 1
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-pilot-r1",
+      "id": 145548065,
+      "private": true,
+      "version": 1,
+      "source_sha256": "249b253f1cc3327496126ea626b936a5f5a32fe1a902e4a345b9fe26def73cee"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v26-k1plus-inference-pilot-r1",
+      "id": 145548805,
+      "private": true,
+      "version": 1,
+      "source_sha256": "d8858327b748db6b7087aa11523e831f57af23a9d395cbb0b0c87715a2325f15"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-infer-p0-r1",
+      "id": 145930885,
+      "private": true,
+      "version": 1,
+      "source_sha256": "4a892085cf9dcb4edf8f2c808281984c4e86fae48fefd9c6436b21bf5c6391f0"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110",
+      "id": 144180560,
+      "private": true,
+      "version": 1,
+      "source_sha256": "0c5c4295a7c88576b52b02ed464aaa22e671e123051d622eafd9d54524122727"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "aajayagh/sc203-v30-h1-score-p00-r1",
+      "id": 145933311,
+      "private": true,
+      "version": 1,
+      "source_sha256": "8c11b1b2b6e61bfab2f8c8e6248c0e08e9b1fc584719fde16408d1df0fd483ef"
+    }
+  ],
+  "version": 1,
+  "kernel_id": 146108424,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T02:51:16.273067+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-parity-p0-r1",
+    "bytes": 5817,
+    "sha256": "30973fdbeab3ba0c9cf15a0785e16a2e9b66cdbed65781e3533dc8c114e4d207",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.14995312870222222
+}

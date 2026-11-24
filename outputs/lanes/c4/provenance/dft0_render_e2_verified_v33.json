@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-20T12:48:04.478949+00:00",
+  "all_pass": true,
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-dft0-render-e2-p001-r1",
+  "version": 1,
+  "script_sha256": "0ca5f0a9ead13d89783b13835c51fbcdda92bd81f0dcb2714885363b1dfcade1",
+  "result_sha256": "8a00ba9621b02e682077c637aeb3f835b2a041f45cd6c9cbd9428de1ba489b1e",
+  "result_path": "outputs/lanes/c4/jobs/c4-v33-dft0-render-e2-p001-r1/collected/c4-v33-dft0-render/result.json",
+  "submission_commit": "ad57d3971362d90f66075eee05b782dec0937f67",
+  "phase": "v33-dft0-render",
+  "private_verified": true,
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_contract.py": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9",
+    "src/lanes/c4/baselines/v33_precision.py": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa",
+    "src/lanes/c4/baselines/v33_training.py": "54758cd7a37b29dcc9034f6e970f03e4e28fcd6f65233246c62fe93e9ed263cc",
+    "src/lanes/c4/baselines/v33_dft0_delivery.py": "489978606c8690131aab618c0926d4cd99e4e076f6523e84f1891bd459af8a9f",
+    "src/lanes/c4/baselines/dft0_command.py": "9959d7bb5e7a878678ba923c96c13cd6d785e9aaf14ec06bd40d87bc00bd6fdb",
+    "src/lanes/c4/baselines/v33_render_contract.py": "8ae799bac607f636dc6f1d950df3fda0f26173c907251633b6b425fdfb7f1e04",
+    "scripts/lanes/c4/v33_dft0_render_worker.py": "dab3d3b1307d4bc7fff44482ad9f445253aebaaa45b3eff668402468c92c0d69",
+    "scripts/lanes/c4/v33_dft0_full_worker.py": "cf05ff3f11177223fbeb2e83ceafab8535eab75fdbc684bc95d1f5e8262163fb",
+    "outputs/lanes/c4/inputs/v33/dft0_full_e2_delivery.json": "5f36faffb59bc596a45c634122a0b98061b8d110373829743e8224af9ac5e92c",
+    "outputs/lanes/c4/inputs/v33/dft0_renderer_delivery.json": "d2952b17341090228505dd5a07a509b92102b8b8deb3edf3c5b48817f9226004",
+    "outputs/lanes/c4/inputs/v33/devfit_membership.jsonl": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc"
+  },
+  "local_scientific_compute": false,
+  "local_audio_reads": 0,
+  "n_pairs": 28,
+  "n_sources": 4,
+  "n_outputs": 28,
+  "arm": "DFT0_ORACLE",
+  "checkpoint_sha256": "a34c4c088f9a50091deeaba0accb902faabd967841eba94207e2a8777e56ad08",
+  "checkpoint_step": 400,
+  "training_sources": 64,
+  "latent_source": "oracle",
+  "input_x_to_model": false,
+  "source_ids": [
+    "1184762",
+    "1290444",
+    "1492585",
+    "1683638"
+  ],
+  "full_frames": 1323000,
+  "score_support": [
+    0,
+    1320960
+  ],
+  "allocated_gpus": 2,
+  "used_gpus": 1,
+  "wall_s": 306.867740744,
+  "gpu_hours": null,
+  "remote_waveform_presence_verified": 28,
+  "waveform_hash_scope": "Remote pinned renderer checks FLOAT reload and hashes; Mac verifies metadata and presence only",
+  "requests": {
+    "fast": {
+      "path": "outputs/lanes/c4/requests/v33_dft0_render_e2_p001_fast.json",
+      "sha256": "e67da5107de8ec8718a139f8cdf48c69de5f7660928b17ab3163017a23e17c0e",
+      "submitted": false
+    },
+    "full": {
+      "path": "outputs/lanes/c4/requests/v33_dft0_render_e2_p001_full.json",
+      "sha256": "457c39bb2fd854c9aae78bedf5e5404a9aabdd56e08596278bea7dfa1a04de4c",
+      "submitted": false
+    }
+  },
+  "c3_validator_sha256": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+  "scope": "Full E2 oracle reconstruction; C3 scoring required; no practical E3 or quality claim"
+}

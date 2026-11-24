@@ -1,0 +1,542 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p0-r1",
+  "code_commit": "c8e86e2a81e11ece26a29c40e4accae9ffa543ba",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k6_train64.json",
+      "sha256": "ac49ee4ae800a778b8d859f8b2d13e06f12915eba35c8fb1981afaca5fbc4033"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k6-inference-oracle-pilot-r1/collected/k6-oracle/result.json",
+      "sha256": "d902f0ba0c4eae798d6e2c19b52250bdf44c9b492a0660875036e835ea4cddbd"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k6-stage-pilot-r1/collected/fresh-stage/result.json",
+      "sha256": "3bf3dce83b0884613e08751792dbaa1660f6893a62b8fcf4cea2013b7d2ebeaa"
+    },
+    {
+      "ref": "docs/v26/prereg/K6.md",
+      "sha256": "34513feff8e7341cff153761ec2629d2f7e5a5cce3eca65b9f37fe64e7ec1f40"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k4-tests-r1/collected/k4-tests/result.json",
+      "sha256": "94814df488be117ad1a1aef417d2c72d680c80c35721bf9dea85db54a5ac7117"
+    }
+  ],
+  "source_hashes": {
+    "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+    "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+    "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+    "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+    "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+    "ablation_metrics.py": "b3f33b8a29e0988cb20b24f23599a47ad0cae81ad7720a49986a4e7a33dcf371",
+    "codec_worker.py": "c9bf2fda217d4d7b34a859613517fac95dc98b7830929a83ac8f50bd25d81445",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "stage_metric_cache.py": "40c6682824bae457c9feabea1ba5022532497125262944bad9f4dbfe13a9bb80",
+    "metric-cache-manifest.json": "d3adbd7bcb97f4e399c93d1dcccafa6af3b5a7dd75fdcafa5e99783343f180fd",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "paired_score_worker.py": "c19f976924856642358186e5af0262473b245329a636c13070f88e0994e8821b",
+    "k4_contract.py": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9",
+    "test_k4.py": "ecb43c27b642aaec8d8e48d6e368bb952ca91e4e0cc3ec1f4b2caddbe8f1950f",
+    "segments.py": "897c6ca52b0faa196c33ddb21d40d3411e1efea6dbe751d11f708ea6f6fe2a03",
+    "align.py": "f36f373ba98de79368a0f54d83769c90e79e0f536ab5ccda8ce9821c8e6eabcf"
+  },
+  "script_sha256": "3a4909df206e557e0593d6c8ce5fb7c8f23e24147742acbf05ebdd0e35b64ac4",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "bytes": 19126,
+      "sha256": "9951ad42f670e6def2d19daaf055f98dc926ddafb03be3bf981288df5229e1a0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/alignment.jsonl",
+      "bytes": 35124,
+      "sha256": "c3b509cf30660f1b04e22a667a4d553a2d0f055c29aea87ca8562a80c05f7012"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/audiobox-infer-source.txt",
+      "bytes": 7440,
+      "sha256": "0dd81c8952f0fdb9c706da5cae0b75b859e26720a6c08034dcfb23244f8c9733"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1374850-C.jsonl",
+      "bytes": 1368384,
+      "sha256": "8bf39975ff41f8a2fcfc91810db415ef81680718910601e47b76a481d5e355a1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1374850-X.jsonl",
+      "bytes": 1367497,
+      "sha256": "4d1d0710e558c944130e8a143dae08db817af99055eb220da9ecc8a4e66ea342"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1374850-oracle_g1.jsonl",
+      "bytes": 1368155,
+      "sha256": "e6c65777f35e1bf9db0ecdef5ba4e898bd3684626f7776920babc64dd35dbba8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1374850-oracle_g2.jsonl",
+      "bytes": 1368177,
+      "sha256": "f4ce27dfe3c04c669dc9639af4877f23f2d09b78e44bbb94566c70d7579dc547"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1374850-zero_g1.jsonl",
+      "bytes": 1367891,
+      "sha256": "8493639b277992b4ff6be8260038a61462e68055e7626c93535b6836a262cfc9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1374850-zero_g2.jsonl",
+      "bytes": 1368113,
+      "sha256": "39b90bdb42fd43b7819510d05fe74dfaa8a312e5a9e3583fa73013b324c4dd82"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1467900-C.jsonl",
+      "bytes": 1368698,
+      "sha256": "923da0f113aaadbf5e22e978d5a970c8f90b96872f2a3fa198706217b10b13a7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1467900-X.jsonl",
+      "bytes": 1368748,
+      "sha256": "0ee814ac22a40111918f8cf2a95aee8d629f0c50421509673936c8d8bfb0bcfe"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1467900-oracle_g1.jsonl",
+      "bytes": 1369882,
+      "sha256": "7280eecd8fb6c99dca1cca4fefd5e3ec5a08f094f95d37b1d651b81d2e0b0913"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1467900-oracle_g2.jsonl",
+      "bytes": 1370092,
+      "sha256": "57d0405f2b064a1af1751e61cf0c3233c2fc2d13a76654b3c1c3e58e3a179970"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1467900-zero_g1.jsonl",
+      "bytes": 1369622,
+      "sha256": "23f9071b144ab2de8e4367c571cbe659803a4bb66b864dc747989fd38684d222"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1467900-zero_g2.jsonl",
+      "bytes": 1369376,
+      "sha256": "90fd5df30566ce6fd48a5206e58bc0117ad441234415d8fd10c664057a195dec"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1518056-C.jsonl",
+      "bytes": 1368192,
+      "sha256": "c647341116fe56268415739700fefd1779d7ce884d31ec72cafce4c1f1a9e1ce"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1518056-X.jsonl",
+      "bytes": 1367976,
+      "sha256": "18051b3da0bc160b3b53f54ea2bd33886bdeccd0efd4105ce6fe3a09e9ba52f3"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1518056-oracle_g1.jsonl",
+      "bytes": 1369370,
+      "sha256": "14b8578df2a2165a7fc41f164c71c2b32404c594ef544e1145a9ad4e629a3df4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1518056-oracle_g2.jsonl",
+      "bytes": 1369564,
+      "sha256": "4d0017a5cb585eee002456b268570f3c113ddbbd4d5ee4aec1754dcbc5818668"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1518056-zero_g1.jsonl",
+      "bytes": 1369250,
+      "sha256": "69577750c4e20487f7d76f07a00f86e2be65f2b540e748aa7dd0fd06cb70d93e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1518056-zero_g2.jsonl",
+      "bytes": 1369142,
+      "sha256": "25554bad31fe7f3f8f132d04993bd28e58f6d3b23887744ddefeff0c17bf702e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1588575-C.jsonl",
+      "bytes": 1368970,
+      "sha256": "5d016d58ccbfd37359c896542f3b2efb0d930f1b594bc99f944b45245112136a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1588575-X.jsonl",
+      "bytes": 1368794,
+      "sha256": "7035417d7199128ee3852cc8ec12cfe0e7a51e4a7a85e8318fbee1d9030da016"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1588575-oracle_g1.jsonl",
+      "bytes": 1370560,
+      "sha256": "3f50b98bac00dbce0020c70faa19c2f122e9cbb926bb016552753d5a836f250a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1588575-oracle_g2.jsonl",
+      "bytes": 1370946,
+      "sha256": "21dab06b8f6965592076a3f874922e653108390849918692cc830d96b477c67e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1588575-zero_g1.jsonl",
+      "bytes": 1369810,
+      "sha256": "ac103c38aeb02335828491d4aec2f04fa45d747415e5c78c0a138edf6fc276ee"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/embeddings/1588575-zero_g2.jsonl",
+      "bytes": 1370220,
+      "sha256": "48aa83357d59f5ac4d7c29d92e6fc11d9c8081aba645f177367bb97fd108003b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1374850-C.jsonl",
+      "bytes": 41521,
+      "sha256": "aa1834d3b10e825403c0092147a6ef9f3351c71d97b5a00a7223ff57c41fa102"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1374850-X.jsonl",
+      "bytes": 109866,
+      "sha256": "edaa844c83b8624979625a3baee8d6b2669da91c80e60832dd956928b52b8454"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1374850-oracle_g1.jsonl",
+      "bytes": 109602,
+      "sha256": "50c07d6c60eb7a3030f1a052274ab643098fbe5a66b06bffe505820580e71474"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1374850-oracle_g2.jsonl",
+      "bytes": 109668,
+      "sha256": "3884530132dabf0bdcdd03c6f8770f6d8f3310efb23aaca509ab363b90b9a074"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1374850-zero_g1.jsonl",
+      "bytes": 109672,
+      "sha256": "299660ad5bf3499dae1b81f97fcc6ce392f817f7463f6a4ec9f217665bdf864f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1374850-zero_g2.jsonl",
+      "bytes": 109535,
+      "sha256": "84b37635ade44e81aae92b06347bb173c285af320a6fb45264ec086e8350eb8f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1467900-C.jsonl",
+      "bytes": 41521,
+      "sha256": "ab7d650ca905c82baeccb9b740b98f8df97a04593e24dbae34a0403f73c2096f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1467900-X.jsonl",
+      "bytes": 105729,
+      "sha256": "f9bd596e93c9c9b1e177a4b22a3fc76e82676249794c5b255a7d33f3ac4bd4bb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1467900-oracle_g1.jsonl",
+      "bytes": 106731,
+      "sha256": "43736e948fa139ccc81c017ab86850092955dc6ec8508ac53583605f00df2e7e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1467900-oracle_g2.jsonl",
+      "bytes": 106655,
+      "sha256": "23186f204ebc35000b6d4f5efd56ded3c9a355f75fd54506fd4e9848b9ea30d1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1467900-zero_g1.jsonl",
+      "bytes": 106497,
+      "sha256": "b19d73c8634f0224d86a96cfa27cfde9d7a484683c0c9d035128d30cd461381f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1467900-zero_g2.jsonl",
+      "bytes": 106413,
+      "sha256": "24692718a0851bcf3f3c640797a61a004d53dcc87e16dc9847f6c9f4c2aa15b1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1518056-C.jsonl",
+      "bytes": 41521,
+      "sha256": "7998bf1ac771783ca5ceb34c777239bf0b755501f878dfdfaa867f1cc39ce064"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1518056-X.jsonl",
+      "bytes": 109541,
+      "sha256": "2a80cdde5db35ab1dd95469888205056813b29355a3c66891666e00efed0c1d9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1518056-oracle_g1.jsonl",
+      "bytes": 109105,
+      "sha256": "3087f469e282972c09e65c10ccddef28060b0a51aa8827f21cef1ddcebf3889e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1518056-oracle_g2.jsonl",
+      "bytes": 108053,
+      "sha256": "dcc4aca06fe51fa09cff9fe222078751637fc57d28203b03e04ef3e9e01c9365"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1518056-zero_g1.jsonl",
+      "bytes": 109333,
+      "sha256": "2f942e50bdbae89843bb9b14fdf2662a2eaae542c30bbe4027ec89003ae0f479"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1518056-zero_g2.jsonl",
+      "bytes": 107955,
+      "sha256": "db06b34e602691eb43c998999fbe27092d78ef4dbd2e6076b6e46b43ec19df57"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1588575-C.jsonl",
+      "bytes": 41521,
+      "sha256": "75f9ada00fd93d38dcefbb1032febc2f1273162278e882ec38720c16356d0a90"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1588575-X.jsonl",
+      "bytes": 104575,
+      "sha256": "cc2ccf856a8cd64c1b0961748c5e610edef609eecc40bb5841aa70ca854eff7c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1588575-oracle_g1.jsonl",
+      "bytes": 109313,
+      "sha256": "dd26ecbdf6a8a509546986772a49cfbafe20f99acd76e370ddae2e73b5210a59"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1588575-oracle_g2.jsonl",
+      "bytes": 109117,
+      "sha256": "cb68876f49ba514f72d94bd234f2438cfe5262e9c019cdc70aa25b81abffb340"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1588575-zero_g1.jsonl",
+      "bytes": 109619,
+      "sha256": "06ac5f6937f6033cea6a18e719ec9bec9b057e60daa66923ad8fc49c981fb027"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/phase/1588575-zero_g2.jsonl",
+      "bytes": 109505,
+      "sha256": "c8a6f638827911ecefd2c9989d9b324c4869abb1038edc5536039d0336a480d5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/result.json",
+      "bytes": 14297,
+      "sha256": "faaf0e3ded6168f879bda57ed563e9e523036dc9ea94719dd1e9f4462407b572"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1374850-C.jsonl",
+      "bytes": 1452268,
+      "sha256": "c7428f25da9fe1c0c832b52744d97c62d8038ffcffe18eb8a8acabcbaa4e4b5b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1374850-X.jsonl",
+      "bytes": 1567392,
+      "sha256": "4eee1949572a5b74f77d8e47630dd18a21062fb52ce40afa1859b375ce3a7aed"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1374850-oracle_g1.jsonl",
+      "bytes": 1582182,
+      "sha256": "36c99cab16340499a2822f6df9586c6a984ebef7f4bf45d5e52975c909f9bb65"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1374850-oracle_g2.jsonl",
+      "bytes": 1581096,
+      "sha256": "44a79e54b8a4125b559ef124085712bb1db0d5056325d24afb82a4adac7c9cb2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1374850-zero_g1.jsonl",
+      "bytes": 1579281,
+      "sha256": "982420e37812ba9027d992288b3e051c51d869ac12fc6f7cfe25489ddbb903fe"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1374850-zero_g2.jsonl",
+      "bytes": 1578212,
+      "sha256": "938c514d7405c138a760fa2e5b84030b7c861205e036fef31880361634896590"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1467900-C.jsonl",
+      "bytes": 1473901,
+      "sha256": "52c4f26a41c57888b0f5e1bbea41c7354e9b61454f4bdc3d111b4303bc374961"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1467900-X.jsonl",
+      "bytes": 1579285,
+      "sha256": "75a75488070c1fe56106e8e06501b29dddfb1ba39cd64e0cc8c4051bacbaebd5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1467900-oracle_g1.jsonl",
+      "bytes": 1601989,
+      "sha256": "757c55db07fe949b1db0955029249dc3938720d72c929ed6ad1b855a1d866821"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1467900-oracle_g2.jsonl",
+      "bytes": 1601749,
+      "sha256": "0c53daf981eaef91d7cc837c405e009efeb30b2d0248b82c40e3d6150d9ef4c0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1467900-zero_g1.jsonl",
+      "bytes": 1599145,
+      "sha256": "32e5ea73b52a95aeb6af6f50fdfd16eba1eecd5d445f3e588519cc151f03e54f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1467900-zero_g2.jsonl",
+      "bytes": 1598987,
+      "sha256": "4a1feb15deb70e69ea7f7e1cd07adfb50a0a4cb66e12868d0cc19642655e3e77"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1518056-C.jsonl",
+      "bytes": 1465605,
+      "sha256": "9f35ca90be15df920483c275a079e115896a94e814ab2880c1b2a1b20c58fb5e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1518056-X.jsonl",
+      "bytes": 1562869,
+      "sha256": "03ecbf8fefc7c95975bb20fa5d76afb7c5a7070529baf3a0c5844cf58e4304dd"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1518056-oracle_g1.jsonl",
+      "bytes": 1593633,
+      "sha256": "47abbb529a9e067316f8e145c7fb6ae2150b68e2879adc61d9d877eb47b6c30f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1518056-oracle_g2.jsonl",
+      "bytes": 1593731,
+      "sha256": "2f06b8e8017b3a61fb6e25e35662a50a892850f02287329394624ed49f4e4998"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1518056-zero_g1.jsonl",
+      "bytes": 1590985,
+      "sha256": "252fcd8bc6fc868fab8f5b29df00445364d043fca5c0462c40978addd79f3522"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1518056-zero_g2.jsonl",
+      "bytes": 1591159,
+      "sha256": "abe6262363831a919b378a16355a7df71343e5a575a8c4180bff699948fb6bcc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1588575-C.jsonl",
+      "bytes": 1470689,
+      "sha256": "b69e291d62654575324f386bc8ea3153e05eaed8bbefa3dfab682742750145a8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1588575-X.jsonl",
+      "bytes": 1573947,
+      "sha256": "97482f741900c98cfbc2f6210959faffc0c4fe7546b604e85e5a52e253aa1c97"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1588575-oracle_g1.jsonl",
+      "bytes": 1598841,
+      "sha256": "eeae0e409670aeebd33a23f7f43fc27d1d069d6c2c692d4b573c21c8b18bd766"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1588575-oracle_g2.jsonl",
+      "bytes": 1598511,
+      "sha256": "63d4902399bae870982f045a48b30abbb3c202be7c67b36c26ba0bbd85e0db4f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1588575-zero_g1.jsonl",
+      "bytes": 1596005,
+      "sha256": "78e6bfed152111e597e33c6e8ea8b9e2d187b497fd5e67c8f511706927b30064"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/rows/1588575-zero_g2.jsonl",
+      "bytes": 1595905,
+      "sha256": "ab5b899da3a91542680c81f333ff725c1ffc94b4e4be9235f3d3f7ee6f7f65dc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/runtime.json",
+      "bytes": 2059,
+      "sha256": "c439ccb860d1d6f2f8a998253f863c48ca3eee5d73a124b13afc539a14903323"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/unit-tests.log",
+      "bytes": 666,
+      "sha256": "30ee89aa3c2a230542bf92c49cc9ac1f9c644ae6c90b850ca7428e68bf30f7b9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/windows.json",
+      "bytes": 97870,
+      "sha256": "82ec96272af20e708195bbe7190f10aff965800280222493bd60cee8fd66f228"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-17T06:59:12.518662+00:00",
+  "end_utc": "2026-11-17T12:31:36.387234+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 4.6622026848802784,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-17T06:48:46.095362+00:00",
+  "result_path": "paired-score/result.json",
+  "collect_roots": [
+    "paired-score",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "1374850",
+    "1588575",
+    "1518056",
+    "1467900"
+  ],
+  "phase": "oracle-pilot",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "1ae88facd9b50fc195accb1077958a34a33debde847b6eb7674c9cc74b763c3a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "b3140c231448831c0f893cac88944e3bac26c04f24145e6ddb1829ef4d74107e"
+    }
+  ],
+  "submission_commit": "a758563548aa288b45d9c2a416b8c05e2eeeef0e",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T06:59:08.089797+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T06:59:12.518649+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p0-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 231,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145552434,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T12:30:43.266964+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p0-r1",
+    "bytes": 7809,
+    "sha256": "1209edaefce471913a03e258c6b5a9451dc0ef40a72e8b6d04b6b7991342de55",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

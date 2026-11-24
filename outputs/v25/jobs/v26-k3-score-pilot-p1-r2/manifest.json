@@ -1,0 +1,791 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k3-score-pilot-p1-r2",
+  "code_commit": "87bfef5c2fc55bd99ca120d0a332c5770ba9dddd",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k3_train64.json",
+      "sha256": "8d8986a339b7ca8c28190d99fd9fbf25ec4f2e2a4f1416dc677e81246986e059"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k3-inference-pilot-r1/collected/boundary-inference/result.json",
+      "sha256": "85e2bb406b547174717561f8b3a752facf937d23c0d671485448938cd4306517"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k3-stage-pilot-r1/collected/fresh-stage/result.json",
+      "sha256": "c29e2b4df66ccd8d509566031bebc07808263a23e1f8e09a7fe423c68bfb6a27"
+    },
+    {
+      "ref": "docs/v26/prereg/K3.md",
+      "sha256": "42faa6a187178409538aa6fe77b898f43a67541adf33e89ab64e97e8f7333c76"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k4-tests-r1/collected/k4-tests/result.json",
+      "sha256": "94814df488be117ad1a1aef417d2c72d680c80c35721bf9dea85db54a5ac7117"
+    },
+    {
+      "ref": "docs/v26/prereg/K3_SCORER_RECOVERY.md",
+      "sha256": "be451952cd8a546fe36c52ecd77346a5e0046a5417b436c5038805ebcda1d445"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k3-workspace-tests-r1/collected/boundary-workspace-tests/result.json",
+      "sha256": "1aee4a421d31439d764e203b20175be73e55174d8b3b94a8fa9d7bff0d53783d"
+    },
+    {
+      "ref": "scripts/v26/boundary_score_worker.py",
+      "sha256": "2099092bd77fe7b0401a630f2c2eb29b5a509f8df3e62adf571beadff0118044"
+    },
+    {
+      "ref": "outputs/v28/provenance/decision_parity_v28b_ruling.json",
+      "sha256": "b14945b6fb4d87a2c3713ec25aa053774d6f7f5a18c54d1c29fddd270c1e1c3a"
+    },
+    {
+      "ref": "scripts/v26/paired_score_worker.py",
+      "sha256": "cb7c2843688253a2f916897ac50b6d41cc42e475def7f0c35e0b144c705a20fc"
+    },
+    {
+      "ref": "outputs/v28/provenance/v28a_profile_source_bindings.json",
+      "sha256": "dce184f12cf0e9a1272dc78ba18f5e48db04350451e659793ef2be7151b1b819"
+    },
+    {
+      "ref": "docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "ref": "docs/v28/REQUEST_v28b.md",
+      "sha256": "effe7f3e745f018cb9646ff66f2a3502fe1876071de8fb193d1bae16720ca545"
+    },
+    {
+      "ref": "docs/v28/K3_MOUNT_REMEDY_v28b.md",
+      "sha256": "4608ee37bfc0bbacae15aa7ae047c54deccf1dcf9e830d1041fe5324883f1489"
+    },
+    {
+      "ref": "scripts/v28/finalize_k3_full_only.py",
+      "sha256": "74bdfa2669c3813ada9c7958e51cceb44729a9e5ef571ced0509ab6b57137065"
+    }
+  ],
+  "source_hashes": {
+    "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+    "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+    "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+    "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+    "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+    "ablation_metrics.py": "b3f33b8a29e0988cb20b24f23599a47ad0cae81ad7720a49986a4e7a33dcf371",
+    "codec_worker.py": "c9bf2fda217d4d7b34a859613517fac95dc98b7830929a83ac8f50bd25d81445",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "stage_metric_cache.py": "40c6682824bae457c9feabea1ba5022532497125262944bad9f4dbfe13a9bb80",
+    "metric-cache-manifest.json": "d3adbd7bcb97f4e399c93d1dcccafa6af3b5a7dd75fdcafa5e99783343f180fd",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "paired_score_worker.py": "cb7c2843688253a2f916897ac50b6d41cc42e475def7f0c35e0b144c705a20fc",
+    "k4_contract.py": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9",
+    "test_k4.py": "ecb43c27b642aaec8d8e48d6e368bb952ca91e4e0cc3ec1f4b2caddbe8f1950f",
+    "segments.py": "897c6ca52b0faa196c33ddb21d40d3411e1efea6dbe751d11f708ea6f6fe2a03",
+    "align.py": "f36f373ba98de79368a0f54d83769c90e79e0f536ab5ccda8ce9821c8e6eabcf",
+    "boundary_score_worker.py": "2099092bd77fe7b0401a630f2c2eb29b5a509f8df3e62adf571beadff0118044",
+    "boundary_contract.py": "dd0d27bdccd845b54b890c261b3e9211b1c066a0e1a6d61d1bad76d9c6c9ae0d",
+    "pilot_contract.py": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab",
+    "test_boundary_score.py": "01c09acf7ac29ae63c5edd6f0db26081e67744590f5eee8752218d14f9b354eb"
+  },
+  "script_sha256": "20bbd52f626f1bc3a7ce9986b172a5f3d004557a9c10a9200f8aafd57482eab2",
+  "status": "COMPLETE",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "bytes": 16861,
+      "sha256": "c90d0166791a530ae770135def3793bccffdc88293e45f1691d096b835d216e1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/alignment.jsonl",
+      "bytes": 29347,
+      "sha256": "95357a0b271c6c97bf3d9aacae7676caa0f7d83292a21543da79349713e062ed"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/audiobox-infer-source.txt",
+      "bytes": 7440,
+      "sha256": "0dd81c8952f0fdb9c706da5cae0b75b859e26720a6c08034dcfb23244f8c9733"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1177388-B645.jsonl",
+      "bytes": 94423,
+      "sha256": "a95f737087b968122986c61c297e5388f3cf416f688d8bd742c16267b5f7e714"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1177388-C.jsonl",
+      "bytes": 94346,
+      "sha256": "51163f0961a06ac7918a933af0790d76403b6d94b95528967d24a794db57cabe"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1177388-R646.jsonl",
+      "bytes": 94378,
+      "sha256": "388c51533d01652130ca01d781318c5fb186002c2f29aeb08169e659fc43f3ef"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1177388-X.jsonl",
+      "bytes": 94344,
+      "sha256": "25ef25f3f56e7f7e2b0edfa0cd610c65b79e95cb401daa246f64f93f4307f71b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1177388-Z646.jsonl",
+      "bytes": 94417,
+      "sha256": "425598d0be325e9043b49fab8f0b50648872018db4acd3ce1e019c014d5b81ef"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1700410-B645.jsonl",
+      "bytes": 94198,
+      "sha256": "c3998df0596db04000d04795315a434852c77fad12d7702b40cb72ba626df8d6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1700410-C.jsonl",
+      "bytes": 94170,
+      "sha256": "8dd135b96ff6b5b9326bee97a9104b69682ea49fa6eef74c76151dc28c927fa9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1700410-R646.jsonl",
+      "bytes": 94210,
+      "sha256": "2af76557d509a583e441ed81f89817cc72e63e82b20f84a0aa1335d817a70295"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1700410-X.jsonl",
+      "bytes": 94220,
+      "sha256": "14dc5ddcda6964aefea9cccc5f38ee2bd17c2e7980a3c3c04c64940c0138c0fe"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1700410-Z646.jsonl",
+      "bytes": 94268,
+      "sha256": "3ce44c8cd7f0db30fc9e2d445d4964f0d0dca98a7167f2f9d46ed4f697305ef6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1849173-B645.jsonl",
+      "bytes": 94386,
+      "sha256": "ab90fc6a0c60c3e8ffd5ed39868868124a65e46fece3c1f4d8470fb0da9bfd07"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1849173-C.jsonl",
+      "bytes": 94361,
+      "sha256": "408691f16ee45f51a02b1fe6d0cdc734d6c9997c26b145a537b2a4413be5820d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1849173-R646.jsonl",
+      "bytes": 94488,
+      "sha256": "97df3afdfdc1e89c529d8d0bcc001e4aa2b67aa7eb7b6f8be349118ba9860f69"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1849173-X.jsonl",
+      "bytes": 94327,
+      "sha256": "7167f795b26c118fe7233942e852be226520ffb9fc10eeee3ec356d87c8653ae"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/1849173-Z646.jsonl",
+      "bytes": 94496,
+      "sha256": "8c0e8e3c87a13f490f1431aff8202f73f93ed8a8d7df6b3b4693ce6f558b3039"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/344576-B645.jsonl",
+      "bytes": 94331,
+      "sha256": "318edf3edd0937ce877938432b7f94b9edcd80407b6e8af0185a0d1e330ff782"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/344576-C.jsonl",
+      "bytes": 94239,
+      "sha256": "399a15af28a6675376373645bb3dc9258ec1803316e268a9836c1bec71b45bb5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/344576-R646.jsonl",
+      "bytes": 94332,
+      "sha256": "eae3a08101107b185f7d67138779dbd80dd9075b83f5ec704285647f77d9749f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/344576-X.jsonl",
+      "bytes": 94396,
+      "sha256": "2a7ba7210fffe51e2b21a2e21eff8dbea31ec994d9cf72b27f53907c97cd0430"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/embeddings/344576-Z646.jsonl",
+      "bytes": 94330,
+      "sha256": "2da1374b4279e94ea45509204b334b6338b1b24cc1b728f542e02a5cf8fe21c8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/metric-setup.json",
+      "bytes": 143,
+      "sha256": "41425e4b9a7c80e67a4b5fede63b517c10cbae2b06106320b31ac04510835094"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/result.json",
+      "bytes": 10972,
+      "sha256": "595cf6bc9fe194ae414cbf3261533f09dc9d5f40933ca684bc4d28e6d0b7412f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1177388-B645.jsonl",
+      "bytes": 8220,
+      "sha256": "aceee8de5be82c45e5c3220f982f6a1afd5bea769f35bc526ced7e6f3ad81eca"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1177388-C.jsonl",
+      "bytes": 7404,
+      "sha256": "03285bef52256a6c860a97d39466dcd6fc118dce1993a862a19734358225458a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1177388-R646.jsonl",
+      "bytes": 8214,
+      "sha256": "1a4fd7dffdc0e7bde9a2fc8987e1a5bacb3cecbeda2827ed48fa77a38d75a5d5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1177388-X.jsonl",
+      "bytes": 8165,
+      "sha256": "043723c2387bd4f0ce6d060e60a356db422f8acd933a9809237d805ac7818a47"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1177388-Z646.jsonl",
+      "bytes": 8216,
+      "sha256": "93f6d803f4fc0c0de7d8bd7b0f1e09c590a69f687cc8005d7c0ea13479a46923"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1700410-B645.jsonl",
+      "bytes": 8282,
+      "sha256": "82c47f8139b0969209810e9ffdfcc48aa1aaca40f5d4c635c87f67b63ebb23dc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1700410-C.jsonl",
+      "bytes": 7466,
+      "sha256": "634f6edc317cf6079979b94a529d5a1d44960bb65d0a3229a73fa34bfe940cdd"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1700410-R646.jsonl",
+      "bytes": 8282,
+      "sha256": "7b8b8a060cc60d6549baa9f7bd6d68cf4874cb45bd36f665735edef5991eabb0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1700410-X.jsonl",
+      "bytes": 8248,
+      "sha256": "8c3c4a2d1bca77c95c68a7970c3d9cf713071c733936505d17fdc00d21863039"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1700410-Z646.jsonl",
+      "bytes": 8262,
+      "sha256": "5855dc080627f397177ecb25dd86439869472c0a183c018d3cd973f5e30070fd"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1849173-B645.jsonl",
+      "bytes": 8344,
+      "sha256": "e2c993174a9b153ca69148b3cd2ba3cd1c359fc8d4579b58d6f6d3f0dc64536d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1849173-C.jsonl",
+      "bytes": 7540,
+      "sha256": "ed0701bccd0b329331fa4852b20d27519ce21e69c913a290508e020914847c38"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1849173-R646.jsonl",
+      "bytes": 8345,
+      "sha256": "581c42d68e5392f0fe1020189ef5b49c839dc261276b7ea5abd4fadb18844979"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1849173-X.jsonl",
+      "bytes": 8311,
+      "sha256": "49b30a57093225c6dd8cb29beb29dc36c5e4895529ae6194e60b7c5c883f29e9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/1849173-Z646.jsonl",
+      "bytes": 8338,
+      "sha256": "8d6c16b097735d5027da0918f8c83913d745637871be20b66a0d96e0a0b253ca"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/344576-B645.jsonl",
+      "bytes": 8210,
+      "sha256": "fab79246cf448d56fd0edb7069b81b0e6faa9678a5e6274aaae09a139d07edc2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/344576-C.jsonl",
+      "bytes": 7405,
+      "sha256": "f69796317e3fdb4e662d105f60d55827962411b0ef921d4ab9cd1372cbc6f538"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/344576-R646.jsonl",
+      "bytes": 8225,
+      "sha256": "204bc8f2e95e6e8e6f4ce6eaf19bad4c534e61b938cf8b5caa6bd5744a8a2cd2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/344576-X.jsonl",
+      "bytes": 8086,
+      "sha256": "06bf90d5a41576e6883f1404a6a7d00ffcb91bafa815476c9ffe58008c82c766"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/rows/344576-Z646.jsonl",
+      "bytes": 8230,
+      "sha256": "3bfcfad6bd584734b379034323db923d15ff308915144c7cf48a548cf9bee7be"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/runtime.json",
+      "bytes": 2446,
+      "sha256": "7b42bfd796c96a4ed2b79f8414d65c5429e38a1cff57fab21ba61e25d9e648c8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/unit-tests.log",
+      "bytes": 666,
+      "sha256": "f3911c104b70d2b6b46da32afe815b744a91bd0ffae894b8450a7d35d357679e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/windows.json",
+      "bytes": 370,
+      "sha256": "ce871efc20bdd6cac2d49d180f327736450ad1a08d947be19cb2776136bb2e02"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/fixtures.json",
+      "bytes": 31,
+      "sha256": "8f0b6b2b065f5c445c6c8aef6307c8709d2b7ce041135d7a8a2b87effc0fb213"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "bytes": 16757,
+      "sha256": "e8de2d342a58871a09744907fdfd3388e4e775c6a5e38d05190c57fd80e30e1b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/alignment.jsonl",
+      "bytes": 29330,
+      "sha256": "fa4c77ad35eb327277138fed66714a454dffa828d71fd2df11e17fb12b279bf4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/audiobox-infer-source.txt",
+      "bytes": 7440,
+      "sha256": "0dd81c8952f0fdb9c706da5cae0b75b859e26720a6c08034dcfb23244f8c9733"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1177388-B645.jsonl",
+      "bytes": 94350,
+      "sha256": "4c985e7202413db2b0d0b6710b3d1c29a398b78db74b4f1bd9f61d9d905cd0dc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1177388-C.jsonl",
+      "bytes": 94282,
+      "sha256": "5656c439f8fb02d77e976d3a86c07c63efb6b4ae9b53145d0a3471e49aa666bc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1177388-R646.jsonl",
+      "bytes": 94352,
+      "sha256": "27f9730be9887ee646b44c043022f0599932259ca35719a2175e264834364787"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1177388-X.jsonl",
+      "bytes": 94331,
+      "sha256": "ed47d437e60fb501f442ff52e0bd9a0b971141276c41351bf80dfe2378f4cdc3"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1177388-Z646.jsonl",
+      "bytes": 94326,
+      "sha256": "830acaf39b051e9bee635d0cf364ec178bb98be212776027ee2f6d7c1296e042"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1700410-B645.jsonl",
+      "bytes": 94102,
+      "sha256": "1a5e556d4f4a4835e188f16f3042aa5f9935f09cb90eced350b1bfbc320e2670"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1700410-C.jsonl",
+      "bytes": 94118,
+      "sha256": "5d3270668769e63d69b2f9e4c283bac68147c2fb16b0a5248fd9808fc38ab4c0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1700410-R646.jsonl",
+      "bytes": 94086,
+      "sha256": "a22aee800122676ae0beb1b2af37a5638699e3c5fac074d7acb62048dd2146b7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1700410-X.jsonl",
+      "bytes": 94164,
+      "sha256": "463fbacc2d4d81c60cdee7e02ba853bdf3c969a767b91727664b1726c36ef8fa"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1700410-Z646.jsonl",
+      "bytes": 94118,
+      "sha256": "b4d10a54a9944ca7564cdb24ccc2c5dc20a1460f816a9ce1eadb3621cc1708ca"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1849173-B645.jsonl",
+      "bytes": 94332,
+      "sha256": "ef531bdba7cad3d66367a448bc56199e20c0c93a371ec1fa48193fa2735879f2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1849173-C.jsonl",
+      "bytes": 94393,
+      "sha256": "457818c253acea1f8cb75a795b0064c7a56363a5558bd9827667c0e5ff209cec"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1849173-R646.jsonl",
+      "bytes": 94383,
+      "sha256": "81620af974d30ef48513b71dd26585f745aa525ca096bd49304322f861805314"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1849173-X.jsonl",
+      "bytes": 94326,
+      "sha256": "3ba28821e62b65f8fa6ed808c8f4228f1e6ef8d3c86e5ccd31a56ed36d9e40e3"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/1849173-Z646.jsonl",
+      "bytes": 94404,
+      "sha256": "9816d514ff75a22a0d41f7456b96adf1a4e0d9ea3bec7f480423d78705d9032e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/344576-B645.jsonl",
+      "bytes": 94246,
+      "sha256": "b46fe199d1c7f4566586752aad9b63aaa8d33050ecc251a4e1285eaa66d78aa0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/344576-C.jsonl",
+      "bytes": 94255,
+      "sha256": "8d97446d7f07b796c4dea7573167a665a8ecccff8a8deedd82ffcbb188c4b548"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/344576-R646.jsonl",
+      "bytes": 94216,
+      "sha256": "cfe2aeb1872585cb9cb4110bf038543632b64d8871f75157b6139edc52ff8447"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/344576-X.jsonl",
+      "bytes": 94202,
+      "sha256": "7168cc4595e86d1a8d85e79eaf05842ed0ef48b77bdb83736f06721a1a826ad9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/embeddings/344576-Z646.jsonl",
+      "bytes": 94202,
+      "sha256": "1f6861616236f88102a2fcc5a6e45d595c97fd371f03a2d6ca52d77fd8a68f6e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/metric-setup.json",
+      "bytes": 143,
+      "sha256": "41425e4b9a7c80e67a4b5fede63b517c10cbae2b06106320b31ac04510835094"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/result.json",
+      "bytes": 10974,
+      "sha256": "a50fa465e7ca6246365df595162347d9d3d7f34738737f4504e5042fa8dcb0bd"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1177388-B645.jsonl",
+      "bytes": 8162,
+      "sha256": "16018299ada36a3bcf47e19efd40a8bfc068826b16171bcc97457296f9961be6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1177388-C.jsonl",
+      "bytes": 7353,
+      "sha256": "511191365052ef7fec93c6496c28274783944abe054c941fb6ee519e86ecd596"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1177388-R646.jsonl",
+      "bytes": 8158,
+      "sha256": "6f20273f51979db7ed764e417f5dd37053bb11bd45ee134c91035235a745e05b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1177388-X.jsonl",
+      "bytes": 8116,
+      "sha256": "da13fc13d545df0fad8fda452d3b1c5fa442fa7054d01ca16a30d4eab0e42e30"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1177388-Z646.jsonl",
+      "bytes": 8172,
+      "sha256": "2a4aad43dbcc55fc0acd2136074d52c11b9a893c261b8ed4bf266dd358335839"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1700410-B645.jsonl",
+      "bytes": 8194,
+      "sha256": "6d35bc6b0c2da67d52222b466ec3785d824ba3057cf97256c8a35fe9e5803fa5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1700410-C.jsonl",
+      "bytes": 7382,
+      "sha256": "27a3e35453c17f2af258ffce0e583649cbfb165a6f989cd10cf89a1631153f1b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1700410-R646.jsonl",
+      "bytes": 8198,
+      "sha256": "e130c56bbca9bfae1a2de7d9f781a89df0400077eb985ab1832467ea04de26ea"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1700410-X.jsonl",
+      "bytes": 8152,
+      "sha256": "dc6d7033896f6075ceb5f0b5ff3a3d1ecc16af06059c3b0e5c10e220c3129281"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1700410-Z646.jsonl",
+      "bytes": 8190,
+      "sha256": "c4c569ae507c40d5dcab62f0b9eb411df73b82350324ebce19557653fb586b11"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1849173-B645.jsonl",
+      "bytes": 8281,
+      "sha256": "da68bd2ab3e4be614cc52aee792413ff89dcf18d48572781f3ad4d42068bac48"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1849173-C.jsonl",
+      "bytes": 7487,
+      "sha256": "11959ebaf4a871ee9901cfebe8bc67bb1dbbc409d77f0f70c91fabfba88f2bc8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1849173-R646.jsonl",
+      "bytes": 8297,
+      "sha256": "3b51392329f8190825ccb688f9eca1ba29eb37f1befc410e11d155d3c1280c7a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1849173-X.jsonl",
+      "bytes": 8254,
+      "sha256": "b67294e0d0253acd169b76ffd5d907e7518a5f1fddc49f01ac056706d2f1d03a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/1849173-Z646.jsonl",
+      "bytes": 8283,
+      "sha256": "2c286d62337c8c4eba206e82f8cb4e1b8169e0b649b8b17fab63c4b124f08b8c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/344576-B645.jsonl",
+      "bytes": 8144,
+      "sha256": "bc8eac68b6807dc619cec50a7a2163c08ee56e09ae98486eb9ce665664827d0e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/344576-C.jsonl",
+      "bytes": 7315,
+      "sha256": "beca4bd89055d9e93aaa163abadbc544a6631845e862fa2f6423bba9f282ad1b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/344576-R646.jsonl",
+      "bytes": 8131,
+      "sha256": "ed74e4157201805f60c28b89937674f6c2f7696bec34feab7395bcec3a145e77"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/344576-X.jsonl",
+      "bytes": 8002,
+      "sha256": "4d8c67ebf390a2dbc26ffa8ed5e242078fba3b3142cd8a67a991fa2ed3b956c2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/rows/344576-Z646.jsonl",
+      "bytes": 8145,
+      "sha256": "3952b04c135c3d90858afc232293373b643949452aae35ee7c0386cfb2cdfd11"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/runtime.json",
+      "bytes": 2446,
+      "sha256": "7b42bfd796c96a4ed2b79f8414d65c5429e38a1cff57fab21ba61e25d9e648c8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/unit-tests.log",
+      "bytes": 666,
+      "sha256": "c08dbd8588cc9c6e915293d53c455603bedb2dc83036851b4edcc773ce9bf7bf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/windows.json",
+      "bytes": 370,
+      "sha256": "0cec49721e44e027b20756ede7c9d0f5a766f5313f38c84f3babf9dd46c75078"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/result.json",
+      "bytes": 16937,
+      "sha256": "5dde3297be7388116481f491b494af1094de068095295fac23e5579c8f563269"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/unit-tests.log",
+      "bytes": 944,
+      "sha256": "9d648d85d760299c90fd61911519da94ffef2e5b76272f2da3f0531a65a59edc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-18T04:37:04.740611+00:00",
+  "end_utc": "2026-11-18T06:18:28.182873+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 1.6337980255075,
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 2,
+  "created_utc": "2026-11-17T16:43:04.257455+00:00",
+  "result_path": "boundary-score/result.json",
+  "collect_roots": [
+    "boundary-score",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "1177388",
+    "1849173",
+    "344576",
+    "1700410"
+  ],
+  "phase": "pilot",
+  "recovery": {
+    "remedy": 1,
+    "previous_ref": "aajayagh/sc203-v26-k3-score-pilot-p1-r1",
+    "only_missing_full_support": false,
+    "metrics_unchanged": true
+  },
+  "profile_transition": {
+    "profile": "decision",
+    "parity_path": "outputs/v28/provenance/decision_parity_v28b_ruling.json",
+    "parity_sha256": "b14945b6fb4d87a2c3713ec25aa053774d6f7f5a18c54d1c29fddd270c1e1c3a",
+    "prior_script_sha256": "dc1533dceaeb9a320c9bceb69fc449d799b25a84b8c034f64bb1ae183765f73e",
+    "prior_source_hashes": {
+      "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+      "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+      "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+      "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+      "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+      "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+      "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+      "ablation_metrics.py": "b3f33b8a29e0988cb20b24f23599a47ad0cae81ad7720a49986a4e7a33dcf371",
+      "codec_worker.py": "c9bf2fda217d4d7b34a859613517fac95dc98b7830929a83ac8f50bd25d81445",
+      "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+      "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+      "stage_metric_cache.py": "40c6682824bae457c9feabea1ba5022532497125262944bad9f4dbfe13a9bb80",
+      "metric-cache-manifest.json": "d3adbd7bcb97f4e399c93d1dcccafa6af3b5a7dd75fdcafa5e99783343f180fd",
+      "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+      "paired_score_worker.py": "0ec20b50b50da4faa5500c384001fd03a206351485cdb8855d07c1156e44b767",
+      "k4_contract.py": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9",
+      "test_k4.py": "ecb43c27b642aaec8d8e48d6e368bb952ca91e4e0cc3ec1f4b2caddbe8f1950f",
+      "segments.py": "897c6ca52b0faa196c33ddb21d40d3411e1efea6dbe751d11f708ea6f6fe2a03",
+      "align.py": "f36f373ba98de79368a0f54d83769c90e79e0f536ab5ccda8ce9821c8e6eabcf",
+      "boundary_score_worker.py": "0b92ae29651ec0cac53f356984220bbea4633a9aba8f85c6e2ee854df54b090f",
+      "boundary_contract.py": "dd0d27bdccd845b54b890c261b3e9211b1c066a0e1a6d61d1bad76d9c6c9ae0d",
+      "pilot_contract.py": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab",
+      "test_boundary_score.py": "01c09acf7ac29ae63c5edd6f0db26081e67744590f5eee8752218d14f9b354eb"
+    },
+    "changed_source_files": [
+      "paired_score_worker.py"
+    ],
+    "originals": [
+      {
+        "path": "outputs/v28/superseded_position_packages/v26-k3-score-pilot-p1-r2/run.py",
+        "sha256": "dc1533dceaeb9a320c9bceb69fc449d799b25a84b8c034f64bb1ae183765f73e"
+      },
+      {
+        "path": "outputs/v28/superseded_position_packages/v26-k3-score-pilot-p1-r2/manifest.json",
+        "sha256": "466833251c62449cf0201c201f9f2f961b787bfde5711b820810189fa8a9b56f"
+      },
+      {
+        "path": "outputs/v28/superseded_position_packages/v26-k3-score-pilot-p1-r2/kernel-metadata.json",
+        "sha256": "175e07f969ec93f084f01ed2097e0f49b9ada3a270f890f4e786e11ff917f4d6"
+      }
+    ],
+    "exact_ref_before_repackage": {
+      "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+      "status_http": 403,
+      "profile": {
+        "account": "aajayagh",
+        "pages": 4,
+        "scoped_refs": 259,
+        "dropped_out_of_scope": 1,
+        "fully_paginated": true
+      }
+    },
+    "utc": "2026-11-18T03:13:24.699524+00:00"
+  },
+  "scoring_profile": "decision",
+  "v28b_full_only_review": {
+    "plan": "docs/v28/K3_MOUNT_REMEDY_v28b.md",
+    "plan_sha256": "4608ee37bfc0bbacae15aa7ae047c54deccf1dcf9e830d1041fe5324883f1489",
+    "common_recomputed": false,
+    "exact_ref": {
+      "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+      "status_http": 403,
+      "profile": {
+        "account": "aajayagh",
+        "pages": 4,
+        "scoped_refs": 264,
+        "dropped_out_of_scope": 1,
+        "fully_paginated": true
+      }
+    },
+    "primary_support": "full",
+    "common_aggregate_status": "INCOMPLETE_COMMON_AGGREGATION"
+  },
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "26ba45f53e80d4df0fc311e28d0906d795a0a697e616e22c705c7b97365a73b4"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28b.md",
+      "sha256": "effe7f3e745f018cb9646ff66f2a3502fe1876071de8fb193d1bae16720ca545"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "ef5946ef3ce7d606db8ee8eafdfd484c85cafb41b7b92d9ac8c2a081a1d05e1a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "92ed875f1dbfe5b1d1f889803d704dea9ed51d1e6cab5be262838cc76f00ea6b"
+    }
+  ],
+  "submission_commit": "f8a4b1754ca1a04c322d13e385002cbea680b20c",
+  "capacity_before": {
+    "observed_utc": "2026-11-18T04:37:00.860854+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-scale-p1-p3-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p3-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k3-score-pilot-p0-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-18T04:37:04.740570+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k3-score-pilot-p1-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 273,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145714712,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-18T06:17:41.503475+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k3-score-pilot-p1-r2",
+    "bytes": 16480,
+    "sha256": "dc052cfd65c0563c90a2a19c062c0c2179d957a6448939141ff7652d7564523d",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

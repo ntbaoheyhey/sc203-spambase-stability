@@ -1,0 +1,35 @@
+[{"stream_name":"stdout","time":61.987540219,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":69.805581466,"data":"A_OWNER_STAGE 1568151_deg2 1\n"}
+,{"stream_name":"stdout","time":74.033512935,"data":"A_OWNER_STAGE 521025_deg1 2\n"}
+,{"stream_name":"stdout","time":77.782597436,"data":"A_OWNER_STAGE 1386376_deg4 3\n"}
+,{"stream_name":"stdout","time":81.457364919,"data":"A_OWNER_STAGE 1337219_deg1 4\n"}
+,{"stream_name":"stdout","time":83.747679198,"data":"A_OWNER_STAGE 1348575_deg4 5\n"}
+,{"stream_name":"stdout","time":90.18957068,"data":"A_OWNER_STAGE 1310295_deg3 6\n"}
+,{"stream_name":"stdout","time":94.502027034,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"2198235_deg2\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":104.501922029,"data":"A_OWNER_STAGE 2198235_deg2 7\n"}
+,{"stream_name":"stdout","time":107.435433759,"data":"A_OWNER_STAGE 1514414_deg3 8\n"}
+,{"stream_name":"stdout","time":107.639669294,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1757948_deg3\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":113.139059226,"data":"A_OWNER_STAGE 1757948_deg3 9\n"}
+,{"stream_name":"stdout","time":117.033396042,"data":"A_OWNER_STAGE 1446588_deg1 10\n"}
+,{"stream_name":"stdout","time":119.428716333,"data":"A_OWNER_STAGE 2065195_deg3 11\n"}
+,{"stream_name":"stdout","time":122.946800693,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1666599_deg2\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":126.465977233,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1666599_deg2\", \"phase\": \"metadata\", \"request_attempt\": 2, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":138.164878468,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1666599_deg2\", \"phase\": \"metadata\", \"request_attempt\": 3, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stderr","time":138.165382608,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":138.166009178,"data":"  File \"/kaggle/src/script.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":138.166023448,"data":"    from a_stage_worker import main; main(b['spec'])\n"}
+,{"stream_name":"stderr","time":138.166028558,"data":"                                     ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.166033658,"data":"  File \"/kaggle/working/a_stage_worker.py\", line 35, in main\n"}
+,{"stream_name":"stderr","time":138.166038628,"data":"    wrapped=retrieve(metadata,out,item['id'],'metadata')['rows'][0]\n"}
+,{"stream_name":"stderr","time":138.166042778,"data":"            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.166047768,"data":"  File \"/kaggle/working/train_stage_worker.py\", line 32, in retrieve\n"}
+,{"stream_name":"stderr","time":138.166052338,"data":"    if attempt==3:raise RetrievalFailed(record) from None\n"}
+,{"stream_name":"stderr","time":138.166056848,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.166061138,"data":"train_stage_worker.RetrievalFailed: Bounded retrieval failed; see network-events.jsonl\n"}
+,{"stream_name":"stderr","time":140.418217354,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":140.418251724,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":140.817536936,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":140.817563866,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":142.836659272,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":143.916590607,"data":"[NbConvertApp] Writing 316755 bytes to __results__.html\n"}
+]

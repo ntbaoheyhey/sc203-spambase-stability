@@ -1,0 +1,55 @@
+{
+  "utc": "2026-11-07T17:01:10.803369+00:00",
+  "P13": "FAIL",
+  "tolerance": 0.0001,
+  "cause": "unknown",
+  "no_network": true,
+  "test_scored": false,
+  "cache_changed": false,
+  "plan": "Fixed v12 mismatch; three pinned original-path CPU repetitions, one independent v12 path, one float64 diagnostic. No parameter selection.",
+  "source_id": "1507582",
+  "role": "0.25",
+  "prior": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-clap-blocker.json",
+    "sha256": "2e71014cc1c130d134c2131e3d317a6672f339dcbe13c875ed1e67b1c771b161"
+  },
+  "checkpoint": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/clap.pt.partial",
+    "sha256": "fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd"
+  },
+  "expected": {
+    "path": "outputs/v7b_20261107T042646Z/blend-a1/download/outputs/v7b_20261107T042646Z/blend-a1/result/alpha_0.25/1507582_deg3.npy",
+    "sha256": "5b2a68f3d6272eabcca495da4352e3561274ab3c1893adbbab835a380468201b"
+  },
+  "versions": {
+    "torch": "2.8.0",
+    "numpy": "1.26.4",
+    "librosa": "0.11.0",
+    "soxr": "1.1.0",
+    "scipy": "1.14.1"
+  },
+  "source_audio_shape": [
+    2,
+    1320960
+  ],
+  "source_rate": 44100,
+  "resampler": "librosa/soxr_hq to 48000",
+  "dtype": "float32 neural operators; float64 external crop normalization/mean",
+  "crop_order": [
+    0,
+    1,
+    2
+  ],
+  "crop_samples": 480000,
+  "batch_size": 3,
+  "wheel": {
+    "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/laion_clap-1.1.7-py3-none-any.whl",
+    "sha256": "5451024fb9563a6f781945648151d2342845c0e06efb9304c4a9e08ae5711209"
+  },
+  "status": "blocked",
+  "error_type": "AssertionError",
+  "reason": "",
+  "utc_finished": "2026-11-07T17:01:16.537338+00:00",
+  "cpu_s": 6.2126719999999995,
+  "wall_s": 5.734428750001825
+}

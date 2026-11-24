@@ -1,0 +1,70 @@
+{
+  "sample_id": "1408965_deg6",
+  "source_id": "1408965",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "punch",
+    "dark"
+  ],
+  "prompt": "Bring back the snap and attack of transients. Smooth out the highs with deeper low-end support.",
+  "clean_sha256": "49b0b884694be59c7849e018f50b9803b11c98eca0dc7ab66c432b98b2ef19d6",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5283623079864946,
+      "visqol": 3.297375346666667
+    },
+    "clean_condition": {
+      "ssim": 0.5283619224933813,
+      "visqol": 3.2973720466666667
+    },
+    "noise_condition": {
+      "ssim": 0.5283507845442607,
+      "visqol": 3.2979048100000004
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1408965_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "2f917a9b48a8387e7a1dd656c420603d6be10dbff87f42e1710e762b3a80ddc7",
+    "shared_perturbed_latent_sha256": "a3ee41c83aafce6cb42b4b2788f3b7f7ab3521099ff47c93fd1aa3ba073edd08",
+    "latent_noise_sha256": "367d7017b4e3122863943792badcfbacb73b89d4a7095b8a5b36e1d3df90d53a",
+    "input_sha256": "7f74d9f6a2b25d5f3e058ce2150cb35196e20f06d97bc315b0b63e6e1776d2c7",
+    "clean_condition_sha256": "d8bbf03661afc1ea9ee19ac7b07c587448e56c6f1b0d0d343fdca4832574f707",
+    "noise_condition_sha256": "2056543635a520a846ac4b7d6e5acbd0ed0890564943f9ec00db13a0770fb80e",
+    "input_rms": 0.17016893255415658,
+    "noise_condition_rms": 0.17016892937574313,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "73079062653026e1f317d8d2d0817161244ff51f3ae1cd4b239fb766a7f51db2",
+    "prompt": "Bring back the snap and attack of transients. Smooth out the highs with deeper low-end support.",
+    "rendered_hashes": {
+      "oracle": "999bb6f9750d86c4b7d547499c7cfb2487e08990bea13e5ecd8fbd8efd6b273f",
+      "clean_condition": "75b1cf919f937efd4502dc69d7a4c8f60b2773097b5b019931ea0d936fd41fda",
+      "noise_condition": "7f0617621a4a123b032cbc63c91c7fd16b263cf7ac165a6a27fc80152a4bc818"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

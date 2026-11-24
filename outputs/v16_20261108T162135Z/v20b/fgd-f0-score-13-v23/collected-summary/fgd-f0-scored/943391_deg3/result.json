@@ -1,0 +1,69 @@
+{
+  "sample_id": "943391_deg3",
+  "source_id": "943391",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "warm"
+  ],
+  "prompt": "Emphasize the bass and low-mid frequencies to give this a more warm feel.",
+  "clean_sha256": "f202234cc6870ae08145c46a4bbdeb81ccebd12323c68e62b08d697b27e566ad",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5540892955726785,
+      "visqol": 2.9157232333333334
+    },
+    "clean_condition": {
+      "ssim": 0.5540910991075109,
+      "visqol": 2.916132383333333
+    },
+    "noise_condition": {
+      "ssim": 0.5540846189909706,
+      "visqol": 2.91593934
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "943391_deg3",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6cb72b0ccf18068dde9cd227925593c1e2a36e327f63a35713d4ef0060718cf9",
+    "shared_perturbed_latent_sha256": "4258f604133014f2852953d3b64f98543195ed43ecf8943bb5979fda471dac1b",
+    "latent_noise_sha256": "69e232601498dabb8286c647ed71d16d1b2888e4061f77dfdcd949ab62379fbb",
+    "input_sha256": "5a65a8e7d750ea8c887bf6938bc940c3be49d54bd94d2f7b176573a493ffcc4b",
+    "clean_condition_sha256": "963aa41e3f3182a03b9f3c88df2150a9e881ec57653978d2d841d31d85df001b",
+    "noise_condition_sha256": "7e32dd28e4720915619b738aadc6efbf220cfe4a7e61fe5f04e06644b66ad64b",
+    "input_rms": 0.04051199620154576,
+    "noise_condition_rms": 0.04051199509641604,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "1ecc5b9da06e290628daf6297c2cc0871dccf52fa6232a81f9a4233d00fe3e26",
+    "prompt": "Emphasize the bass and low-mid frequencies to give this a more warm feel.",
+    "rendered_hashes": {
+      "oracle": "ca1a3b9b75a095ed68176b875b6abbc080aa4ea00197f2077754e5185763d53e",
+      "clean_condition": "ff33fd319e21eb2c301b031021499d4138d02b8ccc5d0ed6e86825eb9e3d9706",
+      "noise_condition": "1c6fd302cbe2acfba3c6f2ff5b0e2da7c53c7bfcef2d8933eeb1ab44df81681b"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

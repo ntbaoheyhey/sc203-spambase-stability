@@ -1,0 +1,138 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k2-stage-pilot-r1",
+  "code_commit": "76330f88e5973633d52c1e8abe7e4636539b0523",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k2_train64.json",
+      "sha256": "2ae74b3596de32f120f0bf20a361415d0eadba5c2639786da0e5d5661c089817"
+    },
+    {
+      "ref": "docs/v26/prereg/K2.md",
+      "sha256": "dec6353ff2b004f27344191365fe9b8ab2da88d9b79a261c78310083d8de99c5"
+    }
+  ],
+  "source_hashes": {
+    "fresh_stage_worker.py": "6c045c9bfa3925bd85c97478842ad31fdc09eb7fcaaa01ccc1f305abd45bea21",
+    "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3"
+  },
+  "script_sha256": "c7cd65f6be92e11a0f8b351f2fb34fe93b818ab921d0daf08d57125ac845d64b",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k2-stage-pilot-r1/collected/fresh-stage/network-events.jsonl",
+      "bytes": 118,
+      "sha256": "7e19b5ff0a39d3a40f1aedd4c806606da6bb305e56d5f0b9e9ddedd8d31ea0f1"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-stage-pilot-r1/collected/fresh-stage/per_item.jsonl",
+      "bytes": 18152,
+      "sha256": "b407698dd13513cc52d6279363129b29160590eb119e4eca8cf8be8e64f9cc88"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-stage-pilot-r1/collected/fresh-stage/result.json",
+      "bytes": 21445,
+      "sha256": "921b2c58927ca2bf8750ce2e0a19696ba195191b6372cf29e4d935d47c958136"
+    }
+  ],
+  "start_utc": "2026-11-17T06:52:56.936189+00:00",
+  "end_utc": "2026-11-17T06:55:49.407564+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.02326349048972222,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-17T06:50:26.338548+00:00",
+  "result_path": "fresh-stage/result.json",
+  "collect_roots": [
+    "fresh-stage"
+  ],
+  "source_ids": [
+    "43883",
+    "2066581",
+    "1533720",
+    "1994509",
+    "1954581",
+    "1257057",
+    "1289064",
+    "1207354",
+    "1407896",
+    "1107893",
+    "1812826",
+    "1946942",
+    "850704",
+    "1387619",
+    "2026766",
+    "1892980"
+  ],
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "1e0eb13c36a8440216388f88bfa52a91c62db60b74cfa1c8cff40abcdae977af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "b3140c231448831c0f893cac88944e3bac26c04f24145e6ddb1829ef4d74107e"
+    }
+  ],
+  "submission_commit": "3873ba6a1fab3e2547d975265b5af0f7de83d4f9",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T06:52:50.118896+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-pilot-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T06:52:56.936179+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k2-stage-pilot-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 234,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145551526,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T06:55:47.349050+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k2-stage-pilot-r1",
+    "bytes": 2566,
+    "sha256": "af1ea6b1a82652b0ef65f298cfe15ace1ce4f53cc675b86e28ecc535df550100",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

@@ -1,3 +1,20 @@
+# Handoff hiện hành · Kaggle / official data
+
+Đề tài đã được TA/nhóm đồng ý; user yêu cầu chuẩn bị chạy trên data của dự án, GPU **T4 ×2**. Bộ chuẩn bị hiện hành nằm trên nhánh `codex/sonicmaster-kaggle`, worktree `.worktrees/sonicmaster-kaggle`.
+
+- [Runbook tiếng Việt](../kaggle/README.md): 4 notebook, private inputs, Secrets, export/resume.
+- [Amendment](../kaggle/AMENDMENT.md): bỏ MUSDB; official train/val/test; scope, constraints và thay đổi phương pháp.
+- [Verification](../kaggle/VALIDATION.md): những gì đã chạy và chưa chạy, không đồng nhất CPU fixtures với model results.
+- Code mới `src/sonic_refine`, manifest/config `configs/kaggle`, notebook `notebooks/kaggle` và đóng gói `scripts/kaggle`.
+
+Đã audit 175.000 metadata rows, 25.000 source, không overlap official splits. Một cặp audio train kiểm PCM khớp bản Parquet; không train/infer model thật. Cần nhóm tự cấp quyền VAE/HF Secret, chạy calibration trên Kaggle, sau đó mới biết VRAM/RTF và chất lượng. Không còn chờ xin duyệt lại đề tài; không tự chạy jobs hoặc publish data thay nhóm.
+
+Code/results/registry cũ được giữ nguyên. `FILE_MANIFEST.csv` dirty từ worktree research-v4-rescope được để nguyên tại đó; ledger mới tách ở `docs/kaggle`.
+
+---
+
+# Snapshot handoff trước khi có xác nhận Kaggle (lịch sử)
+
 # SC203 v4 handoff — bản hiện hành sau clarification
 
 **Phase v4-A/B/C/D xong; chờ nhóm chọn hướng và duyệt ngân sách trước khi chạy baseline.** Paper và đề tài khuyến nghị đã chọn: **SonicMaster (ICML 2026, A*) → Selective Residual Refinement for Content-Preserving Music Restoration**. Đây là hoàn tất search/selection/proposal/logging fixture, không phải research đã hoàn tất.

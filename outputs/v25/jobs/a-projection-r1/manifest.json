@@ -1,0 +1,82 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v25-a-projection-r1",
+  "code_commit": "96c8162d4a7da8bf3db16b07d73f1c6da4ee08ce",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-pilot-lquangnhtt-r1/collected/a-inference/result.json",
+      "sha256": "e0e06976a244a47266139999833ba8f6cdfb26a7b7f2b41ec6252c016766e03f"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_train64.json",
+      "sha256": "951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0"
+    }
+  ],
+  "source_hashes": {
+    "a_projection_worker.py": "6fa4862d4df4d0884d062226a4f84982696740b0aeacfe592f6bbe45b7080f54",
+    "test_a_projection.py": "2c97fdd57a6934b8ff9e1707ecaef3fffa547023cd0b2e85caab7c9bcb0ba6cf",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "projection-fixture.json": "83f8dbe4615237561efbcae025712095f0462973b201e3ccb3d3bbbfc8bd3e03"
+  },
+  "script_sha256": "d25007c1966081c32e2c30823c95724c0def47326737f8405e4c47cdbfb32262",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-projection-r1/collected/a-projection/RUN_REGISTRY.csv",
+      "bytes": 903,
+      "sha256": "42f881ba49419ee5ff5bd3df610bcc8e0500aa7e7853bbdc05720574c3ed2256"
+    },
+    {
+      "path": "outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json",
+      "bytes": 372116,
+      "sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b"
+    },
+    {
+      "path": "outputs/v25/jobs/a-projection-r1/collected/projection-tests.log",
+      "bytes": 102,
+      "sha256": "2a6f3ffb7a9826b94e1b6f8ee5ac782247c7188cb6ef2feea78eeb9c187f4c13"
+    }
+  ],
+  "start_utc": "2026-11-15T17:18:05.409765+00:00",
+  "end_utc": "2026-11-15T17:18:45.039923+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 5.4194494444459454e-06,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 600,
+  "attempt": 1,
+  "created_utc": "2026-11-15T17:16:05.982257+00:00",
+  "result_path": "a-projection/result.json",
+  "collect_roots": [
+    "a-projection",
+    "projection-tests.log"
+  ],
+  "quality_numbers_read": 0,
+  "submission_rejections": [
+    {
+      "account": "lquangnhtt",
+      "kernel_ref": "lquangnhtt/sc203-v25-a-projection-r1",
+      "script_sha256": "9256b8da76fa793d729d8d7051838f2023ec4b7b3bcd04ea37001af1b7dd556a",
+      "submission_commit": "151c4a712be472ac1ec0459c8a1cff80e8e8e237",
+      "start_utc": "2026-11-15T17:17:18.872298+00:00",
+      "failure_cause": {
+        "error": "Maximum batch CPU session count of 5 reached.",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "version": 0,
+      "kernel_id": 0,
+      "classification": "platform_capacity_rejection_before_compute",
+      "scientific_attempts": 0
+    }
+  ],
+  "submission_commit": "cf3dbcc1d1918fd0f3270344370e629932401ace",
+  "version": 1,
+  "kernel_id": 145235160,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T17:20:21.648798+00:00",
+  "remote_only_outputs": []
+}

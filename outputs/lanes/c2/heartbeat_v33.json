@@ -1,0 +1,120 @@
+{
+  "utc": "2026-11-20T11:15:22.440839+00:00",
+  "id": "sc203-c2-t-th-c",
+  "status": "ACTIVE",
+  "kind": "heartbeat",
+  "interval_minutes": 15,
+  "target_thread_id": "01a1f7df-2165-71f3-baa4-eaafffa2abb4",
+  "previous_status": "PAUSED",
+  "previous_thread_id": "01a1f69c-3268-7680-8e7f-871cf6e9090b",
+  "configuration_readback": true,
+  "first_delivery_observed": false,
+  "last_configuration_readback_utc": "2026-11-20T13:54:35.094957+00:00",
+  "current_target_thread_verified": true,
+  "current_turn_in_progress_at_readback": true,
+  "documentation_url": "https://learn.chatgpt.com/docs/automations?surface=app",
+  "scheduler_readback": {
+    "id": "sc203-c2-t-th-c",
+    "status": "ACTIVE",
+    "kind": "heartbeat",
+    "rrule": "FREQ=MINUTELY;INTERVAL=15",
+    "target_thread_id": "01a1f7df-2165-71f3-baa4-eaafffa2abb4",
+    "next_run_at": "2026-11-20T13:55:14.019000+00:00",
+    "last_run_at": "2026-11-20T04:59:37.685000+00:00",
+    "next_run_nominal_at": "2026-11-20T11:29:58.245000+00:00",
+    "utc": "2026-11-20T13:54:35.094957+00:00",
+    "read_only": true
+  },
+  "scheduler_observation": {
+    "utc": "2026-11-20T12:42:16.690533+00:00",
+    "next_attempt_before": "2026-11-20T12:41:43.006000+00:00",
+    "next_attempt_after": "2026-11-20T12:42:43.030000+00:00",
+    "last_run_unchanged": "2026-11-20T04:59:37.685000+00:00",
+    "nominal_due": "2026-11-20T11:29:58.245000+00:00",
+    "target_chat_turn_status": "inProgress",
+    "new_delivery_observed": false,
+    "cause_confirmed": false,
+    "configuration_changed": false
+  },
+  "historical_scheduler_error": {
+    "utc": "2026-11-20T04:31:55.560Z",
+    "message": "Heartbeat automation did not complete.",
+    "before_current_target_repair": true
+  },
+  "current_observation": {
+    "utc": "2026-11-20T13:54:35.094957+00:00",
+    "configuration_matches_app_and_toml": true,
+    "current_turn_in_progress": true,
+    "new_delivery_observed": false,
+    "cause_confirmed": false,
+    "only_c2_error_seen_utc": "2026-11-20T04:31:55.560Z",
+    "error_predates_repair": true,
+    "configuration_changed": false
+  },
+  "static_scheduler_inspection": {
+    "utc": "2026-11-20T13:05:58.214603+00:00",
+    "app_version": "26.1111.21308",
+    "app_build": "27194",
+    "artifact_sha256": "64782f30d783c24eb483e92f9a2e884ada6d24dc105fc27659ba16e073da145c",
+    "source_member": ".vite/build/early-bootstrap-226-2f6bd181558008cf.js",
+    "source_sha256": "97adba36c0c0e9e145ab364c82eb3433abe3675ab7c6e3ab282035b67a4d60bb",
+    "source_declared_integrity_match": true,
+    "rea_parent_evidence_id": "ev_e932e5e1930234eac47b75d044c5f06ca3c6685ccdafc470c2df2f5b5318ae41",
+    "rea_evidence_local_only": ".qa/c2/heartbeat_scheduler_rea_evidence.json",
+    "source_text_ranges": [
+      {
+        "start": 318645,
+        "end": 318726,
+        "role": "busy retry at min(next schedule, now + 60000ms)"
+      },
+      {
+        "start": 341485,
+        "end": 343259,
+        "role": "unfinished latest turn prevents heartbeat"
+      },
+      {
+        "start": 5022307,
+        "end": 5022639,
+        "role": "scheduled caller reschedules and returns before startTurn"
+      }
+    ],
+    "ranges_unit": "zero-based decoded JavaScript character offsets",
+    "static_mechanism_confirmed": true,
+    "runtime_observation": "Current chat turn inProgress, last_run_at unchanged, next_run_at retries; no new C2 error since repair.",
+    "runtime_inference": "Busy-turn deferral is consistent with the observed scheduler state; exact debug blockReason was not captured.",
+    "specific_runtime_block_reason_confirmed": false,
+    "limitations": [
+      "REA source semantics partially limited by 1024MiB worker heap; selected source manually read and SHA-verified.",
+      "ASAR declared integrity contradicts seven unpacked native files; record-and-continue retained them as untrusted. The selected JS member itself matches declared hash.",
+      "Static inspection did not execute or patch the scheduler. No MCP configuration was repaired; installed REA CLI sufficed."
+    ]
+  },
+  "configuration_recheck": {
+    "utc": "2026-11-20T13:54:35.094957+00:00",
+    "app_view_called": true,
+    "toml_status": "ACTIVE",
+    "target_matches_current_thread": true,
+    "interval_minutes": 15,
+    "configuration_changed": false,
+    "new_delivery_observed": false
+  },
+  "latest_readback": {
+    "utc": "2026-11-20T15:09:32.117252+00:00",
+    "app_view_called": true,
+    "read_only_database": true,
+    "toml_matches_database": true,
+    "current_thread_matches": true,
+    "configuration_changed": false,
+    "new_delivery_observed": false,
+    "scheduler": {
+      "id": "sc203-c2-t-th-c",
+      "status": "ACTIVE",
+      "kind": "heartbeat",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15",
+      "target_thread_id": "01a1f7df-2165-71f3-baa4-eaafffa2abb4",
+      "next_run_at": "2026-11-20T15:09:14.697000+00:00",
+      "last_run_at": "2026-11-20T04:59:37.685000+00:00",
+      "next_run_nominal_at": "2026-11-20T11:29:58.245000+00:00"
+    }
+  }
+}

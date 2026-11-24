@@ -1,0 +1,144 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-intelligibility-pilot-r1",
+  "code_commit": "a94ef77a8a0df7c14ab03512cd4a48d57a33e9d1",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/t5-assets-r2/collected/t5-assets/result.json",
+      "sha256": "498b28c64142a725a39660bc4c93ca8ffe836e782a9572e72bda0a9cefb15e7d"
+    },
+    {
+      "ref": "outputs/v25/jobs/machine-assets-r1/collected/machine-assets/result.json",
+      "sha256": "2477ed3137e4808bfb0bef7d002f707f4cee631ad3a213f6204f92148f26c40f"
+    },
+    {
+      "ref": "docs/v25/learn/INTELLIGIBILITY.md",
+      "sha256": "54cc76ec243aee34091c0d1617aa1697bbed44539168ccde3ee01399cc8733cf"
+    },
+    {
+      "ref": "docs/v25/HYPOTHESES.md",
+      "sha256": "ea64b58de9e1f102df593c0d0295cfd573dba6ca63fb9a835e94b05fd745059c"
+    }
+  ],
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "intelligibility.py": "a70b18b6db7b6a4e787dd0cddbc51c4fa29a069ddafdbeeac4d2ef2fa5ade7b7",
+    "intelligibility_worker.py": "e7f181835bee5a7682d039677f9a51310b41b3f715e1003cec667730538a34d1",
+    "test_intelligibility.py": "6079f0fad664b70e0b76c7995f354e1ab10e24463be914684bd4131208e2643e",
+    "ear_transport.py": "1588263a9896bfb372d89eed45ac4dcd8c73c2ae76624d4e0dbaef7d648ae472",
+    "ear_validation.py": "e31d1709b8dcaeab55c77487d86722ab6f515cbfa86edd831a59cabd1e079292",
+    "injections.py": "4bc14e0fe84fc72e0f39d6ea713bc10a381a1dd01c6cca3e7620c7e0455924f5",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+  },
+  "script_sha256": "2bb80604ad8a5fc68d70c4cf8bc3c544258155ace21c986dbef9199889b51cf2",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/asr-tests.log",
+      "bytes": 322,
+      "sha256": "f94f331897d4f445905d13525fb906bb1a1a2fdd7f5be2e1ed8ea6b677b3b6c4"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/RUN_REGISTRY.csv",
+      "bytes": 98747,
+      "sha256": "319b2a07247899efc5980c0c1bcca3c9dd21059a8a810049b427c85abe14f9f9"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/checkpoint.json",
+      "bytes": 297,
+      "sha256": "a64875ffd49482436a711142cbfc45b6fa3e86daced9f69b91115e9472374ef5"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/ear-visqol-23in3fpj/pairs.csv",
+      "bytes": 431,
+      "sha256": "1e7d447de0749450dfe3795a3f532193802f76386680570a08f810d544e593f4"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/ear-visqol-23in3fpj/scores.csv",
+      "bytes": 4730,
+      "sha256": "1e0285cdb0c30108705bb1d9502a9498164de085f16a79a3a7784e327eccf7b5"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/records.jsonl",
+      "bytes": 363339,
+      "sha256": "fab50c778c2e1eed3e620c7a63e1a2ea5f55b23fba0563c0e6013aa63f296a4e"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/transport-fixtures.json",
+      "bytes": 723,
+      "sha256": "5d5ade37923ba8ff7866c894553e657091ba71f01963b31165a3110f03907614"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-16T01:32:24.804713+00:00",
+  "end_utc": "2026-11-16T02:32:57.865634+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "CANCEL_ACKNOWLEDGED",
+  "failure_cause": "SESSION_CAP_3600S: 2 complete sources and 21 records of third; preserve 121 rows for exact resume",
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-16T01:32:02.543001+00:00",
+  "result_path": "intelligibility/result.json",
+  "collect_roots": [
+    "intelligibility",
+    "asr-tests.log",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "272577",
+    "112198",
+    "1491226",
+    "363853"
+  ],
+  "phase": "pilot",
+  "code": "EINT",
+  "scientific_claim": "feasibility only; ASR instability is not human intelligibility",
+  "budget_scope": "mentor diagnosis; separate from Phase A",
+  "submission_commit": "dd27816f4f96d0a3551f47fe1039b2be689c6617",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T01:32:24.372385+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T01:32:24.804576+00:00",
+    "used_hours": 21.687788479444446,
+    "reserved_hours": 0.0,
+    "available_hours": 8.312211520555556
+  },
+  "quota_hours_cap": 1.0,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145298772,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T02:32:51.528128+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T02:32:51.528217+00:00",
+    "used_hours": 23.67404616138889,
+    "reserved_hours": 0.0,
+    "available_hours": 6.325953838611111
+  },
+  "account_quota_used_delta_hours": 1.9862576819444442,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-intelligibility-pilot-r1",
+    "bytes": 744,
+    "sha256": "7716b3dd361cb5acb362da2b5a598d6dbcada01fc061d27d0363dc3a2a2aa2ce",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "failure_class": "runtime_forecast",
+  "code_failure_attempts": 1
+}

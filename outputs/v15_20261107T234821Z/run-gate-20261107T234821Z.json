@@ -1,0 +1,42 @@
+{
+  "utc": "2026-11-07T23:48:21.287612+00:00",
+  "confirmation_block_verbatim": "ACCOUNT_1 aajayagh (read API, PRIVATE upload, GPU): AGREED\nACCOUNT_2 lquangnhtt (read API, PRIVATE upload, GPU): AGREED\nOTHER_KAGGLE_ACCOUNTS_ON_THIS_MAC (6, another project): FORBIDDEN — never read, use or count\nRECOVERY (old refs; ≤1 extra attempt per shard; sequential): AGREED\nBUDGET (total cap 60 T4-h over both accounts, reserve 2, gate 58, per-account cap = fresh quota − 1): AGREED\nSCOPE (partial reproduction on the locked 474-source cohort; negative results accepted): AGREED\nNEW_PRIVATE_REF (one new private dataset per shard, byte-identical locked archive, upload once, verify hash): AGREED\nR2_ALT_ON_MAC (labelled DEVICE DEVIATION, never replaces Kaggle R2): AGREED\nRUN_MODE: autonomous, continuous until 2026-11-09 07:00 Vietnam time (2026-11-09 00:00Z)\n\nS1_CREATE_ONE_MORE_ATTEMPT (after reconciling the TypeError, at most ONE more dataset-create call for s1, only if no s1 dataset exists server-side): ______\nMPS_FLOAT32_POSITIONAL_EMBEDDING (R2-alt only: cast the float64 positional embedding to float32 on MPS, locked in PREREG_v15, must pass 8/8 equivalence vs T4): ______",
+  "script_sha256_at_launch": "90155b38f6334136db84bb9809b28f27ef4f7d976476c6208074c007c56ae0f1",
+  "pid": 33024,
+  "head": "6f1df45cf5b9babf56eafee0bac4bd18ce13f483",
+  "ancestor_6f1df45": true,
+  "stop": false,
+  "locks": [
+    {
+      "path": "docs/v11/PREREG_v11.md",
+      "expected": "5771de80a3870902e44db1c7fd21214ae5510e6652b2266bbf8fce81ce709232",
+      "actual": "5771de80a3870902e44db1c7fd21214ae5510e6652b2266bbf8fce81ce709232",
+      "pass": true
+    },
+    {
+      "path": "docs/v12/PREREG_v12.md",
+      "expected": "fc2502d78cfba18952fc8c4a9fee93f12da9a2d5d57e93d3ed30973d9f680359",
+      "actual": "fc2502d78cfba18952fc8c4a9fee93f12da9a2d5d57e93d3ed30973d9f680359",
+      "pass": true
+    },
+    {
+      "path": "outputs/v11_20261107T134644Z/split-final.json",
+      "expected": "7ea91bab684e62cedd53aaba3063a2f6aeb0ab69b3bdc9395e72e3a783f7b022",
+      "actual": "7ea91bab684e62cedd53aaba3063a2f6aeb0ab69b3bdc9395e72e3a783f7b022",
+      "pass": true
+    }
+  ],
+  "permissions": {
+    "s1_create_one_more_attempt": false,
+    "mps_float32_positional_embedding": false,
+    "s2_local_archive_private_upload_lquangnhtt": true
+  },
+  "opening_t4_by_account": {
+    "aajayagh": 22.236671547642224,
+    "lquangnhtt": 1.456868022821111
+  },
+  "opening_total_t4_hours": 23.693539570463336,
+  "deadline_utc": "2026-11-09T00:00:00Z",
+  "remote_pr_verification": "pending; connector transport error; CLI fallback next",
+  "no_inference_or_metric_computed": true
+}

@@ -1,0 +1,360 @@
+{
+  "item_id": "1417325_deg2",
+  "source_id": "1417325",
+  "vocal_class": "vocal",
+  "group": "Dynamics",
+  "stratum": "Dynamics",
+  "arms": {
+    "U10": {
+      "file": "audio/1417325_deg2/U10.wav",
+      "sha256": "608ee093a261a188222ecdf1f63e45325f5e5a00135f5726273118f1e6079f7b",
+      "record": {
+        "config": {
+          "mode": "EXACT",
+          "persistent": true,
+          "two_gpu": true,
+          "vae_fp16": false,
+          "amp": false,
+          "skip_redundant": true,
+          "stitch": "fix",
+          "save_chunks": false,
+          "steps": 10,
+          "solver": "Euler",
+          "guidance": 1.0,
+          "seed": 0,
+          "prompt_mode": "given",
+          "vae_mode": "mode",
+          "input_gain": "none",
+          "clamp": true,
+          "vae_batch_size": 1
+        },
+        "input_frames": 1323000,
+        "decoded_frames": [
+          1320960
+        ],
+        "stitched_frames": 1323000,
+        "output_frames": 1323000,
+        "common_frames": 1320960,
+        "starts": [
+          0
+        ],
+        "n_chunks": 1,
+        "gain_db": 0.0,
+        "timings": {
+          "load_s": 0.0,
+          "io_s": 0.0,
+          "vae_encode_s": 1.587474415000031,
+          "inference_s": 1.6997652610000387,
+          "vae_decode_s": 1.9549787130000027,
+          "stitch_s": 0.041972977000000355
+        },
+        "trace": [
+          {
+            "stage": "encoded",
+            "shape": [
+              1,
+              64,
+              645
+            ],
+            "dtype": "torch.float32",
+            "samples": 645,
+            "rms": 0.9714238047599792,
+            "peak": 4.759827136993408,
+            "clamp_hits": 12187,
+            "over_range": 12187,
+            "nonfinite": 0
+          },
+          {
+            "stage": "decoded_preclamp",
+            "chunk": 0,
+            "input_start": 0,
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.3459705412387848,
+            "peak": 1.4950504302978516,
+            "clamp_hits": 2830,
+            "over_range": 2830,
+            "nonfinite": 0
+          }
+        ],
+        "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+        "wall_s": 5.292483980999975,
+        "run_id": "8bd8d0c8952b4dd582c12bebaa156b2c",
+        "mesh": "U10",
+        "nfe": 10,
+        "timesteps": [
+          1.0,
+          0.8999999761581421,
+          0.800000011920929,
+          0.699999988079071,
+          0.6000000238418579,
+          0.5,
+          0.4000000059604645,
+          0.30000001192092896,
+          0.20000000298023224,
+          0.10000000149011612
+        ],
+        "step_widths": [
+          0.10000002384185791,
+          0.10000002384185791,
+          0.10000002384185791,
+          0.10000002384185791,
+          0.10000002384185791,
+          0.10000002384185791,
+          0.10000002384185791,
+          0.10000002384185791,
+          0.10000002384185791,
+          0.10000002384185791
+        ],
+        "sum_dt": 1.000000238418579,
+        "method_patch_sha256": "89b27b72fabadad57a695824d733393ea1b4de478e060831d860f7dd1045d792",
+        "method_restored": true,
+        "export_s": 0.043656733999966946,
+        "arm": "U10",
+        "source_id": "1417325",
+        "selection_half": false,
+        "runtime_scope": "Engine wall includes schedule grid and NFE instrumentation; export added separately",
+        "pipeline_s_including_export": 5.336140714999942
+      }
+    },
+    "T10": {
+      "file": "audio/1417325_deg2/T10.wav",
+      "sha256": "cfc46f69f57a7850f0b0eb59d6896c0db2694916e10daf5a95ab4b3df9b3c46c",
+      "record": {
+        "config": {
+          "mode": "EXACT",
+          "persistent": true,
+          "two_gpu": true,
+          "vae_fp16": false,
+          "amp": false,
+          "skip_redundant": true,
+          "stitch": "fix",
+          "save_chunks": false,
+          "steps": 10,
+          "solver": "Euler",
+          "guidance": 1.0,
+          "seed": 0,
+          "prompt_mode": "given",
+          "vae_mode": "mode",
+          "input_gain": "none",
+          "clamp": true,
+          "vae_batch_size": 1
+        },
+        "input_frames": 1323000,
+        "decoded_frames": [
+          1320960
+        ],
+        "stitched_frames": 1323000,
+        "output_frames": 1323000,
+        "common_frames": 1320960,
+        "starts": [
+          0
+        ],
+        "n_chunks": 1,
+        "gain_db": 0.0,
+        "timings": {
+          "load_s": 0.0,
+          "io_s": 0.0,
+          "vae_encode_s": 1.591265773000032,
+          "inference_s": 1.703750494000019,
+          "vae_decode_s": 1.9677222299999926,
+          "stitch_s": 0.04545210800000632
+        },
+        "trace": [
+          {
+            "stage": "encoded",
+            "shape": [
+              1,
+              64,
+              645
+            ],
+            "dtype": "torch.float32",
+            "samples": 645,
+            "rms": 0.9714238047599792,
+            "peak": 4.759827136993408,
+            "clamp_hits": 12187,
+            "over_range": 12187,
+            "nonfinite": 0
+          },
+          {
+            "stage": "decoded_preclamp",
+            "chunk": 0,
+            "input_start": 0,
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.3460116684436798,
+            "peak": 1.487709403038025,
+            "clamp_hits": 2758,
+            "over_range": 2758,
+            "nonfinite": 0
+          }
+        ],
+        "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+        "wall_s": 5.316247567999994,
+        "run_id": "4b469fbaa3324157b95da83d7ecd7b8a",
+        "mesh": "T10",
+        "nfe": 10,
+        "timesteps": [
+          1.0,
+          0.9317821264266968,
+          0.8601470589637756,
+          0.7845232486724854,
+          0.7041594386100769,
+          0.6180340051651001,
+          0.524695098400116,
+          0.4219544529914856,
+          0.3062257766723633,
+          0.17082040011882782
+        ],
+        "step_widths": [
+          0.06821787357330322,
+          0.07163506746292114,
+          0.07562381029129028,
+          0.08036381006240845,
+          0.0861254334449768,
+          0.09333890676498413,
+          0.10274064540863037,
+          0.11572867631912231,
+          0.13540537655353546,
+          0.17082040011882782
+        ],
+        "sum_dt": 1.0,
+        "method_patch_sha256": "89b27b72fabadad57a695824d733393ea1b4de478e060831d860f7dd1045d792",
+        "method_restored": true,
+        "export_s": 0.05163064500004566,
+        "arm": "T10",
+        "source_id": "1417325",
+        "selection_half": false,
+        "runtime_scope": "Engine wall includes schedule grid and NFE instrumentation; export added separately",
+        "pipeline_s_including_export": 5.36787821300004
+      }
+    },
+    "R10": {
+      "file": "audio/1417325_deg2/R10.wav",
+      "sha256": "08057b6436906fe88cbe5beb6561c2f10a0be35c5f08f71dd718d3c5f94418d7",
+      "record": {
+        "config": {
+          "mode": "EXACT",
+          "persistent": true,
+          "two_gpu": true,
+          "vae_fp16": false,
+          "amp": false,
+          "skip_redundant": true,
+          "stitch": "fix",
+          "save_chunks": false,
+          "steps": 10,
+          "solver": "Euler",
+          "guidance": 1.0,
+          "seed": 0,
+          "prompt_mode": "given",
+          "vae_mode": "mode",
+          "input_gain": "none",
+          "clamp": true,
+          "vae_batch_size": 1
+        },
+        "input_frames": 1323000,
+        "decoded_frames": [
+          1320960
+        ],
+        "stitched_frames": 1323000,
+        "output_frames": 1323000,
+        "common_frames": 1320960,
+        "starts": [
+          0
+        ],
+        "n_chunks": 1,
+        "gain_db": 0.0,
+        "timings": {
+          "load_s": 0.0,
+          "io_s": 0.0,
+          "vae_encode_s": 1.609573590000025,
+          "inference_s": 1.7383317549999902,
+          "vae_decode_s": 1.9867991210000469,
+          "stitch_s": 0.052427588999989894
+        },
+        "trace": [
+          {
+            "stage": "encoded",
+            "shape": [
+              1,
+              64,
+              645
+            ],
+            "dtype": "torch.float32",
+            "samples": 645,
+            "rms": 0.9714238047599792,
+            "peak": 4.759827136993408,
+            "clamp_hits": 12187,
+            "over_range": 12187,
+            "nonfinite": 0
+          },
+          {
+            "stage": "decoded_preclamp",
+            "chunk": 0,
+            "input_start": 0,
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.3504447042942047,
+            "peak": 1.5004268884658813,
+            "clamp_hits": 3143,
+            "over_range": 3143,
+            "nonfinite": 0
+          }
+        ],
+        "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+        "wall_s": 5.396982794999985,
+        "run_id": "452451d1f2c94fc49e7bcf5f43e2a87b",
+        "mesh": "R10",
+        "nfe": 10,
+        "timesteps": [
+          1.0,
+          0.829179584980011,
+          0.6937742233276367,
+          0.5780455470085144,
+          0.4753049314022064,
+          0.3819660246372223,
+          0.2958405315876007,
+          0.21547673642635345,
+          0.13985295593738556,
+          0.06821789592504501
+        ],
+        "step_widths": [
+          0.170820415019989,
+          0.13540536165237427,
+          0.11572867631912231,
+          0.10274061560630798,
+          0.09333890676498413,
+          0.08612549304962158,
+          0.08036379516124725,
+          0.0756237804889679,
+          0.07163506001234055,
+          0.06821789592504501
+        ],
+        "sum_dt": 1.0,
+        "method_patch_sha256": "89b27b72fabadad57a695824d733393ea1b4de478e060831d860f7dd1045d792",
+        "method_restored": true,
+        "export_s": 0.05157801699999709,
+        "arm": "R10",
+        "source_id": "1417325",
+        "selection_half": false,
+        "runtime_scope": "Engine wall includes schedule grid and NFE instrumentation; export added separately",
+        "pipeline_s_including_export": 5.448560811999982
+      }
+    }
+  }
+}

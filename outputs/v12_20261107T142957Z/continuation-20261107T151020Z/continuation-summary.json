@@ -1,0 +1,137 @@
+{
+  "utc": "2026-11-07T15:24:37.858582+00:00",
+  "earlier_exit_claim_withdrawn": true,
+  "earlier_exit_evidence": {
+    "path": "outputs/v12_20261107T142957Z/backlog-closeout.json",
+    "sha256": "cd8d31e5935211ce0aff3ab519488f94cd6c24e6a146c3eab271b418082af972"
+  },
+  "resume": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/resume.json",
+    "sha256": "4b2aebbb97c18d45cb3cafd346e36a50ea8f87b1b602cf4b55e32525705fb6d6"
+  },
+  "backlog": [
+    {
+      "item": 1,
+      "status": "complete_with_failed_check",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/predictor-audit.json",
+          "sha256": "d12ba129ac12847733d23bc8439c16f57dca8d11c63ac477ac59cc93df2e3159"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/waveform-audit.json",
+          "sha256": "70c9f949d5d81bf8d10536c5ce8e14aad564c3e179100388610db6af78ae5dbe"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-pq-repair1/learned-pq-audit.json",
+          "sha256": "8bfc3f407a623297cbf119a26dfcc6bf79d76d7321c7880713ff5fb078ccc14d"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-clap-blocker.json",
+          "sha256": "2e71014cc1c130d134c2131e3d317a6672f339dcbe13c875ed1e67b1c771b161"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio-identity-repair1/audio-identity-audit.json",
+          "sha256": "a86cac552ef64514a912802bf8de40595b0de9c15f7d790eb5ca474825a4583c"
+        }
+      ],
+      "reason": "CPU verification exhausted under fixed plan; CLAP stopped on numerical mismatch, no rerun or tolerance change."
+    },
+    {
+      "item": 2,
+      "status": "complete_previously",
+      "reason": "L2 ten new full texts; addendum d81e0a0 retained unchanged."
+    },
+    {
+      "item": 3,
+      "status": "blocked_H9_and_account_quota",
+      "reason": "Metadata403; whole474-source R2 needs7 margin hours >6.763328 available under conservative account cap. No new API/upload/submission."
+    },
+    {
+      "item": 4,
+      "status": "blocked_R2",
+      "reason": "P1-full329 and band oracle require complete R2; no half-cohort."
+    },
+    {
+      "item": 5,
+      "status": "complete_pilot_blocked_full_test",
+      "reason": "M4 primary analysis completed; R2/full/test prerequisites unavailable."
+    },
+    {
+      "item": 6,
+      "status": "complete_pilot_blocked_full_test",
+      "reason": "M3 runner-up150 trials and25 seed/ablation runs previously complete; no retuning."
+    },
+    {
+      "item": 7,
+      "status": "complete_pilot",
+      "reason": "M4 all183 systems, no-op and correlations previously complete; original numbers retained."
+    },
+    {
+      "item": 8,
+      "status": "complete_pilot_pending_delivery",
+      "reason": "Six-page paper preserves original five pages, adds receipt-based positive and negative audits; claims, venues and human-listening design retained."
+    },
+    {
+      "item": 9,
+      "status": "complete",
+      "reason": "Authorized CPU fallback extended with independent predictor, PCM metrics, PQ and identity; CLAP branch stopped."
+    }
+  ],
+  "remaining_valid_experimental_work": [],
+  "stop_basis": "v12 section0 condition3 after completing independent CPU checks; H9/quota/R2 prerequisites and stopped CLAP audit remain blockers, not scientific success",
+  "remote_H9": {
+    "path": "outputs/v12_20261107T142957Z/remote-H9.json",
+    "sha256": "4a3d19b86c681876413f5d74fe28abb203edd4e7922298cdf106de790e02b1a5"
+  },
+  "checks": {
+    "predictor": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/predictor-audit.json",
+      "sha256": "d12ba129ac12847733d23bc8439c16f57dca8d11c63ac477ac59cc93df2e3159"
+    },
+    "waveform": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/waveform-audit.json",
+      "sha256": "70c9f949d5d81bf8d10536c5ce8e14aad564c3e179100388610db6af78ae5dbe"
+    },
+    "pq": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-pq-repair1/learned-pq-audit.json",
+      "sha256": "8bfc3f407a623297cbf119a26dfcc6bf79d76d7321c7880713ff5fb078ccc14d"
+    },
+    "clap": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-clap-blocker.json",
+      "sha256": "2e71014cc1c130d134c2131e3d317a6672f339dcbe13c875ed1e67b1c771b161"
+    },
+    "identity": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio-identity-repair1/audio-identity-audit.json",
+      "sha256": "a86cac552ef64514a912802bf8de40595b0de9c15f7d790eb5ca474825a4583c"
+    },
+    "integrity": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/current-integrity.json",
+      "sha256": "8a62d58e2ee901f4e4700c62628aa957938f34a278e7da829a8207bf911a9e68"
+    },
+    "registry": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/registry-continuation.json",
+      "sha256": "30504f6bebcf8302704b33fa52b206d0dcbb22ae6a404251c28c1c989edcf0f8"
+    },
+    "failures": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/failed-attempts-accounting.json",
+      "sha256": "ceadbae241b5fe6a37cfb41385a10e4cdad3b99ef3598eb78c21ffb8ad4a8b5f"
+    },
+    "pdf": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/paper-addendum/build-receipt.json",
+      "sha256": "1c93d1a4491019a87572500d9ca62dee5c88a7250c1cfe63212f88e1a71ad63f"
+    },
+    "visual": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/paper-addendum/visual-qa.json",
+      "sha256": "201178ed4e0fdeddffc3b3d772f454fdefd4dccad4cb27cb07aa926232cc9914"
+    }
+  },
+  "accounting": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/compute-accounting-continuation.json",
+    "sha256": "35da5bb3e9fbe4120477e9cdf4f4fbdbee9510ab72d17834b91b26308a18e44f"
+  },
+  "task_fully_achieved": false,
+  "R2_R3_R4_complete": false,
+  "heldout83_scored": false,
+  "new_gpu_hours": 0
+}

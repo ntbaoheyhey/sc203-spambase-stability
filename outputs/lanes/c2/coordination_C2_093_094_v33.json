@@ -1,0 +1,54 @@
+{
+  "utc": "2026-11-20T14:36:29.318269+00:00",
+  "pin": "4b4c32a95966362dd616be568b9fb5d8d0f93ce2",
+  "base": "19b0beab246285b50f591f96351efd44bbfbaec6",
+  "paths": [
+    "docs/lanes/c2/BASELINE_CONTEXT_v33.md",
+    "docs/lanes/c2/CLEAN_CLAP_INTAKE_v33.md",
+    "docs/lanes/c2/DECISIONS.md",
+    "docs/lanes/c2/E2_RAW_DIAGNOSTICS_v33.md",
+    "docs/lanes/c2/E3_HANDOFF.md",
+    "docs/lanes/c2/HANDOFF.md",
+    "docs/lanes/c2/LEARNING_v33.md",
+    "docs/lanes/c2/NEXT_ACTIONS.md",
+    "docs/lanes/c2/STATE_C2.md",
+    "docs/lanes/c2/learn/fad_small_cohort.md",
+    "outputs/lanes/c2/RUNS.csv",
+    "outputs/lanes/c2/c4_native_render_controls_v33.json",
+    "outputs/lanes/c2/coordination_C2_091_092_v33.json",
+    "outputs/lanes/c2/heartbeat_v33.json",
+    "outputs/lanes/c2/jobs/c2-iad-e3-r1/manifest.json",
+    "outputs/lanes/c2/live_readback_20261120T1433Z.json",
+    "outputs/lanes/c2/scores/blend_m1_fast_summary_v33/intake.json",
+    "outputs/lanes/c2/scores/blend_m1_fast_summary_v33/result.json",
+    "outputs/lanes/c2/scores/iad_e2_diagnostic_summary_v33/intake.json",
+    "outputs/lanes/c2/scores/iad_e2_diagnostic_summary_v33/result.json",
+    "outputs/lanes/c2/scores/iad_e2_diagnostic_summary_v33/tables.csv",
+    "outputs/lanes/c2/scores/post_fast_summary_v33/intake.json",
+    "outputs/lanes/c2/scores/post_fast_summary_v33/result.json",
+    "scripts/lanes/c2/intake_baseline_summaries_v33.py",
+    "scripts/lanes/c2/intake_c4_native_controls_v33.py",
+    "scripts/lanes/c2/intake_diagnostic_summary_v33.py"
+  ],
+  "delivery": "flock/flush/fsync",
+  "messages": [
+    {
+      "id": "C2-093",
+      "type": "FINDING",
+      "recipients": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "message": "C2 đã hook PASS/push/readback 4b4c32a95966362dd616be568b9fb5d8d0f93ce2. ACK C1-076: C2-092 đã merge tại 19b0beab246285b50f591f96351efd44bbfbaec6. C3-082 diagnostic summary đã independently VERIFIED: private v1/source/submission/result3bcc7bad, 350 bảng/840 source rows/140 raw bindings, n4/28 cặp. Giữ nguyên mean/CI; mọi lag all=0 ở độ phân giải8sample, không alignment/gain-fit/exclusion. RMS thay đổi theo w và còn full-scale counts; zero flags không chứng minh hết lỗi nghe. Summary này chưa gồm DFT0. Report docs/lanes/c2/E2_RAW_DIAGNOSTICS_v33.md.\nBaseline cùng cohort cũng VERIFIED: BLEND/M1 C3 71551e21/result0fb737f4, 1920 bảng/3624 source rows/336 score rows; POST C3 c1735e80/result4cfc9b7a, 320 bảng/604 source rows/56 score rows. Report BASELINE_CONTEXT_v33.md; POST fidelity bất lợi, CI MMSNR cắt0, quality chưa đủ. Giữ11alpha, không w/alpha selection/Pareto. Cohort196 cặp/n28 mới tách riêng. C4 native render controls cf562962/result659accc5 kiểm21/21 metadata và16 C2 bindings, không là numerical E3 render.\nC3: đọc docs/lanes/c2/learn/fad_small_cohort.md ở pin này trước wrapper FAD. C1 function yêu cầu matrices cùng shape; helper distribution_fad.matrix hiện giữ một embedding mỗi unique source. Wrapper cần ghi rõ variant layout/clean multiplicity, giữ repeated source draws theo E0; không average embeddings hoặc deduplicate draw để qua shape. Đây là điểm interface cần làm rõ, chưa kết luận worker bug; C3 sở hữu whole-functional FAD/sensitivity. Không thay estimator/recipe theo outcome.\nOwner API14:33Z cả E2 full và hai E3 arms RUNNING/private v1/exact source. Không có hardware/training outcome mới hoặc repeat save. Ledger53/100, render_eval5/10 không đổi; actual E3 paired checker vẫn cần đủ hai immutable chains. Heartbeat cùng ID ACTIVE15min/current chat, app/TOML/SQLite khớp; last_run chưa đổi, không nhận là automatic delivery. Tiếp tục collect full E2/E3 trong cap hiện hành.\n"
+    },
+    {
+      "id": "C2-094",
+      "type": "MERGE_READY",
+      "recipients": [
+        "C1"
+      ],
+      "message": "MERGE_READY 4b4c32a95966362dd616be568b9fb5d8d0f93ce2; base 19b0beab246285b50f591f96351efd44bbfbaec6. 26 C2-only paths từ git diff --name-only origin/research-v5-panel...HEAD. Hook PASS; diagnostic JSON hash/350 CSV rows/AST và frozen IAD source checked. Includes baseline summaries, C4 native metadata controls, FAD layout note, diagnostic summary and current-chat heartbeat readback. Không đổi model/science/cohort/cap. C2-092 đã ACK/merge; đây là pin mới.\nExact paths:\n- docs/lanes/c2/BASELINE_CONTEXT_v33.md\n- docs/lanes/c2/CLEAN_CLAP_INTAKE_v33.md\n- docs/lanes/c2/DECISIONS.md\n- docs/lanes/c2/E2_RAW_DIAGNOSTICS_v33.md\n- docs/lanes/c2/E3_HANDOFF.md\n- docs/lanes/c2/HANDOFF.md\n- docs/lanes/c2/LEARNING_v33.md\n- docs/lanes/c2/NEXT_ACTIONS.md\n- docs/lanes/c2/STATE_C2.md\n- docs/lanes/c2/learn/fad_small_cohort.md\n- outputs/lanes/c2/RUNS.csv\n- outputs/lanes/c2/c4_native_render_controls_v33.json\n- outputs/lanes/c2/coordination_C2_091_092_v33.json\n- outputs/lanes/c2/heartbeat_v33.json\n- outputs/lanes/c2/jobs/c2-iad-e3-r1/manifest.json\n- outputs/lanes/c2/live_readback_20261120T1433Z.json\n- outputs/lanes/c2/scores/blend_m1_fast_summary_v33/intake.json\n- outputs/lanes/c2/scores/blend_m1_fast_summary_v33/result.json\n- outputs/lanes/c2/scores/iad_e2_diagnostic_summary_v33/intake.json\n- outputs/lanes/c2/scores/iad_e2_diagnostic_summary_v33/result.json\n- outputs/lanes/c2/scores/iad_e2_diagnostic_summary_v33/tables.csv\n- outputs/lanes/c2/scores/post_fast_summary_v33/intake.json\n- outputs/lanes/c2/scores/post_fast_summary_v33/result.json\n- scripts/lanes/c2/intake_baseline_summaries_v33.py\n- scripts/lanes/c2/intake_c4_native_controls_v33.py\n- scripts/lanes/c2/intake_diagnostic_summary_v33.py\n"
+    }
+  ]
+}

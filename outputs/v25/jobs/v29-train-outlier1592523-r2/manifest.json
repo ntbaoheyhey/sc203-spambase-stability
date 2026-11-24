@@ -1,0 +1,134 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v29-train-outlier1592523-r2",
+  "code_commit": "33b81af53e75e2fa8c7e318342a0d70e27000c20",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/v29-train-stage-r1/collected/v29-train-stage/result.json",
+      "sha256": "b47768eae13a9a34bc2b7cbaf70d8a6226515b98866872e930ad952bf1b56275"
+    },
+    {
+      "ref": "outputs/v25/jobs/v29-train-htdemucs-r2/collected/v29-train-screen/result.json",
+      "sha256": "f88f529a852a674ea8223c8c9434a6d3c92db064a2252fe26ef74cb8f4f4de65"
+    },
+    {
+      "ref": "outputs/v25/jobs/v29-train-scnet-small-r1/collected/v29-train-screen/result.json",
+      "sha256": "1013d79df60b4963065798776d63291d673bcf2e1e863506d21979568e1e884b"
+    },
+    {
+      "ref": "scripts/v29/residual_diagnostic_worker.py",
+      "sha256": "6d26ffbad07ebd79ccd782a394b4893244f8e6b87e8927d4f962138f768204fe"
+    },
+    {
+      "ref": "scripts/v29/prepare_residual_diagnostic.py",
+      "sha256": "e085e937dbc1beca6644a0f0931718477abfbbf30418b764edbd78d64ee47a2e"
+    },
+    {
+      "ref": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "ref": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "ref": "outputs/v29/provenance/train_selection_residual_v29b.json",
+      "sha256": "580f257ea0c869cd28346ebb352024fab502abffe57f5ba08bbb2375a098f1d6"
+    },
+    {
+      "ref": "outputs/v25/jobs/v29-train-outlier1592523-r1/manifest.json",
+      "sha256": "984739f44bcc1d4b411d0b841d8e3da80b4b84671fd564552b0c382df14e9e5e"
+    }
+  ],
+  "source_hashes": {
+    "residual_diagnostic_worker.py": "6d26ffbad07ebd79ccd782a394b4893244f8e6b87e8927d4f962138f768204fe"
+  },
+  "script_sha256": "1ee26b81895b482838dabb364faea7e9b36a32a9cf98a143f3a58e5109616a9a",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v29-train-outlier1592523-r2/collected/v29-train-outlier/result.json",
+      "bytes": 10963,
+      "sha256": "5ddee24761c44c1b98796b46d98a6e18a6be774ff8637890ffbb00d01e784231"
+    }
+  ],
+  "start_utc": "2026-11-19T05:59:46.405762+00:00",
+  "end_utc": "2026-11-19T06:00:56.750334+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.003578743609444446,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 600,
+  "attempt": 2,
+  "created_utc": "2026-11-19T05:59:01.164350+00:00",
+  "result_path": "v29-train-outlier/result.json",
+  "collect_roots": [
+    "v29-train-outlier"
+  ],
+  "source_ids": [
+    "1592523"
+  ],
+  "phase": "train_selection",
+  "new_test_compute": false,
+  "v29_authority": "docs/v29/PREREG_LOCALISATION.md",
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "21dbd990f5945a5442974304fa444bb843ed33cdf5a9a3b4985575e68631a12f"
+    }
+  ],
+  "submission_commit": "ab7bbca4fdb127dc0e17168b0ae189df44ede222",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T05:59:38.974355+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T05:59:46.405741+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v29-train-outlier1592523-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 5,
+      "scoped_refs": 289,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145923804,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T06:00:54.564232+00:00",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v29-train-outlier1592523-r2",
+    "bytes": 952,
+    "sha256": "31f52c03c5b6502549d98f5ad9136ec8a0eb0a426a98d4795f6481dd0e917835",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

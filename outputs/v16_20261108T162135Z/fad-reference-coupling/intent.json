@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-08T21:02:18.165418+00:00",
+  "parameters": {
+    "source_counts": [
+      14,
+      29,
+      57,
+      100,
+      143,
+      200
+    ],
+    "seeds": [
+      20261108,
+      20261109,
+      20261110,
+      20261111,
+      20261112
+    ],
+    "reference_design": "independent source subsets from the same finite200source pool",
+    "candidate_subset": "exact same fixed subsets as existing paired FAD analysis",
+    "reference_seed_salt": 160011,
+    "reference_repeats_per_source": 7,
+    "selection": false,
+    "new_embeddings": false,
+    "new_methods_scored": false,
+    "threads": 2
+  },
+  "inputs": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/manifest1400.csv",
+      "sha256": "419b27ccfe37fc5093b40c4f02cfcdf64e4c34955f80ad42d44cac7478abfc08"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/raw_metrics/fad_pq/clap_embeddings.npz",
+      "sha256": "8ae0c50a8ff16217c3419ceb065169d238100a339eac88c04f5c4f7a1b87b415"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/baseline-analysis/fad_vs_n.csv",
+      "sha256": "9b0f69c2d6a170ae94541736ade9a8e0283ccf990126780fcd85450252d06340"
+    }
+  ],
+  "implementation": {
+    "path": "scripts/v16/baseline_analysis.py",
+    "sha256": "3968938ed45766a925d5d28ce65e9055f1cc57483fbd0f4855446089153aec70"
+  },
+  "hypothesis": "Pairing the reference source subset with the processed subset may change the finite-pool FAD size curve. An independent reference diagnoses composition effects, not population bias or a corrected paper score."
+}

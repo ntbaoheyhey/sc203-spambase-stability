@@ -1,0 +1,54 @@
+{
+  "job": "c3-c4-pq-visqol-r2",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-c4-pq-visqol-r2",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T04:32:33.701405+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "888902bbc35bc4f2f341624853f08af6a3eaa3324932e28ad106cc5d3899b9c8",
+  "private_verified": false,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-c4-mel-kl-r2/payload.json.gz",
+      "sha256": "2b61b571c31360b18992b7271eba2db205093facb7601d05c2e0939d44e99435"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-waveforms-raw-r4/payload.json.gz",
+      "sha256": "99595852125b01f13381886b09cc6f4eb02fec39c60541e8f243234bf637a808"
+    },
+    {
+      "ref": "docs/lanes/c3/C4_PQ_VISQOL_CONTRACT.md",
+      "sha256": "42ed99d61020067183728c8a9b77944f760bff43ad39b38164f511850ff49d23"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c4_remote_rows.json",
+      "sha256": "692cdd97e1c1c8ee4d81d243dde2d96556024f9be8f960b8c1c9454244a9c640"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c4_scalar_verified.json",
+      "sha256": "835dfa5a3306e83f418016e5d83c763e7210e9259e46485b9b4f90351144ae0f"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/v3_input_access.json",
+      "sha256": "01e21260844e6414ef786c32a8e5d98f60540caf89bf42ee39d565f0f6237874"
+    },
+    {
+      "ref": "docs/lanes/c3/V3_BUILD_REPAIR.md",
+      "sha256": "6ae8cc1b152b312b0bf559f92d4d0a14b0224e05670c48b6f74f8e4fed8d249b"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/verify_waveforms.py": "c41d82aec47ab7f4c9971ca0c09a285f3e57d66a9d543403bc8d52ce67c3b9d1",
+    "src/lanes/c3/verify_c4_scalar.py": "9d01f93ba33e437e56dfc0a8a8d8164b4eb88f82a5af8a27f2e084363b0445bb",
+    "src/lanes/c3/verify_c4_pq_visqol.py": "1b864b7a1ee10fd05d425aca66185590585113dbc804ece7d30924bc43908569",
+    "scripts/lanes/c3/prepare_c4_pq_visqol.py": "066c30b6320e7c3323c93bdb78df67fee67ea5b6f2a759efc32ecff70635ae83"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 3,
+  "collect_roots": [
+    "c3-c4-pq-visqol"
+  ],
+  "result_path": "c3-c4-pq-visqol/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only"
+}

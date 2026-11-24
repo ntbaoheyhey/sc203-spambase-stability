@@ -1,0 +1,7 @@
+C1 cần quyết định trên bao nhiêu bài SonicMaster có thể phân biệt các phiên bản hoặc hai hệ đã khóa với độ chính xác đã định.
+
+**Trước phép thử.** Bài SonicMaster mô tả các biến thể cùng một đoạn nhạc. Đơn vị lấy mẫu là bài, giữ mọi biến thể và các đầu ra cùng bài. Kiểm tra cột split trong sidecar và đường chọn checkpoint vì một tập tách theo ID nội bộ vẫn có thể ảnh hưởng tới trọng số phát hành. [Bài của tác giả](https://arxiv.org/abs/2508.03448) · [Mã huấn luyện](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/train_ptload_inference.py#L757)
+
+Browne cho thấy độ bất định của SD pilot ảnh hưởng trực tiếp đến cỡ mẫu dự kiến của kiểm định t. Với A − B, đối chiếu n khả dụng với n cần trong một dải SD giả định. Với H-C1, phép ghép PQ phi tuyến cần tìm lại giao khi đổi mẫu bài. C3 mô phỏng các pilot khác nhau và tính lại nửa rộng có điều kiện cùng tỷ lệ có giao. [Browne, 1995](https://doi.org/10.1002/sim.4780141709) · [Cài đặt phân phối t](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html)
+
+**Sau phép thử.** Trừ nguồn lịch sử rồi tách mẫu chọn bộ tách làm quần thể đánh giá giảm từ 500 xuống tối đa 307 bài. Với từng lỗi, bài có giọng còn ít hơn số bài có thể đo fidelity bản phối. Quyết định cho lần sau là ghi riêng hai mẫu số theo lỗi, kiểm mọi giá trị power hữu hạn, và phân biệt độ nhạy theo pilot với CI trên dữ liệu đánh giá thật. [Thiết kế và các cỡ mẫu](../../../v35/SONIC_VAL_DESIGN.md)

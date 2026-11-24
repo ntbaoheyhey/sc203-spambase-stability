@@ -1,0 +1,82 @@
+{
+  "sample_id": "1890605_deg7",
+  "source_id": "1890605",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "stereo",
+    "clip",
+    "punch"
+  ],
+  "prompt": "Make the audio more punchy and energetic. Make the audio feel more spacious and open. Clean up the noisiness in the audio.",
+  "pairing": {
+    "sample_id": "1890605_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "308c85f8157d7408c06aa26cb9c4de7cf8ed4775bd848ba7a7dc364577c082f1",
+    "shared_perturbed_latent_sha256": "ff7d81a9e623578d479f2cdcd64070eb9e69614eadca36695fadbe23492576f5",
+    "latent_noise_sha256": "11b1d3e1ebcca2cb9e950dd9b623fb81e1daca02119b29289826ccaf29557f7c",
+    "input_sha256": "f5cddba6e37bf8d7368566edf14c44b85c406c1b3d36d06aa2688e9445be79e3",
+    "clean_condition_sha256": "a75e20223c2f6010d9b5ef052d9f3026bcd0afac0ad8f58db4961ad57e908e5c",
+    "noise_condition_sha256": "4f29d50d6b36e1847b71e8e691fba380211e80b1a129c31e6efa06d47c679f47",
+    "input_rms": 0.6471669515415603,
+    "noise_condition_rms": 0.6471669305385366,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "d8ca18e4ab01ae72c37e2e81e7fb9e43e36d7b8e3627b2611c5268539957d304",
+    "prompt": "Make the audio more punchy and energetic. Make the audio feel more spacious and open. Clean up the noisiness in the audio.",
+    "rendered_hashes": {
+      "oracle": "eb34ddd6dbe7d87f6e232dbd6adf123c578fbe6a0c3724d7c692d1d5329995b3",
+      "clean_condition": "a1fdb52cfa4221a3b8511f5f4f105b3310066e69062a2563007c7357922a10e7",
+      "noise_condition": "739f49cc2f4c6f0a488a25a0f53e0cf4f15fb69422db5d7d2f4b197ad20313e4"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "1890605_deg7/oracle.wav",
+      "sha256": "5b1fb0b61c4e3d12f362cebd37da38963f8e1ebfd33c7a89db04d6cac21fc078",
+      "pre_export_array_sha256": "eb34ddd6dbe7d87f6e232dbd6adf123c578fbe6a0c3724d7c692d1d5329995b3",
+      "clipped_samples": 717,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "1890605_deg7/clean_condition.wav",
+      "sha256": "0162a3df33d655d029f63cc2b85a98a3e8d8c78d2565627a5c96bd6fbfa58398",
+      "pre_export_array_sha256": "a1fdb52cfa4221a3b8511f5f4f105b3310066e69062a2563007c7357922a10e7",
+      "clipped_samples": 717,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "1890605_deg7/noise_condition.wav",
+      "sha256": "ad27f84d5f4d54798b3f11deaf685b12d3c6dd40cc81b977bb5acbfe2a212b33",
+      "pre_export_array_sha256": "739f49cc2f4c6f0a488a25a0f53e0cf4f15fb69422db5d7d2f4b197ad20313e4",
+      "clipped_samples": 715,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "fe316412c799bf109e120a872f56e31d0ec246e3d8c1c925197cadcd36bb5e03",
+  "clean_path": "1890605_deg7/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}

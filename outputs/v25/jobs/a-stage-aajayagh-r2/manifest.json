@@ -1,0 +1,57 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v25-a-stage-aajayagh-r2",
+  "code_commit": "15d67fef266eff90a48fa636fed602dc7ba21278",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-pcm-identity-r2/collected/a-identity/result.json",
+      "sha256": "54f6da86d85fe8cbdf89fb65eca0bf0ecd14b77dee4eb07a258254fb3659bc92"
+    }
+  ],
+  "source_hashes": {
+    "k0_regeneration_worker.py": "77addff37b7e17f812276603ed33a4b92115c68241af8d0a235e884aa040ee73",
+    "a_stage_worker.py": "5b966d2906daf8d6b1e22bdd61bbf28775f4aa0c363db8de12b51d7fe6bd12f0",
+    "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
+  },
+  "script_sha256": "237bdfd35400126b37e4d99d45423c521c3d9eea59c40fc3a4a8f7a82eecffe7",
+  "outputs": [],
+  "start_utc": "2026-11-15T12:35:59.355137+00:00",
+  "end_utc": null,
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": {
+    "error": "",
+    "invalid_kernels": [
+      "aajayagh/sc203-v25-a-stage-aajayagh-r1"
+    ],
+    "invalid_datasets": []
+  },
+  "timeout_s": 3600,
+  "attempt": 2,
+  "created_utc": "2026-11-15T12:35:14.997931+00:00",
+  "result_path": "a-stage/result.json",
+  "collect_roots": [
+    "a-stage",
+    "k0-stage"
+  ],
+  "collect_paths": [
+    "a-stage/result.json",
+    "a-stage/per_item.jsonl",
+    "a-stage/network-events.jsonl",
+    "k0-stage/result.json"
+  ],
+  "retry_of": "aajayagh/sc203-v25-a-stage-aajayagh-r1",
+  "version": 1,
+  "kernel_id": 145193708,
+  "failure_class": "platform",
+  "failure_detail": "Kaggle does not accept failed r1 kernel as input; no code executed."
+}

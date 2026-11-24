@@ -1,0 +1,223 @@
+{
+  "account": "hngnguynqucc",
+  "kernel_ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "pr5_timing_request": "C1-190",
+  "data_scope": "VAL_SELECTOR",
+  "claim_id": "H-C1",
+  "purpose": "Measure upstream PR5 on the 168 registered selector inputs",
+  "code_commit": "83ce298eac92c06251fcd123d2893c618c89d58a",
+  "script_sha256": "77764a39127b06e5de95c4de47b96790ffca5e58b145a087c9093fa09f82614f",
+  "timeout_s": 7200,
+  "planned_sources": 24,
+  "input_versions": {
+    "cementtttt/sc203-c3-v34-val-selector-stage24-r1": 1,
+    "lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1": 1,
+    "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110": 1
+  },
+  "result_path": "selector_pr5/manifest.json",
+  "collect_roots": [
+    "selector_pr5"
+  ],
+  "collect_paths": [
+    "selector_pr5/manifest.json",
+    "selector_pr5/hardware_check.json",
+    "selector_pr5/device_pair.json",
+    "selector_pr5/gate_child.json",
+    "selector_pr5/gate_spawn.json",
+    "selector_pr5/gate_parent.json"
+  ],
+  "device_report": "selector_pr5/device_pair.json",
+  "gate_parent_report": "selector_pr5/gate_parent.json",
+  "status": "COMPLETE",
+  "start_utc": "2026-11-23T07:06:36.986601+00:00",
+  "version": 1,
+  "kernel_id": 146821857,
+  "last_checked_utc": "2026-11-23T07:08:23.965074+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-23T07:08:23.965708+00:00",
+    "used_hours": 5.146198611111111,
+    "reserved_hours": 0.0,
+    "available_hours": 24.85380138888889
+  },
+  "remote_log": {
+    "kernel_ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r6",
+    "bytes": 810,
+    "sha256": "60250512a601435bbe1f9afebf4938cb4afde157ce4531cff09b3793426a57fd",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/collected/selector_pr5/a61c67f675be4c8bbf3e7e8738cd7c47_frozen_hardware_check.json",
+      "bytes": 643,
+      "sha256": "c40c611aba70cad4e6ec25e2ef60e441baf0ef1141d5d8a68b7cab5e7a1f6cb5"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/collected/selector_pr5/device_pair.json",
+      "bytes": 4178,
+      "sha256": "ff75f007acd50bd1e1dc2a45dd063573cd81f56d78b1d51ec2bd62fec9fe864d"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/collected/selector_pr5/gate_child.json",
+      "bytes": 935,
+      "sha256": "691032ab7bdccdffdecc9c8d1a87482785543fa2a4be39f3fca5b6827c0767d4"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/collected/selector_pr5/gate_parent.json",
+      "bytes": 1659,
+      "sha256": "db57d724e1c628b4acfaa41bacca25d987a1d578aba241ca54b6ed9cd41c8f33"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/collected/selector_pr5/gate_spawn.json",
+      "bytes": 331,
+      "sha256": "fd2f3d414fc9f8c32df70e6c5244871e22e913ab1be839c1eb6e35b4603c3fc8"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/collected/selector_pr5/hardware_check.json",
+      "bytes": 695,
+      "sha256": "715b1b496c5ce475cf132ec323a1203e077a362b1b85824f5ea6c863f0c5e845"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r6/collected/selector_pr5/manifest.json",
+      "bytes": 56323,
+      "sha256": "e977667e4ad966ca21e56a69fcadd4c9ba84c3a098b8b6c5dc1846edba98def4"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-23T07:08:30.101377+00:00",
+  "pr5_timing": {
+    "device_pair_status": "OBSERVED",
+    "attempt_id": "a61c67f675be4c8bbf3e7e8738cd7c47",
+    "device_pair_sha256": "ff75f007acd50bd1e1dc2a45dd063573cd81f56d78b1d51ec2bd62fec9fe864d",
+    "bound_outputs": [
+      "hardware_check.json"
+    ],
+    "diagnostic_gpu_hours": 0.005711473990555555,
+    "status": "ALLOCATION_MISMATCH",
+    "started_pr5": false,
+    "n_ready": 0,
+    "n_sources": 0,
+    "hardware_check_sha256": "715b1b496c5ce475cf132ec323a1203e077a362b1b85824f5ea6c863f0c5e845",
+    "allocation_check_s": 2.11480735,
+    "allocation_check_gpu_hours": 0.0011748929722222223,
+    "gate_child_status": "OBSERVED",
+    "gate_child_sha256": "691032ab7bdccdffdecc9c8d1a87482785543fa2a4be39f3fca5b6827c0767d4",
+    "gate_child_comparison": {
+      "pids": [
+        9,
+        10,
+        9,
+        65
+      ],
+      "roles": [
+        "observer_parent",
+        "observer_child",
+        "pr5_entry",
+        "gate_child"
+      ],
+      "masks_at_entry": [
+        null,
+        null,
+        null,
+        "0"
+      ],
+      "nvidia_masks_at_entry": [
+        "all",
+        "all",
+        "all",
+        "all"
+      ],
+      "same_executable": true,
+      "same_working_directory": true,
+      "same_torch_module": true,
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "mask_after_torch_import": "0",
+      "parent_cuda_uuids": [
+        "fe0821b6-d905-7c4e-4c6b-ab00a0c06d12",
+        "560e5aa8-39e4-d052-83c1-c1eb079f33ac"
+      ],
+      "observer_child_cuda_uuids": [
+        "fe0821b6-d905-7c4e-4c6b-ab00a0c06d12",
+        "560e5aa8-39e4-d052-83c1-c1eb079f33ac"
+      ],
+      "gate_cuda_uuids": [
+        "fe0821b6-d905-7c4e-4c6b-ab00a0c06d12"
+      ],
+      "gate_names": [
+        "Tesla T4"
+      ],
+      "gate_runtime_count": 1,
+      "started_unix_ns": 1795417650917372579,
+      "ended_unix_ns": 1795417652546786188,
+      "errors": {}
+    },
+    "gate_spawn_status": "OBSERVED",
+    "gate_spawn_sha256": "fd2f3d414fc9f8c32df70e6c5244871e22e913ab1be839c1eb6e35b4603c3fc8",
+    "mask_boundary": {
+      "parent_pid": 9,
+      "child_pid": 65,
+      "pr5_entry": null,
+      "before_spawn": {
+        "python": "0",
+        "libc": "0"
+      },
+      "child_exec": {
+        "status": "OBSERVED",
+        "values": [
+          "0"
+        ]
+      },
+      "child_python_entry": {
+        "python": "0",
+        "libc": "0"
+      },
+      "before_call_unix_ns": 1795417650857596664,
+      "after_call_unix_ns": 1795417652934586960
+    },
+    "gate_parent_status": "OBSERVED",
+    "gate_parent_sha256": "db57d724e1c628b4acfaa41bacca25d987a1d578aba241ca54b6ed9cd41c8f33",
+    "parent_profile_state": "released",
+    "parent_mapping_call_count": 0,
+    "parent_stage_masks": {
+      "pr5_entry": {
+        "python": null,
+        "libc": null
+      },
+      "before_run_path": {
+        "python": null,
+        "libc": null
+      },
+      "script_entry": {
+        "python": null,
+        "libc": null
+      },
+      "gate_entry": {
+        "python": null,
+        "libc": null
+      },
+      "allocation_start": {
+        "python": null,
+        "libc": null
+      },
+      "before_driver": {
+        "python": null,
+        "libc": null
+      },
+      "after_driver": {
+        "python": null,
+        "libc": null
+      },
+      "before_spawn": {
+        "python": null,
+        "libc": null
+      }
+    },
+    "last_parent_sample_matches_spawn": false,
+    "parent_before_allocation_s": 0.026254695,
+    "parent_before_allocation_gpu_hours": 1.4585941666666667e-05,
+    "unbound_manifest_sha256": "e977667e4ad966ca21e56a69fcadd4c9ba84c3a098b8b6c5dc1846edba98def4"
+  },
+  "gpu_hours": 0.006900952904444444,
+  "failure_cause": "ALLOCATION_MISMATCH"
+}

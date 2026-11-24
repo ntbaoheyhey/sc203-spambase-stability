@@ -1,0 +1,70 @@
+{
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-v25-a-stage-cementtttt-r3",
+  "code_commit": "99acc79c3359e9ba6fbce7f460d2762319b21221",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-pcm-identity-r2/collected/a-identity/result.json",
+      "sha256": "54f6da86d85fe8cbdf89fb65eca0bf0ecd14b77dee4eb07a258254fb3659bc92"
+    }
+  ],
+  "source_hashes": {
+    "k0_regeneration_worker.py": "77addff37b7e17f812276603ed33a4b92115c68241af8d0a235e884aa040ee73",
+    "a_stage_worker.py": "5b966d2906daf8d6b1e22bdd61bbf28775f4aa0c363db8de12b51d7fe6bd12f0",
+    "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
+  },
+  "script_sha256": "b8793d40587947b65803e8cfecf3d4212e109f767771569926d617b04160bb0a",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r3/collected/a-stage/network-events.jsonl",
+      "bytes": 472,
+      "sha256": "cb9bad49bb02be0d0c19526a8634d4ae2ba3a9d98ea3fbc60449347cbc4167ca"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r3/collected/a-stage/per_item.jsonl",
+      "bytes": 38762,
+      "sha256": "d5f0144cc3add60c9c16a8751f4a2aefd1e353230743e3b02ef6862a60aec9ce"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r3/collected/k0-stage/result.json",
+      "bytes": 1740,
+      "sha256": "6031a637f77b146f0c17236c18fa7529e570f00993e8eaa81af3fadb5ae76f65"
+    }
+  ],
+  "start_utc": "2026-11-15T12:38:40.655482+00:00",
+  "end_utc": "2026-11-15T13:34:40.276858+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP 502/503 exhausted 3 transport requests",
+  "timeout_s": 3600,
+  "attempt": 3,
+  "created_utc": "2026-11-15T12:36:54.298686+00:00",
+  "result_path": "a-stage/result.json",
+  "collect_roots": [
+    "a-stage",
+    "k0-stage"
+  ],
+  "collect_paths": [
+    "a-stage/result.json",
+    "a-stage/per_item.jsonl",
+    "a-stage/network-events.jsonl",
+    "k0-stage/result.json"
+  ],
+  "retry_of": "cementtttt/sc203-v25-a-stage-cementtttt-r2",
+  "version": 1,
+  "kernel_id": 145194085,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T13:34:38.061517+00:00",
+  "failure_class": "platform",
+  "verified_items_checkpoint": 31,
+  "counts_toward_code_attempt_limit": false
+}

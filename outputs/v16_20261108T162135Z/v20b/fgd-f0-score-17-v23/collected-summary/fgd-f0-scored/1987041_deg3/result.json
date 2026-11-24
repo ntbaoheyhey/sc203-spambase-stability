@@ -1,0 +1,69 @@
+{
+  "sample_id": "1987041_deg3",
+  "source_id": "1987041",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "punch"
+  ],
+  "prompt": "Make drums and hits sound more aggressive and tight.",
+  "clean_sha256": "683ac46bc40824f8d5f413937342921f47a399ac64497026c51219540ed9fa06",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5478979608080902,
+      "visqol": 3.758194153333333
+    },
+    "clean_condition": {
+      "ssim": 0.5478971885878994,
+      "visqol": 3.7581945233333336
+    },
+    "noise_condition": {
+      "ssim": 0.5478937622252243,
+      "visqol": 3.758285013333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1987041_deg3",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "10120cd82360fdb80c258329c2ba71f5bb3807066d8506bad3792c8b36c4f0fb",
+    "shared_perturbed_latent_sha256": "7964d2373581a14c8f42c71461625387e183460d740acbba622972e6963f0ac8",
+    "latent_noise_sha256": "ba7011ee6991075bf6ce0354412961a6dbad71ca7e395251e18994e9582663b3",
+    "input_sha256": "5d570d5e686155ae4729b06238d31d04de0e444b926997017070735dfe7b4b49",
+    "clean_condition_sha256": "99db24a31dcbc0f1e9562d5c44f2f7ebda647aa6faa53762bdedd01edfcc391f",
+    "noise_condition_sha256": "65faf95d6fb852227d2703addd0958283b3e36c6517dc117f800e10f60c9716f",
+    "input_rms": 0.13847294487555653,
+    "noise_condition_rms": 0.13847293873469854,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "8edfd607a2ad311a51c8ecd27f4760f908860a6eacc56c363f991a820ac974fd",
+    "prompt": "Make drums and hits sound more aggressive and tight.",
+    "rendered_hashes": {
+      "oracle": "94430a4f8b13be81d17e1edf4f73beeaea9f18e0b357dc64e22e9940313966cf",
+      "clean_condition": "9db5663e99b9bebafe553662a3f63330f68a16c134da324ef538e35c69d85d2e",
+      "noise_condition": "7a29e65023068ae20916edb1b9b0c72188c04b506fc3b87a28a2e51e30640da0"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

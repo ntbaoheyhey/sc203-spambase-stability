@@ -1,0 +1,65 @@
+{
+  "utc": "2026-11-11T22:46:28.977596+00:00",
+  "status": "PREPARED_PREMETRIC_DIRECTORY_RECOVERY",
+  "documents": {
+    "docs/v21/STATE.md": "bcbe0ced6ad4059b86d60b937cc827eba084aa6c296a1404b0ef492e35e1e2ae",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "e08c6c14af23d1b180156afe55d29a01a2e9803698d2ec4ed7437d2843b26b48",
+    "docs/v20/PROGRESS.md": "7694c9c3de685861115cb464eb5d5bc4f00b9e303c41a93f5142758cfc550812"
+  },
+  "failure": {
+    "path": "outputs/v16_20261108T162135Z/v20b/dft-f0-score-01-v23/collected-summary/final-score-launch/failure.json",
+    "sha256": "efd3a2fbbd309ce4dd02420367b7a7803a4996b82128b432b9a1686eb60508b6"
+  },
+  "partial_failure": {
+    "path": "outputs/v16_20261108T162135Z/v20b/dft-f0-score-01-v23/collected-summary/dft-f0-scored/failure.json",
+    "sha256": "1e68caf26646f7cceacea272c7a1599c345f39e9d6c6af8fa0b9c35129de7e42"
+  },
+  "diagnosis": "Missing /kaggle/temp parent in new learned=False scoring sessions; original learned baseline setup created it incidentally.",
+  "new_metric_calls_before_failure": 0,
+  "evidence_limit": "Zero completed samples plus exact traceback and certified source order before any score_sample. Original partial outputs preserved; no full inventory claim.",
+  "remedy": "Create /kaggle/temp recursively in the launch entry only; numerical payload and spec remain byte-identical.",
+  "jobs": [
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/dft-f0-score-01-r1-v23",
+      "account": "lquangnhtt",
+      "original_spec": {
+        "path": "outputs/v16_20261108T162135Z/v20b/dft-f0-score-01-v23/spec.json",
+        "sha256": "d23dd8419b41bea4adcbe24ba3a7b3bcb6a4d61fc05a68b5958a459aa36b9d40"
+      },
+      "recovery_attempt": 1,
+      "original_payload_sha256": "22f9e4d2d60907ad84d4879dd4614625f50a5916c0e87f58ba9e75f48c737c73",
+      "new_payload_sha256": "22f9e4d2d60907ad84d4879dd4614625f50a5916c0e87f58ba9e75f48c737c73",
+      "scientific_source_and_spec_bytes_identical": true,
+      "supersedes_unsubmitted": false,
+      "source_refs": [
+        "lquangnhtt/sc203-v20-dft-f0-render-01-v23-20261110",
+        "lquangnhtt/sc203-v20-dft-f0-cpu-r1-v22-20261110",
+        "lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110"
+      ]
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/fgd-f0-score-01-temp-v23",
+      "account": "vientaifjs",
+      "original_spec": {
+        "path": "outputs/v16_20261108T162135Z/v20b/fgd-f0-score-01-dist-v23/spec.json",
+        "sha256": "b4aea9b65b1ec48e26aa3b480f5fc12591ad397be74cc1febcdab276548f7277"
+      },
+      "recovery_attempt": 0,
+      "original_payload_sha256": "dc62f95aa714c0f46459033720e29d287c8b015dbcca75a38a96d25926b84b6e",
+      "new_payload_sha256": "dc62f95aa714c0f46459033720e29d287c8b015dbcca75a38a96d25926b84b6e",
+      "scientific_source_and_spec_bytes_identical": true,
+      "supersedes_unsubmitted": true,
+      "source_refs": [
+        "lquangnhtt/sc203-v20-fgd-f0-render-01-v23-20261110",
+        "lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110",
+        "lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110"
+      ]
+    }
+  ],
+  "access_plan": "outputs/v16_20261108T162135Z/v23/f0-score-temp-recovery-v1/score-access-plan.json",
+  "local_tests_executed": 0,
+  "submissions": 0,
+  "metrics": 0,
+  "gpu_hours": 0
+}

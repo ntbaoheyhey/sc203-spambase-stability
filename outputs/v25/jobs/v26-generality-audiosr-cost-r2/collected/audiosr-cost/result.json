@@ -1,0 +1,179 @@
+{
+  "status": "COMPLETE_AUDIOSR_COST_PROBE",
+  "utc": "2026-11-18T10:50:05.914518+00:00",
+  "model_calls": 1,
+  "metric_calls": 0,
+  "official_test_accessed": false,
+  "quality_verdict": "NOT_MEASURED",
+  "source_hashes": {
+    "audiosr_cost_worker.py": "4bfcd53ee622588d7c6cb86a3af8f29d516b9a915f76f602ff899a5c27e51de0",
+    "audiosr_cost_model.py": "74a0d61594154cfd1c8d6e9b975c8099eeb9a8de283dad503dc86b1dae77e60d",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+  },
+  "environment_result_sha256": "2c6f295aef80e6c104e68784003d30825f14e796c7ec547a22cf89575e5b290c",
+  "archive_verified": {
+    "path": "runtime.tar.gz",
+    "sha256": "e9572207e297b9c95d60279d331a75c356a8158f34f85ea05b8977caae03920c",
+    "bytes": 2923367519
+  },
+  "upstream_source_hashes_verified": 101,
+  "input_download": {
+    "path": "/kaggle/working/audiosr-cost/X.flac",
+    "sha256": "491387fe579d11dbf3420a9b7da17272db702ccd28cf9afa621153c2cff8b009",
+    "bytes": 1904675
+  },
+  "checkpoint_download": {
+    "path": "/kaggle/working/audiosr-runtime/pytorch_model.bin",
+    "sha256": "8a3506b9619ed32435ce2c115604750c7bddb5ad8502be7b1a3131bde878aa01",
+    "bytes": 6178189563
+  },
+  "setup_wall_s": 482.120439381,
+  "model_result": {
+    "status": "COMPLETE_AUDIOSR_COST_PROBE",
+    "utc": "2026-11-18T10:58:14.916971+00:00",
+    "model_calls": 1,
+    "metric_calls": 0,
+    "quality_verdict": "NOT_MEASURED",
+    "official_test_accessed": false,
+    "source_id": "1430325",
+    "selected_from": "first locked K1+ TRAIN source; not quality-ranked",
+    "settings": {
+      "dtype": "float32",
+      "device": "cuda:0",
+      "seed": 42,
+      "ddim_steps": 50,
+      "guidance_scale": 3.5,
+      "ddim_eta": 1.0,
+      "n_gen": 1,
+      "use_plms": false,
+      "chunk_seconds": 15,
+      "overlap_seconds": 2,
+      "autocast": false,
+      "tf32": false,
+      "matmul_precision": "highest",
+      "cpu_threads": 2,
+      "cost_gate": {
+        "first_chunk_wall_s_max": 180,
+        "peak_reserved_bytes_max": 15032385536
+      }
+    },
+    "source_commit": "d312fbab9f0e94087d9f2802d03cf184353cc805",
+    "runtime": {
+      "python": "3.10.19 (main, Nov 19 2025, 22:43:44) [Clang 21.1.4 ]",
+      "torch": "2.1.2+cu118",
+      "torchaudio": "2.1.2+cu118",
+      "numpy": "1.23.5",
+      "cuda": "11.8",
+      "cudnn": 8700,
+      "device": "Tesla T4",
+      "total_memory_bytes": 15636037632,
+      "used_gpu_indices": [
+        0
+      ],
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": true,
+      "cudnn_allow_tf32": false,
+      "matmul_allow_tf32": false,
+      "float32_matmul_precision": "highest",
+      "cpu_threads": 2
+    },
+    "phase": "finished",
+    "state_keys": [
+      {
+        "missing": [],
+        "unexpected": []
+      }
+    ],
+    "model_load_s": 26.510848285000066,
+    "load_peak_allocated_bytes": 6224842752,
+    "load_peak_reserved_bytes": 6308233216,
+    "input_preprocessing_s": 0.37256398900001386,
+    "input_chunk_float32_sha256": "3981f5eb66410614a539747ec71f2e16e02b566830864d04458423502973b315",
+    "input_flac_sha256": "491387fe579d11dbf3420a9b7da17272db702ccd28cf9afa621153c2cff8b009",
+    "batch_shapes": {
+      "waveform": [
+        1,
+        1,
+        737280
+      ],
+      "stft": [
+        1,
+        1536,
+        1024
+      ],
+      "log_mel_spec": [
+        1,
+        1536,
+        256
+      ],
+      "waveform_lowpass": [
+        1,
+        1,
+        737280
+      ],
+      "lowpass_mel": [
+        1,
+        1536,
+        256
+      ]
+    },
+    "raw_generated_shape": [
+      1,
+      1,
+      737296
+    ],
+    "first_chunk_wall_s": 71.01011066400008,
+    "peak_allocated_bytes": 15012999680,
+    "peak_reserved_bytes": 15315501056,
+    "audio_output": {
+      "path": "probe.wav",
+      "sha256": "8bc861602eea4b94e1f19d4cd7cebd24d1081928d2b09094721fad4d7514bce9",
+      "bytes": 2880080,
+      "sample_rate": 48000,
+      "frames": 720000,
+      "channels": 1,
+      "subtype": "FLOAT"
+    },
+    "cheap_gate": {
+      "first_chunk_wall_le_180s": true,
+      "peak_reserved_le_14GiB": false,
+      "finite_float32_full_chunk": true,
+      "complete_checkpoint_state": true,
+      "all_pass": false
+    },
+    "feasibility": "NOT_CHEAP_AT_LOCKED_SETTINGS",
+    "wall_s": 114.821799392
+  },
+  "child_returncode": 0,
+  "wall_s": 606.277836244,
+  "gpu_h": 0.33682102013555554,
+  "gpu_h_scope": "Dual-T4 session wall x2; model uses only cuda:0",
+  "registry_sha256": "2a94cfc53dba6483ec91306effb6b7722a6460e7f3a5db1c4cc080a120dbeabb",
+  "files": [
+    {
+      "path": "RUN_REGISTRY.csv",
+      "sha256": "2a94cfc53dba6483ec91306effb6b7722a6460e7f3a5db1c4cc080a120dbeabb",
+      "bytes": 1560
+    },
+    {
+      "path": "model-progress.json",
+      "sha256": "2404909cfb427a9c5aec5fa0b688636da227a34e14d08cf2daedd981155f890e",
+      "bytes": 2116
+    },
+    {
+      "path": "model-result.json",
+      "sha256": "aea414dafd2ab04f754a7a9c7d67f8866ecf7d2f63a9caed8d2b6a647b732ac6",
+      "bytes": 2800
+    },
+    {
+      "path": "model-spec.json",
+      "sha256": "74133cee6d3d099ac758a4ead7aa9465bd95dce6692f8f6678110651f917843e",
+      "bytes": 15262
+    },
+    {
+      "path": "model.log",
+      "sha256": "073ca763051382bf84fefdae74d5731f78e4cf9051980a3058759dfc460a1a91",
+      "bytes": 4799
+    }
+  ]
+}

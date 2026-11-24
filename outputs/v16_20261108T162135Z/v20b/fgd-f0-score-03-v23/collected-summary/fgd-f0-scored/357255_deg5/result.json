@@ -1,0 +1,70 @@
+{
+  "sample_id": "357255_deg5",
+  "source_id": "357255",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "stereo",
+    "dark"
+  ],
+  "prompt": "Smooth out the highs with deeper low-end support. Make the audio feel more spacious and open.",
+  "clean_sha256": "039731a1915d01382f688abb700bdf1ab9249af607ebe3bcbc72a26e28ed7477",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5267558631028899,
+      "visqol": 3.428538603333333
+    },
+    "clean_condition": {
+      "ssim": 0.5267619008157292,
+      "visqol": 3.4299854466666666
+    },
+    "noise_condition": {
+      "ssim": 0.5267511839997806,
+      "visqol": 3.4299702533333334
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "357255_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "f5d5bd1006dc58569b20ea9e4ac58a5d5f449ae535326c8adb7e7a1206531a17",
+    "shared_perturbed_latent_sha256": "59c92b1cbf466300fe1858617fe5c1c392b7cd623d72863a649a24b1611e9005",
+    "latent_noise_sha256": "fa8d1d20dde9dde14c9688593c196820b02c0dec2370c7dc7335aa05da8caa0f",
+    "input_sha256": "cd56e74fb8228cd3a1560611a3848517c6b92e89255887642be0e918304342d6",
+    "clean_condition_sha256": "9900a9ede88135f6cb95a4400a5760d96087528c3c9f51247ec78e52c5f57812",
+    "noise_condition_sha256": "f861607ccb970ba45b86853cbc781066ff452112d4fbb4a4259394fccf244686",
+    "input_rms": 0.11982516915386462,
+    "noise_condition_rms": 0.11982516880096926,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "e7f95e378087b16e6a121c628b3d4a9663c9ea4605d47d4c948bf0d1b97989a3",
+    "prompt": "Smooth out the highs with deeper low-end support. Make the audio feel more spacious and open.",
+    "rendered_hashes": {
+      "oracle": "23bc60875d4446dee520eeeb4bc45c0e119884264f47be471b1957996571fdd7",
+      "clean_condition": "9ea58a6f101a2b3d0b8005a0229234190311c84dd23ef16aa9c0b02044fe6040",
+      "noise_condition": "e8c1b0e8a2c4022f8f90e018ef688b074421d9cbcc6175b52d7384deacba97bf"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

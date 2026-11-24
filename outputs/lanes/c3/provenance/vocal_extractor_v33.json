@@ -1,0 +1,37 @@
+{
+  "status": "PINNED_BEFORE_D3_OUTCOMES",
+  "model": "htdemucs",
+  "version": "4.0.1",
+  "checkpoint": "955717e8-8726e21a.th",
+  "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+  "shifts": 0,
+  "seed": 20261118,
+  "split": true,
+  "overlap": 0.25,
+  "segment_seconds": 7.8,
+  "precision": "float32",
+  "autocast": false,
+  "tf32_matmul": false,
+  "tf32_cudnn": false,
+  "cudnn_benchmark": false,
+  "normalization": "mono_mean_std",
+  "output_clamp": false,
+  "support": [
+    0,
+    1320960
+  ],
+  "sample_rate": 44100,
+  "reference": "same pinned separator on C",
+  "primary_metric": "msrkit_mmsnr_48k",
+  "reference_kind": "separator_pseudo_reference",
+  "source_files_sha256": {
+    "extractors.py": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991",
+    "separator_pins.json": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c",
+    "separator_sources.json": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c"
+  },
+  "separator_adapter_sha256": "98ea9bb791e87a2a00ae658bf5e22b2dff152850d882b1ef97284b7cb1e4a59e",
+  "c4_evidence_commit": "077297c79ddb55b9dbada464b8ca421fc006b351",
+  "execution_policy": "Separate vocal scoring process from PQ/CLAP; do not alter their RNG or backend state",
+  "warning": "Shared separator bias; not true stems or perceptual robot labels",
+  "correction": "C4-047 prose shifts1/seed0 differs from both pinned source and smoke settings; retain measured shifts0/seed20261118"
+}

@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-10T17:34:43.815665+00:00",
+  "failure_type": "LOCAL_COLLECTOR_ACCOUNT_LOCK_STARVATION",
+  "recovery_number": 1,
+  "processes": [
+    "92377 10534    50:31 /bin/zsh -lc for n in 1 2 3 4; do KAGGLE_CONFIG_DIR=<HOME>/.config/sc203 .qa/v15-remote/bin/python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-$n; done",
+    "92453 92377    50:28 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2"
+  ],
+  "transport_first": {
+    "utc": "2026-11-10T16:44:16.822962+00:00",
+    "account": "lquangnhtt",
+    "operation": "authenticate",
+    "endpoint": "/v1/security.OAuthService/IntrospectToken",
+    "method": "POST",
+    "http_status": 200,
+    "automatic_retries": 0
+  },
+  "transport_last": {
+    "utc": "2026-11-10T17:34:43.408473+00:00",
+    "account": "lquangnhtt",
+    "operation": "v20_collect_terminal_output",
+    "endpoint": "signed_storage_v20_collect_terminal_output",
+    "method": "GET",
+    "http_status": 200,
+    "automatic_retries": 0
+  },
+  "transport_calls": 5295,
+  "diagnosis": "Old collector holds account lock through thousands of serial TLS sessions without status polls. Downloads are advancing; remote job has not failed.",
+  "recovery": "Replace only diagnosed local collection loop once, reuse existing targets, preserve interrupted partials, pooled HTTP and same-session status reads every 180 seconds. Never resubmit or recompute metrics.",
+  "scientific_worker_changed": false
+}

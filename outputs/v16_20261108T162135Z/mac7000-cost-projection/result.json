@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-08T23:23:36.486379+00:00",
+  "status": "PROJECTION_NOT_A_RUN",
+  "observed_clips": 474,
+  "observed_unique_sources": 474,
+  "observed_hardware": {
+    "chip": "Apple M3 Pro",
+    "physical_memory_bytes": 38654705664
+  },
+  "observed_mps_parameters": {
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1,
+    "seed": 0,
+    "seconds": 30,
+    "transformer_autocast": "float16",
+    "vae_text": "float32",
+    "positional": "float32 MPS only"
+  },
+  "observed_loop_seconds": {
+    "mean": 9.756481609628727,
+    "median": 9.585762833499984,
+    "minimum": 9.268962875000398,
+    "maximum": 14.775033957999767
+  },
+  "observed_inference_wall_seconds": 4677.327429958999,
+  "observed_cpu_metrics_wall_seconds": 2646.5049262500006,
+  "observed_peak_process_rss_bytes": 7383416832,
+  "process_rss_is_not_total_unified_or_MPS_memory": true,
+  "projected_clips": 7000,
+  "projected_inference_hours": 19.1873488101928,
+  "projected_cpu_metrics_hours": 10.856501689961323,
+  "projected_serial_inference_and_metrics_hours": 30.043850500154125,
+  "four_pcm16_branches_payload_bytes": 148061760000,
+  "sonicmaster_and_vae_float32_array_payload_bytes": 147947520000,
+  "source_receipts": [
+    {
+      "path": "outputs/v15_20261107T234821Z/mps-shard-s1/result-20261108T065425Z.json",
+      "sha256": "44aee777524130a7be0a6c5ea2e9b483bf2c691c1af90b8f0b6f22ff81d02efc"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/mps-shard-s2/result-20261108T061434Z.json",
+      "sha256": "99797d0bed7f8a7fa2dfcf40656eafd865ad18e0be89ccf1be41b91e4410b618"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/r2-alt-cpu-metrics/result.json",
+      "sha256": "26f6ae08bc376c2346b430bce5f97b8625011de73b617595f933beec19aa973f"
+    }
+  ],
+  "exclusions": [
+    "download",
+    "new 7000-source inventory/hash validation",
+    "whole-corpus FAD/statistics",
+    "B1 branches and selection",
+    "listening",
+    "thermal/sleep interruptions",
+    "training"
+  ],
+  "precision_limitation": "MPS transformer autocast float16 with float32 VAE/text/position patch; not run1400 float32 T4 parity.",
+  "new_model_calls": 0,
+  "new_metric_calls": 0,
+  "waveform_payload_reads": 0,
+  "new_gpu_hours": 0
+}

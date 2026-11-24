@@ -1,0 +1,23 @@
+test_mask_nested_and_repeatable (test_intelligibility.IntelligibilityTests.test_mask_nested_and_repeatable) ... ok
+test_unicode_and_known_edits (test_intelligibility.IntelligibilityTests.test_unicode_and_known_edits) ... ok
+test_corrupt_checkpoint_rejected (test_asr_resume.ResumeTests.test_corrupt_checkpoint_rejected) ... ok
+test_duplicate_identity_rejected (test_asr_resume.ResumeTests.test_duplicate_identity_rejected) ... ok
+test_exact_real_checkpoint (test_asr_resume.ResumeTests.test_exact_real_checkpoint) ... FAIL
+test_order_and_reference_scope (test_asr_resume.ResumeTests.test_order_and_reference_scope) ... ok
+
+======================================================================
+FAIL: test_exact_real_checkpoint (test_asr_resume.ResumeTests.test_exact_real_checkpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/kaggle/working/test_asr_resume.py", line 15, in test_exact_real_checkpoint
+    out=Path(temp);rows,mapping,timings,refs,languages=load_resume(self.spec,out)
+                                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/kaggle/working/asr_resume.py", line 21, in load_resume
+    assert hashlib.sha256(text.encode()).hexdigest()==resume['file_hashes'][name]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.119s
+
+FAILED (failures=1)

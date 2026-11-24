@@ -1,0 +1,4536 @@
+{
+  "n_trials": 150,
+  "trials": [
+    {
+      "number": 0,
+      "search": {
+        "variant": "C",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.28854166666666664,
+      "pq_delta": 0.051378071308135986,
+      "metrics": {
+        "mel_ssim": 0.8049898860113311,
+        "mr_stft": 0.7037051337524083,
+        "lsd": 10.735182458513652,
+        "si_sdr": 6.061164783156021,
+        "pq": 7.832135155797005,
+        "fad_clap": 0.21846046708793243
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-000.csv",
+        "sha256": "18690422e2656dcbc88ee344c81bc7fd276f26878c9b16bdcbfad99701c0cb1a"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 1,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-001.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 2,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-002.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 3,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-003.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 4,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.265625,
+      "pq_delta": 0.0503135621547699,
+      "metrics": {
+        "mel_ssim": 0.816216912673597,
+        "mr_stft": 0.6999521032455676,
+        "lsd": 10.150280174250192,
+        "si_sdr": 6.8124457404579015,
+        "pq": 7.831070646643639,
+        "fad_clap": 0.1665441947531069
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-004.csv",
+        "sha256": "29b8bccee49a1c35ffc32def1a4a2cdf9cec73943e644d71ba2bdfa2018652ff"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 5,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.29583333333333334,
+      "pq_delta": 0.0491870641708374,
+      "metrics": {
+        "mel_ssim": 0.8058564832206645,
+        "mr_stft": 0.7071883303538198,
+        "lsd": 10.733740140614167,
+        "si_sdr": 6.180031049759341,
+        "pq": 7.829944148659706,
+        "fad_clap": 0.2170275629528543
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-005.csv",
+        "sha256": "5f53dc0ddcfe7f70e7d4d4964248b9dfb7e817a67d1dec8a033babeacc922da8"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 6,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-006.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 7,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-007.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 8,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-008.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 9,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-009.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 10,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.1,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.36875,
+      "pq_delta": 0.03318425267934799,
+      "metrics": {
+        "mel_ssim": 0.7790637425234423,
+        "mr_stft": 0.7082469052053314,
+        "lsd": 10.926364770573063,
+        "si_sdr": 5.829856250869174,
+        "pq": 7.813941337168217,
+        "fad_clap": 0.206357129565388
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-010.csv",
+        "sha256": "7d325fa5e617e45e325721596d1fbaa48d5e7f111a4946fa87a3181c39bd57c3"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 11,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-011.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 12,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-012.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 13,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-013.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 14,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-014.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 15,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-015.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 16,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-016.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 17,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-017.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 18,
+      "search": {
+        "variant": "C",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.2895833333333333,
+      "pq_delta": 0.050718702375888824,
+      "metrics": {
+        "mel_ssim": 0.8054914143739549,
+        "mr_stft": 0.7067939891852673,
+        "lsd": 10.729292056925171,
+        "si_sdr": 6.106975139773141,
+        "pq": 7.8314757868647575,
+        "fad_clap": 0.21653160839061958
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-018.csv",
+        "sha256": "d8f98bdd433395da8526e56bd2cd29c09a417d525f65a8797682b19d2c0dbe7d"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 19,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-019.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 20,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-020.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 21,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-021.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 22,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-022.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 23,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-023.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 24,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-024.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 25,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-025.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 26,
+      "search": {
+        "variant": "C",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.29375,
+      "pq_delta": 0.05524680018424988,
+      "metrics": {
+        "mel_ssim": 0.8139478198662282,
+        "mr_stft": 0.7130171236560384,
+        "lsd": 10.77408491902608,
+        "si_sdr": 6.3224945254108516,
+        "pq": 7.836003884673119,
+        "fad_clap": 0.21486510767091171
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-026.csv",
+        "sha256": "82146e7fceeca5eba8944fa2db90bc6301342e1da802d9efe4f5cd7e0024d7d0"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 27,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-027.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 28,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.1,
+        "l2": 0,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-028.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 29,
+      "search": {
+        "variant": "C",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.284375,
+      "pq_delta": 0.04375804215669632,
+      "metrics": {
+        "mel_ssim": 0.8070562060969461,
+        "mr_stft": 0.7004353364568767,
+        "lsd": 10.503036612658972,
+        "si_sdr": 5.780629498696589,
+        "pq": 7.824515126645565,
+        "fad_clap": 0.20375517078387229
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-029.csv",
+        "sha256": "0569bb9e8bdd6a107a8f2418491d829cbf4bbe54767075ef77a16f1b1727a6ba"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 30,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-030.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 31,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-031.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 32,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-032.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 33,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-033.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 34,
+      "search": {
+        "variant": "C",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.284375,
+      "pq_delta": 0.04375804215669632,
+      "metrics": {
+        "mel_ssim": 0.8070562060969461,
+        "mr_stft": 0.7004353364568767,
+        "lsd": 10.503036612658972,
+        "si_sdr": 5.780629498696589,
+        "pq": 7.824515126645565,
+        "fad_clap": 0.20375517078387229
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-034.csv",
+        "sha256": "0569bb9e8bdd6a107a8f2418491d829cbf4bbe54767075ef77a16f1b1727a6ba"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 35,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-035.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 36,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-036.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 37,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.1,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.3229166666666667,
+      "pq_delta": 0.05282295495271683,
+      "metrics": {
+        "mel_ssim": 0.7913963041392456,
+        "mr_stft": 0.7090014305923342,
+        "lsd": 10.807208317021479,
+        "si_sdr": 5.220036981373333,
+        "pq": 7.8335800394415855,
+        "fad_clap": 0.19362497889804764
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-037.csv",
+        "sha256": "0059f1b1d4cf3eb860a1fe7f781a8a917863a46de06a7b2a940680ca1f23c1e3"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 38,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-038.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 39,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-039.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 40,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-040.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 41,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-041.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 42,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-042.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 43,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-043.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 44,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-044.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 45,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-045.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 46,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-046.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 47,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.1,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.36875,
+      "pq_delta": 0.03318425267934799,
+      "metrics": {
+        "mel_ssim": 0.7790637425234423,
+        "mr_stft": 0.7082469052053314,
+        "lsd": 10.926364770573063,
+        "si_sdr": 5.829856250869174,
+        "pq": 7.813941337168217,
+        "fad_clap": 0.206357129565388
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-047.csv",
+        "sha256": "7d325fa5e617e45e325721596d1fbaa48d5e7f111a4946fa87a3181c39bd57c3"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 48,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-048.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 49,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-049.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 50,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-050.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 51,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-051.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 52,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-052.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 53,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-053.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 54,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-054.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 55,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.1,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-055.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 56,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-056.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 57,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-057.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 58,
+      "search": {
+        "variant": "C",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.29375,
+      "pq_delta": 0.05524680018424988,
+      "metrics": {
+        "mel_ssim": 0.8139478198662282,
+        "mr_stft": 0.7130171236560384,
+        "lsd": 10.77408491902608,
+        "si_sdr": 6.3224945254108516,
+        "pq": 7.836003884673119,
+        "fad_clap": 0.21486510767091171
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-058.csv",
+        "sha256": "82146e7fceeca5eba8944fa2db90bc6301342e1da802d9efe4f5cd7e0024d7d0"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 59,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-059.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 60,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-060.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 61,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-061.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 62,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-062.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 63,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-063.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 64,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-064.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 65,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.1,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-065.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 66,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-066.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 67,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.3364583333333333,
+      "pq_delta": 0.04381246119737625,
+      "metrics": {
+        "mel_ssim": 0.7926941246955697,
+        "mr_stft": 0.7161214989226283,
+        "lsd": 10.933623740182728,
+        "si_sdr": 5.5977077227137535,
+        "pq": 7.824569545686245,
+        "fad_clap": 0.19967086295489644
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-067.csv",
+        "sha256": "c471afa3ef3c4d05bf87235e128b4105105457072791ad338affefd9f6203c27"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 68,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-068.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 69,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-069.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 70,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-070.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 71,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-071.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 72,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-072.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 73,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-073.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 74,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-074.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 75,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-075.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 76,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-076.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 77,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.38229166666666664,
+      "pq_delta": 0.04049578309059143,
+      "metrics": {
+        "mel_ssim": 0.7813956399748376,
+        "mr_stft": 0.7340045694891093,
+        "lsd": 11.145080518658602,
+        "si_sdr": 5.454349949501973,
+        "pq": 7.82125286757946,
+        "fad_clap": 0.20897367614838525
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-077.csv",
+        "sha256": "9c5fe715fbba893d75684d01a914e1a2dd47571aea41f155f938be2d6c3464de"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 78,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-078.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 79,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.1,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-079.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 80,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-080.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 81,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-081.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 82,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-082.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 83,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-083.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 84,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-084.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 85,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-085.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 86,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-086.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 87,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-087.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 88,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-088.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 89,
+      "search": {
+        "variant": "C",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.2760416666666667,
+      "pq_delta": 0.041883617639541626,
+      "metrics": {
+        "mel_ssim": 0.8089393595159055,
+        "mr_stft": 0.6982429884667052,
+        "lsd": 10.384746793680247,
+        "si_sdr": 5.861910989463677,
+        "pq": 7.82264070212841,
+        "fad_clap": 0.19793890396127634
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-089.csv",
+        "sha256": "699822ed173ec04f00aef8a2d5a94134ed64c60bc6521a5a4c1f5d828d94cb82"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 90,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-090.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 91,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-091.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 92,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-092.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 93,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-093.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 94,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-094.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 95,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.1,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-095.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 96,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-096.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 97,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-097.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 98,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-098.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 99,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-099.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 100,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-100.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 101,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-101.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 102,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-102.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 103,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-103.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 104,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-104.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 105,
+      "search": {
+        "variant": "C",
+        "family": "GBM",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.29375,
+      "pq_delta": 0.05524680018424988,
+      "metrics": {
+        "mel_ssim": 0.8139478198662282,
+        "mr_stft": 0.7130171236560384,
+        "lsd": 10.77408491902608,
+        "si_sdr": 6.3224945254108516,
+        "pq": 7.836003884673119,
+        "fad_clap": 0.21486510767091171
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-105.csv",
+        "sha256": "82146e7fceeca5eba8944fa2db90bc6301342e1da802d9efe4f5cd7e0024d7d0"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 106,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-106.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 107,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.1,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-107.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 108,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-108.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 109,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-109.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 110,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-110.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 111,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-111.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 112,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-112.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 113,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-113.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 114,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-114.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 115,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-115.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 116,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-116.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 117,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-117.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 118,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-118.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 119,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-119.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 120,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 1
+      },
+      "objective": 0.33749999999999997,
+      "pq_delta": 0.029515616595745087,
+      "metrics": {
+        "mel_ssim": 0.7871079372775478,
+        "mr_stft": 0.7135049136990143,
+        "lsd": 11.04444721123651,
+        "si_sdr": 6.75852226294746,
+        "pq": 7.810272701084614,
+        "fad_clap": 0.21149927147524628
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-120.csv",
+        "sha256": "1df1e2773a541692f69490d10938930bf70f60706e9c4816552218f59002d030"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 121,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-121.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 122,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-122.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 123,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-123.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 124,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-124.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 125,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-125.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 126,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-126.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 127,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-127.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 128,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-128.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 129,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-129.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 130,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-130.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 131,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-131.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 132,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-132.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 133,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-133.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 134,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-134.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 135,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-135.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 136,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-136.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 137,
+      "search": {
+        "variant": "C",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.30104166666666665,
+      "pq_delta": 0.04364754259586334,
+      "metrics": {
+        "mel_ssim": 0.8197503060527781,
+        "mr_stft": 0.7101939083546353,
+        "lsd": 10.38831035951534,
+        "si_sdr": 6.206500226597061,
+        "pq": 7.824404627084732,
+        "fad_clap": 0.1706236881899923
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-137.csv",
+        "sha256": "9b2627b6e55d3132f517eb11445dcf4a4ff367c076f9e96a6e55141a079c76f2"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 138,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-138.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 139,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-139.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 140,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.01,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-140.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 141,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-141.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 142,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-142.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 143,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-143.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 144,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.1,
+        "l2": 0.1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-144.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 145,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1,
+        "leaves": 7,
+        "lr_gbm": 0.05,
+        "l2": 1,
+        "hidden": "32",
+        "lr_mlp": 0.01,
+        "reg_mlp": 1
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-145.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 146,
+      "search": {
+        "variant": "G",
+        "family": "GBM",
+        "features": "+CLAP",
+        "alpha_max": 1.25,
+        "leaves": 15,
+        "lr_gbm": 0.1,
+        "l2": 0,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-146.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 147,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+prompt",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0.1,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-147.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 148,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "spec-stats",
+        "alpha_max": 1.25,
+        "leaves": 7,
+        "lr_gbm": 0.01,
+        "l2": 1,
+        "hidden": "32,16",
+        "lr_mlp": 0.01,
+        "reg_mlp": 0.01
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-148.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    },
+    {
+      "number": 149,
+      "search": {
+        "variant": "G",
+        "family": "MLP",
+        "features": "+CLAP",
+        "alpha_max": 1,
+        "leaves": 31,
+        "lr_gbm": 0.05,
+        "l2": 0,
+        "hidden": "16",
+        "lr_mlp": 0.001,
+        "reg_mlp": 0.0001
+      },
+      "objective": 0.24895833333333336,
+      "pq_delta": 0.05239533632993698,
+      "metrics": {
+        "mel_ssim": 0.8670963922670225,
+        "mr_stft": 0.704701010010194,
+        "lsd": 9.664882455710913,
+        "si_sdr": 7.053337724355536,
+        "pq": 7.833152420818806,
+        "fad_clap": 0.13242326923194436
+      },
+      "prediction": {
+        "path": "outputs/v12_20261107T142957Z/pilot-trial-149.csv",
+        "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+      },
+      "status": "COMPLETE"
+    }
+  ],
+  "best": {
+    "number": 1,
+    "search": {
+      "variant": "G",
+      "family": "MLP",
+      "features": "+CLAP",
+      "alpha_max": 1,
+      "leaves": 7,
+      "lr_gbm": 0.05,
+      "l2": 0,
+      "hidden": "16",
+      "lr_mlp": 0.01,
+      "reg_mlp": 0.0001
+    },
+    "objective": 0.24895833333333336,
+    "pq_delta": 0.05239533632993698,
+    "metrics": {
+      "mel_ssim": 0.8670963922670225,
+      "mr_stft": 0.704701010010194,
+      "lsd": 9.664882455710913,
+      "si_sdr": 7.053337724355536,
+      "pq": 7.833152420818806,
+      "fad_clap": 0.13242326923194436
+    },
+    "prediction": {
+      "path": "outputs/v12_20261107T142957Z/pilot-trial-001.csv",
+      "sha256": "c64dc8605d0ac27d6fe02c00a183c90d11a0219ad4630ac3bbea3d916eb48f8e"
+    },
+    "status": "COMPLETE"
+  },
+  "heldout_scored": false
+}

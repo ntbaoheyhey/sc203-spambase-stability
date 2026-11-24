@@ -1,0 +1,92 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v25-a-stage-aajayagh-r4",
+  "code_commit": "4addff556dc6fe8ca30ed62ec07cc37a52282ce3",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-pcm-identity-r2/collected/a-identity/result.json",
+      "sha256": "54f6da86d85fe8cbdf89fb65eca0bf0ecd14b77dee4eb07a258254fb3659bc92"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_aajayagh.json",
+      "sha256": "3d1e3715d96fa47adc894353da6a5d8defefca1c3ca828861c64d3b8742c9173"
+    },
+    {
+      "ref": "outputs/v25/provenance/a_checkpoint_aajayagh.json",
+      "sha256": "d5c992e024b776af556719b8a6835894a35bf8f9ccdc64cc416724d5f0f704ae"
+    }
+  ],
+  "source_hashes": {
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "a_stage_worker.py": "bf7feaf551b6a735788fd0de9aa7f148444bbf83cb1302fce1ee0f6ddda340f3",
+    "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3",
+    "test_transport_resume.py": "607287163ddf446d9537f21ebf9bd6f4280d2f6293ec9a7b2b2eecb56ca46c77"
+  },
+  "script_sha256": "1e123a6e5014001c146326d84fc11b49db7aec4307f218136b0d1a813a685782",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-aajayagh-r4/collected/a-stage/network-events.jsonl",
+      "bytes": 826,
+      "sha256": "8f68a9e473bfc1146842d5101f8896c0cce68b43e32ae8fd3ce11b91c4c4ad81"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-aajayagh-r4/collected/a-stage/per_item.jsonl",
+      "bytes": 81638,
+      "sha256": "9bdf95792471cf7c54c11712d037acd5c8e1577f3fd5982924c0f3ca33fb4d00"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-aajayagh-r4/collected/a-stage/result.json",
+      "bytes": 94243,
+      "sha256": "0cbe95c0850492adf6620349e3ec2070c5cc8f8b94199b31165155d66429aaaa"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-aajayagh-r4/collected/k0-stage/result.json",
+      "bytes": 4167,
+      "sha256": "471b783b1eb2bea86cdf2bfcef70c3789632e8794c2013a26c7250c749925c99"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-aajayagh-r4/collected/transport-tests.log",
+      "bytes": 633,
+      "sha256": "6925d04e8bc1ea56775583c814d491eb5ccf501c0562ab745c8abca3ee1eddd9"
+    }
+  ],
+  "start_utc": "2026-11-15T14:39:10.190307+00:00",
+  "end_utc": "2026-11-15T15:02:04.585687+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.16118252131138888,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 4,
+  "created_utc": "2026-11-15T14:37:56.878532+00:00",
+  "result_path": "a-stage/result.json",
+  "collect_roots": [
+    "a-stage",
+    "k0-stage",
+    "transport-tests.log"
+  ],
+  "collect_paths": [
+    "a-stage/result.json",
+    "a-stage/per_item.jsonl",
+    "a-stage/network-events.jsonl",
+    "k0-stage/result.json",
+    "transport-tests.log"
+  ],
+  "retry_of": "aajayagh/sc203-v25-a-stage-aajayagh-r3",
+  "retry_class": "one_fixed_platform_retry_v25g",
+  "on_failure": "drop_owner_from_Phase_A",
+  "identity_gates_unchanged": true,
+  "submission_commit": "f4c4732540c3c7e2c30ad0d4eb26d677bf267828",
+  "version": 1,
+  "kernel_id": 145212327,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T15:02:00.708007+00:00"
+}

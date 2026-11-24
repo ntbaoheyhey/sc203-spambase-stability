@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-11T04:36:01.887446+00:00",
+  "status": "PRESERVED_LOCAL_INDEX_RECONCILED",
+  "files": [
+    {
+      "path": "docs/v21/BASELINES_TRAIN_DEV.md",
+      "staged_sha256": "ea23b2e19967b8b68fcdb8a1233b4b4c880c3ee74163cf4d5c225342e4c56be3",
+      "current_sha256": "ea23b2e19967b8b68fcdb8a1233b4b4c880c3ee74163cf4d5c225342e4c56be3"
+    },
+    {
+      "path": "docs/v21/HANDOFF_v21.md",
+      "staged_sha256": "77d7cd9583071c370439d7d70ce6e9e9e26b02d2c7e124bd599de88927aca4df",
+      "current_sha256": "1fda5dfe6c075f2d97f4acefa1fc6fd6e48fe5ac8ad76915e6576f24513f2b58"
+    },
+    {
+      "path": "docs/v21/STATE.md",
+      "staged_sha256": "153084fe6f177bfc03004795d7aa6367388844b768073402b2a454e6a3a58b7d",
+      "current_sha256": "dbb6f6d778d1a59ef4b0a4b258a9a0fbf76b055cbd044907770815dace66be87"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/baseline-final-v1/report.log",
+      "staged_sha256": "19416e5c59566a4f918c6bd2931d05753687e70ed5bd6895e25240304dcfb06b",
+      "current_sha256": "19416e5c59566a4f918c6bd2931d05753687e70ed5bd6895e25240304dcfb06b"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/baseline-final-v1/report/REPORT.md",
+      "staged_sha256": "8e35f890f69fbdbde1ae8d306f5f38fc0e19bfa29726933a8882ad342cc39244",
+      "current_sha256": "8e35f890f69fbdbde1ae8d306f5f38fc0e19bfa29726933a8882ad342cc39244"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/baseline-final-v1/report/baseline-deltas.png",
+      "staged_sha256": "03bf437e462a7c424b78b103846a315de4f13054a614d124ec4cda6533b17538",
+      "current_sha256": "03bf437e462a7c424b78b103846a315de4f13054a614d124ec4cda6533b17538"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/baseline-final-v1/report/baseline-deltas.svg",
+      "staged_sha256": "e4f1cd17dc77c228876af99ff78d77e51f079dc90c11720740a0dd395efb8453",
+      "current_sha256": "e4f1cd17dc77c228876af99ff78d77e51f079dc90c11720740a0dd395efb8453"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/baseline-final-v1/report/receipt.json",
+      "staged_sha256": "0cdc857fcd211e6c86c8b3e1a726170ed8d51d65b469c96022e6c221899a6893",
+      "current_sha256": "0cdc857fcd211e6c86c8b3e1a726170ed8d51d65b469c96022e6c221899a6893"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T043432.828970+0000/evidence.json",
+      "staged_sha256": "e09e107fc4ef67a63a3db7aa28e39e3ce9543318410e4f2fdaa3caa2475c72af",
+      "current_sha256": "e09e107fc4ef67a63a3db7aa28e39e3ce9543318410e4f2fdaa3caa2475c72af"
+    }
+  ],
+  "diagnosis": "Previous baseline report checkpoint left nine task-owned files staged at session interruption. Re-entry checkpoint refused the nonempty index. No remote job or scientific calculation was repeated.",
+  "remedy": "Snapshot every staged blob locally with hashes, clear only those index entries, commit current task files plus preserved prior receipt paths through the shared helper.",
+  "metric_calls": 0,
+  "remote_jobs": 0,
+  "gpu_hours": 0
+}

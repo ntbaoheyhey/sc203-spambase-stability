@@ -1,0 +1,831 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[submission]{ismir}
+% The anonymous template otherwise prints an inaccurate submission notice.
+\renewcommand{\permission}{}
+\usepackage{amsmath,amssymb,cite,url,graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[bookmarks=false,hidelinks,
+  pdftitle={Input-Aware Decoding for Frozen Latent Music Restoration},
+  pdfsubject={Exploratory oracle and practical music restoration results},
+  pdfauthor={Anonymous Authors}]{hyperref}
+\renewcommand{\theHtable}{\thetable}
+\title{Input-Aware Decoding for Frozen Latent Music Restoration}
+\oneauthor{Anonymous Authors}{Internal research draft --- 23 November 2026}
+\def\authorname{Anonymous Authors}
+\newcommand{\pending}{\textemdash}
+\newcommand{\splitname}[1]{\textsc{#1}}
+\newcommand{\draftnote}[1]{\par\noindent\textbf{Draft status.} #1\par}
+\newcommand{\slot}[2]{%
+  \fbox{\begin{minipage}[c][#1][c]{0.91\columnwidth}
+  \centering #2
+  \end{minipage}}}
+\newcommand{\scoreci}[3]{\begin{tabular}{@{}c@{}}$#1$\\$[#2,#3]$\end{tabular}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\sloppy
+\begin{document}
+\maketitle
+\noindent\textbf{Internal draft. Development and validation results.}\par
+\begin{abstract}
+On 115 SonicMasterDataset vocal tracks (802 variants), three separators
+extracted vocals from the same degraded, clean, codec-round-tripped and
+restored excerpts, each using its clean-mix vocal estimate as reference.
+Both mean stage distances exceeded the separator floors.
+The codec-to-restoration distance exceeded the clean codec round-trip
+distance for all three. The direction reversed on 98 single-FOCUS
+variants from 72 tracks. Pooled restoration-minus-input vocal distances
+had 95\% intervals spanning zero. All three moved farther from the
+clean reference for dark EQ and closer for compression and volume.
+On a supplementary panel with recorded stems, all three moved farther
+after dark EQ restoration on 35/38 tracks and closer for volume on 33/38.
+At matched mixture Audiobox predicted quality (PQ), the frozen
+input-aware decoder H-C1 exceeded the 16-level blend curve on 275
+validation tracks (1,562 variants) by .0907 Mel-SSIM (95\% CI
+[.0843,.0975]) and .246~dB Multi-Mel-SNR ([.161,.331]).
+Dark-EQ SNR favored blend, and compression had no mean PQ match.
+On 19 validation tracks with method-vocal measurements (126 variants),
+all three separators measured H-C1 closer to the clean-mix reference.
+Pooled mean PQ had no match on 40 supplementary MedleyDB tracks.
+The development gate remains unopened.
+\end{abstract}
+
+\section{Introduction}
+SonicMaster~\cite{sonicmaster} restores 19 degradation types. We track
+vocal changes across the degraded mix $X$, clean mix $C$, clean VAE
+round trip $C_v$ and SonicMaster restoration $S$. We then compare
+input-aware decoding with blending $X$ and $S$ at matched predicted
+quality~\cite{blau} (Table~\ref{tab:matchedmethod}).
+
+Of 500 primary SonicMasterDataset validation tracks, 169 had historical
+exclusions and four matched training-pool recordings. We reserved 24
+for separator selection and 303 for evaluation (275 FOCUS/vocal, 211
+vocal). Base-checkpoint exposure is uncertain.
+Mean VAL mixture PQ (7.551) matched at $\alpha=.237$.
+Weighting 258 credited artists equally (271 tracks, 1,534 variants)
+gave H-C1 gains of .0897 Mel-SSIM $[.0831,.0965]$ and .235~dB
+$[.150,.324]$. Under both weightings the pooled intervals met the
+planned half-widths (.015 Mel-SSIM, .25~dB SNR). The Mel-SSIM
+intervals lay above the target gain of .03 and the SNR intervals
+between 0 and the target of .50~dB. Dark-EQ SNR favored blend
+by 2.27~dB (50 tracks). For compression, mean PQ had no match
+and only 117/101 of 10,000 track/artist draws crossed.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\thetable}{M}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+ & SonicMaster & \multicolumn{2}{c}{MedleyDB}\\
+\cmidrule(lr){2-2}\cmidrule(l){3-4}
+Endpoint & VAL & Pooled & Dark EQ\\
+\midrule
+Mel-SSIM & \scoreci{.091}{.084}{.097} & \scoreci{\text{---}}{-.139}{-.078} & \scoreci{-.013}{-.173}{+.021}\\
+MMSNR (dB) & \scoreci{.246}{.161}{.331} & \scoreci{\text{---}}{-3.856}{-1.741} & \scoreci{-.756}{-10.456}{-.170}\\
+LSD (dB) & \textit{n/a} & \scoreci{\text{---}}{-12.13}{-10.15} & \scoreci{-12.69}{-13.87}{-11.41}\\
+ViSQOL & \textit{n/a} & \scoreci{\text{---}}{-.617}{-.472} & \scoreci{-.844}{-.979}{-.695}\\
+HTDemucs & \scoreci{.046}{.018}{.076} & \scoreci{\text{---}}{-.150}{-.006} & \scoreci{+.038}{-.201}{.070}\\
+SCNet-small & \scoreci{.038}{.010}{.070} & \scoreci{\text{---}}{-.185}{-.005} & \scoreci{+.065}{-.270}{.092}\\
+Mel-Band RF & \scoreci{.049}{.020}{.081} & \scoreci{\text{---}}{-.131}{-.024} & \scoreci{+.119}{-.184}{.213}\\
+\bottomrule
+\end{tabular*}
+\endgroup
+% C3 K4: ext-matched-s001-s008 and ext-visqol-s001-s008; vocal matches use s001.
+\caption{H-C1 versus blend at equal mixture PQ. Positive favors H-C1
+(blend minus H-C1 for LSD and vocals). Brackets are conditional 95\%
+track intervals. VAL matches per 10,000 track/artist draws were
+10,000/10,000 for mixes (275 tracks, 1,562 variants) and
+9,973/9,975 for E001 vocals (19 tracks, 126 variants).
+MedleyDB uses recorded stems. Pooled matches were 131/362
+for mixes (40 tracks/30 artists) and 865/832 for vocals (5/5).
+Only dark EQ matched MedleyDB mean PQ. Dashes mark missing mean
+intersections, \textit{n/a} endpoints outside the VAL release.}
+\label{tab:matchedmethod}
+\end{table}
+
+\section{Related Work and Scope}
+LOUDAR~\cite{loudar} combines a diffusion prior with latent operator
+optimization. DiTSE and VoiceBridge~\cite{ditse,voicebridge} study
+speech fidelity. Music adds overlapping vocal and instrumental timbres.
+
+FlashSR~\cite{flashsr} conditions several music super-resolution vocoder
+layers on low-resolution waveform features. DisCoder~\cite{discoder}
+feeds encoder features to an adapted music decoder.
+AudioGAR~\cite{audiogar} trains its decoder on intermediate generation
+latents. BaME~\cite{bame} shows how reusing reverberant phase can impair
+speech quality. StableSR~\cite{stablesr} varies decoder conditioning to
+study the fidelity--realism tradeoff in images.
+
+Blend isolates gains from mixing. A matched adapter reading $S$
+tests what $X$ adds.
+
+\clearpage
+\section{Input-Aware Decoding}
+\subsection{Frozen System and Information Paths}
+Let $E,D$ denote the codec and $R$ the latent restorer. The
+degraded round trip $X_v=D(E(X))$ is stored as \texttt{Cv\_FLOAT}.
+The clean oracle is $D(E(C))$. For prompt $p$ and predicted
+latent $\hat z=R(X,p)$, the output is
+\begin{equation}
+Y_w=D_\theta(\hat z;E_{\mathrm{feat}}(X),w),\qquad w\in[0,1].
+\end{equation}
+IAD freezes $R$, $E$ and $D$. Gradients through $D$ update
+only the residual adapters $\theta$. Input features come from $E$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,
+              minimum height=0.7cm,font=\small},
+  arrow/.style={-{Latex[length=2mm]},thick}]
+\node[box,text width=1.0cm] (x) at (0,0) {$X,p$};
+\node[box,text width=2.1cm] (r) at (2.4,0) {Frozen restorer\\$R$};
+\node[box,text width=2.0cm] (d) at (5.1,0) {Frozen decoder\\$D$ + adapters};
+\node[box,text width=2.1cm] (e) at (2.4,-1.5) {Frozen encoder\\features of $X$};
+\draw[arrow] (x) -- (r);
+\draw[arrow] (r) -- node[above,font=\small] {$\hat z$} (d);
+\draw[arrow] (x.south) |- (e.west);
+\draw[arrow] (e.east) -| node[pos=.2,below,font=\small] {$wA_\theta$} (d.south);
+\draw[arrow] (d.east) -- ++(.5,0) node[right,font=\small] {$Y_w$};
+\end{tikzpicture}
+\caption{IAD information paths. The oracle experiment supplies
+$E(C)$ in place of the practical latent $\hat z$.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Residual Adapter}
+At decoder level $\ell$, the implemented intervention is
+\begin{equation}
+h'_\ell=h_\ell+wA_{\theta,\ell}(e_\ell(X),h_\ell).
+\end{equation}
+Each adapter projects the input and decoder features to width 32,
+concatenates them, applies a three-tap convolution and SiLU, then
+projects back to the decoder width. The final projection is initialized
+to zero. Five adapters follow the five upsampling blocks, at waveform
+strides 256, 32, 8, 2, and 1, with 229,856 trainable parameters.
+The frozen Oobleck latent has 64 channels and a hop of 2,048 samples.
+
+At $w=0$, the original decoder bypasses $X$. We check identity
+on the same latent, numerical path and feature support. PCM16
+export/reload of $S$ can differ from the FLOAT output $Y_0$.
+
+\subsection{Oracle and Practical Training}
+E2 encodes clean windows. E3 uses saved SM5 PR5 predictions
+(10 Euler steps, guidance 1, seed 0). Both train on
+\splitname{Pool\_Train} and select on \splitname{Dev\_Fit}.
+
+A 30-second stereo clip yields a $2\!\times\!64\!\times\!645$
+latent tensor. Chunks start at samples 0 and 880,640 with valid
+lengths 1,320,960 and 442,360. We sample uniformly by track,
+variant, then eligible chunk/window pair, retaining chunk indices
+in overlaps.
+
+Both methods use hop-aligned 96-frame crops (196,608 samples).
+A 16-frame halo on each side leaves 131,072 samples for the loss, a sum of
+waveform L1 plus mean STFT spectral convergence and log-magnitude
+L1 at FFT sizes 512, 1,024 and 2,048. We use uncentered Hann
+windows, hop FFT/4 and the original gain and alignment.
+
+We use AdamW ($10^{-4}$, zero weight decay), batches of one,
+four-step accumulation and seed 20333. Arms share steps, order,
+crop, loss and precision. E2 used matched coordinates for 400 steps
+on 64 tracks per arm. E3 trained for 2,000 steps on 147 tracks
+before the conditioning test (Section~\ref{sec:conditioning}).
+Resumption uses saved checkpoints, probes and RNG state.
+
+\subsection{No-Input Baseline and Later Extensions}
+DFT0 freezes $R,E$ and trains all 78,122,626 decoder parameters
+without input features. Round-two arms share $X$ and each variant's
+text-conditioned $\hat z$. H-C1 gates residuals with degradation
+labels and encodes the HTDemucs vocal from $X$. Trained controls
+zero either the decoder labels or the stem.
+
+% C1-149: sc203-c3-v34-hc1-ablations-k4-r1/frozen_ablation_k4.csv.
+At the full model's PQ on 28 FOCUS tracks (140 pairs), adding
+the vocal input with labels present gained $0.0252$ Mel-SSIM
+(95\% CI $[0.0151,0.0518]$) and $0.110$~dB Multi-Mel-SNR
+($[0.039,0.259]$). Adding labels with the vocal input present
+gave $-0.0004$ $[-0.0185,0.0026]$ and $0.006$~dB
+$[-0.007,0.032]$. Intervals use 9,537 and 10,000 matched
+track draws. Both fidelities increased on 9,515 and 4,405
+of 10,000 draws. At the panel match, adding vocal input improved
+both fidelities on 22/28 tracks and LSD on 28/28. Adding labels
+did so on 8/28 and 1/28.
+% C1-151: sc203-c3-v34-hc1-ablation-source-counts-k4-r1/frozen_ablation_source_counts.csv.
+
+% C3-v35-040: frozen_ablation_stems_k4.csv and frozen_ablation_stems_joint_k4.csv.
+On 17 vocal tracks (119 pairs), at mixture PQ 7.16587, adding
+vocal input recovered 5.15 $[2.81,9.27]$, 3.92 $[2.43,6.73]$ and
+4.75 $[3.02,8.23]$ additional percentage points of excess vocal
+distance for HTDemucs, SCNet-small and Mel-Band RoFormer.
+Adding labels gave $-0.11$ $[-0.99,0.20]$, $+0.04$
+$[-0.33,0.34]$ and $-0.09$ $[-1.66,0.33]$ points. Intervals use
+9,751 and 10,000 matched draws, respectively. All three distances
+improved over both ablations on 1,968 of 10,000 draws.
+% C2-171, sc203-c3-v34-vocal-mix-sources17-k4-r1/frozen_vocal_mix_source_counts_k4.csv.
+At matched panel PQ, both mixture fidelities and all three vocal
+distances improved on 14/17 tracks over the stem ablation, 3/17
+over the label ablation and 2/17 over both (95\% CIs 58.8--94.1\%,
+0--41.2\% and 0--41.2\%). Both controls matched in 9,751 draws.
+
+\subsection{Closest-Work Comparison}
+\begin{table}[ht]
+\centering
+\renewcommand{\thetable}{R}
+\begin{tabularx}{\columnwidth}{@{}l Y@{}}
+\toprule
+Precedent & Shared idea and distinction to test\\
+\midrule
+FlashSR & Music SR vocoder with waveform features. IAD tests
+heterogeneous errors with frozen Oobleck.\\
+DisCoder & Decoder adaptation and encoder skips. IAD supplies
+$X$ alongside predicted latents.\\
+AudioGAR & Frozen generator and adapted decoder. DFT0 measures
+adaptation alone.\\
+BaME & Reliability-weighted phase input. IAD tests music
+features and degradation safeguards.\\
+StableSR & Controllable decoder conditioning in images.
+IAD tests this idea in music restoration.\\
+\bottomrule
+\end{tabularx}
+\caption{Architectural precedents and hypotheses tested here.}
+\label{tab:related}
+\end{table}
+
+\clearpage
+\section{Data, Pipeline, and Measurement}
+\subsection{Source-Disjoint Evaluation}
+Splits keep each track's variants, windows and stems together
+(Table~\ref{tab:protocol}). We excluded 4,758 protected sources.
+The smaller training manifest uses the first 5,000 of 20,000 items.
+
+\setcounter{table}{-1}
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\columnwidth}{@{}l r Y@{}}
+\toprule
+Partition & Sources & Permitted use\\
+\midrule
+Pool\_Train & 18,261 & Adapter training\\
+Dev\_Fit & 150 & Exploration and E0\\
+Dev\_Gate & 300 & Gated evaluation only\\
+Confirm & 600 & One locked evaluation\\
+Power reserve & 600 & Reserved for Confirm planning\\
+EXT & 40 & MedleyDB, evaluation only\\
+Official & \pending & Signed F8 and pinned hashes\\
+\bottomrule
+\end{tabularx}
+\caption{T0. E0 power and eligibility set gate size. EXT assigns four FOCUS errors per track (160 variants). The vocal cutoff retained 38 tracks across 30 artist credits.}
+\label{tab:protocol}
+\end{table}
+
+Each VAL track has seven variants. All 24 selection and 279 original
+primary tracks had distinct full-clip and scored-prefix PCM hashes.
+Four exactly matched 5--29~s of active training audio in stereo.
+EXT uses 30-s MedleyDB recordings from MUSDB18-HQ train~\cite{musdbhq}.
+HTDemucs and SCNet-small trained on MUSDB~\cite{demucsweights,scnetweights}.
+
+\subsection{Canonical Rendering}
+PR5 uses FP32, autocast off and matmul/cuDNN TF32 on. Blending,
+projection and probes reload PCM16 $S$ and export FLOAT. We track
+internal FLOAT outputs separately. Each arm processes 1,323,000
+stereo frames at 44.1 kHz and scores $[0,1{,}320{,}960)$.
+Full-song tests also assess chunk boundaries.
+
+
+\subsection{Analysis of the Codec, Vocal Stages, and Chunking}
+On 100 Phase R training tracks, the codec accounted for 97.87\%
+of the Mel-SSIM drop (95\% CI [97.20, 98.46]).
+
+Each separator $z$ compares the same excerpt of $X,C,C_v,S$.
+On 48 historical test60 vocal tracks, both $A=d(z(C_v),z(C))$
+and $B=d(z(S),z(C_v))$ exceeded the floor and every paired
+$A-B$ interval included zero, closing Method B's stage-selected route.
+
+% C3-C1-233-QUARTET-E001-C1, localisation.csv and floors.csv.
+\begin{table}[ht]
+\centering\begingroup
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+ & HTDemucs & SCNet-small & Mel-Band RF\\
+\midrule
+$X \to S$ & $1.031\to1.017$ & $1.027\to1.010$ & $1.017\to1.021$\\
+$C \to C_v$ & $0\to.735$ & $0\to.733$ & $0\to.747$\\
+Floor $F$ & .384 & .376 & .380\\
+$B$ & .857 & .840 & .859\\
+$A-F$ & $.351\,[.303,.392]$ & $.357\,[.310,.399]$ & $.367\,[.319,.409]$\\
+$B-F$ & $.472\,[.424,.515]$ & $.464\,[.412,.512]$ & $.479\,[.433,.520]$\\
+$A-B$ & \scoreci{-.121}{-.163}{-.079} & \scoreci{-.107}{-.145}{-.069} & \scoreci{-.112}{-.148}{-.076}\\
+\bottomrule
+\end{tabular*}\endgroup
+\caption{SonicMaster VAL, 115 vocal tracks (802 variants).
+The first two rows give distances to each separator's own $z(C)$.
+$F$ takes the maximum of training calibration and cross-separator
+clean distances. Brackets are paired 95\% track intervals.}
+\label{tab:audit}
+\end{table}
+
+% C3-v35-116 added the track denominators for each single-fault comparison.
+All three pooled $A-B$ track intervals fell below $-.05$
+(Table~\ref{tab:audit}), with half-widths .036--.042 (target .025).
+By artist (113 tracks, 788 variants, 111 artists), $A-B$ was
+$-.120$, $-.106$ and $-.113$ in table order, with negative intervals.
+On single FOCUS (72/138 tracks, 98/188 variants), all three $A-B$
+intervals were positive. Post hoc paired $A-F$ and $B-F$ intervals
+were positive in all 24 comparisons across these panels and weightings
+(71 tracks, 97 variants, 70 artists for single FOCUS by artist).
+Track intervals for $S-X$ spanned zero overall and for multiband EQ
+(25/63 tracks), were positive for dark EQ (23/35) and negative for
+compression (25/44) and volume (15/28).
+
+% C1-119: sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv.
+Across separators, E2 recovered 27--36\% of excess $C_v$ distance
+on two oracle tracks (14 pairs).
+
+% C1-132: sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv.
+% C1-134: sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv.
+% C1-141: sc203-c3-v34-mix-vocal-joint17-k4-r1/mix_vocal_joint_k4.csv.
+% C3-v35-028: sc203-c3-v34-hc1-frozen-vocal17-k4-r1/frozen_vocal_paired.csv and frozen_mix_vocal_joint.csv.
+On 17 development vocal tracks (119 pairs), E3 ($w=0.25$)
+gained 4.65, 4.84 and 5.22 recovery points over matched blend
+(9,282 draws). H-C1 ($w=0.50$) gained 11.67 $[8.79,16.25]$,
+9.80 $[6.62,13.58]$ and 12.19 $[9.82,15.44]$ points
+(9,950 draws). In 8,880/10,000 draws H-C1 exceeded blend and
+DFT0 on both mixture fidelities and all three vocal distances
+favored H-C1 over blend.
+
+% C1-153, frozen_e3_stems_k4.csv.
+At H-C1's PQ, its gains over E3 were 3.41 $[1.01,5.75]$,
+2.78 $[1.36,4.18]$ and 2.50 $[-0.79,3.93]$ recovery points
+(9,993 matched draws).
+
+% C3-v35-021, sc203-c3-v34-d3-joint15-k4-r1/d3_k4.csv.
+% The original two-track pilot is separate (sc203-c3-v34-d3-k4-r1/d3_k4.csv).
+After a two-track pilot, D3 tested 15 other vocal tracks (105
+pairs). Restoring both stems changed HTDemucs vocal Multi-Mel-SNR
+by $+.091$ dB $[-.400,.527]$ and mixture PQ by $-.059$ $[-.202,.059]$
+relative to $S$. Vocal-only changes were $-.176$ dB $[-.963,.433]$
+and $-.029$ PQ $[-.084,.026]$. Both lower vocal bounds fell below
+zero, closing D3.
+
+Removing a redundant last chunk changed tail quality on 64 training
+tracks. All arms share PR5 boundaries, duration, support, precision and gain.
+
+\subsection{Metrics and Evaluator Status}
+We measure Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD, vocal distance,
+Audiobox PQ, FAD-CLAP and KL. Nineteen fault metrics and a realignment
+check supplement raw scoring. The fast/full audit covered 28 items and eight prefixes.
+
+% C3-v35-108: r11 at 8741cdc78e, including the original E012 T v1 coverage.
+All 17 systems had mixture PQ, Mel-SSIM and Multi-Mel-SNR
+before matching on 275 VAL FOCUS/vocal tracks (1,562 variants).
+
+% C1-233 and C3-v35-114. The quality and timing runs used the same roster.
+On 24 selection tracks (168 variants), the largest mean gaps in PQ,
+ViSQOL and Mel-SSIM (.0070, .0037, .0014) met their tolerances
+(.05, .02, .015). Across 504 fresh renders on one of two T4s,
+times including shared PR5 (0.436 s/s) once per arm were 0.843,
+0.823 and 1.261 s/s in Table~\ref{tab:audit} order. SCNet-small
+won input selection. The primary H-C1 uses HTDemucs.
+
+For mean square $P$ over samples and channels,
+$d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$.
+Track-mean vocal recovery is $\overline{d(S)-d(Y)}/\overline{d(S)-F}$
+for positive denominators ($S=C_v$ in E2).
+
+\clearpage
+\section{Frontier Evaluation and Decision Rule}
+\subsection{Baselines and Operating Points}
+Baselines include $X$, its codec reconstruction $X_v$, frozen
+$S$, SM5, DSP projection M1, Apollo post-filtering of $S$
+(POST), and DFT0 at $w=1$. We also compare DeepAFx-ST with
+its Jamendo checkpoint on single-effect dark and multiband EQ.
+
+% POST source: C3 c1735e80fc69d4c74308a933b4131934afdfaf6b; result 4cfc9b7a.
+% C3-v34-054, independently recomputed from the original POST and S scores.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-post4-k4-r1/post_k4.csv
+In the four-track pilot (28 pairs), POST minus $S$ was $+0.01317$
+PQ (95\% CI $[0.00137,0.02424]$), $-0.20421$ ViSQOL
+$[-0.27424,-0.12168]$ and $-0.02665$ Mel-SSIM
+$[-0.03322,-0.01881]$. On 32 tracks, PQ rose, ViSQOL fell and
+FAD-CLAP rose (Table~\ref{tab:primary}).
+
+We mixed $B_\alpha=(1-\alpha)S+\alpha X$ on an initial grid
+$\alpha=0,0.1,\ldots,1$. The frozen grid adds
+$\alpha=0.05,0.15,0.25,0.35,0.45$. IAD uses
+$w\in\{0,0.25,0.5,0.75,1\}$.
+
+% C3-v34-034, sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv.
+% C1-117, sc203-c3-v34-dft0-k4-r1/dft0_k4.csv: six direct paired contrasts.
+\begin{table}[ht]
+\centering
+\begingroup
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$w$ & Audiobox PQ & Mel-SSIM & MMSNR (dB)\\
+\midrule
+0.00 & \scoreci{7.636}{7.391}{7.840} & \scoreci{0.630}{0.608}{0.653} & \scoreci{5.370}{4.739}{5.980}\\[1pt]
+0.25 & \scoreci{7.619}{7.375}{7.826} & \scoreci{0.679}{0.658}{0.700} & \scoreci{5.950}{5.328}{6.541}\\[1pt]
+0.50 & \scoreci{7.570}{7.327}{7.784} & \scoreci{0.733}{0.714}{0.751} & \scoreci{6.141}{5.536}{6.726}\\[1pt]
+0.75 & \scoreci{7.523}{7.277}{7.746} & \scoreci{0.763}{0.744}{0.780} & \scoreci{6.113}{5.510}{6.699}\\[1pt]
+1.00 & \scoreci{7.468}{7.215}{7.700} & \scoreci{0.775}{0.756}{0.792} & \scoreci{6.004}{5.390}{6.601}\\[1pt]
+\midrule
+\multicolumn{4}{c}{E3 ($w=0.25$) minus practical DFT0 ($w=1$)}\\[2pt]
+All & \scoreci{+0.084}{-0.016}{0.171} & \scoreci{+0.0428}{0.0349}{0.0512} & \scoreci{+1.104}{0.941}{1.271}\\[1pt]
+Focus & \scoreci{+0.088}{-0.027}{0.185} & \scoreci{+0.0380}{0.0301}{0.0456} & \scoreci{+1.227}{1.041}{1.419}\\[1pt]
+\midrule
+% C1-122 and C1-125: independent checks from original component scores.
+\multicolumn{4}{c}{E3 ($w=0.25$) minus blend at matched PQ}\\[1pt]
+Panel & Knots / matches & $\Delta$Mel-SSIM & $\Delta$MMSNR (dB)\\
+All & 11 / 9,123 & \scoreci{+0.0389}{0.0296}{0.0500} & \scoreci{+0.275}{0.103}{0.575}\\[1pt]
+Focus & 11 / 8,241 & \scoreci{+0.0342}{-0.0055}{0.0446} & \scoreci{+0.264}{-0.032}{0.604}\\[1pt]
+All & 16 / 9,307 & \scoreci{+0.0385}{0.0296}{0.0483} & \scoreci{+0.250}{0.096}{0.457}\\[1pt]
+Focus & 16 / 8,422 & \scoreci{+0.0342}{-0.0045}{0.0440} & \scoreci{+0.263}{-0.038}{0.538}\\[1pt]
+\midrule
+% C1-144, independent check of the six full-panel paired contrasts.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-baseline-quality32-k4-r1/baseline_quality_k4.csv
+\multicolumn{4}{c}{Quality relative to $S$ on all 32 tracks}\\[1pt]
+System & $\Delta$PQ & $\Delta$ViSQOL & $\Delta$FAD-CLAP\\
+POST & \scoreci{+0.021}{0.012}{0.033} & \scoreci{-0.151}{-0.183}{-0.120} & \scoreci{+0.169}{0.131}{0.206}\\
+DFT0 & \scoreci{-0.101}{-0.177}{-0.017} & \scoreci{-0.122}{-0.167}{-0.081} & \scoreci{+0.296}{0.231}{0.368}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{E3 levels use 32 tracks/224 pairs. Contrasts use all tracks
+or FOCUS/vocal (28/140). Brackets give pointwise 95\% intervals.
+Blend counts are matches in 10,000 draws. MMSNR denotes Multi-Mel-SNR.
+Lower FAD-CLAP is better.}
+\label{tab:primary}
+\end{table}
+
+On the same 32 tracks (224 pairs), E3 minus $S$ at $w=1$ was
+$+0.14525$ Mel-SSIM (95\% CI $[0.12772,0.16138]$),
+$+0.6341$ dB Multi-Mel-SNR ($[0.3018,0.9785]$), and
+$-0.16773$ PQ ($[-0.26043,-0.06742]$).
+
+\subsection{Matched-Quality Comparison}
+In each draw we keep the best blend per metric across all target-PQ
+crossings, including both ends of flat matches. Intervals use matched
+draws. Unmatched draws count as gate failures.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{frozen_matched_blend.pdf}
+\caption{Frozen prompt-vocal ($w=0.50$) minus matched blend.
+Rows count tracks and PQ matches in 10,000 draws. Bars give pointwise
+95\% intervals on matched draws for whole mixes. Panels overlap.}
+\label{fig:frozenblend}
+\end{figure}
+
+On four E2 tracks, all 10,000 draws matched at $w=1$. Gains
+were $+0.0622$ Mel-SSIM (95\% CI $[0.0144,0.1007]$) and
+$+4.83$ dB Multi-Mel-SNR ($[2.77,7.34]$). At $w=0.5$
+and $0.75$, 1,239 and 34 draws lacked a crossing.
+
+At $w=0.25$, E3 matched blend at PQ 7.61925 overall and 7.57027 on
+FOCUS ($\alpha=0.09079,0.10564$ on the frozen grid). Both FOCUS
+intervals spanned zero on either grid (Table~\ref{tab:primary}).
+
+% C3-v35-027: matched_lsd_visqol.csv, FOCUS_union, C2-147.
+On FOCUS (28 tracks/140 pairs, PQ 7.53381), H-C1 minus blend
+(Figure~\ref{fig:frozenblend}) gave $+0.07014$ Mel-SSIM
+$[0.03734,0.08959]$ and $+0.268$~dB Multi-Mel-SNR $[-0.027,0.627]$.
+LSD fell $2.55$~dB $[1.55,3.41]$ and ViSQOL rose $0.09088$
+$[0.04828,0.12767]$. Against matched E3, $\Delta$LSD was $-0.02$~dB
+$[-0.28,0.65]$ and $\Delta$ViSQOL was $-0.00178$ $[-0.01227,0.01182]$.
+Intervals use 9,768 blend and 9,990 E3 matches per 10,000 draws.
+% C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/matched_lsd_visqol.csv.
+
+% C3-v35-086/089, dark / song and artist.
+For MedleyDB dark EQ, H-C1 minus blend was $-0.76$~dB Multi-Mel-SNR
+$[-10.46,-0.17]$ by track ($n=40$) and $-0.54$ $[-11.67,0.08]$ by
+artist ($n=30$). H-C1 had $12.69$~dB higher LSD by track
+$[11.41,13.87]$. Both raw KL intervals included zero.
+
+\subsection{Inference and Gate Status}
+We average variants within track. All metrics, including FAD from
+embeddings, share 10,000 track resamples (seed 20261120).
+G1 weights tracks equally across single dark EQ, multiband EQ,
+compression and volume faults plus all variants of vocal tracks.
+Four one-sided Holm-adjusted tests compare both fidelities with matched
+blend and frozen DFT0. PQ tests noninferiority to DFT0. The remaining
+safeguards use $S$. Attribution to $X$ requires both fidelity gains over
+PQ-matched IAD-$S$. Shuffling tests source correspondence.
+
+Up to four gate events ($\alpha=0.0125$ each) use fresh panels or
+validated reuse. GO expands evaluation, ITERATE permits one revision
+and KILL opens an analysis study. Power kept G1 closed for E3 and
+H-C1 at all five sizes.
+
+\clearpage
+\section{Degradation Analysis and Ablations}
+\subsection{Preliminary Oracle Pilot}
+Table~\ref{tab:e2pilot} covers all positive $w$ on four
+\splitname{Dev\_Fit} tracks (28 pairs), using clean latents, raw
+alignment, common support and 10,000 equal-track draws.
+
+\input{e2_pilot_table}
+
+At $w=1$, IAD improved Mel-SSIM over DFT0 but the paired
+Multi-Mel-SNR interval crossed zero. LSD worsened at $w=0.25$
+and $0.5$. At $w=1$, raw KL increased by $0.000358$ versus the
+clean oracle (95\% CI $[0.000172,0.000518]$). We interpolated the
+blend curve at the oracle output's PQ for the four-track comparison.
+
+On four oracle tracks, signed and absolute lag and their bootstrap
+intervals were zero at eight-sample resolution. RMS ratios varied
+with $w$ and some samples reached full scale. We used all raw
+waveforms at their original gain and alignment.
+
+\subsection{Distributional Quality with Predicted Latents}
+Table~\ref{tab:fad} compares E3, released PCM16 $S$ and adapter-off
+$Y_0$ against clean music using the original embeddings and paired
+track draws.
+
+% C3-v34-033, vanthinhh/sc203-c3-v34-fad-k4-r1.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv
+\begin{table}[ht]
+\centering
+\begingroup
+\renewcommand{\thetable}{Q}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\newcommand{\fadci}[3]{$#1\,[#2,#3]$}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$w$ & E3 minus $S$ & E3 minus $Y_0$\\
+\midrule
+0    & \fadci{-0.0519}{-0.0772}{-0.0218} & \textemdash\\
+0.25 & \fadci{-0.0560}{-0.1037}{-0.0155} & \fadci{-0.0041}{-0.0397}{0.0179}\\
+0.50 & \fadci{-0.0480}{-0.0908}{-0.0094} & \fadci{0.0039}{-0.0276}{0.0287}\\
+0.75 & \fadci{-0.0290}{-0.0587}{0.0007} & \fadci{0.0230}{-0.0060}{0.0508}\\
+1.00 & \fadci{0.0023}{-0.0300}{0.0359} & \fadci{0.0542}{0.0078}{0.0987}\\
+\bottomrule
+\end{tabular}
+\caption{FAD-CLAP differences on 28 FOCUS/vocal tracks (140
+pairs). Lower values favor E3. Tracks have equal weight, divided
+among eligible variants. Brackets give pointwise 95\% intervals
+from 10,000 paired track-bootstrap draws. The dash marks the
+self-comparison.}
+\label{tab:fad}
+\addtocounter{table}{-1}
+\endgroup
+\end{table}
+
+Re-extraction reproduced the largest FLOAT/PCM16 embedding gap.
+Its contribution to panel FAD remains unresolved.
+On 40 MedleyDB tracks (160 variants), paired fixed-node FAD-CLAP
+was higher for $S$ than H-C1 by $.025\,[.019,.039]$ and lower for
+$X$ by $.044\,[.019,.076]$ (95\% track intervals).
+
+\subsection{Conditioning Controls}
+\label{sec:conditioning}
+We held the E3 weights and predicted latents fixed and swapped
+each track's degraded input $X_t$ for a length-compatible donor
+$X_d$. The same assignment covered all five strengths on 32
+tracks from SonicMaster's training catalog.
+
+Let $\Delta Y$ be the shuffled output minus the correctly
+conditioned output at the same $w$, and let $v=X_d-X_t$.
+The signed projection $\langle\Delta Y,v\rangle/\langle v,v\rangle$
+measures movement along the donor direction and can exceed one.
+For each reference waveform, $\Delta\mathrm{MSE}$ is the mean
+squared error after the swap minus the error with the target's own input.
+
+% C3-v34-026, pin 7da8ed7a4f3f9a7aa1bdcaba2bb6815aec7846ea.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-donor-k4-r1/donor_k4.csv
+\begin{table}[ht]
+\centering
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\newcommand{\estci}[3]{\begin{tabular}{@{}c@{}}$#1$\\$[#2,#3]$\end{tabular}}
+\begin{tabular}{@{}c c c c@{}}
+\toprule
+ & & \multicolumn{2}{c}{$10^3 \times \Delta\mathrm{MSE}$}\\
+\cmidrule(l){3-4}
+$w$ & Projection & Degraded donor & Clean target\\
+\midrule
+0    & \estci{0}{0}{0} & \estci{0}{0}{0} & \estci{0}{0}{0}\\[3pt]
+0.25 & \estci{0.177}{0.107}{0.272} & \estci{-12.178}{-15.037}{-9.540} & \estci{1.316}{0.513}{2.254}\\[3pt]
+0.50 & \estci{0.355}{0.206}{0.562} & \estci{-22.958}{-28.073}{-18.201} & \estci{2.698}{1.427}{4.204}\\[3pt]
+0.75 & \estci{0.526}{0.288}{0.858} & \estci{-31.133}{-37.753}{-24.888} & \estci{4.271}{2.630}{6.250}\\[3pt]
+1.00 & \estci{0.671}{0.342}{1.132} & \estci{-35.849}{-43.251}{-28.805} & \estci{6.005}{3.946}{8.459}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{E3 input swap on 32 development tracks, with seven
+paired variants per track at each strength. Means weight tracks
+equally. Brackets give pointwise 95\% intervals from 10,000
+target-track bootstrap draws (seed 20261120), conditional on one
+donor permutation (seed 20333).}
+\label{tab:donor}
+\end{table}
+
+At every positive strength the swap moved the output toward the donor
+on average and increased clean-target MSE (Table~\ref{tab:donor}).
+
+% C3-v34-043, independently recomputed from the original component scores.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv
+IAD-$S$ uses the same adapter and training recipe with features
+re-encoded from $S$. At equal $w=1$ on 32 tracks (224 pairs),
+E3 minus IAD-$S$ was $+0.1373$ Mel-SSIM (95\% CI
+$[0.1202,0.1527]$), $+0.636$ dB Multi-Mel-SNR
+($[0.384,0.903]$), and $-0.101$ PQ ($[-0.228,0.030]$).
+
+At the PQ of E3 at $w=0.25$, gains over IAD-$S$ were
+$+0.0388$ Mel-SSIM ($[0.0323,0.0475]$) and $+0.537$ dB
+($[0.416,0.672]$) on 32 tracks. On 28 FOCUS/vocal tracks
+(140 pairs), gains were $+0.0329$ ($[0.0264,0.0417]$) and
+$+0.561$ dB ($[0.396,0.753]$). These 95\% intervals use
+8,701 and 7,586 of 10,000 track draws with a match.
+
+% C1-121, sc203-c3-v34-conditioning-k4-r1/conditioning_k4.csv.
+Requiring IAD-$S$ and the fixed shuffle to match that PQ gave the
+same point gains for the stronger control on each endpoint. On
+32 tracks (224 pairs), the conditional 95\% intervals were
+$[0.0323,0.0475]$ Mel-SSIM and $[0.412,0.666]$ dB (8,171 draws).
+On FOCUS they were $[0.0267,0.0417]$ and $[0.379,0.743]$ dB
+(6,462 draws). Both gains were positive in every joint match.
+% C1-130, sc203-c3-v34-visqol-controls-k4-r1/conditioning_visqol_k4.csv.
+The smaller ViSQOL gain was $+0.03652$ MOS-LQO
+($[0.01587,0.06484]$) on all tracks and $+0.05096$
+($[0.02883,0.08143]$) on FOCUS. It was positive in 8,169 of
+8,171 and all 6,462 joint matches, respectively.
+At $w=0.75$ and $1$, mean E3 PQ lay outside the IAD-$S$ curve
+on both panels.
+
+\clearpage
+\section{Confirmation, Listening, and Reporting}
+% C1-146, sc203-c3-v34-round2-d3-cost-k4-r1/cost_t4.csv and cost_attempts.csv.
+Table~\ref{tab:cost} covers 2,000 steps per adapter on 147 tracks
+using two T4s, including a label-ablation restart at step 1,978.
+Two full-model launches received no GPU.
+
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\columnwidth}{@{}Y r r r@{}}
+\toprule
+& \multicolumn{2}{c}{GPU-hours} & Worker s /\\
+System & Train & Render & input s\\
+\midrule
+Prompt-vocal & 7.562 & 3.110 & 0.8330\\
+No labels & 8.130 & 2.983 & 0.7991\\
+No stem & 7.203 & 2.949 & 0.7900\\
+D3 & 0.000 & 2.519 & 1.4392\\
+\bottomrule
+\end{tabularx}
+\caption{Five strengths yielded 1,120 waveforms per adapter
+(32 tracks, 224 inputs, 6,720 s). D3 rendered two mixes per input
+(15 tracks, 105 inputs, 3,150 s). Times include loading and export.}
+\label{tab:cost}
+\end{table}
+
+% C3-v35-037, sc203-c3-v34-hc1-full-design-k4-r1/frozen_full_design_k4.csv.
+\noindent\textbf{Confirmation design.} On 28 FOCUS tracks (140 pairs), simulated gains over both comparators
+were 0.03 Mel-SSIM and 0.5 dB, with zero safeguard shifts.
+At $n=256$, 9,991, 3,404 and 2,291 of 10,000 draws passed four,
+ten and twelve tests. Full-rule power at $n=64,90,128,192,256$
+was 0.09, 0.47, 2.77, 10.55 and 22.91\% (Monte Carlo 95\%
+interval at 256, 22.10--23.74\%).
+
+% C1-148: dft0_pq_power.csv, ZERO, represented label profiles.
+Pooling seven singleton FIT label profiles gave 21.79\% zero-shift
+PQ power on 231/256 gate tracks (margin $-0.05$, $\alpha=0.0125$).
+
+% C3-VAL-QUARTET-JOINT-SUPPORT-C1 and C3-VAL-E001-VOCAL-COMMON-126-C1.
+E001 paired 126/133 vocal variants (19 tracks, 19 artists) at
+PQ 7.381 ($\alpha=.1834$). All three positive track intervals contained
+the planned .05 gain, with half-widths .029--.031 (target
+.025). Artist intervals in Table~\ref{tab:audit} order were [.018,.076],
+[.011,.070] and [.020,.081]. Nine single-FOCUS variants (seven
+tracks) had no mean match (142/130 track/artist crossings per 10,000).
+
+\begin{table}[!ht]
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+ & HTDemucs & SCNet-small & Mel-Band RF\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Track-weighted quartet (38 tracks, 152 variants)}}\\
+$X\to S$ & $.940\to1.044$ & $.920\to1.019$ & $.923\to1.042$\\
+$C\to C_v$ & $.429\to.764$ & $.377\to.734$ & $.375\to.782$\\
+$C_v-C$ & $.335\,[.295,.372]$ & $.357\,[.313,.398]$ & $.407\,[.346,.470]$\\
+$S-X$ & $.103\,[.056,.150]$ & $.099\,[.049,.146]$ & $.119\,[.065,.171]$\\
+\multicolumn{4}{@{}l}{\emph{Artist-weighted paired effects (30 artists)}}\\
+$C_v-C$ & $.341\,[.293,.388]$ & $.367\,[.313,.418]$ & $.415\,[.338,.493]$\\
+$S-X$ & $.140\,[.096,.187]$ & $.137\,[.093,.182]$ & $.158\,[.108,.211]$\\
+\multicolumn{4}{@{}l}{\emph{$S-X$ by fault, equal weight across 38 tracks}}\\
+Dark EQ & $.30\,[.23,.37]$ & $.30\,[.23,.37]$ & $.33\,[.25,.40]$\\
+Xband & $.17\,[.10,.23]$ & $.15\,[.09,.22]$ & $.17\,[.10,.25]$\\
+Comp. & $.33\,[.22,.43]$ & $.34\,[.23,.45]$ & $.36\,[.24,.46]$\\
+Volume & $-.39\,[-.45,-.31]$ & $-.40\,[-.47,-.33]$ & $-.38\,[-.45,-.31]$\\
+\multicolumn{4}{@{}l}{\emph{$S-X$ by fault, equal weight across 30 artists}}\\
+Dark EQ & $.33\,[.27,.40]$ & $.34\,[.27,.41]$ & $.35\,[.28,.43]$\\
+Xband & $.21\,[.14,.28]$ & $.19\,[.13,.26]$ & $.22\,[.15,.30]$\\
+Comp. & $.36\,[.25,.47]$ & $.38\,[.27,.49]$ & $.39\,[.28,.51]$\\
+Volume & $-.34\,[-.42,-.26]$ & $-.36\,[-.43,-.28]$ & $-.33\,[-.41,-.25]$\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Frozen decoder (s001 only, 5 tracks, 20 variants)}}\\
+H-C1 & $.955$ & $.935$ & $.921$\\
+\bottomrule
+\end{tabular*}
+\endgroup
+% C3-EXT-QUARTET40-K4-R1-C1: ext-loc-s001-s008-k4-r1/localisation.csv.
+\caption{Vocal distance to recorded stems on 38 tracks, one variant per
+fault per track. $X$ is the degraded mix, $C$ the clean mix, $C_v$ its
+VAE round trip and $S$ the SonicMaster restoration of $X$. Positive
+effects mean farther from the stem. Pointwise 95\% intervals use
+10,000 track or artist draws.}
+\label{tab:confirm}
+\end{table}
+
+\noindent\textbf{Listening study.} After freeze, volunteers from the three-person team may rate one
+metadata-selected 10-s excerpt per confirmation track (12 tracks)
+in webMUSHRA~\cite{mushra,webmushra}. Blinded trials include $X$,
+$S$, IAD, blend, the best eligible baseline, open and hidden references,
+and 3.5/7 kHz anchors. Screening and two practice trials precede two
+randomized blocks (14 trials, two repeats). We report participation,
+exclusions and three within-listener contrasts averaged over tracks.
+Intervals resample tracks with listeners fixed.
+
+\noindent\textbf{Limitations.} One codec and restorer, synthetic errors and possible artist or
+training overlap limit transfer to historical recordings.
+
+% C3-v35-035, sc203-c3-v34-hc1-operating-quality32-k4-r1/frozen_quality_k4.csv.
+On FOCUS (28 tracks/140 pairs), H-C1 minus $S$ was $+0.13156$
+ViSQOL $[0.09398,0.16919]$ and $-0.03703$ FAD-CLAP
+$[-0.08114,0.00178]$. Both 95\% CIs cleared their margins
+($-0.02$, $+0.02$). Six of eight safeguard estimates met their margins.
+Multiband EQ error and raw KL exceeded theirs, with both CIs spanning
+the threshold. At $w=0.50$, FAD-CLAP changed by $+0.00592$
+$[-0.00025,0.01178]$ with the stem added and $-0.00195$
+$[-0.00551,0.00058]$ with labels added (10,000 paired track draws).
+On all 32 tracks/224 pairs, adding the stem raised FAD-CLAP by
+$0.00593$ $[0.00215,0.01037]$.
+% C3-v35-047: sc203-c3-v34-ablations-quality-paired32-r1/frozen_ablation_fad_k4.csv.
+
+E3 exceeded the FOCUS raw KL margin of $0.00027433$ over $S$
+at $w=0.75$ and 1 ($+0.000595$ $[0.000433,0.000775]$ and
+$+0.000825$ $[0.000610,0.001058]$). At $w=1$, multiband EQ
+cosine error rose $0.01442$ $[0.00451,0.02921]$ (8 tracks, 9 pairs).
+
+% C1-150: sc203-c3-v34-hc1-attribute-ablations-k4-r1/frozen_ablation_attributes_k4.csv.
+At equal $w=0.50$, adding labels raised multiband EQ cosine
+error by $0.490$ $[0.092,1.172]$ (eight tracks, nine pairs)
+and compression error by $0.490$ $[0.354,0.637]$ (five tracks,
+seven pairs), in units of $10^{-3}$. The other eight pointwise
+95\% intervals across four attribute errors and raw KL spanned zero.
+
+% C1-154: sc203-c3-v34-ablations-matched-types-k4-r1/frozen_ablation_types_k4.csv.
+At each single-effect panel's own PQ, adding the stem changed
+Mel-SSIM by $-0.05253$ $[-0.06248,-0.00619]$ on dark EQ
+(8 tracks, 8 pairs) and $+0.00325$ $[0.00006,0.01355]$ on volume
+(17 tracks, 18 pairs). Adding labels on volume gave $-0.00489$
+$[-0.02963,-0.00041]$. The intervals use 8,784, 8,413 and
+9,996 matched draws. All six Multi-Mel-SNR intervals across dark,
+compression (5 tracks, 7 pairs) and volume included zero.
+
+\section{Conclusion}
+On VAL, $B>A$ for pooled vocals and $A>B$ for single-FOCUS variants.
+Both pooled mixture metrics favored H-C1 at matched PQ under either
+weighting, as did all three E001 vocal measures (19 tracks).
+Dark-EQ SNR favored blend. Compression had no mean PQ match.
+For MedleyDB multiband EQ, all three vocal estimates moved farther
+from the recorded stem on 66\% [50--79\%] of tracks or 75\%
+[60--90\%] by artist (post hoc, 95\% CIs). G1 remains closed.
+% C3-v35-046, matched_lsd_visqol.csv and C3-v35-086, ext-matched-s001-s008-k4-r1/matched.csv.
+
+\clearpage
+\bibliography{references}
+
+\section{Ethics Statement}
+Research team members will participate voluntarily, with consent,
+comfortable listening levels and a right to stop. The team will
+agree on contact details, data retention and any institutional
+requirements before the session. The report will disclose the
+listeners' involvement in developing the systems.
+No listening data have been collected. External recordings are
+evaluation-only and require a license check before use or sharing.
+Restoration can alter artistic detail; a plausible output should
+not be represented as an authenticated recovery of the original.
+
+\section{AI Usage Statement}
+AI coding assistants helped organize evidence, draft this manuscript,
+and prepare implementation and evaluation infrastructure.
+The team remains responsible for verifying sources, code, results,
+and the final manuscript. The assistants did not listen to audio,
+assign perceptual labels, recruit participants, or conduct the
+proposed protected evaluations.
+\end{document}

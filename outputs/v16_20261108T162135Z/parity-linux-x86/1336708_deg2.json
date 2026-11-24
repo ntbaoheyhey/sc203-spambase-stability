@@ -1,0 +1,88 @@
+{
+  "utc": "2026-11-08T17:09:40.948678+00:00",
+  "sample_id": "1336708_deg2",
+  "checks": [
+    {
+      "branch": "input",
+      "metric": "ssim",
+      "actual": 0.9990379146685404,
+      "expected": 0.9990379151365884,
+      "error": 4.68047933743776e-10,
+      "tolerance": 9.990379151365884e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "input",
+      "metric": "kl_x1000",
+      "actual": 0.0037111167330294847,
+      "expected": 0.0036831041797995567,
+      "error": 2.8012553229928017e-05,
+      "tolerance": 3.6831041797995566e-09,
+      "pass_check": false
+    },
+    {
+      "branch": "input",
+      "metric": "volume",
+      "actual": 0.10313091839146157,
+      "expected": 0.10313091839146157,
+      "error": 0.0,
+      "tolerance": 1.0313091839146156e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "vae",
+      "metric": "ssim",
+      "actual": 0.7824629725612007,
+      "expected": 0.782463021929503,
+      "error": 4.936830233503997e-08,
+      "tolerance": 7.82463021929503e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "vae",
+      "metric": "kl_x1000",
+      "actual": 0.3006591200828552,
+      "expected": 0.3005639612674713,
+      "error": 9.515881538391113e-05,
+      "tolerance": 3.005639612674713e-07,
+      "pass_check": false
+    },
+    {
+      "branch": "vae",
+      "metric": "volume",
+      "actual": 0.10011946437001543,
+      "expected": 0.10011946437001543,
+      "error": 0.0,
+      "tolerance": 1.0011946437001542e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "ssim",
+      "actual": 0.795108284540162,
+      "expected": 0.7951082540569941,
+      "error": 3.048316787879202e-08,
+      "tolerance": 7.951082540569941e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "kl_x1000",
+      "actual": 0.12213596701622009,
+      "expected": 0.12209278345108032,
+      "error": 4.318356513977051e-05,
+      "tolerance": 1.2209278345108032e-07,
+      "pass_check": false
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "volume",
+      "actual": 0.17251631521719918,
+      "expected": 0.17251631521719918,
+      "error": 0.0,
+      "tolerance": 1.7251631521719917e-07,
+      "pass_check": true
+    }
+  ],
+  "pass": false
+}

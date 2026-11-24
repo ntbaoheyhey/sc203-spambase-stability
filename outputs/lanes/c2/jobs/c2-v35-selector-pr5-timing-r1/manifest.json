@@ -1,0 +1,72 @@
+{
+  "account": "doanemily",
+  "kernel_ref": "doanemily/sc203-c2-v35-selector-pr5-timing-r1",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "pr5_timing_request": "C1-190",
+  "data_scope": "VAL_SELECTOR",
+  "claim_id": "H-C1",
+  "purpose": "Measure upstream PR5 on the 168 registered selector inputs",
+  "code_commit": "83ce298eac92c06251fcd123d2893c618c89d58a",
+  "script_sha256": "57773ec59ed1c05c59b17a6dddb17188a91ad4f18786213f331b6d4002f2abf3",
+  "timeout_s": 7200,
+  "planned_sources": 24,
+  "input_versions": {
+    "cementtttt/sc203-c3-v34-val-selector-stage24-r1": 1,
+    "lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1": 1,
+    "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110": 1
+  },
+  "result_path": "selector_pr5/manifest.json",
+  "collect_roots": [
+    "selector_pr5"
+  ],
+  "collect_paths": [
+    "selector_pr5/manifest.json",
+    "selector_pr5/hardware_check.json"
+  ],
+  "status": "COMPLETE",
+  "start_utc": "2026-11-22T22:53:37.091003+00:00",
+  "version": 1,
+  "kernel_id": 146741578,
+  "last_checked_utc": "2026-11-22T22:57:00.859200+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-22T22:57:00.859300+00:00",
+    "used_hours": 13.313581741388887,
+    "reserved_hours": 0.0,
+    "available_hours": 16.686418258611113
+  },
+  "remote_log": {
+    "kernel_ref": "doanemily/sc203-c2-v35-selector-pr5-timing-r1",
+    "bytes": 802,
+    "sha256": "6c11bcf9302aa45b208941ce129952d5c2cc0dea0223a2ef0f93b5ef07ef3913",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/hardware_check.json",
+      "bytes": 640,
+      "sha256": "3176c44404f03d57c84c798c3153e2dba646a995f07b98668fdc8e9d9d487a13"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-pr5-timing-r1/collected/selector_pr5/manifest.json",
+      "bytes": 56320,
+      "sha256": "f1fb0e8369f9b6ea85a85e11baf4f7967a30d2bfb1d938c22776ccb88b95be10"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-22T22:57:02.858671+00:00",
+  "pr5_timing": {
+    "status": "ALLOCATION_MISMATCH",
+    "started_pr5": false,
+    "n_ready": 0,
+    "n_sources": 0,
+    "hardware_check_sha256": "3176c44404f03d57c84c798c3153e2dba646a995f07b98668fdc8e9d9d487a13",
+    "allocation_check_s": 2.210345251,
+    "allocation_check_gpu_hours": 0.001227969583888889,
+    "manifest_sha256": "f1fb0e8369f9b6ea85a85e11baf4f7967a30d2bfb1d938c22776ccb88b95be10",
+    "initial_manifest_status": "PARTIAL",
+    "n_pending": 168,
+    "new_audio_seconds": 0
+  },
+  "gpu_hours": 0.001227969583888889,
+  "failure_cause": "ALLOCATION_MISMATCH"
+}

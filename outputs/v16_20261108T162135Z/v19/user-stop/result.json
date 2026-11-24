@@ -1,0 +1,96 @@
+{
+  "utc": "2026-11-10T02:47:40.959491+00:00",
+  "status": "USER_STOP_VERIFIED",
+  "completed_samples": 972,
+  "expected_samples": 1400,
+  "remaining_samples": 428,
+  "sample_receipts_verified": 972,
+  "completed_metric_requests_verified": 2916,
+  "unpersisted_metric_intents": 0,
+  "pending_renders": [
+    {
+      "intent": {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-selected-test/renders/selected/1971212_deg7/intent.json",
+        "sha256": "22b608f9d0831b6cbf1d3767c21fc8b23e19a23044491957a99e6c3fb13b6ea7"
+      },
+      "sample_id": "1971212_deg7",
+      "existing_files": [
+        "intent.json"
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "pid": 96105,
+      "exists": false
+    },
+    {
+      "pid": 89287,
+      "exists": false
+    }
+  ],
+  "released_locks": [
+    "outputs/v16_20261108T162135Z/b1-selected-test/.lock",
+    "outputs/v16_20261108T162135Z/local-only/b1-selected-test/scores/.lock",
+    "outputs/v16_20261108T162135Z/local-only/watch/singleton.lock"
+  ],
+  "evidence_index": {
+    "path": "outputs/v16_20261108T162135Z/v19/user-stop/completed-evidence-index.json",
+    "sha256": "f9dab9d7a9452f5dd02ee5e5defa52b5756773af03e43c91d4806429b5d4d990"
+  },
+  "scoring_result": {
+    "path": "outputs/v16_20261108T162135Z/v19/selected-run-result.json",
+    "sha256": "a9c89c5e3616128f7538d86ff2ac2160c28aecfb9a55baa2bdbf0c5696dfd819"
+  },
+  "inner_result": {
+    "path": "outputs/v16_20261108T162135Z/b1-selected-test/attempts/0000/result.json",
+    "sha256": "bfda8beaba793fc119af91ec79b99a6a9e36ba9f8f9127dcc9d70e6d24fe50d9"
+  },
+  "stop_flag": {
+    "path": "STOP",
+    "sha256": "636e9f57744e67e2106de49a8ce0124c18b1ee59377a4b793d81904c474e09fc"
+  },
+  "watcher_stop_flag": {
+    "path": "outputs/v16_20261108T162135Z/watch/STOP_WATCHER",
+    "sha256": "89426f33dae3170b7be5ee20ac6941f98455f686621309522ac442bc3f99daea"
+  },
+  "watcher_final_snapshot": {
+    "utc": "2026-11-10T02:46:48.185583+00:00",
+    "fixed_completed": 1400,
+    "final_candidate_indexes": 150,
+    "validation_metric_results": 21521,
+    "s1_complete_receipt": true,
+    "s2_intent_exists": true,
+    "s2_result_status": null,
+    "s2_results_blinded": true,
+    "s3_result_status": "FAIL",
+    "selection_exists": true,
+    "freeze_exists": false,
+    "alive": {
+      "s2": false,
+      "s2_v19": false,
+      "fixed_rms": false,
+      "selected_preflight": false,
+      "cstar": true
+    },
+    "pids": {
+      "s2": 92350,
+      "s2_v19": 92350,
+      "fixed_rms": 94130,
+      "selected_preflight": 95080,
+      "cstar": 96105
+    },
+    "disk_free_gib": 168.91858673095703,
+    "stop_exists": false,
+    "watcher_pid": 89287,
+    "evidence_scope": "Metadata only; no scientific values or conclusions",
+    "push_wake": false,
+    "watcher_status": "STOPPED_CLEANLY"
+  },
+  "no_data_deleted": true,
+  "new_scoring_passes": 0,
+  "new_metric_requests": 0,
+  "scientific_verdict": null,
+  "scientific_label": "EXPLORATORY",
+  "note": "Metadata and receipt hashes verified; no audio rescoring, aggregate analysis, or new model call. Partial results are not a complete test verdict. Current v19 rules prohibit automatic restart after metric output."
+}

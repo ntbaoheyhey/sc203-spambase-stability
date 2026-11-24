@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-07T15:33:59.221929+00:00",
+  "status": "BLOCKED_HASH_MISMATCH",
+  "branch_stopped": "registry_integrity",
+  "rule": "v12 section0 H9: hash mismatch stops this branch, no retry",
+  "check_receipt": {
+    "path": "docs/v12/handoff/DELIVERY_RECHECK_20261107T153258Z.json",
+    "sha256": "f6bd2c309f1aa3c41d9ff30dc1504e8ade10f5c6446890403b38d8253701f9e4"
+  },
+  "registry_row": 257,
+  "run_id": "v12_paper",
+  "artifact": "docs/v12/CLAIMS_LEDGER.md",
+  "expected_sha256": "c938a85e9fdce6dc66e019da535670fc6e6f1bcc2736dbf94f7658f5e882646e",
+  "actual_sha256": "db495fccebee5a3aa9b1ceb2e8206e2ec440691b9dd6c4002e4c6a4aaaa97011",
+  "historical_commit": "1192370",
+  "historical_bytes_match_expected": true,
+  "current_starts_with_historical_bytes": true,
+  "change_commit": "62edca1f5b7b1cb0d42f3bd678c2dd8e491ebda4",
+  "change_verified_by_git_diff": "Only the continuation audit section was appended; the registry pins the previous complete file.",
+  "conclusion": "Earlier clean registry receipt predates this document append and is not the current state. Do not change the original registry row/hash or rerun the checker.",
+  "new_scientific_output_generated": false,
+  "new_remote_call": false,
+  "remaining_work": "Correct report/acceptance/PR and final handoff; preserve claims document, registry and earlier receipts."
+}

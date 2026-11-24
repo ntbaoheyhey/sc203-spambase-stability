@@ -1,0 +1,1213 @@
+{
+  "status": "COMPLETE_C4_V33_D3",
+  "all_pass": true,
+  "rows": [
+    {
+      "pair_id": "1683638_deg1",
+      "source_id": "1683638",
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1683638_deg1/X.flac",
+          "sha256": "9c335e3b232a34b01547ea390e10f02c47c294d25ff1d3af833c12fef20283a2",
+          "pcm_float32_sha256": "5901f9b3f1bcd0a6fa1f34b444ad722dc1f9114789e762b3f0b1a2ece690cec6",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1683638_deg1/S.wav",
+          "sha256": "f006c865a13343e0c96232be11e7c9d542ebb26f1345503e67d696dabbc73dcc",
+          "pcm_float32_sha256": "6a9dbda83271aea517a876f93bc1844f64f32fbcc8c73b4b12cf7265d86790d0",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      },
+      "outputs": {
+        "SEP_SM": {
+          "path": "c4-v33-d3/1683638_deg1/SEP_SM.wav",
+          "sha256": "9535a169f84c3c37fb0d6ea7b9987fc8892fc84ce1500c93fb358c964ec8d024",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "a3e23c37a28911bbed64c928718c47d3bf8a3bdc32000fcdb52ccb2627279790",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.4482421875
+        },
+        "SEP_SM_V": {
+          "path": "c4-v33-d3/1683638_deg1/SEP_SM_V.wav",
+          "sha256": "0601b16b2e8b0872b1b925f26bad028fd6f5add7defb4aa8835f69b3ac946139",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "f17573bcfc987a7a40c1deeddf361cfb11d2d51ec129268ab831909a3218b68d",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.4140105247497559
+        }
+      },
+      "prompt": "Decrease the muddiness!",
+      "seed": 0,
+      "separator_identity_max_error": 2.9802322387695312e-08,
+      "sm5": {
+        "vocal": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 61.188377807999984,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        },
+        "accompaniment": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 29.742166056999963,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        }
+      },
+      "native_stems": {
+        "vocal_X": {
+          "path": "c4-v33-d3/1683638_deg1/vocal_X_native.wav",
+          "sha256": "d06f4467d24925709ab190d82fa4f3f32a941f47811b1e55b52f9e18c175ff59"
+        },
+        "vocal_S": {
+          "path": "c4-v33-d3/1683638_deg1/vocal_S_native.wav",
+          "sha256": "efbd6b05ddad53c74722bbd36745546239c8746de7d7d34eda8c0f822a07d739"
+        },
+        "accompaniment_X": {
+          "path": "c4-v33-d3/1683638_deg1/accompaniment_X_native.wav",
+          "sha256": "c9cf58ecac7473d3394a4432984e5b002745c7f8ea3a193af528d7cd4b621f30"
+        }
+      },
+      "inference_frames": 1323000,
+      "scoring_support": [
+        0,
+        1320960
+      ]
+    },
+    {
+      "pair_id": "1683638_deg2",
+      "source_id": "1683638",
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1683638_deg2/X.flac",
+          "sha256": "1a0d99439c5a6e883fc327725891a4c1792bbb2438555ee26c9901b0ec482390",
+          "pcm_float32_sha256": "267167b6405cd8284e0521fa2cafc4fa6d1a9b276f01f49c31d1bcb8dc2af2af",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1683638_deg2/S.wav",
+          "sha256": "f7291322514657233d5f43f311cfe895e1c3e1d571056aaee20e2dd760250325",
+          "pcm_float32_sha256": "99f769b080556f236a84dea8e803f770b4780cb19b8a38059651e699ea51b2c7",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      },
+      "outputs": {
+        "SEP_SM": {
+          "path": "c4-v33-d3/1683638_deg2/SEP_SM.wav",
+          "sha256": "1d8b95e309a4155e0a068fe79d98d3cc135a2beb60904700561fcf981f1924aa",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "4dd076b682061eb49628c70e657682071c3b143d271e599b0affe73fd050511e",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.475830078125
+        },
+        "SEP_SM_V": {
+          "path": "c4-v33-d3/1683638_deg2/SEP_SM_V.wav",
+          "sha256": "be5f04f0e4180b44dd02a187d6084e1fc2f24c4157f05a1a8c630f6989b361ad",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "755158b52ca9c707e6805287bbf1bfdb179489c28ac29f91ebcd14212ebd2d12",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.5259227752685547
+        }
+      },
+      "prompt": "Bring back the snap and attack of transients.",
+      "seed": 0,
+      "separator_identity_max_error": 2.9802322387695312e-08,
+      "sm5": {
+        "vocal": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 29.936075099999982,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        },
+        "accompaniment": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.251802075,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        }
+      },
+      "native_stems": {
+        "vocal_X": {
+          "path": "c4-v33-d3/1683638_deg2/vocal_X_native.wav",
+          "sha256": "ade07feb8392418cf6c6e837604023ea8fe477b9f4d0b8d08b826b7844014e07"
+        },
+        "vocal_S": {
+          "path": "c4-v33-d3/1683638_deg2/vocal_S_native.wav",
+          "sha256": "e7a654aec121cae435fb2a1657aedff35a9753393efde6622e66e5cb642eab26"
+        },
+        "accompaniment_X": {
+          "path": "c4-v33-d3/1683638_deg2/accompaniment_X_native.wav",
+          "sha256": "dbf1eb15f7ed868a37e3a64f4315429054c3fb9f8ccedf5ad2eb51c34f8b0aba"
+        }
+      },
+      "inference_frames": 1323000,
+      "scoring_support": [
+        0,
+        1320960
+      ]
+    },
+    {
+      "pair_id": "1683638_deg3",
+      "source_id": "1683638",
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1683638_deg3/X.flac",
+          "sha256": "c9b2061c01f93f8c57ff73db676e530a867def5c8ba9a23707bab33b02c7968b",
+          "pcm_float32_sha256": "9759886612629a755e3d91f34c81bbdfa866a4ff9ef079d88d3b79194b108588",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1683638_deg3/S.wav",
+          "sha256": "f9777ee2deef590031d7bfaf561cf36dc217cfe7e94c8642af48c9f16985348c",
+          "pcm_float32_sha256": "5c62f5915de7647b18f53cbb54079a6e4c2b7642d536de0c503a6470696d897a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      },
+      "outputs": {
+        "SEP_SM": {
+          "path": "c4-v33-d3/1683638_deg3/SEP_SM.wav",
+          "sha256": "933e575e069029e0a8f390f2bc526660d61916cb40a7d227ae156f7eeed1e141",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "c605f30275679343eafd1c10df4ced9fffe601adc20aa6fcc893058949d5a563",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.337249755859375
+        },
+        "SEP_SM_V": {
+          "path": "c4-v33-d3/1683638_deg3/SEP_SM_V.wav",
+          "sha256": "17859e546bb2ce72c27b12bd6a008044edb7e563cde446d1302570d2fdcadf27",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "d871bbf47cf93b1b8b46a5ea92feafc2b5a2a9dc20cf42ce9e2b188fc3a3a169",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.8810368776321411
+        }
+      },
+      "prompt": "Make the audio smoother and less distorted.",
+      "seed": 0,
+      "separator_identity_max_error": 5.960464477539063e-08,
+      "sm5": {
+        "vocal": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.47522701799994,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        },
+        "accompaniment": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.720001515000035,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        }
+      },
+      "native_stems": {
+        "vocal_X": {
+          "path": "c4-v33-d3/1683638_deg3/vocal_X_native.wav",
+          "sha256": "babbe44323da7cb981781c9e87c902136054edd158969c044e62bbb2e99d9cd0"
+        },
+        "vocal_S": {
+          "path": "c4-v33-d3/1683638_deg3/vocal_S_native.wav",
+          "sha256": "6d03f35fa5151e403afee5368556e6649e587a91abd310547e673118c62bb36a"
+        },
+        "accompaniment_X": {
+          "path": "c4-v33-d3/1683638_deg3/accompaniment_X_native.wav",
+          "sha256": "3607078c107f198a9e26573fa4081a59d46bf33cbefadb3da0d75500f338d7ad"
+        }
+      },
+      "inference_frames": 1323000,
+      "scoring_support": [
+        0,
+        1320960
+      ]
+    },
+    {
+      "pair_id": "1683638_deg4",
+      "source_id": "1683638",
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1683638_deg4/X.flac",
+          "sha256": "4858a0564617dc0158439c99edc5dddd01743c708705ed0fe29a479761c93628",
+          "pcm_float32_sha256": "55a4152e238cc8e7a8b2822285cabafd7853a18a36e3ca721add6e5c6163bdc2",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1683638_deg4/S.wav",
+          "sha256": "f1765724e4c3480e539b03867053cbfe7d60381bfe39f012eb5392db911c1bc9",
+          "pcm_float32_sha256": "11d7c1b776c587cfd1a391a86b4fba741f96925213ee3d826fc1e3c7cd82b31d",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      },
+      "outputs": {
+        "SEP_SM": {
+          "path": "c4-v33-d3/1683638_deg4/SEP_SM.wav",
+          "sha256": "f9720dcf705064d08ed55474ab788fdfc9c09ceabcd1731a598df497dfa8d58b",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "ccadd2dea05300757d396385d0e07467c93b3a5f20bb2a00ecfb6dfb57197434",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 0.904693603515625
+        },
+        "SEP_SM_V": {
+          "path": "c4-v33-d3/1683638_deg4/SEP_SM_V.wav",
+          "sha256": "9ea935e26819a66722529cfd0f99ce50be21e8fe0e3f35d4ce9bc3043c2d6531",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "2ab05bd46aa23af6d2d0b0a28cc282fba142d7f3c386795f3e15b1332b7a9aca",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.2817556858062744
+        }
+      },
+      "prompt": "Can you make this sound louder, please?",
+      "seed": 0,
+      "separator_identity_max_error": 5.820766091346741e-11,
+      "sm5": {
+        "vocal": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.992379154000105,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        },
+        "accompaniment": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.932394543999976,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        }
+      },
+      "native_stems": {
+        "vocal_X": {
+          "path": "c4-v33-d3/1683638_deg4/vocal_X_native.wav",
+          "sha256": "07facd1b6e7de2cb29f993feb77dfa6da91ba051d7afda21d90913ff402bfa7e"
+        },
+        "vocal_S": {
+          "path": "c4-v33-d3/1683638_deg4/vocal_S_native.wav",
+          "sha256": "3bd6080f06de5800d6038df01cac794e3549c6128f8d7ef91041e838e51aff32"
+        },
+        "accompaniment_X": {
+          "path": "c4-v33-d3/1683638_deg4/accompaniment_X_native.wav",
+          "sha256": "2335c24d9fdece64ad1fdad727ea913330510316a6f5c0a6aee380a3bb245ae1"
+        }
+      },
+      "inference_frames": 1323000,
+      "scoring_support": [
+        0,
+        1320960
+      ]
+    },
+    {
+      "pair_id": "1683638_deg5",
+      "source_id": "1683638",
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1683638_deg5/X.flac",
+          "sha256": "de6cc914808fcf44acd7fed6ad8ed9f503d8cb03014f88225f038cb660ab55bf",
+          "pcm_float32_sha256": "bec46441dc98bdde4346d3fb77cd35aea7ec97049db0ad442b21be3d27e49786",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1683638_deg5/S.wav",
+          "sha256": "86de45deb3929062ebd8b2e976c625833f787cad1ac5d0d2351d66648c17489e",
+          "pcm_float32_sha256": "4013843bbdb6dc834a095605ffd84eb51f8482c83388286f79d5b24057a0dc2e",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      },
+      "outputs": {
+        "SEP_SM": {
+          "path": "c4-v33-d3/1683638_deg5/SEP_SM.wav",
+          "sha256": "88a75fae656d3df2582e01c77be49816ecbae4301dda76098995a11abfde6dec",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "7c8b143d8eba1ec5668b28c64bd9bc6ef2c14c3e397210b01a1d8135255c1a05",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.0201416015625
+        },
+        "SEP_SM_V": {
+          "path": "c4-v33-d3/1683638_deg5/SEP_SM_V.wav",
+          "sha256": "5dadb7df45a75dbd2c1cef8d3af43d5e4851364c5dd5bb631c196caf1245fc9f",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "dc4e9928e213989c805a1ae252326cb58beb2f67c3dfa70bc0f3662cad2bf40f",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.1707227230072021
+        }
+      },
+      "prompt": "Can you remove the loud hissing in this song? Decompress the audio, please.",
+      "seed": 0,
+      "separator_identity_max_error": 5.494803190231323e-08,
+      "sm5": {
+        "vocal": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.759442336000006,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        },
+        "accompaniment": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.793461977999982,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        }
+      },
+      "native_stems": {
+        "vocal_X": {
+          "path": "c4-v33-d3/1683638_deg5/vocal_X_native.wav",
+          "sha256": "bfbab6ab6ecca4f16c96f98954c5fdd4ea1e2441530e70a69f14a8245414e395"
+        },
+        "vocal_S": {
+          "path": "c4-v33-d3/1683638_deg5/vocal_S_native.wav",
+          "sha256": "9fc3f35a43b665de1f64e0ca4e5a6166db623d4f7492ec8b9e1ef332b5e010bc"
+        },
+        "accompaniment_X": {
+          "path": "c4-v33-d3/1683638_deg5/accompaniment_X_native.wav",
+          "sha256": "675b61a24e6edc988f45b72f82d17e89450c5b2c1f617f0b99a0fa4f8f45244f"
+        }
+      },
+      "inference_frames": 1323000,
+      "scoring_support": [
+        0,
+        1320960
+      ]
+    },
+    {
+      "pair_id": "1683638_deg6",
+      "source_id": "1683638",
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1683638_deg6/X.flac",
+          "sha256": "4682110e36c9897b3f8e7dd4d69fb9f17f86f05ccfd106addb12812de44e6b33",
+          "pcm_float32_sha256": "3f64f2ee6fea61bb7c68874ebe97bbadde718e10175b6b94a05fc7c84b7402e1",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1683638_deg6/S.wav",
+          "sha256": "a2e0e19e857b0f09b24a533a3e570c95a9eb4cf090ef1a5b9b924daae60fe1ee",
+          "pcm_float32_sha256": "f9eed1c85b52ccd83c9c2500496e878f6d10ec2a3527babf3eb58e4e6475227e",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      },
+      "outputs": {
+        "SEP_SM": {
+          "path": "c4-v33-d3/1683638_deg6/SEP_SM.wav",
+          "sha256": "b5a242c67654773beb3589ff3550c1c1a3283913fd0daffdcc85c0ba284ba03a",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "8ebd521f251d6e0db3d4c30e05c0f822e3bcb120a3320085624f3eea93c6072c",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.134521484375
+        },
+        "SEP_SM_V": {
+          "path": "c4-v33-d3/1683638_deg6/SEP_SM_V.wav",
+          "sha256": "25eb8ba89d5f6782cb47801bb1cedb9d0add848b9250376da246cdcaaa4b369b",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "138418ea632a75e21e1a002c2d60c047d5d61f2b2e9fd5c12b81da6e5c76c944",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.1666319370269775
+        }
+      },
+      "prompt": "Add depth and separation between left and right. Remove excess reverb and make it sound cleaner.",
+      "seed": 0,
+      "separator_identity_max_error": 2.9802322387695312e-08,
+      "sm5": {
+        "vocal": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.379433837999954,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        },
+        "accompaniment": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.92122501999995,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11001659392,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        }
+      },
+      "native_stems": {
+        "vocal_X": {
+          "path": "c4-v33-d3/1683638_deg6/vocal_X_native.wav",
+          "sha256": "f909cc717d8ccb393a8780f40be8ee411681f925e6d4d5569ff6352eae9715f2"
+        },
+        "vocal_S": {
+          "path": "c4-v33-d3/1683638_deg6/vocal_S_native.wav",
+          "sha256": "c4f7702ac3b49a03732f17655232e2a630bbdb562238817da3538c798194798f"
+        },
+        "accompaniment_X": {
+          "path": "c4-v33-d3/1683638_deg6/accompaniment_X_native.wav",
+          "sha256": "350986ef500fa94e1c782820f9187e839978279104c332d7f3241a4ec57679e6"
+        }
+      },
+      "inference_frames": 1323000,
+      "scoring_support": [
+        0,
+        1320960
+      ]
+    },
+    {
+      "pair_id": "1683638_deg7",
+      "source_id": "1683638",
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1683638_deg7/X.flac",
+          "sha256": "04b87880136d18f501b7c635332179b1c2e8dca6b98dabf47a285e1179fa8dbc",
+          "pcm_float32_sha256": "3acfb7e5da8c8f2f979c198e922d85c8d8941e31fde7fde797fb7b4f64f3393c",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1683638_deg7/S.wav",
+          "sha256": "4095d7cc5410bb242617403ccfeddf91881daec73fd7666dc0f93f835fca6d8f",
+          "pcm_float32_sha256": "c30567033db59ad8b180110c05d1b59a8bb69851c5c6e10eef16c87337eae67b",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      },
+      "outputs": {
+        "SEP_SM": {
+          "path": "c4-v33-d3/1683638_deg7/SEP_SM.wav",
+          "sha256": "73dc040ca7a5438f54d50931cf04ac55064cf26e8becc95155de4b3e11758d73",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "67c3bf12c41cb16f709b4f6eaa7c5d0381b4eed45f7ed5340d05294795702c23",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.426422119140625
+        },
+        "SEP_SM_V": {
+          "path": "c4-v33-d3/1683638_deg7/SEP_SM_V.wav",
+          "sha256": "39f8e674f30c9aab3b2ed560b5ec920d6caad789616edfd58ac5797bab2cbbc9",
+          "frames": 1320960,
+          "channels": 2,
+          "pcm_float32_sha256": "8b86657732540948877f44ce79df5d1414ad6f90d5460c4b8b15114e472698ad",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "sample_rate": 44100,
+          "subtype": "FLOAT",
+          "peak": 1.7533087730407715
+        }
+      },
+      "prompt": "Bring a sense of space and dimension in the mix. Can you amplify the vocals, please? Enhance the loudness without distorting the signal.",
+      "seed": 0,
+      "separator_identity_max_error": 2.9103830456733704e-11,
+      "sm5": {
+        "vocal": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 30.578769493000095,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11003756544,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        },
+        "accompaniment": {
+          "status": "COMPLETE",
+          "invocation": "unchanged pinned author SM5 AST; no precision override",
+          "precision": {
+            "dtype": "float32",
+            "autocast": false,
+            "matmul_allow_tf32": true,
+            "cudnn_allow_tf32": true,
+            "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+            "c3_ack_message": "C3-027/032"
+          },
+          "binding": {
+            "upstream_sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+            "effective_ast_sha256": "e6acef15be46a32ec25e36ac207466fbdb7654544a771d416f0049e6327569f6",
+            "source_file_unchanged": true,
+            "executed_ast_unchanged": true,
+            "overrides": {}
+          },
+          "gpu": "Tesla T4",
+          "used_gpus": 1,
+          "wall_s": 31.10365325300006,
+          "elapsed_scope": "CLI imports/model loading/inference/export",
+          "peak_allocated_bytes": 10961702912,
+          "peak_reserved_bytes": 11003756544,
+          "tf32": {
+            "matmul": true,
+            "cudnn": true
+          },
+          "packages": {
+            "torch": "2.11.0+cu130",
+            "torchaudio": "2.11.0+cu130",
+            "diffusers": "0.35.1",
+            "transformers": "4.57.1",
+            "soundfile": "0.14.0"
+          },
+          "output_subtype": "PCM_16"
+        }
+      },
+      "native_stems": {
+        "vocal_X": {
+          "path": "c4-v33-d3/1683638_deg7/vocal_X_native.wav",
+          "sha256": "3675077bd6b3302688a8b146df1c07f1cdc6fe440a8e79929c79ca3a47a20e9a"
+        },
+        "vocal_S": {
+          "path": "c4-v33-d3/1683638_deg7/vocal_S_native.wav",
+          "sha256": "53b2dae6b7f3977b64c7e98be8db4178d1d5dfbad627e9f6004835d5f617041a"
+        },
+        "accompaniment_X": {
+          "path": "c4-v33-d3/1683638_deg7/accompaniment_X_native.wav",
+          "sha256": "5abb05fdbdb95c65dff40741f4e559e34470197c99232ed1573b19a55409fb9a"
+        }
+      },
+      "inference_frames": 1323000,
+      "scoring_support": [
+        0,
+        1320960
+      ]
+    }
+  ],
+  "split": "DEV_FIT",
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_contract.py": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9",
+    "src/lanes/c4/baselines/v33_precision.py": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa",
+    "src/lanes/c4/baselines/v33_transforms.py": "2bf47746217ee7b5ca567702ea7515a078d9d0b6bc11f93178f011b40bdc75c7",
+    "src/lanes/c4/baselines/m1_v33_pin.json": "25116d4b14f0b51ffba68c926b7a947417dedaddf40170d4c4856ca2844bbde0",
+    "src/lanes/c4/baselines/vendor/sc203/m1.py": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5",
+    "scripts/lanes/c4/v33_d3_worker.py": "40351dde16754b606451eafdf63f756e91f78a84bcb8ae5d37ba2d57b2da87d8",
+    "scripts/lanes/c4/sonicmaster_cli_worker.py": "775aeee4ca9522ca97693ee71a69c7d5519e912fbdc3d4bf4dc791e992ef6e5d",
+    "src/lanes/c4/baselines/sonicmaster_pins.json": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2",
+    "scripts/lanes/c4/v33_model_runtime.py": "1eb6dc659ce13dcfbfd77d24c5b9f1b1a227edb00299bb6ca5a7eccef61efe3d",
+    "scripts/lanes/c4/v33_sm5_observer.py": "627295efd94c926ce96756b61f509a8c9add3f73c40f0eba329f806e0b360e3c",
+    "outputs/lanes/c4/provenance/sonicmaster_cli_source_binding.json": "649559c9bc42f7966f3a14d01ae6aa577c7aa7bce94fe8ce5848a53905fed5d1",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM5/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM5/model.py": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM5/README.md": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM5/utils.py": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM5/infer_single.py": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM5/fullsong_chunking.py": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM5/requirements_sonic.txt": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM5/configs/tangoflux_config.yaml": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200",
+    "src/lanes/c4/eval/extractors.py": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/separator_pins.json": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c",
+    "src/lanes/c4/eval/separator_sources.json": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c"
+  },
+  "input_manifest_sha256": "26ca03ffad0229c4be0cf13508cea0c6d36bd07325649e6d085b3fdb84ac6541",
+  "variants": [
+    "SEP_SM",
+    "SEP_SM_V"
+  ],
+  "separator_weights": [
+    {
+      "file": "955717e8-8726e21a.th",
+      "sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+      "bytes": 84141911
+    }
+  ],
+  "separator_settings": {
+    "shifts": 1,
+    "split": true,
+    "overlap": 0.25,
+    "segment": "author_default",
+    "seed": 0
+  },
+  "runtime": {
+    "python": "3.13.16",
+    "packages": {
+      "numpy": "2.1.3",
+      "scipy": "1.16.3",
+      "librosa": "0.11.0",
+      "torch": "2.11.0+cu130",
+      "torchaudio": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "soundfile": "0.14.0",
+      "pandas": "2.3.3",
+      "scikit-image": "0.25.2",
+      "transformers": "4.57.1",
+      "diffusers": "0.35.1",
+      "accelerate": "1.11.0",
+      "huggingface-hub": "0.36.0",
+      "tokenizers": "0.22.1",
+      "safetensors": "0.8.0",
+      "audiobox-aesthetics": "0.0.4",
+      "laion-clap": "1.1.7",
+      "torchlibrosa": "0.1.0",
+      "timm": "1.0.22",
+      "submitit": "1.5.3",
+      "pyloudnorm": "0.1.1",
+      "sentencepiece": "0.2.1"
+    },
+    "device_for_metrics": "cpu",
+    "threads": 2,
+    "metric_calls": 0,
+    "setup_verified": true
+  },
+  "wall_s": 680.82110315,
+  "gpu_h": null,
+  "used_gpus": 1,
+  "separator_precision": {
+    "dtype": "float32",
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true
+  },
+  "metric_calls": 0,
+  "clean_waveform_reads": 0,
+  "verdict": "C3_SCORING_REQUIRED"
+}

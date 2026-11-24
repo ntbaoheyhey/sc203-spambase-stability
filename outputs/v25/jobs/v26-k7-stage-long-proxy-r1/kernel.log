@@ -1,0 +1,32 @@
+[{"stream_name":"stdout","time":5.221795826,"data":"STAGED_C 1292338_deg1 1\n"}
+,{"stream_name":"stdout","time":8.461405675,"data":"STAGED_C 1087021_deg1 2\n"}
+,{"stream_name":"stdout","time":12.48690619,"data":"STAGED_C 1195369_deg1 3\n"}
+,{"stream_name":"stdout","time":17.071908643,"data":"STAGED_C 1825057_deg1 4\n"}
+,{"stream_name":"stdout","time":20.237364752,"data":"STAGED_C 1539927_deg1 5\n"}
+,{"stream_name":"stdout","time":25.137524914,"data":"STAGED_C 1247022_deg1 6\n"}
+,{"stream_name":"stdout","time":29.180495138,"data":"STAGED_C 1256121_deg1 7\n"}
+,{"stream_name":"stdout","time":51.661241819,"data":"STAGED_C 1506239_deg1 8\n"}
+,{"stream_name":"stdout","time":55.329637094,"data":"STAGED_C 1605126_deg1 9\n"}
+,{"stream_name":"stdout","time":59.808904969,"data":"STAGED_C 1929978_deg1 10\n"}
+,{"stream_name":"stdout","time":63.930728663,"data":"STAGED_C 1211484_deg1 11\n"}
+,{"stream_name":"stdout","time":68.148285944,"data":"STAGED_C 2042644_deg1 12\n"}
+,{"stream_name":"stdout","time":72.25061552,"data":"STAGED_C 1357553_deg1 13\n"}
+,{"stream_name":"stdout","time":76.067463884,"data":"STAGED_C 1113623_deg1 14\n"}
+,{"stream_name":"stdout","time":80.009801667,"data":"STAGED_C 966748_deg1 15\n"}
+,{"stream_name":"stdout","time":84.728954436,"data":"STAGED_C 4246_deg1 16\n"}
+,{"stream_name":"stdout","time":84.729197366,"data":"{\"status\": \"COMPLETE_VERIFIED_TRAIN_C\", \"n_sources\": 16, \"n_eligible\": 16, \"n_ineligible\": 0, \"cohort_header_gate\": {\"frames\": 1323000, \"sample_rate\": 44100, \"channels\": 2}, \"pool_sha256\": \"d6eedb0bba50791d8d42425052b48cc0ede041931bcec4de175a98aa8f33f653\", \"dataset_revision\": \"04cc0dd51ff748b41373308d9ee152796c840233\", \"transfer_bytes\": 43882098, \"reused_sources\": 0, \"downloaded_sources\": 16, \"wall_s\": 83.33504768699999, \"gpu_h\": 0, \"metric_calls\": 0, \"model_calls\": 0}\n"}
+,{"stream_name":"stderr","time":84.743815402,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":84.744188422,"data":"  File \"/kaggle/src/script.py\", line 11, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":84.744203342,"data":"    main(b[\"spec\"])\n"}
+,{"stream_name":"stderr","time":84.744209482,"data":"    ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":84.744233832,"data":"  File \"/kaggle/working/fresh_stage_worker.py\", line 56, in main\n"}
+,{"stream_name":"stderr","time":84.744241902,"data":"    assert sha(restaged_clean[item['source_id']]) == item['C_sha256'], 'Restaged clean hash differs'\n"}
+,{"stream_name":"stderr","time":84.744247212,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":84.744252022,"data":"AssertionError: Restaged clean hash differs\n"}
+,{"stream_name":"stderr","time":87.206691242,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":87.206743653,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":87.619314575,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":87.619441195,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":89.56609091199999,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":90.800518108,"data":"[NbConvertApp] Writing 361919 bytes to __results__.html\n"}
+]

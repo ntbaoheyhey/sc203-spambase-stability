@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-08T23:32:55.961744+00:00",
+  "status": "PASS_CURRENT_ENTRYPOINT_REFUSAL",
+  "source": {
+    "path": "scripts/v16/b1_official_analysis.py",
+    "sha256": "5f0beb833a999bc0b4861726b78f666847fc5ee1311a62699fcc1355f8e0ad36"
+  },
+  "refusal": {
+    "status": "REFUSED_OR_FAILED",
+    "error": "B1_OFFICIAL_GATE_CLOSED: [{\"flags\": 387, \"gate\": \"Step0\", \"limit\": 14, \"status\": \"FAIL\"}, {\"failures\": {\"kl_x1000\": 139}, \"gate\": \"external_scalar_parity\", \"status\": \"FAIL\"}, {\"failures\": 4, \"gate\": \"external_PQ_parity\", \"status\": \"FAIL\"}]",
+    "scientific_verdict": null
+  },
+  "changes_since_29_control_audit": "Add explicit committed canonical-clip audit pin and statistical-runtime/result artifact receipts; no metric computation changes",
+  "numerical_path_verified": false
+}

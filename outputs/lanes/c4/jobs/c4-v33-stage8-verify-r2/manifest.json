@@ -1,0 +1,150 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-stage8-verify-r2",
+  "code_commit": "7ea3e89ddd1cbc641a71642c59ee6b4d74143266",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c4/v33_stage8_verify_worker.py",
+      "sha256": "819c7bb60819b9ca7ea924bfd60c088220b4c4d505b6c92f354abd3b50523a80"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/stage8_result.json",
+      "sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_stage8_verify.py",
+      "sha256": "dc6de367bf382889c65f991d403340aa7c04e01adbb8787aa460627393982cab"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c4/v33_stage8_verify_worker.py": "819c7bb60819b9ca7ea924bfd60c088220b4c4d505b6c92f354abd3b50523a80"
+  },
+  "script_sha256": "3fad1d3bcc367b906609523394703181f567cae68dcd5e4513b72322ea653d9e",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-stage8-verify-r2/collected/c4-v33-stage8-verify/result.json",
+      "bytes": 7645,
+      "sha256": "d140fc4217446559df990b0a45f28631eba5215953726e5336f00baf8e3ac294"
+    }
+  ],
+  "start_utc": "2026-11-20T08:46:32.416350+00:00",
+  "end_utc": "2026-11-20T08:47:00.425842+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T08:43:20.284335+00:00",
+  "result_path": "c4-v33-stage8-verify/result.json",
+  "collect_roots": [
+    "c4-v33-stage8-verify",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "smoke",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "kernel_source_pins": [
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "version": 1,
+      "private": true,
+      "source_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d"
+    }
+  ],
+  "collect_paths": [
+    "c4-v33-stage8-verify/result.json"
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "424cd8b52e7348ca10bf30447cb01db4e1df6b9985a51cdafd34a884ef9db4c2"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "a1d8055242543f78bfe6855aabf8e4146095710aa51a315b3c7a00167075e65b"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "e8bf25504c484888789584f2de531201db317b8a022bed5674f69e0c6dd7338c"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T08:45:26.249637+00:00",
+  "submission_commit": "df3cd34cad9458c9c3e634c9484ebe4d3f4f1d53",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T08:45:19.445908+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T08:45:20.910628+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-stage8-verify-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 31,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "id": 146154831,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T08:46:32.416165+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 75,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146160985,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T08:46:59.438569+00:00",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-stage8-verify-r2",
+    "bytes": 799,
+    "sha256": "be57185547371aab32926579461c592ad1602879c03d0e1138e2c150d29b81be",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.0011505075036111142
+}

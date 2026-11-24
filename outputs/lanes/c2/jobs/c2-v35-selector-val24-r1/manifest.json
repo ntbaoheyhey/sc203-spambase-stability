@@ -1,0 +1,79 @@
+{
+  "lane": "C2",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "account": "doanemily",
+  "kernel_ref": "doanemily/sc203-c2-v35-selector-val24-r1",
+  "purpose": "Compare three input separators with the frozen H-C1 decoder on VAL_SELECTOR",
+  "planned_sources": 24,
+  "data_scope": "VAL_SELECTOR",
+  "claim_id": "H-C1",
+  "code_commit": "014808bf589bbb765536303034c6d1056a60f6ad",
+  "script_sha256": "070f6b1019d2bc3f6dd33d6243cce40975d17139b161130d62c935b7b000956e",
+  "timeout_s": 14400,
+  "status": "COMPLETE",
+  "created_utc": "2026-11-22T17:26:08.256878+00:00",
+  "result_path": "selector/result.json",
+  "collect_roots": [
+    "selector"
+  ],
+  "collect_paths": [
+    "selector/result.json",
+    "selector/manifest.json",
+    "selector/timing.csv",
+    "selector/preflight.json"
+  ],
+  "selector_request": "SC203-20261122-FILEONLY-R1-C2",
+  "input_versions": {
+    "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1": 1,
+    "lquangnhtt/sc203-v29-train-stage-r1": 1
+  },
+  "selector_purpose": "quality",
+  "input_manifest": {
+    "ref": "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1",
+    "version": 1,
+    "path": "selector_pr5/manifest.json",
+    "sha256": "9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74"
+  },
+  "start_utc": "2026-11-22T20:01:20.618109+00:00",
+  "version": 1,
+  "kernel_id": 146711707,
+  "last_checked_utc": "2026-11-23T00:01:14.579459+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-23T00:01:14.579971+00:00",
+    "used_hours": 15.35638994861111,
+    "reserved_hours": 0.0,
+    "available_hours": 14.64361005138889
+  },
+  "remote_log": {
+    "kernel_ref": "doanemily/sc203-c2-v35-selector-val24-r1",
+    "bytes": 167207,
+    "sha256": "d80b830ffca4ec7945b0eafdd2d08b30246126bcf36ebdecbaa96e01cfd07326",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/collected/selector/manifest.json",
+      "bytes": 987876,
+      "sha256": "e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/collected/selector/preflight.json",
+      "bytes": 571,
+      "sha256": "4e98dafaa7d361b3f2d058dc713a185ab8a71fec9db206301a61cb6353a7f001"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/collected/selector/result.json",
+      "bytes": 71846,
+      "sha256": "a46383042eecc9d6fa4443429cbd567721071f1d7609f5a6253618f0437e0db6"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-selector-val24-r1/collected/selector/timing.csv",
+      "bytes": 111909,
+      "sha256": "7a6b6b5414f92d8946a66acaeee74d2ca015978ecdc23268d0e0bf497338a998"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-23T00:01:23.315854+00:00",
+  "gpu_hours": 4.531887431787222,
+  "failure_cause": null
+}

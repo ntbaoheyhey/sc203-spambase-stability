@@ -1,0 +1,1062 @@
+{
+  "status": "REQUESTED_MATRIX_LOCKED_BEFORE_COST_OR_QUALITY",
+  "seed": 20261115,
+  "space": {
+    "steps": [
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "solver": [
+      "Euler",
+      "rk4"
+    ],
+    "guidance": [
+      1,
+      2,
+      3,
+      4.5
+    ],
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "precision": [
+      "fp32",
+      "vae_fp16",
+      "amp",
+      "both"
+    ],
+    "prompt_mode": [
+      "given",
+      "alt_prompt",
+      "empty"
+    ],
+    "vae_mode": [
+      "mode",
+      "sample"
+    ],
+    "chunk": [
+      "S_on",
+      "S_off"
+    ],
+    "input_gain": [
+      "none",
+      "peak_minus1",
+      "lufs_minus14"
+    ]
+  },
+  "reference": {
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1,
+    "seed": 0,
+    "precision": "fp32",
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "chunk": "S_on",
+    "input_gain": "none"
+  },
+  "configs": [
+    {
+      "id": "O00",
+      "family": "OFAT",
+      "factor": "reference",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O01",
+      "family": "OFAT",
+      "factor": "steps",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O02",
+      "family": "OFAT",
+      "factor": "steps",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O03",
+      "family": "OFAT",
+      "factor": "steps",
+      "params": {
+        "steps": 50,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O04",
+      "family": "OFAT",
+      "factor": "steps",
+      "params": {
+        "steps": 100,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O05",
+      "family": "OFAT",
+      "factor": "solver",
+      "params": {
+        "steps": 10,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O06",
+      "family": "OFAT",
+      "factor": "guidance",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 2,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O07",
+      "family": "OFAT",
+      "factor": "guidance",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O08",
+      "family": "OFAT",
+      "factor": "guidance",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O09",
+      "family": "OFAT",
+      "factor": "seed",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O10",
+      "family": "OFAT",
+      "factor": "seed",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O11",
+      "family": "OFAT",
+      "factor": "seed",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 3,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O12",
+      "family": "OFAT",
+      "factor": "seed",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 4,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O13",
+      "family": "OFAT",
+      "factor": "precision",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O14",
+      "family": "OFAT",
+      "factor": "precision",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O15",
+      "family": "OFAT",
+      "factor": "precision",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O16",
+      "family": "OFAT",
+      "factor": "prompt_mode",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O17",
+      "family": "OFAT",
+      "factor": "prompt_mode",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O18",
+      "family": "OFAT",
+      "factor": "vae_mode",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O19",
+      "family": "OFAT",
+      "factor": "chunk",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "O20",
+      "family": "OFAT",
+      "factor": "input_gain",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      }
+    },
+    {
+      "id": "O21",
+      "family": "OFAT",
+      "factor": "input_gain",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J00",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 4,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J01",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J02",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "rk4",
+        "guidance": 3,
+        "seed": 1,
+        "precision": "amp",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J03",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "amp",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "peak_minus1"
+      }
+    },
+    {
+      "id": "J04",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "both",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J05",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J06",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J07",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 4,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J08",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 3,
+        "seed": 4,
+        "precision": "fp32",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J09",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J10",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 1,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J11",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "peak_minus1"
+      }
+    },
+    {
+      "id": "J12",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 4,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J13",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 2,
+        "precision": "vae_fp16",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J14",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      }
+    },
+    {
+      "id": "J15",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J16",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 1,
+        "precision": "fp32",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J17",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 0,
+        "precision": "both",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J18",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "rk4",
+        "guidance": 4.5,
+        "seed": 4,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J19",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 3,
+        "precision": "amp",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J20",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 3,
+        "precision": "amp",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J21",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 3,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J22",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 2,
+        "seed": 1,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J23",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J24",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "rk4",
+        "guidance": 4.5,
+        "seed": 1,
+        "precision": "amp",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J25",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 2,
+        "seed": 1,
+        "precision": "both",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J26",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "peak_minus1"
+      }
+    },
+    {
+      "id": "J27",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 0,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J28",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 4,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J29",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J30",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      }
+    },
+    {
+      "id": "J31",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 3,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      }
+    },
+    {
+      "id": "J32",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 4,
+        "precision": "both",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J33",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 4.5,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J34",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "rk4",
+        "guidance": 4.5,
+        "seed": 0,
+        "precision": "vae_fp16",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J35",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 3,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J36",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 2,
+        "seed": 0,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      }
+    },
+    {
+      "id": "J37",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J38",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "rk4",
+        "guidance": 3,
+        "seed": 4,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      }
+    },
+    {
+      "id": "J39",
+      "family": "joint",
+      "factor": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 4,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      }
+    }
+  ],
+  "scope": "Request matrix; locking does not authorize exceeding4T4-h",
+  "n_ofat": 22,
+  "n_joint": 40
+}

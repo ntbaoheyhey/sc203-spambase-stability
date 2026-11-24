@@ -1,0 +1,63 @@
+{
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-v25-t7-registry-shards-r1",
+  "code_commit": "6cba41fb10f18eb4a3a3bd5a13f16bfd7ca6d1a7",
+  "inputs": [
+    {
+      "ref": "src/v25/toolkit/registry.py",
+      "sha256": "f6b4d38a2b7a025c0e7e834aacefe73fc1d37be69226960bbdd532532516c505"
+    },
+    {
+      "ref": "src/v25/engine/runlog.py",
+      "sha256": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+    },
+    {
+      "ref": "tests/v25/test_registry.py",
+      "sha256": "adb5be1fb929d927a881b71d49ac989ae9a89715a320c6fe8487442dbdf43a65"
+    }
+  ],
+  "script_sha256": "3c69a5ee62f4af76347ae8df24b2006798be9adf51355db97081bd78a15183f1",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/t7-registry-shards-r1/collected/registry-tests/result.json",
+      "bytes": 86,
+      "sha256": "2d37677f47d827be5e0b117762d166b519c5a7de1b3a56c235d73c0c750a6c32"
+    },
+    {
+      "path": "outputs/v25/jobs/t7-registry-shards-r1/collected/registry-tests/unit-tests.log",
+      "bytes": 1086,
+      "sha256": "1efe8a12bb390b67c943bfb9317faba5332b629e53603e91f15eea45d2e02c2e"
+    }
+  ],
+  "start_utc": "2026-11-16T01:25:49.137878+00:00",
+  "end_utc": "2026-11-16T01:29:15.344793+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 7.36573155555536e-05,
+  "status": "ERROR",
+  "failure_cause": "See worker JSON and kernel.log",
+  "timeout_s": 600,
+  "attempt": 1,
+  "created_utc": "2026-11-16T01:24:29.456839+00:00",
+  "result_path": "registry-tests/result.json",
+  "collect_roots": [
+    "registry-tests"
+  ],
+  "submission_commit": "d5e3d59d762d49f1d7f3b49ea88f95140261df59",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T01:25:49.137785+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145297929,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T01:29:13.760077+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-t7-registry-shards-r1",
+    "bytes": 2963,
+    "sha256": "0bf0fb4c9347cbfdbfd02c1d95a72a7a886fcbe0c3e14922d0c5dbc7f7be2256",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":52.611491499,"data":"{\"status\": \"PASS_OFFLINE_PINNED_BOOTSTRAP\", \"metric_calls\": 0, \"model_calls\": 0}\n"}
+,{"stream_name":"stderr","time":52.61212737,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":52.612936271,"data":"  File \"<runtime-root>/src/script.py\", line 12, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":52.612947618,"data":"    main(data[\"spec\"])\n"}
+,{"stream_name":"stderr","time":52.612952437,"data":"    ~~~~^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":52.613040848,"data":"  File \"<runtime-root>/working/src/lanes/c3/eval/devfit_score_worker.py\", line 33, in main\n"}
+,{"stream_name":"stderr","time":52.613049785,"data":"    pins=configure_runtime(spec['account'],full=spec['profile']=='full')\n"}
+,{"stream_name":"stderr","time":52.613061886,"data":"  File \"<runtime-root>/working/src/lanes/c3/eval/scorer_v33.py\", line 23, in configure_runtime\n"}
+,{"stream_name":"stderr","time":52.613066088,"data":"    stage(pins)\n"}
+,{"stream_name":"stderr","time":52.613069833,"data":"    ~~~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":52.613187678,"data":"  File \"<runtime-root>/working/stage_metric_cache.py\", line 45, in main\n"}
+,{"stream_name":"stderr","time":52.613213805,"data":"    result = stage(spec, json.loads(path.read_text()))\n"}
+,{"stream_name":"stderr","time":52.613218449,"data":"  File \"<runtime-root>/working/stage_metric_cache.py\", line 24, in stage\n"}
+,{"stream_name":"stderr","time":52.613222572,"data":"    assert len(candidates) == 1, 'Exactly one original private model mount required'\n"}
+,{"stream_name":"stderr","time":52.613226565,"data":"           ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":52.613284681,"data":"AssertionError: Exactly one original private model mount required\n"}
+,{"stream_name":"stderr","time":57.754636386,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":57.754682345,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":57.992295159,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":57.992345611,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":58.982030259,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":59.956323207,"data":"[NbConvertApp] Writing 377119 bytes to __results__.html\n"}
+]

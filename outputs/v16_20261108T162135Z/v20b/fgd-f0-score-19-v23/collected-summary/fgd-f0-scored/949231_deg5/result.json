@@ -1,0 +1,70 @@
+{
+  "sample_id": "949231_deg5",
+  "source_id": "949231",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "dark",
+    "comp"
+  ],
+  "prompt": "Increase the dynamic range. Can you reduce the brightness, please?",
+  "clean_sha256": "5935f16a1d96403bc4827714801e2f169c91df2e24702c46466a60083766efff",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5001589267801207,
+      "visqol": 3.52404855
+    },
+    "clean_condition": {
+      "ssim": 0.5001619903908755,
+      "visqol": 3.5240976566666666
+    },
+    "noise_condition": {
+      "ssim": 0.5001587792209452,
+      "visqol": 3.5241084400000005
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "949231_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "8629c2e6b56f58fbdc8581ef8f5b573aeced93df10daa8e70d728d0aa32bfdec",
+    "shared_perturbed_latent_sha256": "941dfc846c532157482f70cacfc96b9ae4ebbfab0172625b2f93219cdddbec9c",
+    "latent_noise_sha256": "9d87071108db133ea7858883433bdce62a00fd6b46e63f4666189b0d86407f51",
+    "input_sha256": "78c4a004e566eff17620c3bc47a0965feb07ec45dc1e35d451bb8194fa0eab95",
+    "clean_condition_sha256": "42d9aaf1641d31ff5f827ce0955e7ac14f19dfc52fd995a304cad5d34dceca8c",
+    "noise_condition_sha256": "b5e257798e38d3d36dd5213249dd3c37d331c9d6cf80cf6668438d86033aad91",
+    "input_rms": 0.013916187740073608,
+    "noise_condition_rms": 0.013916187586507853,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "4fc3048ddc9b7db0f729298a700247d5556f7b7de1372f8d54df28c45c88f6c6",
+    "prompt": "Increase the dynamic range. Can you reduce the brightness, please?",
+    "rendered_hashes": {
+      "oracle": "6700865400f67875dc6eca1d675235bf7b39b5ced8ae09e36a8ef273fc31738e",
+      "clean_condition": "0c6be8ab7e9d2867489d465650a9b6411aa0f75750607433eb0ff9002abddb38",
+      "noise_condition": "3892f65f696473c446d6a243f13055d5ba30d3be224b634462030973264d4ad5"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

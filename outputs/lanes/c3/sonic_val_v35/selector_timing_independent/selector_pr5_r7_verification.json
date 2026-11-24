@@ -1,0 +1,229 @@
+{
+  "requests": [
+    "C1-227",
+    "C1-228"
+  ],
+  "ref": "hngnguynqucc/sc203-c2-v35-selector-pr5-timing-r7",
+  "version": 1,
+  "kernel_id": 146833398,
+  "private": true,
+  "platform_status": "COMPLETE",
+  "source_sha256": "d184c0b0e724c7bcfc498c715095f9eeb7a8b54824ae359d8b567cfa7c774f0b",
+  "attempt_id": "40d6c16aa3ca4cc9b32259c9fc431a64",
+  "c2_commit": "2670bca2e58ecdaf06f62617bef32db9e6bfd182",
+  "c2_collected_utc": "2026-11-23T16:13:30.076566+00:00",
+  "independent_viewer": "vanthinhh",
+  "output_files": 62,
+  "audio_or_latent_output_files": 0,
+  "original_json": {
+    "40d6c16aa3ca4cc9b32259c9fc431a64_frozen_hardware_check.json": {
+      "bytes": 843,
+      "sha256": "756799379f895323c4195bf7e492af8fe281a8269514c79d1fce09bcab976b33"
+    },
+    "device_pair.json": {
+      "bytes": 4178,
+      "sha256": "1a4d051310ff246569019ac951889d81fade239ddc61e370a8135f6174a1a1b7"
+    },
+    "gate_child.json": {
+      "bytes": 1003,
+      "sha256": "05eb72d6394a332f081fa14f2cc665b9169552e7b0079d74e1fafe840becbcc8"
+    },
+    "gate_parent.json": {
+      "bytes": 2669,
+      "sha256": "15ac5ebfad26c11943b32797607ce6743d1648c608f095dd82f0d09a630bce4e"
+    },
+    "gate_spawn.json": {
+      "bytes": 1141,
+      "sha256": "19495f51213049c7f9b8d486187364b1d49afaef9993ecd49015e36df62a99e1"
+    },
+    "hardware_check.json": {
+      "bytes": 895,
+      "sha256": "3fca3ba5d05345aa491dd34ef30b91202d49d08ca7281e5947bd683d5956bc5a"
+    },
+    "manifest.json": {
+      "bytes": 56324,
+      "sha256": "2909118d6f17649ff86ab420bd89938a9890d79d7bc1ff62164ea6fa5a55a987"
+    }
+  },
+  "roster": {
+    "role": "separator_selection",
+    "roster_sha256": "b385a95ee132fc4b9e82952b4bcc027a961e4609ca04595fb7b1ef4b189cbfee",
+    "pipeline_sha256": "a25ea338d54805197e2f9c19f12700b74ce0944c6d890853a79ef8e0ebb3cc2e",
+    "native_stage_ref": "cementtttt/sc203-c3-v34-val-selector-stage24-r1",
+    "native_stage_sha256": "8320b6649132dd885a912b38e0f08c053f010ed45975a4fd4ef94f93496af662",
+    "native_frames": 1323000,
+    "scoring_support": [
+      0,
+      1320960
+    ],
+    "tracks": 24,
+    "variants": 168,
+    "verified_fields": [
+      "row_id",
+      "source_id",
+      "prompt",
+      "types_in_order"
+    ]
+  },
+  "pr5": {
+    "manifest_status": "PARTIAL",
+    "pending_rows": 168,
+    "new_rows": 0,
+    "reused_rows": 0,
+    "eligible_timing_rows": 0,
+    "new_audio_s": 0,
+    "populated_x_s_latent_locators": 0,
+    "setup_s": null,
+    "model_load_s": null,
+    "render_s": null,
+    "reported_partial_worker_wall_s": 4.136e-06,
+    "partial_manifest_bound_to_attempt": false,
+    "partial_clock_process_attribution": "UNVERIFIED"
+  },
+  "hardware": {
+    "allocation_status": "ALLOCATION_MISMATCH",
+    "reason": "TWO_T4_REQUIRED_BEFORE_PR5",
+    "started_pr5": false,
+    "driver_devices": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "final_cuda_devices": [
+      "Tesla T4"
+    ],
+    "diagnostic_parent_pid": 9,
+    "diagnostic_child_pid": 10,
+    "first_diagnostic_cuda_count_each": 2,
+    "same_physical_uuids": true,
+    "gate_child_pid": 64,
+    "gate_child_ppid": 9,
+    "gate_child_gpu_matches_initial_physical_index": 0,
+    "gate_child_exec_mask": [
+      "0"
+    ],
+    "gate_child_python_entry": {
+      "python": "0",
+      "libc": "0"
+    },
+    "gate_child_post_import_mask": "0"
+  },
+  "parent_sample": {
+    "id": "40d6c16aa3ca4cc9b32259c9fc431a64/9/before_spawn/165508146600",
+    "sha256": "4a180f20a05ac9b72a6b726a66af5a1d51ff1b8f71c44d8c4c51d09f17c56177",
+    "parent_pid": 9,
+    "observations": 8,
+    "mapping_calls_observed": 0,
+    "profile_state": "released",
+    "mask": {
+      "python": null,
+      "libc": null
+    },
+    "spawn_env_argument": "inherited",
+    "start_perf_ns": 165508146600,
+    "end_perf_ns": 165508189701,
+    "duration_ns": 43101,
+    "scope": "same parent sample in gate_parent and gate_spawn"
+  },
+  "monotonic_ns": {
+    "parent_allocation_start": 165471268736,
+    "parent_call_start": 165508526664,
+    "parent_call_end": 167906809327,
+    "final_gate_start": 199777789398,
+    "final_gate_child_start": 199878939733,
+    "final_gate_child_end": 201551722664,
+    "final_gate_end": 201956271922,
+    "parent_call_duration": 2398282663,
+    "final_child_duration": 1672782931,
+    "final_gate_duration": 2178482524,
+    "final_gate_wall_minus_monotonic_ns": 11,
+    "child_start_after_parent_call_end_ns": 31972130406,
+    "final_gate_start_after_parent_allocation_start_ns": 34306520662
+  },
+  "clock_binding": {
+    "parent": "UNBOUND",
+    "spawn": "UNBOUND",
+    "child_inside_final_gate": true,
+    "child_inside_recorded_parent_call": false,
+    "shared_sample_inside_final_gate": false,
+    "causal_transition": "UNVERIFIED",
+    "combined_s": null
+  },
+  "reported_diagnostics": {
+    "device_pair_wall_s": 11.442765883999982,
+    "device_pair_gpu_hours": 0.006357092157777768,
+    "final_allocation_check_s": 2.178482524,
+    "final_allocation_check_gpu_hours": 0.001210268068888889,
+    "parent_precheck_s": 0.019488046
+  },
+  "frozen_reader": {
+    "pin": "d9261b0ec6f27e4a0bc06e2db56176ce78ecc458",
+    "sha256": "339dc8d96a2cacf717af8c70a7a53aa7e5a5d833372c9864d6eb43d6c8b1b9c8",
+    "r6_reproduced": {
+      "selector_timing.csv": "762bad9018421b5e803beb45151f23acead642d8a88a0eb1693765808043c1d2",
+      "selector_tracks.csv": "20ca03c0a96c1f13442acc94e82f46cbede440d6de16ec06a82e0de62cf699cd",
+      "selector_pr5_attempts.json": "aebd5d82fffee35418b0ef4a723199b4f68e9201704e5ad0ed8782907ad5f564"
+    },
+    "prior_history_entries": 9,
+    "observed_versions_through_r7": 10,
+    "quality_pr5_versions": 1,
+    "timing_attempt_versions": 9,
+    "timing_eligible_pr5_rows": 0,
+    "r7_full_history_export": false,
+    "rejection_function": "gate_spawn_record",
+    "error": "PR5 monotonic timestamps are missing or out of order"
+  },
+  "downstream": {
+    "ref": "doanemily/sc203-c2-v35-selector-val24-r1",
+    "version": 1,
+    "manifest_sha256": "e608f57f05dd0039d3945697404a7076ffa7fba9ff1fce5a27afbc4038eee4ef",
+    "upstream": {
+      "ref": "vanthinhh/sc203-c3-v34-val-selector-pr5-24-r1",
+      "version": 1,
+      "path": "selector_pr5/manifest.json",
+      "sha256": "9bfd7570b122376d89734e2a3ffddc77b3cb2e7c3a0bf1681cca46dac0845b74"
+    },
+    "quality_pr5_visible_gpus": 1,
+    "downstream_allocated_t4": 2,
+    "downstream_used_gpus": 1,
+    "arms": [
+      {
+        "separator": "htdemucs",
+        "restored_rows": 168,
+        "native_audio_s": 5040,
+        "post_pr5_wall_s": 2026.745344144,
+        "post_pr5_s_per_audio_s": 0.4021320127269841,
+        "full_direct_s_per_audio_s": null,
+        "full_staged_s_per_audio_s": null
+      },
+      {
+        "separator": "scnet_small",
+        "restored_rows": 168,
+        "native_audio_s": 5040,
+        "post_pr5_wall_s": 1936.012953266,
+        "post_pr5_s_per_audio_s": 0.38412955421944445,
+        "full_direct_s_per_audio_s": null,
+        "full_staged_s_per_audio_s": null
+      },
+      {
+        "separator": "melband_kj",
+        "restored_rows": 168,
+        "native_audio_s": 5040,
+        "post_pr5_wall_s": 4058.916287344,
+        "post_pr5_s_per_audio_s": 0.8053405332031746,
+        "full_direct_s_per_audio_s": null,
+        "full_staged_s_per_audio_s": null
+      }
+    ],
+    "whole_chain_eligible_arms": 0,
+    "configuration_id": null
+  },
+  "bootstrap": {
+    "install_marker_sha256": "87939bee52852ae87e7aa557d3ecb560d2cc60988bfcef59f4fd3085ae9d4861",
+    "install_marker_packages": 12,
+    "runtime_sha256": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "bootstrap_worker_sha256": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "cpu_fixture": "shared-bootstrap_restart",
+    "cpu_fixture_result": "PASS",
+    "live_restart_causal_attribution": "UNVERIFIED"
+  }
+}

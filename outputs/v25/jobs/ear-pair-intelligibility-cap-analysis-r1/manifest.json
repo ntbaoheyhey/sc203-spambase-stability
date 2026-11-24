@@ -1,0 +1,101 @@
+{
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-asr-cap-metadata-analysis-r1",
+  "code_commit": "d64160393541ca59d32881cf3ce3a8ecdd6c2735",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r3/collected/intelligibility/result.json",
+      "sha256": "38dc35ccbade9c8615ef95342a1b591fab3daa2c7782534960c96ccc1c0654db"
+    },
+    {
+      "ref": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r3/collected/intelligibility/records.jsonl",
+      "sha256": "8621ce2b2a3a021600e70405eec16173c840fbedc8dbc64e875ea6d02e4774bb"
+    },
+    {
+      "ref": "docs/v25/learn/INTELLIGIBILITY.md",
+      "sha256": "0321435e23e0f10dbfde8c3c7748b44e31e0ac3fed5120cd6256a05e66996ef9"
+    },
+    {
+      "ref": "docs/v25/HYPOTHESES.md",
+      "sha256": "6f03b0c9e8a128fbf8cf1c29bcfc4bccda024a6f0ca25d654bd83bd3febcfe90"
+    }
+  ],
+  "source_hashes": {
+    "asr_cap.py": "45a600fff130c8e5ce4b6b40c2cff46f858180ddfa85f926d717e199a9031c5e",
+    "asr_cap_analysis_worker.py": "c2499c06205c9475a8a25f5eee07c0a638adc324a27eb417f917584173c1afc9",
+    "test_asr_cap.py": "a397eed6e50c9fd17c27dfcc4751469cbb6312958c535f431194828d7d2c3301",
+    "intelligibility.py": "a70b18b6db7b6a4e787dd0cddbc51c4fa29a069ddafdbeeac4d2ef2fa5ade7b7",
+    "ear_validation.py": "e31d1709b8dcaeab55c77487d86722ab6f515cbfa86edd831a59cabd1e079292",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "generation_whisper_v4_57_1.py": "f6cbc3599bcc8b9b5194b83c17c5d1dde568d38f6f6419caa2618cf39ec73949",
+    "asr-raw-records.jsonl": "8621ce2b2a3a021600e70405eec16173c840fbedc8dbc64e875ea6d02e4774bb"
+  },
+  "script_sha256": "8744546e880ac0027908a3bcb2c948066c63e537ac781f87bfc1261e46e100f0",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/RUN_REGISTRY.csv",
+      "bytes": 161344,
+      "sha256": "8992b78da33be5b446bd126033050a6d896aa55514da47b04f345a74dc3bb6ba"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/records.jsonl",
+      "bytes": 596107,
+      "sha256": "1f89a31e64fee8f13b2da6fa4a6ec1c182445ddc61af3cb62b72b13bc4ef6f3f"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/result.json",
+      "bytes": 2201,
+      "sha256": "2d95b0a810905e759c4d70a0771c3580cc9caf7432ee6d00aea2018fbd0ab424"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/tests.log",
+      "bytes": 508,
+      "sha256": "22ef2b2f40915916d1e27572dd9f9d1ce9358e4ecd209204b00c1412cc5679f3"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/validation.json",
+      "bytes": 9204,
+      "sha256": "3d8be9470b4eb6bad1a4ddbcfcb536feaae9ed721241d27eae2720a2a983d2e1"
+    }
+  ],
+  "start_utc": "2026-11-16T04:53:06.250636+00:00",
+  "end_utc": "2026-11-16T04:55:21.186394+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.004824932141111115,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 1200,
+  "attempt": 1,
+  "created_utc": "2026-11-16T04:51:46.184557+00:00",
+  "result_path": "asr-cap-analysis/result.json",
+  "collect_roots": [
+    "asr-cap-analysis"
+  ],
+  "source_ids": [
+    "272577",
+    "112198",
+    "1491226",
+    "363853"
+  ],
+  "phase": "pilot_metadata_correction",
+  "code": "EINT",
+  "scientific_claim": "No inference retry; preserve original evidence; no adoption from four sources",
+  "submission_commit": "9c567f814166c5a6162ce3ca149112635ad12f66",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T04:53:06.250550+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145325991,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T04:55:16.209186+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-asr-cap-metadata-analysis-r1",
+    "bytes": 2704,
+    "sha256": "b4688c96679c77d7432bc07c2398291119c7487b81af663413252ec40d0c5441",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

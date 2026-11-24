@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-08T01:37:48.466098+00:00",
+  "status": "complete",
+  "mode": "second",
+  "sources": 64,
+  "bootstrap": 10000,
+  "seed": 15007,
+  "summary": {
+    "path": "outputs/v15_20261107T234821Z/statistics-second-dsp/summary.csv",
+    "sha256": "79ee1a3b4eff8e662c336021e07939b8fbb0299c5e8c1afc6557ed4d2b73aef6"
+  },
+  "details": {
+    "models": [
+      "Loudness_DSP"
+    ],
+    "pending_models": [
+      "Apollo"
+    ],
+    "independent_fad_checks": [
+      {
+        "method": "Loudness_DSP",
+        "sources": 7,
+        "fad_difference": 1.3718714242383356e-07,
+        "tolerance": 0.0001,
+        "pass": true
+      }
+    ],
+    "locked_improvement_gate_descriptive": {
+      "Loudness_DSP": {
+        "Copy": false,
+        "SonicMaster": false
+      }
+    },
+    "new_model_selection_or_tuning": false,
+    "scope": "same reused64 validation; no independent test; Holm family10 per model as v12; cross-model inferences not confirmatory"
+  },
+  "wall_s": 3.703221957999631,
+  "cpu_s": 6.322285000000001,
+  "test_scored": false
+}

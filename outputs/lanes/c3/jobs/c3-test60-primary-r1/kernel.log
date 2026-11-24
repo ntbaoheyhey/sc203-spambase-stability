@@ -1,0 +1,25 @@
+[{"stream_name":"stderr","time":1.741293514,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1.745080607,"data":"  File \"[KAGGLE_ROOT]/src/script.py\", line 142, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1.7451162500000001,"data":"    run_test60(json.loads(payload_bytes))\n"}
+,{"stream_name":"stderr","time":1.7451217589999999,"data":"    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.745126288,"data":"  File \"[KAGGLE_ROOT]/src/script.py\", line 136, in run_test60\n"}
+,{"stream_name":"stderr","time":1.74513139,"data":"    (dest/\"result.json\").write_text(json.dumps(out,indent=2,allow_nan=False)+\"\\n\")\n"}
+,{"stream_name":"stderr","time":1.7451360569999999,"data":"                                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.745140447,"data":"  File \"/usr/lib/python3.13/json/__init__.py\", line 242, in dumps\n"}
+,{"stream_name":"stderr","time":1.74514499,"data":"    **kw).encode(obj)\n"}
+,{"stream_name":"stderr","time":1.745149512,"data":"          ~~~~~~^^^^^\n"}
+,{"stream_name":"stderr","time":1.745153879,"data":"  File \"/usr/lib/python3.13/json/encoder.py\", line 202, in encode\n"}
+,{"stream_name":"stderr","time":1.745158634,"data":"    chunks = self.iterencode(o, _one_shot=True)\n"}
+,{"stream_name":"stderr","time":1.745163094,"data":"  File \"/usr/lib/python3.13/json/encoder.py\", line 263, in iterencode\n"}
+,{"stream_name":"stderr","time":1.745167628,"data":"    return _iterencode(o, 0)\n"}
+,{"stream_name":"stderr","time":1.745171822,"data":"  File \"/usr/lib/python3.13/json/encoder.py\", line 182, in default\n"}
+,{"stream_name":"stderr","time":1.7451762259999999,"data":"    raise TypeError(f'Object of type {o.__class__.__name__} '\n"}
+,{"stream_name":"stderr","time":1.745180517,"data":"                    f'is not JSON serializable')\n"}
+,{"stream_name":"stderr","time":1.745184743,"data":"TypeError: Object of type bool is not JSON serializable\n"}
+,{"stream_name":"stderr","time":4.654639616,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4.654673964,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5.109161119,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5.109191579,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7.247847466,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8.623714874000001,"data":"[NbConvertApp] Writing 396839 bytes to __results__.html\n"}
+]

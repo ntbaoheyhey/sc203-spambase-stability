@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-08T08:16:41.929174+00:00",
+  "id": "967569_deg7",
+  "source_id": "967569",
+  "role": "baseline",
+  "v11_split": "val",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.7045183417103855,
+    "mr_stft": 1.2527439747813705,
+    "lsd": 19.710007815019342,
+    "si_sdr": -3.0344027213755598,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.0020840447396039963,
+    "attributes": {
+      "mix": 0.340075401023378,
+      "xband": 0.03881043679770646,
+      "comp": 0.005902291347706881
+    },
+    "pq": 7.970759868621826
+  },
+  "intermediate": {
+    "mix": {
+      "estimate_norm": 0.9999999999983895,
+      "target_norm": 0.9999999999980106,
+      "length": 10260
+    },
+    "xband": {
+      "estimate": [
+        9.499338077919851e-06,
+        0.11888428296755447,
+        0.5792299637068365,
+        0.2995164264663936,
+        0.0022230018845386204,
+        0.00012393240323410612,
+        1.1294906703777694e-05,
+        1.5865272802327645e-06,
+        1.179938066430063e-08
+      ],
+      "target": [
+        0.00023862005217590104,
+        0.15738251053928862,
+        0.4274497292807692,
+        0.39831915690537534,
+        0.01532690194490732,
+        0.0011335065104923169,
+        0.00014138775972316364,
+        7.942784792774365e-06,
+        2.4422247537097574e-07
+      ]
+    },
+    "comp": {
+      "estimate": 0.028928353865225395,
+      "target": 0.023026062517518514
+    }
+  },
+  "embedding_sha256": "1cc0d86f1fbe63d17a94b92040b9c0dd974ddd1e3354c226aadf2f5eaa1fb1c0",
+  "waveform_pcm_sha256": "75353fcf701588dc88953e472b9fd2f7f24e54ce057556f4e2cf57402b44a526",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s2/967569_deg7/audio.npy",
+    "sha256": "6ef2a0f3d723ce909e626960b754af73037c9b09bb6e09cf8be3643518da1e78"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "8eff1ee777b3572518e788ddac465896ef55a52b5ba8567df80aedefd475ccc2",
+    "canonical_pcm_sha256": "8eff1ee777b3572518e788ddac465896ef55a52b5ba8567df80aedefd475ccc2",
+    "channel_adapter": "identity"
+  },
+  "independent": null
+}

@@ -1,0 +1,123 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v25-w2-stems-r1",
+  "code_commit": "bc02fd3a27838f580502a272dc5a647b1d7fbed7",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/w1-audio-aajayagh-r2/collected/w1-audio/result.json",
+      "sha256": "159f454bcc7c3720a203f9c8f6e3f338f0b3893c0a13c7bf020353a596de24a3"
+    },
+    {
+      "ref": "outputs/v25/jobs/k0-stage-aajayagh-r1/collected/k0-stage/result.json",
+      "sha256": "471b783b1eb2bea86cdf2bfcef70c3789632e8794c2013a26c7250c749925c99"
+    },
+    {
+      "ref": "outputs/v25/provenance/w2_stem_inputs_aajayagh.json",
+      "sha256": "abce7febf89e18a0528b7fd1bda861266cabcc2e2a63f5d1603c17482d0fd0e3"
+    },
+    {
+      "ref": "outputs/v25/provenance/analysis_wheels_aajayagh.json",
+      "sha256": "924e90f2127b4485fbf84b24aa93981789f0290f3ef832a96cecfab19f0a1bd4"
+    },
+    {
+      "ref": "docs/v25/learn/W2_STEMS.md",
+      "sha256": "6d0c36bfd3054a1aca376fc09ae219fecbe973ab3f2b17b519864dbacbe3ca4b"
+    }
+  ],
+  "source_hashes": {
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "stems.py": "e24eab721667a2ffea5daad750811c6441175199aa1fb5d40935758d9a4ab23b",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "test_stems.py": "dfa567451a9230a8a09c53a0ca544e3907a070db0cb57a8137f1b5bb6597791b",
+    "w2_stems_worker.py": "99251896594a15c6809bfbdf2cb1e4c1a7f2cf2bc45a46df3622955289d8def8"
+  },
+  "script_sha256": "a238f04414afeb764678b8c83241830519497887496109bde7ee3c9dd35992f5",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/w2-stems-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/w2-stems-r1/collected/w2-stems/RUN_REGISTRY.csv",
+      "bytes": 876743,
+      "sha256": "24a5ff62ad7900860b1e286ac3b620fcbedfa378f1c3accd71099d913cee4bda"
+    },
+    {
+      "path": "outputs/v25/jobs/w2-stems-r1/collected/w2-stems/result.json",
+      "bytes": 970972,
+      "sha256": "8882ff273a51c289609826175cc473a1b7b40ee72528e82ffe4a6d969cff3615"
+    },
+    {
+      "path": "outputs/v25/jobs/w2-stems-r1/collected/w2-stems/tests.log",
+      "bytes": 424,
+      "sha256": "0c4c675ea3cec7442783b9ccb0623f535282519e427e6069da9e09b7a4c99997"
+    }
+  ],
+  "start_utc": "2026-11-16T02:42:38.820312+00:00",
+  "end_utc": "2026-11-16T04:46:14.739312+00:00",
+  "gpu_hours": 1.0105916889677777,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 7200,
+  "attempt": 1,
+  "created_utc": "2026-11-16T02:33:14.203782+00:00",
+  "result_path": "w2-stems/result.json",
+  "collect_roots": [
+    "w2-stems",
+    "runtime-lock.json"
+  ],
+  "collect_paths": [
+    "w2-stems/result.json",
+    "w2-stems/RUN_REGISTRY.csv",
+    "w2-stems/tests.log",
+    "runtime-lock.json"
+  ],
+  "budget_scope": "mentor diagnosis, separate from Phase A",
+  "threshold_fitting": false,
+  "method_selection": false,
+  "precision_policy": {
+    "separator": "HTDemucs FP32; TF32 allowed as T5",
+    "active_gpus": 2
+  },
+  "submission_commit": "46185177d95340b42016e4bf721de3881b25c2df",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T02:42:38.400033+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p06-aajayagh-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T02:42:38.820106+00:00",
+    "used_hours": 5.749018007777778,
+    "reserved_hours": 0.0,
+    "available_hours": 24.250981992222222
+  },
+  "quota_hours_cap": 2.0,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145307904,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T04:45:58.387706+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T04:45:58.388061+00:00",
+    "used_hours": 7.20277,
+    "reserved_hours": 0.0,
+    "available_hours": 22.797230000000003
+  },
+  "account_quota_used_delta_hours": 1.4537519922222222,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v25-w2-stems-r1",
+    "bytes": 69331,
+    "sha256": "fbfd29815c73847ea45fe1e5e72dfdeca0dcca1a62553ec9b487561002482321",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

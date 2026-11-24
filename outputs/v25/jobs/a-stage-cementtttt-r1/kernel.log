@@ -1,0 +1,26 @@
+[{"stream_name":"stdout","time":40.436683455,"data":"STAGED_MODEL sonicmaster model.safetensors\n"}
+,{"stream_name":"stdout","time":41.444858695,"data":"STAGED_MODEL text config.json\n"}
+,{"stream_name":"stdout","time":74.212274145,"data":"STAGED_MODEL text model.safetensors\n"}
+,{"stream_name":"stdout","time":74.277069245,"data":"STAGED_MODEL text special_tokens_map.json\n"}
+,{"stream_name":"stdout","time":74.39298946,"data":"STAGED_MODEL text spiece.model\n"}
+,{"stream_name":"stdout","time":74.512150445,"data":"STAGED_MODEL text tokenizer.json\n"}
+,{"stream_name":"stdout","time":74.592089745,"data":"STAGED_MODEL text tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":74.658703891,"data":"STAGED_MODEL vae vae/config.json\n"}
+,{"stream_name":"stdout","time":81.682612846,"data":"STAGED_MODEL vae vae/diffusion_pytorch_model.safetensors\n"}
+,{"stream_name":"stdout","time":83.871174379,"data":"{\"status\": \"COMPLETE_K0_STAGING\", \"n_items\": 0, \"cohort_sha256\": \"951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0\", \"wall_s\": 81.64553712999998, \"gpu_h\": 0}\n"}
+,{"stream_name":"stdout","time":99.108716948,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stderr","time":104.695740447,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":104.696408317,"data":"  File \"/kaggle/src/script.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":104.696433664,"data":"    from a_stage_worker import main; main(b['spec'])\n"}
+,{"stream_name":"stderr","time":104.696441133,"data":"                                     ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":104.696446582,"data":"  File \"/kaggle/working/a_stage_worker.py\", line 46, in main\n"}
+,{"stream_name":"stderr","time":104.696451891,"data":"    assert sha(path)==item[role+'_sha256'],'Owner-local waveform differs from locked source'\n"}
+,{"stream_name":"stderr","time":104.69645716,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":104.696462928,"data":"AssertionError: Owner-local waveform differs from locked source\n"}
+,{"stream_name":"stderr","time":107.766780188,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":107.766823668,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":108.249262336,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":108.249293385,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":110.596062605,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":112.100106129,"data":"[NbConvertApp] Writing 308895 bytes to __results__.html\n"}
+]

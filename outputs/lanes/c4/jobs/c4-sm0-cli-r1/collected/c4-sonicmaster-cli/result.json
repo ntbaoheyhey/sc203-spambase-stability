@@ -1,0 +1,217 @@
+{
+  "status": "COMPLETE_C4_SONICMASTER_CLI",
+  "all_pass": true,
+  "source_hashes": {
+    "src/lanes/c4/baselines/sonicmaster_pins.json": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2",
+    "outputs/lanes/c4/provenance/sonicmaster_cli_source_binding.json": "649559c9bc42f7966f3a14d01ae6aa577c7aa7bce94fe8ce5848a53905fed5d1",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM0/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM0/README.md": "862b167d237b8bd56769a9a1794a1b512dd1372a2ad1a19ccd7e4ad2169d4948",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM0/configs/tangoflux_config.yaml": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM0/infer_single.py": "3640281917e2dfe5f0aa29a03881a34600b0fc6506964eff5c57e30904abc55d",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM0/model.py": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM0/requirements_sonic.txt": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99",
+    "src/lanes/c4/baselines/vendor/sonicmaster/SM0/utils.py": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "scripts/lanes/c4/sonicmaster_cli_worker.py": "775aeee4ca9522ca97693ee71a69c7d5519e912fbdc3d4bf4dc791e992ef6e5d",
+    "scripts/lanes/c4/sonicmaster_cli_observer.py": "81376bb6f9f80fea37dd41a46753878ce24c1998c8cb50fd051e4d3fb5c0ff0a"
+  },
+  "arm": "SM0",
+  "source_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+  "rows": [
+    {
+      "source_id": "1430325",
+      "input_sha256": "c081a725d4f694eb7adecdc70982dcb8086dd8b3aa1f76922bdb8b647dfe7013",
+      "input_frames": 1323000,
+      "prompt": "Make it sound spacious!",
+      "exit_code": 0,
+      "log": "1430325-cli.log",
+      "output_exists": true,
+      "observation": {
+        "status": "COMPLETE",
+        "source_unchanged": true,
+        "invocation": "runpy __main__, separate process, required CLI arguments only",
+        "gpu": "Tesla T4",
+        "used_gpus": 1,
+        "wall_s": 48.97626108399996,
+        "elapsed_scope": "CLI main including imports/model loading/inference/export",
+        "peak_allocated_bytes": 10972237824,
+        "peak_reserved_bytes": 11012145152,
+        "tf32": {
+          "matmul": true,
+          "cudnn": true
+        },
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "torchaudio": "2.11.0+cu130",
+          "torchcodec": "0.11.0+cu130",
+          "diffusers": "0.35.1",
+          "transformers": "4.57.1",
+          "datasets": "4.8.5",
+          "huggingface-hub": "0.36.0",
+          "soundfile": "0.14.0",
+          "safetensors": "0.8.0",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3"
+        }
+      },
+      "output": {
+        "path": "1430325-SM0.wav",
+        "sha256": "5fea58c6518e0a8c918c94f3a72c022e5f83f1f15b8960995bb009870bf8d4b0",
+        "frames": 2200920,
+        "sample_rate": 44100,
+        "channels": 2,
+        "subtype": "PCM_16",
+        "finite": true,
+        "exact_input_length": false,
+        "length_policy_pass": true
+      },
+      "passed": true
+    },
+    {
+      "source_id": "1622914",
+      "input_sha256": "231ba4a0e9ceb18d7079ea318ed1b69113c68f561d628e194cc1ba385f65e44b",
+      "input_frames": 1323000,
+      "prompt": "Give the mix more shine and sparkle.",
+      "exit_code": 0,
+      "log": "1622914-cli.log",
+      "output_exists": true,
+      "observation": {
+        "status": "COMPLETE",
+        "source_unchanged": true,
+        "invocation": "runpy __main__, separate process, required CLI arguments only",
+        "gpu": "Tesla T4",
+        "used_gpus": 1,
+        "wall_s": 37.55716631700005,
+        "elapsed_scope": "CLI main including imports/model loading/inference/export",
+        "peak_allocated_bytes": 10972237824,
+        "peak_reserved_bytes": 11012145152,
+        "tf32": {
+          "matmul": true,
+          "cudnn": true
+        },
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "torchaudio": "2.11.0+cu130",
+          "torchcodec": "0.11.0+cu130",
+          "diffusers": "0.35.1",
+          "transformers": "4.57.1",
+          "datasets": "4.8.5",
+          "huggingface-hub": "0.36.0",
+          "soundfile": "0.14.0",
+          "safetensors": "0.8.0",
+          "numpy": "2.1.3",
+          "pandas": "2.3.3"
+        }
+      },
+      "output": {
+        "path": "1622914-SM0.wav",
+        "sha256": "cd42413870469643655e57afc3a87b6bd61fe462afa5f100b693af5d323ec104",
+        "frames": 2200920,
+        "sample_rate": 44100,
+        "channels": 2,
+        "subtype": "PCM_16",
+        "finite": true,
+        "exact_input_length": false,
+        "length_policy_pass": true
+      },
+      "passed": true
+    }
+  ],
+  "expected_source_ids": [
+    "1430325",
+    "1622914"
+  ],
+  "source_binding_sha256": "649559c9bc42f7966f3a14d01ae6aa577c7aa7bce94fe8ce5848a53905fed5d1",
+  "assets": [
+    {
+      "sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+      "role": "sonicmaster",
+      "path": "model.safetensors"
+    },
+    {
+      "sha256": "bfa5beeb5a4630a97f043f071b9b5d858c842604cff5db874680f33b56090c8c",
+      "role": "text",
+      "path": "config.json"
+    },
+    {
+      "sha256": "a9dd06ce490f139af36e9eb77dd3758b4fd07a08a73d5a1abe5ff2591e2d388e",
+      "role": "text",
+      "path": "model.safetensors"
+    },
+    {
+      "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+      "role": "text",
+      "path": "special_tokens_map.json"
+    },
+    {
+      "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "role": "text",
+      "path": "spiece.model"
+    },
+    {
+      "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+      "role": "text",
+      "path": "tokenizer.json"
+    },
+    {
+      "sha256": "5d19985330a9123285cc583fc60616d083aa9df7435812b5d8bb3e749f435d56",
+      "role": "text",
+      "path": "tokenizer_config.json"
+    },
+    {
+      "sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9",
+      "role": "vae",
+      "path": "vae/config.json"
+    },
+    {
+      "sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+      "role": "vae",
+      "path": "vae/diffusion_pytorch_model.safetensors"
+    }
+  ],
+  "model_revisions": {
+    "sonicmaster": {
+      "repo": "amaai-lab/SonicMaster",
+      "revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda"
+    },
+    "text": {
+      "repo": "google/flan-t5-large",
+      "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    },
+    "vae": {
+      "repo": "stabilityai/stable-audio-open-1.0",
+      "revision": "f21265c1e2710b3bd2386596943f0007f55f802e"
+    }
+  },
+  "default_policy": {
+    "solver": "Euler",
+    "num_inference_steps": 10,
+    "guidance_scale": 1.0,
+    "seed": 0,
+    "vae_batch_size": 10,
+    "vae_encoding": "mode",
+    "tf32_matmul": true,
+    "tf32_cudnn": true,
+    "decoded_waveform_clamp": [
+      -1,
+      1
+    ],
+    "export": "soundfile WAV/FLAC default subtype"
+  },
+  "stage_sha256": "62419e4b6d12da2385190c7247bbbdd05b6875a71892f170e7d0f9290ccaee2e",
+  "runtime_sha256": "3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb",
+  "setup_s": 62.799654863,
+  "wall_s": 161.56812651,
+  "gpu_h": null,
+  "used_gpus": 1,
+  "gpu_hours_scope": "Reservation duration unavailable; CLI elapsed is not attributable session GPU-hours",
+  "official_split": "train",
+  "metric_calls": 0,
+  "training_steps": 0,
+  "quality_selection": false,
+  "author_benchmark_reproduction": "NOT_VALIDATED",
+  "adapter_waveform_parity": "NOT_VALIDATED",
+  "author_environment_reproduced": false,
+  "scope": "Unchanged upstream CLI source with observation wrapper and pinned offline assets/runtime"
+}

@@ -1,0 +1,85 @@
+{
+  "utc": "2026-11-11T19:29:24.436289+00:00",
+  "action": "reconcile",
+  "documents": {
+    "docs/v21/STATE.md": "b130df83f9b9f2273b421137ba72a99ca26e0628024cd46ad6b1024376f42474",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "8f707f71fbe3be7c238f301c393f85d0b325aed92d9f0dafe30e35bf833c4f9b",
+    "docs/v20/PROGRESS.md": "f3989cb6e3775da2d2afbfc1fe8330ac79982302646f999cc8f0bc7b7d28f011"
+  },
+  "original_jobs": [
+    {
+      "job": "fgd-f0-cpu-r1-v22",
+      "account": "lquangnhtt",
+      "kernel_id": 144455467,
+      "spec_sha256": "45feb3151ee4566aadc8bcd6feb9d03b7204fc294a05d834477e975429749089",
+      "submission_sha256": "549040592c285d63de67bd028ef0e7b352e20c138798ecd4afeea7108a2f9483",
+      "observation": {
+        "utc": "2026-11-11T19:27:00.717359+00:00",
+        "ref": "lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110",
+        "status": "RUNNING"
+      },
+      "poll_returncode": null,
+      "collection_present": false
+    },
+    {
+      "job": "dft-f0-cpu-r1-v22",
+      "account": "lquangnhtt",
+      "kernel_id": 144455578,
+      "spec_sha256": "dd1e57f65566864360ef5c12a562367d38ab4478e3c293fde8464198e0b1eac9",
+      "submission_sha256": "693e0403f536e4159a1a320c92f941912df4f9d45a357bdc31575cfed84a7d5f",
+      "observation": {
+        "utc": "2026-11-11T19:27:01.195075+00:00",
+        "ref": "lquangnhtt/sc203-v20-dft-f0-cpu-r1-v22-20261110",
+        "status": "RUNNING"
+      },
+      "poll_returncode": null,
+      "collection_present": false
+    },
+    {
+      "job": "f0-sampler-v23",
+      "account": "lquangnhtt",
+      "kernel_id": 144462790,
+      "spec_sha256": "d746f0dc3716373031bf36d2162624e0fe49aab561540f146c1fdffe0ce9a699",
+      "submission_sha256": "6dacc1728d39e767910b9d2f6cfba742f530ba2f011ec5c6fd2bbcb66880a8c6",
+      "observation": {
+        "utc": "2026-11-11T19:27:01.625946+00:00",
+        "ref": "lquangnhtt/sc203-v20-f0-sampler-v23-20261110",
+        "status": "RUNNING"
+      },
+      "poll_returncode": null,
+      "collection_present": false
+    },
+    {
+      "job": "blend-dev-source-03-v22",
+      "account": "lquangnhtt",
+      "kernel_id": 144448820,
+      "spec_sha256": "0f93d5fb53f0719b76e5b93113cbb0517388c31eddd2a7f18803b1bbe75b7b5d",
+      "submission_sha256": "5a3b076af9724a31061d37d131fa65d9904dff933811da77d5c65f51ce793596",
+      "observation": {
+        "utc": "2026-11-11T19:02:41.213682+00:00",
+        "ref": "lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110",
+        "status": "COMPLETE"
+      },
+      "poll_returncode": null,
+      "collection_present": false
+    }
+  ],
+  "evidence_hashes": {
+    "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac",
+    "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/audit.json": "882f597f645c27ec9da39e43d9553d7e561139152da2aa2812e9c8006bd2a583",
+    "outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json": "310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0",
+    "outputs/v16_20261108T162135Z/v23/sampler-replay-preparation-v1/receipt.json": "7db2ff779496d0a99568784063b564f19ed8af1d13a4d458fa2c4844d5c714f7",
+    "outputs/v16_20261108T162135Z/v23/research-closeout/2026-11-11T192434.164601+0000/receipt.json": "854603b32a6aa8050fc3a76133c7dbbd1a28dd6e6a4e99791c34e2427563669b"
+  },
+  "observed_processes": [
+    "33251 10534       26:49 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation_v22.py collect-json outputs/v16_20261108T162135Z/v20b/blend-dev-source-03-v22",
+    "33291 33251       26:46 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python <HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation_v22.py collect-json outputs/v16_20261108T162135Z/v20b/blend-dev-source-03-v22 --remote",
+    "87862     1 01-00:16:05 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py"
+  ],
+  "disk_free_bytes": 87522304000,
+  "head": "ae671ed81e3a6108db937d2e2c93992d8d8d8509",
+  "new_submissions": 0,
+  "new_metrics": 0,
+  "gpu_hours": 0
+}

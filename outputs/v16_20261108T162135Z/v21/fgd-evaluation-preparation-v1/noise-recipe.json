@@ -1,0 +1,11 @@
+{
+  "seed": 20261111,
+  "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+  "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+  "latent_domain": "F0-independent-dev-latent-noise-v1",
+  "condition_domain": "F0-independent-dev-condition-noise-v1",
+  "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+  "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+  "partition_independent": true,
+  "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+}

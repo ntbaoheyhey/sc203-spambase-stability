@@ -1,0 +1,110 @@
+{
+  "status": "COMPLETE_K7_PAIRED_SCORE_PART",
+  "part": 5,
+  "source_ids": [
+    "1930189"
+  ],
+  "n_sources": 1,
+  "counts": {
+    "1930189-C": 20,
+    "1930189-L10": 20,
+    "1930189-N10": 20
+  },
+  "cohort_sha256": "104c6916e6c0e06103987ac4d8ac9a07217cd11513eb03a7aef6072711c099ef",
+  "evaluator_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+  "wall_s": 902.4619544699999,
+  "gpu_h": 0,
+  "official_split": "train",
+  "fresh_test_accessed": false,
+  "new_inference_calls": 0,
+  "item": "k7",
+  "arms": [
+    "C",
+    "L10",
+    "N10"
+  ],
+  "files": [
+    {
+      "path": "RUN_REGISTRY.csv",
+      "sha256": "d8c29805e319fbd88f28a60b7df8f1c4fb7e617f08641ee0bda84fd6b0434619",
+      "bytes": 2814
+    },
+    {
+      "path": "alignment.jsonl",
+      "sha256": "ba35995476462506e2a9f6e1b079905312fbb1b61aa286998158784b67c812b8",
+      "bytes": 4482
+    },
+    {
+      "path": "audiobox-infer-source.txt",
+      "sha256": "0dd81c8952f0fdb9c706da5cae0b75b859e26720a6c08034dcfb23244f8c9733",
+      "bytes": 7440
+    },
+    {
+      "path": "embeddings/1930189-C.jsonl",
+      "sha256": "1f2dec31cde2ffe3cfc31755eff4f81139fb8204e978d034af80d24fc393abaa",
+      "bytes": 23589
+    },
+    {
+      "path": "embeddings/1930189-L10.jsonl",
+      "sha256": "e4748cc018c6a4e2759fcd931b9055641891094d14cee534dc62430fba86d438",
+      "bytes": 23704
+    },
+    {
+      "path": "embeddings/1930189-N10.jsonl",
+      "sha256": "f727cb3dcf317d4ab967eb83ca0a8bba4e04aaa02ef30e5eef63944e59856943",
+      "bytes": 23685
+    },
+    {
+      "path": "rows/1930189-C.jsonl",
+      "sha256": "7b5bb2a3ac184e7887db6e9f04c9758990eea8dbe000c3e27479aaeaad16eda4",
+      "bytes": 21361
+    },
+    {
+      "path": "rows/1930189-L10.jsonl",
+      "sha256": "caeb1a6b4cc509158f65c615a6e0df4f0de839558d8e9974a569323320dd49c0",
+      "bytes": 23326
+    },
+    {
+      "path": "rows/1930189-N10.jsonl",
+      "sha256": "34dcc9a37c9116e7d8361810c3f57f2d3b4e3486636fbbd69bcde95a1bb1814a",
+      "bytes": 23305
+    },
+    {
+      "path": "runtime.json",
+      "sha256": "3ef0de33c3078a22226f7289d33874ef0c6404df0a1177ae99afa4bc85a006da",
+      "bytes": 2256
+    },
+    {
+      "path": "unit-tests.log",
+      "sha256": "aa65a3a136d74abc4c2297b61c4055ff248179d4c586a535141216f4e0d48cd8",
+      "bytes": 1170
+    },
+    {
+      "path": "windows.json",
+      "sha256": "5054a909d5524c499d46ad74b290c1b822256abbdc77dc4b3c91c95e1504d4cf",
+      "bytes": 1303
+    }
+  ],
+  "source_bootstrap": "separate aggregate after16/16 collected",
+  "limitations": [
+    "Pilot only; no scale WIN verdict",
+    "Native1s PQ/CLAP exploratory; block PQ/ViSQOL/CLAP NA",
+    "Aligned uses intersection across all arms; raw retained"
+  ],
+  "support_id": "proxy_common",
+  "support_frames": 3966960,
+  "natural_contiguous_90s": false,
+  "whole_embedding": "mean of 3 pinned 30s segment vectors; no renormalization",
+  "excluded_mechanism_splices_s": [
+    [
+      29,
+      31
+    ],
+    [
+      59,
+      61
+    ]
+  ],
+  "scoring_profile": "decision",
+  "exploratory_position_status": "NOT_RUN_DECISION_PROFILE"
+}

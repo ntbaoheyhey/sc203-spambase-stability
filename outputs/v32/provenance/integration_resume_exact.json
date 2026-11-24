@@ -1,0 +1,118 @@
+{
+  "utc": "2026-11-20T02:56:20.145405+00:00",
+  "head": "b20e8e8cdc9bc99aafe21fc2d6121fe2dc501a9c",
+  "manifest_counts": {
+    "COMPLETE": 838,
+    "ERROR": 70,
+    "SUPERSEDED_PRE_SUBMIT": 17,
+    "SUBMISSION_REJECTED": 14,
+    "CANCEL_ACKNOWLEDGED": 14,
+    "CANCELLED_BY_USER": 1,
+    "BLOCKED_FEASIBILITY": 1,
+    "SUBMISSION_ABSENT_READBACK": 2,
+    "PREPARED": 1
+  },
+  "rows": [
+    {
+      "manifest": "outputs/v25/jobs/v29-test-aggregate-r1/manifest.json",
+      "manifest_sha256": "bface2227ed1ed24de702bb8d474e9cb0047b0c3ed68964228912809a08091d7",
+      "kernel_ref": "nthkhanh/sc203-v29-test-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T02:56:11.038771+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h1-aggregate-r1/manifest.json",
+      "manifest_sha256": "e44c558e7e41212881a50e500b7e29d0444a6d42bfbe35dc9bd2be5958793d2d",
+      "kernel_ref": "aajayagh/sc203-v30-h1-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T02:56:12.537141+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h2-length-aggregate-r1/manifest.json",
+      "manifest_sha256": "d2e85f1fb06e726f60332cf9fc7918caf266455c9b5b5fe4d970c9a63ee606e2",
+      "kernel_ref": "aajayagh/sc203-v30-h2-length-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T02:56:12.970721+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h4-aggregate-r1/manifest.json",
+      "manifest_sha256": "3854c304bb268e2d33a50a52fd07c2de5789ba89c0f842785c04fdd8f18f46fa",
+      "kernel_ref": "hoangan269/sc203-v30-h4-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T02:56:13.823945+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h5-holm-r1/manifest.json",
+      "manifest_sha256": "94ee812a82feb58a0337cea36c83de79c1496f55d7b88e60b35b24ac980d3856",
+      "kernel_ref": "hoangan269/sc203-v30-h5-holm-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T02:56:14.240136+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h7-aggregate-r1/manifest.json",
+      "manifest_sha256": "3b02141233f2cc0f8cfa80615c7822425885e21853bc3331e78a4b9d88145864",
+      "kernel_ref": "hoangan269/sc203-v30-h7-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T02:56:15.337468+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/w5-audit-inputs-lquangnhtt-r1/manifest.json",
+      "manifest_sha256": "4446d117f3c1cb3efd04ca1fa7f3053514f32510e14249d91b4d1d1e6a3f6517",
+      "kernel_ref": "lquangnhtt/sc203-v25-w5-audit-inputs-lquangnhtt-r1",
+      "local_status": "PREPARED",
+      "api_status": null,
+      "proof": {
+        "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+        "status_http": 403,
+        "profile": {
+          "account": "lquangnhtt",
+          "pages": 5,
+          "scoped_refs": 292,
+          "dropped_out_of_scope": 15,
+          "fully_paginated": true
+        }
+      },
+      "observed_utc": "2026-11-20T02:56:20.122288+00:00"
+    }
+  ],
+  "dispatcher_processes": [
+    "25688 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v25/dispatch_mentor_cpu.py --watch",
+    "25690 /usr/bin/caffeinate -i .qa/v15-remote/bin/python scripts/v25/dispatch_mentor_cpu.py --watch"
+  ],
+  "stop_files_present": [],
+  "disk_free_bytes": 54244409344,
+  "submissions": 0,
+  "metrics_local": 0,
+  "bootstrap_local": 0,
+  "scope": "All nonterminal C1 manifests and completed principal aggregates; exact-ref read-only, not full account capacity or admission"
+}

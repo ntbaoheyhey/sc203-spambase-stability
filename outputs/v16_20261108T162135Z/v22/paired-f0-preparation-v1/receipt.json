@@ -1,0 +1,50 @@
+{
+  "utc": "2026-11-11T07:03:32.107799+00:00",
+  "status": "PREPARED_PAIRED_F0_TEMPLATES_NOT_LAUNCH_READY",
+  "tests": 19,
+  "source_hashes": {
+    "paired_oracle_worker_v22.py": "645f3191b1ef407b31ff8af0d38e05fd4ff3f25fa80a8bbfdc8ad717fff62a0a",
+    "sonic_panel/paired_decoder_training.py": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531",
+    "sonic_panel/dft.py": "bde5f86f61b4c2e10e32eab29e8b1ab24e88e48e4fc33ff43d9a716ef0b8e02f",
+    "sonic_panel/fgd.py": "fc38294e7a5c00fd2fe8a6b86ffce7dfd5babec157355309f4b2ee25d834f9fe",
+    "sonic_panel/fgd_training.py": "7118ac65f06526ba1bdcc68816f4464965880d909b9991f59aa7895c5920a2c5",
+    "sonic_panel/fgd_contracts.py": "bd88f22cf74a48d575e0fb3cb04495ca1774d98ef9f7c4e79328d4420a41a576",
+    "sonic_panel/fgd_budget.py": "ee5b3d419c56a2b1116c08911b1fb3a35bd198ee4d31c783c100331c5735c124",
+    "tests/v22/test_paired_decoder_training.py": "b28519e69360919c7fa36603aa4b27af686361ae5218a84fdbfdd86622251c32",
+    "tests/v22/test_dft.py": "89c971cc05b4c7c7efbb91f42935230e79e2e317fcd96c34847010ab2432ce0b"
+  },
+  "templates": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/fgd-template.json",
+      "sha256": "5540ad8764d11d2384295b2990b9d50171b832627e00355e1d2a0b6ce5b9bc05"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/dft-template.json",
+      "sha256": "3abeae87937d1c4aee5dde8dfaaa1acadb8ceb8b81f4478089e4175c7f630440"
+    }
+  ],
+  "test_log_sha256": "da94ea1d82f0e56188f2d1c43c33048e37ff98be03954e80ddecc0ccc0d7f6bd",
+  "guards": [
+    {
+      "arm": "FGD",
+      "status": "REFUSED_BEFORE_MODEL_OR_GPU",
+      "message": "F0 remains gated: prerequisite bindings must be committed in a new immutable launch bundle"
+    },
+    {
+      "arm": "DFT",
+      "status": "REFUSED_BEFORE_MODEL_OR_GPU",
+      "message": "F0 remains gated: prerequisite bindings must be committed in a new immutable launch bundle"
+    }
+  ],
+  "training_jobs": 0,
+  "scientific_metric_calls": 0,
+  "new_audio_bytes": 0,
+  "gpu_hours": 0,
+  "pending": [
+    "complete registered Phase R",
+    "paired remote runtime",
+    "real caches/calibration",
+    "measured GPU feasibility and fresh quota",
+    "DFT render/scoring/gate integration"
+  ]
+}

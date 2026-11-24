@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-20T13:24:55.109581+00:00",
+  "recipient": "doanemily",
+  "rows": [
+    {
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "canonical_lock": "026dbd6b5db47e7eff4a.lock",
+      "lock_exists": true,
+      "observed": {
+        "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+        "id": 145180069,
+        "private": true,
+        "version": 1,
+        "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+      },
+      "status": "VISIBLE"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v33-latent-train-p000-r1",
+      "canonical_lock": "4711d9e79b099c475a1d.lock",
+      "lock_exists": true,
+      "status": "READ_BLOCKED",
+      "error_type": "HTTPError",
+      "http_status": 403
+    },
+    {
+      "ref": "hngnguynqucc/sc203-c2-iad-e3-r1",
+      "canonical_lock": "b19fcfbdd7f91a8a8fc8.lock",
+      "lock_exists": false,
+      "status": "READ_BLOCKED",
+      "error_type": "HTTPError",
+      "http_status": 403
+    }
+  ],
+  "iam_changed": false,
+  "scientific_arrays_read": false,
+  "submission_performed": false,
+  "scope": "Prepare exact own-checkpoint resume only if active E3 later requires it; do not migrate or duplicate the live run"
+}

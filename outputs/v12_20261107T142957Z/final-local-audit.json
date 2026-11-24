@@ -1,0 +1,91 @@
+{
+  "utc": "2026-11-07T15:03:03.808991+00:00",
+  "stop_absent": true,
+  "checks": [
+    {
+      "path": "outputs/v8_20261107T051659Z/r1-lock.json",
+      "sha256": "ce6343569bce0d0de9db1fe0307bdf9812bafc51a9dfbabbecb794972779f430",
+      "matches": true
+    },
+    {
+      "path": "outputs/v8_20261107T051659Z/audio-adapter-lock.json",
+      "sha256": "e0218e2846bf0a8ff5534f960d4df86a3aac472824e1f5a81ab3f0cdda803ae9",
+      "matches": true
+    },
+    {
+      "path": "outputs/v8_20261107T051659Z/r2-analysis-code-lock.json",
+      "sha256": "f71b3a5de017eea2d45ee2de67ff38a1878acfe49259e34d84c10d9d3bba418f",
+      "matches": true
+    },
+    {
+      "path": "docs/v11/PREREG_v11.md",
+      "sha256": "5771de80a3870902e44db1c7fd21214ae5510e6652b2266bbf8fce81ce709232",
+      "matches": true
+    },
+    {
+      "path": "outputs/v11_20261107T134644Z/split-final.json",
+      "sha256": "7ea91bab684e62cedd53aaba3063a2f6aeb0ab69b3bdc9395e72e3a783f7b022",
+      "matches": true
+    },
+    {
+      "path": "docs/v12/PREREG_v12.md",
+      "sha256": "fc2502d78cfba18952fc8c4a9fee93f12da9a2d5d57e93d3ed30973d9f680359",
+      "matches": true
+    },
+    {
+      "path": "outputs/v8_20261107T051659Z/dataset-s1/upload-recovery-1-intent.json",
+      "sha256": "98c6d00b099ca356a80439a005645ad725d3ba3f833d3b3347b0f0f8ee360435",
+      "matches": true
+    },
+    {
+      "path": "outputs/v8_20261107T051659Z/dataset-s1/upload-intent.json",
+      "sha256": "2c565723b75518f17d08eebcaf88b64104958b773936b75664ebb129fb213032",
+      "matches": true
+    },
+    {
+      "path": "outputs/v8_20261107T051659Z/dataset-s2/upload-intent.json",
+      "sha256": "ae8dc848df3b1d4a00350364c201932a3a26592d94149a86ce455523776dde75",
+      "matches": true
+    },
+    {
+      "path": "outputs/v8_20261107T051659Z/budget-ledger.json",
+      "sha256": "b403094378727acb4b0cd2026ff30ea083cceebdae96889dc6b99614d8751f9c",
+      "matches": true
+    }
+  ],
+  "registry_old_prefix_preserved": true,
+  "old_prefix_sha256": "db60c12ab2d1eab45eeddd700a8d68d5c97c3e9210575d02a5809377efc0561a",
+  "shards": [
+    {
+      "shard": 1,
+      "archive_bytes": 3151064995,
+      "archive_hash_verified_at_A0": "fb4c688cf4bb6529e24a812081083abfaaa8bf72c89fe6ff1097c1053b6e1840",
+      "upload": false,
+      "verified": false
+    },
+    {
+      "shard": 2,
+      "archive_bytes": 3121148054,
+      "archive_hash_verified_at_A0": "ff5d807065d52ac0ab8103bab441cefa7ec6c606d3376967be4b5402e5aeac0e",
+      "upload": false,
+      "verified": false
+    }
+  ],
+  "submission_intents": [],
+  "processes": [
+    {
+      "pid": 65735,
+      "ppid": 1,
+      "elapsed": "32:26",
+      "script": "tools/overnight_reminder.sh"
+    },
+    {
+      "pid": 79511,
+      "ppid": 44002,
+      "elapsed": "00:00",
+      "script": "scripts/v12/closeout.py"
+    }
+  ],
+  "archive_rehash_scope": "A0 checked both archives and all948 FLAC; this closeout checks sizes/locks/intents and does not claim a second audio rehash",
+  "status": "PASS"
+}

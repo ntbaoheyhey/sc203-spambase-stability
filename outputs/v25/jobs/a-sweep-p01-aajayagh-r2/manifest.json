@@ -1,0 +1,144 @@
+{
+  "account": "aajayagh",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json",
+      "sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_train64.json",
+      "sha256": "951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-stage-aajayagh-r4/collected/a-stage/result.json",
+      "sha256": "0cbe95c0850492adf6620349e3ec2070c5cc8f8b94199b31165155d66429aaaa"
+    }
+  ],
+  "timeout_s": 7140,
+  "result_path": "a-inference/result.json",
+  "collect_roots": [
+    "a-inference",
+    "runtime-lock.json"
+  ],
+  "phase_a_contract": {
+    "path": "outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json",
+    "sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b",
+    "job_index": 1,
+    "budget_quota_hours": 32
+  },
+  "phase": "sweep",
+  "config_ids": [
+    "J09",
+    "O01"
+  ],
+  "kernel_ref": "aajayagh/sc203-v25-a-sweep-p01-aajayagh-r2",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-sweep-p01-aajayagh-r2/collected/a-inference/RUN_REGISTRY.csv",
+      "bytes": 68571,
+      "sha256": "943c8003026ed4256d5f4a5f5fcf4063cad47f7be6eb0429d8a5292823fbce14"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p01-aajayagh-r2/collected/a-inference/result.json",
+      "bytes": 377259,
+      "sha256": "765005df5d2587ba288f6ec5a473ab4a24a5372a0c032b771372d0a1dbdf2507"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p01-aajayagh-r2/collected/a-inference/worker0.json",
+      "bytes": 188470,
+      "sha256": "43822b68726d69ac92f5b4e9df590f666ccff31131e1f91afccfa4ff9dd774b3"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p01-aajayagh-r2/collected/a-inference/worker0.jsonl",
+      "bytes": 120037,
+      "sha256": "0f82bc0fa91edf90b8a3f4eccd0aa3db7d14a19df785557174495b33de5737d2"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p01-aajayagh-r2/collected/a-inference/worker1.json",
+      "bytes": 188485,
+      "sha256": "575345149299244f702349c7658e55d0ac415fa487d46af8bd0c3cbc78bd278d"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p01-aajayagh-r2/collected/a-inference/worker1.jsonl",
+      "bytes": 120052,
+      "sha256": "7fc7ef42414655a8c702736defec305160b4cbf081bdd64d5ac7db9f1d68dc6b"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p01-aajayagh-r2/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-16T01:05:38.051931+00:00",
+  "end_utc": "2026-11-16T02:23:47.481373+00:00",
+  "gpu_hours": 2.5532324543805553,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "attempt": 2,
+  "created_utc": "2026-11-16T01:03:03.142814+00:00",
+  "phase_a_repair": {
+    "result_path": "outputs/v25/jobs/a-fp16-smoke-aajayagh-r1/collected/a-fp16-smoke/result.json",
+    "sha256": "1418c73ec0844e5e561ae84ce3f4860c2997903d3dd72025dfbddaaabe0b77ae",
+    "budget_tests_path": "outputs/v25/jobs/a-budget-tests-r1/collected/a-budget-tests/result.json",
+    "budget_tests_sha256": "2155a532b5fbb3d05302f10293f54a63bd3c0a28132708cdc5a8de646f2ed112"
+  },
+  "phase_a_retry": {
+    "previous_job": "a-sweep-p01-aajayagh-r1",
+    "previous_script_sha256": "558ddb64cd4f596a76fe038519a4323dc2db059c1e9d8d0f9753b860bd741b8f",
+    "inventory_path": "outputs/v25/provenance/a-sweep-p01-aajayagh-r1-failed-output-inventory.json",
+    "inventory_sha256": "202e78ff25f69c7113fc8547c66e8cd9373a8a9b5f03a2e49346c1fba4b47f1d",
+    "no_completed_audio": true
+  },
+  "script_sha256": "4f4e9b88da5c87da315c1f2a305d9ea8894893f08ea24ac134f313ecfffb1dfe",
+  "code_commit": "7b762cc5350bd6d1d61c1d2d7963076e76deb14a",
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "a_inference_worker.py": "99b42bf120e8d6f0ca13822900e54caa7537a2c116975552d1b4f36758111559",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1"
+  },
+  "phase_a_total_reservation_quota_hours": 31.186251956944446,
+  "submission_commit": "4bcb471d2d5e3abe01e1d0524433fec76d0b61c1",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T01:05:37.646761+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T01:05:38.051858+00:00",
+    "used_hours": 2.5590608333333336,
+    "reserved_hours": 0.0,
+    "available_hours": 27.440939166666666
+  },
+  "quota_hours_cap": 1.9833333333333334,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145295297,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T02:23:40.472040+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T02:23:40.472191+00:00",
+    "used_hours": 5.148625308611111,
+    "reserved_hours": 0.0,
+    "available_hours": 24.85137469138889
+  },
+  "account_quota_used_delta_hours": 2.5895644752777773,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v25-a-sweep-p01-aajayagh-r2",
+    "bytes": 9012744,
+    "sha256": "3c1dc312fd04bad442303e0b8f1a561f38bf270a0191e07f95681c056bc984b7",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

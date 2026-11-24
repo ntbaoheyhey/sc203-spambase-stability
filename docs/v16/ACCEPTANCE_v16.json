@@ -1,0 +1,374 @@
+{
+  "utc": "2026-11-09T13:07:23.700827+00:00",
+  "cutoff_utc": "2026-11-09T13:00:00+00:00",
+  "final_z": true,
+  "project_complete": false,
+  "scientific_B1_verdict": null,
+  "criteria": [
+    {
+      "id": "A1",
+      "status": "PASS",
+      "scope": "Startup and completed v15 controllers inventoried; no duplicate/kill recorded.  Evidence: `outputs/v16_20261108T162135Z/startup-inventory.json`; `outputs/v16_20261108T162135Z/v15-completion-ingestion/result.json`",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/startup-inventory.json",
+          "sha256": "f537c1db869039a328044f45a4a18b758d09ae822dd2f4f3416acd38a1d6d0c3"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v15-completion-ingestion/result.json",
+          "sha256": "6d37c7567038ff91032675b589aa1ff9933fb3cc67cc3eec768a5b7fe8c706a5"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A2",
+      "status": "PASS",
+      "scope": "15 new full-text readings,11 recent first preprints; all six topic groups. Source hashes rechecked, no new reading claimed.  Evidence: `outputs/v16_20261108T162135Z/research-final/result.json`; `docs/v16/LIT_REVIEW_v16.md`; `docs/v16/LIT_READING_NOTES.md`; historical document revisions: `docs/v16/RESEARCH_RECEIPT_LINEAGE.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/LIT_READING_NOTES.md",
+          "sha256": "fec5c17a6b1aa7f05e82db2297ec67afcaf031220a65b061f8c66e3cb18689f5"
+        },
+        {
+          "path": "docs/v16/LIT_REVIEW_v16.md",
+          "sha256": "f667cedcc8a48a35d33562dc083bf8f415b8e4986476924c49483640c86af568"
+        },
+        {
+          "path": "docs/v16/RESEARCH_RECEIPT_LINEAGE.md",
+          "sha256": "ea8bc8896a879546a8a678ba68ccbdc64dda43656afa9605999eaadc4ece8b47"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/research-final/result.json",
+          "sha256": "5456582d0c7b13308f07591b53d049dd7ebe99043b27bf254ae8c83a22d5e247"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A3",
+      "status": "PASS",
+      "scope": "Comparison and explicit reasoned FAIL14/21 satisfy the acceptance alternative; the scientific rubric itself remains FAIL. No method-readiness or A/A* efficacy claim. Evidence: `docs/v16/NOVELTY_AND_DIRECTION_DECISION.md`; `docs/v16/RESEARCH_RECEIPT_LINEAGE.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/NOVELTY_AND_DIRECTION_DECISION.md",
+          "sha256": "1e3780a3b035009e555e6ad2b570cb4de66f1537cc463afcf88770f386063e10"
+        },
+        {
+          "path": "docs/v16/RESEARCH_RECEIPT_LINEAGE.md",
+          "sha256": "ea8bc8896a879546a8a678ba68ccbdc64dda43656afa9605999eaadc4ece8b47"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A4",
+      "status": "PASS",
+      "scope": "Preregistration and approved amendments precede real fixed/validation scoring; original SHA evidence retained. Fixed progress at this snapshot: 1363/1400. Evidence: `outputs/v16_20261108T162135Z/prereg-commit.json`; `docs/v16/GATE_AMENDMENT_AUTHORIZED.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/GATE_AMENDMENT_AUTHORIZED.md",
+          "sha256": "5cc55abb7a07a4bf55d89d6fb6febe4fc5834dbec0e5f5b97d00f3c0a7c70d1c"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/prereg-commit.json",
+          "sha256": "3d459117bca2119db53807a89d2c8c8b58a4cd6e063f2f63215e77676ba3dd47"
+        }
+      ],
+      "observation": {
+        "path": "outputs/v16_20261108T162135Z/campaign-observation-final-z-publication/result.json",
+        "sha256": "f37e93bae34d9172da6e98bed1565d841c2339ce8091288861939f01175bc786"
+      }
+    },
+    {
+      "id": "A5",
+      "status": "FAIL",
+      "scope": "Step0 performed; original KL/PQ parity and lag failures retained. Explicit user approval permits disclosed canonical-runtime comparison, not relabelling checks PASS. Evidence: `docs/v16/GATE_AMENDMENT_AUTHORIZED.md`; `docs/v16/B1_STEP0_CHECKS.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/B1_STEP0_CHECKS.md",
+          "sha256": "75db98211c9f6a3620e6d8df464b261ebc52e66f4aa55fcfeae298efe78df11d"
+        },
+        {
+          "path": "docs/v16/GATE_AMENDMENT_AUTHORIZED.md",
+          "sha256": "5cc55abb7a07a4bf55d89d6fb6febe4fc5834dbec0e5f5b97d00f3c0a7c70d1c"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A6",
+      "status": "FAIL",
+      "scope": "FAIL: only 1363/1400 fixed samples at cutoff; complete metrics, groups, source CIs, Holm and visual review remain unfinished. Software checks are not efficacy evidence.",
+      "evidence": [
+        {
+          "path": "docs/v16/B1_TEST_REPORT.md",
+          "sha256": "a39e35a9c613f962e80e7db0d466ba8675e72da87bd1b0b924437f758ae44021"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/lag-strata-controls/result.json",
+          "sha256": "be3950934d36893c2bc7c88cf592e364653a6d764c28665bbb385a5342f297f8"
+        }
+      ],
+      "observation": {
+        "path": "outputs/v16_20261108T162135Z/campaign-observation-final-z-publication/result.json",
+        "sha256": "f37e93bae34d9172da6e98bed1565d841c2339ce8091288861939f01175bc786"
+      }
+    },
+    {
+      "id": "A7",
+      "status": "FAIL",
+      "scope": "All23 baseline fidelity-budget groups and source CIs are present; B1-recovered component absent. Complete B1 recovery only after permitted scoring. Evidence: `docs/v16/FIDELITY_BUDGET.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/FIDELITY_BUDGET.md",
+          "sha256": "cee7666e8d9fb362b5ac80a19ee84a9a9a64c7e71662713811536e4cd225a509"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A8",
+      "status": "PASS",
+      "scope": "Both implementations match on identical WAVs; clip-labelled rows rescored on canonical/original/common support with history retained.  Evidence: `docs/v16/CLIP_EVALUATOR_UNIFIED.md`; `outputs/v16_20261108T162135Z/clip-audit-dtypefix/result.json`; `outputs/v16_20261108T162135Z/baseline-reports/clipping_summary.json`",
+      "evidence": [
+        {
+          "path": "docs/v16/CLIP_EVALUATOR_UNIFIED.md",
+          "sha256": "a3286a1ea87643a7d4492df8d65d4a0b6a0c0e3c5856316ebb3577b3e428bfd5"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/baseline-reports/clipping_summary.json",
+          "sha256": "7223f276f84a3380d6da72ae89fd71c315b74702c156c90b680664d00355dac9"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/clip-audit-dtypefix/result.json",
+          "sha256": "25aa89a79c3eef2d3d26e082f79972ea4cd5b5173777dae33d2e9a1aac61b4c6"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A9",
+      "status": "PASS",
+      "scope": "Source-grouped FAD-vs-n and extrapolation complete with uncertainty/reference-coupling limitations; paper gap not explained.  Evidence: `docs/v16/FAD_SAMPLE_SIZE.md`; `docs/v16/FAD_REFERENCE_COUPLING.md`; `outputs/v16_20261108T162135Z/bootstrap-fad/result.json`",
+      "evidence": [
+        {
+          "path": "docs/v16/FAD_REFERENCE_COUPLING.md",
+          "sha256": "a7785083858b28d182af851e016052e055a96adbdcc16ee15ef2d32981f7e26c"
+        },
+        {
+          "path": "docs/v16/FAD_SAMPLE_SIZE.md",
+          "sha256": "b320ce3e1026865ca3640d0c950f14335a876dd436158daae27c12d1059f267c"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/bootstrap-fad/result.json",
+          "sha256": "5382be6ec569f5af689af32362bee4ae2aea4ff24c20efff4eaffa659a39d5d2"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "scope": "Run1400 inventory and5600hash receipts,98exact overlaps and per-sample pipeline deviation exist.  Evidence: `outputs/v16_20261108T162135Z/run1400_download_parallel_receipt.json`; `outputs/v16_20261108T162135Z/baseline-analysis/result.json`; `outputs/v16_20261108T162135Z/baseline-analysis/overlap.json`; `docs/v16/OVERLAP_1400_vs_474.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/OVERLAP_1400_vs_474.md",
+          "sha256": "f25034a9c197fd4c288e28a6313e9d9e461f50853834e102ed9496b523379d52"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/baseline-analysis/overlap.json",
+          "sha256": "56614fbad542ef042bfb42de747a01991b3a0077142bd2b9a3d10d6e11a6aa84"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/baseline-analysis/result.json",
+          "sha256": "38a68d820b93c83b6d463bb2ff9ade10188dcd7bba6c17f442c5df299951da11"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/run1400_download_parallel_receipt.json",
+          "sha256": "772e9ef146d8db46656df18a5c31798758aac802bc93982a49fbd6f8b3fac7cf"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A11",
+      "status": "PASS",
+      "scope": "64official-val sources/256WAV verified; full1T4h reservation retained; conservative0.742789h bound, not exact billing.  Evidence: `outputs/v16_20261108T162135Z/val64-verification/result.json`; `outputs/v16_20261108T162135Z/val64-budget-final/result.json`; `docs/v16/VALIDATION_GENERATION.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/VALIDATION_GENERATION.md",
+          "sha256": "861b50c400c453ea8e44323f4a4305dafa096a4d1c9c050385fcad3226235848"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/val64-budget-final/result.json",
+          "sha256": "19fdfd0e338f9a6685a0c8fb5f6b4276fe2c496f8443cb838663a46071837db7"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/val64-verification/result.json",
+          "sha256": "64076636f9424bc9eafb98a0cab10c80b6d190d85b5f51bafaeee9cd48971ede"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A12",
+      "status": "PASS",
+      "scope": "PASS for test hygiene through cutoff: all selection remains official-val; no final winner, freeze or selected-test exists. This does not mean WS5 is complete.",
+      "evidence": [
+        {
+          "path": "docs/v16/WS5_SELECTED_TEST_EXECUTION.md",
+          "sha256": "8bace8fa49b07152cbb3b279c309d828bcd218309dcaf9519165b2dd72e27bba"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/b1-official-validation/binding.json",
+          "sha256": "40a1566e74830b7a3201b656898c158964e812c04f224f44bbe5c936b9ff360c"
+        }
+      ],
+      "observation": {
+        "path": "outputs/v16_20261108T162135Z/campaign-observation-final-z-publication/result.json",
+        "sha256": "f37e93bae34d9172da6e98bed1565d841c2339ce8091288861939f01175bc786"
+      }
+    },
+    {
+      "id": "A13",
+      "status": "PASS",
+      "scope": "fANOVA and PED-ANOVA computed on all completed original trials in each of five folds: 150 allocations, 148 complete, two retained failures. Read-only snapshot leaves the active controller unchanged. Supplemental importance does not authorize freeze. Evidence: `docs/v16/WS5_COMPLETED_TRIAL_ANALYSIS.md`; `outputs/v16_20261108T162135Z/completed-validation-analysis/result.json`; `outputs/v16_20261108T162135Z/completed-validation-report/review.json`",
+      "evidence": [
+        {
+          "path": "docs/v16/WS5_COMPLETED_TRIAL_ANALYSIS.md",
+          "sha256": "29cd94bf5b8b4ec47bf228b603302204e9d7e1f833edc2ecb83c13b074595409"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/completed-validation-analysis/result.json",
+          "sha256": "d3e5a435bc4c7bfa66ad5aacd62fe3e8808a3e4c0c70007461deb0760def7f08"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/completed-validation-report/review.json",
+          "sha256": "fc2c0c2d44dd9345b84e07a84065a3d196cae6ec4561335bef21ac3ce5f45584"
+        }
+      ],
+      "observation": {
+        "path": "outputs/v16_20261108T162135Z/campaign-observation-final-z-publication/result.json",
+        "sha256": "f37e93bae34d9172da6e98bed1565d841c2339ce8091288861939f01175bc786"
+      }
+    },
+    {
+      "id": "A14",
+      "status": "PASS",
+      "scope": "True-parameter stable-EQ inverse scored on all21 predeclared official-val sources. All six labels and normalization strata, scalar/PQ/MR-STFT/LSD, source intervals, attributes and clipping are reported. Full-level/all-effect inversion remains unavailable. Evidence: `docs/v16/C_ORACLE_PILOT.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/C_ORACLE_PILOT.md",
+          "sha256": "8c5a2ff083058a3390b5122beef0bd920018660607a404471ef862bf680b466d"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A15",
+      "status": "PASS",
+      "scope": "Real B1-0 listening kit: 24 main + 2 training plus 7 separate exploratory items; 217 WAVs, 8 VI/EN configurations and 228 browser checks passed. No human sessions; user recruits. Evidence: `docs/v16/listening_kit/delivery-qa.json`; `docs/v16/listening_kit/OPERATOR.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/listening_kit/OPERATOR.md",
+          "sha256": "8dde1fa924abc3ca0cfd7380a73314a3f2e2236579f9963dc2b61da5fbc34ebc"
+        },
+        {
+          "path": "docs/v16/listening_kit/delivery-qa.json",
+          "sha256": "283d88c02bb7da3b37cd954b5cf45b10cea68993d33d72c05b66d62a86d3690c"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A16",
+      "status": "PASS",
+      "scope": "Separate MD/PDF delivered before deadline;4pages visually reviewed; unchanged delivered bytes verified.  Evidence: `outputs/v16_20261108T162135Z/d1-push-verified.json`; `outputs/v16_20261108T162135Z/ta-addendum-d1-v2/review-v3.json`",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/d1-push-verified.json",
+          "sha256": "35515e9b5aa1068ccfe8d98d28ab5176e7638fe30afe9b906f17e13354ddd036"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/ta-addendum-d1-v2/review-v3.json",
+          "sha256": "025ed86075994fdfa5ce0901336e3d182ee0f52f58c8eb0f585fb6b00de7c0d7"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A17",
+      "status": "FAIL",
+      "scope": "One68.7167minute gap between committed semantic handoffs exceeds60; none exceeds75 within v16. Keep cadence going; do not erase historical noncompliance or infer idle time. Evidence: `outputs/v16_20261108T162135Z/resume-checkpoint-1712.json`; `docs/v16/OPERATIONAL_DEVIATIONS.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/OPERATIONAL_DEVIATIONS.md",
+          "sha256": "3dfca9304c0060be64cd550e2d67d0b0353b70fba8474d73025558649c35821b"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/resume-checkpoint-1712.json",
+          "sha256": "ac00faa49543b7f68ee83be5f84b22dbc460506bc6e3846fb7fff24ec8c47269"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A18",
+      "status": "FAIL",
+      "scope": "Current restrictions retained; historical absolute-path publication violation prevents a full historical PASS. Reverify current privacy/draft status at publication and FinalZ; no claim of perfect historical compliance. Evidence: `docs/v16/OPERATIONAL_DEVIATIONS.md`",
+      "evidence": [
+        {
+          "path": "docs/v16/OPERATIONAL_DEVIATIONS.md",
+          "sha256": "3dfca9304c0060be64cd550e2d67d0b0353b70fba8474d73025558649c35821b"
+        }
+      ],
+      "observation": null
+    },
+    {
+      "id": "A19",
+      "status": "PASS",
+      "scope": "PASS for current report scope: verified findings and hypotheses are separated; P1-full329 remains official-test exploratory. No B1 test win is claimed.",
+      "evidence": [
+        {
+          "path": "docs/v16/NOVELTY_AND_DIRECTION_DECISION.md",
+          "sha256": "1e3780a3b035009e555e6ad2b570cb4de66f1537cc463afcf88770f386063e10"
+        },
+        {
+          "path": "docs/v16/PAPER_ROADMAP_v3.md",
+          "sha256": "85a33905c23df905e9aa042de1aca157c615509e7d7090cbfcb895d73f195e98"
+        },
+        {
+          "path": "docs/v16/V15_RECEIPT_INGESTION.md",
+          "sha256": "f29d566f68bf113431ac888fd07c5b96b4b87966d54041c081ef6298acad9888"
+        }
+      ],
+      "observation": {
+        "path": "outputs/v16_20261108T162135Z/campaign-observation-final-z-publication/result.json",
+        "sha256": "f37e93bae34d9172da6e98bed1565d841c2339ce8091288861939f01175bc786"
+      }
+    },
+    {
+      "id": "A20",
+      "status": "PASS",
+      "scope": "PASS: continued through the requested 2026-11-09 13:00 UTC cutoff; Final Z reviews every workstream below. Active experiments are preserved and remain unfinished.",
+      "evidence": [
+        {
+          "path": "docs/v16/HANDOFF_v16.md",
+          "sha256": "c8b1e86e7225bef5701d753f3e355a1c5ec500ce513e73b1d48442cb65fc34ea"
+        }
+      ],
+      "observation": {
+        "path": "outputs/v16_20261108T162135Z/campaign-observation-final-z-publication/result.json",
+        "sha256": "f37e93bae34d9172da6e98bed1565d841c2339ce8091288861939f01175bc786"
+      }
+    }
+  ],
+  "github": {
+    "path": "outputs/v16_20261108T162135Z/final-z-github-state.json",
+    "sha256": "39d29af750ca59db0f638ec4fde79efdb4d0fabf2b9a452e447ac74ba509c201"
+  },
+  "new_metric_calls": 0,
+  "new_gpu_hours": 0,
+  "processes_changed": false
+}

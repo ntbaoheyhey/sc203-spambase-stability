@@ -1,0 +1,2410 @@
+{
+  "scope": "official_val",
+  "folds": [
+    {
+      "fold": 0,
+      "seed": 20261108,
+      "choice": {
+        "config": {
+          "alpha": 0.898634660308114,
+          "clamp_factor": 20,
+          "frequency_width": 3,
+          "time_width": 3,
+          "transfer": "B1-0"
+        },
+        "fold": 0,
+        "inner_summary": {
+          "baseline_kl": 0.0006101954400194166,
+          "constraints": {
+            "kl": -0.0001633441166255767,
+            "pq": -0.12721787321156466
+          },
+          "delta_pq": 0.027217873211564658,
+          "delta_ssim": 0.2958301943381756,
+          "feasible": true,
+          "guard": {
+            "absent_attributes": [
+              "small",
+              "big",
+              "mix",
+              "real",
+              "volume",
+              "stereo",
+              "clip"
+            ],
+            "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+            "attributes": [
+              {
+                "attribute": "clarity",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "boom",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "airy",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.14774783220157228,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "bright",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.054601939266049865,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "dark",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mud",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.010271660683204098,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "warm",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "vocal",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mic",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "xband",
+                "eligible": false,
+                "included": true,
+                "n": 6,
+                "normalized_deterioration": 0.0,
+                "sources": 6,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "comp",
+                "eligible": true,
+                "included": true,
+                "n": 23,
+                "normalized_deterioration": 0.0,
+                "sources": 22,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "punch",
+                "eligible": false,
+                "included": true,
+                "n": 6,
+                "normalized_deterioration": 0.0,
+                "sources": 6,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "small",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "big",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mix",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "real",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "volume",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "stereo",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "clip",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              }
+            ],
+            "average_normalized_deterioration": 0.01771845267923552,
+            "denominator_scope": "per_held_out_sample_fitting_partition_only",
+            "failed_represented_attributes": [],
+            "status": "PASS_ON_OBSERVED_ATTRIBUTES",
+            "unresolved_attributes": []
+          },
+          "kl": 0.00047736109539481074,
+          "pq": 7.849765917350506,
+          "samples": 58,
+          "sources": 51,
+          "ssim": 0.932086060192434
+        },
+        "scope": "official_val",
+        "selection_uses_outer_scores": false,
+        "slot_id": 2,
+        "status": "SELECTED_FROM_INNER_CV",
+        "trial_slots_sha256": "83cfb41458ff6b79983886cced48dc9357ed2e5a4607c79b46c9d02d13f56406"
+      },
+      "summary": {
+        "baseline_kl": 0.0005995497049298137,
+        "constraints": {
+          "kl": 5.47298047292445e-05,
+          "pq": -0.06816679409571993
+        },
+        "delta_pq": -0.03183320590428007,
+        "delta_ssim": 0.2903243602683857,
+        "feasible": false,
+        "guard": {
+          "absent_attributes": [
+            "airy",
+            "dark",
+            "vocal",
+            "mic",
+            "xband",
+            "small",
+            "big",
+            "mix",
+            "real",
+            "volume",
+            "stereo",
+            "clip"
+          ],
+          "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+          "attributes": [
+            {
+              "attribute": "clarity",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "boom",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.04944340913851876,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "airy",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "bright",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.17858612335630908,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "dark",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mud",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.006288285377821529,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "warm",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "vocal",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mic",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "xband",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "comp",
+              "eligible": false,
+              "included": true,
+              "n": 5,
+              "normalized_deterioration": 0.0,
+              "sources": 5,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "punch",
+              "eligible": false,
+              "included": true,
+              "n": 3,
+              "normalized_deterioration": 0.0,
+              "sources": 3,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "small",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "big",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mix",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "real",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "volume",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "stereo",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "clip",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            }
+          ],
+          "average_normalized_deterioration": 0.03347397398180705,
+          "denominator_scope": "per_held_out_sample_fitting_partition_only",
+          "failed_represented_attributes": [],
+          "status": "FAIL",
+          "unresolved_attributes": []
+        },
+        "kl": 0.000684256994905549,
+        "pq": 7.709771565028599,
+        "samples": 14,
+        "sources": 13,
+        "ssim": 0.9133703752098652
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 20261109,
+      "choice": {
+        "config": {
+          "alpha": 0.8054330723791994,
+          "clamp_factor": 30,
+          "frequency_width": 3,
+          "time_width": 3,
+          "transfer": "B1-0"
+        },
+        "fold": 1,
+        "inner_summary": {
+          "baseline_kl": 0.0006088227900810603,
+          "constraints": {
+            "kl": -8.655548792715201e-05,
+            "pq": -0.12989074739359144
+          },
+          "delta_pq": 0.029890747393591433,
+          "delta_ssim": 0.2812599570053076,
+          "feasible": true,
+          "guard": {
+            "absent_attributes": [
+              "small",
+              "big",
+              "mix",
+              "real",
+              "volume",
+              "stereo",
+              "clip"
+            ],
+            "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+            "attributes": [
+              {
+                "attribute": "clarity",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "boom",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.030765372521487862,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "airy",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.016047355954526537,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "bright",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.06257245379768318,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "dark",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mud",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.007149797143372837,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "warm",
+                "eligible": false,
+                "included": true,
+                "n": 5,
+                "normalized_deterioration": 0.0,
+                "sources": 5,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "vocal",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mic",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "xband",
+                "eligible": false,
+                "included": true,
+                "n": 5,
+                "normalized_deterioration": 0.0,
+                "sources": 5,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "comp",
+                "eligible": true,
+                "included": true,
+                "n": 23,
+                "normalized_deterioration": 0.0,
+                "sources": 22,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "punch",
+                "eligible": false,
+                "included": true,
+                "n": 7,
+                "normalized_deterioration": 0.0,
+                "sources": 7,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "small",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "big",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mix",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "real",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "volume",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "stereo",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "clip",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              }
+            ],
+            "average_normalized_deterioration": 0.009711248284755869,
+            "denominator_scope": "per_held_out_sample_fitting_partition_only",
+            "failed_represented_attributes": [],
+            "status": "PASS_ON_OBSERVED_ATTRIBUTES",
+            "unresolved_attributes": []
+          },
+          "kl": 0.0005527084416579614,
+          "pq": 7.845850758633371,
+          "samples": 59,
+          "sources": 51,
+          "ssim": 0.9159894585514571
+        },
+        "scope": "official_val",
+        "selection_uses_outer_scores": false,
+        "slot_id": 56,
+        "status": "SELECTED_FROM_INNER_CV",
+        "trial_slots_sha256": "120887cbf9f4061693b843bf91e9dd21a3098272593f2e356df0277eda336166"
+      },
+      "summary": {
+        "baseline_kl": 0.0006049605211816155,
+        "constraints": {
+          "kl": -0.00028316939983946774,
+          "pq": -0.10021398984468935
+        },
+        "delta_pq": 0.000213989844689344,
+        "delta_ssim": 0.2843859052509361,
+        "feasible": true,
+        "guard": {
+          "absent_attributes": [
+            "boom",
+            "airy",
+            "warm",
+            "vocal",
+            "small",
+            "big",
+            "mix",
+            "real",
+            "volume",
+            "stereo",
+            "clip"
+          ],
+          "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+          "attributes": [
+            {
+              "attribute": "clarity",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "boom",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "airy",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "bright",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.022657507120378884,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "dark",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 5.301579961042728e-05,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mud",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.007264350737585562,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "warm",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "vocal",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mic",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.02509186565429821,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "xband",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.003714477769973758,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "comp",
+              "eligible": false,
+              "included": true,
+              "n": 5,
+              "normalized_deterioration": 0.0,
+              "sources": 5,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "punch",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "small",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "big",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mix",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "real",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "volume",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "stereo",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "clip",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            }
+          ],
+          "average_normalized_deterioration": 0.007347652135230856,
+          "denominator_scope": "per_held_out_sample_fitting_partition_only",
+          "failed_represented_attributes": [],
+          "status": "PASS_ON_OBSERVED_ATTRIBUTES",
+          "unresolved_attributes": []
+        },
+        "kl": 0.00035203914740122855,
+        "pq": 7.7654918890732985,
+        "samples": 13,
+        "sources": 13,
+        "ssim": 0.9133431235205425
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 20261110,
+      "choice": {
+        "config": {
+          "alpha": 0.7729255420495423,
+          "clamp_factor": 30,
+          "frequency_width": 3,
+          "time_width": 3,
+          "transfer": "route"
+        },
+        "fold": 2,
+        "inner_summary": {
+          "baseline_kl": 0.0006244970186501099,
+          "constraints": {
+            "kl": -0.00010903996288985141,
+            "pq": -0.13450507953249105
+          },
+          "delta_pq": 0.034505079532491045,
+          "delta_ssim": 0.08811261425263384,
+          "feasible": true,
+          "guard": {
+            "absent_attributes": [
+              "small",
+              "big",
+              "mix",
+              "real",
+              "volume",
+              "stereo",
+              "clip"
+            ],
+            "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+            "attributes": [
+              {
+                "attribute": "clarity",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "boom",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "airy",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "bright",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "dark",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mud",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "warm",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "vocal",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mic",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "xband",
+                "eligible": false,
+                "included": true,
+                "n": 5,
+                "normalized_deterioration": 0.0,
+                "sources": 5,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "comp",
+                "eligible": true,
+                "included": true,
+                "n": 21,
+                "normalized_deterioration": 0.0,
+                "sources": 20,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "punch",
+                "eligible": false,
+                "included": true,
+                "n": 9,
+                "normalized_deterioration": 0.0,
+                "sources": 9,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "small",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "big",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mix",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "real",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "volume",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "stereo",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "clip",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              }
+            ],
+            "average_normalized_deterioration": 0.0,
+            "denominator_scope": "per_held_out_sample_fitting_partition_only",
+            "failed_represented_attributes": [],
+            "status": "PASS_ON_OBSERVED_ATTRIBUTES",
+            "unresolved_attributes": []
+          },
+          "kl": 0.000546681906692764,
+          "pq": 7.854892105891786,
+          "samples": 58,
+          "sources": 51,
+          "ssim": 0.723759191537129
+        },
+        "scope": "official_val",
+        "selection_uses_outer_scores": false,
+        "slot_id": 73,
+        "status": "SELECTED_FROM_INNER_CV",
+        "trial_slots_sha256": "7f942bf605410e3a3aaddd1d85f32d0dc5d72884298cb3b80e5a98d51a7869a9"
+      },
+      "summary": {
+        "baseline_kl": 0.0005403003077455131,
+        "constraints": {
+          "kl": -0.00010726845991614807,
+          "pq": -0.12405960219247039
+        },
+        "delta_pq": 0.024059602192470386,
+        "delta_ssim": 0.119150194322177,
+        "feasible": true,
+        "guard": {
+          "absent_attributes": [
+            "boom",
+            "airy",
+            "vocal",
+            "punch",
+            "small",
+            "big",
+            "mix",
+            "real",
+            "volume",
+            "stereo",
+            "clip"
+          ],
+          "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+          "attributes": [
+            {
+              "attribute": "clarity",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "boom",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "airy",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "bright",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "dark",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mud",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "warm",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "vocal",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mic",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "xband",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "comp",
+              "eligible": false,
+              "included": true,
+              "n": 7,
+              "normalized_deterioration": 0.0,
+              "sources": 7,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "punch",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "small",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "big",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mix",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "real",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "volume",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "stereo",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "clip",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            }
+          ],
+          "average_normalized_deterioration": 0.0,
+          "denominator_scope": "per_held_out_sample_fitting_partition_only",
+          "failed_represented_attributes": [],
+          "status": "PASS_ON_OBSERVED_ATTRIBUTES",
+          "unresolved_attributes": []
+        },
+        "kl": 0.00046004686321664067,
+        "pq": 7.774617161069598,
+        "samples": 14,
+        "sources": 13,
+        "ssim": 0.7447204047669611
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 20261111,
+      "choice": {
+        "config": {
+          "alpha": 0.9933344969392549,
+          "clamp_factor": 10,
+          "frequency_width": 9,
+          "time_width": 9,
+          "transfer": "route"
+        },
+        "fold": 3,
+        "inner_summary": {
+          "baseline_kl": 0.0006015730808333805,
+          "constraints": {
+            "kl": -0.00014393916082968778,
+            "pq": -0.13548642208701658
+          },
+          "delta_pq": 0.03548642208701658,
+          "delta_ssim": 0.12032622425336625,
+          "feasible": true,
+          "guard": {
+            "absent_attributes": [
+              "small",
+              "big",
+              "mix",
+              "real",
+              "volume",
+              "stereo",
+              "clip"
+            ],
+            "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+            "attributes": [
+              {
+                "attribute": "clarity",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "boom",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "airy",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "bright",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "dark",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mud",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "warm",
+                "eligible": false,
+                "included": true,
+                "n": 5,
+                "normalized_deterioration": 0.0,
+                "sources": 5,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "vocal",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mic",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "xband",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "comp",
+                "eligible": true,
+                "included": true,
+                "n": 24,
+                "normalized_deterioration": 0.0,
+                "sources": 23,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "punch",
+                "eligible": false,
+                "included": true,
+                "n": 6,
+                "normalized_deterioration": 0.0,
+                "sources": 6,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "small",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "big",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mix",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "real",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "volume",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "stereo",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "clip",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              }
+            ],
+            "average_normalized_deterioration": 0.0,
+            "denominator_scope": "per_held_out_sample_fitting_partition_only",
+            "failed_represented_attributes": [],
+            "status": "PASS_ON_OBSERVED_ATTRIBUTES",
+            "unresolved_attributes": []
+          },
+          "kl": 0.0004877125740453617,
+          "pq": 7.8216453518783835,
+          "samples": 57,
+          "sources": 51,
+          "ssim": 0.756108703403832
+        },
+        "scope": "official_val",
+        "selection_uses_outer_scores": false,
+        "slot_id": 114,
+        "status": "SELECTED_FROM_INNER_CV",
+        "trial_slots_sha256": "a036897fa48e094891fc5f05357c0a20162e093adb40fed30d937f1536e5a753"
+      },
+      "summary": {
+        "baseline_kl": 0.0006330243855093916,
+        "constraints": {
+          "kl": 0.00014783375624877713,
+          "pq": -0.08682498931884766
+        },
+        "delta_pq": -0.013175010681152344,
+        "delta_ssim": 0.07852790987863945,
+        "feasible": false,
+        "guard": {
+          "absent_attributes": [
+            "clarity",
+            "bright",
+            "mud",
+            "warm",
+            "mic",
+            "small",
+            "big",
+            "mix",
+            "real",
+            "volume",
+            "stereo",
+            "clip"
+          ],
+          "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+          "attributes": [
+            {
+              "attribute": "clarity",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "boom",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "airy",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "bright",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "dark",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mud",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "warm",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "vocal",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mic",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "xband",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "comp",
+              "eligible": false,
+              "included": true,
+              "n": 4,
+              "normalized_deterioration": 0.9340216657431816,
+              "sources": 4,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "punch",
+              "eligible": false,
+              "included": true,
+              "n": 3,
+              "normalized_deterioration": 0.0,
+              "sources": 3,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "small",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "big",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mix",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "real",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "volume",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "stereo",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "clip",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            }
+          ],
+          "average_normalized_deterioration": 0.13343166653474023,
+          "denominator_scope": "per_held_out_sample_fitting_partition_only",
+          "failed_represented_attributes": [],
+          "status": "FAIL",
+          "unresolved_attributes": []
+        },
+        "kl": 0.0008125093610336383,
+        "pq": 7.872104612986247,
+        "samples": 15,
+        "sources": 13,
+        "ssim": 0.7042534510220503
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 20261112,
+      "choice": {
+        "config": {
+          "alpha": 0.8336377681184177,
+          "clamp_factor": 30,
+          "frequency_width": 5,
+          "time_width": 3,
+          "transfer": "B1-0"
+        },
+        "fold": 4,
+        "inner_summary": {
+          "baseline_kl": 0.0005949598702760081,
+          "constraints": {
+            "kl": -0.0001396037097947556,
+            "pq": -0.10317160572324405
+          },
+          "delta_pq": 0.003171605723244042,
+          "delta_ssim": 0.29994046541639063,
+          "feasible": true,
+          "guard": {
+            "absent_attributes": [
+              "small",
+              "big",
+              "mix",
+              "real",
+              "volume",
+              "stereo",
+              "clip"
+            ],
+            "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+            "attributes": [
+              {
+                "attribute": "clarity",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "boom",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "airy",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "bright",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.04067358157716856,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "dark",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mud",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.004469871124482876,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "warm",
+                "eligible": false,
+                "included": true,
+                "n": 3,
+                "normalized_deterioration": 0.0,
+                "sources": 3,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "vocal",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mic",
+                "eligible": false,
+                "included": true,
+                "n": 2,
+                "normalized_deterioration": 0.0,
+                "sources": 2,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "xband",
+                "eligible": false,
+                "included": true,
+                "n": 4,
+                "normalized_deterioration": 0.0,
+                "sources": 4,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "comp",
+                "eligible": true,
+                "included": true,
+                "n": 21,
+                "normalized_deterioration": 0.0,
+                "sources": 21,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "punch",
+                "eligible": false,
+                "included": true,
+                "n": 8,
+                "normalized_deterioration": 0.0,
+                "sources": 8,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "small",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "big",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "mix",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "real",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "volume",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "stereo",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              },
+              {
+                "attribute": "clip",
+                "eligible": false,
+                "included": true,
+                "n": 0,
+                "normalized_deterioration": null,
+                "sources": 0,
+                "unresolved_samples": []
+              }
+            ],
+            "average_normalized_deterioration": 0.0037619543918042866,
+            "denominator_scope": "per_held_out_sample_fitting_partition_only",
+            "failed_represented_attributes": [],
+            "status": "PASS_ON_OBSERVED_ATTRIBUTES",
+            "unresolved_attributes": []
+          },
+          "kl": 0.0004851041539950529,
+          "pq": 7.790994456836155,
+          "samples": 56,
+          "sources": 52,
+          "ssim": 0.9257075030961002
+        },
+        "scope": "official_val",
+        "selection_uses_outer_scores": false,
+        "slot_id": 149,
+        "status": "SELECTED_FROM_INNER_CV",
+        "trial_slots_sha256": "2e9cc2bc24db5d6a10cbc2866493e51f37552cbbcc8386c87084fb66b923040f"
+      },
+      "summary": {
+        "baseline_kl": 0.0006542049159179442,
+        "constraints": {
+          "kl": -0.0001337282979875454,
+          "pq": -0.19100291132926941
+        },
+        "delta_pq": 0.09100291132926941,
+        "delta_ssim": 0.272887369567991,
+        "feasible": true,
+        "guard": {
+          "absent_attributes": [
+            "clarity",
+            "bright",
+            "dark",
+            "mud",
+            "small",
+            "big",
+            "mix",
+            "real",
+            "volume",
+            "stereo",
+            "clip"
+          ],
+          "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean",
+          "attributes": [
+            {
+              "attribute": "clarity",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "boom",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "airy",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.08697044506585215,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "bright",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "dark",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mud",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "warm",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "vocal",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mic",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "xband",
+              "eligible": false,
+              "included": true,
+              "n": 2,
+              "normalized_deterioration": 0.0,
+              "sources": 2,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "comp",
+              "eligible": false,
+              "included": true,
+              "n": 7,
+              "normalized_deterioration": 0.0,
+              "sources": 6,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "punch",
+              "eligible": false,
+              "included": true,
+              "n": 1,
+              "normalized_deterioration": 0.0,
+              "sources": 1,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "small",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "big",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "mix",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "real",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "volume",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "stereo",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            },
+            {
+              "attribute": "clip",
+              "eligible": false,
+              "included": true,
+              "n": 0,
+              "normalized_deterioration": null,
+              "sources": 0,
+              "unresolved_samples": []
+            }
+          ],
+          "average_normalized_deterioration": 0.010871305633231519,
+          "denominator_scope": "per_held_out_sample_fitting_partition_only",
+          "failed_represented_attributes": [],
+          "status": "PASS_ON_OBSERVED_ATTRIBUTES",
+          "unresolved_attributes": []
+        },
+        "kl": 0.000553186863726296,
+        "pq": 7.964263767004013,
+        "samples": 16,
+        "sources": 12,
+        "ssim": 0.9342955144844891
+      }
+    }
+  ],
+  "pooled": {
+    "samples": 72,
+    "sources": 64,
+    "ssim": 0.8416564100350722,
+    "delta_ssim": 0.207969126302743,
+    "pq": 7.822814252641466,
+    "delta_pq": 0.01600517829259296,
+    "kl": 0.0005782693495146102,
+    "baseline_kl": 0.0006081254359742161,
+    "constraints": {
+      "pq": -0.11600517829259296,
+      "kl": -6.026235825831662e-05
+    },
+    "guard": {
+      "status": "FAIL",
+      "average_normalized_deterioration": 0.015311713324110682,
+      "unresolved_attributes": [],
+      "failed_represented_attributes": [
+        "comp"
+      ],
+      "attributes": [
+        {
+          "attribute": "clarity",
+          "n": 3,
+          "sources": 3,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.0,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "boom",
+          "n": 3,
+          "sources": 3,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.0,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "airy",
+          "n": 4,
+          "sources": 4,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.043485222532926075,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "bright",
+          "n": 4,
+          "sources": 4,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.05031090761917199,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "dark",
+          "n": 4,
+          "sources": 4,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 1.325394990260682e-05,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "mud",
+          "n": 4,
+          "sources": 4,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.004960230373307155,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "warm",
+          "n": 5,
+          "sources": 5,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.0,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "vocal",
+          "n": 4,
+          "sources": 4,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.0,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "mic",
+          "n": 3,
+          "sources": 3,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.0,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "xband",
+          "n": 6,
+          "sources": 6,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.0004383020756807074,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "comp",
+          "n": 28,
+          "sources": 27,
+          "included": true,
+          "eligible": true,
+          "normalized_deterioration": 0.08453264333833965,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "punch",
+          "n": 9,
+          "sources": 9,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": 0.0,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "small",
+          "n": 0,
+          "sources": 0,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": null,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "big",
+          "n": 0,
+          "sources": 0,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": null,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "mix",
+          "n": 0,
+          "sources": 0,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": null,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "real",
+          "n": 0,
+          "sources": 0,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": null,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "volume",
+          "n": 0,
+          "sources": 0,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": null,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "stereo",
+          "n": 0,
+          "sources": 0,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": null,
+          "unresolved_samples": []
+        },
+        {
+          "attribute": "clip",
+          "n": 0,
+          "sources": 0,
+          "included": true,
+          "eligible": false,
+          "normalized_deterioration": null,
+          "unresolved_samples": []
+        }
+      ],
+      "absent_attributes": [
+        "small",
+        "big",
+        "mix",
+        "real",
+        "volume",
+        "stereo",
+        "clip"
+      ],
+      "denominator_scope": "per_held_out_sample_fitting_partition_only",
+      "aggregation": "sample-weighted signed normalized delta; positive part after attribute mean"
+    },
+    "feasible": false
+  },
+  "across_fold_variation": {
+    "ssim": {
+      "mean": 0.8419965738007816,
+      "sample_variance": 0.01178486626764131,
+      "sample_std": 0.10855812391360357
+    },
+    "delta_ssim": {
+      "mean": 0.20905514785762586,
+      "sample_variance": 0.010368555237107587,
+      "sample_std": 0.10182610292605519
+    },
+    "pq": {
+      "mean": 7.817249799032351,
+      "sample_variance": 0.010167537810061817,
+      "sample_std": 0.10083420952267051
+    },
+    "delta_pq": {
+      "mean": 0.014053657356199345,
+      "sample_variance": 0.0022649618997204793,
+      "sample_std": 0.0475916158553214
+    },
+    "kl": {
+      "mean": 0.0005724078460566705,
+      "sample_variance": 3.2928942391517175e-08,
+      "sample_std": 0.00018146333621841404
+    }
+  },
+  "variation_confounds_seed_with_outer_fold": true,
+  "interpretation": "Held-out selection-procedure evaluation, not a single fixed method",
+  "final_union_comparison_complete": false,
+  "independent_test_result": false
+}

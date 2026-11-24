@@ -306,13 +306,25 @@ def test_wpe_and_synthetic_observation_graphs(tmp_path, monkeypatch):
     sf.write(tmp_path / 'target.wav', np.zeros_like(x).T, 44100, subtype='FLOAT')
     silent = row | {'target_sha256': digest(tmp_path / 'target.wav')}
     assert list(audio.observations(tmp_path, [silent], cfg, backend))[0]['missingness'] == 'inactive_target'
-    # Model name routing is tested without constructing/loading a model.
-    adapter = object.__new__(audio.Backend)
-    adapter.store = type('FakeStore', (), {'run': lambda self, name, value: name})()
+    # Exercise initialization and routing without constructing/loading a model.
+    class FakeStore:
+        def __init__(self, audio_config):
+            self.audio_config = audio_config
+
+        def run(self, name, value):
+            return name
+    monkeypatch.setattr(audio, 'ModelStore', FakeStore)
+    adapter = audio.Backend({'wpe_taps': 7})
+    assert adapter.audio_config['wpe_taps'] == 7
+    assert adapter.store.audio_config is adapter.audio_config
     for op, model, stem, name in [('D', 'xlance', 'bass', 'denoise'), ('S', 'uformer', 'bass', 'uformer_bass'),
                                  ('S', 'xlance', 'vocals', 'vox_mss')]:
         assert adapter(op, x, model, stem) == name
-    monkeypatch.setattr(audio, 'wpe', lambda value: 'fixture-wpe')
+    def fake_wpe(value, audio_config):
+        assert value is x
+        assert audio_config is adapter.audio_config
+        return 'fixture-wpe'
+    monkeypatch.setattr(audio, 'wpe', fake_wpe)
     assert adapter('W', x, 'xlance', 'vocals') == 'fixture-wpe'
 
 

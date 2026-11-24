@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-11T14:02:56.663913+00:00",
+  "status": "PREPARED_MATCHED_F0_BUDGET_DERIVATION",
+  "tests": 9,
+  "source_hashes": {
+    "matched_f0_budget_v22.py": "84cb34ac371864b3197c80bb95b01788b62b43a7b2d1aa96070f14182acb8f4c",
+    "test_matched_f0_budget_v22.py": "c22dda83aed2907e82dbc9e82e496dfd1eb0bbaa69345800a5a1ca097190d2c3"
+  },
+  "policy": "Same fixed steps and allocated timeout; twice the slower observed GPU+real-I/O+checkpoint step, twice the complete cache session plus model load and 60 seconds setup slack, at least 600 seconds finalization. Entire original charged profile and launcher timeout margin count toward each eight-T4-hour cap. Same-account quota must cover both reservations.",
+  "pending": "Full 570-source original cache audit, fresh explicit-account quota, complete prior-arm ledger, immutable matching provenance and first-submission guards. No unverified budget or training job is created.",
+  "local_deviation": "Initial eight planner tests ran before the preparation pre-step was appended; no remote/metric/model call occurred. This final nine-test packaged pass includes the added authorized-account boundary.",
+  "new_jobs": 0,
+  "model_calls": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0
+}

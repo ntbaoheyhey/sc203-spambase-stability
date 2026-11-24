@@ -1,0 +1,65 @@
+{
+  "lane": "C2",
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v34.md",
+  "account": "doanemily",
+  "kernel_ref": "doanemily/sc203-c2-v35-val-hc1-e001-r1",
+  "purpose": "Render original frozen H-C1 on C1-171 held-out VAL inputs",
+  "planned_sources": 24,
+  "data_scope": "VAL_PRIMARY",
+  "claim_id": "H-C1",
+  "code_commit": "664828236bdb26fb71264116660a0bbe5aaeadb2",
+  "script_sha256": "4736042f3e356d43c12be6c0c0922479a8132d640e8290702c8130fad1428d21",
+  "timeout_s": 7200,
+  "status": "COMPLETE",
+  "created_utc": "2026-11-22T17:36:31.343833+00:00",
+  "result_path": "hc1_val/result.json",
+  "collect_roots": [
+    "hc1_val"
+  ],
+  "collect_paths": [
+    "hc1_val/result.json",
+    "hc1_val/manifest.json",
+    "hc1_val/timing.csv"
+  ],
+  "primary_request": "C1-171",
+  "input_versions": {
+    "vanthinhh/sc203-c3-v34-val-eval-pr5-e001-r1": 1
+  },
+  "start_utc": "2026-11-22T20:56:09.413397+00:00",
+  "version": 1,
+  "kernel_id": 146722370,
+  "last_checked_utc": "2026-11-22T22:32:56.869032+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-22T22:32:56.869824+00:00",
+    "used_hours": 12.8960217225,
+    "reserved_hours": 0.0,
+    "available_hours": 17.103978277499998
+  },
+  "remote_log": {
+    "kernel_ref": "doanemily/sc203-c2-v35-val-hc1-e001-r1",
+    "bytes": 16404,
+    "sha256": "e3b6355eaaa1156f7b4b43f0ba597e5cb3df858c656e77c80777048f837183a0",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-val-hc1-e001-r1/collected/hc1_val/manifest.json",
+      "bytes": 272764,
+      "sha256": "d4b93309f498a4e8f0f2c0caa8b76347d4e8cdbf122bbb0d86df96533b0363f2"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-val-hc1-e001-r1/collected/hc1_val/result.json",
+      "bytes": 46947,
+      "sha256": "7a4cb2f3e6d917134438608202c617a4242b21a904dfe84ca9f166c44da30c84"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-v35-val-hc1-e001-r1/collected/hc1_val/timing.csv",
+      "bytes": 29179,
+      "sha256": "f678b1759f3d68c24a7f6e3747062da73b87471e9332097c3db2dcadf386689a"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-22T22:33:00.908155+00:00",
+  "gpu_hours": 1.018819900155,
+  "failure_cause": null
+}

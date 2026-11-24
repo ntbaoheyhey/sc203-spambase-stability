@@ -1,0 +1,84 @@
+{
+  "status": "FAIL",
+  "error": "[Errno 2] No such file or directory: 'outputs/v16_20261108T162135Z/b1-fixed-file-controls/analysis.json'",
+  "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 75, in main\n    report=read(OUT/'b1-fixed-file-controls/analysis.json')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 32, in read\n    return json.loads(Path(path).read_text())\n                      ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'outputs/v16_20261108T162135Z/b1-fixed-file-controls/analysis.json'\n",
+  "scientific_verdict": null,
+  "new_gpu_hours": 0,
+  "utc": "2026-11-08T23:29:51.485944+00:00",
+  "checks": [
+    {
+      "name": "two_generated_samples_link_to_completed_evaluations",
+      "passed": true
+    },
+    {
+      "name": "scores_and_embeddings_unchanged",
+      "passed": true
+    },
+    {
+      "name": "all_fixture_identities_retained",
+      "passed": true
+    },
+    {
+      "name": "altered_table_value_refused",
+      "passed": true
+    },
+    {
+      "name": "missing_flattened_score_refused",
+      "passed": true
+    },
+    {
+      "name": "altered_flattened_embedding_refused",
+      "passed": true
+    },
+    {
+      "name": "wrong_source_count_refused",
+      "passed": true
+    },
+    {
+      "name": "mixed_scope_refused",
+      "passed": true
+    },
+    {
+      "name": "sample_score_not_matching_leaf_refused",
+      "passed": true
+    },
+    {
+      "name": "sample_source_mismatch_refused",
+      "passed": true
+    },
+    {
+      "name": "duplicate_branch_lineage_refused",
+      "passed": true
+    },
+    {
+      "name": "changed_leaf_request_refused",
+      "passed": true
+    },
+    {
+      "name": "changed_completion_seal_refused",
+      "passed": true
+    },
+    {
+      "name": "changed_render_formula_refused",
+      "passed": true
+    },
+    {
+      "name": "official_collection_rejected_before_directory_read",
+      "passed": true
+    },
+    {
+      "name": "official_analysis_refused_at_real_gates",
+      "passed": true
+    },
+    {
+      "name": "all_three_failed_gates_reported",
+      "passed": true
+    },
+    {
+      "name": "no_official_analysis_directory_created",
+      "passed": true
+    }
+  ],
+  "passed": 18,
+  "total": 18
+}

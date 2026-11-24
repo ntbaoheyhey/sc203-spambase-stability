@@ -1,0 +1,71 @@
+{
+  "sample_id": "2130868_deg7",
+  "source_id": "2130868",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mix",
+    "punch",
+    "xband"
+  ],
+  "prompt": "Correct the unnatural frequency emphasis. Can you remove the excess reverb in this audio, please? Bring back the snap and attack of transients.",
+  "clean_sha256": "41041222a2c7f7ed892fa11482f1461f8f8494c286c53b761e67c276ae046da9",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5144780686798033,
+      "visqol": 3.4086248300000004
+    },
+    "clean_condition": {
+      "ssim": 0.5144968975128734,
+      "visqol": 3.40869184
+    },
+    "noise_condition": {
+      "ssim": 0.5144748910528664,
+      "visqol": 3.40863553
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "2130868_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "567bf7c1b7cca9e71943f7e4bd06168cd43f1eb8b03a036ec4cf7e706647a310",
+    "shared_perturbed_latent_sha256": "7ebc7a01c4f3903e8d3c0cd4b56a8362bf2797ffb3107bc5ff072bb3a05c60f2",
+    "latent_noise_sha256": "1cb47c5f3f419b54caba8c0d7753a4ef9d05319e9b12cb6217f07affa80d5323",
+    "input_sha256": "175fe7204b867f7be341284d5af52142f342e4c642de750129f55cbe88109313",
+    "clean_condition_sha256": "18b4130275bf9af4040220225c0d1416029f8cc0e932131047618bb2da01147e",
+    "noise_condition_sha256": "f4c7bd13b95be8da3ac484bbde7fb49c508b29b2348346df3fde61a0c8ca7b82",
+    "input_rms": 0.11913675266720128,
+    "noise_condition_rms": 0.11913674971429776,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "61c27a055e28af727b8ab102799efeb2a44b2894dcb4d84b5455d8a761ad1dfe",
+    "prompt": "Correct the unnatural frequency emphasis. Can you remove the excess reverb in this audio, please? Bring back the snap and attack of transients.",
+    "rendered_hashes": {
+      "oracle": "fbd0c18a2bb6cab60ff31b7b8381ddf73722c04181e009272a96ae198bda6518",
+      "clean_condition": "c5f4f7f2e19265a54ac8d7697833e2c5c6c79dbf6dbcc3c47e509ae6049dbea3",
+      "noise_condition": "ea20bf2142f7b56f8dab702157f3872c0bbd872d9001d4ea8c636ac910b76b72"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

@@ -1,0 +1,76 @@
+"""Kaggle-only staging of the eight locked V0 sources; no model or score calls."""
+import json
+from pathlib import Path
+import shutil
+import time
+from urllib.parse import urlencode, urlparse
+import urllib.request
+from train_stage_worker import retrieve, sha
+
+
+def main(spec):
+    assert Path('/kaggle/input').exists(), 'Audio stays on Kaggle'
+    import numpy as np
+    import soundfile as sf
+    started = time.perf_counter()
+    out = Path('v-stage'); out.mkdir()
+    cohort = spec['cohort']
+    ids = cohort['phase_source_ids']['diagnostic']
+    selected = [r for r in cohort['rows'] if r['source_id'] in ids]
+    assert len(selected) == len(set(ids)) == 8
+    assert all(r['official_split'] == 'train' and r['vocal_class'] == 'vocal' for r in selected)
+    assert {g: sum(r['group'] == g for r in selected) for g in ['EQ', 'Reverb']} == {'EQ': 4, 'Reverb': 4}
+    roots = {}
+    for pin in spec['clean_stages']:
+        hits = [p for p in Path('/kaggle/input').rglob('train-stage/result.json') if sha(p) == pin['sha256']]
+        assert len(hits) == 1
+        result = json.loads(hits[0].read_text())
+        assert result['dataset_revision'] == cohort['dataset_revision']
+        assert result['pool_sha256'] == cohort['sampling_frame_sha256']
+        roots[pin['sha256']] = hits[0].parent
+    rows, transferred = [], 0
+    dataset = 'amaai-lab/SonicMasterDataset'
+    for item in selected:
+        clean = roots[item['clean_stage_sha256']] / item['C_file']
+        assert sha(clean) == item['C_sha256']
+        query = urlencode(dict(dataset=dataset, config='default', split='train', offset=item['global_index'], length=1))
+        def metadata(_attempt):
+            with urllib.request.urlopen('https://datasets-server.huggingface.co/rows?' + query, timeout=60) as response:
+                return json.load(response)
+        wrapped = retrieve(metadata, out, item['id'], 'metadata')['rows'][0]
+        raw = wrapped['row']; meta = json.loads(raw['meta']) if isinstance(raw['meta'], str) else raw['meta']
+        assert wrapped['row_idx'] == item['global_index'] and str(raw['id']) == item['id']
+        assert str(meta['source_id']) == item['source_id'] and meta['split'] == 'train'
+        assert all(meta[k] == item[k] for k in ['prompt', 'alt_prompt', 'clip_start', 'clip_end'])
+        url = raw['input_flac'][0]['src']; parsed = urlparse(url)
+        prefix = f'/cached-assets/{dataset}/--/{cohort["dataset_revision"]}/--/default/train/{item["global_index"]}/input_flac/'
+        assert parsed.scheme == 'https' and parsed.netloc == 'datasets-server.huggingface.co' and parsed.path.startswith(prefix)
+        folder = out / 'audio' / item['id']; folder.mkdir(parents=True)
+        def download(attempt):
+            nonlocal transferred
+            dest = folder / f'X-download-{attempt}.flac'
+            with urllib.request.urlopen(url, timeout=120) as response, dest.open('wb') as stream:
+                for block in iter(lambda: response.read(131072), b''):
+                    transferred += len(block)
+                    assert transferred <= spec['max_transfer_bytes']
+                    stream.write(block)
+            return dest
+        flac = retrieve(download, out, item['id'], 'input_audio')
+        info = sf.info(flac)
+        assert (info.frames, info.samplerate, info.channels) == (1323000, 44100, 2)
+        wave, rate = sf.read(flac, dtype='float32', always_2d=True)
+        assert np.isfinite(wave).all()
+        sf.write(folder/'X.wav', wave, rate, subtype='FLOAT')
+        shutil.copyfile(clean, folder/'C.wav')
+        row = dict(item, X_file=str((folder/'X.wav').relative_to(out)), X_sha256=sha(folder/'X.wav'),
+                   X_flac_sha256=sha(flac), C_file=str((folder/'C.wav').relative_to(out)),
+                   degradation_metadata=meta)
+        assert sha(folder/'C.wav') == item['C_sha256']
+        rows.append(row)
+        with (out/'per_item.jsonl').open('a') as stream:
+            stream.write(json.dumps(row) + '\n')
+        print('V_DIAGNOSTIC_STAGED', item['id'], len(rows), flush=True)
+    result = dict(status='COMPLETE_V_DIAGNOSTIC_STAGING', phase='diagnostic', rows=rows,
+                  n_items=len(rows), n_sources=len(rows), cohort_sha256=spec['cohort_sha256'],
+                  wall_s=time.perf_counter()-started, transferred_bytes=transferred, metric_calls=0, model_calls=0)
+    (out/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')

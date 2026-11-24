@@ -1,0 +1,104 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-t5-focus-e1-pilot-r1",
+  "code_commit": "3447900b484465e944668659a83fae718bc31a61",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/t5-assets-r2/collected/t5-assets/result.json",
+      "sha256": "498b28c64142a725a39660bc4c93ca8ffe836e782a9572e72bda0a9cefb15e7d"
+    },
+    {
+      "ref": "outputs/v25/jobs/machine-assets-r1/collected/machine-assets/result.json",
+      "sha256": "2477ed3137e4808bfb0bef7d002f707f4cee631ad3a213f6204f92148f26c40f"
+    },
+    {
+      "ref": "outputs/v25/cohorts/t5_train40.json",
+      "sha256": "387dac02be352008d1779ae29e9484f0027abfd259e14b5c6dade6ed56fe6468"
+    }
+  ],
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "artifact_features.py": "e7764ca3a8fbda6074a0dab952f613869c3cf0945bfa4ee206241d270ba3deb8",
+    "detectors.py": "125988d3c598777f290285c8924df2d2988c164d4403e9ddcda3139f7c700494",
+    "align.py": "f36f373ba98de79368a0f54d83769c90e79e0f536ab5ccda8ce9821c8e6eabcf",
+    "injections.py": "4bc14e0fe84fc72e0f39d6ea713bc10a381a1dd01c6cca3e7620c7e0455924f5",
+    "ear_validation.py": "e31d1709b8dcaeab55c77487d86722ab6f515cbfa86edd831a59cabd1e079292",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "test_ear_validation.py": "9669987b6a41d2c991dcc4cd368f89496d5ddb597a18c264d38596d0a0f5602b",
+    "focused_detector_worker.py": "47066f3b24c4444b5015cdf6cc6d9dd5e9674dbce462ee49bd15afeff36b64e3"
+  },
+  "script_sha256": "d37a82026c95704a8755da88f9941192c09a002e6bab7ddbe5d4afc1c0e20978",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/focus-gate-tests.log",
+      "bytes": 103,
+      "sha256": "aaac2dc677a807946782b5b847bc7ab8879b6ada7d65f2769cc8420c5c453eb9"
+    },
+    {
+      "path": "outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/focused-detector/RUN_REGISTRY.csv",
+      "bytes": 123066,
+      "sha256": "be0ce3833ffedf1f9f30b1648534d16756b3b443a77935a1bc7c16ef108d5d32"
+    },
+    {
+      "path": "outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/focused-detector/missing.jsonl",
+      "bytes": 379,
+      "sha256": "3b926f68958d0c5c20c501c12b426e6df24e7aac0f091c4d23b18a66fe0dd738"
+    },
+    {
+      "path": "outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/focused-detector/records.jsonl",
+      "bytes": 90015,
+      "sha256": "0ddf35ca1316af3180c738178b47d4bbea6d4a3a30805e2c7a90203c724c40bc"
+    },
+    {
+      "path": "outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/focused-detector/result.json",
+      "bytes": 1245,
+      "sha256": "06389e577f87ac3b73f637d55bcceafcf2d21a30e647d8be1d344862a6f8a427"
+    },
+    {
+      "path": "outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/focused-detector/validation.json",
+      "bytes": 4299,
+      "sha256": "5c455baae50c60c7afbb61484bdae69f673e1cfd46388a9ad2890823fba101a5"
+    },
+    {
+      "path": "outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/focused-detector/world.jsonl",
+      "bytes": 1100,
+      "sha256": "112e107906f85fa1817de964c3a5a4404dce9e910fc1ae69b9c7f4594edbef45"
+    },
+    {
+      "path": "outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-15T17:59:16.629759+00:00",
+  "end_utc": "2026-11-16T01:02:48.028219+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.5994679046322222,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 7200,
+  "attempt": 1,
+  "created_utc": "2026-11-15T17:43:46.931933+00:00",
+  "result_path": "focused-detector/result.json",
+  "collect_roots": [
+    "focused-detector",
+    "focus-gate-tests.log",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "272577",
+    "112198",
+    "1491226",
+    "363853"
+  ],
+  "code": "E1",
+  "phase": "pilot",
+  "submission_commit": "ef33b3a569df322fa65d81fd6f2d2d6dc6509611",
+  "version": 1,
+  "kernel_id": 145240803,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T01:02:42.512273+00:00",
+  "remote_only_outputs": []
+}

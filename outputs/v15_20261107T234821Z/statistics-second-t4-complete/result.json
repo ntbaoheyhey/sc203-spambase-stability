@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-08T02:02:38.931904+00:00",
+  "status": "complete",
+  "mode": "second",
+  "sources": 64,
+  "bootstrap": 10000,
+  "seed": 15007,
+  "summary": {
+    "path": "outputs/v15_20261107T234821Z/statistics-second-t4-complete/summary.csv",
+    "sha256": "0a4a285fbfaeb9058c85c845b954fa830a747e118f6ef41f6cba0071878ff490"
+  },
+  "details": {
+    "models": [
+      "Loudness_DSP",
+      "Apollo_T4"
+    ],
+    "pending_models": [],
+    "inference_device": {
+      "Loudness_DSP": "CPU",
+      "Apollo_T4": "T4"
+    },
+    "metric_device": "CPU",
+    "cpu_apollo_pilot_included": false,
+    "independent_fad_checks": [
+      {
+        "method": "Loudness_DSP",
+        "sources": 7,
+        "fad_difference": 1.3718714242383356e-07,
+        "tolerance": 0.0001,
+        "pass": true
+      },
+      {
+        "method": "Apollo_T4",
+        "sources": 7,
+        "fad_difference": 1.0405682870917587e-08,
+        "tolerance": 0.0001,
+        "pass": true
+      }
+    ],
+    "locked_improvement_gate_descriptive": {
+      "Loudness_DSP": {
+        "Copy": false,
+        "SonicMaster": false
+      },
+      "Apollo_T4": {
+        "Copy": false,
+        "SonicMaster": false
+      }
+    },
+    "new_model_selection_or_tuning": false,
+    "scope": "same reused64 validation; no independent test; Holm family10 per model as v12; cross-model inferences not confirmatory"
+  },
+  "wall_s": 7.165889416995924,
+  "cpu_s": 9.786059,
+  "test_scored": false
+}

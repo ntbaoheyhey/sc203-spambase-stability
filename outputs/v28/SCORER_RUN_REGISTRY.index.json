@@ -1,0 +1,2408 @@
+{
+  "schema": [
+    "run_id",
+    "date_utc",
+    "job",
+    "account",
+    "code_commit",
+    "engine_mode",
+    "flag_persistent",
+    "flag_2gpu",
+    "flag_vae_fp16",
+    "flag_amp",
+    "flag_skip_redundant",
+    "split",
+    "n_items",
+    "item_list_sha256",
+    "steps",
+    "solver",
+    "guidance",
+    "seed",
+    "precision_transformer",
+    "precision_vae",
+    "precision_t5",
+    "vae_mode",
+    "prompt_mode",
+    "chunk_mode",
+    "input_gain_mode",
+    "clamp",
+    "other_params_json",
+    "outputs_ref",
+    "metrics_ref",
+    "wall_s",
+    "s_per_item",
+    "gpu_h",
+    "backfilled",
+    "source_id",
+    "scorer_profile",
+    "scorer_manifest",
+    "source_csv_sha256"
+  ],
+  "path": "outputs/v28/SCORER_RUN_REGISTRY.csv",
+  "sha256": "dbfd2ba25c6c73edbacbfb262d30bde4637f8e5a72f1fbbf32506f766ac1c2f6",
+  "rows": 2028,
+  "inputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-pilot-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "b064009e5e44d2b0f18b14fbd0c4259b14238a2063dcd826a572a5a93e7258e7",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-pilot-p0-r1/manifest.json",
+      "script_sha256": "0e94e6a9588de0eadedb9ea0483326073ba949cd4fc20f1cec6cbb4872987a99",
+      "source_ids": [
+        "1430325",
+        "2063159",
+        "2036622",
+        "2026464"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "8c583e491b514abf7283fcc3b577a30438b5b34b0f36eda305b870a1fc314a39",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-pilot-p1-r1/manifest.json",
+      "script_sha256": "e2e91651220b1f5c32452cbefedee71a579feaf40f566c6f1341a81c30588e95",
+      "source_ids": [
+        "1622914",
+        "1342380",
+        "1470877",
+        "1355330"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "d9eb8f1648b2ffed8fd3a49c95e7bc8c9a0006d95c68117c037479bf918f4ad5",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-pilot-p2-r1/manifest.json",
+      "script_sha256": "afa89cf88f43664b22057b1273a885a8138051a76287eb4286d77585a305971d",
+      "source_ids": [
+        "890569",
+        "1341421",
+        "1919656",
+        "1808120"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-pilot-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "8c2081e080faf681ec13fbfcffe4ecb97420859c411c772145fade8bf2bd639c",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-pilot-p3-r1/manifest.json",
+      "script_sha256": "3c158fc7c469b025e583e489fd0eb8632f5056218523356d176104272dc744a3",
+      "source_ids": [
+        "1718641",
+        "1238649",
+        "1885277",
+        "1307788"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "4fadcd54434d4aeb5e7d6851e4877d6515da27d381fb46ffa3ec7af287553b22",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p0-r1/manifest.json",
+      "script_sha256": "216f05800c4a55a7cecd9ec5971d7822716d4b7c80fc4407bbfdf086a284c57b",
+      "source_ids": [
+        "2018903",
+        "1873277",
+        "1360511",
+        "900238"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "d43fa9dffb3f1420c3a1f572fd84d47abe4941e565dd1cc04207ffa84d265eb1",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p1-r1/manifest.json",
+      "script_sha256": "72bb883bc229ccf844ac6cafd00b105f9adc8a49b2c7275aa7ec773b0da419e7",
+      "source_ids": [
+        "1222140",
+        "1518890",
+        "2200642",
+        "1354142"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "19f3fe1eccf6f75070a2438285dc2f135801a2c299417c8e9990b75fdbd7476c",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p2-r1/manifest.json",
+      "script_sha256": "ef9b0209cfcaade6516e35dff36ada74a719bc7a9d0937aa2513ea62cb06abe9",
+      "source_ids": [
+        "1940114",
+        "1359873",
+        "1458750",
+        "2222151"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "7727d7045f0f692959886a11cba568824871b2d1594bdedad4a366d59d7981d1",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p0-p3-r1/manifest.json",
+      "script_sha256": "72b545eae93a494a3e954691cb4738a3b616d9a497565ed00023a18ae5129c9a",
+      "source_ids": [
+        "1615734",
+        "93009",
+        "2135331",
+        "1331179"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "17630e2ad2acabacc7772ee2292c7ec80e57ce29202b83c7a6815e649b867c03",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p0-r1/manifest.json",
+      "script_sha256": "2ab26b118632d70a9fdabf3ff16396984a593f5df71935fd230a7e9a37a8e397",
+      "source_ids": [
+        "2067206",
+        "1921068",
+        "1366096",
+        "2125022"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "1eb829c1a90c8ba63386eb0cb6888ecf3ae54566bd73a4201130bcde814c0011",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p1-r1/manifest.json",
+      "script_sha256": "bf7a7109ca0ce074169a73a637873f5e0fbcab8c7af4c0656fcc2a1b9dc55e35",
+      "source_ids": [
+        "2130949",
+        "1510131",
+        "2128564",
+        "1544188"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "744095918d961e4dcb979f3fc16c2d218bc763ed7243f5e0433ef0e8f1b14ef5",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p2-r1/manifest.json",
+      "script_sha256": "20c823207c3f39aa684675aedb877aba23e72f66d45a9da75aa84e0cd9c129f3",
+      "source_ids": [
+        "1273825",
+        "2144033",
+        "1238291",
+        "1879171"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "9c372c5d2ef641c7379363e7ab41017a9bd944362f8b019143ca00ba4ad37697",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p1-p3-r1/manifest.json",
+      "script_sha256": "6eac6394d5586d947a8e5006b11fdc2abce4d07f4de650d2e87eca16fea2f884",
+      "source_ids": [
+        "1164046",
+        "1208446",
+        "1322555",
+        "1755301"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "0035cb061bd249a5b6f45207c7917ab4e28e7d54c5fd57815a50c94fb8ef31a2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p0-r1/manifest.json",
+      "script_sha256": "32e7b5d8424032653aa7d4acecc9b70e1fa13b715b82af2b51346a14f9c5eace",
+      "source_ids": [
+        "1934936",
+        "1550476",
+        "1134470",
+        "1706333"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "d69dde51940d4f016dc9237c124157182f0f1f081b2ad13e35c5e894d4a4c9d9",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p1-r1/manifest.json",
+      "script_sha256": "169a306ecc7eb1e09bb940144b12549136aa30edd5fada425df777e6da0e03e4",
+      "source_ids": [
+        "1795052",
+        "1982435",
+        "2131469",
+        "1934713"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "4d8dc1b71b43003baf920739fc6cf44733d2491d625f05a64459679a000957cc",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p2-r1/manifest.json",
+      "script_sha256": "e92d3070f14da088c3b8ff01eb6b8a38dcb59348f6d278cb6bb98fea4144cb09",
+      "source_ids": [
+        "1391919",
+        "1264414",
+        "1277444",
+        "1997785"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "da93a7b7b6be0608429745fd02182d7beb50875557b092c6a45b3afe2342a971",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k1plus-score-scale-p2-p3-r1/manifest.json",
+      "script_sha256": "a41537f231d3b8c042eeb7e2644910420364b4ab9ea06c8cb72aecbf2ae7e25e",
+      "source_ids": [
+        "1918052",
+        "1907096",
+        "1444970",
+        "1716283"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-pilot-p0-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "bd6c493a3a1c131e52017d790e40838c69723958fe3acb4e05498a65d27c84d3",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k2-score-pilot-p0-r1/manifest.json",
+      "script_sha256": "922050bad2686bd463f1b8039632f307ea515f9dbc0985d4030f1e63c8aa8693",
+      "source_ids": [
+        "43883",
+        "1954581",
+        "1407896",
+        "850704"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-pilot-p1-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "c0cae30a2a01c7cf81f9bc64efbb1820326c7051b35cab1e608201634c0b4fee",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k2-score-pilot-p1-r1/manifest.json",
+      "script_sha256": "fbbec86cdc64b7700eb538e5e053872bb4d54b032df8faf17483b98a5a53370d",
+      "source_ids": [
+        "2066581",
+        "1257057",
+        "1107893",
+        "1387619"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-pilot-p2-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "6cc8533ccaf1cd32744871fc6b1f7962b783135ed47323dba30ef27adce91ca8",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-pilot-p2-r1/manifest.json",
+      "script_sha256": "63460a3ce6bf271d21d0a38adcc7a12643ba9794ba2ba7a5c2feeb6792842a0a",
+      "source_ids": [
+        "1533720",
+        "1289064",
+        "1812826",
+        "2026766"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-pilot-p3-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "dbbd2f40051b72d8bc84f9d3ddfc27cc49d4d3edd49d397b8621efa97ec9849a",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-pilot-p3-r1/manifest.json",
+      "script_sha256": "c3cd905745132ac5cb9fd91055eebb1a6c30a897ca06d66b987d6de3fc373762",
+      "source_ids": [
+        "1994509",
+        "1207354",
+        "1946942",
+        "1892980"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p0-p0-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "a601ad17d472254a2f1e53a97a0798ee0107812d2ce225a478ebb99279b37270",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p0-p0-r1/manifest.json",
+      "script_sha256": "c2444ba2243fe61e489713fc409d4bf52888bd0d854a6a3cf334d480cb807a3f",
+      "source_ids": [
+        "1695300",
+        "1640101",
+        "1140614",
+        "1480088"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p0-p1-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "131ad323cc1edbb56fcb0830c05a4f5d43510147245ff6a2a4e86cb5fd40585c",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p0-p1-r1/manifest.json",
+      "script_sha256": "ff1673e66cd454b5669be01a2e393919e81a42591237f699bb3da1a34f3476dd",
+      "source_ids": [
+        "1533187",
+        "1368508",
+        "1379399",
+        "1517872"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p0-p2-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "cd3a3dcfe8fa8ea1e8939e326f1e0880ed56bb92c94f8d4b01bbf00cdde6b3de",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p0-p2-r1/manifest.json",
+      "script_sha256": "d0e7026fe9300c574ab02dace6596bdc2329694a09c42b1dc7c11658a01e405a",
+      "source_ids": [
+        "1205550",
+        "1910755",
+        "1131596",
+        "950361"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p0-p3-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "16599b3622deef3ad600f210254888dbd400d5c4198488c640faf6cf7c5f68dc",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p0-p3-r1/manifest.json",
+      "script_sha256": "45e49d43e724eec900866ce0eef0d94cda33299bea361762ea37543961f4bb55",
+      "source_ids": [
+        "1348733",
+        "1466391",
+        "1754519",
+        "1320428"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p1-p0-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "78b3fd32189abb480c7c0509688a60ec946a37c6c9f7e228375321fa8e3b78d8",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p1-p0-r1/manifest.json",
+      "script_sha256": "34b3cbb2069e6562b30d383110530d763892c7d59042fd7a7753656cf420d832",
+      "source_ids": [
+        "783494",
+        "1495498",
+        "1795606",
+        "2068673"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p1-p1-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "1a09f627441489930f520791e9ca3602b11e00d42cfb851c4ca8b568255195a4",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p1-p1-r1/manifest.json",
+      "script_sha256": "9842ce902080e864a9e7c7fb07739efd52c8894cadb7853cbd2f13a292ac9c7c",
+      "source_ids": [
+        "1377630",
+        "176461",
+        "1686284",
+        "1707737"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p1-p2-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "9627a58f64f2c92f58f85b78d25f918e9a651a31ad2ac203f8063b287abce7c8",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p1-p2-r1/manifest.json",
+      "script_sha256": "e6d5c02161748c80ac522fbbcb669d087000573c7cf9330bc66bc8ac905a5343",
+      "source_ids": [
+        "1415149",
+        "2166801",
+        "1677420",
+        "679576"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p1-p3-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "5879288c319eeabfa10f36b1069e436f97e7eaa454dfee99feda75211ed6c85a",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p1-p3-r1/manifest.json",
+      "script_sha256": "5fde0cc777db1184be427a60769a6156fae0d20c7a82cc6ac22ee2713bd7790d",
+      "source_ids": [
+        "1219399",
+        "168950",
+        "2091531",
+        "1917429"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p2-p0-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "913623d768cd01835f52c691846a78e85a6e67f2fb7f2d72935c50897dc62ed7",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p2-p0-r1/manifest.json",
+      "script_sha256": "3f804440ff3c206f84e46b06c1a1f3089a0bb7cad5016f2e4138fe3d35018a5c",
+      "source_ids": [
+        "1756427",
+        "2038814",
+        "1680569",
+        "894465"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p2-p1-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "bc43f0f4f8c9d47d303d8ff85d9a3519ba188874d66717c00dadd30b1f94d68d",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p2-p1-r1/manifest.json",
+      "script_sha256": "ad2a6e795fa145df945b694da750455515b93399230091edc1d886c5b648539e",
+      "source_ids": [
+        "1347885",
+        "1492894",
+        "1832181",
+        "1759033"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p2-p2-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "3959450e9d68629f8bf80dd0c1b31089a1afbca6ea8505efa33acac9e206389b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p2-p2-r1/manifest.json",
+      "script_sha256": "5ba49a27462f9c106674099d48ede59cdb9274ca638b3ea1f9f7f2852918ad35",
+      "source_ids": [
+        "1556636",
+        "1329623",
+        "1911586",
+        "1963099"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k2-score-scale-p2-p3-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "8b95f9ee539d82ed2817638cb284f819383fdd5df8a6ecc2989dedf6092568fe",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k2-score-scale-p2-p3-r1/manifest.json",
+      "script_sha256": "1c60a8517ff77bc1c90819bb26cd48618e2f3aa3e4f763c375ac4a3dbec43421",
+      "source_ids": [
+        "1985189",
+        "1699666",
+        "1430653",
+        "1421520"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p0-r2/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "b482f6659b3c6f7a5d1c73167456edc1a65ab90c6e5ce1c21c2d84d76beee40e",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-pilot-p0-r2/manifest.json",
+      "script_sha256": "d0df918dcd80b06364ed79af1d266771133a2b432ebc9857592282e0d477aa30",
+      "source_ids": [
+        "2204494",
+        "1473920",
+        "1569413",
+        "1371811"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "c90d0166791a530ae770135def3793bccffdc88293e45f1691d096b835d216e1",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/manifest.json",
+      "script_sha256": "20bbd52f626f1bc3a7ce9986b172a5f3d004557a9c10a9200f8aafd57482eab2",
+      "source_ids": [
+        "1177388",
+        "1849173",
+        "344576",
+        "1700410"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "e8de2d342a58871a09744907fdfd3388e4e775c6a5e38d05190c57fd80e30e1b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-pilot-p1-r2/manifest.json",
+      "script_sha256": "20bbd52f626f1bc3a7ce9986b172a5f3d004557a9c10a9200f8aafd57482eab2",
+      "source_ids": [
+        "1177388",
+        "1849173",
+        "344576",
+        "1700410"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p2-r2/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "ae35fb4eb5e73d695c8015abd13cd39a647f499e072aaf92272e956b37a28e92",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-pilot-p2-r2/manifest.json",
+      "script_sha256": "cf9de08976fb4997605f67ac90cc95f074b379491d3b6c7cf7ffb0e0e7e2a059",
+      "source_ids": [
+        "1289215",
+        "1371820",
+        "1482823",
+        "1611941"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p2-r2/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "0f460be53360e3e8b6cd5b0cb2d8b91120053677f7a0120cc92815f311590d04",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-pilot-p2-r2/manifest.json",
+      "script_sha256": "cf9de08976fb4997605f67ac90cc95f074b379491d3b6c7cf7ffb0e0e7e2a059",
+      "source_ids": [
+        "1289215",
+        "1371820",
+        "1482823",
+        "1611941"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p3-r2/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "2fe5eeda85e111c7b89f50c022cb8fb3d5bfc21c2a79ed23a8b467c078d1e46c",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-pilot-p3-r2/manifest.json",
+      "script_sha256": "cb13fe69490bcdf8c7e7647fab13b82fe74e6e18d81e851db74d5c75232f3aa2",
+      "source_ids": [
+        "1121592",
+        "988643",
+        "2130887",
+        "1681533"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-pilot-p3-r2/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "c3d02d7ce42dfc5b6bdcea9218c98e5afd36f39b677162e8cd4eb6915c441b47",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-pilot-p3-r2/manifest.json",
+      "script_sha256": "cb13fe69490bcdf8c7e7647fab13b82fe74e6e18d81e851db74d5c75232f3aa2",
+      "source_ids": [
+        "1121592",
+        "988643",
+        "2130887",
+        "1681533"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p0-p0-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "a4f3754e7f06049257e31ef54e1e4a218ca309a14f8b8b6c0390895c6c730f7b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p0-p0-r1/manifest.json",
+      "script_sha256": "fc1fce31b51bbf1d59d87a29d0c54baeccc110f664da01a796698003c8f75e6b",
+      "source_ids": [
+        "1321858",
+        "1577220",
+        "2123415",
+        "1518417"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p0-p0-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "580605ce995e6a6e86bb43d86b5c54c09aa9a9463a2b036aac64c76059651cfa",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p0-p0-r1/manifest.json",
+      "script_sha256": "fc1fce31b51bbf1d59d87a29d0c54baeccc110f664da01a796698003c8f75e6b",
+      "source_ids": [
+        "1321858",
+        "1577220",
+        "2123415",
+        "1518417"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p0-p1-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "0084694e79f3631fd03e6ea79ee1e58da6c3b6bf9d0b6bb5e080169f627958a2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p0-p1-r1/manifest.json",
+      "script_sha256": "99adc90e2e642bbf06166e597315b2a05ad19a4e6ddf0d9f00e4870710d0600e",
+      "source_ids": [
+        "1678671",
+        "1890547",
+        "2130862",
+        "1933274"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p0-p1-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "72e2b31e1d0741923f372fef3da17a160f04c8e5cedf8f073676c0acc6d0f722",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p0-p1-r1/manifest.json",
+      "script_sha256": "99adc90e2e642bbf06166e597315b2a05ad19a4e6ddf0d9f00e4870710d0600e",
+      "source_ids": [
+        "1678671",
+        "1890547",
+        "2130862",
+        "1933274"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p0-p2-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "d5e8dddd79a98fcfc9df361ec7de8749add3163e52dd63256ead1e3f57023503",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p0-p2-r1/manifest.json",
+      "script_sha256": "3ad772a588c84064cc83b026d4dc59ed21a3fbc4db61a881b13687b20ff46339",
+      "source_ids": [
+        "1366279",
+        "1077631",
+        "215758",
+        "1944487"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p0-p2-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "5b49f849e46bd9c7c3dddabdd4e1796a2bc9a43b285cfac352861103b821a7af",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p0-p2-r1/manifest.json",
+      "script_sha256": "3ad772a588c84064cc83b026d4dc59ed21a3fbc4db61a881b13687b20ff46339",
+      "source_ids": [
+        "1366279",
+        "1077631",
+        "215758",
+        "1944487"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p0-p3-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "7bc792bd8e62d08b0ff7c4b2164931726f24eaeb804ab60b251efec1d8ccf452",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p0-p3-r1/manifest.json",
+      "script_sha256": "2630f53ea69438cea9f7ca3ced3821811b869956eecb642d3a2d9353b920839b",
+      "source_ids": [
+        "1674809",
+        "33827",
+        "1491009",
+        "2172460"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p0-p3-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "2b9a9b1c7782f411de767bf816196fecf74a1cbb8adb02918dd75e4934f387c4",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p0-p3-r1/manifest.json",
+      "script_sha256": "2630f53ea69438cea9f7ca3ced3821811b869956eecb642d3a2d9353b920839b",
+      "source_ids": [
+        "1674809",
+        "33827",
+        "1491009",
+        "2172460"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p1-p0-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "e271bbc34c85c30fd29e805a4edb11ca799087df16042d7e4774a947ee3cb9b1",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p1-p0-r1/manifest.json",
+      "script_sha256": "3d4c5332c6f271d76a3d90bca4c051478d6ccb75cb91da72fd6333ffb975d5b7",
+      "source_ids": [
+        "1802718",
+        "1176494",
+        "1696045",
+        "1354473"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p1-p0-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "fcd304f386ebcf5f247e9b895a5e849dad28c5176433a343c84a630535498a5c",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p1-p0-r1/manifest.json",
+      "script_sha256": "3d4c5332c6f271d76a3d90bca4c051478d6ccb75cb91da72fd6333ffb975d5b7",
+      "source_ids": [
+        "1802718",
+        "1176494",
+        "1696045",
+        "1354473"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p1-p1-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "61fc0125baedb9c41ce86436ab5e51aaa91415e0c42fa51a6c8e9fdcd1435ea2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p1-p1-r1/manifest.json",
+      "script_sha256": "b3ad8930ca2a7185495179e681bd21042db288576eaad78dc68b3a8f7e0cf840",
+      "source_ids": [
+        "1374383",
+        "1281387",
+        "1909965",
+        "1982667"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p1-p1-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "92f3f31b453b153dbdce3eefdb6fff803e9778d714a61a339f00bf691caab8f6",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p1-p1-r1/manifest.json",
+      "script_sha256": "b3ad8930ca2a7185495179e681bd21042db288576eaad78dc68b3a8f7e0cf840",
+      "source_ids": [
+        "1374383",
+        "1281387",
+        "1909965",
+        "1982667"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p1-p2-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "006ebec613c1cd8fb65a758dd84a0de48cb6ce67d648400fb377eba7a68b5e21",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p1-p2-r1/manifest.json",
+      "script_sha256": "c95da3ad97968a035f9368fc43d2c6cfec4f3ee410229ce1688f3c9e6626acbb",
+      "source_ids": [
+        "1427593",
+        "1529008",
+        "1807983",
+        "1914402"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p1-p2-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "f091454d36e387555d0d56feaf1021053621c3a7c2dfaa53204040177fc61a60",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p1-p2-r1/manifest.json",
+      "script_sha256": "c95da3ad97968a035f9368fc43d2c6cfec4f3ee410229ce1688f3c9e6626acbb",
+      "source_ids": [
+        "1427593",
+        "1529008",
+        "1807983",
+        "1914402"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p1-p3-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "5d721f9eebdd2afdbd282300f9651378bb482a2ac0682f4a51ec2b0961b88d57",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p1-p3-r1/manifest.json",
+      "script_sha256": "ffc20e32335ba32ee041484269dbf8097b7af98a6e825b1a1c5b602f42473262",
+      "source_ids": [
+        "1313997",
+        "1325196",
+        "1720630",
+        "1307157"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p1-p3-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "452f0e407845ca3fcd3fad71bbd93e63717932f70baedcbd1d609247b77e2e5b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p1-p3-r1/manifest.json",
+      "script_sha256": "ffc20e32335ba32ee041484269dbf8097b7af98a6e825b1a1c5b602f42473262",
+      "source_ids": [
+        "1313997",
+        "1325196",
+        "1720630",
+        "1307157"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p2-p0-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "4365c6a9017603905bf4f96bff6eb8eff04b2550e563ede549ccb94ada5da817",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p2-p0-r1/manifest.json",
+      "script_sha256": "93c8ee3c4b1202aaef007fe574732df1d5354bcf72c9aa4fd022fa1e00957e0c",
+      "source_ids": [
+        "1609605",
+        "1915091",
+        "1268223",
+        "1090068"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p2-p0-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "88c3071d8249afaa659b652aee665caf7596db4edbe7b795fa30d9cbae135653",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p2-p0-r1/manifest.json",
+      "script_sha256": "93c8ee3c4b1202aaef007fe574732df1d5354bcf72c9aa4fd022fa1e00957e0c",
+      "source_ids": [
+        "1609605",
+        "1915091",
+        "1268223",
+        "1090068"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p2-p1-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "29b59842f867869684827c0fdcc78443d44cee36f9d96fd9926eda090f8a9e00",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p2-p1-r1/manifest.json",
+      "script_sha256": "b505087e274e6dd51d1b6c92cb89a0c3ce53ca4d82b2b13d2680710382045430",
+      "source_ids": [
+        "1535671",
+        "1125420",
+        "1650965",
+        "1886757"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p2-p1-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "9a8b6f0a6bc9b449486cdaf642d2ddcfe97d173c32c6d4fc5ffbbebc4eed1c33",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p2-p1-r1/manifest.json",
+      "script_sha256": "b505087e274e6dd51d1b6c92cb89a0c3ce53ca4d82b2b13d2680710382045430",
+      "source_ids": [
+        "1535671",
+        "1125420",
+        "1650965",
+        "1886757"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p2-p2-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "2a55d99a5a0d3c4d4e9154eee7c6350a3aff7937067b6be70a15421c8b092757",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p2-p2-r1/manifest.json",
+      "script_sha256": "422bb7aea08883f7b7af035aad767b66e32a134e9f8dcc0561351c00bd4ed7de",
+      "source_ids": [
+        "1981047",
+        "1441131",
+        "1922644",
+        "1400463"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p2-p2-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "3911496a58da6a62488266c2aee586d1ae4385b0ae80ba26a6a7915cfa9afed9",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p2-p2-r1/manifest.json",
+      "script_sha256": "422bb7aea08883f7b7af035aad767b66e32a134e9f8dcc0561351c00bd4ed7de",
+      "source_ids": [
+        "1981047",
+        "1441131",
+        "1922644",
+        "1400463"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p2-p3-r1/collected/boundary-score/common/RUN_REGISTRY.csv",
+      "sha256": "a356be081852b7056db2e99205d02b4d9f954694952311b6a168c1574811882a",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p2-p3-r1/manifest.json",
+      "script_sha256": "eea76a76bf47c478857e1c109698ec366fe1e912aaffc6f2c60069fc34c469bc",
+      "source_ids": [
+        "1796727",
+        "965728",
+        "1859825",
+        "1667365"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k3-score-scale-p2-p3-r1/collected/boundary-score/full/RUN_REGISTRY.csv",
+      "sha256": "7daca890db3f80d1962abd8eb8cbbcd17fb72e336779bb6ff89782ad5fe64ab2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k3-score-scale-p2-p3-r1/manifest.json",
+      "script_sha256": "eea76a76bf47c478857e1c109698ec366fe1e912aaffc6f2c60069fc34c469bc",
+      "source_ids": [
+        "1796727",
+        "965728",
+        "1859825",
+        "1667365"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-pilot-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "415e3b77e78453ab545c10f5dac60ee291deb968154c9581f60337c70cc3cff1",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k5-score-pilot-p0-r1/manifest.json",
+      "script_sha256": "e0a473b05db2562d8997817ea79b285f184ffe82975f9e8c108b4332003ec96f",
+      "source_ids": [
+        "1890544",
+        "1179374",
+        "1243465",
+        "1463898"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-pilot-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "c13a0746fbfbcb7579aa6e76792c9c2e38296881f6079b53717f2c56e2399ad5",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k5-score-pilot-p1-r1/manifest.json",
+      "script_sha256": "bab6ddd04a07e97663be83b3d47cc9d919d7d702ad6342da0e81a52193bcb461",
+      "source_ids": [
+        "1300045",
+        "1559026",
+        "662221",
+        "1893024"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-pilot-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "dac63d1fe0ecdf5981de5422e539a043baf810696309f71b037b9603529d1f83",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k5-score-pilot-p2-r1/manifest.json",
+      "script_sha256": "7a0bb638c4b1f6338df29d5153ad7a020b6f42f35aef92eee05c9c8edb426f70",
+      "source_ids": [
+        "1572390",
+        "1536609",
+        "1318399",
+        "1327553"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-pilot-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "86746665058ce4e43ec6217e9200f2565af76ba60970fc0f928fc7072c0eec2a",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k5-score-pilot-p3-r1/manifest.json",
+      "script_sha256": "ff6f3bd9e63af7fa8f4b341d1903753033f6b8fc30979e1e1d0e6c857868d0e2",
+      "source_ids": [
+        "1487805",
+        "1781523",
+        "1417325",
+        "1726400"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p0-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "604f2b568eec9b64f13a4867e6f2c7c502e73e7ad2524dd385c741b7b2324c0a",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p0-p0-r1/manifest.json",
+      "script_sha256": "07e4a43004f041430d371a7e4810e4906448d86154b3924867d2fef9bd7665df",
+      "source_ids": [
+        "472218",
+        "1973406",
+        "2171032",
+        "1257262"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p0-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "61cc14582a90a581329361b6d3f51a683873cdf41af843bbe6b70e3b57d0e785",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p0-p1-r1/manifest.json",
+      "script_sha256": "9dda2a778482fa48b6ac2c2e8f3ffd2b5e0b108d6f43c20a211aee051e1b09f4",
+      "source_ids": [
+        "1887152",
+        "1787054",
+        "1622497",
+        "1999686"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p0-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "f4666e4e12d6a16cee705f3a18463358ea19cbe83a4b8ef5631fa5bd0e50ea02",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p0-p2-r1/manifest.json",
+      "script_sha256": "7ba9aa40c9e03516082c2845afa4bc88948543fc5a26a69bd78964a0972034f2",
+      "source_ids": [
+        "1646524",
+        "1081565",
+        "1731889",
+        "1767156"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p0-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "742f9d470c158dcfc7d4f9d525a2603857ec71bb581bff7cbe0b0aefd1d0bc5e",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p0-p3-r1/manifest.json",
+      "script_sha256": "3866cccc4d4ab2ea8291f56991987f9851ad8b8b3a4be81150d82fa7e9b7fbbf",
+      "source_ids": [
+        "1363739",
+        "1328490",
+        "1604593",
+        "1785417"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p1-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "f55056ff5261d35bc711b213e4e348732a553ab65ef45a04bd6750dc3d0d12fc",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p1-p0-r1/manifest.json",
+      "script_sha256": "18b2038f0fe458fa4deb96f652f8e3b9d77548e89d61fcf8802f16d604bfce47",
+      "source_ids": [
+        "1979266",
+        "1767220",
+        "43984",
+        "1070647"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p1-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "0fa7276b29dcf3b3e23918bbf8dacd819b609e57fdab89a61a0f0cd48947a07b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p1-p1-r1/manifest.json",
+      "script_sha256": "3ac0434d67d86b3754fa79d078a5a09a493a2b0ffc97a05380fd3e793b050d42",
+      "source_ids": [
+        "1215153",
+        "1812574",
+        "1788970",
+        "646804"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p1-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "ccaaff0be9e4a596d81fa9dafd6e367f7dbd7706a340a6fbdf80087dbc14f282",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p1-p2-r1/manifest.json",
+      "script_sha256": "e5e1d00a8d078809678559ef884dd1a4026326f6063918ac75380a6bec2f0dcb",
+      "source_ids": [
+        "849919",
+        "1964829",
+        "2196466",
+        "2214269"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p1-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "68de5da40742dfcfb54d49dc6f4938d620c734ce4840abb3b228cc3131a453e7",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p1-p3-r1/manifest.json",
+      "script_sha256": "6cccbb802c4aaa71128ae260bfb2bcff91cb4855bb0525425c857b3b4feea629",
+      "source_ids": [
+        "1684476",
+        "1376127",
+        "1824357",
+        "1437973"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p2-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "9728dac66d92a4dd68cc7013bd96f443ae277c863dda9f81ee31313e8b1402b2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p2-p0-r1/manifest.json",
+      "script_sha256": "db5b87bfd39efd76fc279f0bf543bf987c2fbe1251743acca1bd779b3e12cb3b",
+      "source_ids": [
+        "1125535",
+        "2030199",
+        "1731983",
+        "1681235"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p2-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "8417aa3356c1d2271a55f1fe4faeb5dfdd56cca9c2fb6fa0436e60931d4e0919",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p2-p1-r1/manifest.json",
+      "script_sha256": "95cbdc4232b711ff4c5a92557ac18a371eb683a94d279313453926331709b060",
+      "source_ids": [
+        "1169887",
+        "1663597",
+        "1524625",
+        "1168489"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p2-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "f70c2a5c6fc45fdfc0538764757b6b225b9e97935d7d62dc726b57fc6b4cf7fb",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p2-p2-r1/manifest.json",
+      "script_sha256": "a6c5c6c44ec7d2dabfaa599b9e3c1adaffde75e20b6e459607e163a6fc803b80",
+      "source_ids": [
+        "1538880",
+        "1728364",
+        "676644",
+        "1248728"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-score-scale-p2-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "92dc0a025bc20649a35da8d34faa37882e54724956c126b974b3f6108c5f60fa",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k5-score-scale-p2-p3-r1/manifest.json",
+      "script_sha256": "3c43475e595d574ce5854f034db02ae2cf8d3b5ce935dd4fb9f5362c22e696ad",
+      "source_ids": [
+        "1342276",
+        "1866767",
+        "1650740",
+        "1506250"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "9951ad42f670e6def2d19daaf055f98dc926ddafb03be3bf981288df5229e1a0",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p0-r1/manifest.json",
+      "script_sha256": "3a4909df206e557e0593d6c8ce5fb7c8f23e24147742acbf05ebdd0e35b64ac4",
+      "source_ids": [
+        "1374850",
+        "1588575",
+        "1518056",
+        "1467900"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p1-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "1d03ebedf9d9e121e7a45c93f6817e880d513cfbe6a33c3d8b10a5f63c54b3b4",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p1-r1/manifest.json",
+      "script_sha256": "b225bebc8c27c2d5d898e8bad2917aa2b84c9bd3678033039d493d99a2741848",
+      "source_ids": [
+        "2156807",
+        "2023997",
+        "1752085",
+        "1487814"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p2-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "672fc6a19db3569a4c967dc8b4e2b85e78eae1b5cb7f2856d7c8d6054249daec",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p2-r1/manifest.json",
+      "script_sha256": "cf7672740ad19cf27df99ae7c9848658c90a223615e82ab16a6cc1148402c57e",
+      "source_ids": [
+        "1729990",
+        "1384682",
+        "1439960",
+        "926245"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p3-r1/collected/paired-score/RUN_REGISTRY.csv",
+      "sha256": "bba82828b8e129fba750bed64f9c4e122d427815b1115dade10ff741f702d2e3",
+      "profile": "position",
+      "manifest": "outputs/v25/jobs/v26-k6-score-oracle-pilot-p3-r1/manifest.json",
+      "script_sha256": "744b1dbe9a33a92c37c8367abc1e0d84aeca6062af8c169586db43da815e3f39",
+      "source_ids": [
+        "1325244",
+        "1719440",
+        "1925347",
+        "973243"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p00-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "788acf220427194896c02ac38f50a4fbb74849b8243316968221d1971559c4a1",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p00-r1/manifest.json",
+      "script_sha256": "046d90c094c0ac73bac6895bd2a18587ea151f08e6e5a1598a20bb51775b3a29",
+      "source_ids": [
+        "1292338"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p01-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "5d0b4df708f8b1331aa2e998ddd24a262521768f99bab7629faaa67bca950424",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p01-r1/manifest.json",
+      "script_sha256": "ffc1229b24c8287089544b812bb99162f9484ad939b4afcdfd1f81a66c6285ab",
+      "source_ids": [
+        "1087021"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p02-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ec8742cf7d685c201a0b974ed067faad495c2aa8a379483d729bace1c6fadf07",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p02-r1/manifest.json",
+      "script_sha256": "b91950bfcea62957d398a82008e8c3b839f6105d1bb83f191d57b3d018a1092e",
+      "source_ids": [
+        "1195369"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p03-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "5082746423b45e117e2e72204eeecbb93d85f115f7bfb42d3f5d8da4b83e3823",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p03-r1/manifest.json",
+      "script_sha256": "11f3ed2bd372304bf0331f8f14f4e30292ec52a541233e80b4361b05366ffd79",
+      "source_ids": [
+        "1825057"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p04-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "b74065084bf194cb790de942ab245a2c43061997202f879012916452b9694a70",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p04-r1/manifest.json",
+      "script_sha256": "2c5efa11a87d981828b81e0e6b2f38083c71e36fe135c6e5dfe330c90647121d",
+      "source_ids": [
+        "1539927"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p05-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "b3bbfc345f5ad003809cc1e94996372210b47c4f3c3063208cf3aab20feca23f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p05-r1/manifest.json",
+      "script_sha256": "c1779ccf9e4479e12695392661594d7ea655056d945354d6ac1d4a6dfcc54db4",
+      "source_ids": [
+        "1247022"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p06-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "992f3360f611315daa27723bc4afbd1fa00cba638440eae928aca92c9a57988c",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p06-r1/manifest.json",
+      "script_sha256": "1ee7301b72822777826ba426a58cae2ff9e8a958d9fce113edee9a1dad159d80",
+      "source_ids": [
+        "1256121"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p07-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "cf4b5428cf9eeaf5327f488c16e203149500f9fe589344c2e97cd18b3af05712",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p07-r1/manifest.json",
+      "script_sha256": "1df411271e611810f8aee2b1840e75dc1e22f393477d1be6a27f100afb2cd67a",
+      "source_ids": [
+        "1506239"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p08-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "3e8bc5c0459f98e0472dbc425b6392b2fafe43da0a81f9b782dfe27655faf694",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p08-r1/manifest.json",
+      "script_sha256": "c1f3b19fe1673a9608508eb225122227204b33399e2c5b7b874fa8152f3b7ac5",
+      "source_ids": [
+        "1605126"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p09-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "4168a6d0e03c3dd52225dadf47374ce4ad7d763a5ba40c265821196714fb3c88",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p09-r1/manifest.json",
+      "script_sha256": "a9c0e13e58cfdcb59759e524e9e4ec407fe2c6e1d8fa9dbe4c215d92277bdc9e",
+      "source_ids": [
+        "1929978"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p10-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "7e28deac453ac75814890ddd52b88f8af3ee058c921f9273d8e8d2cba7d1057b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p10-r1/manifest.json",
+      "script_sha256": "f89349b23369325bd4db80ab33865da0bc3a3da9747cef138b8c36c6b8c1ad45",
+      "source_ids": [
+        "1211484"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p11-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "132b806f0a45ecaf897b2e136b41a1091be03215a5f483281c561e8002c2fc0e",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p11-r1/manifest.json",
+      "script_sha256": "d7c0ca3f84b14e2fe998294b4b65e05d74a4263d3f1856520d012724418c3182",
+      "source_ids": [
+        "2042644"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p12-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "482a297834e0947ee5c4c830aa08d219ef24010a41936c08a01aee71639acba4",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p12-r1/manifest.json",
+      "script_sha256": "a6ab35a53bf75f3fa3e23c0989b8eaaf22d62fb5e3696e54ba089511b29efd39",
+      "source_ids": [
+        "1357553"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p13-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ef9c739e67434c362ac0cba7e23b9fc602dc0d25b98486880b90d51315fefe78",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p13-r1/manifest.json",
+      "script_sha256": "8d2bc345beaf20a13d56401b8f7b5395e48f9d162d2dc45829cd7681d5fdd124",
+      "source_ids": [
+        "1113623"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p14-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "5b35fd5c289b5849d56f4f1d540a01985f130ff6793cf6beea337ae6f533faf4",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p14-r1/manifest.json",
+      "script_sha256": "5ea64b9001d56699bffc48ca02b5708fd540db96df893911cfdedf81c60ed831",
+      "source_ids": [
+        "966748"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-pilot-p15-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "e4da186d05f9ed1037fb0277b1212d3836151a73b944a2458779611ae2393d07",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-pilot-p15-r1/manifest.json",
+      "script_sha256": "2240ed56ceb0119f388e9ac10ea9f45b03ae7731da7d0638909ab4d50f52dd12",
+      "source_ids": [
+        "4246"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p00-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "79218eea4066fef8aabb258edff3c05333cdc9be72ef66ed8a514158cc874482",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p00-r1/manifest.json",
+      "script_sha256": "ec5702fed1f0835978a625cd5f4fefb4eb8607f79b00ebe641a551cb04ad7244",
+      "source_ids": [
+        "1947170"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p01-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "a321be8899a37dbaa437b3347588eb664a725bba0e0be91bbe2e686e6844d713",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p01-r1/manifest.json",
+      "script_sha256": "c8737ca7b8f128c236acac36b2a399db2565f29ef3fddadaf2b4c45214964fa0",
+      "source_ids": [
+        "1716181"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p02-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ecdf03dd9f8ad899a33cbbcfcd93233fbd76aa3042b967dcb04aed2b3e1010e8",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p02-r1/manifest.json",
+      "script_sha256": "00babe091d57e6a03c7a1bb44888df1a2b9e3b32274bb610aadfef561921cefa",
+      "source_ids": [
+        "1994584"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p03-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "f3cfc02c7c8d0e71e6eb7c40003f16c3e8977580471880b6baddbb78fa8f1a58",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p03-r1/manifest.json",
+      "script_sha256": "57680b3d32b5e8aed809214b2a14594f95c693deea9d17d77f9a477eb4c42493",
+      "source_ids": [
+        "1231679"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p04-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "43fb3c6882ff1aac8aeb2473e5df4e61ea38aef3e08c11418d1845b96a882fd9",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p04-r1/manifest.json",
+      "script_sha256": "8bcb0aa2730659c684762d0cbb644a4fa9fb6446b15d99a9228145857143798f",
+      "source_ids": [
+        "1268829"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p05-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "8652ea13345f92149827790db8860236c6d11f3bcc7469b03ad737ae0b153ed5",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p05-r1/manifest.json",
+      "script_sha256": "8023ef5222a28ae5026bd9eb8f9a1da0d6e968207a41c2f101692055077f7089",
+      "source_ids": [
+        "1930189"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p06-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "189484214d130576f3a3e68dbcbf05cf4da72dc43362b973ba2112c52880c03f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p06-r1/manifest.json",
+      "script_sha256": "d0b156e6566b1544d2a8ca00c20f865be65c3ac30f228841fa4a410b8a01ebdd",
+      "source_ids": [
+        "1965390"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p07-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "044c240e222e8dab51a95ed557b896c8544fef0206685539cd834d6c2a568949",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p07-r1/manifest.json",
+      "script_sha256": "6fe9f6935b44af3d137e23f7d253a0f7e41fb97d32daf2031c89d37d2951480d",
+      "source_ids": [
+        "1224762"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p08-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "cd92a4f17353f352af930f641c1a408b571f8b3bdddf04ff9bb20ebd1b404290",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p08-r1/manifest.json",
+      "script_sha256": "9312a163193c8e01d0463c98c8e50d41261708aa751fd6ead278a5b45e4bb568",
+      "source_ids": [
+        "1849311"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p09-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "1a6c0e0fed3ed5ca6693dd7a7e06b6bef4d635012f053dc74656b12a42d22065",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p09-r1/manifest.json",
+      "script_sha256": "d24eab200e81f2b09a3e8d06e7a8c37d7c56b49a8cc1e9aac0d91da4ccd14716",
+      "source_ids": [
+        "1393343"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p10-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "9b05ed296f0344fd33a7b5bbfb0c6c088fe02e862b509d30db6f643d474dc9d2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p10-r1/manifest.json",
+      "script_sha256": "802b959713529007847be6adb3ae1f26af3a17094484ad4b92f0c43209c4202e",
+      "source_ids": [
+        "1712102"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p11-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "d4d93a697d438ed61f71224b06146d221eb13f611f8008576e59c9e8c572c0bc",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p11-r1/manifest.json",
+      "script_sha256": "89e7677e842479ec5fd35ab57bc56417eb657cf75eb6108f4feb451c3a31c3ef",
+      "source_ids": [
+        "1779998"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p12-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "548a4300c0592c59cb3f403ed2f117c075476453b9ecd243abc0eb8101b3ea77",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p12-r1/manifest.json",
+      "script_sha256": "02ba42eb2d62ce4877288a5e2977c4f1ebaa9ef94ead1a143f25f88321737b4c",
+      "source_ids": [
+        "1205489"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p13-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "007c78190aa5deba42f7e03159f3920498118e019b643b95b001dd6018b6da5f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p13-r1/manifest.json",
+      "script_sha256": "0e1fb3a1db0c4911c076c4b1603258ebe37f5f6701812f20590a692dc700c94f",
+      "source_ids": [
+        "1291588"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p14-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "79aaf1782e64c00b340da474f5770418dc80daf3786e2c295b1fb50d8e474a17",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p14-r1/manifest.json",
+      "script_sha256": "01a1d0a6b6c5868c6fc3118e259042b9f960faa4b65b92324b63de6c9afd1253",
+      "source_ids": [
+        "1874433"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p15-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "36fa9c0ffecca8619a13ff7ae4e0cd3b803addadef534a77b2d39da809ea8487",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p0-p15-r1/manifest.json",
+      "script_sha256": "c2a35390d6addba2fad1933f27ce7083bfd477a9ea90cad70c625bb2469e90bd",
+      "source_ids": [
+        "1231920"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p00-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "94bdf72954eb634022d86e2421c429f0aacaa6e1bafe7ccc654f5d91ca54388a",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p00-r1/manifest.json",
+      "script_sha256": "0c19efa5e79ee6c2fa268edac688e4494e9f52bdfedb02cf6b5cf81ab296c7af",
+      "source_ids": [
+        "1279602"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p01-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "5e4a4947c29bd15d51dd72da4de8ea500a1ea02a06eafc4811a6e531003af9d8",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p01-r1/manifest.json",
+      "script_sha256": "a5514b51571aefa10187a348a428f192e618608a13fd02590e2facfb8080e019",
+      "source_ids": [
+        "1840676"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p02-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "02ba69d7179ecde44a565e01282aea02ee527784d1440624c3fad001ff1c575d",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p02-r1/manifest.json",
+      "script_sha256": "8a073d246f98487a4ef0d0a87a1a439618fc16343fe40303d42d319f2aa40e91",
+      "source_ids": [
+        "1200142"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p03-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ef442641a5366c483fdc0d5ed9d835f83c96b32eb9381bf384e35f6da2669ab6",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p03-r1/manifest.json",
+      "script_sha256": "50928a6190e90cc1b680dc0f599bbe897f9b04af45f3c791ee7e302314ba4f4e",
+      "source_ids": [
+        "1485718"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p04-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "43247b3fcedc25b9cc754d61124f263fa69780c1d5f2b3a2deb123e7c42d5226",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p04-r1/manifest.json",
+      "script_sha256": "a64c526d7e4c24057a3ff69b834e8b902c4ae49e3bcd9873c995bbbead2855fa",
+      "source_ids": [
+        "1938796"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p05-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "1b517031bb3fa7fd7c4b54da62cf94844a8788e1c5d7d628e2c88cae728b89b2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p05-r1/manifest.json",
+      "script_sha256": "ac6849787b5f432ba469dc4e90cd58ca065fe4026587b65aba3fe6821fd32247",
+      "source_ids": [
+        "1404060"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p06-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ccb11d5d259faac8633322f49f87bc3b80903270c9092496865cfc7ba25e5a25",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p06-r1/manifest.json",
+      "script_sha256": "c2f574811d26869c65c9fa52c4a098009a16f7c00bea954314f73baca79682d5",
+      "source_ids": [
+        "1891494"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p07-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "6fc29730d9e0339a705af794edadf927a004e2e3779a320694d33c23fbe39802",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p07-r1/manifest.json",
+      "script_sha256": "232a952effa351e209372aa5133c07887d9c717618daa26d4c55f11417d4f5c8",
+      "source_ids": [
+        "1882902"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p08-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "368c20ee8f18522b9360f33f368e41bbc583a780bf1ad03db617f8a330fdc4de",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p08-r1/manifest.json",
+      "script_sha256": "736837d356e49cbdb0bda093e4cac505e9c0429633379cda6d113275e866af6f",
+      "source_ids": [
+        "1440623"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p09-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ad9af68ec57bec13e9a72d2f299f721291ef804a1db8b2ab98c9734c9f1ae858",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p09-r1/manifest.json",
+      "script_sha256": "9986c0617aeeb46995add07d9a63df983c5d51b894d21ed75b36280e0a805221",
+      "source_ids": [
+        "1180318"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p10-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "f7dd98f6cf134ea1322ee506121dff9cf30d4ab612064b78df0e6060a12b7b86",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p10-r1/manifest.json",
+      "script_sha256": "65e33638d31894c83c8703396deb827b9a84d2296b62abfd0390ddb1dced01e2",
+      "source_ids": [
+        "1165701"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p11-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "fff251fab77ece77e58fd60f43ba81f3de8ff0df78b3b3799a64560bf46bf56e",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p11-r1/manifest.json",
+      "script_sha256": "66afcd5bc8fe41c6c69e4f2812a6dc1034a7273d71d87ca913ea38ec53294964",
+      "source_ids": [
+        "222588"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p12-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "f604aa65e0f7258a4a87e97530d78548407aa112f618e00d3ba2c7beb76c56e2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p12-r1/manifest.json",
+      "script_sha256": "2c037f70a197dc0d932f253fa52c8d0b34822cdb289d674807eb2e23fad9d75a",
+      "source_ids": [
+        "1674592"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p13-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "d119f2e3db2c0aeb4b22ae3a737c4b71c44bcd005087fa353d92bb2e853d50be",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p13-r1/manifest.json",
+      "script_sha256": "e4deebc90923cc286a2b4bd42c525264783d97d7fff48253155a20a5f78f9fa3",
+      "source_ids": [
+        "1541965"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p14-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "7770a7e5badb3e7b148f7e5b63971ce8c2d103379f66c24f2a5acddce2b8e534",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p14-r1/manifest.json",
+      "script_sha256": "22459aaa551b206216a04a3e9168112b36b0f3db8c0f8637f81ad4e948efcca1",
+      "source_ids": [
+        "2167083"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p15-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "02d813f6c3c00464eb21af5776ec56457d2b5e239b5e3449ea627911e5d5585f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p1-p15-r1/manifest.json",
+      "script_sha256": "c3e9d1bad39c24351038c216dc297bd683cdf9eafde2b7fa7b42332fcbfb4ce4",
+      "source_ids": [
+        "117495"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p00-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "3d4ceaba357b8daadd2d3a0fc6638f1726a2d675ebdaaaa24435f486ae179719",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p00-r1/manifest.json",
+      "script_sha256": "d4ab33757ca808c0516db9286c1aaa2022632c54ad064da82537198716673402",
+      "source_ids": [
+        "1584076"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p01-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "79df2664ada78998dc8fe311ee5c41b055f414a44ee164ffadf65ace3560184f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p01-r1/manifest.json",
+      "script_sha256": "39e79a14608c63cbf89f40bb5f2bfaffd0429ac710ce30bfe9cf5b3b741ba646",
+      "source_ids": [
+        "1278092"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p02-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "21693b482d6eb0ab1f17effa2867217ac4bc070105ef7da8d5444e51d2aa17dc",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p02-r1/manifest.json",
+      "script_sha256": "d533530646684ac6a13427ed9b0189922d4edfde0097b56ab006d03af91a3680",
+      "source_ids": [
+        "2230352"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p03-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "b4aec6506dc10abafade9e693af529c4ccd42b900b7f570498208adf827423c7",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p03-r1/manifest.json",
+      "script_sha256": "882b20e7d3107cd09073ab97ec6fd9deb4047c97a02457c23a006030f5b4ae36",
+      "source_ids": [
+        "1366582"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p04-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "8cf067c6440f4ea1934ea338116f93e60fc1679633edfcec43f30c3a38f44ba2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p04-r1/manifest.json",
+      "script_sha256": "04ce72fb56e1288b7d727ccd9a552cdde9422c8c5e32a6b3cb3c8f249dd4237a",
+      "source_ids": [
+        "1450327"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p05-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "17e122060bfc3153968f429ec320e6ee731f98614c2957d534381d48fc3ce61e",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p05-r1/manifest.json",
+      "script_sha256": "3ba254a497ac001a2f310637acc7af714a1b2cbeb34710ae23b175fe9f7e4660",
+      "source_ids": [
+        "1348960"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p06-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "415d9937fe9862521fd56b65f37d49f8b80979a0c11641d7912e707aaf5c73f0",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p06-r1/manifest.json",
+      "script_sha256": "727e11db42eb508c05f5b70481d3e2d762b4c0640244aff4d46daae46edb3df5",
+      "source_ids": [
+        "1056176"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p07-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "aaf23fa99c624598f4c413660882498bb05a2ba616e5bf558d2754febaef2d5f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p07-r1/manifest.json",
+      "script_sha256": "6245bfb471c3baafeca917375c5c937e248924fce21a4c98c485c0646ea272c1",
+      "source_ids": [
+        "250440"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p08-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "6e0d0308dd7010a4246efe5a4fd40dbd82ca076962010eb72cfaee6c1637f928",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p08-r1/manifest.json",
+      "script_sha256": "7d145ff8e05a31c67144461359dd66129fb6391fcf0de997fc76e9908b139a13",
+      "source_ids": [
+        "1289342"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p09-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "e750e79ddce37d6a523336b7e403c97a456f37196ed076a250a75b062ed5a520",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p09-r1/manifest.json",
+      "script_sha256": "913bf83570b2e072da65154688fde5b98ab7c6ccd53164c24e6f7c5614962b36",
+      "source_ids": [
+        "1460367"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p10-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "177f4cc358aa2cd1d3b9df292625e4ff1846e174e426d48d0468492ed6177a0b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p10-r1/manifest.json",
+      "script_sha256": "22fc5cbc1ae006f16c9d549e0a684102de2a005f0343a85dc628d52730216aef",
+      "source_ids": [
+        "1379467"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p11-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "1e281e0e4e7777767ec1fabb93322b615e2c6a1aec29997baca6828d05243a57",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p11-r1/manifest.json",
+      "script_sha256": "db53ff38c25f2a708b4874268a9b22de4eb04f421dd50e84741fe7d24dd27747",
+      "source_ids": [
+        "2164654"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p12-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "9f8c80f053b3c466ba91d9d32bba37619dee9f02bcb5d287b849d417d36bc7be",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p12-r1/manifest.json",
+      "script_sha256": "7b690de905f62b1255f673348c99e4f429c0539f0501acc64300e4993953851b",
+      "source_ids": [
+        "1352358"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p13-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "6e805b6d7090256dbe004504deb78ff484bf7eb98d0d56da290fb30aede5c36c",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p13-r1/manifest.json",
+      "script_sha256": "0ae735dbefe74d86755906e1f81efefc46dbea1163d7b3b41f4d00043c018fa7",
+      "source_ids": [
+        "1484469"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p14-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "dcf409b7437e430cc1b3d5a88c1561e4bd35129940d2de2d6cc90a5f625d56dd",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p14-r1/manifest.json",
+      "script_sha256": "604c4de4ee7eddb984e3b16c82471922d42000e29b520b9eb00a98e64c26becf",
+      "source_ids": [
+        "2170549"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p15-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "75ad7ac17d4ee9b3c30326846d71c5a47db718e0ea72892b93ebefe471e775ec",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-latent-score-scale-p2-p15-r1/manifest.json",
+      "script_sha256": "d1a83e813b87bf9e646663a555ea4ace4d6b8c9ab52aa84d76ae830a3232524c",
+      "source_ids": [
+        "1680499"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p00-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "5bb19b5a23cfee8733f5d5a0fd1b66f619023bb637a42a10cc35a224f5c0261f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p00-r1/manifest.json",
+      "script_sha256": "b6634399a2d24012cd7051b54497364fb7904055d8e8dd05bc8e8f462625d57f",
+      "source_ids": [
+        "1292338"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p01-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "f3658a57730c872988066114174b20f607733fbeecf78b50547c93ec3c10f09b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p01-r1/manifest.json",
+      "script_sha256": "79f8bf13ed9802eb887871c4fb5c914117f20cc080be294f14d5cb294471e46b",
+      "source_ids": [
+        "1087021"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p02-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "78034944fc9bc363919e9ded508efbde37682629e7349de6057e2efadb331398",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p02-r1/manifest.json",
+      "script_sha256": "5c843fe427f8ce8e334c854cc9ef9e54bcfe96399e097f60ef342b093c2ed228",
+      "source_ids": [
+        "1195369"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p03-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ede7725b4e1d2c82ae164b5379a7cd2ffaf4e9722b3fb52baf94412c8163fb1b",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p03-r1/manifest.json",
+      "script_sha256": "acd3c8e8a523af1e19f7f356c6f0df07a4ef18191a8415379279b30dc4436bf0",
+      "source_ids": [
+        "1825057"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p04-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "70ac010d38cf3a367e96b6840164be99485db40ba2981cba0ac0bf5629b1de14",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p04-r1/manifest.json",
+      "script_sha256": "17e24769eab758383861247e17fa655aabb71bacffb026bff138e6dbbe64784b",
+      "source_ids": [
+        "1539927"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p05-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "cca18ccdc4c521439935185e78023e8acdd5e37be520312553a1511794889624",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p05-r1/manifest.json",
+      "script_sha256": "f27a1b53a7f646f05e1d362fd7e2e218caa20716b15b869d42c8f7a1cb9c2a57",
+      "source_ids": [
+        "1247022"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p06-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ae58f33751c778ec8d674bb802dbde5afd8c15c05ef1ab0d024e87de71821cc8",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p06-r1/manifest.json",
+      "script_sha256": "c37817a725b7cf0bc6f5a42787324c92f96b674a0a19a0d1c83e1dd9c414bfc2",
+      "source_ids": [
+        "1256121"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p07-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "71886f79a4096c1d1e90b00f08fae8cff9df9bd7e319ecee65054fd7f28b7206",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p07-r1/manifest.json",
+      "script_sha256": "da2452875aa135049a5920ac55d0fdd5b4c23af14b33521331dcfe123b27bc26",
+      "source_ids": [
+        "1506239"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p08-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "33c49fcef6bbf96a766f5076b23740f69dd5510670827d9006a3c7ec9b0d1e84",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p08-r1/manifest.json",
+      "script_sha256": "22a51960063447952c913f3bf90cda84209d6ee0b2599a990c482c31b1d8eed7",
+      "source_ids": [
+        "1605126"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p09-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "e1ee69d0b49219cb1cac4b4766206f5fcd4d9a62bd289ba6f42eb58ed38ffccc",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p09-r1/manifest.json",
+      "script_sha256": "93ff4dd7b9b7638f6115c855c62440fdfdaaa41ed21a0a47ba9d2ded9bf079bd",
+      "source_ids": [
+        "1929978"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p10-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "06d77b3afbd0ad725d64b93b051af8e38818f814b4234a8180f39a8840926a67",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p10-r1/manifest.json",
+      "script_sha256": "8664add6c4edea85ae3b034b93d26fd99b8182723b05f6a65b3cb169d860ad4c",
+      "source_ids": [
+        "1211484"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p11-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "dca0a7e0c2a54ad0b96048042254d8c8d8138c5c203ce0337747362b45822849",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p11-r1/manifest.json",
+      "script_sha256": "71a76878cbddfb0d333f5610ee8f763ce2584e0eb5bebee5dd5205f199010357",
+      "source_ids": [
+        "2042644"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p12-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "1d08d6152e6dbf325619e2c40c6acfe7b734a1be29b9873e6c6340bddfb46822",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p12-r1/manifest.json",
+      "script_sha256": "e0108a8735b045ddbd70ddb48f7550eeb139202070b832a3bb73bb506acdda1f",
+      "source_ids": [
+        "1357553"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p13-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "1346e1887637d096e685978fdd66e1708802a11c65ae49fccb64254ae3b74919",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p13-r1/manifest.json",
+      "script_sha256": "89b13e562fb9e3afa4376d0b5393fea04c83ac1289ba0dd5db699a0a98a22d42",
+      "source_ids": [
+        "1113623"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p14-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "986e0e5112eda64e8421ae9e628027db63c48834c2d7ef9f8bd2f95e454ca5a7",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p14-r1/manifest.json",
+      "script_sha256": "233ed78f9a37b27b3e39db8a00d1a1d027dbf39527fa6cccf7815a884f58e3fa",
+      "source_ids": [
+        "966748"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-pilot-p15-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "8c5782324ede644b507d267727e3b86c8a30db6d1e2e94b2209f55090eed001d",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-pilot-p15-r1/manifest.json",
+      "script_sha256": "299eb2aac0d482b5e569e9ddf2f0c6348a161ba57bc1971d7be4c05c896cc0db",
+      "source_ids": [
+        "4246"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p00-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "164047b08a11b95a846c906ef0088cdccd98db0c3ab09f2e5464a7d65c1cde94",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p00-r1/manifest.json",
+      "script_sha256": "4bca668db9548cbf82ffe1458dbc3994e5c5c706bbbe9c66d07442576f2a5bf4",
+      "source_ids": [
+        "1947170"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p01-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "299428f3a79d5a2ed597cd3e0a0ea5311899eaa3d93531c4c4238e94c1a5f001",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p01-r1/manifest.json",
+      "script_sha256": "4c66f6dce9321fcb36f23617811a7225dd22ecddde9996c184be2a5299a0f90c",
+      "source_ids": [
+        "1716181"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p02-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "d55dacd9a43c949b156e11f3ff2c384798b65b7003fc7178319403b917319ced",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p02-r1/manifest.json",
+      "script_sha256": "4e6ce5ccaa5523dfb0aea648676b4d30a9095667822bda344551cbfa2f1ed47a",
+      "source_ids": [
+        "1994584"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p03-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "c6ab17b4891b10d7844c88a6b065d181978fd31326456a6e0d13434ee6800358",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p03-r1/manifest.json",
+      "script_sha256": "33c283a3e01839192a09066431cfe11c7bac7ba177ae951a062f91cf8be7459d",
+      "source_ids": [
+        "1231679"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p04-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "92af334a396a254327f8b65f81950761715d65de2c4887cf7b7b37f114ef3cf8",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p04-r1/manifest.json",
+      "script_sha256": "dbcfe36711435a5a7962564512024aa1eaae492da1485096acd3cb90ff88d5cb",
+      "source_ids": [
+        "1268829"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p05-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "d8c29805e319fbd88f28a60b7df8f1c4fb7e617f08641ee0bda84fd6b0434619",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p05-r1/manifest.json",
+      "script_sha256": "5a4cadd9876acc4d761484b580f0185a47829c5cbc473b3025d9906686c85db6",
+      "source_ids": [
+        "1930189"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p06-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "f4306a876c497e09ae24ed4d461ab8c123f6130ee2d642827f2fbbb3e7ff34c7",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p06-r1/manifest.json",
+      "script_sha256": "804d6bfc6dda5cc347009ec7935fb3066659a29ef460e60c6312f7db2ca377a4",
+      "source_ids": [
+        "1965390"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p07-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "f58a82405bbd66a935be65c9da90a197bcd279501ba6c3e407e80020451ea621",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p07-r1/manifest.json",
+      "script_sha256": "e4fab2c822b3a6f76a51492639a5397bb51f31d5c0ffd1e14e7cbaf0c249b323",
+      "source_ids": [
+        "1224762"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p08-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "c320fa74fa435895094ea2fd15a61cc789a61c7086907ba6515901428b548ea4",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p08-r1/manifest.json",
+      "script_sha256": "97abdb20b62554e1d7810affe85f716a695deff640c2ccac9b6cca5bf6019403",
+      "source_ids": [
+        "1849311"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p09-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "05e5d7631f96942a670442d04d9361568a382330dbefc6c0cbef2d2f709907d5",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p09-r1/manifest.json",
+      "script_sha256": "2f816e3f640225624c2e9b46f375f632e564373baf78bbeb28a2961c2791a448",
+      "source_ids": [
+        "1393343"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p10-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "2a9d2aa6ac1aeb404d30f88b6634240b53090e35f394b42decbe4ba702bae11e",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p10-r1/manifest.json",
+      "script_sha256": "4b8f948aead4bacb8a2df65f40ba4157eaf03e5d2ac1e9bd99896c6b76da8d3b",
+      "source_ids": [
+        "1712102"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p11-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "dd203951366fbdb79b6947e8b634a98f828d307ee1d123e07d8d231c8fe364c8",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p11-r1/manifest.json",
+      "script_sha256": "acc425fffb51fd57f3bda5977693bc94dbb8a03a8b228b432b0d1a7f501c58a9",
+      "source_ids": [
+        "1779998"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p12-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "5532ca03c0c3e06101f4c138d7f1cfe7c3b230660d8091b9a580b61908b3d231",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p12-r1/manifest.json",
+      "script_sha256": "160119b735869ec2e9d15e6f20a568846998555e06fc66e4f88ffcb90fbe6922",
+      "source_ids": [
+        "1205489"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p13-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "a8206e2790205aa7e1cb60edfa183a4063f3b5aafd96cadacc9aba0951d146b2",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p13-r1/manifest.json",
+      "script_sha256": "241dfc187c23a816e10b12f05741f07d9215d66ee5afe03a8e9b406920ae7b32",
+      "source_ids": [
+        "1291588"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p14-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "acde465d5a7b8460d427af78e62a4777fb80d337a71caaa349f03398873d50d4",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p14-r1/manifest.json",
+      "script_sha256": "77eb8ce78019c62aa08041344724d6fd82081f0f19682a60421d63d6adce31a3",
+      "source_ids": [
+        "1874433"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p0-p15-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ebdbdda02df277d7b8163ffc712d4a80d23156519b35cceb1b5d703954f1fed5",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p0-p15-r1/manifest.json",
+      "script_sha256": "8dd394a5e73c0501e78f37e08b1a8609baaa5e880b2aad86ce0b98d5995bb894",
+      "source_ids": [
+        "1231920"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p00-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "79652a83dc61d691223fe39f0ac0ca0bcb015041807acb6399debf6d9bcfb876",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p00-r1/manifest.json",
+      "script_sha256": "b3ea5469db1e17224df4048780df1226d12baa6e665d0d8a9c862e942c7ba7fa",
+      "source_ids": [
+        "1279602"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p01-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "488332030f92deb42f0e7ba82527b3fe64ff93dff036af1d6deb1e19a72dd84f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p01-r1/manifest.json",
+      "script_sha256": "f33558682d8b1d604d951417449cc6c7bfdda271d842c50ae572371ce21d41ce",
+      "source_ids": [
+        "1840676"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p02-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "fef501329e6a7cc8a802ba51cb43d4447639107ed2a917e0fccf2d063e4f0239",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p02-r1/manifest.json",
+      "script_sha256": "9ecb2af7850b0a2c0c6c00464874d38b68d243ae9cc99f99068645d128ffb411",
+      "source_ids": [
+        "1200142"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p03-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "dbc43017410f714951070b2e82fcae8a2c982c99fcad9851b11f8fc29dd9b852",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p03-r1/manifest.json",
+      "script_sha256": "b26836dd85833a886ce30ad50c438f69cfc5fc3a21463fbfed96f464ad95b934",
+      "source_ids": [
+        "1485718"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p04-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "42179b6b98a3137ca36dfe915dfb99fbf5e526971c8710fea9d486bf27081c0f",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p04-r1/manifest.json",
+      "script_sha256": "88cc834741ef82308d65891501fb601b067c56d7d02f7d08b6cdfb681960d0a2",
+      "source_ids": [
+        "1938796"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p05-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "a6742b7953051b44c6345c25e6be48f561362767e51f845dd303c20f8623806d",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p05-r1/manifest.json",
+      "script_sha256": "23604863fec26a8b09c816f311216f47d1289bae16bf231b9caf6f1e37759e3d",
+      "source_ids": [
+        "1404060"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p06-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "1ccafc34cd83c62232a4feb0a21cce675674658dcc037dd2ce7775b1ca7e2c18",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p06-r1/manifest.json",
+      "script_sha256": "6ac0464d66e3a0cf3826aa3d50c659321e2ee12c9d080118eda3109caccfffe4",
+      "source_ids": [
+        "1891494"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p07-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "3124525e41d1983dbd6f70f7bd429ef5fd3ce950f741e701a81c78a51377b667",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p07-r1/manifest.json",
+      "script_sha256": "eaa199ae611588141191c7a6d08c1f771d649b00af82cc22c7e0f61d943fb57d",
+      "source_ids": [
+        "1882902"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p08-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "59ee813893c24a0c96afd7687f745791bc51666b52b951cfb059557009c90f89",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p08-r1/manifest.json",
+      "script_sha256": "01d701d5ef31f0c568716ecd3541edac5e9febcec870063d3b78265943b8aff0",
+      "source_ids": [
+        "1440623"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p09-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "67c97283c72d9274cc8435254e162f702395002ff744d73a49e8f16c687a6cbc",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p09-r1/manifest.json",
+      "script_sha256": "42c713788e8b5c12818b24c4064caeea729549b8a7e092a8f692d9843e1d40fa",
+      "source_ids": [
+        "1180318"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p10-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "1033de27a228fbd2e4b84765fb2c1d571f558289776e130ef62836e2522feb2e",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p10-r1/manifest.json",
+      "script_sha256": "521b1a5b2bc935e85c85fd7df3846d9344187e04c0c8de0caa66690180fa6788",
+      "source_ids": [
+        "1165701"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p11-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "8527458a29c7283cff826571ef5df27cb469398700a458aca69ea92a3c3b643d",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p11-r1/manifest.json",
+      "script_sha256": "1be5b357680d3e4de768ae7d4ec20bc4c68be46c5e68c889a938bf52fad7e7c6",
+      "source_ids": [
+        "222588"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p12-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "e5febee3d99ba4ffee39c4f6c99b4c16706ebfb95920fe9606abd0b5769ab40d",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p12-r1/manifest.json",
+      "script_sha256": "7446c57c4568680fa19b2c7f29dd612b9ed04cedae39a701e0a22f01136a9232",
+      "source_ids": [
+        "1674592"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p13-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "621879f941a9094012d66664436e312e9f6b5b5cdad58902b8e6c0a137838c2a",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p13-r1/manifest.json",
+      "script_sha256": "079c7dd2ae997a8c9764556e769ea5851ad85da851eb0ebdc08eba4530ada579",
+      "source_ids": [
+        "1541965"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p14-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "eaee1c9926a153158aecd4d79d1a9087f8c72fc9417544970c21c6ea28ea8b77",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p14-r1/manifest.json",
+      "script_sha256": "5cf101fb9decc063a2150156d56d9532d5d2d905a746b52187d5f3caa0716742",
+      "source_ids": [
+        "2167083"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p1-p15-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "202d353180964618c3106709db15ee8436af4d2edc816065baa7de1166127fae",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p1-p15-r1/manifest.json",
+      "script_sha256": "7dd81bb3858c4f470ba98a6e758ead0ba7b48321f128eb960b15d1e848f79be5",
+      "source_ids": [
+        "117495"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p00-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "e02b68728fe0a66d00ab4f7285f922e360903244aa820c32ee7ec22a4e9c35af",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p00-r1/manifest.json",
+      "script_sha256": "e5fe172d811b17d4fac8f6e2734fa43c2685a49cee9806f55d49a1d8ddd68ddf",
+      "source_ids": [
+        "1584076"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p01-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "19cbb9a8a592731d0e2dd8e659e564e7ff0a7bac3c791aae5c48e85674f2ecd1",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p01-r1/manifest.json",
+      "script_sha256": "90a6cd7f156060590b67564650bd3bab62816332407047bbef3cdfc0dd98beb7",
+      "source_ids": [
+        "1278092"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p02-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "d79133a00592521fbf7b2a1d9caacb7c3753f644c685aa58057668b0e5ace62c",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p02-r1/manifest.json",
+      "script_sha256": "72356dbc89ad45b38a1e29f26a9fcb6384cd0eba22986829e4bfab8cc37dfa31",
+      "source_ids": [
+        "2230352"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p03-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "a807422a70f4da6b8221e561b31b223790f27ea1d00d2d2d3a105490c26eb9fe",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p03-r1/manifest.json",
+      "script_sha256": "bfeceecefba98d0b3335587a9185acdd6cbee0e82812fb96d41e6a812287eeef",
+      "source_ids": [
+        "1366582"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p04-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "ca2283ace5b1f8787b5a100b4ffc95d69d9fcb84c4d597d458d53c272920ecf3",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p04-r1/manifest.json",
+      "script_sha256": "be41e8b01f7bf3e38ebf5637b9c698f49d8b6d3eeb7948d937539f40fb446c78",
+      "source_ids": [
+        "1450327"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p05-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "5cf43c29607dba490f3ccb4ea7b253401418f8b3315cb8e7df7b30d9238ae4a5",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p05-r1/manifest.json",
+      "script_sha256": "b94ecf15c717719ee04089d6c68d49f5558ed170fd6af4155b1beca1245fd0bd",
+      "source_ids": [
+        "1348960"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p06-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "b404aa2d963e2f21edffaef1a0dcc60853fae576eb686a4aea1b27eec8fe45cb",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p06-r1/manifest.json",
+      "script_sha256": "38cea644b75e088760bb54ba05615ee471af550987c6179cf606bf9149beacf2",
+      "source_ids": [
+        "1056176"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p07-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "7e5e034b70f7acc18856649017f3700ddc97ae9ace2b0634e6d03c67677a7e39",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p07-r1/manifest.json",
+      "script_sha256": "47f0eb62f09a1390e424d2e68ed01ac46532a51eb72a151b09ee2da1a5387dfd",
+      "source_ids": [
+        "250440"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p08-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "23cff4e31a0b38e6a3f8d8f912fe0bcd65d52945c39c193ef51356dad63d2f97",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p08-r1/manifest.json",
+      "script_sha256": "306dd1363da73ffa04b9fb400ca24b2dd10e9b8eeff08d759ca427adbf1cf6cb",
+      "source_ids": [
+        "1289342"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p09-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "f004e37db6187ba3fcf8a8902c0b585f2278067065153f4edc3cc9d164534ede",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p09-r1/manifest.json",
+      "script_sha256": "ed0a5fa36c37f004a7cb44ea729a43e6a8fcda202b1598e2abe7d2f28cfc1d2c",
+      "source_ids": [
+        "1460367"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p10-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "22ae22280b7f6d803de7d8912e75cec7eacad3e21da60a4399984100187917e9",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p10-r1/manifest.json",
+      "script_sha256": "ea85ff27dee7055525ffd873c5080f4063462d9cce1fac169ea620993355b849",
+      "source_ids": [
+        "1379467"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p11-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "f6a821fd3d6df7e8e887a7302c7d1d4cb73226982a9ed3d8fb8b2d4ec8d6fbd1",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p11-r1/manifest.json",
+      "script_sha256": "2809f023ae800ab07a1d4c487d6fdd4cfbcaada5794ac271cea6e4a3ee5676c4",
+      "source_ids": [
+        "2164654"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p12-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "1544b4e63bb77c8f4483ea778c2bcc7a04f2091fbc61d8c0f92ec03a0b00e004",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p12-r1/manifest.json",
+      "script_sha256": "d788027da33b049b56857c50930365d2ce479e26998d8c1be8806b5bed1000bd",
+      "source_ids": [
+        "1352358"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p13-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "01bea3331bf40e1fd4ec5010193d208d87afc12e13e7034bc94d8e5f1bbe2bb5",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p13-r1/manifest.json",
+      "script_sha256": "c2f0d4374622d61112bf94ef979133cdcdbc0640011c8029f9de9c36370a7d0d",
+      "source_ids": [
+        "1484469"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p14-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "957f787f14a61c2d77813d8111f42df0c0aec7feae6613cc671936f3f030a063",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p14-r1/manifest.json",
+      "script_sha256": "8008233fa6418f42b3ae54e23e355d04d03f7bdecbc747a728385bbe10e88876",
+      "source_ids": [
+        "2170549"
+      ]
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-score-scale-p2-p15-r1/collected/stitch-score/RUN_REGISTRY.csv",
+      "sha256": "347ff5ebf70119d62235e4c5b31fbedf3c9976b11e112986faabb2bea1dc4aff",
+      "profile": "decision",
+      "manifest": "outputs/v25/jobs/v26-k7-score-scale-p2-p15-r1/manifest.json",
+      "script_sha256": "af175843c5e2bbb2f65947c19f06a76a67665dc44385282a80486489dd4e499d",
+      "source_ids": [
+        "1680499"
+      ]
+    }
+  ],
+  "original_csvs_changed": false,
+  "metric_worker_changed": false,
+  "estimator_changed": false
+}

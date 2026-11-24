@@ -1,0 +1,88 @@
+{
+  "utc": "2026-11-08T07:40:34.418365+00:00",
+  "id": "1289054_deg7",
+  "source_id": "1289054",
+  "role": "target",
+  "v11_split": "test",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 1.0,
+    "mr_stft": 0.0,
+    "lsd": 0.0,
+    "si_sdr": 100.0,
+    "si_sdr_status": "positive_infinity_capped",
+    "kl": 0.0,
+    "attributes": {
+      "mic": 0.0,
+      "clip": 0.0,
+      "punch": 0.0
+    },
+    "pq": 8.229875564575195
+  },
+  "intermediate": {
+    "mic": {
+      "estimate": [
+        0.00039974162765803016,
+        0.49908285495455385,
+        0.23745310906902417,
+        0.13843594290363248,
+        0.06918099275851634,
+        0.015620134852687326,
+        0.028883045539268497,
+        0.010944175096200137,
+        3.1984592119464893e-09
+      ],
+      "target": [
+        0.00039974162765803016,
+        0.49908285495455385,
+        0.23745310906902417,
+        0.13843594290363248,
+        0.06918099275851634,
+        0.015620134852687326,
+        0.028883045539268497,
+        0.010944175096200137,
+        3.1984592119464893e-09
+      ]
+    },
+    "clip": {
+      "estimate": 1.370322774403828e-07,
+      "target": 1.370322774403828e-07
+    },
+    "punch": {
+      "estimate": 1.0711038248044185,
+      "target": 1.0711038248044185
+    }
+  },
+  "embedding_sha256": "2eb64ae5246c751db145b121ad79b5abb4aafd591b7cfd02c496b02e46bf03e9",
+  "waveform_pcm_sha256": "d60d86c17b782567d9c1ea9b52628986ce1b680da21f25fba96074ec7cbd0147",
+  "inference_receipt": null,
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "386e6654b09156cb817f2547b1526fb69cb0d80524666ce1e1da312f635cd71e",
+    "canonical_pcm_sha256": "386e6654b09156cb817f2547b1526fb69cb0d80524666ce1e1da312f635cd71e",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 0.0,
+      "mr_stft": 0.0,
+      "si_sdr": 0.0,
+      "attr_mic": 0.0,
+      "attr_clip": 0.0,
+      "attr_punch": 0.0
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 1.3126467413027143e-07,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 188, in <module>
+    if __name__=='__main__':print(json.dumps(run()))
+                                             ^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 42, in run
+    committed_json(FREEZE)
+  File "<WORKTREE><RUNTIME_PATH>", line 29, in committed_json
+    raw=path.read_bytes()
+        ^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'FROZEN_SELECTION_v16.json'

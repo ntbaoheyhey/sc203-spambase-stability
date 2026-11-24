@@ -1,0 +1,109 @@
+{
+  "H-A1": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "Required adopted ear measurements not available"
+  },
+  "H-A2": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "Required adopted ear measurements not available"
+  },
+  "H-A3": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "Required adopted ear measurements not available"
+  },
+  "H-A4": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "Required adopted ear measurements not available"
+  },
+  "H-A6": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "Required adopted ear measurements not available"
+  },
+  "H-A5": {
+    "hypothesis": "H-A5",
+    "verdict": "INCONCLUSIVE",
+    "reason": "Cannot confirm without all precision contrasts and validated E1/E2/E5/E6/E9",
+    "precision_configs": {
+      "O13": {
+        "status": "PENDING_REFERENCE_OR_CONFIG"
+      },
+      "O14": {
+        "status": "PENDING_REFERENCE_OR_CONFIG"
+      },
+      "O15": {
+        "status": "PENDING_REFERENCE_OR_CONFIG"
+      }
+    }
+  },
+  "H-A7": {
+    "hypothesis": "H-A7",
+    "verdict": "NOT_CONFIRMED",
+    "eligible_source_ids": [
+      "1514414",
+      "1344075",
+      "2130065",
+      "1846544",
+      "2063174",
+      "2032357",
+      "1625740",
+      "480805"
+    ],
+    "n_eligible": 8,
+    "missing_configs": [],
+    "contrasts": {
+      "O20": {
+        "mean": 7.45733022439607,
+        "ci95": [
+          6.694918994785298,
+          8.304347212862496
+        ],
+        "effect_vs_seed": "DETECTED_ABOVE_SEED_NOISE",
+        "supports_reduction": false
+      },
+      "O21": {
+        "mean": 15.358860656249432,
+        "ci95": [
+          9.965111391695139,
+          20.646840440619354
+        ],
+        "effect_vs_seed": "DETECTED_ABOVE_SEED_NOISE",
+        "supports_reduction": false
+      }
+    },
+    "valid_source_ids": [
+      "1514414",
+      "1344075",
+      "2130065",
+      "1846544",
+      "2063174",
+      "2032357",
+      "1625740",
+      "480805"
+    ],
+    "n_valid": 8,
+    "missing_rms_sources": [],
+    "seed_floor": {
+      "floor95": 0.0,
+      "paired_mean_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "variance_of_seed_means": 0.0,
+      "mean_within_source_seed_variance": 0.0,
+      "n_sources": 8,
+      "n_seeds": 5,
+      "n_pairs": 10,
+      "definition": "95th percentile of absolute paired-source mean differences across 10 seed pairs"
+    },
+    "reason": "Neither locked gain satisfies the predicted reduction",
+    "ci_scope": "Descriptive source bootstrap95%; no method WIN or causal inference"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "utc": "2026-11-11T16:38:00.570245+00:00",
+  "status": "BOUND_MATCHED_F0_PENDING_PRIVATE_PREFLIGHT",
+  "folders": [
+    "outputs/v16_20261108T162135Z/v20b/fgd-f0-oracle-v22",
+    "outputs/v16_20261108T162135Z/v20b/dft-f0-oracle-v22"
+  ],
+  "original_cache": {
+    "result": {
+      "path": "outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/result.json",
+      "sha256": "58ebb97a296d6ff9eedfe26d4f1c0ebd6e405f06b163fde65aff9cce57b6b2ca"
+    },
+    "cache": {
+      "path": "outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/cache.json",
+      "sha256": "ce07850d000a1c755a0d6fd0f97ee14be7748d7a71960537441c4c1beaeadd6a"
+    },
+    "bootstrap": {
+      "path": "outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/bootstrap.json",
+      "sha256": "b7e21f8b8913ac5bea192a15f4fd3d85607cc3f7bf5aebb14652d3722fb5e01a"
+    }
+  },
+  "device_profile": {
+    "path": "outputs/v16_20261108T162135Z/v20b/f0-profile-v22/collected/f0-profile/result.json",
+    "sha256": "75a150078db9491a8eb8aaf60ae696931fe389cd8a4ead02183945f731e8860d"
+  },
+  "accounting": {
+    "path": "outputs/v16_20261108T162135Z/v20b/f0-profile-v22/gpu-accounting.json",
+    "sha256": "f1b0a9578b2debed595fcf8a37cd41b253fbcb2e5adf6186e46d96a6bc2ea773"
+  },
+  "quota": {
+    "path": "outputs/v16_20261108T162135Z/v22/f0-quota/2026-11-11T163642.338141+0000/receipt.json",
+    "sha256": "fda49c9ab49d7afbb9d258bb3aee994e0c77ffde0bcce8eebd8650db46cdae20"
+  },
+  "matched_plans": {
+    "path": "outputs/v16_20261108T162135Z/v22/paired-f0-launch-binding-v2/matched-plans.json",
+    "sha256": "b2d5f8b4e26a021df331abedf0cde452da154e984315f5dacb9d1cf1a607da94"
+  },
+  "budgets": {
+    "FGD": {
+      "status": "VERIFIED_CONSERVATIVE_V22_F0_BUDGET",
+      "arm": "FGD",
+      "allocated_t4_count": 2,
+      "session_limit_seconds": 12300,
+      "full_session_t4_seconds": 24600,
+      "prior_f0_t4_seconds": 3000.0,
+      "other_f0_reserved_t4_seconds": 0,
+      "maximum_total_f0_t4_seconds": 27600.0,
+      "maximum_total_f0_t4_hours": 7.666666666666667,
+      "training_seconds_bound": 2618,
+      "setup_seconds_bound": 9031,
+      "step_seconds_bound": 34,
+      "finalization_seconds_bound": 600,
+      "quota_checked_here": false,
+      "reservation_created": false
+    },
+    "DFT": {
+      "status": "VERIFIED_CONSERVATIVE_V22_F0_BUDGET",
+      "arm": "DFT",
+      "allocated_t4_count": 2,
+      "session_limit_seconds": 12300,
+      "full_session_t4_seconds": 24600,
+      "prior_f0_t4_seconds": 3000.0,
+      "other_f0_reserved_t4_seconds": 0,
+      "maximum_total_f0_t4_seconds": 27600.0,
+      "maximum_total_f0_t4_hours": 7.666666666666667,
+      "training_seconds_bound": 2618,
+      "setup_seconds_bound": 9031,
+      "step_seconds_bound": 34,
+      "finalization_seconds_bound": 600,
+      "quota_checked_here": false,
+      "reservation_created": false
+    }
+  },
+  "derivation": {
+    "factor": 2,
+    "gpu_step_max_seconds": 12.66323774,
+    "real_io_max_seconds": 3.5759808669999984,
+    "checkpoint_max_seconds": 0.027852413999994496,
+    "model_load_max_seconds": 3.4056615520000264,
+    "whole_cache_session_seconds": 4481.639619906,
+    "setup_extra_seconds": 60,
+    "step_extra_seconds": 1,
+    "prior_charged_to_each_arm_t4_hours": 0.8333333333333334,
+    "timeout_seconds": 12300,
+    "fixed_steps": 77,
+    "account_total_reservations_t4_hours": {
+      "lquangnhtt": 14.333333333333334
+    },
+    "scientific_selection": false,
+    "new_jobs": 0,
+    "gpu_hours": 0
+  },
+  "original_worker_unchanged": true,
+  "compact_transport": {
+    "path": "outputs/v16_20261108T162135Z/v22/paired-f0-owner-transport-preparation-v1/receipt.json",
+    "sha256": "2a72de69762474e6e295a6ff3a3d3a59e9bf26a45815083d080edbeddec38bc2"
+  },
+  "training_jobs": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0,
+  "next": "Read original full-cache private input as recipient, then first-submit each immutable arm with fresh live quota and ledger reservation. No scientific gate has passed."
+}

@@ -1,0 +1,72 @@
+{
+  "utc": "2026-11-11T05:40:57.733992+00:00",
+  "status": "PREPARED_REQUIRES_PRIVATE_INPUT_VERIFICATION",
+  "jobs": [
+    {
+      "name": "extension-score-3-1",
+      "part": 3,
+      "chunk": 1,
+      "account": "sirvesta128",
+      "source_ids": [
+        "1292118",
+        "1293731",
+        "1434555",
+        "1451445",
+        "1628518"
+      ],
+      "audio_folder": "outputs/v16_20261108T162135Z/v20b/extension-audio-3",
+      "gpu_folder": "outputs/v16_20261108T162135Z/v20b/extension-render-3-private-r1",
+      "cpu_folder": "outputs/v16_20261108T162135Z/v20b/extension-codec-3",
+      "timeout_s": 43200,
+      "conservative_wall_s": 32931.760964598,
+      "folder": "outputs/v16_20261108T162135Z/v20b/extension-score-3-1",
+      "source_refs": [
+        "sirvesta128/sc203-v20-extension-audio-3-20261110",
+        "mnhcutephoomaique/sc203-v20-extension-render-3-private-r1-20261110",
+        "sirvesta128/sc203-v20-extension-codec-3-20261110",
+        "lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110"
+      ],
+      "datasets": [
+        "sirvesta128/sc203-v21-metric-cache-20261110",
+        "sirvesta128/sc203-v21-offline-wheels-20261110"
+      ],
+      "spec_sha256": "1ec8b8ea44562dfa8ea5338ab5bb3e880ab574017679c77dfeac63f522d4730e",
+      "ownership": {
+        "path": "outputs/v16_20261108T162135Z/v22/extension-scoring-v1/ownership.json",
+        "sha256": "454f584fa1bbf5b2f5f8d215c1a1ea33a59ea4a1e79dcae8064b6ff6b4c19842"
+      },
+      "required_bootstrap": {
+        "path": "outputs/v16_20261108T162135Z/v20b/bootstrap-sir-offline/collected/offline-bootstrap/result.json",
+        "sha256": "1bd01b5ae10ec609bca840a71d49dc90a92307d01ba3c89e42a9cd43afc144d9"
+      }
+    }
+  ],
+  "metric_calls": 0,
+  "new_jobs": 0,
+  "gpu_hours": 0,
+  "recovered_input_binding": {
+    "original_route": {
+      "name": "extension-score-3-1",
+      "part": 3,
+      "chunk": 1,
+      "account": "sirvesta128",
+      "source_ids": [
+        "1292118",
+        "1293731",
+        "1434555",
+        "1451445",
+        "1628518"
+      ],
+      "audio_folder": "outputs/v16_20261108T162135Z/v20b/extension-audio-3",
+      "gpu_folder": "outputs/v16_20261108T162135Z/v20b/extension-render-3",
+      "cpu_folder": "outputs/v16_20261108T162135Z/v20b/extension-codec-3",
+      "timeout_s": 43200,
+      "conservative_wall_s": 32931.760964598
+    },
+    "recovery_result": {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-render-3-private-r1/collected/extension-render/result.json",
+      "sha256": "fea05376af1c75e3af205d4395ec11e76a6d8e9f197a863c6104eca701c5ec6e"
+    },
+    "reason": "Original render failed before metrics; same-science private recovery COMPLETE and collected. Source partition and original CPU/audio owners are unchanged."
+  }
+}

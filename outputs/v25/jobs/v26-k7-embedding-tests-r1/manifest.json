@@ -1,0 +1,143 @@
+{
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-v26-k7-embedding-tests-r1",
+  "code_commit": "3fdd01b4b9df3830a4b22d46e5811e62ea74f821",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-embedding-tests-r1/collected/embedding-transport-tests/result.json",
+      "sha256": "ccc2a0275b5a9a04c3b9826c8d2a6f1c359b322c4b8af0126c11466bb88f6ee9"
+    },
+    {
+      "ref": "docs/v26/prereg/EMBEDDING_TRANSPORT.md",
+      "sha256": "a66634a4501cd27cff5f097171495e6c7a7bab669cad3caf5d3adcd92a9c652c"
+    },
+    {
+      "ref": "scripts/v28/k7_scale_fad_worker.py",
+      "sha256": "3a439ce4f213f5ce0a8086ebbf7c349e760d9632a06d3aecb0928b107209fe0e"
+    },
+    {
+      "ref": "scripts/v28/k7_embedding_test_worker.py",
+      "sha256": "019802ec7a248e882e929daa09a603f9bff5bfa9c83db3a1eda2db7f84569194"
+    },
+    {
+      "ref": "tests/v28/test_k7_embedding_transport.py",
+      "sha256": "9dcc4396886f657fe0abf2bb0bfdb4f4e60b3673f292e36f0e89eb096c74200b"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_sirvesta128.json",
+      "sha256": "84d75ab8d6bed524cd93c1449dbe4cac94be16e4007441cb967d47aa244efd66"
+    }
+  ],
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "embedding_transport.py": "f199219db49a0af0a7ce6ebd2e9e2201241915102fa81c97d1113fd8a9488366",
+    "embedding_transport_worker.py": "8d7d2a3a8ebd9bf8457b4629bb237c25bd012940a748f275a0cf0d8358ee402d",
+    "test_embedding_transport.py": "b11aff0046c6785864468a6336b767f9153d5538a2d6def0739e7ce5c77e5407",
+    "k7_scale_fad_worker.py": "3a439ce4f213f5ce0a8086ebbf7c349e760d9632a06d3aecb0928b107209fe0e",
+    "k7_embedding_test_worker.py": "019802ec7a248e882e929daa09a603f9bff5bfa9c83db3a1eda2db7f84569194",
+    "test_k7_embedding_transport.py": "9dcc4396886f657fe0abf2bb0bfdb4f4e60b3673f292e36f0e89eb096c74200b"
+  },
+  "script_sha256": "4b94ace176575ae3d7762b8defa18abb9cc001bda861af008ea9b91ee388fbae",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k7-embedding-tests-r1/collected/k7-embedding-tests/result.json",
+      "bytes": 219,
+      "sha256": "d66c97621e11ffa0668437995d35a74ab45dfac42eedb45c58379060dc6672b8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-embedding-tests-r1/collected/k7-embedding-tests/tests.log",
+      "bytes": 225,
+      "sha256": "e8fe5a3166d60ef1216d0f27dfe0fbb38907e2a65b337a221ef665c72e794e3d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-embedding-tests-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-17T17:05:41.832296+00:00",
+  "end_utc": "2026-11-17T17:13:35.146285+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": null,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-17T17:03:44.846104+00:00",
+  "result_path": "k7-embedding-tests/result.json",
+  "collect_roots": [
+    "k7-embedding-tests",
+    "runtime-lock.json"
+  ],
+  "collect_extra_paths": [],
+  "source_ids": null,
+  "phase": "scale",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "cc00ef554f958b299eef0a0b049c728882c5a09cdb4a70198a8ebacc7e590363"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "d62ad3354a51293534ee7ce843812a012bee39a151f786dd48b7fe2be3a7c3e9"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "ca78f962b35e977899bc69bca4bc75afaba3f748d7a699edad5a54c8e845af1a"
+    }
+  ],
+  "submission_commit": "2a3e410f449e5bdf46f0bc2b0e6d56ff0f134c74",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T17:05:39.039326+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T17:05:41.832281+00:00",
+    "kernel_ref": "sirvesta128/sc203-v26-k7-embedding-tests-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 99,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145637224,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T17:13:33.452284+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v26-k7-embedding-tests-r1",
+    "bytes": 950,
+    "sha256": "939c68664eedd3a61ebbc2fc58dd98663800a45f40c7ff8b16827a4c5957c2d6",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown"
+}

@@ -1,0 +1,646 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v26-k5-owner-aggregate-r1",
+  "code_commit": "bf3bfbf64833d14f39628c7a90fa036dcc5f198c",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k5_train64.json",
+      "sha256": "3ab53eb5acc7db2cec15fc58981c0a1376e9b8a9626bf95293c0a9bb05128de4"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-aggregate-pilot-r1/collected/pilot-aggregate/result.json",
+      "sha256": "fdb127b3c631196ca88861ee716be2a15384786ad1ed2017055a0955fcfde663"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-heldout-stat-tests-r1/collected/heldout-stat-tests/result.json",
+      "sha256": "11b6e9f629b8b989e7e2b9418b6089d0e600b787437b3a4a41794839cbb8fd24"
+    },
+    {
+      "ref": "outputs/v28/provenance/decision_parity_v28b_ruling.json",
+      "sha256": "b14945b6fb4d87a2c3713ec25aa053774d6f7f5a18c54d1c29fddd270c1e1c3a"
+    },
+    {
+      "ref": "outputs/v28/provenance/v28a_profile_source_bindings.json",
+      "sha256": "dce184f12cf0e9a1272dc78ba18f5e48db04350451e659793ef2be7151b1b819"
+    },
+    {
+      "ref": "docs/v26/prereg/K5.md",
+      "sha256": "af80910a464be233ec04c1ef5b2cdee337df34687b770f04c84f7c4a791ef709"
+    },
+    {
+      "ref": "docs/v26/prereg/HELDOUT_SCALE_IMPLEMENTATION.md",
+      "sha256": "324316bb1f010fe2467e327f2b18e6f66844784a87d7f39841cbda015d32a179"
+    },
+    {
+      "ref": "docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "ref": "docs/v28/K5_OWNER_AGGREGATE.md",
+      "sha256": "057f759f4eca2db110f30de86a291e9fbf530b3181df6e79272d3e5a7dee2955"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-inference-pilot-r1/collected/schedule-inference/result.json",
+      "sha256": "d992817cdb7004ec4ac780679b204e52ecdaafbccdd1df55bee14aadad78dd90"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-pilot-p0-r1/collected/paired-score/result.json",
+      "sha256": "36cc6171cd9f6b458b468d192d4f6d7becd6c844974569210f7b4b25e7a6038b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-pilot-p0-r1/collected/paired-score/runtime.json",
+      "sha256": "707a0517705e9dcd4bc9849b9e457e978fed5ebcf03d3ff370319abc88d00587"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-pilot-p1-r1/collected/paired-score/result.json",
+      "sha256": "d920eafc735ffd9fb67a58500fb316543cc795136b0ad5c4d8818ced47983aa7"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-pilot-p1-r1/collected/paired-score/runtime.json",
+      "sha256": "707a0517705e9dcd4bc9849b9e457e978fed5ebcf03d3ff370319abc88d00587"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-pilot-p2-r1/collected/paired-score/result.json",
+      "sha256": "89ee091d5db12f56c0fda2bb711a64d04812f0a56e0878c449546ad340ecdc1b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-pilot-p2-r1/collected/paired-score/runtime.json",
+      "sha256": "707a0517705e9dcd4bc9849b9e457e978fed5ebcf03d3ff370319abc88d00587"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-pilot-p3-r1/collected/paired-score/result.json",
+      "sha256": "f9be7dc601a1ac911b8932b9c209539fed1a1f0c3afb021fedc6a104875146cd"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-pilot-p3-r1/collected/paired-score/runtime.json",
+      "sha256": "707a0517705e9dcd4bc9849b9e457e978fed5ebcf03d3ff370319abc88d00587"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-inference-scale-p0-r1/collected/heldout-inference/result.json",
+      "sha256": "d7594f1d8541542842518d88fd91bf3439eb3034cd7323a8f303f5883abadafc"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p0-p0-r1/collected/paired-score/result.json",
+      "sha256": "fc25adb3c641b4ff4040210ad80aa22efba3be4721ea84538942e5327dd76294"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p0-p0-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p0-p1-r1/collected/paired-score/result.json",
+      "sha256": "a56e6f4cbda56583c7f0e8bc3cc36c7c36b682e844060b8e60240bad4c8fa533"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p0-p1-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p0-p2-r1/collected/paired-score/result.json",
+      "sha256": "44f8f9ce68d16d875dc3a9499cdc51b4dedb17a754cea82dc3d9fdb86e5b2e14"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p0-p2-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p0-p3-r1/collected/paired-score/result.json",
+      "sha256": "cdca3a5febffe4020a2fc489e3755bdef4692d1db20a84e0cdf1b4b9a963474b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p0-p3-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-inference-scale-p1-r1/collected/heldout-inference/result.json",
+      "sha256": "8c32e4b59d7c646f13f55abe55e2af053e0e02433cf85d36988d87a8357da062"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p1-p0-r1/collected/paired-score/result.json",
+      "sha256": "46af772ace490de764f4e51a77eb2b81cd2bcd7969df3d26e77c76eac0e5b00a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p1-p0-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p1-p1-r1/collected/paired-score/result.json",
+      "sha256": "319f3ef24d2cfc95829e36c473a651c6ab9bbabacdad5000b54960a79e8743ad"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p1-p1-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p1-p2-r1/collected/paired-score/result.json",
+      "sha256": "0316231ea01c6dd1ca5795a5b7ed49cba70812734ab392d5518c7292866acf52"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p1-p2-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p1-p3-r1/collected/paired-score/result.json",
+      "sha256": "8d2bad399b7307c718383c924d02ea547a639da517cbf62061f30aa915fd45d1"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p1-p3-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-inference-scale-p2-r1/collected/heldout-inference/result.json",
+      "sha256": "b92c4931e81194fc7992141e8f6b246c262b2e2613e9c2f1c2d4ed292421dde6"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p2-p0-r1/collected/paired-score/result.json",
+      "sha256": "1ac7ce2dfb85528dff11b7c534aa09dc581450f0607197ced2ce7f9b3e78afa9"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p2-p0-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p2-p1-r1/collected/paired-score/result.json",
+      "sha256": "cc4661e7a0edd2e568286d3dace2e672e25a6fa5d02b333979163bf54166b864"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p2-p1-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p2-p2-r1/collected/paired-score/result.json",
+      "sha256": "209a5a88a9fd572f97aa4e4f1ff1196cc4e254c0ae414d13bab928e62d14e29e"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p2-p2-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p2-p3-r1/collected/paired-score/result.json",
+      "sha256": "2e0febb9f3d2fd3fd83abc0934dea2f41fa0b6c2f90488b7b0750a50a24bc537"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-score-scale-p2-p3-r1/collected/paired-score/runtime.json",
+      "sha256": "7569593272c7a3857779037a6a35d733d27c2827c4cc4601ff1d3cff94a021c3"
+    },
+    {
+      "ref": "scripts/v26/pilot_aggregate.py",
+      "sha256": "946090735aa9160f8e3f37b46c14a0a444973dcc3111c08d05e0065afde29fde"
+    },
+    {
+      "ref": "scripts/v26/pilot_contract.py",
+      "sha256": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab"
+    },
+    {
+      "ref": "scripts/v26/heldout_plan.py",
+      "sha256": "d99bf846575aeb3745be27e0a8d27bf604a66e6db2b7cbe3b08bec9fdfeed914"
+    },
+    {
+      "ref": "scripts/v26/heldout_scalar_worker.py",
+      "sha256": "d7e4a7295f42457a67eaaddf579e3460ac22a14f2878c7accc255980c42849d4"
+    },
+    {
+      "ref": "scripts/v26/heldout_scale_contract.py",
+      "sha256": "d718037b05a1aca28c21de0e3a7d810e215d915b753c35b63fe56457e19bdeb6"
+    },
+    {
+      "ref": "scripts/v26/heldout_finish_worker.py",
+      "sha256": "eb776d27b3060d460ce43b04fe1edfc7f8d38f3a75785babc20a8be782abdf11"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_lquangnhtt.json",
+      "sha256": "4d8b5280ee2769a5249f9659e39f967f08a91b23485abeda6533d4b9e92181ba"
+    }
+  ],
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "pinned_fad.py": "1254703c13b182adb00cce42bba755181cb0d40c93f146b050abbd9f2524e1be",
+    "pilot_aggregate.py": "946090735aa9160f8e3f37b46c14a0a444973dcc3111c08d05e0065afde29fde",
+    "pilot_contract.py": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab",
+    "heldout_plan.py": "d99bf846575aeb3745be27e0a8d27bf604a66e6db2b7cbe3b08bec9fdfeed914",
+    "heldout_scalar_worker.py": "d7e4a7295f42457a67eaaddf579e3460ac22a14f2878c7accc255980c42849d4",
+    "heldout_scale_contract.py": "d718037b05a1aca28c21de0e3a7d810e215d915b753c35b63fe56457e19bdeb6",
+    "heldout_finish_worker.py": "eb776d27b3060d460ce43b04fe1edfc7f8d38f3a75785babc20a8be782abdf11",
+    "test_pilot_decision.py": "def4738843a7b92ea767e915836f51ce5e6dbe4bddb85d4a2b83e250ea00a941",
+    "heldout_owner_aggregate.py": "e1f4134f4fb85b443712e8de34e6f4d6c40b58212efcf9cb8cffb0d4b77a5dc0"
+  },
+  "script_sha256": "61718c178966e06daec6b40c36438b53f4d6317a2bba2a116bd79d9fee1f7963",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-finish/result.json",
+      "bytes": 67868,
+      "sha256": "8b8d989b53323cb9819b52c22e8c5d65c092dee5f12163b147e31a490bcf8c69"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-0-draws.jsonl",
+      "bytes": 230191,
+      "sha256": "64388bc28547609ad0f17ee4a9aec12e28f07d7017473376829ccdf935c4c32f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-0-result.json",
+      "bytes": 2314,
+      "sha256": "32af4c377050f3a709a0f5159643ef493b4f4d376986eb30a638f1cdf0f15a8e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-1-draws.jsonl",
+      "bytes": 231298,
+      "sha256": "2c84ffcadc9296280664aa27ed6bf2e404ae61ffd79ebf9858d4c31ac77e4f6d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-1-result.json",
+      "bytes": 2317,
+      "sha256": "bab33a124d8f1d8086e750b310e732aced4842bb282051942bd6198241a27d27"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-2-draws.jsonl",
+      "bytes": 231336,
+      "sha256": "ddf3679bad1a684a11f5566b06cbdf0844532b6fc9969d7e2c19f772d7cd8b57"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-2-result.json",
+      "bytes": 2317,
+      "sha256": "7d0ab00acd5d67aa0b149bce393e2b2cc003e107f3de8e6e54668cd5b4450d9b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-3-draws.jsonl",
+      "bytes": 231369,
+      "sha256": "508e3c82cc32acb0c7592f3171308761427f96f104dca6f8231fe40f8406f269"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-3-result.json",
+      "bytes": 2312,
+      "sha256": "25f62371ef120103eaa1767bf1e9ba19125238e1d9be29fb375f2ff42b68815b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-4-draws.jsonl",
+      "bytes": 231311,
+      "sha256": "c0b83fe447430bc930beeffaa58664d9bcc130a6dcd84ee471d498ab7d00344d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-4-result.json",
+      "bytes": 2316,
+      "sha256": "b67614159384a0faf60ebb41fd4f6779c7a301fe9549e26a79032efb9767860e"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-5-draws.jsonl",
+      "bytes": 231239,
+      "sha256": "d36f84a5cc82376314efb3ff2d446f68eb18be3603d9cbee01eadfec8db0d4f0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-5-result.json",
+      "bytes": 2316,
+      "sha256": "c983dd898c9d0a96d0716902cf9614f7d32c3184f10837d1eb5ddc677d556ba6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-6-draws.jsonl",
+      "bytes": 231274,
+      "sha256": "b7546e096bbd6ccefe840844164fb3e34090d97fcd84ba444eb88170cf59e7b2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-6-result.json",
+      "bytes": 2316,
+      "sha256": "b01e32b227ab924d25e0089c2fc4c9ef64bef176869c1d23e228b80a66bb5a02"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-7-draws.jsonl",
+      "bytes": 231381,
+      "sha256": "c242014821115feb29377fa8e9760af1902e33b47424bc5f370d371ea9a012d0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-7-result.json",
+      "bytes": 2316,
+      "sha256": "8b115286d8172e155618cafa85fbdd0eff27351d5602a722872142538eefec36"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-8-draws.jsonl",
+      "bytes": 231456,
+      "sha256": "ec88ecaf5d658d20f22e20312157bc410127a94fcf353c1db88aff6d007f0e1d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-8-result.json",
+      "bytes": 2312,
+      "sha256": "f6d56adc172ee3bec93c52acec6d883a66bc60256b3e8160ad70e59439227121"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-9-draws.jsonl",
+      "bytes": 231266,
+      "sha256": "9ea3f663d17b0ebddd67b55eb9f5a9e48498e3c2b0cbf32703dcfac4097e336a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/fad-9-result.json",
+      "bytes": 2318,
+      "sha256": "bc471137ba7dabb30bc5051a0cb4a36ea0043120e57bd3f309906dbb0049fe51"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-owner-aggregate/result.json",
+      "bytes": 77345,
+      "sha256": "c80162f5087dad42be874c1728346bdabf8da525ac9f3069b40b313902203875"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common-confirmatory-scalars.json",
+      "bytes": 13175,
+      "sha256": "8cd03470e2a57c736a645a2c2d5e7308727b5c8e99edaa671d9a154e1a497d6a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-boundary_jump_abs.jsonl",
+      "bytes": 5843,
+      "sha256": "b4d82b350a226e90fb975bc53854cd9ba6b154cca508bc178ae4ee110346c591"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-kl.jsonl",
+      "bytes": 1953,
+      "sha256": "565a66d5f0767ec5c1a83a0cdc4b81dbf7ac035532bc4359a0e9514c6baa346b"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-kl_x1000.jsonl",
+      "bytes": 1967,
+      "sha256": "44ac68a53b07ff1e5e32e02a7cba6e4b13a0a3b72ab2289cfa1c54d6492d0363"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-lsd_local.jsonl",
+      "bytes": 1949,
+      "sha256": "f77f5f9165b85a926abd79df8a5b56f191c46601c561ece854891ff985b0c6a0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-mel_ssim.jsonl",
+      "bytes": 1987,
+      "sha256": "f79d23df6959cd28bba6c1bda2025afac2af5be9eb6b3236c1107a94e581a664"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-mse.jsonl",
+      "bytes": 1950,
+      "sha256": "4b449d1b3cf03d34b5c5ddf5b5e3411aba5a949ca439d173a9a4b5b1311274f7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-pq.jsonl",
+      "bytes": 1945,
+      "sha256": "1732949f9c8ce32cd0135cbb97ea71c94f6fdaa4dc916896affeaf6ab038c063"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-rms.jsonl",
+      "bytes": 1943,
+      "sha256": "51d93ccfa838cd6bdda51d13808469a47acbd2e57fe8cc5a3e59bc7728dbabbc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-stereo_abs_error.jsonl",
+      "bytes": 2029,
+      "sha256": "29f077cffc6a36fb3c122f24205e35d2d5b883448a78708a4166c61b6e6ee72f"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/contrasts-visqol.jsonl",
+      "bytes": 1957,
+      "sha256": "908617c32162b7cd1aeeb0d600a97c8e92d0d3dc56d9817fdb3da1499b3dfcc7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/fad-points.json",
+      "bytes": 7097,
+      "sha256": "a8dc8765e46e135ad1312c5e2bdaf2838a13fdfddc1f604f0ab47f678f4a17cc"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/inference-runtime.json",
+      "bytes": 1100,
+      "sha256": "fe56318e0695797b0ef17a430a500148f06c1dff9fa66f6bcab7f495513e0ee4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-boundary_jump_abs.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-kl.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-kl_x1000.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-lsd_local.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-mel_ssim.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-mse.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-pq.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-rms.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-stereo_abs_error.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/interactions-visqol.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/phase-summary.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/pilot-decision.json",
+      "bytes": 79,
+      "sha256": "b1e42b985398c9c0488d6f8039cde3ca2fbcf6135b9e0ff5fc3bdd0df2351995"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/position-candidates.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/common/all64/result.json",
+      "bytes": 5815,
+      "sha256": "b57fa2c1229e826c32e2b2dbf992983a6c427277c56507d68f073ff56ab9a5cf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/inference-runtime.json",
+      "bytes": 2025,
+      "sha256": "a3083e70872d63487de6688f52555bc43e0c7480094c64a38f58bc82061b12c2"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/primary-scalars.json",
+      "bytes": 13175,
+      "sha256": "8cd03470e2a57c736a645a2c2d5e7308727b5c8e99edaa671d9a154e1a497d6a"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/heldout-scalars/result.json",
+      "bytes": 12190,
+      "sha256": "6a37b593c1fc83f4675f2295ff99520dd9bf4937b44d8c939327b0d9215703a4"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k5-owner-aggregate-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-18T04:53:55.067998+00:00",
+  "end_utc": "2026-11-18T05:59:23.641629+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 1.0473556650525,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-18T04:51:12.486715+00:00",
+  "result_path": "heldout-owner-aggregate/result.json",
+  "collect_roots": [
+    "heldout-owner-aggregate",
+    "runtime-lock.json",
+    "heldout-scalars",
+    "heldout-finish"
+  ],
+  "collect_extra_paths": [],
+  "source_ids": [
+    "1243465",
+    "662221",
+    "1318399",
+    "1417325",
+    "1463898",
+    "1893024",
+    "1327553",
+    "1726400",
+    "472218",
+    "1887152",
+    "1646524",
+    "1363739",
+    "1973406",
+    "1787054",
+    "1081565",
+    "1328490",
+    "2171032",
+    "1622497",
+    "1731889",
+    "1604593",
+    "1257262",
+    "1999686",
+    "1767156",
+    "1785417",
+    "1979266",
+    "1215153",
+    "849919",
+    "1684476",
+    "1767220",
+    "1812574",
+    "1964829",
+    "1376127",
+    "43984",
+    "1788970",
+    "2196466",
+    "1824357",
+    "1070647",
+    "646804",
+    "2214269",
+    "1437973",
+    "1125535",
+    "1169887",
+    "1538880",
+    "1342276",
+    "2030199",
+    "1663597",
+    "1728364",
+    "1866767",
+    "1731983",
+    "1524625",
+    "676644",
+    "1650740",
+    "1681235",
+    "1168489",
+    "1248728",
+    "1506250"
+  ],
+  "phase": "scale",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "8c614d7a9104325c7bb230befd041449ea2803e6cf16d302dca7637fa0fb0954"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28b.md",
+      "sha256": "effe7f3e745f018cb9646ff66f2a3502fe1876071de8fb193d1bae16720ca545"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "ef5946ef3ce7d606db8ee8eafdfd484c85cafb41b7b92d9ac8c2a081a1d05e1a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "92ed875f1dbfe5b1d1f889803d704dea9ed51d1e6cab5be262838cc76f00ea6b"
+    }
+  ],
+  "submission_commit": "b2c68c22fdf6f13655ae1abe200b5a26569a3a57",
+  "capacity_before": {
+    "observed_utc": "2026-11-18T04:53:50.365960+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-18T04:53:55.067965+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v26-k5-owner-aggregate-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 4,
+      "scoped_refs": 281,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145717039,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-18T05:58:54.963919+00:00",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v26-k5-owner-aggregate-r1",
+    "bytes": 3801,
+    "sha256": "a93c2850f7e048105e4bfcea326c801d828619e9211ef23915d780728ecd12ea",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

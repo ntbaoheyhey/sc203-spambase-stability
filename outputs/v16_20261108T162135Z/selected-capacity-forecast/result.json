@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-09T06:58:48.338711+00:00",
+  "status": "RESOURCE_FORECAST_ONLY",
+  "selected_output_limit_bytes": 38654705664,
+  "retained_headroom_bytes": 16106127360,
+  "selected_initial_required_free_bytes": 54760833024,
+  "measured_free_bytes_now": 108742995968,
+  "prior_projection_utc": "2026-11-09T05:48:05.206006+00:00",
+  "projected_free_after_fixed_bytes": 36071933774.36734,
+  "projected_shortfall_for_selected_bytes": 18688899249.63266,
+  "assumptions": {
+    "observed_allocated_bytes_per_completion": 110844310.20408164,
+    "remaining_samples": 792,
+    "projected_end_free_bytes": 36071933774.36734,
+    "current_reservation_bytes": 41715527424,
+    "projected_reservation_shortfall_bytes": 5643593649.63266,
+    "approximate_remaining_at_guard_stop": 50.91459939839876,
+    "per_remaining_sample_upper_bytes": 167772160,
+    "assumes_future_allocation_matches_recent_mean": true,
+    "ignores_future_validation_and_external_writes": true,
+    "includes_partial_sample_allocation": true,
+    "usable_for_execution_gate": false
+  },
+  "selection_exists": false,
+  "freeze_exists": false,
+  "selected_campaign_exists": false,
+  "conclusions": [
+    "Current free space is not a reservation for a future selected test.",
+    "The historical projection excludes later validation, retention and external writes.",
+    "Actual capacity must pass after a complete validation choice and committed freeze.",
+    "A resource refusal is not a method result and cannot justify another candidate.",
+    "Retained validation audio has its own budget gate; this audit does not clear it."
+  ],
+  "usable_for_execution_gate": false,
+  "processes_changed": false,
+  "new_metric_calls": 0,
+  "new_gpu_hours": 0,
+  "files_deleted": false,
+  "scientific_verdict": null
+}

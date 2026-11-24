@@ -1,0 +1,41 @@
+{
+ "PRESET": "custom",
+ "TOGGLES": {
+  "PERSISTENT_MODEL": true,
+  "SKIP_REDUNDANT_CHUNKS": false,
+  "VAE_HALF": true,
+  "AMP_FP16": true,
+  "AMP_KEEP_T5_FP32": true,
+  "USE_TWO_GPUS": true
+ },
+ "STEPS": 10,
+ "GUIDANCE": 1.0,
+ "SOLVER": "Euler",
+ "SEED": 0,
+ "TRIM_OUTPUT": true,
+ "QUICK_TEST": true,
+ "N_SAMPLES": 64,
+ "SAVE_EVERY": 1,
+ "MILESTONE": 10,
+ "EXISTING_MANIFEST": "",
+ "SPLIT_FILTER": null,
+ "WORKER": "sonic_batch.py",
+ "WORKER_ARGS": [
+  "--steps",
+  "10",
+  "--guidance",
+  "1.0",
+  "--solver",
+  "Euler",
+  "--seed",
+  "0",
+  "--vae_half",
+  "--amp_fp16",
+  "--amp_keep_t5_fp32"
+ ],
+ "GPUS": [
+  0,
+  1
+ ],
+ "OUT_DIR": "/kaggle/working/out_final"
+}

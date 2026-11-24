@@ -1,0 +1,96 @@
+{
+  "config": {
+    "mode": "EXACT",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": true,
+    "stitch": "official",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 10
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1320960
+  ],
+  "stitched_frames": 1320960,
+  "output_frames": 1323000,
+  "common_frames": 1320960,
+  "starts": [
+    0
+  ],
+  "n_chunks": 1,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 1.5266755880002165,
+    "inference_s": 1.5862532609999107,
+    "vae_decode_s": 1.8858741629999258,
+    "stitch_s": 0.0013378909998209565
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        1,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 1.0542223453521729,
+      "peak": 4.518452167510986,
+      "clamp_hits": 14134,
+      "over_range": 14134,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.16043134033679962,
+      "peak": 1.0247828960418701,
+      "clamp_hits": 1,
+      "over_range": 1,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 5.008910469999819,
+  "run_id": "eb273aea4d684435b8abc490394d6d40",
+  "reference": {
+    "condition": "oracle",
+    "input_frames": 441000,
+    "latent_shape": [
+      1,
+      215,
+      64
+    ],
+    "encode_s": 0.529159257999936,
+    "injected_calls": 1
+  },
+  "pipeline_s_including_reference": 5.538069727999755,
+  "export_s": 0.047898238000016136,
+  "pipeline_s_including_export": 5.585967965999771,
+  "arm": "oracle_g1",
+  "source_id": "1729990",
+  "clean_reference_access": true,
+  "reference_waveform_sha256": "bae24460216d758fe39f1ffc0d28fe8042287f6a29b4ba3a4cfa92b744370f6d"
+}

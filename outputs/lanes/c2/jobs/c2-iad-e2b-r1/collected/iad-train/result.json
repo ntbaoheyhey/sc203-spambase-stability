@@ -1,0 +1,227 @@
+{
+  "status": "COMPLETE",
+  "step": 400,
+  "sources": 64,
+  "checkpoint_sha256": "eb6b71ecd60803a4ac2e58a0300d751d5d0dd1794a8674050f23d468d02de120",
+  "architecture": {
+    "no_x": false,
+    "width": 32,
+    "hop": 2048,
+    "channels": [
+      1024,
+      512,
+      256,
+      128,
+      128
+    ],
+    "trainable_parameters": 229856,
+    "encoder_frozen": true,
+    "decoder_frozen": true
+  },
+  "latent_source": "oracle",
+  "no_x": false,
+  "elapsed_training_seconds": 2750.7989685879998,
+  "allocated_gpus": 2,
+  "max_cuda_memory_bytes": 4081068544,
+  "scientific_quality_evaluated": false,
+  "fixed_probe_before": {
+    "n_sources": 8,
+    "mean_loss": 1.5716936886310577,
+    "rows": [
+      {
+        "source_id": "1096995",
+        "variant_id": "1096995_deg2",
+        "start_sample": 860160,
+        "frames": 96,
+        "loss": 1.3458374738693237,
+        "wave_l1": 0.06295239180326462,
+        "mrstft": 1.2828850746154785
+      },
+      {
+        "source_id": "1097498",
+        "variant_id": "1097498_deg3",
+        "start_sample": 647168,
+        "frames": 96,
+        "loss": 1.5688056945800781,
+        "wave_l1": 0.06335563212633133,
+        "mrstft": 1.5054500102996826
+      },
+      {
+        "source_id": "1104879",
+        "variant_id": "1104879_deg6",
+        "start_sample": 313344,
+        "frames": 96,
+        "loss": 1.5396320819854736,
+        "wave_l1": 0.06289839744567871,
+        "mrstft": 1.476733684539795
+      },
+      {
+        "source_id": "1114617",
+        "variant_id": "1114617_deg7",
+        "start_sample": 890880,
+        "frames": 96,
+        "loss": 1.5971059799194336,
+        "wave_l1": 0.06976556777954102,
+        "mrstft": 1.5273404121398926
+      },
+      {
+        "source_id": "1162836",
+        "variant_id": "1162836_deg1",
+        "start_sample": 335872,
+        "frames": 96,
+        "loss": 1.5981537103652954,
+        "wave_l1": 0.02152816206216812,
+        "mrstft": 1.5766255855560303
+      },
+      {
+        "source_id": "1195619",
+        "variant_id": "1195619_deg6",
+        "start_sample": 106496,
+        "frames": 96,
+        "loss": 1.432780146598816,
+        "wave_l1": 0.05003007501363754,
+        "mrstft": 1.3827500343322754
+      },
+      {
+        "source_id": "1246849",
+        "variant_id": "1246849_deg1",
+        "start_sample": 411648,
+        "frames": 96,
+        "loss": 2.131783962249756,
+        "wave_l1": 0.2747753858566284,
+        "mrstft": 1.857008695602417
+      },
+      {
+        "source_id": "126403",
+        "variant_id": "126403_deg6",
+        "start_sample": 532480,
+        "frames": 96,
+        "loss": 1.3594504594802856,
+        "wave_l1": 0.05271361768245697,
+        "mrstft": 1.3067368268966675
+      }
+    ],
+    "scope": "Fixed TRAIN windows; not held-out quality or generalization"
+  },
+  "fixed_probe_after": {
+    "n_sources": 8,
+    "mean_loss": 1.257342368364334,
+    "rows": [
+      {
+        "source_id": "1096995",
+        "variant_id": "1096995_deg2",
+        "start_sample": 860160,
+        "frames": 96,
+        "loss": 1.0277291536331177,
+        "wave_l1": 0.05384227633476257,
+        "mrstft": 0.9738868474960327
+      },
+      {
+        "source_id": "1097498",
+        "variant_id": "1097498_deg3",
+        "start_sample": 647168,
+        "frames": 96,
+        "loss": 1.2210972309112549,
+        "wave_l1": 0.06082892417907715,
+        "mrstft": 1.1602683067321777
+      },
+      {
+        "source_id": "1104879",
+        "variant_id": "1104879_deg6",
+        "start_sample": 313344,
+        "frames": 96,
+        "loss": 1.037807822227478,
+        "wave_l1": 0.04848473519086838,
+        "mrstft": 0.9893231391906738
+      },
+      {
+        "source_id": "1114617",
+        "variant_id": "1114617_deg7",
+        "start_sample": 890880,
+        "frames": 96,
+        "loss": 1.2176787853240967,
+        "wave_l1": 0.07390976697206497,
+        "mrstft": 1.1437690258026123
+      },
+      {
+        "source_id": "1162836",
+        "variant_id": "1162836_deg1",
+        "start_sample": 335872,
+        "frames": 96,
+        "loss": 1.2075344324111938,
+        "wave_l1": 0.018739361315965652,
+        "mrstft": 1.1887950897216797
+      },
+      {
+        "source_id": "1195619",
+        "variant_id": "1195619_deg6",
+        "start_sample": 106496,
+        "frames": 96,
+        "loss": 1.1697379350662231,
+        "wave_l1": 0.04332302510738373,
+        "mrstft": 1.1264148950576782
+      },
+      {
+        "source_id": "1246849",
+        "variant_id": "1246849_deg1",
+        "start_sample": 411648,
+        "frames": 96,
+        "loss": 2.0996484756469727,
+        "wave_l1": 0.24542665481567383,
+        "mrstft": 1.8542217016220093
+      },
+      {
+        "source_id": "126403",
+        "variant_id": "126403_deg6",
+        "start_sample": 532480,
+        "frames": 96,
+        "loss": 1.077505111694336,
+        "wave_l1": 0.046639397740364075,
+        "mrstft": 1.0308656692504883
+      }
+    ],
+    "scope": "Fixed TRAIN windows; not held-out quality or generalization"
+  },
+  "fixed_probe_loss_decreased": true,
+  "recent_loss_first10": 1.6702520489692687,
+  "recent_loss_last10": 1.295743677020073,
+  "wall_worker_seconds": 2837.403099111,
+  "runtime": {
+    "transport": "K0 individual wheels; exact shared wheel hashes; no index",
+    "verified_wheels": [
+      {
+        "filename": "transformers-4.57.1-py3-none-any.whl",
+        "sha256": "b10d05da8fa67dc41644dbbf9bc45a44cb86ae33da6f9295f5fbf5b7890bd267",
+        "bytes": 11990925
+      },
+      {
+        "filename": "diffusers-0.35.1-py3-none-any.whl",
+        "sha256": "fe29ff10200970c7c5934c6488c213e2a77a03dad5e6fa00bbd8e1d04234cb0e",
+        "bytes": 4121424
+      },
+      {
+        "filename": "accelerate-1.11.0-py3-none-any.whl",
+        "sha256": "a628fa6beb069b8e549460fc449135d5bd8d73e7a11fd09f0bc9fc4ace7f06f1",
+        "bytes": 375777
+      },
+      {
+        "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+        "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+        "bytes": 566094
+      },
+      {
+        "filename": "tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "e2ef6063d7a84994129732b47e7915e8710f27f99f3a3260b8a38fc7ccd083f4",
+        "bytes": 3250221
+      }
+    ],
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "soundfile": "0.14.0",
+      "safetensors": "0.8.0",
+      "diffusers": "0.35.1",
+      "huggingface-hub": "0.36.0"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/v8/test_audio_io.py __________________
+ImportError while importing test module '[runtime-path-redacted]'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[runtime-path-redacted] in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/v8/test_audio_io.py:4: in <module>
+    from sonic_v8.independent import upstream_functions
+src/sonic_v8/independent.py:8: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+__________________ ERROR collecting tests/v8/test_metrics.py ___________________
+ImportError while importing test module '[runtime-path-redacted]'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[runtime-path-redacted] in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/v8/test_metrics.py:2: in <module>
+    from sonic_v8.metrics import score
+src/sonic_v8/metrics.py:5: in <module>
+    from sonic_refine.metrics import BAND_MAP, BANDS
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+_________________ ERROR collecting tests/v8/test_statistics.py _________________
+ImportError while importing test module '[runtime-path-redacted]'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+[runtime-path-redacted] in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/v8/test_statistics.py:2: in <module>
+    from sonic_v8.statistics import decide_table,match_cell,same_direction,weighted_frechet,frechet_scipy
+src/sonic_v8/statistics.py:4: in <module>
+    from sonic_panel.metrics import frechet_distance
+src/sonic_panel/metrics.py:6: in <module>
+    from sonic_refine.metrics import mel_ssim
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+__________________ ERROR collecting tests/v11/test_safety.py ___________________
+..<RUNTIME_PATH>:528: in importtestmodule
+    mod = import_path(
+..<RUNTIME_PATH>:640: in import_path
+    importlib.import_module(module_name)
+[runtime-path-redacted] in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:690: in _load_unlocked
+    ???
+..<RUNTIME_PATH>:185: in exec_module
+    exec(co, module.__dict__)
+tests/v11/test_safety.py:4: in <module>
+    spec2=importlib.util.spec_from_file_location('registry_check','tools/registry_check.py');r=importlib.util.module_from_spec(spec2);spec2.loader.exec_module(r)
+                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap_external>:936: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1074: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1004: in source_to_code
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+E     File "[runtime-path-redacted]", line 7
+E       with P(p).open('rb') as f:\n  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+E                                  ^
+E   SyntaxError: unexpected character after line continuation character
+=========================== short test summary info ============================
+ERROR tests/v8/test_audio_io.py
+ERROR tests/v8/test_metrics.py
+ERROR tests/v8/test_statistics.py
+ERROR tests/v11/test_safety.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 1.49s

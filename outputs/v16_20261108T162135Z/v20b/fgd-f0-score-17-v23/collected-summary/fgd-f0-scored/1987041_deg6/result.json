@@ -1,0 +1,70 @@
+{
+  "sample_id": "1987041_deg6",
+  "source_id": "1987041",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "big",
+    "mic"
+  ],
+  "prompt": "Reduce the coloration added by the microphone. Remove the church effect, please, lol.",
+  "clean_sha256": "683ac46bc40824f8d5f413937342921f47a399ac64497026c51219540ed9fa06",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5510275085292039,
+      "visqol": 3.710385516666667
+    },
+    "clean_condition": {
+      "ssim": 0.5510277233341142,
+      "visqol": 3.7103077866666667
+    },
+    "noise_condition": {
+      "ssim": 0.5510286126054903,
+      "visqol": 3.71034665
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1987041_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "10120cd82360fdb80c258329c2ba71f5bb3807066d8506bad3792c8b36c4f0fb",
+    "shared_perturbed_latent_sha256": "eb3106626fb80a8075604aa93bf4584b5f4e48b86220ced33e0fc71b036dd91d",
+    "latent_noise_sha256": "5ed6cdec13e57799b5a29ca8f81154dda7dad464c29733652845d81e89cc01d1",
+    "input_sha256": "f3345a9b64f0948fa86a49229451dc1b56faa49ab740db0ca2b9300e9abce481",
+    "clean_condition_sha256": "99db24a31dcbc0f1e9562d5c44f2f7ebda647aa6faa53762bdedd01edfcc391f",
+    "noise_condition_sha256": "4415f5542fbbcb69ad00aa3f7f51ce43f25eba0f19dd45675c997737253a233e",
+    "input_rms": 0.08580703648840059,
+    "noise_condition_rms": 0.08580703376607261,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "c2aed1cd1fad1ebca6104771009c93188d7fc12297ab7cd22ff36d2185841dc3",
+    "prompt": "Reduce the coloration added by the microphone. Remove the church effect, please, lol.",
+    "rendered_hashes": {
+      "oracle": "80eefb3b76dc17bac988e57050ea23b440228ce0f842c5c720f833bc8018862d",
+      "clean_condition": "699e52ae9bbdbef4b31a9cd2650789872cf8973ef0218aee1a01d09d59773102",
+      "noise_condition": "e88bc10093741507f115de3c2cff2629a690274d9dad1d67719fee200257711d"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

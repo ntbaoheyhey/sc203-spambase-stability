@@ -1,0 +1,192 @@
+{
+  "FGD": {
+    "feasibility": {
+      "status": "PASS",
+      "arm": "FGD",
+      "account": "lquangnhtt",
+      "t4_count": 2,
+      "session_limit_seconds": 12300,
+      "prior_f0_t4_seconds": 3000.0,
+      "other_f0_reserved_t4_seconds": 0,
+      "prior_f0_accounting_complete": true,
+      "available_t4_hours": 21.982808611111114,
+      "required_t4_hours": 7.166666666666667,
+      "setup_seconds_bound": 9031,
+      "step_seconds_bound": 34,
+      "finalization_seconds_bound": 600,
+      "step_bound_includes_checkpoint_io": true,
+      "projected_session_seconds": 12283,
+      "launcher_extra_margin_seconds": 600,
+      "maximum_cap_with_launcher_margin_t4_hours": 8.0,
+      "evidence": {
+        "device": {
+          "path": "outputs/v16_20261108T162135Z/v20b/f0-profile-v22/collected/f0-profile/result.json",
+          "sha256": "75a150078db9491a8eb8aaf60ae696931fe389cd8a4ead02183945f731e8860d"
+        },
+        "complete_cache": {
+          "path": "outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/result.json",
+          "sha256": "58ebb97a296d6ff9eedfe26d4f1c0ebd6e405f06b163fde65aff9cce57b6b2ca"
+        },
+        "original_profile_accounting": {
+          "path": "outputs/v16_20261108T162135Z/v20b/f0-profile-v22/gpu-accounting.json",
+          "sha256": "f1b0a9578b2debed595fcf8a37cd41b253fbcb2e5adf6186e46d96a6bc2ea773"
+        },
+        "quota": {
+          "path": "outputs/v16_20261108T162135Z/v22/f0-quota/2026-11-11T163642.338141+0000/receipt.json",
+          "sha256": "fda49c9ab49d7afbb9d258bb3aee994e0c77ffde0bcce8eebd8650db46cdae20"
+        }
+      }
+    },
+    "execution": {
+      "t4_count": 2,
+      "total_t4_hour_cap": 8,
+      "submitted": false,
+      "remaining_budget_includes_setup_load_checkpoint_and_finalization": true,
+      "remote_timeout_seconds": 12300,
+      "session_clock": "entry captures time.monotonic before any dependency bootstrap; passes it explicitly to worker",
+      "budget_accounting": "All allocated devices, whole hard timeout, prior failed/successful arm attempts and outstanding arm reservations",
+      "arm": "FGD"
+    },
+    "training": {
+      "seed": 20261111,
+      "adapter_width": 32,
+      "learning_rate": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.0001,
+      "batch_size": 4,
+      "latent_window": 64,
+      "condition_probabilities": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "loss_epsilon": 1e-07,
+      "gradient_clip": 1.0,
+      "max_training_seconds": 2618,
+      "max_steps": 77,
+      "checkpoint_seconds": 1200,
+      "target": "C",
+      "dtype": "float32",
+      "adversarial_term": false,
+      "losses": {
+        "mr_stft": 1.0,
+        "log_mel_l1": 1.0,
+        "waveform_l1": 1.0
+      },
+      "stft_fft_sizes": [
+        512,
+        1024,
+        2048
+      ],
+      "stft_hop_fraction": 0.25,
+      "mel_bins": 80,
+      "paired_rng": "sha256(seed,step,domain); source/window, latent, condition and condition-mode domains independent"
+    },
+    "trainable_parameters": 182099,
+    "train_manifest_sha256": "3f9bc24d3fd64298013de6f7bdcdab4a9d96affedfff1391732bf6d1b7e73e6e",
+    "dev_manifest_sha256": "ac4b7cfc214bab1418bad011d4a5a958f9fecc09f9120dc8a8c1c8843227daf4",
+    "select_manifest_sha256": "6bb0fded3def202e4f87bbfd8691aaccbfe288ffb597ceccd73b46e53319552b",
+    "sigma_receipt_sha256": "310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0",
+    "vae_weights_sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+    "metric_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+    "phase_r_analysis_sha256": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac"
+  },
+  "DFT": {
+    "feasibility": {
+      "status": "PASS",
+      "arm": "DFT",
+      "account": "lquangnhtt",
+      "t4_count": 2,
+      "session_limit_seconds": 12300,
+      "prior_f0_t4_seconds": 3000.0,
+      "other_f0_reserved_t4_seconds": 0,
+      "prior_f0_accounting_complete": true,
+      "available_t4_hours": 21.982808611111114,
+      "required_t4_hours": 7.166666666666667,
+      "setup_seconds_bound": 9031,
+      "step_seconds_bound": 34,
+      "finalization_seconds_bound": 600,
+      "step_bound_includes_checkpoint_io": true,
+      "projected_session_seconds": 12283,
+      "launcher_extra_margin_seconds": 600,
+      "maximum_cap_with_launcher_margin_t4_hours": 8.0,
+      "evidence": {
+        "device": {
+          "path": "outputs/v16_20261108T162135Z/v20b/f0-profile-v22/collected/f0-profile/result.json",
+          "sha256": "75a150078db9491a8eb8aaf60ae696931fe389cd8a4ead02183945f731e8860d"
+        },
+        "complete_cache": {
+          "path": "outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/result.json",
+          "sha256": "58ebb97a296d6ff9eedfe26d4f1c0ebd6e405f06b163fde65aff9cce57b6b2ca"
+        },
+        "original_profile_accounting": {
+          "path": "outputs/v16_20261108T162135Z/v20b/f0-profile-v22/gpu-accounting.json",
+          "sha256": "f1b0a9578b2debed595fcf8a37cd41b253fbcb2e5adf6186e46d96a6bc2ea773"
+        },
+        "quota": {
+          "path": "outputs/v16_20261108T162135Z/v22/f0-quota/2026-11-11T163642.338141+0000/receipt.json",
+          "sha256": "fda49c9ab49d7afbb9d258bb3aee994e0c77ffde0bcce8eebd8650db46cdae20"
+        }
+      }
+    },
+    "execution": {
+      "t4_count": 2,
+      "total_t4_hour_cap": 8,
+      "submitted": false,
+      "remaining_budget_includes_setup_load_checkpoint_and_finalization": true,
+      "remote_timeout_seconds": 12300,
+      "session_clock": "entry captures time.monotonic before any dependency bootstrap; passes it explicitly to worker",
+      "budget_accounting": "All allocated devices, whole hard timeout, prior failed/successful arm attempts and outstanding arm reservations",
+      "arm": "DFT"
+    },
+    "training": {
+      "seed": 20261111,
+      "adapter_width": 32,
+      "learning_rate": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.0001,
+      "batch_size": 4,
+      "latent_window": 64,
+      "condition_probabilities": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "loss_epsilon": 1e-07,
+      "gradient_clip": 1.0,
+      "max_training_seconds": 2618,
+      "max_steps": 77,
+      "checkpoint_seconds": 1200,
+      "target": "C",
+      "dtype": "float32",
+      "adversarial_term": false,
+      "losses": {
+        "mr_stft": 1.0,
+        "log_mel_l1": 1.0,
+        "waveform_l1": 1.0
+      },
+      "stft_fft_sizes": [
+        512,
+        1024,
+        2048
+      ],
+      "stft_hop_fraction": 0.25,
+      "mel_bins": 80,
+      "paired_rng": "sha256(seed,step,domain); source/window, latent, condition and condition-mode domains independent"
+    },
+    "trainable_parameters": 182099,
+    "train_manifest_sha256": "3f9bc24d3fd64298013de6f7bdcdab4a9d96affedfff1391732bf6d1b7e73e6e",
+    "dev_manifest_sha256": "ac4b7cfc214bab1418bad011d4a5a958f9fecc09f9120dc8a8c1c8843227daf4",
+    "select_manifest_sha256": "6bb0fded3def202e4f87bbfd8691aaccbfe288ffb597ceccd73b46e53319552b",
+    "sigma_receipt_sha256": "310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0",
+    "vae_weights_sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+    "metric_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+    "phase_r_analysis_sha256": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac"
+  }
+}

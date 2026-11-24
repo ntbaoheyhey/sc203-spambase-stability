@@ -1,0 +1,610 @@
+{
+  "status": "COMPLETE_C4_EXTRACTORS_SMOKE",
+  "all_pass": true,
+  "source_hashes": {
+    "src/lanes/c4/eval/extractors.py": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991",
+    "src/lanes/c4/eval/separator_pins.json": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c",
+    "src/lanes/c4/eval/separator_sources.json": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "scripts/lanes/c4/extractors_smoke_worker.py": "44fd4ec603f44fd2a58f2425284b5f75b309bd23da5a983e9ff31804d2f4e742"
+  },
+  "models": [
+    {
+      "model": "htdemucs",
+      "settings": {
+        "model": "htdemucs",
+        "seed": 20261118,
+        "precision": "float32",
+        "batch_size": 1,
+        "shifts": 0,
+        "tta": false,
+        "tf32": false,
+        "cudnn_benchmark": false,
+        "sample_rate": 44100,
+        "output_clamp": false,
+        "device": "cuda:0",
+        "demucs": "4.0.1",
+        "normalization": "mono_mean_std",
+        "overlap": 0.25,
+        "split": true,
+        "segment": [
+          "39/5"
+        ],
+        "segment_seconds": [
+          7.8
+        ],
+        "accompaniment": "input_mixture_minus_unchanged_native_vocal",
+        "sources": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
+        "native_accompaniment_policy": "sum_native_nonvocal",
+        "residual_mode": true
+      },
+      "load_s": 0.9372832820000099,
+      "rows": [
+        {
+          "source_id": "1430325",
+          "arm": "C",
+          "source_sha256": "bb4f0f5d70387929ae2c3425a45322dbac074d2441192224f3e9aebdeda11b7c",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 5.7226139040000135,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 5.960464477539063e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "382840cc2b8813f7c3e042d209e63d1eb04d9ac61aef6ada15a9e708725d772f"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/htdemucs/1430325/C-vocal.wav",
+              "sha256": "1dbae9197d1485d2c3fc112773cf33073ff0b68af17395b4ba895cebe6c22bcd",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/htdemucs/1430325/C-accompaniment.wav",
+              "sha256": "9ba900f2a91bf8a400e786db608619d99c7fbab3c1f628f488c84f9b65c71a3f",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1430325",
+          "arm": "X",
+          "source_sha256": "c081a725d4f694eb7adecdc70982dcb8086dd8b3aa1f76922bdb8b647dfe7013",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 1.6076227840000001,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 2.9802322387695312e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "ae68e3303241c1c125ff6710194fc0fe9e90062a53bc3936b84c70b8a953e1ae"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/htdemucs/1430325/X-vocal.wav",
+              "sha256": "c1a517a5ed8e1bd7cfad35e7daeb380337336c1e5350074602633c076352f425",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/htdemucs/1430325/X-accompaniment.wav",
+              "sha256": "74d9ce88c53ccfa0593b25a3b17d11f3cd877c19223d5e0a6f9c2b404f023aff",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1622914",
+          "arm": "C",
+          "source_sha256": "ed1cdfe456663a38ead7a76220be61d7d788245fb937f6a08e07eabdf1553232",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 1.577565046000018,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 1.6763806343078613e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "9033aee453f764fe0bf9783ce016279ba3aa6b49d588a0d6297a033e82c59db7"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/htdemucs/1622914/C-vocal.wav",
+              "sha256": "1ba6accd5e39b99febbedceae606d2364b52880f7106fc95736375966883cf6b",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/htdemucs/1622914/C-accompaniment.wav",
+              "sha256": "d3f6917d8f8fbbfed6b889d179eac37ac82ffabf7a5834d498a754b82b6b7129",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1622914",
+          "arm": "X",
+          "source_sha256": "231ba4a0e9ceb18d7079ea318ed1b69113c68f561d628e194cc1ba385f65e44b",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 1.5858343900000023,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 2.7008354663848877e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "a305a555e0a73e7cd352b400583c8f16d0249fd67aa4d300a4958086f3cda40b"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/htdemucs/1622914/X-vocal.wav",
+              "sha256": "1d4c25a0803a0f29ce886367be510e6c69f6593f04c3a85d14dc7432ed2100d2",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/htdemucs/1622914/X-accompaniment.wav",
+              "sha256": "87c3ef41783f48d5e30f9cc635f3116a951b2f42b11f69ed2c8bbb32f4403741",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        }
+      ],
+      "peak_allocated_bytes": 653499904,
+      "peak_reserved_bytes": 840957952
+    },
+    {
+      "model": "scnet_small",
+      "settings": {
+        "model": "scnet_small",
+        "seed": 20261118,
+        "precision": "float32",
+        "batch_size": 1,
+        "shifts": 0,
+        "tta": false,
+        "tf32": false,
+        "cudnn_benchmark": false,
+        "sample_rate": 44100,
+        "output_clamp": false,
+        "device": "cuda:0",
+        "checkpoint_container": [],
+        "tensors": 372,
+        "strict": true,
+        "normalization": "mono_mean_std",
+        "overlap": 0.5,
+        "segment": 20,
+        "split": true,
+        "accompaniment": "input_mixture_minus_unchanged_native_vocal",
+        "sources": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
+        "config": {
+          "sources": [
+            "drums",
+            "bass",
+            "other",
+            "vocals"
+          ],
+          "audio_channels": 2,
+          "dims": [
+            4,
+            32,
+            64,
+            128
+          ],
+          "nfft": 4096,
+          "hop_size": 1024,
+          "win_size": 4096,
+          "normalized": true,
+          "band_SR": [
+            0.175,
+            0.392,
+            0.433
+          ],
+          "band_stride": [
+            1,
+            4,
+            16
+          ],
+          "band_kernel": [
+            3,
+            4,
+            16
+          ],
+          "conv_depths": [
+            3,
+            2,
+            1
+          ],
+          "compress": 4,
+          "conv_kernel": 3,
+          "num_dplayer": 6,
+          "expand": 1
+        },
+        "native_accompaniment_policy": "sum_native_nonvocal",
+        "residual_mode": true
+      },
+      "load_s": 0.20138314500002252,
+      "rows": [
+        {
+          "source_id": "1430325",
+          "arm": "C",
+          "source_sha256": "bb4f0f5d70387929ae2c3425a45322dbac074d2441192224f3e9aebdeda11b7c",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 2.3832065959999795,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 5.960464477539063e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "382840cc2b8813f7c3e042d209e63d1eb04d9ac61aef6ada15a9e708725d772f"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/scnet_small/1430325/C-vocal.wav",
+              "sha256": "e49e4d4dc76e1ee686043f1aee3bee80c97f2bb8e016b7e959cc789774facb73",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/scnet_small/1430325/C-accompaniment.wav",
+              "sha256": "16324255772bfc806885bf8707534f25b747a1d66f8aa02223006f2c6f51da4f",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1430325",
+          "arm": "X",
+          "source_sha256": "c081a725d4f694eb7adecdc70982dcb8086dd8b3aa1f76922bdb8b647dfe7013",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 1.2722228350000364,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 2.9802322387695312e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "ae68e3303241c1c125ff6710194fc0fe9e90062a53bc3936b84c70b8a953e1ae"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/scnet_small/1430325/X-vocal.wav",
+              "sha256": "9277e229bdcde2262f9b8b7d9e65240464931e68e60932a286968553cf2c3f81",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/scnet_small/1430325/X-accompaniment.wav",
+              "sha256": "09f24f6108d09218482b6afc0bb4b0507f2272d763121e97994eb22d10011065",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1622914",
+          "arm": "C",
+          "source_sha256": "ed1cdfe456663a38ead7a76220be61d7d788245fb937f6a08e07eabdf1553232",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 1.2873880880000002,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 1.4901161193847656e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "9033aee453f764fe0bf9783ce016279ba3aa6b49d588a0d6297a033e82c59db7"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/scnet_small/1622914/C-vocal.wav",
+              "sha256": "f72ed5c307e9d8c1c690e1ea6658302d4632ea5725260c34f2dfad47c08b3d10",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/scnet_small/1622914/C-accompaniment.wav",
+              "sha256": "751052223ff2b353d3357cba2a1df6c71673ff564a5b4cfca179bc7d953a8576",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1622914",
+          "arm": "X",
+          "source_sha256": "231ba4a0e9ceb18d7079ea318ed1b69113c68f561d628e194cc1ba385f65e44b",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 1.2723276149999947,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 1.4901161193847656e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "a305a555e0a73e7cd352b400583c8f16d0249fd67aa4d300a4958086f3cda40b"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/scnet_small/1622914/X-vocal.wav",
+              "sha256": "56df92c0a105ce56468fc72d315acffa80ed6695784ff9dd83d2fdbb01bb176a",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/scnet_small/1622914/X-accompaniment.wav",
+              "sha256": "ae8e776b2f217c8cc99b6bbd4ab1602c507e2566a6245a052efaf492a0af34f6",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        }
+      ],
+      "peak_allocated_bytes": 881402880,
+      "peak_reserved_bytes": 1478492160
+    },
+    {
+      "model": "melband_kj",
+      "settings": {
+        "model": "melband_kj",
+        "seed": 20261118,
+        "precision": "float32",
+        "batch_size": 1,
+        "shifts": 0,
+        "tta": false,
+        "tf32": false,
+        "cudnn_benchmark": false,
+        "sample_rate": 44100,
+        "output_clamp": false,
+        "device": "cuda:0",
+        "checkpoint_container": [],
+        "tensors": 684,
+        "strict": true,
+        "normalization": "none_per_pinned_config",
+        "chunk_size": 352800,
+        "num_overlap": 2,
+        "fade_size": 35280,
+        "reflect_border": 176400,
+        "accompaniment": "input_mixture_minus_unchanged_native_vocal",
+        "sources": [
+          "vocals",
+          "residual_accompaniment"
+        ],
+        "config": {
+          "dim": 384,
+          "depth": 6,
+          "stereo": true,
+          "num_stems": 1,
+          "time_transformer_depth": 1,
+          "freq_transformer_depth": 1,
+          "num_bands": 60,
+          "dim_head": 64,
+          "heads": 8,
+          "attn_dropout": 0,
+          "ff_dropout": 0,
+          "flash_attn": true,
+          "dim_freqs_in": 1025,
+          "sample_rate": 44100,
+          "stft_n_fft": 2048,
+          "stft_hop_length": 441,
+          "stft_win_length": 2048,
+          "stft_normalized": false,
+          "mask_estimator_depth": 2,
+          "multi_stft_resolution_loss_weight": 1.0,
+          "multi_stft_resolutions_window_sizes": [
+            4096,
+            2048,
+            1024,
+            512,
+            256
+          ],
+          "multi_stft_hop_size": 147,
+          "multi_stft_normalized": false
+        },
+        "native_accompaniment_policy": "mixture_minus_vocal",
+        "residual_mode": true
+      },
+      "load_s": 5.203447035000011,
+      "rows": [
+        {
+          "source_id": "1430325",
+          "arm": "C",
+          "source_sha256": "bb4f0f5d70387929ae2c3425a45322dbac074d2441192224f3e9aebdeda11b7c",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 12.05581669899999,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 5.960464477539063e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "382840cc2b8813f7c3e042d209e63d1eb04d9ac61aef6ada15a9e708725d772f"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/melband_kj/1430325/C-vocal.wav",
+              "sha256": "29064b7fae9f5335bda5ae84fcb42880d5261d68919b911584b1c4e5ae7a9863",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/melband_kj/1430325/C-accompaniment.wav",
+              "sha256": "8b146445d30732f2be1fb41a94bc87671dea18977ee9382b289484403b15dca9",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1430325",
+          "arm": "X",
+          "source_sha256": "c081a725d4f694eb7adecdc70982dcb8086dd8b3aa1f76922bdb8b647dfe7013",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 11.979002879000006,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 2.9802322387695312e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "ae68e3303241c1c125ff6710194fc0fe9e90062a53bc3936b84c70b8a953e1ae"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/melband_kj/1430325/X-vocal.wav",
+              "sha256": "cf4322e3579b6b7d148ba61a800d59a9f56f9d122f854f119dda3992492162d1",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/melband_kj/1430325/X-accompaniment.wav",
+              "sha256": "7259c113eb9964bfc502a6d827129ee03e6e640ed4fa0c472d8dafdec689e79c",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1622914",
+          "arm": "C",
+          "source_sha256": "ed1cdfe456663a38ead7a76220be61d7d788245fb937f6a08e07eabdf1553232",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 12.085879515999977,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 2.2351741790771484e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "9033aee453f764fe0bf9783ce016279ba3aa6b49d588a0d6297a033e82c59db7"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/melband_kj/1622914/C-vocal.wav",
+              "sha256": "de901870039f7a0ef6106a3e29f8f8c325c66a85b35f34eca5f12e974371e90b",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/melband_kj/1622914/C-accompaniment.wav",
+              "sha256": "a796985f49c2e1cb0ea93d965eee72e6f3c1c7d7a99dd6709a141ab1b2834c1b",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        },
+        {
+          "source_id": "1622914",
+          "arm": "X",
+          "source_sha256": "231ba4a0e9ceb18d7079ea318ed1b69113c68f561d628e194cc1ba385f65e44b",
+          "input_frames": 1323000,
+          "evaluated_frames": 1320960,
+          "wall_s": 12.245447387000013,
+          "control": {
+            "native_vocal_unchanged": true,
+            "reconstruction_max_absolute_error": 1.4901161193847656e-08,
+            "reconstruction_interpretation": "Floating-point algebraic control, not separator quality",
+            "input_array_sha256": "a305a555e0a73e7cd352b400583c8f16d0249fd67aa4d300a4958086f3cda40b"
+          },
+          "outputs": {
+            "vocal": {
+              "path": "stems/melband_kj/1622914/X-vocal.wav",
+              "sha256": "c31e629c66ad3b5331474b9f70e1b80fa7f2965c571a4a505d17428842e17205",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            },
+            "accompaniment": {
+              "path": "stems/melband_kj/1622914/X-accompaniment.wav",
+              "sha256": "df517eb8abd011338130ccb2e0b274dd6716ea877ce66ad6dd34e061e6f5f3b8",
+              "frames": 1320960,
+              "sample_rate": 44100,
+              "channels": 2
+            }
+          }
+        }
+      ],
+      "peak_allocated_bytes": 1841500160,
+      "peak_reserved_bytes": 2376073216
+    }
+  ],
+  "source_bundle_sha256": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c",
+  "pin_sha256": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c",
+  "runtime": {
+    "python": "3.13.16",
+    "packages": {
+      "numpy": "2.1.3",
+      "scipy": "1.16.3",
+      "librosa": "0.11.0",
+      "torch": "2.11.0+cu130",
+      "torchaudio": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "soundfile": "0.14.0",
+      "pandas": "2.3.3",
+      "scikit-image": "0.25.2",
+      "transformers": "4.57.1",
+      "diffusers": "0.35.1",
+      "accelerate": "1.11.0",
+      "huggingface-hub": "0.36.0",
+      "tokenizers": "0.22.1",
+      "safetensors": "0.8.0",
+      "audiobox-aesthetics": "0.0.4",
+      "laion-clap": "1.1.7",
+      "torchlibrosa": "0.1.0",
+      "timm": "1.0.22",
+      "submitit": "1.5.3",
+      "pyloudnorm": "0.1.1",
+      "sentencepiece": "0.2.1"
+    },
+    "device_for_metrics": "cpu",
+    "threads": 2,
+    "metric_calls": 0,
+    "setup_verified": true
+  },
+  "packages": {
+    "demucs": "4.0.1",
+    "einops": "0.8.1",
+    "beartype": "0.14.1",
+    "rotary-embedding-torch": "0.3.5"
+  },
+  "gpu": "Tesla T4",
+  "used_gpus": 1,
+  "gpu_h": null,
+  "gpu_hours_scope": "One visible T4 used; full Kaggle reservation duration unavailable",
+  "setup_s": 37.56257444100001,
+  "wall_s": 115.06802842599998,
+  "metric_calls": 0,
+  "training_steps": 0,
+  "official_split": "train",
+  "prior_saved_stem_parity": "NOT_VALIDATED",
+  "scope": "Execution and unchanged native vocal mapping; residual identity is not quality evidence"
+}

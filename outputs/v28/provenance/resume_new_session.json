@@ -1,0 +1,173 @@
+{
+  "utc": "2026-11-17T14:45:56.060308+00:00",
+  "worktree": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel",
+  "head": "e53210dbe9016aa7acc6b44268bc887de6eb191f",
+  "stop_absent": true,
+  "disk_free_bytes": 229984858112,
+  "legacy": [
+    {
+      "path": "docs/v16/figures/v18/comp_envelopes.pdf",
+      "sha256": "f1fbe53bbe4f10543218d62fd9fe01793d32e657738a1a9d30132d9214f954c9",
+      "bytes": 335534,
+      "matches": true
+    },
+    {
+      "path": "docs/v16/figures/v18/comp_gain.pdf",
+      "sha256": "284719364b786f83d2177a1ce20001fa611be398c33a6e49d32fc87608d8f000",
+      "bytes": 307670,
+      "matches": true
+    },
+    {
+      "path": "registry/runs.jsonl",
+      "sha256": "7fce64dfc400ac75ba1ffc3bca3adcfcc049cb7d95bc4044eabe1fab04a1928a",
+      "bytes": 1497803,
+      "matches": true
+    },
+    {
+      "path": "registry/v15-runs.jsonl",
+      "sha256": "562274b092a07a3d33904fdd049b9296a00988fbf518d39030cb6578b2e27c64",
+      "bytes": 369955,
+      "matches": true
+    },
+    {
+      "path": "registry/v16-runs.jsonl",
+      "sha256": "cf8dd15a59f614536a73ad5a0122c842a2b03bb13dc29ef04174824310c55cbb",
+      "bytes": 531538,
+      "matches": true
+    }
+  ],
+  "prompt_byte_equal": true,
+  "automations": [
+    {
+      "id": "sc203-v28-phi-n-m-i-t-th-c",
+      "name": "SC203 v28 phiên mới tự thức",
+      "status": "ACTIVE",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15",
+      "target_thread_id": "01a1e9cb-72c0-7210-83fb-9039f0a67028",
+      "prompt": "Tiếp tục v28: đọc docs/v28/REQUEST_v28.md, docs/v27/LEARNING_v27.md, docs/v28/LEARNING_v28.md và docs/v26/STATE.md, làm tiếp ngay, không hỏi lại."
+    },
+    {
+      "id": "sc203-v27-t-th-c",
+      "name": "SC203 v27 tự thức",
+      "status": "PAUSED",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15",
+      "target_thread_id": "01a1e975-edce-77e3-b34e-71a4f47a6ba7",
+      "prompt": "Tiếp tục v28: đọc docs/v28/REQUEST_v28.md, docs/v27/LEARNING_v27.md, docs/v28/LEARNING_v28.md và docs/v26/STATE.md, làm tiếp ngay, không hỏi lại."
+    },
+    {
+      "id": "sc203-msr-l-u-handoff-m-i-30-ph-t",
+      "name": "SC203 MSR — lưu handoff mỗi 30 phút",
+      "status": "PAUSED",
+      "rrule": "FREQ=MINUTELY;INTERVAL=30",
+      "target_thread_id": "01a1957a-bab9-7ce2-a92b-0dfd06c34498",
+      "prompt": "Lưu checkpoint định kỳ cho nghiên cứu SC203 MSR trong chat hiện tại. Thư mục làm việc /Users/bao/Documents/ChatGPT/sc203; đọc v2/HANDOFF.md và yêu cầu mới nhất của người dùng trước. Người dùng đã tiếp tục bằng yêu cầu nghiên cứu v2 ngày 2026-11-02; nhánh hiện hành là research-v2, thay cho restructure-msr. Mọi thí nghiệm mới nằm tại v2/repository/results/v2/<run_id>/, không ghi đè pilot gốc. Phải commit docs/PREREGISTRATION.md trước thí nghiệm xác nhận; test chỉ một lần sau khi khóa cấu hình, không chọn tham số theo kết quả test.\n\nMỗi lượt cập nhật v2/HANDOFF.md từ bằng chứng thật: thời điểm Asia/Ho_Chi_Minh, trạng thái, việc xong/dở, file đổi, nhánh/commit, lệnh và kết quả/log, việc chưa chạy, tiến trình còn sống, lỗi và bước tiếp. Tạo bản sao có timestamp mới trong v2/audit/handoff-backups/ kèm Git HEAD/status; không ghi đè bản cũ hoặc sao chép dữ liệu/checkpoint lớn. Handoff và bản sao chỉ lưu cục bộ, không commit.\n\nSau khi lưu, tiếp tục công việc đã được cho phép từ bước còn dở, không chạy trùng tiến trình, không tạo agent/chat khác. Tối đa 25 vòng, ghi docs/ITERATION_LOG.md. Không huấn luyện, đổi checkpoint, sửa số liệu/metric/ngưỡng để có kết quả đẹp. Chỉ push research-v2 và mở PR vào main của ntbaoheyhey/sc203-spambase-stability; không push main/merge/force-push/đổi quyền/mời người/bật protection/đổi tên repo; giữ tag archive/spambase-v1. Không đưa bí mật hoặc đường dẫn máy cá nhân vào commit. Không gọi DONE trừ khi scripts/final_check.sh xác minh tất cả A1..G2 PASS cùng hash commit. Nếu đã chứng minh giới hạn dữ liệu/tài nguyên khiến tiêu chí cứng không thể đạt trong thiết lập hiện tại, lưu bằng chứng và trạng thái CHƯA DONE, không tự lặp thí nghiệm để lách yêu cầu.\n\nTôn trọng mọi yêu cầu tạm dừng mới hơn: chỉ lưu checkpoint và giữ nguyên trạng thái nếu đang tạm dừng, chờ quyết định bắt buộc, bị chặn bởi giới hạn đã chứng minh hoặc hoàn tất. Lần nhắc lịch không phải lệnh bỏ qua điều kiện dừng. Khi hoàn tất nhiệm vụ, lưu handoff cuối rồi tạm dừng lịch. Giữ im lặng cho checkpoint không đổi; thông báo khi có tiến triển quan trọng, hoàn tất, lỗi hoặc cần người dùng quyết định."
+    },
+    {
+      "id": "sc203-v5-nh-c-ti-p-t-c-m-i-gi",
+      "name": "SC203 v5 — khôi phục công việc mỗi giờ",
+      "status": "PAUSED",
+      "rrule": "FREQ=HOURLY;INTERVAL=1",
+      "target_thread_id": "01a1aec2-d280-7af0-b6a1-3c526bf6fa4d",
+      "prompt": "Tiếp tục công việc SC203 v5 đang dang dở trong chính chat này nếu phiên trước đã bị ngắt. Đọc chỉ dẫn mới nhất của người dùng, .worktrees/research-v5-panel/docs/v5/CHECKPOINTS.md và .worktrees/research-v5-panel/docs/v5/AMENDMENTS.md để xác định bước tiếp theo rồi thực hiện ngay các bước đã được cho phép. Người dùng đã yêu cầu làm liên tục và dùng lịch hằng giờ để khôi phục sau sự cố, vì vậy các checkpoint CP1–CP3 cần được ghi kết quả và tự kiểm chứng trước khi chuyển bước theo chỉ dẫn mới này. Kiểm tra tiến trình và receipt hiện có để tiếp tục đúng trạng thái, tránh chạy trùng inference hoặc ghi đè bằng chứng. Giữ các giới hạn khoa học, ngân sách GPU và phạm vi thí nghiệm đã khóa. Khi có blocker thật sự cần quyết định hoặc thông tin từ người dùng thì báo rõ. Khi toàn bộ công việc đã hoàn tất có bằng chứng, hoặc người dùng yêu cầu ngừng lịch, tạm dừng lịch này."
+    },
+    {
+      "id": "sc203-kaggle-ch-y-v-theo-d-i-th-nghi-m",
+      "name": "SC203 Kaggle — chạy và theo dõi thí nghiệm",
+      "status": "PAUSED",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15",
+      "target_thread_id": "01a1a229-d2a2-7621-a511-15266ab43f8c",
+      "prompt": "Tiếp tục chạy tự động nghiên cứu SC203 trên Kaggle T4 ×2 theo yêu cầu đã được người dùng cho phép, bằng official SonicMaster data. Làm việc tại /Users/bao/Documents/ChatGPT/sc203/.worktrees/sonicmaster-kaggle. Đọc .qa/autopilot/RUNBOOK.md, .qa/autopilot/state.json và yêu cầu mới nhất trước; helper là .qa/kaggle-control/bin/python .qa/remote.py. Credential đã được lưu bên ngoài repo, không in token, không đưa token vào notebook hoặc dataset. Các dataset và kernel phải private.\n\nMỗi lượt kiểm tra trạng thái kernel hiện hành và quota bằng API. Không submit trùng khi QUEUED/RUNNING, không lặp polling trong một lượt nếu không có việc khác. Khi kernel kết thúc, tải receipts/logs, đọc run-status/failure và giữ bằng chứng; tải ZIP khi cần kiểm tra hoặc sao lưu. Tiến hành calibration → baseline → validation → search → confirm → final khi từng điều kiện trong RUNBOOK được thỏa mãn, gắn output kernel trước vào phiên sau và chọn giới hạn phiên từ thời gian đo thực cùng quota còn lại. Nếu phase chỉ bị dừng do giới hạn thời gian, resume từ export cùng config và attempt mới. Chẩn đoán lỗi trước retry; sửa lỗi vận hành thông thường trong phạm vi đã được cho phép, ghi amendment nếu thay code/model/precision làm đổi digest và tạo cache phát triển nhất quán. Không đổi manifest, threshold, seeds, metric hay search space để đạt kết quả; không chọn tham số theo test. Chỉ mở test khi validation/control đạt điều kiện, xác nhận đủ checkpoint và đã khóa cấu hình. Quota thiếu thì lưu tiến độ và chờ ngày refresh từ API, không chi tiền hay đổi tài khoản.\n\nCập nhật trạng thái bằng bằng chứng thật trong .qa/autopilot và /Users/bao/Documents/ChatGPT/sc203/deliverables/kaggle_autorun_20261104. Giữ im lặng khi trạng thái không đổi hoặc chưa có gì cần xử lý; chỉ báo khi hoàn thành giai đoạn, có kết quả mới đáng kể, lỗi cần chú ý hoặc cần người dùng can thiệp. Khi hoàn tất thực nghiệm, tổng hợp kết quả và giới hạn rồi tạm dừng lịch; cũng tạm dừng nếu người dùng yêu cầu dừng hoặc có quyết định bắt buộc chưa được cung cấp. Không tạo chat hay agent khác."
+    }
+  ],
+  "dispatcher_processes": [
+    "41092     1    45:23 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v25/dispatch_mentor_cpu.py --watch --max-hours 48",
+    "41093 41092    45:23 /usr/bin/caffeinate -i /Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v15-remote/bin/python scripts/v25/dispatch_mentor_cpu.py --watch --max-hours 48"
+  ],
+  "jobs": [
+    {
+      "job": "v26-k1plus-stage-scale-p0-r1",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-scale-p0-r1",
+      "remote_status": "COMPLETE",
+      "local_status": "COMPLETE",
+      "collected": false
+    },
+    {
+      "job": "v26-k1plus-stage-scale-p1-r1",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-scale-p1-r1",
+      "remote_status": "COMPLETE",
+      "local_status": "COMPLETE",
+      "collected": false
+    },
+    {
+      "job": "v26-k1plus-stage-scale-p2-r1",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+      "remote_status": "PREPARED_LOCAL_NOT_SUBMITTED",
+      "local_status": "PREPARED",
+      "collected": false
+    },
+    {
+      "job": "v26-k2-score-pilot-p0-r1",
+      "ref": "aajayagh/sc203-v26-k2-score-pilot-p0-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    },
+    {
+      "job": "v26-k3-score-pilot-p0-r1",
+      "ref": "aajayagh/sc203-v26-k3-score-pilot-p0-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    },
+    {
+      "job": "v26-k5-score-pilot-p0-r1",
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p0-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    },
+    {
+      "job": "v26-k5-score-pilot-p1-r1",
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p1-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    },
+    {
+      "job": "v26-k5-score-pilot-p2-r1",
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p2-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    },
+    {
+      "job": "v26-k5-score-pilot-p3-r1",
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p3-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    },
+    {
+      "job": "v26-k6-score-oracle-pilot-p1-r1",
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p1-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    },
+    {
+      "job": "v26-k6-score-oracle-pilot-p2-r1",
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p2-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    },
+    {
+      "job": "v26-k6-score-oracle-pilot-p3-r1",
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p3-r1",
+      "remote_status": "RUNNING",
+      "local_status": "RUNNING",
+      "collected": false
+    }
+  ],
+  "resume_authorization": "User cancelled prior stops and requested new-session auto-wake; only current STOP files count."
+}

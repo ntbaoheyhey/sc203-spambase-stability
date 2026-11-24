@@ -1,0 +1,65 @@
+{
+  "utc": "2026-11-08T08:04:03.245531+00:00",
+  "id": "1932941_deg4",
+  "source_id": "1932941",
+  "role": "baseline",
+  "v11_split": "test",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.5510853799510455,
+    "mr_stft": 0.856403143140152,
+    "lsd": 14.106223950057098,
+    "si_sdr": 0.2392535608386115,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.0014542331919074059,
+    "attributes": {
+      "xband": 0.02225292245614663
+    },
+    "pq": 7.9252190589904785
+  },
+  "intermediate": {
+    "xband": {
+      "estimate": [
+        0.10483072791620812,
+        0.6161247495366171,
+        0.15152432566007193,
+        0.09213244064317076,
+        0.0126571546652393,
+        0.009347450309508894,
+        0.007740849479967792,
+        0.005642034222942372,
+        2.6756627371546193e-07
+      ],
+      "target": [
+        0.11067865079078731,
+        0.496953765049063,
+        0.20141762430111404,
+        0.16771945786601497,
+        0.005669372391217159,
+        0.0038060064369885233,
+        0.008562396043741144,
+        0.005192716705280346,
+        1.0415793379652317e-08
+      ]
+    }
+  },
+  "embedding_sha256": "ec8c6d9188d45e34833c2a24d1d8c47b15ea4241333b32b025b223bdc31edcb4",
+  "waveform_pcm_sha256": "a4877a10ff87a0cc08d8ed27c13b31b1b9b968907e7ad4dd79dea78a63254127",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s1/1932941_deg4/audio.npy",
+    "sha256": "498fb4cb0360dceb6ca8e4f9de23c910ad275e0079e7315998d330a15bb62465"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "9fc54d2d06179223bdb80516186c67363c851146ec00f38e2bcae53836cb14b6",
+    "canonical_pcm_sha256": "9fc54d2d06179223bdb80516186c67363c851146ec00f38e2bcae53836cb14b6",
+    "channel_adapter": "identity"
+  },
+  "independent": null
+}

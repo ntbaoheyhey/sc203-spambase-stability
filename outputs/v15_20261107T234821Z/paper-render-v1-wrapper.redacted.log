@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "<HOME><RUNTIME_PATH>", line 523, in open_for_read
+    return open_for_read_by_name(name,mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 463, in open_for_read_by_name
+    return open(name,mode)
+           ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<HOME><RUNTIME_PATH>'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<HOME><RUNTIME_PATH>", line 530, in open_for_read
+    return BytesIO((datareader if name[:5].lower()=='data:' else rlUrlRead)(name))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 476, in rlUrlRead
+    return urlopen(name).read()
+           ^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 499, in open
+    req = Request(fullurl, data)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 318, in __init__
+    self.full_url = url
+    ^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 344, in full_url
+    self._parse()
+  File "<HOME><RUNTIME_PATH>", line 373, in _parse
+    raise ValueError("unknown url type: %r" % self.full_url)
+ValueError: unknown url type: '<HOME><RUNTIME_PATH>'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<HOME><RUNTIME_PATH>", line 159, in TTFOpenFile
+    f = open_for_read(fn,'rb')
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 532, in open_for_read
+    raise IOError('Cannot open resource "%s"' % name)
+OSError: Cannot open resource "<HOME><RUNTIME_PATH>"
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 101, in <module>
+    main()
+  File "<WORKTREE><RUNTIME_PATH>", line 30, in main
+    pdfmetrics.registerFont(TTFont(label,str(fonts/('DejaVuSans'+suffix+'.ttf'))))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 1207, in __init__
+    self.face = TTFontFace(filename, validate=validate, subfontIndex=subfontIndex)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 1088, in __init__
+    TTFontFile.__init__(self, filename, validate=validate, subfontIndex=subfontIndex)
+  File "<HOME><RUNTIME_PATH>", line 447, in __init__
+    TTFontParser.__init__(self, file, validate=validate,subfontIndex=subfontIndex)
+  File "<HOME><RUNTIME_PATH>", line 183, in __init__
+    self.readFile(file)
+  File "<HOME><RUNTIME_PATH>", line 259, in readFile
+    self.filename, f = TTFOpenFile(f)
+                       ^^^^^^^^^^^^^^
+  File "<HOME><RUNTIME_PATH>", line 169, in TTFOpenFile
+    raise TTFError('Can\'t open file "%s"' % fn)
+reportlab.pdfbase.ttfonts.TTFError: Can't open file "<HOME><RUNTIME_PATH>"

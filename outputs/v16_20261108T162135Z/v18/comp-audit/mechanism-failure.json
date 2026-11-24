@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-09T22:30:58.318250+00:00",
+  "status": "DIAGNOSED_DIAGNOSTIC_ONLY_FAILURE",
+  "error": "AssertionError comparing reconstructed float hash at comp_audit.py:188",
+  "cause": "Diagnostic hashed naked array bytes; canonical raw_array_bytes hashes the NPY container including header.",
+  "evidence": "scripts/v16/lossless_float_archive.py:16-24; PCM hash assertion immediately before failed assertion passed.",
+  "fix": "Use unchanged canonical raw_array_bytes; add NPY roundtrip synthetic check; retain failed directory and write new diagnostic receipts to comp-audit-v2.",
+  "official_metric_calls": 0,
+  "trial_changes": 0,
+  "controller_interrupted": false,
+  "cpu_seconds_unmeasured": true
+}

@@ -1,0 +1,209 @@
+{
+  "utc": "2026-11-20T02:57:18.898190+00:00",
+  "status": "PARTIAL_FAD_INTAKE_UNRESOLVED_POINT_MISMATCHES",
+  "commit": "64e0c66e20dd42d81e11e727d841583bdb2958fc",
+  "report_path": "docs/lanes/c3/FAD_VERIFICATION.md",
+  "report_sha256": "8ebb26432f690739ec40e55c04b0edfd1b08aa5d99c8058b988560aede2b4a08",
+  "proof_path": "outputs/lanes/c3/provenance/fad_verified.json",
+  "proof_sha256": "a51745b1acdd13ffb828613aeef6b3df7cc933bb0c74da5d6bbe49679a24f4c0",
+  "results": [
+    {
+      "study": "k1",
+      "mode": "raw",
+      "kernel_ref": "vanthinhh/sc203-c3-fad-k1-raw-r1",
+      "manifest_path": "outputs/lanes/c3/jobs/c3-fad-k1-raw-r1/manifest.json",
+      "manifest_sha256": "70d09a33e6e8cd3dca40985e9aa9655c81abd82761366bf393e1f365ab8f5307",
+      "result_path": "outputs/lanes/c3/jobs/c3-fad-k1-raw-r1/collected/c3-fad/result.json",
+      "result_sha256": "56ce84261c7a86056caf7ce30799dba8e15059f02c14f27b5fa28072c12a9259",
+      "submission_commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+      "n": 64,
+      "comparisons": [
+        {
+          "contrast": "S_on-S_off",
+          "mean": -0.005219161563333463,
+          "expected_mean": -0.005217892543606273,
+          "point_status": "MISMATCH",
+          "point_abs_difference": 1.2690197271902903e-06,
+          "ci95": [
+            -0.013907926360839004,
+            0.0020597729218004455
+          ],
+          "expected_ci95": [
+            -0.013907926360839607,
+            0.002059772921801427
+          ],
+          "ci_status": "MATCH_WITHIN_MC",
+          "endpoint_mc_sd": [
+            0.00012925405155264822,
+            0.00014697075038777265
+          ],
+          "three_mc_se_tolerance": [
+            0.000548378498092279,
+            0.0006235440854116168
+          ],
+          "ci_abs_difference": [
+            6.036837696399289e-16,
+            9.814198065338786e-16
+          ],
+          "ni_upper_pass": true
+        }
+      ]
+    },
+    {
+      "study": "k1",
+      "mode": "aligned",
+      "kernel_ref": "vanthinhh/sc203-c3-fad-k1-aligned-r1",
+      "manifest_path": "outputs/lanes/c3/jobs/c3-fad-k1-aligned-r1/manifest.json",
+      "manifest_sha256": "0220605bf138751ee036a24765acd8ca288c67d4b46aaf613f4858abaf750d1a",
+      "result_path": "outputs/lanes/c3/jobs/c3-fad-k1-aligned-r1/collected/c3-fad/result.json",
+      "result_sha256": "e2a660589a71098e87afe658edbe80506e5bf2e6d5348d6989d6ddb97adc0b69",
+      "submission_commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+      "n": 64,
+      "comparisons": [
+        {
+          "contrast": "S_on-S_off",
+          "mean": -0.004371149989158329,
+          "expected_mean": -0.004371149989164824,
+          "point_status": "MATCH_INDEPENDENT",
+          "point_abs_difference": 6.494804694057166e-15,
+          "ci95": [
+            -0.013010379056800738,
+            0.002881142757985788
+          ],
+          "expected_ci95": [
+            -0.01301037905680193,
+            0.0028811427579876767
+          ],
+          "ci_status": "MATCH_WITHIN_MC",
+          "endpoint_mc_sd": [
+            0.00011138899196063758,
+            0.00012462720181779754
+          ],
+          "three_mc_se_tolerance": [
+            0.000472583469389404,
+            0.0005287484371540145
+          ],
+          "ci_abs_difference": [
+            1.1917550279960665e-15,
+            1.8886801844697487e-15
+          ],
+          "ni_upper_pass": true
+        }
+      ]
+    },
+    {
+      "study": "h1",
+      "mode": "raw",
+      "kernel_ref": "vanthinhh/sc203-c3-fad-h1-raw-r1",
+      "manifest_path": "outputs/lanes/c3/jobs/c3-fad-h1-raw-r1/manifest.json",
+      "manifest_sha256": "864be381987202536dcb3491f8fad1cb70e02d869ef966efb9f591df2da29a1f",
+      "result_path": "outputs/lanes/c3/jobs/c3-fad-h1-raw-r1/collected/c3-fad/result.json",
+      "result_sha256": "1c943d998fbc5fe2d7c40476be5849cf8532099ec7e0097fb4f020a204b29a91",
+      "submission_commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+      "n": 64,
+      "comparisons": [
+        {
+          "contrast": "P5_minus_S_off",
+          "mean": -0.0013536188531659832,
+          "expected_mean": -0.0013531516852857695,
+          "point_status": "MISMATCH",
+          "point_abs_difference": 4.671678802137258e-07,
+          "ci95": [
+            -0.008967252225501774,
+            0.005101394885836183
+          ],
+          "expected_ci95": [
+            -0.00896725222550016,
+            0.0051013948858369945
+          ],
+          "ci_status": "MATCH_WITHIN_MC",
+          "endpoint_mc_sd": [
+            0.0001266814433019593,
+            0.0001004913329292041
+          ],
+          "three_mc_se_tolerance": [
+            0.0005374638456558875,
+            0.0004263486177882914
+          ],
+          "ci_abs_difference": [
+            1.6132928326584306e-15,
+            8.118505867571457e-16
+          ],
+          "ni_upper_pass": true
+        }
+      ]
+    },
+    {
+      "study": "h1",
+      "mode": "aligned",
+      "kernel_ref": "vanthinhh/sc203-c3-fad-h1-aligned-r1",
+      "manifest_path": "outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/manifest.json",
+      "manifest_sha256": "7ca2dfdb2c0dc3cf787f1fb03099af8fd6c189181eefb1f1d75485b5d611c553",
+      "result_path": "outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/collected/c3-fad/result.json",
+      "result_sha256": "0eff3ba9cc5842bb4e945c708aa554a8c7dd8d32482d331676942724e621787e",
+      "submission_commit": "b4815782254b4bc0f667b719122b1174da41bec3",
+      "n": 64,
+      "comparisons": [
+        {
+          "contrast": "P5_minus_S_off",
+          "mean": -0.0005840675238429904,
+          "expected_mean": -0.0005832980469323568,
+          "point_status": "MISMATCH",
+          "point_abs_difference": 7.694769106336707e-07,
+          "ci95": [
+            -0.008296434142944065,
+            0.005832406119230824
+          ],
+          "expected_ci95": [
+            -0.008296434142943912,
+            0.005832406119232464
+          ],
+          "ci_status": "MATCH_WITHIN_MC",
+          "endpoint_mc_sd": [
+            0.00013732472855057228,
+            7.828308058553976e-05
+          ],
+          "three_mc_se_tolerance": [
+            0.0005826194806962694,
+            0.0003321269828052488
+          ],
+          "ci_abs_difference": [
+            1.5265566588595902e-16,
+            1.6401810465360711e-15
+          ],
+          "ni_upper_pass": true
+        }
+      ]
+    }
+  ],
+  "third_calculations": [
+    {
+      "manifest_path": "outputs/lanes/c3/jobs/c3-fad-third-h1-raw-r1/manifest.json",
+      "kernel_ref": "vanthinhh/sc203-c3-fad-third-h1-raw-r1",
+      "committed_status": "RUNNING",
+      "committed_outputs": 0
+    },
+    {
+      "manifest_path": "outputs/lanes/c3/jobs/c3-fad-third-h1-aligned-r1/manifest.json",
+      "kernel_ref": "vanthinhh/sc203-c3-fad-third-h1-aligned-r1",
+      "committed_status": "COMPLETE",
+      "committed_outputs": 0
+    },
+    {
+      "manifest_path": "outputs/lanes/c3/jobs/c3-fad-third-k1-raw-r1/manifest.json",
+      "kernel_ref": "vanthinhh/sc203-c3-fad-third-k1-raw-r1",
+      "committed_status": "PREPARED",
+      "committed_outputs": 0
+    }
+  ],
+  "third_calculation_result_bytes_verified": false,
+  "inbox_h1_third_claim": "C1-010 ACK from C3 at 2026-11-20T02:50:41.945344+00:00; not accepted as committed evidence",
+  "point_mismatches": 3,
+  "ci_mc_matches": 4,
+  "full_five_gate_win_independently_verified": false,
+  "tolerance_changed": false,
+  "estimator_changed": false,
+  "verdict_changed": false,
+  "metric_calls_local": 0,
+  "bootstrap_calls_local": 0
+}

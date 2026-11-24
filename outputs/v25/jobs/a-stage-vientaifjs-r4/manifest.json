@@ -1,0 +1,92 @@
+{
+  "account": "vientaifjs",
+  "kernel_ref": "vientaifjs/sc203-v25-a-stage-vientaifjs-r4",
+  "code_commit": "a6fea4a2be8e13778032ca1dcc9459bf406242ef",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-pcm-identity-r2/collected/a-identity/result.json",
+      "sha256": "54f6da86d85fe8cbdf89fb65eca0bf0ecd14b77dee4eb07a258254fb3659bc92"
+    },
+    {
+      "ref": "outputs/v25/provenance/wheels_vientaifjs.json",
+      "sha256": "d721909acbda5c766cf6a3d16f9d6ffba091cac334bb3d9ce024f273030ef244"
+    },
+    {
+      "ref": "outputs/v25/provenance/a_checkpoint_vientaifjs.json",
+      "sha256": "ef8c13b13d5be5a51faf76f51922ab81ca48fdf6fa270ee607fa7894b9250617"
+    }
+  ],
+  "source_hashes": {
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "a_stage_worker.py": "bf7feaf551b6a735788fd0de9aa7f148444bbf83cb1302fce1ee0f6ddda340f3",
+    "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3",
+    "test_transport_resume.py": "607287163ddf446d9537f21ebf9bd6f4280d2f6293ec9a7b2b2eecb56ca46c77"
+  },
+  "script_sha256": "e84f194d4269837edea7eb430fa32f06e3f887a118ead045cf1b271e26482dd3",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r4/collected/a-stage/network-events.jsonl",
+      "bytes": 1656,
+      "sha256": "815bb6fbd9af3089ce3d9cc02681e689e67961b556bf0d8e4d49cb3eba31e1f0"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r4/collected/a-stage/per_item.jsonl",
+      "bytes": 48151,
+      "sha256": "dba6622d0bafd1d40255a030eea2dd5b3e8899b26f512907b11bfc3ded11c9d5"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r4/collected/k0-stage/result.json",
+      "bytes": 1745,
+      "sha256": "e249b3981aaebd6e7d3521a0951f0e8ab2a6d013b949258b34c61a2e938ab2b2"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r4/collected/transport-tests.log",
+      "bytes": 633,
+      "sha256": "c96b3e6c11202464e523eeee73e8dedae5fc9cbae6f26700528e443f142799da"
+    }
+  ],
+  "start_utc": "2026-11-15T14:53:44.632817+00:00",
+  "end_utc": "2026-11-15T15:08:24.702925+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP502/503 after five bounded attempts for 2068845_deg2",
+  "timeout_s": 3600,
+  "attempt": 4,
+  "created_utc": "2026-11-15T14:52:37.454141+00:00",
+  "result_path": "a-stage/result.json",
+  "collect_roots": [
+    "a-stage",
+    "k0-stage",
+    "transport-tests.log"
+  ],
+  "collect_paths": [
+    "a-stage/result.json",
+    "a-stage/per_item.jsonl",
+    "a-stage/network-events.jsonl",
+    "k0-stage/result.json",
+    "transport-tests.log"
+  ],
+  "retry_of": "vientaifjs/sc203-v25-a-stage-vientaifjs-r3",
+  "retry_class": "one_fixed_platform_retry_v25g",
+  "on_failure": "drop_owner_from_Phase_A",
+  "identity_gates_unchanged": true,
+  "submission_commit": "3f438592deb122eb19fe034ac61ea333fc0a9a6d",
+  "version": 1,
+  "kernel_id": 145214400,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T15:08:22.160790+00:00",
+  "failure_class": "PLATFORM_HF_TRANSIENT_EXHAUSTED",
+  "code_failure_attempts": 0,
+  "phase_a_disposition": "DROP_OWNER_AFTER_FIXED_RETRY",
+  "verified_partial_items": 37,
+  "reviewed_utc": "2026-11-15T15:09:44.616160+00:00"
+}

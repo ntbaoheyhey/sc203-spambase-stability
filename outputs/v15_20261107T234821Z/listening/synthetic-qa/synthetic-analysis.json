@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "human_results": false,
+  "analysis": [
+    {
+      "method": "SonicMaster",
+      "reference": "Copy",
+      "mean_difference": 4.992815927209864,
+      "two_way_ci95": [
+        4.842765242772842,
+        5.149955903003504
+      ],
+      "wilcoxon_listener_mean_p": 0.00048828125,
+      "listeners": 12,
+      "sources": 24,
+      "variance_components": {
+        "listener": 0.006704613280947486,
+        "source": 0.038046863272055316,
+        "interaction": 0.40875117394443616
+      },
+      "p_scope": "listener-level signed-rank, conditional on these clips; CI is two-way exploratory bootstrap",
+      "holm_p": 0.00146484375
+    },
+    {
+      "method": "FixedBlend",
+      "reference": "SonicMaster",
+      "mean_difference": -4.981179212302131,
+      "two_way_ci95": [
+        -5.13369494898028,
+        -4.83044461576289
+      ],
+      "wilcoxon_listener_mean_p": 0.00048828125,
+      "listeners": 12,
+      "sources": 24,
+      "variance_components": {
+        "listener": 0.0069132311046114685,
+        "source": 0.029111555410594958,
+        "interaction": 0.4358918923029682
+      },
+      "p_scope": "listener-level signed-rank, conditional on these clips; CI is two-way exploratory bootstrap",
+      "holm_p": 0.00146484375
+    },
+    {
+      "method": "Loudness_DSP",
+      "reference": "SonicMaster",
+      "mean_difference": -4.991402739149467,
+      "two_way_ci95": [
+        -5.124616220932365,
+        -4.855941936720626
+      ],
+      "wilcoxon_listener_mean_p": 0.00048828125,
+      "listeners": 12,
+      "sources": 24,
+      "variance_components": {
+        "listener": 0.0,
+        "source": 0.009699409773742554,
+        "interaction": 0.45622046408159156
+      },
+      "p_scope": "listener-level signed-rank, conditional on these clips; CI is two-way exploratory bootstrap",
+      "holm_p": 0.00146484375
+    }
+  ]
+}

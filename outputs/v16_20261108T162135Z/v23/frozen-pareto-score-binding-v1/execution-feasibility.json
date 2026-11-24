@@ -1,0 +1,50 @@
+{
+  "utc": "2026-11-12T08:00:13.665715+00:00",
+  "original_runtime_receipts": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-dev-source-01-v22/collected/blend-frontier-scored/result.json",
+      "sha256": "1ac980338e8f0e036e26ec063044966e6ad67d25b9f0ba09b4893d261702f785",
+      "wall_seconds": 3265.826164702,
+      "samples": 7
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-dev-source-02-v22/collected/blend-frontier-scored/result.json",
+      "sha256": "056c1e470af439b27de3563f19ce1b3cff14696c494dc8d0d1ef659aa6bb1970",
+      "wall_seconds": 2759.559686822,
+      "samples": 7
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-dev-source-03-v22/collected/blend-frontier-scored/result.json",
+      "sha256": "fd04d7b53fc8d59fa2a4da41ff3d1932bc6a4fc185d2924bdc52981287181515",
+      "wall_seconds": 3009.7764686200003,
+      "samples": 7
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-dev-source-04-v22/collected/blend-frontier-scored/result.json",
+      "sha256": "256e28ae6e60ad363bae990696723e28544d0d3c3cb73590e201408caac58cfe",
+      "wall_seconds": 2493.932978621,
+      "samples": 7
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-dev-source-05-v22/collected/blend-frontier-scored/result.json",
+      "sha256": "357cfb8df8775f064c4d1eaecc5902ea29417a17f4b86c8c8e252877cb9fcdc1",
+      "wall_seconds": 2597.234601763,
+      "samples": 7
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-dev-source-06-v22/collected/blend-frontier-scored/result.json",
+      "sha256": "df84e920399885618cd51e01bfc00518381f6fad9f54f646df989cbe583c8d3a",
+      "wall_seconds": 3908.488999868,
+      "samples": 7
+    }
+  ],
+  "execution": {
+    "request_seconds_bound": 42,
+    "setup_seconds_bound": 3600,
+    "finalization_seconds_bound": 900,
+    "session_limit_seconds": 43200
+  },
+  "rule": "ceil(2 * slowest original entire seven-variant blend worker / 189 requests); preserve 3600-second setup and 900-second finalization",
+  "scope": "Operational complete-session estimate only, no metric or model selection",
+  "gpu_hours": 0
+}

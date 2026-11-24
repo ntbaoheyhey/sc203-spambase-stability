@@ -1,3 +1,5 @@
+> **Cập nhật 03/11/2026:** TA/nhóm đã đồng ý đề tài và chọn official SonicMasterDataset, GPU Kaggle T4 ×2. Nội dung MUSDB/chờ duyệt/ngân sách dưới đây là lịch sử, không dùng để chạy. Protocol và code hiện hành: [Kaggle runbook](../kaggle/README.md), [amendment](../kaggle/AMENDMENT.md).
+
 # Quyết định hiện hành: paper SonicMaster → đề tài residual refinement
 
 Bản này thay thế quyết định H2/target ICME trước khi người dùng làm rõ yêu cầu TA. **Rank A/A* áp dụng cho paper gốc đã xuất bản.** Paper được chọn là **SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering**, Jan Melechovsky, Ambuj Mehrish, Abhinaba Roy, Dorien Herremans, **ICML 2026 (A*)**. Publication: https://proceedings.mlr.press/v306/melechovsky26a.html ; rank: https://portal.core.edu.au/conf-ranks/?search=ICML&by=all&source=CORE2023 . Cả proceedings và portal đã mở; receipts trong sources/access.jsonl.

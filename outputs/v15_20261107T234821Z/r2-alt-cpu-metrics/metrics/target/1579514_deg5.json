@@ -1,0 +1,82 @@
+{
+  "utc": "2026-11-08T07:50:20.655907+00:00",
+  "id": "1579514_deg5",
+  "source_id": "1579514",
+  "role": "target",
+  "v11_split": "train",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 1.0,
+    "mr_stft": 0.0,
+    "lsd": 0.0,
+    "si_sdr": 100.0,
+    "si_sdr_status": "positive_infinity_capped",
+    "kl": 0.0,
+    "attributes": {
+      "stereo": 0.0,
+      "xband": 0.0
+    },
+    "pq": 6.863227367401123
+  },
+  "intermediate": {
+    "stereo": {
+      "estimate": 0.5718698179841633,
+      "target": 0.5718698179841633
+    },
+    "xband": {
+      "estimate": [
+        0.02697337772466199,
+        0.5101457837798026,
+        0.19418114022447983,
+        0.13453640040791343,
+        0.10806988242243941,
+        0.021159568177486557,
+        0.004561426938467158,
+        0.0003723222254972558,
+        9.809925177273373e-08
+      ],
+      "target": [
+        0.02697337772466199,
+        0.5101457837798026,
+        0.19418114022447983,
+        0.13453640040791343,
+        0.10806988242243941,
+        0.021159568177486557,
+        0.004561426938467158,
+        0.0003723222254972558,
+        9.809925177273373e-08
+      ]
+    }
+  },
+  "embedding_sha256": "805071528425157aa63cf0d3373e95b844ba375da520f3d2d64ed128b8288d34",
+  "waveform_pcm_sha256": "066fb586203ccdce3d2a74e917315c0f496fc059ec66141794bc0e05ffc2e270",
+  "inference_receipt": null,
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "7d9af59888aaea4a8d8796e30b4026cfa90748defd812ba91ce2b26b152bea36",
+    "canonical_pcm_sha256": "7d9af59888aaea4a8d8796e30b4026cfa90748defd812ba91ce2b26b152bea36",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 0.0,
+      "mr_stft": 0.0,
+      "si_sdr": 0.0,
+      "attr_stereo": 0.0,
+      "attr_xband": 0.0
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 2.981400135174117e-07,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

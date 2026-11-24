@@ -1,0 +1,155 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+  "code_commit": "69f7757457718a6f70a210e311d07216b2a96ba0",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k1plus_train64.json",
+      "sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb"
+    },
+    {
+      "ref": "docs/v26/prereg/K1plus.md",
+      "sha256": "ea5a189a5f8abff677bd24eb2bef15b38adbda3b4a869c98bb8c7684f567a685"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/result.json",
+      "sha256": "38b7dfbd5893fbbcb96a77ecafd070ca9f0528852560ae9adad36e9ccfe524f0"
+    }
+  ],
+  "source_hashes": {
+    "fresh_stage_worker.py": "a192047e3cc54353ec2a575e97e28809cb38d8b4d9afe627841ca5548daa4734",
+    "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3"
+  },
+  "script_sha256": "b15891f2f38c12a2e9bc88574a7c172e7f81f5c778138ffaa8057788718dcfdb",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-stage-scale-p2-r1/collected/fresh-stage/network-events.jsonl",
+      "bytes": 354,
+      "sha256": "def4eb0d8c0db56daf86fb8095dc3bcc2f11fdab5e128eec7d0f4c11576aafcf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-stage-scale-p2-r1/collected/fresh-stage/per_item.jsonl",
+      "bytes": 18552,
+      "sha256": "55ce147b2dedaa8dc437efabbe13ef858cf4b8bb3341c2d98085c117612607cf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-stage-scale-p2-r1/collected/fresh-stage/result.json",
+      "bytes": 21976,
+      "sha256": "335548d654a8eadf0c34272094b814efcdb637e25c10b8f93f7015b582283dca"
+    }
+  ],
+  "start_utc": "2026-11-17T14:46:58.237110+00:00",
+  "end_utc": "2026-11-17T14:56:34.421778+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-17T12:57:35.366622+00:00",
+  "result_path": "fresh-stage/result.json",
+  "collect_roots": [
+    "fresh-stage"
+  ],
+  "source_ids": [
+    "1134470",
+    "1264414",
+    "1277444",
+    "1391919",
+    "1444970",
+    "1550476",
+    "1706333",
+    "1716283",
+    "1795052",
+    "1907096",
+    "1918052",
+    "1934713",
+    "1934936",
+    "1982435",
+    "1997785",
+    "2131469"
+  ],
+  "phase": "scale",
+  "stage_execution_route": "GPU session for input staging only; no model or metric calls; v28 owner CPU saturation",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "5945d5cc01d68d916e54d90ebff929a92f935c25ae06f9aec053b8c8a2d5e3b2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "e212d2d5e5e537fa52304c75bd67e2a4033b31f9f8aa6428220ee149acdd055a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "de11e088ee9688d07e325fdc3d765291a735172232055ebb1f5173265a17ed13"
+    }
+  ],
+  "submission_commit": "e53210dbe9016aa7acc6b44268bc887de6eb191f",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T14:46:52.379666+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-17T14:46:52.993323+00:00",
+    "used_hours": 11.643083055555556,
+    "reserved_hours": 0.0,
+    "available_hours": 18.356916944444443
+  },
+  "forecast_quota_hours": 1.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T14:46:58.237100+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 241,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145617478,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T15:06:24.420158+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-17T14:56:31.695662+00:00",
+    "used_hours": 11.775246666666666,
+    "reserved_hours": 0.0,
+    "available_hours": 18.224753333333332
+  },
+  "account_quota_used_delta_hours": 0.1321636111111104,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+    "bytes": 3009,
+    "sha256": "fcbf6798accdce6f7d8d99c566d7a74d9253596f64fce89eef0506e88abfc43c",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
+}

@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-08T07:46:57.379911+00:00",
+  "id": "1477305_deg4",
+  "source_id": "1477305",
+  "role": "input",
+  "v11_split": "val",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.8451861340396966,
+    "mr_stft": 1.215979928446249,
+    "lsd": 14.834242808649895,
+    "si_sdr": 2.6956374628880173,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.004698787350207567,
+    "attributes": {
+      "comp": 0.0752596355569369
+    },
+    "pq": 8.216005325317383
+  },
+  "intermediate": {
+    "comp": {
+      "estimate": 0.023853938824650416,
+      "target": 0.09911357438158733
+    }
+  },
+  "embedding_sha256": "875fa5e3af9e18a931c08d1749e11b7b9cce5c089c82452a5d8ce7ee6d0e9ac1",
+  "waveform_pcm_sha256": "9cc3f869b105701e34c131219794f159e8aa64d6c05f641f14fdd77334cbdf6d",
+  "inference_receipt": null,
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "c36dc612bb09d64b013fcd3442fd14dedf780f45485c4aa816bb550197856a40",
+    "canonical_pcm_sha256": "c36dc612bb09d64b013fcd3442fd14dedf780f45485c4aa816bb550197856a40",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 3.907985046680551e-14,
+      "mr_stft": 1.509903313490213e-13,
+      "si_sdr": 3.1885605267234496e-13,
+      "attr_comp": 0.0
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 3.379225665999311e-07,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

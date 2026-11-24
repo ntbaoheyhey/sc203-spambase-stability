@@ -1,0 +1,829 @@
+{
+  "metric_pins": [
+    {
+      "repo": "lukewys/laion_clap",
+      "revision": "b3708341862f581175dba5c356a4ebf74a9b6651",
+      "filename": "music_audioset_epoch_15_esc_90.14.pt",
+      "sha256": "fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd",
+      "path": "huggingface/hub/models--lukewys--laion_clap/snapshots/b3708341862f581175dba5c356a4ebf74a9b6651/music_audioset_epoch_15_esc_90.14.pt"
+    },
+    {
+      "repo": "facebook/audiobox-aesthetics",
+      "revision": "9b1dd8e5df9af7216e836a98974fe3b82c56ded6",
+      "filename": "checkpoint.pt",
+      "sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+      "path": "huggingface/hub/models--facebook--audiobox-aesthetics/snapshots/9b1dd8e5df9af7216e836a98974fe3b82c56ded6/checkpoint.pt"
+    }
+  ],
+  "metric_sources": [
+    "evaluate_control_multiple_degs_mass.py",
+    "extract_kl_ssim_mass.py",
+    "kaggle_runtime.py",
+    "metric_runtime.py",
+    "paired_metrics.py",
+    "refine_metrics.py",
+    "upstream_runtime.py"
+  ],
+  "m1_config": {
+    "steps": 40,
+    "loudness_weight": 0.1,
+    "envelope_weight": 0.1
+  },
+  "cstar_config": {
+    "alpha": 0.7985620064527081,
+    "clamp_factor": 30,
+    "frequency_width": 5,
+    "time_width": 3,
+    "transfer": "B1-0"
+  },
+  "implementation_hashes": {
+    "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+    "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+    "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+    "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+    "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+    "dev_worker.py": "7d3ebb695469eca4471a841edbe4104a66de42f167b6e09b5ca5e3b509f696e5",
+    "m1.py": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5",
+    "s2_lite.py": "1a59c23ab5bf7c2a48d1924fb95595b1f557bc6e7116b75256ef18b9823e2ded",
+    "b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+    "b1_selection_transform.py": "aa47510f229762147455c5437382c7bfdf4d9c5ebfbf20615206563ffcde1df4",
+    "b1_selected_transfer.py": "252b6edc9ea72e18e31e90e11d9e7c8cb8884b5a582b22c68208afc70de4016f"
+  },
+  "visqol": {
+    "version": "3.3.3",
+    "source_commit": "c3aa2e498e0f7f14202643594335a0b9ee40bdd9",
+    "binary_sha256": "bd4c2259b5f6a90202824344d5f55a82cf54027814229a69f3dddf3d01a33be5",
+    "model_sha256": "1e8246ed33bf36dc5c859351f7110f2cd31f98661989715c0fcf974ec48d3e2e"
+  },
+  "manifest_sha256": "722cca9bd923c9ffceafa0dc838db16fe49d117f8c97ea263b5d0201356492aa",
+  "rows": [
+    {
+      "id": "1402865_deg1",
+      "source_id": "1402865",
+      "official_split": "train",
+      "global_index": 48951,
+      "shard": "data/00532.parquet",
+      "ordinal": 12,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Clear up the low-mid buildup.",
+      "group": "EQ",
+      "specifics": [
+        "mud"
+      ],
+      "genre": "world",
+      "clip_start": 114,
+      "clip_end": 144,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "17293035415b157e68d3e58958d6eedaa97134dd45289476e4e13f99cd2069f2"
+    },
+    {
+      "id": "1402865_deg2",
+      "source_id": "1402865",
+      "official_split": "train",
+      "global_index": 48952,
+      "shard": "data/00532.parquet",
+      "ordinal": 13,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Enhance the stereo field for a more immersive sound.",
+      "group": "Stereo",
+      "specifics": [
+        "stereo"
+      ],
+      "genre": "world",
+      "clip_start": 114,
+      "clip_end": 144,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "2d850309cc9db7197943556e55b4a76ac055a02aa44b4f1e81af07de441263cb"
+    },
+    {
+      "id": "1402865_deg3",
+      "source_id": "1402865",
+      "official_split": "train",
+      "global_index": 48953,
+      "shard": "data/00532.parquet",
+      "ordinal": 14,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Please, dereverb this audio.",
+      "group": "Reverb",
+      "specifics": [
+        "small"
+      ],
+      "genre": "world",
+      "clip_start": 114,
+      "clip_end": 144,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "962822cf89400b4481efdb580c62e99036e706962bf2420c94f2c00ed497c0aa"
+    },
+    {
+      "id": "1402865_deg4",
+      "source_id": "1402865",
+      "official_split": "train",
+      "global_index": 48954,
+      "shard": "data/00532.parquet",
+      "ordinal": 15,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Soften the harshness with a warmer tone.",
+      "group": "EQ",
+      "specifics": [
+        "dark"
+      ],
+      "genre": "world",
+      "clip_start": 114,
+      "clip_end": 144,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "405b66deaea52bb00c21f7cd3aeb9fc8aef28d878f53e7ea412664c5f91b2e0e"
+    },
+    {
+      "id": "1402865_deg5",
+      "source_id": "1402865",
+      "official_split": "train",
+      "global_index": 48955,
+      "shard": "data/00532.parquet",
+      "ordinal": 16,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Remove the clipping. Make the tone more neutral and balanced.",
+      "group": "Amplitude+EQ",
+      "specifics": [
+        "mic",
+        "clip"
+      ],
+      "genre": "world",
+      "clip_start": 114,
+      "clip_end": 144,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "7802c6d5ea2eb043bac483d83d4d3169307a7b611e5fca217dd56862e43c434f"
+    },
+    {
+      "id": "1402865_deg6",
+      "source_id": "1402865",
+      "official_split": "train",
+      "global_index": 48956,
+      "shard": "data/00532.parquet",
+      "ordinal": 17,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "This song has too much of reverb present, can you please reduce it? Make this sound balanced, please.",
+      "group": "EQ+Reverb",
+      "specifics": [
+        "real",
+        "xband"
+      ],
+      "genre": "world",
+      "clip_start": 114,
+      "clip_end": 144,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "4d532c78523aefebed95cfeb77fc936ba280f7fcad0d0f82a50916c378209f50"
+    },
+    {
+      "id": "1402865_deg7",
+      "source_id": "1402865",
+      "official_split": "train",
+      "global_index": 48957,
+      "shard": "data/00532.parquet",
+      "ordinal": 18,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Clean up the noisiness in the audio. Can you remove the excess reverb in this audio, please? Enhance the stereo field for a more immersive sound.",
+      "group": "Amplitude+Reverb+Stereo",
+      "specifics": [
+        "stereo",
+        "clip",
+        "mix"
+      ],
+      "genre": "world",
+      "clip_start": 114,
+      "clip_end": 144,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "b6c11f6cd268aae9ce1465296c3d0c0173ae24a6b4a4612fd467f25b9d98d46a"
+    },
+    {
+      "id": "1592230_deg1",
+      "source_id": "1592230",
+      "official_split": "train",
+      "global_index": 76867,
+      "shard": "data/00832.parquet",
+      "ordinal": 49,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Increase the dynamic range.",
+      "group": "Dynamics",
+      "specifics": [
+        "comp"
+      ],
+      "genre": "pop",
+      "clip_start": 50,
+      "clip_end": 80,
+      "hidden_clipping": true,
+      "role": "dev-2",
+      "metadata_row_sha256": "bf73160695a9e0a987481d46cecb33db13d4852ced7860c7f6616cc1863c962a"
+    },
+    {
+      "id": "1592230_deg2",
+      "source_id": "1592230",
+      "official_split": "train",
+      "global_index": 76868,
+      "shard": "data/00832.parquet",
+      "ordinal": 50,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Please, dereverb this audio.",
+      "group": "Reverb",
+      "specifics": [
+        "big"
+      ],
+      "genre": "pop",
+      "clip_start": 50,
+      "clip_end": 80,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "01748b05fe55d1cba9c4df9848e6243560288f4178780c41de1a98646bf254d5"
+    },
+    {
+      "id": "1592230_deg3",
+      "source_id": "1592230",
+      "official_split": "train",
+      "global_index": 76869,
+      "shard": "data/00832.parquet",
+      "ordinal": 51,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Tighten the spatial feel of the audio.",
+      "group": "Reverb",
+      "specifics": [
+        "real"
+      ],
+      "genre": "pop",
+      "clip_start": 50,
+      "clip_end": 80,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "ba4b659cc3b5f8ca87d828c00e4cf736f4633299a0e749d4a00574b00f6732e1"
+    },
+    {
+      "id": "1592230_deg4",
+      "source_id": "1592230",
+      "official_split": "train",
+      "global_index": 76870,
+      "shard": "data/00832.parquet",
+      "ordinal": 52,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Reduce the roominess or echo.",
+      "group": "Reverb",
+      "specifics": [
+        "real"
+      ],
+      "genre": "pop",
+      "clip_start": 50,
+      "clip_end": 80,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "e8a2df9cbebf7ccac6e91d8fb2f9f791dd6325dd41c09b396f008129d21d9462"
+    },
+    {
+      "id": "1592230_deg5",
+      "source_id": "1592230",
+      "official_split": "train",
+      "global_index": 76871,
+      "shard": "data/00832.parquet",
+      "ordinal": 53,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Can you fix the strong compression effect in this audio by expanding the dynamic range? Please, reduce the strong echo in this song.",
+      "group": "Dynamics+Reverb",
+      "specifics": [
+        "small",
+        "comp"
+      ],
+      "genre": "pop",
+      "clip_start": 50,
+      "clip_end": 80,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "681c0a6aac6ef42509657fb0867cffc62d27d91f13b38123034366cbbd884762"
+    },
+    {
+      "id": "1592230_deg6",
+      "source_id": "1592230",
+      "official_split": "train",
+      "global_index": 76872,
+      "shard": "data/00832.parquet",
+      "ordinal": 54,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Emphasize the bass and low-mid frequencies to give this a more warm feel. Widen the stereo image.",
+      "group": "EQ+Stereo",
+      "specifics": [
+        "stereo",
+        "warm"
+      ],
+      "genre": "pop",
+      "clip_start": 50,
+      "clip_end": 80,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "97cab07876022473b53ec436410049d0794ed8bc88cbb090c71152d1063d8fea"
+    },
+    {
+      "id": "1592230_deg7",
+      "source_id": "1592230",
+      "official_split": "train",
+      "global_index": 76873,
+      "shard": "data/00832.parquet",
+      "ordinal": 55,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Can you remove the excess reverb in this audio, please? Bring back the snap and attack of transients. Make the audio darker by suppressing the higher frequencies.",
+      "group": "Dynamics+EQ+Reverb",
+      "specifics": [
+        "dark",
+        "real",
+        "punch"
+      ],
+      "genre": "pop",
+      "clip_start": 50,
+      "clip_end": 80,
+      "hidden_clipping": true,
+      "role": "dev-2",
+      "metadata_row_sha256": "239e392a8ce5784ca3c33997d8b4b70ce177fd5edfc0e5857ce09190ec776220"
+    },
+    {
+      "id": "1470342_deg1",
+      "source_id": "1470342",
+      "official_split": "train",
+      "global_index": 58884,
+      "shard": "data/00638.parquet",
+      "ordinal": 34,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Bring the sound closer and more focused.",
+      "group": "Reverb",
+      "specifics": [
+        "real"
+      ],
+      "genre": "folk",
+      "clip_start": 89,
+      "clip_end": 119,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "ae79941973256face90cb9cf4cc42d2063580e3a46e3d16df0c5bb6b54f26ea1"
+    },
+    {
+      "id": "1470342_deg2",
+      "source_id": "1470342",
+      "official_split": "train",
+      "global_index": 58885,
+      "shard": "data/00638.parquet",
+      "ordinal": 35,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Emphasize the vocals by raising the level of the mid frequencies specific for vocals.",
+      "group": "EQ",
+      "specifics": [
+        "vocal"
+      ],
+      "genre": "folk",
+      "clip_start": 89,
+      "clip_end": 119,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "858fbc10e3a2082b2b60b44269a63e806e850947a278bc4be54eaad5d8751868"
+    },
+    {
+      "id": "1470342_deg3",
+      "source_id": "1470342",
+      "official_split": "train",
+      "global_index": 58886,
+      "shard": "data/00638.parquet",
+      "ordinal": 36,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Reduce the gritty or crushed character.",
+      "group": "Amplitude",
+      "specifics": [
+        "clip"
+      ],
+      "genre": "folk",
+      "clip_start": 89,
+      "clip_end": 119,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "dea051afd2fcd824161bc3c1fd5fbe0b855c1fe5153011810ef8d70eeaaae92e"
+    },
+    {
+      "id": "1470342_deg4",
+      "source_id": "1470342",
+      "official_split": "train",
+      "global_index": 58887,
+      "shard": "data/00638.parquet",
+      "ordinal": 37,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Give the mix a breathier, more open feel.",
+      "group": "EQ",
+      "specifics": [
+        "airy"
+      ],
+      "genre": "folk",
+      "clip_start": 89,
+      "clip_end": 119,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "2e9a7eb8e59b5e09789407d7bed577a3e2a3012b78408eda509cf400061ea2b4"
+    },
+    {
+      "id": "1470342_deg5",
+      "source_id": "1470342",
+      "official_split": "train",
+      "global_index": 58888,
+      "shard": "data/00638.parquet",
+      "ordinal": 38,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Make the audio darker by suppressing the higher frequencies. Can you remove the excess reverb in this audio, please?",
+      "group": "EQ+Reverb",
+      "specifics": [
+        "dark",
+        "mix"
+      ],
+      "genre": "folk",
+      "clip_start": 89,
+      "clip_end": 119,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "da62543f3fc8c35a680279e978f074b0b96e1e3207923385959d0dbe6435727f"
+    },
+    {
+      "id": "1470342_deg6",
+      "source_id": "1470342",
+      "official_split": "train",
+      "global_index": 58889,
+      "shard": "data/00638.parquet",
+      "ordinal": 39,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Please, reduce the strong echo in this song. Can you please correct the equalization?",
+      "group": "EQ+Reverb",
+      "specifics": [
+        "mix",
+        "xband"
+      ],
+      "genre": "folk",
+      "clip_start": 89,
+      "clip_end": 119,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "755a42504b64a7ca4467f3087f6942edd6c52ec78296ccbf89a7e79ee9d4e1e2"
+    },
+    {
+      "id": "1470342_deg7",
+      "source_id": "1470342",
+      "official_split": "train",
+      "global_index": 58890,
+      "shard": "data/00638.parquet",
+      "ordinal": 40,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Boost the volume so it stands out more. Give the audio a warm analog feel. Add depth and separation between left and right.",
+      "group": "Amplitude+EQ+Stereo",
+      "specifics": [
+        "volume",
+        "stereo",
+        "warm"
+      ],
+      "genre": "folk",
+      "clip_start": 89,
+      "clip_end": 119,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "c74f25acff48c8c7423992549be524bdc5eb9e1061e1cc6a57226a2b590ccd73"
+    },
+    {
+      "id": "1415488_deg1",
+      "source_id": "1415488",
+      "official_split": "train",
+      "global_index": 50337,
+      "shard": "data/00546.parquet",
+      "ordinal": 75,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Clean up the noisiness in the audio.",
+      "group": "Amplitude",
+      "specifics": [
+        "clip"
+      ],
+      "genre": "metal",
+      "clip_start": 93,
+      "clip_end": 123,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "da375cd02b740ef103d7351210f8e8fe802211cc7952a6e3bfe25f021d3fd618"
+    },
+    {
+      "id": "1415488_deg2",
+      "source_id": "1415488",
+      "official_split": "train",
+      "global_index": 50338,
+      "shard": "data/00546.parquet",
+      "ordinal": 76,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Decompress the audio, please.",
+      "group": "Dynamics",
+      "specifics": [
+        "comp"
+      ],
+      "genre": "metal",
+      "clip_start": 93,
+      "clip_end": 123,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "dfb59403596c35867f16d0e857fea5ac3bc1da22687ee10bfd72f1da0381097a"
+    },
+    {
+      "id": "1415488_deg3",
+      "source_id": "1415488",
+      "official_split": "train",
+      "global_index": 50339,
+      "shard": "data/00546.parquet",
+      "ordinal": 77,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Adjust the tonal balance for a more pleasing sound.",
+      "group": "EQ",
+      "specifics": [
+        "xband"
+      ],
+      "genre": "metal",
+      "clip_start": 93,
+      "clip_end": 123,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "28acd9d9b81aee07769be34064d5be38dce61e1a52038ac4018fb7e0a9daadfc"
+    },
+    {
+      "id": "1415488_deg4",
+      "source_id": "1415488",
+      "official_split": "train",
+      "global_index": 50340,
+      "shard": "data/00546.parquet",
+      "ordinal": 78,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Give the mix more shine and sparkle.",
+      "group": "EQ",
+      "specifics": [
+        "bright"
+      ],
+      "genre": "metal",
+      "clip_start": 93,
+      "clip_end": 123,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "e89e3e5d05f6452cce52ab6df6aae4137efb8ead6e3d7f18deb3eba1f856e554"
+    },
+    {
+      "id": "1415488_deg5",
+      "source_id": "1415488",
+      "official_split": "train",
+      "global_index": 50341,
+      "shard": "data/00546.parquet",
+      "ordinal": 79,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Can you remove the excess reverb in this audio, please? Increase the brightness!",
+      "group": "EQ+Reverb",
+      "specifics": [
+        "real",
+        "bright"
+      ],
+      "genre": "metal",
+      "clip_start": 93,
+      "clip_end": 123,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "44ae212eddb0d421c8ba5697a004d5aa0efa8d47d5ef74729e5ece8506ff6427"
+    },
+    {
+      "id": "1415488_deg6",
+      "source_id": "1415488",
+      "official_split": "train",
+      "global_index": 50342,
+      "shard": "data/00546.parquet",
+      "ordinal": 80,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Reduce the roominess or echo. Increase the punchiness of the song by emphasizing the transients.",
+      "group": "Dynamics+Reverb",
+      "specifics": [
+        "mix",
+        "punch"
+      ],
+      "genre": "metal",
+      "clip_start": 93,
+      "clip_end": 123,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "5dbd7aa742400bb2b5c8656330ed2b4b0939b3fd96220e613a88e923a7c88e52"
+    },
+    {
+      "id": "1415488_deg7",
+      "source_id": "1415488",
+      "official_split": "train",
+      "global_index": 50343,
+      "shard": "data/00546.parquet",
+      "ordinal": 81,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Please, reduce the strong echo in this song. Give this song a punch! Reduce the coloration added by the microphone.",
+      "group": "Dynamics+EQ+Reverb",
+      "specifics": [
+        "mic",
+        "real",
+        "punch"
+      ],
+      "genre": "metal",
+      "clip_start": 93,
+      "clip_end": 123,
+      "hidden_clipping": true,
+      "role": "dev-2",
+      "metadata_row_sha256": "e9d6db5a503d7edef887fa20607519a2bc16d0af8c6cb52529bd26bab5273b84"
+    },
+    {
+      "id": "1483280_deg1",
+      "source_id": "1483280",
+      "official_split": "train",
+      "global_index": 60844,
+      "shard": "data/00659.parquet",
+      "ordinal": 24,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Can you remove the excess reverb in this audio, please?",
+      "group": "Reverb",
+      "specifics": [
+        "real"
+      ],
+      "genre": "rock",
+      "clip_start": 118,
+      "clip_end": 148,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "aa892e2d471f2f34e5fc2d52a0e88faa35024aaff7430b05bb9ffbe2491c4d45"
+    },
+    {
+      "id": "1483280_deg2",
+      "source_id": "1483280",
+      "official_split": "train",
+      "global_index": 60845,
+      "shard": "data/00659.parquet",
+      "ordinal": 25,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Decompress the audio, please.",
+      "group": "Dynamics",
+      "specifics": [
+        "comp"
+      ],
+      "genre": "rock",
+      "clip_start": 118,
+      "clip_end": 148,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "f45db0878056456932fd060c05cc1c4cd95626c0418e6b29c0e00e607062a69a"
+    },
+    {
+      "id": "1483280_deg3",
+      "source_id": "1483280",
+      "official_split": "train",
+      "global_index": 60846,
+      "shard": "data/00659.parquet",
+      "ordinal": 26,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Improve the naturalness of the recording.",
+      "group": "EQ",
+      "specifics": [
+        "mic"
+      ],
+      "genre": "rock",
+      "clip_start": 118,
+      "clip_end": 148,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "546d018ae4b269493cec587f21957713133aeb2ca4b9f10488d691ae57ff9ab1"
+    },
+    {
+      "id": "1483280_deg4",
+      "source_id": "1483280",
+      "official_split": "train",
+      "global_index": 60847,
+      "shard": "data/00659.parquet",
+      "ordinal": 27,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Let the audio breathe more and improve the dynamics.",
+      "group": "Dynamics",
+      "specifics": [
+        "comp"
+      ],
+      "genre": "rock",
+      "clip_start": 118,
+      "clip_end": 148,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "abe79229e53b726d7e1b8f30f4f262956bf1d916c652f5b0b1a04290f6f63295"
+    },
+    {
+      "id": "1483280_deg5",
+      "source_id": "1483280",
+      "official_split": "train",
+      "global_index": 60848,
+      "shard": "data/00659.parquet",
+      "ordinal": 28,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Make the audio sound more dry and direct. Boost the volume so it stands out more.",
+      "group": "Amplitude+Reverb",
+      "specifics": [
+        "mix",
+        "volume"
+      ],
+      "genre": "rock",
+      "clip_start": 118,
+      "clip_end": 148,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "3440da28b022e35f3848333b66293a1931f5adaeb2eb3af88e5f90b86f39a422"
+    },
+    {
+      "id": "1483280_deg6",
+      "source_id": "1483280",
+      "official_split": "train",
+      "global_index": 60849,
+      "shard": "data/00659.parquet",
+      "ordinal": 29,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Add depth and separation between left and right. Make the audio smoother and less distorted.",
+      "group": "Amplitude+Stereo",
+      "specifics": [
+        "stereo",
+        "clip"
+      ],
+      "genre": "rock",
+      "clip_start": 118,
+      "clip_end": 148,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "5a5ef27c1208a6159a4692a514d740813ce22a9c4a4013c345308996615a1d41"
+    },
+    {
+      "id": "1483280_deg7",
+      "source_id": "1483280",
+      "official_split": "train",
+      "global_index": 60850,
+      "shard": "data/00659.parquet",
+      "ordinal": 30,
+      "input_sr": 44100,
+      "gt_sr": 44100,
+      "prompt": "Increase the overall level. Give this song a punch! Remove the church effect, please, lol.",
+      "group": "Amplitude+Dynamics+Reverb",
+      "specifics": [
+        "real",
+        "punch",
+        "volume"
+      ],
+      "genre": "rock",
+      "clip_start": 118,
+      "clip_end": 148,
+      "hidden_clipping": false,
+      "role": "dev-2",
+      "metadata_row_sha256": "921d20abbef1bc613448bd82ed124921d4179a5827af3819424365e0cd97b339"
+    }
+  ],
+  "source_partition": {
+    "shard": 2,
+    "chunk": 2,
+    "sources": [
+      "1402865",
+      "1415488",
+      "1470342",
+      "1483280",
+      "1592230"
+    ]
+  }
+}

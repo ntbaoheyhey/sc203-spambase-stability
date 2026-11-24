@@ -1,0 +1,42 @@
+[
+  {
+    "test": "1 syntax",
+    "status": "PASS",
+    "detail": "bash -n rc=0; shellcheck not installed (conditional)"
+  },
+  {
+    "test": "2 dry run",
+    "status": "PASS",
+    "detail": "DRY-RUN: inspect STOP/DONE; acquire singleton; snapshot at start and every 45 min; fixed reminder every 60 min; stop after 14 h; release own lock. No files written."
+  },
+  {
+    "test": "3 once",
+    "status": "PASS",
+    "detail": "rc=0; changed=1; "
+  },
+  {
+    "test": "4 singleton",
+    "status": "PASS",
+    "detail": "INSTANCE_EXISTS"
+  },
+  {
+    "test": "W7 fixture cleanup",
+    "status": "PASS",
+    "detail": "DONE stops first instance, exit=0"
+  },
+  {
+    "test": "5 STOP",
+    "status": "PASS",
+    "detail": "STOP fixture; no real STOP created"
+  },
+  {
+    "test": "W6 scope",
+    "status": "PASS",
+    "detail": "['docs/v11/handoff/AUTO_SNAPSHOT_20261107T134831401242Z.md', 'docs/v11/handoff/AUTO_SNAPSHOT_latest.md', 'docs/v11/handoff/DONE', 'docs/v11/handoff/reminder.log']"
+  },
+  {
+    "test": "6 forbidden commands",
+    "status": "PASS",
+    "detail": "grep return code 1"
+  }
+]

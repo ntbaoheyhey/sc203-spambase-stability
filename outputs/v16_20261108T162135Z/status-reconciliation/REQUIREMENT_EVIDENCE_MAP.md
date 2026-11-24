@@ -1,0 +1,34 @@
+# Interim requirement/evidence map - not Final Z
+
+This is a snapshot of the v16 acceptance checklist. PASS is restricted to the scope shown; it does not make the project complete. A3 is satisfied by its explicit-failure alternative, while B1 still scores14/21. A12/A19 remain provisional until the last run. No scientific gate changed.
+
+| ID | Status | Verified evidence and remaining work |
+|---|---|---|
+| A1 | PASS | Startup and completed v15 controllers inventoried; no duplicate/kill recorded.  Evidence: `outputs/v16_20261108T162135Z/startup-inventory.json`; `outputs/v16_20261108T162135Z/v15-completion-ingestion/result.json` |
+| A2 | PASS | 15 new full-text readings,11 recent first preprints; all six topic groups. Source hashes rechecked, no new reading claimed.  Evidence: `outputs/v16_20261108T162135Z/research-final/result.json`; `docs/v16/LIT_REVIEW_v16.md`; `docs/v16/LIT_READING_NOTES.md` |
+| A3 | PASS | Comparison and explicit reasoned FAIL14/21 satisfy the acceptance alternative; the scientific rubric itself remains FAIL. No method-readiness or A/A* efficacy claim. Evidence: `docs/v16/NOVELTY_AND_DIRECTION_DECISION.md` |
+| A4 | PASS | Original preregistration hash and ancestor commit verified; no official B1 metric exists.  Evidence: `outputs/v16_20261108T162135Z/prereg-commit.json`; `docs/v16/PREREG_v16_B1.md` |
+| A5 | FAIL | Step0 checks performed; format support and deterministic path documented. Raw lag gate and external KL/PQ parity fail. Resolve scientific gates or receive an explicit scoped protocol amendment; diagnostics are not a PASS. Evidence: `outputs/v16_20261108T162135Z/step0-summary/result.json`; `outputs/v16_20261108T162135Z/pq-baseline-audit-v2/result.json`; `docs/v16/B1_STEP0_CHECKS.md` |
+| A6 | FAIL | Fixed B1 implementation/fixture checks exist; official B1-0/C and comparator experiment NOT SCORED. Real fixed experiment, all metrics/breakdowns, CI/Holm and empirical Pareto figure remain. Evidence: `docs/v16/B1_TEST_REPORT.md`; `docs/v16/B1_STATISTICAL_IMPLEMENTATION.md` |
+| A7 | FAIL | All23 baseline fidelity-budget groups and source CIs are present; B1-recovered component absent. Complete B1 recovery only after permitted scoring. Evidence: `docs/v16/FIDELITY_BUDGET.md` |
+| A8 | PASS | Both implementations match on identical WAVs; clip-labelled rows rescored on canonical/original/common support with history retained.  Evidence: `docs/v16/CLIP_EVALUATOR_UNIFIED.md`; `outputs/v16_20261108T162135Z/clip-audit-dtypefix/result.json`; `outputs/v16_20261108T162135Z/baseline-reports/clipping_summary.json` |
+| A9 | PASS | Source-grouped FAD-vs-n and extrapolation complete with uncertainty/reference-coupling limitations; paper gap not explained.  Evidence: `docs/v16/FAD_SAMPLE_SIZE.md`; `docs/v16/FAD_REFERENCE_COUPLING.md`; `outputs/v16_20261108T162135Z/bootstrap-fad/result.json` |
+| A10 | PASS | Run1400 inventory and5600hash receipts,98exact overlaps and per-sample pipeline deviation exist.  Evidence: `outputs/v16_20261108T162135Z/run1400_download_parallel_receipt.json`; `outputs/v16_20261108T162135Z/baseline-analysis/result.json`; `outputs/v16_20261108T162135Z/baseline-analysis/overlap.json`; `docs/v16/OVERLAP_1400_vs_474.md` |
+| A11 | PASS | 64official-val sources/256WAV verified; full1T4h reservation retained; conservative0.742789h bound, not exact billing.  Evidence: `outputs/v16_20261108T162135Z/val64-verification/result.json`; `outputs/v16_20261108T162135Z/val64-budget-final/result.json`; `docs/v16/VALIDATION_GENERATION.md` |
+| A12 | PASS_TO_DATE | No official selection trial/freeze/selected-test score; metadata confirms source-disjoint val/test. Recheck after any later real selection; fixture freezes are not official freezes. Evidence: `outputs/v16_20261108T162135Z/official-execution-preflight-v2/result.json`; `docs/v16/WS5_FROZEN_TEST_CONTRACT.md` |
+| A13 | NA | No real WS5 trials. fANOVA/PED-ANOVA fixture execution is implementation evidence only. Real-trial importance required if official WS5 runs. Evidence: `docs/v16/WS5_BUDGETED_EXECUTION.md`; `docs/v16/WS5_TRIAL_ACCOUNTING.md` |
+| A14 | PASS | Documented why full oracle is not identified by supplied parameters: normalization/DC/IRs/noninvertibility. Partial operator controls are not a restoration pilot. Partial validation oracle remains unscored under the current evaluator gate. Evidence: `docs/v16/C_ORACLE_PILOT.md`; `outputs/v16_20261108T162135Z/operator-source-audit/result.json` |
+| A15 | FAIL | ListeningUI and26roundtrips prepared; no real B1 audio or final delivery QA. Render permitted B1, loudness-match and verify all listening conditions; human recruits. Evidence: `docs/v16/listening_kit/README.md` |
+| A16 | PASS | Separate MD/PDF delivered before deadline;4pages visually reviewed; unchanged delivered bytes verified.  Evidence: `outputs/v16_20261108T162135Z/d1-push-verified.json`; `outputs/v16_20261108T162135Z/ta-addendum-d1-v2/review-v3.json` |
+| A17 | FAIL | One68.7167minute gap between committed semantic handoffs exceeds60; none exceeds75 within v16. Keep cadence going; do not erase historical noncompliance or infer idle time. Evidence: `outputs/v16_20261108T162135Z/resume-checkpoint-1712.json`; `docs/v16/OPERATIONAL_DEVIATIONS.md` |
+| A18 | FAIL | Current restrictions retained; historical absolute-path publication violation prevents a full historical PASS. Reverify current privacy/draft status at publication and FinalZ; no claim of perfect historical compliance. Evidence: `docs/v16/OPERATIONAL_DEVIATIONS.md` |
+| A19 | PASS_TO_DATE | Current reports separate verified facts from hypotheses; P1-full329 explicitly official-test exploratory.  Evidence: `docs/v16/V15_RECEIPT_INGESTION.md`; `docs/v16/NOVELTY_AND_DIRECTION_DECISION.md`; `docs/v16/PAPER_ROADMAP_v3.md` |
+| A20 | PENDING | Current time is before09Nov13:00Z; this is an interim map, not FinalZ. Continue authorized independent work; FinalZ requires line-by-line backlog and final acceptance/report at cutoff or realSTOP. Evidence: `docs/v16/HANDOFF_v16.md` |
+
+## What remains executable without changing the scientific gates
+
+Source/claim review, metadata/provenance checks, prospective official-controller binding with refusal tests, statistical/report review and handoff/FinalZ preparation. No new official B1 render, score, selection or trained pilot is licensed by a metadata audit. Do not repeat completed fixture model calls without a new causal reason.
+
+The current main dependency is the original Step0/external-parity gate, not missing downloads or inference. The combined amendment remains pending. Original lag and KL/PQ failures stay recorded. Scientific success remains unmeasured.
+
+Encumbered ledger: 35.495520381984445087T4-h; no new allocation. Detailed immutable audit: `outputs/v16_20261108T162135Z/requirement-evidence-audit/result.json`.

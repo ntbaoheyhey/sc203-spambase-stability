@@ -1,0 +1,184 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-msr-tests-r1",
+  "code_commit": "4cafb3659d9213c9d7fedb67cffc99c37882cb8e",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c4/eval/vendor/msrkit/calculate_metrics.py",
+      "sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+    },
+    {
+      "ref": "src/lanes/c4/eval/vendor/msrkit/LICENSE",
+      "sha256": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1"
+    },
+    {
+      "ref": "tests/lanes/c4/test_msr.py",
+      "sha256": "78556b9631d8f9f2f602657ec5e6f9e7b1ac8b06bb49f279c074bb1d74c3b4ad"
+    },
+    {
+      "ref": "scripts/lanes/c4/msr_test_worker.py",
+      "sha256": "106e4764e3548955fa746eb982fd79f463a2b95090240cd642dd0c8d7b8db838"
+    },
+    {
+      "ref": "src/lanes/c4/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_msr_tests.py",
+      "sha256": "26e3d1d89b94acc2f0a8a6326a41047ad2b6979646383c873942d809d919275c"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "docs/lanes/c4/MSR_CONTRACT.md",
+      "sha256": "8319d25b1499c95f43aa6c921c90d2dc3ed2f022e59762ced52f3d1ce4de0b20"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c4/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c4/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c4/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c4/eval/vendor/msrkit/LICENSE": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1",
+    "tests/lanes/c4/test_msr.py": "78556b9631d8f9f2f602657ec5e6f9e7b1ac8b06bb49f279c074bb1d74c3b4ad",
+    "scripts/lanes/c4/msr_test_worker.py": "106e4764e3548955fa746eb982fd79f463a2b95090240cd642dd0c8d7b8db838"
+  },
+  "script_sha256": "45f47940c46d4155b737bfdfd703788f913584c581f470f18197b01db9d144ee",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-msr-tests-r1/collected/c4-msr-tests/result.json",
+      "bytes": 2299,
+      "sha256": "6a6ecb13f26d789f10192e2319871edb9b3e8a1c6a382c741098fc14c51ca4e7"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-msr-tests-r1/collected/c4-msr-tests/tests.log",
+      "bytes": 693,
+      "sha256": "9cfb82419db4197d7a99d2919e186c3e49e0554f9668286084c7b9c0eb5ccc60"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-msr-tests-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-20T02:35:40.461681+00:00",
+  "end_utc": "2026-11-20T02:39:09.255874+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T02:33:36.891541+00:00",
+  "result_path": "c4-msr-tests/result.json",
+  "collect_roots": [
+    "c4-msr-tests",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "cf4d2ec301303fe6eaf1c1cf95059f5566165fe96207795d38bbe8aa2e13c48c"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "25696e45f6b57faa3d692f4b285ea5e9fdd163caf3e9fdcf799431f12aaa516e"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "3c0414eab385c96a7b844cd2f85a48a3e8e49cfd9b6b710b9919b0bd522b89e0"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T02:35:11.971554+00:00",
+  "submission_commit": "54e7576850ead882a516abd3fbec051c7d147b90",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:34:35.882496+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:34:38.585399+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-msr-tests-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 9,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:35:40.461547+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 43,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "input_access": [
+    {
+      "kind": "dataset",
+      "recipient": "gianghuongtruong",
+      "ref": "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110",
+      "id": 13243957,
+      "private": true,
+      "version": 1
+    }
+  ],
+  "version": 1,
+  "kernel_id": 146108030,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T02:39:04.357771+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-msr-tests-r1",
+    "bytes": 1703,
+    "sha256": "c0ea0f0ff4c492bff610f92616a9175375c97bdb81436b008f1a522488a029ce",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.008363425470555559
+}

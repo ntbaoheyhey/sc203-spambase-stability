@@ -1,0 +1,605 @@
+{
+  "utc": "2026-11-12T09:11:37.955768+00:00",
+  "status": "RECONCILED_INHERITED_MOUNT_DIAGNOSIS",
+  "documents": {
+    "docs/v21/STATE.md": "b8a4dad1ae45fe38ac958392f5a8e01c2933b202e4776ad91db474bf2f309607",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "aa6a87b544b77f8a1dc2a9fc2bb9597443301dff71e15a1b1851a1d86b568991",
+    "docs/v20/PROGRESS.md": "12ba19afb949f1287a00f5c10b47c0aa9925e296dea367646278ff62ae07f8df"
+  },
+  "pins": {
+    "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac",
+    "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/audit.json": "882f597f645c27ec9da39e43d9553d7e561139152da2aa2812e9c8006bd2a583",
+    "outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/collected-summary/f0-sampler-replay/result.json": "724f0d58f7267d6a0866b2fe00bb93b9af0cf3dcb8117c83531a19a67b237852",
+    "outputs/v16_20261108T162135Z/v20b/f0-real-mount-v23/collected-summary/prepared-mount-verification/result.json": "d2c70e95180773199768e3bfe8bc5fd61962b881627074b56bf2d874b30a6b47",
+    "outputs/v16_20261108T162135Z/v23/f0-paired-identity-v1/receipt.json": "38f298d6331bd11d55831e19b05e78c1508b1603ea7397d8f136aabd8f9a3a0f",
+    "outputs/v16_20261108T162135Z/v23/joint-freeze-closure-v1/receipt.json": "8ce563eef6d96c4d8b41134a8430848b095c64ad9a3eb1e221c3e6fef473fe43",
+    "outputs/v16_20261108T162135Z/v23/frozen-pareto-score-binding-v1/receipt.json": "e0614a71fcd5c962d15d5b7242675e482f882d4b9b5af83b6c699c4ce5146bce",
+    "outputs/v16_20261108T162135Z/v23/pareto-mount-diagnosis-v1/receipt.json": "d31dc5d434764c30404e22248120cb636901b653e60aad6887f5726a90569c57"
+  },
+  "owners": [
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-01-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T08:49:13.220451+00:00",
+        "ref": "lquangnhtt/sc203-v20-blend-score-owner-01-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": true
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-02-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:43.849826+00:00",
+        "ref": "aajayagh/sc203-v20-blend-score-owner-02-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-03-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T08:59:00.841212+00:00",
+        "ref": "mnhcutephoomaique/sc203-v20-blend-score-owner-03-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": true
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-04-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:02:36.514198+00:00",
+        "ref": "vientaifjs/sc203-v20-blend-score-owner-04-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-05-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:46.257974+00:00",
+        "ref": "tietietie/sc203-v20-blend-score-owner-05-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-06-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T08:59:00.445412+00:00",
+        "ref": "cementtttt/sc203-v20-blend-score-owner-06-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": true
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-07-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T08:59:02.543595+00:00",
+        "ref": "tnpham1710/sc203-v20-blend-score-owner-07-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": true
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-08-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:48.574058+00:00",
+        "ref": "lquangnhtt/sc203-v20-blend-score-owner-08-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-09-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:02:43.484513+00:00",
+        "ref": "sirvesta128/sc203-v20-blend-score-owner-09-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-10-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:02:47.152371+00:00",
+        "ref": "sirvesta128/sc203-v20-blend-score-owner-10-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-11-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:02:48.840812+00:00",
+        "ref": "sirvesta128/sc203-v20-blend-score-owner-11-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-12-v23",
+      "kind": "blend",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-13-v23",
+      "kind": "blend",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-14-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:04:44.644732+00:00",
+        "ref": "tnpham1710/sc203-v20-blend-score-owner-14-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-15-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:50.203502+00:00",
+        "ref": "lquangnhtt/sc203-v20-blend-score-owner-15-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-16-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:51.905417+00:00",
+        "ref": "aajayagh/sc203-v20-blend-score-owner-16-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-17-v23",
+      "kind": "blend",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:54.566503+00:00",
+        "ref": "mnhcutephoomaique/sc203-v20-blend-score-owner-17-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-01-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:40.842342+00:00",
+        "ref": "lquangnhtt/sc203-v20-blend-score-pq-owner-01-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-02-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:56.239058+00:00",
+        "ref": "aajayagh/sc203-v20-blend-score-pq-owner-02-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-03-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:09:58.010225+00:00",
+        "ref": "mnhcutephoomaique/sc203-v20-blend-score-pq-owner-03-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-04-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-05-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:01.191618+00:00",
+        "ref": "vientaifjs/sc203-v20-blend-score-pq-owner-05-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-06-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:03.781494+00:00",
+        "ref": "tietietie/sc203-v20-blend-score-pq-owner-06-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-07-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:06.201765+00:00",
+        "ref": "cementtttt/sc203-v20-blend-score-pq-owner-07-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-08-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:09.017677+00:00",
+        "ref": "tnpham1710/sc203-v20-blend-score-pq-owner-08-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-09-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T08:50:14.186224+00:00",
+        "ref": "lquangnhtt/sc203-v20-blend-score-pq-owner-09-v23-20261110",
+        "status": "ERROR"
+      },
+      "collected": true
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-10-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:10.633651+00:00",
+        "ref": "aajayagh/sc203-v20-blend-score-pq-owner-10-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-11-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:13.092664+00:00",
+        "ref": "mnhcutephoomaique/sc203-v20-blend-score-pq-owner-11-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-12-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-13-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:14.668403+00:00",
+        "ref": "vientaifjs/sc203-v20-blend-score-pq-owner-13-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-14-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:16.368450+00:00",
+        "ref": "tietietie/sc203-v20-blend-score-pq-owner-14-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-15-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:19.008245+00:00",
+        "ref": "cementtttt/sc203-v20-blend-score-pq-owner-15-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-16-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:20.934825+00:00",
+        "ref": "tnpham1710/sc203-v20-blend-score-pq-owner-16-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-17-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-18-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:23.729878+00:00",
+        "ref": "aajayagh/sc203-v20-blend-score-pq-owner-18-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-19-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:34.973517+00:00",
+        "ref": "mnhcutephoomaique/sc203-v20-blend-score-pq-owner-19-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-20-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-21-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-22-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-23-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-24-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:37.974051+00:00",
+        "ref": "vientaifjs/sc203-v20-blend-score-pq-owner-24-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-25-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:40.523140+00:00",
+        "ref": "tietietie/sc203-v20-blend-score-pq-owner-25-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-26-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:42.580956+00:00",
+        "ref": "cementtttt/sc203-v20-blend-score-pq-owner-26-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-27-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:44.994637+00:00",
+        "ref": "tnpham1710/sc203-v20-blend-score-pq-owner-27-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-28-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-29-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-30-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-31-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-32-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:48.417338+00:00",
+        "ref": "vientaifjs/sc203-v20-blend-score-pq-owner-32-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-33-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:51.009025+00:00",
+        "ref": "tietietie/sc203-v20-blend-score-pq-owner-33-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-34-v23",
+      "kind": "pq",
+      "submitted": true,
+      "status": {
+        "utc": "2026-11-12T09:10:53.723047+00:00",
+        "ref": "cementtttt/sc203-v20-blend-score-pq-owner-34-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-35-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-36-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-37-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-38-v23",
+      "kind": "pq",
+      "submitted": false,
+      "status": null,
+      "collected": false
+    }
+  ],
+  "gates": [
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/dft-f0-gate-v23",
+      "submission": {
+        "ref": "/code/sirvesta128/sc203-v20-dft-f0-gate-v23-20261110",
+        "version": 1,
+        "kernel_id": 144535925,
+        "error": "",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "status": {
+        "utc": "2026-11-12T09:09:37.676714+00:00",
+        "ref": "sirvesta128/sc203-v20-dft-f0-gate-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/fgd-f0-gate-v23",
+      "submission": {
+        "ref": "/code/sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110",
+        "version": 1,
+        "kernel_id": 144542686,
+        "error": "",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "status": {
+        "utc": "2026-11-12T09:09:39.242749+00:00",
+        "ref": "sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    }
+  ],
+  "processes": [
+    "4639     1 04:42:48 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py",
+    "4640  4639 04:42:48 /usr/bin/caffeinate -dimsu .qa/v16-metrics311/bin/python tools/v16_watch.py"
+  ],
+  "free_bytes": 103449382912,
+  "new_jobs": 0,
+  "metric_calls": 0,
+  "statistical_calls": 0,
+  "gpu_hours": 0,
+  "audio_bytes_downloaded": 0
+}

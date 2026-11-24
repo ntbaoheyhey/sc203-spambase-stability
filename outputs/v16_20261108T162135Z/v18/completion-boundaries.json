@@ -1,0 +1,81 @@
+{
+  "utc": "2026-11-09T22:58:16.786796+00:00",
+  "status": "PASS",
+  "journal_unchanged": {
+    "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/journal/events.jsonl",
+    "sha256": "50cd06de4325bce3492fa2856dfaa05e0711d00b30dd7bc233dd620f44be61f3"
+  },
+  "slots": 150,
+  "complete": 148,
+  "fail": 2,
+  "final_counts": {
+    "EVALUATED": 147,
+    "UNAVAILABLE": 3
+  },
+  "unavailable_slots": [
+    0,
+    4,
+    37
+  ],
+  "metric_intents": 21524,
+  "metric_results": 21521,
+  "unresolved_intents": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/445cc9ebca50fee42d04d38aff59a1929ccb19f99d5d1c380a0c8ec164c119d3/intent.json",
+      "sha256": "2d947067312dc7666e454dd54f53bbd2c0a50181b8727aa3acb05f0c42843be8"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/4c63a9fd98189b4762e05901933f6b0fa7d21b3fd3b17c67c58ed3c9b5474320/intent.json",
+      "sha256": "ec8083cd1cdd3cbf034161970b8b854b07a35d06bc332b8ceedc56e93bb874b9"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/70fa527f09a62273083075360b3da598cefdfcf795143776f17db06d26e29a47/intent.json",
+      "sha256": "ec9caec30dccc0e6943051e8257d822ca353668184fe8116b866521f0755301d"
+    }
+  ],
+  "scientific_binding": {
+    "path": "outputs/v16_20261108T162135Z/b1-official-validation/binding.json",
+    "sha256": "40a1566e74830b7a3201b656898c158964e812c04f224f44bbe5c936b9ff360c"
+  },
+  "binding_and_policy_diff_against": "7f354354",
+  "binding_and_policy_diff_empty": true,
+  "checked_paths": [
+    "scripts/v16/b1_val_protocol.py",
+    "scripts/v16/b1_val_controller.py",
+    "scripts/v16/b1_val_worker.py",
+    "scripts/v16/b1_val_provider.py",
+    "scripts/v16/b1_val_remote.py",
+    "scripts/v16/b1_val_memory.py",
+    "scripts/v16/b1_val_score_cache.py",
+    "scripts/v16/b1_val_runner.py",
+    "scripts/v16/b1_val_trial_journal.py",
+    "scripts/v16/b1_val_budgeted_journal.py",
+    "scripts/v16/b1_val_budget.py",
+    "scripts/v16/b1_val_importance.py",
+    "scripts/v16/b1_selection_cv.py",
+    "scripts/v16/b1_selection_transform.py",
+    "scripts/v16/b1_transfer.py",
+    "scripts/v16/b1_execution.py",
+    "scripts/v16/b1_frozen_test.py",
+    "scripts/v16/lossless_float_archive.py",
+    "scripts/v16/pq_baseline_audit.py",
+    "scripts/v16/upstream_runtime.py",
+    "scripts/v16/target_guard.py",
+    "scripts/v16/b1_authorized_protocol.py",
+    "scripts/v16/b1_official_plan.py",
+    "scripts/v16/b1_val_extension.py",
+    "scripts/v16/common.py",
+    "docs/v16/PREREG_v16_B1.md",
+    "docs/v16/PREREG_v16_B1_SUPPORT_AMENDMENT.md",
+    "docs/v16/WS5_PROSPECTIVE_SELECTION.md",
+    "docs/v16/WS5_VALIDATION_COVERAGE_EXTENSION.md",
+    "docs/v16/GATE_AMENDMENT_AUTHORIZED.md",
+    "docs/v16/GATE_AMENDMENT_AUTHORIZED.json"
+  ],
+  "cstar_test_directories_absent": [
+    "outputs/v16_20261108T162135Z/b1-selected-test",
+    "outputs/v16_20261108T162135Z/local-only/b1-selected-test"
+  ],
+  "new_gpu_hours": 0,
+  "official_metric_calls_in_this_audit": 0
+}

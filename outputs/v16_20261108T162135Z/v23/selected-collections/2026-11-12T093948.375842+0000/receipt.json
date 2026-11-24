@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-12T09:39:48.487093+00:00",
+  "documents": {
+    "docs/v21/STATE.md": "f3fa8fb4d12467f4075b91cbecac64b2dba128b66ff145676f6703da9adae255",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "1e4c736d4fb6ad75958f8a64c0e71333bfb1e7366cfd002eb50fa4a7aa79f6a7",
+    "docs/v20/PROGRESS.md": "ae14436d190c98d86b7c962a01024462e4bf4f887d79061b8cdbb503097a5649"
+  },
+  "kind": "blend-score",
+  "original": {
+    "ref": "/code/mnhcutephoomaique/sc203-v20-blend-score-owner-17-v23-20261110",
+    "version": 1,
+    "kernel_id": 144558310,
+    "error": "",
+    "invalid_kernels": [],
+    "invalid_datasets": []
+  },
+  "requested": [
+    "blend-parallel-scored/failure.json",
+    "blend-parallel-scored/metric-audit.json",
+    "blend-parallel-scored/result.json",
+    "blend-parallel-scored/run-lock.json",
+    "offline-bootstrap/result.json",
+    "pareto-launch-failure.json"
+  ],
+  "local_mac_audio_bytes": 0,
+  "model_calls": 0,
+  "metric_calls": 0,
+  "new_jobs": 0,
+  "disk_free_before": 102340427776,
+  "maximum_transfer_bytes": 150000000,
+  "files": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-17-v23/collected-summary/offline-bootstrap/result.json",
+      "sha256": "3e0a39c0251fd7a3e98acb153fb21f74a276a57e82a11e5f53936d9948caf6ce",
+      "bytes": 1260
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-17-v23/collected-summary/pareto-launch-failure.json",
+      "sha256": "f6b0afde0ddb9fc0fd2d8288f460a148e4505d666d00d15d01d8950808b91384",
+      "bytes": 165
+    }
+  ],
+  "remote_status": "ERROR",
+  "preserved_failures": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-owner-17-v23/collected-summary/pareto-launch-failure.json",
+      "sha256": "f6b0afde0ddb9fc0fd2d8288f460a148e4505d666d00d15d01d8950808b91384",
+      "report": {
+        "status": "PRESERVED_PARETO_LAUNCH_FAILURE",
+        "stage": "certified-scoring",
+        "error_type": "ValueError",
+        "guard": "Missing or ambiguous original rendered waveforms"
+      }
+    }
+  ],
+  "missing_optional": [
+    "blend-parallel-scored/failure.json",
+    "blend-parallel-scored/metric-audit.json",
+    "blend-parallel-scored/result.json",
+    "blend-parallel-scored/run-lock.json"
+  ],
+  "status": "COLLECTED_SELECTED_ORIGINAL_REPORTS"
+}

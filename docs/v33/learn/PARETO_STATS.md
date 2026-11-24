@@ -1,0 +1,15 @@
+# Học trước khi so đường Pareto
+
+Nguồn: [Blau–Michaeli, CVPR 2018](https://openaccess.thecvf.com/content_cvpr_2018/html/Blau_The_Perception-Distortion_Tradeoff_CVPR_2018_paper.html), [StableSR §3.2](https://arxiv.org/html/2305.07015v2), tài liệu [SciPy bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) và bản cài đặt [statsmodels multipletests](https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html). Hai tài liệu thống kê là tham chiếu cách cài đặt, không là bằng chứng rằng bootstrap tự sửa thiên lệch chọn điểm.
+
+Perception trong định lý là khác biệt phân phối; Audiobox PQ chỉ là proxy, không đồng nhất với đại lượng lý thuyết. Đường cong thực nghiệm phải giữ thứ tự tham số đã chạy; không sắp xếp tùy tiện theo fidelity rồi nối thành một hệ thống không tồn tại. Nội suy metric không đồng nghĩa đã chấm waveform ở hệ số nội suy.
+
+Áp dụng: khóa lưới w/alpha và quy tắc ghép PQ trên DEV_FIT, bootstrap cả nguồn cùng mọi arm, dựng lại nội suy trong từng lần lấy mẫu. Không ngoại suy hoặc chọn w đẹp nhất sau khi thấy DEV_GATE. Báo các miền không chồng lấp là không xác định. CI pointwise không là simultaneous band; claim chính dùng Holm và ngân sách alpha theo lần mở gate. FAD tính lại ở cấp cohort từ embedding trong mỗi bootstrap, không tạo per-source FAD giả.
+
+E0 phải đo độ ổn định và power trên DEV_FIT. Không diễn giải seed variance bằng không ở suy luận tất định thành metric không có bất định; bất định giữa nguồn vẫn tồn tại. Những lựa chọn dưới đây là kế hoạch SC203 cần C3 triển khai và kiểm, không là một kết quả thống kê đã chạy.
+
+Bổ sung kiểm nguồn 20/11: [Dwork và cộng sự, NeurIPS 2015](https://proceedings.neurips.cc/paper_files/paper/2015/hash/bad5f33780c42f2588878a9d07405083-Abstract.html) cho thấy tái sử dụng holdout theo các phân tích thích ứng cần cơ chế bảo đảm riêng. Áp dụng SC203: panel mới từng event là đề xuất cần E0, không nhận Bonferroni đơn thuần đã chữa reuse. Tài liệu SciPy xác nhận `paired=True` dùng chung chỉ số, và BCa có thể undefined khi bootstrap degenerate; lựa chọn thư viện không tự chứng minh coverage ở bài toán ghép PQ.
+
+[Chong–Forsyth, CVPR 2020](https://openaccess.thecvf.com/content_CVPR_2020/html/Chong_Effectively_Unbiased_FID_and_Inception_Score_and_Where_to_Find_CVPR_2020_paper.html) phân tích bias hữu hạn mẫu của FID, phụ thuộc mô hình được chấm. Lần kiểm này có nội dung được lập chỉ mục từ CVF; direct open trả 403. Suy luận áp dụng: vì FAD dùng cấu trúc Fréchet trên embedding, cần sensitivity theo n/reference/covariance; bài FID không chứng nhận một estimator audio hay định lượng bias FAD SC203. Không tự chuyển sang FID-infinity hoặc đổi scorer.
+
+Giao diện [E0_INTAKE](../E0_INTAKE.md) yêu cầu báo undefined draws, support và assumptions variance. Đây là specification cho C3 trên Kaggle; C1 không chạy simulation/scoring trên Mac. `multipletests` phải pin `method='holm'` tường minh; default của tài liệu statsmodels hiện là Holm–Sidak, không phải Holm–Bonferroni trong STATS_PLAN.

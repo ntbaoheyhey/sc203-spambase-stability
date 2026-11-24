@@ -6,3 +6,34 @@ results/pilot_validation/** -text -whitespace
 # Public source snapshots intentionally retain original Markdown hard breaks.
 docs/sources/** -text -whitespace
 results/v2/feasibility-20261102/*.md -text -whitespace
+
+# Preserve exact upstream bytes and hashes, including upstream whitespace.
+vendor/sonicmaster/** -whitespace
+
+# Preserve the audited Matplotlib SVG bytes and their registered SHA256.
+outputs/v16_20261108T162135Z/b1-error-model-analysis/analytical_error_model.svg -text -whitespace
+docs/v16/figures/validation_importance.svg -text -whitespace
+
+# Preserve the original generated SVG bytes, including XML path spacing.
+outputs/v16_20261108T162135Z/v21/phase-r-final-v1/figures/chain.svg -whitespace
+
+# Preserve sealed-result figure XML path whitespace.
+outputs/v16_20261108T162135Z/v21/sealed40-research-update-v1/figures/*.svg -whitespace
+
+# Preserve the hashed combined Phase R Matplotlib SVG path spacing.
+outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/report/chain.svg -whitespace
+
+# Preserve original runtime-certified sources and upstream metric bytes.
+outputs/v16_20261108T162135Z/v22/blend-first-binding-v2/package/blend_execution_bootstrap_v22.py -whitespace
+outputs/v16_20261108T162135Z/v22/blend-first-binding-v2/package/evaluate_control_multiple_degs_mass.py -whitespace
+outputs/v16_20261108T162135Z/v22/blend-first-binding-v2/package/extract_kl_ssim_mass.py -whitespace
+
+# Preserve exact certified source bytes in sparse blend transport snapshot.
+outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-binding-v1/package/blend_execution_bootstrap_v22.py -whitespace
+outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-binding-v1/package/evaluate_control_multiple_degs_mass.py -whitespace
+outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-binding-v1/package/extract_kl_ssim_mass.py -whitespace
+
+# Preserve certified upstream bytes in the diagnosed sparse bootstrap recovery.
+outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-recovery-v2/package/blend_execution_bootstrap_v22.py -whitespace
+outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-recovery-v2/package/evaluate_control_multiple_degs_mass.py -whitespace
+outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-recovery-v2/package/extract_kl_ssim_mass.py -whitespace

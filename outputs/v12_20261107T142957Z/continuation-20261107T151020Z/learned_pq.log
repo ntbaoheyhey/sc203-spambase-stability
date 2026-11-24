@@ -1,0 +1,15 @@
+[system-path] FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Traceback (most recent call last):
+  File "[system-path]", line 123, in <module>
+    try:main(args.mode)
+        ^^^^^^^^^^^^^^^
+  File "[system-path]", line 98, in main
+    score,coverage=(load_pq if mode=='pq' else load_clap)(checkpoint)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[system-path]", line 39, in load_pq
+    definitions(source,['_get_sinc_resample_kernel','_apply_sinc_resample_kernel','resample'],ns,'pinned_torchaudio_resample')
+  File "[system-path]", line 24, in definitions
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),filename,'exec'),namespace)
+  File "pinned_torchaudio_resample", line 1355, in <module>
+NameError: name '_CPU' is not defined

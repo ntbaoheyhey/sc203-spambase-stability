@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-20T14:29:13.636386+00:00",
+  "c3_commit": "ec4c2a5dc55a25dfaedc06c481dc8ef037492f10",
+  "private_source": {
+    "ref": "vanthinhh/sc203-c3-v33-iad-e2-diag-summary-r1",
+    "id": 146213648,
+    "private": true,
+    "version": 1,
+    "source_sha256": "1b559586abae43280beb96d2d85761ef3a1a21b781cb24ce1f9e3eddb77f5b51"
+  },
+  "result_path": "outputs/lanes/c3/jobs/c3-v33-iad-e2-diag-summary-r1/collected/c3-v33-wave-diagnostic-summary/result.json",
+  "result_sha256": "3bcc7bad1a599e42d28cfb403240d34e51149f3fecf2cfbf04458499f48dca97",
+  "result_bytes": 766755,
+  "original_diagnostic_result_sha256": "0626b3575744d54305f0d7d640792422b06e3a5ab2e7306ad3eac951bad2d84f",
+  "original_rows_unchanged": true,
+  "c3_proof_path": "outputs/lanes/c3/provenance/c3-v33-iad-e2-diag-summary-r1_verified.json",
+  "c3_proof_sha256": "11c2ec71519c814463b6fab599e215ba28c0df3661b68a4df8f732ca4d726433",
+  "validator_path": "scripts/lanes/c3/verify_cpu_supplement_v33.py",
+  "validator_sha256": "859bad834dac9c0dc231dca078b9bb6e299b33ca264f615cd961088f082d9654",
+  "validation": {
+    "status": "VERIFIED_BOUND_DIAGNOSTIC_SUMMARIES",
+    "n_rows": 140,
+    "n_sources": 4,
+    "tables": 350,
+    "source_rows": 840,
+    "flagged_rows": 0,
+    "diagnostic_result": {
+      "path": "c3-v33-waveform-diagnostics/result.json",
+      "sha256": "0626b3575744d54305f0d7d640792422b06e3a5ab2e7306ad3eac951bad2d84f",
+      "kernel_ref": "vanthinhh/sc203-c3-v33-iad-e2-wave-diag-r1",
+      "version": 1
+    },
+    "alignment_or_gain_applied": false
+  },
+  "n_pairs": 28,
+  "seed": 20261120,
+  "bootstrap_draws": 10000,
+  "source_hashes": {
+    "src/lanes/c3/summarize_waveform_diagnostics_v33.py": "dbd962979699402f9d2408f472d4e9095b8137f1a82cd66bf4ac114981584298"
+  },
+  "files": {
+    "summary.json": "5053c124654b5d83bc9a551db4d2a5ad7bc450ec14f0836b1f2fd6ea5622e6a2",
+    "tables.csv": "53047607a32f6977566b6b296f9d1b76fe354c6531a87331959537980ec408e4",
+    "source_rows.csv": "2e9ed1fcefa3dd2d4b5a13c751455b36c4f9ca1d5aa3837175a9bc507f495ff8"
+  },
+  "local_numerical_aggregation": false,
+  "local_audio_reads": 0,
+  "local_model_calls": 0,
+  "alignment_or_gain_applied": false,
+  "gate_eligible": false,
+  "scope": "Metadata readback and pinned C3 diagnostic validation; original IAD E2 five arms only, no method selection"
+}

@@ -1,0 +1,100 @@
+{
+  "status": "COMPLETE_C4_BSRNN_SMOKE",
+  "all_pass": true,
+  "source_hashes": {
+    "src/lanes/c4/baselines/msr_bsrnn_pins.json": "f8a60c9ed3962f258f0df4564a4359eb2299bad81ef53e386dac7ffc3bf24074",
+    "src/lanes/c4/baselines/vendor/msrkit/LICENSE": "6af3eda47faa057340b901beca436d53230e6a9e12f8cc9e0acbe2a02a17e5b1",
+    "src/lanes/c4/baselines/vendor/msrkit/config.yaml": "de3dc7f8ae3f70f3619e29ba7743d805a171f4edfe2e4e2b6b7f61baa628d2ce",
+    "src/lanes/c4/baselines/vendor/msrkit/models/MelRNN.py": "42155dae8588fad1310a7c6ac06fa4e85a0e1e45cff3197bda29f0c8978edc86",
+    "src/lanes/c4/baselines/vendor/msrkit/modules/generator/RNNBlock.py": "4602d7898379c8c544a80cd188b901ae1dc045decf9b66788af66173983b0fa8",
+    "src/lanes/c4/baselines/vendor/msrkit/modules/spectral_ops.py": "43d4766e893de38fe2737447f1bd249dfc401720e30251f708d773253e08aec4",
+    "scripts/lanes/c4/bsrnn_smoke_worker.py": "78f193e94c911ce34731dc152bc6870750b04f9a4583392b9b247c4b8ac4d3bb"
+  },
+  "checkpoint": {
+    "filename": "melrnn/Vocals.pth",
+    "sha256": "7206d45c657f02b10becfa1f0d5626636793a5529ece5dcd23e89b383a4c1e6c",
+    "bytes": 22514585
+  },
+  "model_revision": "e3d2e56b96ff861468492a0eac1b7694edb83a9d",
+  "params": {
+    "hidden_channels": 128,
+    "num_layers": 4,
+    "num_groups": 4,
+    "window_size": 2048,
+    "hop_size": 512,
+    "sample_rate": 48000
+  },
+  "source_commit": "70b715d9f543993d458a6f5fa1600c8b9b2b1c35",
+  "results": [
+    {
+      "source_id": "1430325",
+      "input_sha256": "c081a725d4f694eb7adecdc70982dcb8086dd8b3aa1f76922bdb8b647dfe7013",
+      "input_frames": 1323000,
+      "native_frames": 1440000,
+      "inference_s": 4.245247133000021,
+      "output_finite": true,
+      "channels": 2,
+      "single_t4": true,
+      "files": [
+        {
+          "path": "1430325-vocal-48k.wav",
+          "sha256": "8254e5f14f141227a4c66891d9904c6186b783501b9dcb58ccb11f5ed7a519a5",
+          "bytes": 11520088
+        },
+        {
+          "path": "1430325-vocal-44100.wav",
+          "sha256": "98e64523b4768f5816c25f4ce579a2845a1bc04652b3096700db4014506a5de3",
+          "bytes": 10584088
+        }
+      ]
+    },
+    {
+      "source_id": "1622914",
+      "input_sha256": "231ba4a0e9ceb18d7079ea318ed1b69113c68f561d628e194cc1ba385f65e44b",
+      "input_frames": 1323000,
+      "native_frames": 1440000,
+      "inference_s": 0.7656388879999554,
+      "output_finite": true,
+      "channels": 2,
+      "single_t4": true,
+      "files": [
+        {
+          "path": "1622914-vocal-48k.wav",
+          "sha256": "c31b3f755102ebf99c08da5d529a3fd0de886880e8e6835c1d1f77e2a8a9b67f",
+          "bytes": 11520088
+        },
+        {
+          "path": "1622914-vocal-44100.wav",
+          "sha256": "ab5f07ec6cf12cec0706080ad8553b06bc30c636270da787ca820fe352432e23",
+          "bytes": 10584088
+        }
+      ]
+    }
+  ],
+  "setup_s": 25.681726622999975,
+  "wall_s": 32.611940146999984,
+  "gpu_h": null,
+  "gpu_hours_scope": "Kaggle may reserve two T4s; one CUDA device used, reservation elapsed unavailable",
+  "gpu": "Tesla T4",
+  "used_gpus": 1,
+  "peak_allocated_bytes": 2069152768,
+  "peak_reserved_bytes": 2894069760,
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "librosa": "0.11.0",
+    "einops": "0.8.2"
+  },
+  "resample": {
+    "lowpass_filter_width": 6,
+    "rolloff": 0.99,
+    "resampling_method": "sinc_interp_hann"
+  },
+  "output_semantics": "Predicted vocal stem; no mixture quality claim",
+  "author_benchmark_reproduction": "NOT_VALIDATED",
+  "metric_calls": 0,
+  "training_steps": 0,
+  "official_split": "train"
+}

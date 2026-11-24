@@ -1,0 +1,237 @@
+schema_version: proposal-2
+direction: SonicMaster_selective_residual_refinement
+status: pending_group_approval_no_real_runs
+anchor_paper:
+  title: 'SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering'
+  publication: ICML 2026
+  publication_url: https://proceedings.mlr.press/v306/melechovsky26a.html
+  venue_rank: A*
+  rank_url: https://portal.core.edu.au/conf-ranks/?search=ICML&by=all&source=CORE2023
+baseline:
+  model_id: amaai-lab/SonicMaster
+  revision: 93c7fa73c4dd446c9e656af34524b5f6a416afda
+  filename: model.safetensors
+  sha256: d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4
+  bytes: 3452039648
+  license: Apache-2.0_model_card
+  dependency_vae: stabilityai/stable-audio-open-1.0
+  dependency_license_status: must_verify_separately_before_download
+  freeze: true
+  cache_outputs: true
+  baseline_has_no_refiner: true
+  reported_all_snippet:
+    FAD_CLAP: 0.073
+    mel_SSIM: 0.609
+    Audiobox_PQ: 7.705
+  source: published_PDF_Table3_page8
+  inference_reference:
+    sample_rate: 44100
+    chunk_seconds: 30
+    fullsong_overlap_seconds: 10
+    solver: Euler
+    steps: 10
+    guidance: 1
+    seed: 0
+  protocol_gate: reconcile_snippet_evaluation_and_resolved_vendor_config_before_reproduction
+  downloaded: false
+  reported_dataset: SonicMasterDataset; context only, not expected local MUSDB score
+sampling:
+  method: scrambled_Sobol_numeric_balanced_independent_categorical
+  n_trials: 32
+  seed: 203
+  pruning: false
+  replace_failed_trials: false
+  min_valid_trials: 26
+  min_category_observations: 5
+search_space:
+  refiner.width:
+    type: categorical
+    values:
+    - 32
+    - 64
+    - 128
+    head_control_default: 64
+    source: '[ASSUMED] memory-limited head design; not a SonicMaster paper parameter.'
+  refiner.depth:
+    type: int
+    low: 1
+    high: 3
+    head_control_default: 2
+    source: '[ASSUMED] small-head capacity, measured parameter cap below.'
+  training.learning_rate:
+    type: log
+    low: 1.0e-05
+    high: 0.001
+    head_control_default: 0.0001
+    source: '[ASSUMED] head optimization range; not backbone training LR.'
+  loss.mrstft_weight:
+    type: log
+    low: 0.5
+    high: 2.0
+    head_control_default: 1.0
+    source: '[ASSUMED] fidelity weighting; baseline paper does not train this head.'
+  loss.attribute_weight:
+    type: log
+    low: 0.1
+    high: 10.0
+    head_control_default: 1.0
+    source: '[ASSUMED] attribute-error reduction constraint surrogate.'
+  loss.identity_weight:
+    type: log
+    low: 0.1
+    high: 10.0
+    head_control_default: 1.0
+    source: '[ASSUMED] no-op preservation weight.'
+  refiner.residual_bound:
+    type: categorical
+    values:
+    - 0.05
+    - 0.1
+    - 0.25
+    head_control_default: 0.1
+    units: input_RMS_multiplier
+    source: '[ASSUMED] bounded correction; no theoretical non-harm guarantee.'
+  refiner.gate_smoothing_frames:
+    type: categorical
+    values:
+    - 1
+    - 3
+    - 7
+    head_control_default: 3
+    source: '[ASSUMED] temporal smoothness; independent of backbone overlap.'
+  refiner.prompt_conditioning:
+    type: categorical
+    values:
+    - none
+    - film_frozen_embedding
+    head_control_default: film_frozen_embedding
+    source: film prior art; [ASSUMED] application to refinement, not novel FiLM.
+  training.chunk_seconds:
+    type: categorical
+    values:
+    - 2.0
+    - 4.0
+    head_control_default: 4.0
+    source: '[ASSUMED] cropped cached pairs; all crops stay with parent source.'
+fixed:
+  refiner:
+    trainable_parameter_cap: 2000000
+    init: identity_at_baseline_output_y
+    stereo_channels: 2
+    rms_epsilon: 1.0e-08
+    features:
+    - input_STFT
+    - baseline_STFT
+    - residual_STFT
+    - phase_coherence
+    - frozen_prompt_embedding
+    target_based_alignment: false
+  training:
+    optimizer: AdamW
+    batch_size: 8
+    updates: 1000
+    weight_decay: 0.001
+    grad_clip: 1.0
+  stft:
+    fft_sizes:
+    - 512
+    - 1024
+    - 2048
+    hops:
+    - 128
+    - 256
+    - 512
+    window: hann
+  hpo_model_seed: 203
+  confirm_model_seeds:
+  - 203
+  - 1203
+  - 2203
+  bootstrap_seed: 3203
+  importance_seed: 4203
+  worker_seeds:
+  - 203
+  - 204
+data:
+  dataset: MUSDB18-HQ artistic mixtures for restoration
+  identity_key: canonical_musdb_track_id
+  official_train_songs: 100
+  adaptation_train_songs: 86
+  validation_songs: 14
+  official_test_songs: 50
+  validation_list_source: https://github.com/sigsep/sigsep-mus-db/blob/master/musdb/configs/mus.yaml
+  archive_bytes: 22656664047
+  license: educational/noncommercial; per-track terms
+  protocol_status: extension_OOD_relative_to_anchor_paper_not_exact_reproduction
+  windows_per_song_max: 4
+  window_seconds: 30
+  windows_nonoverlapping: true
+  short_song_policy: use_fewer_valid_windows_never_inflate_n_by_padding
+  core_groups:
+  - EQ
+  - compression
+  stability_groups:
+  - EQ
+  - dynamics_or_compound
+  recipe_source: SonicMaster published Table6; exact recipe code/params/seeds locked
+    before quality calibration
+  clean_noop_controls: true
+  official_test_untouched: true
+  optional_author_dataset:
+    id: amaai-lab/SonicMasterDataset
+    revision: 04cc0dd51ff748b41373308d9ee152796c840233
+    all_file_bytes: 505595694715
+    full_download: false
+    subset_requires_separate_approval_and_source_id_split_audit: true
+evaluation:
+  primary: mean_source_paired_mel_SSIM_gain_vs_frozen
+  mel_bins: 128
+  exact_metric_implementation: must_pin_from_paper_code_before_run
+  useful_gain_vs_frozen: 0.03
+  useful_gain_vs_best_scalar_blend: 0.02
+  minimum_retained_attribute_benefit: 0.95
+  denominator_epsilon: must_lock_from_training_scale_before_validation
+  bootstrap_source_clusters: 10000
+  confidence: 0.95
+  comparisons:
+  - refiner_vs_frozen
+  - refiner_vs_scalar_blend
+  - refiner_vs_no_preservation
+  significance: Wilcoxon_two_sided_Holm_family3_alpha0.05
+  test_policy: one_locked_batch_after_exclusive_receipt
+importance:
+  fanova:
+    n_trees: 64
+    max_depth: 16
+    seed: 4203
+  ped_anova:
+    target_quantile: 0.25
+    region_quantile: 1.0
+    evaluate_on_local: false
+  bootstrap_trials: 200
+  pairwise_backend: fanova_ConfigSpace_quantify_importance
+  pairwise_top_k: 3
+  min_oof_r2: 0.3
+  inference_if_diagnostics_fail: inconclusive
+budget_assumed_gpu_hours:
+  frozen_baseline_cache_calibration: 30
+  hpo_32_times_0_75: 24
+  winner_and_2_OAT_3seeds_each: 18
+  final_locked_evaluation: 8
+  failures_semantic_controls_reserve: 12
+  total: 92
+  group_hard_cap: 100
+gates:
+- no_model_inference_or_training_in_this_phase
+- no_checkpoint_or_dataset_download_over_2GB_in_this_phase
+- approve_3_45GB_weights_and_VAE_data_budget_before_run
+- verify_batch1_16GB_memory_and_RTF_on_validation_before_full_cache
+- verify_song_identity_split_license_and_checkpoint_mapping
+- resolve_every_vendor_feature_loss_default_and_seed_before_run
+- add_versioned_refiner_registry_schema_before_first_real_run_without_rewriting_old_registry
+logger_integration:
+  status: prospective_not_implemented_for_refiner
+  existing_smoke_registry: results/v4/registry.csv
+  preserve_existing_registry_bytes: true
+  note: This is a research search-space specification, not direct runlog.resolve_config
+    input.

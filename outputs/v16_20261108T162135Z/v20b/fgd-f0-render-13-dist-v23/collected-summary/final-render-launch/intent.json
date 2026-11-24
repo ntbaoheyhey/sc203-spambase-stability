@@ -1,0 +1,704 @@
+{
+  "arm": "FGD",
+  "partition_index": 13,
+  "final": {
+    "status": "VERIFIED_FIXED_FINAL_F0_CHECKPOINT",
+    "arm": "FGD",
+    "steps": 77,
+    "logical_checkpoint": "fgd-f0/checkpoint-000077",
+    "checkpoint_sha256": "e66cfbb84f8f6ab78e6ccf0343668e3d113ef46e6c667adc317adab13e68bbab",
+    "model_calls": 0,
+    "metric_calls": 0,
+    "dev_selection": false
+  },
+  "staging": {
+    "baseline": {
+      "status": "RESTORED_PINNED_ORIGINAL_METADATA",
+      "files": 33096,
+      "created": 33095,
+      "reused": 1,
+      "archive_sha256": "018238ea3b1ecb2d75a23edaf3c9bb0aceb091f4aeb8def3c4af90b4565368e4",
+      "members_sha256": "08e641e87580b6bde06821ae7513e0e39a4cb297e1a0bf869cf859a5948dc25c",
+      "metric_calls": 0,
+      "model_calls": 0,
+      "audio_files": 0
+    },
+    "f0": {
+      "status": "RESTORED_PINNED_ORIGINAL_METADATA",
+      "files": 28,
+      "created": 24,
+      "reused": 4,
+      "archive_sha256": "73939725e15ebc8481f52530b4880e8f9f238b89f51c41c61d5f6e22219a4a48",
+      "members_sha256": "18b490ad2c857d68cc97bcd87f4004b3d9572db40ac44713f60700989cd07eb6",
+      "metric_calls": 0,
+      "model_calls": 0,
+      "audio_files": 0
+    }
+  },
+  "checkpoint_stage": {
+    "status": "STAGED_ORIGINAL_FINAL_F0_FILES",
+    "files": 4,
+    "created": 1,
+    "reused": 3,
+    "model_calls": 0,
+    "metric_calls": 0,
+    "audio_files": 0
+  },
+  "spec": {
+    "arm": "FGD",
+    "training_result": {
+      "path": "outputs/v16_20261108T162135Z/v20b/fgd-f0-cpu-r1-v22/collected-summary/fgd-f0/result.json",
+      "sha256": "bac1ec1d1840d5dd2b192ab7d3f185735a25eee0984e7bc808198c7f4433d6b5"
+    },
+    "training_config": {
+      "path": "outputs/v16_20261108T162135Z/v20b/fgd-f0-cpu-r1-v22/collected-summary/fgd-f0/config.json",
+      "sha256": "eedf56cce34800a713e3e40de2d0df8be0e97f6b993a9553b8651a0acf172212"
+    },
+    "checkpoint_receipt": {
+      "path": "outputs/v16_20261108T162135Z/v20b/fgd-f0-cpu-r1-v22/collected-summary/fgd-f0/checkpoint-000077/receipt.json",
+      "sha256": "fdd11a6ef5cf31f0982cd4c68e353f600eab2a362236bd90582882dce446e497"
+    },
+    "checkpoint": {
+      "path": "outputs/v16_20261108T162135Z/v20b/fgd-f0-cpu-r1-v22/collected-summary/fgd-f0/checkpoint-000077/adapter.safetensors",
+      "sha256": "e66cfbb84f8f6ab78e6ccf0343668e3d113ef46e6c667adc317adab13e68bbab"
+    },
+    "matched_plans": {
+      "path": "outputs/v16_20261108T162135Z/v22/cpu-f0-launch-binding-v1/matched-plans.json",
+      "sha256": "1a6451791a0ca087e6e71b50e820a49a47797d74b35d8727df11c82b1c3585e2"
+    },
+    "sigma_receipt": {
+      "path": "outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json",
+      "sha256": "310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0"
+    },
+    "phase_r_analysis": {
+      "path": "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json",
+      "sha256": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac"
+    },
+    "phase_r_audit": {
+      "path": "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/audit.json",
+      "sha256": "882f597f645c27ec9da39e43d9553d7e561139152da2aa2812e9c8006bd2a583"
+    },
+    "manifest": {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-dev.json",
+      "sha256": "ac4b7cfc214bab1418bad011d4a5a958f9fecc09f9120dc8a8c1c8843227daf4"
+    },
+    "evaluation_spec": {
+      "path": "outputs/v16_20261108T162135Z/v23/fgd-final-render-binding-v1/evaluation.json",
+      "sha256": "03c1d2b81086d85f8d7bc991aef0584779450c6872bd049bbce0de31f13b5770"
+    },
+    "runtime_bootstrap": {
+      "path": "outputs/v16_20261108T162135Z/v23/fgd-final-render-binding-v1/runtime-binding.json",
+      "sha256": "0a017d6a726c510a1ea0713b066174a483cb83e798b2dcdb525ef3c45f7eca76"
+    },
+    "account": "vientaifjs",
+    "offline_bootstrap": {
+      "account": "vientaifjs",
+      "archive_sha256": "9d2fd976c0eb7c40f5117d591c295579a80a03c248237f1f917d6afd137ce352",
+      "archive_size": 25876480,
+      "expected_sha256": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+      "purpose": "Pinned bootstrap/import check only; no audio/models/metrics"
+    },
+    "source_hashes": {
+      "f0_eval_transport_v22.py": "dcaa308c1a1b0435b8a85a1decffe15e4787fe64fd8c60a3317c36411f4bcc5b",
+      "audit_metric_cache.py": "b55bf7621154bfdf50c1ca71c1d8eecea530ac3a4b91228e3e8c7d3502cf60c3",
+      "dft_execution_bootstrap_v22.py": "3a9c84394fa298be232b0d948074455868ddf6f6cf596f1faff352227e3ad804",
+      "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+      "paired_oracle_worker_v22.py": "645f3191b1ef407b31ff8af0d38e05fd4ff3f25fa80a8bbfdc8ad717fff62a0a",
+      "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+      "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+      "f0_eval_cpu_profile_v22.py": "9470d46e4db3dcb941d66f98e7a2ddcd5ccfc34cb6d6d0ce3a7f470940a4db0c",
+      "train_ec_owner_v22.py": "5d44455487193fa266d94e0039bf8053fc07945b9d41c3530156411b996efaf2",
+      "test_f0_eval_transport_v22.py": "5feef88d4eeb37cf93d72f5e77b98de8318265f71950c159de6023728aaf30b6",
+      "stage_original_metadata_v22.py": "b0ec54094f97a6981db9885da12e235615451b69ab9051b50d6e04152ac80ee1",
+      "tests/v22/test_dft_f0_execution.py": "cec8a4775704e93a81597a44706987afcbcb1d6327772fa08fb8be47968fa56e",
+      "tests/v22/test_dft_f0.py": "c093223ef937372666b598fb3e4eb97bfdbb2f371e7359dfe1115b961b93b37b",
+      "tests/v22/test_paired_decoder_training.py": "b28519e69360919c7fa36603aa4b27af686361ae5218a84fdbfdd86622251c32",
+      "tests/v21/test_fgd_f0_assets.py": "2c08af8b5346ca0856b46db0ea9520b892a750a015c0878ad50fda8a96424689",
+      "tests/v21/test_fgd_f0_scoring.py": "5ba847d33b7880948398c130f6dc4d11864df257e0a8135a3912e8630cc0a9e6",
+      "tests/v21/test_fgd_f0_render.py": "0a184fc2cdc4c865fd724811046fe9f3ff795cd404e02d35249588d35da6ec8f",
+      "tests/v21/test_fgd_f0_bindings.py": "50d4e474055eed934962e86a24e0df44c300f103651200aa0420fb85cd6fda2a",
+      "configs/v21/fgd-gate-v1.json": "36df3ce96716b4bf78b7924255049427acae793f13d9169782b39712be597731",
+      "sonic_panel/fgd_f0_gates.py": "c06e284a9f6f8e3d7fb4286a8d1a8cac78333e9647154e2a72677a527e733103",
+      "sonic_panel/dft.py": "bde5f86f61b4c2e10e32eab29e8b1ab24e88e48e4fc33ff43d9a716ef0b8e02f",
+      "sonic_panel/dft_f0.py": "50b62d25c874770d83d5005a23194de0ae6cbcd227409a5061d721a41f03da09",
+      "sonic_panel/fgd_f0_evaluation.py": "92ffcc6b8b24e59c530beaba214ca187df28b3a33494dfbe31b17b10914a4277",
+      "sonic_panel/fgd_f0_assets.py": "389b04197c60d2fe6665e51f1be05c6cb4057068d1d128527f2ee78af3989d92",
+      "sonic_panel/fgd_f0_bindings.py": "e414e9af5e23147535eb531aaa4986ba592428268b2511f8ba71d5bcd3526e0c",
+      "sonic_panel/fgd_training.py": "7118ac65f06526ba1bdcc68816f4464965880d909b9991f59aa7895c5920a2c5",
+      "sonic_panel/fgd_contracts.py": "bd88f22cf74a48d575e0fb3cb04495ca1774d98ef9f7c4e79328d4420a41a576",
+      "sonic_panel/fgd.py": "fc38294e7a5c00fd2fe8a6b86ffce7dfd5babec157355309f4b2ee25d834f9fe",
+      "sonic_panel/fgd_f0_scoring.py": "9d5fe84f7d401d6db245a4d7296177132f807ceeb905e82c11f26ef9b13eb116",
+      "sonic_panel/__init__.py": "ccf415f2c6c893570e754fe3fddad7cc563eb0d7dc572d898b0408a0fd7e334a",
+      "sonic_panel/dft_f0_execution.py": "aefe207a84a26cb11b5502948d364491e99e561f2d5429f6d9636ebe12781e8d",
+      "sonic_panel/fgd_budget.py": "ee5b3d419c56a2b1116c08911b1fb3a35bd198ee4d31c783c100331c5735c124",
+      "sonic_panel/fgd_f0_render.py": "63e2cb0386d2156c1604e8d4082bff3f53e90ea6cbd076ede6545ec0bbe708a6",
+      "sonic_panel/paired_decoder_training.py": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/v21/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/v22/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sonic_panel/cpu_f0_budget.py": "465ad9024f9d157cd49c2c7e04e4d8d813a706bffe559a9e9ac223d66cd0a6a8",
+      "sonic_panel/f0_plan_validation.py": "e198d5028e5abd8c2b20b1537acc0eab742219fe843fa1995779dd2690183c32",
+      "cpu_f0_budget_v22.py": "465ad9024f9d157cd49c2c7e04e4d8d813a706bffe559a9e9ac223d66cd0a6a8",
+      "test_cpu_f0_budget_v22.py": "21eaed803e9ce6ce203454201466f5bee27a88da4c62c4a4ea4929e08b0daad5",
+      "test_cpu_f0_evaluation_v22.py": "1dd137b9697e70b8b3d79aabea781067af7933e896722af7c9f0e906e2dea7f9",
+      "f0_dev_io_worker_v22.py": "dd6b6d15c42595ae6f3704fe645f1390e422effbe06feda55c7ce0b75c4384d2",
+      "test_f0_dev_io_profile_v22.py": "ca33c5dbfac982f753729b2fa585f0fb2d4d67fd66e5b6d7b5f0f88b55bb03d4"
+    },
+    "original_native_certificate": {
+      "path": "outputs/v16_20261108T162135Z/v20b/f0-dev-io-v23/collected-summary/f0-dev-io-profile/result.json",
+      "sha256": "d238fa384a958eb2d8539598e8431d92dbe12240ac0846e2348fce8c754c2bbd"
+    },
+    "orchestration_sha256": "0ddb32d683cbe55a2064aac9fcefe1b7de342acd289b1d370645594f567c274d",
+    "training_owner_ref": "lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110",
+    "model_files": {
+      "vae_config": {
+        "bytes": 350,
+        "sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9",
+        "name": "vae__vae__config.json"
+      },
+      "vae_weights": {
+        "bytes": 624490240,
+        "sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+        "name": "vae__vae__diffusion_pytorch_model.safetensors"
+      }
+    },
+    "metadata_certification": {
+      "path": "outputs/v16_20261108T162135Z/v20b/binary-evidence-v22/collected-summary/binary-evidence-bootstrap/result.json",
+      "sha256": "39789d3fcdd9becef841bf0e35f5eac3d031721fb9c0c545bb2b209c3bb51fa4"
+    },
+    "lfs_manifest": {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-lfs-v2/expected.json",
+      "sha256": "84f0a132fb2e7d3face967384a4b315254f2807f192d02ac7a773c17dc5c70da"
+    },
+    "dataset_revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+    "whole_source_plan": {
+      "path": "outputs/v16_20261108T162135Z/v22/f0-evaluation-transport-preparation-v1/whole-source-plan.json",
+      "sha256": "7f2d2dd502207be0cebeb08cfd9b9275394ac1d66725f74cb99de7398cd26862"
+    },
+    "baseline_owners": [
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/metadata-collection.json",
+          "sha256": "fa236b6f8f99d226fd3302c73717712aaebfedf6db94aadf6e3a0bfd33964aa7"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/collected/fgd-baseline-scored/result.json",
+          "sha256": "289a1668a689f71acfbc2a3999d4b5060f6b769d2a32d09008fd1846d3a84faa"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "a28ce9d0da3bb7ee21c5acd1f9e7f569c56872cfe68df1ff12b497f9ca3cc880"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "dc8535114b39663ab961581e9de66f327bcc7fa0758555d3a2af92267e64c681"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part1/metadata-collection.json",
+          "sha256": "6f34b17719fa9683ab731816a310772ce36809077a483af037aaf3e3727afcc5"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part1/collected/fgd-baseline-scored/result.json",
+          "sha256": "8158f386e9ab77defdbeb00263b56edf901b682341d27bcdc50a2b5358070cac"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part1/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "d8d19c5f22df6d64385e0d7b71262c8f9fe834b6cfda362939b40fc2e4d663f7"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part1/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "413e335a04b9838304e8dab48742be9b4f08673722d1379e73bdcbc8e3bf0618"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part2/metadata-collection.json",
+          "sha256": "c2c5c93bde60e7631e5698c498937a9709ce994490cce6ac67eeb80ff7526609"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part2/collected/fgd-baseline-scored/result.json",
+          "sha256": "92dfdbb18c39ef083db334afb9f4d04543d0380713156da82f16d52f12e8e17a"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part2/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "d8d19c5f22df6d64385e0d7b71262c8f9fe834b6cfda362939b40fc2e4d663f7"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part2/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "b44c33bfad97b570d8ef6363c48e6a776fb4e6f33450c977f375afdb0bc976a7"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part1/metadata-collection.json",
+          "sha256": "65c936a96e7af92897c5ae8d81203dd45405d7240166f8911719c2082167c745"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part1/collected/fgd-baseline-scored/result.json",
+          "sha256": "7a666a290906b203aa1d6e52393ab4c6ca73f439a9ee068e9976c2a624523de9"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part1/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "1e96f651764211dc22c1b970e6d1601975f5146e910211e39fac68afa9d373f5"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part1/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "0e1ac76c7389bc33b154e581bddb2c9750164b10fbc029f72ae82364136f2a9c"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/metadata-collection.json",
+          "sha256": "b3514c4f7f203603fcaa7f9af653f8888d8bc7f06eb9f78f801791df8ad14898"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/collected/fgd-baseline-scored/result.json",
+          "sha256": "ffbc1f4a1069e6fcd294aae034a31efea50c3b4f6938f08ea1ea7eb8e0ef6c14"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "1e96f651764211dc22c1b970e6d1601975f5146e910211e39fac68afa9d373f5"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "8a4ad5aa31cd55ce501f54490b1dbc321b7f2a128f2ea0de1e798e1eff06fe1f"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part1/metadata-collection.json",
+          "sha256": "42ffa573613afbb1063e4c83d8af91b1116867404c812c4a83cde6b9607610f8"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part1/collected/fgd-baseline-scored/result.json",
+          "sha256": "79364e97f52bddf68ea9a5746742f67446ab9972dd88cae0f20fc1485e5cb26e"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part1/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "19f39c426fe6c1e36565d0776d74fa5974bd0776d005c1f253ae75809c3b791b"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part1/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "2ebfa7b47f7eda645bc2204eb3b61717274378cb7dee1639ecace347ca65b8ab"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2/metadata-collection.json",
+          "sha256": "42f02974717d62c10b9481dc398b79a1f8339dd987a81cb9e11ab0712fea9b89"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2/collected/fgd-baseline-scored/result.json",
+          "sha256": "4f0c35d314ec1f5245853bcc07dd8c5c1374365347adbd1778f41e48d650c8b2"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "19f39c426fe6c1e36565d0776d74fa5974bd0776d005c1f253ae75809c3b791b"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "1008eb8b1b66aced78bf229848e10abf56ed629bbacf611e92163ded46d322a5"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part3/metadata-collection.json",
+          "sha256": "c8ff60e3b7e4dfd70c628e39c412e916a397481792a6b157528119b0308f7cdc"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part3/collected/fgd-baseline-scored/result.json",
+          "sha256": "66e68a7860af8ac4635f04be5e5f5d1b88957511bb3038b17d45fd5d5aa3d866"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part3/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "19f39c426fe6c1e36565d0776d74fa5974bd0776d005c1f253ae75809c3b791b"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part3/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "700d632bc58f8dc16735991259b1c67ec5f347c424f6a20b02e7962095204fdb"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev4-part1/metadata-collection.json",
+          "sha256": "50f6c9d77e2b62ca8062577cc6e5ff5151b3520bfc40d79df7f31bc0703dac96"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev4-part1/collected/fgd-baseline-scored/result.json",
+          "sha256": "3c83d654e4f22e340916f0290897ff79bec2a232b30a5033010ab65c3f3b0976"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev4-part1/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "265d93514d51a227fc167c0b6eacd8135ea5e8c5200f16f12774f0bcad92abb0"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev4-part1/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "f235f5d62517820864333653fb1aefb536cf6f3d8be5ba033012ee3263f9c436"
+        }
+      },
+      {
+        "collection": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev4-part2/metadata-collection.json",
+          "sha256": "6effc0180f34f7fd3f64d17240d1547703a73628f7eb70a76d0bd399cc33a246"
+        },
+        "result": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev4-part2/collected/fgd-baseline-scored/result.json",
+          "sha256": "dd0e71d3bfe019d1939bb2b2c8abc91573287952c3345737ea1be98b84a594e2"
+        },
+        "run_lock": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev4-part2/collected/fgd-baseline-scored/run-lock.json",
+          "sha256": "265d93514d51a227fc167c0b6eacd8135ea5e8c5200f16f12774f0bcad92abb0"
+        },
+        "metric_audit": {
+          "path": "outputs/v16_20261108T162135Z/v20b/baseline-score-dev4-part2/collected/fgd-baseline-scored/metric-audit.json",
+          "sha256": "0472231d1f1be5abe7d47d34e0fa3337fd2022f5e94517a0f1b98ab5eb38460d"
+        }
+      }
+    ],
+    "rows": [
+      {
+        "id": "943391_deg1",
+        "source_id": "943391",
+        "official_split": "train",
+        "global_index": 173313,
+        "shard": "data/01876.parquet",
+        "ordinal": 48,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "This audio was recorded with a phone, can you fix that, please?",
+        "group": "EQ",
+        "specifics": [
+          "mic"
+        ],
+        "genre": "jazzblues",
+        "clip_start": 60,
+        "clip_end": 90,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "eff79ab52d06c35a9d84a5de77320f4aefb46dce78a3c9049f775c79bb9a57e7"
+      },
+      {
+        "id": "943391_deg2",
+        "source_id": "943391",
+        "official_split": "train",
+        "global_index": 173314,
+        "shard": "data/01876.parquet",
+        "ordinal": 49,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Remove the church effect, please, lol.",
+        "group": "Reverb",
+        "specifics": [
+          "big"
+        ],
+        "genre": "jazzblues",
+        "clip_start": 60,
+        "clip_end": 90,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "a124357650b5f3c0d53ca5023a55bbfdf6c58a364ac5c509f28d1643a6663ffc"
+      },
+      {
+        "id": "943391_deg3",
+        "source_id": "943391",
+        "official_split": "train",
+        "global_index": 173315,
+        "shard": "data/01876.parquet",
+        "ordinal": 50,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Emphasize the bass and low-mid frequencies to give this a more warm feel.",
+        "group": "EQ",
+        "specifics": [
+          "warm"
+        ],
+        "genre": "jazzblues",
+        "clip_start": 60,
+        "clip_end": 90,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "d17dadc59d19140f6d8b9705446070fea8136c724feecdcc93f490477a014024"
+      },
+      {
+        "id": "943391_deg4",
+        "source_id": "943391",
+        "official_split": "train",
+        "global_index": 173316,
+        "shard": "data/01876.parquet",
+        "ordinal": 51,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Increase the dynamic range.",
+        "group": "Dynamics",
+        "specifics": [
+          "comp"
+        ],
+        "genre": "jazzblues",
+        "clip_start": 60,
+        "clip_end": 90,
+        "hidden_clipping": true,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "1764d67d956e4d245360994c23fdc2b1c03e6f69292901d1d9a8e9ea0d103eed"
+      },
+      {
+        "id": "943391_deg5",
+        "source_id": "943391",
+        "official_split": "train",
+        "global_index": 173317,
+        "shard": "data/01876.parquet",
+        "ordinal": 52,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Remove the church effect, please, lol. Can you fix the strong compression effect in this audio by expanding the dynamic range?",
+        "group": "Dynamics+Reverb",
+        "specifics": [
+          "real",
+          "comp"
+        ],
+        "genre": "jazzblues",
+        "clip_start": 60,
+        "clip_end": 90,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "07b7c20823c7c8f489792454d4470cee5eb8bab708e63fe313728d50a399bdde"
+      },
+      {
+        "id": "943391_deg6",
+        "source_id": "943391",
+        "official_split": "train",
+        "global_index": 173318,
+        "shard": "data/01876.parquet",
+        "ordinal": 53,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Make the audio smoother and less distorted. Clean up the muddiness in the low-mids.",
+        "group": "Amplitude+EQ",
+        "specifics": [
+          "mud",
+          "clip"
+        ],
+        "genre": "jazzblues",
+        "clip_start": 60,
+        "clip_end": 90,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "759444a895eb92aa73a48c43546a03bf7483b712134cace6b758fccce841341f"
+      },
+      {
+        "id": "943391_deg7",
+        "source_id": "943391",
+        "official_split": "train",
+        "global_index": 173319,
+        "shard": "data/01876.parquet",
+        "ordinal": 54,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Bring the sound closer and more focused. Make the transients sharper, please. Balance the tonal spectrum of the audio.",
+        "group": "Dynamics+EQ+Reverb",
+        "specifics": [
+          "big",
+          "xband",
+          "punch"
+        ],
+        "genre": "jazzblues",
+        "clip_start": 60,
+        "clip_end": 90,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "720598c7e54439110cfd041ec3724c5007f966f771f3420d38dacb7b83620d5c"
+      },
+      {
+        "id": "2189049_deg1",
+        "source_id": "2189049",
+        "official_split": "train",
+        "global_index": 150486,
+        "shard": "data/01622.parquet",
+        "ordinal": 4,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Reduce the gritty or crushed character.",
+        "group": "Amplitude",
+        "specifics": [
+          "clip"
+        ],
+        "genre": "world",
+        "clip_start": 49,
+        "clip_end": 79,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "c7d00453cbbcdb056b85164e61c0b1519eb492cc3e4fb1eb72a9e7545bbb8670"
+      },
+      {
+        "id": "2189049_deg2",
+        "source_id": "2189049",
+        "official_split": "train",
+        "global_index": 150487,
+        "shard": "data/01622.parquet",
+        "ordinal": 5,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Sharpen the overall sound.",
+        "group": "EQ",
+        "specifics": [
+          "clarity"
+        ],
+        "genre": "world",
+        "clip_start": 49,
+        "clip_end": 79,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "99545c3bebb6e9ddd3d2e13197bb371d511a8cb93c0d2d41c2d20c61e5d9e52a"
+      },
+      {
+        "id": "2189049_deg3",
+        "source_id": "2189049",
+        "official_split": "train",
+        "global_index": 150488,
+        "shard": "data/01622.parquet",
+        "ordinal": 6,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Can you please correct the equalization?",
+        "group": "EQ",
+        "specifics": [
+          "xband"
+        ],
+        "genre": "world",
+        "clip_start": 49,
+        "clip_end": 79,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "cf262d28355d057ca6fc38fd3d4b9dbf6abfb224ea08319deb23959c5404d2bf"
+      },
+      {
+        "id": "2189049_deg4",
+        "source_id": "2189049",
+        "official_split": "train",
+        "global_index": 150489,
+        "shard": "data/01622.parquet",
+        "ordinal": 7,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Round out the sound with more body.",
+        "group": "EQ",
+        "specifics": [
+          "dark"
+        ],
+        "genre": "world",
+        "clip_start": 49,
+        "clip_end": 79,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "ac4b85d9b4ee3236d7c391cc71de63218a555171aa0d0eea74bf0d6edd5e8da5"
+      },
+      {
+        "id": "2189049_deg5",
+        "source_id": "2189049",
+        "official_split": "train",
+        "global_index": 150490,
+        "shard": "data/01622.parquet",
+        "ordinal": 8,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Make the sound less squashed and more open. Make the audio feel more spacious and open.",
+        "group": "Dynamics+Stereo",
+        "specifics": [
+          "stereo",
+          "comp"
+        ],
+        "genre": "world",
+        "clip_start": 49,
+        "clip_end": 79,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "aec3ca48a4534f8e177bcdd1a10540795155df16aceeda793e689c17d123e5af"
+      },
+      {
+        "id": "2189049_deg6",
+        "source_id": "2189049",
+        "official_split": "train",
+        "global_index": 150491,
+        "shard": "data/01622.parquet",
+        "ordinal": 9,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Bring back the contrast in volume. Add more air and openness to the sound.",
+        "group": "Dynamics+EQ",
+        "specifics": [
+          "comp",
+          "airy"
+        ],
+        "genre": "world",
+        "clip_start": 49,
+        "clip_end": 79,
+        "hidden_clipping": true,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "c153b432d0451cb9e6a0c94b7e7d482e3ed7edb9bdf17ed8183c8193159f059c"
+      },
+      {
+        "id": "2189049_deg7",
+        "source_id": "2189049",
+        "official_split": "train",
+        "global_index": 150492,
+        "shard": "data/01622.parquet",
+        "ordinal": 10,
+        "input_sr": 44100,
+        "gt_sr": 44100,
+        "prompt": "Can you make this audio stereo, please? Increase the punchiness of the song by emphasizing the transients. Improve the balance in the audio by fixing the chaotic equalizer, please.",
+        "group": "Dynamics+EQ+Stereo",
+        "specifics": [
+          "stereo",
+          "xband",
+          "punch"
+        ],
+        "genre": "world",
+        "clip_start": 49,
+        "clip_end": 79,
+        "hidden_clipping": false,
+        "role": "fgd-dev",
+        "metadata_row_sha256": "5f764f6d8f96c12b418dbafa1e6564e22c1ff2e1406097f67f7d26e65a56e5b5"
+      }
+    ],
+    "audio_results": [
+      {
+        "path": "outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-part-3/collected/fgd-audio/result.json",
+        "sha256": "16032a1cb42cb7d8a92aba4b1a71897eabd24f1b5ebf0cadb55cbce0fdc6c80e",
+        "owner_ref": "vientaifjs/sc203-v20-fgd-audio-dev-part-3-20261110"
+      }
+    ],
+    "generated_results": [
+      {
+        "path": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev3-assets/collected/fgd-baseline-generated/result.json",
+        "sha256": "c975e0dfbb56abb638ac8afd4c15e1ff50b25346b576d272e9168f25e34de0a7",
+        "owner_ref": "vientaifjs/sc203-baseline-dev3-assets-20261110"
+      }
+    ],
+    "partition_index": 13,
+    "gate_table": {
+      "path": "configs/v21/fgd-gate-v1.json",
+      "sha256": "36df3ce96716b4bf78b7924255049427acae793f13d9169782b39712be597731"
+    },
+    "execution": {
+      "device": "cpu",
+      "gpu": false,
+      "t4_count": 0,
+      "remote_timeout_seconds": 43200
+    },
+    "execution_feasibility": {
+      "path": "outputs/v16_20261108T162135Z/v23/fgd-final-render-binding-v1/envelope-13.json",
+      "sha256": "cb5567dd267d59c3be6521beb9b02d872ef45a5eff89dedc23c5cef6ba5e2e51"
+    },
+    "vae_config": {
+      "path": "/kaggle/input/datasets/lquangnhtt/sc203-frozen-assets-20261106/vae__vae__config.json",
+      "sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9"
+    },
+    "vae_weights": {
+      "path": "/kaggle/input/datasets/lquangnhtt/sc203-frozen-assets-20261106/vae__vae__diffusion_pytorch_model.safetensors",
+      "sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b"
+    }
+  },
+  "model_calls": 0,
+  "metric_calls": 0
+}

@@ -1,0 +1,60 @@
+${REPO}<RUNTIME_PATH> -m pytest -q --cov=msr_lab --cov-report=term-missing --cov-report=json:.qa/coverage.json --cov-fail-under=90
+........................................................................ [ 52%]
+..................................................................       [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.17-final-0 _______________
+
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+src/msr_lab/__init__.py              0      0   100%
+src/msr_lab/analyze.py              71      2    97%   81-82
+src/msr_lab/assets.py               22      0   100%
+src/msr_lab/calibrate.py            24      0   100%
+src/msr_lab/common.py               47      0   100%
+src/msr_lab/degradation.py          53      1    98%   67
+src/msr_lab/download.py             98     10    90%   104-113
+src/msr_lab/experiment.py          105      7    93%   110-116
+src/msr_lab/gate.py                 80      0   100%
+src/msr_lab/metrics.py              26      0   100%
+src/msr_lab/models.py               89     43    52%   46, 49-86, 89-94, 97-98
+src/msr_lab/order.py                15      0   100%
+src/msr_lab/paper.py               246      2    99%   285, 288
+src/msr_lab/path_audit.py           54      0   100%
+src/msr_lab/provenance.py           39      0   100%
+src/msr_lab/publication.py         123      0   100%
+src/msr_lab/report_checks.py        49      0   100%
+src/msr_lab/research.py             90      0   100%
+src/msr_lab/separate.py             28      0   100%
+src/msr_lab/statistics_v3.py        80      0   100%
+src/msr_lab/study.py               121      1    99%   165
+src/msr_lab/study_audio.py          74      1    99%   30
+src/msr_lab/study_locks.py         183      1    99%   216
+src/msr_lab/study_outputs.py        36      0   100%
+src/msr_lab/study_selection.py     137      0   100%
+--------------------------------------------------------------
+TOTAL                             1890     68    96%
+Coverage JSON written to file .qa/coverage.json
+Required test coverage of 90% reached. Total coverage: 96.40%
+138 passed in 10.92s
+${REPO}<RUNTIME_PATH> -m ruff check src tests scripts tools --select E9,F
+All checks passed!
+${REPO}<RUNTIME_PATH> tools/verify_pilot.py
+{
+  "preserved_files": 17,
+  "statistics": {
+    "pilot_validation": {
+      "mean_full_minus_base_db": -1.3005343567839485,
+      "positive_clips": 4,
+      "n": 12,
+      "worst_clip": "215_DT0",
+      "minimum_delta_db": -11.445084453421416
+    },
+    "pilot_test": {
+      "mean_full_minus_base_db": 0.13599483531113454,
+      "positive_clips": 7,
+      "n": 8,
+      "worst_clip": "str_Vocals_005",
+      "minimum_delta_db": -0.004877320073944702
+    }
+  }
+}

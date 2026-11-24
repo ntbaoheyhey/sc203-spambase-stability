@@ -1,0 +1,70 @@
+{
+  "sample_id": "1802954_deg6",
+  "source_id": "1802954",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "comp",
+    "vocal"
+  ],
+  "prompt": "Raise the level of the vocals, please. Reduce the over-compression for a more natural feel.",
+  "clean_sha256": "0b78fb96f47e3faa95be183577bf8d1762b0d4917928211c93037fc1d74bafbd",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5335054557860192,
+      "visqol": 3.5429176466666665
+    },
+    "clean_condition": {
+      "ssim": 0.5335158204762791,
+      "visqol": 3.542889583333333
+    },
+    "noise_condition": {
+      "ssim": 0.5335049419875876,
+      "visqol": 3.5429277266666666
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1802954_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "667247dbac6ea5245f70b400e5280920b66da2a3e8ed900ead0ec2b7c5bd5aab",
+    "shared_perturbed_latent_sha256": "6787e1054a3ce6972e76927e01b481b75d7834976686d3ad71c0e162e91e8d5e",
+    "latent_noise_sha256": "ee06ab4323ba5fa562e5e4ec77d7d666d78ec2478b1bdc16ebfc8d9858a64aa9",
+    "input_sha256": "6ceb08acd6c5f5129897910152d2c86a52fee431a307aa6b60b70f9451d09226",
+    "clean_condition_sha256": "d51e1739ccfed1d6f5a39444354e858934acf8c7fa13ed5b5f99868291d631c2",
+    "noise_condition_sha256": "8c7e85e2a8383bd34603c701111287d6abd03bbf21f63a30c02957ec75eb40aa",
+    "input_rms": 0.023622641007785133,
+    "noise_condition_rms": 0.0236226404638711,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "606dc97dceeb02db553c3c944f132faea9b1b67219ebf4f3b6db92c18da28ac4",
+    "prompt": "Raise the level of the vocals, please. Reduce the over-compression for a more natural feel.",
+    "rendered_hashes": {
+      "oracle": "83b359aacb59eea1c53edebb2b2218b0b611f636a1ec5a96da69cdb1fb3e3cb8",
+      "clean_condition": "97a97ec267a8c59b99600925f1fdd2075cdda803986598f33768acf2a5c3d7bb",
+      "noise_condition": "4755ba910a28914cc315b9aec30c558bef972f060978fa256a66b8cbfe060e18"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

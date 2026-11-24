@@ -1,0 +1,120 @@
+{
+  "utc": "2026-11-08T18:30:56.148608+00:00",
+  "status": "PASS",
+  "cells": [
+    {
+      "group": "all",
+      "branch": "input",
+      "point": 0.15053321481013016,
+      "ci_low": 0.17276937914309906,
+      "ci_high": 0.1971468518789539,
+      "bootstrap_mean": 0.18447182766950931,
+      "n_sources": 200,
+      "n_samples": 1400,
+      "n_resamples": 1000
+    },
+    {
+      "group": "all",
+      "branch": "vae",
+      "point": 0.24657046171313501,
+      "ci_low": 0.27103655556217754,
+      "ci_high": 0.30170128239350147,
+      "bootstrap_mean": 0.2859933259232751,
+      "n_sources": 200,
+      "n_samples": 1400,
+      "n_resamples": 1000
+    },
+    {
+      "group": "all",
+      "branch": "sonicmaster",
+      "point": 0.1091142430541554,
+      "ci_low": 0.12874932661573008,
+      "ci_high": 0.15090920673342215,
+      "bootstrap_mean": 0.13937988946837374,
+      "n_sources": 200,
+      "n_samples": 1400,
+      "n_resamples": 1000
+    },
+    {
+      "group": "single",
+      "branch": "input",
+      "point": 0.10094363156380437,
+      "ci_low": 0.12053957814861213,
+      "ci_high": 0.14530227275303445,
+      "bootstrap_mean": 0.1321982293203459,
+      "n_sources": 200,
+      "n_samples": 800,
+      "n_resamples": 1000
+    },
+    {
+      "group": "single",
+      "branch": "vae",
+      "point": 0.1864702441783499,
+      "ci_low": 0.21043937156792153,
+      "ci_high": 0.23964934582328573,
+      "bootstrap_mean": 0.2243300725273936,
+      "n_sources": 200,
+      "n_samples": 800,
+      "n_resamples": 1000
+    },
+    {
+      "group": "single",
+      "branch": "sonicmaster",
+      "point": 0.10482447678826712,
+      "ci_low": 0.12407543745537417,
+      "ci_high": 0.14614400005072617,
+      "bootstrap_mean": 0.13491546327732318,
+      "n_sources": 200,
+      "n_samples": 800,
+      "n_resamples": 1000
+    },
+    {
+      "group": "double_triple",
+      "branch": "input",
+      "point": 0.24277071011558737,
+      "ci_low": 0.2658688051362241,
+      "ci_high": 0.30695362080710276,
+      "bootstrap_mean": 0.2843978453053019,
+      "n_sources": 200,
+      "n_samples": 600,
+      "n_resamples": 1000
+    },
+    {
+      "group": "double_triple",
+      "branch": "vae",
+      "point": 0.35473406137456354,
+      "ci_low": 0.37885270653200664,
+      "ci_high": 0.42614438053162407,
+      "bootstrap_mean": 0.40066248812076954,
+      "n_sources": 200,
+      "n_samples": 600,
+      "n_resamples": 1000
+    },
+    {
+      "group": "double_triple",
+      "branch": "sonicmaster",
+      "point": 0.12355835630085066,
+      "ci_low": 0.14566510879137326,
+      "ci_high": 0.17052608831316135,
+      "bootstrap_mean": 0.15715787480350707,
+      "n_sources": 200,
+      "n_samples": 600,
+      "n_resamples": 1000
+    }
+  ],
+  "recipe": {
+    "resamples": 1000,
+    "seed": 20261108,
+    "unit": "source",
+    "groups": [
+      "all",
+      "single",
+      "double_triple"
+    ],
+    "reference": "paired clean repeated once per variant",
+    "new_methods_scored": false,
+    "threads": 2
+  },
+  "new_methods_scored": false,
+  "limitation": "Percentile source bootstrap has its own finite-sample/rank bias; intervals are descriptive and are not evidence of paper equivalence."
+}

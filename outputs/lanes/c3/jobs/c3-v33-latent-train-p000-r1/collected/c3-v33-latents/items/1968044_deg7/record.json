@@ -1,0 +1,136 @@
+{
+  "source_id": "1968044",
+  "row_id": "1968044_deg7",
+  "inner_split": "train",
+  "vocal_label": "vocal",
+  "sample_rate": 44100,
+  "target_sample_rate": 44100,
+  "clip_start": 51,
+  "clip_end": 81,
+  "types": [
+    "mud",
+    "volume",
+    "stereo"
+  ],
+  "groups": [
+    "EQ",
+    "Amplitude",
+    "Stereo"
+  ],
+  "hidden_clipping": [
+    false,
+    0
+  ],
+  "prompt": "Alter the left and right channels to give this recording a spatial feel. Make the audio louder and more powerful. Decrease the muddiness!",
+  "degradation_tracking": {
+    "EQ": [
+      "mud",
+      [
+        9
+      ]
+    ],
+    "Dynamics": [],
+    "Reverb": [],
+    "Amplitude": [
+      "volume",
+      [
+        0.001
+      ]
+    ],
+    "Stereo": [
+      "stereo",
+      [
+        "combined channels"
+      ]
+    ]
+  },
+  "metadata_shard": "01412.json",
+  "row_ordinal_zero_based": 5,
+  "metadata_row_sha256": "d9b33cff218952ab9cb7e1e9ebf359659f7a7f1fb90054bd85ece66ea8d4159e",
+  "split": "POOL_TRAIN",
+  "global_index": 131172,
+  "X_flac_sha256": "f352f035f89eeed9fbd12c805e6df5e0c66983ce3afb70db24ae9b5c6f594394",
+  "X_pcm_float32_sha256": "30764e3d7ab299187cbe9ee8e6bab0d1df68f177870db56f353039573da05fa7",
+  "C_flac_sha256": "7b4f5368e2354b0fcc070527016f489c0f46878bccb24f63d0645ab48dd7140b",
+  "C_pcm_float32_sha256": "23e199b8c9a85f087ac6dc3cccace99118e179eac808bbecafed58af9379af05",
+  "files": [
+    {
+      "name": "C.flac",
+      "bytes": 3249892,
+      "sha256": "7b4f5368e2354b0fcc070527016f489c0f46878bccb24f63d0645ab48dd7140b"
+    },
+    {
+      "name": "Cv_FLOAT.wav",
+      "bytes": 10584088,
+      "sha256": "595bb624f7a802943b4d4696bbbaced691bd55d4289793d558d88f2353e35816"
+    },
+    {
+      "name": "S.wav",
+      "bytes": 5292044,
+      "sha256": "9fd6d393ca79850fe9db8e53b4284df13104973de07358365f888ebfa19fa99b"
+    },
+    {
+      "name": "S_FLOAT.wav",
+      "bytes": 10584088,
+      "sha256": "4ca0744544fa1beadc95d7aebdb22dbcee685469ceced87a7cf0440de26a4cb7"
+    },
+    {
+      "name": "X.flac",
+      "bytes": 265483,
+      "sha256": "f352f035f89eeed9fbd12c805e6df5e0c66983ce3afb70db24ae9b5c6f594394"
+    },
+    {
+      "name": "latents.npz",
+      "bytes": 660982,
+      "sha256": "ea3e9845e40734200f2502487eacafa6c8ec93a6dacd5218d80c9f413de816b8"
+    }
+  ],
+  "engine": "SM5_PR5_FP32",
+  "seed": 0,
+  "contract_sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81",
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "dataset_revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+  "source_hashes": {
+    "src/lanes/c3/latent/worker.py": "596850014b74198c8063c80d2f665ae0582a8ebdbce3189f93b6ac973f3ebb1a",
+    "src/lanes/c3/latent/resume.py": "85fc372251920db030c616430729af2c6949fb7432f8b532bfba8e5145047562",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/reload_worker.py": "dc2ea390fcecab7ffde880bc8e41016cf3c973ce9d332a8ab39447fe10da157d",
+    "src/lanes/c3/latent/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/latent/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/latent/sonicmaster_pins.json": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2",
+    "src/lanes/c3/latent/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/latent/vendor/SM5/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "src/lanes/c3/latent/vendor/SM5/model.py": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde",
+    "src/lanes/c3/latent/vendor/SM5/README.md": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912",
+    "src/lanes/c3/latent/vendor/SM5/utils.py": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb",
+    "src/lanes/c3/latent/vendor/SM5/infer_single.py": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+    "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb",
+    "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99",
+    "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200"
+  },
+  "latent_shape": [
+    2,
+    64,
+    645
+  ],
+  "latent_dtype": "float32",
+  "author_export": "PCM_16",
+  "internal_export": "FLOAT",
+  "starts": [
+    0,
+    880640
+  ],
+  "valid_samples": [
+    1320960,
+    442360
+  ],
+  "input_frames": 1323000,
+  "score_support": [
+    0,
+    1320960
+  ],
+  "chunk_samples": 1320960,
+  "overlap_samples": 440320,
+  "author_cli_parity": null,
+  "wall_s": 17.194426698999905
+}

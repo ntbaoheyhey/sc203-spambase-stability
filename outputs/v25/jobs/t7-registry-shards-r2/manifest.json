@@ -1,0 +1,69 @@
+{
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-v25-t7-registry-shards-r2",
+  "code_commit": "d5e3d59d762d49f1d7f3b49ea88f95140261df59",
+  "inputs": [
+    {
+      "ref": "src/v25/toolkit/registry.py",
+      "sha256": "f6b4d38a2b7a025c0e7e834aacefe73fc1d37be69226960bbdd532532516c505"
+    },
+    {
+      "ref": "src/v25/engine/runlog.py",
+      "sha256": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+    },
+    {
+      "ref": "tests/v25/test_registry.py",
+      "sha256": "dd39411aeea9ae846d3d28b73afdc1100c9f544cc91c7d3867bad103b2398ff2"
+    }
+  ],
+  "script_sha256": "5f787db2219468cc0b472dcf1270d1e5a9dd476a84645cafe8c8834613e540c4",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/t7-registry-shards-r2/collected/registry-tests/result.json",
+      "bytes": 88,
+      "sha256": "72f4298742c3a15a79342bbcd7c95173b7eb702530c97c261b997ae685feda3c"
+    },
+    {
+      "path": "outputs/v25/jobs/t7-registry-shards-r2/collected/registry-tests/unit-tests.log",
+      "bytes": 328,
+      "sha256": "c1769128fa2d15fcd11c703ad2d599cacd79300a08d99c031dc59e74260a928f"
+    }
+  ],
+  "start_utc": "2026-11-16T01:31:26.569692+00:00",
+  "end_utc": "2026-11-16T01:32:30.421552+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 7.6410564999997e-05,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 600,
+  "attempt": 2,
+  "created_utc": "2026-11-16T01:29:29.480935+00:00",
+  "result_path": "registry-tests/result.json",
+  "collect_roots": [
+    "registry-tests"
+  ],
+  "submission_commit": "a94ef77a8a0df7c14ab03512cd4a48d57a33e9d1",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T01:31:26.569606+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145298618,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T01:32:28.970722+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-t7-registry-shards-r2",
+    "bytes": 1574,
+    "sha256": "1b97b07c7e6483cb1dd328ff8041bfde72ede27e4221062f59d6bcae6ce469c9",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "attempt_reconciliation": {
+    "previous_value": 1,
+    "corrected_value": 2,
+    "utc": "2026-11-16T01:43:41.528329+00:00",
+    "reason": "prepare_t7 hardcoded attempt=1; second code execution is r2; r1 retained unchanged"
+  }
+}

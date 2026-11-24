@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-20T01:56:40.089613+00:00",
+  "scope": "metadata-only guard tests; no audio/model/scientific computation",
+  "command": "python -B -m unittest discover -s tests/lanes/c2 -v",
+  "exit_code": 0,
+  "stdout": "{\"event\": \"C2_QUEUE\", \"utc\": \"2026-11-20T01:56:39.945560+00:00\", \"states\": {\"SUBMITTING\": 1}, \"held_accounts\": [\"sirvesta128\"]}\n{\"event\": \"C2_QUEUE\", \"utc\": \"2026-11-20T01:56:39.946528+00:00\", \"states\": {\"SUBMISSION_REJECTED\": 1}, \"held_accounts\": []}\n",
+  "stderr": "test_403_does_not_prove_absence_when_profile_contains_ref (test_guards.GuardTests.test_403_does_not_prove_absence_when_profile_contains_ref) ... ok\ntest_dispatcher_preserves_rejected_and_uncertain_manifest_bytes (test_guards.GuardTests.test_dispatcher_preserves_rejected_and_uncertain_manifest_bytes) ... ok\ntest_duplicate_leases_rejected (test_guards.GuardTests.test_duplicate_leases_rejected) ... ok\ntest_existing_exact_ref_is_reconciled_not_declared_absent (test_guards.GuardTests.test_existing_exact_ref_is_reconciled_not_declared_absent) ... ok\ntest_folder_escape_and_c1_job_rejected (test_guards.GuardTests.test_folder_escape_and_c1_job_rejected) ... ok\ntest_infrastructure_cannot_enable_gpu_or_mount_test_kernel (test_guards.GuardTests.test_infrastructure_cannot_enable_gpu_or_mount_test_kernel) ... ok\ntest_lease_is_reread_after_transfer (test_guards.GuardTests.test_lease_is_reread_after_transfer) ... ok\ntest_live_capacity_counts_queued_and_unknown_non_sc203_sessions (test_guards.GuardTests.test_live_capacity_counts_queued_and_unknown_non_sc203_sessions) ... ok\ntest_only_existing_c2_stop_files_stop (test_guards.GuardTests.test_only_existing_c2_stop_files_stop) ... ok\ntest_other_lane_account_rejected (test_guards.GuardTests.test_other_lane_account_rejected) ... ok\ntest_other_lane_kernel_prefix_rejected (test_guards.GuardTests.test_other_lane_kernel_prefix_rejected) ... ok\ntest_science_locked_before_prereg (test_guards.GuardTests.test_science_locked_before_prereg) ... ok\ntest_uncertain_save_holds_account (test_guards.GuardTests.test_uncertain_save_holds_account) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.147s\n\nOK\n",
+  "source_hashes": {
+    "scripts/lanes/c2/dispatch_io_c2.py": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad",
+    "scripts/lanes/c2/account_pool_c2.py": "78e3769248da05f977eac48f0c42e5556e307b6639607bc046c53c56eed75492",
+    "scripts/lanes/c2/authority_c2.py": "f12be151edd367c8d4df6c78af143398c113ebfb89d792231ef21238bfb53f06",
+    "scripts/lanes/c2/job_c2.py": "602e59a5648ed7c0b72ec205b5540ea2cea2d5c783945e5c7674cabb042371ca",
+    "scripts/lanes/c2/dispatch_c2.py": "5a8bd89897bc319f6767eca71ddd2886c4b55e8fd3a586cb47fb53be44fb932d",
+    "scripts/lanes/c2/live_capacity_c2.py": "229fe26bd78328ff8a99d7e8b8a11ef7d34e3d61a92fd0fa4db0f81da9190014",
+    "scripts/lanes/c2/bootstrap_worker.py": "a2ea609ec13623715c49389702f37575c75474ab50e6ca6bcd9a1acbc905c3dd",
+    "tests/lanes/c2/test_guards.py": "da1bc0017ec8cc8fe1d52bad8be9fd06f4f8d4187435aa190cb84f248aa4fd17"
+  }
+}

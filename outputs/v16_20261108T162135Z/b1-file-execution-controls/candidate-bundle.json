@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "scope": "synthetic",
+  "manifest_sha256": "0d2803a9265bae4028f4f1437869bbb43527a618bccfe160776396e5e4451897",
+  "config": {
+    "transfer": "route",
+    "alpha": 0.5,
+    "time_width": 3,
+    "frequency_width": 5,
+    "clamp_factor": 10
+  },
+  "input_pins": {
+    "synthetic-audio-0": {
+      "X": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+      "V": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6",
+      "S": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a",
+      "C": "545f04b4814725ad65e4c6ad515ad8ef15fdeab1d717e997815ffa53e02b762c"
+    },
+    "synthetic-audio-1": {
+      "X": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+      "V": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36",
+      "S": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713",
+      "C": "2c7738712b96e6045c7f9848e02feec5fc4fb98e367c5c1d187ad27c52c8c472"
+    }
+  },
+  "runtime": {
+    "scorer_sha256": "bae351a2595a82c82d31870da38c14c96fadbda5fed5a80e45fba81122923b71",
+    "transform_sha256": "4298d4942f7de8bde7acf401d1e4b3d41948654628309a4b180b51957d476680",
+    "pcm_export_sha256": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+    "package_lock_sha256": "44d95a0131cd62c4f548b41dafa243727986bddfa865ada642dbdd04ad897b75",
+    "stft_lock_sha256": "2e5d0a1bfa6c86d5ce210869f0df81ac9efbe176a5943aa875d9afaf25458a55",
+    "support_frames": 131072,
+    "sample_rate": 44100,
+    "channels": 2,
+    "pcm_subtype": "PCM_16"
+  },
+  "scores": {
+    "X": {
+      "synthetic-audio-0": {
+        "errors": {
+          "dark": 0.023892462526892734
+        },
+        "kl": 0.00399214681237936,
+        "pq": 6.807707786560059,
+        "ssim": 0.9370959426196653
+      },
+      "synthetic-audio-1": {
+        "errors": {
+          "comp": 0.003800030711134522
+        },
+        "kl": 0.00396684231236577,
+        "pq": 7.0323333740234375,
+        "ssim": 0.9368878649771387
+      }
+    },
+    "S": {
+      "synthetic-audio-0": {
+        "errors": {
+          "dark": 0.02459176095524774
+        },
+        "kl": 0.004535207059234381,
+        "pq": 7.189813613891602,
+        "ssim": 0.9029544352658787
+      },
+      "synthetic-audio-1": {
+        "errors": {
+          "comp": 0.0123414557638333
+        },
+        "kl": 0.004514649976044893,
+        "pq": 7.291858673095703,
+        "ssim": 0.902674780610807
+      }
+    },
+    "B1-0": {
+      "synthetic-audio-0": {
+        "ssim": 0.8610279739765136,
+        "pq": 7.15014123916626,
+        "kl": 0.0072237406857311726,
+        "errors": {
+          "dark": 0.02466344686927771
+        }
+      },
+      "synthetic-audio-1": {
+        "ssim": 0.8707193061541174,
+        "pq": 7.273061752319336,
+        "kl": 0.007224309723824263,
+        "errors": {
+          "comp": 0.006807579116311364
+        }
+      }
+    },
+    "B1-C": {
+      "synthetic-audio-0": {
+        "ssim": 0.9155314389351551,
+        "pq": 7.15060567855835,
+        "kl": 0.004349546507000923,
+        "errors": {
+          "dark": 0.024303408370624505
+        }
+      },
+      "synthetic-audio-1": {
+        "ssim": 0.9160188994224815,
+        "pq": 7.2414870262146,
+        "kl": 0.004327493254095316,
+        "errors": {
+          "comp": 0.0064079751950758615
+        }
+      }
+    }
+  },
+  "receipts": {
+    "X": {
+      "synthetic-audio-0": {
+        "render": {
+          "config_sha256": "c07d7c57834d8165b943cfff09aafcf2187d681e3790dcd7ac876430ed0f543d",
+          "transform_inputs_sha256": "7a1ce8efd471071179365d4f9f902e5f1d553da21e0eaa073d3e5577ea84c475",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "pcm_sha256": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819"
+        },
+        "metric": {
+          "render_receipt_sha256": "823eeef555a4b9bd130fcaca8f24d4f0181e26044faf26329e8676f1cea3a575",
+          "audio_pcm_sha256": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+          "clean_input_sha256": "545f04b4814725ad65e4c6ad515ad8ef15fdeab1d717e997815ffa53e02b762c",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "score_sha256": "1469ed5fbf05428b0297723e4adcaad0cfa9bb4df9127fc7b0eb9e5858b971d9"
+        }
+      },
+      "synthetic-audio-1": {
+        "render": {
+          "config_sha256": "c07d7c57834d8165b943cfff09aafcf2187d681e3790dcd7ac876430ed0f543d",
+          "transform_inputs_sha256": "38e0c38ba611e000b56df0b21abc79bfc1950487308f89c9fc3816dab311f51f",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "pcm_sha256": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88"
+        },
+        "metric": {
+          "render_receipt_sha256": "a52c833dfb6c795a6c400e9a4877ce57cad3b387f3aa03510af9eb5a6d0bd703",
+          "audio_pcm_sha256": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+          "clean_input_sha256": "2c7738712b96e6045c7f9848e02feec5fc4fb98e367c5c1d187ad27c52c8c472",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "score_sha256": "c5458594e784db3c9dd21c0a9ee573c660c9c4306b9e6d751cfa47b33fd22f0f"
+        }
+      }
+    },
+    "S": {
+      "synthetic-audio-0": {
+        "render": {
+          "config_sha256": "e2ec92f6abbaa3130b68ac9a018712e1ade488f4e7fb75d3e9570053045b3779",
+          "transform_inputs_sha256": "7a1ce8efd471071179365d4f9f902e5f1d553da21e0eaa073d3e5577ea84c475",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "pcm_sha256": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a"
+        },
+        "metric": {
+          "render_receipt_sha256": "a713154839c18ab026da784b12a613bcf82cddf6411b6d2387537653f7e33f13",
+          "audio_pcm_sha256": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a",
+          "clean_input_sha256": "545f04b4814725ad65e4c6ad515ad8ef15fdeab1d717e997815ffa53e02b762c",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "score_sha256": "695f1435e6f63ded20af2e65dac16fe590058a6ea4ea12fe11ca5a4bc0461ba8"
+        }
+      },
+      "synthetic-audio-1": {
+        "render": {
+          "config_sha256": "e2ec92f6abbaa3130b68ac9a018712e1ade488f4e7fb75d3e9570053045b3779",
+          "transform_inputs_sha256": "38e0c38ba611e000b56df0b21abc79bfc1950487308f89c9fc3816dab311f51f",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "pcm_sha256": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713"
+        },
+        "metric": {
+          "render_receipt_sha256": "2277402f89fc11f4304c5e78a4b56cf2cf87b3f829093fc676acee1acfe0fdd0",
+          "audio_pcm_sha256": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713",
+          "clean_input_sha256": "2c7738712b96e6045c7f9848e02feec5fc4fb98e367c5c1d187ad27c52c8c472",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "score_sha256": "684ff0bf21b79e3bd5d18aea71e85595e18d4b1a8b2849b02285ac905d2f5cb9"
+        }
+      }
+    },
+    "B1-0": {
+      "synthetic-audio-0": {
+        "render": {
+          "config_sha256": "352c80d1e6e952a20a1199b3d1596f3c52ab6722c129e911716d109fef3b03ee",
+          "transform_inputs_sha256": "7a1ce8efd471071179365d4f9f902e5f1d553da21e0eaa073d3e5577ea84c475",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "pcm_sha256": "fb60fd832da00b95f24871016f5b59de1c6ac47dbf46c4cf6a945088dc39fc0e"
+        },
+        "metric": {
+          "render_receipt_sha256": "72f6a1af60eb2f66ecae7f198391acf8bfc13231eb69751bef239c03410c88cf",
+          "audio_pcm_sha256": "fb60fd832da00b95f24871016f5b59de1c6ac47dbf46c4cf6a945088dc39fc0e",
+          "clean_input_sha256": "545f04b4814725ad65e4c6ad515ad8ef15fdeab1d717e997815ffa53e02b762c",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "score_sha256": "ed8c1fb7a3084914eb352dfc4ef3d517c080e14e599360578d2f172e3a9a4599"
+        }
+      },
+      "synthetic-audio-1": {
+        "render": {
+          "config_sha256": "352c80d1e6e952a20a1199b3d1596f3c52ab6722c129e911716d109fef3b03ee",
+          "transform_inputs_sha256": "38e0c38ba611e000b56df0b21abc79bfc1950487308f89c9fc3816dab311f51f",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "pcm_sha256": "1533ed3dfd746fb21c34b07e071d875c71f8f61c59f94db04d9e314624bdf817"
+        },
+        "metric": {
+          "render_receipt_sha256": "7e9050f9c8ee2a715b354bb41aa1a74e19da76d6c45eaf370c445b4033ef690d",
+          "audio_pcm_sha256": "1533ed3dfd746fb21c34b07e071d875c71f8f61c59f94db04d9e314624bdf817",
+          "clean_input_sha256": "2c7738712b96e6045c7f9848e02feec5fc4fb98e367c5c1d187ad27c52c8c472",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "score_sha256": "8b402e34f2c9ceb93ff7e2ad76e987216219d7f89cfc1ff3a68468fbbd57a0df"
+        }
+      }
+    },
+    "B1-C": {
+      "synthetic-audio-0": {
+        "render": {
+          "config_sha256": "edce655fb088306ee9a6a736425f84a6129adf26cac36185b76ccacc083ad738",
+          "transform_inputs_sha256": "7a1ce8efd471071179365d4f9f902e5f1d553da21e0eaa073d3e5577ea84c475",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "pcm_sha256": "f3ba6569633e8affd6eac5b334f7b95a2bfcce0d78d7463abc8f648bf2b23856"
+        },
+        "metric": {
+          "render_receipt_sha256": "842f3a72132e0c17128dd7f091d88f47c3c4e14331d6dcc7b8c0c2dcc187fff2",
+          "audio_pcm_sha256": "f3ba6569633e8affd6eac5b334f7b95a2bfcce0d78d7463abc8f648bf2b23856",
+          "clean_input_sha256": "545f04b4814725ad65e4c6ad515ad8ef15fdeab1d717e997815ffa53e02b762c",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "score_sha256": "506e2f5d398ae547c6ee98222d1de1d42558275718fa955785e3d28d6503a344"
+        }
+      },
+      "synthetic-audio-1": {
+        "render": {
+          "config_sha256": "edce655fb088306ee9a6a736425f84a6129adf26cac36185b76ccacc083ad738",
+          "transform_inputs_sha256": "38e0c38ba611e000b56df0b21abc79bfc1950487308f89c9fc3816dab311f51f",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "pcm_sha256": "0562b5ed7f1c4edd7af2ff1ab8ad33c46a234c8ec5b789dbcfcffa3e72daa8fa"
+        },
+        "metric": {
+          "render_receipt_sha256": "020e0a1ff5210b6b7e003924a7a6fe91f49cf1850da7f6aaa67601d1fc95e052",
+          "audio_pcm_sha256": "0562b5ed7f1c4edd7af2ff1ab8ad33c46a234c8ec5b789dbcfcffa3e72daa8fa",
+          "clean_input_sha256": "2c7738712b96e6045c7f9848e02feec5fc4fb98e367c5c1d187ad27c52c8c472",
+          "runtime_sha256": "386cde86b791e6096913970fa20f278e49e0c90185773fdd0054bbb923f82f97",
+          "score_sha256": "5dc505f99e9ccdd817137acb7447b041a1fc1310e782ad46c13c59bea27d167f"
+        }
+      }
+    }
+  }
+}

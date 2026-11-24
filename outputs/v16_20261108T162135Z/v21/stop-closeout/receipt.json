@@ -1,0 +1,81 @@
+{
+  "utc": "2026-11-10T17:20:11.768253+00:00",
+  "reason": "Required FGD audio cannot satisfy expected-SHA256-from-metadata contract",
+  "authorization": "docs/v20/AUTHORIZATION.md:47,88,93",
+  "audit": {
+    "path": "outputs/v16_20261108T162135Z/v21/audio-hash-contract/audit.json",
+    "sha256": "0455f5226237ffc9095c85427bff0e16bca4790a5c3d362e771c55e9741c2780"
+  },
+  "watcher": {
+    "pid": 37847,
+    "alive": false,
+    "status": "STOPPED_CLEANLY",
+    "status_file": {
+      "path": "docs/v16/WATCH_STATUS.md",
+      "sha256": "8ee6283646d458ab27d2abd8f533a2444234646090653a012e06c9eafcbd4326"
+    },
+    "stop_flag": {
+      "path": "outputs/v16_20261108T162135Z/watch/STOP_WATCHER",
+      "sha256": "f3f597606b6692bca82a1d9ab9efb848447e0cde872197b3c1ab1e71a40877d4"
+    }
+  },
+  "processes": [
+    "92453 92377    35:56 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2",
+    "6101 37137    03:31 caffeinate -i -s"
+  ],
+  "external_caffeinate_note": "Earlier external PID 68504 absent; ps and pmset show external PID 6101, same recorded parent 37137, with sleep assertions. No kill or signal was issued by this task; external replacement cause unestablished.",
+  "logged_t4_hours": {
+    "aajayagh": 4.537314860762779,
+    "lquangnhtt": 4.177372491846667
+  },
+  "accounting_sources": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-generate-1/gpu-accounting.json",
+      "sha256": "19481793570bcea6ee212f1adeedbc83834fbe819512442fbad1e0c8a3b6543f"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-generate-2/gpu-accounting.json",
+      "sha256": "d59fbebab972edb8f64ff5aa31e4ff66433a6561ec9ed1976705d4746bd89cd1"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/codec-comparison-1/gpu-accounting.json",
+      "sha256": "416599d5a727fe8749df4b765e61fb8cfe70fa893003da0243f5c96cd241954e"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/codec-comparison-1-hopfix/gpu-accounting.json",
+      "sha256": "56aacb02dae2271da06069a590f5bf512179d8a1aa34915022f9e9c11b09d3e2"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/codec-comparison-1-tempfix/gpu-accounting.json",
+      "sha256": "1e1bac69879e3dfe908078ac026e65257db9c41c008382d0dc1e61bdd21e2ef6"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/codec-comparison-2/gpu-accounting.json",
+      "sha256": "1a534a52c85d190cbc8aa46a1d52f1a0a388ca96efff696dbc97b566cf26b198"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/codec-comparison-2-hopfix/gpu-accounting.json",
+      "sha256": "880797f9138afbb2b5456bf5bbedc1c1f1bed3adaf7c5a599cea849ab497d9b1"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/codec-comparison-2-tempfix/gpu-accounting.json",
+      "sha256": "e7e730653f340a49f88e659fd31442f20aad6a537e134b701d0686181ac651bf"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/generation-pilot/gpu-accounting.json",
+      "sha256": "1eafe67c8e88a4a64e1c728846d854eb6b92866231362e0aeafed698cbadef66"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/generation-remaining-1/gpu-accounting.json",
+      "sha256": "e4323a065ace46ac9fcfa6ebd17ebb0ac9c25333c00d452783e3a5807fc84850"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/generation-remaining-2/gpu-accounting.json",
+      "sha256": "70c5051b81d043fff8dd1d1fc8823ae54736365ad17ce02099f17d4ebc646fc4"
+    }
+  ],
+  "new_jobs": 0,
+  "new_metric_calls": 0,
+  "new_gpu_hours": 0,
+  "prepared_bundles_not_submitted": true
+}

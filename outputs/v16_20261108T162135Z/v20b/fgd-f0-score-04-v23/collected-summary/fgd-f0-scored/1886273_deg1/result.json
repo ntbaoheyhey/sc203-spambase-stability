@@ -1,0 +1,69 @@
+{
+  "sample_id": "1886273_deg1",
+  "source_id": "1886273",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mic"
+  ],
+  "prompt": "Please make this sound better than a phone recording.",
+  "clean_sha256": "8e66605a31dab6249486e7687d4c58885b6de9381d707eb46eb5cd871fb80d1e",
+  "scores": {
+    "oracle": {
+      "ssim": 0.4663323668537147,
+      "visqol": 3.34370568
+    },
+    "clean_condition": {
+      "ssim": 0.46634152738168355,
+      "visqol": 3.3437032966666664
+    },
+    "noise_condition": {
+      "ssim": 0.4663329414543141,
+      "visqol": 3.34366827
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1886273_deg1",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "29ca2024fbacf6958c0bfd3dde15b47facaf5daa2dd6f510817e2041e6f88ebd",
+    "shared_perturbed_latent_sha256": "315f890a98c930abd5db928ee749a6c4b71b7b705fe6dfe7bb6aab74da776af3",
+    "latent_noise_sha256": "9ea193fc5e6fa8fe927a4ae32c08574f8919e56fc63ed71befd4c955d5e8ff35",
+    "input_sha256": "06a82486a30d48e02354f49ad923af906a2f4d7ae77322cfea4cb7006fe24f02",
+    "clean_condition_sha256": "a5549b01549c327fbba15ed7f569992ac858588f4a2d88c133c2acf83205092a",
+    "noise_condition_sha256": "de00fb1166f98b0c69220eb3b4f51b67f3b2105b46b200d315e4158b1c90789b",
+    "input_rms": 0.06357821955862564,
+    "noise_condition_rms": 0.06357822209789989,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "5d348be3c02b486310361a07a5a7e8be9c70c7ab9e9f25ef126af5ed00a5e91d",
+    "prompt": "Please make this sound better than a phone recording.",
+    "rendered_hashes": {
+      "oracle": "bc4a67f83bf7b87568348dbbc5469703b7a9f6d8413e9e47e858b8b2586b739b",
+      "clean_condition": "e10306340a711af94315f8c59a5bc9973c9b811880ad9bc8c06442bedbec01bc",
+      "noise_condition": "0e09e4feebf95eda978e2b7ab12f84443a625f3f0fd3652891ce156657030919"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

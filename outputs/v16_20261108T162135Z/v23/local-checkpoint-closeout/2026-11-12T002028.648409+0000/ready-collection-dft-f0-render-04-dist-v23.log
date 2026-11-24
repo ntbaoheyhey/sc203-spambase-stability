@@ -1,0 +1,28 @@
+From https://github.com/ntbaoheyhey/sc203-spambase-stability
+ * branch                  research-v5-panel -> FETCH_HEAD
+Already up to date.
+fatal: Unable to create '<HOME>/Documents/ChatGPT/sc203/v2/repository/.git/worktrees/research-v5-panel/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v20c_commit.py", line 17, in <module>
+    subprocess.run(['git','add','--',*paths],check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'add', '--', 'docs/v21/STATE.md', 'docs/v21/HANDOFF_v21.md', 'docs/v20/PROGRESS.md', 'outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T001829.821517+0000/evidence.json', 'outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001330.883261+0000', 'outputs/v16_20261108T162135Z/v20b/dft-f0-render-04-dist-v23/latest-status.json', 'outputs/v16_20261108T162135Z/v20b/dft-f0-render-04-dist-v23/collected-summary', 'outputs/v16_20261108T162135Z/v20b/dft-f0-render-04-dist-v23/selected-downloads.jsonl', 'outputs/v16_20261108T162135Z/v20b/dft-f0-render-04-dist-v23/summary-collection.json']' returned non-zero exit status 128.
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/run_sc203_locked_v23.py", line 47, in <module>
+    runpy.run_path(str(target), run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File ".qa/v21/scripts/collect_f0_reports_v23.py", line 306, in <module>
+    checkpoint('v23 collect selected ' + folder.name + ' reports',
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v21/phase_r_step.py", line 43, in checkpoint
+    return _checkpoint(step, next_action, paths, blockers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v21/phase_r_step.py", line 54, in _checkpoint
+    subprocess.run(['python3', '.qa/v20c_commit.py', step, *exact, '--push'], check=True)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '.qa/v20c_commit.py', 'v23 collect selected dft-f0-render-04-dist-v23 reports', 'docs/v21/STATE.md', 'docs/v21/HANDOFF_v21.md', 'docs/v20/PROGRESS.md', 'outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T001829.821517+0000/evidence.json', 'outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001330.883261+0000', 'outputs/v16_20261108T162135Z/v20b/dft-f0-render-04-dist-v23/latest-status.json', 'outputs/v16_20261108T162135Z/v20b/dft-f0-render-04-dist-v23/collected-summary', 'outputs/v16_20261108T162135Z/v20b/dft-f0-render-04-dist-v23/selected-downloads.jsonl', 'outputs/v16_20261108T162135Z/v20b/dft-f0-render-04-dist-v23/summary-collection.json', '--push']' returned non-zero exit status 1.

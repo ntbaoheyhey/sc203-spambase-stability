@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-11T07:38:08.756913+00:00",
+  "status": "LOCAL_PUBLICATION_RECONCILED_NO_SCIENTIFIC_REPLAY",
+  "diagnosis": "Python resolves __file__ to an absolute path. The exact-path publication guard correctly rejected the preparation receipt. The following original read-only poll completed but its checkpoint encountered the inherited index.",
+  "remedy": "All staged blobs and the raw receipt remain unchanged locally. A separately named redacted publication copy is hashed here. New v2 report preparation uses repository-relative implementation paths.",
+  "original": {
+    "path": "outputs/v16_20261108T162135Z/v22/combined-report-preparation-v1/receipt.json",
+    "sha256": "2b8ee2c4d848e40a151e24859d31794ba3c569d6edc7b1971e891de4a9d31d7d",
+    "preserved_locally": true
+  },
+  "redacted": {
+    "path": "outputs/v16_20261108T162135Z/v22/combined-report-preparation-v1/receipt.redacted.json",
+    "sha256": "673d1c1a514a617166a9f6637e7c28521c9ca11cda57c06829c39d52544e87c9"
+  },
+  "staged_files": [
+    {
+      "path": "docs/v20/PROGRESS.md",
+      "staged_sha256": "c7c03e1a971a6299abe26c57294c30492cb529d6ccb9231eb29b24023f7957b2",
+      "current_sha256": "913c78a65ef91f628ec344fa48d4961c756978f5f54ae1566f9e728ce81509e9"
+    },
+    {
+      "path": "docs/v21/HANDOFF_v21.md",
+      "staged_sha256": "c8b718c8d1784fa05c9ba4843781d2b596b17edbef469c758966ad0f6348245a",
+      "current_sha256": "90ea7825c3bcf3276d4e021d678a91cf5f42a472202a21c857d557c5b9fde72f"
+    },
+    {
+      "path": "docs/v21/STATE.md",
+      "staged_sha256": "e79c6ec40b9b55994fd06e103f69b9fe119f609e4e578268b7aa2ecd29d97f45",
+      "current_sha256": "2fd45413ee1f6475000a4bed0034980c304b13cac6f2591232b46cf8b4ffb9a6"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T073533.640478+0000/evidence.json",
+      "staged_sha256": "8f0feaa2a2755cbf5d44cec458290b92b073852adf968d4ea906ebd114cb6266",
+      "current_sha256": "8f0feaa2a2755cbf5d44cec458290b92b073852adf968d4ea906ebd114cb6266"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/combined-report-preparation-v1/receipt.json",
+      "staged_sha256": "2b8ee2c4d848e40a151e24859d31794ba3c569d6edc7b1971e891de4a9d31d7d",
+      "current_sha256": "2b8ee2c4d848e40a151e24859d31794ba3c569d6edc7b1971e891de4a9d31d7d"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/combined-report-preparation-v1/report_combined_phase_r_v22.py",
+      "staged_sha256": "fb2bbc610c3e2748ec9410697219d25fbb4594a0295f23b446be05b7a2d430aa",
+      "current_sha256": "fb2bbc610c3e2748ec9410697219d25fbb4594a0295f23b446be05b7a2d430aa"
+    }
+  ],
+  "completed_observations": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T073649.526564+0000/result.json",
+      "sha256": "afe52dcb79703d8821975c98e542524f314d01852290f7bbfd30e858c344cddf"
+    }
+  ],
+  "new_jobs": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0
+}

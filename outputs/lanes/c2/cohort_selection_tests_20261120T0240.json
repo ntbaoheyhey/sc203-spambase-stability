@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-20T02:39:58.022840+00:00",
+  "status": "PASS",
+  "tests": 2,
+  "scope": "metadata-only allocation: source/variant isolation, input-order invariance, type coverage fail-closed",
+  "command": "shared-read-only-python -B -m unittest discover -s tests/lanes/c2 -p test_cohorts.py -v",
+  "hashes": {
+    "scripts/lanes/c2/lock_cohorts.py": "14282013d6b9cb2b44a9ce9798f09a45875661ada8d767bda1ec00b865d545ce",
+    "tests/lanes/c2/test_cohorts.py": "1eade7ccdb9de619498c402cdfa35f80d69cf2f6549ae444581c0009effc04d9"
+  },
+  "additional_read_only_guard": "Historical exclusions must be retained; source-count checks run at lock"
+}

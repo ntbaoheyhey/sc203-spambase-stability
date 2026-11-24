@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-08T08:17:02.184733+00:00",
+  "id": "990339_deg7",
+  "source_id": "990339",
+  "role": "baseline",
+  "v11_split": "quarantine_consumed",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.6374534981763104,
+    "mr_stft": 1.124200606735604,
+    "lsd": 16.13929058830553,
+    "si_sdr": -22.372399911788598,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.003495403565466404,
+    "attributes": {
+      "big": 0.628584132994671,
+      "mic": 0.09721813903250609,
+      "comp": 0.014115843018528945
+    },
+    "pq": 8.179564476013184
+  },
+  "intermediate": {
+    "big": {
+      "estimate_norm": 0.9999999999976025,
+      "target_norm": 0.999999999998997,
+      "length": 10260
+    },
+    "mic": {
+      "estimate": [
+        8.376767174960616e-05,
+        0.17322720360591892,
+        0.39088882907570116,
+        0.42648901111462284,
+        0.006754609820314782,
+        0.0023268669881810282,
+        0.00022957433976730738,
+        1.3504564404693376e-07,
+        2.338100334368171e-09
+      ],
+      "target": [
+        8.847882391099693e-05,
+        0.15723586398030598,
+        0.18624715900276284,
+        0.6353054148852754,
+        0.014109399650551002,
+        0.006102160776914202,
+        0.0009113328526438767,
+        1.885146312612862e-07,
+        1.5130046423280188e-09
+      ]
+    },
+    "comp": {
+      "estimate": 0.031012753965395753,
+      "target": 0.0451285969839247
+    }
+  },
+  "embedding_sha256": "e1ec5a68f87bf0157ea8e1bd61ecc6ce571faaf798b8dc0147776d4ceace1f41",
+  "waveform_pcm_sha256": "0b918bcc24ee2700b77cf01fb1756057b2724a783636b7b7721bc66e311cc08b",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s2/990339_deg7/audio.npy",
+    "sha256": "57599fc603ea3c4c045af6ff9c2f173f41e30363ff07a4371edc3386ca1f3a95"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "cb40738c5ec10616114d8b6c1d2ba3470ea82a641ad637191e4ee90babc208dc",
+    "canonical_pcm_sha256": "cb40738c5ec10616114d8b6c1d2ba3470ea82a641ad637191e4ee90babc208dc",
+    "channel_adapter": "identity"
+  },
+  "independent": null
+}

@@ -1,0 +1,132 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-a-sweep-p00-lquangnhtt-r1",
+  "code_commit": "cf3dbcc1d1918fd0f3270344370e629932401ace",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json",
+      "sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_train64.json",
+      "sha256": "951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0"
+    },
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/jobs/k0-stage-lquangnhtt-r1/collected/k0-stage/result.json",
+      "sha256": "3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "87070140736f717828e651e76db98ac6fee2e870e856b5b18201c7b0e62d3c1d",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "a_inference_worker.py": "99b42bf120e8d6f0ca13822900e54caa7537a2c116975552d1b4f36758111559",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1"
+  },
+  "script_sha256": "8d5ec2dc907708bb3f9b51f4ddd9fd15775e2e216265292edf13289abe78ef27",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-sweep-p00-lquangnhtt-r1/collected/a-inference/RUN_REGISTRY.csv",
+      "bytes": 36273,
+      "sha256": "02f5d4c7493ef32e56d2e003345c75ade543f4dceb6a1377ba4ed2669e9f6498"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p00-lquangnhtt-r1/collected/a-inference/result.json",
+      "bytes": 211938,
+      "sha256": "4cb13412343d66efadc182162fba6c49bcb2d5b79a6b8ce3746bf591cc1a1d64"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p00-lquangnhtt-r1/collected/a-inference/worker0.json",
+      "bytes": 105800,
+      "sha256": "799bc22eb7249d3eb8a37d4690f42ae76ef8617d1e5c0709a18e1bb559602094"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p00-lquangnhtt-r1/collected/a-inference/worker0.jsonl",
+      "bytes": 66735,
+      "sha256": "70c6973d8c7ca0585aab0967392cc3bd8cd8550c602b7dd1c5970787fcd3dea3"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p00-lquangnhtt-r1/collected/a-inference/worker1.json",
+      "bytes": 105834,
+      "sha256": "0853f2cd4fa41f2020b6a3346967ff02b176bd3310ba8f5913531e9e07bf6155"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p00-lquangnhtt-r1/collected/a-inference/worker1.jsonl",
+      "bytes": 66770,
+      "sha256": "5e0ca95d4b37830d988f56de6b734ba65def9455ba42428ea9b5330694a34887"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p00-lquangnhtt-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-15T17:19:41.900456+00:00",
+  "end_utc": "2026-11-16T01:01:48.096071+00:00",
+  "gpu_hours": 1.1055064311899998,
+  "cpu_hours": 0,
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 7080,
+  "attempt": 1,
+  "created_utc": "2026-11-15T17:19:10.670332+00:00",
+  "result_path": "a-inference/result.json",
+  "collect_roots": [
+    "a-inference",
+    "runtime-lock.json"
+  ],
+  "phase_a_contract": {
+    "path": "outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json",
+    "sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b",
+    "job_index": 0,
+    "budget_quota_hours": 32
+  },
+  "phase": "sweep",
+  "config_ids": [
+    "J20"
+  ],
+  "submission_commit": "536670af47f90df86870822062a34f3aac3504f3",
+  "capacity_before": {
+    "observed_utc": "2026-11-15T17:19:41.509331+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-t5-assets-r2",
+        "status": "QUEUED"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-15T17:19:41.900325+00:00",
+    "used_hours": 13.962703839166666,
+    "reserved_hours": 0.0,
+    "available_hours": 16.037296160833332
+  },
+  "quota_hours_cap": 1.9666666666666666,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145235362,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T01:01:40.043388+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T01:01:40.043676+00:00",
+    "used_hours": 20.94368633472222,
+    "reserved_hours": 0.0,
+    "available_hours": 9.056313665277777
+  },
+  "account_quota_used_delta_hours": 6.980982495555553,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_only_outputs": []
+}

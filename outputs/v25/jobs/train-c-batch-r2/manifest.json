@@ -1,0 +1,43 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v25-train-c-batch-r2",
+  "code_commit": "a1ec8e770cc6546fe08eb3e97839c6b30e89bc0a",
+  "inputs": [
+    {
+      "ref": "outputs/v25/cohorts/train_pool.json",
+      "sha256": "17b3ba2662575efcbf11902a8d638476b9f4708e33a65606d90741b4b60d4d76"
+    },
+    {
+      "ref": "lquangnhtt/sc203-v25-train-c-pilot-r1/train-stage/result.json",
+      "sha256": "0ff8ad712df2c5288edefe24328997147157fa7b47a6084d373b49805531ac09"
+    }
+  ],
+  "source_hashes": {
+    "train_stage_worker.py": "99b99d70daa612b863149e0a1acc39978f05d563d9084996b88cdd9519034936"
+  },
+  "script_sha256": "7a69be60a0f273baa27e1a5111f70f8aeccd305a9d95274565e2b24ec87b7f9d",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/train-c-batch-r2/collected/train-stage/per_item.jsonl",
+      "bytes": 18134,
+      "sha256": "e09994a7b7854d38546622241e39d0f24385851548f48eefcdf42034cf559e22"
+    }
+  ],
+  "start_utc": "2026-11-15T10:07:24.122952+00:00",
+  "end_utc": "2026-11-15T10:13:16.544048+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
+  "timeout_s": 7200,
+  "attempt": 2,
+  "created_utc": "2026-11-15T10:06:18.176523+00:00",
+  "result_path": "train-stage/result.json",
+  "collect_roots": [
+    "train-stage"
+  ],
+  "version": 1,
+  "kernel_id": 145172271,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T10:13:14.679277+00:00"
+}

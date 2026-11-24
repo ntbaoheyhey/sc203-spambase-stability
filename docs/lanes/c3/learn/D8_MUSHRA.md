@@ -1,0 +1,7 @@
+# D.8 — Gói người nghe P3
+
+Chuẩn bị cấu hình và luật trước outcome; chưa tuyển người hoặc mở CONFIRM. Nguồn: [ITU-R BS.1534-3](https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1534-3-201510-I!!PDF-E.pdf), [webMUSHRA experimenter](https://github.com/audiolabs/webMUSHRA/blob/master/doc/experimenter.md), [webMUSHRA implementation](https://github.com/audiolabs/webMUSHRA). Dùng hidden reference, hai low-pass anchors, xáo trộn điều kiện và huấn luyện thao tác. Screening phải giữ cả ngoại lệ anchor không đủ suy giảm.
+
+Chọn 20 nguồn CONFIRM theo 5 nhóm và vocal strata bằng metadata/seed; không chọn đoạn vì phương pháp thắng. Mỗi nguồn một đoạn12giây, bốn hệ thống đã khóa cộng hidden reference/anchors. Đây là đề xuất triển khai, không suy power từ số rating. Mô hình phân tích phải giữ biến thiên theo người và nguồn; C1 khóa cỡ mẫu trước tuyển. Giữ gain chung giữa arm để không xóa lỗi volume; cần báo adaptation này nếu khác quy trình chuẩn.
+
+Review implementation commit `8c353f738aa88fa9dee0dc1aa7d18d2a06441cb5`: hidden reference được tự chèn bằng cùng reference object; không nhân đôi trong `stimuli`. Hai random block giữ 10 vị trí mỗi block; chưa có source/crop thật. Source FinishPage khác tài liệu: không dùng `writeResults`, luôn tạo nút send và yêu cầu `questionnaire`. Bản nháp dùng trang generic cuối, không sender. Không suy browser/audio QA từ kiểm cấu trúc YAML. Các file/URL/hash source nằm trong hai receipt `webmushra_source_review_v33.json` và `webmushra_source_followup_v33.json`.

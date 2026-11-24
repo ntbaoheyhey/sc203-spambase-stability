@@ -1,0 +1,96 @@
+{
+  "utc": "2026-11-12T13:05:00.449010+00:00",
+  "documents": {
+    "docs/v21/STATE.md": "80e06172ed12635ffbbeffa00c0eac31cb4602cb964c397b062403072d344c2f",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "6440194e05b20a8a3500f9728a1b42f1371e8e35a22e4ca4423117138935927f",
+    "docs/v20/PROGRESS.md": "fddc69efbf18c0a03a231839c29ecdcec903f4813b62586889ccd9f4d29029a3"
+  },
+  "observations": [
+    {
+      "job": "dft-f0-gate-v23",
+      "summaries": [
+        {
+          "utc": "2026-11-12T13:04:25.544918+00:00",
+          "status": "BOUNDED_READ_COMPLETE",
+          "ref": "sirvesta128/sc203-v20-dft-f0-gate-v23-20261110",
+          "observed_lines": 0,
+          "latest_progress": null,
+          "read_error_type": "ReadTimeout",
+          "new_jobs": 0,
+          "metric_calls": 0,
+          "job_interrupted": false
+        }
+      ],
+      "paths": [
+        "outputs/v16_20261108T162135Z/v20b/dft-f0-gate-v23/polls/stream-2026-11-12T130409.607924+0000"
+      ]
+    },
+    {
+      "job": "fgd-f0-gate-v23",
+      "summaries": [
+        {
+          "utc": "2026-11-12T13:04:41.250840+00:00",
+          "status": "BOUNDED_READ_COMPLETE",
+          "ref": "sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110",
+          "observed_lines": 0,
+          "latest_progress": null,
+          "read_error_type": "ReadTimeout",
+          "new_jobs": 0,
+          "metric_calls": 0,
+          "job_interrupted": false
+        }
+      ],
+      "paths": [
+        "outputs/v16_20261108T162135Z/v20b/fgd-f0-gate-v23/polls/stream-2026-11-12T130425.574858+0000"
+      ]
+    },
+    {
+      "job": "blend-plan-report-metadata-v23",
+      "summaries": [
+        {
+          "utc": "2026-11-12T13:04:44.161877+00:00",
+          "status": "STREAM_ENDED",
+          "ref": "lquangnhtt/sc203-v23-report-metadata",
+          "observed_lines": 13,
+          "latest_progress": null,
+          "read_error_type": null,
+          "new_jobs": 0,
+          "metric_calls": 0,
+          "job_interrupted": false
+        }
+      ],
+      "paths": [
+        "outputs/v16_20261108T162135Z/v20b/blend-plan-report-metadata-v23/polls/stream-2026-11-12T130441.260982+0000"
+      ]
+    },
+    {
+      "job": "blend-score-o01-post-r1-v23",
+      "summaries": [
+        {
+          "utc": "2026-11-12T13:05:00.448144+00:00",
+          "status": "BOUNDED_READ_COMPLETE",
+          "ref": "lquangnhtt/sc203-v23-o01-postmetric-recovery",
+          "observed_lines": 869,
+          "latest_progress": {
+            "elapsed_seconds": 5316.57716976,
+            "expected": 756,
+            "phase": "DISJOINT_BLEND_REQUEST"
+          },
+          "read_error_type": "ConnectionError",
+          "new_jobs": 0,
+          "metric_calls": 0,
+          "job_interrupted": false
+        }
+      ],
+      "paths": [
+        "outputs/v16_20261108T162135Z/v20b/blend-score-o01-post-r1-v23/polls/stream-2026-11-12T130444.172696+0000"
+      ]
+    }
+  ],
+  "metric_calls": 0,
+  "statistical_calls": 0,
+  "new_jobs": 0,
+  "interrupted_jobs": 0,
+  "gpu_hours": 0
+}

@@ -1,0 +1,142 @@
+{
+  "lane": "C2",
+  "purpose": "iad-train",
+  "data_scope": "POOL_TRAIN",
+  "synthetic_only": false,
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
+  "account": "hngnguynqucc",
+  "kernel_ref": "hngnguynqucc/sc203-c2-iad-smoke-r2",
+  "status": "PREPARED",
+  "timeout_s": 7200,
+  "created_utc": "2026-11-20T09:12:18.286870+00:00",
+  "offline_wheels_ref": "sirvesta128/sc203-v25-offline-wheels-20261115",
+  "collect_roots": [
+    "iad-train"
+  ],
+  "result_path": "iad-train/result.json",
+  "c3_data": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+    "split": "POOL_TRAIN",
+    "result_path": "outputs/lanes/c2/c3_stage8_v33.json",
+    "result_sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+    "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+  },
+  "recipe": {
+    "no_x": false,
+    "latent_source": "oracle",
+    "steps": 200,
+    "frames": 96,
+    "halo_frames": 16,
+    "width": 32,
+    "accumulation": 4,
+    "lr": 0.0001,
+    "seed": 20333,
+    "precision": "fp32",
+    "gradient_checkpointing": true,
+    "disable_cudnn": false,
+    "save_every": 50,
+    "session_seconds": 7020,
+    "run_gpu_hours": 10,
+    "resume": null,
+    "resume_sha256": null,
+    "require_sources": 8,
+    "probe_sources": 8
+  },
+  "code_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+  "design_round": 1,
+  "budget_bucket": "E2b",
+  "budget_policy_path": "outputs/lanes/c2/v33_budget.json",
+  "mechanics_proof_path": "outputs/lanes/c2/iad_mechanics_verified_v33.json",
+  "script_sha256": "6e4b9c7352c1df98607c33c7e2bb8ef58e3bdb976e944a52da6bafe769fa58c0",
+  "source_hashes": {
+    "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+    "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+    "src/lanes/c2/iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+    "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+    "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+    "src/lanes/c2/iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50",
+    "tests/lanes/c2/test_iad.py": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b",
+    "outputs/lanes/c2/v33_runtime.json": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc",
+    "docs/lanes/c2/IAD_DESIGN.md": "853bbec2c6e9004a69f94c0645ede786b0528df0847be914a2b0079bca6282d2",
+    "docs/lanes/c2/REQUEST_C2_v33.md": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b",
+    "outputs/lanes/c2/c3_stage8_v33.json": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+    "outputs/lanes/c2/v33_budget.json": "1da39a85235c678e5f41cb29716ae1233bf2a1f42ec0393a7dd95d336e8a5615",
+    "outputs/lanes/c2/iad_mechanics_verified_v33.json": "f054858cf522cee7f130777a1179ae6c02a1dab8626fcda7f6976822c24dd266",
+    "scripts/lanes/c2/gpu_preflight.py": "4e8565af9556a53d3f79c99bf15514963641e52194d5c928cfd474513ed3bb34",
+    "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500"
+  },
+  "inputs": [
+    {
+      "ref": "src/lanes/c2/iad/__init__.py",
+      "sha256": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb"
+    },
+    {
+      "ref": "src/lanes/c2/iad/checkpoint.py",
+      "sha256": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00"
+    },
+    {
+      "ref": "src/lanes/c2/iad/data.py",
+      "sha256": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b"
+    },
+    {
+      "ref": "src/lanes/c2/iad/losses.py",
+      "sha256": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3"
+    },
+    {
+      "ref": "src/lanes/c2/iad/model.py",
+      "sha256": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083"
+    },
+    {
+      "ref": "src/lanes/c2/iad/train.py",
+      "sha256": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50"
+    },
+    {
+      "ref": "tests/lanes/c2/test_iad.py",
+      "sha256": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b"
+    },
+    {
+      "ref": "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py",
+      "sha256": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500"
+    },
+    {
+      "ref": "outputs/lanes/c2/v33_runtime.json",
+      "sha256": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc"
+    },
+    {
+      "ref": "docs/lanes/c2/IAD_DESIGN.md",
+      "sha256": "853bbec2c6e9004a69f94c0645ede786b0528df0847be914a2b0079bca6282d2"
+    },
+    {
+      "ref": "docs/lanes/c2/REQUEST_C2_v33.md",
+      "sha256": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
+    },
+    {
+      "ref": "outputs/lanes/c2/c3_stage8_v33.json",
+      "sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909"
+    },
+    {
+      "ref": "outputs/lanes/c2/v33_budget.json",
+      "sha256": "1da39a85235c678e5f41cb29716ae1233bf2a1f42ec0393a7dd95d336e8a5615"
+    },
+    {
+      "ref": "outputs/lanes/c2/iad_mechanics_verified_v33.json",
+      "sha256": "f054858cf522cee7f130777a1179ae6c02a1dab8626fcda7f6976822c24dd266"
+    },
+    {
+      "ref": "scripts/lanes/c2/gpu_preflight.py",
+      "sha256": "4e8565af9556a53d3f79c99bf15514963641e52194d5c928cfd474513ed3bb34"
+    }
+  ],
+  "infrastructure_repair": {
+    "previous_ref": "sirvesta128/sc203-c2-iad-smoke-r1",
+    "failure": "No NVIDIA driver before training",
+    "change": "GPU-bootstrapped C2 account; internet enabled like successful C3 runtime; early accelerator receipt",
+    "scientific_recipe_changed": false
+  },
+  "frozen_worker": {
+    "original_path": "scripts/lanes/c2/iad_worker.py",
+    "commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+    "snapshot": "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py",
+    "sha256": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500"
+  }
+}

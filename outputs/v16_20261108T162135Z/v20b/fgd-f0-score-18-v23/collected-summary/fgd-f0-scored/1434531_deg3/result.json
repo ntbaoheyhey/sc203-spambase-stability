@@ -1,0 +1,69 @@
+{
+  "sample_id": "1434531_deg3",
+  "source_id": "1434531",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "bright"
+  ],
+  "prompt": "Give the mix more shine and sparkle.",
+  "clean_sha256": "a8ce00f1f0f16038ce7d10316e498cad5a01be66b86c367ff63b019e567aee2a",
+  "scores": {
+    "oracle": {
+      "ssim": 0.4787914383526969,
+      "visqol": 3.5066075033333335
+    },
+    "clean_condition": {
+      "ssim": 0.4787913515306638,
+      "visqol": 3.5065861799999998
+    },
+    "noise_condition": {
+      "ssim": 0.4787782480376012,
+      "visqol": 3.50769638
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1434531_deg3",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "be9390ae9726154321d6c7e9df84258b5d89cc607e4f89c1919c2b12db194afd",
+    "shared_perturbed_latent_sha256": "c72d1da299cb27257655f2cc67c1b9c547d73fccf63e542c5bf5059bb6181e61",
+    "latent_noise_sha256": "a44553cc99fce1e262e047d159f31d61bdd3aeaa4669acb455b55e6239a465f4",
+    "input_sha256": "a474647c5f729633082418616d811bc23a75e953a12ee5ba3f0b8c00ca4972e2",
+    "clean_condition_sha256": "27e3ae79b647a458a657c49810d915da89964fc925b4985bb85cf2d3cd19fa08",
+    "noise_condition_sha256": "ff396c098aea0138e850665206578d0f3f6cd28aede0d4e55f8656fc9b8b3565",
+    "input_rms": 0.28573765449550365,
+    "noise_condition_rms": 0.2857376529579979,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "03ed8352f474169e5d995871bfafdca6f683c3c5de8b37fc9c1aa89ad7a752ad",
+    "prompt": "Give the mix more shine and sparkle.",
+    "rendered_hashes": {
+      "oracle": "5f62abe78d184f6e18346ffcccd75560fd16e1e9199e8981a003ab70c455d2eb",
+      "clean_condition": "038c0dc71c10c559e49c9dde92e52fa6f06173d3b5be3ffeb9d2d520bd02b3cb",
+      "noise_condition": "425c6af979d1136eeea7f9a901b72f66340d58b8d07804fb380531609dfdc5aa"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

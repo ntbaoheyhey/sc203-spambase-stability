@@ -1,0 +1,73 @@
+{
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-v25-a-importance-runtime-r2",
+  "code_commit": "1f6157e3de6b7d4c8e919f578939207e876c33fe",
+  "inputs": [
+    {
+      "ref": "docs/v25/learn/A_FINAL.md",
+      "sha256": "9acb822fa3097f1af9a2df451d5600c908bc85e6aae6027269d66f5e32767628"
+    }
+  ],
+  "source_hashes": {
+    "importance_runtime_worker.py": "f1e15f69f1bee6354499e1e8dce7a51ec11e3d5dba72f54c552af2538233b924",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+  },
+  "script_sha256": "cc5d74d045f0daae69cbab24e6c2915338febff831db6bc67c70f09cecfb0707",
+  "outputs": [],
+  "start_utc": "2026-11-16T02:24:04.497271+00:00",
+  "end_utc": "2026-11-16T02:28:06.641944+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "PLATFORM_DNS: repeated pypi.org NameResolutionError; remote internet=true verified",
+  "timeout_s": 1200,
+  "attempt": 1,
+  "created_utc": "2026-11-16T02:23:07.454929+00:00",
+  "result_path": "importance-runtime/result.json",
+  "collect_paths": [
+    "importance-runtime/result.json",
+    "importance-runtime/RUN_REGISTRY.csv",
+    "importance-runtime/download.log",
+    "importance-runtime/install.log"
+  ],
+  "collect_roots": [
+    "importance-runtime"
+  ],
+  "versions": {
+    "optuna": "4.5.0",
+    "sklearn": "1.7.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "platform_attempt": 2,
+  "previous_job": "a-importance-runtime-r1",
+  "remedy": "Fresh private CPU session plus bounded PyPI DNS/connectivity preflight and explicit pip transport timeout/retries",
+  "submission_commit": "a9809544974cc47bfe51def89e49772b8644e041",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T02:24:04.497214+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "sirvesta128/sc203-v25-a-identity-tests-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145305580,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T10:09:38.413677+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-a-importance-runtime-r2",
+    "bytes": 8006,
+    "sha256": "5c790dd03b840b5c602e579a172af8f5db99acd675fc31c08161b51ad7ee5364",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "failure_class": "platform",
+  "code_failure_attempts": 0,
+  "retry_job": "a-importance-runtime-r3"
+}

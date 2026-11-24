@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "C1-163 shared EXT input shard",
+  "type": "object",
+  "required": ["design_commit", "shard_id", "status", "rows"],
+  "properties": {
+    "design_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "shard_id": {"type": "string", "pattern": "^s00[1-8]$"},
+    "status": {"enum": ["PARTIAL", "FINAL"]},
+    "rows": {"type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": {"$ref": "#/$defs/row"}}
+  },
+  "if": {"properties": {"status": {"const": "FINAL"}}},
+  "then": {
+    "properties": {"rows": {"minItems": 20, "items": {"properties": {"status": {"enum": ["READY", "ERROR"]}}}}}
+  },
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "required": ["ref", "version", "path"],
+      "properties": {
+        "ref": {"type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$"},
+        "version": {"type": "integer", "minimum": 1},
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "optional_locator": {"anyOf": [{"$ref": "#/$defs/locator"}, {"type": "null"}]},
+    "row": {
+      "type": "object",
+      "required": ["row_id", "source_id", "effect", "prompt", "status", "x", "s", "latent", "reason"],
+      "properties": {
+        "row_id": {"type": "string", "pattern": "^EXT_MUSDBHQ_[0-9a-f]{20}_deg[1-4]$"},
+        "source_id": {"type": "string", "pattern": "^EXT_MUSDBHQ_[0-9a-f]{20}$"},
+        "effect": {"enum": ["dark", "xband", "comp", "volume"]},
+        "prompt": {"type": "string", "minLength": 1},
+        "status": {"enum": ["READY", "PENDING", "ERROR"]},
+        "x": {"$ref": "#/$defs/optional_locator"},
+        "s": {"$ref": "#/$defs/optional_locator"},
+        "latent": {"$ref": "#/$defs/optional_locator"},
+        "s_float": {"$ref": "#/$defs/optional_locator"},
+        "reason": {"type": "string"}
+      },
+      "if": {"properties": {"status": {"const": "READY"}}},
+      "then": {
+        "properties": {
+          "x": {"$ref": "#/$defs/locator"},
+          "s": {"$ref": "#/$defs/locator"},
+          "latent": {"$ref": "#/$defs/locator"},
+          "reason": {"const": ""}
+        }
+      },
+      "else": {"properties": {"reason": {"minLength": 1}}}
+    }
+  }
+}

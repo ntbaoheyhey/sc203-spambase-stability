@@ -1,0 +1,30 @@
+From https://github.com/ntbaoheyhey/sc203-spambase-stability
+ * branch                  research-v5-panel -> FETCH_HEAD
+Already up to date.
+fatal: Unable to create '<HOME>/Documents/ChatGPT/sc203/v2/repository/.git/worktrees/research-v5-panel/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v20c_commit.py", line 17, in <module>
+    subprocess.run(['git','add','--',*paths],check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'add', '--', 'docs/v21/STATE.md', 'docs/v21/HANDOFF_v21.md', 'docs/v20/PROGRESS.md', 'outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T003450.619770+0000/evidence.json', 'outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003443.449669+0000/result.json', 'outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003443.449669+0000/command.log', 'outputs/v16_20261108T162135Z/v20b/dft-f0-score-11-v23', 'registry/v20-runs.jsonl', 'outputs/v16_20261108T162135Z/v20b/kaggle-runs.json']' returned non-zero exit status 128.
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/run_sc203_locked_v23.py", line 47, in <module>
+    runpy.run_path(str(target), run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "scripts/v21/phase_r_step.py", line 168, in <module>
+    main()
+  File "scripts/v21/phase_r_step.py", line 160, in main
+    checkpoint(f'v21 R {args.action} {folder.name}', args.next, paths,
+  File "scripts/v21/phase_r_step.py", line 43, in checkpoint
+    return _checkpoint(step, next_action, paths, blockers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/v21/phase_r_step.py", line 54, in _checkpoint
+    subprocess.run(['python3', '.qa/v20c_commit.py', step, *exact, '--push'], check=True)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '.qa/v20c_commit.py', 'v21 R submit dft-f0-score-11-v23', 'docs/v21/STATE.md', 'docs/v21/HANDOFF_v21.md', 'docs/v20/PROGRESS.md', 'outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T003450.619770+0000/evidence.json', 'outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003443.449669+0000/result.json', 'outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003443.449669+0000/command.log', 'outputs/v16_20261108T162135Z/v20b/dft-f0-score-11-v23', 'registry/v20-runs.jsonl', 'outputs/v16_20261108T162135Z/v20b/kaggle-runs.json', '--push']' returned non-zero exit status 1.

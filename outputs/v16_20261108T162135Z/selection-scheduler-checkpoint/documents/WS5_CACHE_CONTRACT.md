@@ -1,0 +1,9 @@
+# WS5 score-cache identity contract
+
+`b1_score_cache.py` binds a candidate score table to its exact scoped manifest, configuration, four source waveform hashes per sample, common support, PCM16 export, STFT implementation, evaluator and package lock. Render receipts identify X/V/S inputs and the resolved B1 variant; metric receipts separately identify the rendered PCM, clean reference and score values. Keeping the clean reference out of the transform-input hash makes the intended data boundary explicit. At alpha zero, both candidate branches must reuse exactly the SonicMaster PCM hash and score values.
+
+Every required branch and sample must be present. Swapping a source, configuration, runtime, support, output waveform, clean reference or metric value invalidates the binding. Returned score tables are copied so a caller cannot mutate the stored cache. The runner pins its own source, CV/guard/transform sources, protocol, source folds and runtime into the durable study specification.
+
+All 22 tamper/identity controls passed on constructed records. These checks establish internal identity consistency, **not proof that the claimed evaluator actually ran**. No real waveform or metric was produced. A production adapter must build trusted expectations from verified files, execution receipts and the permitted canonical runtime; it cannot treat self-reported hashes as independent evidence. Official-val scope is currently disconnected and rejected. Original Step0, KL/PQ parity and freeze-before-test rules are unchanged.
+
+Evidence: `outputs/v16_20261108T162135Z/b1-score-cache-controls/{intent,result,synthetic-binding}.json`. The separate integrated runner confirms that a corrupted cached value stops the current intent and that explicit fixture repair resumes the same configuration without a replacement allocation.

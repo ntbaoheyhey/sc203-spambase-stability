@@ -1,0 +1,13 @@
+# W5 — thống kê theo nguồn, trước outcome 16/11/2026
+
+Câu hỏi: giữ bảy degradation variants của một nguồn thành một đơn vị bootstrap và giữ missingness thế nào? W5 chưa có score, chưa chọn tai/nhóm mới.
+
+Nguồn mở: [SciPy bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) cho resample chỉ số chung ở paired data; [implementation](https://raw.githubusercontent.com/scipy/scipy/main/scipy/stats/_resampling.py) cho resampling axis và RNG; [NumPy Generator.integers](https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.integers.html) cho chỉ số có replacement. Đọc W2 aggregate và learn/W4 về threshold, fusion, attribution. Không đọc được nội dung một trang PMC do challenge; không dùng trang đó làm nguồn.
+
+Thiết kế: prevalence chính là trung bình tỷ lệ positive trên variants có nhãn của từng source, rồi trung bình các source có ít nhất một nhãn hợp lệ; mọi source và mọi variant thiếu vẫn được đếm, không thay NA bằng absent. Phân tích riêng Phase R100 và fgd54, domain/input group; n là source, không phải 700/378 clips. Báo thêm n eligible/valid/missing variants và sources để thấy thay đổi support. Mỗi draw lấy source với replacement, giữ toàn bộ variants và arms đi cùng nhau. CI percentile95%,10.000draws,seed20261116 kế thừa W4; chỉ CI khi có ít nhất hai source hợp lệ, bootstrap không sửa bias/missing-not-at-random.
+
+S−V chỉ trên variant có cả hai nhãn, lấy chênh lệch trong source rồi trung bình source; không trừ hai prevalence có support khác nhau. Attribution shares có denominator S-confirmed: tính tỷ lệ từng category và S-positive trong từng source trên toàn variants của subgroup, rồi ratio của hai mean source. Giữ category NA trong denominator và output; zero-positive→NA, không gán0 cho share chưa xác định. Bootstrap dùng cùng source indices cho numerator/denominator.
+
+Fusion/labels giữ nguyên gate của M1/W2, không dùng W5 để cứu tai, đổi threshold hay chọn group. Ranking và codec shares là replication mô tả của các group đã khóa, chưa đăng ký gain hypothesis hoặc equivalence margin. Tính CI trên Kaggle. Fixtures known-answer phải phân biệt source weight với clip weight khi missing, giữ pairing, bỏ duplicate, zero denominator và deterministic CI; fail thì chặn aggregate.
+
+Metadata transport tái dùng mirror_a_score_metadata: chỉ result.json và per_ear.jsonl từ COMPLETE/hash-verified jobs, từng file<5MB, private readback và CREATE_INTENT như A/W3. Nhánh W5 không đổi A/W3; không audio/model, không regenerate raw score, không đổi sharing. Full aggregate còn cần kiểm đủ đúng source/arm/ear và receipts của W2 agreement trước fusion.

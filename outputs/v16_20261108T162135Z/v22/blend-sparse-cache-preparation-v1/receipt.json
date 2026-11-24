@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-11T14:16:59.312428+00:00",
+  "status": "PREPARED_SPARSE_PREDECESSOR_SEAL_TRANSPORT",
+  "tests": 10,
+  "source_hashes": {
+    "blend_sparse_cache_v22.py": "0f55ac91fbbeee32299540843f75aca7fcf4498c015147864fcd53c9f16e645d",
+    "test_blend_sparse_cache_v22.py": "9903d1edd7302aa78dd900fe55dca6c967736892d3b50388a3f8ce81fe78d67d"
+  },
+  "issue": "The original incremental collection contains only owned new seals and pins its already-collected imported owners; the old full-output verifier cannot directly consume that sparse receipt.",
+  "remedy": "Resolve unchanged imported collections recursively, require complete union matching the original audit, reject any duplicate owned request, and copy only byte-identical sealed metadata. No metric arithmetic changes.",
+  "pending": "Audit the original sparse receipt; stage it and its original imports in a fresh pinned CPU runtime; only then bind the next unique blend source.",
+  "new_jobs": 0,
+  "model_calls": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0
+}

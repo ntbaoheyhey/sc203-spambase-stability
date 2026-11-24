@@ -1,0 +1,4801 @@
+{
+  "updated_utc": "2026-11-17T02:21:35.624041+00:00",
+  "adopted_ears": {
+    "E5": [
+      "ViSQOL_shared_headroom"
+    ],
+    "E7": [
+      "primary_DSP"
+    ],
+    "E8": [
+      "primary_DSP"
+    ],
+    "E9": [
+      "primary_DSP"
+    ],
+    "E2m": [
+      "primary_DSP"
+    ]
+  },
+  "pair_eligible_vocal_sources": [],
+  "adopted_ears_by_domain": {
+    "vocal": {
+      "E5": [
+        "ViSQOL_shared_headroom"
+      ],
+      "E7": [
+        "primary_DSP"
+      ],
+      "E8": [
+        "primary_DSP"
+      ],
+      "E9": [
+        "primary_DSP"
+      ],
+      "E2m": [
+        "primary_DSP"
+      ]
+    },
+    "no_vocal": {}
+  },
+  "pair_eligible_by_domain": {
+    "vocal": [],
+    "no_vocal": []
+  },
+  "no_vocal_transport_validated": false,
+  "medium_rows": [
+    {
+      "ear": "primary_DSP",
+      "code": "E1",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.830625,
+      "ci95": [
+        0.7612187499999999,
+        0.909375
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.875,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 720,
+      "n_swap_valid": 720,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "C:auc_outside_locked_gate",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E1",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.755,
+      "ci95": [
+        0.69125,
+        0.838125
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.825,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.04,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 760,
+      "n_swap_valid": 760,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "C:auc_outside_locked_gate",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E1",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.5275,
+      "ci95": [
+        0.501875,
+        0.556890625
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 720,
+      "n_swap_valid": 720,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "C:auc_outside_locked_gate",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E1",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.504375,
+      "ci95": [
+        0.4925,
+        0.5218906249999999
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.085,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 760,
+      "n_swap_valid": 760,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "C:auc_outside_locked_gate",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E2",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.85,
+      "ci95": [
+        0.749375,
+        0.95
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.85,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E2",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.75625,
+      "ci95": [
+        0.6756093750000001,
+        0.8375
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.925,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E2",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E2",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.65,
+      "ci95": [
+        0.610609375,
+        0.7212656249999999
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.045,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E3",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E3",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.7725,
+      "ci95": [
+        0.71625,
+        0.84625
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.09,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E3",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E3",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.653125,
+      "ci95": [
+        0.629375,
+        0.706265625
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.08,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E4",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.625,
+      "ci95": [
+        0.475,
+        0.775
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.625,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "C:auc_outside_locked_gate",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E4",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.648125,
+      "ci95": [
+        0.524375,
+        0.765640625
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.65,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.055,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "C:auc_outside_locked_gate",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E4",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E4",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.684375,
+      "ci95": [
+        0.6281093750000001,
+        0.760015625
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.08,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E5",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "Cv:harmless_false_alarm_rate_outside_locked_gate"
+        ],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E5",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.185,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "Cv:harmless_false_alarm_rate_outside_locked_gate"
+        ],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E5",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E5",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.08,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E6",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "Cv:harmless_false_alarm_rate_outside_locked_gate"
+        ],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E6",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.889375,
+      "ci95": [
+        0.83125,
+        0.953140625
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.11,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "Cv:harmless_false_alarm_rate_outside_locked_gate"
+        ],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E6",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E6",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.5825,
+      "ci95": [
+        0.54,
+        0.6375
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.08,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E7",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E7",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.03,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E7",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "C:auc_outside_locked_gate",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E7",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.08,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "C:auc_outside_locked_gate",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E8",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E8",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.09,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E8",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.35,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E8",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.489375,
+      "ci95": [
+        0.47125,
+        0.4875
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.08,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E9",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E9",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.065,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E9",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 640,
+      "n_swap_valid": 640,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E9",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.81625,
+      "ci95": [
+        0.761875,
+        0.883125
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.08,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "Whisper_CER",
+      "code": "EINT",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.5,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.0,
+      "order_swap_consistency": 0.9791666666666666,
+      "n_swap_expected": 48,
+      "n_swap_valid": 47,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "pilot_is_not_full_validation",
+          "worker_TRAIN_gate_not_passed",
+          "incomplete_TRAIN_harmless_calibration",
+          "C:fewer_than_40_valid_sources",
+          "Cv:fewer_than_40_valid_sources",
+          "Cv:auc_outside_locked_gate",
+          "Cv:order_swap_consistency_outside_locked_gate",
+          "Cv:harmless_false_alarm_rate_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "Whisper_CER",
+      "code": "EINT",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 2,
+      "auc": 0.5,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 3,
+      "harmless_false_alarm_rate": 0.2,
+      "order_swap_consistency": 0.6730769230769231,
+      "n_swap_expected": 52,
+      "n_swap_valid": 35,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "AUC_below_0.85_or_missing",
+        "incomplete_identical_pairs",
+        "swap_below_0.90_or_missing"
+      ],
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "pilot_is_not_full_validation",
+          "worker_TRAIN_gate_not_passed",
+          "incomplete_TRAIN_harmless_calibration",
+          "C:fewer_than_40_valid_sources",
+          "Cv:fewer_than_40_valid_sources",
+          "Cv:auc_outside_locked_gate",
+          "Cv:order_swap_consistency_outside_locked_gate",
+          "Cv:harmless_false_alarm_rate_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "EINT",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 48,
+      "n_swap_valid": 48,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "pilot_is_not_full_validation",
+          "worker_TRAIN_gate_not_passed",
+          "incomplete_TRAIN_harmless_calibration",
+          "C:fewer_than_40_valid_sources",
+          "Cv:fewer_than_40_valid_sources",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "EINT",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 0.6875,
+      "ci95": [
+        0.6875,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.1,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 52,
+      "n_swap_valid": 52,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "AUC_below_0.85_or_missing",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "pilot_is_not_full_validation",
+          "worker_TRAIN_gate_not_passed",
+          "incomplete_TRAIN_harmless_calibration",
+          "C:fewer_than_40_valid_sources",
+          "Cv:fewer_than_40_valid_sources",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E2m",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E2m",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.94875,
+      "ci95": [
+        0.884953125,
+        0.994375
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.095,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 720,
+      "n_swap_valid": 720,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": true,
+        "reasons": [],
+        "raw_worker_accepted": true,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E2m",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 680,
+      "n_swap_valid": 680,
+      "pass_medium": true,
+      "gate_reasons": [],
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E2m",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 40,
+      "auc": 0.618125,
+      "ci95": [
+        0.5725,
+        0.67875
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 40,
+      "harmless_false_alarm_rate": 0.08,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 720,
+      "n_swap_valid": 720,
+      "pass_medium": false,
+      "gate_reasons": [
+        "AUC_below_0.85_or_missing"
+      ],
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "v25k_review": {
+        "accepted": false,
+        "reasons": [
+          "worker_TRAIN_gate_not_passed",
+          "Cv:auc_outside_locked_gate"
+        ],
+        "raw_worker_accepted": false,
+        "authority": "REQUEST_v25k_RESUME.md section 3.1; unchanged reported scores and thresholds"
+      }
+    }
+  ],
+  "cross_artifact_confusion": [
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.375
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.425
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.775
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.45
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.175
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.775
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.75
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.7
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.775
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.825
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.725
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.7
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.7
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.85
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.375
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E1",
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.925
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.725
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.95
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.9
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.5
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.575
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.575
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.725
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.2
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2",
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.275
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E3",
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.55
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.55
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.775
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.225
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.75
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.55
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.625
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.7
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.3
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.6
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.7
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.275
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E4",
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.95
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.85
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.85
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.175
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.05
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.7
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.675
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.55
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.7
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.65
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.525
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.55
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.575
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.275
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E5",
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.275
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E6",
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.275
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E7",
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.35
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.3
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.8
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.225
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.15
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.075
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.925
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.125
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.175
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E8",
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.95
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.95
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.95
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.275
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E9",
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.625
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.85
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.525
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.925
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.925
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.975
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 0.275
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 40,
+      "firing_rate": 1.0
+    }
+  ],
+  "evidence": [
+    {
+      "job": "ear-pair-e1-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e1-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e1-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e1-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e2-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e2-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e2-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e2-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e3-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e3-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e3-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e3-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e4-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e4-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e4-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e4-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e5-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e5-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e5-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e5-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e6-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e6-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e6-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e6-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e7-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e7-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e7-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e7-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e8-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e8-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e8-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e8-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e9-full40-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e9-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e9-full40-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e9-full40-aggregate-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e2m-full-aggregate-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e2m-full-aggregate-r1/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e2m-full-aggregate-r1/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e2m-full-aggregate-r1/manifest.json"
+    }
+  ],
+  "labels_produced": 0
+}

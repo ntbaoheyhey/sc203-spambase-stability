@@ -1,0 +1,66 @@
+{
+  "utc": "2026-11-07T23:51:19.682770+00:00",
+  "status": "diagnosed_offline_fix_mock_pass",
+  "kaggle_version": "1.7.4.5",
+  "sdk_distribution": "vendored kagglesdk in installed Kaggle package; standalone distribution metadata absent",
+  "sdk_source_sha256": "21c1905c36a00b5b914fb11b57c1ed69cd6badd731f14f2c3b63ef1b2d8d0014",
+  "api_call_intended": "client.datasets.dataset_api_client.create_dataset(ApiCreateDatasetRequest)",
+  "historical_evidence": {
+    "path": "outputs/v14_20261107T161546Z/new-private-s1/upload-result.json",
+    "sha256": "f5ed42ad7e689c4733299fabc7b50d83d3af1723e6a68c2e03eac054c9888b95"
+  },
+  "historical_full_traceback": "NOT_RECORDED by v14 catch; unavailable. Following traceback is a new offline reproduction, not recovered historical evidence.",
+  "offline_reproduction": {
+    "error_type": "TypeError",
+    "message": "files must contain only items of type ApiDatasetNewFile",
+    "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 15, in <module>\n    request=ApiCreateDatasetRequest();request.files=[ns['UploadFile']()]\n  File \"<HOME><RUNTIME_PATH>\", line 292, in __setattr__\n    object.__setattr__(self, key, value)\n  File \"<HOME><RUNTIME_PATH>\", line 125, in files\n    raise TypeError('files must contain only items of type ApiDatasetNewFile')\nTypeError: files must contain only items of type ApiDatasetNewFile\n"
+  },
+  "metadata_reconstructed_from_script_not_remote": {
+    "id": "aajayagh/sc203-v14-inputs-s1-20261107",
+    "title": "SC203 v14 inputs s1 20261107",
+    "licenses": [
+      {
+        "name": "other"
+      }
+    ],
+    "is_private": true,
+    "file_count": 1,
+    "file_type_attempted": "kaggle.models.upload_file.UploadFile",
+    "required_type": "kagglesdk.datasets.types.dataset_api_service.ApiDatasetNewFile",
+    "blob_token": "<REDACTED; not read>"
+  },
+  "root_cause_verified_offline": "Legacy Swagger UploadFile assigned to typed SDK files setter; setter raises before create_dataset is called.",
+  "secondary_bug": "v14 transport allowlist named CreateDataset but SDK method is ApiCreateDataset; fixed in v15 before s2 upload.",
+  "fix_attempts": 1,
+  "maximum_fix_attempts": 2,
+  "tests": [
+    {
+      "test": "typed_ApiDatasetNewFile",
+      "pass": true
+    },
+    {
+      "test": "private_owner_license",
+      "pass": true
+    },
+    {
+      "test": "mock_response_one_call",
+      "pass": true
+    },
+    {
+      "test": "error_no_retry_True",
+      "pass": true
+    },
+    {
+      "test": "error_no_retry_False",
+      "pass": true
+    }
+  ],
+  "network_calls": 0,
+  "create_calls": 0,
+  "mock_create_calls_only": true,
+  "server_side_existence": "pending owner listing",
+  "wrapper": {
+    "path": "scripts/v15/dataset_request.py",
+    "sha256": "593cb1c25b6b0b5eb1564aeaefb8407847a6f0e561488932d2d991f84f667b8c"
+  }
+}

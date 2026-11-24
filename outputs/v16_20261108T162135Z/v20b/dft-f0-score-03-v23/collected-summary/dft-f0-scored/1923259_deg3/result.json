@@ -1,0 +1,48 @@
+{
+  "sample_id": "1923259_deg3",
+  "source_id": "1923259",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "real"
+  ],
+  "clean_sha256": "c6921e692904ebdbb907cb883bdb0ba72a06259e018b6dfa73fc0f3cb9137349",
+  "scores": {
+    "dft": {
+      "ssim": 0.4838201012024572,
+      "visqol": 3.2060279433333334
+    }
+  },
+  "render_pairing": {
+    "sample_id": "1923259_deg3",
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6ddc23ba957e4569a9a2f5b2bf7e4b2ba22862211772e81c8708852f2e19eb5c",
+    "latent_noise_sha256": "97a4fa217194faef294cc0bd420835d8ac0222321d55d03b4b6788c1bb742845",
+    "shared_perturbed_latent_sha256": "bb9833b66c4257a127f5622391d01d271feadde0e09a52b9a2d475054fea4ce9",
+    "model_inputs": [
+      "z"
+    ],
+    "w0_bit_exact": true,
+    "arm": "DFT",
+    "rendered_sha256": "ad87ca35469d98eecf8294e5356a3a4401955b152d7b7b8ac1a00c9753c4c6f9",
+    "w0_reference_sha256": "c6ce92021d232745e7a737409079f600b106532d75be77faacb9a71b2186edb2",
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 3,
+    "metric_calls": 0,
+    "clean_codec_generation_calls": 0
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false
+}

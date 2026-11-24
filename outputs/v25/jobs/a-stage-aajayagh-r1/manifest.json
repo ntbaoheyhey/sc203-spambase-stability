@@ -1,0 +1,57 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v25-a-stage-aajayagh-r1",
+  "code_commit": "43f30adeaff967f5662a8be14be9f659d6636e57",
+  "inputs": [
+    {
+      "ref": "outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json",
+      "sha256": "180e5fdc519843a3415a62256f602bd32943dec69cde953fffb378a226eb533c"
+    },
+    {
+      "ref": "outputs/v25/cohorts/a_configs_requested.json",
+      "sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb"
+    }
+  ],
+  "source_hashes": {
+    "k0_regeneration_worker.py": "c4a50a15554d65e89702c2d339f16fa8b6085474681e81d4da8a20527a28082e",
+    "a_stage_worker.py": "4709a5291abfafb73bdcc7c9c0a61409d56d907a03868bfd39dcf985ec3f2272",
+    "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
+  },
+  "script_sha256": "8fc7f6f1f4e09d9367b9a5d4d281eb3128364324be3f331b3a6df8c4b46e3df8",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-aajayagh-r1/collected/a-stage/network-events.jsonl",
+      "bytes": 354,
+      "sha256": "b3903c56c9e3a2c3e0ac051ffe530bc1ae19de0f703153486efdc0276cb40f56"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-aajayagh-r1/collected/k0-stage/result.json",
+      "bytes": 1746,
+      "sha256": "3271cd55781be539aef2afd6eca0ff64b53c535a9146c8e832b1d8b4f928575f"
+    }
+  ],
+  "start_utc": "2026-11-15T12:18:31.530162+00:00",
+  "end_utc": "2026-11-15T12:29:35.937632+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP503/502 after bounded retries",
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-15T12:17:09.613224+00:00",
+  "result_path": "a-stage/result.json",
+  "collect_roots": [
+    "a-stage",
+    "k0-stage"
+  ],
+  "version": 1,
+  "kernel_id": 145190756,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T12:29:34.279453+00:00",
+  "collect_paths": [
+    "a-stage/result.json",
+    "a-stage/network-events.jsonl",
+    "k0-stage/result.json"
+  ],
+  "failure_class": "platform"
+}

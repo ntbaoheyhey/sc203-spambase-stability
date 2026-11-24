@@ -1,0 +1,74 @@
+{
+  "utc": "2026-11-08T22:45:48.919289+00:00",
+  "status": "PASS",
+  "runs": [
+    {
+      "run_id": "v16_b1_budgeted_selection_controls",
+      "phase": "b1-budgeted-selection-controls",
+      "status": "FAIL",
+      "source_at_launch": {
+        "path": "scripts/v16/test_b1_budgeted_selection.py",
+        "sha256": "3272a2dc28a38badc9faa6b194109425873daec9c487afba02aea6d4ee746ce9"
+      },
+      "artifacts_verified": true
+    },
+    {
+      "run_id": "v16_b1_split_runtime_selection_controls",
+      "phase": "b1-split-runtime-selection-controls",
+      "status": "FAIL",
+      "source_at_launch": {
+        "path": "outputs/v16_20261108T162135Z/b1-split-runtime-selection-controls/test_b1_split_runtime_selection.py.source-at-failure",
+        "sha256": "9683635bec225f882dd83b19e30459e5d1bce752b830e9256ae1a0cb8b5b5441"
+      },
+      "artifacts_verified": true
+    },
+    {
+      "run_id": "v16_memory_binding_import_order",
+      "phase": "memory-binding-import-order",
+      "status": "PASS",
+      "source_at_launch": {
+        "path": "scripts/v16/inspect_memory_binding_order.py",
+        "sha256": "7033341560033102107c3d3439d63f812ecaf897a38ea86a1bd09a81e4f836ba"
+      },
+      "artifacts_verified": true
+    },
+    {
+      "run_id": "v16_geometry_literature_supplement",
+      "phase": "geometry-literature-supplement",
+      "status": "ARCHIVED",
+      "source_at_launch": {
+        "path": "scripts/v16/archive_geometry_source.py",
+        "sha256": "3c2e1c2211addbe3a816b5b4355ce785344f421ee9485a364ae2998b15cd81f4"
+      },
+      "artifacts_verified": true
+    },
+    {
+      "run_id": "v16_worker_statistics",
+      "phase": "b1-split-runtime-selection-controls-v2",
+      "status": "PASS",
+      "source_at_launch": {
+        "path": "outputs/v16_20261108T162135Z/split-runtime-source-label-preservation/test_b1_split_runtime_selection.py.source-at-launch",
+        "sha256": "ab8576da7ff715629aee43694421ba3df12476473ad65ff9dbc3ba7254413836"
+      },
+      "artifacts_verified": true
+    },
+    {
+      "run_id": "v16_lag_baseline_profile",
+      "phase": "lag-baseline-profile",
+      "status": "PASS",
+      "source_at_launch": {
+        "path": "scripts/v16/profile_lag_baselines.py",
+        "sha256": "7d9b0fae3970fca8a09b80594782cb016092424dff996b1b2d1e3eec952a237c"
+      },
+      "artifacts_verified": true
+    }
+  ],
+  "registry_append_only": true,
+  "D1_bytes_unchanged": true,
+  "source_change": "Loop variable label only; exact two replacements verified",
+  "original_failures_retained": true,
+  "official_scores": 0,
+  "metric_calls": 0,
+  "real_trials": 0,
+  "new_gpu_hours": 0
+}

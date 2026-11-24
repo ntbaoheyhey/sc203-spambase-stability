@@ -1,0 +1,351 @@
+{
+  "utc": "2026-11-08T20:07:21.379549+00:00",
+  "status": "DIAGNOSTIC_COMPLETE",
+  "cases": 3,
+  "outputs": 6,
+  "checks": {
+    "scalar_codec_identity": true,
+    "constructed_complex_edit_recovered": true,
+    "finite_outputs": true
+  },
+  "records": [
+    {
+      "case": "shared_scalar_codec_no_edit",
+      "variant": "B1-0",
+      "full_output_sha256": "a7f0c19aa8b18a903680e8d2a5fd034b92f6d572ebfc2af83247739af972f76b",
+      "relative_interior_rms_error": 1.4638181193235753e-12,
+      "interior_max_abs_error": 7.351480535433552e-13,
+      "low_band_gain_vs_input": [
+        0.9999999999999996,
+        0.9999999999999992
+      ],
+      "high_band_gain_vs_input": [
+        1.0000000000000002,
+        0.9999999999999999
+      ],
+      "transfer_diagnostics": {
+        "variant": "B1-0",
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "eps_relative": 1e-08,
+          "ratio_min": 0.03333333333333333,
+          "ratio_max": 30.0,
+          "sample_rate": 44100
+        },
+        "channels": [
+          {
+            "channel": "left",
+            "eps": 3.6864000000000704e-07,
+            "maximum_vae_stft_magnitude": 36.8640000000007,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9633200983172623,
+            "fraction_ratio_low_clamped": 0.9633200983172623,
+            "fraction_ratio_high_clamped": 0.0
+          },
+          {
+            "channel": "right",
+            "eps": 2.9491200000000904e-07,
+            "maximum_vae_stft_magnitude": 29.491200000000905,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9633200983172623,
+            "fraction_ratio_low_clamped": 0.9633200983172623,
+            "fraction_ratio_high_clamped": 0.0
+          }
+        ],
+        "frames": 65536,
+        "out_of_range_fraction": 0.0,
+        "peak_float": 0.1994221672006696,
+        "clipped": false,
+        "aligned": false
+      }
+    },
+    {
+      "case": "shared_scalar_codec_no_edit",
+      "variant": "B1-C",
+      "full_output_sha256": "a7f0c19aa8b18a903680e8d2a5fd034b92f6d572ebfc2af83247739af972f76b",
+      "relative_interior_rms_error": 1.4638181193235753e-12,
+      "interior_max_abs_error": 7.351480535433552e-13,
+      "low_band_gain_vs_input": [
+        0.9999999999999996,
+        0.9999999999999992
+      ],
+      "high_band_gain_vs_input": [
+        1.0000000000000002,
+        0.9999999999999999
+      ],
+      "transfer_diagnostics": {
+        "variant": "B1-C",
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "eps_relative": 1e-08,
+          "ratio_min": 0.03333333333333333,
+          "ratio_max": 30.0,
+          "sample_rate": 44100
+        },
+        "channels": [
+          {
+            "channel": "left",
+            "eps": 3.6864000000000704e-07,
+            "maximum_vae_stft_magnitude": 36.8640000000007,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9633200983172623,
+            "fraction_ratio_low_clamped": 0.9633200983172623,
+            "fraction_ratio_high_clamped": 0.0
+          },
+          {
+            "channel": "right",
+            "eps": 2.9491200000000904e-07,
+            "maximum_vae_stft_magnitude": 29.491200000000905,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9633200983172623,
+            "fraction_ratio_low_clamped": 0.9633200983172623,
+            "fraction_ratio_high_clamped": 0.0
+          }
+        ],
+        "frames": 65536,
+        "out_of_range_fraction": 0.0,
+        "peak_float": 0.1994221672006696,
+        "clipped": false,
+        "aligned": false
+      }
+    },
+    {
+      "case": "missing_codec_band_no_edit",
+      "variant": "B1-0",
+      "full_output_sha256": "3ad1f5bee621cecd4b442f79991f749cbaa47798cd44e99aa161c76d653beb90",
+      "relative_interior_rms_error": 0.6098758256791874,
+      "interior_max_abs_error": 0.0927993816812002,
+      "low_band_gain_vs_input": [
+        0.9999999999999996,
+        0.9999999999999992
+      ],
+      "high_band_gain_vs_input": [
+        0.03333333333333265,
+        0.0333333333333328
+      ],
+      "transfer_diagnostics": {
+        "variant": "B1-0",
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "eps_relative": 1e-08,
+          "ratio_min": 0.03333333333333333,
+          "ratio_max": 30.0,
+          "sample_rate": 44100
+        },
+        "channels": [
+          {
+            "channel": "left",
+            "eps": 6.144000000000007e-07,
+            "maximum_vae_stft_magnitude": 61.44000000000007,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9661561731896389,
+            "fraction_ratio_low_clamped": 0.9661561731896389,
+            "fraction_ratio_high_clamped": 0.0
+          },
+          {
+            "channel": "right",
+            "eps": 4.915200000000006e-07,
+            "maximum_vae_stft_magnitude": 49.152000000000065,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9661561731896389,
+            "fraction_ratio_low_clamped": 0.9661561731896389,
+            "fraction_ratio_high_clamped": 0.0
+          }
+        ],
+        "frames": 65536,
+        "out_of_range_fraction": 0.0,
+        "peak_float": 0.19864685526007134,
+        "clipped": false,
+        "aligned": false
+      }
+    },
+    {
+      "case": "missing_codec_band_no_edit",
+      "variant": "B1-C",
+      "full_output_sha256": "3ad1f5bee621cecd4b442f79991f749cbaa47798cd44e99aa161c76d653beb90",
+      "relative_interior_rms_error": 0.6098758256791874,
+      "interior_max_abs_error": 0.0927993816812002,
+      "low_band_gain_vs_input": [
+        0.9999999999999996,
+        0.9999999999999992
+      ],
+      "high_band_gain_vs_input": [
+        0.03333333333333265,
+        0.0333333333333328
+      ],
+      "transfer_diagnostics": {
+        "variant": "B1-C",
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "eps_relative": 1e-08,
+          "ratio_min": 0.03333333333333333,
+          "ratio_max": 30.0,
+          "sample_rate": 44100
+        },
+        "channels": [
+          {
+            "channel": "left",
+            "eps": 6.144000000000007e-07,
+            "maximum_vae_stft_magnitude": 61.44000000000007,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9661561731896389,
+            "fraction_ratio_low_clamped": 0.9661561731896389,
+            "fraction_ratio_high_clamped": 0.0
+          },
+          {
+            "channel": "right",
+            "eps": 4.915200000000006e-07,
+            "maximum_vae_stft_magnitude": 49.152000000000065,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9661561731896389,
+            "fraction_ratio_low_clamped": 0.9661561731896389,
+            "fraction_ratio_high_clamped": 0.0
+          }
+        ],
+        "frames": 65536,
+        "out_of_range_fraction": 0.0,
+        "peak_float": 0.19864685526007134,
+        "clipped": false,
+        "aligned": false
+      }
+    },
+    {
+      "case": "shared_frequency_codec_magnitude_and_phase_edit",
+      "variant": "B1-0",
+      "full_output_sha256": "8479679101dd605abd74a4842c8560bb0637fad0e16f5fd9397fb99f05f89e14",
+      "relative_interior_rms_error": 0.4338050940593885,
+      "interior_max_abs_error": 0.10915671320810097,
+      "low_band_gain_vs_input": [
+        1.4999999999999991,
+        1.4999999999999991
+      ],
+      "high_band_gain_vs_input": [
+        0.8000000000000005,
+        0.7999999999999999
+      ],
+      "transfer_diagnostics": {
+        "variant": "B1-0",
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "eps_relative": 1e-08,
+          "ratio_min": 0.03333333333333333,
+          "ratio_max": 30.0,
+          "sample_rate": 44100
+        },
+        "channels": [
+          {
+            "channel": "left",
+            "eps": 3.686400000000027e-07,
+            "maximum_vae_stft_magnitude": 36.86400000000027,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9633200983172623,
+            "fraction_ratio_low_clamped": 0.9633200983172623,
+            "fraction_ratio_high_clamped": 0.00047646057855927395
+          },
+          {
+            "channel": "right",
+            "eps": 2.9491200000000364e-07,
+            "maximum_vae_stft_magnitude": 29.49120000000036,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9633200983172623,
+            "fraction_ratio_low_clamped": 0.9633200983172623,
+            "fraction_ratio_high_clamped": 0.0
+          }
+        ],
+        "frames": 65536,
+        "out_of_range_fraction": 0.0,
+        "peak_float": 0.26305317658217864,
+        "clipped": false,
+        "aligned": false
+      }
+    },
+    {
+      "case": "shared_frequency_codec_magnitude_and_phase_edit",
+      "variant": "B1-C",
+      "full_output_sha256": "da4faaf383da70dc4e7f7541b836200cb6419d771f0e885c7231d80d0f0d56b7",
+      "relative_interior_rms_error": 9.235678038947193e-13,
+      "interior_max_abs_error": 6.71435129717679e-13,
+      "low_band_gain_vs_input": [
+        1.4999999999999998,
+        1.4999999999999991
+      ],
+      "high_band_gain_vs_input": [
+        0.8000000000000008,
+        0.8000000000000007
+      ],
+      "transfer_diagnostics": {
+        "variant": "B1-C",
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "eps_relative": 1e-08,
+          "ratio_min": 0.03333333333333333,
+          "ratio_max": 30.0,
+          "sample_rate": 44100
+        },
+        "channels": [
+          {
+            "channel": "left",
+            "eps": 3.686400000000027e-07,
+            "maximum_vae_stft_magnitude": 36.86400000000027,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9633200983172623,
+            "fraction_ratio_low_clamped": 0.9633200983172623,
+            "fraction_ratio_high_clamped": 0.00047646057855927395
+          },
+          {
+            "channel": "right",
+            "eps": 2.9491200000000364e-07,
+            "maximum_vae_stft_magnitude": 29.49120000000036,
+            "zero_vae_channel": false,
+            "fraction_denominator_floored": 0.9633200983172623,
+            "fraction_ratio_low_clamped": 0.9633200983172623,
+            "fraction_ratio_high_clamped": 0.0
+          }
+        ],
+        "frames": 65536,
+        "out_of_range_fraction": 0.0,
+        "peak_float": 0.26924888930725077,
+        "clipped": false,
+        "aligned": false
+      }
+    }
+  ],
+  "parameters_unchanged": true,
+  "real_audio_read": false,
+  "real_method_scores": false,
+  "limitations": [
+    "Exact stationary two-tone construction is not a realistic VAE or population result.",
+    "No-edit identity can fail in near-zero V bins under the registered floor/clamp.",
+    "No alternative epsilon, clamp, smoothing, delay or routing is selected."
+  ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SC203 · Phiếu nghe mù</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1000px;margin:32px auto;padding:0 20px;background:#f5f6f8;color:#14202e}
+header,section{background:white;border:1px solid #dce1e8;border-radius:12px;padding:22px;margin:18px 0}
+h1{font-size:26px;margin:0}h2{font-size:20px}button,input,select{font:inherit;padding:7px;border-radius:6px;border:1px solid #a7b3c3}
+button{cursor:pointer;background:#eaf0fa}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #205bb1}
+label{display:inline-block;margin:6px 14px 6px 0}input[type=number]{width:80px}textarea{width:95%;min-height:55px;font:inherit}
+.version{border-top:1px solid #e3e6ec;padding:12px 0}.errors{display:flex;flex-wrap:wrap;font-size:14px}.errors label{width:220px}
+.status{min-height:25px;color:#244c29}.bad{color:#9f2121}img{max-width:100%;height:auto}.muted{color:#536174}
+.toolbar{position:sticky;top:0;padding:12px;background:#f5f6f8eF;border-bottom:1px solid #ccd4df;z-index:2}
+a{color:#205bb1}progress{width:100%}
+</style>
+<header><h1>SC203 · Nghe và đánh dấu lỗi</h1><p id="identity"></p>
+<p>Dùng tai nghe, nơi yên tĩnh và âm lượng vừa phải. Có thể đổi phiên bản trong cùng đoạn lặp.
+Điểm chất lượng: 0 rất kém, 100 tốt nhất so với REF. Mức lỗi: 0 không có, 1 nhẹ, 2 rõ, 3 nặng.
+ABX hỏi X trùng A hay B, không hỏi phiên bản nào tốt hơn.</p>
+<p class="muted">Phiếu lưu trên máy này nếu trình duyệt hỗ trợ. Cuối buổi bấm Xuất CSV và giữ file.
+Không gửi dữ liệu tự động. MUSHRA-lite là phép nghe giản lược.</p></header>
+<div class="toolbar"><button id="export">Xuất CSV</button> <button id="stop">Dừng phát</button>
+<span id="saved"></span><p id="notice" role="status"></p></div>
+<main id="items"></main>
+<script>
+"use strict";
+const DATA=__PUBLIC_DATA__;
+const ERROR_NAMES=["Giọng robot/pitch","Nhòe transient","Mất chi tiết mix","Reverb/đuôi âm","Click/crackle/buzz","Cân bằng phổ","Stereo","Mức âm/dynamics","Comb/seam","Trôi thời gian"];
+const FIELDS=["kit_id","listener","dry_run","item_id","mode","blind_slot","rating","choice","E1","E2","E3","E4","E5","E6","E7","E8","E9","E10","worst_time_s","region","confidence","comment","saved_utc"];
+const key="SC203-v25:"+DATA.kit_id+":"+DATA.listener+":"+location.pathname;
+let answers={},active=null,activeItem=null;
+try{answers=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){answers={};}
+function node(tag,text,parent){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(parent)parent.appendChild(el);return el;}
+function field(label,type,parent,attrs){const l=node("label",label+" ",parent);const x=node(type,undefined,l);Object.assign(x,attrs||{});return x;}
+function select(label,options,parent){const x=field(label,"select",parent);for(const p of options){const o=node("option",p[1],x);o.value=p[0];}return x;}
+function notice(text,bad){const n=document.getElementById("notice");n.textContent=text;n.className=bad?"bad":"status";}
+function refreshCount(){document.getElementById("saved").textContent=Object.keys(answers).length+"/"+DATA.items.length+" mục đã lưu";}
+function stop(){if(active)active.pause();active=null;activeItem=null;}
+document.getElementById("stop").onclick=stop;
+document.getElementById("identity").textContent=DATA.kit_id+" · "+DATA.listener+(DATA.dry_run?" · BẢN THỬ GIAO DIỆN — KHÔNG LÀ NHÃN NGHE":"");
+function frame(){
+ if(active&&activeItem&&!active.paused){const a=activeItem.start.valueAsNumber,b=activeItem.end.valueAsNumber;
+  if(active.currentTime>=b||active.currentTime<a)active.currentTime=a;
+  activeItem.clock.textContent=active.currentTime.toFixed(2)+" s";}
+ requestAnimationFrame(frame);
+}requestAnimationFrame(frame);
+DATA.items.forEach(function(item,index){
+ const section=node("section",undefined,document.getElementById("items"));section.id="item-"+(index+1);
+ node("h2",(index+1)+". "+item.id+" · "+item.mode,section);
+ node("p","Degradation: "+item.degradation,section);node("p",item.prompt,section);
+ const range=node("div",undefined,section);
+ const start=field("Lặp từ (s)","input",range,{type:"number",min:0,max:item.duration,step:.01,value:item.region[0]});
+ const end=field("đến (s)","input",range,{type:"number",min:0,max:item.duration,step:.01,value:item.region[1]});
+ const clock=node("span","0.00 s",range);const control={start:start,end:end,clock:clock};
+ const forms=[];let choice=null;
+ if(item.mode==="ABX")choice=select("X trùng", [["","Chọn"],["A","A"],["B","B"]],section);
+ if(item.mode==="AB")choice=select("Phiên bản tốt hơn", [["","Chọn"],["A","A"],["B","B"],["tie","Không khác biệt"]],section);
+ item.versions.forEach(function(version){
+  const box=node("div",undefined,section);box.className="version";
+  node("strong",version.slot+" ",box);const play=node("button","Nghe "+version.slot,box);play.type="button";
+  const audio=node("audio",undefined,box);audio.src=version.audio;audio.preload="none";
+  play.onclick=async function(){
+   const a=start.valueAsNumber,b=end.valueAsNumber;
+   if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b>item.duration||a>=b){notice("Kiểm tra khoảng lặp.",true);return;}
+   let position=active&&activeItem===control?active.currentTime:a;
+   if(active)active.pause();active=audio;activeItem=control;audio.currentTime=Math.min(Math.max(position,a),b-.001);
+   try{await audio.play();notice("Đang phát "+version.slot,false);}catch(e){notice("Không mở được audio. Hãy giải nén toàn bộ kit và mở index.html trong Chrome.",true);}
+  };
+  audio.addEventListener("ended",function(){if(active===audio){audio.currentTime=start.valueAsNumber;audio.play().catch(function(){});}});
+  if(version.slot!=="REF"&&item.mode!=="AB"&&item.mode!=="ABX"){
+   const rating=field("Chất lượng 0–100","input",box,{type:"number",min:0,max:100,step:1});
+   const errors=node("div",undefined,box);errors.className="errors";const values=[];
+   ERROR_NAMES.forEach(function(name,i){values.push(select("E"+(i+1)+" "+name,[["0","0"],["1","1"],["2","2"],["3","3"]],errors));});
+   const when=field("Lỗi rõ nhất tại (s)","input",box,{type:"number",min:0,max:item.duration,step:.01});
+   const confidence=select("Độ chắc chắn",[["1","Thấp"],["2","Vừa"],["3","Cao"]],box);
+   const comment=field("Ghi chú","textarea",box);
+   forms.push({slot:version.slot,rating:rating,errors:values,when:when,confidence:confidence,comment:comment});
+  }
+  if(DATA.show_spectrograms){
+   const details=node("details",undefined,box);node("summary","Spectrogram — bản thử giao diện",details);
+   const img=node("img",undefined,details);img.src=version.plot;img.alt="Mel-spectrogram "+version.slot;img.loading="lazy";
+  }
+ });
+ const saved=answers[item.id];
+ if(saved){
+  if(choice)choice.value=saved[0].choice;
+  forms.forEach(function(f){const r=saved.find(function(x){return x.blind_slot===f.slot;});if(!r)return;
+   f.rating.value=r.rating;f.when.value=r.worst_time_s;f.confidence.value=r.confidence;f.comment.value=r.comment;
+   f.errors.forEach(function(x,i){x.value=r["E"+(i+1)];});});
+ }
+ const save=node("button","Lưu đánh giá mục "+(index+1),section);
+ const status=node("p",saved?"Đã lưu":"Chưa lưu",section);status.className="status";status.setAttribute("role","status");
+ save.onclick=function(){
+  function base(slot){return {kit_id:DATA.kit_id,listener:DATA.listener,dry_run:DATA.dry_run?1:0,item_id:item.id,mode:item.mode,blind_slot:slot,saved_utc:new Date().toISOString()};}
+  let rows=[];
+  if(choice){if(!choice.value){notice("Chọn câu trả lời trước khi lưu.",true);return;}rows=[Object.assign(base(item.mode==="ABX"?"X":"AB"),{choice:choice.value})];}
+  else{
+   for(const f of forms){
+    const rating=f.rating.valueAsNumber;
+    if(!Number.isFinite(rating)||rating<0||rating>100){notice("Điền điểm 0–100 cho "+f.slot,true);return;}
+    const hasError=f.errors.some(function(x){return Number(x.value)>0;});const when=f.when.valueAsNumber;
+    if((hasError&&!Number.isFinite(when))||(Number.isFinite(when)&&(when<0||when>item.duration))){notice("Điền thời điểm lỗi hợp lệ cho "+f.slot,true);return;}
+    const row=Object.assign(base(f.slot),{rating:rating,worst_time_s:Number.isFinite(when)?when:"",region:Number.isFinite(when)?(when<20?"0–20":"20–30"):"",confidence:f.confidence.value,comment:f.comment.value});
+    f.errors.forEach(function(x,i){row["E"+(i+1)]=Number(x.value);});rows.push(row);
+   }
+  }
+  answers[item.id]=rows;status.textContent="Đã lưu";refreshCount();
+  try{localStorage.setItem(key,JSON.stringify(answers));notice("Đã lưu. Nhớ xuất CSV cuối buổi.",false);}
+  catch(e){notice("Đã giữ trong phiên này; trình duyệt không lưu lâu dài. Xuất CSV ngay.",true);}
+ };
+});
+function cell(value){let text=String(value===undefined?"":value);if(/^[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
+function csvText(rows){return "\ufeff"+[FIELDS.map(cell).join(",")].concat(rows.map(function(r){return FIELDS.map(function(f){return cell(r[f]);}).join(",");})).join("\r\n")+"\r\n";}
+document.getElementById("export").onclick=function(){
+ const rows=DATA.items.flatMap(function(item){return answers[item.id]||[];});
+ if(!rows.length){notice("Chưa có mục được lưu để xuất.",true);return;}
+ const blob=new Blob([csvText(rows)],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=node("a",undefined,document.body);a.href=url;
+ a.download=DATA.kit_id+"_"+DATA.listener+(DATA.dry_run?"_DRY_RUN":"")+".csv";a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+ notice("Đã xuất "+rows.length+" dòng CSV. Đặt file vào thư mục labels_v24/v25.",false);
+};
+refreshCount();
+</script></html>

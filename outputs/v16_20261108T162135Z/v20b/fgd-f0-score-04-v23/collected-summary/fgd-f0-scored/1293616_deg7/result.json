@@ -1,0 +1,71 @@
+{
+  "sample_id": "1293616_deg7",
+  "source_id": "1293616",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mic",
+    "real",
+    "clip"
+  ],
+  "prompt": "Remove the harshness or boxiness from the mic coloration. Clean this off any echoes! Can you remove the loud hissing in this song?",
+  "clean_sha256": "ca35644b3d4d6810c3db893f6b6c0c52dd1773dc47a4e6a9b7d548287bbe4b04",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5005710443197096,
+      "visqol": 3.3720739666666666
+    },
+    "clean_condition": {
+      "ssim": 0.5005831424143308,
+      "visqol": 3.37212805
+    },
+    "noise_condition": {
+      "ssim": 0.5005736714831279,
+      "visqol": 3.3757573233333336
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1293616_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "1e73096ea5dfc25557a738d4462574a1d2adf0215225d09768e68be5eebaf790",
+    "shared_perturbed_latent_sha256": "984298c6b5625f5b114c1445d8d9608be5eddaf97078241c3198598351743897",
+    "latent_noise_sha256": "5d079c00cbe2b0cb12b3e6a7863653e1a0fd11eb1d65539ee31c36e3164f233e",
+    "input_sha256": "2012e17fdf613ff1954fd71830197b70e8b9dfe3f9a4ec4eae8fb4245bdfc9f7",
+    "clean_condition_sha256": "d3343ed7dc9b70e44138566da6f0b5561752d4b92dad9f3a0425bf3cd7a77a3e",
+    "noise_condition_sha256": "56ddcc9ce9639f717c30c1c2ffec3fd810fe1648b281d88225a50648d43590de",
+    "input_rms": 0.3654514841383213,
+    "noise_condition_rms": 0.36545149520586984,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "603dac43b1dd90a97f76bfe9034f28cbd705ebfd759ccf27fbec9a93a7468bc4",
+    "prompt": "Remove the harshness or boxiness from the mic coloration. Clean this off any echoes! Can you remove the loud hissing in this song?",
+    "rendered_hashes": {
+      "oracle": "e8e892a9e5dd596cbbea121cf13e083c0756bb85b0a6b72bc9763391e585914f",
+      "clean_condition": "c7d4252aeaa25a621eb51045f2ebf8f592359d24262be3cedec3cdb9aab93a35",
+      "noise_condition": "832a19749ef8d88676a3f4d0f32aa02f09dd539ca995d937b88c1ff2272cfe84"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

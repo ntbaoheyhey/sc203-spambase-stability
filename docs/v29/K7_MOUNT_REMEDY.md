@@ -1,0 +1,13 @@
+# K7 — remedy cùng owner sau HTTP 400
+
+Quyết định 2026-11-18T14:13:42.605303+00:00, trước mọi aggregate scale K7. Gói latent r1 đã commit tại d51477d9ccc28a120f03f92afd182c96f088fe4e; save lúc 14:08 UTC trả HTTP 400. Exact-ref readback trả 403 và hai profile listings đã phân trang không có ref. Manifest giữ SUBMISSION_ABSENT_READBACK, không gửi lại r1. Chưa có nguyên nhân server được xác nhận; số lượng 64 mounts là giả thuyết hạ tầng, không phải giới hạn API đã kiểm.
+
+Remedy 1: bốn job CPU private trên chính tietietie, mỗi job mount 16 scorer COMPLETE, sao chép nguyên bytes result/runtime và tất cả file result đã ghim vào thư mục riêng theo ref. Không parse/serialize lại scalar hoặc embedding, không tính metric/bootstrap/model và không đổi sharing. Mac chỉ nhận receipt hash/identity; dữ liệu vẫn đi qua kernel-output mounts cùng owner đã có. Aggregate mount bốn bundles, kiểm đủ 64 result SHA/runtime/source identities và mọi file hash trước khi gọi nguyên worker scalar/FAD/finish. Giữ selection8/confirmation56, raw quyết định, seed20261117/10000 draws và mọi gate. Không transport cross-account, fixture/parity/comparator mới hoặc score lại.
+
+Giữ nguyên mọi source thống kê và k7_owner_aggregate.py. Wrapper mới chỉ kiểm bundle provenance trước entry point cũ. Latent dùng ref mới v26-k7-latent-owner-aggregate-r2 sau bốn bundle COMPLETE/verified; waveform dùng route tương tự với aggregate-r1 sau đủ score64. Không tạo package aggregate subset. Bốn bundle jobs là bốn phần của một remedy, không phải bốn lần retry. Commit exact packages trước dispatcher admission, cap5 CPU gồm QUEUED; không hủy jobs đang chạy. Nếu route thất bại, giữ evidence và đếm remedy trước hành động tiếp theo.
+
+Bằng chứng: [readback](../../outputs/v29/provenance/resume_exact_refs_20261118T141037Z.json), [dispatcher recovery](../../outputs/v29/provenance/dispatcher_k7_aggregate_recovery.json), [manifest r1](../../outputs/v25/jobs/v26-k7-latent-owner-aggregate-r1/manifest.json). API acceptance của route mới vẫn chưa kiểm.
+
+## Remedy 2 — 2026-11-18T14:23:08.276628+00:00, sửa Python import path
+
+Bundle b0-r1 được API chấp nhận nhưng ERROR lúc import module: entrypoint ở /kaggle/src, source worker ghi ở cwd và cwd chưa được thêm vào sys.path. Chưa gọi worker, model/metric/bootstrap hoặc tạo receipt. b1/b2 đã admission trước khi error được thu; không hủy, giữ mọi log/error. b3-r1 chưa submit được hold rồi SUPERSEDED_PRE_SUBMIT. Sửa wrapper để thêm Path.cwd() vào sys.path đúng như các package đang dùng; source worker copy/hash và mọi score/statistical source giữ nguyên. Dùng b0–b3-r2 sau khi r1 terminal đã thu; đây là remedy hạ tầng thứ hai, không resubmit ref cũ, không fixture mới.
