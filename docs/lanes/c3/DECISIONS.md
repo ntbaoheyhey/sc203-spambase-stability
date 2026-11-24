@@ -1,5 +1,11 @@
 # C3 decisions
 
+## 24/11/2026, 05:11 UTC · Đếm cùng mẫu giọng với bảng số sau E004
+
+Trong hai giờ qua, mẫu đo cho H-A vẫn có 115 bài/802 biến thể. C1 đã tích hợp bảng C1-236 tại `9b2f038483`. Hai tài khoản đã kiểm kê còn âm giờ GPU. Kaggle ghi mốc đặt lại hạn mức của cả hai là 00:00 UTC ngày 28/11. Ba tài khoản còn giờ trả HTTP 404 khi kiểm kê phiên lúc 05:11 UTC. E004 giữ ưu tiên với 135 phép đo trên 45 biến thể.
+
+C3 phát hiện bộ đếm độ phủ có thể báo thừa khi bảng chung loại một biến thể vì SHA-256 của waveform khác nhau giữa các bộ tách. Trong phép thử với ba biến thể của hai bài, tất cả khoảng cách và sàn đều hữu hạn. Ở một biến thể, SHA-256 của S khác trên bộ tách thứ ba. Bảng số giữ một bài/hai biến thể, còn bộ đếm cũ báo hai bài/ba biến thể. Bộ đếm đã sửa dùng các hàng thực sự góp vào cả hai bảng chung. Phép thử nay trả một bài/hai biến thể ở cả bảng số và bảng độ phủ. Khi E004 có thêm điểm, dùng kết quả này để báo số bài và biến thể thực đo theo lô, lỗi FOCUS và ghi công. [Cách đọc bảng sau E004](NEXT_ACTIONS.md#phát-hành-bảng-sonicmaster-val-theo-c1-233)
+
 ## 24/11/2026, 02:54 UTC · Hai khoảng cách giọng so với sàn
 
 Hai giờ qua C3 chưa có thêm phép đo giọng trên GPU. Hai tài khoản đã kiểm kê còn âm giờ GPU và ba tài khoản dự phòng trả HTTP 404 khi kiểm kê. C1-236 cho phép dùng CPU riêng để trả lời câu hỏi mô tả về A−F và B−F trên các hàng đã đo của C1-233. C1 đặt câu hỏi này sau khi đã xem các ước lượng A, B và F.
