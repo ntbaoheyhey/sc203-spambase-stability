@@ -4,6 +4,10 @@
 
 C1 và C3 vận hành theo `TWO_LANE_HANDOFF_20261123_EVENING.md` trong worktree tích hợp. C1 phụ trách hai producer trong checkout C2/C4, quyết định selector và tích hợp. C3 chấm riêng dữ liệu đánh giá và dùng quy trình C4 để kiểm độc lập thời gian. Tin mới chỉ giao cho C1, ghi trọn mục vào OUTBOX_C3 trước con trỏ cùng ID ở INBOX_C1. C1 đã nhận `C3-TWO-PM-VERIFY-20261123`. Các ID cũ tiếp tục trỏ đúng nơi phát hành.
 
+### C1-236 · Đã đo hai khoảng cách so với sàn
+
+Lượt CPU riêng v1 `cementtttt/sc203-c3-v34-val-c1-236-stage-floor-r1`, kernel 147022762, đã kết thúc với kết quả MATCH. Đã thu cả 24 hiệu và CI95 trên cùng bốn tập thành viên của C1-233. Điểm cần bổ sung tiếp theo là 135 ô GPU E004 cho 45 biến thể. [Bảng hai hiệu theo bài và nghệ sĩ](HANDOFF_C3.md#c1-236--khoảng-cách-giọng-vượt-sàn-đo-bao-nhiêu)
+
 ### Phát hành bảng SonicMaster VAL theo C1-233
 
 C1 ghi `READY` ở `be6151a813be0c5c879908c6deb6d12f1a72021e` trước khi C3 thu trị số đánh giá. Quyết định có SHA-256 `1ad187ebbb0510f5ce35a1a935d80aeac260f578757ce21d182a6792daa3ddc9` và chọn biến thể đầu vào SCNet-small trên 24 bài riêng. Bản phối R11 và giọng phương pháp E001 so sánh H-C1 gốc dùng HTDemucs với blend 16 mức tại PQ H-C1.

@@ -40,6 +40,19 @@ Khi cân đều 111 nghệ sĩ trên 113 bài/788 biến thể có ghi công, A 
 
 Cả ba bộ tách đo được giọng ở S xa mốc sạch hơn X với EQ tối và gần hơn với nén hoặc âm lượng. Ở EQ đa dải, các CI95 đều chứa 0. Các panel lỗi có thể trùng bài. MedleyDB ở phần sau dùng stem giọng thu thực tế V và cung cấp một phép kiểm với tham chiếu khác. [Đủ 432 hàng theo panel, bộ tách và cách cân](../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv) · [Đối chiếu đầu ra gốc của C3](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-233-vocal-k4-r1/check.json)
 
+**Cả hai chặng đều có khoảng cách giọng trung bình vượt sàn của từng bộ tách.** Trên toàn mẫu đã đo, chặng Cv đến S vượt sàn nhiều hơn chặng C đến Cv ở cả ba bộ. Trong các biến thể có đúng một lỗi FOCUS, chặng C đến Cv vượt sàn nhiều hơn. Cả 24 CI95 mô tả của A − F và B − F đều nằm trên 0. Nhóm đặt phép so bổ sung này sau khi đã xem các ước lượng riêng của A, B và F.
+
+C3 trừ F trên từng biến thể rồi lấy trung bình trong bài. Mẫu vocal có 115 bài/802 biến thể khi cân bài và 113 bài/788 biến thể của 111 nghệ sĩ khi cân nghệ sĩ. Mẫu một lỗi FOCUS có 72 bài/98 biến thể khi cân bài và 71 bài/97 biến thể của 70 nghệ sĩ khi cân nghệ sĩ. Các khoảng dưới đây dùng 10.000 lượt lấy lại bài hoặc nghệ sĩ, giữ A, B và F đi cùng nhau. [Các hiệu ghép trên thang v29](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-236-stage-floor-r1/stage_minus_floor.csv) · [Mẫu và phép kiểm độc lập](../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-236-stage-floor-r1/status.json)
+
+| Mẫu | Bộ tách | A − F, cân bài [CI95] | B − F, cân bài [CI95] | A − F, cân nghệ sĩ [CI95] | B − F, cân nghệ sĩ [CI95] |
+|---|---|---:|---:|---:|---:|
+| Vocal | HTDemucs | 0,3510 [0,3027 đến 0,3922] | 0,4721 [0,4240 đến 0,5151] | 0,3516 [0,3022 đến 0,3955] | 0,4713 [0,4233 đến 0,5170] |
+| Vocal | SCNet-small | 0,3573 [0,3100 đến 0,3991] | 0,4645 [0,4117 đến 0,5124] | 0,3567 [0,3098 đến 0,4020] | 0,4628 [0,4105 đến 0,5132] |
+| Vocal | Mel-Band RoFormer KJ | 0,3668 [0,3193 đến 0,4094] | 0,4788 [0,4332 đến 0,5203] | 0,3664 [0,3183 đến 0,4114] | 0,4789 [0,4342 đến 0,5215] |
+| Một lỗi FOCUS | HTDemucs | 0,3574 [0,2893 đến 0,4161] | 0,2269 [0,1706 đến 0,2813] | 0,3599 [0,2908 đến 0,4192] | 0,2277 [0,1714 đến 0,2837] |
+| Một lỗi FOCUS | SCNet-small | 0,3647 [0,3020 đến 0,4215] | 0,2161 [0,1468 đến 0,2806] | 0,3667 [0,3019 đến 0,4264] | 0,2163 [0,1445 đến 0,2836] |
+| Một lỗi FOCUS | Mel-Band RoFormer KJ | 0,3738 [0,3077 đến 0,4326] | 0,2058 [0,1364 đến 0,2685] | 0,3749 [0,3070 đến 0,4349] | 0,2082 [0,1373 đến 0,2739] |
+
 **Đối chiếu với panel lịch sử test60.** Nhóm dùng HTDemucs, SCNet-small và Mel-Band RoFormer để tách giọng từ cùng đoạn của bốn phiên bản gồm bản lỗi X, bản sạch C, bản sạch đi một vòng qua VAE (Cv) và bản SonicMaster phục hồi (S). Trên panel khoanh vùng lịch sử test60, 48 nguồn có giọng tạo thành nhóm chính. A đo khoảng cách giọng giữa Cv và C, B đo khoảng cách giữa S và Cv, F là sàn của phép đo theo bộ tách. [Thiết kế và kết luận đã khóa](../v32/LOCALISATION_INTERPRETATION.md)
 
 | Bộ tách · 48 nguồn có giọng, đã qua cổng khoanh vùng | A · vòng VAE sạch so với bản sạch | B · bản SonicMaster phục hồi so với vòng VAE sạch | F · sàn bộ tách | A − B [CI95 ghép theo nguồn] |

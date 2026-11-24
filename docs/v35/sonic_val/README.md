@@ -8,6 +8,12 @@ C3-C1-233-QUARTET-E001-C1 đã xác minh bốn phiên bản X/C/Cv/S, sàn và p
 
 A = d(z(Cv), z(C)) và B = d(z(S), z(Cv)). Khi cân đều bài, A − B lần lượt là −0,1211 với HTDemucs, −0,1072 với SCNet-small và −0,1121 với Mel-Band RoFormer KJ. Cả ba CI95 đều âm theo bài và theo nghệ sĩ. Trên 98 biến thể đơn FOCUS của 72 bài, cả ba CI95 chuyển sang dương. Hiệu khoảng cách tới z(C) ở S trừ ở X có CI95 chứa 0 trên toàn bộ mẫu đã đo. Khi tách theo lỗi đơn, CI95 này dương với EQ tối, âm với nén và âm lượng, chứa 0 với EQ đa dải ở cả hai cách cân. [Mức, hiệu và CI95 theo panel](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/localisation.csv)
 
+### Khoảng cách hai chặng so với sàn bộ tách
+
+Trên cùng 115 bài/802 biến thể vocal, HTDemucs đo A − F là 0,3510 [CI95 0,3027 đến 0,3922] và B − F là 0,4721 [0,4240 đến 0,5151] khi cân bài. Trên 72 bài/98 biến thể có đúng một lỗi FOCUS, hai hiệu lần lượt là 0,3574 [0,2893 đến 0,4161] và 0,2269 [0,1706 đến 0,2813]. SCNet-small và Mel-Band RoFormer KJ cho cùng thứ tự ở mỗi mẫu. Khi cân đều nghệ sĩ, hai mẫu giữ lần lượt 113 bài/788 biến thể/111 nghệ sĩ và 71 bài/97 biến thể/70 nghệ sĩ. Cả 24 CI95 mô tả đều dương.
+
+C1-236 đặt phép so sau khi đã xem các trung bình riêng của A, B và F. C3-v35-118 ghép cùng mã biến thể và bốn SHA-256 X/C/Cv/S. Lượt CPU private v1 số 147022762 đối chiếu lại hai cách tính từ ba luồng gốc với 10.000 lượt lấy lại bài hoặc nghệ sĩ. [Bảng theo ba bộ tách và hai cách cân](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-236-stage-floor-r1/stage_minus_floor.csv) · [Kết quả đối chiếu với các hàng gốc](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-236-stage-floor-r1/status.json)
+
 ### H-C1 gốc và 16 mức blend tại cùng PQ
 
 R11 dùng đủ 275 bài/1.562 biến thể thuộc FOCUS hoặc có giọng. Worker K4 private v1 146960315 đối chiếu 56 luồng gốc với manifest C1-186, khớp cả 30 hàng hiệu ghép và 15 hàng độ phủ. Trên đường trung bình cân đều bài, PQ của H-C1 là 7,5512, cùng PQ với blend ở α=0,2372. Hiệu H-C1 trừ blend là +0,0907 Mel-SSIM [CI95 +0,0843 đến +0,0975] và +0,2458 dB Multi-Mel-SNR [+0,1607 đến +0,3312]. Cân đều nghệ sĩ giữ 271 bài/1.534 biến thể/258 nghệ sĩ, cho PQ 7,5494, α=0,2374 và các hiệu +0,0897 [+0,0831 đến +0,0965] và +0,2353 dB [+0,1504 đến +0,3237]. Cả hai cách cân đều có 10.000/10.000 lượt giao. [R11 theo lỗi và trọng số](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/mixture_matched_r11.csv) · [Bản kiểm và nguồn](../../../outputs/lanes/c3/sonic_eval_v35/sc203-c3-v34-val-c1-233-r11-k4-r1/check.json)

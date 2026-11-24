@@ -1,5 +1,13 @@
 # C3 decisions
 
+## 24/11/2026, 02:54 UTC · Hai khoảng cách giọng so với sàn
+
+Hai giờ qua C3 chưa có thêm phép đo giọng trên GPU. Hai tài khoản đã kiểm kê còn âm giờ GPU và ba tài khoản dự phòng trả HTTP 404 khi kiểm kê. C1-236 cho phép dùng CPU riêng để trả lời câu hỏi mô tả về A−F và B−F trên các hàng đã đo của C1-233. C1 đặt câu hỏi này sau khi đã xem các ước lượng A, B và F.
+
+Trên mỗi biến thể, C3 ghép cùng bốn waveform giữa ba bộ tách và trừ sàn F của chính bộ đó khỏi A = d(z(Cv), z(C)) và B = d(z(S), z(Cv)). Mỗi bài góp trung bình các biến thể ghép đủ. Khi cân nghệ sĩ, lấy trung bình các bài trong mỗi tên có ghi công rồi cân đều tên. Trong lần kiểm độc lập, đọc lại các hàng gốc, lấy lại đồng thời các mức A, B, F theo bài hoặc nghệ sĩ rồi trừ cùng sàn trong từng lượt. Mỗi cách cân dùng 10.000 lượt, seed 20261120. E004 giữ ưu tiên GPU cho 45 biến thể còn thiếu.
+
+Lượt CPU riêng v1, kernel 147022762, đã hoàn tất ở 24 hiệu và CI95. Cả bốn tập thành viên khớp C1-233. Cả 24 cận dưới đều dương và phép tính độc lập khớp 240.000 giá trị bootstrap, sai khác lớn nhất 1,39 × 10⁻¹⁵. C3 giao bảng mô tả trên mẫu đã đo cho C1. [Ước lượng, CI95, mẫu số và cách đo](HANDOFF_C3.md#c1-236--khoảng-cách-giọng-vượt-sàn-đo-bao-nhiêu)
+
 ## 24/11/2026, 00:52 UTC · Ghép bảng số khi checkpoint dừng giữa ba bộ tách
 
 Hai giờ qua mẫu giọng vẫn có 115 bài/802 biến thể. Lúc 00:52 UTC, vanthinhh còn −3,136 giờ GPU và cementtttt còn −2,303 giờ. Ba tài khoản dự phòng trả HTTP 404 khi kiểm kê phiên. Danh sách 256 ref C3 trên vanthinhh và 136 trên cementtttt không ghi lượt mới kể từ lần đối soát 23:51 UTC. C3 tiếp tục ưu tiên 135 ô E004 cho phép khoanh vùng theo lỗi trong H-A.

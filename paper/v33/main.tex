@@ -33,6 +33,7 @@
 On 115 SonicMasterDataset vocal tracks (802 variants), three separators
 extracted vocals from the same degraded, clean, codec-round-tripped and
 restored excerpts, each using its clean-mix vocal estimate as reference.
+Both mean stage distances exceeded the separator floors.
 The codec-to-restoration distance exceeded the clean codec round-trip
 distance for all three. The direction reversed on 98 single-FOCUS
 variants from 72 tracks. Pooled restoration-minus-input vocal distances
@@ -318,6 +319,8 @@ $X \to S$ & $1.031\to1.017$ & $1.027\to1.010$ & $1.017\to1.021$\\
 $C \to C_v$ & $0\to.735$ & $0\to.733$ & $0\to.747$\\
 Floor $F$ & .384 & .376 & .380\\
 $B$ & .857 & .840 & .859\\
+$A-F$ & $.351\,[.303,.392]$ & $.357\,[.310,.399]$ & $.367\,[.319,.409]$\\
+$B-F$ & $.472\,[.424,.515]$ & $.464\,[.412,.512]$ & $.479\,[.433,.520]$\\
 $A-B$ & \scoreci{-.121}{-.163}{-.079} & \scoreci{-.107}{-.145}{-.069} & \scoreci{-.112}{-.148}{-.076}\\
 \bottomrule
 \end{tabular*}\endgroup
@@ -329,19 +332,21 @@ clean distances. Brackets are paired 95\% track intervals.}
 \end{table}
 
 % C3-v35-116 added the track denominators for each single-fault comparison.
-On VAL, all three $A-B$ track intervals lay below $-.05$
+All three pooled $A-B$ track intervals fell below $-.05$
 (Table~\ref{tab:audit}), with half-widths .036--.042 (target .025).
 By artist (113 tracks, 788 variants, 111 artists), $A-B$ was
-$-.120$, $-.106$ and $-.113$ in table order, with all CIs negative.
-Single-FOCUS quartets and floors covered 98/188 variants
-(72/138 tracks), with all three $A-B$ intervals positive.
-The $S-X$ track intervals spanned zero overall and for multiband EQ
-(25/63 tracks), were positive for dark EQ (23/35), and were negative
-for compression (25/44) and volume (15/28).
+$-.120$, $-.106$ and $-.113$ in table order, with negative intervals.
+On single FOCUS (72/138 tracks, 98/188 variants), all three $A-B$
+intervals were positive. Post hoc paired $A-F$ and $B-F$ intervals
+were positive in all 24 comparisons across these panels and weightings
+(71 tracks, 97 variants, 70 artists for single FOCUS by artist).
+Track intervals for $S-X$ spanned zero overall and for multiband EQ
+(25/63 tracks), were positive for dark EQ (23/35) and negative for
+compression (25/44) and volume (15/28).
 
 % C1-119: sc203-c3-v34-oracle-vocal-k4-r1/oracle_vocal_k4.csv.
-On two oracle tracks (14 pairs), E2 recovered 27--36\% of the
-excess $C_v$ distance across the three separators.
+Across separators, E2 recovered 27--36\% of excess $C_v$ distance
+on two oracle tracks (14 pairs).
 
 % C1-132: sc203-c3-v34-practical-vocal-k4-r1/practical_vocal_k4.csv.
 % C1-134: sc203-c3-v34-vocal-blend-k4-r1/vocal_blend_k4.csv.
@@ -378,24 +383,21 @@ Audiobox PQ, FAD-CLAP and KL. Nineteen fault metrics and a realignment
 check supplement raw scoring. The fast/full audit covered 28 items and eight prefixes.
 
 % C3-v35-108: r11 at 8741cdc78e, including the original E012 T v1 coverage.
-All 17 systems have pre-match mixture PQ, Mel-SSIM and Multi-Mel-SNR
-on 275 VAL FOCUS/vocal tracks (1,562 variants), including 271 tracks
-and 1,534 variants from 258 credited artists.
+All 17 systems had mixture PQ, Mel-SSIM and Multi-Mel-SNR
+before matching on 275 VAL FOCUS/vocal tracks (1,562 variants).
 
 % C1-233 and C3-v35-114. The quality and timing runs used the same roster.
 On 24 selection tracks (168 variants), the largest mean gaps in PQ,
-ViSQOL and Mel-SSIM (.0070, .0037, .0014) met their respective
-tolerances (.05, .02, .015). In 504 fresh timing renders on one of
-two T4s, adding shared PR5 (0.436 s/s) once to each restoration
-stage gave 0.843, 0.823 and 1.261 seconds per audio second for
-HTDemucs, SCNet-small and Mel-Band RoFormer KJ, respectively.
-SCNet-small won the input comparison. Frozen H-C1 uses HTDemucs
-for the primary comparison with blend.
+ViSQOL and Mel-SSIM (.0070, .0037, .0014) met their tolerances
+(.05, .02, .015). Across 504 fresh renders on one of two T4s,
+times including shared PR5 (0.436 s/s) once per arm were 0.843,
+0.823 and 1.261 s/s in Table~\ref{tab:audit} order. SCNet-small
+won input selection. The primary H-C1 uses HTDemucs.
 
-With $P$ the mean square over samples and channels,
+For mean square $P$ over samples and channels,
 $d(u,v)^2=P(u-v)/(\tfrac12[P(u)+P(v)]+10^{-12})$.
-Vocal recovery $\overline{d(S)-d(Y)}/\overline{d(S)-F}$ uses track
-means and separator floor $F$ for positive denominators ($S=C_v$ in E2).
+Track-mean vocal recovery is $\overline{d(S)-d(Y)}/\overline{d(S)-F}$
+for positive denominators ($S=C_v$ in E2).
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
