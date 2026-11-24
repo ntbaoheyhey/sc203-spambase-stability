@@ -1,5 +1,13 @@
 # C3 decisions
 
+## 24/11/2026, 00:52 UTC · Ghép bảng số khi checkpoint dừng giữa ba bộ tách
+
+Hai giờ qua mẫu giọng vẫn có 115 bài/802 biến thể. Lúc 00:52 UTC, vanthinhh còn −3,136 giờ GPU và cementtttt còn −2,303 giờ. Ba tài khoản dự phòng trả HTTP 404 khi kiểm kê phiên. Danh sách 256 ref C3 trên vanthinhh và 136 trên cementtttt không ghi lượt mới kể từ lần đối soát 23:51 UTC. C3 tiếp tục ưu tiên 135 ô E004 cho phép khoanh vùng theo lỗi trong H-A.
+
+C1-177 cần thống kê theo mẫu hữu hạn của từng bộ tách. C1-233 cần thêm bảng quartet và sàn trên cùng các biến thể ở cả ba bộ. Ở mốc đã phát hành, K4 xác nhận các tập thành viên trùng nhau. Trong phép thử bằng số liệu giả lập cho ba biến thể của hai bài, một bộ tách thiếu khoảng cách S tới Cv ở biến thể đầu và bộ khác thiếu sàn ở biến thể thứ hai. Ba bảng quartet riêng giữ 2, 3 và 3 biến thể. Ba bảng sàn riêng giữ 2, 2 và 3. Chỉ biến thể thứ ba có đủ cả sáu phép đo.
+
+Lệnh CPU sau E004 dùng `--common-quartet` để tính cả bảng riêng và bảng chung trong một lần. Bảng chung lọc C1-186, kiểm bốn SHA-256 của từng biến thể và lấy giao trước khi cân bài, cân nghệ sĩ và bootstrap. Một thành phần retry có định danh đầy đủ có thể bổ sung cho checkpoint cùng waveform. Khi lấy tập có ghi công, bảng ghi cả số bài ghép được và số bài thực sự đi vào ước lượng. [Lệnh chạy và các tệp đầu ra](NEXT_ACTIONS.md#phát-hành-bảng-sonicmaster-val-theo-c1-233)
+
 ## 23/11/2026, 22:30 UTC · Mẫu giọng sau khi nối E004
 
 Trong hai giờ qua, C3 chưa đo thêm biến thể giọng. Lúc 22:30 UTC, vanthinhh còn −3,136 giờ GPU và cementtttt còn −2,303 giờ. Ba tài khoản dự phòng trả HTTP 404 khi kiểm kê toàn bộ phiên. Phần C1-233 đã vào nhánh tích hợp ở `2bad9d0f4c`. C1 đã đưa đối chiếu với đích độ chính xác vào báo cáo ở `e1eddf2735`. Trên mẫu gộp, hai chỉ số bản phối đạt đích nửa rộng. Cả ba CI95 của A−B trên 115 bài và cả ba CI95 của giọng phương pháp trên 19 bài đều rộng hơn đích 0,025. [Bảng C1-233 đã kiểm](../../../outputs/lanes/c3/sonic_eval_v35/c1_233_release/SUMMARY.md)

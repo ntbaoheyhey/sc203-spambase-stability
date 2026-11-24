@@ -23,13 +23,15 @@ c3gpu=cementtttt
 c3cpu=cementtttt
 c3python=../research-v5-panel/.qa/v15-remote/bin/python
 "$c3python" scripts/lanes/c3/run_sonic_val_analysis_v35.py submit \
-  "$c3cpu" sc203-c3-v34-val-tables-loc-e001-e008-r2 \
+  "$c3cpu" sc203-c3-v34-val-tables-loc-e001-e008-r2 --common-quartet \
   --localisation vanthinhh/sc203-c3-v34-val-loc-e001-r1 \
   --localisation "$c3gpu/sc203-c3-v34-val-loc-e002-e004-r2" \
   --localisation vanthinhh/sc203-c3-v34-val-loc-e005-e008-r1
 ```
 
-Dùng `collect` mặc định để lấy trạng thái và độ phủ. Trong phép đối chiếu `quartet-support`, bộ đọc private đếm trực tiếp các mã biến thể có cả quartet và sàn ở đủ ba bộ tách. Theo từng lô và từng lỗi FOCUS, cột `eligible_…_tracks` đếm tất cả bài đăng ký có lỗi đó, `common_…_tracks` đếm bài có ít nhất một biến thể ghép đủ và `missing_…_variants` đếm biến thể còn thiếu. Một bài có thể góp vào nhiều loại lỗi. Dùng độ phủ thực thu khi báo mức tăng.
+Lượt CPU này xuất thêm `common_localisation.csv` và `common_floors.csv` trên Kaggle. Hai bảng dùng những row_id có đủ bốn phiên bản, khoảng cách S tới Cv và sàn ở cả ba bộ tách. Trên mỗi row_id, SHA-256 của X, C, Cv và S phải khớp giữa ba bộ tách. Cân lại từng bài và nghệ sĩ sau khi lấy giao. Hai tên `common_localisation` và `common_separator_floor` trong membership và coverage đánh dấu cùng mẫu đó. Các bảng theo từng bộ tách của C1-177 vẫn cho biết số liệu riêng khi một lượt GPU dừng giữa các phép đo.
+
+Dùng `collect` mặc định để lấy trạng thái và độ phủ. Đối chiếu các bảng số chung với bản ghi gốc trên Kaggle trước khi phát hành các giá trị mới. Trong phép đối chiếu `quartet-support`, bộ đọc private đếm trực tiếp các mã biến thể có cả quartet và sàn ở đủ ba bộ tách. Theo từng lô và từng lỗi FOCUS, cột `eligible_…_tracks` đếm tất cả bài đăng ký có lỗi đó, `common_…_tracks` đếm bài có ít nhất một biến thể ghép đủ và `missing_…_variants` đếm biến thể còn thiếu. Một bài có thể góp vào nhiều loại lỗi.
 
 ### C1-225 · Dấu thay đổi giọng theo bài trên MedleyDB
 

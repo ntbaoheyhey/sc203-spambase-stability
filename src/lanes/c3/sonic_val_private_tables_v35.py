@@ -252,7 +252,8 @@ def analyse(spec, root, out):
                    for batch in spec['native_x']]
         tables = write_registered_tables(out,population,**measured,native_x_batches=batches,
                                         credits=spec['credits'],analyses=spec['analyses'],
-                                        draws=spec['draws'],seed=spec['seed'])
+                                        draws=spec['draws'],seed=spec['seed'],
+                                        common_quartet=spec.get('common_quartet', False))
     status = dict(status='COMPLETE',role='held_out_for_design',ref=spec['ref'],roster_sha256=spec['roster_sha256'],
                   execution_manifest_sha256=spec['roster_sha256'],analysis_manifest_sha256=ANALYSIS_SHA,
                   registration=population.coverage(spec['credits']),
@@ -261,6 +262,8 @@ def analyse(spec, root, out):
                   execution_checkpoint_components=execution_components,eligible_method_components_verified=verified_components,
                   credit_sha256=spec['credit_sha256'],summary_rows={k:len(v) for k,v in tables.items()},
                   inputs=spec['streams'],native_x=spec['native_x'],original_method_components_verified=verified_components)
+    if spec.get('common_quartet'):
+        status['common_quartet'] = True
     if spec.get('alias_pack'):
         status['alias_pack'] = spec['alias_pack']
     if spec.get('score_pack'):
